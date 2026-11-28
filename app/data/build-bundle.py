@@ -14,6 +14,7 @@ target_hosted_alt = os.path.join(base_dir, "../../hosted/data/data-bootstrap.js"
 parts = [
     "01-dispatcher.js",
     "01b-topic-tostring.js",
+    "01c-feature-loader.js",
     "02a-taxonomy-models.js",
     "02g1-alias-tables.js",
     "02q-mark-labels.js",
@@ -114,6 +115,8 @@ import json
 # non-zero when anything was stale, so staleness is visible in automation.
 _fresh_targets = [
     target_app,
+    os.path.join(base_dir, "sex-tables.js"),
+    os.path.join(base_dir, "data-features.js"),
     os.path.join(base_dir, "../js/layout-editor.js"),
     os.path.join(base_dir, "../js/skin-loader.js"),
     os.path.join(base_dir, "../js/view-nav.js"),
@@ -133,7 +136,15 @@ _fresh_before = {fp: _hash_file(fp) for fp in _fresh_targets}
 # app/data/<file>.json, which is the editable source of truth for that data
 # (alias tables, topic descriptions). An unresolved token fails the build.
 _data_cache = {}
+_tables_out = {}
 def _inject_data(code, module_name):
+    # Sex-table isolation (2026-11-28, refactor A+B): token sites no longer
+    # inline the JSON into the bundle. Each dataset is collected into
+    # _tables_out and written to app/data/sex-tables.js as
+    # window.__SX_TABLES; the token is replaced with a lookup expression.
+    # Shells load sex-tables.js immediately before data-bootstrap.js
+    # (defer order guarantees it evaluates first), so the lookups resolve
+    # synchronously at bundle eval, exactly as the inlined literals did.
     def repl(m):
         fname, key = m.group(1), m.group(2)
         if fname not in _data_cache:
@@ -141,12 +152,26 @@ def _inject_data(code, module_name):
                 _data_cache[fname] = json.load(df)
         if key not in _data_cache[fname]:
             raise SystemExit(f"[Bundle] DATA token {fname}.{key} in {module_name} has no entry in app/data/{fname}.json")
-        return json.dumps(_data_cache[fname][key], ensure_ascii=False)
+        _tables_out[f"{fname}.{key}"] = _data_cache[fname][key]
+        return f'(window.__SX_TABLES||{{}})["{fname}.{key}"]'
     return re.sub(r'"@@DATA:([A-Za-z0-9_-]+)\.([A-Za-z0-9_$]+)@@"', repl, code)
 
 print("[Bundle] Processing ES modules and bundling into data-bootstrap.js...")
 
+# Feature pack (2026-11-28, refactor A): the AI modules ship as a separate
+# lazy-loaded bundle, data-features.js, injected at runtime by
+# 01c-feature-loader.js. They are window-mediated and register through
+# __sxInit (which runs late callbacks immediately), so post-boot load is
+# safe. Order inside the pack matches their order in parts.
+FEATURE_PARTS = {
+    "10b-ai-byok-core.js",
+    "10c-scribe-story-gen.js",
+    "10d-scribe-tts-narration.js",
+    "10e-setter-ai-byok.js",
+}
+
 combined_code = []
+feature_code = []
 
 for p in parts:
     path = os.path.join(src_dir, p)
@@ -162,7 +187,10 @@ for p in parts:
         code = re.sub(r'^(?:        )?const\s+', 'var ', code, flags=re.MULTILINE)
         code = re.sub(r'^(?:        )?let\s+', 'var ', code, flags=re.MULTILINE)
 
-        combined_code.append(f"/* --- Module: {p} --- */\n" + code)
+        if p in FEATURE_PARTS:
+            feature_code.append(f"/* --- Module: {p} --- */\n" + code)
+        else:
+            combined_code.append(f"/* --- Module: {p} --- */\n" + code)
 
 bundle_text = "/* --- TaxoPolemics / Flexcapades Bundled Bootstrap --- */\n" + "\n".join(combined_code) + "\n"
 
@@ -177,6 +205,29 @@ for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
     if os.path.exists(os.path.dirname(th)):
         shutil.copyfile(target_app, th)
         print(f"[Bundle] Synced to {th}")
+
+# Sex tables (companion to the token change above): one generated script
+# carrying every @@DATA dataset, synced alongside data-bootstrap.js.
+tables_text = "window.__SX_TABLES = " + json.dumps(_tables_out, ensure_ascii=False) + ";\n"
+tables_app = os.path.join(base_dir, "sex-tables.js")
+with open(tables_app, "w", encoding="utf-8") as tf:
+    tf.write(tables_text)
+for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
+    tables_th = os.path.join(os.path.dirname(th), "sex-tables.js")
+    if os.path.exists(os.path.dirname(tables_th)):
+        shutil.copyfile(tables_app, tables_th)
+        print(f"[Bundle] Synced sex-tables.js to {tables_th}")
+
+# Feature pack bundle (companion to FEATURE_PARTS above).
+features_text = "/* --- TaxoPolemics / Flexcapades Feature Pack (lazy) --- */\n" + "\n".join(feature_code) + "\n"
+features_app = os.path.join(base_dir, "data-features.js")
+with open(features_app, "w", encoding="utf-8") as ff:
+    ff.write(features_text)
+for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
+    features_th = os.path.join(os.path.dirname(th), "data-features.js")
+    if os.path.exists(os.path.dirname(features_th)):
+        shutil.copyfile(features_app, features_th)
+        print(f"[Bundle] Synced data-features.js to {features_th}")
 
 template_app = os.path.join(base_dir, "unrated-map-template.js")
 template_app_assets = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/unrated-map-template.js")
