@@ -55,7 +55,13 @@
             try {
                 e = decodeURIComponent(e);
             } catch (e) { __sxErrLog("hash-decode", e); }
-            return e;
+            // The layout editor upserts &-separated layout-* state tokens
+            // into the hash (writeSolverModeHash, layout-solverMidline=...)
+            // and can win the race against boot-route evaluation on slow
+            // boots; every route matcher below anchors on the bare route,
+            // so a suffixed hash silently dropped the route (fleet S4-01).
+            // Strip layout state tokens so matchers see the route alone.
+            return e.replace(/&layout-[^&]*/g, "");
         }
         function sxListRouteHash() {
             const e = sxDecodedRouteText();

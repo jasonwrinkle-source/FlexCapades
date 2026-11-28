@@ -544,7 +544,7 @@
             try {
                 o = decodeURIComponent(o);
             } catch (e) { __sxErrLog("hash-decode", e); }
-            /^#\/?(app\/)?(?:list|listview)\/?$/i.test(o) && (history.replaceState(null, "", "#app"),
+            /^#\/?(app\/)?(?:list|listview)\/?(?:&.*)?$/i.test(o) && (history.replaceState(null, "", "#app"),
             rS = !1), sxRefreshSyncGlance();
         }
         // Non-route list-close chunk + indicate (2026-10-28): the
