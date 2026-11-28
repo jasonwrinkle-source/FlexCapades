@@ -39098,12 +39098,7 @@ var nx = {
             direction: e[2]
         })), ax = [ "Anal sex", "Beating (hands)", "Beating (padded clubs)", "Being bitten", "Being serviced (sexual)", "Blindfolds", "Body paint", "Bondage (heavy/suspension)", "Bondage (intricate/Japanese style)", "Bondage (light)", "Bruises", "Butt plugs", "Cages (locked inside of)", "Caning", "Chains", "Chastity belts", "Clothespins", "Cock rings/straps", "Cock worship", "Corsets", "Cross-dressing", "Cuffs (leather/metal)", "Dildos", "Double penetration", "Erotic dancing", "Exhibitionism", "Eye contact restrictions", "Face slapping", "Fisting", "Flogging", "Following orders", "Food play", "Foot worship", "Gags (cloth/tape)", "Genital sex", "Hair pulling", "Hairbrush spankings", "Hand jobs (giving)", "Hand jobs (receiving)", "Head (giving)", "Head (receiving)", "High heels", "Hot waxing", "Ice cubes", "Kneeling", "Leather clothing", "Leather restraints", "Lingerie (wearing)", "Manacles & Irons", "Manicures (giving)", "Manicures (receiving)", "Marks (giving)", "Marks (receiving)", "Massage (giving)", "Massage (receiving)", "Modeling for erotic photos", "Nipple play", "Oral/anal play (rimming)", "Orgasm denial", "Outdoor sex", "Over-the-knee spanking", "Pain (mild to severe)", "Phone sex", "Pinching", "Play kidnapping", "Punishment scene", "Pussy/cock whipping/spanking", "Riding crops", "Rubber/latex clothing", "Saran wrapping", "Scenes (prison, religious, etc.)", "Scratching (giving)", "Scratching (receiving)", "Serving as a maid/butler", "Shaving", "Shoe/boot worship", "Skinny-dipping", "Slutty clothing", "Spanking", "Spreader bars", "Standing in corner", "Stocks", "Strap-on dildos", "Swallowing semen", "Swapping (with one other couple)", "Swinging (multiple couples)", "Tattooing", "Teasing", "TENS Unit", "Thumbcuffs (metal)", "Tickling", "Triple penetration", "Uniforms", "Vibrator on genitals", "Video (recordings of you)", "Video (watching others)", "Violet wand", "Voyeurism (watching others)", "Wearing symbolic jewelry", "Whips", "Wooden paddles", "Wrestling" ], axCat = { "Anal sex": "Getting started", "Beating (hands)": "Getting started", "Beating (padded clubs)": "Getting started", "Being bitten": "Getting started", "Being serviced (sexual)": "Getting started", "Blindfolds": "Getting started", "Body paint": "Getting started", "Bondage (heavy/suspension)": "Bondage", "Bondage (intricate/Japanese style)": "Bondage", "Bondage (light)": "Bondage", "Bruises": "Bondage", "Butt plugs": "Bondage", "Cages (locked inside of)": "Bondage", "Caning": "Caning", "Chains": "Caning", "Chastity belts": "Caning", "Clothespins": "Caning", "Cock rings/straps": "Caning", "Cock worship": "Cock worship", "Corsets": "Cock worship", "Cross-dressing": "Cock worship", "Cuffs (leather/metal)": "Cock worship", "Dildos": "Cock worship", "Double penetration": "Cock worship", "Erotic dancing": "Cock worship", "Exhibitionism": "Cock worship", "Eye contact restrictions": "Cock worship", "Face slapping": "Face play", "Fisting": "Face play", "Flogging": "Face play", "Following orders": "Face play", "Food play": "Face play", "Foot worship": "Foot worship", "Gags (cloth/tape)": "Foot worship", "Genital sex": "Foot worship", "Hair pulling": "Foot worship", "Hairbrush spankings": "Foot worship", "Hand jobs (giving)": "Foot worship", "Hand jobs (receiving)": "Foot worship", "Head (giving)": "Foot worship", "Head (receiving)": "Foot worship", "High heels": "Foot worship", "Hot waxing": "Hot waxing", "Ice cubes": "Hot waxing", "Kneeling": "Hot waxing", "Leather clothing": "Hot waxing", "Leather restraints": "Hot waxing", "Lingerie (wearing)": "Hot waxing", "Manacles & Irons": "Hot waxing", "Manicures (giving)": "Hot waxing", "Manicures (receiving)": "Hot waxing", "Marks (giving)": "Hot waxing", "Marks (receiving)": "Hot waxing", "Massage (giving)": "Hot waxing", "Massage (receiving)": "Hot waxing", "Modeling for erotic photos": "Hot waxing", "Nipple play": "Nipple play", "Oral/anal play (rimming)": "Nipple play", "Orgasm denial": "Nipple play", "Outdoor sex": "Nipple play", "Over-the-knee spanking": "Nipple play", "Pain (mild to severe)": "Nipple play", "Phone sex": "Nipple play", "Pinching": "Nipple play", "Play kidnapping": "Nipple play", "Punishment scene": "Nipple play", "Pussy/cock whipping/spanking": "Nipple play", "Riding crops": "Nipple play", "Rubber/latex clothing": "Nipple play", "Saran wrapping": "Nipple play", "Scenes (prison, religious, etc.)": "Scenes", "Scratching (giving)": "Scenes", "Scratching (receiving)": "Scenes", "Serving as a maid/butler": "Scenes", "Shaving": "Scenes", "Shoe/boot worship": "Scenes", "Skinny-dipping": "Scenes", "Slutty clothing": "Scenes", "Spanking": "Spanking", "Spreader bars": "Spanking", "Standing in corner": "Spanking", "Stocks": "Spanking", "Strap-on dildos": "Spanking", "Swallowing semen": "Fluids", "Swapping (with one other couple)": "Fluids", "Swinging (multiple couples)": "Group play", "Tattooing": "Tattooing", "Teasing": "Teasing", "TENS Unit": "Teasing", "Thumbcuffs (metal)": "Restraints", "Tickling": "Restraints", "Triple penetration": "Restraints", "Uniforms": "Uniforms", "Vibrator on genitals": "Uniforms", "Video (recordings of you)": "Uniforms", "Video (watching others)": "Watching", "Violet wand": "Watching", "Voyeurism (watching others)": "Voyeurism", "Wearing symbolic jewelry": "Symbols", "Whips": "Whips", "Wooden paddles": "Paddles", "Wrestling": "Wrestling" }, rx = [ [ /^69$/, "t0317" ], [ /age play|treated like a child/, "t0123" ], [ /anal sex/, "t0297" ], [ /analingus|rimming/, "t0294" ], [ /ball stretching|genital torture|pain/, "t0097" ], [ /being filmed|photographed/, "t0267" ], [ /being watched/, "t0266" ], [ /biting|scratching/, "t0354" ], [ /blindfold|sensory deprivation/, "t0103" ], [ /blood play|scat|sploshing|menstruation/, "cat-fluids-messy-play" ], [ /bondage/, "cat-bondage-restriction" ], [ /bootblack|service/, "t0359" ], [ /bratting|punishment/, "t0005" ], [ /breath play/, "t0428" ], [ /butt plug/, "t0193" ], [ /cages|confinement|suspension/, "t0040" ], [ /caning/, "t0067" ], [ /chastity/, "t0328" ], [ /worship/, "t0237" ], [ /cockrings|sex toys|strap-ons/, "t0306" ], [ /collars/, "t0003" ], [ /consensual non-consent/, "t0134" ], [ /costumes|cross dressing|gender play/, "t0178" ], [ /cuckold/, "t0281" ], [ /cuddling|kissing|massage/, "t0397" ], [ /tantra|breathwork|energy play/, "t0110" ], [ /cunnilingus|fellatio/, "t0291" ], [ /degradation/, "t0239" ], [ /dirty talk|moans|sexting/, "t0263" ], [ /double penetration|triple penetration|vaginal penetration|fingering|frottage/, "t0306" ], [ /e-stim/, "t0101" ], [ /edge play/, "t0334" ], [ /edging|teasing/, "t0329" ], [ /ejaculate|swallowing/, "t0315" ], [ /enemas|piss play/, "t0338" ], [ /eye contact/, "t0258" ], [ /face fucking/, "t0292" ], [ /facesitting/, "t0293" ], [ /fisting/, "t0310" ], [ /flogging/, "t0062" ], [ /food play/, "cat-fluids-messy-play" ], [ /foot play/, "t0213" ], [ /furries/, "t0383" ], [ /g-spot/, "t0304" ], [ /gags/, "t0035" ], [ /group sex|sex parties|strip clubs/, "t0279" ], [ /hair pulling/, "t0093" ], [ /hoods/, "t0191" ], [ /humiliation play/, "t0240" ], [ /humiliation/, "subcategory-psychological-dynamics-humiliation" ], [ /incest roleplay|kidnapping|role play/, "cat-roleplay-identity" ], [ /kicking|punching|slapping|temporary marks/, "t0096" ], [ /knife play/, "t0086" ], [ /leather/, "t0153" ], [ /lingerie/, "t0181" ], [ /medical play/, "t0129" ], [ /masturbation/, "t0268" ], [ /nipple clamps/, "t0070" ], [ /nipple/, "t0220" ], [ /objectification/, "t0243" ], [ /orgasm control/, "t0326" ], [ /orgasm denial/, "t0327" ], [ /paddles/, "t0069" ], [ /pegging/, "t0301" ], [ /piercing/, "t0074" ], [ /phone sex|porn/, "t0268" ], [ /prostate/, "t0299" ], [ /race play/, "t0127" ], [ /riding crops?/, "t0068" ], [ /whips?/, "t0064" ], [ /rubber|latex/, "t0152" ], [ /shaving/, "t0362" ], [ /smoking/, "t0119" ], [ /spanking/, "t0056" ], [ /spreader/, "t0026" ], [ /sex in public/, "t0269" ], [ /sex magic|sacred sexuality|ritual kink|spiritual play/, "t0367" ], [ /threesome/, "t0278" ], [ /tickling/, "t0100" ], [ /tit-fucking/, "t0220" ], [ /tribadism/, "t0306" ], [ /watching others/, "t0266" ], [ /wax/, "t0098" ], [ /wrestling/, "t0353" ], [ /beating/, "t0096" ], [ /bitten/, "t0354" ], [ /serviced/, "t0359" ], [ /bruises/, "t0096" ], [ /chains/, "cat-bondage-restriction" ], [ /clothespins/, "t0097" ], [ /corsets/, "t0181" ], [ /cock rings?/, "t0306" ], [ /thumbcuffs/, "cat-bondage-restriction" ], [ /cuffs/, "cat-bondage-restriction" ], [ /dildos/, "t0306" ], [ /erotic dancing/, "t0279" ], [ /exhibitionism/, "t0266" ], [ /hairbrush/, "t0096" ], [ /hand jobs/, "t0268" ], [ /\bhead\b/, "t0291" ], [ /high heels/, "t0213" ], [ /ice cubes|ice play/, "t0098" ], [ /kneeling/, "t0359" ], [ /manacles|irons/, "cat-bondage-restriction" ], [ /manicures|pedicures/, "t0359" ], [ /marks/, "t0096" ], [ /erotic photos|modeling/, "t0267" ], [ /outdoor sex/, "t0269" ], [ /pinching/, "t0097" ], [ /saran|mummification/, "t0040" ], [ /scenes/, "cat-roleplay-identity" ], [ /maid|butler/, "t0359" ], [ /skinny/, "t0266" ], [ /slutty/, "t0181" ], [ /corner/, "t0005" ], [ /stocks/, "cat-bondage-restriction" ], [ /swapping|swinging/, "t0279" ], [ /tattoo/, "t0074" ], [ /tens\b/, "t0101" ], [ /uniforms/, "t0178" ], [ /vibrator/, "t0306" ], [ /recordings/, "t0267" ], [ /violet/, "t0101" ], [ /jewelry/, "t0003" ] ];
         function sxMatchHtmlFetish(e) {
-            const t = function(e) {
-                const t = sxCleanImportLabelText(e), n = sxNormalizeTermText(t);
-                if (gk[n]) return gk[n];
-                const i = sxNormalizeTermText(t.replace(/\([^)]*\)/g, " "));
-                return gk[i] || null;
-            }(e);
+            const t = sxImportProbe(gk, e).hit;
             if (t) return t;
             const n = sxNormalizeTermText(e), i = rx.find(e => e[0].test(n));
             return i ? {
@@ -39130,10 +39125,9 @@ var nx = {
             }, t);
         }
         function sxMatchPasteFetish(e) {
-            const t = sxCleanImportLabelText(String(e || "").replace(/^[-*•·\d.)\s]+/, "").replace(/\s+(?:fetish|kink)$/i, "").trim()), n = sxNormalizeTermText(t);
-            if (fk[n]) return fk[n];
-            const i = sxNormalizeTermText(t.replace(/\([^)]*\)/g, " "));
-            if (fk[i]) return fk[i];
+            const probe = sxImportProbe(fk, String(e || "").replace(/^[-*•·\d.)\s]+/, "").replace(/\s+(?:fetish|kink)$/i, "").trim());
+            if (probe.hit) return probe.hit;
+            const i = probe.i;
             const o = [ i.replace(/\s+/g, ""), i.endsWith("es") ? i.slice(0, -2) : i.endsWith("s") ? i.slice(0, -1) : i + "s" ];
             for (const e of o) if (e && e !== i && fk[e]) return fk[e];
             const a = bk.find(e => e.pattern.test(i));
@@ -46586,6 +46580,27 @@ var importTopicNames = null;
                 merged.length > 16 && noteDropped(id, "notes", merged.slice(16), "value"), capped.length && (tt[c][id] = capped);
             });
         }
+        // ---- Import core (2026-11-28): the shared first steps of every
+        // importer (06b FetLife, 06c1 ingest, 06c2 converter, 06e KinkTest).
+        // Term normalization and label probing live here, in the ingest
+        // module all importers feed, instead of inside one importer.
+        function sxNormalizeTermText(e) {
+            return String(e || "").toLowerCase().replace(/&/g, " and ").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+        }
+        function sxStemFetishTokens(e) {
+            const t = new Set([ "a", "an", "and", "the", "play", "roleplay", "kink", "fetish", "fantasy", "bondage", "sex", "sexual", "role", "roles" ]);
+            return sxNormalizeTermText(e).split(" ").filter(e => e && !t.has(e)).map(e => e.replace(/(?:ing|ed|es|s)$/, "")).filter(Boolean);
+        }
+        // Probe a normalized-label map with a raw import label: exact
+        // normalized hit first, then the parenthetical-stripped variant.
+        // Returns { t, n, i, hit } so callers can run their own fallbacks
+        // (plural/space variants, regex tables) on the same n/i.
+        function sxImportProbe(map, e) {
+            const t = sxCleanImportLabelText(e), n = sxNormalizeTermText(t);
+            if (map && map[n]) return { t: t, n: n, i: n, hit: map[n] };
+            const i = sxNormalizeTermText(t.replace(/\([^)]*\)/g, " "));
+            return { t: t, n: n, i: i, hit: map && map[i] ? map[i] : null };
+        }
         function sxCheckSkinCompatibility(e) {
             if (!e || typeof e !== "object") return;
             const curSkin = (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades";
@@ -46807,13 +46822,8 @@ var ok = {
             70: [ "t0070", "receive" ],
             71: [ "t0327", "give" ]
         }, lk = new Set([ 2, 6, 7, 10, 17, 18, 19, 23, 24, 25, 26, 27, 29, 31, 32, 33, 35, 38, 40, 43, 44, 46, 47, 48, 52, 53, 56, 59, 60, 61, 63, 65, 68, 69 ]);
-        function sxNormalizeTermText(e) {
-            return String(e || "").toLowerCase().replace(/&/g, " and ").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
-        }
-        function sxStemFetishTokens(e) {
-            const t = new Set([ "a", "an", "and", "the", "play", "roleplay", "kink", "fetish", "fantasy", "bondage", "sex", "sexual", "role", "roles" ]);
-            return sxNormalizeTermText(e).split(" ").filter(e => e && !t.has(e)).map(e => e.replace(/(?:ing|ed|es|s)$/, "")).filter(Boolean);
-        }
+        // sxNormalizeTermText + sxStemFetishTokens: defined once in the
+        // import core in 06c1-profile-ingest.js (moved 2026-11-28).
 var uk = null;
         function sxResolveAliasTarget(e, t, n) {
             if (!e || !e.id) return null;
@@ -51001,6 +51011,11 @@ __sxInit(function () {
 __sxInit(function () {
 (function () {
   var storageKey = "sexcapades_2x_remembered_profiles";
+  // Profile storage schema version (2026-11-28): every payload written
+  // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
+  // through migrateStoredProfilePayload, which is THE place future format
+  // changes hang their migrations (one case per version step).
+  var PROFILE_STORAGE_VERSION = 1;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -51016,10 +51031,26 @@ __sxInit(function () {
   var storageEverLoaded = false;
   var isRestoring = false;
 
+  function migrateStoredProfilePayload(payload) {
+    if (!payload || typeof payload !== "object") return payload;
+    var v = typeof payload.v === "number" ? payload.v : 0;
+    if (v > PROFILE_STORAGE_VERSION) return payload; // written by a newer build; leave it alone
+    while (v < PROFILE_STORAGE_VERSION) {
+      if (v === 0) {
+        // v0 -> v1: pre-version payloads were either the v1 wrapper without
+        // the stamp, or a bare profiles map. Normalize both to the wrapper.
+        if (!payload.profiles) payload = { profiles: payload };
+        payload.v = 1;
+      }
+      v = payload.v;
+    }
+    return payload;
+  }
+
   function readStoredProfilePayload() {
     try {
       var stored = localStorage.getItem(storageKey);
-      return (stored && JSON.parse(stored)) || null;
+      return migrateStoredProfilePayload((stored && JSON.parse(stored)) || null);
     } catch (error) {
       if (typeof __sxErrLog === "function") __sxErrLog("profile-storage", error);
       return null;
@@ -51126,7 +51157,7 @@ __sxInit(function () {
       var api = profilesApi();
       var activeId = api && typeof api.getActiveId === "function" ? api.getActiveId() : null;
       localStorage.setItem(storageKey, JSON.stringify({
-        v: 1,
+        v: PROFILE_STORAGE_VERSION,
         savedAt: Date.now(),
         activeProfileId: activeId,
         profiles: profiles
@@ -51402,7 +51433,7 @@ __sxInit(function () {
     delete stored[profileId];
     try {
       if (Object.keys(stored).length) {
-        localStorage.setItem(storageKey, JSON.stringify({ v: 1, savedAt: Date.now(), profiles: stored }));
+        localStorage.setItem(storageKey, JSON.stringify({ v: PROFILE_STORAGE_VERSION, savedAt: Date.now(), profiles: stored }));
       } else {
         localStorage.removeItem(storageKey);
       }
@@ -51574,5 +51605,3313 @@ __sxInit(function () {
   setupSavedMenu();
   init();
 })();
+});
+
+/* --- Module: 10a-init-queue.js --- */
+// Sexcapades Runtime Patches Entry
+// Most runtime patches have been folded into modular source files in app/js/modules/
+// (01-dispatcher through 09-profile-storage and view-nav.js).
+// This file serves as the fallback queue gate and houses client-side Gemini BYOK generation for Scribe.
+
+var __sxInitQueue = window.__sxInitQueue || [];
+var __sxInitFlushed = window.__sxInitFlushed || false;
+function __sxRunInit(fn) {
+  try { fn(); } catch (e) { if (typeof __sxErrLog === "function") __sxErrLog("consolidated-init", e); }
+}
+var __sxInit = window.__sxInit || function(fn) {
+  if (window.__sxInitFlushed) { __sxRunInit(fn); return; }
+  __sxInitQueue.push(fn);
+};
+function __sxFlushInit() {
+  if (window.__sxInitFlushed) return;
+  window.__sxInitFlushed = true;
+  var queue = __sxInitQueue;
+  __sxInitQueue = [];
+  for (var i = 0; i < queue.length; i++) __sxRunInit(queue[i]);
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", __sxFlushInit, { once: true });
+} else {
+  if (window.SexcapadesRuntime && SexcapadesRuntime.TimerManager) {
+    SexcapadesRuntime.TimerManager.setTimeout(__sxFlushInit, 0);
+  } else {
+    setTimeout(__sxFlushInit, 0);
+  }
+}
+
+
+/* --- Module: 10b-ai-byok-core.js --- */
+// --------------------------------------------------------------------------
+// Shared AI BYOK Core Helpers (Scribe & Scene Setter)
+// Provides unified provider metadata, localStorage key helpers, model discovery,
+// stopwatch UI management, and streaming completions (OpenAI/Grok & Gemini SSE).
+// --------------------------------------------------------------------------
+var __sxAiByokCore = (function() {
+  var PROVIDER_CONFIG = {
+    gemini: {
+      placeholder: "Paste Gemini API key (AIzaSy...)",
+      link: "https://aistudio.google.com/app/apikey",
+      linkText: "Get free Google AI Studio key ↗",
+      defaultModels: ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-pro-latest"],
+      fallbackModels: ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-pro-latest", "gemini-flash-latest"]
+    },
+    grok: {
+      placeholder: "Paste xAI Grok API key (xai-...)",
+      link: "https://console.x.ai",
+      linkText: "Get xAI Grok API key ↗",
+      defaultModels: ["grok-2", "grok-2-latest", "grok-beta"],
+      endpoint: "https://api.x.ai/v1/chat/completions"
+    },
+    openai: {
+      placeholder: "Paste OpenAI API key (sk-...)",
+      link: "https://platform.openai.com/api-keys",
+      linkText: "Get OpenAI API key ↗",
+      defaultModels: ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo"],
+      endpoint: "https://api.openai.com/v1/chat/completions"
+    }
+  };
+
+  function getActiveProvider(providerSelect) {
+    return (providerSelect ? providerSelect.value : "gemini") || "gemini";
+  }
+
+  function getProviderDisplayName(provider) {
+    if (provider === "grok") return "xAI Grok";
+    if (provider === "openai") return "OpenAI";
+    return "Google Gemini";
+  }
+
+  function getStorageKey(provider) {
+    if (provider === "grok") return "sx_grok_byok_api_key";
+    if (provider === "openai") return "sx_openai_byok_api_key";
+    return "sx_gemini_byok_api_key";
+  }
+
+  function getStoredOrInputKey(keyInput, provider) {
+    var key = (keyInput ? keyInput.value : "").trim();
+    if (!key) {
+      try { key = localStorage.getItem(getStorageKey(provider)) || ""; } catch (_) { __sxErrLog("01b-ai-byok-core:50", _); }
+    }
+    return key.trim();
+  }
+
+  async function queryAvailableModels(apiKey, provider) {
+    if (!apiKey) return [];
+    if (provider === "gemini") {
+      try {
+        var res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(apiKey));
+        if (!res.ok) return [];
+        var data = await res.json();
+        if (data && data.models) {
+          return data.models.filter(function(m) {
+            return m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent");
+          }).map(function(m) {
+            return m.name.replace(/^models\//, "");
+          });
+        }
+      } catch (_) { __sxErrLog("01b-ai-byok-core:69", _); }
+    }
+    return (PROVIDER_CONFIG[provider] && PROVIDER_CONFIG[provider].defaultModels) || [];
+  }
+
+  async function populateModelOptions(selectEl, apiKey, provider, opts) {
+    if (!selectEl) return;
+    if (opts && typeof opts.onBeforePopulate === "function") {
+      opts.onBeforePopulate(apiKey, provider);
+    }
+    var models = await queryAvailableModels(apiKey, provider);
+    if (!models || models.length === 0) {
+      models = (opts && opts.defaultModels && opts.defaultModels[provider]) ||
+               (PROVIDER_CONFIG[provider] && PROVIDER_CONFIG[provider].defaultModels) || [];
+    } else if (provider === "gemini") {
+      var prefSecond = (opts && opts.preferredSecondGeminiModel) || "gemini-3.8-flash";
+      models.sort(function(a, b) {
+        if (a === "gemini-flash-latest") return -1;
+        if (b === "gemini-flash-latest") return 1;
+        if (a === prefSecond) return -1;
+        if (b === prefSecond) return 1;
+        return 0;
+      });
+    }
+    selectEl.innerHTML = "";
+    models.forEach(function(m, idx) {
+      var opt = document.createElement("option");
+      opt.value = m;
+      opt.textContent = m + (idx === 0 ? " (Recommended)" : "");
+      selectEl.appendChild(opt);
+    });
+  }
+
+  function updateKeyUI(keyStatusEl, provider, hasKey, emptyNounFn) {
+    var provName = getProviderDisplayName(provider);
+    if (!keyStatusEl) return;
+    if (hasKey) {
+      keyStatusEl.textContent = provName + " API key saved locally on your device.";
+      keyStatusEl.style.color = "#4ade80";
+    } else {
+      var targetNoun = typeof emptyNounFn === "function" ? emptyNounFn() : (emptyNounFn || "content");
+      keyStatusEl.textContent = "Enter your " + provName + " API key to enable direct " + targetNoun + " generation.";
+      keyStatusEl.style.color = "#94a3b8";
+    }
+  }
+
+  function loadSavedKey(ctx) {
+    var prov = getActiveProvider(ctx.providerSelect);
+    var cfg = PROVIDER_CONFIG[prov] || PROVIDER_CONFIG.gemini;
+    if (ctx.keyInput) ctx.keyInput.placeholder = cfg.placeholder;
+    if (ctx.getKeyLink) {
+      ctx.getKeyLink.href = cfg.link;
+      ctx.getKeyLink.textContent = cfg.linkText;
+    }
+    try {
+      var saved = localStorage.getItem(getStorageKey(prov)) || "";
+      if (ctx.keyInput) ctx.keyInput.value = saved;
+      updateKeyUI(ctx.keyStatus, prov, Boolean(saved), ctx.emptyNoun);
+      populateModelOptions(ctx.modelSelect, saved, prov, ctx.modelOpts);
+    } catch (_) { __sxErrLog("01b-ai-byok-core:128", _); }
+  }
+
+  function bindKeyControls(ctx) {
+    if (ctx.providerSelect) {
+      ctx.providerSelect.addEventListener("change", function() {
+        loadSavedKey(ctx);
+        if (typeof ctx.onStateChange === "function") ctx.onStateChange();
+      });
+    }
+    if (ctx.saveKeyBtn) {
+      ctx.saveKeyBtn.addEventListener("click", function() {
+        var prov = getActiveProvider(ctx.providerSelect);
+        var val = (ctx.keyInput ? ctx.keyInput.value : "").trim();
+        if (!val) {
+          if (ctx.keyStatus) {
+            ctx.keyStatus.textContent = "Please enter an API key first.";
+            ctx.keyStatus.style.color = "#f87171";
+          }
+          return;
+        }
+        try {
+          localStorage.setItem(getStorageKey(prov), val);
+          updateKeyUI(ctx.keyStatus, prov, true, ctx.emptyNoun);
+          if (ctx.keyStatus) {
+            ctx.keyStatus.textContent = "API key saved! Loading models…";
+            ctx.keyStatus.style.color = "#4ade80";
+          }
+          populateModelOptions(ctx.modelSelect, val, prov, ctx.modelOpts).then(function() {
+            if (ctx.keyStatus) {
+              ctx.keyStatus.textContent = "API key verified & ready!";
+              ctx.keyStatus.style.color = "#4ade80";
+            }
+          });
+          if (typeof ctx.onStateChange === "function") ctx.onStateChange();
+        } catch (err) {
+          if (ctx.keyStatus) {
+            ctx.keyStatus.textContent = "Failed to save key to browser storage.";
+            ctx.keyStatus.style.color = "#f87171";
+          }
+        }
+      });
+    }
+    if (ctx.clearKeyBtn) {
+      ctx.clearKeyBtn.addEventListener("click", function() {
+        var prov = getActiveProvider(ctx.providerSelect);
+        try { localStorage.removeItem(getStorageKey(prov)); } catch (_) { __sxErrLog("01b-ai-byok-core:174", _); }
+        if (ctx.keyInput) ctx.keyInput.value = "";
+        updateKeyUI(ctx.keyStatus, prov, false, ctx.emptyNoun);
+        populateModelOptions(ctx.modelSelect, "", prov, ctx.modelOpts);
+        if (ctx.keyStatus) {
+          ctx.keyStatus.textContent = "API key removed from this device.";
+          ctx.keyStatus.style.color = "#94a3b8";
+        }
+        if (typeof ctx.onStateChange === "function") ctx.onStateChange();
+      });
+    }
+  }
+
+  function startStopwatch(statusEl, stopwatchId, timeSpanId) {
+    var start = Date.now();
+    var swEl = document.getElementById(stopwatchId);
+    var swTime = document.getElementById(timeSpanId);
+    if (!swEl && statusEl && statusEl.parentNode) {
+      swEl = document.createElement("span");
+      swEl.id = stopwatchId;
+      swEl.style.cssText = "display:inline-flex;align-items:center;gap:4px;font-family:monospace;font-size:12px;font-weight:700;color:#facc15;background:rgba(15,23,42,0.85);padding:2px 8px;border-radius:4px;border:1px solid rgba(250,204,21,0.4);margin-left:8px;";
+      swEl.innerHTML = '⏱️ <span id="' + timeSpanId + '">00:00</span>';
+      statusEl.parentNode.insertBefore(swEl, statusEl.nextSibling);
+      swTime = document.getElementById(timeSpanId);
+    }
+    if (swEl) swEl.style.display = "inline-flex";
+    var timer = setInterval(function() {
+      var elapsedSec = Math.floor((Date.now() - start) / 1000);
+      var mm = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
+      var ss = String(elapsedSec % 60).padStart(2, "0");
+      if (swTime) swTime.textContent = mm + ":" + ss;
+    }, 200);
+    return {
+      stop: function() {
+        if (timer) { clearInterval(timer); timer = null; }
+        var finalSec = Math.floor((Date.now() - start) / 1000);
+        var fMm = String(Math.floor(finalSec / 60)).padStart(2, "0");
+        var fSs = String(finalSec % 60).padStart(2, "0");
+        if (swTime) swTime.textContent = fMm + ":" + fSs;
+        return finalSec;
+      }
+    };
+  }
+
+  function createStreamChunkHandler(opts) {
+    var state = { totalText: "" };
+    return {
+      state: state,
+      onStreamChunk: function(chunk) {
+        if (!chunk) return;
+        state.totalText += chunk;
+        if (opts.textEl) {
+          opts.textEl.value = state.totalText;
+          opts.textEl.scrollTop = opts.textEl.scrollHeight;
+        }
+        var wc = (state.totalText.trim().match(/\S+/g) || []).length;
+        if (opts.statusEl) {
+          var prefix = typeof opts.streamingPrefix === "function" ? opts.streamingPrefix() : (opts.streamingPrefix || "Streaming (");
+          opts.statusEl.textContent = prefix + wc + " words)…";
+        }
+        if (typeof opts.onChunk === "function") {
+          opts.onChunk(chunk, state.totalText);
+        }
+      }
+    };
+  }
+
+  async function streamTextGeneration(params) {
+    var prov = params.provider;
+    var apiKey = params.apiKey;
+    var model = params.model;
+    var systemPrompt = params.systemPrompt;
+    var fullPrompt = params.fullPrompt;
+    var temperature = params.temperature != null ? params.temperature : 0.7;
+    var maxTokens = params.maxTokens;
+    var signal = params.signal;
+    var statusEl = params.statusEl;
+    var logPrefix = params.logPrefix || "AI BYOK";
+    var onStreamChunk = params.onStreamChunk;
+    var onClearTimeout = params.onClearTimeout;
+    var hitTokenLimit = false;
+    var totalText = "";
+
+    if (prov === "grok" || prov === "openai") {
+      var chatEndpoint = PROVIDER_CONFIG[prov].endpoint;
+      console.log("[" + logPrefix + " " + prov.toUpperCase() + "] Sending streaming request to:", chatEndpoint);
+
+      if (statusEl && params.writingPrefix) {
+        statusEl.textContent = params.writingPrefix + prov.toUpperCase() + " (" + model + ")…";
+      }
+
+      var bodyObj = {
+        model: model,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: fullPrompt }
+        ],
+        temperature: temperature,
+        stream: true
+      };
+      if (maxTokens) bodyObj.max_tokens = Math.min(16384, maxTokens);
+
+      var response = await fetch(chatEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + apiKey
+        },
+        body: JSON.stringify(bodyObj),
+        signal: signal
+      });
+
+      if (typeof onClearTimeout === "function") onClearTimeout();
+
+      if (!response.ok) {
+        var errJson = null;
+        try { errJson = await response.json(); } catch (_) { __sxErrLog("01b-ai-byok-core:290", _); }
+        var errMsg = errJson && errJson.error && errJson.error.message ? errJson.error.message : ("HTTP " + response.status);
+        throw new Error(errMsg);
+      }
+
+      if (response.body && response.body.getReader) {
+        var reader = response.body.getReader();
+        var decoder = new TextDecoder();
+        var sseBuf = "";
+        for (;;) {
+          var step = await reader.read();
+          if (step.done) break;
+          sseBuf += decoder.decode(step.value, { stream: true });
+          var lines = sseBuf.split("\n");
+          sseBuf = lines.pop();
+          for (var i = 0; i < lines.length; i++) {
+            var l = lines[i].trim();
+            if (l.indexOf("data: ") === 0) {
+              var dataStr = l.slice(6).trim();
+              if (dataStr === "[DONE]") break;
+              try {
+                var parsed = JSON.parse(dataStr);
+                var delta = parsed && parsed.choices && parsed.choices[0] && parsed.choices[0].delta && parsed.choices[0].delta.content;
+                if (delta) {
+                  totalText += delta;
+                  if (onStreamChunk) onStreamChunk(delta);
+                }
+                var fr = parsed && parsed.choices && parsed.choices[0] && parsed.choices[0].finish_reason;
+                if (fr === "length") {
+                  hitTokenLimit = true;
+                  if (statusEl) statusEl.textContent = "Stopped at the token budget — the output was cut short at the length limit.";
+                }
+              } catch (_) { __sxErrLog("01b-ai-byok-core:322", _); }
+            }
+          }
+        }
+      } else {
+        var fallbackJson = await response.json();
+        if (fallbackJson.choices && fallbackJson.choices[0] && fallbackJson.choices[0].message) {
+          totalText = fallbackJson.choices[0].message.content || "";
+        }
+        if (fallbackJson.choices && fallbackJson.choices[0] && fallbackJson.choices[0].finish_reason === "length") {
+          hitTokenLimit = true;
+        }
+      }
+    } else {
+      // Google Gemini API with SSE streaming & fallback cascade
+      var payload = {
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: fullPrompt }]
+          }
+        ],
+        safetySettings: [
+          { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
+          { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
+          { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
+          { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
+        ],
+        generationConfig: {
+          temperature: temperature,
+          topP: 0.95
+        }
+      };
+      if (systemPrompt && params.useGeminiSystemInstruction) {
+        payload.systemInstruction = { parts: [{ text: systemPrompt }] };
+      }
+      if (maxTokens) {
+        payload.generationConfig.maxOutputTokens = Math.min(8192, maxTokens);
+      }
+
+      var effectiveModel = model;
+      if (!effectiveModel || effectiveModel === "gemini-2.0-flash" || effectiveModel === "gemini-flash-latest") {
+        effectiveModel = "gemini-3.8-flash";
+      }
+      var fallbackModels = [effectiveModel].concat(PROVIDER_CONFIG.gemini.fallbackModels);
+      fallbackModels = fallbackModels.filter(function(item, pos) { return fallbackModels.indexOf(item) === pos; });
+
+      var streamedSuccessfully = false;
+      var lastErrorMsg = "";
+
+      for (var mIdx = 0; mIdx < fallbackModels.length; mIdx++) {
+        var currentAttemptModel = fallbackModels[mIdx];
+        var streamEndpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(currentAttemptModel) + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(apiKey);
+        console.log("[" + logPrefix + " Gemini BYOK] Attempting (" + (mIdx + 1) + "/" + fallbackModels.length + ") streaming with model:", currentAttemptModel);
+
+        if (statusEl) {
+          statusEl.textContent = "Connecting stream to " + currentAttemptModel + "…";
+        }
+
+        try {
+          var gResp = await fetch(streamEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: signal
+          });
+
+          console.log("[" + logPrefix + " Gemini BYOK] Response status for " + currentAttemptModel + ":", gResp.status);
+
+          if (!gResp.ok) {
+            var responseText = await gResp.text();
+            var gParsed = null;
+            try { gParsed = JSON.parse(responseText); } catch (_) { __sxErrLog("01b-ai-byok-core:394", _); }
+            var gErrMsg = gParsed && gParsed.error && gParsed.error.message ? gParsed.error.message : ("HTTP " + gResp.status);
+            lastErrorMsg = gErrMsg;
+
+            if ((gResp.status === 503 || gResp.status === 404) && mIdx < fallbackModels.length - 1) {
+              console.warn("[" + logPrefix + " Gemini BYOK] Model " + currentAttemptModel + " unavailable (" + gResp.status + "). Retrying with " + fallbackModels[mIdx + 1] + "…");
+              continue;
+            }
+            throw new Error(gErrMsg);
+          }
+
+          if (typeof onClearTimeout === "function") onClearTimeout();
+
+          if (gResp.body && gResp.body.getReader) {
+            var gReader = gResp.body.getReader();
+            var gDecoder = new TextDecoder();
+            var gSseBuf = "";
+            for (;;) {
+              var gStep = await gReader.read();
+              if (gStep.done) break;
+              gSseBuf += gDecoder.decode(gStep.value, { stream: true });
+              var gLines = gSseBuf.split("\n");
+              gSseBuf = gLines.pop();
+              for (var gi = 0; gi < gLines.length; gi++) {
+                var gl = gLines[gi].trim();
+                if (gl.indexOf("data: ") === 0) {
+                  var gDataStr = gl.slice(6).trim();
+                  if (gDataStr === "[DONE]") break;
+                  try {
+                    var chunkJson = JSON.parse(gDataStr);
+                    if (chunkJson.candidates && chunkJson.candidates[0] && chunkJson.candidates[0].content && chunkJson.candidates[0].content.parts) {
+                      var partText = chunkJson.candidates[0].content.parts.map(function(p) { return p.text || ""; }).join("");
+                      if (partText) {
+                        totalText += partText;
+                        if (onStreamChunk) onStreamChunk(partText);
+                      }
+                    }
+                    if (chunkJson.candidates && chunkJson.candidates[0] && chunkJson.candidates[0].finishReason === "SAFETY") {
+                      if (statusEl) statusEl.textContent = "Generation halted: triggered safety filter.";
+                    }
+                    if (chunkJson.candidates && chunkJson.candidates[0] && chunkJson.candidates[0].finishReason === "MAX_TOKENS") {
+                      hitTokenLimit = true;
+                      if (statusEl) statusEl.textContent = "Stopped at the token budget — the output was cut short at the length limit.";
+                    }
+                  } catch (_) { __sxErrLog("01b-ai-byok-core:438", _); }
+                }
+              }
+            }
+            streamedSuccessfully = true;
+            break;
+          } else {
+            var resText = await gResp.text();
+            var fullJson = JSON.parse(resText);
+            if (fullJson.candidates && fullJson.candidates[0] && fullJson.candidates[0].content && fullJson.candidates[0].content.parts) {
+              totalText = fullJson.candidates[0].content.parts.map(function(p) { return p.text || ""; }).join("");
+            }
+            if (fullJson.candidates && fullJson.candidates[0] && fullJson.candidates[0].finishReason === "MAX_TOKENS") {
+              hitTokenLimit = true;
+            }
+            streamedSuccessfully = true;
+            break;
+          }
+        } catch (attemptErr) {
+          if (attemptErr.name === "AbortError") throw attemptErr;
+          if (mIdx < fallbackModels.length - 1) {
+            console.warn("[" + logPrefix + " Gemini BYOK] Attempt failed: " + attemptErr.message + ". Trying fallback model…");
+            continue;
+          }
+          throw attemptErr;
+        }
+      }
+
+      if (typeof onClearTimeout === "function") onClearTimeout();
+      if (!streamedSuccessfully && !totalText) {
+        throw new Error(lastErrorMsg || (params.emptyErrorMsg || "Failed to generate content across available models."));
+      }
+    }
+
+    return { totalText: totalText, hitTokenLimit: hitTokenLimit };
+  }
+
+  async function copyTextWithFeedback(text, fallbackInputEl, buttonEl, restoreLabel, copiedLabel, delayMs) {
+    if (!text) return false;
+    var flashLabel = copiedLabel || "Copied!";
+    var restore = restoreLabel || (buttonEl ? buttonEl.textContent : "Copy");
+    var waitMs = delayMs || 1600;
+    var copied = false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (_) { __sxErrLog("01b-ai-byok-core:486", _); }
+    if (!copied && fallbackInputEl && typeof fallbackInputEl.select === "function") {
+      try {
+        fallbackInputEl.select();
+        document.execCommand("copy");
+        copied = true;
+      } catch (_) { __sxErrLog("01b-ai-byok-core:492", _); }
+    }
+    if (copied && buttonEl) {
+      buttonEl.textContent = flashLabel;
+      setTimeout(function() { buttonEl.textContent = restore; }, waitMs);
+    }
+    return copied;
+  }
+
+  return {
+    PROVIDER_CONFIG: PROVIDER_CONFIG,
+    getActiveProvider: getActiveProvider,
+    getProviderDisplayName: getProviderDisplayName,
+    getStorageKey: getStorageKey,
+    getStoredOrInputKey: getStoredOrInputKey,
+    queryAvailableModels: queryAvailableModels,
+    populateModelOptions: populateModelOptions,
+    updateKeyUI: updateKeyUI,
+    loadSavedKey: loadSavedKey,
+    bindKeyControls: bindKeyControls,
+    startStopwatch: startStopwatch,
+    createStreamChunkHandler: createStreamChunkHandler,
+    streamTextGeneration: streamTextGeneration,
+    copyTextWithFeedback: copyTextWithFeedback
+  };
+})();
+window.__sxAiByokCore = __sxAiByokCore;
+
+/* --- Module: 10c-scribe-story-gen.js --- */
+// --------------------------------------------------------------------------
+// Scribe AI Story Generator (Gemini / Grok / OpenAI BYOK - Bring Your Own Key)
+// Uses shared helpers from 01b-ai-byok-core.js (__sxAiByokCore) and connects
+// with 02b-scribe-tts-narration.js (__sxScribeNarrate) for live/post narration.
+// --------------------------------------------------------------------------
+__sxInit(function initScribeGeminiBYOK() {
+  var core = window.__sxAiByokCore;
+  var keyInput = document.getElementById("scribeGeminiKey");
+  var saveKeyBtn = document.getElementById("scribeSaveKeyBtn");
+  var clearKeyBtn = document.getElementById("scribeClearKeyBtn");
+  var keyStatus = document.getElementById("scribeKeyStatus");
+  var genStoryBtn = document.getElementById("scribeGenerateStoryBtn");
+  var stopStoryBtn = document.getElementById("scribeStopStoryBtn");
+  var modelSelect = document.getElementById("scribeGeminiModel");
+  var storyContainer = document.getElementById("scribeStoryOutputContainer");
+  var storyText = document.getElementById("scribeStoryText");
+  var storyStatus = document.getElementById("scribeStoryStatus");
+  var copyStoryBtn = document.getElementById("scribeCopyStoryBtn");
+  var downloadStoryBtn = document.getElementById("scribeDownloadStoryBtn");
+
+  var providerSelect = document.getElementById("scribeAiProvider");
+  var getKeyLink = document.getElementById("scribeGetKeyLink");
+
+  function getActiveProvider() {
+    return core.getActiveProvider(providerSelect);
+  }
+
+  function getStorageKey(provider) {
+    return core.getStorageKey(provider);
+  }
+
+  var activeAbortController = null;
+  var autoNarrateAfterStoryGen = false;
+
+  var scribeModelOpts = {
+    preferredSecondGeminiModel: "gemini-3.7-flash",
+    defaultModels: {
+      gemini: ["gemini-flash-latest", "gemini-3.7-flash", "gemini-pro-latest"],
+      grok: ["grok-2", "grok-2-latest", "grok-beta"],
+      openai: ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo"]
+    },
+    onBeforePopulate: function(apiKey, provider) {
+      if (provider === "gemini" && window.__sxScribeNarrate && typeof window.__sxScribeNarrate.populateTtsModelOptions === "function") {
+        window.__sxScribeNarrate.populateTtsModelOptions(apiKey);
+      }
+    }
+  };
+
+  function scribeTargetNoun() {
+    return window.__SX_SCRIBE && "discussion" === window.__SX_SCRIBE.genre ? "discussion" : "story";
+  }
+
+  var keyCtx = {
+    providerSelect: providerSelect,
+    keyInput: keyInput,
+    saveKeyBtn: saveKeyBtn,
+    clearKeyBtn: clearKeyBtn,
+    keyStatus: keyStatus,
+    getKeyLink: getKeyLink,
+    modelSelect: modelSelect,
+    emptyNoun: scribeTargetNoun,
+    modelOpts: scribeModelOpts
+  };
+
+  function loadSavedKey() {
+    core.loadSavedKey(keyCtx);
+  }
+
+  core.bindKeyControls(keyCtx);
+  loadSavedKey();
+
+  if (copyStoryBtn) {
+    copyStoryBtn.addEventListener("click", async function() {
+      var text = (storyText ? storyText.value : "").trim();
+      if (!text) return;
+      await core.copyTextWithFeedback(text, storyText, copyStoryBtn, "Copy story");
+    });
+  }
+
+  if (downloadStoryBtn) {
+    downloadStoryBtn.addEventListener("click", function() {
+      var text = (storyText ? storyText.value : "").trim();
+      if (!text) return;
+      var blob = new Blob([text + "\n"], { type: "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "Sexcapades-Story.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 0);
+    });
+  }
+
+  if (stopStoryBtn) {
+    stopStoryBtn.addEventListener("click", function() {
+      if (activeAbortController) {
+        activeAbortController.abort();
+        activeAbortController = null;
+        if (storyStatus) storyStatus.textContent = "Generation cancelled.";
+        if (genStoryBtn) genStoryBtn.disabled = false;
+        stopStoryBtn.hidden = true;
+      }
+    });
+  }
+
+  function scribeTokenBudget() {
+    var wordsPerUnit = { words: 1, paragraphs: 150, pages: 500, chapters: 2500, minutes: 160 };
+    var unit = "paragraphs", val = 5, blank = true;
+    try {
+      var lenEl = document.getElementById("scribePageCount");
+      var unitEl = document.getElementById("scribeLengthUnit");
+      var raw = lenEl ? String(lenEl.value || "").trim() : "";
+      if (unitEl && unitEl.value && wordsPerUnit[unitEl.value]) unit = unitEl.value;
+      if (raw) {
+        blank = false;
+        var nums = raw.match(/\d+(?:\.\d+)?/g) || [];
+        var parsed = nums.map(function(n) { return parseFloat(n); }).filter(function(n) { return isFinite(n) && n > 0; });
+        if (parsed.length) val = Math.max.apply(null, parsed);
+      }
+    } catch (_) { __sxErrLog("02a-scribe-story-gen:122", _); }
+    if (blank) { val = 5; }
+    var words = val * (wordsPerUnit[unit] || 150);
+    var singular = unit.replace(/s$/, "");
+    return {
+      unit: unit,
+      val: val,
+      words: words,
+      text: val + " " + (1 === val ? singular : unit),
+      tokens: Math.min(32768, Math.max(8192, Math.round(words * 4)))
+    };
+  }
+
+  if (genStoryBtn) {
+    genStoryBtn.addEventListener("click", async function() {
+      var promptEl = document.getElementById("scenePromptText");
+      var prompt = (promptEl ? promptEl.value : "").trim();
+      if (!prompt) {
+        alert("Please generate a Scribe prompt first by clicking 'Prompt' above.");
+        return;
+      }
+
+      var prov = getActiveProvider();
+      var apiKey = core.getStoredOrInputKey(keyInput, prov);
+      if (!apiKey) {
+        alert("Please enter and save your " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + " API key to generate " + (window.__SX_SCRIBE && "discussion" === window.__SX_SCRIBE.genre ? "discussions" : "stories") + " directly with AI.");
+        if (keyInput) keyInput.focus();
+        return;
+      }
+
+      var modelSelectEl = document.getElementById("scribeGeminiModel");
+      var modelInput = document.getElementById("scribeGeminiModelInput");
+      var model = (modelSelectEl ? modelSelectEl.value : "") || (modelInput ? modelInput.value.trim() : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : "gemini-flash-latest");
+
+      if (storyContainer) storyContainer.hidden = false;
+      if (storyText) storyText.value = "";
+      if (storyStatus) storyStatus.textContent = "Connecting to " + prov.toUpperCase() + " (" + model + ")…";
+      if (genStoryBtn) genStoryBtn.disabled = true;
+      if (stopStoryBtn) stopStoryBtn.hidden = false;
+
+      try {
+        storyContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (_) { __sxErrLog("02a-scribe-story-gen:164", _); }
+
+      var stopwatch = core.startStopwatch(storyStatus, "scribeStopwatch", "scribeStopwatchTime");
+      activeAbortController = new AbortController();
+
+      var fetchTimer = setTimeout(function() {
+        if (activeAbortController) {
+          activeAbortController.abort();
+          if (storyStatus) storyStatus.textContent = "Request timed out after 120 seconds.";
+        }
+      }, 120000);
+
+      var isDisc = Boolean(window.__SX_SCRIBE && "discussion" === window.__SX_SCRIBE.genre);
+      var systemPrompt = isDisc
+        ? "You are an expert essayist, philosopher, and analytical discussion moderator specializing in deeply thoughtful, balanced, and intellectually rigorous discourse between differing viewpoints."
+        : "You are an expert creative writer specializing in rich, consensual, descriptive adult fiction and Literotica-style narratives.";
+
+      var scribeBudget = scribeTokenBudget(prompt);
+      var fullPrompt = prompt + (isDisc
+        ? ("\n\nWrite the complete, comprehensive, and intellectually rigorous discussion now as plain text. Return ONLY plain text prose: do NOT generate code, Python scripts, ReportLab commands, or meta commentary." +
+           "\n\nTarget length: approximately " + scribeBudget.text + " (around " + scribeBudget.words + " words total). Each paragraph must be rich, substantive, and fully developed across multiple sentences, thoroughly examining the principles, objections, and implications. Do not output brief or one-sentence paragraphs. Do not stop early: keep writing until the full target length is reached.")
+        : ("\n\nWrite the complete, immersive narrative scene now as plain text, strictly honoring all character roles, boundaries, and pacing detailed above. Return ONLY plain text prose: do NOT generate code, Python scripts, ReportLab commands, or PDF/file outputs." +
+           "\n\nTarget length: " + scribeBudget.text + ". Do not stop early: keep writing until the full target length is reached."));
+
+      var narrateBridge = window.__sxScribeNarrate;
+
+      try {
+        if (autoNarrateAfterStoryGen && narrateBridge && typeof narrateBridge.beginLiveSession === "function") {
+          var gemKey = core.getStoredOrInputKey(keyInput, "gemini");
+          narrateBridge.beginLiveSession(gemKey);
+        }
+
+        var chunkHandler = core.createStreamChunkHandler({
+          textEl: storyText,
+          statusEl: storyStatus,
+          streamingPrefix: function() { return isDisc ? "Streaming discussion (" : "Streaming story ("; },
+          onChunk: function(chunk) {
+            if (narrateBridge && typeof narrateBridge.feedLiveChunk === "function") {
+              narrateBridge.feedLiveChunk(chunk);
+            }
+          }
+        });
+
+        var result = await core.streamTextGeneration({
+          provider: prov,
+          apiKey: apiKey,
+          model: model,
+          systemPrompt: systemPrompt,
+          fullPrompt: fullPrompt,
+          temperature: 0.9,
+          maxTokens: scribeBudget.tokens,
+          useGeminiSystemInstruction: true,
+          signal: activeAbortController.signal,
+          statusEl: storyStatus,
+          logPrefix: "Scribe",
+          writingPrefix: isDisc ? "Writing discussion with " : "Writing story with ",
+          emptyErrorMsg: "Failed to generate story across available models.",
+          onStreamChunk: chunkHandler.onStreamChunk,
+          onClearTimeout: function() { clearTimeout(fetchTimer); }
+        });
+
+        var totalText = chunkHandler.state.totalText || result.totalText || "";
+        var hitTokenLimit = result.hitTokenLimit;
+
+        if (storyText && !storyText.value) {
+          storyText.value = totalText;
+          storyText.scrollTop = storyText.scrollHeight;
+        }
+
+        var finalElapsedSec = stopwatch.stop();
+        var wordCount = (totalText.trim().match(/\S+/g) || []).length;
+        if (storyStatus) {
+          storyStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + ")" + (hitTokenLimit ? " — stopped at the token budget; the output was cut short. Raise the target length or regenerate for the full length." : "");
+        }
+
+        if (narrateBridge && typeof narrateBridge.finishLiveSession === "function") {
+          narrateBridge.finishLiveSession();
+        }
+
+        if (autoNarrateAfterStoryGen) {
+          autoNarrateAfterStoryGen = false;
+          var startNarrateBtn = document.getElementById("scribeStartNarrateBtn");
+          var mode = narrateBridge && typeof narrateBridge.mode === "function" ? narrateBridge.mode() : null;
+          if (!mode && startNarrateBtn) {
+            setTimeout(function() {
+              startNarrateBtn.click();
+            }, 300);
+          }
+        }
+      } catch (err) {
+        if (narrateBridge && typeof narrateBridge.finishLiveSession === "function") {
+          try { narrateBridge.finishLiveSession(); } catch (_) { __sxErrLog("02a-scribe-story-gen:255", _); }
+        }
+        autoNarrateAfterStoryGen = false;
+        stopwatch.stop();
+        if (err.name === "AbortError") {
+          if (storyStatus) storyStatus.textContent = "Generation stopped by user.";
+        } else {
+          console.error("[Scribe AI Error]", err);
+          if (storyStatus) storyStatus.textContent = "Error: " + err.message;
+        }
+      } finally {
+        stopwatch.stop();
+        if (genStoryBtn) genStoryBtn.disabled = false;
+        if (stopStoryBtn) stopStoryBtn.hidden = true;
+        activeAbortController = null;
+        scribeSyncGenerateLabel();
+      }
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Scribe compact three-button row (Prompt / Generate / Play).
+  // The Prompt button keeps the existing #generateScribePrompt id (new label),
+  // so its wiring in 05-compatibility.js is untouched.
+  // --------------------------------------------------------------------------
+  var scribeGenerateBtn = document.getElementById("scribeGenerateBtn");
+  var scribePlayBtn = document.getElementById("scribePlayBtn");
+  var scribeAiPanel = document.getElementById("scribeAiPanel");
+
+  function scribeAiSetupReady() {
+    var prov = getActiveProvider();
+    var key = "";
+    try { key = (keyInput ? keyInput.value : "").trim() || localStorage.getItem(getStorageKey(prov)) || ""; } catch (_) { __sxErrLog("02a-scribe-story-gen:287", _); }
+    return Boolean(key);
+  }
+
+  function scribeSyncGenerateLabel() {
+    if (!scribeGenerateBtn) return;
+    if (!scribeAiSetupReady()) { scribeGenerateBtn.textContent = "Pick your AI"; return; }
+    // Set up: label stays on the compact button only — it just renames to
+    // Regenerate once a story exists, never grows into a full-width control.
+    var hasStory = storyText && storyText.value && storyText.value.trim().length > 0;
+    scribeGenerateBtn.textContent = hasStory ? "↻ Regenerate" : "✨ Generate";
+  }
+
+  function scribeOpenAiPanel() {
+    if (scribeAiPanel) {
+      try { scribeAiPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("02a-scribe-story-gen:302", _); }
+    }
+    if (keyInput) keyInput.focus();
+    scribeSyncGenerateLabel();
+  }
+
+  if (scribeGenerateBtn) {
+    scribeGenerateBtn.addEventListener("click", function() {
+      if (!scribeAiSetupReady()) {
+        var promptEl0 = document.getElementById("scenePromptText");
+        var briefEl0 = document.getElementById("sceneBrief");
+        if ((!promptEl0 || !promptEl0.value.trim()) && briefEl0 && briefEl0.hidden) {
+          var promptBtn0 = document.getElementById("generateScribePrompt");
+          if (promptBtn0) promptBtn0.click();
+        }
+        scribeOpenAiPanel();
+        return;
+      }
+      var promptEl = document.getElementById("scenePromptText");
+      if (promptEl && !promptEl.value.trim()) {
+        var promptBtn = document.getElementById("generateScribePrompt");
+        if (promptBtn) promptBtn.click();
+      }
+      if (genStoryBtn) genStoryBtn.click();
+    });
+    scribeGenerateBtn.addEventListener("dblclick", function() {
+      if (scribeAiSetupReady() && genStoryBtn && !genStoryBtn.disabled) genStoryBtn.click();
+    });
+  }
+
+  if (scribePlayBtn) {
+    scribePlayBtn.addEventListener("click", function() {
+      var narrateBridge = window.__sxScribeNarrate;
+      if (narrateBridge && typeof narrateBridge.ensureAudioCtxRunning === "function") {
+        narrateBridge.ensureAudioCtxRunning();
+      }
+
+      // 1. If currently speaking/narrating, toggle pause/resume
+      var playbackState = narrateBridge && typeof narrateBridge.getPlaybackState === "function"
+        ? narrateBridge.getPlaybackState()
+        : { isSpeaking: false, isPaused: false };
+
+      if (playbackState.isSpeaking || playbackState.isPaused) {
+        var pauseNarrateBtn = document.getElementById("scribePauseNarrateBtn");
+        var stopNarrateBtn = document.getElementById("scribeStopNarrateBtn");
+        if (pauseNarrateBtn && !pauseNarrateBtn.hidden) {
+          pauseNarrateBtn.click();
+        } else if (playbackState.isSpeaking && stopNarrateBtn) {
+          stopNarrateBtn.click();
+        }
+        return;
+      }
+
+      // 2. If story generation is already running, mark to narrate when complete
+      if (genStoryBtn && genStoryBtn.disabled) {
+        autoNarrateAfterStoryGen = true;
+        scribePlayBtn.textContent = "⏳ Narrating after generation…";
+        return;
+      }
+
+      // 3. If story already generated and non-empty, start narration immediately
+      var text = (storyText ? storyText.value : "").trim();
+      if (text && text.length > 30) {
+        var startNarrateBtn = document.getElementById("scribeStartNarrateBtn");
+        if (startNarrateBtn) startNarrateBtn.click();
+        return;
+      }
+
+      // 4. One-click flow: Generate prompt -> Generate story -> Narrate story
+      if (!scribeAiSetupReady()) {
+        var promptEl0 = document.getElementById("scenePromptText");
+        var briefEl0 = document.getElementById("sceneBrief");
+        if ((!promptEl0 || !promptEl0.value.trim()) && briefEl0 && briefEl0.hidden) {
+          var promptBtn0 = document.getElementById("generateScribePrompt");
+          if (promptBtn0) promptBtn0.click();
+        }
+        scribeOpenAiPanel();
+        alert("Please enter and save your API key in Scribe to generate and narrate stories.");
+        return;
+      }
+
+      var promptBtn = document.getElementById("generateScribePrompt");
+      if (promptBtn) promptBtn.click();
+
+      autoNarrateAfterStoryGen = true;
+      scribePlayBtn.textContent = "⏳ Generating…";
+      setTimeout(function() {
+        if (genStoryBtn && !genStoryBtn.disabled) genStoryBtn.click();
+      }, 50);
+    });
+  }
+
+  function syncScribePlayBtnState() {
+    if (!scribePlayBtn) return;
+    if (autoNarrateAfterStoryGen) {
+      scribePlayBtn.textContent = "⏳ Generating…";
+      return;
+    }
+    var narrateBridge = window.__sxScribeNarrate;
+    var playbackState = narrateBridge && typeof narrateBridge.getPlaybackState === "function"
+      ? narrateBridge.getPlaybackState()
+      : { isSpeaking: false, isPaused: false };
+
+    if (playbackState.isSpeaking) {
+      scribePlayBtn.textContent = "⏸ Pause";
+      scribePlayBtn.style.background = "#eab308";
+    } else if (playbackState.isPaused) {
+      scribePlayBtn.textContent = "▶ Resume";
+      scribePlayBtn.style.background = "#059669";
+    } else {
+      scribePlayBtn.textContent = "▶ Play";
+      scribePlayBtn.style.background = "";
+    }
+  }
+
+  setInterval(syncScribePlayBtnState, 500);
+  syncScribePlayBtnState();
+
+  // Keep the Generate label in step with the key/provider state.
+  if (keyInput) keyInput.addEventListener("input", scribeSyncGenerateLabel);
+  if (storyText) storyText.addEventListener("input", scribeSyncGenerateLabel);
+  if (saveKeyBtn) saveKeyBtn.addEventListener("click", function() { setTimeout(scribeSyncGenerateLabel, 0); });
+  if (clearKeyBtn) clearKeyBtn.addEventListener("click", function() { setTimeout(scribeSyncGenerateLabel, 0); });
+  if (providerSelect) providerSelect.addEventListener("change", scribeSyncGenerateLabel);
+  scribeSyncGenerateLabel();
+});
+
+/* --- Module: 10d-scribe-tts-narration.js --- */
+// --------------------------------------------------------------------------
+// Scribe Story Narration (Gemini TTS Streaming Audio + SpeechSynthesis fallback)
+// Exposes window.__sxScribeNarrate for live/post narration coordination with
+// 02a-scribe-story-gen.js and diagnostic verification.
+// --------------------------------------------------------------------------
+__sxInit(function initScribeTtsNarration() {
+  var core = window.__sxAiByokCore;
+  var keyInput = document.getElementById("scribeGeminiKey");
+  var storyText = document.getElementById("scribeStoryText");
+  var narrateEngine = document.getElementById("scribeNarrateEngine");
+  var geminiVoiceGroup = document.getElementById("scribeGeminiVoiceGroup");
+  var geminiVoice = document.getElementById("scribeGeminiVoice");
+  var narrateSpeedSelect = document.getElementById("scribeNarrateSpeed");
+  var startNarrateBtn = document.getElementById("scribeStartNarrateBtn");
+  var pauseNarrateBtn = document.getElementById("scribePauseNarrateBtn");
+  var stopNarrateBtn = document.getElementById("scribeStopNarrateBtn");
+  var narrateStatus = document.getElementById("scribeNarrateStatus");
+  var audioPlayer = document.getElementById("scribeAudioPlayer");
+
+  function getStorageKey(provider) {
+    return core ? core.getStorageKey(provider) : "sx_gemini_byok_api_key";
+  }
+
+  async function populateTtsModelOptions(apiKey) {
+    var select = document.getElementById("scribeNarrateModel");
+    if (!select) return;
+    var models = [
+      "gemini-2.5-pro-preview-tts",
+      "gemini-2.5-flash-preview-tts",
+      "gemini-3.8-flash-tts",
+      "gemini-3.8-flash-lite-tts",
+      "gemini-2.5-flash-tts"
+    ];
+    if (apiKey) {
+      try {
+        var lmResp = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(apiKey));
+        if (lmResp.ok) {
+          var lmData = await lmResp.json();
+          if (lmData && lmData.models && Array.isArray(lmData.models)) {
+            lmData.models.forEach(function(m) {
+              var mName = (m.name || "").replace(/^models\//, "");
+              var isGen = m.supportedGenerationMethods && m.supportedGenerationMethods.indexOf("generateContent") !== -1;
+              if (isGen && mName.indexOf("-tts") !== -1) {
+                if (models.indexOf(mName) === -1) models.push(mName);
+              }
+            });
+          }
+        }
+      } catch (_) { __sxErrLog("02b-scribe-tts-narration:49", _); }
+    }
+    models.sort(function(a, b) {
+      var order = {
+        "gemini-2.5-pro-preview-tts": 1,
+        "gemini-2.5-flash-preview-tts": 2,
+        "gemini-3.8-flash-tts": 3,
+        "gemini-2.5-flash-tts": 4,
+        "gemini-3.8-flash-lite-tts": 5
+      };
+      var oa = order[a] || 10, ob = order[b] || 10;
+      return oa - ob;
+    });
+    var savedChoice = "";
+    try { savedChoice = localStorage.getItem("sx_scribe_narrate_model") || ""; } catch (_) { __sxErrLog("02b-scribe-tts-narration:63", _); }
+    select.innerHTML = "";
+    models.forEach(function(m) {
+      var opt = document.createElement("option");
+      opt.value = m;
+      var label = m;
+      if (m === "gemini-2.5-pro-preview-tts") label = "Gemini 2.5 Pro TTS (Studio Quality)";
+      else if (m === "gemini-2.5-flash-preview-tts") label = "Gemini 2.5 Flash TTS (Latest / Clean)";
+      else if (m === "gemini-3.8-flash-tts") label = "Gemini 3.8 Flash TTS";
+      else if (m === "gemini-3.8-flash-lite-tts") label = "Gemini 3.8 Flash Lite TTS (Fast / Crackles)";
+      opt.textContent = label;
+      select.appendChild(opt);
+    });
+    if (savedChoice && models.indexOf(savedChoice) !== -1) {
+      select.value = savedChoice;
+    } else {
+      select.value = "gemini-2.5-pro-preview-tts";
+    }
+  }
+
+  function getNarrateSpeed() {
+    var sp = 1.0;
+    if (narrateSpeedSelect) {
+      sp = parseFloat(narrateSpeedSelect.value) || 1.0;
+    }
+    return Math.max(0.5, Math.min(2.5, sp));
+  }
+
+  if (narrateSpeedSelect) {
+    try {
+      var savedSpeed = localStorage.getItem("sx_scribe_narrate_speed");
+      if (savedSpeed && narrateSpeedSelect.querySelector('option[value="' + savedSpeed + '"]')) {
+        narrateSpeedSelect.value = savedSpeed;
+      }
+    } catch (_) { __sxErrLog("02b-scribe-tts-narration:97", _); }
+    narrateSpeedSelect.addEventListener("change", function() {
+      var sp = getNarrateSpeed();
+      try { localStorage.setItem("sx_scribe_narrate_speed", String(sp)); } catch (_) { __sxErrLog("02b-scribe-tts-narration:100", _); }
+      if (audioPlayer && !audioPlayer.hidden) {
+        audioPlayer.playbackRate = sp;
+      }
+    });
+  }
+
+  var browserUtterance = null;
+  var audioAbortController = null;
+
+  // --- Streaming Gemini narration (Web Audio queue) ---
+  var narrateAudioCtx = null;
+  var narrateNextStart = 0;
+  var narrateChunksPlayed = 0;
+  var narratePlaybackMode = null; // "webaudio" | "audioel" | "browser"
+  var narrateGenToken = 0;
+  var liveNarrator = null;
+
+  function narrateCloseAudioCtx() {
+    if (narrateAudioCtx) {
+      try { narrateAudioCtx.close(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:120", _); }
+      narrateAudioCtx = null;
+    }
+    narrateNextStart = 0;
+  }
+
+  function narrateEnsureAudioCtxRunning() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!narrateAudioCtx || narrateAudioCtx.state === "closed") {
+        narrateAudioCtx = new AC();
+      }
+      if (narrateAudioCtx.state === "suspended") {
+        narrateAudioCtx.resume();
+      }
+      try {
+        var unlock = narrateAudioCtx.createBuffer(1, 1, 24000);
+        var src = narrateAudioCtx.createBufferSource();
+        src.buffer = unlock;
+        src.connect(narrateAudioCtx.destination);
+        src.start(0);
+      } catch (_) { __sxErrLog("02b-scribe-tts-narration:142", _); }
+      return narrateAudioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function getAudioPayload(modelName, textToRead, voiceName) {
+    var isTts = modelName.indexOf("-tts") !== -1;
+    var textContent = isTts
+      ? textToRead.slice(0, 4000)
+      : ("Read the following text aloud with natural, engaging expressive narration. Do not add introductory or commentary remarks, speak only the exact text provided:\n\n" + textToRead.slice(0, 4000));
+    return {
+      contents: [
+        {
+          role: "user",
+          parts: [
+            {
+              text: textContent
+            }
+          ]
+        }
+      ],
+      generationConfig: {
+        responseModalities: ["AUDIO"],
+        speechConfig: {
+          voiceConfig: {
+            prebuiltVoiceConfig: {
+              voiceName: voiceName
+            }
+          }
+        }
+      },
+      safetySettings: [
+        { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
+        { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
+        { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
+        { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
+      ]
+    };
+  }
+
+  function createLiveStoryNarrator(apiKey, voiceName, modelName, token) {
+    var buffer = "";
+    var sentenceQueue = [];
+    var isProcessing = false;
+    var isFinished = false;
+
+    async function processQueue() {
+      if (isProcessing) return;
+      isProcessing = true;
+      while (sentenceQueue.length > 0) {
+        if (token !== narrateGenToken) { isProcessing = false; return; }
+        var sentence = sentenceQueue.shift();
+        if (!sentence || !sentence.trim()) continue;
+
+        var currentVoice = (geminiVoice ? geminiVoice.value : voiceName) || voiceName || "Aoede";
+
+        var audioBase = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName);
+        var streamEndpoint = audioBase + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(apiKey);
+        var audioEndpoint = audioBase + ":generateContent?key=" + encodeURIComponent(apiKey);
+        var payload = getAudioPayload(modelName, sentence.trim(), currentVoice);
+
+        try {
+          if (narrateStatus) {
+            narrateStatus.textContent = "Narrating live (" + modelName + " · " + currentVoice + ")…";
+            narrateStatus.style.color = "#4ade80";
+          }
+          await narrateStreamGeminiAudio(streamEndpoint, payload, audioAbortController ? audioAbortController.signal : null, token);
+          narratePlaybackMode = "webaudio";
+        } catch (streamErr) {
+          if (token !== narrateGenToken) { isProcessing = false; return; }
+          console.warn("[Live Story Narrator] Streaming chunk failed, attempting unary:", streamErr.message);
+          try {
+            await narratePlayGeminiUnary(audioEndpoint, payload, audioAbortController ? audioAbortController.signal : null, modelName);
+          } catch (uErr) {
+            if (token !== narrateGenToken) { isProcessing = false; return; }
+            console.warn("[Live Story Narrator] Unary failed:", uErr.message);
+            if (window.speechSynthesis && typeof window.SpeechSynthesisUtterance !== "undefined") {
+              try {
+                await new Promise(function(resolve) {
+                  var utt = new SpeechSynthesisUtterance(sentence.trim());
+                  utt.rate = typeof getNarrateSpeed === "function" ? getNarrateSpeed() : 1.0;
+                  utt.onend = function() { resolve(); };
+                  utt.onerror = function() { resolve(); };
+                  window.speechSynthesis.speak(utt);
+                });
+              } catch (_) { __sxErrLog("02b-scribe-tts-narration:229", _); }
+            }
+          }
+        }
+      }
+      isProcessing = false;
+      if (isFinished && sentenceQueue.length === 0) {
+        if (narrateStatus) narrateStatus.textContent = "Finished live narration.";
+        if (startNarrateBtn) startNarrateBtn.disabled = false;
+      }
+    }
+
+    return {
+      feed: function(chunkText) {
+        if (token !== narrateGenToken) return;
+        buffer += chunkText;
+        var parts = buffer.split(/([.!?]+(?:\s+|\n+)|(?:\r?\n){2,})/);
+        if (parts.length > 2) {
+          var assembled = "";
+          for (var p = 0; p < parts.length - 1; p += 2) {
+            var sent = (parts[p] + (parts[p + 1] || "")).trim();
+            if (sent) {
+              if (assembled.length < 80) {
+                assembled += (assembled ? " " : "") + sent;
+              } else {
+                sentenceQueue.push(assembled);
+                assembled = sent;
+              }
+            }
+          }
+          if (assembled) {
+            if (assembled.length >= 80) {
+              sentenceQueue.push(assembled);
+              assembled = "";
+            }
+          }
+          buffer = (assembled ? assembled + " " : "") + (parts[parts.length - 1] || "");
+          processQueue();
+        }
+      },
+      finish: function() {
+        if (token !== narrateGenToken) return;
+        isFinished = true;
+        if (buffer.trim()) {
+          sentenceQueue.push(buffer.trim());
+          buffer = "";
+        }
+        processQueue();
+      }
+    };
+  }
+
+  function narrateQueuePcmChunk(pcmBytes) {
+    if (!pcmBytes || pcmBytes.length < 2) return false;
+    try {
+      if (!narrateAudioCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        narrateAudioCtx = new AC();
+      }
+      if (narrateAudioCtx.state === "suspended") narrateAudioCtx.resume();
+
+      var offset = 0;
+      if (pcmBytes.length > 44 &&
+          pcmBytes[0] === 0x52 && pcmBytes[1] === 0x49 && pcmBytes[2] === 0x46 && pcmBytes[3] === 0x46 &&
+          pcmBytes[8] === 0x57 && pcmBytes[9] === 0x41 && pcmBytes[10] === 0x56 && pcmBytes[11] === 0x45) {
+        offset = 44;
+      }
+      var pcmData = offset > 0 ? pcmBytes.subarray(offset) : pcmBytes;
+      var len = Math.floor(pcmData.length / 2);
+      if (len < 1) return false;
+      var buf = narrateAudioCtx.createBuffer(1, len, 24000);
+      var ch = buf.getChannelData(0);
+      var view = new DataView(pcmData.buffer, pcmData.byteOffset, pcmData.byteLength);
+      for (var i = 0; i < len; i++) ch[i] = view.getInt16(i * 2, true) / 32768;
+      var src = narrateAudioCtx.createBufferSource();
+      src.buffer = buf;
+      var speed = getNarrateSpeed();
+      src.playbackRate.value = speed;
+      src.connect(narrateAudioCtx.destination);
+      var now = narrateAudioCtx.currentTime;
+      if (narrateNextStart < now) narrateNextStart = now + 0.05;
+      src.start(narrateNextStart);
+      narrateNextStart += (buf.duration / speed);
+      narrateChunksPlayed++;
+      return true;
+    } catch (_) { return false; }
+  }
+
+  function narrateBase64ToBytes(b64) {
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  async function narrateStreamGeminiAudio(streamEndpoint, payload, signal, myToken) {
+    var resp = await fetch(streamEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: signal
+    });
+    if (!resp.ok) {
+      var errObj = null;
+      try { errObj = await resp.json(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:334", _); }
+      var msg = errObj && errObj.error && errObj.error.message ? errObj.error.message : ("HTTP " + resp.status);
+      throw new Error(msg);
+    }
+    if (!resp.body || !resp.body.getReader) throw new Error("Streaming response not supported in this browser.");
+    var reader = resp.body.getReader();
+    var decoder = new TextDecoder();
+    var textBuf = "";
+    var consumed = 0;
+    var played = 0;
+    var pairRe = /"mimeType"\s*:\s*"[^"]*"\s*,\s*"data"\s*:\s*"([A-Za-z0-9+/=]+)"/g;
+    var pairRe2 = /"data"\s*:\s*"([A-Za-z0-9+/=]+)"\s*,\s*"mimeType"\s*:\s*"[^"]*"/g;
+    var dataRe = /"data"\s*:\s*"([A-Za-z0-9+/=]{200,})"/g;
+    for (;;) {
+      var step = await reader.read();
+      if (step.done) break;
+      if (myToken !== narrateGenToken) { try { reader.cancel(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:350", _); } return played; }
+      textBuf += decoder.decode(step.value, { stream: true });
+      var found = false;
+      pairRe.lastIndex = consumed;
+      var m;
+      while ((m = pairRe.exec(textBuf)) !== null) {
+        if (myToken !== narrateGenToken) return played;
+        if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]))) played++;
+        consumed = pairRe.lastIndex;
+        found = true;
+      }
+      if (!found) {
+        pairRe2.lastIndex = consumed;
+        while ((m = pairRe2.exec(textBuf)) !== null) {
+          if (myToken !== narrateGenToken) return played;
+          if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]))) played++;
+          consumed = pairRe2.lastIndex;
+          found = true;
+        }
+      }
+      if (!found) {
+        dataRe.lastIndex = consumed;
+        while ((m = dataRe.exec(textBuf)) !== null) {
+          if (myToken !== narrateGenToken) return played;
+          if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]))) played++;
+          consumed = dataRe.lastIndex;
+        }
+      }
+      if (consumed > 0 && textBuf.length > 131072) { textBuf = textBuf.slice(consumed); consumed = 0; }
+    }
+    textBuf += decoder.decode();
+    pairRe.lastIndex = consumed;
+    var tail;
+    var tailFound = false;
+    while ((tail = pairRe.exec(textBuf)) !== null) {
+      if (narrateQueuePcmChunk(narrateBase64ToBytes(tail[1]))) played++;
+      consumed = pairRe.lastIndex;
+      tailFound = true;
+    }
+    if (!tailFound) {
+      pairRe2.lastIndex = consumed;
+      while ((tail = pairRe2.exec(textBuf)) !== null) {
+        if (narrateQueuePcmChunk(narrateBase64ToBytes(tail[1]))) played++;
+        consumed = pairRe2.lastIndex;
+      }
+    }
+    if (played === 0) throw new Error("Stream returned no audio.");
+    return played;
+  }
+
+  async function narratePlayGeminiUnary(audioEndpoint, payload, signal, modelName) {
+    var resp = await fetch(audioEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: signal
+    });
+    if (!resp.ok) {
+      var errObj = null;
+      try { errObj = await resp.json(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:409", _); }
+      var msg = errObj && errObj.error && errObj.error.message ? errObj.error.message : ("HTTP " + resp.status);
+      throw new Error(msg);
+    }
+    var resultData = await resp.json();
+    var audioPart = null;
+    if (resultData.candidates && resultData.candidates[0] && resultData.candidates[0].content && resultData.candidates[0].content.parts) {
+      for (var pIdx = 0; pIdx < resultData.candidates[0].content.parts.length; pIdx++) {
+        var part = resultData.candidates[0].content.parts[pIdx];
+        if (part.inlineData && part.inlineData.data) { audioPart = part.inlineData; break; }
+      }
+    }
+    if (!audioPart || !audioPart.data) {
+      var reason = "";
+      if (resultData.candidates && resultData.candidates[0]) {
+        var cand = resultData.candidates[0];
+        if (cand.finishReason && cand.finishReason !== "STOP") {
+          reason = " (finish reason: " + cand.finishReason + ")";
+        }
+        if (cand.content && cand.content.parts && cand.content.parts[0] && cand.content.parts[0].text) {
+          reason += " (model returned text tokens instead of audio)";
+        }
+      } else if (resultData.promptFeedback && resultData.promptFeedback.blockReason) {
+        reason = " (blocked: " + resultData.promptFeedback.blockReason + ")";
+      }
+      throw new Error("No audio stream returned" + (modelName ? (" by " + modelName) : "") + reason);
+    }
+    var bytes = narrateBase64ToBytes(audioPart.data);
+    var mimeType = audioPart.mimeType || "audio/wav";
+    var isAlreadyWav = bytes.length >= 12 &&
+      bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+      bytes[8] === 0x57 && bytes[9] === 0x41 && bytes[10] === 0x56 && bytes[11] === 0x45;
+
+    var audioBlob;
+    if (isAlreadyWav) {
+      audioBlob = new Blob([bytes], { type: "audio/wav" });
+    } else if (mimeType.indexOf("pcm") !== -1 || mimeType.indexOf("audio/L16") !== -1 || mimeType.indexOf("raw") !== -1) {
+      audioBlob = pcmToWavBlob(bytes, 24000);
+    } else if (mimeType.indexOf("wav") !== -1) {
+      audioBlob = new Blob([bytes], { type: "audio/wav" });
+    } else {
+      audioBlob = pcmToWavBlob(bytes, 24000);
+    }
+    var audioUrl = URL.createObjectURL(audioBlob);
+    if (audioPlayer) {
+      audioPlayer.src = audioUrl;
+      audioPlayer.playbackRate = getNarrateSpeed();
+      audioPlayer.hidden = false;
+      await audioPlayer.play();
+    }
+    narratePlaybackMode = "audioel";
+    return true;
+  }
+
+  function updateNarrateEngineUI() {
+    var isGemini = !narrateEngine || narrateEngine.value === "gemini";
+    if (geminiVoiceGroup) geminiVoiceGroup.style.display = isGemini ? "flex" : "none";
+    var modelGroup = document.getElementById("scribeNarrateModelGroup");
+    if (modelGroup) modelGroup.style.display = isGemini ? "flex" : "none";
+  }
+  if (narrateEngine) narrateEngine.addEventListener("change", updateNarrateEngineUI);
+  updateNarrateEngineUI();
+
+  var narrateModelSelect = document.getElementById("scribeNarrateModel");
+  if (narrateModelSelect) {
+    narrateModelSelect.addEventListener("change", function() {
+      try { localStorage.setItem("sx_scribe_narrate_model", narrateModelSelect.value); } catch (_) { __sxErrLog("02b-scribe-tts-narration:475", _); }
+    });
+    try {
+      var savedInit = localStorage.getItem("sx_scribe_narrate_model") || "";
+      if (savedInit) narrateModelSelect.value = savedInit;
+    } catch (_) { __sxErrLog("02b-scribe-tts-narration:480", _); }
+  }
+
+  function pcmToWavBlob(pcmData, sampleRate) {
+    var numChannels = 1;
+    var bitsPerSample = 16;
+    var byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+    var blockAlign = numChannels * (bitsPerSample / 8);
+    var dataSize = pcmData.length;
+    var header = new ArrayBuffer(44);
+    var view = new DataView(header);
+
+    function writeString(offset, str) {
+      for (var i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+    }
+
+    writeString(0, "RIFF");
+    view.setUint32(4, 36 + dataSize, true);
+    writeString(8, "WAVE");
+    writeString(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); // PCM
+    view.setUint16(22, numChannels, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, byteRate, true);
+    view.setUint16(32, blockAlign, true);
+    view.setUint16(34, bitsPerSample, true);
+    writeString(36, "data");
+    view.setUint32(40, dataSize, true);
+
+    return new Blob([header, pcmData], { type: "audio/wav" });
+  }
+
+  function resetNarrationState(keepCtx) {
+    if (liveNarrator) {
+      try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:515", _); }
+      liveNarrator = null;
+    }
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (audioPlayer) {
+      audioPlayer.pause();
+      audioPlayer.hidden = true;
+    }
+    if (audioAbortController) {
+      audioAbortController.abort();
+      audioAbortController = null;
+    }
+    narrateGenToken++;
+    if (!keepCtx) {
+      narrateCloseAudioCtx();
+    } else {
+      narrateNextStart = 0;
+      narrateChunksPlayed = 0;
+    }
+    narratePlaybackMode = null;
+    if (startNarrateBtn) {
+      startNarrateBtn.textContent = "▶ Play Narration";
+      startNarrateBtn.disabled = false;
+    }
+    if (pauseNarrateBtn) pauseNarrateBtn.hidden = true;
+    if (stopNarrateBtn) stopNarrateBtn.hidden = true;
+    if (narrateStatus) narrateStatus.textContent = "Idle";
+  }
+
+  if (stopNarrateBtn) stopNarrateBtn.addEventListener("click", function() { resetNarrationState(false); });
+
+  if (pauseNarrateBtn) {
+    pauseNarrateBtn.addEventListener("click", function() {
+      if (narrateEngine && narrateEngine.value === "browser" && window.speechSynthesis) {
+        if (window.speechSynthesis.speaking) {
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+            pauseNarrateBtn.textContent = "Pause";
+            if (narrateStatus) narrateStatus.textContent = "Speaking…";
+          } else {
+            window.speechSynthesis.pause();
+            pauseNarrateBtn.textContent = "Resume";
+            if (narrateStatus) narrateStatus.textContent = "Paused";
+          }
+        }
+      } else if (narratePlaybackMode === "webaudio" && narrateAudioCtx) {
+        if (narrateAudioCtx.state === "suspended") {
+          narrateAudioCtx.resume();
+          pauseNarrateBtn.textContent = "Pause";
+          if (narrateStatus) narrateStatus.textContent = "Playing Gemini voice…";
+        } else {
+          narrateAudioCtx.suspend();
+          pauseNarrateBtn.textContent = "Resume";
+          if (narrateStatus) narrateStatus.textContent = "Paused";
+        }
+      } else if (audioPlayer) {
+        if (audioPlayer.paused) {
+          audioPlayer.play();
+          pauseNarrateBtn.textContent = "Pause";
+          if (narrateStatus) narrateStatus.textContent = "Playing Gemini voice…";
+        } else {
+          audioPlayer.pause();
+          pauseNarrateBtn.textContent = "Resume";
+          if (narrateStatus) narrateStatus.textContent = "Paused";
+        }
+      }
+    });
+  }
+
+  if (startNarrateBtn) {
+    startNarrateBtn.addEventListener("click", async function() {
+      var text = (storyText ? storyText.value : "").trim();
+      if (!text) {
+        alert("Please generate or enter a story first before narrating.");
+        return;
+      }
+
+      var engine = (narrateEngine ? narrateEngine.value : "gemini") || "gemini";
+
+      if (engine === "browser") {
+        if (!("speechSynthesis" in window)) {
+          alert("Your browser does not support local speech synthesis. Please choose Gemini Voice instead.");
+          return;
+        }
+        resetNarrationState();
+        browserUtterance = new SpeechSynthesisUtterance(text);
+        browserUtterance.rate = getNarrateSpeed() * 0.95;
+        browserUtterance.pitch = 1.0;
+
+        browserUtterance.onstart = function() {
+          if (narrateStatus) narrateStatus.textContent = "Speaking…";
+          if (startNarrateBtn) startNarrateBtn.textContent = "Restart";
+          if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+          if (stopNarrateBtn) stopNarrateBtn.hidden = false;
+        };
+        browserUtterance.onend = function() {
+          resetNarrationState();
+          if (narrateStatus) narrateStatus.textContent = "Finished narrating.";
+        };
+        browserUtterance.onerror = function() {
+          resetNarrationState();
+          if (narrateStatus) narrateStatus.textContent = "Speech error.";
+        };
+
+        window.speechSynthesis.speak(browserUtterance);
+        return;
+      }
+
+      var apiKey = (keyInput ? keyInput.value : "").trim();
+      if (!apiKey) {
+        try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { __sxErrLog("02b-scribe-tts-narration:625", _); }
+      }
+      if (!apiKey) {
+        alert("Please enter and save your Gemini API key above to use Gemini voice narration.");
+        if (keyInput) keyInput.focus();
+        return;
+      }
+
+      var chosenVoice = (geminiVoice ? geminiVoice.value : "Aoede") || "Aoede";
+      resetNarrationState(true);
+      narrateEnsureAudioCtxRunning();
+
+      if (narrateStatus) {
+        narrateStatus.textContent = "Generating voice with Gemini (" + chosenVoice + ")…";
+        narrateStatus.style.color = "#38bdf8";
+      }
+      if (startNarrateBtn) startNarrateBtn.disabled = true;
+      if (stopNarrateBtn) stopNarrateBtn.hidden = false;
+
+      audioAbortController = new AbortController();
+      var myToken = ++narrateGenToken;
+      narrateChunksPlayed = 0;
+
+      var narrateModelEl = document.getElementById("scribeNarrateModel");
+      var preferredModel = (narrateModelEl && narrateModelEl.value) ? narrateModelEl.value : "gemini-2.5-pro-preview-tts";
+      var ttsFallbackModels = [preferredModel, "gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts", "gemini-3.8-flash-tts"];
+      ttsFallbackModels = ttsFallbackModels.filter(function(m, idx) { return ttsFallbackModels.indexOf(m) === idx; });
+
+      var narrationSucceeded = false;
+      var lastAudioErr = null;
+
+      for (var tmIdx = 0; tmIdx < ttsFallbackModels.length; tmIdx++) {
+        var chosenAudioModel = ttsFallbackModels[tmIdx];
+        var currentPayload = getAudioPayload(chosenAudioModel, text, chosenVoice);
+        var audioBase = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(chosenAudioModel);
+        var streamEndpoint = audioBase + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(apiKey);
+        var audioEndpoint = audioBase + ":generateContent?key=" + encodeURIComponent(apiKey);
+
+        console.log("[Scribe Audio Narration] Selected TTS model (" + (tmIdx + 1) + "/" + ttsFallbackModels.length + "):", chosenAudioModel, "voice:", chosenVoice);
+        if (narrateStatus) narrateStatus.textContent = "Connecting voice to " + chosenAudioModel + " (" + chosenVoice + ")…";
+
+        try {
+          await narrateStreamGeminiAudio(streamEndpoint, currentPayload, audioAbortController.signal, myToken);
+          if (myToken !== narrateGenToken) return;
+          narratePlaybackMode = "webaudio";
+          if (narrateStatus) {
+            narrateStatus.textContent = "Playing " + chosenAudioModel + " voice (" + chosenVoice + ", streaming)…";
+            narrateStatus.style.color = "#4ade80";
+          }
+          if (startNarrateBtn) { startNarrateBtn.textContent = "Restart Narration"; startNarrateBtn.disabled = false; }
+          if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+          narrationSucceeded = true;
+          break;
+        } catch (streamErr) {
+          if (streamErr.name === "AbortError" || myToken !== narrateGenToken) {
+            if (narrateStatus) narrateStatus.textContent = "Narration cancelled.";
+            if (startNarrateBtn) startNarrateBtn.disabled = false;
+            return;
+          }
+          if (narrateChunksPlayed > 0) {
+            console.warn("[Scribe Audio Narration] Stream ended after " + narrateChunksPlayed + " chunks:", streamErr);
+            narratePlaybackMode = "webaudio";
+            if (narrateStatus) {
+              narrateStatus.textContent = "Playing " + chosenAudioModel + " voice (" + chosenVoice + ", streaming)…";
+              narrateStatus.style.color = "#4ade80";
+            }
+            if (startNarrateBtn) { startNarrateBtn.textContent = "Restart Narration"; startNarrateBtn.disabled = false; }
+            if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+            narrationSucceeded = true;
+            break;
+          } else {
+            console.warn("[Scribe Audio Narration] Streaming failed with " + chosenAudioModel + " (" + streamErr.message + "), trying unary whole clip…");
+
+            try {
+              if (narrateStatus) narrateStatus.textContent = "Generating voice with " + chosenAudioModel + " (" + chosenVoice + ")…";
+              await narratePlayGeminiUnary(audioEndpoint, currentPayload, audioAbortController.signal, chosenAudioModel);
+              if (myToken !== narrateGenToken) return;
+              if (narrateStatus) {
+                narrateStatus.textContent = "Playing " + chosenAudioModel + " voice (" + chosenVoice + ")…";
+                narrateStatus.style.color = "#4ade80";
+              }
+              if (startNarrateBtn) { startNarrateBtn.textContent = "Restart Narration"; startNarrateBtn.disabled = false; }
+              if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+              narrationSucceeded = true;
+              break;
+            } catch (unaryErr) {
+              if (unaryErr.name === "AbortError") {
+                if (narrateStatus) narrateStatus.textContent = "Narration cancelled.";
+                if (startNarrateBtn) startNarrateBtn.disabled = false;
+                return;
+              }
+              console.warn("[Scribe Audio Narration] Unary failed with " + chosenAudioModel + ":", unaryErr.message);
+              lastAudioErr = unaryErr;
+            }
+          }
+        }
+      }
+
+      if (!narrationSucceeded) {
+        var errText = lastAudioErr ? lastAudioErr.message : "Failed to generate audio stream.";
+        console.warn("[Scribe Audio Narration] Cloud TTS blocked or failed (" + errText + "), attempting SpeechSynthesis fallback…");
+        if (window.speechSynthesis && typeof window.SpeechSynthesisUtterance !== "undefined") {
+          try {
+            if (narrateStatus) {
+              narrateStatus.textContent = "Narrating with local device speech…";
+              narrateStatus.style.color = "#4ade80";
+            }
+            var uttAll = new SpeechSynthesisUtterance(text);
+            uttAll.rate = getNarrateSpeed();
+            uttAll.onend = function() {
+              if (narrateStatus) narrateStatus.textContent = "Narration finished.";
+              if (startNarrateBtn) { startNarrateBtn.textContent = "▶ Start Narration"; startNarrateBtn.disabled = false; }
+              if (stopNarrateBtn) stopNarrateBtn.hidden = true;
+            };
+            uttAll.onerror = function() {
+              if (narrateStatus) {
+                narrateStatus.textContent = "Voice narration failed: " + errText;
+                narrateStatus.style.color = "#f87171";
+              }
+              if (startNarrateBtn) { startNarrateBtn.textContent = "▶ Start Narration"; startNarrateBtn.disabled = false; }
+            };
+            window.speechSynthesis.speak(uttAll);
+            narrationSucceeded = true;
+            if (startNarrateBtn) { startNarrateBtn.textContent = "Restart Narration"; startNarrateBtn.disabled = false; }
+            if (stopNarrateBtn) stopNarrateBtn.hidden = false;
+          } catch (synthErr) {
+            console.error("[Scribe SpeechSynthesis fallback failed]", synthErr);
+          }
+        }
+        if (!narrationSucceeded) {
+          console.error("[Scribe Audio Narration Failed]", errText);
+          if (narrateStatus) {
+            narrateStatus.textContent = "Voice narration failed: " + errText;
+            narrateStatus.style.color = "#f87171";
+          }
+          if (startNarrateBtn) {
+            startNarrateBtn.textContent = "▶ Start Narration";
+            startNarrateBtn.disabled = false;
+          }
+          if (stopNarrateBtn) stopNarrateBtn.hidden = true;
+          if (pauseNarrateBtn) pauseNarrateBtn.hidden = true;
+        }
+      }
+    });
+  }
+
+  if (geminiVoice) {
+    geminiVoice.addEventListener("change", function() {
+      var newV = geminiVoice.value;
+      console.log("[Scribe Audio Narration] Selected voice switched to:", newV);
+      if (narrateStatus && (narratePlaybackMode === "webaudio" || liveNarrator)) {
+        narrateStatus.textContent = "Voice switched to " + newV + " (active next sentence)…";
+        narrateStatus.style.color = "#38bdf8";
+      }
+    });
+  }
+
+  function getPlaybackState() {
+    var isSpeaking = false;
+    var isPaused = false;
+    if (narratePlaybackMode === "webaudio" && narrateAudioCtx) {
+      if (narrateAudioCtx.state === "running") isSpeaking = true;
+      else if (narrateAudioCtx.state === "suspended") isPaused = true;
+    } else if (audioPlayer && audioPlayer.src && !audioPlayer.hidden) {
+      if (!audioPlayer.paused) isSpeaking = true;
+      else if (audioPlayer.currentTime > 0 && audioPlayer.currentTime < audioPlayer.duration) isPaused = true;
+    } else if (window.speechSynthesis && window.speechSynthesis.speaking) {
+      if (window.speechSynthesis.paused) isPaused = true;
+      else isSpeaking = true;
+    }
+    return { isSpeaking: isSpeaking, isPaused: isPaused };
+  }
+
+  function beginLiveSession(gemKey) {
+    var narrateEng = (narrateEngine ? narrateEngine.value : "gemini") || "gemini";
+    if (narrateEng !== "gemini" || !gemKey) return false;
+    resetNarrationState();
+    var chosenV = (geminiVoice ? geminiVoice.value : "Aoede") || "Aoede";
+    var narrModelEl = document.getElementById("scribeNarrateModel");
+    var chosenNarrModel = (narrModelEl && narrModelEl.value) ? narrModelEl.value : "gemini-2.5-pro-preview-tts";
+    audioAbortController = new AbortController();
+    var myToken = ++narrateGenToken;
+    narrateChunksPlayed = 0;
+    liveNarrator = createLiveStoryNarrator(gemKey, chosenV, chosenNarrModel, myToken);
+    if (narrateStatus) {
+      narrateStatus.textContent = "Live narration started (" + chosenNarrModel + ")…";
+      narrateStatus.style.color = "#38bdf8";
+    }
+    if (startNarrateBtn) startNarrateBtn.disabled = true;
+    if (stopNarrateBtn) stopNarrateBtn.hidden = false;
+    if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+    return true;
+  }
+
+  function feedLiveChunk(chunk) {
+    if (liveNarrator) liveNarrator.feed(chunk);
+  }
+
+  function finishLiveSession() {
+    if (liveNarrator) {
+      try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:825", _); }
+      liveNarrator = null;
+    }
+  }
+
+  // Diagnostic + cross-module narration coordination handle
+  window.__sxScribeNarrate = {
+    chunksPlayed: function() { return narrateChunksPlayed; },
+    mode: function() { return narratePlaybackMode; },
+    audioState: function() { return narrateAudioCtx ? narrateAudioCtx.state : "none"; },
+    populateTtsModelOptions: populateTtsModelOptions,
+    ensureAudioCtxRunning: narrateEnsureAudioCtxRunning,
+    getPlaybackState: getPlaybackState,
+    beginLiveSession: beginLiveSession,
+    feedLiveChunk: feedLiveChunk,
+    finishLiveSession: finishLiveSession,
+    resetNarrationState: resetNarrationState
+  };
+
+  // If Gemini key is already saved when TTS module initializes, populate TTS models immediately
+  try {
+    var initGemKey = (keyInput ? keyInput.value : "").trim() || localStorage.getItem(getStorageKey("gemini")) || "";
+    populateTtsModelOptions(initGemKey);
+  } catch (_) { __sxErrLog("02b-scribe-tts-narration:848", _); }
+});
+
+/* --- Module: 10e-setter-ai-byok.js --- */
+// --------------------------------------------------------------------------
+// Scene Setter AI Play Guide Generator (BYOK - Bring Your Own Key)
+// Mirrors Scribe's compact direct-to-AI treatment without audio narration.
+// Uses shared helpers from 01b-ai-byok-core.js (__sxAiByokCore).
+// --------------------------------------------------------------------------
+__sxInit(function initSceneSetterAi() {
+  var core = window.__sxAiByokCore;
+  var keyInput = document.getElementById("setterGeminiKey");
+  var saveKeyBtn = document.getElementById("setterSaveKeyBtn");
+  var clearKeyBtn = document.getElementById("setterClearKeyBtn");
+  var keyStatus = document.getElementById("setterKeyStatus");
+  var genGuideBtn = document.getElementById("setterGeneratePlayGuideBtn");
+  var stopGuideBtn = document.getElementById("setterStopPlayGuideBtn");
+  var modelSelect = document.getElementById("setterGeminiModel");
+  var guideContainer = document.getElementById("setterPlayGuideOutputContainer");
+  var guideText = document.getElementById("setterPlayGuideText");
+  var guideStatus = document.getElementById("setterPlayGuideStatus");
+  var copyGuideBtn = document.getElementById("setterCopyPlayGuideBtn");
+  var downloadGuideBtn = document.getElementById("setterDownloadPlayGuideBtn");
+  var providerSelect = document.getElementById("setterAiProvider");
+  var getKeyLink = document.getElementById("setterGetKeyLink");
+  var setterGenerateBtn = document.getElementById("setterGenerateBtn");
+  var setterAiPanel = document.getElementById("setterAiPanel");
+
+  function setterIsModeration() {
+    return !!(window.__SX_SETTER && window.__SX_SETTER.genre === "moderation");
+  }
+
+  var activeAbortController = null;
+
+  function getActiveProvider() {
+    return core.getActiveProvider(providerSelect);
+  }
+
+  function getStorageKey(provider) {
+    return core.getStorageKey(provider);
+  }
+
+  function queryAvailableModels(apiKey, provider) {
+    return core.queryAvailableModels(apiKey, provider);
+  }
+
+  function populateModelOptions(apiKey, provider) {
+    return core.populateModelOptions(modelSelect, apiKey, provider, {
+      preferredSecondGeminiModel: "gemini-3.8-flash"
+    });
+  }
+
+  function updateKeyUI(hasKey) {
+    core.updateKeyUI(keyStatus, getActiveProvider(), hasKey, "play guide");
+  }
+
+  var keyCtx = {
+    providerSelect: providerSelect,
+    keyInput: keyInput,
+    saveKeyBtn: saveKeyBtn,
+    clearKeyBtn: clearKeyBtn,
+    keyStatus: keyStatus,
+    getKeyLink: getKeyLink,
+    modelSelect: modelSelect,
+    emptyNoun: "play guide",
+    modelOpts: { preferredSecondGeminiModel: "gemini-3.8-flash" },
+    onStateChange: function() { setterSyncGenerateLabel(); negGuideRefreshKeyUILight(); }
+  };
+
+  function loadSavedKey() {
+    core.loadSavedKey(keyCtx);
+  }
+
+  function setterAiSetupReady() {
+    return Boolean(core.getStoredOrInputKey(keyInput, getActiveProvider()));
+  }
+
+  function setterSyncGenerateLabel() {
+    if (!setterGenerateBtn) return;
+    if (!setterAiSetupReady()) {
+      setterGenerateBtn.textContent = "Pick your AI";
+      return;
+    }
+    var hasGuide = guideText && guideText.value && guideText.value.trim().length > 0;
+    setterGenerateBtn.textContent = hasGuide ? "↻ Regenerate" : (setterIsModeration() ? "✨ Generate Discussion Plan" : "✨ Generate Play Guide");
+  }
+  window.__sxSetterSyncGenerateLabel = setterSyncGenerateLabel;
+  setterSyncGenerateLabel();
+
+  function setterOpenAiPanel() {
+    if (setterAiPanel) {
+      try { setterAiPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("03-setter-ai-byok:88", _); }
+    }
+    if (keyInput) keyInput.focus();
+    setterSyncGenerateLabel();
+  }
+
+  core.bindKeyControls(keyCtx);
+  loadSavedKey();
+
+  if (copyGuideBtn) {
+    copyGuideBtn.addEventListener("click", async function() {
+      var text = (guideText ? guideText.value : "").trim();
+      if (!text) return;
+      await core.copyTextWithFeedback(text, guideText, copyGuideBtn, "Copy play guide");
+    });
+  }
+
+  if (downloadGuideBtn) {
+    downloadGuideBtn.addEventListener("click", function() {
+      var text = (guideText ? guideText.value : "").trim();
+      if (!text) return;
+      var diag = document.getElementById("negotiationDialog");
+      var pStr = diag ? diag.dataset.participants || "" : "";
+      var ids = pStr.split(",").filter(Boolean);
+      var blob = new Blob([text + "\n"], { type: "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "Sexcapades-" + (ids.length ? ids.join("-") : "scene") + "-play-guide.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 0);
+    });
+  }
+
+  if (stopGuideBtn) {
+    stopGuideBtn.addEventListener("click", function() {
+      if (activeAbortController) {
+        activeAbortController.abort();
+        activeAbortController = null;
+        if (guideStatus) guideStatus.textContent = "Generation cancelled.";
+        if (genGuideBtn) genGuideBtn.disabled = false;
+        stopGuideBtn.hidden = true;
+      }
+    });
+  }
+
+  if (genGuideBtn) {
+    genGuideBtn.addEventListener("click", async function() {
+      var ids = typeof window.__sxSetterParticipantIds === "function" ? window.__sxSetterParticipantIds() : [];
+      if (!ids || ids.length < 2) {
+        var diag = document.getElementById("negotiationDialog");
+        var pStr = diag ? diag.dataset.participants || "" : "";
+        ids = pStr.split(",").filter(Boolean);
+      }
+
+      var prompt = typeof window.__sxPlayGuidePromptText === "function" ? window.__sxPlayGuidePromptText() : "";
+      if (!prompt) {
+        var panel = document.getElementById("negotiationPanel");
+        if (panel && panel.dataset.playGuide) prompt = panel.dataset.playGuide;
+      }
+      if (!prompt || (!ids || ids.length < 2)) {
+        alert("Please select at least two profiles in Scene Setter first.");
+        return;
+      }
+
+      var prov = getActiveProvider();
+      var apiKey = core.getStoredOrInputKey(keyInput, prov);
+      if (!apiKey) {
+        alert("Please enter and save your " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + (setterIsModeration() ? " API key to generate discussion plans directly with AI." : " API key to generate play guides directly with AI."));
+        if (keyInput) keyInput.focus();
+        return;
+      }
+
+      var model = (modelSelect ? modelSelect.value : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : "gemini-flash-latest");
+
+      if (guideContainer) guideContainer.hidden = false;
+      if (guideText) guideText.value = "";
+      if (guideStatus) guideStatus.textContent = "Connecting to " + prov.toUpperCase() + " (" + model + ")…";
+      if (genGuideBtn) genGuideBtn.disabled = true;
+      if (stopGuideBtn) stopGuideBtn.hidden = false;
+
+      try {
+        guideContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (_) { __sxErrLog("03-setter-ai-byok:173", _); }
+
+      var stopwatch = core.startStopwatch(guideStatus, "setterStopwatch", "setterStopwatchTime");
+      activeAbortController = new AbortController();
+
+      var fetchTimer = setTimeout(function() {
+        if (activeAbortController) {
+          activeAbortController.abort();
+          if (guideStatus) guideStatus.textContent = "Request timed out after 120 seconds.";
+        }
+      }, 120000);
+
+      var isMod = setterIsModeration();
+      var fullPrompt = prompt + (isMod
+        ? "\n\nWrite the complete, timed discussion plan now in the EXACT required format specified above, adhering strictly to all ground rules and timecodes."
+        : "\n\nWrite the complete, timed play guide now in the EXACT required format specified above, adhering strictly to all checklist agreements and timecodes.");
+      var systemPrompt = isMod
+        ? "You are an expert discussion moderator who creates structured, balanced, moderated discussion plans."
+        : "You are an expert intimacy and scene coordinator who creates structured, consensual, boundaried BDSM and intimacy play guides.";
+
+      var chunkHandler = core.createStreamChunkHandler({
+        textEl: guideText,
+        statusEl: guideStatus,
+        streamingPrefix: function() { return isMod ? "Streaming discussion plan (" : "Streaming play guide ("; }
+      });
+
+      try {
+        var result = await core.streamTextGeneration({
+          provider: prov,
+          apiKey: apiKey,
+          model: model,
+          systemPrompt: systemPrompt,
+          fullPrompt: fullPrompt,
+          temperature: 0.7,
+          useGeminiSystemInstruction: false,
+          signal: activeAbortController.signal,
+          statusEl: guideStatus,
+          logPrefix: "Scene Setter",
+          writingPrefix: isMod ? "Writing discussion plan with " : "Writing play guide with ",
+          emptyErrorMsg: "Failed to generate play guide across available models.",
+          onStreamChunk: chunkHandler.onStreamChunk,
+          onClearTimeout: function() { clearTimeout(fetchTimer); }
+        });
+
+        var totalText = chunkHandler.state.totalText || result.totalText || "";
+        if (guideText && !guideText.value) {
+          guideText.value = totalText;
+          guideText.scrollTop = guideText.scrollHeight;
+        }
+
+        var finalElapsedSec = stopwatch.stop();
+        var wordCount = (totalText.trim().match(/\S+/g) || []).length;
+        if (guideStatus) {
+          guideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + ")";
+        }
+      } catch (err) {
+        stopwatch.stop();
+        if (err.name === "AbortError") {
+          if (guideStatus) guideStatus.textContent = "Generation stopped by user.";
+        } else {
+          console.error("[Scene Setter AI Error]", err);
+          if (guideStatus) guideStatus.textContent = "Error: " + (err.message || "Failed to generate play guide.");
+        }
+      } finally {
+        clearTimeout(fetchTimer);
+        activeAbortController = null;
+        if (genGuideBtn) genGuideBtn.disabled = false;
+        if (stopGuideBtn) stopGuideBtn.hidden = true;
+        setterSyncGenerateLabel();
+      }
+    });
+  }
+
+  if (setterGenerateBtn) {
+    setterGenerateBtn.addEventListener("click", function() {
+      if (!setterAiSetupReady()) {
+        setterOpenAiPanel();
+        return;
+      }
+      if (genGuideBtn && !genGuideBtn.disabled) genGuideBtn.click();
+    });
+    setterGenerateBtn.addEventListener("dblclick", function() {
+      if (setterAiSetupReady() && genGuideBtn && !genGuideBtn.disabled) genGuideBtn.click();
+    });
+  }
+
+  if (keyInput) keyInput.addEventListener("input", setterSyncGenerateLabel);
+  if (guideText) guideText.addEventListener("input", setterSyncGenerateLabel);
+  if (saveKeyBtn) saveKeyBtn.addEventListener("click", function() { setTimeout(setterSyncGenerateLabel, 0); });
+  if (clearKeyBtn) clearKeyBtn.addEventListener("click", function() { setTimeout(setterSyncGenerateLabel, 0); });
+  if (providerSelect) providerSelect.addEventListener("change", setterSyncGenerateLabel);
+  setterSyncGenerateLabel();
+
+  // --------------------------------------------------------------------------
+  // Play Guide Playback Linking (Scene Setter <-> Scene Sentinel)
+  // --------------------------------------------------------------------------
+  function handleSetterPlayToggle() {
+    var st = typeof window.__sxGetGuidePlayState === "function" ? window.__sxGetGuidePlayState() : null;
+    if (st && st.on) {
+      if (typeof window.__sxToggleGuidePlay === "function") {
+        window.__sxToggleGuidePlay();
+      }
+      return;
+    }
+
+    // Scene consent gate — PER-PROFILE (Jason, 2026-11-28, RULING): the
+    // scene does not play until EACH participant has e-signed ONE OR THE
+    // OTHER form — the written guide or the conversation record.
+    // Moderation plans are discussions, not scenes, so the gate applies
+    // to play (Sex) only. It does not block generating, copying, or
+    // downloading — only playback.
+    if (!setterIsModeration() && typeof negGuideSceneUnlockState === "function") {
+      var gate = negGuideSceneUnlockState();
+      if (!gate.unlocked) {
+        var signedNames = gate.perProfile.filter(function(p) { return p.signed; }).map(function(p) {
+          var formLabel = p.form === "both" ? "both forms" : (p.form === "guide" ? "written guide" : "conversation record");
+          return p.name + " (" + formLabel + ")";
+        });
+        var msg = "Before the scene plays, each participant must e-sign one of the two forms — the written guide or the conversation record. Still to sign: " + gate.missing.map(function(p) { return p.name; }).join(", ") + ". They can sign either form.";
+        if (signedNames.length) msg += " Already signed: " + signedNames.join(", ") + ".";
+        alert(msg);
+        return;
+      }
+    }
+
+    var text = (guideText ? guideText.value : "").trim();
+    if (!text && st && st.queuedText) {
+      text = st.queuedText.trim();
+      if (guideText) guideText.value = text;
+    }
+    if (!text) {
+      if (!setterAiSetupReady()) {
+        setterOpenAiPanel();
+      }
+      alert("Please generate or paste a play guide first before starting playback.");
+      return;
+    }
+
+    if (guideContainer) guideContainer.hidden = false;
+    if (typeof window.__sxQueueAndPlayGuide === "function") {
+      var ok = window.__sxQueueAndPlayGuide(text, true);
+      if (!ok) {
+        alert("Could not parse timed activities from play guide. Ensure the guide contains timecodes like [00:00-05:00].");
+        return;
+      }
+    }
+  }
+
+  var setterPlayBtn = document.getElementById("setterPlayBtn");
+  var playGuidePlayBtn = document.getElementById("setterPlayGuidePlayBtn");
+  var openSentinelBtn = document.getElementById("setterOpenSentinelBtn");
+
+  if (setterPlayBtn) setterPlayBtn.addEventListener("click", handleSetterPlayToggle);
+  if (playGuidePlayBtn) playGuidePlayBtn.addEventListener("click", handleSetterPlayToggle);
+
+  if (openSentinelBtn) {
+    openSentinelBtn.addEventListener("click", function() {
+      var diag = document.getElementById("negotiationDialog");
+      if (diag && typeof diag.close === "function") {
+        try { diag.close(); } catch (_) { __sxErrLog("03-setter-ai-byok:332", _); }
+      }
+      if (typeof window.__sxOpenSentinel === "function") {
+        window.__sxOpenSentinel();
+      }
+    });
+  }
+
+  function syncSentinelPlayStatus() {
+    if (typeof window.__sxGetGuidePlayState !== "function") return;
+    var st = window.__sxGetGuidePlayState();
+    var sPlayBtn = document.getElementById("setterPlayBtn");
+    var pgPlayBtn = document.getElementById("setterPlayGuidePlayBtn");
+    var dot = document.getElementById("setterPlayDot");
+    var live = document.getElementById("setterLivePlayStatus");
+
+    // Conversation-complete detection: if the discussion plan played
+    // through in Sentinel, the e-signature opens (end of conversation).
+    if (typeof negGuideCheckPlanPlayedThrough === "function") {
+      try { negGuideCheckPlanPlayedThrough(st); } catch (_) { __sxErrLog("03-setter-ai-byok:351", _); }
+    }
+
+    var mm = String(Math.floor(st.elapsedSec / 60)).padStart(2, "0");
+    var ss = String(st.elapsedSec % 60).padStart(2, "0");
+    var timeStr = mm + ":" + ss;
+
+    if (st.on && !st.paused) {
+      if (sPlayBtn) sPlayBtn.textContent = "⏸ Pause (" + timeStr + ")";
+      if (pgPlayBtn) pgPlayBtn.textContent = "⏸ Pause Guide";
+      if (negGuidePlayBtn) negGuidePlayBtn.textContent = "⏸ Pause Plan";
+      if (dot) {
+        dot.style.background = "#22c55e";
+        dot.style.boxShadow = "0 0 8px #22c55e";
+      }
+      if (live) {
+        var act = st.currentActivity ? (" • " + st.currentActivity) : "";
+        var stepInfo = (st.stepIdx >= 0 && st.steps && st.steps.length) ? (" (Step " + (st.stepIdx + 1) + "/" + st.steps.length + ")") : "";
+        live.textContent = (setterIsModeration() ? "Running " : "Playing ") + timeStr + act + stepInfo;
+        live.style.color = "#4ade80";
+      }
+    } else if (st.on && st.paused) {
+      if (sPlayBtn) sPlayBtn.textContent = "▶ Resume (" + timeStr + ")";
+      if (pgPlayBtn) pgPlayBtn.textContent = "▶ Resume Guide";
+      if (negGuidePlayBtn) negGuidePlayBtn.textContent = "▶ Resume Plan";
+      if (dot) {
+        dot.style.background = "#facc15";
+        dot.style.boxShadow = "0 0 6px #facc15";
+      }
+      if (live) {
+        live.textContent = "Paused at " + timeStr + (st.currentActivity ? (" • " + st.currentActivity) : "");
+        live.style.color = "#facc15";
+      }
+    } else {
+      if (sPlayBtn) sPlayBtn.textContent = setterIsModeration() ? "▶ Run" : "▶ Play";
+      if (pgPlayBtn) pgPlayBtn.textContent = setterIsModeration() ? "▶ Run in Scene Sentinel" : "▶ Play in Scene Sentinel";
+      if (negGuidePlayBtn) negGuidePlayBtn.textContent = setterIsModeration() ? "▶ Run in Scene Sentinel" : "▶ Play in Scene Sentinel";
+      if (dot) {
+        dot.style.background = "#64748b";
+        dot.style.boxShadow = "none";
+      }
+      if (live) {
+        live.textContent = setterIsModeration() ? "Scene Sentinel: Ready to run" : "Scene Sentinel: Ready to play";
+        live.style.color = "#cbd5e1";
+      }
+    }
+
+    // Consent-gate hint on the scene Play buttons (per-profile): name who
+    // still needs to sign and which form each person signed, so the block
+    // is never silent. Only when a written guide exists (no guide —
+    // nothing to sign, no gate).
+    try {
+      if (typeof negGuideSceneUnlockState === "function" && !setterIsModeration()) {
+        var gateHint = negGuideSceneUnlockState();
+        if (gateHint.names.length) {
+          var signedHint = gateHint.perProfile.filter(function(p) { return p.signed; }).map(function(p) {
+            var formLabel = p.form === "both" ? "both forms" : (p.form === "guide" ? "written guide" : "conversation record");
+            return p.name + " (" + formLabel + ")";
+          });
+          var hint;
+          if (gateHint.unlocked) {
+            hint = "All participants have signed — scene unlocked. Signed: " + signedHint.join(", ") + ".";
+          } else {
+            hint = "Scene locked — still to sign (either form): " + gateHint.missing.map(function(p) { return p.name; }).join(", ") + ".";
+            if (signedHint.length) hint += " Signed: " + signedHint.join(", ") + ".";
+          }
+          if (sPlayBtn) sPlayBtn.title = hint;
+          if (pgPlayBtn) pgPlayBtn.title = hint;
+        }
+      }
+    } catch (_) { __sxErrLog("03-setter-ai-byok:421", _); }
+  }
+
+  setInterval(syncSentinelPlayStatus, 500);
+  syncSentinelPlayStatus();
+
+  // --------------------------------------------------------------------------
+  // Negotiation Guide BYOK: discussion plan + readable version (queue item 54)
+  // Mirrors the play guide BYOK panel, sharing the same saved API key
+  // (same localStorage keys) and the same provider/model defaults.
+  // Tone split (Jason, 2026-11-28): the written guide and the readable
+  // version are the binding record - DRY AND PRECISE. The discussion
+  // plan is the conversation - warm and playful is allowed there, the
+  // pre-scene interview agenda - but its limits, safewords and stop
+  // signals stay crisp and unambiguous.
+  // --------------------------------------------------------------------------
+  var negGuideKeyInput = document.getElementById("negGuideGeminiKey");
+  var negGuideSaveKeyBtn = document.getElementById("negGuideSaveKeyBtn");
+  var negGuideClearKeyBtn = document.getElementById("negGuideClearKeyBtn");
+  var negGuideKeyStatus = document.getElementById("negGuideKeyStatus");
+  var negGuideGenBtn = document.getElementById("negGuideGenerateBtn");
+  var negGuideStopBtn = document.getElementById("negGuideStopBtn");
+  var negGuideModelSelect = document.getElementById("negGuideGeminiModel");
+  var negGuideContainer = document.getElementById("negGuideOutputContainer");
+  var negGuideText = document.getElementById("negGuideOutputText");
+  var negGuideStatus = document.getElementById("negGuideStatus");
+  var negGuideCopyBtn = document.getElementById("negGuideCopyBtn");
+  var negGuideDownloadBtn = document.getElementById("negGuideDownloadBtn");
+  var negGuideDownloadPdfsBtn = document.getElementById("negGuideDownloadPdfsBtn");
+  var negGuidePlayBtn = document.getElementById("negGuidePlayBtn");
+  var negGuideProviderSelect = document.getElementById("negGuideAiProvider");
+  var negGuideGetKeyLink = document.getElementById("negGuideGetKeyLink");
+  var negGuideModePlanBtn = document.getElementById("negGuideModePlanBtn");
+  var negGuideModeReadableBtn = document.getElementById("negGuideModeReadableBtn");
+  var negGuideSigSection = document.getElementById("negGuideSignatureSection");
+  var negGuidePlanSigSection = document.getElementById("negGuidePlanSignatureSection");
+
+  var negGuideMode = "plan";
+  var negGuideOutputs = { plan: "", readable: "" };
+  var negGuideOutputKind = "";
+  var negGuideAbortController = null;
+  var negGuideLastSigNames = "";
+  var negGuideLastGuideText = "";
+  var negGuidePlanSigNames = "";
+  var negGuideLastPlanText = "";
+  var negGuideLastCompleteKey = "";
+  var negGuideSigState = {};
+  var negGuidePlanSigState = {};
+
+  function negGuideGetActiveProvider() {
+    return core.getActiveProvider(negGuideProviderSelect);
+  }
+  function negGuideSetupReady() {
+    return Boolean(core.getStoredOrInputKey(negGuideKeyInput, negGuideGetActiveProvider()));
+  }
+  // Lightweight cross-panel key refresh (no model fetch): fill an empty
+  // key input from storage and update the status line. Used so a key
+  // saved in one panel shows as saved in the other without clobbering
+  // a half-typed key or spamming the model list.
+  function negGuideRefreshKeyUILight() {
+    if (!negGuideKeyInput || !negGuideKeyStatus) return;
+    try {
+      var prov = negGuideGetActiveProvider();
+      var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
+      if (!negGuideKeyInput.value) negGuideKeyInput.value = stored;
+      core.updateKeyUI(negGuideKeyStatus, prov, Boolean(stored), "discussion plan");
+    } catch (_) { __sxErrLog("03-setter-ai-byok:487", _); }
+  }
+  function playRefreshKeyUILight() {
+    if (!keyInput || !keyStatus) return;
+    try {
+      var prov = getActiveProvider();
+      var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
+      if (!keyInput.value) keyInput.value = stored;
+      core.updateKeyUI(keyStatus, prov, Boolean(stored), "play guide");
+    } catch (_) { __sxErrLog("03-setter-ai-byok:496", _); }
+  }
+  function negGuideLoadSavedKey() {
+    core.loadSavedKey(negGuideKeyCtx);
+  }
+  var negGuideKeyCtx = {
+    providerSelect: negGuideProviderSelect,
+    keyInput: negGuideKeyInput,
+    saveKeyBtn: negGuideSaveKeyBtn,
+    clearKeyBtn: negGuideClearKeyBtn,
+    keyStatus: negGuideKeyStatus,
+    getKeyLink: negGuideGetKeyLink,
+    modelSelect: negGuideModelSelect,
+    emptyNoun: "discussion plan",
+    modelOpts: { preferredSecondGeminiModel: "gemini-3.8-flash" },
+    onStateChange: function() { negGuideSyncGenerateLabel(); playRefreshKeyUILight(); }
+  };
+
+  function negGuideSyncGenerateLabel() {
+    if (!negGuideGenBtn) return;
+    if (!negGuideSetupReady()) {
+      negGuideGenBtn.textContent = "Pick your AI";
+      return;
+    }
+    negGuideGenBtn.textContent = negGuideMode === "readable" ? "📄 Generate Readable Version with AI" : "✨ Generate Discussion Plan with AI";
+  }
+  function negGuideSetMode(mode) {
+    negGuideMode = (mode === "readable") ? "readable" : "plan";
+    negGuideOutputKind = negGuideMode;
+    if (negGuideModePlanBtn) {
+      negGuideModePlanBtn.setAttribute("aria-pressed", negGuideMode === "plan" ? "true" : "false");
+      if (negGuideModePlanBtn.classList) negGuideModePlanBtn.classList.toggle("primary", negGuideMode === "plan");
+    }
+    if (negGuideModeReadableBtn) {
+      negGuideModeReadableBtn.setAttribute("aria-pressed", negGuideMode === "readable" ? "true" : "false");
+      if (negGuideModeReadableBtn.classList) negGuideModeReadableBtn.classList.toggle("primary", negGuideMode === "readable");
+    }
+    if (negGuideText) {
+      negGuideText.value = negGuideOutputs[negGuideMode] || "";
+      negGuideText.scrollTop = negGuideText.scrollHeight;
+    }
+    if (negGuideContainer) negGuideContainer.hidden = !(negGuideOutputs[negGuideMode] && negGuideOutputs[negGuideMode].trim());
+    if (negGuideStatus) {
+      negGuideStatus.textContent = (negGuideOutputs[negGuideMode] && negGuideOutputs[negGuideMode].trim())
+        ? ((negGuideMode === "readable" ? "Readable version" : "Discussion plan") + " — shown above. Generate again to replace it.")
+        : "Ready";
+    }
+    if (negGuidePlanSigSection) {
+      negGuidePlanSigSection.hidden = !(negGuideMode === "plan" && negGuideOutputs.plan && negGuideOutputs.plan.trim());
+    }
+    // Only the discussion plan is timed and playable in Scene Sentinel;
+    // the readable version has no timecodes.
+    if (negGuidePlayBtn) negGuidePlayBtn.hidden = negGuideMode !== "plan";
+    negGuideSyncGenerateLabel();
+  }
+
+  function negGuideParticipantIds() {
+    var ids = typeof window.__sxSetterParticipantIds === "function" ? window.__sxSetterParticipantIds() : [];
+    if (!ids || ids.length < 2) {
+      var diag = document.getElementById("negotiationDialog");
+      var pStr = diag ? diag.dataset.participants || "" : "";
+      ids = pStr.split(",").filter(Boolean);
+    }
+    return ids || [];
+  }
+  function negGuideParticipantNames() {
+    var panel = document.getElementById("negotiationPanel");
+    var guide = panel ? (panel.dataset.negotiationGuide || "") : "";
+    if (!guide) return [];
+    var lines = guide.split("\n");
+    if (lines.length < 2) return [];
+    var first = (lines[0] || "").trim();
+    if (first !== "NEGOTIATION GUIDE" && first !== "DISCUSSION AGREEMENT") return [];
+    return lines[1].split(" + ").map(function(s) { return s.trim(); }).filter(Boolean);
+  }
+  function negGuideSkinPrefix() {
+    var key = String(window.__SX_ACTIVE_SKIN || "sexcapades");
+    var base = key.replace(/capades$/, "");
+    return base.charAt(0).toUpperCase() + base.slice(1) + "capades";
+  }
+
+  if (negGuideModePlanBtn) negGuideModePlanBtn.addEventListener("click", function() { negGuideSetMode("plan"); });
+  if (negGuideModeReadableBtn) negGuideModeReadableBtn.addEventListener("click", function() { negGuideSetMode("readable"); });
+
+  if (negGuideCopyBtn) {
+    negGuideCopyBtn.addEventListener("click", async function() {
+      var text = (negGuideText ? negGuideText.value : "").trim();
+      if (!text) return;
+      await core.copyTextWithFeedback(text, negGuideText, negGuideCopyBtn, "Copy");
+    });
+  }
+
+  if (negGuideDownloadBtn) {
+    negGuideDownloadBtn.addEventListener("click", function() {
+      var text = (negGuideText ? negGuideText.value : "").trim();
+      if (!text) return;
+      var ids = negGuideParticipantIds();
+      var suffix = negGuideOutputKind === "readable"
+        ? (setterIsModeration() ? "readable-discussion-agreement" : "readable-negotiation-guide")
+        : "discussion-plan";
+      var blob = new Blob([text + "\n"], { type: "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = negGuideSkinPrefix() + "-" + (ids.length ? ids.join("-") : "scene") + "-" + suffix + ".txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 0);
+    });
+  }
+
+  // "Download PDFs" (Jason, 2026-11-28): one ungated click downloads
+  // both PDFs — the written guide and the conversation record — whether
+  // or not everyone has signed. Never gated on signing; each PDF is
+  // marked DRAFT when its document is not fully signed.
+  if (negGuideDownloadPdfsBtn) {
+    negGuideDownloadPdfsBtn.addEventListener("click", function() { negGuideDownloadBothPdfs(); });
+  }
+
+  // Discussion plan playback (Jason, 2026-11-28): the timed discussion
+  // plan plays in Scene Sentinel like a play guide. Sentinel's parser
+  // accepts any step name before the dash and CHECK-IN EVERY is
+  // optional (defaults to the panel's 5-min pulse), so the play-side
+  // plan needs no format change; the moderation side already carries
+  // CHECK-IN EVERY. Only the plan mode is playable — the readable
+  // version has no timecodes.
+  function handleNegGuidePlayToggle() {
+    var st = typeof window.__sxGetGuidePlayState === "function" ? window.__sxGetGuidePlayState() : null;
+    if (st && st.on) {
+      if (typeof window.__sxToggleGuidePlay === "function") {
+        window.__sxToggleGuidePlay();
+      }
+      return;
+    }
+    if (negGuideMode !== "plan") {
+      alert("Playback is for the discussion plan. Switch to Discussion plan mode first.");
+      return;
+    }
+    var text = (negGuideText ? negGuideText.value : "").trim();
+    if (!text) {
+      alert("Please generate a discussion plan first before starting playback.");
+      return;
+    }
+    if (negGuideContainer) negGuideContainer.hidden = false;
+    if (typeof window.__sxQueueAndPlayGuide === "function") {
+      var ok = window.__sxQueueAndPlayGuide(text, true);
+      if (!ok) {
+        alert("Could not parse timed steps from the discussion plan. Ensure the plan contains timecodes like [00:00-05:00].");
+        return;
+      }
+    }
+  }
+  if (negGuidePlayBtn) negGuidePlayBtn.addEventListener("click", handleNegGuidePlayToggle);
+
+  if (negGuideStopBtn) {
+    negGuideStopBtn.addEventListener("click", function() {
+      if (negGuideAbortController) {
+        negGuideAbortController.abort();
+        negGuideAbortController = null;
+        if (negGuideStatus) negGuideStatus.textContent = "Generation cancelled.";
+        if (negGuideGenBtn) negGuideGenBtn.disabled = false;
+        negGuideStopBtn.hidden = true;
+      }
+    });
+  }
+
+  if (negGuideGenBtn) {
+    negGuideGenBtn.addEventListener("click", async function() {
+      var ids = negGuideParticipantIds();
+      var kind = negGuideMode;
+      var prompt = "";
+      if (kind === "readable") {
+        prompt = typeof window.__sxNegotiationReadablePromptText === "function" ? window.__sxNegotiationReadablePromptText() : "";
+      } else {
+        prompt = typeof window.__sxNegotiationDiscussionPlanPromptText === "function" ? window.__sxNegotiationDiscussionPlanPromptText() : "";
+      }
+      if (!prompt) {
+        var panel = document.getElementById("negotiationPanel");
+        if (panel && panel.dataset.negotiationGuide) prompt = panel.dataset.negotiationGuide;
+      }
+      if (!prompt || !ids || ids.length < 2) {
+        alert("Please select at least two profiles in Scene Setter first.");
+        return;
+      }
+      var prov = negGuideGetActiveProvider();
+      var apiKey = core.getStoredOrInputKey(negGuideKeyInput, prov);
+      if (!apiKey) {
+        if (negGuideStatus) negGuideStatus.textContent = "Enter and save your API key first.";
+        if (negGuideKeyInput) negGuideKeyInput.focus();
+        return;
+      }
+      var model = (negGuideModelSelect ? negGuideModelSelect.value : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : "gemini-flash-latest");
+      var isMod = setterIsModeration();
+      var kindLabel = kind === "readable" ? "readable version" : "discussion plan";
+      if (negGuideContainer) negGuideContainer.hidden = false;
+      if (negGuideText) negGuideText.value = "";
+      if (negGuideStatus) negGuideStatus.textContent = "Connecting to " + prov.toUpperCase() + " (" + model + ")…";
+      if (negGuideGenBtn) negGuideGenBtn.disabled = true;
+      if (negGuideStopBtn) negGuideStopBtn.hidden = false;
+      // A fresh generation replaces the stored output and its signatures.
+      negGuideOutputs[kind] = "";
+      negGuideOutputKind = kind;
+      if (kind === "plan" && negGuidePlanSigSection) {
+        negGuidePlanSigSection.hidden = true;
+        negGuidePlanSigSection.innerHTML = "";
+        negGuidePlanSigNames = "";
+        negGuidePlanSigState = {};
+      }
+      try { negGuideContainer.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("03-setter-ai-byok:705", _); }
+      var stopwatch = core.startStopwatch(negGuideStatus, "negGuideStopwatch", "negGuideStopwatchTime");
+      negGuideAbortController = new AbortController();
+      var fetchTimer = setTimeout(function() {
+        if (negGuideAbortController) {
+          negGuideAbortController.abort();
+          if (negGuideStatus) negGuideStatus.textContent = "Request timed out after 120 seconds.";
+        }
+      }, 120000);
+      var fullPrompt = prompt + (kind === "readable"
+        ? "\n\nWrite the complete readable version now, dry and precise, faithful to the agreement above."
+        : "\n\nWrite the complete, timed discussion plan now in the EXACT required format specified above, adhering strictly to the agreement and its limits.");
+      var systemPrompt = kind === "readable"
+        ? "You are an expert at writing clear, precise, plain-language agreements. Write dry and precise: no playful or spicy language, no softening of limits, no invented terms."
+        : (isMod
+          ? "You are an expert discussion moderator who creates structured, balanced, moderated discussion plans."
+          : "You are an expert negotiation facilitator who writes warm, clear discussion plans for a consensual negotiation conversation. Keep every limit, safeword, and stop signal crisp and unambiguous, exactly as agreed.");
+      var chunkHandler = core.createStreamChunkHandler({
+        textEl: negGuideText,
+        statusEl: negGuideStatus,
+        streamingPrefix: function() { return kind === "readable" ? "Streaming readable version (" : "Streaming discussion plan ("; }
+      });
+      try {
+        var result = await core.streamTextGeneration({
+          provider: prov,
+          apiKey: apiKey,
+          model: model,
+          systemPrompt: systemPrompt,
+          fullPrompt: fullPrompt,
+          temperature: 0.7,
+          useGeminiSystemInstruction: false,
+          signal: negGuideAbortController.signal,
+          statusEl: negGuideStatus,
+          logPrefix: "Negotiation Guide",
+          writingPrefix: kind === "readable" ? "Writing readable version with " : "Writing discussion plan with ",
+          emptyErrorMsg: "Failed to generate " + kindLabel + " across available models.",
+          onStreamChunk: chunkHandler.onStreamChunk,
+          onClearTimeout: function() { clearTimeout(fetchTimer); }
+        });
+        var totalText = chunkHandler.state.totalText || result.totalText || "";
+        if (negGuideText && !negGuideText.value) {
+          negGuideText.value = totalText;
+          negGuideText.scrollTop = negGuideText.scrollHeight;
+        }
+        negGuideOutputs[kind] = totalText;
+        var finalElapsedSec = stopwatch.stop();
+        var wordCount = (totalText.trim().match(/\S+/g) || []).length;
+        if (negGuideStatus) {
+          negGuideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + ")";
+        }
+        if (kind === "plan") refreshNegGuidePlanSignatures();
+      } catch (err) {
+        stopwatch.stop();
+        if (err.name === "AbortError") {
+          if (negGuideStatus) negGuideStatus.textContent = "Generation stopped by user.";
+        } else {
+          console.error("[Negotiation Guide AI Error]", err);
+          if (negGuideStatus) negGuideStatus.textContent = "Error: " + (err.message || ("Failed to generate " + kindLabel + "."));
+        }
+      } finally {
+        clearTimeout(fetchTimer);
+        negGuideAbortController = null;
+        if (negGuideGenBtn) negGuideGenBtn.disabled = false;
+        if (negGuideStopBtn) negGuideStopBtn.hidden = true;
+        negGuideSyncGenerateLabel();
+      }
+    });
+  }
+
+  if (negGuideKeyInput) negGuideKeyInput.addEventListener("input", negGuideSyncGenerateLabel);
+  if (negGuideText) negGuideText.addEventListener("input", function() {
+    if (negGuideOutputKind) negGuideOutputs[negGuideOutputKind] = negGuideText.value;
+    // Editing the discussion plan text voids its signatures and its
+    // conversation completion (the text the signatures covered changed).
+    if (negGuideOutputKind === "plan" && negGuideText.value !== negGuideLastPlanText) {
+      Object.keys(negGuidePlanSigState).forEach(function(n) { delete negGuidePlanSigState[n]; });
+      refreshNegGuidePlanSignatures();
+    }
+    negGuideSyncGenerateLabel();
+  });
+  if (negGuideSaveKeyBtn) negGuideSaveKeyBtn.addEventListener("click", function() { setTimeout(negGuideSyncGenerateLabel, 0); });
+  if (negGuideClearKeyBtn) negGuideClearKeyBtn.addEventListener("click", function() { setTimeout(negGuideSyncGenerateLabel, 0); });
+  if (negGuideProviderSelect) negGuideProviderSelect.addEventListener("change", negGuideSyncGenerateLabel);
+
+  // --------------------------------------------------------------------------
+  // E-signature forms (queue item 54): a typed-name signature per
+  // participant, with a date. The signed text is the dry, precise
+  // written guide — nothing signed is warmed up. The form records
+  // agreement; it does not assert legal enforceability. A signature
+  // applies to the exact text that was current when it was made: if
+  // the agreement or plan text changes afterwards, the signatures
+  // are cleared and the participants sign the updated version.
+  // --------------------------------------------------------------------------
+  // Two distinct signed documents (Jason, 2026-11-28), THREE attestations:
+  // the written guide carries "I agree to this guide" (the binding
+  // record); the conversation-time document carries BOTH "adequate time
+  // was given to discuss the guide's aspects" AND "the timings of the
+  // verbal conversation were gone over" (Jason, 2026-11-28 — the
+  // discussion plan's timed steps are a third thing e-signed, to confirm
+  // they were reviewed). Both documents are signed only at the end of
+  // the conversation (see the gating below), but they attest different things.
+  // NOTE (Jason, 2026-11-28): the playback gate (all signatures before
+  // Sentinel plays the scene) was NOT his requirement — it "might be
+  // good" but was not the point. No gate is implemented here; the Play
+  // buttons are ungated. The core requirement is the e-sign covering
+  // the timings, not the gate.
+  function negGuideSignatureStatement(isPlan) {
+    if (isPlan) return "By signing, I confirm that adequate time was given to discuss the aspects of the dry, precise written document, and that the timings of the verbal conversation (the timed steps in this document) were gone over, following this discussion plan.";
+    return setterIsModeration()
+      ? "By signing, I confirm I have read this dry, precise written discussion agreement and agree to its terms and ground rules."
+      : "By signing, I confirm I have read this dry, precise written negotiation guide and agree to its terms, limits, and safewords.";
+  }
+  function negGuideTodayISO() {
+    var d = new Date();
+    var mm = String(d.getMonth() + 1).padStart(2, "0");
+    var dd = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + mm + "-" + dd;
+  }
+  function negGuideNowStamp() {
+    var d = new Date();
+    return d.toLocaleDateString() + " " + d.toLocaleTimeString();
+  }
+  // Conversation-complete gating (Jason, 2026-11-28): the e-signature is
+  // the closing step of the conversation, not an "I agree" available any
+  // time. The signature unlocks when the discussion plan has played
+  // through in Scene Sentinel, or when the participants mark the
+  // conversation complete by hand (for talks held without the timer).
+  // The completion is keyed to the exact text it covers: if the plan or
+  // guide text changes afterwards, the completion is void and the
+  // conversation must be completed again for the updated text.
+  // Detection note: Sentinel's elapsed clock reads 0 when playback is
+  // off, so completion is caught while playing (elapsed at/past the
+  // last step's end) or, on stop, from the furthest elapsed observed
+  // while playing (within 2s of the end — one poll cycle of slack).
+  var negGuideConversationDoneKey = "";
+  var negGuidePlanMaxElapsed = 0;
+  function negGuidePlanKey() { return "plan:" + (negGuideOutputs.plan || ""); }
+  function negGuideGuideKey() {
+    var p = document.getElementById("negotiationPanel");
+    return "guide:" + (p ? (p.dataset.negotiationGuide || "") : "");
+  }
+  function negGuideIsConversationComplete() {
+    if (!negGuideConversationDoneKey) return false;
+    return negGuideConversationDoneKey === negGuidePlanKey() || negGuideConversationDoneKey === negGuideGuideKey();
+  }
+  function negGuideMarkConversationComplete(kind) {
+    negGuideConversationDoneKey = kind === "guide" ? negGuideGuideKey() : negGuidePlanKey();
+    refreshNegGuidePlanSignatures();
+    refreshNegGuideSignatures();
+  }
+  function negGuideCheckPlanPlayedThrough(st) {
+    if (!st || typeof negGuideOutputs === "undefined" || !negGuideOutputs || !negGuideOutputs.plan || !negGuideOutputs.plan.trim()) return;
+    if (negGuideIsConversationComplete()) return;
+    var planText = negGuideOutputs.plan.trim();
+    var queued = (st.queuedText || "").trim();
+    if (queued !== planText) { negGuidePlanMaxElapsed = 0; return; }
+    if (!st.steps || !st.steps.length) return;
+    var lastEnd = st.steps[st.steps.length - 1].end;
+    if (st.on) {
+      if (st.elapsedSec > negGuidePlanMaxElapsed) negGuidePlanMaxElapsed = st.elapsedSec;
+      if (st.elapsedSec >= lastEnd) {
+        negGuideConversationDoneKey = negGuidePlanKey();
+        negGuidePlanMaxElapsed = 0;
+        refreshNegGuidePlanSignatures();
+        refreshNegGuideSignatures();
+      }
+    } else if (negGuidePlanMaxElapsed > 0 && negGuidePlanMaxElapsed >= lastEnd - 2) {
+      // Playback stopped after reaching (within 2s of) the end — the
+      // conversation ran through to its closing step.
+      negGuideConversationDoneKey = negGuidePlanKey();
+      negGuidePlanMaxElapsed = 0;
+      refreshNegGuidePlanSignatures();
+      refreshNegGuideSignatures();
+    }
+  }
+  // Scene consent gate — PER-PROFILE (Jason, 2026-11-28, RULING,
+  // supersedes the earlier per-form OR gate): EACH participant must have
+  // signed ONE OR THE OTHER form — the written guide (form 1) OR the
+  // conversation record (form 2: conversation-time attestation + the
+  // timings gone over). The scene unlocks when EVERY profile has signed
+  // at least one form. This is NOT "either form signed by all" — it is
+  // "each person signed something." The girl (or the shyest/most
+  // reserved one) can do the verbal going-over privately and sign the
+  // conversation record, while others separately sign the written guide.
+  // The verbal going-over itself does not require other participants to
+  // be present — the conversation record can be signed by one person
+  // after a private/one-on-one verbal going-over. The gate applies to
+  // playing the SCENE (play guide) only, not to the discussion plan
+  // (the conversation itself — gating it would deadlock, since the
+  // signatures happen at its end), and not to moderation plans (which
+  // are discussions, not scenes). If there is no written guide (no
+  // negotiation happened), there is nothing to sign and the gate does
+  // not block.
+  function negGuideSceneUnlockState() {
+    var names = (typeof negGuideParticipantNames === "function") ? negGuideParticipantNames() : [];
+    var guideState = (typeof negGuideSigState !== "undefined" && negGuideSigState) || {};
+    var planState = (typeof negGuidePlanSigState !== "undefined" && negGuidePlanSigState) || {};
+    if (!names.length) return { unlocked: true, names: [], perProfile: [], missing: [] };
+    var perProfile = names.map(function(n) {
+      var guideSigned = !!guideState[n];
+      var planSigned = !!planState[n];
+      return {
+        name: n,
+        guideSigned: guideSigned,
+        planSigned: planSigned,
+        signed: guideSigned || planSigned,
+        form: guideSigned ? (planSigned ? "both" : "guide") : (planSigned ? "plan" : "none")
+      };
+    });
+    var missing = perProfile.filter(function(p) { return !p.signed; });
+    return { unlocked: missing.length === 0, names: names, perProfile: perProfile, missing: missing };
+  }
+  // Signed PDFs (Jason, 2026-11-28): two signed documents — the written
+  // guide (the agreement + the agreed plan) and the conversation-time
+  // attestation. Generated as genuine PDFs with the app's existing
+  // lazy-loaded jsPDF (vendor/jspdf.umd.min.js, already used by the map
+  // export) — no new dependency was added. The .txt download remains as
+  // a fallback. jsPDF's built-in fonts use WinAnsi, so text is
+  // sanitised: pair/arrow/check/star glyphs the font lacks are mapped
+  // to plain equivalents, anything else outside WinAnsi becomes "?".
+  var NEG_GUIDE_PDF_WINANSI = {};
+  [0x20AC,0x201A,0x0192,0x201E,0x2026,0x2020,0x2021,0x02C6,0x2030,0x0160,0x2039,0x0152,0x017D,0x2018,0x2019,0x201C,0x201D,0x2022,0x2013,0x2014,0x02DC,0x2122,0x0161,0x203A,0x0153,0x017E,0x0178].forEach(function(cp) { NEG_GUIDE_PDF_WINANSI[cp] = true; });
+  function negGuidePdfSafeText(s) {
+    var map = { "⋈": "X", "⊙": "O", "⊖": "-", "✓": "[x]", "★": "*", "☁": "", "○": "o" };
+    return String(s == null ? "" : s).split("").map(function(ch) {
+      if (map[ch]) return map[ch];
+      var cp = ch.charCodeAt(0);
+      if (cp < 0x80) return ch;
+      if (cp >= 0xA0 && cp <= 0xFF) return ch;
+      if (NEG_GUIDE_PDF_WINANSI[cp]) return ch;
+      return "?";
+    }).join("");
+  }
+  async function negGuideBuildSignedPdf(opts) {
+    try {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        if (typeof window.__loadPdfLibs !== "function") throw new Error("PDF library is not available in this app.");
+        await window.__loadPdfLibs();
+      }
+      if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("PDF library did not load.");
+      var JsPDF = window.jspdf.jsPDF;
+      var doc = new JsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
+      var pageW = 210, pageH = 297, margin = 18, maxW = pageW - margin * 2, y = margin;
+      function ensureSpace(need) {
+        if (y + need > pageH - margin) { doc.addPage(); y = margin; }
+      }
+      function writeLines(text, fontSize, lineH, bold) {
+        doc.setFont("helvetica", bold ? "bold" : "normal");
+        doc.setFontSize(fontSize);
+        String(text || "").split(/\r?\n/).forEach(function(raw) {
+          var line = negGuidePdfSafeText(raw).trim();
+          if (!line) { y += lineH * 0.6; return; }
+          doc.splitTextToSize(line, maxW).forEach(function(l) {
+            ensureSpace(lineH + 1);
+            doc.text(l, margin, y);
+            y += lineH;
+          });
+        });
+      }
+      doc.setFont("helvetica", "bold"); doc.setFontSize(16);
+      ensureSpace(10);
+      doc.text(negGuidePdfSafeText(opts.title), margin, y); y += 10;
+      // DRAFT marker (Jason, 2026-11-28): the ungated "Download PDFs"
+      // option must never be mistaken for the final signed record. A
+      // document that is not fully signed gets a bold red DRAFT line
+      // right under the title, so it is the first thing seen. The
+      // signed path passes no draft flag, so its output is unchanged.
+      if (opts.draft) {
+        doc.setFont("helvetica", "bold"); doc.setFontSize(13);
+        doc.setTextColor(180, 0, 0);
+        ensureSpace(10);
+        doc.text(negGuidePdfSafeText("DRAFT — NOT FULLY SIGNED"), margin, y); y += 9;
+        doc.setTextColor(0, 0, 0);
+      }
+      if (opts.subtitle) {
+        writeLines(opts.subtitle, 11, 6, false);
+        y += 3;
+      }
+      // The body. For the conversation-time document the body is the
+      // timed conversation script, headed as the timings that were gone
+      // over (Jason, 2026-11-28 — the timings are a third e-signed
+      // thing). For the written guide the body is the agreement itself.
+      if (opts.bodyHeading) {
+        ensureSpace(10);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(12);
+        doc.text(negGuidePdfSafeText(opts.bodyHeading), margin, y); y += 8;
+      }
+      // The written guide itself (the dry, precise agreement).
+      writeLines(opts.bodyText, 10, 5.5, false);
+      // The agreed plan (Jason, 2026-11-28): the Play guide timings and
+      // prompts, written up as WHAT AGREED HAPPENED — the agreed plan
+      // recorded in the signed document. Only the written-guide PDF
+      // carries it; the conversation-time PDF stays the attestation.
+      // If no play guide was generated, say so rather than inventing one.
+      if (opts.agreedPlan !== undefined && opts.agreedPlan !== null) {
+        y += 6;
+        ensureSpace(12);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(12);
+        doc.text("Agreed plan — what was agreed to happen", margin, y); y += 8;
+        if (opts.agreedPlan) {
+          writeLines(opts.agreedPlan, 10, 5.5, false);
+        } else {
+          doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+          ensureSpace(6);
+          doc.text("No play guide generated yet.", margin, y); y += 6;
+        }
+      }
+      // Signatures.
+      y += 6;
+      ensureSpace(20);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(12);
+      doc.text("Signatures", margin, y); y += 8;
+      writeLines(opts.statement, 10, 6, false);
+      y += 3;
+      if (opts.draft) {
+        // The draft states its own status plainly, so a partially
+        // signed PDF can never pass as the final record.
+        writeLines("This document is a draft — not all participants have signed yet. It is not the final signed record.", 10, 6, false);
+        y += 3;
+      }
+      if (!(opts.names || []).length) {
+        // Only reachable on the draft path: the signed path requires
+        // names (allSigned needs participants).
+        writeLines("No participants selected — no signatures recorded.", 10, 6, false);
+      }
+      (opts.names || []).forEach(function(n) {
+        var s = (opts.state || {})[n];
+        var line = s ? (n + " — " + s.typed + ", signed " + s.date + " " + s.stamp) : (n + " — not signed");
+        writeLines(line, 10, 6, false);
+      });
+      y += 5;
+      ensureSpace(6);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9);
+      doc.text("This form records agreement; it does not assert legal enforceability.", margin, y);
+      doc.save(opts.filename);
+      return true;
+    } catch (err) {
+      console.error("[Negotiation Guide PDF Error]", err);
+      if (opts.statusEl) opts.statusEl.textContent = "PDF failed: " + (err.message || "could not generate the PDF") + ". Use Download .txt instead.";
+      return false;
+    }
+  }
+  function negGuideAgreedPlanText() {
+    // The generated Play guide (timed steps + prompts) as the agreed
+    // plan. For moderation skins this is the moderation plan — the same
+    // panel holds it. The stored dataset copy is the PROMPT, not the
+    // agreed plan, so only the generated text counts.
+    var t = "";
+    try {
+      var gt = (typeof guideText !== "undefined" && guideText) ? guideText.value : "";
+      t = (gt || "").trim();
+    } catch (_) { t = ""; }
+    return t;
+  }
+  function negGuideSignedPdfFilename(suffix) {
+    return negGuideSignedFilename(suffix).replace(/\.txt$/, ".pdf");
+  }
+  // "Download PDFs" (Jason, 2026-11-28): ONE ungated action that
+  // downloads BOTH PDFs — the written guide and the conversation
+  // record — whether or not everyone has signed. The per-document
+  // signed-record buttons stay gated on full signing for that
+  // document; this one never is, so the PDFs can be reviewed, printed,
+  // or signed offline before signing is complete. Each PDF honestly
+  // reflects its own signature state, reusing the existing
+  // per-participant signature records (negGuideSigState /
+  // negGuidePlanSigState): fully signed for that document → the signed
+  // record, same content and filename as the gated download; not
+  // fully signed → marked DRAFT in the title area, in the Signatures
+  // section, and in the filename, with a per-participant signed /
+  // not-signed list, so a partial PDF can never be mistaken for the
+  // final record. A document with no content yet (no guide built, or
+  // no discussion plan generated) is skipped and named in the status
+  // line instead of downloaded empty.
+  async function negGuideDownloadBothPdfs() {
+    var btn = negGuideDownloadPdfsBtn;
+    var statusEl = document.getElementById("negotiationGuideStatus");
+    var panel = document.getElementById("negotiationPanel");
+    var guideText = panel ? (panel.dataset.negotiationGuide || "") : "";
+    var planText = negGuideOutputs.plan || "";
+    var names = negGuideParticipantNames();
+    var subtitle = names.length ? (names.join(" + ") + " · " + negGuideTodayISO()) : negGuideTodayISO();
+    var guideAllSigned = names.length > 0 && names.every(function(n) { return Boolean(negGuideSigState[n]); });
+    var planAllSigned = names.length > 0 && names.every(function(n) { return Boolean(negGuidePlanSigState[n]); });
+    if (btn) btn.disabled = true;
+    if (statusEl) statusEl.textContent = "Generating PDFs…";
+    var downloaded = [];
+    var missing = [];
+    var anyFailed = false;
+    if (guideText.trim()) {
+      var guideOk = await negGuideBuildSignedPdf({
+        title: setterIsModeration() ? "Discussion Agreement" : "Negotiation Guide",
+        subtitle: subtitle,
+        bodyText: guideText,
+        agreedPlan: negGuideAgreedPlanText(),
+        statement: negGuideSignatureStatement(false),
+        names: names,
+        state: negGuideSigState,
+        draft: !guideAllSigned,
+        filename: negGuideSignedPdfFilename(setterIsModeration()
+          ? (guideAllSigned ? "signed-discussion-agreement" : "draft-discussion-agreement")
+          : (guideAllSigned ? "signed-negotiation-guide" : "draft-negotiation-guide")),
+        statusEl: statusEl
+      });
+      if (guideOk) downloaded.push(guideAllSigned ? "signed guide" : "guide (draft)");
+      else anyFailed = true;
+    } else {
+      missing.push("negotiation guide");
+    }
+    if (planText.trim()) {
+      var planOk = await negGuideBuildSignedPdf({
+        title: "Conversation Time Attestation",
+        subtitle: subtitle,
+        bodyHeading: "Timed conversation script — the timings gone over",
+        bodyText: planText,
+        statement: negGuideSignatureStatement(true),
+        names: names,
+        state: negGuidePlanSigState,
+        draft: !planAllSigned,
+        filename: negGuideSignedPdfFilename(planAllSigned ? "conversation-time-attestation" : "draft-conversation-time-attestation"),
+        statusEl: statusEl
+      });
+      if (planOk) downloaded.push(planAllSigned ? "conversation record (signed)" : "conversation record (draft)");
+      else anyFailed = true;
+    } else {
+      missing.push("discussion plan");
+    }
+    if (btn) btn.disabled = false;
+    // On a generation failure the builder's specific error stays
+    // visible (do not overwrite it with a summary).
+    if (statusEl && !anyFailed) {
+      if (!downloaded.length) {
+        statusEl.textContent = "Nothing to download yet — build the negotiation guide first, then generate the discussion plan.";
+      } else {
+        statusEl.textContent = "Downloaded " + downloaded.join(" + ") + (missing.length
+          ? (missing[0] === "discussion plan" ? ". No discussion plan yet — generate one to include it." : ". No negotiation guide yet.")
+          : ".");
+      }
+    }
+  }
+  function negGuideCaptureSigInputs(container) {
+    var prev = {};
+    if (!container) return prev;
+    var rows = container.querySelectorAll("[data-sig-row]");
+    rows.forEach(function(row) {
+      var name = row.getAttribute("data-sig-row") || "";
+      var typed = row.querySelector("[data-sig-typed]");
+      var date = row.querySelector("[data-sig-date]");
+      if (name) prev[name] = { typed: typed ? typed.value : "", date: date ? date.value : "" };
+    });
+    return prev;
+  }
+  function renderNegGuideSignatureBlock(container, opts) {
+    if (!container) return;
+    var names = opts.names || [];
+    var state = opts.state || {};
+    var prev = negGuideCaptureSigInputs(container);
+    container.innerHTML = "";
+    var title = document.createElement("h4");
+    title.textContent = opts.title;
+    title.style.cssText = "margin: 0 0 6px 0; color: #e2e8f0; font-size: 14px; font-weight: 700;";
+    container.appendChild(title);
+    var stmt = document.createElement("p");
+    stmt.textContent = opts.statement;
+    stmt.style.cssText = "font-size: 12px; color: #cbd5e1; margin: 0 0 10px 0;";
+    container.appendChild(stmt);
+    if (!names.length) {
+      var empty = document.createElement("p");
+      empty.textContent = "Select two profiles in Scene Setter to sign.";
+      empty.style.cssText = "font-size: 12px; color: #94a3b8; margin: 0;";
+      container.appendChild(empty);
+      return;
+    }
+    if (opts.locked) {
+      // The signature is the closing step: it opens only once the
+      // conversation is complete (plan played through in Scene
+      // Sentinel, or marked complete by hand). Show the statement and
+      // the way to complete — no sign inputs yet.
+      var lockNote = document.createElement("p");
+      lockNote.textContent = opts.lockedNote || "Sign at the end of the conversation — play the discussion plan in Scene Sentinel, or mark the conversation complete below.";
+      lockNote.style.cssText = "font-size: 12px; color: #fbbf24; margin: 0 0 10px 0;";
+      container.appendChild(lockNote);
+      var markBtn = document.createElement("button");
+      markBtn.type = "button";
+      markBtn.textContent = "Mark conversation complete";
+      markBtn.className = "action-btn primary";
+      markBtn.style.cssText = "padding: 6px 14px; font-size: 13px; margin-bottom: 10px;";
+      markBtn.addEventListener("click", function() {
+        if (typeof opts.onMarkComplete === "function") opts.onMarkComplete();
+      });
+      container.appendChild(markBtn);
+      var lockLegal = document.createElement("p");
+      lockLegal.textContent = "This form records agreement; it does not assert legal enforceability.";
+      lockLegal.style.cssText = "font-size: 11px; color: #94a3b8; margin: 0;";
+      container.appendChild(lockLegal);
+      return;
+    }
+    var list = document.createElement("div");
+    list.style.cssText = "display: flex; flex-direction: column; gap: 8px;";
+    names.forEach(function(name) {
+      var signed = state[name] || null;
+      var row = document.createElement("div");
+      row.setAttribute("data-sig-row", name);
+      row.style.cssText = "display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 10px; background: rgba(15, 23, 42, 0.6); border: 1px solid #334155; border-radius: 6px;";
+      var who = document.createElement("span");
+      who.textContent = name;
+      who.style.cssText = "font-size: 13px; font-weight: 600; color: #f8fafc; min-width: 90px;";
+      row.appendChild(who);
+      if (signed) {
+        var done = document.createElement("span");
+        done.textContent = "Signed ✓ " + signed.typed + " · " + signed.date + " · " + signed.stamp;
+        done.style.cssText = "font-size: 12px; color: #4ade80; flex: 1;";
+        row.appendChild(done);
+        var undo = document.createElement("button");
+        undo.type = "button";
+        undo.textContent = "Undo";
+        undo.className = "action-btn";
+        undo.style.cssText = "padding: 4px 10px; font-size: 12px;";
+        undo.addEventListener("click", function() {
+          delete state[name];
+          renderNegGuideSignatureBlock(container, opts);
+        });
+        row.appendChild(undo);
+      } else {
+        var typedInput = document.createElement("input");
+        typedInput.type = "text";
+        typedInput.setAttribute("data-sig-typed", "");
+        typedInput.placeholder = "Type full name to sign";
+        typedInput.value = (prev[name] && prev[name].typed) || "";
+        typedInput.autocomplete = "off";
+        typedInput.style.cssText = "flex: 1 1 160px; min-width: 140px; padding: 6px 10px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-size: 13px;";
+        row.appendChild(typedInput);
+        var dateInput = document.createElement("input");
+        dateInput.type = "date";
+        dateInput.setAttribute("data-sig-date", "");
+        dateInput.value = (prev[name] && prev[name].date) || negGuideTodayISO();
+        dateInput.style.cssText = "padding: 6px 8px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-size: 13px;";
+        row.appendChild(dateInput);
+        var signBtn = document.createElement("button");
+        signBtn.type = "button";
+        signBtn.textContent = "Sign";
+        signBtn.className = "action-btn primary";
+        signBtn.style.cssText = "padding: 6px 14px; font-size: 13px;";
+        signBtn.addEventListener("click", function() {
+          var typed = (typedInput.value || "").trim();
+          if (!typed) {
+            typedInput.focus();
+            if (opts.statusEl) opts.statusEl.textContent = "Type your full name to sign.";
+            return;
+          }
+          state[name] = { typed: typed, date: dateInput.value || negGuideTodayISO(), stamp: negGuideNowStamp() };
+          renderNegGuideSignatureBlock(container, opts);
+        });
+        row.appendChild(signBtn);
+      }
+      list.appendChild(row);
+    });
+    container.appendChild(list);
+    var allSigned = names.length > 0 && names.every(function(n) { return Boolean(state[n]); });
+    var foot = document.createElement("div");
+    foot.style.cssText = "display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px;";
+    if (allSigned) {
+      var banner = document.createElement("span");
+      banner.textContent = "Signed — all participants.";
+      banner.style.cssText = "font-size: 12px; font-weight: 700; color: #4ade80;";
+      foot.appendChild(banner);
+    }
+    var dlBtn = document.createElement("button");
+    dlBtn.type = "button";
+    dlBtn.textContent = opts.downloadLabel;
+    dlBtn.className = "action-btn primary";
+    dlBtn.style.cssText = "padding: 6px 12px; font-size: 12px;";
+    dlBtn.disabled = !allSigned;
+    dlBtn.style.opacity = allSigned ? "1" : "0.5";
+    dlBtn.addEventListener("click", function() {
+      var text = (typeof opts.getDocText === "function" ? opts.getDocText() : "") || "";
+      if (!text.trim()) return;
+      var sigLines = names.map(function(n) {
+        var s = state[n];
+        return s ? (s.typed + " — signed " + s.date + " " + s.stamp) : (n + " — not signed");
+      });
+      var full = text.trim() + "\n\nSIGNATURES\n" + opts.statement + "\n" + sigLines.join("\n") + "\nThis form records agreement; it does not assert legal enforceability.\n";
+      var blob = new Blob([full], { type: "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = opts.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 0);
+      if (opts.statusEl) opts.statusEl.textContent = "Signed document downloaded.";
+    });
+    foot.appendChild(dlBtn);
+    // Signed PDF (Jason, 2026-11-28): a genuine PDF of the signed
+    // document, built with the app's existing lazy-loaded jsPDF. Gated
+    // on all signatures like the .txt download; the .txt stays as fallback.
+    if (typeof opts.getPdfDoc === "function" && opts.pdfFilename) {
+      var pdfBtn = document.createElement("button");
+      pdfBtn.type = "button";
+      pdfBtn.textContent = opts.pdfLabel || "Download signed PDF (.pdf)";
+      pdfBtn.className = "action-btn primary";
+      pdfBtn.style.cssText = "padding: 6px 12px; font-size: 12px; background: #059669;";
+      pdfBtn.disabled = !allSigned;
+      pdfBtn.style.opacity = allSigned ? "1" : "0.5";
+      pdfBtn.addEventListener("click", async function() {
+        pdfBtn.disabled = true;
+        if (opts.statusEl) opts.statusEl.textContent = "Generating signed PDF…";
+        var doc = opts.getPdfDoc();
+        var ok = await negGuideBuildSignedPdf({
+          title: doc.title,
+          subtitle: doc.subtitle,
+          bodyHeading: doc.bodyHeading,
+          bodyText: doc.bodyText,
+          agreedPlan: doc.agreedPlan,
+          statement: opts.statement,
+          names: names,
+          state: state,
+          filename: opts.pdfFilename,
+          statusEl: opts.statusEl
+        });
+        pdfBtn.disabled = !allSigned;
+        if (ok && opts.statusEl) opts.statusEl.textContent = "Signed PDF downloaded.";
+      });
+      foot.appendChild(pdfBtn);
+    }
+    var note = document.createElement("span");
+    note.textContent = "This form records agreement; it does not assert legal enforceability.";
+    note.style.cssText = "font-size: 11px; color: #94a3b8;";
+    foot.appendChild(note);
+    container.appendChild(foot);
+  }
+  function negGuideSignedFilename(suffix) {
+    var ids = negGuideParticipantIds();
+    return negGuideSkinPrefix() + "-" + (ids.length ? ids.join("-") : "scene") + "-" + suffix + ".txt";
+  }
+  function refreshNegGuideSignatures() {
+    if (!negGuideSigSection) return;
+    var names = negGuideParticipantNames();
+    var panel = document.getElementById("negotiationPanel");
+    var guideText = panel ? (panel.dataset.negotiationGuide || "") : "";
+    var key = names.join(" + ");
+    var docChanged = guideText !== negGuideLastGuideText;
+    if (docChanged) {
+      // The agreement text changed — earlier signatures no longer apply,
+      // and a completion keyed to the old text is void.
+      if (negGuideConversationDoneKey === "guide:" + negGuideLastGuideText) negGuideConversationDoneKey = "";
+      Object.keys(negGuideSigState).forEach(function(n) { delete negGuideSigState[n]; });
+      negGuideLastGuideText = guideText;
+    }
+    var complete = negGuideIsConversationComplete();
+    var completeChanged = negGuideConversationDoneKey !== negGuideLastCompleteKey;
+    if (key === negGuideLastSigNames && !docChanged && !completeChanged && negGuideSigSection.children.length) return;
+    negGuideLastSigNames = key;
+    negGuideLastCompleteKey = negGuideConversationDoneKey;
+    Object.keys(negGuideSigState).forEach(function(n) {
+      if (names.indexOf(n) < 0) delete negGuideSigState[n];
+    });
+    renderNegGuideSignatureBlock(negGuideSigSection, {
+      title: setterIsModeration() ? "Sign the discussion agreement" : "Sign the negotiation guide",
+      statement: negGuideSignatureStatement(false),
+      locked: !complete,
+      lockedNote: "Sign at the end of the conversation — play the discussion plan in Scene Sentinel, or mark the conversation complete below.",
+      onMarkComplete: function() { negGuideMarkConversationComplete("guide"); },
+      names: names,
+      getDocText: function() {
+        var p = document.getElementById("negotiationPanel");
+        return p ? (p.dataset.negotiationGuide || "") : "";
+      },
+      filename: negGuideSignedFilename(setterIsModeration() ? "signed-discussion-agreement" : "signed-negotiation-guide"),
+      downloadLabel: setterIsModeration() ? "Download signed discussion agreement" : "Download signed negotiation guide",
+      getPdfDoc: function() {
+        var p = document.getElementById("negotiationPanel");
+        return {
+          title: setterIsModeration() ? "Discussion Agreement" : "Negotiation Guide",
+          subtitle: names.join(" + ") + " · " + negGuideTodayISO(),
+          bodyText: p ? (p.dataset.negotiationGuide || "") : "",
+          agreedPlan: negGuideAgreedPlanText()
+        };
+      },
+      pdfFilename: negGuideSignedPdfFilename(setterIsModeration() ? "signed-discussion-agreement" : "signed-negotiation-guide"),
+      pdfLabel: "Download signed guide PDF (.pdf)",
+      state: negGuideSigState,
+      statusEl: document.getElementById("negotiationGuideStatus")
+    });
+  }
+  function refreshNegGuidePlanSignatures() {
+    if (!negGuidePlanSigSection) return;
+    var names = negGuideParticipantNames();
+    var planText = negGuideOutputs.plan || "";
+    if (!planText.trim() || !names.length) {
+      negGuidePlanSigSection.hidden = true;
+      return;
+    }
+    var planChanged = planText !== negGuideLastPlanText;
+    if (planChanged) {
+      // The plan text changed — earlier signatures no longer apply, and
+      // a completion keyed to the old text is void.
+      if (negGuideConversationDoneKey === "plan:" + negGuideLastPlanText) negGuideConversationDoneKey = "";
+      Object.keys(negGuidePlanSigState).forEach(function(n) { delete negGuidePlanSigState[n]; });
+      negGuidePlanMaxElapsed = 0;
+      negGuideLastPlanText = planText;
+    }
+    var complete = negGuideIsConversationComplete();
+    var completeChanged = negGuideConversationDoneKey !== negGuideLastCompleteKey;
+    var key = names.join(" + ");
+    if (key === negGuidePlanSigNames && !planChanged && !completeChanged && negGuidePlanSigSection.children.length && !negGuidePlanSigSection.hidden) return;
+    negGuidePlanSigNames = key;
+    negGuideLastCompleteKey = negGuideConversationDoneKey;
+    Object.keys(negGuidePlanSigState).forEach(function(n) {
+      if (names.indexOf(n) < 0) delete negGuidePlanSigState[n];
+    });
+    negGuidePlanSigSection.hidden = false;
+    renderNegGuideSignatureBlock(negGuidePlanSigSection, {
+      title: "Sign the discussion plan",
+      statement: negGuideSignatureStatement(true),
+      locked: !complete,
+      lockedNote: "Sign at the end of the conversation — play this discussion plan in Scene Sentinel, or mark the conversation complete below.",
+      onMarkComplete: function() { negGuideMarkConversationComplete("plan"); },
+      names: names,
+      getDocText: function() { return negGuideOutputs.plan || ""; },
+      filename: negGuideSignedFilename("signed-discussion-plan"),
+      downloadLabel: "Download signed discussion plan",
+      getPdfDoc: function() {
+        return {
+          title: "Conversation Time Attestation",
+          subtitle: names.join(" + ") + " · " + negGuideTodayISO(),
+          bodyHeading: "Timed conversation script — the timings gone over",
+          bodyText: negGuideOutputs.plan || ""
+        };
+      },
+      pdfFilename: negGuideSignedPdfFilename("conversation-time-attestation"),
+      pdfLabel: "Download conversation-time PDF (.pdf)",
+      state: negGuidePlanSigState,
+      statusEl: negGuideStatus
+    });
+  }
+
+  // Negotiation guide panel init: default provider to the play guide
+  // panel's provider, then load the shared saved key.
+  try {
+    if (negGuideProviderSelect && providerSelect) negGuideProviderSelect.value = providerSelect.value;
+  } catch (_) { __sxErrLog("03-setter-ai-byok:1446", _); }
+  core.bindKeyControls(negGuideKeyCtx);
+  negGuideLoadSavedKey();
+  try {
+    if (negGuideModelSelect && modelSelect && modelSelect.value) {
+      for (var nmi = 0; nmi < negGuideModelSelect.options.length; nmi++) {
+        if (negGuideModelSelect.options[nmi].value === modelSelect.value) { negGuideModelSelect.value = modelSelect.value; break; }
+      }
+    }
+  } catch (_) { __sxErrLog("03-setter-ai-byok:1455", _); }
+  negGuideSetMode("plan");
+  refreshNegGuideSignatures();
+  setInterval(function() { refreshNegGuideSignatures(); }, 1000);
+
+  window.addEventListener("storage", function() {
+    loadSavedKey();
+    setterSyncGenerateLabel();
+    negGuideLoadSavedKey();
+    negGuideSyncGenerateLabel();
+  });
+  var negDialog = document.getElementById("negotiationDialog");
+  if (negDialog) {
+    negDialog.addEventListener("click", function() {
+      setterSyncGenerateLabel();
+      refreshNegGuideSignatures();
+    });
+  }
 });
 
