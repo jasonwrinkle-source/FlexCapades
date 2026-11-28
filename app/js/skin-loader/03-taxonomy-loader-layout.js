@@ -131,10 +131,7 @@
     if (t.note) topic.note = t.note;
     if (t.poleReading) topic.poleReading = t.poleReading;
     if (Array.isArray(t.poleEnemies)) topic.poleEnemies = t.poleEnemies;
-    Object.defineProperty(topic, "toString", {
-      value: function () { return this.name; },
-      enumerable: false
-    });
+    window.__sxAttachTopicToString(topic);
     return topic;
   }
   function topicDetailRow(t) {
@@ -428,10 +425,7 @@
       (list || []).forEach(function (t) {
         if (!t || typeof t !== "object" || sxRestoredTopics.has(t)) return;
         sxRestoredTopics.add(t);
-        Object.defineProperty(t, "toString", {
-          value: function () { return this.name; },
-          enumerable: false
-        });
+        window.__sxAttachTopicToString(t);
       });
     }
     cats.forEach(function (c) {

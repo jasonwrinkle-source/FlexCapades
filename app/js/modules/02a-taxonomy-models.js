@@ -568,7 +568,7 @@ var TAXONOMY_CATEGORIES = [];
                 if (!(subs.length) && category.topicDetails && Object.keys(category.topicDetails).length) {
                     (category.topics || []).forEach(topic => {
                         if (!topic || "object" != typeof topic) return;
-                        Object.defineProperty(topic, "toString", { value() { return this.name; }, enumerable: false });
+                        window.__sxAttachTopicToString(topic);
                     });
                     return;
                 }
@@ -586,7 +586,7 @@ var TAXONOMY_CATEGORIES = [];
                 category.topicDetails = details;
                 (category.topics || []).forEach(topic => {
                     if (!topic || "object" != typeof topic || topic.toString && topic.toString() === topic.name) return;
-                    Object.defineProperty(topic, "toString", { value() { return this.name; }, enumerable: false });
+                    window.__sxAttachTopicToString(topic);
                 });
             }
             function loadTaxonomy() {
