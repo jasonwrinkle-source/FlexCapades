@@ -63,7 +63,7 @@
                 eo = null;
                 to = !0;
                 if (sxSingleTapTimeout) {
-                    try { window.clearTimeout(sxSingleTapTimeout); } catch (_) {}
+                    try { window.clearTimeout(sxSingleTapTimeout); } catch (_) { __sxErrLog("06-1-map-widget-gesture:66", _); }
                 }
                 sxSingleTapTimeout = window.setTimeout(() => {
                     to = !1;
@@ -83,7 +83,7 @@
                 // so the click that follows this pointerup is swallowed.
                 if (sxMapAnnealChord(e)) {
                     if (sxPendingNodeTapTimer) {
-                        try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                        try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:86", _); }
                         sxPendingNodeTapTimer = null;
                     }
                     sxLastNodeTapTime = 0;
@@ -111,7 +111,7 @@
                 if ((isKnownNode || sid) && isDouble) {
                     // Double tap / click opens the sheet for ALL nodes (category, subcategory, kink/topic)
                     if (sxPendingNodeTapTimer) {
-                        try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                        try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:114", _); }
                         sxPendingNodeTapTimer = null;
                     }
                     sxClearPlacardTimer();
@@ -133,7 +133,7 @@
                 sxLastNodeTapY = e.clientY;
 
                 if (sxPendingNodeTapTimer) {
-                    try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                    try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:136", _); }
                     sxPendingNodeTapTimer = null;
                 }
                 // Single tap navigates / selects and animates camera focus
@@ -503,7 +503,7 @@
             // previous-rated count is the burst's first (pre-write) count.
             if (sxWidgetWheelPending) {
                 sxWidgetWheelPending.topicId = topicId;
-                try { window.clearTimeout(sxWidgetWheelPending.timer); } catch (_) {}
+                try { window.clearTimeout(sxWidgetWheelPending.timer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:506", _); }
             } else {
                 sxWidgetWheelPending = { topicId, prevRated, timer: 0 };
             }
@@ -656,7 +656,7 @@
         function sxOpenTopicNote(id, x, y, focusNote) {
             if (!id || "function" != typeof sxOpenMarkPlacard) return;
             if (sxPendingNodeTapTimer) {
-                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:659", _); }
                 sxPendingNodeTapTimer = null;
             }
             window.__sxStopFocusZoom && window.__sxStopFocusZoom();
@@ -665,7 +665,7 @@
         }
         function sxShowTopicTip(id, x, y, pointerType, fromEl) {
             if (sxPendingNodeTapTimer) {
-                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:668", _); }
                 sxPendingNodeTapTimer = null;
             }
             window.__sxStopFocusZoom && window.__sxStopFocusZoom();

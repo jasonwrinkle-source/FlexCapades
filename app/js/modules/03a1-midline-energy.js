@@ -87,10 +87,10 @@
                 var baked = null;
                 try { baked = sxTryBaked(); } catch (e) { baked = null; }
                 if (baked) {
-                    try { window.__sxLastBuildMode = "baked"; } catch (e2) {}
+                    try { window.__sxLastBuildMode = "baked"; } catch (e2) { __sxErrLog("03a1-midline-energy:90", e2); }
                     return baked;
                 }
-                try { window.__sxLastBuildMode = "solved"; } catch (e3) {}
+                try { window.__sxLastBuildMode = "solved"; } catch (e3) { __sxErrLog("03a1-midline-energy:93", e3); }
                 return sxSolveSpokeGeometry();
             },
             tidy(geo) {
@@ -239,7 +239,7 @@
             var settingsHash = null;
             try { settingsHash = (window.__SEXCAPADES_LAYOUT_TEST && typeof window.__SEXCAPADES_LAYOUT_TEST.hash === "function") ? window.__SEXCAPADES_LAYOUT_TEST.hash() : null; } catch (e) { settingsHash = null; }
             var skin = "sexcapades";
-            try { skin = window.__SX_ACTIVE_SKIN || "sexcapades"; } catch (e) {}
+            try { skin = window.__SX_ACTIVE_SKIN || "sexcapades"; } catch (e) { __sxErrLog("03a1-midline-energy:242", e); }
             return {
                 skin: skin,
                 solverVersion: SX_SOLVER_VERSION,
@@ -349,7 +349,7 @@
             try { pos = window.__SX_BAKED_POSITIONS || null; } catch (e) { return null; }
             if (!pos || !Array.isArray(pos.branches) || !pos.branches.length) return null;
             var skin = "sexcapades";
-            try { skin = window.__SX_ACTIVE_SKIN || "sexcapades"; } catch (e) {}
+            try { skin = window.__SX_ACTIVE_SKIN || "sexcapades"; } catch (e) { __sxErrLog("03a1-midline-energy:352", e); }
             if (pos.skin && pos.skin !== skin) return null;
             if (pos.solverVersion !== SX_SOLVER_VERSION) return null;
             if (scCtx) return null;
@@ -358,7 +358,7 @@
             try { fp = sxBakedFingerprint(); } catch (e) { return null; }
             var posFp = pos.fingerprint;
             if (fp && posFp && fp !== posFp) {
-                try { posFp = dkStableStringify(sxNormalizeFingerprintObj(JSON.parse(posFp))); } catch (e) {}
+                try { posFp = dkStableStringify(sxNormalizeFingerprintObj(JSON.parse(posFp))); } catch (e) { __sxErrLog("03a1-midline-energy:361", e); }
             }
             if (!fp || fp !== posFp) return null;
             return sxBuildBaked(pos);
@@ -384,7 +384,7 @@
                         type: "solver-midline",
                         event: "full-demoted-to-settle"
                     });
-                } catch (_) {}
+                } catch (_) { __sxErrLog("03a1-midline-energy:387", _); }
             }
             return sxSolverModeQuiet();
         }
@@ -695,7 +695,7 @@
                     if (!(Number.isFinite(need) && need > r)) break;
                     r = need;
                 }
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03a1-midline-energy:698", _); }
             return r;
         }
         function sxSccBuild(d) {

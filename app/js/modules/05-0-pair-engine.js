@@ -365,8 +365,8 @@
             } catch (err) {
                 __sxErrLog("sx-stamp-live", err);
             }
-            try { typeof sxKvHeat === "function" && sxKvHeat(gId); } catch (_) {}
-            try { window.SexcapadesEngine?.Map?.invalidateVault(gId); } catch (_) {}
+            try { typeof sxKvHeat === "function" && sxKvHeat(gId); } catch (_) { __sxErrLog("05-0-pair-engine:368", _); }
+            try { window.SexcapadesEngine?.Map?.invalidateVault(gId); } catch (_) { __sxErrLog("05-0-pair-engine:369", _); }
         }
         function sxGroupDependsOn(gId, targetId, seen) {
             if (!gId || !targetId) return !1;

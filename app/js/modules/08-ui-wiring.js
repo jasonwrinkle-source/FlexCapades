@@ -51,7 +51,7 @@ __sxInit(function () {
         var s = window.__sxAnalyticsSkin();
         if (s) return String(s).toLowerCase();
       }
-    } catch (e) {}
+    } catch (e) { __sxErrLog("08-ui-wiring:54", e); }
     return 'sexcapades';
   }
 
@@ -666,7 +666,7 @@ __sxInit(function () {
         var text = (err && (err.stack || err.message)) || String(err);
         pre.textContent = "[" + source + "] " + text;
       }
-    } catch (_) {}
+    } catch (_) { __sxErrLog("08-ui-wiring:669", _); }
   }
   var origErr = console.error;
   console.error = function () {
@@ -699,7 +699,7 @@ __sxInit(function () {
     if (tabs.scrollWidth <= tabs.clientWidth) return;
     var active = tabs.querySelector('.profile-tab-button[aria-selected="true"], .profile-tab-button.is-active, .sx-match-tab.is-active');
     if (active && active.scrollIntoView) {
-      try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+      try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { __sxErrLog("08-ui-wiring:702", e); }
     }
   }
   var pending = 0;

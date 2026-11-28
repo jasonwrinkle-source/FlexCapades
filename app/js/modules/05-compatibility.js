@@ -580,7 +580,7 @@
                 const briefEl = e.byId("sceneBrief");
                 if (briefEl) {
                     briefEl.hidden = !1;
-                    try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+                    try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("05-compatibility:583", _); }
                 }
             }("porn", sxScribeIsDiscussion() ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok"));
         }), e.byId("scribeExplicitness") && e.byId("scribeExplicitness").addEventListener("input", t => { const n = Math.min(5, Math.max(1, Number(t.currentTarget.value) || 4)), i = e.byId("scribeExplicitnessLabel"), lv = window.__SX_SCRIBE && window.__SX_SCRIBE.explicitness && window.__SX_SCRIBE.explicitness.levels ? window.__SX_SCRIBE.explicitness.levels : [ "Tame", "Suggestive", "Explicit", "Uninhibited", "Extreme" ]; i && (i.textContent = `${n} · ${lv[n - 1] || ""}`); }), e.byId("scribePageCount") && e.byId("scribePageCount").addEventListener("input", e => e.currentTarget.setCustomValidity("")),

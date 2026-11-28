@@ -85,7 +85,7 @@ __sxInit(function initSceneSetterAi() {
 
   function setterOpenAiPanel() {
     if (setterAiPanel) {
-      try { setterAiPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+      try { setterAiPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("03-setter-ai-byok:88", _); }
     }
     if (keyInput) keyInput.focus();
     setterSyncGenerateLabel();
@@ -170,7 +170,7 @@ __sxInit(function initSceneSetterAi() {
 
       try {
         guideContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } catch (_) {}
+      } catch (_) { __sxErrLog("03-setter-ai-byok:173", _); }
 
       var stopwatch = core.startStopwatch(guideStatus, "setterStopwatch", "setterStopwatchTime");
       activeAbortController = new AbortController();
@@ -329,7 +329,7 @@ __sxInit(function initSceneSetterAi() {
     openSentinelBtn.addEventListener("click", function() {
       var diag = document.getElementById("negotiationDialog");
       if (diag && typeof diag.close === "function") {
-        try { diag.close(); } catch (_) {}
+        try { diag.close(); } catch (_) { __sxErrLog("03-setter-ai-byok:332", _); }
       }
       if (typeof window.__sxOpenSentinel === "function") {
         window.__sxOpenSentinel();
@@ -348,7 +348,7 @@ __sxInit(function initSceneSetterAi() {
     // Conversation-complete detection: if the discussion plan played
     // through in Sentinel, the e-signature opens (end of conversation).
     if (typeof negGuideCheckPlanPlayedThrough === "function") {
-      try { negGuideCheckPlanPlayedThrough(st); } catch (_) {}
+      try { negGuideCheckPlanPlayedThrough(st); } catch (_) { __sxErrLog("03-setter-ai-byok:351", _); }
     }
 
     var mm = String(Math.floor(st.elapsedSec / 60)).padStart(2, "0");
@@ -418,7 +418,7 @@ __sxInit(function initSceneSetterAi() {
           if (pgPlayBtn) pgPlayBtn.title = hint;
         }
       }
-    } catch (_) {}
+    } catch (_) { __sxErrLog("03-setter-ai-byok:421", _); }
   }
 
   setInterval(syncSentinelPlayStatus, 500);
@@ -484,7 +484,7 @@ __sxInit(function initSceneSetterAi() {
       var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
       if (!negGuideKeyInput.value) negGuideKeyInput.value = stored;
       core.updateKeyUI(negGuideKeyStatus, prov, Boolean(stored), "discussion plan");
-    } catch (_) {}
+    } catch (_) { __sxErrLog("03-setter-ai-byok:487", _); }
   }
   function playRefreshKeyUILight() {
     if (!keyInput || !keyStatus) return;
@@ -493,7 +493,7 @@ __sxInit(function initSceneSetterAi() {
       var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
       if (!keyInput.value) keyInput.value = stored;
       core.updateKeyUI(keyStatus, prov, Boolean(stored), "play guide");
-    } catch (_) {}
+    } catch (_) { __sxErrLog("03-setter-ai-byok:496", _); }
   }
   function negGuideLoadSavedKey() {
     core.loadSavedKey(negGuideKeyCtx);
@@ -702,7 +702,7 @@ __sxInit(function initSceneSetterAi() {
         negGuidePlanSigNames = "";
         negGuidePlanSigState = {};
       }
-      try { negGuideContainer.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+      try { negGuideContainer.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("03-setter-ai-byok:705", _); }
       var stopwatch = core.startStopwatch(negGuideStatus, "negGuideStopwatch", "negGuideStopwatchTime");
       negGuideAbortController = new AbortController();
       var fetchTimer = setTimeout(function() {
@@ -1443,7 +1443,7 @@ __sxInit(function initSceneSetterAi() {
   // panel's provider, then load the shared saved key.
   try {
     if (negGuideProviderSelect && providerSelect) negGuideProviderSelect.value = providerSelect.value;
-  } catch (_) {}
+  } catch (_) { __sxErrLog("03-setter-ai-byok:1446", _); }
   core.bindKeyControls(negGuideKeyCtx);
   negGuideLoadSavedKey();
   try {
@@ -1452,7 +1452,7 @@ __sxInit(function initSceneSetterAi() {
         if (negGuideModelSelect.options[nmi].value === modelSelect.value) { negGuideModelSelect.value = modelSelect.value; break; }
       }
     }
-  } catch (_) {}
+  } catch (_) { __sxErrLog("03-setter-ai-byok:1455", _); }
   negGuideSetMode("plan");
   refreshNegGuideSignatures();
   setInterval(function() { refreshNegGuideSignatures(); }, 1000);

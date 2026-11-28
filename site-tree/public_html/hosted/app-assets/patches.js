@@ -78,7 +78,7 @@ var __sxAiByokCore = (function() {
   function getStoredOrInputKey(keyInput, provider) {
     var key = (keyInput ? keyInput.value : "").trim();
     if (!key) {
-      try { key = localStorage.getItem(getStorageKey(provider)) || ""; } catch (_) {}
+      try { key = localStorage.getItem(getStorageKey(provider)) || ""; } catch (_) { __sxErrLog("01b-ai-byok-core:50", _); }
     }
     return key.trim();
   }
@@ -97,7 +97,7 @@ var __sxAiByokCore = (function() {
             return m.name.replace(/^models\//, "");
           });
         }
-      } catch (_) {}
+      } catch (_) { __sxErrLog("01b-ai-byok-core:69", _); }
     }
     return (PROVIDER_CONFIG[provider] && PROVIDER_CONFIG[provider].defaultModels) || [];
   }
@@ -156,7 +156,7 @@ var __sxAiByokCore = (function() {
       if (ctx.keyInput) ctx.keyInput.value = saved;
       updateKeyUI(ctx.keyStatus, prov, Boolean(saved), ctx.emptyNoun);
       populateModelOptions(ctx.modelSelect, saved, prov, ctx.modelOpts);
-    } catch (_) {}
+    } catch (_) { __sxErrLog("01b-ai-byok-core:128", _); }
   }
 
   function bindKeyControls(ctx) {
@@ -202,7 +202,7 @@ var __sxAiByokCore = (function() {
     if (ctx.clearKeyBtn) {
       ctx.clearKeyBtn.addEventListener("click", function() {
         var prov = getActiveProvider(ctx.providerSelect);
-        try { localStorage.removeItem(getStorageKey(prov)); } catch (_) {}
+        try { localStorage.removeItem(getStorageKey(prov)); } catch (_) { __sxErrLog("01b-ai-byok-core:174", _); }
         if (ctx.keyInput) ctx.keyInput.value = "";
         updateKeyUI(ctx.keyStatus, prov, false, ctx.emptyNoun);
         populateModelOptions(ctx.modelSelect, "", prov, ctx.modelOpts);
@@ -318,7 +318,7 @@ var __sxAiByokCore = (function() {
 
       if (!response.ok) {
         var errJson = null;
-        try { errJson = await response.json(); } catch (_) {}
+        try { errJson = await response.json(); } catch (_) { __sxErrLog("01b-ai-byok-core:290", _); }
         var errMsg = errJson && errJson.error && errJson.error.message ? errJson.error.message : ("HTTP " + response.status);
         throw new Error(errMsg);
       }
@@ -350,7 +350,7 @@ var __sxAiByokCore = (function() {
                   hitTokenLimit = true;
                   if (statusEl) statusEl.textContent = "Stopped at the token budget — the output was cut short at the length limit.";
                 }
-              } catch (_) {}
+              } catch (_) { __sxErrLog("01b-ai-byok-core:322", _); }
             }
           }
         }
@@ -422,7 +422,7 @@ var __sxAiByokCore = (function() {
           if (!gResp.ok) {
             var responseText = await gResp.text();
             var gParsed = null;
-            try { gParsed = JSON.parse(responseText); } catch (_) {}
+            try { gParsed = JSON.parse(responseText); } catch (_) { __sxErrLog("01b-ai-byok-core:394", _); }
             var gErrMsg = gParsed && gParsed.error && gParsed.error.message ? gParsed.error.message : ("HTTP " + gResp.status);
             lastErrorMsg = gErrMsg;
 
@@ -466,7 +466,7 @@ var __sxAiByokCore = (function() {
                       hitTokenLimit = true;
                       if (statusEl) statusEl.textContent = "Stopped at the token budget — the output was cut short at the length limit.";
                     }
-                  } catch (_) {}
+                  } catch (_) { __sxErrLog("01b-ai-byok-core:438", _); }
                 }
               }
             }
@@ -514,13 +514,13 @@ var __sxAiByokCore = (function() {
         await navigator.clipboard.writeText(text);
         copied = true;
       }
-    } catch (_) {}
+    } catch (_) { __sxErrLog("01b-ai-byok-core:486", _); }
     if (!copied && fallbackInputEl && typeof fallbackInputEl.select === "function") {
       try {
         fallbackInputEl.select();
         document.execCommand("copy");
         copied = true;
-      } catch (_) {}
+      } catch (_) { __sxErrLog("01b-ai-byok-core:492", _); }
     }
     if (copied && buttonEl) {
       buttonEl.textContent = flashLabel;
@@ -669,7 +669,7 @@ __sxInit(function initScribeGeminiBYOK() {
         var parsed = nums.map(function(n) { return parseFloat(n); }).filter(function(n) { return isFinite(n) && n > 0; });
         if (parsed.length) val = Math.max.apply(null, parsed);
       }
-    } catch (_) {}
+    } catch (_) { __sxErrLog("02a-scribe-story-gen:122", _); }
     if (blank) { val = 5; }
     var words = val * (wordsPerUnit[unit] || 150);
     var singular = unit.replace(/s$/, "");
@@ -711,7 +711,7 @@ __sxInit(function initScribeGeminiBYOK() {
 
       try {
         storyContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } catch (_) {}
+      } catch (_) { __sxErrLog("02a-scribe-story-gen:164", _); }
 
       var stopwatch = core.startStopwatch(storyStatus, "scribeStopwatch", "scribeStopwatchTime");
       activeAbortController = new AbortController();
@@ -802,7 +802,7 @@ __sxInit(function initScribeGeminiBYOK() {
         }
       } catch (err) {
         if (narrateBridge && typeof narrateBridge.finishLiveSession === "function") {
-          try { narrateBridge.finishLiveSession(); } catch (_) {}
+          try { narrateBridge.finishLiveSession(); } catch (_) { __sxErrLog("02a-scribe-story-gen:255", _); }
         }
         autoNarrateAfterStoryGen = false;
         stopwatch.stop();
@@ -834,7 +834,7 @@ __sxInit(function initScribeGeminiBYOK() {
   function scribeAiSetupReady() {
     var prov = getActiveProvider();
     var key = "";
-    try { key = (keyInput ? keyInput.value : "").trim() || localStorage.getItem(getStorageKey(prov)) || ""; } catch (_) {}
+    try { key = (keyInput ? keyInput.value : "").trim() || localStorage.getItem(getStorageKey(prov)) || ""; } catch (_) { __sxErrLog("02a-scribe-story-gen:287", _); }
     return Boolean(key);
   }
 
@@ -849,7 +849,7 @@ __sxInit(function initScribeGeminiBYOK() {
 
   function scribeOpenAiPanel() {
     if (scribeAiPanel) {
-      try { scribeAiPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+      try { scribeAiPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("02a-scribe-story-gen:302", _); }
     }
     if (keyInput) keyInput.focus();
     scribeSyncGenerateLabel();
@@ -1024,7 +1024,7 @@ __sxInit(function initScribeTtsNarration() {
             });
           }
         }
-      } catch (_) {}
+      } catch (_) { __sxErrLog("02b-scribe-tts-narration:49", _); }
     }
     models.sort(function(a, b) {
       var order = {
@@ -1038,7 +1038,7 @@ __sxInit(function initScribeTtsNarration() {
       return oa - ob;
     });
     var savedChoice = "";
-    try { savedChoice = localStorage.getItem("sx_scribe_narrate_model") || ""; } catch (_) {}
+    try { savedChoice = localStorage.getItem("sx_scribe_narrate_model") || ""; } catch (_) { __sxErrLog("02b-scribe-tts-narration:63", _); }
     select.innerHTML = "";
     models.forEach(function(m) {
       var opt = document.createElement("option");
@@ -1072,10 +1072,10 @@ __sxInit(function initScribeTtsNarration() {
       if (savedSpeed && narrateSpeedSelect.querySelector('option[value="' + savedSpeed + '"]')) {
         narrateSpeedSelect.value = savedSpeed;
       }
-    } catch (_) {}
+    } catch (_) { __sxErrLog("02b-scribe-tts-narration:97", _); }
     narrateSpeedSelect.addEventListener("change", function() {
       var sp = getNarrateSpeed();
-      try { localStorage.setItem("sx_scribe_narrate_speed", String(sp)); } catch (_) {}
+      try { localStorage.setItem("sx_scribe_narrate_speed", String(sp)); } catch (_) { __sxErrLog("02b-scribe-tts-narration:100", _); }
       if (audioPlayer && !audioPlayer.hidden) {
         audioPlayer.playbackRate = sp;
       }
@@ -1095,7 +1095,7 @@ __sxInit(function initScribeTtsNarration() {
 
   function narrateCloseAudioCtx() {
     if (narrateAudioCtx) {
-      try { narrateAudioCtx.close(); } catch (_) {}
+      try { narrateAudioCtx.close(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:120", _); }
       narrateAudioCtx = null;
     }
     narrateNextStart = 0;
@@ -1117,7 +1117,7 @@ __sxInit(function initScribeTtsNarration() {
         src.buffer = unlock;
         src.connect(narrateAudioCtx.destination);
         src.start(0);
-      } catch (_) {}
+      } catch (_) { __sxErrLog("02b-scribe-tts-narration:142", _); }
       return narrateAudioCtx;
     } catch (_) {
       return null;
@@ -1204,7 +1204,7 @@ __sxInit(function initScribeTtsNarration() {
                   utt.onerror = function() { resolve(); };
                   window.speechSynthesis.speak(utt);
                 });
-              } catch (_) {}
+              } catch (_) { __sxErrLog("02b-scribe-tts-narration:229", _); }
             }
           }
         }
@@ -1309,7 +1309,7 @@ __sxInit(function initScribeTtsNarration() {
     });
     if (!resp.ok) {
       var errObj = null;
-      try { errObj = await resp.json(); } catch (_) {}
+      try { errObj = await resp.json(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:334", _); }
       var msg = errObj && errObj.error && errObj.error.message ? errObj.error.message : ("HTTP " + resp.status);
       throw new Error(msg);
     }
@@ -1325,7 +1325,7 @@ __sxInit(function initScribeTtsNarration() {
     for (;;) {
       var step = await reader.read();
       if (step.done) break;
-      if (myToken !== narrateGenToken) { try { reader.cancel(); } catch (_) {} return played; }
+      if (myToken !== narrateGenToken) { try { reader.cancel(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:350", _); } return played; }
       textBuf += decoder.decode(step.value, { stream: true });
       var found = false;
       pairRe.lastIndex = consumed;
@@ -1384,7 +1384,7 @@ __sxInit(function initScribeTtsNarration() {
     });
     if (!resp.ok) {
       var errObj = null;
-      try { errObj = await resp.json(); } catch (_) {}
+      try { errObj = await resp.json(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:409", _); }
       var msg = errObj && errObj.error && errObj.error.message ? errObj.error.message : ("HTTP " + resp.status);
       throw new Error(msg);
     }
@@ -1450,12 +1450,12 @@ __sxInit(function initScribeTtsNarration() {
   var narrateModelSelect = document.getElementById("scribeNarrateModel");
   if (narrateModelSelect) {
     narrateModelSelect.addEventListener("change", function() {
-      try { localStorage.setItem("sx_scribe_narrate_model", narrateModelSelect.value); } catch (_) {}
+      try { localStorage.setItem("sx_scribe_narrate_model", narrateModelSelect.value); } catch (_) { __sxErrLog("02b-scribe-tts-narration:475", _); }
     });
     try {
       var savedInit = localStorage.getItem("sx_scribe_narrate_model") || "";
       if (savedInit) narrateModelSelect.value = savedInit;
-    } catch (_) {}
+    } catch (_) { __sxErrLog("02b-scribe-tts-narration:480", _); }
   }
 
   function pcmToWavBlob(pcmData, sampleRate) {
@@ -1490,7 +1490,7 @@ __sxInit(function initScribeTtsNarration() {
 
   function resetNarrationState(keepCtx) {
     if (liveNarrator) {
-      try { liveNarrator.finish(); } catch (_) {}
+      try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:515", _); }
       liveNarrator = null;
     }
     if (window.speechSynthesis) window.speechSynthesis.cancel();
@@ -1600,7 +1600,7 @@ __sxInit(function initScribeTtsNarration() {
 
       var apiKey = (keyInput ? keyInput.value : "").trim();
       if (!apiKey) {
-        try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) {}
+        try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { __sxErrLog("02b-scribe-tts-narration:625", _); }
       }
       if (!apiKey) {
         alert("Please enter and save your Gemini API key above to use Gemini voice narration.");
@@ -1800,7 +1800,7 @@ __sxInit(function initScribeTtsNarration() {
 
   function finishLiveSession() {
     if (liveNarrator) {
-      try { liveNarrator.finish(); } catch (_) {}
+      try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:825", _); }
       liveNarrator = null;
     }
   }
@@ -1823,7 +1823,7 @@ __sxInit(function initScribeTtsNarration() {
   try {
     var initGemKey = (keyInput ? keyInput.value : "").trim() || localStorage.getItem(getStorageKey("gemini")) || "";
     populateTtsModelOptions(initGemKey);
-  } catch (_) {}
+  } catch (_) { __sxErrLog("02b-scribe-tts-narration:848", _); }
 });
 
 // --------------------------------------------------------------------------
@@ -1913,7 +1913,7 @@ __sxInit(function initSceneSetterAi() {
 
   function setterOpenAiPanel() {
     if (setterAiPanel) {
-      try { setterAiPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+      try { setterAiPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("03-setter-ai-byok:88", _); }
     }
     if (keyInput) keyInput.focus();
     setterSyncGenerateLabel();
@@ -1998,7 +1998,7 @@ __sxInit(function initSceneSetterAi() {
 
       try {
         guideContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } catch (_) {}
+      } catch (_) { __sxErrLog("03-setter-ai-byok:173", _); }
 
       var stopwatch = core.startStopwatch(guideStatus, "setterStopwatch", "setterStopwatchTime");
       activeAbortController = new AbortController();
@@ -2157,7 +2157,7 @@ __sxInit(function initSceneSetterAi() {
     openSentinelBtn.addEventListener("click", function() {
       var diag = document.getElementById("negotiationDialog");
       if (diag && typeof diag.close === "function") {
-        try { diag.close(); } catch (_) {}
+        try { diag.close(); } catch (_) { __sxErrLog("03-setter-ai-byok:332", _); }
       }
       if (typeof window.__sxOpenSentinel === "function") {
         window.__sxOpenSentinel();
@@ -2176,7 +2176,7 @@ __sxInit(function initSceneSetterAi() {
     // Conversation-complete detection: if the discussion plan played
     // through in Sentinel, the e-signature opens (end of conversation).
     if (typeof negGuideCheckPlanPlayedThrough === "function") {
-      try { negGuideCheckPlanPlayedThrough(st); } catch (_) {}
+      try { negGuideCheckPlanPlayedThrough(st); } catch (_) { __sxErrLog("03-setter-ai-byok:351", _); }
     }
 
     var mm = String(Math.floor(st.elapsedSec / 60)).padStart(2, "0");
@@ -2246,7 +2246,7 @@ __sxInit(function initSceneSetterAi() {
           if (pgPlayBtn) pgPlayBtn.title = hint;
         }
       }
-    } catch (_) {}
+    } catch (_) { __sxErrLog("03-setter-ai-byok:421", _); }
   }
 
   setInterval(syncSentinelPlayStatus, 500);
@@ -2312,7 +2312,7 @@ __sxInit(function initSceneSetterAi() {
       var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
       if (!negGuideKeyInput.value) negGuideKeyInput.value = stored;
       core.updateKeyUI(negGuideKeyStatus, prov, Boolean(stored), "discussion plan");
-    } catch (_) {}
+    } catch (_) { __sxErrLog("03-setter-ai-byok:487", _); }
   }
   function playRefreshKeyUILight() {
     if (!keyInput || !keyStatus) return;
@@ -2321,7 +2321,7 @@ __sxInit(function initSceneSetterAi() {
       var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
       if (!keyInput.value) keyInput.value = stored;
       core.updateKeyUI(keyStatus, prov, Boolean(stored), "play guide");
-    } catch (_) {}
+    } catch (_) { __sxErrLog("03-setter-ai-byok:496", _); }
   }
   function negGuideLoadSavedKey() {
     core.loadSavedKey(negGuideKeyCtx);
@@ -2530,7 +2530,7 @@ __sxInit(function initSceneSetterAi() {
         negGuidePlanSigNames = "";
         negGuidePlanSigState = {};
       }
-      try { negGuideContainer.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+      try { negGuideContainer.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("03-setter-ai-byok:705", _); }
       var stopwatch = core.startStopwatch(negGuideStatus, "negGuideStopwatch", "negGuideStopwatchTime");
       negGuideAbortController = new AbortController();
       var fetchTimer = setTimeout(function() {
@@ -3271,7 +3271,7 @@ __sxInit(function initSceneSetterAi() {
   // panel's provider, then load the shared saved key.
   try {
     if (negGuideProviderSelect && providerSelect) negGuideProviderSelect.value = providerSelect.value;
-  } catch (_) {}
+  } catch (_) { __sxErrLog("03-setter-ai-byok:1446", _); }
   core.bindKeyControls(negGuideKeyCtx);
   negGuideLoadSavedKey();
   try {
@@ -3280,7 +3280,7 @@ __sxInit(function initSceneSetterAi() {
         if (negGuideModelSelect.options[nmi].value === modelSelect.value) { negGuideModelSelect.value = modelSelect.value; break; }
       }
     }
-  } catch (_) {}
+  } catch (_) { __sxErrLog("03-setter-ai-byok:1455", _); }
   negGuideSetMode("plan");
   refreshNegGuideSignatures();
   setInterval(function() { refreshNegGuideSignatures(); }, 1000);

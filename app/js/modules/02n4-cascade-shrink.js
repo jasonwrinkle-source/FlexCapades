@@ -411,7 +411,7 @@
                         dkLog.push({ type: "fine-tune-branch-floor", branch: name, label: ftLabel || null, target: ftTarget, delivered: ftDelivered, floorLength: ftFloor, floorFactor: SX_SCORE.SHRINK_FLOOR_FACTOR });
                         Number.isFinite(branchFrom) || (branchFrom = ftCurLen), ftFloor > 0 && (branchTo = ftFloor);
                     }
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n4-cascade-shrink:414", e); }
             }
             // 3X FLOOR FALLBACK (ruled 2026-11-01, Jason):
             // when no label-fit target could be computed
@@ -444,7 +444,7 @@
                 try {
                     const rebased = await dk.measureCloud(name);
                     null != rebased && Number.isFinite(rebased) && (prevPhaseCloud = rebased, report.stagedScoring.rebasedAtShrinkEntry = rebased);
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n4-cascade-shrink:447", e); }
             }
             if (Number.isFinite(branchFrom) && branchFrom > branchTo) {
                 const bStages = Math.min(DK_LADDER_MAX_STAGES, Math.max(1, dkLadderSteps(branchFrom, branchTo)));

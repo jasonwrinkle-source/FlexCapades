@@ -99,7 +99,7 @@
         var sCode=document.getElementById("layoutDiagStripCode");if(sCode)sCode.textContent=String(info&&info.code||"");
         var sPhase=document.getElementById("layoutDiagStripPhase");if(sPhase)sPhase.textContent=String(info&&info.label||"")+(info&&info.phase?(" \u00b7 "+String(info.phase)):"");
         var sSum=document.getElementById("layoutDiagSummary");if(sSum)sSum.textContent=annealDiagSummary(info||{});
-        try{console.log("["+String(info&&info.code||"")+"] "+String(info&&info.text||""),info)}catch(e){}
+        try{console.log("["+String(info&&info.code||"")+"] "+String(info&&info.text||""),info)}catch (e) { __sxErrLog("02-deknotter-anneal:102", e); }
         wrap.classList.remove("le-diag-expanded");
         wrap.hidden=false;
         document.documentElement.classList.add("le-diag-docked");
@@ -305,15 +305,15 @@
           var centers=(typeof MetricNumbersView!=="undefined"&&MetricNumbersView&&typeof MetricNumbersView.cloudCenters==="function")?MetricNumbersView.cloudCenters():null;
           var ctr=centers?centers[AnnealCloudOverlay.branch]:null;if(!ctr)return;
           var w=MetricGeometry.screenToWorld(ctr.x,ctr.y);if(w)AnnealCloudOverlay.anchor={x:w.x,y:w.y};
-        }catch(e){}
+        }catch (e) { __sxErrLog("02-deknotter-anneal:308", e); }
       },
       position:function(){
         var badge=AnnealCloudOverlay.badgeEl,layer=AnnealCloudOverlay.layerEl;
         if(!badge||!badge.isConnected||!layer||!layer.isConnected)return;
         var rect=layer.getBoundingClientRect();if(!(rect.width>0))return;
         var x=rect.width/2,y=46;
-        var ml=document.getElementById("mapLayer"),m=null;try{m=ml?ml.getScreenCTM():null}catch(e){}
-        if(m&&AnnealCloudOverlay.anchor){try{var p=new DOMPoint(AnnealCloudOverlay.anchor.x,AnnealCloudOverlay.anchor.y).matrixTransform(m);x=p.x-rect.left;y=p.y-rect.top}catch(e){}}
+        var ml=document.getElementById("mapLayer"),m=null;try{m=ml?ml.getScreenCTM():null}catch (e) { __sxErrLog("02-deknotter-anneal:315", e); }
+        if(m&&AnnealCloudOverlay.anchor){try{var p=new DOMPoint(AnnealCloudOverlay.anchor.x,AnnealCloudOverlay.anchor.y).matrixTransform(m);x=p.x-rect.left;y=p.y-rect.top}catch (e) { __sxErrLog("02-deknotter-anneal:316", e); }}
         // Clamp inside the scene: a cloud thrown far out (the throw
         // phase scales the branch 100x) or panned away must never
         // carry its number off-screen — the count stays visible at
@@ -372,9 +372,9 @@
           AnnealCloudOverlay.observer=obs;
           var svg=document.getElementById("mapSvg");if(svg)obs.observe(svg,{attributes:true,attributeFilter:["viewBox"]});
           ["viewport","mapLayer"].forEach(function(id){var n=document.getElementById(id);if(n)obs.observe(n,{attributes:true,attributeFilter:["transform"]})});
-        }catch(e){}
+        }catch (e) { __sxErrLog("02-deknotter-anneal:375", e); }
       },
-      stopWatching:function(){if(AnnealCloudOverlay.observer){try{AnnealCloudOverlay.observer.disconnect()}catch(e){}AnnealCloudOverlay.observer=null}if(AnnealCloudOverlay.raf){try{cancelAnimationFrame(AnnealCloudOverlay.raf)}catch(e){}AnnealCloudOverlay.raf=0}},
+      stopWatching:function(){if(AnnealCloudOverlay.observer){try{AnnealCloudOverlay.observer.disconnect()}catch (e) { __sxErrLog("02-deknotter-anneal:377", e); }AnnealCloudOverlay.observer=null}if(AnnealCloudOverlay.raf){try{cancelAnimationFrame(AnnealCloudOverlay.raf)}catch (e) { __sxErrLog("02-deknotter-anneal:377", e); }AnnealCloudOverlay.raf=0}},
       stop:function(){
         AnnealCloudOverlay.stopWatching();
         AnnealCloudOverlay.branch=null;AnnealCloudOverlay.value=null;AnnealCloudOverlay.phase=null;AnnealCloudOverlay.anchor=null;

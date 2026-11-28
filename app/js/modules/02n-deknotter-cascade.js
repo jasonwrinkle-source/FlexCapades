@@ -409,7 +409,7 @@
                 // before any phase commits: the DOM still holds the
                 // pre-run full paint. Read-only; gated on the
                 // shell's diagnostics option (opts.diag00).
-                if (opts && opts.diag00) { try { diag00Capture(preDelivered, name, tax, report); } catch (e) {} }
+                if (opts && opts.diag00) { try { diag00Capture(preDelivered, name, tax, report); } catch (e) { __sxErrLog("02n-deknotter-cascade:412", e); } }
                 // E6 phase-boundary yield: a double requestAnimationFrame
                 // (with a timeout fallback) so busy / readout state set
                 // before a phase can paint before the phase's synchronous
@@ -506,9 +506,9 @@
                 // opts.throwBracket absent/false neither point runs:
                 // no bracket paint, snapshot, pause or log line, and
                 // stepThrow runs exactly as before.
-                if (!fineTuneActive && opts && opts.throwBracket) { try { await throwBracketPoint("THROW-BEFORE", throwBracketFullPaint, throwBracketSnapshot, opts, name, dkPaintedNodeCentre, tax, report); } catch (e) {} }
+                if (!fineTuneActive && opts && opts.throwBracket) { try { await throwBracketPoint("THROW-BEFORE", throwBracketFullPaint, throwBracketSnapshot, opts, name, dkPaintedNodeCentre, tax, report); } catch (e) { __sxErrLog("02n-deknotter-cascade:509", e); } }
                 fineTuneActive ? await stepFineTuneArm(snapshot, staged, name, tax, runPhase, report, opts, dk, preDelivered, diagCaptureFields, witnessTrippingLabel, WITNESS_EPS, WITNESS_ONE_STEP) : await stepThrowRepeated(name, preDelivered, tax, report, staged, runPhase, opts, dk, diagCaptureFields, witnessTrippingLabel, WITNESS_EPS, WITNESS_ONE_STEP);
-                if (!fineTuneActive && opts && opts.throwBracket) { try { await throwBracketPoint("THROW-AFTER", throwBracketFullPaint, throwBracketSnapshot, opts, name, dkPaintedNodeCentre, tax, report); } catch (e) {} }
+                if (!fineTuneActive && opts && opts.throwBracket) { try { await throwBracketPoint("THROW-AFTER", throwBracketFullPaint, throwBracketSnapshot, opts, name, dkPaintedNodeCentre, tax, report); } catch (e) { __sxErrLog("02n-deknotter-cascade:511", e); } }
                 // WITNESS: on the skip-throw path there is no thrown
                 // frame; gains are measured from the standing
                 // (fine-tune-arm / pre-run) frame instead.
@@ -594,7 +594,7 @@
                         Object.keys(allFinE).forEach(k => {
                             k !== name && (nfE[k] = allFinE[k]);
                         }), report.neighbors.final = nfE;
-                    } catch (e) {}
+                    } catch (e) { __sxErrLog("02n-deknotter-cascade:597", e); }
                     // Bake gate (M4): dkBakeGate above, the single
                     // computation shared by both run endings.
                     dkBakeGate(report);
@@ -862,7 +862,7 @@
                 try {
                     if (closingPaintResult && "function" == typeof closingPaintResult.then) await Promise.race([ closingPaintResult, new Promise(r => setTimeout(r, 900)) ]);
                     else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => setTimeout(r, 900)) ]);
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n-deknotter-cascade:865", e); }
                 try { blitSess && blitEndSession(); } catch (e) { __sxErrLog("layout-anneal-closing-paint-blit-end", e); }
                 dkLog.push({ type: "closing-paint", branch: name, mode: closingPaintMode, gate: report.gate, endedEarly: !!report.endedEarly, opClass: "anneal-closing-paint" });
                 // CAPSULE WIPE GATED ON FULL-PAINT COMPLETION
@@ -984,8 +984,8 @@
                     try {
                         const pwPaintP = typeof sxPaintPromise !== "undefined" ? sxPaintPromise : null;
                         if (pwPaintP && "function" == typeof pwPaintP.then) await Promise.race([ pwPaintP, new Promise(r => setTimeout(r, 900)) ]);
-                    } catch (e) {}
-                    await new Promise(r => { let done = !1; const fin = () => { if (!done) { done = !0; r(); } }; try { requestAnimationFrame(() => requestAnimationFrame(fin)); } catch (e) {} setTimeout(fin, 120); });
+                    } catch (e) { __sxErrLog("02n-deknotter-cascade:987", e); }
+                    await new Promise(r => { let done = !1; const fin = () => { if (!done) { done = !0; r(); } }; try { requestAnimationFrame(() => requestAnimationFrame(fin)); } catch (e) { __sxErrLog("02n-deknotter-cascade:988", e); } setTimeout(fin, 120); });
                     witnessPaintedAfterSettle = witnessPaintedFrame("after-settle", "post-paint settle (next animation frame / layout transition / chunked-paint completion after the closing full paint)", dkPaintedGeometry, name, dkPaintedNodeCentre, tax, dkPaintedStemSeg);
                     const pwTCommit = witnessPaintedBefore && witnessPaintedAfter ? witnessPaintedJudge("final-patch-commit", witnessFinalOperation || "final patch commit", witnessPaintedBefore, witnessPaintedAfter, witnessThrown, WITNESS_ONE_STEP, WITNESS_EPS) : null;
                     const pwPrePaint = witnessPaintedAfter || witnessPaintedLastKept;
@@ -999,7 +999,7 @@
                             const bk = bkFrame.subs[label], pw = witnessPaintedAfterSettle.subs[label];
                             bk && pw && null != bk.d && null != pw.seg && bk.d > 0 && pw.seg > bk.d * WITNESS_ONE_STEP && (pwDivergence = !0);
                         });
-                    } catch (e) {}
+                    } catch (e) { __sxErrLog("02n-deknotter-cascade:1002", e); }
                     report.witness.painted = {
                         frames: { lastKept: witnessPaintedLastKept, before: witnessPaintedBefore, after: witnessPaintedAfter, afterPaint: witnessPaintedAfterPaint, afterSettle: witnessPaintedAfterSettle },
                         capturePair: { beforeClosingPaint: pwPrePaint ? pwPrePaint.stage : null, afterClosingPaint: witnessPaintedAfterPaint ? witnessPaintedAfterPaint.stage : null, afterSettle: witnessPaintedAfterSettle ? witnessPaintedAfterSettle.stage : null },
@@ -1051,8 +1051,8 @@
                     try {
                         if (tailPaintResult && "function" == typeof tailPaintResult.then) await Promise.race([ tailPaintResult, new Promise(r => setTimeout(r, 900)) ]);
                         else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => setTimeout(r, 900)) ]);
-                    } catch (e) {}
-                    try { blitSess && blitEndSession(); } catch (e) {}
+                    } catch (e) { __sxErrLog("02n-deknotter-cascade:1054", e); }
+                    try { blitSess && blitEndSession(); } catch (e) { __sxErrLog("02n-deknotter-cascade:1055", e); }
                     dkLog.push({ type: "tail-end-refresh", branch: name, closingPaintMode: closingPaintMode });
                 } catch (e) { __sxErrLog("layout-anneal-tail-end-refresh", e); }
                 // MODE CAPTURE (diagnostic-only, ruled 2026-11-01):
@@ -1071,9 +1071,9 @@
                         const endCam = diagCamera(), endText = diagCameraText(endCam, "camera after Continue (run end)");
                         report.diag.push({ code: "ANNEAL-DIAG-03", label: "camera after Continue", branch: name, phase: diagAcceptCtx.phase, camera: endCam, closingLines: [ endText ], text: endText, atChicago: new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }) });
                         dkLog.push({ type: "anneal-diag", code: "ANNEAL-DIAG-03-END", phase: diagAcceptCtx.phase, branch: name, text: endText });
-                        try { console.log("[ANNEAL-DIAG-03] " + endText, endCam); } catch (e) {}
+                        try { console.log("[ANNEAL-DIAG-03] " + endText, endCam); } catch (e) { __sxErrLog("02n-deknotter-cascade:1074", e); }
                     }
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n-deknotter-cascade:1076", e); }
             }
             return report;
         }

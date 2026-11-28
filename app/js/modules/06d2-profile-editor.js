@@ -224,7 +224,7 @@
             sxRefreshGroupOwn(t), sxMvHeat(), sxKvHeat(t), Object.keys(ft).forEach(gId => {
                 ft[gId] && "group" === ft[gId].kind && vt[gId] && sxKvHeat(gId);
             }), sxRefreshMatchTabs(), sxRefreshSyncGlance();
-            try { window.SexcapadesEngine?.Map?.invalidateVault(t); } catch (_) {}
+            try { window.SexcapadesEngine?.Map?.invalidateVault(t); } catch (_) { __sxErrLog("06d2-profile-editor:227", _); }
             const activeAffected = t === Mt || (typeof sxGroupDependsOn === "function" && sxGroupDependsOn(Mt, t)) || (typeof sxScoringProfileIds === "function" && sxScoringProfileIds().includes(t));
             activeAffected && (sxHeatRaf && cancelAnimationFrame(sxHeatRaf), sxHeatRaf = requestAnimationFrame(() => {
                 sxHeatRaf = 0, sxRequestMapPaint({

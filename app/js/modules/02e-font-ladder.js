@@ -42,14 +42,14 @@
         };
         function mapFontScale() {
             let layout = null;
-            try { layout = mn; } catch (_) {}
+            try { layout = mn; } catch (_) { __sxErrLog("02e-font-ladder:45", _); }
             if (!layout && typeof window !== "undefined") layout = window.__SEXCAPADES_LAYOUT;
             const v = Number(layout && layout.fontScale);
             return Number.isFinite(v) && v > 0 ? v : 1;
         }
         function centerRingScale() {
             let layout = null;
-            try { layout = mn; } catch (_) {}
+            try { layout = mn; } catch (_) { __sxErrLog("02e-font-ladder:52", _); }
             if (!layout && typeof window !== "undefined") layout = window.__SEXCAPADES_LAYOUT;
             const v = Number(layout && layout.centerRingScale);
             return Number.isFinite(v) && v > 0 ? v : 1;

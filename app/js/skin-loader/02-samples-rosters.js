@@ -160,7 +160,7 @@
            never auto-hides); harmless on a plain toast, which also
            still auto-hides after 7s. */
         el.addEventListener("click", function () {
-          try { clearTimeout(rosterToast._t); } catch (_) {}
+          try { clearTimeout(rosterToast._t); } catch (_) { __sxErrLog("02-samples-rosters:163", _); }
           el.style.display = "none";
         });
         document.body.appendChild(el);
@@ -182,7 +182,7 @@
       if (!link || !link.href) {
         rosterToast._t = setTimeout(function () { el.style.display = "none"; }, 7000);
       }
-    } catch (e) { /* a toast must never break the app */ }
+    } catch (e) { /* a toast must never break the app */ __sxErrLog("02-samples-rosters:185", e); }
   }
   function cleanRosterEntry(raw) {
     if (!raw || typeof raw !== "object") return null;
@@ -346,7 +346,7 @@
         var body = (window.location.hash || "").replace(/^#/, "");
         var kept = body.split("&").filter(function (t) { return t.indexOf("roster=") !== 0; });
         history.replaceState(null, "", window.location.pathname + window.location.search + (kept.length ? "#" + kept.join("&") : ""));
-      } catch (e) { /* the token staying is harmless: imports dedupe by name */ }
+      } catch (e) { /* the token staying is harmless: imports dedupe by name */ __sxErrLog("02-samples-rosters:349", e); }
     }).catch(function () {
       rosterToast("That roster link could not be loaded — the pack may have moved.");
     });

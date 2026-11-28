@@ -242,7 +242,7 @@ function* sxFinaliseStems() {
         if (performance.now() - sxSettleBootSlice >= 40) { yield; sxSettleBootSlice = performance.now(); }
         try {
             sxReanchorStem(stem, centres, spokeOld);
-        } catch (e) { /* one bad stem never blocks the rest */ }
+        } catch (e) { /* one bad stem never blocks the rest */ __sxErrLog("03e2-settle-engine:245", e); }
     }
 }
 

@@ -527,8 +527,8 @@
     // only its organization. The pre-refactor global names stay
     // callable as the wrappers beneath the module.
     var MetricGeometry={
-      inverseFrame:function(){var layer=document.getElementById("mapLayer");try{var m=layer?layer.getScreenCTM():null;if(m)return m.inverse()}catch(e){}return null},
-      screenToWorld:function(x,y){var inv=MetricGeometry.inverseFrame();if(!inv)return null;try{return new DOMPoint(x,y).matrixTransform(inv)}catch(e){}return null},
+      inverseFrame:function(){var layer=document.getElementById("mapLayer");try{var m=layer?layer.getScreenCTM():null;if(m)return m.inverse()}catch (e) { __sxErrLog("04-metrics-engine:530", e); }return null},
+      screenToWorld:function(x,y){var inv=MetricGeometry.inverseFrame();if(!inv)return null;try{return new DOMPoint(x,y).matrixTransform(inv)}catch (e) { __sxErrLog("04-metrics-engine:531", e); }return null},
       worldBox:function(inv,rect){if(!inv||!rect)return null;try{var p1=new DOMPoint(rect.left,rect.top).matrixTransform(inv),p2=new DOMPoint(rect.right,rect.bottom).matrixTransform(inv);var left=Math.min(p1.x,p2.x),right=Math.max(p1.x,p2.x),top=Math.min(p1.y,p2.y),bottom=Math.max(p1.y,p2.y);return{left:left,top:top,right:right,bottom:bottom,width:right-left,height:bottom-top}}catch(e){return null}},
       worldPoint:function(inv,rect){if(!inv||!rect)return null;try{return new DOMPoint(rect.left+rect.width/2,rect.top+rect.height/2).matrixTransform(inv)}catch(e){return null}},
       tagWorldBox:function(inv,el){var tag=el&&el.querySelector?el.querySelector(".direction-tag-bg"):null;if(!tag)return null;var box=MetricGeometry.worldBox(inv,tag.getBoundingClientRect());if(!box||!(box.width>0)||!(box.height>0))return null;return box},
@@ -551,7 +551,7 @@
         });
         var center=null;
         if(world){center=inv?{x:900,y:620}:null}
-        else{var layer=document.getElementById("mapLayer");try{var m=(layer||svg).getScreenCTM();if(m){var pt=new DOMPoint(900,620).matrixTransform(m);center={x:pt.x,y:pt.y}}}catch(e){}}
+        else{var layer=document.getElementById("mapLayer");try{var m=(layer||svg).getScreenCTM();if(m){var pt=new DOMPoint(900,620).matrixTransform(m);center={x:pt.x,y:pt.y}}}catch (e) { __sxErrLog("04-metrics-engine:554", e); }}
         if(!center){var sx=0,sy=0,n=0;keys.forEach(function(k){if(k.indexOf("cat-")===0){sx+=pos[k].x;sy+=pos[k].y;n++}});if(n)center={x:sx/n,y:sy/n}}
         return{pos:pos,keys:keys,center:center};
       }
@@ -593,7 +593,7 @@
       var CX=900,CY=620,CR=1200,VBW=3200,VBH=3200;
       var narrow=window.innerWidth<=620;
       var minX=CX-CR,minY=CY-CR,maxX=CX+CR,maxY=CY+CR;
-      function acc(el){if(!el)return;try{var b=el.getBBox();if(!Number.isFinite(b.x)||!Number.isFinite(b.y)||!(b.width>0)||!(b.height>0))return;if(b.x<minX)minX=b.x;if(b.y<minY)minY=b.y;if(b.x+b.width>maxX)maxX=b.x+b.width;if(b.y+b.height>maxY)maxY=b.y+b.height}catch(e){}}
+      function acc(el){if(!el)return;try{var b=el.getBBox();if(!Number.isFinite(b.x)||!Number.isFinite(b.y)||!(b.width>0)||!(b.height>0))return;if(b.x<minX)minX=b.x;if(b.y<minY)minY=b.y;if(b.x+b.width>maxX)maxX=b.x+b.width;if(b.y+b.height>maxY)maxY=b.y+b.height}catch (e) { __sxErrLog("04-metrics-engine:596", e); }}
       if(layer){Array.prototype.forEach.call(layer.querySelectorAll(".node-group:not(.is-hidden)"),acc);acc(layer.querySelector(".center-glance-rings"))}
       var d=Math.max(CR,CX-minX,maxX-CX)+20;
       var u=Math.max(CR,CY-minY,maxY-CY)+20;
@@ -737,7 +737,7 @@
       position:function(){
         if(!MetricNumbersView.layerEl||!MetricNumbersView.layerEl.isConnected)return;
         var layer=document.getElementById("mapLayer");if(!layer)return;
-        var m=null;try{m=layer.getScreenCTM()}catch(e){}
+        var m=null;try{m=layer.getScreenCTM()}catch (e) { __sxErrLog("04-metrics-engine:740", e); }
         if(!m)return;
         var orect=MetricNumbersView.layerEl.getBoundingClientRect();
         Object.keys(MetricNumbersView.labels).forEach(function(c){
@@ -745,7 +745,7 @@
           var p;try{p=new DOMPoint(a.x,a.y).matrixTransform(m)}catch(e){return}
           el.style.left=(p.x-orect.left)+"px";el.style.top=(p.y-orect.top)+"px";
         });
-        if(MetricNumbersView.globalEl&&MetricNumbersView.globalEl.isConnected){try{var gp=new DOMPoint(900,620).matrixTransform(m);MetricNumbersView.globalEl.style.left=(gp.x-orect.left)+"px";MetricNumbersView.globalEl.style.top=(gp.y-orect.top)+"px"}catch(e){}}
+        if(MetricNumbersView.globalEl&&MetricNumbersView.globalEl.isConnected){try{var gp=new DOMPoint(900,620).matrixTransform(m);MetricNumbersView.globalEl.style.left=(gp.x-orect.left)+"px";MetricNumbersView.globalEl.style.top=(gp.y-orect.top)+"px"}catch (e) { __sxErrLog("04-metrics-engine:748", e); }}
       },
       schedulePosition:function(){
         if(MetricNumbersView.raf)return;
@@ -842,7 +842,7 @@
     function clearMetricGlobal(){MetricNumbersView.clearGlobal()}
     var metricOverlayToggle=document.getElementById("layoutMetricOverlay");
     if(metricOverlayToggle)metricOverlayToggle.addEventListener("change",function(){metricOverlayOn=!!metricOverlayToggle.checked;if(metricOverlayOn){renderMetricOverlayCache();if(metricOn&&metricId!=="off")scheduleMetric()}else clearMetricOverlay();scheduleLiveSync()});
-    try{var metricOverlayObserver=new MutationObserver(function(){if(metricOverlayOn)scheduleOverlayPosition()});var moSvg=document.getElementById("mapSvg");if(moSvg)metricOverlayObserver.observe(moSvg,{attributes:true,attributeFilter:["viewBox"]});["viewport","mapLayer"].forEach(function(id){var n=document.getElementById(id);if(n)metricOverlayObserver.observe(n,{attributes:true,attributeFilter:["transform"]})})}catch(e){}
+    try{var metricOverlayObserver=new MutationObserver(function(){if(metricOverlayOn)scheduleOverlayPosition()});var moSvg=document.getElementById("mapSvg");if(moSvg)metricOverlayObserver.observe(moSvg,{attributes:true,attributeFilter:["viewBox"]});["viewport","mapLayer"].forEach(function(id){var n=document.getElementById(id);if(n)metricOverlayObserver.observe(n,{attributes:true,attributeFilter:["transform"]})})}catch (e) { __sxErrLog("04-metrics-engine:845", e); }
     window.addEventListener("resize",function(){if(metricOverlayOn)scheduleOverlayPosition()});
     // Scene-resize tracking (repair, 2026-11-01): the attribute
     // observer above and the window-resize listener cover pan/zoom
@@ -865,7 +865,7 @@
         var sxSceneEl=document.getElementById("mapScene");
         if(sxSceneEl){var sxSceneResizeObserver=new ResizeObserver(function(){if(metricOverlayOn)scheduleOverlayPosition();if(AnnealCloudOverlay.branch)AnnealCloudOverlay.schedulePosition()});sxSceneResizeObserver.observe(sxSceneEl)}
       }
-    }catch(e){}
+    }catch (e) { __sxErrLog("04-metrics-engine:868", e); }
     // Metric option tooltips (Build 2026-10-19_1152): one floating tip
     // explains the metric under the pointer — definition first, then
     // intended use (the registry's tooltip strings). The tip is
@@ -883,7 +883,7 @@
     function metricTipDef(id){return id&&id!=="off"?LayoutMetrics.get(id):null}
     function metricMenuZone(){
       var sr=metricSelect.getBoundingClientRect(),w=sr.width;
-      try{var mc=document.createElement("canvas").getContext("2d");mc.font=getComputedStyle(metricSelect).font;Array.prototype.forEach.call(metricSelect.options,function(o){w=Math.max(w,mc.measureText(o.textContent).width+56)})}catch(e){}
+      try{var mc=document.createElement("canvas").getContext("2d");mc.font=getComputedStyle(metricSelect).font;Array.prototype.forEach.call(metricSelect.options,function(o){w=Math.max(w,mc.measureText(o.textContent).width+56)})}catch (e) { __sxErrLog("04-metrics-engine:886", e); }
       var rows=metricSelect.options.length,rh=34;
       return{left:sr.left-6,right:sr.left+w+6,top:sr.top-rows*rh-6,bottom:sr.bottom+rows*rh+6};
     }

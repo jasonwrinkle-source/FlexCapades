@@ -136,7 +136,7 @@
             try {
                 const adjBase = sxCrossingStagedCloud(name, !0);
                 null != adjBase && Number.isFinite(adjBase) && (report.baseline.adjacentFirst = adjBase, report.stagedScoring.baselineAdjacent = adjBase);
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n3-cascade-steps:139", e); }
             // Q4: every NEIGHBOR cloud's crossing number at
             // baseline, reported-not-gated (the annealed branch
             // itself is excluded; its values are
@@ -149,7 +149,7 @@
                 Object.keys(allBase).forEach(k => {
                     k !== name && (nb[k] = allBase[k]);
                 }), report.neighbors.baseline = nb;
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n3-cascade-steps:152", e); }
             const preDelivered = dkDeliveredRadii(name);
             report.coverage.actedOn = Object.keys(preDelivered.items).length;
             return preDelivered;
@@ -387,7 +387,7 @@
                 Object.keys(allFin).forEach(k => {
                     k !== name && (nf[k] = allFin[k]);
                 }), report.neighbors.final = nf;
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n3-cascade-steps:390", e); }
             // Bake gate (M4): dkBakeGate above, the single
             // computation shared by both run endings.
             dkBakeGate(report);
@@ -452,7 +452,7 @@
                     const capLen = curLen * target / delivered;
                     Number.isFinite(capLen) && capLen > 0 && (null == throwFitCap[id] || capLen < throwFitCap[id]) && (throwFitCap[id] = capLen);
                 });
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n3-cascade-steps:455", e); }
             // THROW RADII CONVERSION (fix, 2026-11-01, Jason -
             // definition settled 04:56 CST after diagnosis
             // c17e4775 CONFIRMED the over-extension): the
@@ -513,7 +513,7 @@
                 if (spokeBase > 0) {
                     throwBranchRaw = Math.max(branchCurLen * (1.6 + (attempt - 1) * 0.35), (throwBranchTarget - extra) / spokeBase);
                 }
-            } catch (_) {}
+            } catch (_) { __sxErrLog("02n3-cascade-steps:516", _); }
             if (!Number.isFinite(throwBranchRaw) || throwBranchRaw <= 0) {
                 throwBranchRaw = throwConvert(branchCurLen, preDelivered ? preDelivered.branch : NaN, throwBranchTarget);
             }
@@ -652,7 +652,7 @@
             if (opts && "function" == typeof opts.onHeartbeat) {
                 try {
                     opts.onHeartbeat({ phase: phaseName, phaseElapsedMs: 0, iterations: 0 });
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n3-cascade-steps:655", e); }
             }
             const res = dk.applyPhase(patch, phaseName);
             if (typeof dkCtx !== "undefined" && dkCtx) dkCtx.phaseStartedAt = 0;
@@ -734,12 +734,12 @@
             // default OFF) and changes no decision input.
             diagPhaseOrdinal += 1;
             const diagStamp = "runPhase-" + diagPhaseOrdinal + ":" + phaseName;
-            if (opts && opts.diag00) { try { diagRegistrySnapshot(diagStamp, diagPhaseOrdinal, phaseName, patch, record, now, prevPhaseCloud, dk, name, tax, report); } catch (e) {} }
+            if (opts && opts.diag00) { try { diagRegistrySnapshot(diagStamp, diagPhaseOrdinal, phaseName, patch, record, now, prevPhaseCloud, dk, name, tax, report); } catch (e) { __sxErrLog("02n3-cascade-steps:737", e); } }
             if ("throw" !== phaseName) {
                 diagPaintCount += 1;
                 let diagTrigger = !1;
                 if (/^fit-subcats-\d+$/.test(phaseName)) { diagFitSubcatsCount += 1; if (3 === diagFitSubcatsCount) { diagTrigger = !0, diagPaintBase = diagPaintCount; } } else if (null != diagPaintBase && diagPaintCount > diagPaintBase && 0 === (diagPaintCount - diagPaintBase) % 5) diagTrigger = !0;
-                if (diagTrigger && opts && opts.onDemandFullPaint) { try { await diagOnDemandPaint(diagStamp, diagPaintCount, phaseName, name, dkPaintedNodeCentre, tax, report); } catch (e) {} }
+                if (diagTrigger && opts && opts.onDemandFullPaint) { try { await diagOnDemandPaint(diagStamp, diagPaintCount, phaseName, name, dkPaintedNodeCentre, tax, report); } catch (e) { __sxErrLog("02n3-cascade-steps:742", e); } }
             }
             // E6: opts.onPhase fires after the phase commits,
             // with the phase's summary (phase name, requested /

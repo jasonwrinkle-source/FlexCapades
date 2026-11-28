@@ -93,7 +93,7 @@
             const stopDrag = (evt) => {
                 if (sxCompassState.isDragging) {
                     sxCompassState.isDragging = !1;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) {}
+                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { __sxErrLog("03f1b-compass-pentad-widgets:96", ignore); }
                     if (Qr) sxApplyCompassRatings(Qr);
                 }
             };

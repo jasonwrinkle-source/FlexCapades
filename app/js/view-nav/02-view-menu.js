@@ -144,7 +144,7 @@ __sxInit(function () {
           if (Array.isArray(ids)) return ids.length;
         }
       }
-    } catch (e) {}
+    } catch (e) { __sxErrLog("02-view-menu:147", e); }
     var selected = document.querySelectorAll("#profileTabs .profile-tab-button.is-selected, #profileTabs .profile-tab-button.is-multiselected");
     if (selected.length > 0) return selected.length;
     var allTabs = document.querySelectorAll("#profileTabs .profile-tab-button");

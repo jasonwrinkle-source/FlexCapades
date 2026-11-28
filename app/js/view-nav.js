@@ -47,7 +47,7 @@ window.__sxDialog = (function () {
         get: function () { return d.hasAttribute("open") && !d.hidden; },
         set: function (v) { if (v) openDialog(d); else closeDialog(d); }
       });
-    } catch (e) {}
+    } catch (e) { __sxErrLog("01-dialog-helpers:50", e); }
   }
   function syncActiveViewAttr() {
     var active = "map";
@@ -257,7 +257,7 @@ __sxInit(function () {
           if (Array.isArray(ids)) return ids.length;
         }
       }
-    } catch (e) {}
+    } catch (e) { __sxErrLog("02-view-menu:147", e); }
     var selected = document.querySelectorAll("#profileTabs .profile-tab-button.is-selected, #profileTabs .profile-tab-button.is-multiselected");
     if (selected.length > 0) return selected.length;
     var allTabs = document.querySelectorAll("#profileTabs .profile-tab-button");
@@ -611,7 +611,7 @@ __sxInit(function () {
       if (window.matchMedia("(display-mode: fullscreen)").matches) return true;
       if (window.matchMedia("(display-mode: window-controls-overlay)").matches) return true;
       if (window.navigator.standalone) return true;
-    } catch (e) {}
+    } catch (e) { __sxErrLog("03-skin-menu:108", e); }
     return false;
   }
   /* Skin id -> subdomain prefix: delegated to window.__SX_SKIN_SUBDOMAIN single source. */
@@ -651,7 +651,7 @@ __sxInit(function () {
           var u = new URL(window.location.href);
           u.searchParams.set("skin", skin);
           window.history.replaceState(null, "", u.pathname + u.search + u.hash);
-        } catch (_) {}
+        } catch (_) { __sxErrLog("03-skin-menu:148", _); }
       }, function (err) {
         showNote("Couldn't load " + skinName(item) + ": " + (err && err.message || err));
       });
@@ -841,7 +841,7 @@ __sxInit(function () {
             });
           }
         }
-      } catch (e) {}
+      } catch (e) { __sxErrLog("04-docs-dropdown-breadcrumbs:79", e); }
     }
 
     if (window.__SX_WHEN_SKIN_READY) {
@@ -939,7 +939,7 @@ __sxInit(function () {
       closeFlyout(false);
       docsMenu.hidden = true;
       trigger.setAttribute("aria-expanded", "false");
-      if (refocus) { try { trigger.focus(); } catch (e) {} }
+      if (refocus) { try { trigger.focus(); } catch (e) { __sxErrLog("04-docs-dropdown-breadcrumbs:177", e); } }
     }
 
     function openDocsMenu() {

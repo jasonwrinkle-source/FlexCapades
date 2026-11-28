@@ -227,7 +227,7 @@
                 return cur && "object" == typeof cur ? cur[flank] : void 0;
             };
             const getTopicName = id => {
-                const item = sxNodeRegistry[id] || sxNodeById(id) || (at[c] || {})[id];
+                const item = sxResolveNode(id, c);
                 return (item && (item.label || item.name)) || id;
             };
             Object.entries(ratings).forEach(([origId, rating]) => {
@@ -242,7 +242,7 @@
                 if (id !== "xqu0047" || isQuestProfile) id = migrateNodeKey(id);
                 if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) {
                     if (typeof window.__SX_SKIN_LAYOUT_SYNC === "function") {
-                        try { window.__SX_SKIN_LAYOUT_SYNC(); } catch (_) {}
+                        try { window.__SX_SKIN_LAYOUT_SYNC(); } catch (_) { __sxErrLog("06c1-profile-ingest:245", _); }
                     }
                     if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) return;
                 }
@@ -796,7 +796,7 @@
             const p = Object.prototype.hasOwnProperty.call(e, "importAttention");
             e.importAttention && "object" == typeof e.importAttention && [ "nodes", "newest" ].forEach(nm => {
                 Array.isArray(e.importAttention[nm]) && e.importAttention[nm].forEach(id => {
-                    if ("string" != typeof id || sxNodeRegistry[id] || sxNodeById(id) || a[id]) return;
+                    if ("string" != typeof id || sxResolveNode(id) || a[id]) return;
                     noteDropped(id, "importAttention", id);
                 });
             }), e.droppedKeys = parked.concat(dropped), droppedKeyRecords[c] = e.droppedKeys, n.quiet || !0 === e.sampleProfile || showImportResultDialog(o, Object.keys(vt[c]).length, dropped, retired);

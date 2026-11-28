@@ -237,7 +237,7 @@ if (typeof window !== "undefined") {
             }
             return _origQuerySelector.call(this, sel);
         };
-    } catch (_) {}
+    } catch (_) { __sxErrLog("01-dispatcher:240", _); }
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", window.__sxFlushInit, { once: true });

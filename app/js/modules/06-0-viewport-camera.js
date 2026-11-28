@@ -110,7 +110,7 @@
             if (!(sxFitScaleCache > 0)) try {
                 const f = sxFitFrame();
                 if (f && f.scale > 0) sxFitScaleCache = f.scale;
-            } catch (e) {}
+            } catch (e) { __sxErrLog("06-0-viewport-camera:113", e); }
             return sxFitScaleCache > 0 ? $p / sxFitScaleCache : 1;
         };
         window.sxMapZoomAllowsWidgets = function() {
@@ -316,7 +316,7 @@
                         const b = e.getBBox();
                         if (!Number.isFinite(b.x) || !Number.isFinite(b.y) || b.width <= 0 || b.height <= 0) return;
                         n++, x = Math.min(x, b.x), y = Math.min(y, b.y), r = Math.max(r, b.x + b.width), o = Math.max(o, b.y + b.height);
-                    } catch (e) {}
+                    } catch (e) { __sxErrLog("06-0-viewport-camera:319", e); }
                 });
                 return n ? n + ":" + Math.round(x) + "," + Math.round(y) + "," + Math.round(r) + "," + Math.round(o) : null;
             } catch (e) {
@@ -430,7 +430,7 @@
                     clearTimeout(fitSettleTimer);
                     fitSettleTimer = 0;
                 }
-            } catch (_) {}
+            } catch (_) { __sxErrLog("06-0-viewport-camera:433", _); }
             const i = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
                       Boolean(window.__sxNoCameraAnim) ||
                       Boolean(window.__SEXCAPADES_LAYOUT_API && window.__SEXCAPADES_LAYOUT_API.deknotter && window.__SEXCAPADES_LAYOUT_API.deknotter.active && window.__SEXCAPADES_LAYOUT_API.deknotter.active()) ||
@@ -481,7 +481,7 @@
         };
         window.__sxCancelNodeTap = () => {
             if (sxPendingNodeTapTimer) {
-                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-0-viewport-camera:484", _); }
                 sxPendingNodeTapTimer = null;
             }
             sxLastDoubleTime = performance.now();
@@ -656,7 +656,7 @@
                         const b = icon.getBBox();
                         anchorX = b.x + b.width / 2;
                         anchorY = b.y + b.height / 2;
-                    } catch (_) {}
+                    } catch (_) { __sxErrLog("06-0-viewport-camera:659", _); }
                 }
             }
             if ((!Number.isFinite(anchorX) || !Number.isFinite(anchorY)) && cat) {

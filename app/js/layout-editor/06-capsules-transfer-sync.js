@@ -542,11 +542,11 @@
       var done = false;
       try {
         if (window.__SEXCAPADES_LAYOUT_UI && window.__SEXCAPADES_LAYOUT_UI.clearSelection) done = Boolean(window.__SEXCAPADES_LAYOUT_UI.clearSelection());
-      } catch (e) { try { __sxErrLog("map-clear-selection", e); } catch (_) {} }
+      } catch (e) { try { __sxErrLog("map-clear-selection", e); } catch (_) { __sxErrLog("06-capsules-transfer-sync:545", _); } }
       if (!done) {
         try {
           if (window.__SEXCAPADES_LAYOUT_API && window.__SEXCAPADES_LAYOUT_API.clearSelection) window.__SEXCAPADES_LAYOUT_API.clearSelection();
-        } catch (e) { try { __sxErrLog("map-clear-selection-api", e); } catch (_) {} }
+        } catch (e) { try { __sxErrLog("map-clear-selection-api", e); } catch (_) { __sxErrLog("06-capsules-transfer-sync:549", _); } }
       }
       sync();
     });
@@ -588,10 +588,10 @@
       try {
         var cardClose = document.getElementById("closeCenterProfileCard");
         if (cardClose && cardClose.offsetParent !== null) cardClose.click();
-      } catch (err) { try { __sxErrLog("triple-tap-card", err); } catch (_) {} }
+      } catch (err) { try { __sxErrLog("triple-tap-card", err); } catch (_) { __sxErrLog("06-capsules-transfer-sync:591", _); } }
       try {
         if (window.__SEXCAPADES_LAYOUT_UI && window.__SEXCAPADES_LAYOUT_UI.open) window.__SEXCAPADES_LAYOUT_UI.open();
-      } catch (err) { try { __sxErrLog("triple-tap-layout", err); } catch (_) {} }
+      } catch (err) { try { __sxErrLog("triple-tap-layout", err); } catch (_) { __sxErrLog("06-capsules-transfer-sync:594", _); } }
     }
   }, true);
 })();

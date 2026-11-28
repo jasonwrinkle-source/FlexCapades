@@ -334,7 +334,7 @@ var TAXONOMY_CATEGORIES = [];
                 if (typeof window.__SX_SKIN_FOR_HOSTNAME === "function") {
                     return window.__SX_SKIN_FOR_HOSTNAME(location.hostname);
                 }
-            } catch (e) { /* default below */ }
+            } catch (e) { /* default below */ __sxErrLog("02a-taxonomy-models:337", e); }
             return "sexcapades";
         }
         function sxSendAnalytics(e, t) {
