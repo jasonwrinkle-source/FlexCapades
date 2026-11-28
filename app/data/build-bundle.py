@@ -13,6 +13,7 @@ target_hosted_alt = os.path.join(base_dir, "../../hosted/data/data-bootstrap.js"
 
 parts = [
     "01-dispatcher.js",
+    "01b-topic-tostring.js",
     "02a-taxonomy-models.js",
     "02g1-alias-tables.js",
     "02q-mark-labels.js",
@@ -202,6 +203,11 @@ for mod_name in ["layout-editor", "skin-loader", "view-nav"]:
         mod_files = sorted([f for f in os.listdir(mod_dir) if f.endswith(".js")])
         if mod_files:
             mod_chunks = []
+            if mod_name == "skin-loader":
+                # Shared topic-toString overlay (single source in modules/;
+                # the loader runs standalone without data-bootstrap).
+                with open(os.path.join(src_dir, "01b-topic-tostring.js"), encoding="utf-8") as shf:
+                    mod_chunks.append(shf.read())
             for mf in mod_files:
                 with open(os.path.join(mod_dir, mf), encoding="utf-8") as mfh:
                     mod_chunks.append(mfh.read())
@@ -285,7 +291,7 @@ if os.path.isfile(html_builder):
     subprocess.run([sys.executable, html_builder], cwd=os.path.join(base_dir, "../.."), check=True)
 
 # Sync the injected-data JSON sources next to the other served data files.
-for data_name in ["alias-tables.json", "topic-descriptions.json"]:
+for data_name in ["alias-tables.json", "topic-descriptions.json", "fetlife-import.json"]:
     data_src = os.path.join(base_dir, data_name)
     if os.path.exists(data_src):
         for data_dst in [
