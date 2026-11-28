@@ -215,6 +215,12 @@
             const mergeFlanks = !!opts.mergeFlanks, guardManualFlip = !!opts.guardManualFlip;
             const changed = {}, flipped = [];
             const clamp = v => Math.max(-100, Math.min(100, Number(v)));
+            // The xqu0047 -> xqu0046 legacy merge belongs to Quest only (Jason's
+            // ruling, 2026-11-28): Quanta topics now use the xqa prefix, and a
+            // pre-rename Quanta profile's xqu0047 is a live Quanta topic, never
+            // the retired Quest one. ("quantacapades" does not contain "quest".)
+            const sxProfileSkin = String(("undefined" != typeof profileSkins && profileSkins && profileSkins[c]) || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase();
+            const isQuestProfile = sxProfileSkin.includes("quest");
             const existingFlankValue = (id, flank) => {
                 const cur = vt[c][id];
                 if ("number" == typeof cur) return cur;
@@ -226,45 +232,14 @@
             };
             Object.entries(ratings).forEach(([origId, rating]) => {
                 let id = origId;
-                if (id === "t0410" || id === "topic-monogamy-poly-anarchy") {
-                    id = "t0415"; // Remap obsolete triad to 4-pole intimacy geometry
-                } else if (id === "t0411" || id === "topic-edging-ruined-forced") {
-                    id = "t0414"; // Remap obsolete triad to 4-pole orgasm dynamic
-                } else if (id === "t0009" || id === "t0010" || id === "t0012" || id === "t0014" || id === "t0015" || id === "t0413" || id === "t0419" || id === "topic-d-s" || id === "topic-femdom" || id === "topic-power-matrix" || id === "topic-bdsm-archetypes") {
-                    id = "t0423"; // Subsumed base BDSM roles/authority + phantom BDSM archetype topics remapped to 7-pole BDSM archetypes heptad
-                } else if (id === "t0417" || id === "t0421" || id === "topic-somatosensory-palette" || id === "topic-impact-modalities") {
-                    id = "t0424"; // Subsumed phantom sensory topics remapped to 7-pole somatosensory heptad
-                } else if (id === "t0008" || id === "t0013" || id === "t0375" || id === "topic-ongoing-dynamics" || id === "topic-24-7" || id === "topic-romantic-surrender") {
-                    id = "t0425"; // Subsumed relational dynamics remapped to 7-pole Sternberg relational heptad
-                } else if (id === "t0288" || id === "topic-hotwife") {
-                    id = "t0281"; // Duplicate Hotwife 2P remapped to 3-pole Bull / Hotwife / Cuckold triad
-                } else if (id === "t0033" || id === "topic-tape") {
-                    id = "t0426"; // Obsolete generic Tape / silicone bondage tape subsumed into Restraint & containment octad (t0426 Pole 3: Tape)
-                } else if (id === "t0022" || id === "t0025" || id === "t0029" || id === "t0032" || id === "t0034" || id === "t0037" || id === "t0038" || id === "t0039" || id === "t0040" || id === "t0043" || id === "t0050") {
-                    id = "t0426"; // Subsumed base 1/2-pole restraint topics remapped to 8-pole containment octad
-                } else if (id === "t0201" || id === "t0202" || id === "t0203" || id === "t0204" || id === "t0208" || id === "t0209" || id === "t0210" || id === "t0211" || id === "t0213" || id === "t0218" || id === "t0220" || id === "t0222" || id === "t0231") {
-                    id = "t0427"; // Subsumed base 1/2-pole anatomical topics remapped to 8-pole somatic octad
-                } else if (id === "t0254" || id === "t0256") {
-                    id = "t0255"; // Duplicate crying topics (Crying, Tears) removed 2026-11-21, remapped to Dacryphilia (kept *philia name)
-                } else if (id === "t0342") {
-                    id = "t0350"; // Duplicate Enemas removed 2026-11-21, remapped to Klismaphilia (kept *philia name)
-                } else if (id === "t0392" || id === "topic-transvestism") {
-                    id = "t0385"; // Transvestism removed 2026-11-22 (minimal-spanning rulings), remapped to Crossdressing
-                } else if (id === "t0173" || id === "topic-military") {
-                    id = "t0174"; // Military removed 2026-11-22, remapped to Military Uniforms
-                } else if (id === "t0165" || id === "topic-boot") {
-                    id = "t0166"; // Boot removed 2026-11-22, remapped to Heels & boots
-                } else if (id === "t0270" || id === "topic-exhibition-voyeurism") {
-                    id = "t0266"; // Exhibition / voyeurism removed 2026-11-22, remapped to Watching & being watched
-                } else if (id === "t0058" || id === "topic-breast-spanking") {
-                    id = "t0061"; // Breast Spanking removed 2026-11-22, remapped to Tit Slapping (survivor per Jason's ruling)
-                } else if (id === "t0252" || id === "topic-sadism") {
-                    id = "t0051"; // Sadism retired 2026-11-22 (Jason's 2026-11-05 R9f ruling applied), remapped to Sadomasochism (the renamed Pain)
-                } else if (id === "t0110" || id === "topic-tantra-energy-play") {
-                    id = "t0412"; // Tantra / energy play merged 2026-11-25 into Tantric / frantic / trance triad
-                } else if (id === "xqu0047") {
-                    id = "xqu0046"; // Theater-of-the-Mind Combat merged 2026-11-25 with Tactical Grid Combat into Grid vs. Theater of the Mind switchbox
-                }
+                // Legacy remaps live in ONE place: LEGACY_NODE_IDS (02o1-node-engine),
+                // applied through migrateNodeKey — the same table the viewport,
+                // converter, sync card and FetLife importer use. The pole-level
+                // follow-up handling below still keys off (id, origId), unchanged.
+                // Sole exception: xqu0047 -> xqu0046 is the Quest Theater-of-the-Mind
+                // merge, held back for non-Quest profiles, whose xqu0047 is a live
+                // Quanta topic in pre-rename exports (Jason's ruling, 2026-11-28).
+                if (id !== "xqu0047" || isQuestProfile) id = migrateNodeKey(id);
                 if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) {
                     if (typeof window.__SX_SKIN_LAYOUT_SYNC === "function") {
                         try { window.__SX_SKIN_LAYOUT_SYNC(); } catch (_) {}
@@ -466,7 +441,7 @@
                             else if (origId === "t0015") incoming.sovereign = maxVal;
                         } else if (id === "t0412" && (origId === "t0110" || origId === "topic-tantra-energy-play")) {
                             incoming.tantric = maxVal;
-                        } else if (id === "xqu0046" && (origId === "xqu0046" || origId === "xqu0047")) {
+                        } else if (id === "xqu0046" && isQuestProfile && (origId === "xqu0046" || origId === "xqu0047")) {
                             if (origId === "xqu0047") incoming["theater-of-the-mind"] = maxVal;
                             else incoming["tactical-grid"] = maxVal;
                         }

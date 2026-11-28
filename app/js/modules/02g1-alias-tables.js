@@ -4,99 +4,11 @@
 // hanky color palettes, and direction role labels.
 
 
-const ie = {
-            "decorative rope": "Shibari",
-            "japanese-inspired bondage": "Shibari",
-            "suspension bondage": "Suspension",
-            "cuffs & straps": "Bondage",
-            "spreader bars": "Bondage",
-            "tape wrapping": "Bondage",
-            mummification: "Bondage",
-            "furniture restraint": "Bondage",
-            "blindfolded restraint": "Bondage",
-            "escape / immobilization": "Bondage",
-            "paddles & straps": "Impact play",
-            "riding crops": "Impact play",
-            canes: "Caning",
-            "switches & implements": "Impact play",
-            "needle / piercing play": "Needle play",
-            "heavy marking": "Cutting",
-            "wax & temperature play": "Wax play",
-            "ice & cold play": "Ice play",
-            electrostimulation: "Sensation play",
-            "sensory deprivation": "Sensation play",
-            "sensory overload": "Sensation play",
-            "feathers & light touch": "Sensation play",
-            "soundscapes & music": "Sensation play",
-            "massage & oils": "Massage",
-            "dominant role": "Dominance",
-            "submissive role": "Submission",
-            slave: "Master/slave",
-            "owner & property": "Master/slave",
-            "caregiver & little roles": "Age play",
-            "age play between adults": "Age play",
-            "pet handler": "Pet play",
-            "puppy play": "Puppy play",
-            "pony play": "Pony Play",
-            "doctor / patient": "Doctor/nurse",
-            "teacher / student": "Teacher/student",
-            "boss / employee": "Boss/secretary",
-            "captivity scenarios": "Kidnapping",
-            "consensual non-consent": "CNC",
-            "interrogation scenes": "Interrogation",
-            "police roleplay": "Police",
-            "military roleplay": "Military",
-            "religious roleplay": "Religious",
-            "historical roleplay": "Historical",
-            "latex & rubber": "Latex",
-            "lingerie & stockings": "Lingerie",
-            uniforms: "Uniform",
-            "heels & boots": "Boots",
-            diapers: "Diapers",
-            "feet & footwear": "Feet",
-            "muscle worship": "Worship",
-            buttocks: "Ass worship",
-            genderplay: "Feminization",
-            sissification: "Sissy",
-            "humiliation language": "Humiliation",
-            "mindfucks & uncertainty": "Fear Play",
-            objectification: "Objectification",
-            degradation: "Degradation",
-            "fear play": "Fear Play",
-            begging: "Begging",
-            "watching & being watched": "Voyeurism",
-            "performance for a partner": "Exhibitionism",
-            "public / outdoor exposure": "Exhibitionism",
-            "exhibition / voyeurism": "Exhibitionism",
-            threesomes: "Threesome",
-            "group encounters": "Threesome",
-            "cuckold / hotwife": "Hotwife",
-            "polyamory with kink": "Polyamory",
-            "anal fingering": "Anal play",
-            rimming: "Anal play",
-            "anal beads & plugs": "Anal play",
-            "vaginal fisting": "Fisting",
-            "anal fisting": "Fisting",
-            facesitting: "Ass worship",
-            "chastity devices": "Chastity",
-            "orgasm control": "Cum control",
-            "cum eating instructions": "CEI",
-            "jerk-off instruction": "JOI",
-            "foot worship": "Foot worship",
-            "body worship": "Body worship",
-            "blood play": "Blood play",
-            watersports: "Watersports",
-            "scat play": "Scat",
-            "spiritual play": "Religious",
-            "mythical creatures": "Fantasy",
-            aliens: "Sci-fi",
-            "furry transformation fantasy": "Furry",
-            crossdressing: "Crossdressing"
-        };
+const ie = "@@DATA:alias-tables.ie@@";
 
-const ue = [ [ "Power exchange", "Psychological dynamics" ], [ "Power exchange", "Service & ritual" ], [ "Power exchange", "Roleplay & identity" ], [ "Bondage & restriction", "Impact, pain & body modification" ], [ "Bondage & restriction", "Sensation & atmosphere" ], [ "Impact, pain & body modification", "Primal & pursuit" ], [ "Impact, pain & body modification", "Connection & aftercare" ], [ "Sensation & atmosphere", "Clothing, materials & objects" ], [ "Sensation & atmosphere", "Body focus & appearance" ], [ "Roleplay & identity", "Fantasy & transformation" ], [ "Roleplay & identity", "Clothing, materials & objects" ], [ "Clothing, materials & objects", "Body focus & appearance" ], [ "Psychological dynamics", "Primal & pursuit" ], [ "Psychological dynamics", "Connection & aftercare" ], [ "Watching, exposure & settings", "Partner configurations" ], [ "Watching, exposure & settings", "Clothing, materials & objects" ], [ "Partner configurations", "Sex acts" ], [ "Partner configurations", "Fantasy & transformation" ], [ "Sex acts", "Positions" ], [ "Sex acts", "Orgasm & reproductive play" ], [ "Sex acts", "Fluids & messy play" ], [ "Orgasm & reproductive play", "Fluids & messy play" ], [ "Primal & pursuit", "Fantasy & transformation" ], [ "Service & ritual", "Connection & aftercare" ] ];
+const ue = "@@DATA:alias-tables.ue@@";
 
-const he = [ [ "t0281", "t0240" ] ];
+const he = "@@DATA:alias-tables.he@@";
         const ge = {
             "Power exchange": {
                 color: "#ef806e",
@@ -944,26 +856,7 @@ const he = [ [ "t0281", "t0240" ] ];
             "Connection & aftercare": [ "chat", "hug", "cup", "cloud", "star", "checklist", "moon", "calendar" ]
         };
 
-const we = {
-            "Power exchange": "crown",
-            "Bondage & restriction": "chain links",
-            "Impact, pain & body modification": "paddle",
-            "Sensation & atmosphere": "wave",
-            "Roleplay & identity": "mask",
-            "Clothing, materials & objects": "hanger",
-            "Body focus & appearance": "person",
-            "Psychological dynamics": "brain",
-            "Watching, exposure & settings": "eye",
-            "Partner configurations": "two people",
-            "Sex acts": "heart",
-            Positions: "opposing arrows",
-            "Orgasm & reproductive play": "burst",
-            "Fluids & messy play": "droplet",
-            "Primal & pursuit": "paw",
-            "Service & ritual": "service bell",
-            "Fantasy & transformation": "wand and spark",
-            "Connection & aftercare": "heart and pulse"
-        }, ke = {
+const we = "@@DATA:alias-tables.we@@", ke = {
             downTalk: "speech bubble",
             partnerEye: "eye and partner",
             arrowMouth: "arrow and mouth",
@@ -997,157 +890,11 @@ const we = {
             lotus: "lotus"
         };
 
-const Se = {
-            black: "black",
-            darkBlue: "dark blue",
-            lightBlue: "light blue",
-            red: "red",
-            grey: "gray",
-            yellow: "yellow",
-            brown: "brown",
-            purple: "purple",
-            orange: "orange",
-            white: "white",
-            pink: "pink",
-            green: "green",
-            hunterGreen: "hunter green",
-            neutral: "neutral gray",
-            noCode: "dark charcoal"
-        };
+const Se = "@@DATA:alias-tables.Se@@";
 
-const Ee = Object.freeze({
-            Materials: "stripes",
-            Footwear: "heel",
-            "Uniforms & costumes": "uniform",
-            "Lingerie & hosiery": "stocking",
-            Undergarments: "ribbon",
-            "Masks & headwear": "hood",
-            "Objects/toys": "beads",
-            "Hand spanking": "hand",
-            "Flexible implements": "tassel",
-            "Rigid implements": "paddle",
-            "Clamps & pinching": "clamp",
-            "Cutting & piercing": "needle",
-            "Genital pain": "target",
-            Extreme: "flame",
-            "Head hair": "comb",
-            "Facial & body hair": "fur",
-            "Lower body": "foot",
-            Torso: "chest",
-            Face: "mirror",
-            "Body type": "curves",
-            Worship: "hands",
-            "Caregiver & little roles": "cradle",
-            Authority: "badge",
-            Captivity: "cage",
-            Animal: "paw",
-            "Historical & fantasy": "scroll",
-            "Flexible ties": "coil",
-            Restraints: "cuffs",
-            "Tape & wrapping": "tape",
-            Sensory: "blindfold",
-            Confinement: "cocoon",
-            "Challenge bondage": "hourglass",
-            Specialty: "harness",
-            Oral: "mouth",
-            Anal: "ring",
-            Manual: "finger",
-            Insertion: "enter",
-            Fluids: "droplet",
-            Humiliation: "downTalk",
-            Intimidation: "horns",
-            "Mind control": "pendulum",
-            Emotional: "heart",
-            Vulnerability: "keyhole",
-            Verbal: "speech",
-            "Protocols & structure": "compass",
-            "Discipline & training": "scale",
-            "Control & hierarchy": "medal",
-            "Touch & temperature": "feather",
-            "Electrical & edge senses": "bolt",
-            "Atmosphere & cadence": "moon",
-            "Voyeurism & exposure": "watch",
-            "Media & performance": "spotlight",
-            "Group & swinging": "crowd",
-            "Cuckold & open dynamics": "stag",
-            "Relational frames": "knot3",
-            "Control & chastity": "lock",
-            "Edging & teasing": "edge",
-            "Breeding & edge play": "seed",
-            "Watersports & enema": "water",
-            "Bodily fluids": "drops",
-            "Food & messy": "bowl",
-            "Domestic & maid service": "house",
-            "Grooming & physical service": "tray",
-            "Etiquette & ceremony": "candle",
-            "Scenarios & fiction": "book",
-            "Supernatural & body shift": "ufo",
-            "Gender & expression": "swapBody",
-            "Aftercare & recovery": "hug",
-            "Reflection & rhythm": "calendar",
-            "Heavy impact & marking": "shards",
-            "Costumed & mythic": "fangs",
-            "Fabrics & textures": "hide"
-        });
+const Ee = Object.freeze("@@DATA:alias-tables.Ee@@");
 
-const Ce = {
-            black: {
-                color: "#111514",
-                labelStroke: "#dce1dd"
-            },
-            darkBlue: {
-                color: "#2f6fd3",
-                labelStroke: "#18202b"
-            },
-            lightBlue: {
-                color: "#69bdf0",
-                labelStroke: "#17242c"
-            },
-            red: {
-                color: "#e55252",
-                labelStroke: "#2b1718"
-            },
-            grey: {
-                color: "#929a96",
-                labelStroke: "#1c211e"
-            },
-            yellow: {
-                color: "#f0cf3f",
-                labelStroke: "#2e2812"
-            },
-            brown: {
-                color: "#a86a3e",
-                labelStroke: "#251a14"
-            },
-            purple: {
-                color: "#ad62d4",
-                labelStroke: "#241629"
-            },
-            orange: {
-                color: "#ed8a2c",
-                labelStroke: "#2a1d12"
-            },
-            white: {
-                color: "#f2f0e8",
-                labelStroke: "#242925"
-            },
-            pink: {
-                color: "#ed7db7",
-                labelStroke: "#2a1822"
-            },
-            green: {
-                color: "#4cba73",
-                labelStroke: "#17261d"
-            },
-            hunterGreen: {
-                color: "#28734d",
-                labelStroke: "#d9e1dc"
-            },
-            neutral: {
-                color: "#aeb5b0",
-                labelStroke: "#1b201d"
-            }
-        }, Me = {
+const Ce = "@@DATA:alias-tables.Ce@@", Me = {
             "Power exchange": "hunterGreen",
             "Bondage & restriction": "grey",
             "Impact, pain & body modification": "black",

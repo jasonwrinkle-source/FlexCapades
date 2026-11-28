@@ -122,10 +122,34 @@
     "topic-cuckquean-stag-vixen": "t0406",
     "t0110": "t0412",
     "topic-tantra-energy-play": "t0412",
-    "xqu0047": "xqu0046"
+    "xqu0047": "xqu0046",
+    // Ingest remaps folded in from the former 06c1 if/else chain (2026-11-28) so this
+    // table is the single source for every caller (ingest, viewport, converter,
+    // sync card, FetLife importer). Pole-level follow-up handling in
+    // applyProfileRatings still keys off (migrated id, origId), unchanged.
+    "t0252": "t0051", "topic-sadism": "t0051",
+    "t0058": "t0061", "topic-breast-spanking": "t0061",
+    "t0165": "t0166", "topic-boot": "t0166",
+    "t0173": "t0174", "topic-military": "t0174",
+    "t0254": "t0255", "t0256": "t0255",
+    "t0270": "t0266", "topic-exhibition-voyeurism": "t0266",
+    "t0342": "t0350",
+    "t0392": "t0385", "topic-transvestism": "t0385",
+    "t0411": "t0414", "topic-edging-ruined-forced": "t0414",
+    "t0410": "t0415", "topic-monogamy-poly-anarchy": "t0415",
+    "t0009": "t0423", "t0010": "t0423", "t0012": "t0423", "t0014": "t0423", "t0015": "t0423", "t0413": "t0423", "t0419": "t0423", "topic-bdsm-archetypes": "t0423", "topic-d-s": "t0423", "topic-femdom": "t0423", "topic-power-matrix": "t0423",
+    "t0417": "t0424", "t0421": "t0424", "topic-impact-modalities": "t0424", "topic-somatosensory-palette": "t0424",
+    "t0008": "t0425", "t0013": "t0425", "t0375": "t0425", "topic-24-7": "t0425", "topic-ongoing-dynamics": "t0425", "topic-romantic-surrender": "t0425",
+    "t0022": "t0426", "t0025": "t0426", "t0029": "t0426", "t0032": "t0426", "t0033": "t0426", "t0034": "t0426", "t0037": "t0426", "t0038": "t0426", "t0039": "t0426", "t0040": "t0426", "t0043": "t0426", "t0050": "t0426", "topic-tape": "t0426",
+    "t0201": "t0427", "t0202": "t0427", "t0203": "t0427", "t0204": "t0427", "t0208": "t0427", "t0209": "t0427", "t0210": "t0427", "t0211": "t0427", "t0213": "t0427", "t0218": "t0427", "t0220": "t0427", "t0222": "t0427", "t0231": "t0427"
 });
         function migrateNodeKey(id) {
             const s = String(id == null ? "" : id);
+            // xqu0047 -> xqu0046 is a Quest-only legacy merge (2026-11-25). Quanta
+            // topics moved to the xqa prefix (Jason's ruling, 2026-11-28), but a
+            // pre-rename Quanta profile still carries xqu0047 for a live Quanta
+            // topic, so the remap must not fire while Quanta is the active skin.
+            if (s === "xqu0047" && typeof window !== "undefined" && window.__SX_ACTIVE_SKIN === "quantacapades") return s;
             return Object.prototype.hasOwnProperty.call(LEGACY_NODE_IDS, s) ? LEGACY_NODE_IDS[s] : s;
         }
         function isCatId(id) {

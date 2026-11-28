@@ -1,3 +1,23 @@
+/* SX registry (2026-11-28): the bundle's single namespaced registry object.
+   The modules historically shared state through 172 window.__* globals. Those
+   globals still work exactly as before; window.SX mirrors every one of them
+   through forwarding accessors, so SX.<name> and window.__<name> are always
+   the same live slot (reads and writes either way stay in sync). New code
+   should use SX.<name>; existing call sites migrate incrementally, and a
+   global may only be retired once no window.__ reference to it remains. */
+(function() {
+    if (typeof window === "undefined" || window.SX) return;
+    var SX = {};
+    ["SEXCAPADES_COMMUNITY_POPULARITY", "SEXCAPADES_CURRENT_SKIN", "SEXCAPADES_DATA_READY", "SEXCAPADES_DISCORD_GROUPS", "SEXCAPADES_FETLIFE_GROUPS", "SEXCAPADES_LAST_HYPERMAP_EXPORT", "SEXCAPADES_LAYOUT", "SEXCAPADES_LAYOUT_API", "SEXCAPADES_LAYOUT_BUNDLES", "SEXCAPADES_LAYOUT_DEFAULTS", "SEXCAPADES_LAYOUT_FROM_URL", "SEXCAPADES_LAYOUT_ROUTE", "SEXCAPADES_LAYOUT_TEST", "SEXCAPADES_LAYOUT_UI", "SEXCAPADES_MEMORY_ONLY", "SEXCAPADES_POPULARITY_DATA", "SEXCAPADES_PREVALENCE", "SEXCAPADES_PROFILE_SESSION__", "SEXCAPADES_REDDIT_GROUPS", "SEXCAPADES_SET_MAP_DETAIL", "SEXCAPADES_START_ROUTE", "SEXCAPADES_SYNC_ENGINE", "SEXCAPADES_TOPIC_CATALOG", "SX_ACTIVE_SKIN", "SX_ALLOW_DOM_FALLBACK", "SX_BAKED_POSITIONS", "SX_BLIND", "SX_BOOT_SHOULD_OPEN_MENU", "SX_BOOT_SKIN_READY", "SX_CLEAR_VIEWPORT_PROFILES", "SX_COMMUNITIES_FOR_TOPIC", "SX_EMBLEM_YEAR_TEXT", "SX_EXPORT_BE", "SX_FAULT_LINE_SCORES", "SX_FIRST_LADDER", "SX_FORCE_UNRATED_TREE", "SX_GUIDED_LADDER", "SX_HAS_GATE_PASS", "SX_HAS_IMPORTERS", "SX_HEADLESS", "SX_HOSTNAME_SKINS", "SX_IS_BOOT_SKIN_PENDING", "SX_LOAD_SAMPLES", "SX_LOCAL_SAMPLES", "SX_METER", "SX_METER_FOR_TOPIC", "SX_OPEN_SKIN_MENU", "SX_PAINT_GEN", "SX_PENDING_OUTLINE_BOOT", "SX_PHASE_PROGRESS", "SX_POLE_LINES", "SX_POLE_LINE_FOR", "SX_POLE_READINGS", "SX_POPULARITY_FOR_TOPIC", "SX_RA", "SX_REBUILD_OUTLINE", "SX_RESEARCH_FOR_TOPIC", "SX_RESOLVE_SKIN", "SX_RESTORE_VIEWPORT_PROFILES", "SX_ROSTER", "SX_ROSTER_FREEMIUM", "SX_SAMPLE_SUBMENUS", "SX_SAMPLE_YEAR_BADGE", "SX_SCRIBE", "SX_SETTER", "SX_SET_SCRIBE_PANEL", "SX_SET_SETTER_PANEL", "SX_SKINS", "SX_SKIN_COMMUNITIES", "SX_SKIN_DESCRIPTIONS", "SX_SKIN_FOR_HOSTNAME", "SX_SKIN_FROM_URL", "SX_SKIN_IDS", "SX_SKIN_LAYOUT_SYNC", "SX_SKIN_POPULARITY", "SX_SKIN_PREFIX", "SX_SKIN_PREFIX_FOR", "SX_SKIN_REFIT", "SX_SKIN_SUBDOMAIN", "SX_SKIN_TOPIC_COUNT", "SX_SKIN_TOPIC_GLYPHS", "SX_SKIN_WIDGETS", "SX_SYNC_OUTLINE_LADDER", "SX_TARGET_SKIN", "SX_TERMS", "SX_TIP_HIDE", "SX_TIP_SHOW", "SX_TOPIC_RESEARCH", "SX_WARM_BOOT_RESTORED", "SX_WHEN_SKIN_READY", "SX_WIRE_SAMPLE_SUBMENU", "fetlifeMap", "loadPdfLibs", "loadQrScanner", "sexcapades", "sxAnalyticsSkin", "sxAnnealActive", "sxAnnealReport", "sxAnnealRunning", "sxAnnealStageState", "sxAnonUuid", "sxAutofitLast", "sxAutofitOnGateDismiss", "sxBootChunkPaint", "sxBootFinish", "sxBootProgress", "sxCancelNodeTap", "sxCaptureBakedGeometry", "sxCategoryHits", "sxCloseChunkPaint", "sxCommunitySnapshot", "sxCrossingMeasure", "sxCrossingMeasureExcluded", "sxCrossingStagedCloud", "sxDialog", "sxDkLog", "sxErrLog", "sxFetLifeReview", "sxFlushInit", "sxFocusApproximatedBranch", "sxFocusBranch", "sxFocusNode", "sxGetActiveNodeKey", "sxGetSkin", "sxInit", "sxInitFlushed", "sxInitQueue", "sxInterimAnchor", "sxLastBuildMode", "sxLastInterimBranch", "sxLastInterimSnap", "sxLayoutCenterRingScale", "sxLoad", "sxLoadSessionStart", "sxMakeArchetypePhoto", "sxNegotiationDiscussionPlanPromptText", "sxNegotiationReadablePromptText", "sxNoCameraAnim", "sxNodeTick", "sxNodesStart", "sxO6", "sxOnDeck", "sxOnDeckClear", "sxOnDeckIndex", "sxOnDeckMembers", "sxOnDeckTotal", "sxOnKey", "sxOnPtr", "sxOpenSentinel", "sxOutlineHits", "sxOutlineViewMode", "sxPanZoomCamera", "sxPillSessionFinish", "sxPillSessionStart", "sxPlayGuidePromptText", "sxRings", "sxRouteChunkPaint", "sxRunInit", "sxSendAnalytics", "sxSendEvent", "sxSetOutlineSortMode", "sxSetterParticipantIds", "sxSetterSyncGenerateLabel", "sxSmallScreenMax", "sxStopFocusZoom", "sxSurveyOptedIn", "sxSyncMapFontBase", "sxSyncOutlineModeButtons", "sxSyncViewButton", "sxUnmappedShare", "sxZoomFromNavigation", "thRetry"].forEach(function(name) {
+        Object.defineProperty(SX, name, {
+            enumerable: true, configurable: true,
+            get: function() { return window["__" + name]; },
+            set: function(v) { window["__" + name] = v; }
+        });
+    });
+    window.SX = SX;
+})();
+
 /* P0 refactor (Build 2026-10-18_2210): shared error logger + single document
    event dispatchers for this bundle.
    - __sxErrLog: every previously empty catch block in this bundle (74

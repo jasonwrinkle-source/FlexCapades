@@ -1,5 +1,25 @@
 /* --- TaxoPolemics / Flexcapades Bundled Bootstrap --- */
 /* --- Module: 01-dispatcher.js --- */
+/* SX registry (2026-11-28): the bundle's single namespaced registry object.
+   The modules historically shared state through 172 window.__* globals. Those
+   globals still work exactly as before; window.SX mirrors every one of them
+   through forwarding accessors, so SX.<name> and window.__<name> are always
+   the same live slot (reads and writes either way stay in sync). New code
+   should use SX.<name>; existing call sites migrate incrementally, and a
+   global may only be retired once no window.__ reference to it remains. */
+(function() {
+    if (typeof window === "undefined" || window.SX) return;
+    var SX = {};
+    ["SEXCAPADES_COMMUNITY_POPULARITY", "SEXCAPADES_CURRENT_SKIN", "SEXCAPADES_DATA_READY", "SEXCAPADES_DISCORD_GROUPS", "SEXCAPADES_FETLIFE_GROUPS", "SEXCAPADES_LAST_HYPERMAP_EXPORT", "SEXCAPADES_LAYOUT", "SEXCAPADES_LAYOUT_API", "SEXCAPADES_LAYOUT_BUNDLES", "SEXCAPADES_LAYOUT_DEFAULTS", "SEXCAPADES_LAYOUT_FROM_URL", "SEXCAPADES_LAYOUT_ROUTE", "SEXCAPADES_LAYOUT_TEST", "SEXCAPADES_LAYOUT_UI", "SEXCAPADES_MEMORY_ONLY", "SEXCAPADES_POPULARITY_DATA", "SEXCAPADES_PREVALENCE", "SEXCAPADES_PROFILE_SESSION__", "SEXCAPADES_REDDIT_GROUPS", "SEXCAPADES_SET_MAP_DETAIL", "SEXCAPADES_START_ROUTE", "SEXCAPADES_SYNC_ENGINE", "SEXCAPADES_TOPIC_CATALOG", "SX_ACTIVE_SKIN", "SX_ALLOW_DOM_FALLBACK", "SX_BAKED_POSITIONS", "SX_BLIND", "SX_BOOT_SHOULD_OPEN_MENU", "SX_BOOT_SKIN_READY", "SX_CLEAR_VIEWPORT_PROFILES", "SX_COMMUNITIES_FOR_TOPIC", "SX_EMBLEM_YEAR_TEXT", "SX_EXPORT_BE", "SX_FAULT_LINE_SCORES", "SX_FIRST_LADDER", "SX_FORCE_UNRATED_TREE", "SX_GUIDED_LADDER", "SX_HAS_GATE_PASS", "SX_HAS_IMPORTERS", "SX_HEADLESS", "SX_HOSTNAME_SKINS", "SX_IS_BOOT_SKIN_PENDING", "SX_LOAD_SAMPLES", "SX_LOCAL_SAMPLES", "SX_METER", "SX_METER_FOR_TOPIC", "SX_OPEN_SKIN_MENU", "SX_PAINT_GEN", "SX_PENDING_OUTLINE_BOOT", "SX_PHASE_PROGRESS", "SX_POLE_LINES", "SX_POLE_LINE_FOR", "SX_POLE_READINGS", "SX_POPULARITY_FOR_TOPIC", "SX_RA", "SX_REBUILD_OUTLINE", "SX_RESEARCH_FOR_TOPIC", "SX_RESOLVE_SKIN", "SX_RESTORE_VIEWPORT_PROFILES", "SX_ROSTER", "SX_ROSTER_FREEMIUM", "SX_SAMPLE_SUBMENUS", "SX_SAMPLE_YEAR_BADGE", "SX_SCRIBE", "SX_SETTER", "SX_SET_SCRIBE_PANEL", "SX_SET_SETTER_PANEL", "SX_SKINS", "SX_SKIN_COMMUNITIES", "SX_SKIN_DESCRIPTIONS", "SX_SKIN_FOR_HOSTNAME", "SX_SKIN_FROM_URL", "SX_SKIN_IDS", "SX_SKIN_LAYOUT_SYNC", "SX_SKIN_POPULARITY", "SX_SKIN_PREFIX", "SX_SKIN_PREFIX_FOR", "SX_SKIN_REFIT", "SX_SKIN_SUBDOMAIN", "SX_SKIN_TOPIC_COUNT", "SX_SKIN_TOPIC_GLYPHS", "SX_SKIN_WIDGETS", "SX_SYNC_OUTLINE_LADDER", "SX_TARGET_SKIN", "SX_TERMS", "SX_TIP_HIDE", "SX_TIP_SHOW", "SX_TOPIC_RESEARCH", "SX_WARM_BOOT_RESTORED", "SX_WHEN_SKIN_READY", "SX_WIRE_SAMPLE_SUBMENU", "fetlifeMap", "loadPdfLibs", "loadQrScanner", "sexcapades", "sxAnalyticsSkin", "sxAnnealActive", "sxAnnealReport", "sxAnnealRunning", "sxAnnealStageState", "sxAnonUuid", "sxAutofitLast", "sxAutofitOnGateDismiss", "sxBootChunkPaint", "sxBootFinish", "sxBootProgress", "sxCancelNodeTap", "sxCaptureBakedGeometry", "sxCategoryHits", "sxCloseChunkPaint", "sxCommunitySnapshot", "sxCrossingMeasure", "sxCrossingMeasureExcluded", "sxCrossingStagedCloud", "sxDialog", "sxDkLog", "sxErrLog", "sxFetLifeReview", "sxFlushInit", "sxFocusApproximatedBranch", "sxFocusBranch", "sxFocusNode", "sxGetActiveNodeKey", "sxGetSkin", "sxInit", "sxInitFlushed", "sxInitQueue", "sxInterimAnchor", "sxLastBuildMode", "sxLastInterimBranch", "sxLastInterimSnap", "sxLayoutCenterRingScale", "sxLoad", "sxLoadSessionStart", "sxMakeArchetypePhoto", "sxNegotiationDiscussionPlanPromptText", "sxNegotiationReadablePromptText", "sxNoCameraAnim", "sxNodeTick", "sxNodesStart", "sxO6", "sxOnDeck", "sxOnDeckClear", "sxOnDeckIndex", "sxOnDeckMembers", "sxOnDeckTotal", "sxOnKey", "sxOnPtr", "sxOpenSentinel", "sxOutlineHits", "sxOutlineViewMode", "sxPanZoomCamera", "sxPillSessionFinish", "sxPillSessionStart", "sxPlayGuidePromptText", "sxRings", "sxRouteChunkPaint", "sxRunInit", "sxSendAnalytics", "sxSendEvent", "sxSetOutlineSortMode", "sxSetterParticipantIds", "sxSetterSyncGenerateLabel", "sxSmallScreenMax", "sxStopFocusZoom", "sxSurveyOptedIn", "sxSyncMapFontBase", "sxSyncOutlineModeButtons", "sxSyncViewButton", "sxUnmappedShare", "sxZoomFromNavigation", "thRetry"].forEach(function(name) {
+        Object.defineProperty(SX, name, {
+            enumerable: true, configurable: true,
+            get: function() { return window["__" + name]; },
+            set: function(v) { window["__" + name] = v; }
+        });
+    });
+    window.SX = SX;
+})();
+
 /* P0 refactor (Build 2026-10-18_2210): shared error logger + single document
    event dispatchers for this bundle.
    - __sxErrLog: every previously empty catch block in this bundle (74
@@ -1434,99 +1454,11 @@ var TAXONOMY_VERSION = "2026-11-14";
 // hanky color palettes, and direction role labels.
 
 
-var ie = {
-            "decorative rope": "Shibari",
-            "japanese-inspired bondage": "Shibari",
-            "suspension bondage": "Suspension",
-            "cuffs & straps": "Bondage",
-            "spreader bars": "Bondage",
-            "tape wrapping": "Bondage",
-            mummification: "Bondage",
-            "furniture restraint": "Bondage",
-            "blindfolded restraint": "Bondage",
-            "escape / immobilization": "Bondage",
-            "paddles & straps": "Impact play",
-            "riding crops": "Impact play",
-            canes: "Caning",
-            "switches & implements": "Impact play",
-            "needle / piercing play": "Needle play",
-            "heavy marking": "Cutting",
-            "wax & temperature play": "Wax play",
-            "ice & cold play": "Ice play",
-            electrostimulation: "Sensation play",
-            "sensory deprivation": "Sensation play",
-            "sensory overload": "Sensation play",
-            "feathers & light touch": "Sensation play",
-            "soundscapes & music": "Sensation play",
-            "massage & oils": "Massage",
-            "dominant role": "Dominance",
-            "submissive role": "Submission",
-            slave: "Master/slave",
-            "owner & property": "Master/slave",
-            "caregiver & little roles": "Age play",
-            "age play between adults": "Age play",
-            "pet handler": "Pet play",
-            "puppy play": "Puppy play",
-            "pony play": "Pony Play",
-            "doctor / patient": "Doctor/nurse",
-            "teacher / student": "Teacher/student",
-            "boss / employee": "Boss/secretary",
-            "captivity scenarios": "Kidnapping",
-            "consensual non-consent": "CNC",
-            "interrogation scenes": "Interrogation",
-            "police roleplay": "Police",
-            "military roleplay": "Military",
-            "religious roleplay": "Religious",
-            "historical roleplay": "Historical",
-            "latex & rubber": "Latex",
-            "lingerie & stockings": "Lingerie",
-            uniforms: "Uniform",
-            "heels & boots": "Boots",
-            diapers: "Diapers",
-            "feet & footwear": "Feet",
-            "muscle worship": "Worship",
-            buttocks: "Ass worship",
-            genderplay: "Feminization",
-            sissification: "Sissy",
-            "humiliation language": "Humiliation",
-            "mindfucks & uncertainty": "Fear Play",
-            objectification: "Objectification",
-            degradation: "Degradation",
-            "fear play": "Fear Play",
-            begging: "Begging",
-            "watching & being watched": "Voyeurism",
-            "performance for a partner": "Exhibitionism",
-            "public / outdoor exposure": "Exhibitionism",
-            "exhibition / voyeurism": "Exhibitionism",
-            threesomes: "Threesome",
-            "group encounters": "Threesome",
-            "cuckold / hotwife": "Hotwife",
-            "polyamory with kink": "Polyamory",
-            "anal fingering": "Anal play",
-            rimming: "Anal play",
-            "anal beads & plugs": "Anal play",
-            "vaginal fisting": "Fisting",
-            "anal fisting": "Fisting",
-            facesitting: "Ass worship",
-            "chastity devices": "Chastity",
-            "orgasm control": "Cum control",
-            "cum eating instructions": "CEI",
-            "jerk-off instruction": "JOI",
-            "foot worship": "Foot worship",
-            "body worship": "Body worship",
-            "blood play": "Blood play",
-            watersports: "Watersports",
-            "scat play": "Scat",
-            "spiritual play": "Religious",
-            "mythical creatures": "Fantasy",
-            aliens: "Sci-fi",
-            "furry transformation fantasy": "Furry",
-            crossdressing: "Crossdressing"
-        };
+var ie = {"decorative rope": "Shibari", "japanese-inspired bondage": "Shibari", "suspension bondage": "Suspension", "cuffs & straps": "Bondage", "spreader bars": "Bondage", "tape wrapping": "Bondage", "mummification": "Bondage", "furniture restraint": "Bondage", "blindfolded restraint": "Bondage", "escape / immobilization": "Bondage", "paddles & straps": "Impact play", "riding crops": "Impact play", "canes": "Caning", "switches & implements": "Impact play", "needle / piercing play": "Needle play", "heavy marking": "Cutting", "wax & temperature play": "Wax play", "ice & cold play": "Ice play", "electrostimulation": "Sensation play", "sensory deprivation": "Sensation play", "sensory overload": "Sensation play", "feathers & light touch": "Sensation play", "soundscapes & music": "Sensation play", "massage & oils": "Massage", "dominant role": "Dominance", "submissive role": "Submission", "slave": "Master/slave", "owner & property": "Master/slave", "caregiver & little roles": "Age play", "age play between adults": "Age play", "pet handler": "Pet play", "puppy play": "Puppy play", "pony play": "Pony Play", "doctor / patient": "Doctor/nurse", "teacher / student": "Teacher/student", "boss / employee": "Boss/secretary", "captivity scenarios": "Kidnapping", "consensual non-consent": "CNC", "interrogation scenes": "Interrogation", "police roleplay": "Police", "military roleplay": "Military", "religious roleplay": "Religious", "historical roleplay": "Historical", "latex & rubber": "Latex", "lingerie & stockings": "Lingerie", "uniforms": "Uniform", "heels & boots": "Boots", "diapers": "Diapers", "feet & footwear": "Feet", "muscle worship": "Worship", "buttocks": "Ass worship", "genderplay": "Feminization", "sissification": "Sissy", "humiliation language": "Humiliation", "mindfucks & uncertainty": "Fear Play", "objectification": "Objectification", "degradation": "Degradation", "fear play": "Fear Play", "begging": "Begging", "watching & being watched": "Voyeurism", "performance for a partner": "Exhibitionism", "public / outdoor exposure": "Exhibitionism", "exhibition / voyeurism": "Exhibitionism", "threesomes": "Threesome", "group encounters": "Threesome", "cuckold / hotwife": "Hotwife", "polyamory with kink": "Polyamory", "anal fingering": "Anal play", "rimming": "Anal play", "anal beads & plugs": "Anal play", "vaginal fisting": "Fisting", "anal fisting": "Fisting", "facesitting": "Ass worship", "chastity devices": "Chastity", "orgasm control": "Cum control", "cum eating instructions": "CEI", "jerk-off instruction": "JOI", "foot worship": "Foot worship", "body worship": "Body worship", "blood play": "Blood play", "watersports": "Watersports", "scat play": "Scat", "spiritual play": "Religious", "mythical creatures": "Fantasy", "aliens": "Sci-fi", "furry transformation fantasy": "Furry", "crossdressing": "Crossdressing"};
 
-var ue = [ [ "Power exchange", "Psychological dynamics" ], [ "Power exchange", "Service & ritual" ], [ "Power exchange", "Roleplay & identity" ], [ "Bondage & restriction", "Impact, pain & body modification" ], [ "Bondage & restriction", "Sensation & atmosphere" ], [ "Impact, pain & body modification", "Primal & pursuit" ], [ "Impact, pain & body modification", "Connection & aftercare" ], [ "Sensation & atmosphere", "Clothing, materials & objects" ], [ "Sensation & atmosphere", "Body focus & appearance" ], [ "Roleplay & identity", "Fantasy & transformation" ], [ "Roleplay & identity", "Clothing, materials & objects" ], [ "Clothing, materials & objects", "Body focus & appearance" ], [ "Psychological dynamics", "Primal & pursuit" ], [ "Psychological dynamics", "Connection & aftercare" ], [ "Watching, exposure & settings", "Partner configurations" ], [ "Watching, exposure & settings", "Clothing, materials & objects" ], [ "Partner configurations", "Sex acts" ], [ "Partner configurations", "Fantasy & transformation" ], [ "Sex acts", "Positions" ], [ "Sex acts", "Orgasm & reproductive play" ], [ "Sex acts", "Fluids & messy play" ], [ "Orgasm & reproductive play", "Fluids & messy play" ], [ "Primal & pursuit", "Fantasy & transformation" ], [ "Service & ritual", "Connection & aftercare" ] ];
+var ue = [["Power exchange", "Psychological dynamics"], ["Power exchange", "Service & ritual"], ["Power exchange", "Roleplay & identity"], ["Bondage & restriction", "Impact, pain & body modification"], ["Bondage & restriction", "Sensation & atmosphere"], ["Impact, pain & body modification", "Primal & pursuit"], ["Impact, pain & body modification", "Connection & aftercare"], ["Sensation & atmosphere", "Clothing, materials & objects"], ["Sensation & atmosphere", "Body focus & appearance"], ["Roleplay & identity", "Fantasy & transformation"], ["Roleplay & identity", "Clothing, materials & objects"], ["Clothing, materials & objects", "Body focus & appearance"], ["Psychological dynamics", "Primal & pursuit"], ["Psychological dynamics", "Connection & aftercare"], ["Watching, exposure & settings", "Partner configurations"], ["Watching, exposure & settings", "Clothing, materials & objects"], ["Partner configurations", "Sex acts"], ["Partner configurations", "Fantasy & transformation"], ["Sex acts", "Positions"], ["Sex acts", "Orgasm & reproductive play"], ["Sex acts", "Fluids & messy play"], ["Orgasm & reproductive play", "Fluids & messy play"], ["Primal & pursuit", "Fantasy & transformation"], ["Service & ritual", "Connection & aftercare"]];
 
-var he = [ [ "t0281", "t0240" ] ];
+var he = [["t0281", "t0240"]];
 var ge = {
             "Power exchange": {
                 color: "#ef806e",
@@ -2374,26 +2306,7 @@ var me = e => `<path class="icon-glyph" d="${e}"/>`, fe = (e, t, n) => `<circle 
             "Connection & aftercare": [ "chat", "hug", "cup", "cloud", "star", "checklist", "moon", "calendar" ]
         };
 
-var we = {
-            "Power exchange": "crown",
-            "Bondage & restriction": "chain links",
-            "Impact, pain & body modification": "paddle",
-            "Sensation & atmosphere": "wave",
-            "Roleplay & identity": "mask",
-            "Clothing, materials & objects": "hanger",
-            "Body focus & appearance": "person",
-            "Psychological dynamics": "brain",
-            "Watching, exposure & settings": "eye",
-            "Partner configurations": "two people",
-            "Sex acts": "heart",
-            Positions: "opposing arrows",
-            "Orgasm & reproductive play": "burst",
-            "Fluids & messy play": "droplet",
-            "Primal & pursuit": "paw",
-            "Service & ritual": "service bell",
-            "Fantasy & transformation": "wand and spark",
-            "Connection & aftercare": "heart and pulse"
-        }, ke = {
+var we = {"Power exchange": "crown", "Bondage & restriction": "chain links", "Impact, pain & body modification": "paddle", "Sensation & atmosphere": "wave", "Roleplay & identity": "mask", "Clothing, materials & objects": "hanger", "Body focus & appearance": "person", "Psychological dynamics": "brain", "Watching, exposure & settings": "eye", "Partner configurations": "two people", "Sex acts": "heart", "Positions": "opposing arrows", "Orgasm & reproductive play": "burst", "Fluids & messy play": "droplet", "Primal & pursuit": "paw", "Service & ritual": "service bell", "Fantasy & transformation": "wand and spark", "Connection & aftercare": "heart and pulse"}, ke = {
             downTalk: "speech bubble",
             partnerEye: "eye and partner",
             arrowMouth: "arrow and mouth",
@@ -2427,157 +2340,11 @@ var we = {
             lotus: "lotus"
         };
 
-var Se = {
-            black: "black",
-            darkBlue: "dark blue",
-            lightBlue: "light blue",
-            red: "red",
-            grey: "gray",
-            yellow: "yellow",
-            brown: "brown",
-            purple: "purple",
-            orange: "orange",
-            white: "white",
-            pink: "pink",
-            green: "green",
-            hunterGreen: "hunter green",
-            neutral: "neutral gray",
-            noCode: "dark charcoal"
-        };
+var Se = {"black": "black", "darkBlue": "dark blue", "lightBlue": "light blue", "red": "red", "grey": "gray", "yellow": "yellow", "brown": "brown", "purple": "purple", "orange": "orange", "white": "white", "pink": "pink", "green": "green", "hunterGreen": "hunter green", "neutral": "neutral gray", "noCode": "dark charcoal"};
 
-var Ee = Object.freeze({
-            Materials: "stripes",
-            Footwear: "heel",
-            "Uniforms & costumes": "uniform",
-            "Lingerie & hosiery": "stocking",
-            Undergarments: "ribbon",
-            "Masks & headwear": "hood",
-            "Objects/toys": "beads",
-            "Hand spanking": "hand",
-            "Flexible implements": "tassel",
-            "Rigid implements": "paddle",
-            "Clamps & pinching": "clamp",
-            "Cutting & piercing": "needle",
-            "Genital pain": "target",
-            Extreme: "flame",
-            "Head hair": "comb",
-            "Facial & body hair": "fur",
-            "Lower body": "foot",
-            Torso: "chest",
-            Face: "mirror",
-            "Body type": "curves",
-            Worship: "hands",
-            "Caregiver & little roles": "cradle",
-            Authority: "badge",
-            Captivity: "cage",
-            Animal: "paw",
-            "Historical & fantasy": "scroll",
-            "Flexible ties": "coil",
-            Restraints: "cuffs",
-            "Tape & wrapping": "tape",
-            Sensory: "blindfold",
-            Confinement: "cocoon",
-            "Challenge bondage": "hourglass",
-            Specialty: "harness",
-            Oral: "mouth",
-            Anal: "ring",
-            Manual: "finger",
-            Insertion: "enter",
-            Fluids: "droplet",
-            Humiliation: "downTalk",
-            Intimidation: "horns",
-            "Mind control": "pendulum",
-            Emotional: "heart",
-            Vulnerability: "keyhole",
-            Verbal: "speech",
-            "Protocols & structure": "compass",
-            "Discipline & training": "scale",
-            "Control & hierarchy": "medal",
-            "Touch & temperature": "feather",
-            "Electrical & edge senses": "bolt",
-            "Atmosphere & cadence": "moon",
-            "Voyeurism & exposure": "watch",
-            "Media & performance": "spotlight",
-            "Group & swinging": "crowd",
-            "Cuckold & open dynamics": "stag",
-            "Relational frames": "knot3",
-            "Control & chastity": "lock",
-            "Edging & teasing": "edge",
-            "Breeding & edge play": "seed",
-            "Watersports & enema": "water",
-            "Bodily fluids": "drops",
-            "Food & messy": "bowl",
-            "Domestic & maid service": "house",
-            "Grooming & physical service": "tray",
-            "Etiquette & ceremony": "candle",
-            "Scenarios & fiction": "book",
-            "Supernatural & body shift": "ufo",
-            "Gender & expression": "swapBody",
-            "Aftercare & recovery": "hug",
-            "Reflection & rhythm": "calendar",
-            "Heavy impact & marking": "shards",
-            "Costumed & mythic": "fangs",
-            "Fabrics & textures": "hide"
-        });
+var Ee = Object.freeze({"Materials": "stripes", "Footwear": "heel", "Uniforms & costumes": "uniform", "Lingerie & hosiery": "stocking", "Undergarments": "ribbon", "Masks & headwear": "hood", "Objects/toys": "beads", "Hand spanking": "hand", "Flexible implements": "tassel", "Rigid implements": "paddle", "Clamps & pinching": "clamp", "Cutting & piercing": "needle", "Genital pain": "target", "Extreme": "flame", "Head hair": "comb", "Facial & body hair": "fur", "Lower body": "foot", "Torso": "chest", "Face": "mirror", "Body type": "curves", "Worship": "hands", "Caregiver & little roles": "cradle", "Authority": "badge", "Captivity": "cage", "Animal": "paw", "Historical & fantasy": "scroll", "Flexible ties": "coil", "Restraints": "cuffs", "Tape & wrapping": "tape", "Sensory": "blindfold", "Confinement": "cocoon", "Challenge bondage": "hourglass", "Specialty": "harness", "Oral": "mouth", "Anal": "ring", "Manual": "finger", "Insertion": "enter", "Fluids": "droplet", "Humiliation": "downTalk", "Intimidation": "horns", "Mind control": "pendulum", "Emotional": "heart", "Vulnerability": "keyhole", "Verbal": "speech", "Protocols & structure": "compass", "Discipline & training": "scale", "Control & hierarchy": "medal", "Touch & temperature": "feather", "Electrical & edge senses": "bolt", "Atmosphere & cadence": "moon", "Voyeurism & exposure": "watch", "Media & performance": "spotlight", "Group & swinging": "crowd", "Cuckold & open dynamics": "stag", "Relational frames": "knot3", "Control & chastity": "lock", "Edging & teasing": "edge", "Breeding & edge play": "seed", "Watersports & enema": "water", "Bodily fluids": "drops", "Food & messy": "bowl", "Domestic & maid service": "house", "Grooming & physical service": "tray", "Etiquette & ceremony": "candle", "Scenarios & fiction": "book", "Supernatural & body shift": "ufo", "Gender & expression": "swapBody", "Aftercare & recovery": "hug", "Reflection & rhythm": "calendar", "Heavy impact & marking": "shards", "Costumed & mythic": "fangs", "Fabrics & textures": "hide"});
 
-var Ce = {
-            black: {
-                color: "#111514",
-                labelStroke: "#dce1dd"
-            },
-            darkBlue: {
-                color: "#2f6fd3",
-                labelStroke: "#18202b"
-            },
-            lightBlue: {
-                color: "#69bdf0",
-                labelStroke: "#17242c"
-            },
-            red: {
-                color: "#e55252",
-                labelStroke: "#2b1718"
-            },
-            grey: {
-                color: "#929a96",
-                labelStroke: "#1c211e"
-            },
-            yellow: {
-                color: "#f0cf3f",
-                labelStroke: "#2e2812"
-            },
-            brown: {
-                color: "#a86a3e",
-                labelStroke: "#251a14"
-            },
-            purple: {
-                color: "#ad62d4",
-                labelStroke: "#241629"
-            },
-            orange: {
-                color: "#ed8a2c",
-                labelStroke: "#2a1d12"
-            },
-            white: {
-                color: "#f2f0e8",
-                labelStroke: "#242925"
-            },
-            pink: {
-                color: "#ed7db7",
-                labelStroke: "#2a1822"
-            },
-            green: {
-                color: "#4cba73",
-                labelStroke: "#17261d"
-            },
-            hunterGreen: {
-                color: "#28734d",
-                labelStroke: "#d9e1dc"
-            },
-            neutral: {
-                color: "#aeb5b0",
-                labelStroke: "#1b201d"
-            }
-        }, Me = {
+var Ce = {"black": {"color": "#111514", "labelStroke": "#dce1dd"}, "darkBlue": {"color": "#2f6fd3", "labelStroke": "#18202b"}, "lightBlue": {"color": "#69bdf0", "labelStroke": "#17242c"}, "red": {"color": "#e55252", "labelStroke": "#2b1718"}, "grey": {"color": "#929a96", "labelStroke": "#1c211e"}, "yellow": {"color": "#f0cf3f", "labelStroke": "#2e2812"}, "brown": {"color": "#a86a3e", "labelStroke": "#251a14"}, "purple": {"color": "#ad62d4", "labelStroke": "#241629"}, "orange": {"color": "#ed8a2c", "labelStroke": "#2a1d12"}, "white": {"color": "#f2f0e8", "labelStroke": "#242925"}, "pink": {"color": "#ed7db7", "labelStroke": "#2a1822"}, "green": {"color": "#4cba73", "labelStroke": "#17261d"}, "hunterGreen": {"color": "#28734d", "labelStroke": "#d9e1dc"}, "neutral": {"color": "#aeb5b0", "labelStroke": "#1b201d"}}, Me = {
             "Power exchange": "hunterGreen",
             "Bondage & restriction": "grey",
             "Impact, pain & body modification": "black",
@@ -3593,671 +3360,7 @@ var be = window.__SX_EXPORT_BE || {};
         sxSyncRoleLabels();
 
 /* --- Module: 02i1-topic-descriptions.js --- */
-var Be = {
-            aella: {
-                label: "Aella Big Kink Survey",
-                url: "https://github.com/austeane/aella-survey-site/blob/HEAD/data/Big%20Kink%20Survey%20(970k%20cleaned).md"
-            },
-            kinktest: {
-                label: "KinkTest list",
-                url: "https://kinktest.org/list-of-kinks-the-definitions-of-most-commonpopular-kinks.html"
-            },
-            checklist: {
-                label: "Yes / No / Maybe checklist",
-                url: "https://www.scribd.com/document/879070084/Yes-No-Maybe-Kink-List"
-            }
-        }, je = {
-            "Power exchange": {
-                sources: [ "aella", "kinktest", "checklist" ],
-                description: "Ways partners may negotiate authority, obedience, rules, symbols, rewards, and discipline."
-            },
-            "Bondage & restriction": {
-                sources: [ "aella", "kinktest", "checklist" ],
-                description: "Restraining movement or access with rope, cuffs, wrapping, furniture, gags, or related methods."
-            },
-            "Impact, pain & body modification": {
-                sources: [ "aella", "kinktest", "checklist" ],
-                description: "Impact, pain, marking, or body-modification interests. These topics call for specialized knowledge and explicit risk discussion."
-            },
-            "Sensation & atmosphere": {
-                sources: [ "aella", "kinktest", "checklist" ],
-                description: "Changing touch, temperature, sound, light, texture, or sensory input to shape an experience."
-            },
-            "Roleplay & identity": {
-                sources: [ "aella", "kinktest", "checklist" ],
-                description: "Consensual adult roles, characters, and scenarios used to explore identity, authority, care, or fantasy."
-            },
-            "Clothing, materials & objects": {
-                sources: [ "aella", "kinktest" ],
-                description: "Interest centered on particular garments, materials, toys, or objects and how they look, feel, or are used."
-            },
-            "Body focus & appearance": {
-                sources: [ "aella", "kinktest", "checklist" ],
-                description: "Attraction or attention focused on a body part, body type, appearance state, scent, or form of adornment."
-            },
-            "Psychological dynamics": {
-                sources: [ "aella", "kinktest", "checklist" ],
-                description: "Verbal, emotional, and imaginative dynamics such as praise, humiliation, suspense, fear, or altered-control fantasy."
-            },
-            "Watching, exposure & settings": {
-                sources: [ "aella", "kinktest", "checklist" ],
-                description: "Consensual interests involving being seen, watching, recording privately, performing, or using a particular setting."
-            },
-            "Partner configurations": {
-                sources: [ "aella", "kinktest", "checklist" ],
-                description: "Interests involving more than two people or a negotiated non-monogamous configuration."
-            },
-            "Sex acts": {
-                sources: [ "aella", "kinktest", "checklist" ],
-                description: "Specific sexual activities. Give and receive can be rated independently wherever direction matters."
-            },
-            Positions: {
-                sources: [ "aella" ],
-                description: "Positions listed in the Aella survey instrument, treated here as separate prompts for discussion."
-            },
-            "Orgasm & reproductive play": {
-                sources: [ "aella", "kinktest", "checklist" ],
-                description: "Interests involving arousal timing, orgasm, or consensual reproductive fantasy rather than an assumption of real-world intent."
-            },
-            "Fluids & messy play": {
-                sources: [ "aella", "kinktest", "checklist" ],
-                description: "Body-fluid or messy-play interests. Boundaries, barriers, hygiene, and specific risks should be discussed explicitly."
-            },
-            "Primal & pursuit": {
-                sources: [ "checklist" ],
-                description: "Instinctive or pursuit-focused play such as negotiated chasing, wrestling, hunter/prey roles, biting, or scratching."
-            },
-            "Service & ritual": {
-                sources: [ "checklist" ],
-                description: "Structured service, etiquette, permission, grooming, tasks, and ceremonies within a negotiated dynamic."
-            },
-            "Fantasy & transformation": {
-                sources: [ "aella", "kinktest", "checklist" ],
-                description: "Fictional narratives, creatures, identity play, and imagined changes in body, scale, or form."
-            },
-            "Connection & aftercare": {
-                sources: [ "checklist" ],
-                description: "Ways partners reconnect, recover, reflect, and care for one another during and after an experience."
-            }
-        }, qe = {
-            "Protocols": "Agreed rules that shape how someone speaks, dresses, asks permission, completes tasks, or behaves in a power-exchange relationship or scene.",
-            "Ownership language": "Calling someone “mine,” “owned,” “property,” or similar words to make the power exchange feel possessive and real while both people are choosing the dynamic.",
-            "Collars & symbols": "Wearing a collar, ring, bracelet, tag, or other item that represents a dominant/submissive bond, a role, or a commitment.",
-            "Reward & correction": "The person in charge rewards wanted behavior and corrects behavior that breaks the agreed rules, using attention, privileges, tasks, or other consequences.",
-            Discipline: "One person enforces agreed rules by assigning consequences such as extra tasks, loss of privileges, scolding, or physical punishment.",
-            Begging: "One person pleads for touch, sex, permission, release, or another desired thing while the other decides whether and when to grant it.",
-            "Scene-based roles": "Taking dominant and submissive roles for a particular sexual or kink scene, then ending those roles when the scene is over.",
-            "Ongoing dynamics": "Keeping a power exchange active beyond individual scenes, so agreed authority, service, rules, or rituals continue through everyday life.",
-            "Rope bondage": "Tying someone with rope to limit movement, hold a pose, create pressure, or make the restraint itself part of the erotic experience.",
-            "Decorative rope": "One partner gives the rope — ties decorative knots, patterns, and lines on the body — while the other receives it: is tied and wears the rope, mainly for how it looks and feels rather than to be immobilized.",
-            "Japanese bondage": "A rope-bondage style influenced by Japanese kinbaku or shibari, using deliberate patterns, tension, positions, and often a strong visual or emotional focus.",
-            "Cuffs & straps": "Fastening wrists, ankles, thighs, or other body parts with cuffs or straps so movement is restricted or controlled.",
-            "Spreaders & bars": "Attaching the wrists, ankles, or legs to a rigid bar that keeps them held apart and makes closing or pulling them together difficult.",
-            "Tape & wrapping": "Using bondage tape, plastic wrap, or another wrapping material around part of the body to hold limbs together or create a tight, enclosed feeling.",
-            Gags: "Putting a gag in or over someone’s mouth to limit speech, change their sounds, or emphasize helplessness and control.",
-            Mummification: "Wrapping most of someone’s body in plastic wrap, tape, cloth, or bandages until they are tightly enclosed and largely unable to move.",
-            "Furniture restraint": "Securing someone to a bed, bench, chair, frame, cage, or purpose-built piece of bondage furniture so the object holds their position.",
-            "Blindfolded restraint": "Restraining someone while their eyes are covered, combining limited movement with not being able to see what is coming.",
-            "Escape play": "Tying or locking someone up and making the struggle to get free part of the scene, whether escape is genuinely possible or only roleplayed.",
-            Immobilization: "Restraining someone so thoroughly that they can move very little or not at all, often by fixing several limbs or the whole body in place.",
-            Spanking: "Striking someone’s buttocks with an open hand for sting, heat, sound, movement, punishment, or added intensity during sex.",
-            "Paddles & straps": "Hitting the buttocks or other fleshy areas with a flat paddle or flexible strap, producing anything from a broad thud to a sharp sting.",
-            Flogging: "Swinging a multi-tailed flogger against the body in repeated strokes that can feel soft and rhythmic or heavy and painful.",
-            Caning: "Striking the body with a thin, rigid cane that delivers a narrow, sharp sensation and can leave distinct lines.",
-            "Riding crops": "Striking with a short, semi-rigid riding crop, using its narrow shaft or leather flap to create precise, sharp stings and focused impacts.",
-            Whips: "Striking with a flexible whip—often a single-tail—whose traveling loop and fast-moving tip can produce a sharp crack, sting, or narrow line.",
-            Clamps: "Clipping adjustable or spring-loaded clamps onto nipples, genitals, or other pinched skin to create steady pressure and pain.",
-            "Hair pulling": "Gripping and pulling someone’s hair during a scene or sexual activity to guide their head, add pain, intensify control, or create a firm physical hold.",
-            "Needles & piercing": "Putting sterile needles through or into the skin, or making temporary or permanent piercings, as the focus of the scene.",
-            Sounding: "Urethral sounding is the insertion of smooth metal or silicone rods into the urethra for sexual stimulation. It is a higher-risk practice requiring sterile technique, specialized knowledge, appropriate lubrication, and explicit negotiation.",
-            "Heavy marking": "Hitting, biting, scratching, suctioning, or otherwise working the skin hard enough to leave bruises, welts, scratches, or other visible marks.",
-            "Extreme endurance": "One partner endures intense pain, difficult positions, repeated impact, or prolonged stimulation while the other pushes their agreed physical or mental limits.",
-            "Temperature": "Dripping warm wax onto skin or using controlled heat and cold to create sudden temperature sensations across the body.",
-            "Cold Touch": "Running ice, chilled metal, cold hands, or cool air over the skin, sometimes alternating it with warmth or sexual touch.",
-            Tickling: "Touching sensitive areas lightly or rapidly to make someone squirm, laugh, lose composure, or struggle against restraint.",
-            "Electrical Play": "Applying controlled electrical pulses with an E-stim device or violet wand so the body feels tingling, tapping, pulsing, or sharper shocks.",
-            "Texture contrast": "Moving very different materials—such as fur, leather, metal, rope, feathers, or rough fabric—across the skin to emphasize how each feels.",
-            "Sensory deprivation": "Removing or reducing sight, sound, movement, or touch so someone has less information and becomes more focused on the sensations that remain.",
-            "Sensory overload": "Giving many strong sensations at once—such as noise, light, touch, vibration, pain, or sexual stimulation—until it becomes deliberately overwhelming.",
-            "ASMR & whispering": "Using close whispers, soft mouth sounds, breath, scratching, or other quiet repetitive sounds to create tingles, calm, or erotic intimacy.",
-            "Music": "Using music, voices, rhythms, sound effects, or deliberate silence to set the pace and emotional tone of a scene.",
-            Mirrors: "Positioning mirrors so someone can watch themselves or their partner during sex, bondage, dressing, or another scene.",
-            "Low light": "Using dim lamps, candles, darkness, or shadows to change what can be seen and make the scene feel private, suspenseful, or intimate.",
-            Scent: "One partner gives a scent — wears perfume, leather, sweat, incense — the other receives it: smells, breathes it in.",
-            "Tantra / energy play": "Using tantric or energy-focused practices—such as synchronized breathing, sustained eye contact, slow touch, visualization, pelvic-floor control, meditation, and the deliberate circulation or exchange of felt energy—to build embodied presence, arousal, intimacy, or altered states within a kink scene.",
-            "Spiritual play": "Treating consensual sexuality or kink as an intentional spiritual or devotional practice through ceremony, invocation, vows, offerings, sex magic, or symbolic roles, with the meaning and boundaries negotiated by everyone involved.",
-            "Authority roles": "Roleplaying a power-unequal relationship such as boss/employee, officer/civilian, or ruler/subject, with one adult giving orders and the other obeying.",
-            "Caregiver roles (adults)": "One adult plays a nurturing, protective, or supervisory caregiver and the other adult plays the person being looked after.",
-            "Age play between adults": "Adults roleplay being different ages or use age-coded behavior, clothes, speech, or rules; every person involved is an adult regardless of the role.",
-            "Pet play": "One adult takes on the behavior and status of a pet while another acts as owner, handler, trainer, or companion.",
-            "Pony Play": "A form of pet play in which someone acts like a pony through posture, tack, pulling a cart, dressage-style movement, or training.",
-            "Puppy play": "A form of pet play in which someone acts like a puppy through crawling, barking, playing, wearing pup gear, or responding to a handler.",
-            "Owner & property": "One partner takes the owner role — calling the other “mine,” setting agreed rules, or directing their service and display — while the other takes the property role: is claimed, kept, and used within the chosen dynamic.",
-            "Doctor/Nurse Play": "Adults act out a medical exam or treatment, with one playing a doctor or nurse and the other playing the patient.",
-            "Teacher / student roleplay": "Adults act out a classroom or tutoring dynamic in which a teacher gives lessons, tests, rules, praise, or punishment to an adult student.",
-            "Captivity / kidnapping": "One partner captures the other — abducts, restrains, transports, confines, or guards them in roleplay — while the other is captured and acts unable to leave; all real participants agreed to the scene.",
-            "Consensual non-consent fantasy": "Adults agree in advance to act out resistance, force, or refusal as part of a scene, even though the real encounter is chosen and controlled by them.",
-            "Creature fantasy": "Roleplaying sex or intimacy with a fictional nonhuman creature, or pretending that one participant is such a creature.",
-            "Vampires & gothic": "Using vampire roles, biting, blood imagery, dark clothing, candlelight, crypts, or other gothic elements as the erotic fantasy.",
-            "Historical fantasy": "Roleplaying adults in another time period—such as a royal court, pirate ship, manor, or wartime setting—with period-inspired roles and clothing.",
-            Leather: "Wearing, touching, smelling, or using leather clothing and gear such as harnesses, boots, gloves, straps, or jackets as part of attraction or play.",
-            "Latex": "Wearing tight latex or rubber clothing, or enjoying its shine, smell, pressure, squeak, and slick feel against the body.",
-            "Lingerie": "Wearing or admiring bras, panties, corsets, garters, stockings, and similar garments as part of dressing up, teasing, or sex.",
-            Uniforms: "Wearing a recognizable work, military, school-style, service, or authority uniform to create a look or support a roleplay.",
-            "Heels & boots": "Wearing, touching, admiring, or being controlled with high heels, tall boots, or heavy footwear as the focus of attraction or a scene.",
-            "Masks & hoods": "Covering part or all of the face or head to hide identity, change appearance, restrict sight or sound, or create a depersonalized feeling.",
-            Harnesses: "Wearing straps fitted around the chest, hips, thighs, or genitals for appearance, attachment points, restraint, or holding a toy.",
-            Diapers: "Adults wear, use, change, or are placed in diapers as part of regression, caregiving, humiliation, comfort, or bodily-control play.",
-            "Food / messy play": "Putting edible food on bodies, feeding each other, eating from the body, or smearing and pouring foods such as cream, syrup, cake, or fruit so taste and mess become part of sexual play.",
-            Fur: "Wearing, touching, or rubbing real or faux fur because its softness, warmth, animal association, or appearance is arousing.",
-            "Anal beads": "Inserting a connected string of beads into the anus and pulling them out slowly or during orgasm for a sequence of stretching sensations.",
-            Pumps: "Wearing, admiring, touching, kissing, or incorporating classic closed-toe heeled pumps (court shoes) into dress-up, teasing, foot worship, or a scene.",
-            Showerheads: "Using a handheld or directed stream of water against the genitals or other sensitive areas for pressure and stimulation.",
-            "Costume transformation": "One partner gives a costume — dresses the other in clothing, a wig, makeup, prosthetics, or accessories — while the other receives it: is dressed and transformed into a character or type of person.",
-            "Feet & footwear": "Focusing attraction or sexual attention on bare feet, toes, socks, shoes, or boots through looking, touching, licking, smelling, or worship.",
-            "Hands & gloves": "Focusing attraction on hands, fingers, nails, or gloves through watching, touching, kissing, sucking, or having them used during sex.",
-            Hair: "Focusing attraction on the look, smell, texture, length, styling, or handling of someone’s hair.",
-            Breasts: "Focusing sexual attention on breasts or nipples through looking, touching, sucking, squeezing, rubbing, or using them during sex.",
-            Buttocks: "Focusing sexual attention on someone’s ass through looking, touching, squeezing, licking, spanking, or penetration.",
-            "Body worship": "Lavishly kissing, licking, touching, praising, or serving someone’s body—or a chosen part of it—as if it deserves devotion.",
-            "Size contrast": "Making a difference in height, weight, strength, penis size, or imagined scale central to the attraction or power dynamic.",
-            "Muscle Worship": "Admiring, touching, kissing, flexing for, or verbally praising a muscular body as the focus of the scene.",
-            "Tattoo & body modification focus": "Being attracted to tattoos, piercings, scars, stretched ears, implants, or other deliberate changes to someone’s body.",
-            "Pregnancy focus": "Finding a pregnant body, rounded belly, lactation, or the physical idea of pregnancy sexually compelling.",
-            "Scent & sweat": "Enjoying the smell or taste of a partner’s natural body odor and sweat, often after exercise or sex.",
-            "Praise (in scene)": "Using sincere compliments, affectionate worship, and enthusiastic approval during play to make someone feel desired, cherished, or exceptionally good.",
-            "Humiliation language": "Using agreed insulting, embarrassing, or belittling words to make someone feel exposed, small, dirty, or controlled during play.",
-            Degradation: "Treating someone in an agreed demeaning way through words, posture, tasks, object-like use, mess, or denial of status.",
-            "Dirty talk": "Speaking explicitly about bodies, sex acts, desires, commands, or fantasies during flirting, sex, or a scene.",
-            Objectification: "Treating a person as a body part, toy, piece of furniture, display item, or tool for someone else’s pleasure within the roleplay.",
-            "Hypnosis & mind-control fantasy": "Using hypnotic language, triggers, repetition, or roleplay to create the fantasy that someone’s thoughts or actions are being controlled.",
-            "Fear Play": "Creating a controlled feeling of danger, dread, or helplessness through threats, darkness, weapons as props, pursuit, or not knowing what comes next.",
-            Interrogation: "One person questions another under pressure, using commands, restraint, threats, or discomfort while the other resists or gives up information in character.",
-            "Anticipation": "Delaying or hiding what will happen next so waiting, uncertainty, and mounting tension become part of the arousal.",
-            "Secrets": "One person gives a secret — reveals desires, fantasies, embarrassing thoughts — while the other receives it: listens, questions, or commands.",
-            "Watching & being watched": "One partner watches the other undress, masturbate, have sex, or perform another intimate act; the watched partner knows and agrees to the audience.",
-            "Private Media": "Taking, posing for, or recording intimate photos or video meant to stay within the participants’ agreed private audience.",
-            "Performance for a partner": "Stripping, masturbating, dancing, posing, or performing a sexual act mainly for a partner who is watching.",
-            "Public Play": "Having sex or doing kink outdoors in a secluded place, or doing something discreet in public — such as hidden touch or remote-toy play — for the thrill of almost being noticed without involving nonconsenting people.",
-            "Exhibition / voyeurism": "One partner exhibits — exposes their body or performs sexual activity for an audience — while the other watches; any enacted “secret” watching is roleplayed by consenting adults.",
-            "Cuckold / hotwife fantasy": "Fantasizing that one partner has sex with someone else while the other knows, watches, hears details, or experiences jealousy and arousal.",
-            Threesomes: "Sexual activity involving three adults at the same time, in whatever combination of genders and roles they choose.",
-            "Group encounters": "Sexual or kink activity involving more than three adults, with attention moving among several people or scenes.",
-            Swinging: "Couples consensually have sex with other people or couples, together or separately, usually as recreational partner swapping rather than a romantic relationship.",
-            "Cuckold / hotwife": "A relationship, fantasy, or scene in which one partner has sex with someone else while the other knows, encourages, watches, hears details, joins in, or eroticizes jealousy, denial, submission, or humiliation.",
-            "Polyamory with kink": "Maintaining multiple consensual romantic or sexual relationships while also sharing BDSM roles, scenes, rules, or power dynamics.",
-            "Group service": "Service is given and received: one side gives service to the group, the other receives it.",
-            Gangbang: "One partner receives a gangbang — is the sexual focus of several adults — the others give it.",
-            Hotwifing: "A married or partnered woman has sex with other people with her partner’s knowledge and encouragement, usually without humiliation being required.",
-            "Anal fingering": "Putting one or more fingers into the anus and moving, curling, or pressing them to stimulate the anus, rectum, or prostate.",
-            Rimming: "Licking, kissing, or using the tongue on and around someone’s anus.",
-            Creampies: "Ejaculating semen inside a vagina or anus and leaving it there, or roleplaying that act with a toy or simulated fluid.",
-            Facefucking: "Thrusting a penis or strap-on in and out of someone’s mouth with the penetrating partner controlling much of the pace and depth.",
-            Facesitting: "Sitting or lowering the vulva, anus, or clothed crotch over someone’s face so they use their mouth and tongue from underneath.",
-            Facials: "Ejaculating semen onto a consenting partner's face, where the placement, visual display, mess, taste, or power dynamic is part of the sexual act.",
-            "Fingering mouths": "Putting one or more fingers into someone’s mouth for them to lick or suck, or to control how their mouth opens and moves.",
-            "Vaginal fisting": "Slowly inserting the whole hand, usually with fingers gathered together, into the vagina for intense fullness and stretching.",
-            "Anal fisting": "Slowly inserting the whole hand, usually with fingers gathered together, into the anus and rectum for intense fullness and stretching.",
-            "Hair pulling during sex": "Gripping and pulling a partner’s hair during sexual activity to guide their head, add pain, or intensify control.",
-            Handjobs: "Stroking, squeezing, or rubbing a penis with a hand to create sexual pleasure and often orgasm.",
-            Pegging: "A woman wears a strap-on dildo and fucks a partner anally with it; a man or nonbinary person can wear the strap-on and do the same thing.",
-            "Spanking during sex": "Slapping someone’s buttocks with an open hand while fucking, oral sex, or other sexual activity is happening.",
-            Squirting: "One partner squirts — expels fluid through the urethra during arousal or orgasm — while the other makes them squirt through stimulation and may use the fluid as part of the scene.",
-            "Vaginal fingering": "Putting one or more fingers into the vagina and moving, curling, or pressing them to stimulate the vaginal walls, G-spot area, or cervix.",
-            "Anal sex": "Putting a penis, strap-on, dildo, or other penetrative toy into someone’s anus and thrusting or moving it there.",
-            "Oral sex": "Using the mouth, lips, and tongue to stimulate a penis, vulva, or anus.",
-            Penetration: "Putting a penis, fingers, fist, dildo, strap-on, or another toy inside the vagina or anus and moving or holding it there.",
-            69: "Two people perform oral sex on each other at the same time, with each person’s mouth at the other’s genitals.",
-            Cowgirl: "One person lies down while the receiving partner straddles them facing forward and controls the motion during vaginal or anal penetration.",
-            Doggystyle: "The receiving partner is on hands and knees or bent forward while the penetrating partner enters from behind.",
-            Missionary: "The receiving partner lies on their back while the penetrating partner faces them from above or between their legs.",
-            "Reverse cowgirl": "One person lies down while the receiving partner straddles them facing away and controls the motion during penetration.",
-            Spooning: "Both partners lie on their sides facing the same direction while the partner behind penetrates, rubs, or reaches around the partner in front.",
-            "Standing up": "Partners have sex while one or both are standing, using a wall, furniture, lifting, or balance to hold the position.",
-            "Orgasm control": "One person decides when, how, or whether another person may orgasm, often using commands, pacing, stopping, or permission.",
-            "Orgasm denial": "Keeping someone aroused while deliberately preventing orgasm for a set time, a scene, or an ongoing dynamic.",
-            Chastity: "Restricting access to someone’s genitals or sexual release, often with a wearable device, while a partner controls when it may be removed.",
-            Edging: "Bringing someone close to orgasm, backing off before they climax, and repeating the cycle to prolong arousal.",
-            Teasing: "Building desire with partial touch, exposure, words, or near-contact while deliberately delaying the stimulation or release the person wants.",
-            "Breeding / pregnancy fantasy": "One partner impregnates — gives sperm by ejaculating inside and gives the pregnancy — while the other is impregnated: receives the sperm and is or becomes pregnant in the fantasy, whether or not pregnancy is actually possible or intended.",
-            "Surrogacy fantasy": "One partner gives the surrogacy — carries the pregnancy for the other — the other receives it: the intended parent.",
-            "Oviposition fantasy": "One partner gives eggs — lays them — the other receives them, in a fictional fantasy often involving toys, inflation, or imagined creatures.",
-            Watersports: "Urinating on a partner, being urinated on, watching someone urinate, or otherwise making urine part of sexual play.",
-            Lactation: "One partner gives breast milk — expresses it — the other receives it: sucks, licks, drinks.",
-            "Squirt play": "Using fluid released during squirting as part of sex, including watching it, feeling it on bodies, or deliberately making a mess with it.",
-            "Blood play": "Making, seeing, tasting, or using blood during a scene, often through controlled cutting, needles, or an existing menstrual flow.",
-            Spit: "Spitting on a partner’s face, body, or genitals, spitting into their mouth, making them spit, or being spat on as a consensual act of humiliation, possession, intimacy, or messy play.",
-            "Age gap": "Sexual or romantic attraction centered on a substantial age difference between two legally adult partners, whether the person is drawn to being the older or the younger partner. Unlike age play, the age difference is real rather than an acted role.",
-            "Celebrity fantasy": "Imagining sexual or romantic contact with a real celebrity or other famous public figure. The fantasy centers on that person’s public identity and remains separate from any expectation of real-world access or consent.",
-            "Messy food play": "Smearing, pouring, sitting in, or covering bodies with foods such as cream, syrup, cake, or fruit, then touching, licking, or having sex in the mess.",
-            "Hunter / prey": "One partner hunts — tracks, chases, catches, pins, or claims — while the other is hunted: runs, hides, resists, struggles, or is caught, often with raw growling, grabbing, biting, or rough sex.",
-            "Chase scenes": "One partner gives the chase — pursues — the other receives it: is chased, caught.",
-            "Wrestling": "One partner gives the fight or struggle — initiates the grappling, pinning, or contest for position — while the other receives it: engages, resists, and physically struggles back.",
-            "Biting & scratching": "Using teeth and fingernails on the body to create marks, pain, pressure, or an animalistic feeling.",
-            "Acts of service": "Doing useful or pleasing things for someone—such as preparing gear, bringing drinks, cleaning, or following instructions—as an expression of devotion or submission.",
-            "Domestic service": "Cooking, cleaning, laundry, errands, and other household work are performed for a partner as part of an agreed service dynamic.",
-            "Formal etiquette": "Following prescribed manners, titles, posture, speech, dress, or rituals to show respect and reinforce roles.",
-            "Grooming rituals": "Bathing, shaving, brushing hair, applying lotion, dressing, or otherwise caring for a partner’s body in a structured way.",
-            "Dressing a partner": "Choosing and putting clothes, lingerie, uniforms, gear, or accessories on someone else as an act of control, care, display, or service.",
-            "Permission rituals": "Permission is given and received: one person asks for and receives permission (to speak, touch, sit, eat, orgasm, leave), the other gives it.",
-            "Daily tasks": "Assigning recurring chores, exercises, messages, journaling, or acts of service that someone completes as part of the dynamic.",
-            "Ceremonial scenes": "Using deliberate steps, symbols, spoken words, clothing, positions, or objects to make a scene feel like a formal ritual.",
-            "Spiritual play": "Practicing sacred sexuality or ritualized kink as an intentional spiritual or devotional act, using elements such as ceremony, prayer or invocation, vows, offerings, sex magic, symbolic roles, and states of surrender, devotion, transformation, or communion; the sacred meaning is part of what participants are doing, not just decorative atmosphere.",
-            "Romantic surrender": "One person willingly gives themselves over emotionally and physically to a trusted partner, with devotion and being claimed as the heart of the fantasy.",
-            "Seduction scenarios": "One partner gives the seduction — tempts, pursues, or gradually wins the other over — while the other receives it: is courted, enticed, and gives in to sex or a role.",
-            "Strangers fantasy": "Pretending not to know each other, meeting as strangers, and letting attraction lead to an anonymous-feeling encounter.",
-            "Secret identity": "Roleplaying that someone has a hidden name, job, power, costume, or double life that is revealed or used during the scene.",
-            "Mythical creatures": "Roleplaying gods, demons, angels, elves, merfolk, werewolves, or other beings from myth and fantasy in an erotic scenario.",
-            Aliens: "Roleplaying an encounter with extraterrestrials, often involving abduction, examination, unfamiliar anatomy, or first contact.",
-            "Growth / shrinking fantasy": "Imagining or roleplaying that one person becomes enormous or tiny, changing who can overpower, hold, worship, or use whom.",
-            "Body-swapping fantasy": "Imagining that two people exchange bodies and then explore the unfamiliar body, identity, or relationships from the other person’s perspective.",
-            "Furry transformation fantasy": "Imagining or roleplaying a person changing into an anthropomorphic animal, often with fur, paws, ears, a muzzle, tail, or animal instincts.",
-            "Gender Play": "Playing with a different gender role, name, presentation, body fantasy, or set of expectations as part of erotic exploration.",
-            Crossdressing: "Wearing clothes, lingerie, makeup, or accessories culturally associated with another gender because the transformation or presentation is exciting.",
-            Sissification: "One partner gives the sissification — feminizes the other through clothing, names, posture, tasks, or roles — while the other receives it: is sissified.",
-            "Kidnapping fantasy (consensual)": "Adults agree to roleplay that one person is abducted, restrained, transported, or held captive while acting as though the capture is against their will.",
-            "Verbal check-ins": "Pausing or checking in with words during a scene to ask how someone feels, whether the intensity is right, and whether they want to continue or change anything.",
-            "Cuddling": "Holding, stroking, kissing, or lying close together after a scene to help the body settle and restore affectionate connection.",
-            "Nourishment": "Offering water, electrolytes, snacks, or a meal after intense play so participants can recover physically.",
-            "Quiet decompression": "Sitting or lying somewhere calm with low stimulation while breathing, resting, and letting the intensity of the scene fade.",
-            "Praise (aftercare)": "Telling someone after an intense or vulnerable scene that they did well, are cared for, are not being judged, and are emotionally safe.",
-            "Post-scene review": "Talking after the scene about what felt good, what did not, any surprises, and what each person would keep or change next time.",
-            "Solitude": "Giving someone time alone after a scene because quiet privacy, rather than touch or conversation, is what helps them recover.",
-            "Next-day check-in": "Contacting each other the following day to ask about emotions, soreness, marks, regrets, needs, and how the experience feels in hindsight.",
-            "Needle Play": "Using sterile needles to pierce or decorate the skin during a scene, including temporary play piercing, arranged needle patterns, and an erotic focus on piercings; it requires specialized training, sterile technique, sharps handling, and explicit negotiation.",
-            "Rope bondage": "Tying someone with rope to restrain movement, hold a pose, create pressure, or make the rope itself part of the erotic experience, including decorative ties, hemp rope, Japanese shibari or kinbaku, and historically inspired hojojutsu forms.",
-            Corsets: "Wearing, admiring, lacing, cinching, or progressively training with a corset because the garment, the transformed silhouette, the pressure, or the act of being tightly laced is erotic.",
-            "Body Modification": "Erotic interest in tattoos, piercings, scarification, implants, or other deliberate changes to the body, including having modifications, admiring them on others, or making their creation part of a negotiated scene.",
-            "Vintage Porn": "Erotic interest in pornography from an earlier era or made in an antique style, including Victorian erotic imagery, vintage magazines, films, photography, costumes, and period aesthetics.",
-            Primal: "Instinctive, animalistic play centered on raw movement and emotion, such as growling, chasing, wrestling, biting, scratching, pinning, or rough sex within negotiated limits.",
-            Smoking: "Erotic interest in a person smoking or in the sight, smell, taste, ritual, or control of smoke and smoking items such as cigarettes or cigars; everyone present should consent to smoke exposure.",
-            "Religious Play": "Consensual adult roleplay that eroticizes religious authority, confession, worship, ritual, blasphemy, clergy roles, or sacred and profane imagery without implying anyone's real beliefs are available for use without consent.",
-            "Mental Bondage": "Restraining someone through commands, rules, expectations, hypnosis-style suggestion, or the understanding that they must remain still, rather than through physical restraints.",
-            "Affectionate Cruelty": "Combining deliberately harsh treatment—such as pain, humiliation, denial, or strict control—with tenderness, praise, reassurance, or loving attention so cruelty and care are felt together.",
-            Pirates: "Erotic roleplay involving adult pirates, captains, crews, captives, treasure, ships, costumes, mutiny, or swashbuckling power struggles, with any capture or coercion agreed in advance.",
-            Clowns: "Erotic attraction to clown makeup, costumes, performance, exaggerated characters, or clown roleplay, which may involve humor, embarrassment, transformation, or controlled fear.",
-            Robots: "Erotic robot or cyborg roleplay involving mechanical movement, programmed behavior, remote control, commands, obedience, transformation, or attraction to artificial bodies.",
-            Formicophilia: "Erotic arousal from the sensation or idea of insects crawling on the body; any real-animal contact needs careful attention to bites, stings, allergies, hygiene, and the welfare of the animals.",
-            Forniphilia: "Erotic arousal from being used as furniture — a human table, chair, footstool, or stand — or from using a consenting partner that way; weight, balance, breathing, circulation, and how long someone can safely hold a position all need care.",
-            Graphoerotica: "Writing or drawing words, names, instructions, ownership marks, symbols, or pictures on a consenting person's skin for decoration, humiliation, objectification, or a feeling of being claimed.",
-            Bellydancing: "Erotic interest in performing or watching belly dance, especially its hip, torso, and abdominal movements, costumes, rhythm, display, and the focused attention between performer and viewer.",
-            Chocolate: "Using chocolate as part of erotic food play by feeding, tasting, smearing, drizzling, licking, or covering skin with it, with allergies, temperature, cleanup, and where it is safe to place food discussed first.",
-            Librarians: "Erotic roleplay built around an adult librarian and patron, using books, research, enforced quiet, rules, overdue consequences, authority, or a reserved public persona that changes in private.",
-            Inflatables: "Erotic interest in inflatable objects or the process of inflation, including their size, pressure, texture, sound, buoyancy, body contact, sitting or riding, or controlled deflation.",
-            "Cell Popping": "A permanent body-modification practice in which a heated sterile needle or similar tool makes small dot burns in the skin, often arranged as a pattern; it carries burn, infection, and scarring risks and requires specialized knowledge and explicit consent.",
-            FemDom: "A woman takes the dominant role, directing, controlling, disciplining, or using a consenting submissive partner in a scene or ongoing power exchange.",
-            "D/s": "Dominance and submission is a negotiated power exchange in which one person exercises agreed authority and another willingly submits to it.",
-            "Ordered To Masturbate": "A dominant tells a submissive when, where, or how to masturbate, may watch or direct the technique, and may control whether orgasm is allowed.",
-            Brats: "A brat playfully resists, teases, talks back, or breaks minor agreed rules to provoke attention, correction, or a contest of wills with a dominant.",
-            "24/7": "A power-exchange relationship in which agreed dominant and submissive roles remain active throughout daily life rather than only during individual scenes.",
-            Switching: "A switch enjoys both dominant and submissive roles and may change roles between partners, between scenes, or within the same encounter.",
-            "Male Authority": "An adult man takes an authority role and gives orders, sets rules, or directs a consenting partner who chooses to submit to him.",
-            "Behavior Modification": "Using agreed rewards, consequences, routines, and repetition to encourage or discourage specific behaviors within a power-exchange relationship.",
-            "Female Supremacy": "A negotiated dynamic or fantasy in which women are treated as superior and hold authority over consenting partners who accept subordinate roles.",
-            "Play Punishment": "A consensual punishment performed for erotic enjoyment, such as a spanking, scolding, task, or denied privilege, rather than to correct a genuine offense.",
-            "Bathroom Use Control": "One person controls when or how another may use the toilet, including requiring permission, waiting, scheduled access, or supervised use within agreed limits.",
-            "Domestic Discipline": "Partners agree that one has authority to enforce household or relationship rules through consequences such as lectures, chores, loss of privileges, or spanking.",
-            "Pro Domme": "A professional dominatrix provides paid, negotiated BDSM services such as bondage, discipline, humiliation, or fetish play, typically without promising conventional sexual intercourse.",
-            "Caging/Confinement": "Placing someone in a cage, crate, cell, closet, or other enclosed space so their movement and ability to leave are controlled for the scene.",
-            "Anal Hooks": "A curved hook is inserted into the anus and may be attached to rope or another restraint to control posture or create pressure; it requires careful, informed use.",
-            "Breast Bondage": "Rope, straps, bands, or tape are tied around or across the breasts to compress, lift, separate, display, or restrict them.",
-            "Suspension Bondage": "Rope or specialized gear supports some or all of a restrained person's body above the floor, making load placement and trained rigging essential.",
-            "Bondage Art": "Creating or appreciating visually elaborate restraint, especially decorative rope patterns and posed bodies, where composition and appearance are central to the experience.",
-            "Bondage Tape": "Special tape that sticks to itself rather than skin is wrapped around limbs or the body to restrict movement, bind body parts together, or create encasement.",
-            "Predicament Bondage": "A person is restrained so avoiding discomfort in one position causes discomfort elsewhere, forcing them to choose between limited, difficult options.",
-            "Duct Tape": "Using duct tape to bind, wrap, gag, or immobilize someone; because it adheres strongly, skin, hair, circulation, breathing, and safe removal require particular care.",
-            "Speech restriction": "Limiting someone's ability or permission to speak through a gag, commands, required phrases, silence rules, or consequences for talking.",
-            "Self-Bondage": "A person restrains themself for erotic pleasure without a partner physically present, making reliable release methods and emergency planning especially important.",
-            Armbinders: "A sleeve, leather device, or rigid restraint holds both arms together behind the back, often from wrists toward elbows, sharply limiting upper-body movement.",
-            "Scarf bondage": "Using scarves or other soft fabric to tie wrists, ankles, limbs, or the body, combining restraint with the fabric's texture and appearance.",
-            "Medieval Devices": "Using replicas or fantasies of stocks, pillories, racks, cages, shackles, or other historical restraint and punishment devices in consensual adult play.",
-            "Hair Bondage": "A person's hair is braided, tied, or attached to rope, furniture, or another restraint so head position or movement is controlled through the hair.",
-            Waterbondage: "Bondage performed in, near, or with water, such as restraining someone in a bath or under controlled spray; breathing, slipping, and rapid release are critical concerns.",
-            "Encasement Fetish": "Erotic enjoyment of being tightly enclosed, or enclosing someone, in latex, fabric, plastic, a sleepsack, vacuum bed, or another full-body covering.",
-            "Cling Film": "Wrapping parts of the body in household plastic film to compress, immobilize, or create a smooth enclosed appearance while keeping breathing and circulation unobstructed.",
-            "Crucifixion Play": "A consenting adult is restrained with arms extended on a cross-shaped frame or in a cruciform position, emphasizing exposure, endurance, symbolism, or helplessness.",
-            Sleepsacks: "A close-fitting fabric, leather, latex, or rubber sack encloses most of the body and limits limb movement while leaving planned access and a safe airway.",
-            Pain: "Giving or receiving deliberately controlled physical discomfort because the sting, ache, intensity, endorphin response, or power exchange is erotically satisfying.",
-            "Clit Spanking": "Striking the external clitoris or vulva with fingers or a small implement to create sharp, focused genital sensation, with intensity kept carefully controlled.",
-            Sadism: "Erotic enjoyment of consensually causing pain, humiliation, fear, or intense sensation to a partner who has chosen to receive it.",
-            "Impact Play": "Striking the body with hands or implements such as paddles, floggers, canes, straps, or whips to create pain, sound, marks, rhythm, or submission.",
-            Bruises: "Finding bruises erotically appealing, whether from receiving them, giving carefully negotiated impact that creates them, or admiring existing marks on a partner.",
-            "Cock and Ball Torture": "Applying controlled pain or pressure to the penis and testicles through squeezing, slapping, binding, stretching, impact, clamps, or specialized devices.",
-            "Breast Spanking": "Striking the breasts with an open hand or suitable implement to create sting, thud, movement, redness, or a sense of rough handling.",
-            "Pussy Spanking": "Striking the external vulva or pubic mound with a hand or suitable implement to create focused sting, heat, or humiliation.",
-            "Knife Play": "Using a knife as a negotiated prop against or near the body for fear, control, sensation, clothing removal, or symbolic threat without unplanned cutting.",
-            "Tit Slapping": "Slapping the breasts with an open hand so they sting, move, redden, or feel roughly handled during a scene or sexual activity.",
-            "Belt Whippings": "Striking a partner with the flat or end portion of a belt to create a broad thud, sharper sting, lines, or punishment imagery.",
-            Pinching: "Squeezing skin between fingers, nails, clips, or another tool to create localized pressure or pain on nipples, thighs, genitals, or other body areas.",
-            "OTK Spanking": "One adult lies or bends over another person's lap while their buttocks are spanked, combining impact with restraint, exposure, and punishment imagery.",
-            "Cock Slapping": "Striking a penis with an open hand or fingers to create sharp genital sensation, humiliation, or rough sexual play within carefully agreed intensity.",
-            "Corporal Punishment": "Using physical punishment such as spanking, caning, strapping, or paddling within a negotiated authority role or disciplinary scene.",
-            Clothespins: "Clipping clothespins onto nipples, genitals, or folds of skin to create sustained pinching pressure and a sharper sensation when they are removed.",
-            "Fire Play": "Passing controlled flame near or briefly over prepared skin, or using burning materials under trained conditions, to create heat, fear, and visual intensity.",
-            "Breast Whipping": "Striking the breasts with a whip or flexible implement to create focused sting, movement, redness, or marks; it is more intense than ordinary breast slapping.",
-            Ballbusting: "Kicking, kneeing, squeezing, slapping, or otherwise inflicting negotiated pain on the testicles as the central focus of a scene.",
-            Cutting: "Making deliberate shallow cuts in the skin as part of a negotiated scene, sometimes for blood, pain, marks, or design; it carries infection, scarring, and injury risks.",
-            "Pressure points": "Pressing specific sensitive areas, nerves, or muscle junctions with fingers or tools to create concentrated pain, control movement, or compel a response.",
-            Figging: "Inserting peeled fresh ginger into the anus or vagina so its oils create a strong warming or burning sensation that intensifies with muscle movement.",
-            "Ball Kicking": "Kicking or tapping the testicles at a negotiated intensity for pain, vulnerability, shock, or submission, with substantial injury risk at higher force.",
-            Scarification: "Creating intentional permanent scars through cutting, abrasion, or branding so the healing pattern becomes body art; this requires professional-grade knowledge and care.",
-            Trampling: "Standing, stepping, or walking on a partner's body, ranging from light barefoot pressure to carefully distributed weight with footwear.",
-            Waterboarding: "Simulating drowning by restraining a person and applying water over the face or airway; even consensual versions are exceptionally high risk and require specialized expertise.",
-            "Corset Piercing": "Placing temporary surface piercings in two parallel rows and lacing ribbon through them to create the appearance of a corset on the skin.",
-            Kicking: "Striking a consenting partner with the foot or lower leg to create impact, pain, fear, or rough-treatment dynamics while avoiding vulnerable organs and joints.",
-            "Fire Flogging": "Using a specialized flogger with burning fuel on its falls so controlled flame contacts or passes near the body, combining impact and heat in advanced fire play.",
-            Bastinado: "Striking the soles of the feet with a cane, rod, strap, or similar implement, producing concentrated pain in a sensitive area.",
-            "Abrasion Play": "Rubbing, scraping, or scratching the skin with rough materials, brushes, fingernails, or textured tools to create raw, burning, or prickling sensation.",
-            "Flesh Hooks": "Sterile hooks are pierced through skin and may support tension, weights, or suspension; this invasive practice requires expert technique, infection control, and emergency planning.",
-            Staples: "Applying sterile skin staples as temporary body decoration, restraint points, or pain stimulus during advanced play, with medical-grade technique and removal required.",
-            "Percussion Play": "Rhythmically tapping or drumming on the body with hands, fingers, padded tools, or massage percussion to create vibration, impact, and a trance-like cadence.",
-            "Fish Hooks": "Using fishhook-shaped objects as piercing jewelry, skin attachments, or threatening props; actual piercing requires sterile, barbless equipment and expert handling.",
-            "Violet Wand": "A violet wand passes high-voltage, low-current electricity through glass electrodes to create visible sparks and sensations ranging from soft tingling to sharp static bites.",
-            "Wartenberg Pinwheels": "Rolling a small wheel of radiating metal pins across the skin to create a line of prickling, scratching, or sharply focused sensations.",
-            "Panty-Sniffing": "Smelling worn underwear because the garment, a partner's body scent, and the intimacy or humiliation associated with it are sexually arousing.",
-            "Tens Unit": "Using a TENS-style electrical stimulation unit with adhesive electrodes to send controlled pulses through muscles or skin as an erotic sensation.",
-            Smothering: "Covering or pressing over someone's mouth and nose with a hand, body part, pillow, or material to create breath restriction or helplessness; it is high risk.",
-            Cupping: "Placing suction cups on the body to pull skin and tissue upward, creating pressure, warmth, temporary circular marks, and heightened sensitivity.",
-            Auralism: "Sexual arousal centered on sound, such as moans, dirty talk, breathing, commands, whispers, impact noises, or the sounds of sexual activity.",
-            "Vampire gloves": "Leather or fabric gloves fitted with short metal points are stroked, dragged, or tapped over skin to create fine scratching and prickling sensations.",
-            "1950s Household": "Adults roleplay an idealized mid-century household in which one partner acts as the authoritative head and another as the obedient homemaker, often with strict gendered rules.",
-            DDlg: "Daddy Dom/little girl is an adult caregiver and age-play dynamic in which one partner takes a protective or authoritative daddy role and another adult takes a little-girl role.",
-            "Medical Play": "Adults roleplay examinations or procedures using medical roles, instruments, positioning, exposure, restraint, or clinical language for erotic effect.",
-            Dollification: "Transforming or treating a consenting adult like a doll through makeup, clothing, fixed poses, restricted movement, display, objectification, or commands to remain still.",
-            "Mommy/girl": "Two adults use a caregiver and age-play dynamic in which one takes a nurturing or controlling mommy role and the other takes a younger-coded girl role.",
-            "Sister/Brother Roleplay": "Consenting adults pretend to be siblings and eroticize the fictional taboo or familiarity; the scenario does not imply a real family relationship.",
-            "Damsels In Distress": "An adult roleplays being captured, trapped, tied up, threatened, or waiting to be rescued, while another plays the captor, villain, or rescuer.",
-            ABDL: "Adult baby/diaper lover interests include adults wearing or using diapers, receiving caregiving, regressing into a baby-like role, or enjoying diapers apart from age play.",
-            Superheroes: "Adults roleplay heroes, villains, sidekicks, rescues, captures, secret identities, superpowers, costumes, and comic-book struggles in an erotic scenario.",
-            "Victorian Lifestyles": "Erotic roleplay inspired by idealized Victorian dress, manners, class hierarchy, household service, courtship, discipline, or strict social roles.",
-            "Piggy Play": "A form of pet or humiliation play in which an adult acts like a pig through crawling, snorting, eating from a bowl, wearing gear, or being called pig-related names.",
-            Infantilism: "An adult adopts baby-like behavior, clothing, speech, dependence, or caregiving needs for comfort or erotic roleplay; all participants remain adults.",
-            Gor: "Roleplay based on the fictional world of John Norman's Gor novels, commonly involving highly structured master/slave roles, ritualized positions, service, and ownership fantasy.",
-            "High Heels": "Wearing or admiring high-heeled shoes because their shape, sound, posture, height, or association with display and authority is sexually exciting.",
-            "Pantyhose/Stockings": "Wearing, touching, smelling, or admiring pantyhose and stockings for their sheer appearance, tight fit, texture, or association with legs and lingerie.",
-            Fishnets: "Wearing or admiring fishnet stockings, bodysuits, or sleeves because the open mesh frames the skin and creates a distinctive texture and erotic look.",
-            Skirts: "Wearing, lifting, looking under, or admiring skirts because of their movement, exposure potential, gendered presentation, or access to the body beneath.",
-            "Schoolgirl Uniform": "Adults wear or admire a school-inspired uniform such as a pleated skirt, blouse, tie, or knee socks as a costume for adult roleplay.",
-            Cosplay: "Dressing as a fictional character and bringing that character's appearance, personality, powers, or relationships into erotic play or attraction.",
-            Lace: "Wearing, touching, or admiring lace because its delicate pattern, transparency, texture, and association with lingerie or formal clothing are arousing.",
-            "Knee High Socks": "Wearing or admiring socks that rise to the knee because they frame the legs, create a uniform-like look, or add a soft fabric texture.",
-            "Glass Dildos": "Using a smooth, nonporous dildo made of body-safe glass for vaginal or anal penetration, firm pressure, curved stimulation, or carefully controlled temperature play.",
-            Glasses: "Wearing or admiring eyeglasses because they shape the face, suggest a particular persona, or form part of an intellectual, strict, shy, or professional look.",
-            "Business Suits": "Wearing or admiring tailored suits, shirts, ties, skirts, and formal office clothing because they convey polish, status, professionalism, or authority.",
-            "Military Uniforms": "Wearing or admiring military-style uniforms because their structure, insignia, boots, discipline, and association with rank or authority are erotically compelling.",
-            "NylonLegs & Feet": "Focusing on legs and feet covered in nylon stockings or pantyhose, including their sheen, scent, texture, compression, and appearance through the fabric.",
-            "Sissy Panties": "A consenting adult wears feminine-coded panties as part of feminization, sissification, humiliation, gender play, or simply enjoyment of the garment.",
-            Silk: "Wearing, touching, rubbing, or being bound with silk because its smooth, cool, lightweight texture and glossy appearance are sexually appealing.",
-            Hoods: "Wearing or placing a hood over the head to alter identity, appearance, sight, sound, or a sense of enclosure, objectification, and control.",
-            Gloves: "Wearing, touching, or admiring gloves made of leather, latex, lace, fabric, or another material because of their look, feel, scent, or role-based meaning.",
-            "Lycra/Spandex": "Wearing or admiring tight stretch garments that cling to the body, emphasize its shape, and create smooth compression and a slick athletic appearance.",
-            Kilts: "Wearing or admiring kilts because of their pleats, cultural or masculine associations, bare-leg styling, movement, and potential access beneath the garment.",
-            Satin: "Wearing, touching, or rubbing satin because its glossy surface, fluid drape, and smooth sliding feel against skin are erotically appealing.",
-            "Gas Masks": "Wearing or admiring gas masks for their industrial appearance, hidden identity, breathing sounds, enclosed feeling, or dystopian roleplay; filters must not obstruct safe breathing.",
-            PVC: "Wearing or admiring shiny polyvinyl clothing because it tightly shapes the body and has a slick, glossy, sometimes squeaking surface.",
-            Socks: "Wearing, touching, smelling, or admiring socks because of their fabric, warmth, association with feet, signs of wear, or particular style.",
-            Military: "Erotic interest in military aesthetics such as uniforms, boots, rank, drills, discipline, command structures, barracks, or adult soldier roleplay.",
-            Steampunk: "Wearing or admiring Victorian-industrial costumes with corsets, goggles, brass, leather, gears, and imagined machinery as part of erotic fantasy or roleplay.",
-            Geisha: "Adult costume roleplay inspired by the stylized dress, makeup, music, and hospitality arts associated with geisha, without treating a real culture as automatic sexual consent.",
-            Boot: "Wearing, touching, smelling, licking, polishing, or admiring a boot because of its material, shape, authority symbolism, or connection to the wearer's body.",
-            Velvet: "Wearing, stroking, or rubbing velvet because its dense soft pile changes direction under the hand and creates a rich visual and tactile sensation.",
-            Metal: "Wearing, touching, or being restrained with metal clothing, jewelry, chains, armor, or hardware because of its weight, coldness, hardness, sound, or appearance.",
-            Vinyl: "Wearing or admiring glossy vinyl clothing because it clings to the body and has a smooth, shiny, artificial surface associated with fetish fashion.",
-            Petticoats: "Wearing or admiring layered petticoats because their volume, rustle, softness, vintage femininity, and effect on a skirt's shape are arousing.",
-            Zentai: "Wearing or admiring a skin-tight full-body suit that covers the limbs, torso, and often the head, creating total-body color, smoothness, anonymity, or enclosure.",
-            Denim: "Wearing, touching, smelling, or admiring denim because of its rugged texture, tight fit, seams, worn appearance, or association with jeans and workwear.",
-            Chaps: "Wearing or admiring leather or fabric leg coverings that leave the buttocks or crotch partly exposed, often evoking cowboys, bikers, or leather culture.",
-            Retifism: "A shoe fetish in which footwear itself, especially its shape, material, smell, wearing, handling, or the feet associated with it, is a primary source of arousal.",
-            "Big Tits": "Sexual attraction focused on large breasts, including their size, weight, movement, cleavage, appearance, and how they feel or are used during sex.",
-            "Older Women": "Sexual or romantic attraction to adult women who are older than the admirer, with age, maturity, appearance, experience, or authority forming part of the appeal.",
-            BBW: "Attraction to big beautiful women, generally meaning larger or fat adult women whose body size, curves, softness, weight, or confidence is celebrated.",
-            "Foot Worship": "Kissing, licking, massaging, smelling, praising, or serving a partner's feet as objects of devotion, submission, or sexual focus.",
-            Pigtails: "Attraction to hair worn in two tied sections because of its movement, symmetry, playfulness, or use as handles during consensual play between adults.",
-            Lipstick: "Wearing or admiring lipstick because of its color, gloss, scent, application ritual, feminine presentation, kiss marks, or smearing during sexual activity.",
-            Legs: "Sexual attraction focused on the shape, length, muscle, skin, movement, or presentation of legs, including looking, touching, kissing, or being wrapped by them.",
-            Tongues: "Sexual attraction focused on tongues, including watching them move, licking, kissing, sucking, oral sex, or being deliberately shown a tongue.",
-            Makeup: "Wearing, applying, watching, or admiring cosmetics because they transform the face or body, create a persona, or become smeared during play.",
-            "Long Hair": "Attraction to long hair because of its appearance, scent, texture, movement, styling, or how it can be touched, wrapped, pulled, or draped over the body.",
-            Freckles: "Sexual or aesthetic attraction to freckles on the face or body, including looking at, tracing, kissing, or praising the marked skin.",
-            BBC: "A porn-derived racialized fantasy centered on a Black man's supposedly large penis; it can reduce people to race and anatomy, so real partners should define the language and boundaries they welcome.",
-            "Older Men": "Sexual or romantic attraction to adult men who are older than the admirer, with age, maturity, appearance, experience, or authority forming part of the appeal.",
-            "Uncut Cock": "Sexual attraction focused on an uncircumcised penis, including the foreskin's appearance, movement, texture, scent, and role in masturbation or oral sex.",
-            "Toes and Feet": "Sexual attraction focused on bare feet and toes through looking, touching, licking, sucking, smelling, massaging, trampling, or having them used during sex.",
-            Muscles: "Sexual attraction focused on muscular size, definition, strength, flexing, movement, or the feeling of a powerful body during touch and sex.",
-            Beards: "Sexual attraction focused on facial hair, including its appearance, texture, scent, masculinity, grooming, or sensation against skin during kissing or oral sex.",
-            "Pubic Hair": "Sexual attraction focused on pubic hair, including its natural appearance, texture, scent, grooming style, or sensation against the face and body.",
-            "Boot Worship": "Kissing, licking, kneeling before, polishing, smelling, or otherwise serving a partner's boots as an expression of fetish, reverence, humiliation, or submission.",
-            "Large Labia": "Sexual attraction focused on prominent inner or outer labia, including their shape, size, movement, appearance, and sensation during touch or oral sex.",
-            Depilation: "Removing body or pubic hair from oneself or a partner by shaving, waxing, or another method, with the grooming process or smooth result forming part of the erotic interest.",
-            "Facial Hair": "Sexual attraction focused on beards, mustaches, stubble, or other facial hair because of its look, texture, scent, grooming, or sensation against skin.",
-            Armpits: "Sexual attraction focused on armpits through looking, smelling, licking, touching, hair, sweat, or the vulnerability of exposed underarms.",
-            "Body Hair": "Sexual attraction focused on hair on the chest, back, arms, legs, abdomen, or other body areas because of its look, texture, scent, or naturalness.",
-            Hands: "Sexual attraction focused on hands, fingers, nails, veins, strength, movement, or the ways hands touch, restrain, penetrate, or perform skilled actions.",
-            "Bald Girls": "Attraction to adult women with shaved or naturally bald heads, with the smooth scalp, exposed facial features, appearance, or transformation forming part of the appeal.",
-            Braces: "Attraction to dental braces on an adult, including their metallic appearance, effect on a smile, texture, or association with a particular style or transformation.",
-            "Head Shaving": "Shaving one's own or a partner's head, with the transformation, surrender of appearance control, sound of clippers, exposed scalp, or smooth result providing the erotic charge.",
-            "Tearing off Clothing": "Ripping, cutting, or forcefully pulling clothes from a consenting partner to create urgency, destruction, exposure, and the feeling of being overcome.",
-            Trust: "The erotic or emotional intensity that comes from knowingly placing vulnerability, control, safety, or secrets in a partner's hands and having that responsibility honored.",
-            Attention: "One person becomes the deliberate focus of another's gaze, praise, service, questions, touch, or sexual effort, or gives that concentrated attention to a partner.",
-            "Mind Fucks": "Using suggestion, staged events, uncertainty, deception within agreed limits, or psychological pressure to make a partner temporarily question what is happening or what will happen next.",
-            "Female Humiliation": "Humiliating a consenting woman through agreed words, exposure, objectification, tasks, or treatment that targets her role or presentation as female.",
-            Crying: "Making, watching, or experiencing tears during consensual play because of intense emotion, pain, relief, humiliation, catharsis, or surrender.",
-            "small penis humiliation": "Using agreed teasing, insults, comparison, denial, or exposure focused on a penis being small, often to create embarrassment, submission, or erotic inadequacy.",
-            Fear: "Erotic arousal from feeling scared or from frightening a consenting partner through suspense, threats, pursuit, intimidating props, darkness, or controlled uncertainty.",
-            Tears: "Finding tears themselves erotically or emotionally compelling, whether they result from pain, overwhelm, humiliation, relief, joy, or catharsis in a consensual scene.",
-            Blushing: "Arousal from causing, noticing, or experiencing visible embarrassment and flushed skin through attention, compliments, exposure, teasing, or explicit conversation.",
-            "Emotional Sadism": "Deriving erotic satisfaction from consensually causing emotional discomfort such as embarrassment, jealousy, shame, helplessness, or tears within clearly negotiated limits.",
-            Dacryphilia: "Sexual arousal centered on tears or crying, including making a partner cry consensually, being made to cry, or watching and comforting someone who cries during play.",
-            "Military Interrogation": "Adults roleplay a military captor questioning a prisoner using rank, commands, restraint, threats, or simulated pressure, with coercive elements agreed in advance.",
-            Sexting: "Exchanging sexually explicit messages, fantasies, commands, photos, audio, or video by phone or online to flirt, direct play, or share arousal at a distance.",
-            Burlesque: "Performing or watching a theatrical striptease that uses costume, dance, humor, posing, and gradual reveal rather than simply removing clothes quickly.",
-            "Sex in the cemetery": "Consensual sexual activity or roleplay set in a cemetery for its taboo, gothic, death-related, or outdoor atmosphere, while respecting laws, privacy, and gravesites.",
-            "Pin-Ups": "Attraction to stylized glamour images or poses inspired by classic pin-up art, often featuring playful expressions, retro clothing, stockings, and deliberate display.",
-            "Fetish Models": "Attraction to adults who pose in fetish clothing or scenes, such as latex, leather, bondage, heels, or BDSM imagery, whether in photos, video, or live performance.",
-            "FMF threesomes": "Sex involving three adults—two women and one man—at the same time, with activities and attention arranged according to everyone's individual interests and boundaries.",
-            "Interracial Sex": "Sex between consenting adults of different racial identities, where the difference may be part of the attraction without making racial stereotypes or slurs automatic.",
-            Hotwife: "A partnered woman has sex with other people with her partner's knowledge and encouragement, while the partner may watch, hear details, participate, or simply enjoy her freedom.",
-            "Cuckold Humiliation": "A consenting partner is erotically humiliated about their partner having sex with someone else, often through comparison, denial, teasing, watching, or being assigned a subordinate role.",
-            "Mutual Masturbation": "Two or more people masturbate themselves while together, often watching, touching, talking to, or matching the pace of the others without necessarily having penetrative sex.",
-            "Morning Sex": "Sexual activity soon after waking, often emphasizing sleepy intimacy, spontaneous arousal, natural body scent, or beginning the day with touch and orgasm.",
-            "Anal Training": "Gradually preparing the anus to comfortably accept fingers, plugs, toys, a penis, or larger objects through repeated relaxation, lubrication, controlled stretching, and increasing sizes.",
-            "Fucking Machines": "Motorized devices move a dildo or other attachment in repeated thrusts while a person controls the speed, depth, angle, or restraint of the partner receiving it.",
-            "Nipple Play": "Stimulating nipples and surrounding breast or chest tissue through rubbing, sucking, licking, pinching, twisting, vibration, clamps, temperature, or impact.",
-            "Road Head": "One adult performs oral sex on another in a vehicle, commonly while it is parked or traveling; involving the driver creates severe distraction and public-exposure risks.",
-            "Vaginal Stretching": "Gradually widening the vagina with fingers, toys, fists, or increasingly large objects to create fullness, accommodate insertion, or enjoy the stretching sensation.",
-            "Vacuum pumping": "Placing a cylinder or cup over genitals or other tissue and removing air to create suction, swelling, increased blood flow, and heightened sensitivity.",
-            "Large objects": "Vaginal or anal penetration with objects notably larger than usual fingers, penises, or toys, emphasizing fullness and stretching through slow, prepared insertion.",
-            "Urethral Fucking": "Repeated penetration or movement inside the urethra with a sound, plug, catheter-like toy, or other purpose-made instrument; it is invasive and medically high risk.",
-            Catheters: "Inserting a sterile tube through the urethra into the bladder for medical-themed play, control of urination, or internal sensation; improper use can cause serious injury or infection.",
-            Queening: "A person sits or kneels over a partner's face, usually presenting the vulva for oral sex and using posture or body weight to emphasize dominance.",
-            "Gorean Slave Positions": "A submissive adopts formal poses described in Gor-inspired roleplay to display the body, await orders, present for service, or demonstrate obedience to a master.",
-            "Edge Play": "An umbrella term for activities near a person's physical, emotional, or social limits, where consequences or uncertainty may be unusually serious and require advanced negotiation.",
-            "Cock Milking": "Stimulating a penis or prostate to extract semen or produce orgasm, often with the receiving person restrained, controlled, repeatedly drained, or treated like a source of fluid.",
-            "Tease & Denial": "Bringing someone toward sexual release with touch, toys, words, or display and then withholding, interrupting, or delaying the stimulation or orgasm they want.",
-            "Anal Chastity": "Restricting anal access or penetration through rules, plugs, locks, or wearable devices while another person controls when the anus may be used or left empty.",
-            Enemas: "Introducing liquid into the rectum through a nozzle or tube and then expelling it, whether for preparation, fullness, cleansing ritual, control, or humiliation play.",
-            Breastfeeding: "One adult sucks milk directly from another adult's breast or chest, combining lactation with feeding, nurturing, intimacy, service, or erotic mouth-to-nipple contact.",
-            "Creampie Cleanup": "Licking, sucking, wiping, or otherwise removing semen from a partner's vagina, anus, body, or another person's genitals after internal ejaculation.",
-            "Toilet slave": "A submissive role in which an adult is used for urine, feces, spitting, cleanup, or toilet-related service and humiliation within explicitly negotiated boundaries.",
-            Liquor: "Using the taste, smell, ritual, or imagery of alcohol in erotic play, such as feeding drinks or pouring liquor on skin; intoxication can undermine valid consent.",
-            Douching: "Flushing the vagina or rectum with liquid as preparation, cleansing ritual, control, or fetish activity; unnecessary or harsh solutions can irritate tissue and disrupt healthy flora.",
-            Nyotaimori: "Serving sushi or other food from the body of a reclining, usually nude adult model, making display, stillness, service, and eating from skin part of the scene.",
-            Klismaphilia: "Sexual arousal from enemas, including giving or receiving rectal fluid, holding it, expelling it, watching the process, or eroticizing the medical and control aspects.",
-            "Being Overpowered": "A consenting person is physically dominated, pinned, restrained, lifted, or forced into position so they can feel another person's superior strength and control.",
-            Manhandling: "Grabbing, moving, pinning, carrying, throwing onto furniture, or forcefully repositioning a consenting partner to create roughness and physical control.",
-            "Pursuit & Capture": "One adult chases another, catches them, brings them to the ground or restrains them, and claims them within a negotiated predator-and-prey scenario.",
-            "Foot Massage": "Rubbing, kneading, pressing, and handling a partner's feet to provide pleasure, care, service, relaxation, or erotic attention to the feet.",
-            "Domestic Servitude": "A submissive performs ongoing household labor such as cooking, cleaning, laundry, organization, and errands as service to a dominant partner.",
-            "French Maids": "An adult wears a stylized maid costume and performs cleaning, serving, obedience, flirtation, or punishment roleplay for a partner acting as employer or guest.",
-            Maid: "An adult takes a domestic servant role by cleaning, dressing in maid attire, following household orders, serving refreshments, or being inspected and corrected.",
-            Crawling: "A consenting adult moves on hands and knees at another person's command, often to express submission, animal roleplay, exposure, service, or reduced status.",
-            "Boot Blacking": "Cleaning, conditioning, polishing, and shining a partner's leather boots as skilled service, fetish handling, ritual devotion, or a formal part of leather culture.",
-            "Erotic Literature": "Reading or listening to sexually explicit fiction for arousal, fantasy, self-discovery, shared entertainment, or ideas for consensual play.",
-            Anime: "Erotic interest in the visual style, characters, costumes, scenarios, or fan culture of Japanese animation, whether through adult characters, art, cosplay, or roleplay.",
-            Hentai: "Sexually explicit drawn or animated material in a Japanese comics or animation style, featuring fictional characters and acts intended for adult audiences.",
-            "Writing Erotica": "Creating sexually explicit fiction, scenes, dialogue, or fantasies for personal arousal, creative expression, a partner, or an audience.",
-            Transvestism: "An older term for erotic cross-dressing: wearing clothing associated with another gender because the presentation, transformation, or fabric itself is sexually exciting.",
-            Androgyny: "Attraction to or enjoyment of a presentation that blends or obscures conventionally masculine and feminine traits through body, clothing, hair, voice, or manner.",
-            Butches: "Attraction to butch adults whose gender presentation emphasizes masculinity, toughness, confidence, style, or roles associated with butch identity.",
-            Psycholagny: "Sexual arousal generated primarily by thoughts, fantasies, memories, words, or imagined scenarios rather than by direct physical stimulation.",
-            Affection: "Giving or receiving warm emotional and physical care through kissing, cuddling, praise, reassurance, tenderness, and loving attention before, during, or after play."
-        }, He = {
-            "Power exchange": [ "authority", "authority" ],
-            "Bondage & restriction": [ "restraint", "restraint" ],
-            "Impact, pain & body modification": [ "impact or pain", "impact or pain" ],
-            "Sensation & atmosphere": [ "sensation", "sensation" ],
-            "Roleplay & identity": [ "role or scenario", "role or scenario" ],
-            "Clothing, materials & objects": [ "garment, material, or object", "garment, material, or object" ],
-            "Body focus & appearance": [ "attention or admiration", "attention or admiration" ],
-            "Psychological dynamics": [ "words or psychological pressure", "words or psychological pressure" ],
-            "Watching, exposure & settings": [ "attention or a view", "attention or a view" ],
-            "Partner configurations": [ "partner arrangement", "partner arrangement" ],
-            "Sex acts": [ "sexual act", "sexual act" ],
-            Positions: [ "sexual position", "sexual position" ],
-            "Orgasm & reproductive play": [ "orgasm control or reproductive fantasy", "orgasm control or reproductive fantasy" ],
-            "Fluids & messy play": [ "body fluid or mess", "body fluid or mess" ],
-            "Primal & pursuit": [ "the chase", "the chase" ],
-            "Service & ritual": [ "service or ritual", "service or ritual" ],
-            "Fantasy & transformation": [ "fantasy or transformation", "fantasy or transformation" ],
-            "Connection & aftercare": [ "care or reassurance", "care or reassurance" ],
-            "Collars & symbols": [ "collar or symbol", "collar or symbol" ],
-            "Reward & correction": [ "reward or correction", "being rewarded or corrected" ],
-            Discipline: [ "discipline or consequence", "being disciplined or facing consequences" ],
-            Begging: [ "plea or request", "decision or permission" ],
-            "Rope bondage": [ "rope restraint", "rope restraint" ],
-            "Decorative rope": [ "decorative rope", "decorative rope" ],
-            "Japanese bondage": [ "kinbaku or shibari rope", "kinbaku or shibari rope" ],
-            "Cuffs & straps": [ "cuff or strap restraint", "cuff or strap restraint" ],
-            "Spreaders & bars": [ "spreader-bar restraint", "spreader-bar restraint" ],
-            "Tape & wrapping": [ "tape or wrapping restraint", "tape or wrapping restraint" ],
-            Gags: [ "gag", "gag" ],
-            Mummification: [ "full-body wrapping", "full-body wrapping" ],
-            "Furniture restraint": [ "furniture restraint", "furniture restraint" ],
-            "Blindfolded restraint": [ "blindfolded restraint", "blindfolded restraint" ],
-            "Escape play": [ "escape challenge", "escape attempt" ],
-            Immobilization: [ "immobilization", "immobilization" ],
-            Spanking: [ "open-hand impact", "open-hand impact" ],
-            "Paddles & straps": [ "paddle or strap impact", "paddle or strap impact" ],
-            Flogging: [ "flogger strokes", "flogger strokes" ],
-            Caning: [ "cane strikes", "cane strikes" ],
-            "Riding crops": [ "riding-crop strikes", "riding-crop strikes" ],
-            Whips: [ "whip strikes", "whip strikes" ],
-            Clamps: [ "clamp pressure", "clamp pressure" ],
-            "Hair pulling": [ "hair pulling", "having your hair pulled" ],
-            "Needle Play": [ "needles or piercing", "needles or piercing" ],
-            Sounding: [ "urethral sound", "urethral sound" ],
-            "Heavy marking": [ "marks", "marks" ],
-            "Extreme endurance": [ "intense challenge", "intense pain or stimulation" ],
-            "Temperature": [ "heat or cold", "heat or cold" ],
-            "Cold Touch": [ "cold touch", "cold touch" ],
-            Tickling: [ "tickling", "being tickled" ],
-            "Electrical Play": [ "electrical stimulation", "electrical stimulation" ],
-            "Sensory deprivation": [ "reduced sensory input", "reduced sensory input" ],
-            "Sensory overload": [ "intense sensory input", "intense sensory input" ],
-            "ASMR & whispering": [ "whispers or ASMR sounds", "whispers or ASMR sounds" ],
-            Scent: [ "scent", "scent" ],
-            "Tantra / energy play": [ "tantric practice or energy work", "tantric practice or energy work" ],
-            "Authority roles": [ "authority", "authority" ],
-            "Caregiver roles (adults)": [ "care or supervision", "care or supervision" ],
-            "Age play between adults": [ "older role", "younger role" ],
-            "Pet play": [ "pet role", "handling or ownership" ],
-            "Pony Play": [ "pony role", "training or handling" ],
-            "Puppy play": [ "pup role", "training or handling" ],
-            "Owner & property": [ "ownership", "ownership" ],
-            "Doctor/Nurse Play": [ "medical roleplay", "medical roleplay" ],
-            "Teacher / student roleplay": [ "lesson or authority", "lesson or authority" ],
-            "Captivity / kidnapping": [ "capture", "capture or confinement" ],
-            "Consensual non-consent fantasy": [ "overpowering a partner (in fantasy)", "being overpowered (in fantasy)" ],
-            "Captivity / kidnapping": [ "capturing & holding a partner captive", "being captured & held captive" ],
-            Leather: [ "leather", "leather" ],
-            "Latex": [ "latex or rubber", "latex or rubber" ],
-            "Lingerie": [ "lingerie or stockings", "lingerie or stockings" ],
-            Uniforms: [ "uniform", "uniform" ],
-            "Heels & boots": [ "heels or boots", "heels or boots" ],
-            "Masks & hoods": [ "mask or hood", "mask or hood" ],
-            Harnesses: [ "harness", "harness" ],
-            Diapers: [ "diaper", "diaper" ],
-            "Food / messy play": [ "food or mess", "food or mess" ],
-            Fur: [ "fur", "fur" ],
-            "Anal beads": [ "anal beads", "anal beads" ],
-            Pumps: [ "pumps (heeled shoes)", "pumps (heeled shoes)" ],
-            Pumping: [ "vacuum pumping", "vacuum pumping" ],
-            "Vacuum pumping": [ "vacuum pumping", "vacuum pumping" ],
-            Showerheads: [ "water stimulation", "water stimulation" ],
-            "Costume transformation": [ "costume", "costume" ],
-            "Feet & footwear": [ "attention to feet or footwear", "attention to feet or footwear" ],
-            "Hands & gloves": [ "attention to hands or gloves", "attention to hands or gloves" ],
-            Hair: [ "attention to hair", "attention to hair" ],
-            Breasts: [ "attention to breasts or nipples", "attention to breasts or nipples" ],
-            Buttocks: [ "attention to buttocks", "attention to buttocks" ],
-            "Body worship": [ "body worship", "body worship" ],
-            "Muscle Worship": [ "muscle worship", "muscle worship" ],
-            "Body Modification": [ "tattoo or body modification", "tattoo or body modification" ],
-            "Praise (in scene)": [ "praise", "praise" ],
-            "Humiliation language": [ "humiliating words", "humiliating words aimed at you" ],
-            Degradation: [ "degrading treatment", "being degraded" ],
-            "Dirty talk": [ "explicit words", "explicit words" ],
-            Objectification: [ "treating a partner as an object", "being treated as an object" ],
-            "Hypnosis & mind-control fantasy": [ "hypnotic suggestions or control", "being hypnotized or mind-controlled (in fantasy)" ],
-            "Fear Play": [ "scaring a partner", "being frightened" ],
-            Interrogation: [ "questions & pressure", "being questioned under pressure" ],
-            "Secrets": [ "a partner's confession or secrets", "confessing your own secrets" ],
-            "Watching & being watched": [ "attention or a view", "attention or a view" ],
-            "Private Media": [ "intimate image or video", "intimate image or video" ],
-            "Performance for a partner": [ "sexual performance", "sexual performance" ],
-            "Exhibition / voyeurism": [ "performance or exposure", "performance or exposure" ],
-            "Cuckold / hotwife": [ "outside-partner sex", "knowledge, details, or a view of outside-partner sex" ],
-            "Group service": [ "serving a group", "being served by a group" ],
-            Gangbang: [ "participating in a gangbang", "being the focus of a gangbang" ],
-            "Age gap": [ "older partner", "younger partner" ],
-            "Anal fingering": [ "fingers", "fingers in the anus" ],
-            Rimming: [ "mouth and tongue", "oral stimulation of the anus" ],
-            Creampies: [ "semen", "semen inside" ],
-            Facefucking: [ "oral penetration", "penis or strap-on in the mouth" ],
-            Facesitting: [ "genitals, anus, or crotch", "genitals, anus, or body weight on the face" ],
-            Facials: [ "semen", "semen on the face" ],
-            "Fingering mouths": [ "fingers", "fingers in the mouth" ],
-            "Vaginal fisting": [ "hand", "hand in the vagina" ],
-            "Anal fisting": [ "hand", "hand in the anus or rectum" ],
-            Handjobs: [ "hand stimulation", "hand stimulation of the penis" ],
-            Pegging: [ "strap-on penetration", "strap-on in the anus" ],
-            Squirting: [ "squirt fluid", "stimulation that causes squirting" ],
-            "Vaginal fingering": [ "fingers", "fingers in the vagina" ],
-            "Anal sex": [ "anal penetration", "penis, strap-on, or toy in the anus" ],
-            "Oral sex": [ "oral stimulation", "mouth and tongue on the genitals or anus" ],
-            Penetration: [ "penetration", "penis, fingers, fist, or toy inside" ],
-            "Orgasm control": [ "orgasm permission or control", "having your orgasms controlled" ],
-            "Orgasm denial": [ "orgasm denial", "denied orgasm" ],
-            Chastity: [ "chastity control", "restricted access or release" ],
-            Edging: [ "near-orgasm stimulation", "near-orgasm stimulation" ],
-            Teasing: [ "teasing stimulation", "teasing stimulation" ],
-            "Breeding / pregnancy fantasy": [ "sperm", "sperm or pregnancy" ],
-            "Surrogacy fantasy": [ "pregnancy", "pregnancy carried by a surrogate" ],
-            "Oviposition fantasy": [ "eggs", "eggs" ],
-            Watersports: [ "urine", "urine" ],
-            Lactation: [ "breast milk", "breast milk" ],
-            "Blood play": [ "blood", "blood" ],
-            Spit: [ "saliva", "saliva" ],
-            "Hunter / prey": [ "the hunt — pursuing & catching your prey", "being hunted, chased & caught" ],
-            "Chase scenes": [ "pursuing & catching", "being pursued & caught" ],
-            "Wrestling": [ "grappling & pinning", "being grappled & pinned" ],
-            "Biting & scratching": [ "bites & scratches", "bites & scratches on your skin" ],
-            "Acts of service": [ "service", "service" ],
-            "Domestic service": [ "household work", "household work" ],
-            "Grooming rituals": [ "grooming or bodily care", "grooming or bodily care" ],
-            "Dressing a partner": [ "clothes, lingerie, or gear", "clothes, lingerie, or gear" ],
-            "Permission rituals": [ "permission", "permission" ],
-            "Daily tasks": [ "task", "task" ],
-            "Spiritual play": [ "sacred ritual or spiritual experience", "sacred ritual or spiritual experience" ],
-            "Romantic surrender": [ "surrender or devotion", "surrender or devotion" ],
-            "Seduction scenarios": [ "seduction", "seduction" ],
-            "Growth / shrinking fantasy": [ "size contrast", "size contrast" ],
-            Crossdressing: [ "gendered clothing or presentation", "gendered clothing or presentation" ],
-            "Celebrity fantasy": [ "celebrity fantasy", "celebrity fantasy" ],
-            Sissification: [ "feminizing a partner", "being feminized" ],
-            "Nourishment": [ "food or drink", "food or drink" ],
-            "Praise (aftercare)": [ "praise or reassurance", "praise or reassurance" ]
-        };
+var Be = {"aella": {"label": "Aella Big Kink Survey", "url": "https://github.com/austeane/aella-survey-site/blob/HEAD/data/Big%20Kink%20Survey%20(970k%20cleaned).md"}, "kinktest": {"label": "KinkTest list", "url": "https://kinktest.org/list-of-kinks-the-definitions-of-most-commonpopular-kinks.html"}, "checklist": {"label": "Yes / No / Maybe checklist", "url": "https://www.scribd.com/document/879070084/Yes-No-Maybe-Kink-List"}}, je = {"Power exchange": {"sources": ["aella", "kinktest", "checklist"], "description": "Ways partners may negotiate authority, obedience, rules, symbols, rewards, and discipline."}, "Bondage & restriction": {"sources": ["aella", "kinktest", "checklist"], "description": "Restraining movement or access with rope, cuffs, wrapping, furniture, gags, or related methods."}, "Impact, pain & body modification": {"sources": ["aella", "kinktest", "checklist"], "description": "Impact, pain, marking, or body-modification interests. These topics call for specialized knowledge and explicit risk discussion."}, "Sensation & atmosphere": {"sources": ["aella", "kinktest", "checklist"], "description": "Changing touch, temperature, sound, light, texture, or sensory input to shape an experience."}, "Roleplay & identity": {"sources": ["aella", "kinktest", "checklist"], "description": "Consensual adult roles, characters, and scenarios used to explore identity, authority, care, or fantasy."}, "Clothing, materials & objects": {"sources": ["aella", "kinktest"], "description": "Interest centered on particular garments, materials, toys, or objects and how they look, feel, or are used."}, "Body focus & appearance": {"sources": ["aella", "kinktest", "checklist"], "description": "Attraction or attention focused on a body part, body type, appearance state, scent, or form of adornment."}, "Psychological dynamics": {"sources": ["aella", "kinktest", "checklist"], "description": "Verbal, emotional, and imaginative dynamics such as praise, humiliation, suspense, fear, or altered-control fantasy."}, "Watching, exposure & settings": {"sources": ["aella", "kinktest", "checklist"], "description": "Consensual interests involving being seen, watching, recording privately, performing, or using a particular setting."}, "Partner configurations": {"sources": ["aella", "kinktest", "checklist"], "description": "Interests involving more than two people or a negotiated non-monogamous configuration."}, "Sex acts": {"sources": ["aella", "kinktest", "checklist"], "description": "Specific sexual activities. Give and receive can be rated independently wherever direction matters."}, "Positions": {"sources": ["aella"], "description": "Positions listed in the Aella survey instrument, treated here as separate prompts for discussion."}, "Orgasm & reproductive play": {"sources": ["aella", "kinktest", "checklist"], "description": "Interests involving arousal timing, orgasm, or consensual reproductive fantasy rather than an assumption of real-world intent."}, "Fluids & messy play": {"sources": ["aella", "kinktest", "checklist"], "description": "Body-fluid or messy-play interests. Boundaries, barriers, hygiene, and specific risks should be discussed explicitly."}, "Primal & pursuit": {"sources": ["checklist"], "description": "Instinctive or pursuit-focused play such as negotiated chasing, wrestling, hunter/prey roles, biting, or scratching."}, "Service & ritual": {"sources": ["checklist"], "description": "Structured service, etiquette, permission, grooming, tasks, and ceremonies within a negotiated dynamic."}, "Fantasy & transformation": {"sources": ["aella", "kinktest", "checklist"], "description": "Fictional narratives, creatures, identity play, and imagined changes in body, scale, or form."}, "Connection & aftercare": {"sources": ["checklist"], "description": "Ways partners reconnect, recover, reflect, and care for one another during and after an experience."}}, qe = {"69": "Two people perform oral sex on each other at the same time, with each person’s mouth at the other’s genitals.", "Protocols": "Agreed rules that shape how someone speaks, dresses, asks permission, completes tasks, or behaves in a power-exchange relationship or scene.", "Ownership language": "Calling someone “mine,” “owned,” “property,” or similar words to make the power exchange feel possessive and real while both people are choosing the dynamic.", "Collars & symbols": "Wearing a collar, ring, bracelet, tag, or other item that represents a dominant/submissive bond, a role, or a commitment.", "Reward & correction": "The person in charge rewards wanted behavior and corrects behavior that breaks the agreed rules, using attention, privileges, tasks, or other consequences.", "Discipline": "One person enforces agreed rules by assigning consequences such as extra tasks, loss of privileges, scolding, or physical punishment.", "Begging": "One person pleads for touch, sex, permission, release, or another desired thing while the other decides whether and when to grant it.", "Scene-based roles": "Taking dominant and submissive roles for a particular sexual or kink scene, then ending those roles when the scene is over.", "Ongoing dynamics": "Keeping a power exchange active beyond individual scenes, so agreed authority, service, rules, or rituals continue through everyday life.", "Rope bondage": "Tying someone with rope to restrain movement, hold a pose, create pressure, or make the rope itself part of the erotic experience, including decorative ties, hemp rope, Japanese shibari or kinbaku, and historically inspired hojojutsu forms.", "Decorative rope": "One partner gives the rope — ties decorative knots, patterns, and lines on the body — while the other receives it: is tied and wears the rope, mainly for how it looks and feels rather than to be immobilized.", "Japanese bondage": "A rope-bondage style influenced by Japanese kinbaku or shibari, using deliberate patterns, tension, positions, and often a strong visual or emotional focus.", "Cuffs & straps": "Fastening wrists, ankles, thighs, or other body parts with cuffs or straps so movement is restricted or controlled.", "Spreaders & bars": "Attaching the wrists, ankles, or legs to a rigid bar that keeps them held apart and makes closing or pulling them together difficult.", "Tape & wrapping": "Using bondage tape, plastic wrap, or another wrapping material around part of the body to hold limbs together or create a tight, enclosed feeling.", "Gags": "Putting a gag in or over someone’s mouth to limit speech, change their sounds, or emphasize helplessness and control.", "Mummification": "Wrapping most of someone’s body in plastic wrap, tape, cloth, or bandages until they are tightly enclosed and largely unable to move.", "Furniture restraint": "Securing someone to a bed, bench, chair, frame, cage, or purpose-built piece of bondage furniture so the object holds their position.", "Blindfolded restraint": "Restraining someone while their eyes are covered, combining limited movement with not being able to see what is coming.", "Escape play": "Tying or locking someone up and making the struggle to get free part of the scene, whether escape is genuinely possible or only roleplayed.", "Immobilization": "Restraining someone so thoroughly that they can move very little or not at all, often by fixing several limbs or the whole body in place.", "Spanking": "Striking someone’s buttocks with an open hand for sting, heat, sound, movement, punishment, or added intensity during sex.", "Paddles & straps": "Hitting the buttocks or other fleshy areas with a flat paddle or flexible strap, producing anything from a broad thud to a sharp sting.", "Flogging": "Swinging a multi-tailed flogger against the body in repeated strokes that can feel soft and rhythmic or heavy and painful.", "Caning": "Striking the body with a thin, rigid cane that delivers a narrow, sharp sensation and can leave distinct lines.", "Riding crops": "Striking with a short, semi-rigid riding crop, using its narrow shaft or leather flap to create precise, sharp stings and focused impacts.", "Whips": "Striking with a flexible whip—often a single-tail—whose traveling loop and fast-moving tip can produce a sharp crack, sting, or narrow line.", "Clamps": "Clipping adjustable or spring-loaded clamps onto nipples, genitals, or other pinched skin to create steady pressure and pain.", "Hair pulling": "Gripping and pulling someone’s hair during a scene or sexual activity to guide their head, add pain, intensify control, or create a firm physical hold.", "Needles & piercing": "Putting sterile needles through or into the skin, or making temporary or permanent piercings, as the focus of the scene.", "Sounding": "Urethral sounding is the insertion of smooth metal or silicone rods into the urethra for sexual stimulation. It is a higher-risk practice requiring sterile technique, specialized knowledge, appropriate lubrication, and explicit negotiation.", "Heavy marking": "Hitting, biting, scratching, suctioning, or otherwise working the skin hard enough to leave bruises, welts, scratches, or other visible marks.", "Extreme endurance": "One partner endures intense pain, difficult positions, repeated impact, or prolonged stimulation while the other pushes their agreed physical or mental limits.", "Temperature": "Dripping warm wax onto skin or using controlled heat and cold to create sudden temperature sensations across the body.", "Cold Touch": "Running ice, chilled metal, cold hands, or cool air over the skin, sometimes alternating it with warmth or sexual touch.", "Tickling": "Touching sensitive areas lightly or rapidly to make someone squirm, laugh, lose composure, or struggle against restraint.", "Electrical Play": "Applying controlled electrical pulses with an E-stim device or violet wand so the body feels tingling, tapping, pulsing, or sharper shocks.", "Texture contrast": "Moving very different materials—such as fur, leather, metal, rope, feathers, or rough fabric—across the skin to emphasize how each feels.", "Sensory deprivation": "Removing or reducing sight, sound, movement, or touch so someone has less information and becomes more focused on the sensations that remain.", "Sensory overload": "Giving many strong sensations at once—such as noise, light, touch, vibration, pain, or sexual stimulation—until it becomes deliberately overwhelming.", "ASMR & whispering": "Using close whispers, soft mouth sounds, breath, scratching, or other quiet repetitive sounds to create tingles, calm, or erotic intimacy.", "Music": "Using music, voices, rhythms, sound effects, or deliberate silence to set the pace and emotional tone of a scene.", "Mirrors": "Positioning mirrors so someone can watch themselves or their partner during sex, bondage, dressing, or another scene.", "Low light": "Using dim lamps, candles, darkness, or shadows to change what can be seen and make the scene feel private, suspenseful, or intimate.", "Scent": "One partner gives a scent — wears perfume, leather, sweat, incense — the other receives it: smells, breathes it in.", "Tantra / energy play": "Using tantric or energy-focused practices—such as synchronized breathing, sustained eye contact, slow touch, visualization, pelvic-floor control, meditation, and the deliberate circulation or exchange of felt energy—to build embodied presence, arousal, intimacy, or altered states within a kink scene.", "Spiritual play": "Practicing sacred sexuality or ritualized kink as an intentional spiritual or devotional act, using elements such as ceremony, prayer or invocation, vows, offerings, sex magic, symbolic roles, and states of surrender, devotion, transformation, or communion; the sacred meaning is part of what participants are doing, not just decorative atmosphere.", "Authority roles": "Roleplaying a power-unequal relationship such as boss/employee, officer/civilian, or ruler/subject, with one adult giving orders and the other obeying.", "Caregiver roles (adults)": "One adult plays a nurturing, protective, or supervisory caregiver and the other adult plays the person being looked after.", "Age play between adults": "Adults roleplay being different ages or use age-coded behavior, clothes, speech, or rules; every person involved is an adult regardless of the role.", "Pet play": "One adult takes on the behavior and status of a pet while another acts as owner, handler, trainer, or companion.", "Pony Play": "A form of pet play in which someone acts like a pony through posture, tack, pulling a cart, dressage-style movement, or training.", "Puppy play": "A form of pet play in which someone acts like a puppy through crawling, barking, playing, wearing pup gear, or responding to a handler.", "Owner & property": "One partner takes the owner role — calling the other “mine,” setting agreed rules, or directing their service and display — while the other takes the property role: is claimed, kept, and used within the chosen dynamic.", "Doctor/Nurse Play": "Adults act out a medical exam or treatment, with one playing a doctor or nurse and the other playing the patient.", "Teacher / student roleplay": "Adults act out a classroom or tutoring dynamic in which a teacher gives lessons, tests, rules, praise, or punishment to an adult student.", "Captivity / kidnapping": "One partner captures the other — abducts, restrains, transports, confines, or guards them in roleplay — while the other is captured and acts unable to leave; all real participants agreed to the scene.", "Consensual non-consent fantasy": "Adults agree in advance to act out resistance, force, or refusal as part of a scene, even though the real encounter is chosen and controlled by them.", "Creature fantasy": "Roleplaying sex or intimacy with a fictional nonhuman creature, or pretending that one participant is such a creature.", "Vampires & gothic": "Using vampire roles, biting, blood imagery, dark clothing, candlelight, crypts, or other gothic elements as the erotic fantasy.", "Historical fantasy": "Roleplaying adults in another time period—such as a royal court, pirate ship, manor, or wartime setting—with period-inspired roles and clothing.", "Leather": "Wearing, touching, smelling, or using leather clothing and gear such as harnesses, boots, gloves, straps, or jackets as part of attraction or play.", "Latex": "Wearing tight latex or rubber clothing, or enjoying its shine, smell, pressure, squeak, and slick feel against the body.", "Lingerie": "Wearing or admiring bras, panties, corsets, garters, stockings, and similar garments as part of dressing up, teasing, or sex.", "Uniforms": "Wearing a recognizable work, military, school-style, service, or authority uniform to create a look or support a roleplay.", "Heels & boots": "Wearing, touching, admiring, or being controlled with high heels, tall boots, or heavy footwear as the focus of attraction or a scene.", "Masks & hoods": "Covering part or all of the face or head to hide identity, change appearance, restrict sight or sound, or create a depersonalized feeling.", "Harnesses": "Wearing straps fitted around the chest, hips, thighs, or genitals for appearance, attachment points, restraint, or holding a toy.", "Diapers": "Adults wear, use, change, or are placed in diapers as part of regression, caregiving, humiliation, comfort, or bodily-control play.", "Food / messy play": "Putting edible food on bodies, feeding each other, eating from the body, or smearing and pouring foods such as cream, syrup, cake, or fruit so taste and mess become part of sexual play.", "Fur": "Wearing, touching, or rubbing real or faux fur because its softness, warmth, animal association, or appearance is arousing.", "Anal beads": "Inserting a connected string of beads into the anus and pulling them out slowly or during orgasm for a sequence of stretching sensations.", "Pumps": "Wearing, admiring, touching, kissing, or incorporating classic closed-toe heeled pumps (court shoes) into dress-up, teasing, foot worship, or a scene.", "Showerheads": "Using a handheld or directed stream of water against the genitals or other sensitive areas for pressure and stimulation.", "Costume transformation": "One partner gives a costume — dresses the other in clothing, a wig, makeup, prosthetics, or accessories — while the other receives it: is dressed and transformed into a character or type of person.", "Feet & footwear": "Focusing attraction or sexual attention on bare feet, toes, socks, shoes, or boots through looking, touching, licking, smelling, or worship.", "Hands & gloves": "Focusing attraction on hands, fingers, nails, or gloves through watching, touching, kissing, sucking, or having them used during sex.", "Hair": "Focusing attraction on the look, smell, texture, length, styling, or handling of someone’s hair.", "Breasts": "Focusing sexual attention on breasts or nipples through looking, touching, sucking, squeezing, rubbing, or using them during sex.", "Buttocks": "Focusing sexual attention on someone’s ass through looking, touching, squeezing, licking, spanking, or penetration.", "Body worship": "Lavishly kissing, licking, touching, praising, or serving someone’s body—or a chosen part of it—as if it deserves devotion.", "Size contrast": "Making a difference in height, weight, strength, penis size, or imagined scale central to the attraction or power dynamic.", "Muscle Worship": "Admiring, touching, kissing, flexing for, or verbally praising a muscular body as the focus of the scene.", "Tattoo & body modification focus": "Being attracted to tattoos, piercings, scars, stretched ears, implants, or other deliberate changes to someone’s body.", "Pregnancy focus": "Finding a pregnant body, rounded belly, lactation, or the physical idea of pregnancy sexually compelling.", "Scent & sweat": "Enjoying the smell or taste of a partner’s natural body odor and sweat, often after exercise or sex.", "Praise (in scene)": "Using sincere compliments, affectionate worship, and enthusiastic approval during play to make someone feel desired, cherished, or exceptionally good.", "Humiliation language": "Using agreed insulting, embarrassing, or belittling words to make someone feel exposed, small, dirty, or controlled during play.", "Degradation": "Treating someone in an agreed demeaning way through words, posture, tasks, object-like use, mess, or denial of status.", "Dirty talk": "Speaking explicitly about bodies, sex acts, desires, commands, or fantasies during flirting, sex, or a scene.", "Objectification": "Treating a person as a body part, toy, piece of furniture, display item, or tool for someone else’s pleasure within the roleplay.", "Hypnosis & mind-control fantasy": "Using hypnotic language, triggers, repetition, or roleplay to create the fantasy that someone’s thoughts or actions are being controlled.", "Fear Play": "Creating a controlled feeling of danger, dread, or helplessness through threats, darkness, weapons as props, pursuit, or not knowing what comes next.", "Interrogation": "One person questions another under pressure, using commands, restraint, threats, or discomfort while the other resists or gives up information in character.", "Anticipation": "Delaying or hiding what will happen next so waiting, uncertainty, and mounting tension become part of the arousal.", "Secrets": "One person gives a secret — reveals desires, fantasies, embarrassing thoughts — while the other receives it: listens, questions, or commands.", "Watching & being watched": "One partner watches the other undress, masturbate, have sex, or perform another intimate act; the watched partner knows and agrees to the audience.", "Private Media": "Taking, posing for, or recording intimate photos or video meant to stay within the participants’ agreed private audience.", "Performance for a partner": "Stripping, masturbating, dancing, posing, or performing a sexual act mainly for a partner who is watching.", "Public Play": "Having sex or doing kink outdoors in a secluded place, or doing something discreet in public — such as hidden touch or remote-toy play — for the thrill of almost being noticed without involving nonconsenting people.", "Exhibition / voyeurism": "One partner exhibits — exposes their body or performs sexual activity for an audience — while the other watches; any enacted “secret” watching is roleplayed by consenting adults.", "Cuckold / hotwife fantasy": "Fantasizing that one partner has sex with someone else while the other knows, watches, hears details, or experiences jealousy and arousal.", "Threesomes": "Sexual activity involving three adults at the same time, in whatever combination of genders and roles they choose.", "Group encounters": "Sexual or kink activity involving more than three adults, with attention moving among several people or scenes.", "Swinging": "Couples consensually have sex with other people or couples, together or separately, usually as recreational partner swapping rather than a romantic relationship.", "Cuckold / hotwife": "A relationship, fantasy, or scene in which one partner has sex with someone else while the other knows, encourages, watches, hears details, joins in, or eroticizes jealousy, denial, submission, or humiliation.", "Polyamory with kink": "Maintaining multiple consensual romantic or sexual relationships while also sharing BDSM roles, scenes, rules, or power dynamics.", "Group service": "Service is given and received: one side gives service to the group, the other receives it.", "Gangbang": "One partner receives a gangbang — is the sexual focus of several adults — the others give it.", "Hotwifing": "A married or partnered woman has sex with other people with her partner’s knowledge and encouragement, usually without humiliation being required.", "Anal fingering": "Putting one or more fingers into the anus and moving, curling, or pressing them to stimulate the anus, rectum, or prostate.", "Rimming": "Licking, kissing, or using the tongue on and around someone’s anus.", "Creampies": "Ejaculating semen inside a vagina or anus and leaving it there, or roleplaying that act with a toy or simulated fluid.", "Facefucking": "Thrusting a penis or strap-on in and out of someone’s mouth with the penetrating partner controlling much of the pace and depth.", "Facesitting": "Sitting or lowering the vulva, anus, or clothed crotch over someone’s face so they use their mouth and tongue from underneath.", "Facials": "Ejaculating semen onto a consenting partner's face, where the placement, visual display, mess, taste, or power dynamic is part of the sexual act.", "Fingering mouths": "Putting one or more fingers into someone’s mouth for them to lick or suck, or to control how their mouth opens and moves.", "Vaginal fisting": "Slowly inserting the whole hand, usually with fingers gathered together, into the vagina for intense fullness and stretching.", "Anal fisting": "Slowly inserting the whole hand, usually with fingers gathered together, into the anus and rectum for intense fullness and stretching.", "Hair pulling during sex": "Gripping and pulling a partner’s hair during sexual activity to guide their head, add pain, or intensify control.", "Handjobs": "Stroking, squeezing, or rubbing a penis with a hand to create sexual pleasure and often orgasm.", "Pegging": "A woman wears a strap-on dildo and fucks a partner anally with it; a man or nonbinary person can wear the strap-on and do the same thing.", "Spanking during sex": "Slapping someone’s buttocks with an open hand while fucking, oral sex, or other sexual activity is happening.", "Squirting": "One partner squirts — expels fluid through the urethra during arousal or orgasm — while the other makes them squirt through stimulation and may use the fluid as part of the scene.", "Vaginal fingering": "Putting one or more fingers into the vagina and moving, curling, or pressing them to stimulate the vaginal walls, G-spot area, or cervix.", "Anal sex": "Putting a penis, strap-on, dildo, or other penetrative toy into someone’s anus and thrusting or moving it there.", "Oral sex": "Using the mouth, lips, and tongue to stimulate a penis, vulva, or anus.", "Penetration": "Putting a penis, fingers, fist, dildo, strap-on, or another toy inside the vagina or anus and moving or holding it there.", "Cowgirl": "One person lies down while the receiving partner straddles them facing forward and controls the motion during vaginal or anal penetration.", "Doggystyle": "The receiving partner is on hands and knees or bent forward while the penetrating partner enters from behind.", "Missionary": "The receiving partner lies on their back while the penetrating partner faces them from above or between their legs.", "Reverse cowgirl": "One person lies down while the receiving partner straddles them facing away and controls the motion during penetration.", "Spooning": "Both partners lie on their sides facing the same direction while the partner behind penetrates, rubs, or reaches around the partner in front.", "Standing up": "Partners have sex while one or both are standing, using a wall, furniture, lifting, or balance to hold the position.", "Orgasm control": "One person decides when, how, or whether another person may orgasm, often using commands, pacing, stopping, or permission.", "Orgasm denial": "Keeping someone aroused while deliberately preventing orgasm for a set time, a scene, or an ongoing dynamic.", "Chastity": "Restricting access to someone’s genitals or sexual release, often with a wearable device, while a partner controls when it may be removed.", "Edging": "Bringing someone close to orgasm, backing off before they climax, and repeating the cycle to prolong arousal.", "Teasing": "Building desire with partial touch, exposure, words, or near-contact while deliberately delaying the stimulation or release the person wants.", "Breeding / pregnancy fantasy": "One partner impregnates — gives sperm by ejaculating inside and gives the pregnancy — while the other is impregnated: receives the sperm and is or becomes pregnant in the fantasy, whether or not pregnancy is actually possible or intended.", "Surrogacy fantasy": "One partner gives the surrogacy — carries the pregnancy for the other — the other receives it: the intended parent.", "Oviposition fantasy": "One partner gives eggs — lays them — the other receives them, in a fictional fantasy often involving toys, inflation, or imagined creatures.", "Watersports": "Urinating on a partner, being urinated on, watching someone urinate, or otherwise making urine part of sexual play.", "Lactation": "One partner gives breast milk — expresses it — the other receives it: sucks, licks, drinks.", "Squirt play": "Using fluid released during squirting as part of sex, including watching it, feeling it on bodies, or deliberately making a mess with it.", "Blood play": "Making, seeing, tasting, or using blood during a scene, often through controlled cutting, needles, or an existing menstrual flow.", "Spit": "Spitting on a partner’s face, body, or genitals, spitting into their mouth, making them spit, or being spat on as a consensual act of humiliation, possession, intimacy, or messy play.", "Age gap": "Sexual or romantic attraction centered on a substantial age difference between two legally adult partners, whether the person is drawn to being the older or the younger partner. Unlike age play, the age difference is real rather than an acted role.", "Celebrity fantasy": "Imagining sexual or romantic contact with a real celebrity or other famous public figure. The fantasy centers on that person’s public identity and remains separate from any expectation of real-world access or consent.", "Messy food play": "Smearing, pouring, sitting in, or covering bodies with foods such as cream, syrup, cake, or fruit, then touching, licking, or having sex in the mess.", "Hunter / prey": "One partner hunts — tracks, chases, catches, pins, or claims — while the other is hunted: runs, hides, resists, struggles, or is caught, often with raw growling, grabbing, biting, or rough sex.", "Chase scenes": "One partner gives the chase — pursues — the other receives it: is chased, caught.", "Wrestling": "One partner gives the fight or struggle — initiates the grappling, pinning, or contest for position — while the other receives it: engages, resists, and physically struggles back.", "Biting & scratching": "Using teeth and fingernails on the body to create marks, pain, pressure, or an animalistic feeling.", "Acts of service": "Doing useful or pleasing things for someone—such as preparing gear, bringing drinks, cleaning, or following instructions—as an expression of devotion or submission.", "Domestic service": "Cooking, cleaning, laundry, errands, and other household work are performed for a partner as part of an agreed service dynamic.", "Formal etiquette": "Following prescribed manners, titles, posture, speech, dress, or rituals to show respect and reinforce roles.", "Grooming rituals": "Bathing, shaving, brushing hair, applying lotion, dressing, or otherwise caring for a partner’s body in a structured way.", "Dressing a partner": "Choosing and putting clothes, lingerie, uniforms, gear, or accessories on someone else as an act of control, care, display, or service.", "Permission rituals": "Permission is given and received: one person asks for and receives permission (to speak, touch, sit, eat, orgasm, leave), the other gives it.", "Daily tasks": "Assigning recurring chores, exercises, messages, journaling, or acts of service that someone completes as part of the dynamic.", "Ceremonial scenes": "Using deliberate steps, symbols, spoken words, clothing, positions, or objects to make a scene feel like a formal ritual.", "Romantic surrender": "One person willingly gives themselves over emotionally and physically to a trusted partner, with devotion and being claimed as the heart of the fantasy.", "Seduction scenarios": "One partner gives the seduction — tempts, pursues, or gradually wins the other over — while the other receives it: is courted, enticed, and gives in to sex or a role.", "Strangers fantasy": "Pretending not to know each other, meeting as strangers, and letting attraction lead to an anonymous-feeling encounter.", "Secret identity": "Roleplaying that someone has a hidden name, job, power, costume, or double life that is revealed or used during the scene.", "Mythical creatures": "Roleplaying gods, demons, angels, elves, merfolk, werewolves, or other beings from myth and fantasy in an erotic scenario.", "Aliens": "Roleplaying an encounter with extraterrestrials, often involving abduction, examination, unfamiliar anatomy, or first contact.", "Growth / shrinking fantasy": "Imagining or roleplaying that one person becomes enormous or tiny, changing who can overpower, hold, worship, or use whom.", "Body-swapping fantasy": "Imagining that two people exchange bodies and then explore the unfamiliar body, identity, or relationships from the other person’s perspective.", "Furry transformation fantasy": "Imagining or roleplaying a person changing into an anthropomorphic animal, often with fur, paws, ears, a muzzle, tail, or animal instincts.", "Gender Play": "Playing with a different gender role, name, presentation, body fantasy, or set of expectations as part of erotic exploration.", "Crossdressing": "Wearing clothes, lingerie, makeup, or accessories culturally associated with another gender because the transformation or presentation is exciting.", "Sissification": "One partner gives the sissification — feminizes the other through clothing, names, posture, tasks, or roles — while the other receives it: is sissified.", "Kidnapping fantasy (consensual)": "Adults agree to roleplay that one person is abducted, restrained, transported, or held captive while acting as though the capture is against their will.", "Verbal check-ins": "Pausing or checking in with words during a scene to ask how someone feels, whether the intensity is right, and whether they want to continue or change anything.", "Cuddling": "Holding, stroking, kissing, or lying close together after a scene to help the body settle and restore affectionate connection.", "Nourishment": "Offering water, electrolytes, snacks, or a meal after intense play so participants can recover physically.", "Quiet decompression": "Sitting or lying somewhere calm with low stimulation while breathing, resting, and letting the intensity of the scene fade.", "Praise (aftercare)": "Telling someone after an intense or vulnerable scene that they did well, are cared for, are not being judged, and are emotionally safe.", "Post-scene review": "Talking after the scene about what felt good, what did not, any surprises, and what each person would keep or change next time.", "Solitude": "Giving someone time alone after a scene because quiet privacy, rather than touch or conversation, is what helps them recover.", "Next-day check-in": "Contacting each other the following day to ask about emotions, soreness, marks, regrets, needs, and how the experience feels in hindsight.", "Needle Play": "Using sterile needles to pierce or decorate the skin during a scene, including temporary play piercing, arranged needle patterns, and an erotic focus on piercings; it requires specialized training, sterile technique, sharps handling, and explicit negotiation.", "Corsets": "Wearing, admiring, lacing, cinching, or progressively training with a corset because the garment, the transformed silhouette, the pressure, or the act of being tightly laced is erotic.", "Body Modification": "Erotic interest in tattoos, piercings, scarification, implants, or other deliberate changes to the body, including having modifications, admiring them on others, or making their creation part of a negotiated scene.", "Vintage Porn": "Erotic interest in pornography from an earlier era or made in an antique style, including Victorian erotic imagery, vintage magazines, films, photography, costumes, and period aesthetics.", "Primal": "Instinctive, animalistic play centered on raw movement and emotion, such as growling, chasing, wrestling, biting, scratching, pinning, or rough sex within negotiated limits.", "Smoking": "Erotic interest in a person smoking or in the sight, smell, taste, ritual, or control of smoke and smoking items such as cigarettes or cigars; everyone present should consent to smoke exposure.", "Religious Play": "Consensual adult roleplay that eroticizes religious authority, confession, worship, ritual, blasphemy, clergy roles, or sacred and profane imagery without implying anyone's real beliefs are available for use without consent.", "Mental Bondage": "Restraining someone through commands, rules, expectations, hypnosis-style suggestion, or the understanding that they must remain still, rather than through physical restraints.", "Affectionate Cruelty": "Combining deliberately harsh treatment—such as pain, humiliation, denial, or strict control—with tenderness, praise, reassurance, or loving attention so cruelty and care are felt together.", "Pirates": "Erotic roleplay involving adult pirates, captains, crews, captives, treasure, ships, costumes, mutiny, or swashbuckling power struggles, with any capture or coercion agreed in advance.", "Clowns": "Erotic attraction to clown makeup, costumes, performance, exaggerated characters, or clown roleplay, which may involve humor, embarrassment, transformation, or controlled fear.", "Robots": "Erotic robot or cyborg roleplay involving mechanical movement, programmed behavior, remote control, commands, obedience, transformation, or attraction to artificial bodies.", "Formicophilia": "Erotic arousal from the sensation or idea of insects crawling on the body; any real-animal contact needs careful attention to bites, stings, allergies, hygiene, and the welfare of the animals.", "Forniphilia": "Erotic arousal from being used as furniture — a human table, chair, footstool, or stand — or from using a consenting partner that way; weight, balance, breathing, circulation, and how long someone can safely hold a position all need care.", "Graphoerotica": "Writing or drawing words, names, instructions, ownership marks, symbols, or pictures on a consenting person's skin for decoration, humiliation, objectification, or a feeling of being claimed.", "Bellydancing": "Erotic interest in performing or watching belly dance, especially its hip, torso, and abdominal movements, costumes, rhythm, display, and the focused attention between performer and viewer.", "Chocolate": "Using chocolate as part of erotic food play by feeding, tasting, smearing, drizzling, licking, or covering skin with it, with allergies, temperature, cleanup, and where it is safe to place food discussed first.", "Librarians": "Erotic roleplay built around an adult librarian and patron, using books, research, enforced quiet, rules, overdue consequences, authority, or a reserved public persona that changes in private.", "Inflatables": "Erotic interest in inflatable objects or the process of inflation, including their size, pressure, texture, sound, buoyancy, body contact, sitting or riding, or controlled deflation.", "Cell Popping": "A permanent body-modification practice in which a heated sterile needle or similar tool makes small dot burns in the skin, often arranged as a pattern; it carries burn, infection, and scarring risks and requires specialized knowledge and explicit consent.", "FemDom": "A woman takes the dominant role, directing, controlling, disciplining, or using a consenting submissive partner in a scene or ongoing power exchange.", "D/s": "Dominance and submission is a negotiated power exchange in which one person exercises agreed authority and another willingly submits to it.", "Ordered To Masturbate": "A dominant tells a submissive when, where, or how to masturbate, may watch or direct the technique, and may control whether orgasm is allowed.", "Brats": "A brat playfully resists, teases, talks back, or breaks minor agreed rules to provoke attention, correction, or a contest of wills with a dominant.", "24/7": "A power-exchange relationship in which agreed dominant and submissive roles remain active throughout daily life rather than only during individual scenes.", "Switching": "A switch enjoys both dominant and submissive roles and may change roles between partners, between scenes, or within the same encounter.", "Male Authority": "An adult man takes an authority role and gives orders, sets rules, or directs a consenting partner who chooses to submit to him.", "Behavior Modification": "Using agreed rewards, consequences, routines, and repetition to encourage or discourage specific behaviors within a power-exchange relationship.", "Female Supremacy": "A negotiated dynamic or fantasy in which women are treated as superior and hold authority over consenting partners who accept subordinate roles.", "Play Punishment": "A consensual punishment performed for erotic enjoyment, such as a spanking, scolding, task, or denied privilege, rather than to correct a genuine offense.", "Bathroom Use Control": "One person controls when or how another may use the toilet, including requiring permission, waiting, scheduled access, or supervised use within agreed limits.", "Domestic Discipline": "Partners agree that one has authority to enforce household or relationship rules through consequences such as lectures, chores, loss of privileges, or spanking.", "Pro Domme": "A professional dominatrix provides paid, negotiated BDSM services such as bondage, discipline, humiliation, or fetish play, typically without promising conventional sexual intercourse.", "Caging/Confinement": "Placing someone in a cage, crate, cell, closet, or other enclosed space so their movement and ability to leave are controlled for the scene.", "Anal Hooks": "A curved hook is inserted into the anus and may be attached to rope or another restraint to control posture or create pressure; it requires careful, informed use.", "Breast Bondage": "Rope, straps, bands, or tape are tied around or across the breasts to compress, lift, separate, display, or restrict them.", "Suspension Bondage": "Rope or specialized gear supports some or all of a restrained person's body above the floor, making load placement and trained rigging essential.", "Bondage Art": "Creating or appreciating visually elaborate restraint, especially decorative rope patterns and posed bodies, where composition and appearance are central to the experience.", "Bondage Tape": "Special tape that sticks to itself rather than skin is wrapped around limbs or the body to restrict movement, bind body parts together, or create encasement.", "Predicament Bondage": "A person is restrained so avoiding discomfort in one position causes discomfort elsewhere, forcing them to choose between limited, difficult options.", "Duct Tape": "Using duct tape to bind, wrap, gag, or immobilize someone; because it adheres strongly, skin, hair, circulation, breathing, and safe removal require particular care.", "Speech restriction": "Limiting someone's ability or permission to speak through a gag, commands, required phrases, silence rules, or consequences for talking.", "Self-Bondage": "A person restrains themself for erotic pleasure without a partner physically present, making reliable release methods and emergency planning especially important.", "Armbinders": "A sleeve, leather device, or rigid restraint holds both arms together behind the back, often from wrists toward elbows, sharply limiting upper-body movement.", "Scarf bondage": "Using scarves or other soft fabric to tie wrists, ankles, limbs, or the body, combining restraint with the fabric's texture and appearance.", "Medieval Devices": "Using replicas or fantasies of stocks, pillories, racks, cages, shackles, or other historical restraint and punishment devices in consensual adult play.", "Hair Bondage": "A person's hair is braided, tied, or attached to rope, furniture, or another restraint so head position or movement is controlled through the hair.", "Waterbondage": "Bondage performed in, near, or with water, such as restraining someone in a bath or under controlled spray; breathing, slipping, and rapid release are critical concerns.", "Encasement Fetish": "Erotic enjoyment of being tightly enclosed, or enclosing someone, in latex, fabric, plastic, a sleepsack, vacuum bed, or another full-body covering.", "Cling Film": "Wrapping parts of the body in household plastic film to compress, immobilize, or create a smooth enclosed appearance while keeping breathing and circulation unobstructed.", "Crucifixion Play": "A consenting adult is restrained with arms extended on a cross-shaped frame or in a cruciform position, emphasizing exposure, endurance, symbolism, or helplessness.", "Sleepsacks": "A close-fitting fabric, leather, latex, or rubber sack encloses most of the body and limits limb movement while leaving planned access and a safe airway.", "Pain": "Giving or receiving deliberately controlled physical discomfort because the sting, ache, intensity, endorphin response, or power exchange is erotically satisfying.", "Clit Spanking": "Striking the external clitoris or vulva with fingers or a small implement to create sharp, focused genital sensation, with intensity kept carefully controlled.", "Sadism": "Erotic enjoyment of consensually causing pain, humiliation, fear, or intense sensation to a partner who has chosen to receive it.", "Impact Play": "Striking the body with hands or implements such as paddles, floggers, canes, straps, or whips to create pain, sound, marks, rhythm, or submission.", "Bruises": "Finding bruises erotically appealing, whether from receiving them, giving carefully negotiated impact that creates them, or admiring existing marks on a partner.", "Cock and Ball Torture": "Applying controlled pain or pressure to the penis and testicles through squeezing, slapping, binding, stretching, impact, clamps, or specialized devices.", "Breast Spanking": "Striking the breasts with an open hand or suitable implement to create sting, thud, movement, redness, or a sense of rough handling.", "Pussy Spanking": "Striking the external vulva or pubic mound with a hand or suitable implement to create focused sting, heat, or humiliation.", "Knife Play": "Using a knife as a negotiated prop against or near the body for fear, control, sensation, clothing removal, or symbolic threat without unplanned cutting.", "Tit Slapping": "Slapping the breasts with an open hand so they sting, move, redden, or feel roughly handled during a scene or sexual activity.", "Belt Whippings": "Striking a partner with the flat or end portion of a belt to create a broad thud, sharper sting, lines, or punishment imagery.", "Pinching": "Squeezing skin between fingers, nails, clips, or another tool to create localized pressure or pain on nipples, thighs, genitals, or other body areas.", "OTK Spanking": "One adult lies or bends over another person's lap while their buttocks are spanked, combining impact with restraint, exposure, and punishment imagery.", "Cock Slapping": "Striking a penis with an open hand or fingers to create sharp genital sensation, humiliation, or rough sexual play within carefully agreed intensity.", "Corporal Punishment": "Using physical punishment such as spanking, caning, strapping, or paddling within a negotiated authority role or disciplinary scene.", "Clothespins": "Clipping clothespins onto nipples, genitals, or folds of skin to create sustained pinching pressure and a sharper sensation when they are removed.", "Fire Play": "Passing controlled flame near or briefly over prepared skin, or using burning materials under trained conditions, to create heat, fear, and visual intensity.", "Breast Whipping": "Striking the breasts with a whip or flexible implement to create focused sting, movement, redness, or marks; it is more intense than ordinary breast slapping.", "Ballbusting": "Kicking, kneeing, squeezing, slapping, or otherwise inflicting negotiated pain on the testicles as the central focus of a scene.", "Cutting": "Making deliberate shallow cuts in the skin as part of a negotiated scene, sometimes for blood, pain, marks, or design; it carries infection, scarring, and injury risks.", "Pressure points": "Pressing specific sensitive areas, nerves, or muscle junctions with fingers or tools to create concentrated pain, control movement, or compel a response.", "Figging": "Inserting peeled fresh ginger into the anus or vagina so its oils create a strong warming or burning sensation that intensifies with muscle movement.", "Ball Kicking": "Kicking or tapping the testicles at a negotiated intensity for pain, vulnerability, shock, or submission, with substantial injury risk at higher force.", "Scarification": "Creating intentional permanent scars through cutting, abrasion, or branding so the healing pattern becomes body art; this requires professional-grade knowledge and care.", "Trampling": "Standing, stepping, or walking on a partner's body, ranging from light barefoot pressure to carefully distributed weight with footwear.", "Waterboarding": "Simulating drowning by restraining a person and applying water over the face or airway; even consensual versions are exceptionally high risk and require specialized expertise.", "Corset Piercing": "Placing temporary surface piercings in two parallel rows and lacing ribbon through them to create the appearance of a corset on the skin.", "Kicking": "Striking a consenting partner with the foot or lower leg to create impact, pain, fear, or rough-treatment dynamics while avoiding vulnerable organs and joints.", "Fire Flogging": "Using a specialized flogger with burning fuel on its falls so controlled flame contacts or passes near the body, combining impact and heat in advanced fire play.", "Bastinado": "Striking the soles of the feet with a cane, rod, strap, or similar implement, producing concentrated pain in a sensitive area.", "Abrasion Play": "Rubbing, scraping, or scratching the skin with rough materials, brushes, fingernails, or textured tools to create raw, burning, or prickling sensation.", "Flesh Hooks": "Sterile hooks are pierced through skin and may support tension, weights, or suspension; this invasive practice requires expert technique, infection control, and emergency planning.", "Staples": "Applying sterile skin staples as temporary body decoration, restraint points, or pain stimulus during advanced play, with medical-grade technique and removal required.", "Percussion Play": "Rhythmically tapping or drumming on the body with hands, fingers, padded tools, or massage percussion to create vibration, impact, and a trance-like cadence.", "Fish Hooks": "Using fishhook-shaped objects as piercing jewelry, skin attachments, or threatening props; actual piercing requires sterile, barbless equipment and expert handling.", "Violet Wand": "A violet wand passes high-voltage, low-current electricity through glass electrodes to create visible sparks and sensations ranging from soft tingling to sharp static bites.", "Wartenberg Pinwheels": "Rolling a small wheel of radiating metal pins across the skin to create a line of prickling, scratching, or sharply focused sensations.", "Panty-Sniffing": "Smelling worn underwear because the garment, a partner's body scent, and the intimacy or humiliation associated with it are sexually arousing.", "Tens Unit": "Using a TENS-style electrical stimulation unit with adhesive electrodes to send controlled pulses through muscles or skin as an erotic sensation.", "Smothering": "Covering or pressing over someone's mouth and nose with a hand, body part, pillow, or material to create breath restriction or helplessness; it is high risk.", "Cupping": "Placing suction cups on the body to pull skin and tissue upward, creating pressure, warmth, temporary circular marks, and heightened sensitivity.", "Auralism": "Sexual arousal centered on sound, such as moans, dirty talk, breathing, commands, whispers, impact noises, or the sounds of sexual activity.", "Vampire gloves": "Leather or fabric gloves fitted with short metal points are stroked, dragged, or tapped over skin to create fine scratching and prickling sensations.", "1950s Household": "Adults roleplay an idealized mid-century household in which one partner acts as the authoritative head and another as the obedient homemaker, often with strict gendered rules.", "DDlg": "Daddy Dom/little girl is an adult caregiver and age-play dynamic in which one partner takes a protective or authoritative daddy role and another adult takes a little-girl role.", "Medical Play": "Adults roleplay examinations or procedures using medical roles, instruments, positioning, exposure, restraint, or clinical language for erotic effect.", "Dollification": "Transforming or treating a consenting adult like a doll through makeup, clothing, fixed poses, restricted movement, display, objectification, or commands to remain still.", "Mommy/girl": "Two adults use a caregiver and age-play dynamic in which one takes a nurturing or controlling mommy role and the other takes a younger-coded girl role.", "Sister/Brother Roleplay": "Consenting adults pretend to be siblings and eroticize the fictional taboo or familiarity; the scenario does not imply a real family relationship.", "Damsels In Distress": "An adult roleplays being captured, trapped, tied up, threatened, or waiting to be rescued, while another plays the captor, villain, or rescuer.", "ABDL": "Adult baby/diaper lover interests include adults wearing or using diapers, receiving caregiving, regressing into a baby-like role, or enjoying diapers apart from age play.", "Superheroes": "Adults roleplay heroes, villains, sidekicks, rescues, captures, secret identities, superpowers, costumes, and comic-book struggles in an erotic scenario.", "Victorian Lifestyles": "Erotic roleplay inspired by idealized Victorian dress, manners, class hierarchy, household service, courtship, discipline, or strict social roles.", "Piggy Play": "A form of pet or humiliation play in which an adult acts like a pig through crawling, snorting, eating from a bowl, wearing gear, or being called pig-related names.", "Infantilism": "An adult adopts baby-like behavior, clothing, speech, dependence, or caregiving needs for comfort or erotic roleplay; all participants remain adults.", "Gor": "Roleplay based on the fictional world of John Norman's Gor novels, commonly involving highly structured master/slave roles, ritualized positions, service, and ownership fantasy.", "High Heels": "Wearing or admiring high-heeled shoes because their shape, sound, posture, height, or association with display and authority is sexually exciting.", "Pantyhose/Stockings": "Wearing, touching, smelling, or admiring pantyhose and stockings for their sheer appearance, tight fit, texture, or association with legs and lingerie.", "Fishnets": "Wearing or admiring fishnet stockings, bodysuits, or sleeves because the open mesh frames the skin and creates a distinctive texture and erotic look.", "Skirts": "Wearing, lifting, looking under, or admiring skirts because of their movement, exposure potential, gendered presentation, or access to the body beneath.", "Schoolgirl Uniform": "Adults wear or admire a school-inspired uniform such as a pleated skirt, blouse, tie, or knee socks as a costume for adult roleplay.", "Cosplay": "Dressing as a fictional character and bringing that character's appearance, personality, powers, or relationships into erotic play or attraction.", "Lace": "Wearing, touching, or admiring lace because its delicate pattern, transparency, texture, and association with lingerie or formal clothing are arousing.", "Knee High Socks": "Wearing or admiring socks that rise to the knee because they frame the legs, create a uniform-like look, or add a soft fabric texture.", "Glass Dildos": "Using a smooth, nonporous dildo made of body-safe glass for vaginal or anal penetration, firm pressure, curved stimulation, or carefully controlled temperature play.", "Glasses": "Wearing or admiring eyeglasses because they shape the face, suggest a particular persona, or form part of an intellectual, strict, shy, or professional look.", "Business Suits": "Wearing or admiring tailored suits, shirts, ties, skirts, and formal office clothing because they convey polish, status, professionalism, or authority.", "Military Uniforms": "Wearing or admiring military-style uniforms because their structure, insignia, boots, discipline, and association with rank or authority are erotically compelling.", "NylonLegs & Feet": "Focusing on legs and feet covered in nylon stockings or pantyhose, including their sheen, scent, texture, compression, and appearance through the fabric.", "Sissy Panties": "A consenting adult wears feminine-coded panties as part of feminization, sissification, humiliation, gender play, or simply enjoyment of the garment.", "Silk": "Wearing, touching, rubbing, or being bound with silk because its smooth, cool, lightweight texture and glossy appearance are sexually appealing.", "Hoods": "Wearing or placing a hood over the head to alter identity, appearance, sight, sound, or a sense of enclosure, objectification, and control.", "Gloves": "Wearing, touching, or admiring gloves made of leather, latex, lace, fabric, or another material because of their look, feel, scent, or role-based meaning.", "Lycra/Spandex": "Wearing or admiring tight stretch garments that cling to the body, emphasize its shape, and create smooth compression and a slick athletic appearance.", "Kilts": "Wearing or admiring kilts because of their pleats, cultural or masculine associations, bare-leg styling, movement, and potential access beneath the garment.", "Satin": "Wearing, touching, or rubbing satin because its glossy surface, fluid drape, and smooth sliding feel against skin are erotically appealing.", "Gas Masks": "Wearing or admiring gas masks for their industrial appearance, hidden identity, breathing sounds, enclosed feeling, or dystopian roleplay; filters must not obstruct safe breathing.", "PVC": "Wearing or admiring shiny polyvinyl clothing because it tightly shapes the body and has a slick, glossy, sometimes squeaking surface.", "Socks": "Wearing, touching, smelling, or admiring socks because of their fabric, warmth, association with feet, signs of wear, or particular style.", "Military": "Erotic interest in military aesthetics such as uniforms, boots, rank, drills, discipline, command structures, barracks, or adult soldier roleplay.", "Steampunk": "Wearing or admiring Victorian-industrial costumes with corsets, goggles, brass, leather, gears, and imagined machinery as part of erotic fantasy or roleplay.", "Geisha": "Adult costume roleplay inspired by the stylized dress, makeup, music, and hospitality arts associated with geisha, without treating a real culture as automatic sexual consent.", "Boot": "Wearing, touching, smelling, licking, polishing, or admiring a boot because of its material, shape, authority symbolism, or connection to the wearer's body.", "Velvet": "Wearing, stroking, or rubbing velvet because its dense soft pile changes direction under the hand and creates a rich visual and tactile sensation.", "Metal": "Wearing, touching, or being restrained with metal clothing, jewelry, chains, armor, or hardware because of its weight, coldness, hardness, sound, or appearance.", "Vinyl": "Wearing or admiring glossy vinyl clothing because it clings to the body and has a smooth, shiny, artificial surface associated with fetish fashion.", "Petticoats": "Wearing or admiring layered petticoats because their volume, rustle, softness, vintage femininity, and effect on a skirt's shape are arousing.", "Zentai": "Wearing or admiring a skin-tight full-body suit that covers the limbs, torso, and often the head, creating total-body color, smoothness, anonymity, or enclosure.", "Denim": "Wearing, touching, smelling, or admiring denim because of its rugged texture, tight fit, seams, worn appearance, or association with jeans and workwear.", "Chaps": "Wearing or admiring leather or fabric leg coverings that leave the buttocks or crotch partly exposed, often evoking cowboys, bikers, or leather culture.", "Retifism": "A shoe fetish in which footwear itself, especially its shape, material, smell, wearing, handling, or the feet associated with it, is a primary source of arousal.", "Big Tits": "Sexual attraction focused on large breasts, including their size, weight, movement, cleavage, appearance, and how they feel or are used during sex.", "Older Women": "Sexual or romantic attraction to adult women who are older than the admirer, with age, maturity, appearance, experience, or authority forming part of the appeal.", "BBW": "Attraction to big beautiful women, generally meaning larger or fat adult women whose body size, curves, softness, weight, or confidence is celebrated.", "Foot Worship": "Kissing, licking, massaging, smelling, praising, or serving a partner's feet as objects of devotion, submission, or sexual focus.", "Pigtails": "Attraction to hair worn in two tied sections because of its movement, symmetry, playfulness, or use as handles during consensual play between adults.", "Lipstick": "Wearing or admiring lipstick because of its color, gloss, scent, application ritual, feminine presentation, kiss marks, or smearing during sexual activity.", "Legs": "Sexual attraction focused on the shape, length, muscle, skin, movement, or presentation of legs, including looking, touching, kissing, or being wrapped by them.", "Tongues": "Sexual attraction focused on tongues, including watching them move, licking, kissing, sucking, oral sex, or being deliberately shown a tongue.", "Makeup": "Wearing, applying, watching, or admiring cosmetics because they transform the face or body, create a persona, or become smeared during play.", "Long Hair": "Attraction to long hair because of its appearance, scent, texture, movement, styling, or how it can be touched, wrapped, pulled, or draped over the body.", "Freckles": "Sexual or aesthetic attraction to freckles on the face or body, including looking at, tracing, kissing, or praising the marked skin.", "BBC": "A porn-derived racialized fantasy centered on a Black man's supposedly large penis; it can reduce people to race and anatomy, so real partners should define the language and boundaries they welcome.", "Older Men": "Sexual or romantic attraction to adult men who are older than the admirer, with age, maturity, appearance, experience, or authority forming part of the appeal.", "Uncut Cock": "Sexual attraction focused on an uncircumcised penis, including the foreskin's appearance, movement, texture, scent, and role in masturbation or oral sex.", "Toes and Feet": "Sexual attraction focused on bare feet and toes through looking, touching, licking, sucking, smelling, massaging, trampling, or having them used during sex.", "Muscles": "Sexual attraction focused on muscular size, definition, strength, flexing, movement, or the feeling of a powerful body during touch and sex.", "Beards": "Sexual attraction focused on facial hair, including its appearance, texture, scent, masculinity, grooming, or sensation against skin during kissing or oral sex.", "Pubic Hair": "Sexual attraction focused on pubic hair, including its natural appearance, texture, scent, grooming style, or sensation against the face and body.", "Boot Worship": "Kissing, licking, kneeling before, polishing, smelling, or otherwise serving a partner's boots as an expression of fetish, reverence, humiliation, or submission.", "Large Labia": "Sexual attraction focused on prominent inner or outer labia, including their shape, size, movement, appearance, and sensation during touch or oral sex.", "Depilation": "Removing body or pubic hair from oneself or a partner by shaving, waxing, or another method, with the grooming process or smooth result forming part of the erotic interest.", "Facial Hair": "Sexual attraction focused on beards, mustaches, stubble, or other facial hair because of its look, texture, scent, grooming, or sensation against skin.", "Armpits": "Sexual attraction focused on armpits through looking, smelling, licking, touching, hair, sweat, or the vulnerability of exposed underarms.", "Body Hair": "Sexual attraction focused on hair on the chest, back, arms, legs, abdomen, or other body areas because of its look, texture, scent, or naturalness.", "Hands": "Sexual attraction focused on hands, fingers, nails, veins, strength, movement, or the ways hands touch, restrain, penetrate, or perform skilled actions.", "Bald Girls": "Attraction to adult women with shaved or naturally bald heads, with the smooth scalp, exposed facial features, appearance, or transformation forming part of the appeal.", "Braces": "Attraction to dental braces on an adult, including their metallic appearance, effect on a smile, texture, or association with a particular style or transformation.", "Head Shaving": "Shaving one's own or a partner's head, with the transformation, surrender of appearance control, sound of clippers, exposed scalp, or smooth result providing the erotic charge.", "Tearing off Clothing": "Ripping, cutting, or forcefully pulling clothes from a consenting partner to create urgency, destruction, exposure, and the feeling of being overcome.", "Trust": "The erotic or emotional intensity that comes from knowingly placing vulnerability, control, safety, or secrets in a partner's hands and having that responsibility honored.", "Attention": "One person becomes the deliberate focus of another's gaze, praise, service, questions, touch, or sexual effort, or gives that concentrated attention to a partner.", "Mind Fucks": "Using suggestion, staged events, uncertainty, deception within agreed limits, or psychological pressure to make a partner temporarily question what is happening or what will happen next.", "Female Humiliation": "Humiliating a consenting woman through agreed words, exposure, objectification, tasks, or treatment that targets her role or presentation as female.", "Crying": "Making, watching, or experiencing tears during consensual play because of intense emotion, pain, relief, humiliation, catharsis, or surrender.", "small penis humiliation": "Using agreed teasing, insults, comparison, denial, or exposure focused on a penis being small, often to create embarrassment, submission, or erotic inadequacy.", "Fear": "Erotic arousal from feeling scared or from frightening a consenting partner through suspense, threats, pursuit, intimidating props, darkness, or controlled uncertainty.", "Tears": "Finding tears themselves erotically or emotionally compelling, whether they result from pain, overwhelm, humiliation, relief, joy, or catharsis in a consensual scene.", "Blushing": "Arousal from causing, noticing, or experiencing visible embarrassment and flushed skin through attention, compliments, exposure, teasing, or explicit conversation.", "Emotional Sadism": "Deriving erotic satisfaction from consensually causing emotional discomfort such as embarrassment, jealousy, shame, helplessness, or tears within clearly negotiated limits.", "Dacryphilia": "Sexual arousal centered on tears or crying, including making a partner cry consensually, being made to cry, or watching and comforting someone who cries during play.", "Military Interrogation": "Adults roleplay a military captor questioning a prisoner using rank, commands, restraint, threats, or simulated pressure, with coercive elements agreed in advance.", "Sexting": "Exchanging sexually explicit messages, fantasies, commands, photos, audio, or video by phone or online to flirt, direct play, or share arousal at a distance.", "Burlesque": "Performing or watching a theatrical striptease that uses costume, dance, humor, posing, and gradual reveal rather than simply removing clothes quickly.", "Sex in the cemetery": "Consensual sexual activity or roleplay set in a cemetery for its taboo, gothic, death-related, or outdoor atmosphere, while respecting laws, privacy, and gravesites.", "Pin-Ups": "Attraction to stylized glamour images or poses inspired by classic pin-up art, often featuring playful expressions, retro clothing, stockings, and deliberate display.", "Fetish Models": "Attraction to adults who pose in fetish clothing or scenes, such as latex, leather, bondage, heels, or BDSM imagery, whether in photos, video, or live performance.", "FMF threesomes": "Sex involving three adults—two women and one man—at the same time, with activities and attention arranged according to everyone's individual interests and boundaries.", "Interracial Sex": "Sex between consenting adults of different racial identities, where the difference may be part of the attraction without making racial stereotypes or slurs automatic.", "Hotwife": "A partnered woman has sex with other people with her partner's knowledge and encouragement, while the partner may watch, hear details, participate, or simply enjoy her freedom.", "Cuckold Humiliation": "A consenting partner is erotically humiliated about their partner having sex with someone else, often through comparison, denial, teasing, watching, or being assigned a subordinate role.", "Mutual Masturbation": "Two or more people masturbate themselves while together, often watching, touching, talking to, or matching the pace of the others without necessarily having penetrative sex.", "Morning Sex": "Sexual activity soon after waking, often emphasizing sleepy intimacy, spontaneous arousal, natural body scent, or beginning the day with touch and orgasm.", "Anal Training": "Gradually preparing the anus to comfortably accept fingers, plugs, toys, a penis, or larger objects through repeated relaxation, lubrication, controlled stretching, and increasing sizes.", "Fucking Machines": "Motorized devices move a dildo or other attachment in repeated thrusts while a person controls the speed, depth, angle, or restraint of the partner receiving it.", "Nipple Play": "Stimulating nipples and surrounding breast or chest tissue through rubbing, sucking, licking, pinching, twisting, vibration, clamps, temperature, or impact.", "Road Head": "One adult performs oral sex on another in a vehicle, commonly while it is parked or traveling; involving the driver creates severe distraction and public-exposure risks.", "Vaginal Stretching": "Gradually widening the vagina with fingers, toys, fists, or increasingly large objects to create fullness, accommodate insertion, or enjoy the stretching sensation.", "Vacuum pumping": "Placing a cylinder or cup over genitals or other tissue and removing air to create suction, swelling, increased blood flow, and heightened sensitivity.", "Large objects": "Vaginal or anal penetration with objects notably larger than usual fingers, penises, or toys, emphasizing fullness and stretching through slow, prepared insertion.", "Urethral Fucking": "Repeated penetration or movement inside the urethra with a sound, plug, catheter-like toy, or other purpose-made instrument; it is invasive and medically high risk.", "Catheters": "Inserting a sterile tube through the urethra into the bladder for medical-themed play, control of urination, or internal sensation; improper use can cause serious injury or infection.", "Queening": "A person sits or kneels over a partner's face, usually presenting the vulva for oral sex and using posture or body weight to emphasize dominance.", "Gorean Slave Positions": "A submissive adopts formal poses described in Gor-inspired roleplay to display the body, await orders, present for service, or demonstrate obedience to a master.", "Edge Play": "An umbrella term for activities near a person's physical, emotional, or social limits, where consequences or uncertainty may be unusually serious and require advanced negotiation.", "Cock Milking": "Stimulating a penis or prostate to extract semen or produce orgasm, often with the receiving person restrained, controlled, repeatedly drained, or treated like a source of fluid.", "Tease & Denial": "Bringing someone toward sexual release with touch, toys, words, or display and then withholding, interrupting, or delaying the stimulation or orgasm they want.", "Anal Chastity": "Restricting anal access or penetration through rules, plugs, locks, or wearable devices while another person controls when the anus may be used or left empty.", "Enemas": "Introducing liquid into the rectum through a nozzle or tube and then expelling it, whether for preparation, fullness, cleansing ritual, control, or humiliation play.", "Breastfeeding": "One adult sucks milk directly from another adult's breast or chest, combining lactation with feeding, nurturing, intimacy, service, or erotic mouth-to-nipple contact.", "Creampie Cleanup": "Licking, sucking, wiping, or otherwise removing semen from a partner's vagina, anus, body, or another person's genitals after internal ejaculation.", "Toilet slave": "A submissive role in which an adult is used for urine, feces, spitting, cleanup, or toilet-related service and humiliation within explicitly negotiated boundaries.", "Liquor": "Using the taste, smell, ritual, or imagery of alcohol in erotic play, such as feeding drinks or pouring liquor on skin; intoxication can undermine valid consent.", "Douching": "Flushing the vagina or rectum with liquid as preparation, cleansing ritual, control, or fetish activity; unnecessary or harsh solutions can irritate tissue and disrupt healthy flora.", "Nyotaimori": "Serving sushi or other food from the body of a reclining, usually nude adult model, making display, stillness, service, and eating from skin part of the scene.", "Klismaphilia": "Sexual arousal from enemas, including giving or receiving rectal fluid, holding it, expelling it, watching the process, or eroticizing the medical and control aspects.", "Being Overpowered": "A consenting person is physically dominated, pinned, restrained, lifted, or forced into position so they can feel another person's superior strength and control.", "Manhandling": "Grabbing, moving, pinning, carrying, throwing onto furniture, or forcefully repositioning a consenting partner to create roughness and physical control.", "Pursuit & Capture": "One adult chases another, catches them, brings them to the ground or restrains them, and claims them within a negotiated predator-and-prey scenario.", "Foot Massage": "Rubbing, kneading, pressing, and handling a partner's feet to provide pleasure, care, service, relaxation, or erotic attention to the feet.", "Domestic Servitude": "A submissive performs ongoing household labor such as cooking, cleaning, laundry, organization, and errands as service to a dominant partner.", "French Maids": "An adult wears a stylized maid costume and performs cleaning, serving, obedience, flirtation, or punishment roleplay for a partner acting as employer or guest.", "Maid": "An adult takes a domestic servant role by cleaning, dressing in maid attire, following household orders, serving refreshments, or being inspected and corrected.", "Crawling": "A consenting adult moves on hands and knees at another person's command, often to express submission, animal roleplay, exposure, service, or reduced status.", "Boot Blacking": "Cleaning, conditioning, polishing, and shining a partner's leather boots as skilled service, fetish handling, ritual devotion, or a formal part of leather culture.", "Erotic Literature": "Reading or listening to sexually explicit fiction for arousal, fantasy, self-discovery, shared entertainment, or ideas for consensual play.", "Anime": "Erotic interest in the visual style, characters, costumes, scenarios, or fan culture of Japanese animation, whether through adult characters, art, cosplay, or roleplay.", "Hentai": "Sexually explicit drawn or animated material in a Japanese comics or animation style, featuring fictional characters and acts intended for adult audiences.", "Writing Erotica": "Creating sexually explicit fiction, scenes, dialogue, or fantasies for personal arousal, creative expression, a partner, or an audience.", "Transvestism": "An older term for erotic cross-dressing: wearing clothing associated with another gender because the presentation, transformation, or fabric itself is sexually exciting.", "Androgyny": "Attraction to or enjoyment of a presentation that blends or obscures conventionally masculine and feminine traits through body, clothing, hair, voice, or manner.", "Butches": "Attraction to butch adults whose gender presentation emphasizes masculinity, toughness, confidence, style, or roles associated with butch identity.", "Psycholagny": "Sexual arousal generated primarily by thoughts, fantasies, memories, words, or imagined scenarios rather than by direct physical stimulation.", "Affection": "Giving or receiving warm emotional and physical care through kissing, cuddling, praise, reassurance, tenderness, and loving attention before, during, or after play."}, He = {"Power exchange": ["authority", "authority"], "Bondage & restriction": ["restraint", "restraint"], "Impact, pain & body modification": ["impact or pain", "impact or pain"], "Sensation & atmosphere": ["sensation", "sensation"], "Roleplay & identity": ["role or scenario", "role or scenario"], "Clothing, materials & objects": ["garment, material, or object", "garment, material, or object"], "Body focus & appearance": ["attention or admiration", "attention or admiration"], "Psychological dynamics": ["words or psychological pressure", "words or psychological pressure"], "Watching, exposure & settings": ["attention or a view", "attention or a view"], "Partner configurations": ["partner arrangement", "partner arrangement"], "Sex acts": ["sexual act", "sexual act"], "Positions": ["sexual position", "sexual position"], "Orgasm & reproductive play": ["orgasm control or reproductive fantasy", "orgasm control or reproductive fantasy"], "Fluids & messy play": ["body fluid or mess", "body fluid or mess"], "Primal & pursuit": ["the chase", "the chase"], "Service & ritual": ["service or ritual", "service or ritual"], "Fantasy & transformation": ["fantasy or transformation", "fantasy or transformation"], "Connection & aftercare": ["care or reassurance", "care or reassurance"], "Collars & symbols": ["collar or symbol", "collar or symbol"], "Reward & correction": ["reward or correction", "being rewarded or corrected"], "Discipline": ["discipline or consequence", "being disciplined or facing consequences"], "Begging": ["plea or request", "decision or permission"], "Rope bondage": ["rope restraint", "rope restraint"], "Decorative rope": ["decorative rope", "decorative rope"], "Japanese bondage": ["kinbaku or shibari rope", "kinbaku or shibari rope"], "Cuffs & straps": ["cuff or strap restraint", "cuff or strap restraint"], "Spreaders & bars": ["spreader-bar restraint", "spreader-bar restraint"], "Tape & wrapping": ["tape or wrapping restraint", "tape or wrapping restraint"], "Gags": ["gag", "gag"], "Mummification": ["full-body wrapping", "full-body wrapping"], "Furniture restraint": ["furniture restraint", "furniture restraint"], "Blindfolded restraint": ["blindfolded restraint", "blindfolded restraint"], "Escape play": ["escape challenge", "escape attempt"], "Immobilization": ["immobilization", "immobilization"], "Spanking": ["open-hand impact", "open-hand impact"], "Paddles & straps": ["paddle or strap impact", "paddle or strap impact"], "Flogging": ["flogger strokes", "flogger strokes"], "Caning": ["cane strikes", "cane strikes"], "Riding crops": ["riding-crop strikes", "riding-crop strikes"], "Whips": ["whip strikes", "whip strikes"], "Clamps": ["clamp pressure", "clamp pressure"], "Hair pulling": ["hair pulling", "having your hair pulled"], "Needle Play": ["needles or piercing", "needles or piercing"], "Sounding": ["urethral sound", "urethral sound"], "Heavy marking": ["marks", "marks"], "Extreme endurance": ["intense challenge", "intense pain or stimulation"], "Temperature": ["heat or cold", "heat or cold"], "Cold Touch": ["cold touch", "cold touch"], "Tickling": ["tickling", "being tickled"], "Electrical Play": ["electrical stimulation", "electrical stimulation"], "Sensory deprivation": ["reduced sensory input", "reduced sensory input"], "Sensory overload": ["intense sensory input", "intense sensory input"], "ASMR & whispering": ["whispers or ASMR sounds", "whispers or ASMR sounds"], "Scent": ["scent", "scent"], "Tantra / energy play": ["tantric practice or energy work", "tantric practice or energy work"], "Authority roles": ["authority", "authority"], "Caregiver roles (adults)": ["care or supervision", "care or supervision"], "Age play between adults": ["older role", "younger role"], "Pet play": ["pet role", "handling or ownership"], "Pony Play": ["pony role", "training or handling"], "Puppy play": ["pup role", "training or handling"], "Owner & property": ["ownership", "ownership"], "Doctor/Nurse Play": ["medical roleplay", "medical roleplay"], "Teacher / student roleplay": ["lesson or authority", "lesson or authority"], "Captivity / kidnapping": ["capturing & holding a partner captive", "being captured & held captive"], "Consensual non-consent fantasy": ["overpowering a partner (in fantasy)", "being overpowered (in fantasy)"], "Leather": ["leather", "leather"], "Latex": ["latex or rubber", "latex or rubber"], "Lingerie": ["lingerie or stockings", "lingerie or stockings"], "Uniforms": ["uniform", "uniform"], "Heels & boots": ["heels or boots", "heels or boots"], "Masks & hoods": ["mask or hood", "mask or hood"], "Harnesses": ["harness", "harness"], "Diapers": ["diaper", "diaper"], "Food / messy play": ["food or mess", "food or mess"], "Fur": ["fur", "fur"], "Anal beads": ["anal beads", "anal beads"], "Pumps": ["pumps (heeled shoes)", "pumps (heeled shoes)"], "Pumping": ["vacuum pumping", "vacuum pumping"], "Vacuum pumping": ["vacuum pumping", "vacuum pumping"], "Showerheads": ["water stimulation", "water stimulation"], "Costume transformation": ["costume", "costume"], "Feet & footwear": ["attention to feet or footwear", "attention to feet or footwear"], "Hands & gloves": ["attention to hands or gloves", "attention to hands or gloves"], "Hair": ["attention to hair", "attention to hair"], "Breasts": ["attention to breasts or nipples", "attention to breasts or nipples"], "Buttocks": ["attention to buttocks", "attention to buttocks"], "Body worship": ["body worship", "body worship"], "Muscle Worship": ["muscle worship", "muscle worship"], "Body Modification": ["tattoo or body modification", "tattoo or body modification"], "Praise (in scene)": ["praise", "praise"], "Humiliation language": ["humiliating words", "humiliating words aimed at you"], "Degradation": ["degrading treatment", "being degraded"], "Dirty talk": ["explicit words", "explicit words"], "Objectification": ["treating a partner as an object", "being treated as an object"], "Hypnosis & mind-control fantasy": ["hypnotic suggestions or control", "being hypnotized or mind-controlled (in fantasy)"], "Fear Play": ["scaring a partner", "being frightened"], "Interrogation": ["questions & pressure", "being questioned under pressure"], "Secrets": ["a partner's confession or secrets", "confessing your own secrets"], "Watching & being watched": ["attention or a view", "attention or a view"], "Private Media": ["intimate image or video", "intimate image or video"], "Performance for a partner": ["sexual performance", "sexual performance"], "Exhibition / voyeurism": ["performance or exposure", "performance or exposure"], "Cuckold / hotwife": ["outside-partner sex", "knowledge, details, or a view of outside-partner sex"], "Group service": ["serving a group", "being served by a group"], "Gangbang": ["participating in a gangbang", "being the focus of a gangbang"], "Age gap": ["older partner", "younger partner"], "Anal fingering": ["fingers", "fingers in the anus"], "Rimming": ["mouth and tongue", "oral stimulation of the anus"], "Creampies": ["semen", "semen inside"], "Facefucking": ["oral penetration", "penis or strap-on in the mouth"], "Facesitting": ["genitals, anus, or crotch", "genitals, anus, or body weight on the face"], "Facials": ["semen", "semen on the face"], "Fingering mouths": ["fingers", "fingers in the mouth"], "Vaginal fisting": ["hand", "hand in the vagina"], "Anal fisting": ["hand", "hand in the anus or rectum"], "Handjobs": ["hand stimulation", "hand stimulation of the penis"], "Pegging": ["strap-on penetration", "strap-on in the anus"], "Squirting": ["squirt fluid", "stimulation that causes squirting"], "Vaginal fingering": ["fingers", "fingers in the vagina"], "Anal sex": ["anal penetration", "penis, strap-on, or toy in the anus"], "Oral sex": ["oral stimulation", "mouth and tongue on the genitals or anus"], "Penetration": ["penetration", "penis, fingers, fist, or toy inside"], "Orgasm control": ["orgasm permission or control", "having your orgasms controlled"], "Orgasm denial": ["orgasm denial", "denied orgasm"], "Chastity": ["chastity control", "restricted access or release"], "Edging": ["near-orgasm stimulation", "near-orgasm stimulation"], "Teasing": ["teasing stimulation", "teasing stimulation"], "Breeding / pregnancy fantasy": ["sperm", "sperm or pregnancy"], "Surrogacy fantasy": ["pregnancy", "pregnancy carried by a surrogate"], "Oviposition fantasy": ["eggs", "eggs"], "Watersports": ["urine", "urine"], "Lactation": ["breast milk", "breast milk"], "Blood play": ["blood", "blood"], "Spit": ["saliva", "saliva"], "Hunter / prey": ["the hunt — pursuing & catching your prey", "being hunted, chased & caught"], "Chase scenes": ["pursuing & catching", "being pursued & caught"], "Wrestling": ["grappling & pinning", "being grappled & pinned"], "Biting & scratching": ["bites & scratches", "bites & scratches on your skin"], "Acts of service": ["service", "service"], "Domestic service": ["household work", "household work"], "Grooming rituals": ["grooming or bodily care", "grooming or bodily care"], "Dressing a partner": ["clothes, lingerie, or gear", "clothes, lingerie, or gear"], "Permission rituals": ["permission", "permission"], "Daily tasks": ["task", "task"], "Spiritual play": ["sacred ritual or spiritual experience", "sacred ritual or spiritual experience"], "Romantic surrender": ["surrender or devotion", "surrender or devotion"], "Seduction scenarios": ["seduction", "seduction"], "Growth / shrinking fantasy": ["size contrast", "size contrast"], "Crossdressing": ["gendered clothing or presentation", "gendered clothing or presentation"], "Celebrity fantasy": ["celebrity fantasy", "celebrity fantasy"], "Sissification": ["feminizing a partner", "being feminized"], "Nourishment": ["food or drink", "food or drink"], "Praise (aftercare)": ["praise or reassurance", "praise or reassurance"]};
 
 /* --- Module: 02i2-widget-geometry.js --- */
         /* Live monopole seed. This re-seed runs after sxSyncRoleLabels, so it
@@ -4910,10 +4013,34 @@ var LEGACY_NODE_IDS = Object.freeze({
     "topic-cuckquean-stag-vixen": "t0406",
     "t0110": "t0412",
     "topic-tantra-energy-play": "t0412",
-    "xqu0047": "xqu0046"
+    "xqu0047": "xqu0046",
+    // Ingest remaps folded in from the former 06c1 if/else chain (2026-11-28) so this
+    // table is the single source for every caller (ingest, viewport, converter,
+    // sync card, FetLife importer). Pole-level follow-up handling in
+    // applyProfileRatings still keys off (migrated id, origId), unchanged.
+    "t0252": "t0051", "topic-sadism": "t0051",
+    "t0058": "t0061", "topic-breast-spanking": "t0061",
+    "t0165": "t0166", "topic-boot": "t0166",
+    "t0173": "t0174", "topic-military": "t0174",
+    "t0254": "t0255", "t0256": "t0255",
+    "t0270": "t0266", "topic-exhibition-voyeurism": "t0266",
+    "t0342": "t0350",
+    "t0392": "t0385", "topic-transvestism": "t0385",
+    "t0411": "t0414", "topic-edging-ruined-forced": "t0414",
+    "t0410": "t0415", "topic-monogamy-poly-anarchy": "t0415",
+    "t0009": "t0423", "t0010": "t0423", "t0012": "t0423", "t0014": "t0423", "t0015": "t0423", "t0413": "t0423", "t0419": "t0423", "topic-bdsm-archetypes": "t0423", "topic-d-s": "t0423", "topic-femdom": "t0423", "topic-power-matrix": "t0423",
+    "t0417": "t0424", "t0421": "t0424", "topic-impact-modalities": "t0424", "topic-somatosensory-palette": "t0424",
+    "t0008": "t0425", "t0013": "t0425", "t0375": "t0425", "topic-24-7": "t0425", "topic-ongoing-dynamics": "t0425", "topic-romantic-surrender": "t0425",
+    "t0022": "t0426", "t0025": "t0426", "t0029": "t0426", "t0032": "t0426", "t0033": "t0426", "t0034": "t0426", "t0037": "t0426", "t0038": "t0426", "t0039": "t0426", "t0040": "t0426", "t0043": "t0426", "t0050": "t0426", "topic-tape": "t0426",
+    "t0201": "t0427", "t0202": "t0427", "t0203": "t0427", "t0204": "t0427", "t0208": "t0427", "t0209": "t0427", "t0210": "t0427", "t0211": "t0427", "t0213": "t0427", "t0218": "t0427", "t0220": "t0427", "t0222": "t0427", "t0231": "t0427"
 });
         function migrateNodeKey(id) {
             const s = String(id == null ? "" : id);
+            // xqu0047 -> xqu0046 is a Quest-only legacy merge (2026-11-25). Quanta
+            // topics moved to the xqa prefix (Jason's ruling, 2026-11-28), but a
+            // pre-rename Quanta profile still carries xqu0047 for a live Quanta
+            // topic, so the remap must not fire while Quanta is the active skin.
+            if (s === "xqu0047" && typeof window !== "undefined" && window.__SX_ACTIVE_SKIN === "quantacapades") return s;
             return Object.prototype.hasOwnProperty.call(LEGACY_NODE_IDS, s) ? LEGACY_NODE_IDS[s] : s;
         }
         function isCatId(id) {
@@ -46536,6 +45663,10 @@ var BURIED_TOPIC_IDS = Object.freeze({
                 Object.prototype.hasOwnProperty.call(t, k) || (t[k] = zw[v] || v);
             });
             Object.entries(LEGACY_NODE_IDS).forEach(([k, v]) => {
+                // xqu0047 -> xqu0046 is Quest-only (Jason's ruling, 2026-11-28):
+                // while Quanta is active, xqu0047 names a live Quanta topic in
+                // pre-rename profiles and must not resolve to the Quest survivor.
+                if (k === "xqu0047" && typeof window !== "undefined" && window.__SX_ACTIVE_SKIN === "quantacapades") return;
                 Object.prototype.hasOwnProperty.call(t, k) || (t[k] = v);
             });
             if (e.importedChildren && "object" == typeof e.importedChildren) {
@@ -46985,6 +46116,12 @@ var importTopicNames = null;
             const mergeFlanks = !!opts.mergeFlanks, guardManualFlip = !!opts.guardManualFlip;
             const changed = {}, flipped = [];
             const clamp = v => Math.max(-100, Math.min(100, Number(v)));
+            // The xqu0047 -> xqu0046 legacy merge belongs to Quest only (Jason's
+            // ruling, 2026-11-28): Quanta topics now use the xqa prefix, and a
+            // pre-rename Quanta profile's xqu0047 is a live Quanta topic, never
+            // the retired Quest one. ("quantacapades" does not contain "quest".)
+            const sxProfileSkin = String(("undefined" != typeof profileSkins && profileSkins && profileSkins[c]) || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase();
+            const isQuestProfile = sxProfileSkin.includes("quest");
             const existingFlankValue = (id, flank) => {
                 const cur = vt[c][id];
                 if ("number" == typeof cur) return cur;
@@ -46996,45 +46133,14 @@ var importTopicNames = null;
             };
             Object.entries(ratings).forEach(([origId, rating]) => {
                 let id = origId;
-                if (id === "t0410" || id === "topic-monogamy-poly-anarchy") {
-                    id = "t0415"; // Remap obsolete triad to 4-pole intimacy geometry
-                } else if (id === "t0411" || id === "topic-edging-ruined-forced") {
-                    id = "t0414"; // Remap obsolete triad to 4-pole orgasm dynamic
-                } else if (id === "t0009" || id === "t0010" || id === "t0012" || id === "t0014" || id === "t0015" || id === "t0413" || id === "t0419" || id === "topic-d-s" || id === "topic-femdom" || id === "topic-power-matrix" || id === "topic-bdsm-archetypes") {
-                    id = "t0423"; // Subsumed base BDSM roles/authority + phantom BDSM archetype topics remapped to 7-pole BDSM archetypes heptad
-                } else if (id === "t0417" || id === "t0421" || id === "topic-somatosensory-palette" || id === "topic-impact-modalities") {
-                    id = "t0424"; // Subsumed phantom sensory topics remapped to 7-pole somatosensory heptad
-                } else if (id === "t0008" || id === "t0013" || id === "t0375" || id === "topic-ongoing-dynamics" || id === "topic-24-7" || id === "topic-romantic-surrender") {
-                    id = "t0425"; // Subsumed relational dynamics remapped to 7-pole Sternberg relational heptad
-                } else if (id === "t0288" || id === "topic-hotwife") {
-                    id = "t0281"; // Duplicate Hotwife 2P remapped to 3-pole Bull / Hotwife / Cuckold triad
-                } else if (id === "t0033" || id === "topic-tape") {
-                    id = "t0426"; // Obsolete generic Tape / silicone bondage tape subsumed into Restraint & containment octad (t0426 Pole 3: Tape)
-                } else if (id === "t0022" || id === "t0025" || id === "t0029" || id === "t0032" || id === "t0034" || id === "t0037" || id === "t0038" || id === "t0039" || id === "t0040" || id === "t0043" || id === "t0050") {
-                    id = "t0426"; // Subsumed base 1/2-pole restraint topics remapped to 8-pole containment octad
-                } else if (id === "t0201" || id === "t0202" || id === "t0203" || id === "t0204" || id === "t0208" || id === "t0209" || id === "t0210" || id === "t0211" || id === "t0213" || id === "t0218" || id === "t0220" || id === "t0222" || id === "t0231") {
-                    id = "t0427"; // Subsumed base 1/2-pole anatomical topics remapped to 8-pole somatic octad
-                } else if (id === "t0254" || id === "t0256") {
-                    id = "t0255"; // Duplicate crying topics (Crying, Tears) removed 2026-11-21, remapped to Dacryphilia (kept *philia name)
-                } else if (id === "t0342") {
-                    id = "t0350"; // Duplicate Enemas removed 2026-11-21, remapped to Klismaphilia (kept *philia name)
-                } else if (id === "t0392" || id === "topic-transvestism") {
-                    id = "t0385"; // Transvestism removed 2026-11-22 (minimal-spanning rulings), remapped to Crossdressing
-                } else if (id === "t0173" || id === "topic-military") {
-                    id = "t0174"; // Military removed 2026-11-22, remapped to Military Uniforms
-                } else if (id === "t0165" || id === "topic-boot") {
-                    id = "t0166"; // Boot removed 2026-11-22, remapped to Heels & boots
-                } else if (id === "t0270" || id === "topic-exhibition-voyeurism") {
-                    id = "t0266"; // Exhibition / voyeurism removed 2026-11-22, remapped to Watching & being watched
-                } else if (id === "t0058" || id === "topic-breast-spanking") {
-                    id = "t0061"; // Breast Spanking removed 2026-11-22, remapped to Tit Slapping (survivor per Jason's ruling)
-                } else if (id === "t0252" || id === "topic-sadism") {
-                    id = "t0051"; // Sadism retired 2026-11-22 (Jason's 2026-11-05 R9f ruling applied), remapped to Sadomasochism (the renamed Pain)
-                } else if (id === "t0110" || id === "topic-tantra-energy-play") {
-                    id = "t0412"; // Tantra / energy play merged 2026-11-25 into Tantric / frantic / trance triad
-                } else if (id === "xqu0047") {
-                    id = "xqu0046"; // Theater-of-the-Mind Combat merged 2026-11-25 with Tactical Grid Combat into Grid vs. Theater of the Mind switchbox
-                }
+                // Legacy remaps live in ONE place: LEGACY_NODE_IDS (02o1-node-engine),
+                // applied through migrateNodeKey — the same table the viewport,
+                // converter, sync card and FetLife importer use. The pole-level
+                // follow-up handling below still keys off (id, origId), unchanged.
+                // Sole exception: xqu0047 -> xqu0046 is the Quest Theater-of-the-Mind
+                // merge, held back for non-Quest profiles, whose xqu0047 is a live
+                // Quanta topic in pre-rename exports (Jason's ruling, 2026-11-28).
+                if (id !== "xqu0047" || isQuestProfile) id = migrateNodeKey(id);
                 if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) {
                     if (typeof window.__SX_SKIN_LAYOUT_SYNC === "function") {
                         try { window.__SX_SKIN_LAYOUT_SYNC(); } catch (_) {}
@@ -47236,7 +46342,7 @@ var importTopicNames = null;
                             else if (origId === "t0015") incoming.sovereign = maxVal;
                         } else if (id === "t0412" && (origId === "t0110" || origId === "topic-tantra-energy-play")) {
                             incoming.tantric = maxVal;
-                        } else if (id === "xqu0046" && (origId === "xqu0046" || origId === "xqu0047")) {
+                        } else if (id === "xqu0046" && isQuestProfile && (origId === "xqu0046" || origId === "xqu0047")) {
                             if (origId === "xqu0047") incoming["theater-of-the-mind"] = maxVal;
                             else incoming["tactical-grid"] = maxVal;
                         }

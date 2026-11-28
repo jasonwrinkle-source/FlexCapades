@@ -615,6 +615,10 @@
                 Object.prototype.hasOwnProperty.call(t, k) || (t[k] = zw[v] || v);
             });
             Object.entries(LEGACY_NODE_IDS).forEach(([k, v]) => {
+                // xqu0047 -> xqu0046 is Quest-only (Jason's ruling, 2026-11-28):
+                // while Quanta is active, xqu0047 names a live Quanta topic in
+                // pre-rename profiles and must not resolve to the Quest survivor.
+                if (k === "xqu0047" && typeof window !== "undefined" && window.__SX_ACTIVE_SKIN === "quantacapades") return;
                 Object.prototype.hasOwnProperty.call(t, k) || (t[k] = v);
             });
             if (e.importedChildren && "object" == typeof e.importedChildren) {

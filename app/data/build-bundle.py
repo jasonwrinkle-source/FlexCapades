@@ -99,6 +99,46 @@ parts = [
     "09-profile-storage.js"
 ]
 
+import hashlib
+import json
+
+# Freshness check (2026-11-28): snapshot the generated outputs before the
+# build; anything whose content changes was STALE and is reported at the end.
+# packaging-scripts/check-bundle-freshness.py wraps this build and exits
+# non-zero when anything was stale, so staleness is visible in automation.
+_fresh_targets = [
+    target_app,
+    os.path.join(base_dir, "../js/patches.js"),
+    os.path.join(base_dir, "../js/layout-editor.js"),
+    os.path.join(base_dir, "../js/skin-loader.js"),
+    os.path.join(base_dir, "../js/view-nav.js"),
+    os.path.join(base_dir, "../js/scene-sentinel.js"),
+    os.path.join(base_dir, "../js/docs-skin.js"),
+]
+def _hash_file(fp):
+    if not os.path.exists(fp):
+        return None
+    with open(fp, "rb") as fh:
+        return hashlib.md5(fh.read()).hexdigest()
+_fresh_before = {fp: _hash_file(fp) for fp in _fresh_targets}
+
+# Data injection (2026-11-28): module sources reference large static data
+# through tokens of the form "@@DATA:<file>.<key>@@" (a quoted string in the
+# source). The build replaces each token with the JSON literal from
+# app/data/<file>.json, which is the editable source of truth for that data
+# (alias tables, topic descriptions). An unresolved token fails the build.
+_data_cache = {}
+def _inject_data(code, module_name):
+    def repl(m):
+        fname, key = m.group(1), m.group(2)
+        if fname not in _data_cache:
+            with open(os.path.join(base_dir, fname + ".json"), encoding="utf-8") as df:
+                _data_cache[fname] = json.load(df)
+        if key not in _data_cache[fname]:
+            raise SystemExit(f"[Bundle] DATA token {fname}.{key} in {module_name} has no entry in app/data/{fname}.json")
+        return json.dumps(_data_cache[fname][key], ensure_ascii=False)
+    return re.sub(r'"@@DATA:([A-Za-z0-9_-]+)\.([A-Za-z0-9_$]+)@@"', repl, code)
+
 print("[Bundle] Processing ES modules and bundling into data-bootstrap.js...")
 
 combined_code = []
@@ -108,6 +148,7 @@ for p in parts:
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             code = f.read()
+        code = _inject_data(code, p)
 
         # Normalize line endings
         code = code.replace('\r\n', '\n').replace('\r', '\n')
@@ -258,5 +299,25 @@ for f in shell_js:
 html_builder = os.path.join(base_dir, "../../packaging-scripts/build-html.py")
 if os.path.isfile(html_builder):
     subprocess.run([sys.executable, html_builder], cwd=os.path.join(base_dir, "../.."), check=True)
+
+# Sync the injected-data JSON sources next to the other served data files.
+for data_name in ["alias-tables.json", "topic-descriptions.json"]:
+    data_src = os.path.join(base_dir, data_name)
+    if os.path.exists(data_src):
+        for data_dst in [
+            os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets", data_name),
+            os.path.join(base_dir, "../../site-tree/public_html/qa/data", data_name),
+            os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets", data_name),
+        ]:
+            if os.path.exists(os.path.dirname(data_dst)):
+                shutil.copyfile(data_src, data_dst)
+                print(f"[Bundle] Synced {data_name} to {data_dst}")
+
+_stale = [fp for fp in _fresh_targets if _hash_file(fp) != _fresh_before[fp]]
+if _stale:
+    for fp in _stale:
+        print(f"[Freshness] STALE -> FIXED: {os.path.relpath(fp, os.path.join(base_dir, '../..'))} was out of date and has been regenerated")
+else:
+    print("[Freshness] OK: all generated outputs were already up to date")
 
 print(f"[Bundle] Complete! Generated {round(os.path.getsize(target_app)/1024, 1)} KB ES-bundled bundle.")
