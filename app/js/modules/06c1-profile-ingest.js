@@ -680,6 +680,27 @@
                 merged.length > 16 && noteDropped(id, "notes", merged.slice(16), "value"), capped.length && (tt[c][id] = capped);
             });
         }
+        // ---- Import core (2026-11-28): the shared first steps of every
+        // importer (06b FetLife, 06c1 ingest, 06c2 converter, 06e KinkTest).
+        // Term normalization and label probing live here, in the ingest
+        // module all importers feed, instead of inside one importer.
+        function sxNormalizeTermText(e) {
+            return String(e || "").toLowerCase().replace(/&/g, " and ").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+        }
+        function sxStemFetishTokens(e) {
+            const t = new Set([ "a", "an", "and", "the", "play", "roleplay", "kink", "fetish", "fantasy", "bondage", "sex", "sexual", "role", "roles" ]);
+            return sxNormalizeTermText(e).split(" ").filter(e => e && !t.has(e)).map(e => e.replace(/(?:ing|ed|es|s)$/, "")).filter(Boolean);
+        }
+        // Probe a normalized-label map with a raw import label: exact
+        // normalized hit first, then the parenthetical-stripped variant.
+        // Returns { t, n, i, hit } so callers can run their own fallbacks
+        // (plural/space variants, regex tables) on the same n/i.
+        function sxImportProbe(map, e) {
+            const t = sxCleanImportLabelText(e), n = sxNormalizeTermText(t);
+            if (map && map[n]) return { t: t, n: n, i: n, hit: map[n] };
+            const i = sxNormalizeTermText(t.replace(/\([^)]*\)/g, " "));
+            return { t: t, n: n, i: i, hit: map && map[i] ? map[i] : null };
+        }
         function sxCheckSkinCompatibility(e) {
             if (!e || typeof e !== "object") return;
             const curSkin = (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades";

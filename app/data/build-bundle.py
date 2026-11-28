@@ -96,7 +96,12 @@ parts = [
     "07-header-hug.js",
     "03b-map-interaction.js",
     "08-ui-wiring.js",
-    "09-profile-storage.js"
+    "09-profile-storage.js",
+    "10a-init-queue.js",
+    "10b-ai-byok-core.js",
+    "10c-scribe-story-gen.js",
+    "10d-scribe-tts-narration.js",
+    "10e-setter-ai-byok.js"
 ]
 
 import hashlib
@@ -108,7 +113,6 @@ import json
 # non-zero when anything was stale, so staleness is visible in automation.
 _fresh_targets = [
     target_app,
-    os.path.join(base_dir, "../js/patches.js"),
     os.path.join(base_dir, "../js/layout-editor.js"),
     os.path.join(base_dir, "../js/skin-loader.js"),
     os.path.join(base_dir, "../js/view-nav.js"),
@@ -191,19 +195,6 @@ if os.path.exists(embedded_comm_src):
             print(f"[Bundle] Synced embedded-communities.js to {ec_dst}")
 
 
-patches_dir = os.path.join(base_dir, "../js/patches")
-patches_src = os.path.join(base_dir, "../js/patches.js")
-if os.path.isdir(patches_dir):
-    patch_files = sorted([f for f in os.listdir(patches_dir) if f.endswith(".js")])
-    if patch_files:
-        patch_chunks = []
-        for pf in patch_files:
-            with open(os.path.join(patches_dir, pf), encoding="utf-8") as pfh:
-                patch_chunks.append(pfh.read().rstrip("\n"))
-        with open(patches_src, "w", encoding="utf-8") as out_p:
-            out_p.write("\n\n".join(patch_chunks) + "\n")
-        print(f"[Bundle] Built patches.js from {len(patch_files)} modules in app/js/patches/")
-
 for mod_name in ["layout-editor", "skin-loader", "view-nav"]:
     mod_dir = os.path.join(base_dir, f"../js/{mod_name}")
     mod_target = os.path.join(base_dir, f"../js/{mod_name}.js")
@@ -217,13 +208,6 @@ for mod_name in ["layout-editor", "skin-loader", "view-nav"]:
             with open(mod_target, "w", encoding="utf-8") as out_m:
                 out_m.write("".join(mod_chunks))
             print(f"[Bundle] Built {mod_name}.js from {len(mod_files)} modules in app/js/{mod_name}/")
-
-patches_hosted_alt = os.path.join(base_dir, "../../hosted/js/patches.js")
-patches_qa = os.path.join(base_dir, "../../site-tree/public_html/qa/js/patches.js")
-for ph in [patches_hosted_alt, patches_qa]:
-    if os.path.exists(os.path.dirname(ph)) and os.path.exists(patches_src):
-        shutil.copyfile(patches_src, ph)
-        print(f"[Bundle] Synced patches.js to {ph}")
 
 # Build app.css from app/css/components/*.css and sync to served copies.
 css_builder = os.path.join(base_dir, "../../packaging-scripts/build-css.py")
@@ -277,7 +261,7 @@ js_src_dir = os.path.join(base_dir, "../js")
 shell_js = [
     "shell-head.js", "shell-boot.js", "shell-overlay.js", "shell-runtime.js", "shell-post.js", "firebase-ai-init.js",
     "view-nav.js", "layout-editor.js", "scene-sentinel.js", "pitch-pitcher.js", "pitch-pitcher-bank.js",
-    "patches.js", "avatar-music.js", "sx-songbook.js", "skin-loader.js", "skin-catalog.js", "docs-skin.js"
+    "avatar-music.js", "sx-songbook.js", "skin-loader.js", "skin-catalog.js", "docs-skin.js"
 ]
 for f in shell_js:
     src_f = os.path.join(js_src_dir, f)

@@ -81,13 +81,8 @@
             70: [ "t0070", "receive" ],
             71: [ "t0327", "give" ]
         }, lk = new Set([ 2, 6, 7, 10, 17, 18, 19, 23, 24, 25, 26, 27, 29, 31, 32, 33, 35, 38, 40, 43, 44, 46, 47, 48, 52, 53, 56, 59, 60, 61, 63, 65, 68, 69 ]);
-        function sxNormalizeTermText(e) {
-            return String(e || "").toLowerCase().replace(/&/g, " and ").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
-        }
-        function sxStemFetishTokens(e) {
-            const t = new Set([ "a", "an", "and", "the", "play", "roleplay", "kink", "fetish", "fantasy", "bondage", "sex", "sexual", "role", "roles" ]);
-            return sxNormalizeTermText(e).split(" ").filter(e => e && !t.has(e)).map(e => e.replace(/(?:ing|ed|es|s)$/, "")).filter(Boolean);
-        }
+        // sxNormalizeTermText + sxStemFetishTokens: defined once in the
+        // import core in 06c1-profile-ingest.js (moved 2026-11-28).
         let uk = null;
         function sxResolveAliasTarget(e, t, n) {
             if (!e || !e.id) return null;

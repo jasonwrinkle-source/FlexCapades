@@ -397,6 +397,10 @@ Items to verify or address when relevant to their subsystem:
    - 158 lines in the modules run over 500 characters (minified style inside source files, measured 2026-11-28).
    - When editing a function in a module for an approved task, normalize that function's over-long lines in the same pass: line breaks and indentation only, **no logic, identifier, or string changes** — a pure reformat of the lines you are already working around.
    - Rebuild via `python3 app/data/build-bundle.py` as part of the touching task (already required by the bundle rule) and confirm the built bundles pass `node --check`. Do NOT run this as a standalone sweep across files nobody is otherwise touching (Churn Guard).
-4. **Explicitly Frozen — Hands Off:**
+4. **Opportunistic SX Registry Migration (When touching a function in `app/js/modules/`):**
+   - `01-dispatcher.js` exposes `window.SX`, a namespaced registry whose accessors forward to the 172 legacy `window.__…` globals (added 2026-11-28), so `SX.<name>` and `window.__<name>` are the same live slot.
+   - When editing a function, migrate that function's `window.__…` references to their `SX.` equivalents in the same pass. A legacy global can be retired from the registry only when its last old-style reference is gone — check before removing any accessor.
+   - **Name hazard:** the codebase also has a pre-existing `window.__SX` global (the runtime object, ~255 references) which is **not** the `SX` registry. Do not conflate them; if either is ever renamed, rename `__SX`, not `SX`.
+5. **Explicitly Frozen — Hands Off:**
    - `app/js/layout-editor/` flat globals (kept flat intentionally for cross-window live sync; see `01-config-overrides.js:69-77`).
    - Further file-splitting of the 71 engine modules in `app/js/modules/`. (Paint modules already at good granularity — `03e4-paint-generator.js` 924 lines, `03e-map-paint.js` 634, `03e4a-paint-preamble.js` 598 — further splitting moot, Jason 2026-11-28. The opportunistic paint-splitting task is closed on that basis, not lost.)

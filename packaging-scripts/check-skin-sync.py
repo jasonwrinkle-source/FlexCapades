@@ -75,16 +75,22 @@ def summarize(a, b):
     return notes
 
 def main():
-    names = set()
+    active = {}
     for label, d in PLACES.items():
         if os.path.isdir(d):
-            names |= {f for f in os.listdir(d) if f.endswith(".json")}
+            active[label] = d
         else:
             print(f"[SkinSync] note: {label} directory does not exist here ({d}); skipped")
+    if "B app/data/skins" not in active:
+        print("[SkinSync] app/data/skins not found; nothing to check")
+        return 0
+    globals()["PLACES_ACTIVE"] = active
+    names = set()
+    for d in active.values():
+        names |= {f for f in os.listdir(d) if f.endswith(".json")}
     drift = 0
     for name in sorted(names):
-        skins = {label: (load(d, name) if os.path.isdir(d) else None) for label, d in PLACES.items()}
-        skins = {l: s for l, s in skins.items() if os.path.isdir(PLACES[l])}
+        skins = {label: load(d, name) for label, d in active.items()}
         present = {l: s for l, s in skins.items() if s is not None}
         missing = [l for l, s in skins.items() if s is None]
         base_label = "B app/data/skins" if skins["B app/data/skins"] is not None else next(iter(present), None)
