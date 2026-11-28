@@ -1,3 +1,21 @@
+/* __sxInit queue stub (boot fix 2026-11-28; restores the 2026-10-20 mechanism).
+   shell-boot.js is a parse-time script (loaded without defer in 00-head.html),
+   so this runs before every deferred script. The OPTION-A boot stream loader
+   below pulls data-bootstrap.js out of normal script order and injects it late
+   (after fetch + DOMContentLoaded), but view-nav.js and scene-sentinel.js are
+   normal deferred scripts that call __sxInit(...) as soon as parsing ends --
+   before data-bootstrap.js arrives. Without this stub they throw
+   "ReferenceError: __sxInit is not defined" (build 1528). The stub queues
+   their callbacks on window.__sxInitQueue; data-bootstrap.js adopts that
+   exact queue (var __sxInitQueue = window.__sxInitQueue || []) and replaces
+   this registrar with the real one, then flushes the queue. This early
+   definition was previously provided by patches.js, removed by the
+   2026-11-28 refactor batch 2 (folded into data-bootstrap.js module 10a). */
+window.__sxInitQueue = window.__sxInitQueue || [];
+if (typeof window.__sxInit !== "function") {
+  window.__sxInit = function (fn) { window.__sxInitQueue.push(fn); };
+}
+
 /* F5: ONE progress-widget component paints both progress instances (the
    boot dialog below and the map loading overlay). */
 window.__sxProgressWidget=function(refs){
