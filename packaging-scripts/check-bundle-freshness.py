@@ -2,7 +2,7 @@
 """Bundle freshness check (2026-11-28).
 
 Runs app/data/build-bundle.py, which regenerates every built output
-(data-bootstrap.js, patches.js, layout-editor.js, skin-loader.js,
+(data-bootstrap.js, layout-editor.js, skin-loader.js,
 view-nav.js, scene-sentinel.js, docs-skin.js) from its sources and prints
 [Freshness] lines. This wrapper turns that into an exit code:
 

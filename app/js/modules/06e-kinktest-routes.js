@@ -505,7 +505,7 @@
                 // initiated it - but updates the selection marking in
                 // the existing DOM instead of re-rendering (see below).
                 if (!e) return !1;
-                let id = String(e), t = sxNodeRegistry[id] || sxNodeById(id);
+                let id = String(e), t = sxResolveNode(id);
                 if (!t) {
                     const c = (h.find(cat => cat.name === id) || {}).id || "";
                     if (sxNodeRegistry[c]) id = c, t = sxNodeRegistry[c]; else {
@@ -1068,10 +1068,10 @@
                 let warmRestored = false;
                 try {
                     warmRestored = await window.SexcapadesEngine?.Map?.tryRestoreWarmBoot?.();
-                } catch (_) {}
+                } catch (_) { __sxErrLog("06e-kinktest-routes:1071", _); }
                 if (warmRestored) {
                     window.__SX_WARM_BOOT_RESTORED = true;
-                    try { sxApplyMapFit(); } catch (_) {}
+                    try { sxApplyMapFit(); } catch (_) { __sxErrLog("06e-kinktest-routes:1074", _); }
                     sxFollowImportRoute();
                 } else {
                     // Delegated to bootSkin: bootSkin in skin-loader fetches the active/default

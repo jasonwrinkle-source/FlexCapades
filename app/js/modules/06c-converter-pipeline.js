@@ -680,7 +680,7 @@
                 } catch (e) { items = []; }
                 items.push({ name: name, text: text });
                 if (window.sessionStorage) window.sessionStorage.setItem(key, JSON.stringify(items));
-            } catch (e) { /* stash is best-effort; the load still redirects */ }
+            } catch (e) { /* stash is best-effort; the load still redirects */ __sxErrLog("06c-converter-pipeline:683", e); }
         }
         async function sxImportHypermapText(name, text) {
             await sxWaitForActiveSkinReady();
@@ -715,7 +715,7 @@
                            run the merge below into the wrong skin before
                            navigation. */
                         sxStashLaunchFile(name, text);
-                        try { window.FlexcapadesSkins.load(targetSkin); } catch (e) { /* stash covers the file */ }
+                        try { window.FlexcapadesSkins.load(targetSkin); } catch (e) { /* stash covers the file */ __sxErrLog("06c-converter-pipeline:718", e); }
                         return;
                     }
                     try {
@@ -788,7 +788,7 @@
                        gate), and return. The stash reader imports the
                        roster on return. */
                     sxStashLaunchFile(name, text);
-                    try { window.FlexcapadesSkins.load(targetSkin); } catch (e) { /* stash covers the file */ }
+                    try { window.FlexcapadesSkins.load(targetSkin); } catch (e) { /* stash covers the file */ __sxErrLog("06c-converter-pipeline:791", e); }
                     return;
                 }
                 try {

@@ -119,7 +119,7 @@ __sxInit(function initScribeGeminiBYOK() {
         var parsed = nums.map(function(n) { return parseFloat(n); }).filter(function(n) { return isFinite(n) && n > 0; });
         if (parsed.length) val = Math.max.apply(null, parsed);
       }
-    } catch (_) {}
+    } catch (_) { __sxErrLog("02a-scribe-story-gen:122", _); }
     if (blank) { val = 5; }
     var words = val * (wordsPerUnit[unit] || 150);
     var singular = unit.replace(/s$/, "");
@@ -161,7 +161,7 @@ __sxInit(function initScribeGeminiBYOK() {
 
       try {
         storyContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } catch (_) {}
+      } catch (_) { __sxErrLog("02a-scribe-story-gen:164", _); }
 
       var stopwatch = core.startStopwatch(storyStatus, "scribeStopwatch", "scribeStopwatchTime");
       activeAbortController = new AbortController();
@@ -252,7 +252,7 @@ __sxInit(function initScribeGeminiBYOK() {
         }
       } catch (err) {
         if (narrateBridge && typeof narrateBridge.finishLiveSession === "function") {
-          try { narrateBridge.finishLiveSession(); } catch (_) {}
+          try { narrateBridge.finishLiveSession(); } catch (_) { __sxErrLog("02a-scribe-story-gen:255", _); }
         }
         autoNarrateAfterStoryGen = false;
         stopwatch.stop();
@@ -284,7 +284,7 @@ __sxInit(function initScribeGeminiBYOK() {
   function scribeAiSetupReady() {
     var prov = getActiveProvider();
     var key = "";
-    try { key = (keyInput ? keyInput.value : "").trim() || localStorage.getItem(getStorageKey(prov)) || ""; } catch (_) {}
+    try { key = (keyInput ? keyInput.value : "").trim() || localStorage.getItem(getStorageKey(prov)) || ""; } catch (_) { __sxErrLog("02a-scribe-story-gen:287", _); }
     return Boolean(key);
   }
 
@@ -299,7 +299,7 @@ __sxInit(function initScribeGeminiBYOK() {
 
   function scribeOpenAiPanel() {
     if (scribeAiPanel) {
-      try { scribeAiPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+      try { scribeAiPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("02a-scribe-story-gen:302", _); }
     }
     if (keyInput) keyInput.focus();
     scribeSyncGenerateLabel();

@@ -217,7 +217,7 @@
                 i.x = e.clientX, i.y = e.clientY;
                 const a = i.matrixTransform(__sxScreenCtm(In).inverse());
                 if (sxPendingNodeTapTimer) {
-                    try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                    try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-2-map-pointer:220", _); }
                     sxPendingNodeTapTimer = null;
                 }
                 return eo = {

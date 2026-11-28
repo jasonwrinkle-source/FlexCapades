@@ -196,6 +196,6 @@
                 try {
                     const tid = sxResolveTopicId(name);
                     if (tid) Ue.add(tid);
-                } catch (_) {}
+                } catch (_) { __sxErrLog("02i2-widget-geometry:199", _); }
             }
         }));

@@ -37,7 +37,7 @@
         }
         window.__SEXCAPADES_SET_MAP_DETAIL = function(level) {
             if (!Object.prototype.hasOwnProperty.call(DETAIL_CAPS, level) || level === mapDetailLevel) return;
-            try { window.SexcapadesEngine?.Map?.invalidateVault(); } catch (_) {}
+            try { window.SexcapadesEngine?.Map?.invalidateVault(); } catch (_) { __sxErrLog("02o1-node-engine:40", _); }
             mapDetailLevel = level, document.querySelectorAll("[data-detail-level]").forEach(e => e.setAttribute("aria-pressed", String(e.dataset.detailLevel === level))),
             sxRequestMapPaint({
                 animate: !1,
@@ -300,12 +300,17 @@
         }
 
         // ===== Phase 4 Uniform Node Type: Universal Node Engine =====
+        // sxResolveNode (2026-11-28): THE single node lookup — registry, then
+        // taxonomy search, then the given profile's imported children. Every
+        // module resolves nodes through here (or through sxNodeRecord below,
+        // which adds an all-imports scan) instead of copying the chain.
+        function sxResolveNode(id, c) {
+            if (!id) return void 0;
+            return sxNodeRegistry[id] || sxNodeById(id) || (c != null && typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
+        }
         function sxNodeRecord(id, profileId = sxActiveProfileId()) {
             if (!id) return null;
-            let rec = sxNodeRegistry[id] || sxNodeById(id);
-            if (!rec && typeof at !== "undefined" && at[profileId]) {
-                rec = at[profileId][id] || null;
-            }
+            let rec = sxResolveNode(id, profileId) || null;
             if (!rec && typeof sxCollectAllImports === "function") {
                 rec = sxCollectAllImports().find(x => x.id === id) || null;
             }
@@ -328,7 +333,7 @@
                 if (!rec) break;
                 let parentId = rec.parentId || null;
                 if (!parentId && rec.branch && "Category" !== rec.kind) {
-                    try { parentId = catId(rec.branch); } catch (_) {}
+                    try { parentId = catId(rec.branch); } catch (_) { __sxErrLog("02o1-node-engine:336", _); }
                 }
                 if (parentId && parentId !== curr && !seen.has(parentId)) {
                     ancestors.push(parentId);

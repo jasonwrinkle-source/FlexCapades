@@ -97,7 +97,7 @@
                     (document.body || document.documentElement).appendChild(mirror);
                 }
                 mirror.textContent = snapText;
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02l1-deknotter-clouds:100", e); }
         }
         // Q1 run observability (Phase Q1): per-phase wall-clock
         // budget for a DeKnotter run context. A single phase may run
@@ -289,7 +289,7 @@
                 dkCtx.lastBeatAt = now;
                 try {
                     ctl.onHeartbeat({ phase: dkCtx.phase, phaseElapsedMs: dkCtx.phaseStartedAt ? now - dkCtx.phaseStartedAt : 0, iterations: dkCtx.iterCount });
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02l1-deknotter-clouds:292", e); }
             }
         }
         // Scoped-solve context (Stage 3, T2): module-scoped state behind
@@ -486,7 +486,7 @@
                     sgInFlight = !1;
                     try {
                         __sxErrLog("layout-settle-guard", e);
-                    } catch (_) {}
+                    } catch (_) { __sxErrLog("02l1-deknotter-clouds:489", _); }
                 });
             }, 2e4);
         }
@@ -528,13 +528,13 @@
                 sgInFlight = !1;
                 try {
                     __sxErrLog("layout-settle-guard", e);
-                } catch (_) {}
+                } catch (_) { __sxErrLog("02l1-deknotter-clouds:531", _); }
             });
         }
         function blitStripArtifacts() {
             try {
                 In.querySelectorAll(":scope > .sx-blit-vault, :scope > .sx-blit-raster").forEach(el => el.remove());
-            } catch (_) {}
+            } catch (_) { __sxErrLog("02l1-deknotter-clouds:537", _); }
         }
         function blitEndSession() {
             const sess = blitSess;

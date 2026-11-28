@@ -47,7 +47,7 @@ var __sxAiByokCore = (function() {
   function getStoredOrInputKey(keyInput, provider) {
     var key = (keyInput ? keyInput.value : "").trim();
     if (!key) {
-      try { key = localStorage.getItem(getStorageKey(provider)) || ""; } catch (_) {}
+      try { key = localStorage.getItem(getStorageKey(provider)) || ""; } catch (_) { __sxErrLog("01b-ai-byok-core:50", _); }
     }
     return key.trim();
   }
@@ -66,7 +66,7 @@ var __sxAiByokCore = (function() {
             return m.name.replace(/^models\//, "");
           });
         }
-      } catch (_) {}
+      } catch (_) { __sxErrLog("01b-ai-byok-core:69", _); }
     }
     return (PROVIDER_CONFIG[provider] && PROVIDER_CONFIG[provider].defaultModels) || [];
   }
@@ -125,7 +125,7 @@ var __sxAiByokCore = (function() {
       if (ctx.keyInput) ctx.keyInput.value = saved;
       updateKeyUI(ctx.keyStatus, prov, Boolean(saved), ctx.emptyNoun);
       populateModelOptions(ctx.modelSelect, saved, prov, ctx.modelOpts);
-    } catch (_) {}
+    } catch (_) { __sxErrLog("01b-ai-byok-core:128", _); }
   }
 
   function bindKeyControls(ctx) {
@@ -171,7 +171,7 @@ var __sxAiByokCore = (function() {
     if (ctx.clearKeyBtn) {
       ctx.clearKeyBtn.addEventListener("click", function() {
         var prov = getActiveProvider(ctx.providerSelect);
-        try { localStorage.removeItem(getStorageKey(prov)); } catch (_) {}
+        try { localStorage.removeItem(getStorageKey(prov)); } catch (_) { __sxErrLog("01b-ai-byok-core:174", _); }
         if (ctx.keyInput) ctx.keyInput.value = "";
         updateKeyUI(ctx.keyStatus, prov, false, ctx.emptyNoun);
         populateModelOptions(ctx.modelSelect, "", prov, ctx.modelOpts);
@@ -287,7 +287,7 @@ var __sxAiByokCore = (function() {
 
       if (!response.ok) {
         var errJson = null;
-        try { errJson = await response.json(); } catch (_) {}
+        try { errJson = await response.json(); } catch (_) { __sxErrLog("01b-ai-byok-core:290", _); }
         var errMsg = errJson && errJson.error && errJson.error.message ? errJson.error.message : ("HTTP " + response.status);
         throw new Error(errMsg);
       }
@@ -319,7 +319,7 @@ var __sxAiByokCore = (function() {
                   hitTokenLimit = true;
                   if (statusEl) statusEl.textContent = "Stopped at the token budget — the output was cut short at the length limit.";
                 }
-              } catch (_) {}
+              } catch (_) { __sxErrLog("01b-ai-byok-core:322", _); }
             }
           }
         }
@@ -391,7 +391,7 @@ var __sxAiByokCore = (function() {
           if (!gResp.ok) {
             var responseText = await gResp.text();
             var gParsed = null;
-            try { gParsed = JSON.parse(responseText); } catch (_) {}
+            try { gParsed = JSON.parse(responseText); } catch (_) { __sxErrLog("01b-ai-byok-core:394", _); }
             var gErrMsg = gParsed && gParsed.error && gParsed.error.message ? gParsed.error.message : ("HTTP " + gResp.status);
             lastErrorMsg = gErrMsg;
 
@@ -435,7 +435,7 @@ var __sxAiByokCore = (function() {
                       hitTokenLimit = true;
                       if (statusEl) statusEl.textContent = "Stopped at the token budget — the output was cut short at the length limit.";
                     }
-                  } catch (_) {}
+                  } catch (_) { __sxErrLog("01b-ai-byok-core:438", _); }
                 }
               }
             }
@@ -483,13 +483,13 @@ var __sxAiByokCore = (function() {
         await navigator.clipboard.writeText(text);
         copied = true;
       }
-    } catch (_) {}
+    } catch (_) { __sxErrLog("01b-ai-byok-core:486", _); }
     if (!copied && fallbackInputEl && typeof fallbackInputEl.select === "function") {
       try {
         fallbackInputEl.select();
         document.execCommand("copy");
         copied = true;
-      } catch (_) {}
+      } catch (_) { __sxErrLog("01b-ai-byok-core:492", _); }
     }
     if (copied && buttonEl) {
       buttonEl.textContent = flashLabel;

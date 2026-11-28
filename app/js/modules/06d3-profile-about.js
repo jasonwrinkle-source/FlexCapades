@@ -552,7 +552,7 @@
                     var e = list0[k] || {};
                     if (e.rosterKey === rosterKey) rosterNames[String(e.name || "").trim().toLowerCase()] = true;
                 });
-            } catch (err) { /* roster membership read failed: treat all as new */ }
+            } catch (err) { /* roster membership read failed: treat all as new */ __sxErrLog("06d3-profile-about:555", err); }
             var savedN = 0, updatedN = 0, blocked = [], failed = [], skipped = [];
             var lastGate = null;
             loaded.forEach(function (p) {
@@ -599,7 +599,7 @@
                     document.body.appendChild(a);
                     a.click();
                     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
-                } catch (err) { /* the roster is saved even if the download fails */ }
+                } catch (err) { /* the roster is saved even if the download fails */ __sxErrLog("06d3-profile-about:602", err); }
             }
             var parts = [];
             if (savedN) parts.push(savedN + " added");
@@ -611,7 +611,7 @@
             if (failed.length) msg += " " + failed.length + " could not be saved — browser storage may be full.";
             if (skipped.length) msg += " " + skipped.length + " skipped (no ratings).";
             sxShowStatusToast(msg, (blocked.length || failed.length || skipped.length) ? { tone: "error" } : {});
-            try { if (typeof api.refresh === "function") api.refresh(); } catch (err) { /* menu rebuild is best-effort */ }
+            try { if (typeof api.refresh === "function") api.refresh(); } catch (err) { /* menu rebuild is best-effort */ __sxErrLog("06d3-profile-about:614", err); }
             sxSyncLocalSampleBtn();
             sxMarkLoadedSamples();
         }
@@ -634,7 +634,7 @@
                             return;
                         }
                     }
-                } catch (err) { /* a gate failure must not block a remove */ }
+                } catch (err) { /* a gate failure must not block a remove */ __sxErrLog("06d3-profile-about:637", err); }
             }
             var removedName;
             try { removedName = api.remove(sxLocalSampleSkin(), key); } catch (err) { removedName = false; }

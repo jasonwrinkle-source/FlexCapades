@@ -3,6 +3,11 @@
 __sxInit(function () {
 (function () {
   var storageKey = "sexcapades_2x_remembered_profiles";
+  // Profile storage schema version (2026-11-28): every payload written
+  // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
+  // through migrateStoredProfilePayload, which is THE place future format
+  // changes hang their migrations (one case per version step).
+  var PROFILE_STORAGE_VERSION = 1;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -18,10 +23,26 @@ __sxInit(function () {
   var storageEverLoaded = false;
   var isRestoring = false;
 
+  function migrateStoredProfilePayload(payload) {
+    if (!payload || typeof payload !== "object") return payload;
+    var v = typeof payload.v === "number" ? payload.v : 0;
+    if (v > PROFILE_STORAGE_VERSION) return payload; // written by a newer build; leave it alone
+    while (v < PROFILE_STORAGE_VERSION) {
+      if (v === 0) {
+        // v0 -> v1: pre-version payloads were either the v1 wrapper without
+        // the stamp, or a bare profiles map. Normalize both to the wrapper.
+        if (!payload.profiles) payload = { profiles: payload };
+        payload.v = 1;
+      }
+      v = payload.v;
+    }
+    return payload;
+  }
+
   function readStoredProfilePayload() {
     try {
       var stored = localStorage.getItem(storageKey);
-      return (stored && JSON.parse(stored)) || null;
+      return migrateStoredProfilePayload((stored && JSON.parse(stored)) || null);
     } catch (error) {
       if (typeof __sxErrLog === "function") __sxErrLog("profile-storage", error);
       return null;
@@ -128,7 +149,7 @@ __sxInit(function () {
       var api = profilesApi();
       var activeId = api && typeof api.getActiveId === "function" ? api.getActiveId() : null;
       localStorage.setItem(storageKey, JSON.stringify({
-        v: 1,
+        v: PROFILE_STORAGE_VERSION,
         savedAt: Date.now(),
         activeProfileId: activeId,
         profiles: profiles
@@ -404,7 +425,7 @@ __sxInit(function () {
     delete stored[profileId];
     try {
       if (Object.keys(stored).length) {
-        localStorage.setItem(storageKey, JSON.stringify({ v: 1, savedAt: Date.now(), profiles: stored }));
+        localStorage.setItem(storageKey, JSON.stringify({ v: PROFILE_STORAGE_VERSION, savedAt: Date.now(), profiles: stored }));
       } else {
         localStorage.removeItem(storageKey);
       }

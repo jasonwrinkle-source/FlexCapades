@@ -903,7 +903,7 @@
             try {
                 const sxGlanceRings = In && In.querySelector(".center-glance-rings");
                 sxGlanceRings && In.appendChild(sxGlanceRings);
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03e4-paint-generator:906", _); }
             try {
                 blitPaintEnd(scKeep, scSeg);
             } catch (_) {
@@ -920,5 +920,5 @@
                     sxActiveVaultProfileId = activeId;
                     sxSaveWarmBootCache(activeId);
                 }
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03e4-paint-generator:923", _); }
         }

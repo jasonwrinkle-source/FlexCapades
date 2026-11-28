@@ -207,7 +207,7 @@
             return Math.max(lo, Math.min(hi, v));
         }
         function sxMeta(id, profiles) {
-            let m = sxNodeRegistry[id] || sxNodeById(id) || null;
+            let m = sxResolveNode(id) || null;
             if (!m && profiles) for (let k = 0; k < profiles.length; k++) {
                 const c = (profiles[k].importedChildren || {})[id];
                 if (c) { m = c; break; }

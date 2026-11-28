@@ -821,7 +821,7 @@
                         un.set(sxResolveTopicId(e), "all"), on.add(sxResolveTopicId(e));
                     });
                 }), Ct = !1, sxRenderProfileTabs(), sxRequestMapPaint(), sxApplyMapFit();
-            } catch (_) {}
+            } catch (_) { __sxErrLog("06d-profile-sheet:824", _); }
         };
         window.__SX_RESTORE_VIEWPORT_PROFILES = function (incomingSkinId) {
             try {
@@ -838,7 +838,7 @@
                    — Js's own Jw runs before the set is re-applied, so
                    without this the bowtie/circle-dot buttons stay gone. */
                 sxRenderProfileTabs();
-            } catch (_) {}
+            } catch (_) { __sxErrLog("06d-profile-sheet:841", _); }
         };
         function sxAllocateProfileId(e) {
             const t = "profile-" + (sxSlugifyLabel(e) || "untitled");

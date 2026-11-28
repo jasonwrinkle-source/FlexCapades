@@ -103,7 +103,7 @@
           ownInst = gwLib.init(params); inst = ownInst;
         }
         var samples = gwLib.encode(inst, String(payload), 4, 20);
-        if (ownInst !== null && ownInst !== undefined) { try { gwLib.free(ownInst); } catch (e) {} }
+        if (ownInst !== null && ownInst !== undefined) { try { gwLib.free(ownInst); } catch (e) { __sxErrLog("03-guide:106", e); } }
         if (!samples || !samples.length) { gwTxDiag = "encode returned no samples"; return resolve(false); }
         /* This ggwave build returns the waveform as an Int8Array of raw
            float32 bytes (a view into the WASM heap), not a Float32Array —

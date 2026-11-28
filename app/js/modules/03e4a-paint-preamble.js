@@ -36,15 +36,15 @@
                     r.set(e.dataset.layoutKey, { x: Number(e.dataset.layoutX), y: Number(e.dataset.layoutY) });
                     sxPrevGroups.push(e);
                 });
-            } catch (_) {}
-            try { sxVaultCaptureCurrent(); } catch (_) {}
+            } catch (_) { __sxErrLog("03e4a-paint-preamble:39", _); }
+            try { sxVaultCaptureCurrent(); } catch (_) { __sxErrLog("03e4a-paint-preamble:40", _); }
             // Icons follow interest (2026-11-22): line topics and the
             // category/subcategory rollups read the (n+1) intensity,
             // which is seeded from the derivation once per profile.
             // Run the seeder before painting so a freshly loaded
             // profile's discs are colored on first paint, not only
             // after a sheet has been opened.
-            try { "function" == typeof sxSeedProfileIntensities && sxSeedProfileIntensities(sxActiveProfileId()); } catch (_) {}
+            try { "function" == typeof sxSeedProfileIntensities && sxSeedProfileIntensities(sxActiveProfileId()); } catch (_) { __sxErrLog("03e4a-paint-preamble:47", _); }
             const scT0 = performance.now();
             ki && (t.clear(ki), ki = 0), sxCancelPoseTween(), sxCancelZoomFrame(), sxClearLayoutMotion(), window.__sxLoad && window.__sxLoad(5 /* F5 checkpoint contract (at __sxProgressWidget in index.html): displayed band value — render start */);
             // Blit session (P3) paint-top gate: end the session
@@ -234,7 +234,7 @@
             // preserved interim capsule layer over the cleared map
             // layer; the markup install below removes it in the
             // same step that lands the full paint.
-            if (sxCapsuleKeep && !sxCapsuleKeep.isConnected) try { In.appendChild(sxCapsuleKeep); } catch (_) {}
+            if (sxCapsuleKeep && !sxCapsuleKeep.isConnected) try { In.appendChild(sxCapsuleKeep); } catch (_) { __sxErrLog("03e4a-paint-preamble:237", _); }
             yield;
             sxCollectAllImports().forEach(e => {
                 sxNodeRegistry[e.id] = e;

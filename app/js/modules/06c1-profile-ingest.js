@@ -227,7 +227,7 @@
                 return cur && "object" == typeof cur ? cur[flank] : void 0;
             };
             const getTopicName = id => {
-                const item = sxNodeRegistry[id] || sxNodeById(id) || (at[c] || {})[id];
+                const item = sxResolveNode(id, c);
                 return (item && (item.label || item.name)) || id;
             };
             Object.entries(ratings).forEach(([origId, rating]) => {
@@ -242,7 +242,7 @@
                 if (id !== "xqu0047" || isQuestProfile) id = migrateNodeKey(id);
                 if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) {
                     if (typeof window.__SX_SKIN_LAYOUT_SYNC === "function") {
-                        try { window.__SX_SKIN_LAYOUT_SYNC(); } catch (_) {}
+                        try { window.__SX_SKIN_LAYOUT_SYNC(); } catch (_) { __sxErrLog("06c1-profile-ingest:245", _); }
                     }
                     if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) return;
                 }
@@ -680,6 +680,27 @@
                 merged.length > 16 && noteDropped(id, "notes", merged.slice(16), "value"), capped.length && (tt[c][id] = capped);
             });
         }
+        // ---- Import core (2026-11-28): the shared first steps of every
+        // importer (06b FetLife, 06c1 ingest, 06c2 converter, 06e KinkTest).
+        // Term normalization and label probing live here, in the ingest
+        // module all importers feed, instead of inside one importer.
+        function sxNormalizeTermText(e) {
+            return String(e || "").toLowerCase().replace(/&/g, " and ").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+        }
+        function sxStemFetishTokens(e) {
+            const t = new Set([ "a", "an", "and", "the", "play", "roleplay", "kink", "fetish", "fantasy", "bondage", "sex", "sexual", "role", "roles" ]);
+            return sxNormalizeTermText(e).split(" ").filter(e => e && !t.has(e)).map(e => e.replace(/(?:ing|ed|es|s)$/, "")).filter(Boolean);
+        }
+        // Probe a normalized-label map with a raw import label: exact
+        // normalized hit first, then the parenthetical-stripped variant.
+        // Returns { t, n, i, hit } so callers can run their own fallbacks
+        // (plural/space variants, regex tables) on the same n/i.
+        function sxImportProbe(map, e) {
+            const t = sxCleanImportLabelText(e), n = sxNormalizeTermText(t);
+            if (map && map[n]) return { t: t, n: n, i: n, hit: map[n] };
+            const i = sxNormalizeTermText(t.replace(/\([^)]*\)/g, " "));
+            return { t: t, n: n, i: i, hit: map && map[i] ? map[i] : null };
+        }
         function sxCheckSkinCompatibility(e) {
             if (!e || typeof e !== "object") return;
             const curSkin = (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades";
@@ -796,7 +817,7 @@
             const p = Object.prototype.hasOwnProperty.call(e, "importAttention");
             e.importAttention && "object" == typeof e.importAttention && [ "nodes", "newest" ].forEach(nm => {
                 Array.isArray(e.importAttention[nm]) && e.importAttention[nm].forEach(id => {
-                    if ("string" != typeof id || sxNodeRegistry[id] || sxNodeById(id) || a[id]) return;
+                    if ("string" != typeof id || sxResolveNode(id) || a[id]) return;
                     noteDropped(id, "importAttention", id);
                 });
             }), e.droppedKeys = parked.concat(dropped), droppedKeyRecords[c] = e.droppedKeys, n.quiet || !0 === e.sampleProfile || showImportResultDialog(o, Object.keys(vt[c]).length, dropped, retired);

@@ -135,7 +135,7 @@
         var pendingHeat = gwPendingHeatValue;
         gwPendingCfgKey = "";
         gwPendingHeatValue = null;
-        if (gwPendingCfgTimer) { try { SexcapadesRuntime.TimerManager.clear(gwPendingCfgTimer); } catch (e) {} gwPendingCfgTimer = null; }
+        if (gwPendingCfgTimer) { try { SexcapadesRuntime.TimerManager.clear(gwPendingCfgTimer); } catch (e) { __sxErrLog("02-watch-link:138", e); } gwPendingCfgTimer = null; }
         if (typeof pendingHeat === "number" && isFinite(pendingHeat)) {
           gwCfgSetStatus("Setup confirmed by " + confirmedKey + ". Syncing heat in 1.5s…");
           var delayTimer = (window.SexcapadesRuntime && SexcapadesRuntime.TimerManager && SexcapadesRuntime.TimerManager.setTimeout) ? SexcapadesRuntime.TimerManager.setTimeout : setTimeout;
@@ -295,7 +295,7 @@
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { if (gwSpeechStatus) gwSpeechStatus.textContent = "Speech recognition is not available in this browser — type the activity instead. Nothing is recorded either way."; if (gwActivityInput) gwActivityInput.focus(); return; }
     try {
-      if (gwRecognition) { try { gwRecognition.stop(); } catch (e) {} }
+      if (gwRecognition) { try { gwRecognition.stop(); } catch (e) { __sxErrLog("02-watch-link:298", e); } }
       gwRecognition = new SR();
       gwRecognition.lang = "en-US"; gwRecognition.interimResults = false; gwRecognition.maxAlternatives = 1;
       gwRecognition.onresult = function (ev) {
@@ -341,7 +341,7 @@
     if (gwInstance && gwLib) return Promise.resolve(true);
     if (!gwLibPromise) {
       gwLibPromise = new Promise(function (resolve) {
-        if (typeof window.ggwave_factory !== "function") { try { gwTxDiag = "ggwave factory missing"; } catch (e) {} resolve(false); return; }
+        if (typeof window.ggwave_factory !== "function") { try { gwTxDiag = "ggwave factory missing"; } catch (e) { __sxErrLog("02-watch-link:344", e); } resolve(false); return; }
         window.ggwave_factory().then(function (lib) {
           try {
             if (lib.disableLog) lib.disableLog();
@@ -354,7 +354,7 @@
     return gwLibPromise.then(function (ok) {
       if (!ok || !gwLib) return false;
       try {
-        if (gwInstance) { try { gwLib.free(gwInstance); } catch (e) {} gwInstance = null; }
+        if (gwInstance) { try { gwLib.free(gwInstance); } catch (e) { __sxErrLog("02-watch-link:357", e); } gwInstance = null; }
         var params = gwLib.getDefaultParameters();
         params.sampleRateInp = sampleRate;
         params.sampleRateOut = sampleRate;
@@ -368,10 +368,10 @@
     if (!force && gwTransientListen === false && guidePlay.on) return;
     gwTransientListen = false;
     gwAudio.on = false;
-    if (gwAudio.processor) { try { gwAudio.processor.disconnect(); } catch (e) {} gwAudio.processor.onaudioprocess = null; gwAudio.processor = null; }
-    if (gwAudio.stream) { try { gwAudio.stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) {} }); } catch (e) {} gwAudio.stream = null; }
-    if (gwAudio.ctx) { try { gwAudio.ctx.close(); } catch (e) {} gwAudio.ctx = null; }
-    if (gwLib && gwInstance !== null && gwInstance !== undefined) { try { gwLib.free(gwInstance); } catch (e) {} gwInstance = null; }
+    if (gwAudio.processor) { try { gwAudio.processor.disconnect(); } catch (e) { __sxErrLog("02-watch-link:371", e); } gwAudio.processor.onaudioprocess = null; gwAudio.processor = null; }
+    if (gwAudio.stream) { try { gwAudio.stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) { __sxErrLog("02-watch-link:372", e); } }); } catch (e) { __sxErrLog("02-watch-link:372", e); } gwAudio.stream = null; }
+    if (gwAudio.ctx) { try { gwAudio.ctx.close(); } catch (e) { __sxErrLog("02-watch-link:373", e); } gwAudio.ctx = null; }
+    if (gwLib && gwInstance !== null && gwInstance !== undefined) { try { gwLib.free(gwInstance); } catch (e) { __sxErrLog("02-watch-link:374", e); } gwInstance = null; }
     if (gwListenBtn) gwListenBtn.textContent = "Start listening";
     if (reason) gwSetStatus(reason);
   }
@@ -388,8 +388,8 @@
       var ctx = new AC();
       return gwEnsureDecoder(ctx.sampleRate).then(function (ok) {
         if (!ok) {
-          try { stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) {} }); } catch (e) {}
-          try { ctx.close(); } catch (e) {}
+          try { stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) { __sxErrLog("02-watch-link:391", e); } }); } catch (e) { __sxErrLog("02-watch-link:391", e); }
+          try { ctx.close(); } catch (e) { __sxErrLog("02-watch-link:392", e); }
           gwSetStatus("The ggwave decoder could not load on this device, so the listener cannot run.");
           return false;
         }
@@ -561,7 +561,7 @@
   }
   function bleForgetWiring() {
     if (ble.timer) { clearTimeout(ble.timer); ble.timer = null; }
-    if (ble.device) { try { ble.device.removeEventListener("gattserverdisconnected", bleOnDisconnect); } catch (e) {} }
+    if (ble.device) { try { ble.device.removeEventListener("gattserverdisconnected", bleOnDisconnect); } catch (e) { __sxErrLog("02-watch-link:564", e); } }
   }
   /* Outbound pulse path: resolves true only when the write actually
      completed, null when BLE is not connected (nothing claimed), false
@@ -700,7 +700,7 @@
     gwHeatStatusEl = heatStatusEl || null;
     gwPendingCfgKey = key;
     gwPendingHeatValue = (typeof heatValue === "number" && isFinite(heatValue)) ? heatValue : null;
-    if (gwPendingCfgTimer) { try { SexcapadesRuntime.TimerManager.clear(gwPendingCfgTimer); } catch (e) {} gwPendingCfgTimer = null; }
+    if (gwPendingCfgTimer) { try { SexcapadesRuntime.TimerManager.clear(gwPendingCfgTimer); } catch (e) { __sxErrLog("02-watch-link:703", e); } gwPendingCfgTimer = null; }
 
     /* Transmit outgoing CFG first; do NOT arm mic until outgoing sound finishes to avoid acoustic collision */
     gwSendBoth(payload).then(function (res) {
@@ -766,7 +766,7 @@
       var saved = false;
       if (typeof api.isSample === "function" && api.isSample(k)) saved = true;
       if (!saved && typeof api.isDirty === "function" && !api.isDirty(k)) saved = true;
-      if (!saved) { try { var stored = JSON.parse(window.localStorage.getItem("sexcapades_2x_remembered_profiles") || "{}"); if (stored && stored.profiles && stored.profiles[k]) saved = true; } catch (e) {} }
+      if (!saved) { try { var stored = JSON.parse(window.localStorage.getItem("sexcapades_2x_remembered_profiles") || "{}"); if (stored && stored.profiles && stored.profiles[k]) saved = true; } catch (e) { __sxErrLog("02-watch-link:769", e); } }
       return saved ? gwKeyFromId(rawId) : "";
     } catch (e) { __sxErrLog("heat-watch-guard", e); return ""; }
   }
@@ -780,7 +780,7 @@
   }
   document.addEventListener("click", function (ev) {
     var t = ev.target && ev.target.closest ? ev.target.closest("[data-profile-heat]") : null;
-    if (t) { gwHeatLastKey = t.getAttribute("data-profile-heat") || ""; try { SexcapadesRuntime.TimerManager.setTimeout(gwHeatSyncOffer, 80); } catch (e) {} }
+    if (t) { gwHeatLastKey = t.getAttribute("data-profile-heat") || ""; try { SexcapadesRuntime.TimerManager.setTimeout(gwHeatSyncOffer, 80); } catch (e) { __sxErrLog("02-watch-link:783", e); } }
   }, true);
   var gwHeatPopEl = SexcapadesRuntime.DOM.byId("heatPopover");
   if (gwHeatPopEl && typeof window.MutationObserver === "function") { try { new MutationObserver(function () { gwHeatSyncOffer(); }).observe(gwHeatPopEl, { attributes: true, attributeFilter: ["hidden"] }); } catch (e) { __sxErrLog("heat-watch-observe", e); } }

@@ -156,8 +156,8 @@ async function diagPause(code, label, extra, diagAcceptCtx, opts, diagSnapshotFn
             const snap = (diagSnapshotFn || diagSnapshot)(code, label, extra, name, tax, diagAcceptCtx, diagCaptureFields);
             (report.diag || (report.diag = [])).push(snap);
             dkLog.push({ type: "anneal-diag", code: code, phase: snap.phase, branch: name, text: snap.text });
-            try { console.log("[" + code + "] " + snap.text, snap); } catch (e) {}
-            try { await opts.onDiagPause(snap); } catch (e) {}
+            try { console.log("[" + code + "] " + snap.text, snap); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:159", e); }
+            try { await opts.onDiagPause(snap); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:160", e); }
         }
 async function throwBracketPoint(code, throwBracketFullPaintFn, throwBracketSnapshotFn, opts, name, dkPaintedNodeCentreFn, tax, report) {
             const stamp = code + ":first-throw";
@@ -165,13 +165,13 @@ async function throwBracketPoint(code, throwBracketFullPaintFn, throwBracketSnap
             const paintInfo = await (throwBracketFullPaintFn || throwBracketFullPaint)(stamp, name, dkPaintedNodeCentreFn || dkPaintedNodeCentre, tax);
             const snap = (throwBracketSnapshotFn || throwBracketSnapshot)(code, label, stamp, paintInfo, name, tax, report);
             if ("THROW-BEFORE" === code) throwBracketBefore = snap;
-            if (opts && "function" == typeof opts.onThrowBracketPause) { try { await opts.onThrowBracketPause(snap); } catch (e) {} }
+            if (opts && "function" == typeof opts.onThrowBracketPause) { try { await opts.onThrowBracketPause(snap); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:168", e); } }
             return snap;
         }
 async function focusThrowedActiveNode(name) {
             try {
                 if (window.sxPaintPromise) {
-                    try { await window.sxPaintPromise; } catch (_) {}
+                    try { await window.sxPaintPromise; } catch (_) { __sxErrLog("02n1-deknotter-diagnostics:174", _); }
                 }
                 await yieldNow();
                 if (typeof window.__sxFocusApproximatedBranch === "function") {
@@ -207,7 +207,7 @@ async function focusThrowedActiveNode(name) {
                 } finally {
                     setTimeout(() => { window.__sxNoCameraAnim = false; }, 50);
                 }
-            } catch (_) {}
+            } catch (_) { __sxErrLog("02n1-deknotter-diagnostics:210", _); }
         }
 function diagText(snap) {
             const f = v => null == v ? "\u2014" : String(v);
@@ -238,7 +238,7 @@ function diagCaptureView() {
                 if (scene) view.sceneTransform = scene.getAttribute("transform");
                 const bbEl = layer || scene;
                 if (bbEl && "function" == typeof bbEl.getBBox) { const bb = bbEl.getBBox(); view.bbox = { x: diagRound(bb.x), y: diagRound(bb.y), width: diagRound(bb.width), height: diagRound(bb.height) }; }
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:241", e); }
             return view;
         }
 function witnessJudge(event, phase, trippingLabel, beforeFrame, afterFrame, witnessThrown, WITNESS_EPS, WITNESS_ONE_STEP, report) {
@@ -270,7 +270,7 @@ function dkPaintedNodeCentre(key) {
                             }
                         }
                     }
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:273", e); }
                 try {
                     const path = el.querySelector(":scope > .topic-stem, :scope > .concept-hit");
                     const d = path && path.getAttribute("d");
@@ -281,7 +281,7 @@ function dkPaintedNodeCentre(key) {
                             if (Number.isFinite(ex) && Number.isFinite(ey)) return { x: ex, y: ey, source: "stem-endpoint" };
                         }
                     }
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:284", e); }
                 return null;
             } catch (e) { return null; }
         }
@@ -319,11 +319,11 @@ function diagCamera() {
                 if ("number" == typeof $p && Number.isFinite($p)) cam.scale = $p;
                 if ("number" == typeof Ep && Number.isFinite(Ep)) cam.tx = Ep;
                 if ("number" == typeof Ap && Number.isFinite(Ap)) cam.ty = Ap;
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:322", e); }
             if (null == cam.scale || null == cam.tx || null == cam.ty) try {
                 const vp = document.getElementById("viewport"), tr = vp ? vp.getAttribute("transform") : null, m = tr ? /translate\(\s*([-\d.eE+]+)[ ,]+([-\d.eE+]+)\s*\)\s*scale\(\s*([-\d.eE+]+)\s*\)/.exec(tr) : null;
                 if (m) { if (null == cam.tx) cam.tx = Number(m[1]); if (null == cam.ty) cam.ty = Number(m[2]); if (null == cam.scale) cam.scale = Number(m[3]); }
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:326", e); }
             return { scale: diagRound(cam.scale), tx: diagRound(cam.tx), ty: diagRound(cam.ty) };
         }
 function diagHubIdentity(name) {
@@ -337,7 +337,7 @@ function diagHubIdentity(name) {
                     const lab = grp.querySelector(".category-label");
                     out.hasTextPath = !!(lab && lab.querySelector("textPath"));
                 }
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:340", e); }
             return out;
         }
 function witnessPaintedJudge(transition, operation, beforeG, afterG, witnessThrown, WITNESS_ONE_STEP, WITNESS_EPS) {
@@ -359,7 +359,7 @@ function witnessPaintedJudge(transition, operation, beforeG, afterG, witnessThro
 async function throwBracketFullPaint(stamp, name, dkPaintedNodeCentreFn, tax) {
             let preHub = null;
             const nodeCentre = dkPaintedNodeCentreFn || dkPaintedNodeCentre;
-            try { const pre = dkPaintedGeometry("throwbracket-pre:" + stamp, name, nodeCentre, tax, dkPaintedStemSeg); preHub = pre ? pre.branchPt : null; } catch (e) {}
+            try { const pre = dkPaintedGeometry("throwbracket-pre:" + stamp, name, nodeCentre, tax, dkPaintedStemSeg); preHub = pre ? pre.branchPt : null; } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:362", e); }
             let mode = "skipped-no-capture";
             try {
                 const allNames = new Set(h.map(b => b.name)), cap = scCaptureFrozen(allNames), centres = scCaptureDeliveredCenters(allNames, { paintComposition: !0 });
@@ -372,28 +372,28 @@ async function throwBracketFullPaint(stamp, name, dkPaintedNodeCentreFn, tax) {
                     try {
                         if (paintRes && "function" == typeof paintRes.then) await Promise.race([ paintRes, new Promise(r => setTimeout(r, 900)) ]);
                         else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => setTimeout(r, 900)) ]);
-                    } catch (e) {}
+                    } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:375", e); }
                     try { blitSess && blitEndSession(); } catch (e) { __sxErrLog("layout-throwbracket-paint-blit-end", e); }
                 }
-            } catch (e) { try { scCtx = null, sgHoldBlitStart = !1; } catch (_) {} }
+            } catch (e) { try { scCtx = null, sgHoldBlitStart = !1; } catch (_) { __sxErrLog("02n1-deknotter-diagnostics:378", _); } }
             return { mode: mode, prePaintHubSeat: preHub };
         }
 function diagRegistrySnapshot(stamp, ordinal, phaseName, patch, record, now, prevCloud, dk, name, tax, report) {
             const fit = (() => { try { return dk.fitTargets(); } catch (e) { return {}; } })();
             let sec = null;
-            try { sec = (dkLastBranches || []).find(s => s && s.entry && s.entry.branch && s.entry.branch.name === name) || null; } catch (e) {}
+            try { sec = (dkLastBranches || []).find(s => s && s.entry && s.entry.branch && s.entry.branch.name === name) || null; } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:384", e); }
             const rows = [];
             tax.subLabels.forEach(l => {
                 const key = "subcat|" + name + "|" + l;
                 let solveR = null;
-                try { const t = sec && (sec.topics || []).find(t => t && t.topic && t.topic.isSubcategory && t.topic.label === l); if (t && null != t.cloudRadius) solveR = diagRound(t.cloudRadius); } catch (e) {}
+                try { const t = sec && (sec.topics || []).find(t => t && t.topic && t.topic.isSubcategory && t.topic.label === l); if (t && null != t.cloudRadius) solveR = diagRound(t.cloudRadius); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:389", e); }
                 const ovW = patch && patch.subcatOverrides && patch.subcatOverrides[l] && null != patch.subcatOverrides[l].length ? diagRound(patch.subcatOverrides[l].length) : mn.subcatOverrides && mn.subcatOverrides[l] && null != mn.subcatOverrides[l].length ? diagRound(mn.subcatOverrides[l].length) : null;
                 rows.push({ key: key, label: l, fitTargetSet: null != fit[key] ? diagRound(fit[key]) : null, overrideWritten: ovW, solveRadius: solveR, deliveredRadius: diagRound(now && now.items ? now.items[key] : null), composedSegment: diagRound(now && now.items ? now.items[key] : null) });
             });
             const gateTol = null != prevCloud && null != record.cloud && Number.isFinite(prevCloud) && Number.isFinite(record.cloud) ? SX_SCORE.GATE_TOL : null;
             const gate = { prev: diagRound(prevCloud), cloud: diagRound(record.cloud), tolerance: diagRound(gateTol), threshold: null != gateTol && null != prevCloud ? diagRound(prevCloud + gateTol) : null, verdict: null == gateTol || null == record.cloud ? "n/a" : record.cloud > prevCloud + gateTol ? "trip" : "pass" };
             let onsetReading = null;
-            try { const m = "function" == typeof window.__sxCrossingMeasure ? window.__sxCrossingMeasure() : null, v = m && m.clouds ? Number(m.clouds[name]) : NaN; onsetReading = Number.isFinite(v) ? diagRound(v) : null; } catch (e) {}
+            try { const m = "function" == typeof window.__sxCrossingMeasure ? window.__sxCrossingMeasure() : null, v = m && m.clouds ? Number(m.clouds[name]) : NaN; onsetReading = Number.isFinite(v) ? diagRound(v) : null; } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:396", e); }
             const onsetBase = report.onset && null != report.onset.baseline ? report.onset.baseline : null;
             const onset = { baseline: diagRound(onsetBase), reading: onsetReading, margin: null, verdict: "n/a" };
             const entry = { type: "registry-snapshot", stageStamp: stamp, runPhaseOrdinal: ordinal, phase: phaseName, branch: name, cloud: diagRound(record.cloud), gate: gate, onset: onset, subs: rows };
@@ -403,7 +403,7 @@ function diagRegistrySnapshot(stamp, ordinal, phaseName, patch, record, now, pre
 async function diagOnDemandPaint(stamp, paintOrdinal, phaseName, name, dkPaintedNodeCentreFn, tax, report) {
             let preHub = null;
             const nodeCentre = dkPaintedNodeCentreFn || dkPaintedNodeCentre;
-            try { const pre = dkPaintedGeometry("ondemand-pre:" + stamp, name, nodeCentre, tax, dkPaintedStemSeg); preHub = pre ? pre.branchPt : null; } catch (e) {}
+            try { const pre = dkPaintedGeometry("ondemand-pre:" + stamp, name, nodeCentre, tax, dkPaintedStemSeg); preHub = pre ? pre.branchPt : null; } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:406", e); }
             let mode = "skipped-no-capture";
             try {
                 const allNames = new Set(h.map(b => b.name)), cap = scCaptureFrozen(allNames), centres = scCaptureDeliveredCenters(allNames, { paintComposition: !0 });
@@ -416,17 +416,17 @@ async function diagOnDemandPaint(stamp, paintOrdinal, phaseName, name, dkPainted
                     try {
                         if (paintRes && "function" == typeof paintRes.then) await Promise.race([ paintRes, new Promise(r => setTimeout(r, 900)) ]);
                         else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => setTimeout(r, 900)) ]);
-                    } catch (e) {}
+                    } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:419", e); }
                     try { blitSess && blitEndSession(); } catch (e) { __sxErrLog("layout-ondemand-paint-blit-end", e); }
                 }
-            } catch (e) { try { scCtx = null, sgHoldBlitStart = !1; } catch (_) {} }
+            } catch (e) { try { scCtx = null, sgHoldBlitStart = !1; } catch (_) { __sxErrLog("02n1-deknotter-diagnostics:422", _); } }
             let painted = null;
-            try { painted = dkPaintedGeometry("ondemand:" + stamp, name, nodeCentre, tax, dkPaintedStemSeg); } catch (e) {}
+            try { painted = dkPaintedGeometry("ondemand:" + stamp, name, nodeCentre, tax, dkPaintedStemSeg); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:424", e); }
             const stored = dkDeliveredRadii(name), view = diagCaptureView(), cam = diagCamera(), subs = {};
             if (painted && painted.subs) Object.keys(painted.subs).forEach(l => { subs[l] = { seg: painted.subs[l].seg, absR: painted.subs[l].absR, stored: diagRound(stored.items ? stored.items["subcat|" + name + "|" + l] : null) }; });
             const rec = { type: "ondemand-full-paint", stageStamp: stamp, runPhaseOrdinal: paintOrdinal, phase: phaseName, branch: name, mode: mode, opClass: "anneal-closing-paint", bbox: view.bbox, viewBox: view.viewBox, storedBranchRadius: diagRound(stored.branch), paintedBranchPt: painted ? painted.branchPt : null, branchRadius: painted && painted.branchPt ? diagRound(Math.hypot(painted.branchPt.x - pr.centerX, painted.branchPt.y - pr.centerY)) : null, subs: subs, prePaintHubSeat: preHub, camera: cam, atChicago: new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }) };
             (report.onDemandPaints || (report.onDemandPaints = [])).push(rec), dkLog.push(rec);
-            try { console.log("[ANNEAL-ONDEMAND-PAINT] " + stamp + " \u00b7 " + phaseName + " \u00b7 mode " + mode + " \u00b7 bbox " + (view.bbox ? view.bbox.width + "\u00d7" + view.bbox.height : "\u2014"), rec); } catch (e) {}
+            try { console.log("[ANNEAL-ONDEMAND-PAINT] " + stamp + " \u00b7 " + phaseName + " \u00b7 mode " + mode + " \u00b7 bbox " + (view.bbox ? view.bbox.width + "\u00d7" + view.bbox.height : "\u2014"), rec); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:429", e); }
             return rec;
         }
 function diag00Capture(pre, name, tax, report, snapshot) {
@@ -453,7 +453,7 @@ function diag00Capture(pre, name, tax, report, snapshot) {
                     fieldCount = centres.captureFields.size;
                     centres.captureFields.forEach((fld, k) => { if (fld && fld.branch) perBranchCounts[fld.branch] = (perBranchCounts[fld.branch] || 0) + 1; if (fld && fld.branch === name) captureItems[k] = fld; });
                 }
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:456", e); }
             captureLines.push("capture fields at DIAG-00 (paintComposition, all branches): " + (fieldCount ? fieldCount + " items captured \u00b7 " + Object.keys(captureItems).length + " on this branch \u00b7 per-branch " + Object.keys(perBranchCounts).map(bn => bn + " " + perBranchCounts[bn]).join(", ") : "unavailable"));
             Object.keys(subs).forEach(l => {
                 const f = Object.keys(captureItems).map(k => captureItems[k]).find(v => v && "subcat" === v.kind && v.label === l), cf = v => null == v || !Number.isFinite(Number(v)) ? "\u2014" : String(Math.round(1e5 * Number(v)) / 1e5);
@@ -470,7 +470,7 @@ function diag00Capture(pre, name, tax, report, snapshot) {
             (report.diag || (report.diag = [])).push(snap), report.diag00 = snap;
             dkLog.push({ type: "anneal-diag", code: "ANNEAL-DIAG-00", stage: stamp, phase: null, branch: name, text: snap.text });
             dkLog.push({ type: "diag00-snapshot", stage: stamp, branch: name, captureFieldCount: fieldCount, capturePerBranch: perBranchCounts, branches: branches, view: view, camera: cam });
-            try { console.log("[ANNEAL-DIAG-00] " + snap.text, snap); } catch (e) {}
+            try { console.log("[ANNEAL-DIAG-00] " + snap.text, snap); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:473", e); }
             return snap;
         }
 function throwBracketSnapshot(code, label, stamp, paintInfo, name, tax, report, snapshot) {
@@ -497,7 +497,7 @@ function throwBracketSnapshot(code, label, stamp, paintInfo, name, tax, report, 
                     fieldCount = centres.captureFields.size;
                     centres.captureFields.forEach((fld, k) => { if (fld && fld.branch) perBranchCounts[fld.branch] = (perBranchCounts[fld.branch] || 0) + 1; if (fld && fld.branch === name) captureItems[k] = fld; });
                 }
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:500", e); }
             captureLines.push("capture fields at " + code + " (paintComposition, all branches): " + (fieldCount ? fieldCount + " items captured \u00b7 " + Object.keys(captureItems).length + " on this branch \u00b7 per-branch " + Object.keys(perBranchCounts).map(bn => bn + " " + perBranchCounts[bn]).join(", ") : "unavailable"));
             Object.keys(subs).forEach(l => {
                 const f = Object.keys(captureItems).map(k => captureItems[k]).find(v => v && "subcat" === v.kind && v.label === l), cf = v => null == v || !Number.isFinite(Number(v)) ? "\u2014" : String(Math.round(1e5 * Number(v)) / 1e5);
@@ -508,7 +508,7 @@ function throwBracketSnapshot(code, label, stamp, paintInfo, name, tax, report, 
             tax.subLabels.forEach(l => { liveOv.subcat[l] = mn.subcatOverrides && mn.subcatOverrides[l] && null != mn.subcatOverrides[l].length ? r2(mn.subcatOverrides[l].length) : null; });
             const provLine = code + " override provenance: pre-run (snapshot) branch override length " + (snapOverrides && snapOverrides.branch && snapOverrides.branch[name] && null != snapOverrides.branch[name].length ? snapOverrides.branch[name].length : "\u2014") + " \u00b7 pre-run subcat overrides " + (snapOverrides && snapOverrides.subcat ? tax.subLabels.map(l => l + " " + (snapOverrides.subcat[l] && null != snapOverrides.subcat[l].length ? snapOverrides.subcat[l].length : "\u2014")).join(", ") : "\u2014") + " \u00b7 live branch override length at " + code + " " + hf(liveOv.branch) + " \u00b7 live subcat overrides " + tax.subLabels.map(l => l + " " + hf(liveOv.subcat[l])).join(", ");
             let R = null;
-            try { R = eaBase.photoRadius * centerRingScale(); } catch (e) {}
+            try { R = eaBase.photoRadius * centerRingScale(); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:511", e); }
             const tr = report.throwRadii, throwLines = [];
             if ("THROW-BEFORE" === code) throwLines.push("throw inputs (pre-throw, read-only): center-avatar radius " + hf(R) + " \u00b7 branch target " + hf(null != R ? R * SX_SCORE.THROW_BRANCH : null) + " (" + SX_SCORE.THROW_BRANCH + "\u00d7R delivered from centre) \u00b7 subcat target " + hf(null != R ? R * SX_SCORE.THROW_SUBCAT : null) + " (" + SX_SCORE.THROW_SUBCAT + "\u00d7R delivered segment from branch node) \u00b7 delivered before: branch " + hf(stored.branch) + " \u00b7 subcat stored " + tax.subLabels.map(l => l + " " + hf(storedSubs[l])).join(", "));
             else throwLines.push("throw inputs (committed by stepThrow): center-avatar radius " + hf(tr ? tr.centerRadius : R) + " \u00b7 branch target " + hf(tr ? tr.branchTarget : null) + " \u00b7 subcat target " + hf(tr ? tr.subcatTarget : null) + " \u00b7 override lengths committed: branch " + hf(tr ? tr.branchLength : null) + " \u00b7 subcats " + (tr ? tax.subLabels.map(l => l + " " + hf(tr.subcatLengths ? tr.subcatLengths[l] : null)).join(", ") : "\u2014") + " \u00b7 not converted: " + (tr && tr.subcatNotConverted && tr.subcatNotConverted.length ? tr.subcatNotConverted.join(", ") : "none") + " \u00b7 delivered after: branch " + hf(stored.branch) + " \u00b7 subcat stored " + tax.subLabels.map(l => l + " " + hf(storedSubs[l])).join(", "));
@@ -529,7 +529,7 @@ function throwBracketSnapshot(code, label, stamp, paintInfo, name, tax, report, 
             (report.diag || (report.diag = [])).push(snap), (report.throwBracket || (report.throwBracket = {}))["THROW-BEFORE" === code ? "before" : "after"] = snap;
             dkLog.push({ type: "anneal-diag", code: code, stage: stamp, phase: null, branch: name, text: snap.text });
             dkLog.push({ type: "throw-bracket", code: code, stage: stamp, branch: name, paintMode: snap.paintMode, storedBranchRadius: snap.storedBranchRadius, paintedBranchPt: snap.paintedBranchPt, subs: subs, storedSubs: storedSubs, branches: branches, view: view, camera: cam, throwRadii: tr || null, deltas: deltas });
-            try { console.log("[" + code + "] " + snap.text, snap); } catch (e) {}
+            try { console.log("[" + code + "] " + snap.text, snap); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:532", e); }
             return snap;
         }
 function diagSnapshot(code, label, extra, name, tax, diagAcceptCtx, diagCaptureFields) {
@@ -564,7 +564,7 @@ function diagSnapshot(code, label, extra, name, tax, diagAcceptCtx, diagCaptureF
                     const grp = document.querySelector('[data-layout-key="' + catId(name) + '"]'), lab = grp && grp.querySelector(".category-label"), pel = lab && lab.dataset.pathId ? document.getElementById(lab.dataset.pathId) : null;
                     if (pel && "function" == typeof pel.getTotalLength) pathLen = pel.getTotalLength();
                     if (grp) iconOv = grp.dataset.iconDistanceOverride;
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:567", e); }
                 let secInfo = null;
                 try {
                     const sec = (dkLastBranches || []).find(s => s && s.entry && s.entry.branch && s.entry.branch.name === name);
@@ -572,14 +572,14 @@ function diagSnapshot(code, label, extra, name, tax, diagAcceptCtx, diagCaptureF
                         const anch = rr.branchAnchor(sec), bov = mn.branchOverrides && mn.branchOverrides[name];
                         secInfo = { angle: diagRound(sec.angle), overrideLength: bov && null != bov.length ? diagRound(bov.length) : null, spokeAdjust: diagRound(Number(sec.entry.branch._spokeAdjust20) || 0), anchorRadius: anch ? diagRound(Math.hypot(anch.x - pr.centerX, anch.y - pr.centerY)) : null };
                     }
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:575", e); }
                 snap.hubSeat = { painted: snap.paintedBranchPt, prePaint: diagPrePaintHub, labelPathLength: diagRound(pathLen), iconDistanceOverride: null == iconOv ? null : iconOv, sector: secInfo };
                 snap.hubLines.push("painted hub (paintedBranchPt): " + (snap.paintedBranchPt ? hf(snap.paintedBranchPt.x) + ", " + hf(snap.paintedBranchPt.y) + " \u00b7 radius " + hubR(snap.paintedBranchPt) + " \u00b7 source " + (snap.paintedBranchPt.source || "\u2014") : "\u2014"));
                 snap.hubLines.push("pre-paint hub seat (at DIAG-02): " + (diagPrePaintHub ? hf(diagPrePaintHub.x) + ", " + hf(diagPrePaintHub.y) + " \u00b7 radius " + hubR(diagPrePaintHub) : "\u2014"));
                 snap.hubLines.push("hub label path: length " + hf(pathLen) + " \u00b7 data-icon-distance-override " + (null == iconOv ? "\u2014" : iconOv));
-                try { const hid = diagHubIdentity(name); snap.hubIdentity = hid; snap.hubLines.push("hub group identity: matched elements " + hid.matches + " \u00b7 exit-clone " + (null == hid.exitClone ? "\u2014" : hid.exitClone ? "yes" : "no") + " \u00b7 label textPath " + (null == hid.hasTextPath ? "\u2014" : hid.hasTextPath ? "yes" : "no") + " \u00b7 settle scCenterPt-vs-presnap delta \u2014 (settle-internal; not readable at this pause)"); } catch (e) {}
+                try { const hid = diagHubIdentity(name); snap.hubIdentity = hid; snap.hubLines.push("hub group identity: matched elements " + hid.matches + " \u00b7 exit-clone " + (null == hid.exitClone ? "\u2014" : hid.exitClone ? "yes" : "no") + " \u00b7 label textPath " + (null == hid.hasTextPath ? "\u2014" : hid.hasTextPath ? "yes" : "no") + " \u00b7 settle scCenterPt-vs-presnap delta \u2014 (settle-internal; not readable at this pause)"); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:580", e); }
                 snap.hubLines.push("closing solve sector: angle " + (secInfo ? hf(secInfo.angle) : "\u2014") + " \u00b7 yr inputs: branch override " + (secInfo ? hf(secInfo.overrideLength) : "\u2014") + " \u00b7 _spokeAdjust20 " + (secInfo ? hf(secInfo.spokeAdjust) : "\u2014") + " \u00b7 anchor radius " + (secInfo ? hf(secInfo.anchorRadius) : "\u2014"));
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:582", e); }
             if (extra) {
                 snap.closingPaint = { mode: String(extra.mode || "ordinary"), scopedPaint: extra.scopedPaint ? { retained: extra.scopedPaint.retained, captured: extra.scopedPaint.captured, diverged: extra.scopedPaint.diverged } : null, segmentTiming: !!extra.segmentTiming };
                 snap.camera = diagCamera();

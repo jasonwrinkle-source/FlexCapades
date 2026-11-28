@@ -30,6 +30,7 @@ OPTIMIZER = os.path.join(ROOT_DIR, "packaging-scripts", "sexcapades-5.0-optimize
 BUMP_SCRIPT = os.path.join(ROOT_DIR, "packaging-scripts", "bump-build.py")
 STAMP_SCRIPT = os.path.join(ROOT_DIR, "packaging-scripts", "stamp-asset-versions.py")
 BUILD_BUNDLE = os.path.join(ROOT_DIR, "app", "data", "build-bundle.py")
+SKIN_CHECK = os.path.join(ROOT_DIR, "packaging-scripts", "check-skin-sync.py")
 
 EXPECTED_MANIFEST_FILES = [
     "app.css",
@@ -159,7 +160,7 @@ def stage_app_assets(staged_hosted_dir, src_app_html, build_num):
             shutil.copytree(s, d, dirs_exist_ok=True)
 
     # Bundle app.js
-    bundle_parts = ["view-nav.js", "layout-editor.js", "patches.js", "scene-sentinel.js"]
+    bundle_parts = ["view-nav.js", "layout-editor.js", "scene-sentinel.js"]
     bundled_code = []
     for bp in bundle_parts:
         with open(os.path.join(ROOT_DIR, "app", "js", bp), "r", encoding="utf-8") as f:
@@ -545,6 +546,7 @@ def main():
     parser.add_argument("--src", default=os.path.join(ROOT_DIR, "app", "sexcapades-5.0.html"), help="Source app HTML")
     parser.add_argument("--deploy", action="store_true", help="Stream tarball to Hostinger via SSH")
     parser.add_argument("--skip-bundle", action="store_true", help="Skip running build-bundle.py")
+    parser.add_argument("--skip-skin-check", action="store_true", help="Skip the cross-repo skin sync check")
     args = parser.parse_args()
 
     ts = args.timestamp or get_default_timestamp()
@@ -556,6 +558,11 @@ def main():
     if not args.skip_bundle:
         print("1. Running build-bundle.py to refresh ES module bundles...")
         run_command([sys.executable, BUILD_BUNDLE])
+
+    if not args.skip_skin_check:
+        print("1.5. Checking skin sync across repos (check-skin-sync.py)...")
+        out = run_command([sys.executable, SKIN_CHECK])
+        print("    " + out.strip().splitlines()[-1] if out.strip() else "    [SkinSync] OK")
 
     print(f"2. Bumping build to timestamp: {ts}...")
     run_command([sys.executable, BUMP_SCRIPT, ts])

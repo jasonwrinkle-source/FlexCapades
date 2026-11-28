@@ -213,11 +213,11 @@
                     const name = e === Et ? "New profile" : (wt[e] || "Profile");
                     Oo.textContent = name + (yt[e] ? " *" : "");
                 }
-            } catch (_) {}
-            try { window.SexcapadesEngine?.Map?.invalidateVault(e); } catch (_) {}
+            } catch (_) { __sxErrLog("02j-profile-state:216", _); }
+            try { window.SexcapadesEngine?.Map?.invalidateVault(e); } catch (_) { __sxErrLog("02j-profile-state:217", _); }
         }
         function sxClearProfileDirty(e) {
             e && delete yt[e], e && delete draftRatings[e], e && draftSaveTimers[e] && (t.clear(draftSaveTimers[e]), delete draftSaveTimers[e]), 
             sxSyncUnsavedFlag(), e && sxMarkProfileTab(e);
-            try { window.SexcapadesEngine?.Map?.invalidateVault(e); } catch (_) {}
+            try { window.SexcapadesEngine?.Map?.invalidateVault(e); } catch (_) { __sxErrLog("02j-profile-state:222", _); }
         }

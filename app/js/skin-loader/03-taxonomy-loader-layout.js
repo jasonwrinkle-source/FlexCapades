@@ -36,11 +36,11 @@
     try {
       var link = document.querySelector('link[rel="manifest"]');
       if (link) link.setAttribute("href", "/manifests/" + prefix + ".json");
-    } catch (e) { /* keep the shared manifest */ }
+    } catch (e) { /* keep the shared manifest */ __sxErrLog("03-taxonomy-loader-layout:39", e); }
     try {
       var touch = document.querySelector('link[rel="apple-touch-icon"]');
       if (touch) touch.setAttribute("href", "/icons/skins/" + prefix + "-apple-touch.png");
-    } catch (e) { /* keep the shared apple-touch-icon */ }
+    } catch (e) { /* keep the shared apple-touch-icon */ __sxErrLog("03-taxonomy-loader-layout:43", e); }
   }
   function bootShouldOpenMenu(hostname) {
     var host = (hostname || "").toLowerCase();
@@ -54,7 +54,7 @@
       var q = new URLSearchParams(window.location.search || "");
       var s = q.get("skin");
       if (s && SKIN_IDS.indexOf(s) !== -1) return s;
-    } catch (e) { /* no skin param */ }
+    } catch (e) { /* no skin param */ __sxErrLog("03-taxonomy-loader-layout:57", e); }
     return null;
   }
 
@@ -67,11 +67,11 @@
   function hasGatePass() {
     try {
       if (document.cookie.split(";").some(function (p) { return p.trim() === "sexcapades_age_verified=1"; })) return true;
-    } catch (e) { /* no cookie */ }
+    } catch (e) { /* no cookie */ __sxErrLog("03-taxonomy-loader-layout:70", e); }
     try {
       if (window.localStorage.getItem("sexcapades_age_verified") === "true") return true;
       if (window.localStorage.getItem("sexcapades_uuid")) return true;
-    } catch (e) { /* no storage */ }
+    } catch (e) { /* no storage */ __sxErrLog("03-taxonomy-loader-layout:74", e); }
     if (window.__SEXCAPADES_MEMORY_ONLY) return true;
     return false;
   }
@@ -88,8 +88,8 @@
       q.delete("verified");
       q.delete("gate_attempt");
       var clean = window.location.pathname + (q.toString() ? "?" + q.toString() : "") + (window.location.hash || "");
-      try { window.history.replaceState(null, "", clean); } catch (e) { /* keep URL */ }
-    } catch (e) { /* no verified param */ }
+      try { window.history.replaceState(null, "", clean); } catch (e) { /* keep URL */ __sxErrLog("03-taxonomy-loader-layout:91", e); }
+    } catch (e) { /* no verified param */ __sxErrLog("03-taxonomy-loader-layout:92", e); }
   }
 
   /* Gate URL next to the app page (app/gate.html, hosted/gate.html,
@@ -488,7 +488,7 @@
       /* The tick marks live in the header, not the topic rows, so they
          move even when the list itself is closed. */
       if (typeof window.__SX_SYNC_OUTLINE_LADDER === "function") window.__SX_SYNC_OUTLINE_LADDER();
-    } catch (e) { /* the list keeps its pre-swap rows; the map is unaffected */ }
+    } catch (e) { /* the list keeps its pre-swap rows; the map is unaffected */ __sxErrLog("03-taxonomy-loader-layout:491", e); }
   }
 
   function setAboutDescription(displayName, aboutText) {

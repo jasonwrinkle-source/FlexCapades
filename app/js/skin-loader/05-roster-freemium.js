@@ -66,7 +66,7 @@
            never auto-hides); harmless on a plain toast, which also
            still auto-hides after 7s. */
         el.addEventListener("click", function () {
-          try { clearTimeout(rosterToast._t); } catch (_) {}
+          try { clearTimeout(rosterToast._t); } catch (_) { __sxErrLog("05-roster-freemium:69", _); }
           el.style.display = "none";
         });
         document.body.appendChild(el);
@@ -88,7 +88,7 @@
       if (!link || !link.href) {
         rosterToast._t = setTimeout(function () { el.style.display = "none"; }, 7000);
       }
-    } catch (e) { /* a toast must never break the app */ }
+    } catch (e) { /* a toast must never break the app */ __sxErrLog("05-roster-freemium:91", e); }
   }
 
   /* ---- Config: ONE location. Change the cap and the Patreon IDs here. ---- */
@@ -272,7 +272,7 @@
         rec.sourceIds.forEach(function (id) { total += sxRosterLeafCount(id, seen); });
         return total;
       }
-    } catch (e) { /* fall through: count as a single */ }
+    } catch (e) { /* fall through: count as a single */ __sxErrLog("05-roster-freemium:275", e); }
     return 1;
   }
   function sxRosterEntryIndividuals(entry) {
@@ -406,7 +406,7 @@
       (window.crypto || {}).getRandomValues ? window.crypto.getRandomValues(arr) : null;
       for (var i = 0; i < len; i++) out += chars.charAt(arr[i] % chars.length);
       if (out.length === len) return out;
-    } catch (e) { /* fall through to Math.random */ }
+    } catch (e) { /* fall through to Math.random */ __sxErrLog("05-roster-freemium:409", e); }
     out = "";
     for (var j = 0; j < len; j++) out += chars.charAt(Math.floor(Math.random() * chars.length));
     return out;
@@ -466,11 +466,11 @@
       return r.json();
     }).then(function (tok) {
       if (!tok || !tok.access_token) return null;
-      try { sessionStorage.setItem(SX_ROSTER_OAUTH_TOKEN_KEY, tok.access_token); } catch (e) { /* token kept in memory only */ }
+      try { sessionStorage.setItem(SX_ROSTER_OAUTH_TOKEN_KEY, tok.access_token); } catch (e) { /* token kept in memory only */ __sxErrLog("05-roster-freemium:469", e); }
       try {
         sessionStorage.removeItem(SX_ROSTER_OAUTH_VERIFIER_KEY);
         sessionStorage.removeItem(SX_ROSTER_OAUTH_STATE_KEY);
-      } catch (e) { /* non-fatal */ }
+      } catch (e) { /* non-fatal */ __sxErrLog("05-roster-freemium:473", e); }
       return tok.access_token;
     }).catch(function () { return null; });
   }
@@ -513,7 +513,7 @@
         var userId = (json && json.data && json.data.id) ? String(json.data.id) : null;
         var bought = sxPatreonFindPurchase(json);
         if (!bought) {
-          try { console.log("[roster-freemium] Patreon purchase check: product not found in identity response.", json); } catch (e) { /* log only */ }
+          try { console.log("[roster-freemium] Patreon purchase check: product not found in identity response.", json); } catch (e) { /* log only */ __sxErrLog("05-roster-freemium:516", e); }
         }
         return { bought: bought, userId: userId };
       })
@@ -547,7 +547,7 @@
         u.searchParams.delete("code");
         u.searchParams.delete("state");
         history.replaceState(null, "", u.pathname + u.search + u.hash);
-      } catch (e) { /* the code staying in the URL is harmless: single-use */ }
+      } catch (e) { /* the code staying in the URL is harmless: single-use */ __sxErrLog("05-roster-freemium:550", e); }
     };
     sxPatreonExchangeCode(code).then(function (token) {
       cleanUrl();
@@ -722,5 +722,5 @@
 
   /* Boot: handle a Patreon OAuth return (if this load came back from
      Patreon with ?code=...) and make sure the buy button exists. */
-  try { sxPatreonHandleOAuthReturn(); } catch (e) { try { console.error("[roster-freemium] OAuth return handler failed:", e); } catch (_) { /* best-effort: never break boot */ } }
-  try { sxRosterEnsureBuyButton(); } catch (e) { /* the menu may not exist yet; refreshSampleMenu rebuilds it */ }
+  try { sxPatreonHandleOAuthReturn(); } catch (e) { try { console.error("[roster-freemium] OAuth return handler failed:", e); } catch (_) { /* best-effort: never break boot */ __sxErrLog("05-roster-freemium:725", _); } }
+  try { sxRosterEnsureBuyButton(); } catch (e) { /* the menu may not exist yet; refreshSampleMenu rebuilds it */ __sxErrLog("05-roster-freemium:726", e); }

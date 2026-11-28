@@ -21,7 +21,7 @@
                     try {
                         const n = sxResolveTopicId(topic);
                         if (n) Ue.add(n);
-                    } catch (_) {}
+                    } catch (_) { __sxErrLog("02i-taxonomy-catalog:24", _); }
                 }
             };
             h.forEach(cat => {

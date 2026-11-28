@@ -205,8 +205,7 @@
       if (!r || !r.ok) return false;
       window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings));
       return true;
-    } catch (e) {
-      /* keep current behavior on any failure */
+    } catch (e) { /* keep current behavior on any failure */
       return false;
     }
   }
@@ -231,7 +230,7 @@
           });
         }
       }
-    } catch (e) { /* keep the base settings */ }
+    } catch (e) { /* keep the base settings */ __sxErrLog("04-domain-terms-skinning:208", e); }
     return merged;
   }
 
@@ -292,7 +291,7 @@
     var layout = data && data.defaultLayout;
     if (!layout || typeof layout !== "object") return;
     if (layout.settings && typeof layout.settings === "object") {
-      try { window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings)); } catch (e) { /* keep fallback */ }
+      try { window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings)); } catch (e) { /* keep fallback */ __sxErrLog("04-domain-terms-skinning:295", e); }
     }
     if (urlHasLayoutSettings()) return;
     applySexcapadesLayout(data);
@@ -359,7 +358,7 @@
         return "sexcapades";
       }, function (err) {
         window.__SX_FORCE_UNRATED_TREE = false;
-        try { rerender(); } catch (_) {}
+        try { rerender(); } catch (_) { __sxErrLog("04-domain-terms-skinning:362", _); }
         if (thisGen === currentSwitchGen) markSkinTransitionEnd(activeSkin || "sexcapades");
         throw err;
       });
@@ -458,7 +457,7 @@
           setBrand("sexcapades");
           setManifestForSkin("sexcapades");
           if (typeof window.__SX_REBUILD_OUTLINE === "function") window.__SX_REBUILD_OUTLINE();
-          try { rerender(); } catch (_) {}
+          try { rerender(); } catch (_) { __sxErrLog("04-domain-terms-skinning:461", _); }
           markSkinTransitionEnd("sexcapades");
         }
         return;
@@ -480,7 +479,7 @@
           if (data && data.defaultLayout && data.defaultLayout.settings) {
             try {
               window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(data.defaultLayout.settings));
-            } catch (_) {}
+            } catch (_) { __sxErrLog("04-domain-terms-skinning:483", _); }
           }
         } else {
           try {
@@ -506,7 +505,7 @@
         setBrand("sexcapades");
         setManifestForSkin("sexcapades");
         if (typeof window.__SX_REBUILD_OUTLINE === "function") window.__SX_REBUILD_OUTLINE();
-        try { rerender(); } catch (_) {}
+        try { rerender(); } catch (_) { __sxErrLog("04-domain-terms-skinning:509", _); }
         markSkinTransitionEnd("sexcapades");
       });
     }, 25);
@@ -526,7 +525,7 @@
       if (typeof open === "function" && engine && engine.Map) {
         opened = true;
         clearInterval(timer);
-        try { open(); } catch (e) { /* menu stays closed */ }
+        try { open(); } catch (e) { /* menu stays closed */ __sxErrLog("04-domain-terms-skinning:529", e); }
       }
     }, 200);
     setTimeout(function () { clearInterval(timer); }, 30000);

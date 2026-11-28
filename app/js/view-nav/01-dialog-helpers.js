@@ -47,7 +47,7 @@ window.__sxDialog = (function () {
         get: function () { return d.hasAttribute("open") && !d.hidden; },
         set: function (v) { if (v) openDialog(d); else closeDialog(d); }
       });
-    } catch (e) {}
+    } catch (e) { __sxErrLog("01-dialog-helpers:50", e); }
   }
   function syncActiveViewAttr() {
     var active = "map";

@@ -89,7 +89,7 @@
                 Object.keys(placement).forEach(k => { if (k !== "intensity") values[k] = placement[k]; });
                 if (typeof sxWritePlacement === "function") sxWritePlacement(Qr, mode, Object.assign(values, { intensity: v }), sxActiveProfileId());
                 else if (typeof sxPersistIntensity === "function") sxPersistIntensity(Qr, v, sxActiveProfileId());
-            } catch (err) {}
+            } catch (err) { __sxErrLog("03e1-mark-dialog:92", err); }
         }
         function sxSyncLinearIntensities(id, rec, shape) {
             const linBox = e.byId("markLinearIntensityBox"), swBox = e.byId("markSwitchboxIntensityBox");
@@ -128,7 +128,7 @@
             const bind = (input, out, mode, p) => {
                 if (!input) return;
                 const val = seed(p);
-                if (typeof sxWidenIntensitySlider === "function") { try { sxWidenIntensitySlider(input, val); } catch (err) {} }
+                if (typeof sxWidenIntensitySlider === "function") { try { sxWidenIntensitySlider(input, val); } catch (err) { __sxErrLog("03e1-mark-dialog:131", err); } }
                 const lo = Number(input.min || -100), hi = Number(input.max || 100);
                 input.value = String(Math.max(lo, Math.min(hi, val)));
                 if (out) out.textContent = String(val);

@@ -105,7 +105,7 @@ __sxInit(function () {
       if (window.matchMedia("(display-mode: fullscreen)").matches) return true;
       if (window.matchMedia("(display-mode: window-controls-overlay)").matches) return true;
       if (window.navigator.standalone) return true;
-    } catch (e) {}
+    } catch (e) { __sxErrLog("03-skin-menu:108", e); }
     return false;
   }
   /* Skin id -> subdomain prefix: delegated to window.__SX_SKIN_SUBDOMAIN single source. */
@@ -145,7 +145,7 @@ __sxInit(function () {
           var u = new URL(window.location.href);
           u.searchParams.set("skin", skin);
           window.history.replaceState(null, "", u.pathname + u.search + u.hash);
-        } catch (_) {}
+        } catch (_) { __sxErrLog("03-skin-menu:148", _); }
       }, function (err) {
         showNote("Couldn't load " + skinName(item) + ": " + (err && err.message || err));
       });

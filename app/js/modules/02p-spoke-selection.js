@@ -205,7 +205,7 @@
             event?.preventDefault(), event?.stopPropagation();
             const branchNames = [link.dataset.branchA, link.dataset.branchB].filter(Boolean), topicIds = [link.dataset.topicA, link.dataset.topicB].filter(Boolean);
             topicIds.forEach(id => {
-                const topic = sxNodeRegistry[id] || sxNodeById(id);
+                const topic = sxResolveNode(id);
                 topic?.branch && branchNames.push(topic.branch);
             });
             branchNames.forEach(name => rn.add(name));

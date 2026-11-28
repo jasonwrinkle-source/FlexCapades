@@ -76,7 +76,7 @@ __sxInit(function () {
             });
           }
         }
-      } catch (e) {}
+      } catch (e) { __sxErrLog("04-docs-dropdown-breadcrumbs:79", e); }
     }
 
     if (window.__SX_WHEN_SKIN_READY) {
@@ -174,7 +174,7 @@ __sxInit(function () {
       closeFlyout(false);
       docsMenu.hidden = true;
       trigger.setAttribute("aria-expanded", "false");
-      if (refocus) { try { trigger.focus(); } catch (e) {} }
+      if (refocus) { try { trigger.focus(); } catch (e) { __sxErrLog("04-docs-dropdown-breadcrumbs:177", e); } }
     }
 
     function openDocsMenu() {

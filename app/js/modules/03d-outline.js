@@ -400,9 +400,9 @@
             // Layer Vault (Step 1): If this profile was already rendered with
             // identical state, restore its DOM fragment instantly (< 5ms).
             if (sxVaultTryRestore(e)) {
-                try { sxRefreshSyncGlance(); } catch (_) {}
+                try { sxRefreshSyncGlance(); } catch (_) { __sxErrLog("03d-outline:403", _); }
                 window.__sxLoad && window.__sxLoad(100);
-                try { sxApplyMapFit(); } catch (_) {}
+                try { sxApplyMapFit(); } catch (_) { __sxErrLog("03d-outline:405", _); }
                 return;
             }
 

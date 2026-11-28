@@ -97,7 +97,7 @@
                 });
                 if (typeof sxSyncRoleLabels === "function") sxSyncRoleLabels();
                 if (typeof sxSyncTopicGlyphs === "function") sxSyncTopicGlyphs();
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03e-map-paint:100", _); }
         };
         /* Flexcapades skin switch: re-fit the camera to the new map. A plain
            Mr() deliberately keeps the user's zoom/pan (only the boot arm
@@ -105,7 +105,7 @@
            inside the Sexcapades fit — and restoring would leave Sexcapades
            cropped. Same call profile select makes (Ih() in 02o). */
         window.__SX_SKIN_REFIT = function () {
-            try { sxApplyMapFit(); } catch (_) {}
+            try { sxApplyMapFit(); } catch (_) { __sxErrLog("03e-map-paint:108", _); }
         };
         // Ownership note (map-render refactor, finding 15): the
         // center-node global metric total (#metricMapGlobal) is NOT
@@ -177,19 +177,19 @@
         // console entry always lands.
         let sxGlideAudioCtx = null, sxGlideStatusEl = null, sxGlideStatusTimer = 0;
         function sxLayoutGlideSignal(count) {
-            try { console.info("[layout-glide] B glide: " + count + " node(s) gliding to final positions"); } catch (_) {}
+            try { console.info("[layout-glide] B glide: " + count + " node(s) gliding to final positions"); } catch (_) { __sxErrLog("03e-map-paint:180", _); }
             try {
                 if (!sxGlideAudioCtx) {
                     const AC = window.AudioContext || window.webkitAudioContext;
                     if (AC) sxGlideAudioCtx = new AC();
                 }
                 if (sxGlideAudioCtx) {
-                    try { if ("suspended" === sxGlideAudioCtx.state) sxGlideAudioCtx.resume(); } catch (_) {}
+                    try { if ("suspended" === sxGlideAudioCtx.state) sxGlideAudioCtx.resume(); } catch (_) { __sxErrLog("03e-map-paint:187", _); }
                     const t0 = sxGlideAudioCtx.currentTime, osc = sxGlideAudioCtx.createOscillator(), gain = sxGlideAudioCtx.createGain();
                     osc.type = "sine", osc.frequency.value = 880, gain.gain.setValueAtTime(0.0001, t0), gain.gain.exponentialRampToValueAtTime(0.04, t0 + 0.01), gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
                     osc.connect(gain), gain.connect(sxGlideAudioCtx.destination), osc.start(t0), osc.stop(t0 + 0.13);
                 }
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03e-map-paint:192", _); }
             try {
                 if (!sxGlideStatusEl) {
                     sxGlideStatusEl = document.createElement("div");
@@ -202,7 +202,7 @@
                 sxGlideStatusEl.style.opacity = "1";
                 if (sxGlideStatusTimer) clearTimeout(sxGlideStatusTimer);
                 sxGlideStatusTimer = setTimeout(() => { if (sxGlideStatusEl) sxGlideStatusEl.style.opacity = "0"; }, 1500);
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03e-map-paint:205", _); }
         }
 
         // CAPSULE TWEEN (tweening Job A, 2026-11-13): the interim
@@ -347,7 +347,7 @@
         function sxCapDraw(layer, branch, snap) {
             window.__sxLastInterimSnap = snap;
             window.__sxLastInterimBranch = branch;
-            try { sxFocusApproximatedBranch(branch, snap); } catch (_) {}
+            try { sxFocusApproximatedBranch(branch, snap); } catch (_) { __sxErrLog("03e-map-paint:350", _); }
             // Toggle OFF: draw instantly, exactly as before (no tween
             // state left running). Toggle ON: tween from the last
             // displayed snapshot over 0.5s (ease-out cubic, matching
@@ -355,7 +355,7 @@
             // baseline (the old snapshot is another cloud's geometry),
             // so it draws instantly too.
             if (!mn || !mn.animations || sxCapLastBranch !== branch) {
-                if (sxCapTween.raf) { try { cancelAnimationFrame(sxCapTween.raf); } catch (_) {} sxCapTween.raf = 0; }
+                if (sxCapTween.raf) { try { cancelAnimationFrame(sxCapTween.raf); } catch (_) { __sxErrLog("03e-map-paint:358", _); } sxCapTween.raf = 0; }
                 sxCapTween.from = null; sxCapTween.to = null;
                 sxCapLastSnap = snap; sxCapLastBranch = branch;
                 sxCapRender(layer, branch, snap);
@@ -369,7 +369,7 @@
                 // stays continuous when a new commit lands mid-glide.
                 const t = Math.min(1, (now - sxCapTween.start) / 500), e = 1 - Math.pow(1 - t, 3);
                 from = sxCapLerp(sxCapTween.from, sxCapTween.to, e);
-                try { cancelAnimationFrame(sxCapTween.raf); } catch (_) {}
+                try { cancelAnimationFrame(sxCapTween.raf); } catch (_) { __sxErrLog("03e-map-paint:372", _); }
                 sxCapTween.raf = 0;
             }
             if (!from) { sxCapLastSnap = snap; sxCapRender(layer, branch, snap); return; }
@@ -550,7 +550,7 @@
                     } while (!step.done);
                     try {
                         sxStemFinaliseHook && sxStemFinaliseHook();
-                    } catch (_) {}
+                    } catch (_) { __sxErrLog("03e-map-paint:553", _); }
                     return !0;
                 } catch (e) {
                     return sxPauseMapPaint(e), !1;
@@ -597,7 +597,7 @@
             p.then(ok => {
                 if (ok) try {
                     sxStemFinaliseHook && sxStemFinaliseHook();
-                } catch (_) {}
+                } catch (_) { __sxErrLog("03e-map-paint:600", _); }
                 // Boot close-up fix (2026-11-13): the boot opens on a
                 // hard-coded close-up of the centre avatar (the brief
                 // "hello" portrait) because the camera is set before
@@ -612,7 +612,7 @@
                 // A user camera move sets fitSettleUserHold via
                 // noteFitUserCamera(); when it is set, skip the
                 // pull-back and leave the user's camera alone.
-                if (ok && sxBootArm && !fitSettleUserHold) try { sxApplyMapFit(); } catch (_) {}
+                if (ok && sxBootArm && !fitSettleUserHold) try { sxApplyMapFit(); } catch (_) { __sxErrLog("03e-map-paint:615", _); }
             });
             return window.sxPaintPromise = sxPaintPromise = p, p.then(ok => (release(), sxPaintPromise === p && (window.sxPaintPromise = sxPaintPromise = null), ok), () => (release(), window.sxPaintPromise = null, !1));
         }

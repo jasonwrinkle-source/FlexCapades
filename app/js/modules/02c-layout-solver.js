@@ -687,7 +687,7 @@
                 }
             } catch (err) { __sxErrLog("map-font-base-sync", err); }
         }
-        try { window.__sxSyncMapFontBase = sxSyncMapFontBase; } catch (_) {}
+        try { window.__sxSyncMapFontBase = sxSyncMapFontBase; } catch (_) { __sxErrLog("02c-layout-solver:690", _); }
         // SPOKE BASE FORMULA (ruled 2026-11-01, Jason): the base of a
         // subcategory segment is no longer the fixed 430 floor. Base =
         // drawn icon radius x (300deg / number of spokes): the usable

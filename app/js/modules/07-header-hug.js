@@ -31,7 +31,7 @@
             wrap.style.width = px, wrap.style.height = px, wrap.style.flexBasis = px;
             var cap = document.getElementById("headerRingCaption");
             wrap.style.marginBottom = cap && cap.textContent && cap.textContent.trim() ? "" : "0px";
-        } catch (err) { /* geometry only; a failure leaves the stylesheet seat untouched */ }
+        } catch (err) { /* geometry only; a failure leaves the stylesheet seat untouched */ __sxErrLog("07-header-hug:34", err); }
     }
     if ("loading" === document.readyState) document.addEventListener("DOMContentLoaded", hug); else hug();
     window.addEventListener("load", hug), window.addEventListener("resize", hug);

@@ -1076,7 +1076,7 @@
                 if (state.isDragging) {
                     state.isDragging = !1;
                     state.activeVertex = null;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) {}
+                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { __sxErrLog("03f1-polygon-math:1079", ignore); }
                     if (Qr) applyFn(Qr);
                 }
             };

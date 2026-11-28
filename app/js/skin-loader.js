@@ -286,7 +286,7 @@
            never auto-hides); harmless on a plain toast, which also
            still auto-hides after 7s. */
         el.addEventListener("click", function () {
-          try { clearTimeout(rosterToast._t); } catch (_) {}
+          try { clearTimeout(rosterToast._t); } catch (_) { __sxErrLog("02-samples-rosters:163", _); }
           el.style.display = "none";
         });
         document.body.appendChild(el);
@@ -308,7 +308,7 @@
       if (!link || !link.href) {
         rosterToast._t = setTimeout(function () { el.style.display = "none"; }, 7000);
       }
-    } catch (e) { /* a toast must never break the app */ }
+    } catch (e) { /* a toast must never break the app */ __sxErrLog("02-samples-rosters:185", e); }
   }
   function cleanRosterEntry(raw) {
     if (!raw || typeof raw !== "object") return null;
@@ -472,7 +472,7 @@
         var body = (window.location.hash || "").replace(/^#/, "");
         var kept = body.split("&").filter(function (t) { return t.indexOf("roster=") !== 0; });
         history.replaceState(null, "", window.location.pathname + window.location.search + (kept.length ? "#" + kept.join("&") : ""));
-      } catch (e) { /* the token staying is harmless: imports dedupe by name */ }
+      } catch (e) { /* the token staying is harmless: imports dedupe by name */ __sxErrLog("02-samples-rosters:349", e); }
     }).catch(function () {
       rosterToast("That roster link could not be loaded — the pack may have moved.");
     });
@@ -527,11 +527,11 @@
     try {
       var link = document.querySelector('link[rel="manifest"]');
       if (link) link.setAttribute("href", "/manifests/" + prefix + ".json");
-    } catch (e) { /* keep the shared manifest */ }
+    } catch (e) { /* keep the shared manifest */ __sxErrLog("03-taxonomy-loader-layout:39", e); }
     try {
       var touch = document.querySelector('link[rel="apple-touch-icon"]');
       if (touch) touch.setAttribute("href", "/icons/skins/" + prefix + "-apple-touch.png");
-    } catch (e) { /* keep the shared apple-touch-icon */ }
+    } catch (e) { /* keep the shared apple-touch-icon */ __sxErrLog("03-taxonomy-loader-layout:43", e); }
   }
   function bootShouldOpenMenu(hostname) {
     var host = (hostname || "").toLowerCase();
@@ -545,7 +545,7 @@
       var q = new URLSearchParams(window.location.search || "");
       var s = q.get("skin");
       if (s && SKIN_IDS.indexOf(s) !== -1) return s;
-    } catch (e) { /* no skin param */ }
+    } catch (e) { /* no skin param */ __sxErrLog("03-taxonomy-loader-layout:57", e); }
     return null;
   }
 
@@ -558,11 +558,11 @@
   function hasGatePass() {
     try {
       if (document.cookie.split(";").some(function (p) { return p.trim() === "sexcapades_age_verified=1"; })) return true;
-    } catch (e) { /* no cookie */ }
+    } catch (e) { /* no cookie */ __sxErrLog("03-taxonomy-loader-layout:70", e); }
     try {
       if (window.localStorage.getItem("sexcapades_age_verified") === "true") return true;
       if (window.localStorage.getItem("sexcapades_uuid")) return true;
-    } catch (e) { /* no storage */ }
+    } catch (e) { /* no storage */ __sxErrLog("03-taxonomy-loader-layout:74", e); }
     if (window.__SEXCAPADES_MEMORY_ONLY) return true;
     return false;
   }
@@ -579,8 +579,8 @@
       q.delete("verified");
       q.delete("gate_attempt");
       var clean = window.location.pathname + (q.toString() ? "?" + q.toString() : "") + (window.location.hash || "");
-      try { window.history.replaceState(null, "", clean); } catch (e) { /* keep URL */ }
-    } catch (e) { /* no verified param */ }
+      try { window.history.replaceState(null, "", clean); } catch (e) { /* keep URL */ __sxErrLog("03-taxonomy-loader-layout:91", e); }
+    } catch (e) { /* no verified param */ __sxErrLog("03-taxonomy-loader-layout:92", e); }
   }
 
   /* Gate URL next to the app page (app/gate.html, hosted/gate.html,
@@ -979,7 +979,7 @@
       /* The tick marks live in the header, not the topic rows, so they
          move even when the list itself is closed. */
       if (typeof window.__SX_SYNC_OUTLINE_LADDER === "function") window.__SX_SYNC_OUTLINE_LADDER();
-    } catch (e) { /* the list keeps its pre-swap rows; the map is unaffected */ }
+    } catch (e) { /* the list keeps its pre-swap rows; the map is unaffected */ __sxErrLog("03-taxonomy-loader-layout:491", e); }
   }
 
   function setAboutDescription(displayName, aboutText) {
@@ -2077,8 +2077,7 @@
       if (!r || !r.ok) return false;
       window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings));
       return true;
-    } catch (e) {
-      /* keep current behavior on any failure */
+    } catch (e) { /* keep current behavior on any failure */
       return false;
     }
   }
@@ -2103,7 +2102,7 @@
           });
         }
       }
-    } catch (e) { /* keep the base settings */ }
+    } catch (e) { /* keep the base settings */ __sxErrLog("04-domain-terms-skinning:208", e); }
     return merged;
   }
 
@@ -2164,7 +2163,7 @@
     var layout = data && data.defaultLayout;
     if (!layout || typeof layout !== "object") return;
     if (layout.settings && typeof layout.settings === "object") {
-      try { window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings)); } catch (e) { /* keep fallback */ }
+      try { window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings)); } catch (e) { /* keep fallback */ __sxErrLog("04-domain-terms-skinning:295", e); }
     }
     if (urlHasLayoutSettings()) return;
     applySexcapadesLayout(data);
@@ -2231,7 +2230,7 @@
         return "sexcapades";
       }, function (err) {
         window.__SX_FORCE_UNRATED_TREE = false;
-        try { rerender(); } catch (_) {}
+        try { rerender(); } catch (_) { __sxErrLog("04-domain-terms-skinning:362", _); }
         if (thisGen === currentSwitchGen) markSkinTransitionEnd(activeSkin || "sexcapades");
         throw err;
       });
@@ -2330,7 +2329,7 @@
           setBrand("sexcapades");
           setManifestForSkin("sexcapades");
           if (typeof window.__SX_REBUILD_OUTLINE === "function") window.__SX_REBUILD_OUTLINE();
-          try { rerender(); } catch (_) {}
+          try { rerender(); } catch (_) { __sxErrLog("04-domain-terms-skinning:461", _); }
           markSkinTransitionEnd("sexcapades");
         }
         return;
@@ -2352,7 +2351,7 @@
           if (data && data.defaultLayout && data.defaultLayout.settings) {
             try {
               window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(data.defaultLayout.settings));
-            } catch (_) {}
+            } catch (_) { __sxErrLog("04-domain-terms-skinning:483", _); }
           }
         } else {
           try {
@@ -2378,7 +2377,7 @@
         setBrand("sexcapades");
         setManifestForSkin("sexcapades");
         if (typeof window.__SX_REBUILD_OUTLINE === "function") window.__SX_REBUILD_OUTLINE();
-        try { rerender(); } catch (_) {}
+        try { rerender(); } catch (_) { __sxErrLog("04-domain-terms-skinning:509", _); }
         markSkinTransitionEnd("sexcapades");
       });
     }, 25);
@@ -2398,7 +2397,7 @@
       if (typeof open === "function" && engine && engine.Map) {
         opened = true;
         clearInterval(timer);
-        try { open(); } catch (e) { /* menu stays closed */ }
+        try { open(); } catch (e) { /* menu stays closed */ __sxErrLog("04-domain-terms-skinning:529", e); }
       }
     }, 200);
     setTimeout(function () { clearInterval(timer); }, 30000);
@@ -2472,7 +2471,7 @@
            never auto-hides); harmless on a plain toast, which also
            still auto-hides after 7s. */
         el.addEventListener("click", function () {
-          try { clearTimeout(rosterToast._t); } catch (_) {}
+          try { clearTimeout(rosterToast._t); } catch (_) { __sxErrLog("05-roster-freemium:69", _); }
           el.style.display = "none";
         });
         document.body.appendChild(el);
@@ -2494,7 +2493,7 @@
       if (!link || !link.href) {
         rosterToast._t = setTimeout(function () { el.style.display = "none"; }, 7000);
       }
-    } catch (e) { /* a toast must never break the app */ }
+    } catch (e) { /* a toast must never break the app */ __sxErrLog("05-roster-freemium:91", e); }
   }
 
   /* ---- Config: ONE location. Change the cap and the Patreon IDs here. ---- */
@@ -2678,7 +2677,7 @@
         rec.sourceIds.forEach(function (id) { total += sxRosterLeafCount(id, seen); });
         return total;
       }
-    } catch (e) { /* fall through: count as a single */ }
+    } catch (e) { /* fall through: count as a single */ __sxErrLog("05-roster-freemium:275", e); }
     return 1;
   }
   function sxRosterEntryIndividuals(entry) {
@@ -2812,7 +2811,7 @@
       (window.crypto || {}).getRandomValues ? window.crypto.getRandomValues(arr) : null;
       for (var i = 0; i < len; i++) out += chars.charAt(arr[i] % chars.length);
       if (out.length === len) return out;
-    } catch (e) { /* fall through to Math.random */ }
+    } catch (e) { /* fall through to Math.random */ __sxErrLog("05-roster-freemium:409", e); }
     out = "";
     for (var j = 0; j < len; j++) out += chars.charAt(Math.floor(Math.random() * chars.length));
     return out;
@@ -2872,11 +2871,11 @@
       return r.json();
     }).then(function (tok) {
       if (!tok || !tok.access_token) return null;
-      try { sessionStorage.setItem(SX_ROSTER_OAUTH_TOKEN_KEY, tok.access_token); } catch (e) { /* token kept in memory only */ }
+      try { sessionStorage.setItem(SX_ROSTER_OAUTH_TOKEN_KEY, tok.access_token); } catch (e) { /* token kept in memory only */ __sxErrLog("05-roster-freemium:469", e); }
       try {
         sessionStorage.removeItem(SX_ROSTER_OAUTH_VERIFIER_KEY);
         sessionStorage.removeItem(SX_ROSTER_OAUTH_STATE_KEY);
-      } catch (e) { /* non-fatal */ }
+      } catch (e) { /* non-fatal */ __sxErrLog("05-roster-freemium:473", e); }
       return tok.access_token;
     }).catch(function () { return null; });
   }
@@ -2919,7 +2918,7 @@
         var userId = (json && json.data && json.data.id) ? String(json.data.id) : null;
         var bought = sxPatreonFindPurchase(json);
         if (!bought) {
-          try { console.log("[roster-freemium] Patreon purchase check: product not found in identity response.", json); } catch (e) { /* log only */ }
+          try { console.log("[roster-freemium] Patreon purchase check: product not found in identity response.", json); } catch (e) { /* log only */ __sxErrLog("05-roster-freemium:516", e); }
         }
         return { bought: bought, userId: userId };
       })
@@ -2953,7 +2952,7 @@
         u.searchParams.delete("code");
         u.searchParams.delete("state");
         history.replaceState(null, "", u.pathname + u.search + u.hash);
-      } catch (e) { /* the code staying in the URL is harmless: single-use */ }
+      } catch (e) { /* the code staying in the URL is harmless: single-use */ __sxErrLog("05-roster-freemium:550", e); }
     };
     sxPatreonExchangeCode(code).then(function (token) {
       cleanUrl();
@@ -3128,5 +3127,5 @@
 
   /* Boot: handle a Patreon OAuth return (if this load came back from
      Patreon with ?code=...) and make sure the buy button exists. */
-  try { sxPatreonHandleOAuthReturn(); } catch (e) { try { console.error("[roster-freemium] OAuth return handler failed:", e); } catch (_) { /* best-effort: never break boot */ } }
-  try { sxRosterEnsureBuyButton(); } catch (e) { /* the menu may not exist yet; refreshSampleMenu rebuilds it */ }
+  try { sxPatreonHandleOAuthReturn(); } catch (e) { try { console.error("[roster-freemium] OAuth return handler failed:", e); } catch (_) { /* best-effort: never break boot */ __sxErrLog("05-roster-freemium:725", _); } }
+  try { sxRosterEnsureBuyButton(); } catch (e) { /* the menu may not exist yet; refreshSampleMenu rebuilds it */ __sxErrLog("05-roster-freemium:726", e); }
