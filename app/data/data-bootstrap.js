@@ -239,7 +239,7 @@ var _origQuerySelector = Document.prototype.querySelector;
             }
             return _origQuerySelector.call(this, sel);
         };
-    } catch (_) {}
+    } catch (_) { __sxErrLog("01-dispatcher:240", _); }
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", window.__sxFlushInit, { once: true });
@@ -607,7 +607,7 @@ var SX_COLLECT_URL = "/hosted/api/collect.php";
                 if (typeof window.__SX_SKIN_FOR_HOSTNAME === "function") {
                     return window.__SX_SKIN_FOR_HOSTNAME(location.hostname);
                 }
-            } catch (e) { /* default below */ }
+            } catch (e) { /* default below */ __sxErrLog("02a-taxonomy-models:337", e); }
             return "sexcapades";
         }
         function sxSendAnalytics(e, t) {
@@ -3345,7 +3345,7 @@ var be = window.__SX_EXPORT_BE || {};
                     try {
                         const n = sxResolveTopicId(topic);
                         if (n) Ue.add(n);
-                    } catch (_) {}
+                    } catch (_) { __sxErrLog("02i-taxonomy-catalog:24", _); }
                 }
             };
             h.forEach(cat => {
@@ -3561,7 +3561,7 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
                 try {
                     const tid = sxResolveTopicId(name);
                     if (tid) Ue.add(tid);
-                } catch (_) {}
+                } catch (_) { __sxErrLog("02i2-widget-geometry:199", _); }
             }
         }));
 
@@ -3781,13 +3781,13 @@ var draftRatings = Object.create(null), draftSaveTimers = Object.create(null);
                     const name = e === Et ? "New profile" : (wt[e] || "Profile");
                     Oo.textContent = name + (yt[e] ? " *" : "");
                 }
-            } catch (_) {}
-            try { window.SexcapadesEngine?.Map?.invalidateVault(e); } catch (_) {}
+            } catch (_) { __sxErrLog("02j-profile-state:216", _); }
+            try { window.SexcapadesEngine?.Map?.invalidateVault(e); } catch (_) { __sxErrLog("02j-profile-state:217", _); }
         }
         function sxClearProfileDirty(e) {
             e && delete yt[e], e && delete draftRatings[e], e && draftSaveTimers[e] && (t.clear(draftSaveTimers[e]), delete draftSaveTimers[e]), 
             sxSyncUnsavedFlag(), e && sxMarkProfileTab(e);
-            try { window.SexcapadesEngine?.Map?.invalidateVault(e); } catch (_) {}
+            try { window.SexcapadesEngine?.Map?.invalidateVault(e); } catch (_) { __sxErrLog("02j-profile-state:222", _); }
         }
 
 /* --- Module: 02k-compare-dials.js --- */
@@ -3928,7 +3928,7 @@ var DETAIL_CAPS = {
         }
         window.__SEXCAPADES_SET_MAP_DETAIL = function(level) {
             if (!Object.prototype.hasOwnProperty.call(DETAIL_CAPS, level) || level === mapDetailLevel) return;
-            try { window.SexcapadesEngine?.Map?.invalidateVault(); } catch (_) {}
+            try { window.SexcapadesEngine?.Map?.invalidateVault(); } catch (_) { __sxErrLog("02o1-node-engine:40", _); }
             mapDetailLevel = level, document.querySelectorAll("[data-detail-level]").forEach(e => e.setAttribute("aria-pressed", String(e.dataset.detailLevel === level))),
             sxRequestMapPaint({
                 animate: !1,
@@ -4191,12 +4191,17 @@ var LEGACY_NODE_IDS = Object.freeze({
         }
 
         // ===== Phase 4 Uniform Node Type: Universal Node Engine =====
+        // sxResolveNode (2026-11-28): THE single node lookup — registry, then
+        // taxonomy search, then the given profile's imported children. Every
+        // module resolves nodes through here (or through sxNodeRecord below,
+        // which adds an all-imports scan) instead of copying the chain.
+        function sxResolveNode(id, c) {
+            if (!id) return void 0;
+            return sxNodeRegistry[id] || sxNodeById(id) || (c != null && typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
+        }
         function sxNodeRecord(id, profileId = sxActiveProfileId()) {
             if (!id) return null;
-            let rec = sxNodeRegistry[id] || sxNodeById(id);
-            if (!rec && typeof at !== "undefined" && at[profileId]) {
-                rec = at[profileId][id] || null;
-            }
+            let rec = sxResolveNode(id, profileId) || null;
             if (!rec && typeof sxCollectAllImports === "function") {
                 rec = sxCollectAllImports().find(x => x.id === id) || null;
             }
@@ -4219,7 +4224,7 @@ var LEGACY_NODE_IDS = Object.freeze({
                 if (!rec) break;
                 let parentId = rec.parentId || null;
                 if (!parentId && rec.branch && "Category" !== rec.kind) {
-                    try { parentId = catId(rec.branch); } catch (_) {}
+                    try { parentId = catId(rec.branch); } catch (_) { __sxErrLog("02o1-node-engine:336", _); }
                 }
                 if (parentId && parentId !== curr && !seen.has(parentId)) {
                     ancestors.push(parentId);
@@ -6133,14 +6138,14 @@ var sxGetActiveOrComparisonProfiles = sxScoringProfileIds;
         };
         function mapFontScale() {
             let layout = null;
-            try { layout = mn; } catch (_) {}
+            try { layout = mn; } catch (_) { __sxErrLog("02e-font-ladder:45", _); }
             if (!layout && typeof window !== "undefined") layout = window.__SEXCAPADES_LAYOUT;
             const v = Number(layout && layout.fontScale);
             return Number.isFinite(v) && v > 0 ? v : 1;
         }
         function centerRingScale() {
             let layout = null;
-            try { layout = mn; } catch (_) {}
+            try { layout = mn; } catch (_) { __sxErrLog("02e-font-ladder:52", _); }
             if (!layout && typeof window !== "undefined") layout = window.__SEXCAPADES_LAYOUT;
             const v = Number(layout && layout.centerRingScale);
             return Number.isFinite(v) && v > 0 ? v : 1;
@@ -7559,7 +7564,7 @@ var sxNodeById = (e) => typeof window !== "undefined" && typeof window.Xn === "f
                         try {
                             const sxCtm = In.getScreenCTM();
                             if (sxCtm) sxHitPer = Math.hypot(sxCtm.a, sxCtm.b) || sxHitPer;
-                        } catch (sxHitErr) {}
+                        } catch (sxHitErr) { __sxErrLog("02f-spoke-geometry:566", sxHitErr); }
                         const sxPxToMap = px => px / (sxHitPer > 1e-6 ? sxHitPer : 0.01);
                         const sxDiscR = sxPxToMap(12), sxRingIn = sxPxToMap(16), sxRingOut = sxPxToMap(28);
                         const sxDonut = (cx0, cy0, outer, inner) => {
@@ -7843,7 +7848,7 @@ var Za = Object.freeze({
                 let sig = "nofonts";
                 try {
                     document.fonts && document.fonts.check && (sig = document.fonts.status + "|" + document.fonts.check('650 16px "Source Sans 3"'));
-                } catch (_) {}
+                } catch (_) { __sxErrLog("02f-spoke-geometry:850", _); }
                 const dep = null == depth ? 2 : depth, key = sig + "|" + t + "|" + dep + "|" + e, hit = Za._estimateCache.get(key);
                 if (hit) return {
                     fontSize: hit.fontSize,
@@ -7981,7 +7986,7 @@ var sxAnnealRunSeq = 0, sxAnnealLastReport = null;
                     (document.body || document.documentElement).appendChild(mirror);
                 }
                 mirror.textContent = snapText;
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02l1-deknotter-clouds:100", e); }
         }
         // Q1 run observability (Phase Q1): per-phase wall-clock
         // budget for a DeKnotter run context. A single phase may run
@@ -8173,7 +8178,7 @@ var SX_SCORE = {
                 dkCtx.lastBeatAt = now;
                 try {
                     ctl.onHeartbeat({ phase: dkCtx.phase, phaseElapsedMs: dkCtx.phaseStartedAt ? now - dkCtx.phaseStartedAt : 0, iterations: dkCtx.iterCount });
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02l1-deknotter-clouds:292", e); }
             }
         }
         // Scoped-solve context (Stage 3, T2): module-scoped state behind
@@ -8370,7 +8375,7 @@ var BLIT_NS = "http://www.w3.org/2000/svg", BLIT_XLINK = "http://www.w3.org/1999
                     sgInFlight = !1;
                     try {
                         __sxErrLog("layout-settle-guard", e);
-                    } catch (_) {}
+                    } catch (_) { __sxErrLog("02l1-deknotter-clouds:489", _); }
                 });
             }, 2e4);
         }
@@ -8412,13 +8417,13 @@ var BLIT_NS = "http://www.w3.org/2000/svg", BLIT_XLINK = "http://www.w3.org/1999
                 sgInFlight = !1;
                 try {
                     __sxErrLog("layout-settle-guard", e);
-                } catch (_) {}
+                } catch (_) { __sxErrLog("02l1-deknotter-clouds:531", _); }
             });
         }
         function blitStripArtifacts() {
             try {
                 In.querySelectorAll(":scope > .sx-blit-vault, :scope > .sx-blit-raster").forEach(el => el.remove());
-            } catch (_) {}
+            } catch (_) { __sxErrLog("02l1-deknotter-clouds:537", _); }
         }
         function blitEndSession() {
             const sess = blitSess;
@@ -10167,8 +10172,8 @@ async function diagPause(code, label, extra, diagAcceptCtx, opts, diagSnapshotFn
             const snap = (diagSnapshotFn || diagSnapshot)(code, label, extra, name, tax, diagAcceptCtx, diagCaptureFields);
             (report.diag || (report.diag = [])).push(snap);
             dkLog.push({ type: "anneal-diag", code: code, phase: snap.phase, branch: name, text: snap.text });
-            try { console.log("[" + code + "] " + snap.text, snap); } catch (e) {}
-            try { await opts.onDiagPause(snap); } catch (e) {}
+            try { console.log("[" + code + "] " + snap.text, snap); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:159", e); }
+            try { await opts.onDiagPause(snap); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:160", e); }
         }
 async function throwBracketPoint(code, throwBracketFullPaintFn, throwBracketSnapshotFn, opts, name, dkPaintedNodeCentreFn, tax, report) {
             const stamp = code + ":first-throw";
@@ -10176,13 +10181,13 @@ async function throwBracketPoint(code, throwBracketFullPaintFn, throwBracketSnap
             const paintInfo = await (throwBracketFullPaintFn || throwBracketFullPaint)(stamp, name, dkPaintedNodeCentreFn || dkPaintedNodeCentre, tax);
             const snap = (throwBracketSnapshotFn || throwBracketSnapshot)(code, label, stamp, paintInfo, name, tax, report);
             if ("THROW-BEFORE" === code) throwBracketBefore = snap;
-            if (opts && "function" == typeof opts.onThrowBracketPause) { try { await opts.onThrowBracketPause(snap); } catch (e) {} }
+            if (opts && "function" == typeof opts.onThrowBracketPause) { try { await opts.onThrowBracketPause(snap); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:168", e); } }
             return snap;
         }
 async function focusThrowedActiveNode(name) {
             try {
                 if (window.sxPaintPromise) {
-                    try { await window.sxPaintPromise; } catch (_) {}
+                    try { await window.sxPaintPromise; } catch (_) { __sxErrLog("02n1-deknotter-diagnostics:174", _); }
                 }
                 await yieldNow();
                 if (typeof window.__sxFocusApproximatedBranch === "function") {
@@ -10218,7 +10223,7 @@ async function focusThrowedActiveNode(name) {
                 } finally {
                     setTimeout(() => { window.__sxNoCameraAnim = false; }, 50);
                 }
-            } catch (_) {}
+            } catch (_) { __sxErrLog("02n1-deknotter-diagnostics:210", _); }
         }
 function diagText(snap) {
             const f = v => null == v ? "\u2014" : String(v);
@@ -10249,7 +10254,7 @@ function diagCaptureView() {
                 if (scene) view.sceneTransform = scene.getAttribute("transform");
                 const bbEl = layer || scene;
                 if (bbEl && "function" == typeof bbEl.getBBox) { const bb = bbEl.getBBox(); view.bbox = { x: diagRound(bb.x), y: diagRound(bb.y), width: diagRound(bb.width), height: diagRound(bb.height) }; }
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:241", e); }
             return view;
         }
 function witnessJudge(event, phase, trippingLabel, beforeFrame, afterFrame, witnessThrown, WITNESS_EPS, WITNESS_ONE_STEP, report) {
@@ -10281,7 +10286,7 @@ function dkPaintedNodeCentre(key) {
                             }
                         }
                     }
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:273", e); }
                 try {
                     const path = el.querySelector(":scope > .topic-stem, :scope > .concept-hit");
                     const d = path && path.getAttribute("d");
@@ -10292,7 +10297,7 @@ function dkPaintedNodeCentre(key) {
                             if (Number.isFinite(ex) && Number.isFinite(ey)) return { x: ex, y: ey, source: "stem-endpoint" };
                         }
                     }
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:284", e); }
                 return null;
             } catch (e) { return null; }
         }
@@ -10330,11 +10335,11 @@ function diagCamera() {
                 if ("number" == typeof $p && Number.isFinite($p)) cam.scale = $p;
                 if ("number" == typeof Ep && Number.isFinite(Ep)) cam.tx = Ep;
                 if ("number" == typeof Ap && Number.isFinite(Ap)) cam.ty = Ap;
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:322", e); }
             if (null == cam.scale || null == cam.tx || null == cam.ty) try {
                 const vp = document.getElementById("viewport"), tr = vp ? vp.getAttribute("transform") : null, m = tr ? /translate\(\s*([-\d.eE+]+)[ ,]+([-\d.eE+]+)\s*\)\s*scale\(\s*([-\d.eE+]+)\s*\)/.exec(tr) : null;
                 if (m) { if (null == cam.tx) cam.tx = Number(m[1]); if (null == cam.ty) cam.ty = Number(m[2]); if (null == cam.scale) cam.scale = Number(m[3]); }
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:326", e); }
             return { scale: diagRound(cam.scale), tx: diagRound(cam.tx), ty: diagRound(cam.ty) };
         }
 function diagHubIdentity(name) {
@@ -10348,7 +10353,7 @@ function diagHubIdentity(name) {
                     const lab = grp.querySelector(".category-label");
                     out.hasTextPath = !!(lab && lab.querySelector("textPath"));
                 }
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:340", e); }
             return out;
         }
 function witnessPaintedJudge(transition, operation, beforeG, afterG, witnessThrown, WITNESS_ONE_STEP, WITNESS_EPS) {
@@ -10370,7 +10375,7 @@ function witnessPaintedJudge(transition, operation, beforeG, afterG, witnessThro
 async function throwBracketFullPaint(stamp, name, dkPaintedNodeCentreFn, tax) {
             let preHub = null;
             const nodeCentre = dkPaintedNodeCentreFn || dkPaintedNodeCentre;
-            try { const pre = dkPaintedGeometry("throwbracket-pre:" + stamp, name, nodeCentre, tax, dkPaintedStemSeg); preHub = pre ? pre.branchPt : null; } catch (e) {}
+            try { const pre = dkPaintedGeometry("throwbracket-pre:" + stamp, name, nodeCentre, tax, dkPaintedStemSeg); preHub = pre ? pre.branchPt : null; } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:362", e); }
             let mode = "skipped-no-capture";
             try {
                 const allNames = new Set(h.map(b => b.name)), cap = scCaptureFrozen(allNames), centres = scCaptureDeliveredCenters(allNames, { paintComposition: !0 });
@@ -10383,28 +10388,28 @@ async function throwBracketFullPaint(stamp, name, dkPaintedNodeCentreFn, tax) {
                     try {
                         if (paintRes && "function" == typeof paintRes.then) await Promise.race([ paintRes, new Promise(r => setTimeout(r, 900)) ]);
                         else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => setTimeout(r, 900)) ]);
-                    } catch (e) {}
+                    } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:375", e); }
                     try { blitSess && blitEndSession(); } catch (e) { __sxErrLog("layout-throwbracket-paint-blit-end", e); }
                 }
-            } catch (e) { try { scCtx = null, sgHoldBlitStart = !1; } catch (_) {} }
+            } catch (e) { try { scCtx = null, sgHoldBlitStart = !1; } catch (_) { __sxErrLog("02n1-deknotter-diagnostics:378", _); } }
             return { mode: mode, prePaintHubSeat: preHub };
         }
 function diagRegistrySnapshot(stamp, ordinal, phaseName, patch, record, now, prevCloud, dk, name, tax, report) {
             const fit = (() => { try { return dk.fitTargets(); } catch (e) { return {}; } })();
             let sec = null;
-            try { sec = (dkLastBranches || []).find(s => s && s.entry && s.entry.branch && s.entry.branch.name === name) || null; } catch (e) {}
+            try { sec = (dkLastBranches || []).find(s => s && s.entry && s.entry.branch && s.entry.branch.name === name) || null; } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:384", e); }
             const rows = [];
             tax.subLabels.forEach(l => {
                 const key = "subcat|" + name + "|" + l;
                 let solveR = null;
-                try { const t = sec && (sec.topics || []).find(t => t && t.topic && t.topic.isSubcategory && t.topic.label === l); if (t && null != t.cloudRadius) solveR = diagRound(t.cloudRadius); } catch (e) {}
+                try { const t = sec && (sec.topics || []).find(t => t && t.topic && t.topic.isSubcategory && t.topic.label === l); if (t && null != t.cloudRadius) solveR = diagRound(t.cloudRadius); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:389", e); }
                 const ovW = patch && patch.subcatOverrides && patch.subcatOverrides[l] && null != patch.subcatOverrides[l].length ? diagRound(patch.subcatOverrides[l].length) : mn.subcatOverrides && mn.subcatOverrides[l] && null != mn.subcatOverrides[l].length ? diagRound(mn.subcatOverrides[l].length) : null;
                 rows.push({ key: key, label: l, fitTargetSet: null != fit[key] ? diagRound(fit[key]) : null, overrideWritten: ovW, solveRadius: solveR, deliveredRadius: diagRound(now && now.items ? now.items[key] : null), composedSegment: diagRound(now && now.items ? now.items[key] : null) });
             });
             const gateTol = null != prevCloud && null != record.cloud && Number.isFinite(prevCloud) && Number.isFinite(record.cloud) ? SX_SCORE.GATE_TOL : null;
             const gate = { prev: diagRound(prevCloud), cloud: diagRound(record.cloud), tolerance: diagRound(gateTol), threshold: null != gateTol && null != prevCloud ? diagRound(prevCloud + gateTol) : null, verdict: null == gateTol || null == record.cloud ? "n/a" : record.cloud > prevCloud + gateTol ? "trip" : "pass" };
             let onsetReading = null;
-            try { const m = "function" == typeof window.__sxCrossingMeasure ? window.__sxCrossingMeasure() : null, v = m && m.clouds ? Number(m.clouds[name]) : NaN; onsetReading = Number.isFinite(v) ? diagRound(v) : null; } catch (e) {}
+            try { const m = "function" == typeof window.__sxCrossingMeasure ? window.__sxCrossingMeasure() : null, v = m && m.clouds ? Number(m.clouds[name]) : NaN; onsetReading = Number.isFinite(v) ? diagRound(v) : null; } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:396", e); }
             const onsetBase = report.onset && null != report.onset.baseline ? report.onset.baseline : null;
             const onset = { baseline: diagRound(onsetBase), reading: onsetReading, margin: null, verdict: "n/a" };
             const entry = { type: "registry-snapshot", stageStamp: stamp, runPhaseOrdinal: ordinal, phase: phaseName, branch: name, cloud: diagRound(record.cloud), gate: gate, onset: onset, subs: rows };
@@ -10414,7 +10419,7 @@ function diagRegistrySnapshot(stamp, ordinal, phaseName, patch, record, now, pre
 async function diagOnDemandPaint(stamp, paintOrdinal, phaseName, name, dkPaintedNodeCentreFn, tax, report) {
             let preHub = null;
             const nodeCentre = dkPaintedNodeCentreFn || dkPaintedNodeCentre;
-            try { const pre = dkPaintedGeometry("ondemand-pre:" + stamp, name, nodeCentre, tax, dkPaintedStemSeg); preHub = pre ? pre.branchPt : null; } catch (e) {}
+            try { const pre = dkPaintedGeometry("ondemand-pre:" + stamp, name, nodeCentre, tax, dkPaintedStemSeg); preHub = pre ? pre.branchPt : null; } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:406", e); }
             let mode = "skipped-no-capture";
             try {
                 const allNames = new Set(h.map(b => b.name)), cap = scCaptureFrozen(allNames), centres = scCaptureDeliveredCenters(allNames, { paintComposition: !0 });
@@ -10427,17 +10432,17 @@ async function diagOnDemandPaint(stamp, paintOrdinal, phaseName, name, dkPainted
                     try {
                         if (paintRes && "function" == typeof paintRes.then) await Promise.race([ paintRes, new Promise(r => setTimeout(r, 900)) ]);
                         else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => setTimeout(r, 900)) ]);
-                    } catch (e) {}
+                    } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:419", e); }
                     try { blitSess && blitEndSession(); } catch (e) { __sxErrLog("layout-ondemand-paint-blit-end", e); }
                 }
-            } catch (e) { try { scCtx = null, sgHoldBlitStart = !1; } catch (_) {} }
+            } catch (e) { try { scCtx = null, sgHoldBlitStart = !1; } catch (_) { __sxErrLog("02n1-deknotter-diagnostics:422", _); } }
             let painted = null;
-            try { painted = dkPaintedGeometry("ondemand:" + stamp, name, nodeCentre, tax, dkPaintedStemSeg); } catch (e) {}
+            try { painted = dkPaintedGeometry("ondemand:" + stamp, name, nodeCentre, tax, dkPaintedStemSeg); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:424", e); }
             const stored = dkDeliveredRadii(name), view = diagCaptureView(), cam = diagCamera(), subs = {};
             if (painted && painted.subs) Object.keys(painted.subs).forEach(l => { subs[l] = { seg: painted.subs[l].seg, absR: painted.subs[l].absR, stored: diagRound(stored.items ? stored.items["subcat|" + name + "|" + l] : null) }; });
             const rec = { type: "ondemand-full-paint", stageStamp: stamp, runPhaseOrdinal: paintOrdinal, phase: phaseName, branch: name, mode: mode, opClass: "anneal-closing-paint", bbox: view.bbox, viewBox: view.viewBox, storedBranchRadius: diagRound(stored.branch), paintedBranchPt: painted ? painted.branchPt : null, branchRadius: painted && painted.branchPt ? diagRound(Math.hypot(painted.branchPt.x - pr.centerX, painted.branchPt.y - pr.centerY)) : null, subs: subs, prePaintHubSeat: preHub, camera: cam, atChicago: new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }) };
             (report.onDemandPaints || (report.onDemandPaints = [])).push(rec), dkLog.push(rec);
-            try { console.log("[ANNEAL-ONDEMAND-PAINT] " + stamp + " \u00b7 " + phaseName + " \u00b7 mode " + mode + " \u00b7 bbox " + (view.bbox ? view.bbox.width + "\u00d7" + view.bbox.height : "\u2014"), rec); } catch (e) {}
+            try { console.log("[ANNEAL-ONDEMAND-PAINT] " + stamp + " \u00b7 " + phaseName + " \u00b7 mode " + mode + " \u00b7 bbox " + (view.bbox ? view.bbox.width + "\u00d7" + view.bbox.height : "\u2014"), rec); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:429", e); }
             return rec;
         }
 function diag00Capture(pre, name, tax, report, snapshot) {
@@ -10464,7 +10469,7 @@ function diag00Capture(pre, name, tax, report, snapshot) {
                     fieldCount = centres.captureFields.size;
                     centres.captureFields.forEach((fld, k) => { if (fld && fld.branch) perBranchCounts[fld.branch] = (perBranchCounts[fld.branch] || 0) + 1; if (fld && fld.branch === name) captureItems[k] = fld; });
                 }
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:456", e); }
             captureLines.push("capture fields at DIAG-00 (paintComposition, all branches): " + (fieldCount ? fieldCount + " items captured \u00b7 " + Object.keys(captureItems).length + " on this branch \u00b7 per-branch " + Object.keys(perBranchCounts).map(bn => bn + " " + perBranchCounts[bn]).join(", ") : "unavailable"));
             Object.keys(subs).forEach(l => {
                 const f = Object.keys(captureItems).map(k => captureItems[k]).find(v => v && "subcat" === v.kind && v.label === l), cf = v => null == v || !Number.isFinite(Number(v)) ? "\u2014" : String(Math.round(1e5 * Number(v)) / 1e5);
@@ -10481,7 +10486,7 @@ function diag00Capture(pre, name, tax, report, snapshot) {
             (report.diag || (report.diag = [])).push(snap), report.diag00 = snap;
             dkLog.push({ type: "anneal-diag", code: "ANNEAL-DIAG-00", stage: stamp, phase: null, branch: name, text: snap.text });
             dkLog.push({ type: "diag00-snapshot", stage: stamp, branch: name, captureFieldCount: fieldCount, capturePerBranch: perBranchCounts, branches: branches, view: view, camera: cam });
-            try { console.log("[ANNEAL-DIAG-00] " + snap.text, snap); } catch (e) {}
+            try { console.log("[ANNEAL-DIAG-00] " + snap.text, snap); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:473", e); }
             return snap;
         }
 function throwBracketSnapshot(code, label, stamp, paintInfo, name, tax, report, snapshot) {
@@ -10508,7 +10513,7 @@ function throwBracketSnapshot(code, label, stamp, paintInfo, name, tax, report, 
                     fieldCount = centres.captureFields.size;
                     centres.captureFields.forEach((fld, k) => { if (fld && fld.branch) perBranchCounts[fld.branch] = (perBranchCounts[fld.branch] || 0) + 1; if (fld && fld.branch === name) captureItems[k] = fld; });
                 }
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:500", e); }
             captureLines.push("capture fields at " + code + " (paintComposition, all branches): " + (fieldCount ? fieldCount + " items captured \u00b7 " + Object.keys(captureItems).length + " on this branch \u00b7 per-branch " + Object.keys(perBranchCounts).map(bn => bn + " " + perBranchCounts[bn]).join(", ") : "unavailable"));
             Object.keys(subs).forEach(l => {
                 const f = Object.keys(captureItems).map(k => captureItems[k]).find(v => v && "subcat" === v.kind && v.label === l), cf = v => null == v || !Number.isFinite(Number(v)) ? "\u2014" : String(Math.round(1e5 * Number(v)) / 1e5);
@@ -10519,7 +10524,7 @@ function throwBracketSnapshot(code, label, stamp, paintInfo, name, tax, report, 
             tax.subLabels.forEach(l => { liveOv.subcat[l] = mn.subcatOverrides && mn.subcatOverrides[l] && null != mn.subcatOverrides[l].length ? r2(mn.subcatOverrides[l].length) : null; });
             const provLine = code + " override provenance: pre-run (snapshot) branch override length " + (snapOverrides && snapOverrides.branch && snapOverrides.branch[name] && null != snapOverrides.branch[name].length ? snapOverrides.branch[name].length : "\u2014") + " \u00b7 pre-run subcat overrides " + (snapOverrides && snapOverrides.subcat ? tax.subLabels.map(l => l + " " + (snapOverrides.subcat[l] && null != snapOverrides.subcat[l].length ? snapOverrides.subcat[l].length : "\u2014")).join(", ") : "\u2014") + " \u00b7 live branch override length at " + code + " " + hf(liveOv.branch) + " \u00b7 live subcat overrides " + tax.subLabels.map(l => l + " " + hf(liveOv.subcat[l])).join(", ");
             let R = null;
-            try { R = eaBase.photoRadius * centerRingScale(); } catch (e) {}
+            try { R = eaBase.photoRadius * centerRingScale(); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:511", e); }
             const tr = report.throwRadii, throwLines = [];
             if ("THROW-BEFORE" === code) throwLines.push("throw inputs (pre-throw, read-only): center-avatar radius " + hf(R) + " \u00b7 branch target " + hf(null != R ? R * SX_SCORE.THROW_BRANCH : null) + " (" + SX_SCORE.THROW_BRANCH + "\u00d7R delivered from centre) \u00b7 subcat target " + hf(null != R ? R * SX_SCORE.THROW_SUBCAT : null) + " (" + SX_SCORE.THROW_SUBCAT + "\u00d7R delivered segment from branch node) \u00b7 delivered before: branch " + hf(stored.branch) + " \u00b7 subcat stored " + tax.subLabels.map(l => l + " " + hf(storedSubs[l])).join(", "));
             else throwLines.push("throw inputs (committed by stepThrow): center-avatar radius " + hf(tr ? tr.centerRadius : R) + " \u00b7 branch target " + hf(tr ? tr.branchTarget : null) + " \u00b7 subcat target " + hf(tr ? tr.subcatTarget : null) + " \u00b7 override lengths committed: branch " + hf(tr ? tr.branchLength : null) + " \u00b7 subcats " + (tr ? tax.subLabels.map(l => l + " " + hf(tr.subcatLengths ? tr.subcatLengths[l] : null)).join(", ") : "\u2014") + " \u00b7 not converted: " + (tr && tr.subcatNotConverted && tr.subcatNotConverted.length ? tr.subcatNotConverted.join(", ") : "none") + " \u00b7 delivered after: branch " + hf(stored.branch) + " \u00b7 subcat stored " + tax.subLabels.map(l => l + " " + hf(storedSubs[l])).join(", "));
@@ -10540,7 +10545,7 @@ function throwBracketSnapshot(code, label, stamp, paintInfo, name, tax, report, 
             (report.diag || (report.diag = [])).push(snap), (report.throwBracket || (report.throwBracket = {}))["THROW-BEFORE" === code ? "before" : "after"] = snap;
             dkLog.push({ type: "anneal-diag", code: code, stage: stamp, phase: null, branch: name, text: snap.text });
             dkLog.push({ type: "throw-bracket", code: code, stage: stamp, branch: name, paintMode: snap.paintMode, storedBranchRadius: snap.storedBranchRadius, paintedBranchPt: snap.paintedBranchPt, subs: subs, storedSubs: storedSubs, branches: branches, view: view, camera: cam, throwRadii: tr || null, deltas: deltas });
-            try { console.log("[" + code + "] " + snap.text, snap); } catch (e) {}
+            try { console.log("[" + code + "] " + snap.text, snap); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:532", e); }
             return snap;
         }
 function diagSnapshot(code, label, extra, name, tax, diagAcceptCtx, diagCaptureFields) {
@@ -10575,7 +10580,7 @@ function diagSnapshot(code, label, extra, name, tax, diagAcceptCtx, diagCaptureF
                     const grp = document.querySelector('[data-layout-key="' + catId(name) + '"]'), lab = grp && grp.querySelector(".category-label"), pel = lab && lab.dataset.pathId ? document.getElementById(lab.dataset.pathId) : null;
                     if (pel && "function" == typeof pel.getTotalLength) pathLen = pel.getTotalLength();
                     if (grp) iconOv = grp.dataset.iconDistanceOverride;
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:567", e); }
                 let secInfo = null;
                 try {
                     const sec = (dkLastBranches || []).find(s => s && s.entry && s.entry.branch && s.entry.branch.name === name);
@@ -10583,14 +10588,14 @@ function diagSnapshot(code, label, extra, name, tax, diagAcceptCtx, diagCaptureF
                         const anch = rr.branchAnchor(sec), bov = mn.branchOverrides && mn.branchOverrides[name];
                         secInfo = { angle: diagRound(sec.angle), overrideLength: bov && null != bov.length ? diagRound(bov.length) : null, spokeAdjust: diagRound(Number(sec.entry.branch._spokeAdjust20) || 0), anchorRadius: anch ? diagRound(Math.hypot(anch.x - pr.centerX, anch.y - pr.centerY)) : null };
                     }
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:575", e); }
                 snap.hubSeat = { painted: snap.paintedBranchPt, prePaint: diagPrePaintHub, labelPathLength: diagRound(pathLen), iconDistanceOverride: null == iconOv ? null : iconOv, sector: secInfo };
                 snap.hubLines.push("painted hub (paintedBranchPt): " + (snap.paintedBranchPt ? hf(snap.paintedBranchPt.x) + ", " + hf(snap.paintedBranchPt.y) + " \u00b7 radius " + hubR(snap.paintedBranchPt) + " \u00b7 source " + (snap.paintedBranchPt.source || "\u2014") : "\u2014"));
                 snap.hubLines.push("pre-paint hub seat (at DIAG-02): " + (diagPrePaintHub ? hf(diagPrePaintHub.x) + ", " + hf(diagPrePaintHub.y) + " \u00b7 radius " + hubR(diagPrePaintHub) : "\u2014"));
                 snap.hubLines.push("hub label path: length " + hf(pathLen) + " \u00b7 data-icon-distance-override " + (null == iconOv ? "\u2014" : iconOv));
-                try { const hid = diagHubIdentity(name); snap.hubIdentity = hid; snap.hubLines.push("hub group identity: matched elements " + hid.matches + " \u00b7 exit-clone " + (null == hid.exitClone ? "\u2014" : hid.exitClone ? "yes" : "no") + " \u00b7 label textPath " + (null == hid.hasTextPath ? "\u2014" : hid.hasTextPath ? "yes" : "no") + " \u00b7 settle scCenterPt-vs-presnap delta \u2014 (settle-internal; not readable at this pause)"); } catch (e) {}
+                try { const hid = diagHubIdentity(name); snap.hubIdentity = hid; snap.hubLines.push("hub group identity: matched elements " + hid.matches + " \u00b7 exit-clone " + (null == hid.exitClone ? "\u2014" : hid.exitClone ? "yes" : "no") + " \u00b7 label textPath " + (null == hid.hasTextPath ? "\u2014" : hid.hasTextPath ? "yes" : "no") + " \u00b7 settle scCenterPt-vs-presnap delta \u2014 (settle-internal; not readable at this pause)"); } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:580", e); }
                 snap.hubLines.push("closing solve sector: angle " + (secInfo ? hf(secInfo.angle) : "\u2014") + " \u00b7 yr inputs: branch override " + (secInfo ? hf(secInfo.overrideLength) : "\u2014") + " \u00b7 _spokeAdjust20 " + (secInfo ? hf(secInfo.spokeAdjust) : "\u2014") + " \u00b7 anchor radius " + (secInfo ? hf(secInfo.anchorRadius) : "\u2014"));
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n1-deknotter-diagnostics:582", e); }
             if (extra) {
                 snap.closingPaint = { mode: String(extra.mode || "ordinary"), scopedPaint: extra.scopedPaint ? { retained: extra.scopedPaint.retained, captured: extra.scopedPaint.captured, diverged: extra.scopedPaint.diverged } : null, segmentTiming: !!extra.segmentTiming };
                 snap.camera = diagCamera();
@@ -10826,7 +10831,7 @@ var snapshot;
             try {
                 const adjBase = sxCrossingStagedCloud(name, !0);
                 null != adjBase && Number.isFinite(adjBase) && (report.baseline.adjacentFirst = adjBase, report.stagedScoring.baselineAdjacent = adjBase);
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n3-cascade-steps:139", e); }
             // Q4: every NEIGHBOR cloud's crossing number at
             // baseline, reported-not-gated (the annealed branch
             // itself is excluded; its values are
@@ -10839,7 +10844,7 @@ var snapshot;
                 Object.keys(allBase).forEach(k => {
                     k !== name && (nb[k] = allBase[k]);
                 }), report.neighbors.baseline = nb;
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n3-cascade-steps:152", e); }
             const preDelivered = dkDeliveredRadii(name);
             report.coverage.actedOn = Object.keys(preDelivered.items).length;
             return preDelivered;
@@ -11077,7 +11082,7 @@ var witnessPaintedAfter;
                 Object.keys(allFin).forEach(k => {
                     k !== name && (nf[k] = allFin[k]);
                 }), report.neighbors.final = nf;
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n3-cascade-steps:390", e); }
             // Bake gate (M4): dkBakeGate above, the single
             // computation shared by both run endings.
             dkBakeGate(report);
@@ -11142,7 +11147,7 @@ var witnessPaintedAfter;
                     const capLen = curLen * target / delivered;
                     Number.isFinite(capLen) && capLen > 0 && (null == throwFitCap[id] || capLen < throwFitCap[id]) && (throwFitCap[id] = capLen);
                 });
-            } catch (e) {}
+            } catch (e) { __sxErrLog("02n3-cascade-steps:455", e); }
             // THROW RADII CONVERSION (fix, 2026-11-01, Jason -
             // definition settled 04:56 CST after diagnosis
             // c17e4775 CONFIRMED the over-extension): the
@@ -11203,7 +11208,7 @@ var witnessPaintedAfter;
                 if (spokeBase > 0) {
                     throwBranchRaw = Math.max(branchCurLen * (1.6 + (attempt - 1) * 0.35), (throwBranchTarget - extra) / spokeBase);
                 }
-            } catch (_) {}
+            } catch (_) { __sxErrLog("02n3-cascade-steps:516", _); }
             if (!Number.isFinite(throwBranchRaw) || throwBranchRaw <= 0) {
                 throwBranchRaw = throwConvert(branchCurLen, preDelivered ? preDelivered.branch : NaN, throwBranchTarget);
             }
@@ -11342,7 +11347,7 @@ var witnessPaintedLastKept;
             if (opts && "function" == typeof opts.onHeartbeat) {
                 try {
                     opts.onHeartbeat({ phase: phaseName, phaseElapsedMs: 0, iterations: 0 });
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n3-cascade-steps:655", e); }
             }
             const res = dk.applyPhase(patch, phaseName);
             if (typeof dkCtx !== "undefined" && dkCtx) dkCtx.phaseStartedAt = 0;
@@ -11424,12 +11429,12 @@ var witnessPaintedLastKept;
             // default OFF) and changes no decision input.
             diagPhaseOrdinal += 1;
             const diagStamp = "runPhase-" + diagPhaseOrdinal + ":" + phaseName;
-            if (opts && opts.diag00) { try { diagRegistrySnapshot(diagStamp, diagPhaseOrdinal, phaseName, patch, record, now, prevPhaseCloud, dk, name, tax, report); } catch (e) {} }
+            if (opts && opts.diag00) { try { diagRegistrySnapshot(diagStamp, diagPhaseOrdinal, phaseName, patch, record, now, prevPhaseCloud, dk, name, tax, report); } catch (e) { __sxErrLog("02n3-cascade-steps:737", e); } }
             if ("throw" !== phaseName) {
                 diagPaintCount += 1;
                 let diagTrigger = !1;
                 if (/^fit-subcats-\d+$/.test(phaseName)) { diagFitSubcatsCount += 1; if (3 === diagFitSubcatsCount) { diagTrigger = !0, diagPaintBase = diagPaintCount; } } else if (null != diagPaintBase && diagPaintCount > diagPaintBase && 0 === (diagPaintCount - diagPaintBase) % 5) diagTrigger = !0;
-                if (diagTrigger && opts && opts.onDemandFullPaint) { try { await diagOnDemandPaint(diagStamp, diagPaintCount, phaseName, name, dkPaintedNodeCentre, tax, report); } catch (e) {} }
+                if (diagTrigger && opts && opts.onDemandFullPaint) { try { await diagOnDemandPaint(diagStamp, diagPaintCount, phaseName, name, dkPaintedNodeCentre, tax, report); } catch (e) { __sxErrLog("02n3-cascade-steps:742", e); } }
             }
             // E6: opts.onPhase fires after the phase commits,
             // with the phase's summary (phase name, requested /
@@ -11960,7 +11965,7 @@ var witnessTrippingLabel;
                         dkLog.push({ type: "fine-tune-branch-floor", branch: name, label: ftLabel || null, target: ftTarget, delivered: ftDelivered, floorLength: ftFloor, floorFactor: SX_SCORE.SHRINK_FLOOR_FACTOR });
                         Number.isFinite(branchFrom) || (branchFrom = ftCurLen), ftFloor > 0 && (branchTo = ftFloor);
                     }
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n4-cascade-shrink:414", e); }
             }
             // 3X FLOOR FALLBACK (ruled 2026-11-01, Jason):
             // when no label-fit target could be computed
@@ -11993,7 +11998,7 @@ var witnessTrippingLabel;
                 try {
                     const rebased = await dk.measureCloud(name);
                     null != rebased && Number.isFinite(rebased) && (prevPhaseCloud = rebased, report.stagedScoring.rebasedAtShrinkEntry = rebased);
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n4-cascade-shrink:447", e); }
             }
             if (Number.isFinite(branchFrom) && branchFrom > branchTo) {
                 const bStages = Math.min(DK_LADDER_MAX_STAGES, Math.max(1, dkLadderSteps(branchFrom, branchTo)));
@@ -12431,7 +12436,7 @@ var witnessTrippingLabel;
                 // before any phase commits: the DOM still holds the
                 // pre-run full paint. Read-only; gated on the
                 // shell's diagnostics option (opts.diag00).
-                if (opts && opts.diag00) { try { diag00Capture(preDelivered, name, tax, report); } catch (e) {} }
+                if (opts && opts.diag00) { try { diag00Capture(preDelivered, name, tax, report); } catch (e) { __sxErrLog("02n-deknotter-cascade:412", e); } }
                 // E6 phase-boundary yield: a double requestAnimationFrame
                 // (with a timeout fallback) so busy / readout state set
                 // before a phase can paint before the phase's synchronous
@@ -12528,9 +12533,9 @@ var witnessTrippingLabel;
                 // opts.throwBracket absent/false neither point runs:
                 // no bracket paint, snapshot, pause or log line, and
                 // stepThrow runs exactly as before.
-                if (!fineTuneActive && opts && opts.throwBracket) { try { await throwBracketPoint("THROW-BEFORE", throwBracketFullPaint, throwBracketSnapshot, opts, name, dkPaintedNodeCentre, tax, report); } catch (e) {} }
+                if (!fineTuneActive && opts && opts.throwBracket) { try { await throwBracketPoint("THROW-BEFORE", throwBracketFullPaint, throwBracketSnapshot, opts, name, dkPaintedNodeCentre, tax, report); } catch (e) { __sxErrLog("02n-deknotter-cascade:509", e); } }
                 fineTuneActive ? await stepFineTuneArm(snapshot, staged, name, tax, runPhase, report, opts, dk, preDelivered, diagCaptureFields, witnessTrippingLabel, WITNESS_EPS, WITNESS_ONE_STEP) : await stepThrowRepeated(name, preDelivered, tax, report, staged, runPhase, opts, dk, diagCaptureFields, witnessTrippingLabel, WITNESS_EPS, WITNESS_ONE_STEP);
-                if (!fineTuneActive && opts && opts.throwBracket) { try { await throwBracketPoint("THROW-AFTER", throwBracketFullPaint, throwBracketSnapshot, opts, name, dkPaintedNodeCentre, tax, report); } catch (e) {} }
+                if (!fineTuneActive && opts && opts.throwBracket) { try { await throwBracketPoint("THROW-AFTER", throwBracketFullPaint, throwBracketSnapshot, opts, name, dkPaintedNodeCentre, tax, report); } catch (e) { __sxErrLog("02n-deknotter-cascade:511", e); } }
                 // WITNESS: on the skip-throw path there is no thrown
                 // frame; gains are measured from the standing
                 // (fine-tune-arm / pre-run) frame instead.
@@ -12616,7 +12621,7 @@ var witnessTrippingLabel;
                         Object.keys(allFinE).forEach(k => {
                             k !== name && (nfE[k] = allFinE[k]);
                         }), report.neighbors.final = nfE;
-                    } catch (e) {}
+                    } catch (e) { __sxErrLog("02n-deknotter-cascade:597", e); }
                     // Bake gate (M4): dkBakeGate above, the single
                     // computation shared by both run endings.
                     dkBakeGate(report);
@@ -12884,7 +12889,7 @@ var witnessTrippingLabel;
                 try {
                     if (closingPaintResult && "function" == typeof closingPaintResult.then) await Promise.race([ closingPaintResult, new Promise(r => setTimeout(r, 900)) ]);
                     else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => setTimeout(r, 900)) ]);
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n-deknotter-cascade:865", e); }
                 try { blitSess && blitEndSession(); } catch (e) { __sxErrLog("layout-anneal-closing-paint-blit-end", e); }
                 dkLog.push({ type: "closing-paint", branch: name, mode: closingPaintMode, gate: report.gate, endedEarly: !!report.endedEarly, opClass: "anneal-closing-paint" });
                 // CAPSULE WIPE GATED ON FULL-PAINT COMPLETION
@@ -13006,8 +13011,8 @@ var witnessTrippingLabel;
                     try {
                         const pwPaintP = typeof sxPaintPromise !== "undefined" ? sxPaintPromise : null;
                         if (pwPaintP && "function" == typeof pwPaintP.then) await Promise.race([ pwPaintP, new Promise(r => setTimeout(r, 900)) ]);
-                    } catch (e) {}
-                    await new Promise(r => { let done = !1; const fin = () => { if (!done) { done = !0; r(); } }; try { requestAnimationFrame(() => requestAnimationFrame(fin)); } catch (e) {} setTimeout(fin, 120); });
+                    } catch (e) { __sxErrLog("02n-deknotter-cascade:987", e); }
+                    await new Promise(r => { let done = !1; const fin = () => { if (!done) { done = !0; r(); } }; try { requestAnimationFrame(() => requestAnimationFrame(fin)); } catch (e) { __sxErrLog("02n-deknotter-cascade:988", e); } setTimeout(fin, 120); });
                     witnessPaintedAfterSettle = witnessPaintedFrame("after-settle", "post-paint settle (next animation frame / layout transition / chunked-paint completion after the closing full paint)", dkPaintedGeometry, name, dkPaintedNodeCentre, tax, dkPaintedStemSeg);
                     const pwTCommit = witnessPaintedBefore && witnessPaintedAfter ? witnessPaintedJudge("final-patch-commit", witnessFinalOperation || "final patch commit", witnessPaintedBefore, witnessPaintedAfter, witnessThrown, WITNESS_ONE_STEP, WITNESS_EPS) : null;
                     const pwPrePaint = witnessPaintedAfter || witnessPaintedLastKept;
@@ -13021,7 +13026,7 @@ var witnessTrippingLabel;
                             const bk = bkFrame.subs[label], pw = witnessPaintedAfterSettle.subs[label];
                             bk && pw && null != bk.d && null != pw.seg && bk.d > 0 && pw.seg > bk.d * WITNESS_ONE_STEP && (pwDivergence = !0);
                         });
-                    } catch (e) {}
+                    } catch (e) { __sxErrLog("02n-deknotter-cascade:1002", e); }
                     report.witness.painted = {
                         frames: { lastKept: witnessPaintedLastKept, before: witnessPaintedBefore, after: witnessPaintedAfter, afterPaint: witnessPaintedAfterPaint, afterSettle: witnessPaintedAfterSettle },
                         capturePair: { beforeClosingPaint: pwPrePaint ? pwPrePaint.stage : null, afterClosingPaint: witnessPaintedAfterPaint ? witnessPaintedAfterPaint.stage : null, afterSettle: witnessPaintedAfterSettle ? witnessPaintedAfterSettle.stage : null },
@@ -13073,8 +13078,8 @@ var witnessTrippingLabel;
                     try {
                         if (tailPaintResult && "function" == typeof tailPaintResult.then) await Promise.race([ tailPaintResult, new Promise(r => setTimeout(r, 900)) ]);
                         else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => setTimeout(r, 900)) ]);
-                    } catch (e) {}
-                    try { blitSess && blitEndSession(); } catch (e) {}
+                    } catch (e) { __sxErrLog("02n-deknotter-cascade:1054", e); }
+                    try { blitSess && blitEndSession(); } catch (e) { __sxErrLog("02n-deknotter-cascade:1055", e); }
                     dkLog.push({ type: "tail-end-refresh", branch: name, closingPaintMode: closingPaintMode });
                 } catch (e) { __sxErrLog("layout-anneal-tail-end-refresh", e); }
                 // MODE CAPTURE (diagnostic-only, ruled 2026-11-01):
@@ -13093,9 +13098,9 @@ var witnessTrippingLabel;
                         const endCam = diagCamera(), endText = diagCameraText(endCam, "camera after Continue (run end)");
                         report.diag.push({ code: "ANNEAL-DIAG-03", label: "camera after Continue", branch: name, phase: diagAcceptCtx.phase, camera: endCam, closingLines: [ endText ], text: endText, atChicago: new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }) });
                         dkLog.push({ type: "anneal-diag", code: "ANNEAL-DIAG-03-END", phase: diagAcceptCtx.phase, branch: name, text: endText });
-                        try { console.log("[ANNEAL-DIAG-03] " + endText, endCam); } catch (e) {}
+                        try { console.log("[ANNEAL-DIAG-03] " + endText, endCam); } catch (e) { __sxErrLog("02n-deknotter-cascade:1074", e); }
                     }
-                } catch (e) {}
+                } catch (e) { __sxErrLog("02n-deknotter-cascade:1076", e); }
             }
             return report;
         }
@@ -13308,7 +13313,7 @@ var witnessTrippingLabel;
             event?.preventDefault(), event?.stopPropagation();
             const branchNames = [link.dataset.branchA, link.dataset.branchB].filter(Boolean), topicIds = [link.dataset.topicA, link.dataset.topicB].filter(Boolean);
             topicIds.forEach(id => {
-                const topic = sxNodeRegistry[id] || sxNodeById(id);
+                const topic = sxResolveNode(id);
                 topic?.branch && branchNames.push(topic.branch);
             });
             branchNames.forEach(name => rn.add(name));
@@ -14023,7 +14028,7 @@ var rr = Object.freeze({
                 }
             } catch (err) { __sxErrLog("map-font-base-sync", err); }
         }
-        try { window.__sxSyncMapFontBase = sxSyncMapFontBase; } catch (_) {}
+        try { window.__sxSyncMapFontBase = sxSyncMapFontBase; } catch (_) { __sxErrLog("02c-layout-solver:690", _); }
         // SPOKE BASE FORMULA (ruled 2026-11-01, Jason): the base of a
         // subcategory segment is no longer the fixed 430 floor. Base =
         // drawn icon radius x (300deg / number of spokes): the usable
@@ -14714,10 +14719,10 @@ var SX_SOLVER_FACADE = {
                 var baked = null;
                 try { baked = sxTryBaked(); } catch (e) { baked = null; }
                 if (baked) {
-                    try { window.__sxLastBuildMode = "baked"; } catch (e2) {}
+                    try { window.__sxLastBuildMode = "baked"; } catch (e2) { __sxErrLog("03a1-midline-energy:90", e2); }
                     return baked;
                 }
-                try { window.__sxLastBuildMode = "solved"; } catch (e3) {}
+                try { window.__sxLastBuildMode = "solved"; } catch (e3) { __sxErrLog("03a1-midline-energy:93", e3); }
                 return sxSolveSpokeGeometry();
             },
             tidy(geo) {
@@ -14866,7 +14871,7 @@ var SX_SOLVER_VERSION = 2;
             var settingsHash = null;
             try { settingsHash = (window.__SEXCAPADES_LAYOUT_TEST && typeof window.__SEXCAPADES_LAYOUT_TEST.hash === "function") ? window.__SEXCAPADES_LAYOUT_TEST.hash() : null; } catch (e) { settingsHash = null; }
             var skin = "sexcapades";
-            try { skin = window.__SX_ACTIVE_SKIN || "sexcapades"; } catch (e) {}
+            try { skin = window.__SX_ACTIVE_SKIN || "sexcapades"; } catch (e) { __sxErrLog("03a1-midline-energy:242", e); }
             return {
                 skin: skin,
                 solverVersion: SX_SOLVER_VERSION,
@@ -14976,7 +14981,7 @@ var SX_SOLVER_VERSION = 2;
             try { pos = window.__SX_BAKED_POSITIONS || null; } catch (e) { return null; }
             if (!pos || !Array.isArray(pos.branches) || !pos.branches.length) return null;
             var skin = "sexcapades";
-            try { skin = window.__SX_ACTIVE_SKIN || "sexcapades"; } catch (e) {}
+            try { skin = window.__SX_ACTIVE_SKIN || "sexcapades"; } catch (e) { __sxErrLog("03a1-midline-energy:352", e); }
             if (pos.skin && pos.skin !== skin) return null;
             if (pos.solverVersion !== SX_SOLVER_VERSION) return null;
             if (scCtx) return null;
@@ -14985,7 +14990,7 @@ var SX_SOLVER_VERSION = 2;
             try { fp = sxBakedFingerprint(); } catch (e) { return null; }
             var posFp = pos.fingerprint;
             if (fp && posFp && fp !== posFp) {
-                try { posFp = dkStableStringify(sxNormalizeFingerprintObj(JSON.parse(posFp))); } catch (e) {}
+                try { posFp = dkStableStringify(sxNormalizeFingerprintObj(JSON.parse(posFp))); } catch (e) { __sxErrLog("03a1-midline-energy:361", e); }
             }
             if (!fp || fp !== posFp) return null;
             return sxBuildBaked(pos);
@@ -15011,7 +15016,7 @@ var sxDemoteLogged = !1, sxSettleDone = !1;
                         type: "solver-midline",
                         event: "full-demoted-to-settle"
                     });
-                } catch (_) {}
+                } catch (_) { __sxErrLog("03a1-midline-energy:387", _); }
             }
             return sxSolverModeQuiet();
         }
@@ -15322,7 +15327,7 @@ var sxDemoteLogged = !1, sxSettleDone = !1;
                     if (!(Number.isFinite(need) && need > r)) break;
                     r = need;
                 }
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03a1-midline-energy:698", _); }
             return r;
         }
         function sxSccBuild(d) {
@@ -16368,7 +16373,7 @@ var sxEvalCache = { standing: null, excluded: null };
                     fontStatus = document.fonts.status;
                     if (document.fonts.check) fontCheck = document.fonts.check('650 16px "Source Sans 3"');
                 }
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03a-midline-solver:545", _); }
             const fontSize = [ 0, 1, 2, 3 ].map(sxFontSize), iconR = [ 0, 1, 2, 3 ].map(d => d ? sxIconRadius(d) : 0);
             const prSnap = { topicIcon: pr.topicIcon, categoryIcon: pr.categoryIcon, subcategoryIcon: pr.subcategoryIcon, centerX: pr.centerX, centerY: pr.centerY, centerRadius: pr.centerRadius };
             const tagScale = { 2: sxControlScale(2, prSnap.topicIcon), 3: sxControlScale(3, prSnap.topicIcon) };
@@ -16376,7 +16381,7 @@ var sxEvalCache = { standing: null, excluded: null };
             try {
                 const v = gen1SpokeBaseRadius();
                 if (Number.isFinite(v) && v > 0) rim = v;
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03a-midline-solver:553", _); }
             const mnSnap = { branchOverrides: mn.branchOverrides, kinkOverrides: mn.kinkOverrides, subcatOverrides: mn.subcatOverrides, stagger: mn.stagger, staggerDensity: mn.staggerDensity, collision: mn.collision, spokeLen: mn.spokeLen, subLen: mn.subLen, pad: mn.pad, repulsion: mn.repulsion, repulsionEnabled: mn.repulsionEnabled, branchSpokeAutoShrink: mn.branchSpokeAutoShrink, subcatSpokeAutoShrink: mn.subcatSpokeAutoShrink, autoShrinkFactor: mn.autoShrinkFactor, solverMidline: mn.solverMidline, fontScale: mn.fontScale, centerRingScale: mn.centerRingScale, leafOvergrowth: mn.leafOvergrowth, mapSliders: mn.mapSliders };
             const order = (typeof h !== "undefined" && h || []).map(b => ({ name: b && b.name, n: b && b.topics ? b.topics.length : 0 }));
             const branch = (branches || []).map(br => ({
@@ -17074,7 +17079,7 @@ var sxActiveVaultProfileId = null;
         function sxWireMapListeners() {
             if (!In) return;
             In.querySelectorAll(".branch-icon,.topic-icon,.category-label,.map-label").forEach(sxBindMapTooltip);
-            try { sxSyncEmptyDirectionHits(); sxUnhideLegendEntries(); sxRenderBlindMatchList(); } catch (_) {}
+            try { sxSyncEmptyDirectionHits(); sxUnhideLegendEntries(); sxRenderBlindMatchList(); } catch (_) { __sxErrLog("03c-map-vault:60", _); }
             In.querySelectorAll(".center-glance-ring-hit").forEach(e => {
                 e.addEventListener("mouseenter", () => sxShowColorGlance(e.dataset.centerGlanceIndex, e));
                 e.addEventListener("mouseleave", sxDeferGlanceHide);
@@ -17112,7 +17117,7 @@ var sxActiveVaultProfileId = null;
                         if (mm) mm.hidden = true;
                         const dlgs = document.querySelectorAll("dialog[open]");
                         dlgs.forEach(d => { try { d.close(); } catch (_) { d.removeAttribute("open"); } });
-                    } catch (_) {}
+                    } catch (_) { __sxErrLog("03c-map-vault:98", _); }
                     const cat = h.find(c => c.name === sid || c.id === sid || catId(c.name) === sid || sxName(c.name) === sxName(sid));
                     const nodeKey = cat ? cat.id : sid;
                     const box = hit.getBoundingClientRect ? hit.getBoundingClientRect() : { left: innerWidth / 2, width: 0, bottom: innerHeight / 2 };
@@ -17200,7 +17205,7 @@ var sxActiveVaultProfileId = null;
             }), x.addEventListener("contextmenu", e => {
                 e.preventDefault();
             }));
-            try { sxRefreshMapChrome(); } catch (_) {}
+            try { sxRefreshMapChrome(); } catch (_) { __sxErrLog("03c-map-vault:186", _); }
         }
 
 var SX_WARM_BOOT_VER = "4.0.0-w3";
@@ -17281,7 +17286,7 @@ var SX_IDB_VERSION = 1;
                     const stream = blob.stream().pipeThrough(cs);
                     const buf = await new Response(stream).arrayBuffer();
                     return { raw: false, data: buf };
-                } catch (_) {}
+                } catch (_) { __sxErrLog("03c-map-vault:267", _); }
             }
             return { raw: true, data: str };
         }
@@ -17295,7 +17300,7 @@ var SX_IDB_VERSION = 1;
                     const ds = new DecompressionStream("gzip");
                     const stream = blob.stream().pipeThrough(ds);
                     return await new Response(stream).text();
-                } catch (_) {}
+                } catch (_) { __sxErrLog("03c-map-vault:281", _); }
             }
             return typeof entry.data === "string" ? entry.data : "";
         }
@@ -17308,15 +17313,15 @@ var sxWarmBootPromise = null;
                 try {
                     localStorage.removeItem("sx_hypermap_warm_boot_v1");
                     sessionStorage.removeItem("sx_hypermap_warm_boot_v1");
-                } catch (_) {}
+                } catch (_) { __sxErrLog("03c-map-vault:294", _); }
                 sxWarmBootPromise = sxIdbGet(sxWarmBootStorageKey()).then(res => {
                     sxWarmBootCachedObj = res;
                     return res;
                 }).catch(() => null);
                 // One-time cleanup: the pre-fix record lived under the bare
                 // key with no skin in it - never read again, safe to drop.
-                sxIdbDelete(SX_WARM_BOOT_STORAGE_KEY).catch(() => {});
-            } catch (_) {}
+                sxIdbDelete(SX_WARM_BOOT_STORAGE_KEY).catch((e) => { __sxErrLog("03c-map-vault:301", e); });
+            } catch (_) { __sxErrLog("03c-map-vault:302", _); }
         }
         sxWarmBootInit();
 
@@ -17403,14 +17408,14 @@ var sxWarmBootSaveTimer = null;
                             try {
                                 if (typeof branchOrderRankMap === "function") branchOrderRankMap();
                                 if (typeof sxBranchSpokeLength === "function" && typeof h !== "undefined" && h && h.length) sxBranchSpokeLength(h[0]);
-                            } catch (_) {}
+                            } catch (_) { __sxErrLog("03c-map-vault:389", _); }
                             window.__sxBootChunkPaint = 0;
                             window.__SX_WARM_BOOT_RESTORED = true;
                             if (typeof window.__sxBootProgress === "function") window.__sxBootProgress(100);
                             if (typeof window.__sxBootFinish === "function") window.__sxBootFinish(false);
                             if (typeof window.__sxLoad === "function") window.__sxLoad(100);
-                            try { sxRefreshSyncGlance(); } catch (_) {}
-                            try { sxApplyMapFit(); } catch (_) {}
+                            try { sxRefreshSyncGlance(); } catch (_) { __sxErrLog("03c-map-vault:395", _); }
+                            try { sxApplyMapFit(); } catch (_) { __sxErrLog("03c-map-vault:396", _); }
                             console.log("[Sexcapades WarmBoot] Restored warm boot cache for [" + currentTargetId + "] skin [" + currentSkin + "] in < 15ms!");
                             return true;
                         }
@@ -17428,8 +17433,8 @@ var sxWarmBootSaveTimer = null;
         function sxInvalidateWarmBootCache(id) {
             try {
                 sxWarmBootCachedObj = null;
-                sxIdbDelete(sxWarmBootStorageKey()).catch(() => {});
-            } catch (_) {}
+                sxIdbDelete(sxWarmBootStorageKey()).catch((e) => { __sxErrLog("03c-map-vault:414", e); });
+            } catch (_) { __sxErrLog("03c-map-vault:415", _); }
         }
 
         function sxTopicKnownInOpenGroup(id) {
@@ -17707,7 +17712,7 @@ var stem = sxStemPass[sxSt];
         if (performance.now() - sxSettleBootSlice >= 40) { yield; sxSettleBootSlice = performance.now(); }
         try {
             sxReanchorStem(stem, centres, spokeOld);
-        } catch (e) { /* one bad stem never blocks the rest */ }
+        } catch (e) { /* one bad stem never blocks the rest */ __sxErrLog("03e2-settle-engine:245", e); }
     }
 }
 
@@ -19075,7 +19080,7 @@ var sxIntensitySeeded = new Set;
                 if (state.isDragging) {
                     state.isDragging = !1;
                     state.activeVertex = null;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) {}
+                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { __sxErrLog("03f1-polygon-math:1079", ignore); }
                     if (Qr) applyFn(Qr);
                 }
             };
@@ -20209,7 +20214,7 @@ var SX_COMPASS_COLORS = ["#22c55e", "#eab308", "#ef4444", "#3b82f6"];
             const stopDrag = (evt) => {
                 if (sxCompassState.isDragging) {
                     sxCompassState.isDragging = !1;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) {}
+                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { __sxErrLog("03f1b-compass-pentad-widgets:96", ignore); }
                     if (Qr) sxApplyCompassRatings(Qr);
                 }
             };
@@ -20846,7 +20851,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             };
             const finishGesture = () => {
                 if (root) {
-                    try { sxRefreshHotListStatus(); } catch (err) {}
+                    try { sxRefreshHotListStatus(); } catch (err) { __sxErrLog("03f-polygon-widgets:321", err); }
                     return;
                 }
                 sxRequestMapPaint();
@@ -20957,7 +20962,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 }
                 isDragging = true;
                 activeIdx = null;
-                try { canvas.setPointerCapture(evt.pointerId); } catch(e) {}
+                try { canvas.setPointerCapture(evt.pointerId); } catch (e) { __sxErrLog("03f-polygon-widgets:432", e); }
                 onPointer(evt);
             };
             const onMove = (evt) => { if (isDragging) onPointer(evt); };
@@ -20965,7 +20970,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 if (isDragging) {
                     isDragging = false;
                     activeIdx = null;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch(e) {}
+                    try { canvas.releasePointerCapture(evt.pointerId); } catch (e) { __sxErrLog("03f-polygon-widgets:440", e); }
                     finishGesture();
                 }
             };
@@ -21003,7 +21008,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 redraw();
                 if (root) {
                     clearTimeout(root.__sxWheelWs);
-                    root.__sxWheelWs = setTimeout(() => { try { sxRefreshHotListStatus(); } catch (err) {} }, 200);
+                    root.__sxWheelWs = setTimeout(() => { try { sxRefreshHotListStatus(); } catch (err) { __sxErrLog("03f-polygon-widgets:478", err); } }, 200);
                 } else {
                     sxRequestMapPaint();
                     paintRow();
@@ -21198,7 +21203,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             const stopDrag = (evt) => {
                 if (sxTriState.isDragging) {
                     sxTriState.isDragging = !1;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) {}
+                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { __sxErrLog("03f-polygon-widgets:673", ignore); }
                     if (sxTriState.__sxApplyRaf) { cancelAnimationFrame(sxTriState.__sxApplyRaf); sxTriState.__sxApplyRaf = 0; }
                     if (Qr) sxApplyTriRatings(Qr);
                 }
@@ -21523,7 +21528,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
 
             canvas.addEventListener("pointerdown", (evt) => {
                 sxSwitchboxState.isDragging = !0;
-                try { canvas.setPointerCapture(evt.pointerId); } catch (e) {}
+                try { canvas.setPointerCapture(evt.pointerId); } catch (e) { __sxErrLog("03f2-switchbox-widget:218", e); }
                 updateFromPointer(evt);
             });
             canvas.addEventListener("pointermove", (evt) => {
@@ -21533,7 +21538,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             const stopDrag = (evt) => {
                 if (sxSwitchboxState.isDragging) {
                     sxSwitchboxState.isDragging = !1;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (e) {}
+                    try { canvas.releasePointerCapture(evt.pointerId); } catch (e) { __sxErrLog("03f2-switchbox-widget:228", e); }
                     if (Qr) {
                         sxRequestMapPaint();
                     }
@@ -21889,7 +21894,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 // whole gesture, so moves keep arriving and the release
                 // ALWAYS reaches end() no matter what element the browser
                 // retargets events to, at either end of the line.
-                try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) {}
+                try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) { __sxErrLog("03f3-cross-slider:330", err); }
                 window.addEventListener("pointermove", move, true);
                 window.addEventListener("pointerup", end, true);
                 window.addEventListener("pointercancel", end, true);
@@ -22224,15 +22229,15 @@ var LabelRenderer = {
                     r.set(e.dataset.layoutKey, { x: Number(e.dataset.layoutX), y: Number(e.dataset.layoutY) });
                     sxPrevGroups.push(e);
                 });
-            } catch (_) {}
-            try { sxVaultCaptureCurrent(); } catch (_) {}
+            } catch (_) { __sxErrLog("03e4a-paint-preamble:39", _); }
+            try { sxVaultCaptureCurrent(); } catch (_) { __sxErrLog("03e4a-paint-preamble:40", _); }
             // Icons follow interest (2026-11-22): line topics and the
             // category/subcategory rollups read the (n+1) intensity,
             // which is seeded from the derivation once per profile.
             // Run the seeder before painting so a freshly loaded
             // profile's discs are colored on first paint, not only
             // after a sheet has been opened.
-            try { "function" == typeof sxSeedProfileIntensities && sxSeedProfileIntensities(sxActiveProfileId()); } catch (_) {}
+            try { "function" == typeof sxSeedProfileIntensities && sxSeedProfileIntensities(sxActiveProfileId()); } catch (_) { __sxErrLog("03e4a-paint-preamble:47", _); }
             const scT0 = performance.now();
             ki && (t.clear(ki), ki = 0), sxCancelPoseTween(), sxCancelZoomFrame(), sxClearLayoutMotion(), window.__sxLoad && window.__sxLoad(5 /* F5 checkpoint contract (at __sxProgressWidget in index.html): displayed band value — render start */);
             // Blit session (P3) paint-top gate: end the session
@@ -22422,7 +22427,7 @@ var LabelRenderer = {
             // preserved interim capsule layer over the cleared map
             // layer; the markup install below removes it in the
             // same step that lands the full paint.
-            if (sxCapsuleKeep && !sxCapsuleKeep.isConnected) try { In.appendChild(sxCapsuleKeep); } catch (_) {}
+            if (sxCapsuleKeep && !sxCapsuleKeep.isConnected) try { In.appendChild(sxCapsuleKeep); } catch (_) { __sxErrLog("03e4a-paint-preamble:237", _); }
             yield;
             sxCollectAllImports().forEach(e => {
                 sxNodeRegistry[e.id] = e;
@@ -23691,7 +23696,7 @@ var LabelRenderer = {
             try {
                 const sxGlanceRings = In && In.querySelector(".center-glance-rings");
                 sxGlanceRings && In.appendChild(sxGlanceRings);
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03e4-paint-generator:906", _); }
             try {
                 blitPaintEnd(scKeep, scSeg);
             } catch (_) {
@@ -23708,7 +23713,7 @@ var LabelRenderer = {
                     sxActiveVaultProfileId = activeId;
                     sxSaveWarmBootCache(activeId);
                 }
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03e4-paint-generator:923", _); }
         }
 
 /* --- Module: 03e-map-paint.js --- */
@@ -23811,7 +23816,7 @@ var layoutAutoMode = !window.__SEXCAPADES_LAYOUT_FROM_URL, layoutAutoState = "un
                 });
                 if (typeof sxSyncRoleLabels === "function") sxSyncRoleLabels();
                 if (typeof sxSyncTopicGlyphs === "function") sxSyncTopicGlyphs();
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03e-map-paint:100", _); }
         };
         /* Flexcapades skin switch: re-fit the camera to the new map. A plain
            Mr() deliberately keeps the user's zoom/pan (only the boot arm
@@ -23819,7 +23824,7 @@ var layoutAutoMode = !window.__SEXCAPADES_LAYOUT_FROM_URL, layoutAutoState = "un
            inside the Sexcapades fit — and restoring would leave Sexcapades
            cropped. Same call profile select makes (Ih() in 02o). */
         window.__SX_SKIN_REFIT = function () {
-            try { sxApplyMapFit(); } catch (_) {}
+            try { sxApplyMapFit(); } catch (_) { __sxErrLog("03e-map-paint:108", _); }
         };
         // Ownership note (map-render refactor, finding 15): the
         // center-node global metric total (#metricMapGlobal) is NOT
@@ -23891,19 +23896,19 @@ var sxBootPaint = !1;
         // console entry always lands.
 var sxGlideAudioCtx = null, sxGlideStatusEl = null, sxGlideStatusTimer = 0;
         function sxLayoutGlideSignal(count) {
-            try { console.info("[layout-glide] B glide: " + count + " node(s) gliding to final positions"); } catch (_) {}
+            try { console.info("[layout-glide] B glide: " + count + " node(s) gliding to final positions"); } catch (_) { __sxErrLog("03e-map-paint:180", _); }
             try {
                 if (!sxGlideAudioCtx) {
                     const AC = window.AudioContext || window.webkitAudioContext;
                     if (AC) sxGlideAudioCtx = new AC();
                 }
                 if (sxGlideAudioCtx) {
-                    try { if ("suspended" === sxGlideAudioCtx.state) sxGlideAudioCtx.resume(); } catch (_) {}
+                    try { if ("suspended" === sxGlideAudioCtx.state) sxGlideAudioCtx.resume(); } catch (_) { __sxErrLog("03e-map-paint:187", _); }
                     const t0 = sxGlideAudioCtx.currentTime, osc = sxGlideAudioCtx.createOscillator(), gain = sxGlideAudioCtx.createGain();
                     osc.type = "sine", osc.frequency.value = 880, gain.gain.setValueAtTime(0.0001, t0), gain.gain.exponentialRampToValueAtTime(0.04, t0 + 0.01), gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
                     osc.connect(gain), gain.connect(sxGlideAudioCtx.destination), osc.start(t0), osc.stop(t0 + 0.13);
                 }
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03e-map-paint:192", _); }
             try {
                 if (!sxGlideStatusEl) {
                     sxGlideStatusEl = document.createElement("div");
@@ -23916,7 +23921,7 @@ var sxGlideAudioCtx = null, sxGlideStatusEl = null, sxGlideStatusTimer = 0;
                 sxGlideStatusEl.style.opacity = "1";
                 if (sxGlideStatusTimer) clearTimeout(sxGlideStatusTimer);
                 sxGlideStatusTimer = setTimeout(() => { if (sxGlideStatusEl) sxGlideStatusEl.style.opacity = "0"; }, 1500);
-            } catch (_) {}
+            } catch (_) { __sxErrLog("03e-map-paint:205", _); }
         }
 
         // CAPSULE TWEEN (tweening Job A, 2026-11-13): the interim
@@ -24061,7 +24066,7 @@ var sxCapTween = { from: null, to: null, start: 0, raf: 0, layer: null, branch: 
         function sxCapDraw(layer, branch, snap) {
             window.__sxLastInterimSnap = snap;
             window.__sxLastInterimBranch = branch;
-            try { sxFocusApproximatedBranch(branch, snap); } catch (_) {}
+            try { sxFocusApproximatedBranch(branch, snap); } catch (_) { __sxErrLog("03e-map-paint:350", _); }
             // Toggle OFF: draw instantly, exactly as before (no tween
             // state left running). Toggle ON: tween from the last
             // displayed snapshot over 0.5s (ease-out cubic, matching
@@ -24069,7 +24074,7 @@ var sxCapTween = { from: null, to: null, start: 0, raf: 0, layer: null, branch: 
             // baseline (the old snapshot is another cloud's geometry),
             // so it draws instantly too.
             if (!mn || !mn.animations || sxCapLastBranch !== branch) {
-                if (sxCapTween.raf) { try { cancelAnimationFrame(sxCapTween.raf); } catch (_) {} sxCapTween.raf = 0; }
+                if (sxCapTween.raf) { try { cancelAnimationFrame(sxCapTween.raf); } catch (_) { __sxErrLog("03e-map-paint:358", _); } sxCapTween.raf = 0; }
                 sxCapTween.from = null; sxCapTween.to = null;
                 sxCapLastSnap = snap; sxCapLastBranch = branch;
                 sxCapRender(layer, branch, snap);
@@ -24083,7 +24088,7 @@ var sxCapTween = { from: null, to: null, start: 0, raf: 0, layer: null, branch: 
                 // stays continuous when a new commit lands mid-glide.
                 const t = Math.min(1, (now - sxCapTween.start) / 500), e = 1 - Math.pow(1 - t, 3);
                 from = sxCapLerp(sxCapTween.from, sxCapTween.to, e);
-                try { cancelAnimationFrame(sxCapTween.raf); } catch (_) {}
+                try { cancelAnimationFrame(sxCapTween.raf); } catch (_) { __sxErrLog("03e-map-paint:372", _); }
                 sxCapTween.raf = 0;
             }
             if (!from) { sxCapLastSnap = snap; sxCapRender(layer, branch, snap); return; }
@@ -24264,7 +24269,7 @@ var sxInterimPaintPending = !1, sxInterimPaintGeo = null;
                     } while (!step.done);
                     try {
                         sxStemFinaliseHook && sxStemFinaliseHook();
-                    } catch (_) {}
+                    } catch (_) { __sxErrLog("03e-map-paint:553", _); }
                     return !0;
                 } catch (e) {
                     return sxPauseMapPaint(e), !1;
@@ -24311,7 +24316,7 @@ var sxInterimPaintPending = !1, sxInterimPaintGeo = null;
             p.then(ok => {
                 if (ok) try {
                     sxStemFinaliseHook && sxStemFinaliseHook();
-                } catch (_) {}
+                } catch (_) { __sxErrLog("03e-map-paint:600", _); }
                 // Boot close-up fix (2026-11-13): the boot opens on a
                 // hard-coded close-up of the centre avatar (the brief
                 // "hello" portrait) because the camera is set before
@@ -24326,7 +24331,7 @@ var sxInterimPaintPending = !1, sxInterimPaintGeo = null;
                 // A user camera move sets fitSettleUserHold via
                 // noteFitUserCamera(); when it is set, skip the
                 // pull-back and leave the user's camera alone.
-                if (ok && sxBootArm && !fitSettleUserHold) try { sxApplyMapFit(); } catch (_) {}
+                if (ok && sxBootArm && !fitSettleUserHold) try { sxApplyMapFit(); } catch (_) { __sxErrLog("03e-map-paint:615", _); }
             });
             return window.sxPaintPromise = sxPaintPromise = p, p.then(ok => (release(), sxPaintPromise === p && (window.sxPaintPromise = sxPaintPromise = null), ok), () => (release(), window.sxPaintPromise = null, !1));
         }
@@ -25480,7 +25485,7 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                 Object.keys(placement).forEach(k => { if (k !== "intensity") values[k] = placement[k]; });
                 if (typeof sxWritePlacement === "function") sxWritePlacement(Qr, mode, Object.assign(values, { intensity: v }), sxActiveProfileId());
                 else if (typeof sxPersistIntensity === "function") sxPersistIntensity(Qr, v, sxActiveProfileId());
-            } catch (err) {}
+            } catch (err) { __sxErrLog("03e1-mark-dialog:92", err); }
         }
         function sxSyncLinearIntensities(id, rec, shape) {
             const linBox = e.byId("markLinearIntensityBox"), swBox = e.byId("markSwitchboxIntensityBox");
@@ -25519,7 +25524,7 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             const bind = (input, out, mode, p) => {
                 if (!input) return;
                 const val = seed(p);
-                if (typeof sxWidenIntensitySlider === "function") { try { sxWidenIntensitySlider(input, val); } catch (err) {} }
+                if (typeof sxWidenIntensitySlider === "function") { try { sxWidenIntensitySlider(input, val); } catch (err) { __sxErrLog("03e1-mark-dialog:131", err); } }
                 const lo = Number(input.min || -100), hi = Number(input.max || 100);
                 input.value = String(Math.max(lo, Math.min(hi, val)));
                 if (out) out.textContent = String(val);
@@ -28885,9 +28890,9 @@ var Zs = 0, Qs = !1;
             // Layer Vault (Step 1): If this profile was already rendered with
             // identical state, restore its DOM fragment instantly (< 5ms).
             if (sxVaultTryRestore(e)) {
-                try { sxRefreshSyncGlance(); } catch (_) {}
+                try { sxRefreshSyncGlance(); } catch (_) { __sxErrLog("03d-outline:403", _); }
                 window.__sxLoad && window.__sxLoad(100);
-                try { sxApplyMapFit(); } catch (_) {}
+                try { sxApplyMapFit(); } catch (_) { __sxErrLog("03d-outline:405", _); }
                 return;
             }
 
@@ -30832,7 +30837,7 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
             return Math.max(lo, Math.min(hi, v));
         }
         function sxMeta(id, profiles) {
-            let m = sxNodeRegistry[id] || sxNodeById(id) || null;
+            let m = sxResolveNode(id) || null;
             if (!m && profiles) for (let k = 0; k < profiles.length; k++) {
                 const c = (profiles[k].importedChildren || {})[id];
                 if (c) { m = c; break; }
@@ -34786,8 +34791,8 @@ var sxScribeTargets = {
             } catch (err) {
                 __sxErrLog("sx-stamp-live", err);
             }
-            try { typeof sxKvHeat === "function" && sxKvHeat(gId); } catch (_) {}
-            try { window.SexcapadesEngine?.Map?.invalidateVault(gId); } catch (_) {}
+            try { typeof sxKvHeat === "function" && sxKvHeat(gId); } catch (_) { __sxErrLog("05-0-pair-engine:368", _); }
+            try { window.SexcapadesEngine?.Map?.invalidateVault(gId); } catch (_) { __sxErrLog("05-0-pair-engine:369", _); }
         }
         function sxGroupDependsOn(gId, targetId, seen) {
             if (!gId || !targetId) return !1;
@@ -36383,7 +36388,7 @@ var sxExpandHold = null;
                 const briefEl = e.byId("sceneBrief");
                 if (briefEl) {
                     briefEl.hidden = !1;
-                    try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+                    try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("05-compatibility:583", _); }
                 }
             }("porn", sxScribeIsDiscussion() ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok"));
         }), e.byId("scribeExplicitness") && e.byId("scribeExplicitness").addEventListener("input", t => { const n = Math.min(5, Math.max(1, Number(t.currentTarget.value) || 4)), i = e.byId("scribeExplicitnessLabel"), lv = window.__SX_SCRIBE && window.__SX_SCRIBE.explicitness && window.__SX_SCRIBE.explicitness.levels ? window.__SX_SCRIBE.explicitness.levels : [ "Tame", "Suggestive", "Explicit", "Uninhibited", "Extreme" ]; i && (i.textContent = `${n} · ${lv[n - 1] || ""}`); }), e.byId("scribePageCount") && e.byId("scribePageCount").addEventListener("input", e => e.currentTarget.setCustomValidity("")),
@@ -40128,7 +40133,7 @@ var sxFitScaleCache = 0, sxZoomGateSide = null;
             if (!(sxFitScaleCache > 0)) try {
                 const f = sxFitFrame();
                 if (f && f.scale > 0) sxFitScaleCache = f.scale;
-            } catch (e) {}
+            } catch (e) { __sxErrLog("06-0-viewport-camera:113", e); }
             return sxFitScaleCache > 0 ? $p / sxFitScaleCache : 1;
         };
         window.sxMapZoomAllowsWidgets = function() {
@@ -40334,7 +40339,7 @@ var fitSettleTimer = 0, fitSettleSnap = null, fitSettleActive = !1, fitSettleBox
                         const b = e.getBBox();
                         if (!Number.isFinite(b.x) || !Number.isFinite(b.y) || b.width <= 0 || b.height <= 0) return;
                         n++, x = Math.min(x, b.x), y = Math.min(y, b.y), r = Math.max(r, b.x + b.width), o = Math.max(o, b.y + b.height);
-                    } catch (e) {}
+                    } catch (e) { __sxErrLog("06-0-viewport-camera:319", e); }
                 });
                 return n ? n + ":" + Math.round(x) + "," + Math.round(y) + "," + Math.round(r) + "," + Math.round(o) : null;
             } catch (e) {
@@ -40448,7 +40453,7 @@ var sxCenterPointerTapTime = 0, sxCenterPointerTapX = 0, sxCenterPointerTapY = 0
                     clearTimeout(fitSettleTimer);
                     fitSettleTimer = 0;
                 }
-            } catch (_) {}
+            } catch (_) { __sxErrLog("06-0-viewport-camera:433", _); }
             const i = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
                       Boolean(window.__sxNoCameraAnim) ||
                       Boolean(window.__SEXCAPADES_LAYOUT_API && window.__SEXCAPADES_LAYOUT_API.deknotter && window.__SEXCAPADES_LAYOUT_API.deknotter.active && window.__SEXCAPADES_LAYOUT_API.deknotter.active()) ||
@@ -40499,7 +40504,7 @@ var sxCenterPointerTapTime = 0, sxCenterPointerTapX = 0, sxCenterPointerTapY = 0
         };
         window.__sxCancelNodeTap = () => {
             if (sxPendingNodeTapTimer) {
-                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-0-viewport-camera:484", _); }
                 sxPendingNodeTapTimer = null;
             }
             sxLastDoubleTime = performance.now();
@@ -40674,7 +40679,7 @@ var sxCenterPointerTapTime = 0, sxCenterPointerTapX = 0, sxCenterPointerTapY = 0
                         const b = icon.getBBox();
                         anchorX = b.x + b.width / 2;
                         anchorY = b.y + b.height / 2;
-                    } catch (_) {}
+                    } catch (_) { __sxErrLog("06-0-viewport-camera:659", _); }
                 }
             }
             if ((!Number.isFinite(anchorX) || !Number.isFinite(anchorY)) && cat) {
@@ -40876,7 +40881,7 @@ var sxLastNodeTapTime = 0, sxLastNodeTapId = null, sxLastNodeTapX = 0, sxLastNod
                 eo = null;
                 to = !0;
                 if (sxSingleTapTimeout) {
-                    try { window.clearTimeout(sxSingleTapTimeout); } catch (_) {}
+                    try { window.clearTimeout(sxSingleTapTimeout); } catch (_) { __sxErrLog("06-1-map-widget-gesture:66", _); }
                 }
                 sxSingleTapTimeout = window.setTimeout(() => {
                     to = !1;
@@ -40896,7 +40901,7 @@ var sxLastNodeTapTime = 0, sxLastNodeTapId = null, sxLastNodeTapX = 0, sxLastNod
                 // so the click that follows this pointerup is swallowed.
                 if (sxMapAnnealChord(e)) {
                     if (sxPendingNodeTapTimer) {
-                        try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                        try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:86", _); }
                         sxPendingNodeTapTimer = null;
                     }
                     sxLastNodeTapTime = 0;
@@ -40924,7 +40929,7 @@ var sxLastNodeTapTime = 0, sxLastNodeTapId = null, sxLastNodeTapX = 0, sxLastNod
                 if ((isKnownNode || sid) && isDouble) {
                     // Double tap / click opens the sheet for ALL nodes (category, subcategory, kink/topic)
                     if (sxPendingNodeTapTimer) {
-                        try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                        try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:114", _); }
                         sxPendingNodeTapTimer = null;
                     }
                     sxClearPlacardTimer();
@@ -40946,7 +40951,7 @@ var sxLastNodeTapTime = 0, sxLastNodeTapId = null, sxLastNodeTapX = 0, sxLastNod
                 sxLastNodeTapY = e.clientY;
 
                 if (sxPendingNodeTapTimer) {
-                    try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                    try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:136", _); }
                     sxPendingNodeTapTimer = null;
                 }
                 // Single tap navigates / selects and animates camera focus
@@ -41316,7 +41321,7 @@ var sxLastNodeTapTime = 0, sxLastNodeTapId = null, sxLastNodeTapX = 0, sxLastNod
             // previous-rated count is the burst's first (pre-write) count.
             if (sxWidgetWheelPending) {
                 sxWidgetWheelPending.topicId = topicId;
-                try { window.clearTimeout(sxWidgetWheelPending.timer); } catch (_) {}
+                try { window.clearTimeout(sxWidgetWheelPending.timer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:506", _); }
             } else {
                 sxWidgetWheelPending = { topicId, prevRated, timer: 0 };
             }
@@ -41469,7 +41474,7 @@ var sxNoteHold = null, sxNoteTapTime = 0, sxNoteTapId = null, sxNoteTapX = 0, sx
         function sxOpenTopicNote(id, x, y, focusNote) {
             if (!id || "function" != typeof sxOpenMarkPlacard) return;
             if (sxPendingNodeTapTimer) {
-                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:659", _); }
                 sxPendingNodeTapTimer = null;
             }
             window.__sxStopFocusZoom && window.__sxStopFocusZoom();
@@ -41478,7 +41483,7 @@ var sxNoteHold = null, sxNoteTapTime = 0, sxNoteTapId = null, sxNoteTapX = 0, sx
         }
         function sxShowTopicTip(id, x, y, pointerType, fromEl) {
             if (sxPendingNodeTapTimer) {
-                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:668", _); }
                 sxPendingNodeTapTimer = null;
             }
             window.__sxStopFocusZoom && window.__sxStopFocusZoom();
@@ -41750,7 +41755,7 @@ var sxNoteHold = null, sxNoteTapTime = 0, sxNoteTapId = null, sxNoteTapX = 0, sx
                 i.x = e.clientX, i.y = e.clientY;
                 const a = i.matrixTransform(__sxScreenCtm(In).inverse());
                 if (sxPendingNodeTapTimer) {
-                    try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) {}
+                    try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-2-map-pointer:220", _); }
                     sxPendingNodeTapTimer = null;
                 }
                 return eo = {
@@ -43845,7 +43850,7 @@ var sxHeatPopEl = e.byId("heatPopover"), sxHeatSliderEl = e.byId("heatSlider");
             sxRefreshGroupOwn(t), sxMvHeat(), sxKvHeat(t), Object.keys(ft).forEach(gId => {
                 ft[gId] && "group" === ft[gId].kind && vt[gId] && sxKvHeat(gId);
             }), sxRefreshMatchTabs(), sxRefreshSyncGlance();
-            try { window.SexcapadesEngine?.Map?.invalidateVault(t); } catch (_) {}
+            try { window.SexcapadesEngine?.Map?.invalidateVault(t); } catch (_) { __sxErrLog("06d2-profile-editor:227", _); }
             const activeAffected = t === Mt || (typeof sxGroupDependsOn === "function" && sxGroupDependsOn(Mt, t)) || (typeof sxScoringProfileIds === "function" && sxScoringProfileIds().includes(t));
             activeAffected && (sxHeatRaf && cancelAnimationFrame(sxHeatRaf), sxHeatRaf = requestAnimationFrame(() => {
                 sxHeatRaf = 0, sxRequestMapPaint({
@@ -44864,7 +44869,7 @@ var gw = "edit";
                     var e = list0[k] || {};
                     if (e.rosterKey === rosterKey) rosterNames[String(e.name || "").trim().toLowerCase()] = true;
                 });
-            } catch (err) { /* roster membership read failed: treat all as new */ }
+            } catch (err) { /* roster membership read failed: treat all as new */ __sxErrLog("06d3-profile-about:555", err); }
             var savedN = 0, updatedN = 0, blocked = [], failed = [], skipped = [];
             var lastGate = null;
             loaded.forEach(function (p) {
@@ -44911,7 +44916,7 @@ var gw = "edit";
                     document.body.appendChild(a);
                     a.click();
                     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
-                } catch (err) { /* the roster is saved even if the download fails */ }
+                } catch (err) { /* the roster is saved even if the download fails */ __sxErrLog("06d3-profile-about:602", err); }
             }
             var parts = [];
             if (savedN) parts.push(savedN + " added");
@@ -44923,7 +44928,7 @@ var gw = "edit";
             if (failed.length) msg += " " + failed.length + " could not be saved — browser storage may be full.";
             if (skipped.length) msg += " " + skipped.length + " skipped (no ratings).";
             sxShowStatusToast(msg, (blocked.length || failed.length || skipped.length) ? { tone: "error" } : {});
-            try { if (typeof api.refresh === "function") api.refresh(); } catch (err) { /* menu rebuild is best-effort */ }
+            try { if (typeof api.refresh === "function") api.refresh(); } catch (err) { /* menu rebuild is best-effort */ __sxErrLog("06d3-profile-about:614", err); }
             sxSyncLocalSampleBtn();
             sxMarkLoadedSamples();
         }
@@ -44946,7 +44951,7 @@ var gw = "edit";
                             return;
                         }
                     }
-                } catch (err) { /* a gate failure must not block a remove */ }
+                } catch (err) { /* a gate failure must not block a remove */ __sxErrLog("06d3-profile-about:637", err); }
             }
             var removedName;
             try { removedName = api.remove(sxLocalSampleSkin(), key); } catch (err) { removedName = false; }
@@ -45869,7 +45874,7 @@ var sxSkinActiveProfile = Object.create(null);
                         un.set(sxResolveTopicId(e), "all"), on.add(sxResolveTopicId(e));
                     });
                 }), Ct = !1, sxRenderProfileTabs(), sxRequestMapPaint(), sxApplyMapFit();
-            } catch (_) {}
+            } catch (_) { __sxErrLog("06d-profile-sheet:824", _); }
         };
         window.__SX_RESTORE_VIEWPORT_PROFILES = function (incomingSkinId) {
             try {
@@ -45886,7 +45891,7 @@ var sxSkinActiveProfile = Object.create(null);
                    — Js's own Jw runs before the set is re-applied, so
                    without this the bowtie/circle-dot buttons stay gone. */
                 sxRenderProfileTabs();
-            } catch (_) {}
+            } catch (_) { __sxErrLog("06d-profile-sheet:841", _); }
         };
         function sxAllocateProfileId(e) {
             const t = "profile-" + (sxSlugifyLabel(e) || "untitled");
@@ -46128,7 +46133,7 @@ var importTopicNames = null;
                 return cur && "object" == typeof cur ? cur[flank] : void 0;
             };
             const getTopicName = id => {
-                const item = sxNodeRegistry[id] || sxNodeById(id) || (at[c] || {})[id];
+                const item = sxResolveNode(id, c);
                 return (item && (item.label || item.name)) || id;
             };
             Object.entries(ratings).forEach(([origId, rating]) => {
@@ -46143,7 +46148,7 @@ var importTopicNames = null;
                 if (id !== "xqu0047" || isQuestProfile) id = migrateNodeKey(id);
                 if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) {
                     if (typeof window.__SX_SKIN_LAYOUT_SYNC === "function") {
-                        try { window.__SX_SKIN_LAYOUT_SYNC(); } catch (_) {}
+                        try { window.__SX_SKIN_LAYOUT_SYNC(); } catch (_) { __sxErrLog("06c1-profile-ingest:245", _); }
                     }
                     if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) return;
                 }
@@ -46697,7 +46702,7 @@ var importTopicNames = null;
             const p = Object.prototype.hasOwnProperty.call(e, "importAttention");
             e.importAttention && "object" == typeof e.importAttention && [ "nodes", "newest" ].forEach(nm => {
                 Array.isArray(e.importAttention[nm]) && e.importAttention[nm].forEach(id => {
-                    if ("string" != typeof id || sxNodeRegistry[id] || sxNodeById(id) || a[id]) return;
+                    if ("string" != typeof id || sxResolveNode(id) || a[id]) return;
                     noteDropped(id, "importAttention", id);
                 });
             }), e.droppedKeys = parked.concat(dropped), droppedKeyRecords[c] = e.droppedKeys, n.quiet || !0 === e.sampleProfile || showImportResultDialog(o, Object.keys(vt[c]).length, dropped, retired);
@@ -47515,7 +47520,7 @@ var yx = Object.freeze({
                     sxConvDropped.length && (droppedKeyRecords[n] = (droppedKeyRecords[n] || []).concat(sxConvDropped), sxConvDropped.forEach(rec => {
                         try {
                             __sxErrLog("converter-drop", new Error(`${i}: dropped ${rec.section} key ${rec.key}`));
-                        } catch (e) {}
+                        } catch (e) { __sxErrLog("06c0-sync-card:455", e); }
                     }));
                     const s = "kinktest" === i ? "KinkTest.co.uk" : "checklist" === i ? "the Yes / No / Maybe checklist" : "bdsmtest" === i ? "BDSMtest.org" : "the copied FetLife profile", l = wt[n], c = ("kinktest" === i || "checklist" === i) && Boolean(Zk), d = c ? sxElapsedTestSeconds() : 0, u = "kinktest" === i ? ix.length : "checklist" === i ? ax.length : 0, p = c ? Object.values(Xk).filter(e => e.answer).length : 0;
                     const sxHits = Array.isArray(e.categoryHits) ? [ ...new Set(e.categoryHits.filter(e => "string" == typeof e && (isCatId(e) || isSubId(e)))) ] : [];
@@ -48565,7 +48570,7 @@ var sxLaunchQueueInstalled = !1;
                 } catch (e) { items = []; }
                 items.push({ name: name, text: text });
                 if (window.sessionStorage) window.sessionStorage.setItem(key, JSON.stringify(items));
-            } catch (e) { /* stash is best-effort; the load still redirects */ }
+            } catch (e) { /* stash is best-effort; the load still redirects */ __sxErrLog("06c-converter-pipeline:683", e); }
         }
         async function sxImportHypermapText(name, text) {
             await sxWaitForActiveSkinReady();
@@ -48600,7 +48605,7 @@ var sxLaunchQueueInstalled = !1;
                            run the merge below into the wrong skin before
                            navigation. */
                         sxStashLaunchFile(name, text);
-                        try { window.FlexcapadesSkins.load(targetSkin); } catch (e) { /* stash covers the file */ }
+                        try { window.FlexcapadesSkins.load(targetSkin); } catch (e) { /* stash covers the file */ __sxErrLog("06c-converter-pipeline:718", e); }
                         return;
                     }
                     try {
@@ -48673,7 +48678,7 @@ var sxLaunchQueueInstalled = !1;
                        gate), and return. The stash reader imports the
                        roster on return. */
                     sxStashLaunchFile(name, text);
-                    try { window.FlexcapadesSkins.load(targetSkin); } catch (e) { /* stash covers the file */ }
+                    try { window.FlexcapadesSkins.load(targetSkin); } catch (e) { /* stash covers the file */ __sxErrLog("06c-converter-pipeline:791", e); }
                     return;
                 }
                 try {
@@ -49277,7 +49282,7 @@ var yS = Boolean(sxListRouteHash()), bS = Boolean(sxMapRouteHash()), vS = Boolea
                 // initiated it - but updates the selection marking in
                 // the existing DOM instead of re-rendering (see below).
                 if (!e) return !1;
-                let id = String(e), t = sxNodeRegistry[id] || sxNodeById(id);
+                let id = String(e), t = sxResolveNode(id);
                 if (!t) {
                     const c = (h.find(cat => cat.name === id) || {}).id || "";
                     if (sxNodeRegistry[c]) id = c, t = sxNodeRegistry[c]; else {
@@ -49840,10 +49845,10 @@ var yS = Boolean(sxListRouteHash()), bS = Boolean(sxMapRouteHash()), vS = Boolea
                 let warmRestored = false;
                 try {
                     warmRestored = await window.SexcapadesEngine?.Map?.tryRestoreWarmBoot?.();
-                } catch (_) {}
+                } catch (_) { __sxErrLog("06e-kinktest-routes:1071", _); }
                 if (warmRestored) {
                     window.__SX_WARM_BOOT_RESTORED = true;
-                    try { sxApplyMapFit(); } catch (_) {}
+                    try { sxApplyMapFit(); } catch (_) { __sxErrLog("06e-kinktest-routes:1074", _); }
                     sxFollowImportRoute();
                 } else {
                     // Delegated to bootSkin: bootSkin in skin-loader fetches the active/default
@@ -50055,7 +50060,7 @@ var yS = Boolean(sxListRouteHash()), bS = Boolean(sxMapRouteHash()), vS = Boolea
             wrap.style.width = px, wrap.style.height = px, wrap.style.flexBasis = px;
             var cap = document.getElementById("headerRingCaption");
             wrap.style.marginBottom = cap && cap.textContent && cap.textContent.trim() ? "" : "0px";
-        } catch (err) { /* geometry only; a failure leaves the stylesheet seat untouched */ }
+        } catch (err) { /* geometry only; a failure leaves the stylesheet seat untouched */ __sxErrLog("07-header-hug:34", err); }
     }
     if ("loading" === document.readyState) document.addEventListener("DOMContentLoaded", hug); else hug();
     window.addEventListener("load", hug), window.addEventListener("resize", hug);
@@ -50331,7 +50336,7 @@ __sxInit(function () {
         var s = window.__sxAnalyticsSkin();
         if (s) return String(s).toLowerCase();
       }
-    } catch (e) {}
+    } catch (e) { __sxErrLog("08-ui-wiring:54", e); }
     return 'sexcapades';
   }
 
@@ -50946,7 +50951,7 @@ __sxInit(function () {
         var text = (err && (err.stack || err.message)) || String(err);
         pre.textContent = "[" + source + "] " + text;
       }
-    } catch (_) {}
+    } catch (_) { __sxErrLog("08-ui-wiring:669", _); }
   }
   var origErr = console.error;
   console.error = function () {
@@ -50979,7 +50984,7 @@ __sxInit(function () {
     if (tabs.scrollWidth <= tabs.clientWidth) return;
     var active = tabs.querySelector('.profile-tab-button[aria-selected="true"], .profile-tab-button.is-active, .sx-match-tab.is-active');
     if (active && active.scrollIntoView) {
-      try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+      try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { __sxErrLog("08-ui-wiring:702", e); }
     }
   }
   var pending = 0;
