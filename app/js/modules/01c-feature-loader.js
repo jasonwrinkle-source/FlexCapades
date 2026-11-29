@@ -22,6 +22,21 @@ var __sxFeaturesBase = (function() {
         var s = document.currentScript;
         if (s && s.src) return s.src.replace(/[^/]*$/, "");
     } catch (e) { __sxErrLog("feature-loader-base", e); }
+    // The boot stream loader (shell-boot.js) injects data-bootstrap.js as
+    // inline text, so document.currentScript has no src here. Fall back to
+    // any script tag already on the page that lives beside the pack:
+    // the packaged shell scripts sit in /hosted/app-assets/ next to
+    // data-features.js. (Fix 2026-11-29: without this the pack 404s at
+    // <page>/data/data-features.js and BYOK/Scribe/Setter AI never load.)
+    try {
+        var all = document.scripts || document.getElementsByTagName("script");
+        for (var i = 0; i < all.length; i++) {
+            var src = all[i] && all[i].src;
+            if (src && (/\/app-assets\//.test(src) || /data-bootstrap\.js(\?|#|$)/.test(src))) {
+                return src.replace(/[^/]*$/, "");
+            }
+        }
+    } catch (e2) { __sxErrLog("feature-loader-base-scan", e2); }
     return "data/";
 })();
 window.__sxFeaturesLoaded = function() { return __sxFeaturesLoadedFlag; };
