@@ -210,6 +210,73 @@
 
   <script>
     console.log("[Harness] Test runner script parsed, readyState:", document.readyState);
+    // The sync engine scores against the loaded skin's topic universe
+    // (sxAllTopicIds reads the taxonomy categories). The app installs them
+    // via skin-loader's applySkin; this bare page has no skin-loader, so
+    // install the default skin's categories here, flattened the same way
+    // applySkin's mergedCategory flattens them (parentTopics first, then
+    // subcategory topics, into the category's flat topics list). Without
+    // this, Squad 3's pair calculation has an empty universe and its
+    // headline is null no matter what the profiles rate. (2026-11-29)
+    async function installHarnessTaxonomy() {
+      try {
+        if (!window.TaxonomyLoader || typeof window.TaxonomyLoader.loadTaxonomy !== "function") return;
+        const tax = window.TaxonomyLoader.loadTaxonomy();
+        if (!tax || !Array.isArray(tax.categories)) return;
+        if (tax.categories.some(c => Array.isArray(c.topics) && c.topics.length)) return;
+        const skin = await (await fetch("data/skins/sexcapades.json")).json();
+        const mergedTopic = (t) => {
+          const topic = { id: t.id, name: t.name, risk: !!t.risk };
+          if (t.type) topic.type = t.type;
+          if (t.give_label) topic.give_label = t.give_label;
+          if (t.receive_label) topic.receive_label = t.receive_label;
+          if (t.note) topic.note = t.note;
+          if (t.poleReading) topic.poleReading = t.poleReading;
+          if (Array.isArray(t.poleEnemies)) topic.poleEnemies = t.poleEnemies;
+          if (typeof window.__sxAttachTopicToString === "function") window.__sxAttachTopicToString(topic);
+          return topic;
+        };
+        const mergedCategory = (cat) => {
+          const topics = [];
+          const details = {};
+          const absorb = (list) => {
+            (list || []).forEach(t => {
+              topics.push(mergedTopic(t));
+              const row = {};
+              if (t.type) row.type = t.type;
+              if (t.give_label) row.give_label = t.give_label;
+              if (t.receive_label) row.receive_label = t.receive_label;
+              if (t.note) row.note = t.note;
+              if (Object.keys(row).length) details[t.name] = row;
+            });
+          };
+          const out = { id: cat.id, name: cat.name };
+          const subs = cat.subcategories || [];
+          if (subs.length) {
+            if (Array.isArray(cat.parentTopics) && cat.parentTopics.length) {
+              const b = topics.length;
+              absorb(cat.parentTopics);
+              out.parentTopics = topics.slice(b);
+            }
+            out.subcategories = subs.map(sub => {
+              const b = topics.length;
+              absorb(sub.topics);
+              return { id: sub.id, name: sub.name, topics: topics.slice(b) };
+            });
+          } else {
+            absorb(cat.topics);
+          }
+          out.topics = topics;
+          out.topicDetails = details;
+          return out;
+        };
+        tax.categories.length = 0;
+        (skin.categories || []).forEach(c => tax.categories.push(mergedCategory(c)));
+        console.log("[Harness] Taxonomy installed:", tax.categories.length, "categories");
+      } catch (e) {
+        console.warn("[Harness] Taxonomy install failed:", e);
+      }
+    }
     async function startHarness() {
       console.log("[Harness] Waiting for Sexcapades bundle and boot skin...");
       const start = performance.now();
@@ -235,6 +302,7 @@
           console.warn("[Harness] Boot skin wait resolved with:", e);
         }
       }
+      await installHarnessTaxonomy();
       runAllTests();
     }
     if (document.readyState === "loading") {
@@ -332,16 +400,20 @@
       // ==========================================
       recordResult("Squad 3", "Headless Pairwise Sync Engine Calculation", () => {
         assert(window.__SEXCAPADES_SYNC_ENGINE && typeof window.__SEXCAPADES_SYNC_ENGINE.pair === "function", "Sync Engine pair calculation function missing");
-        const p1 = {
-          name: "Tester A",
-          ratings: { "t0022": { give: 100, receive: -50 }, "t0001": 80 },
-          annotations: { "t0022": "favorite" }
-        };
-        const p2 = {
-          name: "Tester B",
-          ratings: { "t0022": { give: -30, receive: 90 }, "t0001": 60 },
-          annotations: {}
-        };
+        // Rate two topics drawn from the engine's own universe (the old
+        // t0022/t0001 ids are not in the skin anymore; the engine scores
+        // only topics in its universe, so dead ids scored nothing and the
+        // headline came back null). Same crossed shape as before.
+        const universe = window.__SEXCAPADES_SYNC_ENGINE.pair({ name: "u1", ratings: {} }, { name: "u2", ratings: {} });
+        const ids = (universe.topics || []).slice(0, 2).map(t => t.id);
+        assert(ids.length >= 2, "Sync Engine topic universe is empty — taxonomy not installed");
+        const p1 = { name: "Tester A", ratings: {}, annotations: {} };
+        const p2 = { name: "Tester B", ratings: {}, annotations: {} };
+        p1.ratings[ids[0]] = { give: 100, receive: -50 };
+        p1.ratings[ids[1]] = 80;
+        p1.annotations[ids[0]] = "favorite";
+        p2.ratings[ids[0]] = { give: -30, receive: 90 };
+        p2.ratings[ids[1]] = 60;
         const pair = window.__SEXCAPADES_SYNC_ENGINE.pair(p1, p2);
         assert(pair && pair.play, "Pair computation failed to return play outcomes");
         assert(Number.isFinite(pair.play.headline) && pair.play.headline > 0, "Compatibility score headline is non-positive or not finite");
