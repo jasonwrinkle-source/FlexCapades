@@ -179,6 +179,10 @@
                 const guessed = importDroppedGuess(key);
                 "string" == typeof guessed && guessed && (rec.label = guessed), dropped.push(rec);
             };
+            // Migrate pre-rename Quanta keys BEFORE the prune below, so a
+            // pre-rename Quanta rating lands on its xqa topic instead of
+            // being dropped as unrecognized (item 68).
+            sxMigrateQuantaRenameKeys(e, r);
             Object.keys(e.ratings).forEach(k => {
                 if (!isCatId(k) && !isSubId(k) && !r.has(k)) noteDropped(k, "ratings", e.ratings[k]),
                 delete e.ratings[k];
@@ -189,6 +193,31 @@
                 retired: retired,
                 noteDropped: noteDropped
             };
+        }
+        // Quanta rename migration (item 68, 2026-11-29): pre-rename Quanta
+        // profiles carry xqu ids, but Quanta topics now use the xqa prefix
+        // (Quest kept xqu). Rewrite xquNNNN -> xqaNNNN on the ratings keys
+        // for Quanta profiles BEFORE the prune above — otherwise every
+        // pre-rename Quanta rating is dropped as "matches no current topic"
+        // and deleted before applyProfileRatings ever sees it. Only when the
+        // xqa id is a current topic (in r), so a stray xqu id is still
+        // dropped, not invented. A key that already exists under xqa wins
+        // (the current id is authoritative); the stale xqu copy is dropped.
+        function sxMigrateQuantaRenameKeys(e, r) {
+            if (!e || !e.ratings || "object" != typeof e.ratings) return;
+            var skin = String((e.skin || "")).toLowerCase();
+            if (!skin) {
+                try { skin = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+            }
+            if (skin !== "quantacapades") return;
+            Object.keys(e.ratings).forEach(function(k) {
+                if (!/^xqu\d+$/.test(k)) return;
+                var xqaId = "xqa" + k.slice(3);
+                if (r && r.has(xqaId) && !Object.prototype.hasOwnProperty.call(e.ratings, xqaId)) {
+                    e.ratings[xqaId] = e.ratings[k];
+                }
+                delete e.ratings[k];
+            });
         }
         // F3(b) (profiles-data refactor, Edit 3): ratings ingestion
         // for the import path, extracted from rk with no behavior
@@ -240,6 +269,18 @@
                 // merge, held back for non-Quest profiles, whose xqu0047 is a live
                 // Quanta topic in pre-rename exports (Jason's ruling, 2026-11-28).
                 if (id !== "xqu0047" || isQuestProfile) id = migrateNodeKey(id);
+                // Quanta rename migration (item 68, 2026-11-29): pre-rename Quanta
+                // profiles carry xqu ids, but Quanta topics now use the xqa prefix
+                // (Quest kept xqu). Map xquNNNN -> xqaNNNN for Quanta profiles only,
+                // and only when the xqa id is a current topic — so a stray xqu id
+                // that is not a Quanta topic is still dropped, not invented.
+                // Without this, a pre-rename Quanta profile imports with 0 ratings:
+                // the guard above skips the Quest remap (correct) but nothing maps
+                // the id to xqa, so it matches no current topic and is dropped.
+                if (!isQuestProfile && /^xqu\d+$/.test(id)) {
+                    var xqaId = "xqa" + id.slice(3);
+                    if (Ke.has(xqaId)) id = xqaId;
+                }
                 if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) {
                     if (typeof window.__SX_SKIN_LAYOUT_SYNC === "function") {
                         try { window.__SX_SKIN_LAYOUT_SYNC(); } catch (_) { __sxErrLog("06c1-profile-ingest:245", _); }
