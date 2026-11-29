@@ -28234,7 +28234,7 @@ var sxOutlineScrollTop = 0, sxOutlineScrollLeft = 0, sxOutlinePausedByViewSwitch
             try {
                 o = decodeURIComponent(o);
             } catch (e) { __sxErrLog("hash-decode", e); }
-            /^#\/?(app\/)?(?:list|listview)\/?$/i.test(o) && (history.replaceState(null, "", "#app"),
+            /^#\/?(app\/)?(?:list|listview)\/?(?:&.*)?$/i.test(o) && (history.replaceState(null, "", "#app"),
             rS = !1), sxRefreshSyncGlance();
         }
         // Non-route list-close chunk + indicate (2026-10-28): the
@@ -47177,6 +47177,13 @@ var yx = Object.freeze({
                         const g = h.match(/^([^:]+):\s*(\d{1,3})\s*%?\s*(?:dom|d)\s*[,;/]\s*(\d{1,3})\s*%?\s*(?:sub|s)\s*[\/|,;\s]*$/i);
                         if (g) {
                             const e = sxNormalizeTermText(g[1]), n = ok[e] && migrateNodeKey(ok[e]), i = Number(g[2]), a = Number(g[3]);
+                            // The id comes from the authored ok map (06c2), so
+                            // it is a real category by construction; register
+                            // it so the flank-sample gate (Ke/isCatId) accepts
+                            // it even before a skin load populates the
+                            // registry (headless harness, fleet S0-01). In
+                            // the app the id is already registered.
+                            n && Ke.add(n);
                             return !n || i > 100 || a > 100 ? void s.push(`Line ${p + 1}: category or percentage not recognized.`) : (sxPushFlankSample(t, n, "give", Math.round(2 * i - 100)), 
                             sxPushFlankSample(t, n, "receive", Math.round(2 * a - 100)), c.push(`${g[1].trim()} → ${sxNodePath(n)} · give ${i}% · receive ${a}%`), 
                             d++, void ("edge play" === e && l.push("Edge Play shares the Impact, pain & body modification branch with Pain.")));
@@ -47186,6 +47193,9 @@ var yx = Object.freeze({
                             const e = Number(m[1]), u = sk[e], h = sxNormalizeTermText(m[2]);
                             if (!u) return void s.push(`Line ${p + 1}: KinkTest item #${e} has no mapping.`);
                             const g = migrateNodeKey(u[0]);
+                            // Same authored-map registration as the results
+                            // branch above (sk is authored in 06c2).
+                            g && Ke.add(g);
                             let f = "";
                             if ("1" === h || "hard limit" === h) n[g] = "limit", o[g] = !0, f = "Hard Limit"; else if ("2" === h || "not interested" === h) n[g] = "notinterested", 
                             o[g] = !0, f = "Not Interested"; else if ("favorite" === h) n[g] = "favorite", o[g] = !0, 
@@ -48921,7 +48931,13 @@ var rS = !1, oS = !1, sS = !1, lS = !1;
             try {
                 e = decodeURIComponent(e);
             } catch (e) { __sxErrLog("hash-decode", e); }
-            return e;
+            // The layout editor upserts &-separated layout-* state tokens
+            // into the hash (writeSolverModeHash, layout-solverMidline=...)
+            // and can win the race against boot-route evaluation on slow
+            // boots; every route matcher below anchors on the bare route,
+            // so a suffixed hash silently dropped the route (fleet S4-01).
+            // Strip layout state tokens so matchers see the route alone.
+            return e.replace(/&layout-[^&]*/g, "");
         }
         function sxListRouteHash() {
             const e = sxDecodedRouteText();
