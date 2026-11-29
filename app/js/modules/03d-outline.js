@@ -535,6 +535,39 @@
         });
         const tl = e.byId("profileTabs");
         let nl = null, il = null, al = null, rl = 0, ol = null, tfHide = 0;
+        // Submenu hover delay (item 63, 2026-11-29 — re-fix of item 52):
+        // the Archetypes/Samples submenu rows carry their description in a
+        // hover tip; a diagonal move to the next row swapped the tip the
+        // instant the pointer entered it, so the description flickered
+        // between rows. A 200ms hold on SWITCHING between submenu rows lets
+        // the pointer pass over a row without swapping the tip. First show
+        // (no tip visible) and non-submenu tips stay instant; only a switch
+        // from one submenu row to another is delayed. Pending switches are
+        // cancelled the moment the pointer leaves the new row or moves on.
+        let sxTipSwitchTimer = 0, sxTipSwitchPending = null;
+        const sxIsSampleRowTip = el => {
+            if (!el || !el.closest) return false;
+            return Boolean(el.closest("[data-sample-profile]") || el.closest(".profile-sample-menu"));
+        };
+        function sxCancelTipSwitch() {
+            if (sxTipSwitchTimer) { clearTimeout(sxTipSwitchTimer); sxTipSwitchTimer = 0; }
+            sxTipSwitchPending = null;
+        }
+        function sxShowMapTooltipDelayed(el, autoHide, point) {
+            // Switch between two submenu rows: hold 200ms so a diagonal
+            // pass does not swap the description instantly.
+            sxCancelTipSwitch();
+            sxTipSwitchPending = el;
+            sxTipSwitchTimer = setTimeout(() => {
+                sxTipSwitchTimer = 0;
+                var pending = sxTipSwitchPending;
+                sxTipSwitchPending = null;
+                if (!pending) return;
+                // Only show if the pointer is still on (or inside) the
+                // pending row — a fast pass that already left cancels.
+                if (pending.matches && pending.matches(":hover")) sxShowMapTooltip(pending, autoHide, point);
+            }, 200);
+        }
         function sxHideMapTooltip() {
             nl && Fs.visibleFor(nl) && Fs.hide(), nl = null, il = null;
         }
@@ -570,7 +603,18 @@
         document.addEventListener("pointerover", e => {
             if (!dl.matches || e.pointerType && "mouse" !== e.pointerType) return;
             const t = pl(e.target);
-            t && sxShowMapTooltip(t, !1, sxPointerPoint(e));
+            if (!t) return;
+            // A pending switch to this row stays pending (the timer shows
+            // it); a pending switch to a different row is superseded.
+            if (sxTipSwitchPending && sxTipSwitchPending !== t) sxCancelTipSwitch();
+            if (sxTipSwitchPending === t) return;
+            // Switching between two submenu rows holds 200ms (item 63);
+            // first show and all other tips are instant.
+            if (nl && nl !== t && sxIsSampleRowTip(nl) && sxIsSampleRowTip(t)) {
+                sxShowMapTooltipDelayed(t, !1, sxPointerPoint(e));
+                return;
+            }
+            sxShowMapTooltip(t, !1, sxPointerPoint(e));
         }), document.addEventListener("pointermove", e => {
             if (!nl || !Fs.visibleFor(nl)) return;
             const t = pl(e.target);
@@ -580,7 +624,21 @@
             if (!dl.matches || e.pointerType && "mouse" !== e.pointerType) return;
             if (!pl(e.target)) return;
             const t = pl(e.relatedTarget);
-            t ? sxShowMapTooltip(t, !1, sxPointerPoint(e)) : sxHideMapTooltip();
+            if (!t) {
+                // Left every tip: hide at once, and drop any pending switch.
+                sxCancelTipSwitch();
+                sxHideMapTooltip();
+                return;
+            }
+            // Moved to another tip. A pending switch to a different row is
+            // superseded; a switch between two submenu rows holds 200ms.
+            if (sxTipSwitchPending && sxTipSwitchPending !== t) sxCancelTipSwitch();
+            if (sxTipSwitchPending === t) return;
+            if (nl && nl !== t && sxIsSampleRowTip(nl) && sxIsSampleRowTip(t)) {
+                sxShowMapTooltipDelayed(t, !1, sxPointerPoint(e));
+                return;
+            }
+            sxShowMapTooltip(t, !1, sxPointerPoint(e));
         }), document.addEventListener("focusin", e => {
             const t = e.target.closest && __sxClosestAction(e.target, "uiTooltip");
             t && sxShowMapTooltip(t);
