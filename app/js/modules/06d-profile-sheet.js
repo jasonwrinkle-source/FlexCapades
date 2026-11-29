@@ -455,7 +455,8 @@
         // old profile files are imported. It covers only spellings that
         // shipped before profiles began traveling by topic ID (slug-gap
         // fix, 2026-10-22). It is a closed set - never extend it for
-        // post-fix files - and it retires at v4.0.
+        // post-fix files - and it retires at v4.5 (Jason, 2026-11-29:
+        // already past v4.0, retirement bumped rather than executed).
         const Gw = "topic-impact-pain-body-modification-whipping", Kw = Object.freeze({
             [Gw]: "topic-impact-pain-body-modification-whips",
             "topic-impact-pain-body-modification-canes": "topic-impact-pain-body-modification-caning",
@@ -597,7 +598,8 @@
             // legacy slug-resolution path - incoming keys are rewritten
             // through Vw, the generated slug->id map merged with the
             // FROZEN LEGACY TABLE (Kw). The frozen legacy rename table
-            // and this slug-spelling resolution fallback retire at v4.0:
+            // and this slug-spelling resolution fallback retire at v4.5
+            // (bumped from v4.0 by Jason, 2026-11-29):
             // post-fix files travel by topic ID and never consult them.
             // They remain only so pre-fix slug-keyed files resolve one
             // last time, after which the profile re-saves by ID.

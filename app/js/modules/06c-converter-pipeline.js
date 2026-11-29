@@ -569,7 +569,7 @@
             }
         }
         e.byId("startQrCamera") && (e.byId("startQrCamera").onclick = sxOpenQrCamera), e.byId("stopQrCamera") && (e.byId("stopQrCamera").onclick = sxHaltQrCamera);
-        let Xx, Zx = 0;
+        let Zx = 0;
         async function sxImportEmbeddedQr(e, t, n) {
             if (n !== Zx) throw new Error("Import cancelled.");
             sxSetImportStatus("No embedded profile data found. Looking for a profile QR…", "busy"), await sxYieldToNextFrame();
@@ -869,17 +869,17 @@
                 });
             }
         }
-        function sxClearStatusToast() {
-            const n = e.byId("toast"), i = e.byId("toastMessage");
-            t.clear(Xx), n.classList.remove("show", "is-persistent"), n.removeAttribute("data-tone"), 
-            n.setAttribute("role", "status"), i.textContent = "";
-        }
-        function sxShowStatusToast(n, i = {}) {
-            const a = e.byId("toast"), r = e.byId("toastMessage"), o = !0 === i.persistent || "error" === i.tone;
-            r.textContent = n, a.classList.toggle("is-persistent", o), i.tone ? a.dataset.tone = i.tone : a.removeAttribute("data-tone"), 
-            a.setAttribute("role", "error" === i.tone ? "alert" : "status"), a.classList.add("show"), 
-            t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), 1800));
-        }
+        // sxClearStatusToast / sxShowStatusToast relocated to
+        // 01-dispatcher.js (refactor A2, 2026-11-29): core modules show
+        // toasts, so they live in the core bundle; this file ships in
+        // the lazy importer pack.
+        // Refactor A2 (2026-11-29): this file ships in the lazy
+        // importer pack, so 06e's boot-time install call (guarded by
+        // typeof) usually runs before the pack exists. Install the
+        // launch consumer when the pack loads instead; the installer
+        // is idempotent, so 06e's call remains a harmless no-op when
+        // it lands second.
+        sxInstallHypermapLaunchConsumer();
         Nx.addEventListener("change", sxImportSelectedFile), _x.addEventListener("change", sxImportSelectedFile), Sg.addEventListener("close", () => {
             Zx++, sxHaltQrCamera(), sxPairLoadInto = null, sxLoadOriginId = null;
-        }), e.byId("toastDismiss") && e.byId("toastDismiss").addEventListener("click", sxClearStatusToast);
+        });

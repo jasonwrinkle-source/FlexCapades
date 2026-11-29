@@ -1,8 +1,5 @@
         const Oc = e.byId("scribeDialog"), Bc = e.byId("scribeChoiceDialog"), jc = e.byId("novelAiDialog");
         let scribeLeadId = null, scribePartnerId = null, scribeCastIds = [];
-        function sxAllTopicIds() {
-            return [ ...new Set(h.flatMap(e => e.topics.map(e => sxResolveTopicId(e))).concat(sxCollectAllImports().map(e => e.id))) ];
-        }
         function sxKnownRatingText(e, t) {
             return t ? String(Math.round(e)) : "unrated";
         }
