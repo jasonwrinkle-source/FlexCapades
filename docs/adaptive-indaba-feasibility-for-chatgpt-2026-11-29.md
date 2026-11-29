@@ -93,4 +93,16 @@ The constructive consequence matters more: because receptivity is per-topic and 
 
 **Full study:** `adaptive-indaba-feasibility-2026-11-29.md` (same folder) — capability inventory with file-level citations, architecture, a worked session scenario, per-stage risks and tests, and the complete limitations list.
 
+---
+
+## Addendum (2026-11-29): GibberWear — a live rating channel is already in development
+
+One input assumption in §1 and §5 needs updating. Flexcapades has a wearable companion in active development, **GibberWear** (specifications in the Sexcapades-Web repo: `GIBBERLINK_SPECIFICATION.md`, aligned with a real watch implementation 2026-11-15; `GIBBERWEAR_RATINGS_WIDGET_SPECIFICATION.md`), and it is, in effect, a designed live-rating peripheral for exactly the kind of session the Indaba describes:
+
+- Watches (Wear OS) connect to the host app in the room via **GibberLink** — ultrasound chirps (GGWave, 2–5 m) with BLE mirroring. The host is the web client (a phone in the room); participants' watches are provisioned with attributed IDs, and room joining by QR under a roster cap is already a ruled design point.
+- The host can **prompt a rating on all watches at once** for a chosen topic (`PROG` packets), participants compose privately in a draft state and commit with a deliberate wrist-roll gesture, and the host receives **timestamped, per-participant, per-pole ratings** (`RATE` telemetry). A timed sequence of prompts (a "choreography") can be pre-programmed and kept in sync across watches — Scene Setter's plan, executed live.
+- A simple gesture channel (tap / double-tap / hold = green / yellow / red) provides live, low-bandwidth participant flags.
+
+**What this changes:** the live, in-session re-rating that §4–§5 treat as the key movement signal does not require participants on phones or a new transport — the channel is designed and partially built, room-local, with timestamps and attribution as native properties. The remaining work for an adaptive Indaba is host-side: session state, snapshot deltas, and the moderator console. **What it does not change:** the channel is single-room scale; no network session backend exists for distributed sessions; and the watch rating format currently carries one value per pole — live *receptivity* capture specifically would need a second prompted pass or a format extension, so do not assume the watch stream includes the receptivity flank as specified today. GibberWear is in development, not shipped; design may rely on its protocol shape, not on its availability.
+
 *End of report.*

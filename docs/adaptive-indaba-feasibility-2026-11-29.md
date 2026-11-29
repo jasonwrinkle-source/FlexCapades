@@ -237,3 +237,30 @@ Mapped to Jason's list, with the mechanism that would produce each:
 ---
 
 *End of study. Grounded in the repositories as of 2026-11-29 (Sexcapades-Web main at d1a774cc). Nothing in this document modifies any system; it is a feasibility assessment for Jason's decision.*
+
+---
+
+## Addendum (2026-11-29, later the same day): GibberWear — a live rating channel already exists in development
+
+The main study was written before Jason directed attention to the GibberWear specifications held in this repo (`GIBBERLINK_SPECIFICATION.md` v1.1, "Aligned with the GibberWear watch, 2026-11-15"; `GIBBERWEAR_RATINGS_WIDGET_SPECIFICATION.md` v1.0; `GIBBERWEAR-HANDSHAKE-BRIEF.md`). The GibberWear repo itself was not available to this study; what follows is grounded in those specs and in queue item 3 (GibberWear/Scene Sentinel track). **This addendum revises three claims of the main study.**
+
+**What GibberWear is.** A Wear OS smartwatch client paired with the Muse/Sexcapades-Web host ("Scene Sentinel" on the host side) over **GibberLink**: GGWave ultrasound chirps (18.5–20 kHz, 2–5 m range) as the primary transport, BLE mirroring the same protocol 1:1. The host is the web client — i.e., a phone or browser in the room; the acoustic channel is device-agnostic (any speaker/microphone pair can chirp or listen), which is the sense in which adaptation to phones is already contemplated in the design: watches are the wearable terminals, the phone-hosted app is the room's receiver and conductor. Watches are provisioned with attributed UIDs (`CFG:<KEY>:...`, ACK-confirmed), and room joining by QR under the roster cap is already ruled in the queue.
+
+**The live rating loop is specified end-to-end:**
+- The host pushes a rating prompt to one or all watches in real time: `PROG:<TARGET>:<TOPIC_ID>:<WIDGET>:<TIMEOUT>` — the watch wakes, haptics fire, and the topic's widget (all geometries, W1–W8, 1–8 poles) appears.
+- The participant composes in a **Draft State** (rings glow amber; nothing transmits) and commits with a deliberate **physical wrist roll** (IMU-detected, with false-gesture rejection). Draft-then-commit is an intent affordance: a transmitted rating is a considered act, not an ambient leak.
+- The commit returns as **timestamped, attributed telemetry**: `RATE:<UID>:<TOPIC_ID>:<VALUES>:<TIMESTAMP_MS>` (with a compact acoustic form). The host therefore receives exactly the stream §6 of the main study said would need inventing: per-participant, per-topic, per-pole values with timestamps — snapshot deltas are a host-side subtraction.
+- A pre-programmed **choreography** (`CH_ADD`/`CH_ARM` + periodic `SYNC` pulses) lets the host schedule a sequence of prompts across all watches in millisecond alignment — Scene Setter's plan, executed as timed prompts.
+- A separate instant gesture channel (`TAP`/`DBL`/`HLD` = green/yellow/red) plus host-initiated check-ins (`CHK`) gives a low-bandwidth live sentiment/flag signal — the "participant-identified agreement/disagreement" input class of §4, already designed.
+
+**Revisions to the main study:**
+1. **§2 inventory / §1 verdict ("no live input channel; session layer must be built")** — qualified. No *network* session backend exists (that stands), but a **room-local live rating channel exists in specification with a watch implementation aligned to it (2026-11-15)**. Stage 2's work shrinks accordingly: the transport, prompting, attribution, and timestamping are designed; what remains is host-side session state (ingesting RATE streams into snapshots), the moderator console, and the Indaba-specific semantics. The single-room case may never need a cloud backend at all — the host in the room *is* the session server. Multi-room/remote sessions still need the network layer.
+2. **§8 scenario** — the "re-rating round on phones" is, in the GibberWear design, a `PROG` broadcast and a roomful of wrist rolls: seconds, eyes-up, no phones out. The scenario's mechanics stand; its friction drops.
+3. **Roadmap Stage 2** — dependencies change: GibberWear host integration (Scene Sentinel's Indaba mode) replaces "build a session service" as the critical path; consent design remains (provisioning is attribution, and attributed live telemetry raises the same governance questions as §10.4 — a watch that can be prompted by the host must be as easy to silence as to wear; the spec's abort affordance and draft privacy are good starts).
+
+**Honest caveats:**
+- **The receptivity flank is not in the RATE format as specified.** RATE carries one integer per pole (the rings/widgets encode enjoyment/heat/endurance-style flanks for Sex/Flex topics, and 0..100 pole values for the W3–W8 stance geometries). Live *advocacy* deltas are covered; live *receptivity* deltas — the signal §6 prized most — would need a second prompted pass (rate the topic again as receptivity) or a widget/format extension. Small, well-defined work, but it is work, and the distinction should not be blurred.
+- **Scale is one room.** Acoustic range is 2–5 m; BLE is room-scale. That fits an Indaba gathering and does not fit a distributed one.
+- **Status is "in development."** The GibberLink spec is aligned with a real watch (the handshake brief shows device-level work), but this study could not inspect the GibberWear repo, and host-side Indaba integration does not exist yet. Treat the channel as *designed and partially built*, not shipped.
+
+**Also resolved since the main study:** the briefing's open question about "Debate KF + Debate MS" was answered in YoBiche/Jason's review commit `27daa98` — KF = Kink Factor, MS = Match Score (the score-terms module defines `debateKF` and `debateMS`).
