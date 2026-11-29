@@ -169,7 +169,9 @@
                 const e = sxDecodedRouteText();
                 return /^#\/?(?:app\/)?(?:scan|import\/scan)\/?$/i.test(e) ? e : "";
             }());
-            return window.__SEXCAPADES_START_ROUTE = "", e ? !sS && (sS = !0, sxOpenProfileImport(), t && sxOpenQrCamera(), 
+            return window.__SEXCAPADES_START_ROUTE = "", e ? !sS && (sS = !0, sxOpenProfileImport(), t && ("function" == typeof sxOpenQrCamera ? sxOpenQrCamera() : window.__sxLoadImporters && window.__sxLoadImporters().then(function() {
+                "function" == typeof sxOpenQrCamera && sxOpenQrCamera();
+            }).catch(function() {})),
             !0) : (sS = !1, !1);
         }
         // Scribe deep-link door REMOVED (owner ruling, 2026-10-27):

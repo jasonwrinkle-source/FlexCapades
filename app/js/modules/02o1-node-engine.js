@@ -528,6 +528,13 @@
             return Object.values(at).some(n => Object.values(n || {}).some(n => t >= 560 || (e[n.id] || (e[n.id] = n,
             t++), !1))), Object.values(e);
         }
+        // Relocated from 05b-scribe.js (refactor A2, 2026-11-29): the
+        // pair/sync compute core calls this, so it must live in the
+        // core bundle now that the Scribe panel ships in the lazy
+        // feature pack.
+        function sxAllTopicIds() {
+            return [ ...new Set(h.flatMap(e => e.topics.map(e => sxResolveTopicId(e))).concat(sxCollectAllImports().map(e => e.id))) ];
+        }
         function sxLookupNodeBranch(e) {
             const t = sxNodeRegistry[e];
             if (t && t.branch) return t.branch;

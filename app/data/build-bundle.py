@@ -163,12 +163,23 @@ print("[Bundle] Processing ES modules and bundling into data-bootstrap.js...")
 # 01c-feature-loader.js. They are window-mediated and register through
 # __sxInit (which runs late callbacks immediately), so post-boot load is
 # safe. Order inside the pack matches their order in parts.
+# Refactor A2 (2026-11-29) — INVESTIGATED, NOT SHIPPED: moving the
+# Scribe panel (05b/05b2) and the importer pipeline (06b/06c*) into
+# lazy packs the way 10b-10e moved does not work. Those files are
+# fragments inside the app IIFE (02a destructures the runtime into
+# IIFE-local e/t; the fragments share ~200 bare IIFE locals), so as
+# separate scripts they cannot see the state they run on. 10b-10e
+# could move because they are standalone window-mediated IIFEs.
+# A2 needs a bridging rewrite (destructure bridge over the IIFE
+# internals) and is Jason's call. The disentangling relocations done
+# as A2 prep stay: sxAllTopicIds -> 02o1, status toasts -> 03d0.
 FEATURE_PARTS = {
     "10b-ai-byok-core.js",
     "10c-scribe-story-gen.js",
     "10d-scribe-tts-narration.js",
     "10e-setter-ai-byok.js",
 }
+
 
 combined_code = []
 feature_code = []

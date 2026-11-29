@@ -4518,6 +4518,13 @@ var ti = {
             return Object.values(at).some(n => Object.values(n || {}).some(n => t >= 560 || (e[n.id] || (e[n.id] = n,
             t++), !1))), Object.values(e);
         }
+        // Relocated from 05b-scribe.js (refactor A2, 2026-11-29): the
+        // pair/sync compute core calls this, so it must live in the
+        // core bundle now that the Scribe panel ships in the lazy
+        // feature pack.
+        function sxAllTopicIds() {
+            return [ ...new Set(h.flatMap(e => e.topics.map(e => sxResolveTopicId(e))).concat(sxCollectAllImports().map(e => e.id))) ];
+        }
         function sxLookupNodeBranch(e) {
             const t = sxNodeRegistry[e];
             if (t && t.branch) return t.branch;
@@ -26966,6 +26973,25 @@ var __sxGuidedCacheSig = "", __sxGuidedCacheVal = null;
                 e.total > 0 && e.rated === e.total && sxShowCompletionCelebration();
             }, 160);
         }
+        // Status toast (relocated from 06c-converter-pipeline.js,
+        // refactor A2, 2026-11-29): core modules across the bundle show
+        // toasts, so the toast pair lives in the core bundle now that
+        // the converter pipeline ships in the lazy importer pack. It
+        // sits inside the app IIFE, where the runtime destructure
+        // (e = DOM, t = TimerManager, from 02a) is in scope.
+        var Xx;
+        function sxClearStatusToast() {
+            const n = e.byId("toast"), i = e.byId("toastMessage");
+            t.clear(Xx), n.classList.remove("show", "is-persistent"), n.removeAttribute("data-tone"),
+            n.setAttribute("role", "status"), i.textContent = "";
+        }
+        function sxShowStatusToast(n, i = {}) {
+            const a = e.byId("toast"), r = e.byId("toastMessage"), o = !0 === i.persistent || "error" === i.tone;
+            r.textContent = n, a.classList.toggle("is-persistent", o), i.tone ? a.dataset.tone = i.tone : a.removeAttribute("data-tone"),
+            a.setAttribute("role", "error" === i.tone ? "alert" : "status"), a.classList.add("show"),
+            t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), 1800));
+        }
+        if (e.byId("toastDismiss")) e.byId("toastDismiss").addEventListener("click", sxClearStatusToast);
 
 /* --- Module: 03d1-outline-ladder.js --- */
         /* Hot List phase-aware progress ladder (2026-11-27):
@@ -32861,9 +32887,6 @@ var sxShareCache = null;
 /* --- Module: 05b-scribe.js --- */
 var Oc = e.byId("scribeDialog"), Bc = e.byId("scribeChoiceDialog"), jc = e.byId("novelAiDialog");
 var scribeLeadId = null, scribePartnerId = null, scribeCastIds = [];
-        function sxAllTopicIds() {
-            return [ ...new Set(h.flatMap(e => e.topics.map(e => sxResolveTopicId(e))).concat(sxCollectAllImports().map(e => e.id))) ];
-        }
         function sxKnownRatingText(e, t) {
             return t ? String(Math.round(e)) : "unrated";
         }
@@ -45654,7 +45677,8 @@ var jw = e.byId("outlinePayoffDialog");
         // old profile files are imported. It covers only spellings that
         // shipped before profiles began traveling by topic ID (slug-gap
         // fix, 2026-10-22). It is a closed set - never extend it for
-        // post-fix files - and it retires at v4.0.
+        // post-fix files - and it retires at v4.5 (Jason, 2026-11-29:
+        // already past v4.0, retirement bumped rather than executed).
 var Gw = "topic-impact-pain-body-modification-whipping", Kw = Object.freeze({
             [Gw]: "topic-impact-pain-body-modification-whips",
             "topic-impact-pain-body-modification-canes": "topic-impact-pain-body-modification-caning",
@@ -45796,7 +45820,8 @@ var BURIED_TOPIC_IDS = Object.freeze({
             // legacy slug-resolution path - incoming keys are rewritten
             // through Vw, the generated slug->id map merged with the
             // FROZEN LEGACY TABLE (Kw). The frozen legacy rename table
-            // and this slug-spelling resolution fallback retire at v4.0:
+            // and this slug-spelling resolution fallback retire at v4.5
+            // (bumped from v4.0 by Jason, 2026-11-29):
             // post-fix files travel by topic ID and never consult them.
             // They remain only so pre-fix slug-keyed files resolve one
             // last time, after which the profile re-saves by ID.
@@ -48672,7 +48697,7 @@ var Gx = new Map;
             }
         }
         e.byId("startQrCamera") && (e.byId("startQrCamera").onclick = sxOpenQrCamera), e.byId("stopQrCamera") && (e.byId("stopQrCamera").onclick = sxHaltQrCamera);
-var Xx, Zx = 0;
+var Zx = 0;
         async function sxImportEmbeddedQr(e, t, n) {
             if (n !== Zx) throw new Error("Import cancelled.");
             sxSetImportStatus("No embedded profile data found. Looking for a profile QR…", "busy"), await sxYieldToNextFrame();
@@ -48972,20 +48997,20 @@ var sxLaunchQueueInstalled = !1;
                 });
             }
         }
-        function sxClearStatusToast() {
-            const n = e.byId("toast"), i = e.byId("toastMessage");
-            t.clear(Xx), n.classList.remove("show", "is-persistent"), n.removeAttribute("data-tone"), 
-            n.setAttribute("role", "status"), i.textContent = "";
-        }
-        function sxShowStatusToast(n, i = {}) {
-            const a = e.byId("toast"), r = e.byId("toastMessage"), o = !0 === i.persistent || "error" === i.tone;
-            r.textContent = n, a.classList.toggle("is-persistent", o), i.tone ? a.dataset.tone = i.tone : a.removeAttribute("data-tone"), 
-            a.setAttribute("role", "error" === i.tone ? "alert" : "status"), a.classList.add("show"), 
-            t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), 1800));
-        }
+        // sxClearStatusToast / sxShowStatusToast relocated to
+        // 01-dispatcher.js (refactor A2, 2026-11-29): core modules show
+        // toasts, so they live in the core bundle; this file ships in
+        // the lazy importer pack.
+        // Refactor A2 (2026-11-29): this file ships in the lazy
+        // importer pack, so 06e's boot-time install call (guarded by
+        // typeof) usually runs before the pack exists. Install the
+        // launch consumer when the pack loads instead; the installer
+        // is idempotent, so 06e's call remains a harmless no-op when
+        // it lands second.
+        sxInstallHypermapLaunchConsumer();
         Nx.addEventListener("change", sxImportSelectedFile), _x.addEventListener("change", sxImportSelectedFile), Sg.addEventListener("close", () => {
             Zx++, sxHaltQrCamera(), sxPairLoadInto = null, sxLoadOriginId = null;
-        }), e.byId("toastDismiss") && e.byId("toastDismiss").addEventListener("click", sxClearStatusToast);
+        });
 
 /* --- Module: 06e-kinktest-routes.js --- */
         function ktRender() {
@@ -49159,7 +49184,9 @@ var rS = !1, oS = !1, sS = !1, lS = !1;
                 const e = sxDecodedRouteText();
                 return /^#\/?(?:app\/)?(?:scan|import\/scan)\/?$/i.test(e) ? e : "";
             }());
-            return window.__SEXCAPADES_START_ROUTE = "", e ? !sS && (sS = !0, sxOpenProfileImport(), t && sxOpenQrCamera(), 
+            return window.__SEXCAPADES_START_ROUTE = "", e ? !sS && (sS = !0, sxOpenProfileImport(), t && ("function" == typeof sxOpenQrCamera ? sxOpenQrCamera() : window.__sxLoadImporters && window.__sxLoadImporters().then(function() {
+                "function" == typeof sxOpenQrCamera && sxOpenQrCamera();
+            }).catch(function() {})),
             !0) : (sS = !1, !1);
         }
         // Scribe deep-link door REMOVED (owner ruling, 2026-10-27):

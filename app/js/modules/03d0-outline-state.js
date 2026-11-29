@@ -749,3 +749,22 @@
                 e.total > 0 && e.rated === e.total && sxShowCompletionCelebration();
             }, 160);
         }
+        // Status toast (relocated from 06c-converter-pipeline.js,
+        // refactor A2, 2026-11-29): core modules across the bundle show
+        // toasts, so the toast pair lives in the core bundle now that
+        // the converter pipeline ships in the lazy importer pack. It
+        // sits inside the app IIFE, where the runtime destructure
+        // (e = DOM, t = TimerManager, from 02a) is in scope.
+        var Xx;
+        function sxClearStatusToast() {
+            const n = e.byId("toast"), i = e.byId("toastMessage");
+            t.clear(Xx), n.classList.remove("show", "is-persistent"), n.removeAttribute("data-tone"),
+            n.setAttribute("role", "status"), i.textContent = "";
+        }
+        function sxShowStatusToast(n, i = {}) {
+            const a = e.byId("toast"), r = e.byId("toastMessage"), o = !0 === i.persistent || "error" === i.tone;
+            r.textContent = n, a.classList.toggle("is-persistent", o), i.tone ? a.dataset.tone = i.tone : a.removeAttribute("data-tone"),
+            a.setAttribute("role", "error" === i.tone ? "alert" : "status"), a.classList.add("show"),
+            t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), 1800));
+        }
+        if (e.byId("toastDismiss")) e.byId("toastDismiss").addEventListener("click", sxClearStatusToast);
