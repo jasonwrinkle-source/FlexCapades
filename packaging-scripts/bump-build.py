@@ -61,9 +61,14 @@ def bump(build_num=None, channel="release", files=None):
         # Hosted gate and guide are written by build-html.py from these
         # two files. Stamping the hosted copies here would be overwritten
         # by that rewrite, so they are not in the list.
+        # Quick Start runs the OPPOSITE direction (item 67): the HOSTED
+        # copy is the source and build-html.py mirrors it down to
+        # app/quickstart.html, so the hosted copy IS stamped here and the
+        # mirror carries the new build tag into app/ on the same run.
         hand = [
             os.path.join(root, "app", "guide.html"),
             os.path.join(root, "app", "gate.html"),
+            os.path.join(root, "site-tree", "public_html", "hosted", "quickstart.html"),
         ]
         if partials:
             files = partials + hand
@@ -108,6 +113,13 @@ def bump(build_num=None, channel="release", files=None):
                          f'<p class="app-about-version">Version {VERSION} · {label} {build_num}</p>', content, count=1)
         content = re.sub(r'<p class="app-about-version">(?:release|qa)-[^<]*</p>',
                          f'<p class="app-about-version">{build_tag}</p>', content, count=1)
+        # Quick Start footer stamp (item 67). The footer is a plain
+        # <p class="build-tag">Build …</p> in the hosted quickstart (the
+        # source; build-html.py mirrors it to app/quickstart.html). It
+        # was hardcoded at "Build 2026-10-19_1256" and never re-stamped,
+        # misleading every build check. No-ops on every other file.
+        content = re.sub(r'<p class="build-tag">Build [^<]*</p>',
+                         f'<p class="build-tag">Build {build_num}</p>', content, count=1)
 
         with open(fpath, "w", encoding="utf-8") as fh:
             fh.write(content)
