@@ -46260,6 +46260,7 @@ var importTopicNames = null;
             // pre-rename Quanta rating lands on its xqa topic instead of
             // being dropped as unrecognized (item 68).
             sxMigrateQuantaRenameKeys(e, r);
+            sxMigrateMatterPoleRenames(e, r);
             Object.keys(e.ratings).forEach(k => {
                 if (!isCatId(k) && !isSubId(k) && !r.has(k)) noteDropped(k, "ratings", e.ratings[k]),
                 delete e.ratings[k];
@@ -46294,6 +46295,46 @@ var importTopicNames = null;
                     e.ratings[xqaId] = e.ratings[k];
                 }
                 delete e.ratings[k];
+            });
+        }
+        // Matter pole-rename migration (item 55, 2026-11-29): the
+        // Expectations poles hype / reality were renamed for neutrality
+        // (breakthrough-near / oversold, labels "Breakthrough near" /
+        // "Oversold"; cautious-optimism unchanged) and the Fusion pole
+        // pursue-both was renamed to match its label
+        // (multi-concept-portfolio). Rewrite the old pole keys inside a
+        // pre-rename Matter profile's ratings BEFORE the prune and
+        // applyProfileRatings, so the values land on the current poles
+        // instead of sitting under dead keys. The xma0011 / xma0013
+        // topic ids exist only in the Matter skin, and the remap runs
+        // only when the topic is a current topic (in r); a value
+        // already stored under the new key wins, mirroring
+        // sxMigrateQuantaRenameKeys above.
+        function sxMigrateMatterPoleRenames(e, r) {
+            if (!e || !e.ratings || "object" != typeof e.ratings) return;
+            var skin = String((e.skin || "")).toLowerCase();
+            if (!skin) {
+                try { skin = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+            }
+            if (skin && skin !== "mattercapades") return;
+            var renames = {
+                xma0011: { hype: "breakthrough-near", reality: "oversold" },
+                xma0013: { "pursue-both": "multi-concept-portfolio" }
+            };
+            Object.keys(renames).forEach(function(tid) {
+                var entry = e.ratings[tid];
+                if (!entry || "object" != typeof entry) return;
+                if (r && !r.has(tid)) return;
+                ["advocacy", "receptivity"].forEach(function(flank) {
+                    var f = entry[flank];
+                    if (!f || "object" != typeof f) return;
+                    Object.keys(renames[tid]).forEach(function(oldKey) {
+                        if (!Object.prototype.hasOwnProperty.call(f, oldKey)) return;
+                        var newKey = renames[tid][oldKey];
+                        if (!Object.prototype.hasOwnProperty.call(f, newKey)) f[newKey] = f[oldKey];
+                        delete f[oldKey];
+                    });
+                });
             });
         }
         // F3(b) (profiles-data refactor, Edit 3): ratings ingestion
@@ -51251,7 +51292,7 @@ __sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 1;
+  var PROFILE_STORAGE_VERSION = 2;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -51277,6 +51318,40 @@ __sxInit(function () {
         // the stamp, or a bare profiles map. Normalize both to the wrapper.
         if (!payload.profiles) payload = { profiles: payload };
         payload.v = 1;
+      }
+      if (v === 1) {
+        // v1 -> v2: Matter pole renames (item 55, 2026-11-29) — the
+        // Expectations poles hype / reality became breakthrough-near /
+        // oversold, and the Fusion pole pursue-both became
+        // multi-concept-portfolio. Rewrite the old pole keys inside
+        // every stored profile's ratings so saved Matter profiles keep
+        // those ratings on the current poles (the import path runs the
+        // same remap in sxMigrateMatterPoleRenames). A value already
+        // stored under the new key wins.
+        var renames = {
+          xma0011: { hype: "breakthrough-near", reality: "oversold" },
+          xma0013: { "pursue-both": "multi-concept-portfolio" }
+        };
+        var profiles = payload.profiles || {};
+        Object.keys(profiles).forEach(function (pid) {
+          var ratings = profiles[pid] && profiles[pid].ratings;
+          if (!ratings || typeof ratings !== "object") return;
+          Object.keys(renames).forEach(function (tid) {
+            var entry = ratings[tid];
+            if (!entry || typeof entry !== "object") return;
+            ["advocacy", "receptivity"].forEach(function (flank) {
+              var f = entry[flank];
+              if (!f || typeof f !== "object") return;
+              Object.keys(renames[tid]).forEach(function (oldKey) {
+                if (!Object.prototype.hasOwnProperty.call(f, oldKey)) return;
+                var newKey = renames[tid][oldKey];
+                if (!Object.prototype.hasOwnProperty.call(f, newKey)) f[newKey] = f[oldKey];
+                delete f[oldKey];
+              });
+            });
+          });
+        });
+        payload.v = 2;
       }
       v = payload.v;
     }
