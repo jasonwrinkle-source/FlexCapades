@@ -26,6 +26,16 @@ __sxInit(function initSceneSetterAi() {
     return !!(window.__SX_SETTER && window.__SX_SETTER.genre === "moderation");
   }
 
+  // E-sign is sex-only (Jason, 2026-11-29, item 64): the signature blocks,
+  // "Mark conversation complete", and the per-profile scene-lock gate belong
+  // to the Sex map. Other skins (Polis moderation, Dance, Quest, ...) never
+  // show e-sign UI. The negotiation/discussion-plan generation itself stays
+  // available wherever it is; only the e-signing + scene-lock gate is
+  // sex-only. Unset skin counts as Sex (the default skin).
+  function negGuideIsSexSkin() {
+    return !window.__SX_ACTIVE_SKIN || window.__SX_ACTIVE_SKIN === "sexcapades";
+  }
+
   var activeAbortController = null;
 
   function getActiveProvider() {
@@ -280,8 +290,9 @@ __sxInit(function initSceneSetterAi() {
     // OTHER form — the written guide or the conversation record.
     // Moderation plans are discussions, not scenes, so the gate applies
     // to play (Sex) only. It does not block generating, copying, or
-    // downloading — only playback.
-    if (!setterIsModeration() && typeof negGuideSceneUnlockState === "function") {
+    // downloading — only playback. E-sign is sex-only (Jason, 2026-11-29,
+    // item 64): other skins never gate playback on signatures.
+    if (negGuideIsSexSkin() && !setterIsModeration() && typeof negGuideSceneUnlockState === "function") {
       var gate = negGuideSceneUnlockState();
       if (!gate.unlocked) {
         var signedNames = gate.perProfile.filter(function(p) { return p.signed; }).map(function(p) {
@@ -398,9 +409,10 @@ __sxInit(function initSceneSetterAi() {
     // Consent-gate hint on the scene Play buttons (per-profile): name who
     // still needs to sign and which form each person signed, so the block
     // is never silent. Only when a written guide exists (no guide —
-    // nothing to sign, no gate).
+    // nothing to sign, no gate). Sex-only (item 64): other skins never
+    // show the hint.
     try {
-      if (typeof negGuideSceneUnlockState === "function" && !setterIsModeration()) {
+      if (typeof negGuideSceneUnlockState === "function" && negGuideIsSexSkin() && !setterIsModeration()) {
         var gateHint = negGuideSceneUnlockState();
         if (gateHint.names.length) {
           var signedHint = gateHint.perProfile.filter(function(p) { return p.signed; }).map(function(p) {
@@ -541,7 +553,9 @@ __sxInit(function initSceneSetterAi() {
         : "Ready";
     }
     if (negGuidePlanSigSection) {
-      negGuidePlanSigSection.hidden = !(negGuideMode === "plan" && negGuideOutputs.plan && negGuideOutputs.plan.trim());
+      // E-sign is sex-only (item 64): the conversation-record form never
+      // unhides on another skin.
+      negGuidePlanSigSection.hidden = !(negGuideIsSexSkin() && negGuideMode === "plan" && negGuideOutputs.plan && negGuideOutputs.plan.trim());
     }
     // Only the discussion plan is timed and playable in Scene Sentinel;
     // the readable version has no timecodes.
@@ -559,14 +573,44 @@ __sxInit(function initSceneSetterAi() {
     return ids || [];
   }
   function negGuideParticipantNames() {
+    // 1) A hand-written or pasted guide may carry "Name + Name" on line 2.
     var panel = document.getElementById("negotiationPanel");
     var guide = panel ? (panel.dataset.negotiationGuide || "") : "";
-    if (!guide) return [];
-    var lines = guide.split("\n");
-    if (lines.length < 2) return [];
-    var first = (lines[0] || "").trim();
-    if (first !== "NEGOTIATION GUIDE" && first !== "DISCUSSION AGREEMENT") return [];
-    return lines[1].split(" + ").map(function(s) { return s.trim(); }).filter(Boolean);
+    if (guide) {
+      var lines = guide.split("\n");
+      if (lines.length >= 2) {
+        var first = (lines[0] || "").trim();
+        if (first === "NEGOTIATION GUIDE" || first === "DISCUSSION AGREEMENT") {
+          var parsed = lines[1].split(" + ").map(function(s) { return s.trim(); }).filter(Boolean);
+          if (parsed.length) return parsed;
+        }
+      }
+    }
+    // 2) The export dialog writes the names into #negotiationProfiles.
+    var profEl = document.getElementById("negotiationProfiles");
+    if (profEl) {
+      var profNames = (profEl.textContent || "").split(" + ").map(function(s) { return s.trim(); }).filter(Boolean);
+      if (profNames.length) return profNames;
+    }
+    // 3) Resolve the participant ids to display names via the profile
+    // store. The app-generated guide text carries no names at all, so a
+    // real generated guide reaches the form only through this path.
+    // (Item 65: without it the conversation-record form never renders,
+    // because the plan refresh requires names.)
+    try {
+      var ids = negGuideParticipantIds();
+      if (ids && ids.length) {
+        var store = window.FlexcapadesStore;
+        var named = ids.map(function(id) {
+          var n = "";
+          if (store && typeof store.getProfileName === "function") n = store.getProfileName(id) || "";
+          return (n || "").trim();
+        }).filter(Boolean);
+        if (named.length) return named;
+        return ids.map(function(id) { return String(id); });
+      }
+    } catch (_) { /* fall through */ }
+    return [];
   }
   function negGuideSkinPrefix() {
     var key = String(window.__SX_ACTIVE_SKIN || "sexcapades");
@@ -853,7 +897,31 @@ __sxInit(function initSceneSetterAi() {
     refreshNegGuideSignatures();
   }
   function negGuideCheckPlanPlayedThrough(st) {
-    if (!st || typeof negGuideOutputs === "undefined" || !negGuideOutputs || !negGuideOutputs.plan || !negGuideOutputs.plan.trim()) return;
+    if (!st || typeof negGuideOutputs === "undefined" || !negGuideOutputs) return;
+    // Way B adoption (item 65, 2026-11-29): the discussion plan was pasted
+    // into Scene Sentinel directly (no BYOK key) rather than generated in
+    // the negotiation guide, so the guide never learned it — the
+    // conversation-record form stayed hidden, the attestation PDF had no
+    // content, and auto-detection could never match. Adopt the queued
+    // Sentinel text as the discussion plan so the form surfaces, the
+    // attestation can be built, and playback completion is detected.
+    // Only when the guide has no plan yet AND a written guide exists (the
+    // conversation is about that guide). Never adopt the Scene Setter's
+    // own play guide — that is a scene, not a discussion plan.
+    if ((!negGuideOutputs.plan || !negGuideOutputs.plan.trim()) && st.queuedText && st.queuedText.trim()) {
+      var adoptPanel = document.getElementById("negotiationPanel");
+      var adoptHasGuide = adoptPanel && (adoptPanel.dataset.negotiationGuide || "").trim();
+      var adoptQueued = st.queuedText.trim();
+      var adoptPlayGuide = (typeof guideText !== "undefined" && guideText && (guideText.value || "").trim()) || "";
+      if (adoptHasGuide && !(adoptPlayGuide && adoptQueued === adoptPlayGuide)) {
+        negGuideOutputs.plan = adoptQueued;
+        if (negGuideText && negGuideOutputKind === "plan") negGuideText.value = negGuideOutputs.plan;
+        if (negGuideContainer) negGuideContainer.hidden = false;
+        if (negGuideStatus) negGuideStatus.textContent = "Discussion plan — shown above. Generate again to replace it.";
+        refreshNegGuidePlanSignatures();
+      }
+    }
+    if (!negGuideOutputs.plan || !negGuideOutputs.plan.trim()) return;
     if (negGuideIsConversationComplete()) return;
     var planText = negGuideOutputs.plan.trim();
     var queued = (st.queuedText || "").trim();
@@ -1111,6 +1179,11 @@ __sxInit(function initSceneSetterAi() {
       missing.push("negotiation guide");
     }
     if (planText.trim()) {
+      // Pause between the two saves (item 66, 2026-11-29): two back-to-back
+      // downloads from one click can be dropped as a multiple download —
+      // the attestation never arrived. A short pause lets the browser treat
+      // the second save as its own action.
+      await new Promise(function(r) { setTimeout(r, 500); });
       var planOk = await negGuideBuildSignedPdf({
         title: "Conversation Time Attestation",
         subtitle: subtitle,
@@ -1339,6 +1412,13 @@ __sxInit(function initSceneSetterAi() {
   }
   function refreshNegGuideSignatures() {
     if (!negGuideSigSection) return;
+    // E-sign is sex-only (item 64): never render the written-guide
+    // signature block on another skin.
+    if (!negGuideIsSexSkin()) {
+      negGuideSigSection.hidden = true;
+      negGuideSigSection.innerHTML = "";
+      return;
+    }
     var names = negGuideParticipantNames();
     var panel = document.getElementById("negotiationPanel");
     var guideText = panel ? (panel.dataset.negotiationGuide || "") : "";
@@ -1389,6 +1469,13 @@ __sxInit(function initSceneSetterAi() {
   }
   function refreshNegGuidePlanSignatures() {
     if (!negGuidePlanSigSection) return;
+    // E-sign is sex-only (item 64): never render the conversation-record
+    // signature block on another skin.
+    if (!negGuideIsSexSkin()) {
+      negGuidePlanSigSection.hidden = true;
+      negGuidePlanSigSection.innerHTML = "";
+      return;
+    }
     var names = negGuideParticipantNames();
     var planText = negGuideOutputs.plan || "";
     if (!planText.trim() || !names.length) {
