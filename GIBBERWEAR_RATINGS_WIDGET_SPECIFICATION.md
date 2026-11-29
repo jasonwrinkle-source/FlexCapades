@@ -270,7 +270,7 @@ Muse sends an immediate command to display a specific rating widget on one or al
 | `TARGET_UID` | `J1` or `ALL` | Matching watch UID (`ALL` broadcasts to all nearby wearers). |
 | `TOPIC_ID` | `top-bondage` | Slug or topic ID from the active taxonomy. |
 | `WIDGET_TYPE` | `W1`, `W2`, `W3`, `W4`, `W5`, `W6`, `W7`, `W8`, `R3` | Widget layout (`R3` = 3-Ring topic mode). |
-| `TIMEOUT_SEC`| `60` | Duration to display before auto-dismissing to ambient mode. |
+| `TIMEOUT_SEC`| `60` | Accepted and stored; not yet used to dismiss the widget. The GibberLink specification §2D governs this field; a dismissal rule is to be decided with the choreography work. (Corrected 2026-11-29: this document previously promised auto-dismissal to ambient mode, contradicting the GibberLink specification.) |
 
 *Example*:
 ```text
@@ -365,7 +365,7 @@ Because GGWave acoustic frames operate under strict packet size budgets ($8$–$
 ```text
 R:<UID>:<HASH4>:<HEX_VALUES>
 ```
-- `<HASH4>`: 2-byte hexadecimal CRC16 / FNV-1a hash of the `TOPIC_ID` string (4 ASCII characters).
+- `<HASH4>`: The low 16 bits of FNV-1a over the `TOPIC_ID` string, as four uppercase hex characters (4 ASCII characters). This is the same fold defined in the GibberLink specification §2A.3; it is FNV-1a, not CRC16.
 - `<HEX_VALUES>`: Each pole value ($0 \dots 100$) quantized to a 4-bit nibble ($0 \dots 15$, steps of $\approx 6.6\%$) represented as 1 hex char per pole.
 
 *Example (7-pole Heptad in 12 bytes)*:
