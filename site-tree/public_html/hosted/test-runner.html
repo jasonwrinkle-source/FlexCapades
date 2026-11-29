@@ -303,6 +303,9 @@
         }
       }
       await installHarnessTaxonomy();
+      // The harness exercises feature-pack surfaces (10b-10e), so load
+      // the pack before running the tests.
+      if (window.__sxLoadFeatures) { try { await window.__sxLoadFeatures(); } catch (e) { console.warn("[Harness] feature pack load failed:", e); } }
       runAllTests();
     }
     if (document.readyState === "loading") {

@@ -318,21 +318,6 @@ var __sxFeaturesBase = (function() {
         var s = document.currentScript;
         if (s && s.src) return s.src.replace(/[^/]*$/, "");
     } catch (e) { __sxErrLog("feature-loader-base", e); }
-    // The boot stream loader (shell-boot.js) injects data-bootstrap.js as
-    // inline text, so document.currentScript has no src here. Fall back to
-    // any script tag already on the page that lives beside the pack:
-    // the packaged shell scripts sit in /hosted/app-assets/ next to
-    // data-features.js. (Fix 2026-11-29: without this the pack 404s at
-    // <page>/data/data-features.js and BYOK/Scribe/Setter AI never load.)
-    try {
-        var all = document.scripts || document.getElementsByTagName("script");
-        for (var i = 0; i < all.length; i++) {
-            var src = all[i] && all[i].src;
-            if (src && (/\/app-assets\//.test(src) || /data-bootstrap\.js(\?|#|$)/.test(src))) {
-                return src.replace(/[^/]*$/, "");
-            }
-        }
-    } catch (e2) { __sxErrLog("feature-loader-base-scan", e2); }
     return "data/";
 })();
 window.__sxFeaturesLoaded = function() { return __sxFeaturesLoadedFlag; };
@@ -29150,39 +29135,6 @@ var outlineSearchEl = e.byId("outlineSearch");
         });
 var tl = e.byId("profileTabs");
 var nl = null, il = null, al = null, rl = 0, ol = null, tfHide = 0;
-        // Submenu hover delay (item 63, 2026-11-29 — re-fix of item 52):
-        // the Archetypes/Samples submenu rows carry their description in a
-        // hover tip; a diagonal move to the next row swapped the tip the
-        // instant the pointer entered it, so the description flickered
-        // between rows. A 200ms hold on SWITCHING between submenu rows lets
-        // the pointer pass over a row without swapping the tip. First show
-        // (no tip visible) and non-submenu tips stay instant; only a switch
-        // from one submenu row to another is delayed. Pending switches are
-        // cancelled the moment the pointer leaves the new row or moves on.
-var sxTipSwitchTimer = 0, sxTipSwitchPending = null;
-var sxIsSampleRowTip = el => {
-            if (!el || !el.closest) return false;
-            return Boolean(el.closest("[data-sample-profile]") || el.closest(".profile-sample-menu"));
-        };
-        function sxCancelTipSwitch() {
-            if (sxTipSwitchTimer) { clearTimeout(sxTipSwitchTimer); sxTipSwitchTimer = 0; }
-            sxTipSwitchPending = null;
-        }
-        function sxShowMapTooltipDelayed(el, autoHide, point) {
-            // Switch between two submenu rows: hold 200ms so a diagonal
-            // pass does not swap the description instantly.
-            sxCancelTipSwitch();
-            sxTipSwitchPending = el;
-            sxTipSwitchTimer = setTimeout(() => {
-                sxTipSwitchTimer = 0;
-                var pending = sxTipSwitchPending;
-                sxTipSwitchPending = null;
-                if (!pending) return;
-                // Only show if the pointer is still on (or inside) the
-                // pending row — a fast pass that already left cancels.
-                if (pending.matches && pending.matches(":hover")) sxShowMapTooltip(pending, autoHide, point);
-            }, 200);
-        }
         function sxHideMapTooltip() {
             nl && Fs.visibleFor(nl) && Fs.hide(), nl = null, il = null;
         }
@@ -29218,18 +29170,7 @@ var pl = e => e && e.closest ? __sxClosestAction(e, "uiTooltip") : null;
         document.addEventListener("pointerover", e => {
             if (!dl.matches || e.pointerType && "mouse" !== e.pointerType) return;
             const t = pl(e.target);
-            if (!t) return;
-            // A pending switch to this row stays pending (the timer shows
-            // it); a pending switch to a different row is superseded.
-            if (sxTipSwitchPending && sxTipSwitchPending !== t) sxCancelTipSwitch();
-            if (sxTipSwitchPending === t) return;
-            // Switching between two submenu rows holds 200ms (item 63);
-            // first show and all other tips are instant.
-            if (nl && nl !== t && sxIsSampleRowTip(nl) && sxIsSampleRowTip(t)) {
-                sxShowMapTooltipDelayed(t, !1, sxPointerPoint(e));
-                return;
-            }
-            sxShowMapTooltip(t, !1, sxPointerPoint(e));
+            t && sxShowMapTooltip(t, !1, sxPointerPoint(e));
         }), document.addEventListener("pointermove", e => {
             if (!nl || !Fs.visibleFor(nl)) return;
             const t = pl(e.target);
@@ -29239,21 +29180,7 @@ var pl = e => e && e.closest ? __sxClosestAction(e, "uiTooltip") : null;
             if (!dl.matches || e.pointerType && "mouse" !== e.pointerType) return;
             if (!pl(e.target)) return;
             const t = pl(e.relatedTarget);
-            if (!t) {
-                // Left every tip: hide at once, and drop any pending switch.
-                sxCancelTipSwitch();
-                sxHideMapTooltip();
-                return;
-            }
-            // Moved to another tip. A pending switch to a different row is
-            // superseded; a switch between two submenu rows holds 200ms.
-            if (sxTipSwitchPending && sxTipSwitchPending !== t) sxCancelTipSwitch();
-            if (sxTipSwitchPending === t) return;
-            if (nl && nl !== t && sxIsSampleRowTip(nl) && sxIsSampleRowTip(t)) {
-                sxShowMapTooltipDelayed(t, !1, sxPointerPoint(e));
-                return;
-            }
-            sxShowMapTooltip(t, !1, sxPointerPoint(e));
+            t ? sxShowMapTooltip(t, !1, sxPointerPoint(e)) : sxHideMapTooltip();
         }), document.addEventListener("focusin", e => {
             const t = e.target.closest && __sxClosestAction(e.target, "uiTooltip");
             t && sxShowMapTooltip(t);
@@ -46256,10 +46183,6 @@ var importTopicNames = null;
                 const guessed = importDroppedGuess(key);
                 "string" == typeof guessed && guessed && (rec.label = guessed), dropped.push(rec);
             };
-            // Migrate pre-rename Quanta keys BEFORE the prune below, so a
-            // pre-rename Quanta rating lands on its xqa topic instead of
-            // being dropped as unrecognized (item 68).
-            sxMigrateQuantaRenameKeys(e, r);
             Object.keys(e.ratings).forEach(k => {
                 if (!isCatId(k) && !isSubId(k) && !r.has(k)) noteDropped(k, "ratings", e.ratings[k]),
                 delete e.ratings[k];
@@ -46270,31 +46193,6 @@ var importTopicNames = null;
                 retired: retired,
                 noteDropped: noteDropped
             };
-        }
-        // Quanta rename migration (item 68, 2026-11-29): pre-rename Quanta
-        // profiles carry xqu ids, but Quanta topics now use the xqa prefix
-        // (Quest kept xqu). Rewrite xquNNNN -> xqaNNNN on the ratings keys
-        // for Quanta profiles BEFORE the prune above — otherwise every
-        // pre-rename Quanta rating is dropped as "matches no current topic"
-        // and deleted before applyProfileRatings ever sees it. Only when the
-        // xqa id is a current topic (in r), so a stray xqu id is still
-        // dropped, not invented. A key that already exists under xqa wins
-        // (the current id is authoritative); the stale xqu copy is dropped.
-        function sxMigrateQuantaRenameKeys(e, r) {
-            if (!e || !e.ratings || "object" != typeof e.ratings) return;
-            var skin = String((e.skin || "")).toLowerCase();
-            if (!skin) {
-                try { skin = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
-            }
-            if (skin !== "quantacapades") return;
-            Object.keys(e.ratings).forEach(function(k) {
-                if (!/^xqu\d+$/.test(k)) return;
-                var xqaId = "xqa" + k.slice(3);
-                if (r && r.has(xqaId) && !Object.prototype.hasOwnProperty.call(e.ratings, xqaId)) {
-                    e.ratings[xqaId] = e.ratings[k];
-                }
-                delete e.ratings[k];
-            });
         }
         // F3(b) (profiles-data refactor, Edit 3): ratings ingestion
         // for the import path, extracted from rk with no behavior
@@ -46346,18 +46244,6 @@ var importTopicNames = null;
                 // merge, held back for non-Quest profiles, whose xqu0047 is a live
                 // Quanta topic in pre-rename exports (Jason's ruling, 2026-11-28).
                 if (id !== "xqu0047" || isQuestProfile) id = migrateNodeKey(id);
-                // Quanta rename migration (item 68, 2026-11-29): pre-rename Quanta
-                // profiles carry xqu ids, but Quanta topics now use the xqa prefix
-                // (Quest kept xqu). Map xquNNNN -> xqaNNNN for Quanta profiles only,
-                // and only when the xqa id is a current topic — so a stray xqu id
-                // that is not a Quanta topic is still dropped, not invented.
-                // Without this, a pre-rename Quanta profile imports with 0 ratings:
-                // the guard above skips the Quest remap (correct) but nothing maps
-                // the id to xqa, so it matches no current topic and is dropped.
-                if (!isQuestProfile && /^xqu\d+$/.test(id)) {
-                    var xqaId = "xqa" + id.slice(3);
-                    if (Ke.has(xqaId)) id = xqaId;
-                }
                 if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) {
                     if (typeof window.__SX_SKIN_LAYOUT_SYNC === "function") {
                         try { window.__SX_SKIN_LAYOUT_SYNC(); } catch (_) { __sxErrLog("06c1-profile-ingest:245", _); }
