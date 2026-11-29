@@ -2737,13 +2737,11 @@ __sxInit(function initSceneSetterAi() {
       return "?";
     }).join("");
   }
-  async function negGuideBuildSignedPdf(opts) {
-    try {
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        if (typeof window.__loadPdfLibs !== "function") throw new Error("PDF library is not available in this app.");
-        await window.__loadPdfLibs();
-      }
-      if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("PDF library did not load.");
+  // Synchronous document builder (the caller guarantees jsPDF is
+  // loaded). Split out of negGuideBuildSignedPdf so the ungated
+  // "Download PDFs" action can build BOTH documents first and save
+  // them back-to-back in one turn (see negGuideDownloadBothPdfs).
+  function negGuideBuildPdfDoc(opts) {
       var JsPDF = window.jspdf.jsPDF;
       var doc = new JsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
       var pageW = 210, pageH = 297, margin = 18, maxW = pageW - margin * 2, y = margin;
@@ -2838,6 +2836,16 @@ __sxInit(function initSceneSetterAi() {
       ensureSpace(6);
       doc.setFont("helvetica", "normal"); doc.setFontSize(9);
       doc.text("This form records agreement; it does not assert legal enforceability.", margin, y);
+      return doc;
+  }
+  async function negGuideBuildSignedPdf(opts) {
+    try {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        if (typeof window.__loadPdfLibs !== "function") throw new Error("PDF library is not available in this app.");
+        await window.__loadPdfLibs();
+      }
+      if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("PDF library did not load.");
+      var doc = negGuideBuildPdfDoc(opts);
       doc.save(opts.filename);
       return true;
     } catch (err) {
@@ -2892,8 +2900,39 @@ __sxInit(function initSceneSetterAi() {
     var downloaded = [];
     var missing = [];
     var anyFailed = false;
+    // Build BOTH documents first, then save them back-to-back in one
+    // synchronous turn (fix, 2026-11-29 — item 61 check 4: the old
+    // build → save → build → save sequence let browsers that gate
+    // automatic multiple downloads silently drop the second file, so
+    // the attestation never arrived). Blob fallback links are also
+    // left behind for each document, so anything a browser still
+    // holds back is one explicit click away — a fresh user gesture
+    // always downloads.
+    var built = [];
+    try {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        if (typeof window.__loadPdfLibs !== "function") throw new Error("PDF library is not available in this app.");
+        await window.__loadPdfLibs();
+      }
+      if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("PDF library did not load.");
+    } catch (libErr) {
+      console.error("[Negotiation Guide PDF Error]", libErr);
+      if (statusEl) statusEl.textContent = "PDF failed: " + (libErr.message || "could not generate the PDF") + ". Use Download .txt instead.";
+      if (btn) btn.disabled = false;
+      return;
+    }
+    function buildOne(opts, label) {
+      try {
+        built.push({ doc: negGuideBuildPdfDoc(opts), filename: opts.filename, label: label });
+        downloaded.push(label);
+      } catch (err) {
+        console.error("[Negotiation Guide PDF Error]", err);
+        if (statusEl) statusEl.textContent = "PDF failed: " + (err.message || "could not generate the PDF") + ". Use Download .txt instead.";
+        anyFailed = true;
+      }
+    }
     if (guideText.trim()) {
-      var guideOk = await negGuideBuildSignedPdf({
+      buildOne({
         title: setterIsModeration() ? "Discussion Agreement" : "Negotiation Guide",
         subtitle: subtitle,
         bodyText: guideText,
@@ -2906,14 +2945,12 @@ __sxInit(function initSceneSetterAi() {
           ? (guideAllSigned ? "signed-discussion-agreement" : "draft-discussion-agreement")
           : (guideAllSigned ? "signed-negotiation-guide" : "draft-negotiation-guide")),
         statusEl: statusEl
-      });
-      if (guideOk) downloaded.push(guideAllSigned ? "signed guide" : "guide (draft)");
-      else anyFailed = true;
+      }, guideAllSigned ? "signed guide" : "guide (draft)");
     } else {
       missing.push("negotiation guide");
     }
     if (planText.trim()) {
-      var planOk = await negGuideBuildSignedPdf({
+      buildOne({
         title: "Conversation Time Attestation",
         subtitle: subtitle,
         bodyHeading: "Timed conversation script — the timings gone over",
@@ -2924,12 +2961,12 @@ __sxInit(function initSceneSetterAi() {
         draft: !planAllSigned,
         filename: negGuideSignedPdfFilename(planAllSigned ? "conversation-time-attestation" : "draft-conversation-time-attestation"),
         statusEl: statusEl
-      });
-      if (planOk) downloaded.push(planAllSigned ? "conversation record (signed)" : "conversation record (draft)");
-      else anyFailed = true;
+      }, planAllSigned ? "conversation record (signed)" : "conversation record (draft)");
     } else {
       missing.push("discussion plan");
     }
+    built.forEach(function(b) { try { b.doc.save(b.filename); } catch (_) { __sxErrLog("10e-neg-guide-pdf-save", _); } });
+    negGuideRenderPdfFallbackLinks(built, statusEl);
     if (btn) btn.disabled = false;
     // On a generation failure the builder's specific error stays
     // visible (do not overwrite it with a summary).
@@ -2942,6 +2979,38 @@ __sxInit(function initSceneSetterAi() {
           : ".");
       }
     }
+  }
+  var negGuidePdfFallbackUrls = [];
+  function negGuideRenderPdfFallbackLinks(built, statusEl) {
+    // One explicit download link per generated document, left next to
+    // the status line. If the browser held back one of the automatic
+    // downloads above, the user still gets every document with one
+    // click per file — no browser permission prompt involved.
+    var host = document.getElementById("negGuidePdfFallback");
+    if (!host) {
+      if (!statusEl || !statusEl.parentNode) return;
+      host = document.createElement("div");
+      host.id = "negGuidePdfFallback";
+      host.style.cssText = "margin-top:6px;font-size:12px;display:none;gap:10px;flex-wrap:wrap;";
+      statusEl.parentNode.insertBefore(host, statusEl.nextSibling);
+    }
+    negGuidePdfFallbackUrls.forEach(function(u) { try { URL.revokeObjectURL(u); } catch (_) { __sxErrLog("10e-neg-guide-pdf-revoke", _); } });
+    negGuidePdfFallbackUrls = [];
+    host.innerHTML = "";
+    if (!built.length) { host.style.display = "none"; return; }
+    var note = document.createElement("span");
+    note.textContent = "If your browser held one back, download it here:";
+    host.appendChild(note);
+    built.forEach(function(b) {
+      var url = URL.createObjectURL(b.doc.output("blob"));
+      negGuidePdfFallbackUrls.push(url);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = b.filename;
+      a.textContent = b.filename;
+      host.appendChild(a);
+    });
+    host.style.display = "flex";
   }
   function negGuideCaptureSigInputs(container) {
     var prev = {};
