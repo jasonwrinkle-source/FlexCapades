@@ -183,28 +183,93 @@ __sxInit(function initScribeTtsNarration() {
 
   function createLiveStoryNarrator(apiKey, voiceName, modelName, token) {
     var buffer = "";
-    var sentenceQueue = [];
+    var sentenceQueue = []; // {text, speakerId}
     var isProcessing = false;
     var isFinished = false;
+
+    // Incremental casting for live mode: a speaker is cast on first sight and
+    // keeps that voice for the whole session. The narrator follows the voice
+    // selector live, exactly as single-voice live narration always has.
+    var liveByKey = {};
+    var liveUsedIds = { narrator: true };
+    var liveNameById = { narrator: "Narrator" };
+    var liveVoiceById = { narrator: voiceName };
+    var liveUsedVoices = {};
+    liveUsedVoices[voiceName] = true;
+    var liveCurrentSpeakerId = "narrator";
+    var liveCtx = { narratorId: "narrator", lastDialogueSpeakerId: "" };
+
+    function liveRegister(name) {
+      var clean = String(name || "").replace(/^\*+|\*+$/g, "").replace(/\s+/g, " ").trim();
+      if (!clean || sxSpeakerKey(clean) === "narrator") return "narrator";
+      var key = sxSpeakerKey(clean);
+      if (liveByKey[key]) return liveByKey[key];
+      var base = "spk-" + (key.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "voice");
+      var id = base, n = 2;
+      while (liveUsedIds[id]) { id = base + "-" + n; n++; }
+      liveUsedIds[id] = true;
+      var voice = sxCastStoredVoice(clean);
+      if (!voice || liveUsedVoices[voice]) {
+        var idx = sxHashSpeakerKey(key) % SX_GEMINI_VOICES.length;
+        var guard = 0;
+        while (liveUsedVoices[SX_GEMINI_VOICES[idx].name] && guard < SX_GEMINI_VOICES.length) { idx = (idx + 1) % SX_GEMINI_VOICES.length; guard++; }
+        voice = SX_GEMINI_VOICES[idx].name;
+      }
+      liveUsedVoices[voice] = true;
+      liveByKey[key] = id;
+      liveNameById[id] = clean;
+      liveVoiceById[id] = voice;
+      return id;
+    }
+    liveCtx.register = liveRegister;
+
+    function enqueueTurns(turns) {
+      turns.forEach(function(t) {
+        sxChunkTurnText(t.text).forEach(function(chunk) {
+          sentenceQueue.push({ text: chunk, speakerId: t.speakerId });
+        });
+      });
+      processQueue();
+    }
+
+    function handleAssembled(sentence) {
+      var s = String(sentence || "").trim();
+      if (!s) return;
+      var labelMatch = s.match(/^[\s>*#-]*\**([A-Z][A-Za-z.'-]*(?:\s+(?:[A-Z][A-Za-z.'-]*|the|of|de|van|von)){0,3})\**\s*(?::|—|–)\s+(.+)$/s);
+      if (labelMatch) {
+        var candidate = labelMatch[1].trim();
+        var firstWord = candidate.split(/\s+/)[0].toLowerCase();
+        if (!SX_LABEL_STOPWORDS[firstWord]) {
+          liveCurrentSpeakerId = liveRegister(candidate);
+          s = labelMatch[2].replace(/\[[^\]]*\]/g, "").trim();
+          if (!s) return;
+        }
+      }
+      if (s.indexOf('"') !== -1) { enqueueTurns(sxSegmentProseBlock(s, liveCtx)); return; }
+      enqueueTurns([{ speakerId: liveCurrentSpeakerId, text: s }]);
+    }
 
     async function processQueue() {
       if (isProcessing) return;
       isProcessing = true;
       while (sentenceQueue.length > 0) {
         if (token !== narrateGenToken) { isProcessing = false; return; }
-        var sentence = sentenceQueue.shift();
-        if (!sentence || !sentence.trim()) continue;
+        var item = sentenceQueue.shift();
+        if (!item || !item.text || !item.text.trim()) continue;
 
-        var currentVoice = (geminiVoice ? geminiVoice.value : voiceName) || voiceName || "Aoede";
+        var currentVoice = item.speakerId === "narrator"
+          ? ((geminiVoice ? geminiVoice.value : voiceName) || voiceName || "Aoede")
+          : (liveVoiceById[item.speakerId] || voiceName || "Aoede");
+        var speakerName = liveNameById[item.speakerId] || "Narrator";
 
         var audioBase = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName);
         var streamEndpoint = audioBase + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(apiKey);
         var audioEndpoint = audioBase + ":generateContent?key=" + encodeURIComponent(apiKey);
-        var payload = getAudioPayload(modelName, sentence.trim(), currentVoice);
+        var payload = getAudioPayload(modelName, item.text.trim(), currentVoice);
 
         try {
           if (narrateStatus) {
-            narrateStatus.textContent = "Narrating live (" + modelName + " · " + currentVoice + ")…";
+            narrateStatus.textContent = "Narrating live — " + speakerName + " (" + modelName + " · " + currentVoice + ")…";
             narrateStatus.style.color = "#4ade80";
           }
           await narrateStreamGeminiAudio(streamEndpoint, payload, audioAbortController ? audioAbortController.signal : null, token);
@@ -220,13 +285,13 @@ __sxInit(function initScribeTtsNarration() {
             if (window.speechSynthesis && typeof window.SpeechSynthesisUtterance !== "undefined") {
               try {
                 await new Promise(function(resolve) {
-                  var utt = new SpeechSynthesisUtterance(sentence.trim());
+                  var utt = new SpeechSynthesisUtterance(item.text.trim());
                   utt.rate = typeof getNarrateSpeed === "function" ? getNarrateSpeed() : 1.0;
                   utt.onend = function() { resolve(); };
                   utt.onerror = function() { resolve(); };
                   window.speechSynthesis.speak(utt);
                 });
-              } catch (_) { __sxErrLog("02b-scribe-tts-narration:229", _); }
+              } catch (_) { __sxErrLog("10d-live-narrator:fallback", _); }
             }
           }
         }
@@ -251,14 +316,14 @@ __sxInit(function initScribeTtsNarration() {
               if (assembled.length < 80) {
                 assembled += (assembled ? " " : "") + sent;
               } else {
-                sentenceQueue.push(assembled);
+                handleAssembled(assembled);
                 assembled = sent;
               }
             }
           }
           if (assembled) {
             if (assembled.length >= 80) {
-              sentenceQueue.push(assembled);
+              handleAssembled(assembled);
               assembled = "";
             }
           }
@@ -270,7 +335,7 @@ __sxInit(function initScribeTtsNarration() {
         if (token !== narrateGenToken) return;
         isFinished = true;
         if (buffer.trim()) {
-          sentenceQueue.push(buffer.trim());
+          handleAssembled(buffer.trim());
           buffer = "";
         }
         processQueue();
@@ -510,6 +575,631 @@ __sxInit(function initScribeTtsNarration() {
     return new Blob([header, pcmData], { type: "audio/wav" });
   }
 
+
+  // ==========================================================================
+  // Multi-character narration (Phase 1): script parsing, voice casting,
+  // casting brief + panel, and per-turn sequenced playback.
+  // Native Gemini multi-speaker was investigated and set aside for Phase 1:
+  // it is capped at exactly two speakers and takes one request per script,
+  // which cannot drive the streaming sentence pipeline or casts of 3+.
+  // Per-turn sequencing reuses that pipeline unchanged for any cast size.
+  // ==========================================================================
+
+  // Gemini prebuilt voice catalog with published style qualities.
+  var SX_GEMINI_VOICES = [
+    { name: "Zephyr", qualities: ["bright", "clear"] },
+    { name: "Puck", qualities: ["upbeat", "playful"] },
+    { name: "Charon", qualities: ["informative", "measured"] },
+    { name: "Kore", qualities: ["firm", "steady"] },
+    { name: "Fenrir", qualities: ["excitable", "animated"] },
+    { name: "Leda", qualities: ["youthful", "light"] },
+    { name: "Orus", qualities: ["firm", "grounded"] },
+    { name: "Aoede", qualities: ["breezy", "warm"] },
+    { name: "Callirrhoe", qualities: ["easy-going", "relaxed"] },
+    { name: "Autonoe", qualities: ["bright", "crisp"] },
+    { name: "Enceladus", qualities: ["breathy", "soft"] },
+    { name: "Iapetus", qualities: ["clear", "direct"] },
+    { name: "Umbriel", qualities: ["easy-going", "mellow"] },
+    { name: "Algieba", qualities: ["smooth", "polished"] },
+    { name: "Despina", qualities: ["smooth", "even"] },
+    { name: "Erinome", qualities: ["clear", "bright"] },
+    { name: "Algenib", qualities: ["gravelly", "textured"] },
+    { name: "Rasalgethi", qualities: ["informative", "precise"] },
+    { name: "Laomedeia", qualities: ["upbeat", "cheerful"] },
+    { name: "Achernar", qualities: ["soft", "gentle"] },
+    { name: "Alnilam", qualities: ["firm", "resonant"] },
+    { name: "Schedar", qualities: ["even", "balanced"] },
+    { name: "Gacrux", qualities: ["mature", "seasoned"] },
+    { name: "Pulcherrima", qualities: ["forward", "engaged"] },
+    { name: "Achird", qualities: ["friendly", "warm"] },
+    { name: "Zubenelgenubi", qualities: ["casual", "conversational"] },
+    { name: "Vindemiatrix", qualities: ["gentle", "kind"] },
+    { name: "Sadachbia", qualities: ["lively", "animated"] },
+    { name: "Sadaltager", qualities: ["knowledgeable", "analytical"] },
+    { name: "Sulafat", qualities: ["warm", "rich"] }
+  ];
+  var SX_VOICE_QUALITIES = {};
+  SX_GEMINI_VOICES.forEach(function(v) { SX_VOICE_QUALITIES[v.name] = v.qualities; });
+
+  var SX_NEUTRAL_AUDITION_LINES = [
+    "The meeting is called to order, and everyone takes their seat.",
+    "Let me tell you how this began, and why it matters.",
+    "There are three things worth knowing before we start.",
+    "The road ahead is longer than it looks on the map.",
+    "Thank you. Now — where were we?"
+  ];
+
+  // --- Persistent voice assignments (a character keeps their voice) ---
+  var SX_CAST_STORE_KEY = "sx_scribe_cast_v1";
+  function sxCastLoadStore() {
+    try {
+      var raw = localStorage.getItem(SX_CAST_STORE_KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && typeof parsed === "object" && parsed.voices && typeof parsed.voices === "object") return parsed;
+    } catch (_) { __sxErrLog("10d-narration-cast:store-load", _); }
+    return { voices: {} };
+  }
+  function sxCastSaveStore(store) {
+    try { localStorage.setItem(SX_CAST_STORE_KEY, JSON.stringify(store)); } catch (_) { __sxErrLog("10d-narration-cast:store-save", _); }
+  }
+  function sxSpeakerKey(name) {
+    return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+  }
+  function sxCastStoredVoice(name) {
+    var store = sxCastLoadStore();
+    return store.voices[sxSpeakerKey(name)] || "";
+  }
+  function sxCastStoreVoice(name, voice) {
+    var store = sxCastLoadStore();
+    if (voice) store.voices[sxSpeakerKey(name)] = voice;
+    else delete store.voices[sxSpeakerKey(name)];
+    sxCastSaveStore(store);
+  }
+
+  function sxKnownCastNames() {
+    try {
+      if (typeof window.__sxScribeCastNames === "function") {
+        var names = window.__sxScribeCastNames();
+        if (Array.isArray(names)) return names.map(function(n) { return String(n || "").trim(); }).filter(Boolean);
+      }
+    } catch (_) { __sxErrLog("10d-narration-cast:cast-names", _); }
+    return [];
+  }
+
+  // --- Script parser: prose / indaba / labelled dialogue -> speaker turns ---
+  var SX_ATTRIB_VERBS = "said|says|asked|asks|replied|replies|whispered|whispers|murmured|murmurs|muttered|answered|answers|added|adds|continued|called|calls|cried|cries|shouted|laughed|insisted|agreed|objected|noted|observed|remarked|exclaimed|declared|explained|admitted|suggested|warned|promised|began|nodded";
+  var SX_NAME_PRONOUNS = { "he": 1, "she": 1, "they": 1, "it": 1, "we": 1, "i": 1, "you": 1, "his": 1, "her": 1, "their": 1, "the": 1 };
+  var SX_LABEL_STOPWORDS = { "chapter": 1, "part": 1, "note": 1, "notes": 1, "rule": 1, "rules": 1, "step": 1, "warning": 1, "introduction": 1, "conclusion": 1, "summary": 1, "but": 1, "and": 1, "then": 1, "now": 1, "later": 1, "meanwhile": 1, "suddenly": 1, "finally": 1, "first": 1, "second": 1, "opening": 1, "closing": 1, "climax": 1, "escalation": 1, "title": 1, "scene": 1, "setting": 1, "remember": 1, "important": 1 };
+
+  function sxNormalizeQuotes(text) {
+    return String(text || "").replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+  }
+
+  function sxAttributionIn(segment) {
+    if (!segment) return "";
+    var m = segment.match(new RegExp("([A-Z][a-z]+(?:\\s+(?:[A-Z][a-z]+|the|of)){0,2})\\s+(?:" + SX_ATTRIB_VERBS + ")\\b"));
+    if (m && !SX_NAME_PRONOUNS[m[1].toLowerCase()]) return m[1];
+    m = segment.match(new RegExp("\\b(?:" + SX_ATTRIB_VERBS + ")\\s+([A-Z][a-z]+(?:\\s+(?:[A-Z][a-z]+|the|of)){0,2})"));
+    if (m && !SX_NAME_PRONOUNS[m[1].toLowerCase()]) return m[1];
+    m = segment.match(new RegExp("([A-Z][a-z]+(?:\\s+(?:[A-Z][a-z]+|the|of)){0,2})[^.!?\"]{0,40}?\\b(?:" + SX_ATTRIB_VERBS + ")\\b[\\s,;:\\u2014-]*$"));
+    if (m && !SX_NAME_PRONOUNS[m[1].toLowerCase()]) return m[1];
+    return "";
+  }
+
+  // Segment one block of prose into turns. ctx: {register(name)->speakerId,
+  // narratorId, lastDialogueSpeakerId}. Returns [{speakerId, text}].
+  // Attribution clauses adjacent to a quote ("Maya said.", ", she whispered")
+  // are stripped from the narration so the narrator never reads them aloud.
+  function sxStripAttributionEdges(segment, stripLead, stripTail) {
+    var out = segment;
+    var subj = "(?:[A-Z][a-z]+(?:\\s+(?:[A-Z][a-z]+|the|of)){0,2}|he|she|they|He|She|They)";
+    if (stripLead) {
+      out = out.replace(new RegExp("^[\\s,;:\\u2014-]*" + subj + "\\s+(?:" + SX_ATTRIB_VERBS + ")\\b[^.!?]*?(?:[.!?](?:\\s+|$)|[\\s,;:\\u2014-]+)"), "");
+      out = out.replace(new RegExp("^[\\s,;:\\u2014-]*(?:" + SX_ATTRIB_VERBS + ")\\s+" + subj + "\\b[^.!?]*?(?:[.!?](?:\\s+|$)|[\\s,;:\\u2014-]+)"), "");
+    }
+    if (stripTail) {
+      out = out.replace(new RegExp("[\\s,;:\\u2014-]*(?:\\b(?:and|then)\\s+)?" + subj + "\\s+(?:" + SX_ATTRIB_VERBS + ")\\b[\\s,;:\\u2014-]*$"), "");
+      out = out.replace(new RegExp("[\\s,;:\\u2014-]*(?:" + SX_ATTRIB_VERBS + ")\\s+" + subj + "\\b[\\s,;:\\u2014-]*$"), "");
+      out = out.replace(new RegExp("[\\s,;:\\u2014-]*(?:\\b(?:and|then)\\s+)?(?:" + SX_ATTRIB_VERBS + ")\\b[\\s,;:\\u2014-]*$"), "");
+    }
+    return out.replace(/\s+([.!?,;:])/g, "$1").replace(/\s+/g, " ").trim();
+  }
+
+  function sxSegmentProseBlock(block, ctx) {
+    var turns = [];
+    var parts = block.split(/("[^"]*")/);
+    function isQuotePart(x) { return x && x.charAt(0) === '"' && x.charAt(x.length - 1) === '"' && x.length >= 2; }
+    var lastQuoteSpeaker = "";
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i];
+      if (!part) continue;
+      if (isQuotePart(part)) {
+        var spoken = part.slice(1, -1).trim();
+        if (!spoken) continue;
+        var prevSeg = i > 0 ? parts[i - 1] : "";
+        var nextSeg = i + 1 < parts.length ? parts[i + 1] : "";
+        var speaker = sxAttributionIn(nextSeg) || sxAttributionIn(prevSeg) || "";
+        var speakerId = speaker ? ctx.register(speaker) : (lastQuoteSpeaker || ctx.narratorId);
+        if (speaker) lastQuoteSpeaker = speakerId;
+        turns.push({ speakerId: speakerId, text: spoken });
+      } else {
+        var narration = sxStripAttributionEdges(part, i > 0 && isQuotePart(parts[i - 1]), i + 1 < parts.length && isQuotePart(parts[i + 1]));
+        if (!narration || !/[A-Za-z0-9]/.test(narration)) continue;
+        turns.push({ speakerId: ctx.narratorId, text: narration });
+      }
+    }
+    return turns;
+  }
+
+  function sxParseNarrationScript(rawText, knownNames) {
+    var text = sxNormalizeQuotes(rawText || "");
+    var speakers = [];
+    var byKey = {};
+    var usedIds = {};
+    var narrator = { id: "narrator", name: "Narrator", kind: "narrator" };
+    speakers.push(narrator);
+    byKey["narrator"] = narrator;
+    usedIds["narrator"] = true;
+
+    function register(name) {
+      var clean = String(name || "").replace(/^\*+|\*+$/g, "").replace(/\s+/g, " ").trim();
+      if (!clean) return narrator.id;
+      var key = sxSpeakerKey(clean);
+      if (key === "narrator") return narrator.id;
+      if (byKey[key]) return byKey[key].id;
+      var base = "spk-" + (key.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "voice");
+      var id = base, n = 2;
+      while (usedIds[id]) { id = base + "-" + n; n++; }
+      usedIds[id] = true;
+      var spk = { id: id, name: clean, kind: "character" };
+      byKey[key] = spk;
+      speakers.push(spk);
+      return id;
+    }
+
+    var known = (knownNames || []).map(function(n) { return String(n || "").trim(); }).filter(Boolean);
+    var knownKeys = {};
+    known.forEach(function(n) { knownKeys[sxSpeakerKey(n)] = n; });
+
+    var ctx = { register: register, narratorId: narrator.id, lastDialogueSpeakerId: "" };
+    var turns = [];
+    function pushTurns(list) {
+      list.forEach(function(t) {
+        if (!t.text || !t.text.trim()) return;
+        var last = turns.length ? turns[turns.length - 1] : null;
+        if (last && last.speakerId === t.speakerId) last.text += " " + t.text.trim();
+        else turns.push({ speakerId: t.speakerId, text: t.text.trim() });
+        if (t.speakerId !== narrator.id) ctx.lastDialogueSpeakerId = t.speakerId;
+      });
+    }
+
+    var blocks = text.split(/\n\s*\n/);
+    blocks.forEach(function(rawBlock) {
+      var block = rawBlock.replace(/\s*\n\s*/g, " ").trim();
+      if (!block) return;
+      // Labelled turn: "Name:" / "**Name:**" / "NAME —" at block start.
+      var labelMatch = block.match(/^[\s>*#-]*\**([A-Z][A-Za-z.'-]*(?:\s+(?:[A-Z][A-Za-z.'-]*|the|of|de|van|von)){0,3})\**\s*(?::|—|–)\s+(.+)$/s);
+      var labelName = "";
+      if (labelMatch) {
+        var candidate = labelMatch[1].trim();
+        var firstWord = candidate.split(/\s+/)[0].toLowerCase();
+        if (knownKeys[sxSpeakerKey(candidate)] || !SX_LABEL_STOPWORDS[firstWord]) labelName = candidate;
+      }
+      if (labelName) {
+        var rest = labelMatch[2].replace(/\[[^\]]*\]/g, "").trim();
+        if (rest) pushTurns([{ speakerId: register(labelName), text: rest }]);
+        return;
+      }
+      if (block.indexOf('"') !== -1) {
+        pushTurns(sxSegmentProseBlock(block, ctx));
+        return;
+      }
+      // Indaba paragraph attribution: exactly one cast member named early.
+      var mentioned = [];
+      known.forEach(function(n) {
+        var idx = block.toLowerCase().indexOf(n.toLowerCase());
+        if (idx !== -1) mentioned.push({ name: n, idx: idx });
+      });
+      if (mentioned.length >= 1) {
+        mentioned.sort(function(a, b) { return a.idx - b.idx; });
+        var secondIdx = mentioned.length > 1 ? mentioned[1].idx : Infinity;
+        if (mentioned[0].idx <= 100 && secondIdx > 200) {
+          pushTurns([{ speakerId: register(mentioned[0].name), text: block }]);
+          return;
+        }
+      }
+      pushTurns([{ speakerId: narrator.id, text: block }]);
+    });
+
+    return { speakers: speakers, turns: turns };
+  }
+
+  // Split a turn's text into speakable chunks (~80-700 chars, sentence-aligned).
+  function sxChunkTurnText(text) {
+    var chunks = [];
+    var parts = String(text || "").split(/([.!?]+(?:\s+|$)|(?:\r?\n)+)/);
+    var assembled = "";
+    function flush() { if (assembled.trim()) chunks.push(assembled.trim()); assembled = ""; }
+    for (var p = 0; p < parts.length; p += 2) {
+      var sent = ((parts[p] || "") + (parts[p + 1] || "")).trim();
+      if (!sent) continue;
+      if (sent.length > 700) {
+        flush();
+        var rest = sent;
+        while (rest.length > 700) {
+          var cut = rest.lastIndexOf(" ", 700);
+          if (cut < 200) cut = 700;
+          chunks.push(rest.slice(0, cut).trim());
+          rest = rest.slice(cut).trim();
+        }
+        if (rest) assembled = rest;
+        continue;
+      }
+      if (assembled && (assembled.length + sent.length + 1 > 700 || assembled.length >= 160)) flush();
+      assembled += (assembled ? " " : "") + sent;
+      if (assembled.length >= 160) flush();
+    }
+    flush();
+    return chunks;
+  }
+
+  // --- Auto-casting: deterministic, distinct, never keyed to stance ---
+  function sxHashSpeakerKey(key) {
+    var h = 2166136261;
+    for (var i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return Math.abs(h);
+  }
+
+  function sxBuildCast(script, narratorVoice) {
+    var cast = [];
+    var used = {};
+    var nVoice = narratorVoice || "Aoede";
+    used[nVoice] = true;
+    script.speakers.forEach(function(spk) {
+      if (spk.kind === "narrator") {
+        cast.push({ speakerId: spk.id, name: spk.name, kind: spk.kind, voice: nVoice, qualities: SX_VOICE_QUALITIES[nVoice] || [] });
+        return;
+      }
+      var voice = sxCastStoredVoice(spk.name);
+      if (!voice || used[voice]) {
+        var idx = sxHashSpeakerKey(sxSpeakerKey(spk.name)) % SX_GEMINI_VOICES.length;
+        var guard = 0;
+        while (used[SX_GEMINI_VOICES[idx].name] && guard < SX_GEMINI_VOICES.length) { idx = (idx + 1) % SX_GEMINI_VOICES.length; guard++; }
+        voice = SX_GEMINI_VOICES[idx].name;
+      }
+      used[voice] = true;
+      cast.push({ speakerId: spk.id, name: spk.name, kind: spk.kind, voice: voice, qualities: SX_VOICE_QUALITIES[voice] || [] });
+    });
+    return cast;
+  }
+
+  function sxCastVoiceMap(cast) {
+    var map = {};
+    cast.forEach(function(c) { map[c.speakerId] = c.voice; });
+    return map;
+  }
+
+  function sxBuildCastingBrief(script, cast) {
+    var lines = [];
+    var turnCounts = {};
+    script.turns.forEach(function(t) { turnCounts[t.speakerId] = (turnCounts[t.speakerId] || 0) + 1; });
+    lines.push("CASTING BRIEF — " + cast.length + (cast.length === 1 ? " voice" : " voices"));
+    cast.forEach(function(c) {
+      var role = c.kind === "narrator" ? "Narrator" : "Character";
+      var q = c.qualities && c.qualities.length ? " (" + c.qualities.join(", ") + ")" : "";
+      var turns = turnCounts[c.speakerId] || 0;
+      lines.push(c.name + " — " + role + " — voice: " + c.voice + q + " — " + turns + (turns === 1 ? " turn" : " turns"));
+    });
+    lines.push("Voices are assigned for vocal distinctness in order of appearance — never by a speaker's stance, side, or role in the discussion. Assignments persist per character across outputs; override any voice in the cast panel.");
+    return lines.join("\n");
+  }
+
+  // --- Casting panel ---
+  var sxCurrentScript = null;
+  var sxCurrentCast = null;
+
+  function sxNarratorVoiceChoice() {
+    return (geminiVoice ? geminiVoice.value : "Aoede") || "Aoede";
+  }
+
+  function sxFirstTurnText(script, speakerId) {
+    for (var i = 0; i < script.turns.length; i++) {
+      if (script.turns[i].speakerId === speakerId) {
+        var t = script.turns[i].text;
+        return t.length > 140 ? t.slice(0, 140).trim() + "…" : t;
+      }
+    }
+    return "";
+  }
+
+  function sxRefreshCastPanel() {
+    var panel = document.getElementById("scribeCastPanel");
+    if (!panel || !storyText) return;
+    var text = (storyText.value || "").trim();
+    if (!text) { panel.hidden = true; sxCurrentScript = null; sxCurrentCast = null; return; }
+    var script = sxParseNarrationScript(text, sxKnownCastNames());
+    sxCurrentScript = script;
+    sxCurrentCast = sxBuildCast(script, sxNarratorVoiceChoice());
+    if (script.speakers.length <= 1) { panel.hidden = true; return; }
+    panel.hidden = false;
+    var summary = document.getElementById("scribeCastSummary");
+    if (summary) {
+      var chars = script.speakers.length - 1;
+      summary.textContent = "Cast: " + chars + (chars === 1 ? " character" : " characters") + " + narrator — voices auto-assigned, ready to play";
+    }
+    sxRenderCastList();
+    var briefEl = document.getElementById("scribeCastBrief");
+    if (briefEl && !briefEl.hidden) briefEl.textContent = sxBuildCastingBrief(script, sxCurrentCast);
+  }
+
+  function sxRenderCastList() {
+    var list = document.getElementById("scribeCastList");
+    if (!list || !sxCurrentCast) return;
+    list.innerHTML = "";
+    sxCurrentCast.forEach(function(c, castIdx) {
+      var row = document.createElement("div");
+      row.style.cssText = "display: flex; gap: 6px; align-items: center; flex-wrap: wrap; background: rgba(15, 23, 42, 0.6); border: 1px solid #1e293b; border-radius: 4px; padding: 6px 8px;";
+      var nameEl = document.createElement("span");
+      nameEl.style.cssText = "font-size: 12px; font-weight: 600; color: #f8fafc; min-width: 90px;";
+      nameEl.textContent = c.name + (c.kind === "narrator" ? " (narrator)" : "");
+      row.appendChild(nameEl);
+      var sel = document.createElement("select");
+      sel.style.cssText = "padding: 4px 8px; background: #0f172a; border: 1px solid #475569; border-radius: 4px; color: #f8fafc; font-size: 11px;";
+      SX_GEMINI_VOICES.forEach(function(v) {
+        var opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = v.name + " (" + v.qualities.join(", ") + ")";
+        sel.appendChild(opt);
+      });
+      sel.value = c.voice;
+      sel.setAttribute("data-cast-speaker", c.speakerId);
+      sel.addEventListener("change", function() {
+        if (c.kind === "narrator") {
+          if (geminiVoice) { geminiVoice.value = sel.value; }
+        } else {
+          sxCastStoreVoice(c.name, sel.value);
+        }
+        sxRefreshCastPanel();
+      });
+      row.appendChild(sel);
+      var audBtn = document.createElement("button");
+      audBtn.type = "button";
+      audBtn.className = "action-btn";
+      audBtn.style.cssText = "padding: 4px 10px; font-size: 11px;";
+      audBtn.textContent = "Audition";
+      audBtn.addEventListener("click", function() { sxAuditionSpeaker(c.speakerId, castIdx); });
+      row.appendChild(audBtn);
+      if (c.kind !== "narrator") {
+        var recastBtn = document.createElement("button");
+        recastBtn.type = "button";
+        recastBtn.className = "action-btn";
+        recastBtn.style.cssText = "padding: 4px 10px; font-size: 11px;";
+        recastBtn.textContent = "Recast";
+        recastBtn.addEventListener("click", function() {
+          var used = {};
+          sxCurrentCast.forEach(function(o) { if (o.speakerId !== c.speakerId) used[o.voice] = true; });
+          var idx = SX_GEMINI_VOICES.findIndex(function(v) { return v.name === c.voice; });
+          var guard = 0;
+          do { idx = (idx + 1) % SX_GEMINI_VOICES.length; guard++; } while (used[SX_GEMINI_VOICES[idx].name] && guard <= SX_GEMINI_VOICES.length);
+          sxCastStoreVoice(c.name, SX_GEMINI_VOICES[idx].name);
+          sxRefreshCastPanel();
+        });
+        row.appendChild(recastBtn);
+      }
+      list.appendChild(row);
+    });
+  }
+
+  function sxDeviceVoices() {
+    try {
+      var vs = window.speechSynthesis ? window.speechSynthesis.getVoices() || [] : [];
+      var en = vs.filter(function(v) { return /^en([-_]|$)/i.test(v.lang || ""); });
+      return en.length ? en : vs;
+    } catch (_) { return []; }
+  }
+
+  function sxSpeakBrowserLine(text, castIndex, token) {
+    return new Promise(function(resolve) {
+      if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === "undefined") { resolve(false); return; }
+      try {
+        var utt = new SpeechSynthesisUtterance(text);
+        utt.rate = getNarrateSpeed();
+        var vs = sxDeviceVoices();
+        if (vs.length > 1) utt.voice = vs[castIndex % vs.length];
+        else if (vs.length === 1) { utt.voice = vs[0]; utt.pitch = [1.0, 0.85, 1.15, 0.92, 1.08][castIndex % 5]; }
+        utt.onend = function() { resolve(true); };
+        utt.onerror = function() { resolve(false); };
+        window.speechSynthesis.speak(utt);
+      } catch (_) { resolve(false); }
+    });
+  }
+
+  async function sxAuditionSpeaker(speakerId, castIdx) {
+    if (!sxCurrentScript || !sxCurrentCast) return;
+    var entry = null;
+    sxCurrentCast.forEach(function(c) { if (c.speakerId === speakerId) entry = c; });
+    if (!entry) return;
+    var state = getPlaybackState();
+    if (state.isSpeaking) {
+      if (narrateStatus) narrateStatus.textContent = "Stop the narration to audition a voice.";
+      return;
+    }
+    var spoilerFree = document.getElementById("scribeCastSpoilerFree");
+    var line = "";
+    if (!(spoilerFree && spoilerFree.checked)) line = sxFirstTurnText(sxCurrentScript, speakerId);
+    if (!line) line = SX_NEUTRAL_AUDITION_LINES[castIdx % SX_NEUTRAL_AUDITION_LINES.length];
+    var engine = (narrateEngine ? narrateEngine.value : "gemini") || "gemini";
+    if (narrateStatus) { narrateStatus.textContent = "Auditioning " + entry.name + " (" + entry.voice + ")…"; narrateStatus.style.color = "#38bdf8"; }
+    if (engine === "gemini") {
+      var apiKey = (keyInput ? keyInput.value : "").trim();
+      if (!apiKey) { try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { __sxErrLog("10d-narration-cast:audition-key", _); } }
+      if (apiKey) {
+        var modelEl = document.getElementById("scribeNarrateModel");
+        var model = (modelEl && modelEl.value) ? modelEl.value : "gemini-2.5-flash-preview-tts";
+        try {
+          var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+          await narratePlayGeminiUnary(endpoint, getAudioPayload(model, line, entry.voice), null, model);
+          if (narrateStatus) narrateStatus.textContent = "Auditioned " + entry.name + " (" + entry.voice + ").";
+          return;
+        } catch (audErr) {
+          console.warn("[Scribe Casting] Gemini audition failed, using device voice:", audErr.message);
+        }
+      }
+    }
+    await sxSpeakBrowserLine(line, castIdx, narrateGenToken);
+    if (narrateStatus) narrateStatus.textContent = "Auditioned " + entry.name + " with a device voice.";
+  }
+
+  // --- Multi-cast playback (Gemini, per-turn sequencing over the stream pipeline) ---
+  async function narrateFetchUnaryPcm(audioEndpoint, payload, signal) {
+    var resp = await fetch(audioEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: signal
+    });
+    if (!resp.ok) {
+      var errObj = null;
+      try { errObj = await resp.json(); } catch (_) { __sxErrLog("10d-narration-cast:unary-err", _); }
+      throw new Error(errObj && errObj.error && errObj.error.message ? errObj.error.message : ("HTTP " + resp.status));
+    }
+    var resultData = await resp.json();
+    var audioPart = null;
+    if (resultData.candidates && resultData.candidates[0] && resultData.candidates[0].content && resultData.candidates[0].content.parts) {
+      for (var pIdx = 0; pIdx < resultData.candidates[0].content.parts.length; pIdx++) {
+        var part = resultData.candidates[0].content.parts[pIdx];
+        if (part.inlineData && part.inlineData.data) { audioPart = part.inlineData; break; }
+      }
+    }
+    if (!audioPart || !audioPart.data) throw new Error("No audio returned.");
+    return narrateBase64ToBytes(audioPart.data);
+  }
+
+  async function narrateMultiCastGemini(text, script, apiKey) {
+    var cast = sxBuildCast(script, sxNarratorVoiceChoice());
+    sxCurrentScript = script;
+    sxCurrentCast = cast;
+    var voiceBySpeaker = sxCastVoiceMap(cast);
+    var nameBySpeaker = {};
+    cast.forEach(function(c) { nameBySpeaker[c.speakerId] = c.name; });
+    var castIndexBySpeaker = {};
+    cast.forEach(function(c, i) { castIndexBySpeaker[c.speakerId] = i; });
+
+    var queue = [];
+    script.turns.forEach(function(t) {
+      sxChunkTurnText(t.text).forEach(function(chunk) {
+        queue.push({ speakerId: t.speakerId, text: chunk });
+      });
+    });
+    if (!queue.length) return;
+
+    resetNarrationState(true);
+    narrateEnsureAudioCtxRunning();
+    audioAbortController = new AbortController();
+    var myToken = ++narrateGenToken;
+    narrateChunksPlayed = 0;
+    if (startNarrateBtn) startNarrateBtn.disabled = true;
+    if (stopNarrateBtn) stopNarrateBtn.hidden = false;
+    if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+
+    var narrateModelEl = document.getElementById("scribeNarrateModel");
+    var preferredModel = (narrateModelEl && narrateModelEl.value) ? narrateModelEl.value : "gemini-2.5-pro-preview-tts";
+    var models = [preferredModel, "gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts", "gemini-3.8-flash-tts"];
+    models = models.filter(function(m, idx) { return models.indexOf(m) === idx; });
+    var modelIdx = 0;
+    var prevSpeaker = "";
+    var anyPlayed = false;
+
+    for (var qi = 0; qi < queue.length; qi++) {
+      if (myToken !== narrateGenToken) return;
+      // Honour a user pause between chunks (the pause button suspends the
+      // context and flips its label to Resume). A context suspended by the
+      // browser's autoplay policy is not a pause — the label tells them apart.
+      while (narrateAudioCtx && narrateAudioCtx.state === "suspended" && pauseNarrateBtn && pauseNarrateBtn.textContent === "Resume" && myToken === narrateGenToken) {
+        await new Promise(function(r) { setTimeout(r, 250); });
+      }
+      if (myToken !== narrateGenToken) return;
+      var item = queue[qi];
+      var voice = voiceBySpeaker[item.speakerId] || sxNarratorVoiceChoice();
+      if (prevSpeaker && prevSpeaker !== item.speakerId) narrateNextStart += 0.35; // a beat between speakers
+      prevSpeaker = item.speakerId;
+      if (narrateStatus) {
+        narrateStatus.textContent = "Narrating — " + (nameBySpeaker[item.speakerId] || "Narrator") + " (" + voice + ") · part " + (qi + 1) + " of " + queue.length;
+        narrateStatus.style.color = "#38bdf8";
+      }
+      var chunkDone = false;
+      var tryIdx = modelIdx;
+      while (!chunkDone && tryIdx < models.length) {
+        var model = models[tryIdx];
+        var audioBase = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model);
+        var payload = getAudioPayload(model, item.text, voice);
+        try {
+          await narrateStreamGeminiAudio(audioBase + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(apiKey), payload, audioAbortController ? audioAbortController.signal : null, myToken);
+          chunkDone = true;
+          modelIdx = tryIdx;
+        } catch (streamErr) {
+          if (myToken !== narrateGenToken) return;
+          try {
+            var pcm = await narrateFetchUnaryPcm(audioBase + ":generateContent?key=" + encodeURIComponent(apiKey), payload, audioAbortController ? audioAbortController.signal : null);
+            if (narrateQueuePcmChunk(pcm)) { chunkDone = true; modelIdx = tryIdx; }
+          } catch (unaryErr) {
+            if (myToken !== narrateGenToken) return;
+            console.warn("[Scribe Multi-Cast] Chunk failed on " + model + ":", unaryErr.message);
+          }
+        }
+        if (!chunkDone) tryIdx++;
+      }
+      if (!chunkDone) {
+        // Last resort for this chunk: device voice, so the performance continues.
+        await sxSpeakBrowserLine(item.text, castIndexBySpeaker[item.speakerId] || 0, myToken);
+      } else {
+        anyPlayed = true;
+        narratePlaybackMode = "webaudio";
+      }
+    }
+    if (myToken !== narrateGenToken) return;
+    if (narrateStatus) {
+      narrateStatus.textContent = anyPlayed ? "Playing cast narration (" + models[modelIdx] + ")…" : "Narration finished.";
+      narrateStatus.style.color = "#4ade80";
+    }
+    if (startNarrateBtn) { startNarrateBtn.textContent = "Restart Narration"; startNarrateBtn.disabled = false; }
+  }
+
+  // --- Multi-cast playback (browser engine, per-speaker device voices) ---
+  async function narrateMultiCastBrowser(text, script) {
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === "undefined") {
+      alert("Your browser does not support local speech synthesis. Please choose Gemini Voice instead.");
+      return;
+    }
+    var cast = sxBuildCast(script, sxNarratorVoiceChoice());
+    sxCurrentScript = script;
+    sxCurrentCast = cast;
+    var castIndexBySpeaker = {};
+    cast.forEach(function(c, i) { castIndexBySpeaker[c.speakerId] = i; });
+    var nameBySpeaker = {};
+    cast.forEach(function(c) { nameBySpeaker[c.speakerId] = c.name; });
+    var queue = [];
+    script.turns.forEach(function(t) {
+      sxChunkTurnText(t.text).forEach(function(chunk) {
+        queue.push({ speakerId: t.speakerId, text: chunk });
+      });
+    });
+    resetNarrationState();
+    var myToken = narrateGenToken;
+    if (startNarrateBtn) { startNarrateBtn.textContent = "Restart"; startNarrateBtn.disabled = false; }
+    if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+    if (stopNarrateBtn) stopNarrateBtn.hidden = false;
+    for (var qi = 0; qi < queue.length; qi++) {
+      if (myToken !== narrateGenToken) return;
+      var item = queue[qi];
+      if (narrateStatus) narrateStatus.textContent = "Speaking — " + (nameBySpeaker[item.speakerId] || "Narrator") + " · part " + (qi + 1) + " of " + queue.length;
+      await sxSpeakBrowserLine(item.text, castIndexBySpeaker[item.speakerId] || 0, myToken);
+    }
+    if (myToken !== narrateGenToken) return;
+    resetNarrationState();
+    if (narrateStatus) narrateStatus.textContent = "Finished narrating.";
+  }
+
   function resetNarrationState(keepCtx) {
     if (liveNarrator) {
       try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:515", _); }
@@ -596,6 +1286,8 @@ __sxInit(function initScribeTtsNarration() {
           alert("Your browser does not support local speech synthesis. Please choose Gemini Voice instead.");
           return;
         }
+        var castScriptB = sxParseNarrationScript(text, sxKnownCastNames());
+        if (castScriptB.speakers.length > 1) { narrateMultiCastBrowser(text, castScriptB); return; }
         resetNarrationState();
         browserUtterance = new SpeechSynthesisUtterance(text);
         browserUtterance.rate = getNarrateSpeed() * 0.95;
@@ -627,6 +1319,12 @@ __sxInit(function initScribeTtsNarration() {
       if (!apiKey) {
         alert("Please enter and save your Gemini API key above to use Gemini voice narration.");
         if (keyInput) keyInput.focus();
+        return;
+      }
+
+      var castScript = sxParseNarrationScript(text, sxKnownCastNames());
+      if (castScript.speakers.length > 1) {
+        await narrateMultiCastGemini(text, castScript, apiKey);
         return;
       }
 
@@ -829,6 +1527,14 @@ __sxInit(function initScribeTtsNarration() {
 
   // Diagnostic + cross-module narration coordination handle
   window.__sxScribeNarrate = {
+    parseScript: function(text, knownNames) { return sxParseNarrationScript(text, knownNames || sxKnownCastNames()); },
+    buildCast: function(script, narratorVoice) { return sxBuildCast(script, narratorVoice || sxNarratorVoiceChoice()); },
+    buildCastingBrief: function(script, cast) { return sxBuildCastingBrief(script, cast); },
+    voiceCatalog: function() { return SX_GEMINI_VOICES.slice(); },
+    setSpeakerVoice: function(name, voice) { sxCastStoreVoice(name, voice); sxRefreshCastPanel(); },
+    getStoredVoice: function(name) { return sxCastStoredVoice(name); },
+    currentCast: function() { return sxCurrentCast; },
+    refreshCastPanel: sxRefreshCastPanel,
     chunksPlayed: function() { return narrateChunksPlayed; },
     mode: function() { return narratePlaybackMode; },
     audioState: function() { return narrateAudioCtx ? narrateAudioCtx.state : "none"; },
@@ -840,6 +1546,45 @@ __sxInit(function initScribeTtsNarration() {
     finishLiveSession: finishLiveSession,
     resetNarrationState: resetNarrationState
   };
+
+  // Casting panel wiring: refresh as the story text changes.
+  if (storyText) {
+    var sxCastRefreshTimer = null;
+    storyText.addEventListener("input", function() {
+      if (sxCastRefreshTimer) clearTimeout(sxCastRefreshTimer);
+      sxCastRefreshTimer = setTimeout(sxRefreshCastPanel, 400);
+    });
+  }
+  var castToggleBtn = document.getElementById("scribeCastToggleBtn");
+  if (castToggleBtn) {
+    castToggleBtn.addEventListener("click", function() {
+      var list = document.getElementById("scribeCastList");
+      if (list) {
+        list.hidden = !list.hidden;
+        castToggleBtn.textContent = list.hidden ? "Cast details" : "Hide cast";
+        if (!list.hidden) sxRenderCastList();
+      }
+    });
+  }
+  var castBriefBtn = document.getElementById("scribeCastBriefBtn");
+  if (castBriefBtn) {
+    castBriefBtn.addEventListener("click", function() {
+      var briefEl = document.getElementById("scribeCastBrief");
+      if (!briefEl) return;
+      briefEl.hidden = !briefEl.hidden;
+      if (!briefEl.hidden && sxCurrentScript && sxCurrentCast) briefEl.textContent = sxBuildCastingBrief(sxCurrentScript, sxCurrentCast);
+      castBriefBtn.textContent = briefEl.hidden ? "Casting brief" : "Hide brief";
+    });
+  }
+  var castResetBtn = document.getElementById("scribeCastResetBtn");
+  if (castResetBtn) {
+    castResetBtn.addEventListener("click", function() {
+      sxCastSaveStore({ voices: {} });
+      sxRefreshCastPanel();
+      if (narrateStatus) narrateStatus.textContent = "Cast re-assigned from scratch.";
+    });
+  }
+  if (geminiVoice) geminiVoice.addEventListener("change", sxRefreshCastPanel);
 
   // If Gemini key is already saved when TTS module initializes, populate TTS models immediately
   try {
