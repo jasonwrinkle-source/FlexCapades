@@ -946,6 +946,31 @@
     }
   }
 
+
+  function skinGuide(s) {
+    if (!document.getElementById("sexcapades-title-tip")) return;
+
+    // Page Title & Meta
+    document.title = "Syncing " + s.name + " Guide";
+    if (s.isSex) return;
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", s.name + " — Rate " + s.topics + " " + s.topicsTerm + " on a visual hypermap, compare with a partner, and discover where you overlap.");
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", s.name + " — Compare Hypermaps");
+    var ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute("content", "Rate " + s.topics + " " + s.topicsTerm + ", compare your hypermap with a partner, and find where you overlap.");
+    var ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", "https://" + s.host + "/");
+    var ogImg = document.querySelector('meta[property="og:image"]');
+    if (ogImg) ogImg.setAttribute("content", "https://" + s.host + "/hosted/og-image.png");
+    var twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.setAttribute("content", s.name + " — Compare Hypermaps");
+    var twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc) twDesc.setAttribute("content", "Rate " + s.topics + " " + s.topicsTerm + ", compare your hypermap with a partner.");
+    var twImg = document.querySelector('meta[name="twitter:image"]');
+    if (twImg) twImg.setAttribute("content", "https://" + s.host + "/hosted/og-image.png");
+  }
+
   function skinQuickstart(s) {
     if (!document.querySelector(".steps-section")) return;
 
@@ -1184,6 +1209,7 @@
     // Apply deep page-specific skinning for Quickstart & How-It-Works
     skinHowItWorks(skin);
     skinQuickstart(skin);
+    skinGuide(skin);
 
     try {
       var odoDigits = document.querySelectorAll("[id^='odometer-digits']");
