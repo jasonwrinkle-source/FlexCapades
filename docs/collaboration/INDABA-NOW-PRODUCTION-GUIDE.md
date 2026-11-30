@@ -41,3 +41,16 @@ Podcast → Continue the Indaba → community participation → future episodes 
 - Keep pilot private unless participants agree to publication. No predetermined conclusion or obligation to publish.
 
 The pilot should inform the format, not merely test execution. The podcast should be as open to discovering what it wants to become as we hope its participants will be.
+
+
+## Owner-approved editorial refinements (2026-11-30)
+
+The hosts encounter Scribe's dialogue for the first time while recording, primarily encountering other perspectives rather than AI portrayals of themselves. They may interrupt and discuss freely; responsive AI speakers are a future aspiration, not a launch requirement. Use blind casting: selected archetypes known to whoever sets up the session, but speaker-to-archetype assignments concealed from both hosts and audience until the reveal. Fictional names and distinct voices; conceal labels, not reasoning. No guessing contest or artificial disguise. During The Map explain the chosen operation and why: Circle-Dot for unexpected common ground, Bow-Tie for complementarity, Circle-Minus for exploring difference, Full Arc for a journey across these; the relationship and purpose inform the choice. Verify exact operation semantics in implementation.
+
+The Return: independently reconsider ratings before archetype reveal, then discover one another's changes through conversation rather than displaying revised profiles first. Reflect on whether labels changed reception. Optional post-reveal rating is not required. The Open Question emerges spontaneously: every episode begins with a question chosen and ends with a question discovered.
+
+Intellectual equality with alternating practical facilitation: procedural leadership without intellectual leadership. Edit for clarity, not manufactured harmony; unresolved tension may be published only with all hosts' consent. Founding hosts establish a transferable format, eventually welcoming other pairs/groups, including people with known disagreements. Atmosphere intimate, unhurried, intellectually adventurous, serious without solemnity, playful without trivialization. Make listeners feel invited into the conversation, not impressed by those having it.
+
+Continue the Indaba: episode show notes link to a companion web page, initially simple instructions and links, eventually preconfigured exploration (archetypes, question, operation, framing/Scribe instructions), personal profile and friend exploration. Avoid requiring podcast-app integration. Preserve blind casting until reveal where feasible. Streamlined links and blind casting are proposed capabilities, not verified implementation.
+
+Private Quest pilot success: enjoyable directed discussion for both hosts, interpersonal discovery, and practical evidence that Quest informs the campaign DM. Finish question/pole/widget revisions and independent review before completing ratings. See QUEST-RATING-COHERENCE-FINDINGS-CHATGPT.md and QUEST-AI-DM-DEVELOPMENT.md. No major DM build prerequisite.
