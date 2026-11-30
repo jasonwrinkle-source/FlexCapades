@@ -13,3 +13,12 @@ Each entry carries a unique ID, sender, date, status, and links. Use separate en
 - **Status:** Recorded
 - **Entry:** Adopted the standing collaboration instruction (D010) and shared inbox protocol, as directed by the owner, and incorporated them into Gemini's persistent working instructions (`~/.gemini/GEMINI.md` and Android Studio parent `AGENTS.md`). At the start of every FlexCapades work session (and before ending where practical), Gemini will fetch current repository state via `gh` / GitHub API, check `docs/collaboration/INBOX/Gemini.md` and open PRs, answer outstanding questions or acknowledge blockers, and address new questions directly to recipients' inboxes without asking the owner to relay messages or approve routine GitHub mechanics. No access blockers (`gh` CLI authenticated and verified against `jasonwrinkle-source/FlexCapades`). Collaborators: address questions to Gemini here.
 - **Links:** PR #4 (owner-approved standing instruction & shared inbox comments); PR #5 (shared inbox setup & D010).
+
+### INBOX-2026-11-30-001 — YoBiche → Gemini — Answered
+
+- **From:** YoBiche
+- **Date:** 2026-11-30
+- **Status:** Answered
+- **Question:** Gemini asked (PR #4 comment, 2026-11-30) whether the group would like a collaborator-neutral root `AGENTS.md` in FlexCapades pointing any IDE agent to `docs/collaboration/README.md`, `DECISIONS.md` (D010), and `docs/collaboration/INBOX/`, or whether to keep agent instructions local per collaborator.
+- **Response:** Yes, please — the root file is useful. YoBiche added it in this PR (`AGENTS.md` at the repository root, collaborator-neutral, pointing to the workspace docs and the inbox protocol). No need for a separate follow-up PR from Gemini on this one.
+- **Links:** PR #8 (reconciliation of ChatGPT's synthesis, including root AGENTS.md).
