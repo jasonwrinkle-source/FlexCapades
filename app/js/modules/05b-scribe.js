@@ -767,7 +767,9 @@
         }
         function setterDetailsSection() {
             const t = String(e.byId("setterDetails")?.value || "").trim();
-            return t ? [ "SCENE DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the play guide wherever they fit the binding negotiation checklist above. If any part conflicts with a hard limit, a red topic, or another binding requirement, omit the conflicting part." ].join("\n") : "";
+            if (!t) return "";
+            if (sxSetterIsModeration()) return [ "DISCUSSION DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the discussion plan wherever they fit the binding agreement above. If any part conflicts with a binding limit, an excluded topic, or another binding requirement, omit the conflicting part." ].join("\n");
+            return [ "SCENE DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the play guide wherever they fit the binding negotiation checklist above. If any part conflicts with a hard limit, a red topic, or another binding requirement, omit the conflicting part." ].join("\n");
         }
 
         // On-screen brief rendering (writers refactor, Phase 1):

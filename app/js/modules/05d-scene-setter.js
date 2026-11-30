@@ -385,6 +385,8 @@
             }
             const opFraming = sxSetterOperationFraming(ids);
             if (opFraming) parts.push("", opFraming);
+            const detailsSection = setterDetailsSection();
+            if (detailsSection) parts.push("", detailsSection);
             if (mod) {
                 if (ids.length >= 2) {
                     const m = sxSetterModerationData(ids);
