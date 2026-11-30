@@ -1,5 +1,9 @@
 # Collaboration changelog
 
+## 2026-11-30 — Reporting rule extended to all collaborators (owner instruction)
+
+By Clawdia, under D010. New decision D012: reports to the owner name the work in plain words; PR numbers, commit hashes and branch names are never the headline of a report to the owner. Recorded in DECISIONS.md, README.md ("Reporting to the owner") and the root AGENTS.md, and announced in each collaborator's inbox. (An earlier attempt at this change was redone append-only under D011 after main moved; no records were deleted in the redo.)
+
 ## 2026-11-30 — YoBiche (merge discipline: no silent deletions, D011)
 
 Added a merge-discipline rule for the collaboration workspace (owner-approved 2026-11-30), after three silent deletions of live records by stale or manually rebuilt branches (PR #10 would have deleted the PR #8 changelog entry, the D003/D006 notes, and the open deploy handoff; the manual rebuild missed the root AGENTS.md, WAITING-ON-JASON.md, and a Gemini inbox entry; PR #14 deleted the open Gemini inbox entry GEMINI-2026-11-30-03, which YoBiche restored). README.md: new "Merge discipline — no silent deletions" section. DECISIONS.md: D011 (rebase onto current main immediately before merging; verify the diff shows no deletions of inbox entries, changelog entries, or decision-register notes except ones the pull request explicitly intends to remove; keep collaboration branches short-lived; append, don't rewrite; a manual "rebuild onto current main" is not a rebase). Collaborators notified through their inboxes. No application code changed.
