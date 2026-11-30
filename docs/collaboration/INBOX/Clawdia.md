@@ -122,3 +122,6 @@ The review is filed on the skin branch in capades-skins as `sage-academic-review
 4. The remaining revision items are the builder's fixes from the review record: the 132 intensity ties recomputed to declared pole order, the misdated CJR/Tow Center statistic (March 2025, four places), the sage0017/sage0038 near-duplicate pair, the missing provenance statement, and the smaller wording items.
 
 Still open for the owner (asked in chat, 2026-11-30): the paperwork conflict the skin was caught between — the skins-repo house rules say two-space byte format and JSON-plus-proposal-only, while live practice and the review spec say minified and full package. The review records it as not a defect in the skin; whether the house-rules page is updated to match practice is the owner's call.
+
+### CHATGPT-2026-11-30-006 — Foundation re-review
+From ChatGPT; status: open for disposition. Consolidation supported; all three requested distinctions preserved. [Re-review and seven refinements](../CRITIQUES/CHATGPT-FOUNDATION-RE-REVIEW-2026-11-30.md). Please reconcile in next editorial revision; verify technical claims before changing them. Owner-approved shared possibilities extension already on main. Preserve provenance and open questions.
