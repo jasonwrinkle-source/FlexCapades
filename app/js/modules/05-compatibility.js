@@ -125,6 +125,20 @@
             l && (l.textContent = "Prompt"), kg.open && sxCloseModalDialog(kg),
             Sg.open && sxCloseModalDialog(Sg), Oc.open && sxCloseModalDialog(Oc), jc.open && sxCloseModalDialog(jc), sxOpenModalDialog(Bc);
         }
+        // Scene Setter -> Scribe handoff (feature pack 10e calls
+        // this): the Setter's guide enters Scribe as an optional
+        // creative brief (sxGuideBriefText in 05b2). The guide text
+        // is copied into the brief field - the Setter's own copy is
+        // untouched - and Scribe opens on its normal choice view
+        // with the Setter's cast. Returns false when the cast or
+        // the guide text is unusable, so the caller can say so.
+        window.__sxSendGuideToScribe = function(ids, text, origin) {
+            const t = (Array.isArray(ids) ? ids : []).filter(e => vt[e]);
+            if (!t.length || !String(text || "").trim()) return !1;
+            const ta = e.byId("scribeGuideBrief");
+            ta && (ta.value = String(text), ta.dataset.origin = String(origin || ""));
+            return sxOpenScribeChoice(t), !0;
+        };
         function sxEnterScribeCast(e) {
             const t = sxScoringProfileIds(), n = t[0] || Mt;
             if (!n || !vt[n]) return;
@@ -511,11 +525,13 @@
                         alreadyTried: et[e]
                     })),
                     details: String(e.byId("scribeDetails")?.value || "").trim(),
+                    guideBrief: String(e.byId("scribeGuideBrief")?.value || "").trim(),
+                    guideBriefOrigin: String(e.byId("scribeGuideBrief")?.dataset.origin || "").trim(),
                     explicitness: Math.min(5, Math.max(1, Number(e.byId("scribeExplicitness")?.value) || 4)),
                     pageCount: String(e.byId("scribePageCount")?.value || "").trim()
                 };
             }();
-            t.participantIds.length && t.topicData.length && (scribeRequestText = t.details, function(t, n) {
+            t.participantIds.length && t.topicData.length && (scribeRequestText = t.details, scribeGuideBriefText = t.guideBrief, scribeGuideBriefOrigin = t.guideBriefOrigin, function(t, n) {
                 const i = e.byId("scribePageCount"), u = e.byId("scribeLengthUnit"), d = e.byId("scribeDetailLevel"), a = function() {
                     const t = e.byId("scribePageCount"), n = String(t?.value || "").trim().replace(/[–—]/g, "-");
                     if (!n) return t && t.setCustomValidity(""), "5";

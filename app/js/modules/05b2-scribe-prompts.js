@@ -102,6 +102,21 @@
             const kind = sxScribeIsDiscussion() ? "DISCUSSION" : e ? "STORY" : "PLAY-GUIDE";
             return t ? [ `USER’S ${kind} REQUEST — CREATIVE DIRECTION`, t, "Honor this request wherever it fits the selected hypermap data. If any part conflicts with a hard exclusion, recorded role, shared-ground boundary, consent rule, or other binding requirement below, omit the conflicting part and preserve the binding profile data." ].join("\n") : "";
         }
+        // Scene Setter guide brief (optional): the Setter's Play
+        // Guide / Negotiation Guide (or a moderation skin's
+        // discussion plan / agreement), handed to Scribe by the
+        // "Send to Scribe" action or pasted into the brief field.
+        // It enters the prompt as a creative brief - source material
+        // to realise, never a script - under the same binding-layer
+        // conflict rule as the creative request above. Empty brief
+        // returns "", and the finisher adds nothing: Scribe's
+        // independent prompt is byte-identical without it.
+        function sxGuideBriefText() {
+            const t = String(scribeGuideBriefText || "").trim();
+            if (!t) return "";
+            const origin = String(scribeGuideBriefOrigin || "").trim() || "Play Guide";
+            return [ `SCENE SETTER ${origin.toUpperCase()} — CREATIVE BRIEF`, t, "Elaborate this guide into the finished work: treat it as the brief for what happens, in what order, and to what end. Realise it in your own words - do not reproduce it verbatim, and do not treat it as a script the participants must follow. If any part conflicts with a hard exclusion, recorded role, shared-ground boundary, consent rule, or other binding requirement in the profile data, omit the conflicting part and preserve the binding profile data." ].join("\n");
+        }
         function unitWord(e, t) {
             const n = {
                 words: [ "word", "words" ],
@@ -792,6 +807,8 @@
             if ("novelai" !== scribeTarget) {
                 const e = sxCreativeRequestText(u);
                 e && (promptText = [ e, "", promptText ].join("\n\n"));
+                const sxBrief = sxGuideBriefText();
+                sxBrief && (promptText = [ sxBrief, "", promptText ].join("\n\n"));
             }
             const phaseSection = scribePhaseSection();
             phaseSection && (promptText = [ promptText, "", phaseSection ].join("\n"));

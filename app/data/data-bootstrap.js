@@ -33467,7 +33467,7 @@ var scribeLeadId = null, scribePartnerId = null, scribeCastIds = [];
                 return [ `${sxCastNameText(e)} — INDIVIDUAL PROFILE`, `- Within shared ground: ${o.map(l).join("; ") || "none recorded"}.`, `- Individual desires and differences: ${s.map(l).join("; ") || "none recorded"}.`, isDisc ? "- Use individual-only details for character texture, reactions, and dialogue—not as permission to add a position outside the authoritative shared ground." : "- Use individual-only details for character texture, reactions, dialogue, and negotiation—not as permission to add an activity outside the authoritative shared ground." ].join(" ");
             }).join("  ");
         }
-var sxNovelAiFields = null, scribeMode = "porn", scribeTarget = "grok", scribeCastKey = "", scribePromptCache = "", scribeLengthValue = "5", scribeLengthDisplay = "~5", scribeRequestText = "", scribeLengthUnit = "paragraphs", scribeDetailLevel = "balanced", scribeRigor = 4, scribeOperation = "cross";
+var sxNovelAiFields = null, scribeMode = "porn", scribeTarget = "grok", scribeCastKey = "", scribePromptCache = "", scribeLengthValue = "5", scribeLengthDisplay = "~5", scribeRequestText = "", scribeLengthUnit = "paragraphs", scribeDetailLevel = "balanced", scribeRigor = 4, scribeOperation = "cross", scribeGuideBriefText = "", scribeGuideBriefOrigin = "";
         // Mode resolution (refactor F5), stated plainly: the target list
         // mixes outside-AI targets (novelai, yobitch, strictai) with
         // tones (suggestive, explicit); anything unrecognized falls back
@@ -33888,6 +33888,21 @@ var sxScribeTargets = {
             const t = String(scribeRequestText || "").trim();
             const kind = sxScribeIsDiscussion() ? "DISCUSSION" : e ? "STORY" : "PLAY-GUIDE";
             return t ? [ `USER’S ${kind} REQUEST — CREATIVE DIRECTION`, t, "Honor this request wherever it fits the selected hypermap data. If any part conflicts with a hard exclusion, recorded role, shared-ground boundary, consent rule, or other binding requirement below, omit the conflicting part and preserve the binding profile data." ].join("\n") : "";
+        }
+        // Scene Setter guide brief (optional): the Setter's Play
+        // Guide / Negotiation Guide (or a moderation skin's
+        // discussion plan / agreement), handed to Scribe by the
+        // "Send to Scribe" action or pasted into the brief field.
+        // It enters the prompt as a creative brief - source material
+        // to realise, never a script - under the same binding-layer
+        // conflict rule as the creative request above. Empty brief
+        // returns "", and the finisher adds nothing: Scribe's
+        // independent prompt is byte-identical without it.
+        function sxGuideBriefText() {
+            const t = String(scribeGuideBriefText || "").trim();
+            if (!t) return "";
+            const origin = String(scribeGuideBriefOrigin || "").trim() || "Play Guide";
+            return [ `SCENE SETTER ${origin.toUpperCase()} — CREATIVE BRIEF`, t, "Elaborate this guide into the finished work: treat it as the brief for what happens, in what order, and to what end. Realise it in your own words - do not reproduce it verbatim, and do not treat it as a script the participants must follow. If any part conflicts with a hard exclusion, recorded role, shared-ground boundary, consent rule, or other binding requirement in the profile data, omit the conflicting part and preserve the binding profile data." ].join("\n");
         }
         function unitWord(e, t) {
             const n = {
@@ -34579,6 +34594,8 @@ var sxScribeTargets = {
             if ("novelai" !== scribeTarget) {
                 const e = sxCreativeRequestText(u);
                 e && (promptText = [ e, "", promptText ].join("\n\n"));
+                const sxBrief = sxGuideBriefText();
+                sxBrief && (promptText = [ sxBrief, "", promptText ].join("\n\n"));
             }
             const phaseSection = scribePhaseSection();
             phaseSection && (promptText = [ promptText, "", phaseSection ].join("\n"));
@@ -36113,6 +36130,20 @@ var sxExpandHold = null;
             l && (l.textContent = "Prompt"), kg.open && sxCloseModalDialog(kg),
             Sg.open && sxCloseModalDialog(Sg), Oc.open && sxCloseModalDialog(Oc), jc.open && sxCloseModalDialog(jc), sxOpenModalDialog(Bc);
         }
+        // Scene Setter -> Scribe handoff (feature pack 10e calls
+        // this): the Setter's guide enters Scribe as an optional
+        // creative brief (sxGuideBriefText in 05b2). The guide text
+        // is copied into the brief field - the Setter's own copy is
+        // untouched - and Scribe opens on its normal choice view
+        // with the Setter's cast. Returns false when the cast or
+        // the guide text is unusable, so the caller can say so.
+        window.__sxSendGuideToScribe = function(ids, text, origin) {
+            const t = (Array.isArray(ids) ? ids : []).filter(e => vt[e]);
+            if (!t.length || !String(text || "").trim()) return !1;
+            const ta = e.byId("scribeGuideBrief");
+            ta && (ta.value = String(text), ta.dataset.origin = String(origin || ""));
+            return sxOpenScribeChoice(t), !0;
+        };
         function sxEnterScribeCast(e) {
             const t = sxScoringProfileIds(), n = t[0] || Mt;
             if (!n || !vt[n]) return;
@@ -36499,11 +36530,13 @@ var sxExpandHold = null;
                         alreadyTried: et[e]
                     })),
                     details: String(e.byId("scribeDetails")?.value || "").trim(),
+                    guideBrief: String(e.byId("scribeGuideBrief")?.value || "").trim(),
+                    guideBriefOrigin: String(e.byId("scribeGuideBrief")?.dataset.origin || "").trim(),
                     explicitness: Math.min(5, Math.max(1, Number(e.byId("scribeExplicitness")?.value) || 4)),
                     pageCount: String(e.byId("scribePageCount")?.value || "").trim()
                 };
             }();
-            t.participantIds.length && t.topicData.length && (scribeRequestText = t.details, function(t, n) {
+            t.participantIds.length && t.topicData.length && (scribeRequestText = t.details, scribeGuideBriefText = t.guideBrief, scribeGuideBriefOrigin = t.guideBriefOrigin, function(t, n) {
                 const i = e.byId("scribePageCount"), u = e.byId("scribeLengthUnit"), d = e.byId("scribeDetailLevel"), a = function() {
                     const t = e.byId("scribePageCount"), n = String(t?.value || "").trim().replace(/[–—]/g, "-");
                     if (!n) return t && t.setCustomValidity(""), "5";

@@ -17,6 +17,7 @@ __sxInit(function initSceneSetterAi() {
   var guideStatus = document.getElementById("setterPlayGuideStatus");
   var copyGuideBtn = document.getElementById("setterCopyPlayGuideBtn");
   var downloadGuideBtn = document.getElementById("setterDownloadPlayGuideBtn");
+  var sendToScribeBtn = document.getElementById("setterSendToScribeBtn");
   var providerSelect = document.getElementById("setterAiProvider");
   var getKeyLink = document.getElementById("setterGetKeyLink");
   var setterGenerateBtn = document.getElementById("setterGenerateBtn");
@@ -128,6 +129,38 @@ __sxInit(function initSceneSetterAi() {
       a.click();
       a.remove();
       setTimeout(function() { URL.revokeObjectURL(url); }, 0);
+    });
+  }
+
+  if (sendToScribeBtn) {
+    sendToScribeBtn.addEventListener("click", function() {
+      // Scene Setter -> Scribe: hand the guide to Scribe as an
+      // optional creative brief (window.__sxSendGuideToScribe, core
+      // bundle). The generated guide wins when present; otherwise
+      // the stored negotiation guide / discussion agreement goes.
+      // The text is copied - the Setter's own guide stays put.
+      var text = (guideText ? guideText.value : "").trim();
+      var origin = text ? (setterIsModeration() ? "Discussion plan" : "Play Guide") : "";
+      if (!text) {
+        var panel = document.getElementById("negotiationPanel");
+        text = panel && panel.dataset.negotiationGuide ? panel.dataset.negotiationGuide.trim() : "";
+        origin = setterIsModeration() ? "Discussion agreement" : "Negotiation Guide";
+      }
+      if (!text) {
+        if (guideStatus) guideStatus.textContent = "No guide to send yet — generate a guide first, then send it to Scribe.";
+        return;
+      }
+      var ids = typeof window.__sxSetterParticipantIds === "function" ? window.__sxSetterParticipantIds() : [];
+      if (!ids || !ids.length) {
+        var diag = document.getElementById("negotiationDialog");
+        var pStr = diag ? diag.dataset.participants || "" : "";
+        ids = pStr.split(",").filter(Boolean);
+      }
+      if (typeof window.__sxSendGuideToScribe !== "function" || !window.__sxSendGuideToScribe(ids, text, origin)) {
+        if (guideStatus) guideStatus.textContent = "Could not open Scribe with this guide.";
+        return;
+      }
+      if (guideStatus) guideStatus.textContent = "Guide sent to Scribe as its creative brief — the guide itself stays here, unchanged.";
     });
   }
 
