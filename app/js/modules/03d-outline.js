@@ -294,10 +294,31 @@
             return true;
         }
         Ro.addEventListener("input", e => {
+            // Gap 2 (2026-11-30): the share checkbox fires "input" too.
+            // Toggling it records the choice without touching the text.
+            const sh = __sxClosestAction(e.target, "outlineNoteShared");
+            if (sh && Go) {
+                const row = getOutlineRow(sh), nid = row.dataset.outlineId;
+                sxSetNoteShared(Go, nid, sh.checked), sxTouchProfile(Go);
+                const cell = getOutlineCell(row, "note");
+                return void (cell && (cell.dataset.noteShared = String(sh.checked)));
+            }
             const t = __sxClosestAction(e.target, "outlineNoteInput");
             if (t && Go) {
                 const e = getOutlineRow(t), n = e.dataset.outlineId, i = t.value.trim();
-                tt[Go] || (tt[Go] = {}), i ? tt[Go][n] = [ i ] : delete tt[Go][n], sxTouchProfile(Go);
+                tt[Go] || (tt[Go] = {});
+                // Gap 2: the note inherits the toggle's current value
+                // (shared by default). Clearing the text deletes the note
+                // and its flag.
+                const sh2 = e.querySelector("[data-outline-note-shared]");
+                if (i) {
+                    tt[Go][n] = [ i ];
+                    sxSetNoteShared(Go, n, sh2 ? sh2.checked : true);
+                } else {
+                    delete tt[Go][n];
+                    sxSetNoteShared(Go, n, undefined);
+                }
+                sxTouchProfile(Go);
                 const a = getOutlineCell(e, "note");
                 return void (a && (a.dataset.hasNote = String(Boolean(i))));
             }

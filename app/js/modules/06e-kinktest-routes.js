@@ -1188,7 +1188,10 @@
             },
             exportFullProfile: function(e) {
                 try {
-                    return vt[e] ? cloneProfileData(sxBuildProfileRecord(e)) : null;
+                    // Gap 2 (2026-11-30): local save ("remember profiles")
+                    // keeps private notes + their flags, so a reload
+                    // restores them. Shares use the default (shared only).
+                    return vt[e] ? cloneProfileData(sxBuildProfileRecord(e, true)) : null;
                 } catch (e) {
                     return null;
                 }

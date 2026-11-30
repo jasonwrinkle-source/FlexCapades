@@ -341,6 +341,11 @@
             }()), Vr.hidden = !zr.innerHTML;            const h = tt[sxActiveProfileId()]?.[e] || [], aftercareNote = "Connection & aftercare" === r.branch;
             Zr.maxLength = aftercareNote ? 1600 : 800, Zr.placeholder = aftercareNote ? "Describe your aftercare needs: touch or space, reassurance, water or food, cleanup, medication or accessibility needs, check-in timing, and anything to avoid…" : "Add a note for this topic…", __sxClosestAction(Zr, "markNoteField")?.classList.toggle("is-aftercare-note", aftercareNote);
             Zr.value = h.join(" ");
+            // Gap 2 (2026-11-30): per-note share toggle. An existing note
+            // shows its flag; a new note defaults to shared (checked).
+            // A pre-split note (no flag) shows unchecked (private).
+            const _noteShared = document.getElementById("markNoteShared");
+            if (_noteShared) _noteShared.checked = h.length ? sxIsNoteShared(sxActiveProfileId(), e) : true;
             Yr.hidden = !0;
             n(Xr, "");
             Pr.querySelectorAll("[data-mark]").forEach(e => e.setAttribute("aria-checked", String(e.dataset.mark === (s || "neutral"))));

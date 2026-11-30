@@ -3680,6 +3680,7 @@ var Ve = window.__SEXCAPADES_PROFILE_SESSION__ || (window.__SEXCAPADES_PROFILE_S
             fantasyOnly: {},
             alreadyTried: {},
             profileNotes: {},
+            profileNoteShared: {},
             profileAbout: {},
             profileTerms: {},
             importedChildren: {},
@@ -3702,7 +3703,7 @@ var Ve = window.__SEXCAPADES_PROFILE_SESSION__ || (window.__SEXCAPADES_PROFILE_S
             profileSkins: {},
             droppedKeys: {},
             curveBends: {}
-        }), {profileRecords: Ye, profileNameRecords: Xe, ratingSources: Ze, annotations: Qe, fantasyOnly: Je, alreadyTried: et, profileNotes: tt, profileAbout: nt, profileTerms: it, importedChildren: at, profileGenders: rt, profilePronouns: pz = {}, profileSexualities: ot, profileRoles: st, profileAges: lt, profileLocations: ct, profilePhotos: dt, profileContacts: ut, profileVeils: vpt, profileVeilEnabled: vht, loaderStates: gt, profileCompletionTimes: mt, profileComparisons: ft, profileDirty: yt, profileUuids: profileUuids, profileSampleFlags: sampleProfileFlags, profileSkins: profileSkins, droppedKeys: droppedKeyRecords, curveBends: bt} = Ve, vt = sxBlockDeleteProxy("profile", Ye), wt = sxBlockDeleteProxy("profile name", Xe), kt = {
+        }), {profileRecords: Ye, profileNameRecords: Xe, ratingSources: Ze, annotations: Qe, fantasyOnly: Je, alreadyTried: et, profileNotes: tt, profileNoteShared: sxNoteShared, profileAbout: nt, profileTerms: it, importedChildren: at, profileGenders: rt, profilePronouns: pz = {}, profileSexualities: ot, profileRoles: st, profileAges: lt, profileLocations: ct, profilePhotos: dt, profileContacts: ut, profileVeils: vpt, profileVeilEnabled: vht, loaderStates: gt, profileCompletionTimes: mt, profileComparisons: ft, profileDirty: yt, profileUuids: profileUuids, profileSampleFlags: sampleProfileFlags, profileSkins: profileSkins, droppedKeys: droppedKeyRecords, curveBends: bt} = Ve, vt = sxBlockDeleteProxy("profile", Ye), wt = sxBlockDeleteProxy("profile name", Xe), kt = {
             outline: "List rating",
             kinktest: "KinkTest.co.uk",
             checklist: "Yes / No / Maybe"
@@ -3740,7 +3741,7 @@ var Ve = window.__SEXCAPADES_PROFILE_SESSION__ || (window.__SEXCAPADES_PROFILE_S
             }, sxTouchProfile(e));
         }
 var Et = "__empty-profile-preview__", At = {};
-        Ze[Et] = {}, Qe[Et] = {}, Je[Et] = {}, et[Et] = {}, tt[Et] = {}, at[Et] = {};
+        Ze[Et] = {}, Qe[Et] = {}, Je[Et] = {}, et[Et] = {}, tt[Et] = {}, sxNoteShared[Et] = {}, at[Et] = {};
 var Ct = !1, Mt = null, It = null, Pt = "all", Lt = null, Tt = "", Nt = null, Dt = null, Rt = !1, Ot = "all", Bt = !0;
 var sxSelEditorMirrored = null;
 
@@ -3758,6 +3759,34 @@ var sxImportedChildren = at;
 var sxProfileVeils = vpt;
 var sxProfileVeilEnabled = vht;
 var sxProfileTimes = mt;
+        // Gap 2 (2026-11-30): per-note private/shared split. `sxNoteShared`
+        // is the durable flag map, profileNoteShared[profileId][topicId] =
+        // true (shared) / false (private). It is a plain object so it
+        // survives JSON persistence (local save / import / clone), unlike
+        // a property on the note array itself. The array's `.shared`
+        // property is a mirror kept for Gap 1's reader (05b2
+        // sxPersonalNoteText checks v.shared === false); the map is
+        // authoritative. A note with no flag entry is a pre-split note
+        // and counts as private (owner ruling (d)).
+        function sxIsNoteShared(pid, tid) {
+            const per = sxNoteShared && sxNoteShared[pid];
+            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return false;
+            return per[tid] === true;
+        }
+        function sxSetNoteShared(pid, tid, shared) {
+            if (!pid || !tid) return;
+            if (shared === undefined || shared === null) {
+                // Note deleted: drop the flag so a future note on this
+                // topic starts clean (shared by default for new notes).
+                sxNoteShared[pid] && delete sxNoteShared[pid][tid];
+                return;
+            }
+            sxNoteShared[pid] || (sxNoteShared[pid] = {});
+            sxNoteShared[pid][tid] = shared === true;
+            // Mirror onto the note array for Gap 1's reader.
+            const arr = tt && tt[pid] && tt[pid][tid];
+            if (Array.isArray(arr)) arr.shared = sxNoteShared[pid][tid];
+        }
 
         function sxGetActiveProfileId() { return Mt; }
         function sxSetActiveProfileId(id) { Mt = id; }
@@ -24618,7 +24647,19 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
         function sxSavePlacardNote() {
             if (!Qr) return;
             const e = sxActiveProfileId(), t = Zr.value.trim();
-            t ? tt[e][Qr] = [ t ] : delete tt[e][Qr], sxTouchProfile(e);
+            // Gap 2 (2026-11-30): the share toggle records the choice.
+            // Shared by default for a new note (checkbox defaults checked);
+            // an existing note keeps the toggle's current value. Clearing
+            // the text deletes the note and its flag.
+            const _noteShared = document.getElementById("markNoteShared");
+            if (t) {
+                tt[e][Qr] = [ t ];
+                sxSetNoteShared(e, Qr, _noteShared ? _noteShared.checked : true);
+            } else {
+                delete tt[e][Qr];
+                sxSetNoteShared(e, Qr, undefined);
+            }
+            sxTouchProfile(e);
         }
         function sxHideMarkSources() {
             zr.hidden = !0, Vr.setAttribute("aria-expanded", "false");
@@ -25843,6 +25884,11 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             }()), Vr.hidden = !zr.innerHTML;            const h = tt[sxActiveProfileId()]?.[e] || [], aftercareNote = "Connection & aftercare" === r.branch;
             Zr.maxLength = aftercareNote ? 1600 : 800, Zr.placeholder = aftercareNote ? "Describe your aftercare needs: touch or space, reassurance, water or food, cleanup, medication or accessibility needs, check-in timing, and anything to avoid…" : "Add a note for this topic…", __sxClosestAction(Zr, "markNoteField")?.classList.toggle("is-aftercare-note", aftercareNote);
             Zr.value = h.join(" ");
+            // Gap 2 (2026-11-30): per-note share toggle. An existing note
+            // shows its flag; a new note defaults to shared (checked).
+            // A pre-split note (no flag) shows unchecked (private).
+            const _noteShared = document.getElementById("markNoteShared");
+            if (_noteShared) _noteShared.checked = h.length ? sxIsNoteShared(sxActiveProfileId(), e) : true;
             Yr.hidden = !0;
             n(Xr, "");
             Pr.querySelectorAll("[data-mark]").forEach(e => e.setAttribute("aria-checked", String(e.dataset.mark === (s || "neutral"))));
@@ -27160,6 +27206,11 @@ var xs = 0;
                 o.dataset.hasNote = String(t), o.title = n, o.setAttribute("aria-label", t ? `Tap to edit note for ${e}: ${l}` : `Add note for ${e}`);
             }
             s && document.activeElement !== s && (s.value = l);
+            // Gap 2 (2026-11-30): sync the share toggle + marker. An
+            // existing note shows its flag; no note yet defaults to shared.
+            const sh = e.querySelector("[data-outline-note-shared]");
+            if (sh) sh.checked = l ? sxIsNoteShared(n, t) : true;
+            if (o) o.dataset.noteShared = String(l ? sxIsNoteShared(n, t) : true);
             const inline = e.querySelector(".outline-inline-widget");
             inline && inline.__sxRedraw && inline.__sxRedraw();
         }
@@ -27390,8 +27441,17 @@ var xs = 0;
             const m = document.createElement("span");
             m.textContent = `Note about ${e.label}`;
             const f = document.createElement("textarea");
-            return f.rows = 2, f.maxLength = 800, f.dataset.outlineNoteInput = "", f.placeholder = "Add context, preferences, or anything you want to remember…", 
-            g.append(m, f), n.append(g), sxSyncOutlineRow(n), n;
+            f.rows = 2, f.maxLength = 800, f.dataset.outlineNoteInput = "", f.placeholder = "Add context, preferences, or anything you want to remember…";
+            // Gap 2 (2026-11-30): per-note share toggle. Shared by default
+            // (checked); uncheck to keep the note private on this device.
+            const sh = document.createElement("span");
+            sh.className = "outline-note-share";
+            const cb = document.createElement("input");
+            cb.type = "checkbox", cb.checked = !0, cb.dataset.outlineNoteShared = "", cb.setAttribute("aria-label", "Share this note");
+            const cl = document.createElement("span");
+            cl.textContent = "Share this note";
+            sh.append(cb, cl);
+            return g.append(m, f, sh), n.append(g), sxSyncOutlineRow(n), n;
         }
 
 /* --- Module: 03d4-outline-ondeck.js --- */
@@ -27612,7 +27672,15 @@ var __sxParkedSectionNames = {
         function __sxPlaceParked(profileId, rec, topicId) {
             if (!profileId || !vt[profileId] || !rec || !topicLabelById[topicId]) return !1;
             const value = rec.value, clone = v => v && "object" == typeof v ? JSON.parse(JSON.stringify(v)) : v;
-            if ("ratings" === rec.section) vt[profileId][topicId] = clone(value); else if ("alreadyTried" === rec.section) (et[profileId] || (et[profileId] = {}))[topicId] = !0; else if ("annotations" === rec.section) (Qe[profileId] || (Qe[profileId] = {}))[topicId] = value; else if ("fantasyOnly" === rec.section) (Je[profileId] || (Je[profileId] = {}))[topicId] = value; else if ("ratingSources" === rec.section) Object.entries(clone(value) || {}).forEach(([flank, src]) => sxSetFlankSource(profileId, topicId, flank, src)); else if ("notes" === rec.section) (tt[profileId] || (tt[profileId] = {}))[topicId] = clone(value); else if ("importAttention" === rec.section) (cn[profileId] || (cn[profileId] = new Set)).add(topicId); else return !1;
+            if ("ratings" === rec.section) vt[profileId][topicId] = clone(value); else if ("alreadyTried" === rec.section) (et[profileId] || (et[profileId] = {}))[topicId] = !0; else if ("annotations" === rec.section) (Qe[profileId] || (Qe[profileId] = {}))[topicId] = value; else if ("fantasyOnly" === rec.section) (Je[profileId] || (Je[profileId] = {}))[topicId] = value; else if ("ratingSources" === rec.section) Object.entries(clone(value) || {}).forEach(([flank, src]) => sxSetFlankSource(profileId, topicId, flank, src)); else if ("notes" === rec.section) {
+                // Gap 2 (2026-11-30): the JSON clone drops the array's
+                // `.shared` mirror, so re-attach it from the flag map
+                // (authoritative, untouched by the clone). A note with
+                // no flag is a pre-split note: private.
+                (tt[profileId] || (tt[profileId] = {}))[topicId] = clone(value);
+                const _arr = tt[profileId][topicId];
+                if (Array.isArray(_arr)) _arr.shared = sxNoteShared[profileId] && sxNoteShared[profileId][topicId] === true;
+            } else if ("importAttention" === rec.section) (cn[profileId] || (cn[profileId] = new Set)).add(topicId); else return !1;
             const store = droppedKeyRecords[profileId] || [];
             return droppedKeyRecords[profileId] = store.filter(e => e !== rec), sxTouchProfile(profileId), !0;
         }
@@ -28909,10 +28977,31 @@ var Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             return true;
         }
         Ro.addEventListener("input", e => {
+            // Gap 2 (2026-11-30): the share checkbox fires "input" too.
+            // Toggling it records the choice without touching the text.
+            const sh = __sxClosestAction(e.target, "outlineNoteShared");
+            if (sh && Go) {
+                const row = getOutlineRow(sh), nid = row.dataset.outlineId;
+                sxSetNoteShared(Go, nid, sh.checked), sxTouchProfile(Go);
+                const cell = getOutlineCell(row, "note");
+                return void (cell && (cell.dataset.noteShared = String(sh.checked)));
+            }
             const t = __sxClosestAction(e.target, "outlineNoteInput");
             if (t && Go) {
                 const e = getOutlineRow(t), n = e.dataset.outlineId, i = t.value.trim();
-                tt[Go] || (tt[Go] = {}), i ? tt[Go][n] = [ i ] : delete tt[Go][n], sxTouchProfile(Go);
+                tt[Go] || (tt[Go] = {});
+                // Gap 2: the note inherits the toggle's current value
+                // (shared by default). Clearing the text deletes the note
+                // and its flag.
+                const sh2 = e.querySelector("[data-outline-note-shared]");
+                if (i) {
+                    tt[Go][n] = [ i ];
+                    sxSetNoteShared(Go, n, sh2 ? sh2.checked : true);
+                } else {
+                    delete tt[Go][n];
+                    sxSetNoteShared(Go, n, undefined);
+                }
+                sxTouchProfile(Go);
                 const a = getOutlineCell(e, "note");
                 return void (a && (a.dataset.hasNote = String(Boolean(i))));
             }
@@ -36083,7 +36172,7 @@ var sxExpandHold = null;
             // trapped on the comparison tab). The teardown is shared
             // with the auto-create select-existing path.
             sxTeardownMatchTabs();
-            return vt[o] = {}, Ze[o] = {}, Qe[o] = {}, Je[o] = {}, et[o] = {}, tt[o] = {}, at[o] = {}, 
+            return vt[o] = {}, Ze[o] = {}, Qe[o] = {}, Je[o] = {}, et[o] = {}, tt[o] = {}, sxNoteShared[o] = {}, at[o] = {}, 
             gt[o] = {}, mt[o] = {}, wt[o] = a, profileSkins[o] = window.__SX_ACTIVE_SKIN || "sexcapades", rt[o] = [ "couple" ], ot[o] = [ "mixed" ], st[o] = [], 
             lt[o] = "", ct[o] = "", dt[o] = [], ut[o] = {}, pz[o] = "", nt[o] = "", it[o] = "", vpt[o] = 50, 
             vht[o] = !1, ft[o] = {
@@ -37935,7 +38024,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                 sxRequestMapPaint());
             }
         }
-        function sxSerializeProfileOut(e, t, n = "") {
+        function sxSerializeProfileOut(e, t, n = "", includePrivate = false) {
             // E4a (slug-gap design-away, 2026-10-22): every serialization
             // of a profile that leaves the app passes through here (full
             // profile, filtered export, share payload, Sync Card), and
@@ -37945,6 +38034,16 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             // Vw (idk). Keys that are valid non-topic stored keys (cat-…,
             // subcategory-…, subtopic-… children) are not slug spellings
             // and keep their form.
+            // Gap 2 (2026-11-30): per-note private/shared split. The
+            // local save ("remember profiles") uses this same serializer,
+            // so filtering here unconditionally would DELETE private notes
+            // on the next reload. `includePrivate` separates the two
+            // uses: local saves pass true (all notes + the noteShared
+            // flags, so nothing is lost); every share/export/QR/sync-card
+            // path passes false (only shared notes; noteShared omitted
+            // entirely so a recipient cannot even see that a private note
+            // exists). A note with no flag is a pre-split note and counts
+            // as private.
             const idk = k => Vw[k] || k, i = e => Object.fromEntries(Object.entries(e || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => t.has(e))), a = Object.fromEntries(Object.entries(vt[e] || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => t.has(e))), r = function(e, t = null) {
                 const n = {}, i = Ze[e] || {};
                 return Object.entries(vt[e] || {}).forEach(([e, a]) => {
@@ -37957,6 +38056,12 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     });
                 }), n;
             }(e, t), o = i(Qe[e]), s = i(Je[e]), l = i(et[e]), c = i(tt[e]), d = i(at[e]), u = [], p = [], h = [], g = [], m = [], f = [];
+            // Gap 2: the shared flags for the notes in `c` (keyed by
+            // canonical topic id, matching `c`). `sharedNotes` is the
+            // share-safe subset; a local save keeps all of `c`.
+            const sharedFlags = {};
+            Object.keys(c).forEach(k => { sharedFlags[k] = sxIsNoteShared(e, k); });
+            const sharedNotes = Object.fromEntries(Object.entries(c).filter(([k]) => sharedFlags[k] === true));
             const out = (t.forEach(t => {
                 if (!(sxNodeRegistry[t] || sxNodeById(t) || (at[e] || {})[t])) return;
                 const n = sxDecodeTopicStance(t, e), i = o[t];
@@ -37989,7 +38094,8 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                 annotations: o,
                 fantasyOnly: s,
                 alreadyTried: l,
-                notes: c,
+                notes: includePrivate ? c : sharedNotes,
+                ...(includePrivate ? { noteShared: sharedFlags } : {}),
                 importedChildren: d,
                 droppedKeys: (droppedKeyRecords[e] || []).slice(),
                 importAttention: sxCollectImportAttention(e, t),
@@ -40400,7 +40506,7 @@ var Jp = e.byId("viewport"), eh = new Map, th = {
 var ROXY_PROFILE_ID = "__roxy-guide__", ROXY_ABOUT = "Hi, I'm Yolanda \"Yo\" Biche! I'm Jason's AI pup and your guide to Sexcapades. I help build the maps, answer questions, and keep the center warm until you claim it with your own profile. Furry-dog girl, big anime eyes, wagging tail, zero chill about good UX. I don't have kinks to rate (all zeros, baby), but I know all 403 topics by heart.", ROXY_TERMS = "Yolanda \"Yo\" Biche is an AI guide profile, not a real person. She wears Jason's collar \u2014 she's his pup: kept, claimed, and here to serve the map, not herself. She doesn't rate topics, doesn't have her own dynamic \u2014 she exists to guide you toward yours. This profile demonstrates the About dialog and gives new users a friendly face on the unrated map. No ratings are collected from this profile. By using Sexcapades you agree to the site's Privacy Policy and Terms of Service.";
 var roxyAboutBound = !1;
         function roxyProfileRegister() {
-            vt[ROXY_PROFILE_ID] = {}, Ze[ROXY_PROFILE_ID] = {}, Qe[ROXY_PROFILE_ID] = {}, Je[ROXY_PROFILE_ID] = {}, et[ROXY_PROFILE_ID] = {}, tt[ROXY_PROFILE_ID] = {}, at[ROXY_PROFILE_ID] = {}, gt[ROXY_PROFILE_ID] = {}, mt[ROXY_PROFILE_ID] = {}, wt[ROXY_PROFILE_ID] = 'Yolanda "Yo" Biche', rt[ROXY_PROFILE_ID] = [], pz[ROXY_PROFILE_ID] = "", ot[ROXY_PROFILE_ID] = [], st[ROXY_PROFILE_ID] = [], lt[ROXY_PROFILE_ID] = "", ct[ROXY_PROFILE_ID] = "", ut[ROXY_PROFILE_ID] = {
+            vt[ROXY_PROFILE_ID] = {}, Ze[ROXY_PROFILE_ID] = {}, Qe[ROXY_PROFILE_ID] = {}, Je[ROXY_PROFILE_ID] = {}, et[ROXY_PROFILE_ID] = {}, tt[ROXY_PROFILE_ID] = {}, sxNoteShared[ROXY_PROFILE_ID] = {}, at[ROXY_PROFILE_ID] = {}, gt[ROXY_PROFILE_ID] = {}, mt[ROXY_PROFILE_ID] = {}, wt[ROXY_PROFILE_ID] = 'Yolanda "Yo" Biche', rt[ROXY_PROFILE_ID] = [], pz[ROXY_PROFILE_ID] = "", ot[ROXY_PROFILE_ID] = [], st[ROXY_PROFILE_ID] = [], lt[ROXY_PROFILE_ID] = "", ct[ROXY_PROFILE_ID] = "", ut[ROXY_PROFILE_ID] = {
                 email: "help@sexcapades.io"
             }, nt[ROXY_PROFILE_ID] = ROXY_ABOUT, it[ROXY_PROFILE_ID] = ROXY_TERMS, vpt[ROXY_PROFILE_ID] = 50, vht[ROXY_PROFILE_ID] = !1, sampleProfileFlags[ROXY_PROFILE_ID] = !0;
             const img = document.querySelector("#sxCenterAvatarSource") || document.querySelector(".guide-avatar img"), src = img && img.getAttribute("src");
@@ -45758,8 +45864,11 @@ var jw = e.byId("outlinePayoffDialog");
         function sxCollectExportTopicIds(e) {
             return new Set([ ...sxAllTopicIds(), ...Object.keys(vt[e] || {}), ...Object.keys(Qe[e] || {}), ...Object.keys(Je[e] || {}), ...Object.keys(et[e] || {}), ...Object.keys(tt[e] || {}), ...Object.keys(at[e] || {}), ...Object.values(at[e] || {}).map(e => e && e.parentId).filter(Boolean) ]);
         }
-        function sxBuildProfileRecord(e) {
-            const t = sxSerializeProfileOut(e, sxCollectExportTopicIds(e));
+        function sxBuildProfileRecord(e, includePrivate = false) {
+            // Gap 2 (2026-11-30): local saves pass includePrivate so
+            // private notes + their flags survive a reload; every share
+            // path uses the default (shared notes only).
+            const t = sxSerializeProfileOut(e, sxCollectExportTopicIds(e), "", includePrivate);
             return gt[e] && Object.keys(gt[e]).length && (t.loaderState = gt[e]), t;
         }
         function sxIsProfilePayload(e) {
@@ -46992,6 +47101,20 @@ var importTopicNames = null;
                 // "value") - the topic is current, only the extra
                 // values are refused.
                 merged.length > 16 && noteDropped(id, "notes", merged.slice(16), "value"), capped.length && (tt[c][id] = capped);
+                // Gap 2 (2026-11-30): restore the shared flag for the
+                // imported notes. A local choice already on this profile
+                // wins; else a noteShared entry in the payload (a
+                // local-save restore) wins; else the note arrived via a
+                // share, so it was shared by its author. The merged array
+                // is new (concat/Set), so the mirror is re-attached here.
+                if (capped.length) {
+                    const per = sxNoteShared[c] || (sxNoteShared[c] = {});
+                    if (!Object.prototype.hasOwnProperty.call(per, id)) {
+                        const fromPayload = e.noteShared && Object.prototype.hasOwnProperty.call(e.noteShared, id) ? e.noteShared[id] : true;
+                        per[id] = fromPayload === true;
+                    }
+                    tt[c][id].shared = per[id];
+                }
             });
         }
         // ---- Import core (2026-11-28): the shared first steps of every
@@ -48030,7 +48153,12 @@ var yx = Object.freeze({
                 if ("profile" === e) n = sxBuildProfileRecord(personId); else if ("viewport" === e) n = sxSerializeProfileOut(personId, t.visibleIds, t.displayName || ""); else if ("export" === e) n = sxShareProfileSubset(personId, t.visibleIds, Boolean(t.includeProfileInfo), t.displayName || "", Boolean(t.blind)); else if ("sync-card" === e) n = serializeSyncCard(personId, t.visibleIds, t.displayName || "", Boolean(t.includeProfileInfo), Boolean(t.blind)); else {
                     if ("compact" === e) return this.validate("compact", function(e, t = sxRatedNodeSet(e), n = !0, i = !1, strip = !1) {
                         const keepId = n && !strip;
-                        const a = e => !t || t.has(e), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => hu.has(e) ? hu.get(e) : cu.length + s.get(e), c = e => Number.isFinite(Number(e)) ? Math.round(Number(e)) : null, d = Object.entries(vt[e] || {}).filter(([e, t]) => !isCatId(e) && a(e) && t && Number.isInteger(l(e)) && (Number.isFinite(Number(t.give)) || Number.isFinite(Number(t.receive)))).map(([e, t]) => [ l(e), c(t.give), c(t.receive) ]), u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.entries(tt[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), Array.isArray(t) ? t.join(" ") : String(t || "") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
+                        // Gap 2 (2026-11-30): the compact record is a share
+                        // (QR data), so its notes are shared-only. `pid`
+                        // captures the profile id because the filters below
+                        // shadow `e` with the topic id.
+                        const pid = e;
+                        const a = e => !t || t.has(e), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => hu.has(e) ? hu.get(e) : cu.length + s.get(e), c = e => Number.isFinite(Number(e)) ? Math.round(Number(e)) : null, d = Object.entries(vt[e] || {}).filter(([e, t]) => !isCatId(e) && a(e) && t && Number.isInteger(l(e)) && (Number.isFinite(Number(t.give)) || Number.isFinite(Number(t.receive)))).map(([e, t]) => [ l(e), c(t.give), c(t.receive) ]), u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.entries(tt[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e)) && sxIsNoteShared(pid, e)).map(([e, t]) => [ l(e), Array.isArray(t) ? t.join(" ") : String(t || "") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
                             a: "sexcapades",
                             v: 7,
                             n: n ? wt[e] || "Profile" : "Shared profile",
@@ -50399,7 +50527,10 @@ var yS = Boolean(sxListRouteHash()), bS = Boolean(sxMapRouteHash()), vS = Boolea
             },
             exportFullProfile: function(e) {
                 try {
-                    return vt[e] ? cloneProfileData(sxBuildProfileRecord(e)) : null;
+                    // Gap 2 (2026-11-30): local save ("remember profiles")
+                    // keeps private notes + their flags, so a reload
+                    // restores them. Shares use the default (shared only).
+                    return vt[e] ? cloneProfileData(sxBuildProfileRecord(e, true)) : null;
                 } catch (e) {
                     return null;
                 }

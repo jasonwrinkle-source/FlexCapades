@@ -157,7 +157,19 @@
         function sxSavePlacardNote() {
             if (!Qr) return;
             const e = sxActiveProfileId(), t = Zr.value.trim();
-            t ? tt[e][Qr] = [ t ] : delete tt[e][Qr], sxTouchProfile(e);
+            // Gap 2 (2026-11-30): the share toggle records the choice.
+            // Shared by default for a new note (checkbox defaults checked);
+            // an existing note keeps the toggle's current value. Clearing
+            // the text deletes the note and its flag.
+            const _noteShared = document.getElementById("markNoteShared");
+            if (t) {
+                tt[e][Qr] = [ t ];
+                sxSetNoteShared(e, Qr, _noteShared ? _noteShared.checked : true);
+            } else {
+                delete tt[e][Qr];
+                sxSetNoteShared(e, Qr, undefined);
+            }
+            sxTouchProfile(e);
         }
         function sxHideMarkSources() {
             zr.hidden = !0, Vr.setAttribute("aria-expanded", "false");

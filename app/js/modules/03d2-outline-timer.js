@@ -115,6 +115,11 @@
                 o.dataset.hasNote = String(t), o.title = n, o.setAttribute("aria-label", t ? `Tap to edit note for ${e}: ${l}` : `Add note for ${e}`);
             }
             s && document.activeElement !== s && (s.value = l);
+            // Gap 2 (2026-11-30): sync the share toggle + marker. An
+            // existing note shows its flag; no note yet defaults to shared.
+            const sh = e.querySelector("[data-outline-note-shared]");
+            if (sh) sh.checked = l ? sxIsNoteShared(n, t) : true;
+            if (o) o.dataset.noteShared = String(l ? sxIsNoteShared(n, t) : true);
             const inline = e.querySelector(".outline-inline-widget");
             inline && inline.__sxRedraw && inline.__sxRedraw();
         }
