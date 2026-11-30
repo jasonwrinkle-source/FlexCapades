@@ -1,6 +1,6 @@
 # Indaba Design — Logical Message Model and Transport Encodings (BLE-Rich / Acoustic-Compact)
 
-Date: 2026-11-29. **Status: PROPOSED — awaiting Jason's ruling.** Nothing here changes the GibberLink specification yet; §7 lists the spec restructure this design implies if adopted.
+Date: 2026-11-29. **Status: ADOPTED 2026-11-29 (Jason: all three rulings in §8 — adopt the split and richer BLE, adopt the CFG/ACK negotiation, restructure the specification).** The GibberLink specification is now v1.3, restructured per §7 in both repositories. This document remains the design rationale; the specification is the normative text. Adopted ≠ implemented: no watch or host code speaks the v2 encodings yet.
 
 Clarification recorded (Jason, 2026-11-29): "keep GibberLink small" was always about the **ultrasound transport's** bandwidth and payload limits. It is not a general constraint on the BLE protocol. BLE is now the primary transport for participant-specific communication (spec v1.2) and should be used as such: reliable attribution, delivery guarantees, and extensibility are not to be sacrificed to preserve acoustic compactness on a channel that does not need it.
 
