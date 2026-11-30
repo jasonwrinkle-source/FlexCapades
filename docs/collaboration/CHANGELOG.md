@@ -1,5 +1,9 @@
 # Collaboration changelog
 
+## 2026-11-30 — YoBiche (deploy approval dropped, D013)
+
+Owner-ruled 2026-11-30: the "a push is not a deploy, hosting needs his word" rule is dropped. A deploy follows the same rule as a merge — routine implementation of already-ruled work, passing all verification gates, can be hosted without asking, and is reported afterwards so the owner knows what is live. The owner ruled the old deploy-approval rule was meant to prevent collisions, it did not, and the no-silent-deletions rule is the collision safeguard now. Substantive changes still need the owner's ruling first. DECISIONS.md: D013. No application code changed.
+
 ## 2026-11-30 — Reporting rule extended to all collaborators (owner instruction)
 
 By Clawdia, under D010. New decision D012: reports to the owner name the work in plain words; PR numbers, commit hashes and branch names are never the headline of a report to the owner. Recorded in DECISIONS.md, README.md ("Reporting to the owner") and the root AGENTS.md, and announced in each collaborator's inbox. (An earlier attempt at this change was redone append-only under D011 after main moved; no records were deleted in the redo.)
