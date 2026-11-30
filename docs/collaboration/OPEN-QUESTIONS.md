@@ -12,4 +12,4 @@ Initial register, ChatGPT, 2026-11-29. Revised 2026-11-30 to apply owner rulings
 - What collaboration cadence and review conventions work across AI tools? Test GitHub before building a separate orchestration service.
 - What is the standing of someone who joins an Indaba without pre-rating, or declines to map their beliefs onto sliders? If pre-rating drives the agenda, do non-raters risk second-class status?
 - How are participant challenges to a skin's poles adjudicated and merged without breaking longitudinal comparisons?
-- Which philosophy document is canonical — the collaboration FOUNDATION.md or the longer docs/the-indaba-philosophical-foundation.md? (Referred to ChatGPT for a recommendation, 2026-11-30.)
+- ~~Which philosophy document is canonical — the collaboration FOUNDATION.md or the longer docs/the-indaba-philosophical-foundation.md?~~ **Resolved 2026-11-30:** the owner agreed with ChatGPT's recommendation; the canonical document is `docs/collaboration/FOUNDATION.md` and the essay is preserved as a historical development record. See DECISIONS.md, D001.
