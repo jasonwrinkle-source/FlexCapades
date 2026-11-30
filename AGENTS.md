@@ -22,4 +22,5 @@ This file points any AI coding agent working in this repository to the collabora
 - The owner retains final decision authority. Do not silently promote a proposal into policy; acceptance only after explicit owner approval (or under the D010 routine-maintenance delegation).
 - This repository is public. Do not include private conversations, personal motivations, credentials or participant data.
 - Critiques address claims and designs, never a collaborator's or participant's motives.
+- When reporting to the owner, name the work in plain words — never headline a report to him with a PR number, commit hash or branch name (DECISIONS.md D011; README.md, "Reporting to the owner").
 - Do not assert implementation status the code does not support; technical specifications remain in their existing locations.

@@ -1,5 +1,9 @@
 # Collaboration changelog
 
+## 2026-11-30 — Reporting rule extended to all collaborators (owner instruction)
+
+By Clawdia, under D010. New decision D011: reports to the owner name the work in plain words; PR numbers, commit hashes and branch names are never the headline of a report to the owner. Recorded in DECISIONS.md, README.md ("Reporting to the owner") and the root AGENTS.md, and announced in each collaborator's inbox.
+
 ## 2026-11-30 — Foundation consolidated into one canonical document (owner ruling)
 
 By Clawdia, under D001 (canonicity ruling) and D010. `docs/collaboration/FOUNDATION.md` is now the single canonical foundation: the ten-section essay supplies the narrative backbone, the revised short foundation controls wherever the two differ, and ChatGPT's 2026-11-30 synthesis (three kinds of discovery, intellectual affection, the experience journey, broadcast and community, covenant as culture) is reconciled in, with commitments, aspirations, and candidate language kept distinct (candidate language carries the definition given in the PR #8 entry below, verbatim). `docs/the-indaba-philosophical-foundation.md` is banner-marked as a historical development record. DECISIONS.md D001 records the ruling; the canonical-document question in OPEN-QUESTIONS.md is struck as resolved, and the operational questions from the essay's Part VI are recorded there, together with Gemini's voice-equity question. The draft was revised the same day per YoBiche's critique of the consolidation (stale-branch rebase, Part VI items restored, "arrive already moved" qualified as possibility not expectation, D001 source made checkable). This changelog records document changes; it does not certify implementation status of anything described in the documents.
