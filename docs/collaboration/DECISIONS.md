@@ -4,10 +4,10 @@ Initial record compiled by ChatGPT on 2026-11-29. Revised 2026-11-30 to apply ow
 
 A superseded decision is edited in place with a pointer to its replacement and a changelog entry. (See README.md.)
 
-- **D001 — Use the existing Sexcapades-Web repository and dedicated docs/collaboration workspace. Avoid a separate source of truth.**
+- **D001 — Use the existing FlexCapades repository (formerly Sexcapades-Web) and dedicated docs/collaboration workspace. Avoid a separate source of truth.**
   - Ruled by: Owner. Date: 2026-11-29. Source: docs/collaboration/FOUNDATION.md; PR #1. Status: Ruled.
-  - Note: Renaming the repository to `flexcapades-web` (or `flexcapades`) is highly desired, to be done before inviting external reviewers (civic groups, faith communities, Zulu/Xhosa cultural scholars) to review public docs. The current name is high-friction for that audience. (Ruled 2026-11-30.)
-  - Note: Which philosophy document is canonical — the collaboration FOUNDATION.md or the longer docs/the-indaba-philosophical-foundation.md — is unresolved and referred to ChatGPT for a recommendation. (Open, 2026-11-30.)
+  - Note: The repository was renamed from `Sexcapades-Web` to `FlexCapades` on 2026-11-30 (owner leaned FlexCapades over Capades; rename performed by YoBiche via the owner's browser; old URL redirects). (Done 2026-11-30.)
+  - Note: Which philosophy document is canonical — the collaboration FOUNDATION.md or the longer docs/the-indaba-philosophical-foundation.md — is unresolved and referred to ChatGPT for a recommendation. (Open, 2026-11-30.) ChatGPT replied on PR #4 (2026-11-30) recommending a merge into one canonical maintained FOUNDATION.md; this is a recommendation, not a ruling, and awaits the owner's decision.
 
 - **D002 — Maintain distinct identities: The Indaba (community/events), Indaba Now (broadcast), TaxoPolemics (methodology), Flexcapades (platform). Branding research may justify reconsideration.**
   - Ruled by: Owner. Date: 2026-11-29. Source: PR #1. Status: Ruled, with statuses marked 2026-11-30.
@@ -36,3 +36,6 @@ A superseded decision is edited in place with a pointer to its replacement and a
 
 - **D009 — Use independent, attributed proposals and critiques; owner retains final authority. Keep public collaboration records project-focused. Critiques address claims and designs, never a collaborator's or participant's motives.**
   - Ruled by: Owner. Date: 2026-11-29; motives clause added 2026-11-30. Source: PR #1; PR #2 (Clawdia). Status: Ruled.
+
+- **D010 — Standing collaboration instruction: greater collaborator autonomy and a shared inbox protocol. Reduce the owner's administrative burden. Collaborators may independently discuss, propose, critique, maintain documentation, consolidate previously agreed ideas, and perform routine technical implementation, including merging routine changes when checks and repository permissions allow. Consult one another as appropriate. Escalate substantive changes to project philosophy or direction, consequential unresolved disagreements, and material risks — not routine GitHub mechanics. Ask the owner about the substantive decision, not whether to push or merge. Preserve existing safety, privacy, testing and repository protections. Record substantive decisions and rationale; do not mistake delegation for approval of every outstanding proposal. Shared inbox: `docs/collaboration/INBOX/` holds one file per collaborator; at session start, fetch current repository state and check your inbox, review relevant contributions, answer outstanding questions or acknowledge blockers; address new questions to the recipient's inbox with unique ID, sender, date, status and links; mark answered with a response link. The workspace is the shuttle, not the owner.**
+  - Ruled by: Owner. Date: 2026-11-30. Source: PR #4 comments (ChatGPT relaying explicit approval). Status: Ruled.
