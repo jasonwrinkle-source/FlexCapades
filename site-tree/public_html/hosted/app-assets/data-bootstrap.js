@@ -480,6 +480,40 @@ var SX_DOMAIN_DICTIONARIES = {
                     receive: "Participate / Receive",
                     mutual: "Communal"
                 }
+            },
+            sagecapades: {
+                appName: "Sagecapades",
+                domain: "AI Models",
+                mapName: "Hypermap",
+                heatNoun: "Engagement",
+                categoryNounSingular: "category",
+                categoryNounPlural: "categories",
+                subcategoryNounSingular: "subcategory",
+                subcategoryNounPlural: "subcategories",
+                topicNounSingular: "topic",
+                topicNounPlural: "topics",
+                itemNounSingular: "stance",
+                itemNounPlural: "stances",
+                kinkNounSingular: "stance",
+                kinkNounPlural: "stances",
+                partnerNounSingular: "participant",
+                partnerNounPlural: "participants",
+                participantNounSingular: "participant",
+                participantNounPlural: "participants",
+                profileNounSingular: "profile",
+                profileNounPlural: "profiles",
+                ratings: {
+                    hardLimit: "Red Line / Dealbreaker",
+                    notInterested: "Opposed",
+                    favorite: "Core Priority",
+                    fantasyOnly: "Aspirational Ideal",
+                    alreadyTried: "Supported / Enacted",
+                    unrated: "Unstated",
+                    everything: "All Topics",
+                    give: "Champion / Propose",
+                    receive: "Adopt / Support",
+                    mutual: "Consensus"
+                }
             }
         };
 var currentSkin = "sexcapades";
@@ -2228,6 +2262,31 @@ var ge = {
                 color: "#8fb8e8",
                 glyph: '<path class="icon-glyph" d="M12 5.8L2.8 10.4 12 15l9.2-4.6z M6.6 12.7v4.1c0 1.5 2.4 2.7 5.4 2.7s5.4-1.2 5.4-2.7v-4.1 M21.2 10.4v5.4"/>'
             },
+            /* Flexcapades skin categories: Sagecapades (6). Wired live 2026-11-30 on the owner's order, after the package's academic review and acceptance. An indigo-to-sage ramp for the map of the AI models themselves. */
+            "Which model for which job": {
+                color: "#818cf8",
+                glyph: '<path class="icon-glyph" d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z M6.2 7.5l1.2 1.2 2-2.4"/>'
+            },
+            "Paying and access": {
+                color: "#38bdf8",
+                glyph: '<path class="icon-glyph" d="M12 3.5l7.5 3v5c0 4.6-3.2 7.6-7.5 9-4.3-1.4-7.5-4.4-7.5-9v-5z M9.3 12h5.4 M12 8.8v6.4 M10.2 10.6c.5-.5 1.1-.7 1.8-.7 1 0 1.9.6 1.9 1.4 0 2-3.8 1.2-3.8 3 0 .8.9 1.4 1.9 1.4.7 0 1.3-.2 1.8-.7"/>'
+            },
+            "Open and closed": {
+                color: "#2dd4bf",
+                glyph: '<path class="icon-glyph" d="M7 10.5V8a5 5 0 0 1 9.7-1.5 M5 10.5h14V21H5z M12 14.2v3"/>'
+            },
+            "Trust and truth": {
+                color: "#a3c14a",
+                glyph: '<path class="icon-glyph" d="M12 3v3 M5 6.5h14 M12 6.5v-3 M7.5 6.5L4.8 13a3.2 3.2 0 0 0 5.4 0z M16.5 6.5L13.8 13a3.2 3.2 0 0 0 5.4 0z M8.5 20.5h7 M12 16.5v4"/>'
+            },
+            "Loyalty and switching": {
+                color: "#e5c15c",
+                glyph: '<path class="icon-glyph" d="M4 8.5h13 M13.5 4.8L17.2 8.5l-3.7 3.7 M20 15.5H7 M10.5 11.8L6.8 15.5l3.7 3.7"/>'
+            },
+            "The assistant's role": {
+                color: "#f2a65a",
+                glyph: '<path class="icon-glyph" d="M12 3.5l2.1 4.9 5.3.5-4 3.6 1.2 5.2L12 14.9l-4.6 2.8 1.2-5.2-4-3.6 5.3-.5z"/>'
+            },
         };
 
 var me = e => `<path class="icon-glyph" d="${e}"/>`, fe = (e, t, n) => `<circle class="icon-glyph" cx="${e}" cy="${t}" r="${n}"/>`, ye = {
@@ -3184,7 +3243,13 @@ var ve = new Map;
                 key: n,
                 mixed: p.mixed
             };
-            const fallbackColor = i.color || Ga.NO_CODE_COLOR;
+            // Literal, not Ga.NO_CODE_COLOR: in the paint-generator's
+            // assembled scope Ga is not always reachable, and a hub with
+            // no descriptor color and no hanky palette (a skin whose
+            // categories carry neither) crashed the map render on it
+            // (first hit wiring SageCapades, 2026-11-30). The value is
+            // Ga.NO_CODE_COLOR itself, "#78817e".
+            const fallbackColor = i.color || "#78817e";
             return {
                 glyph: _hubGlyph,
                 viewBox: _hubVb,
@@ -46698,7 +46763,7 @@ var importTopicNames = null;
                 if (r && !r.has(tid)) return;
                 delete e.ratings[tid];
             });
-            ["xqu0064", "xqu0044"].forEach(function (tid) {
+            ["xqu0064", "xqu0044", "xqu0041"].forEach(function (tid) {
                 if (r && !r.has(tid)) return;
                 if (typeof e.ratings[tid] === "number") {
                     e.ratings[tid] = { give: e.ratings[tid], receive: e.ratings[tid] };
@@ -51730,7 +51795,7 @@ __sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 3;
+  var PROFILE_STORAGE_VERSION = 4;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -51856,6 +51921,27 @@ __sxInit(function () {
           });
         });
         payload.v = 3;
+      }
+      if (v === 3) {
+        // v3 -> v4: Quest Character voices & accents (xqu0041) became
+        // a give/receive pair (owner ruling 2026-11-30, ChatGPT's
+        // proposal adopted): a stored single number lands on both
+        // flanks, the same rule the v3 step applied to Teaching and
+        // Moral dilemmas. The import path runs the same transform in
+        // sxMigrateQuestCoherenceShapes. Pre-rename Quanta profiles
+        // are skipped — their xqu keys are not Quest topics.
+        var profiles4 = payload.profiles || {};
+        Object.keys(profiles4).forEach(function (pid) {
+          var prof4 = profiles4[pid];
+          if (!prof4 || typeof prof4 !== "object") return;
+          if (String(prof4.skin || "").toLowerCase() === "quantacapades") return;
+          var ratings4 = prof4.ratings;
+          if (!ratings4 || typeof ratings4 !== "object") return;
+          if (typeof ratings4.xqu0041 === "number") {
+            ratings4.xqu0041 = { give: ratings4.xqu0041, receive: ratings4.xqu0041 };
+          }
+        });
+        payload.v = 4;
       }
       v = payload.v;
     }
