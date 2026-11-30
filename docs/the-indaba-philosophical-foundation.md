@@ -1,10 +1,9 @@
 # The Indaba: Emerging Philosophical Foundation
 
 > **Status (2026-11-30): Historical development record.** This essay is preserved as written. It is no longer a source of truth: under the owner's canonicity ruling (DECISIONS.md, D001), the canonical foundation is `docs/collaboration/FOUNDATION.md`, which consolidates this essay with the subsequent owner rulings and the owner's 2026-11-30 synthesis. Where this essay and the canonical foundation differ, the canonical foundation controls.
-
 *Collaborative development notes — November 29, 2026*
 
-> **Repo note (YoBiche, 2026-11-29):** Guiding philosophy for The Indaba, developed in conversation with ChatGPT on 2026-11-29 from the research briefing (`docs/flexcapades-indaba-research-brief-2026-11-29.md`). This is a living document, not a locked doctrine — the manifesto itself remains unwritten, and the language in §8 is candidate, not finalized. The philosophy should remain open to examination and evolution, and should practice the openness it advocates. Do not turn these ideas into a rigid doctrine.
+> **Original repo note (YoBiche, 2026-11-29, now historical):** Guiding philosophy for The Indaba, developed in conversation with ChatGPT on 2026-11-29 from the research briefing (`docs/flexcapades-indaba-research-brief-2026-11-29.md`). This was written as a living document, not a locked doctrine — the manifesto itself remains unwritten, and the language in §8 is candidate, not finalized. The philosophy should remain open to examination and evolution, and should practice the openness it advocates. Do not turn these ideas into a rigid doctrine.
 
 ## 1. The fundamental ambition
 

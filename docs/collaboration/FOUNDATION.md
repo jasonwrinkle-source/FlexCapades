@@ -1,8 +1,8 @@
 # Foundation — The Indaba (canonical)
 
-This is the project's canonical philosophy document (D001, ruled 2026-11-30). Consolidated 2026-11-30 from three sources: the ten-section essay of 2026-11-29, which provides the narrative backbone; the revised short foundation, whose formulations record subsequent owner rulings and control wherever the two differ; and the owner's synthesis of 2026-11-30 (PR #4), reconciled in. The original essay is preserved as a historical development record at `docs/the-indaba-philosophical-foundation.md`; it is no longer a source of truth. Pending collaborator review of this consolidation; not a finished manifesto.
+This is the project's canonical philosophy document (D001, ruled 2026-11-30). Consolidated 2026-11-30 from three sources: the ten-section essay of 2026-11-29, which provides the narrative backbone; the revised short foundation, whose formulations record subsequent owner rulings and control wherever the two differ; and the owner's synthesis of 2026-11-30 (PR #4), reconciled in. Revised the same day in response to YoBiche's critique (PR #10 review), which checked the consolidation against the critique-response items (Part VI) and Gemini's PR #9 points; the fixes from that review are incorporated here. The original essay is preserved as a historical development record at `docs/the-indaba-philosophical-foundation.md`; it is no longer a source of truth. Pending collaborator review of this consolidation; not a finished manifesto.
 
-> A note on reading this document. It mixes three kinds of sentence. **Commitments** are principles the project can be held to — they constrain design decisions. **Aspirations** are directions it reaches for — they orient design decisions. **Candidate language** is formulation under consideration — it records resonance, not endorsement. When a design question gets hard, do not quote an aspiration or a candidate as if it were a constraint.
+> A note on reading this document. It mixes three kinds of sentence. **Commitments** are principles the project can be held to — they constrain design decisions. **Aspirations** are directions it reaches for — they orient design decisions. **Candidate language** is proposed wording or a proposed description that has not been settled — it is offered for discussion, not asserted as the project's position. When a design question gets hard, do not quote an aspiration or a candidate as if it were a constraint.
 
 ## 1. The fundamental ambition
 
@@ -13,6 +13,8 @@ But that formulation, while important, doesn't go far enough. The deeper ambitio
 The Indaba isn't necessarily about making people more agreeable. It's about making them more capable of being together without needing to agree. And further still: not simply helping people tolerate differences, but helping them discover that differences can enrich their experience of one another.
 
 **Difference isn't simply something The Indaba makes room for. It's something The Indaba invites us to become curious about, learn from, and ultimately value.**
+
+What we value is the encounter and what can be learned from it, not necessarily the position encountered.
 
 Another person's perspective can expose assumptions we didn't know we were making, reveal consequences we hadn't considered, give us language for something we couldn't articulate, or introduce us to ways of understanding the world we couldn't have discovered alone.
 
@@ -35,6 +37,8 @@ This expresses three assurances:
 This promise applies equally to people who disagree profoundly. Nobody has to become more like the others to remain part of the community. It also means uncertainty isn't a deficiency, changing one's mind isn't an embarrassment, and not knowing isn't a disqualification.
 
 Belonging without conformity; growth without obligation; discovery without a predetermined destination. A central design question follows: *Does this make people feel safe enough to be intellectually adventurous, and connected enough to be changed by one another?* Everything we build should be tested against that question.
+
+Welcome does not mean unrestricted permission or endorsement: welcoming a person as they are does not endorse every position they hold, and it does not suspend the covenant's expectations of conduct (§5).
 
 **Asymmetry of stakes.** Reciprocity is not sameness. Debating from a distance carries an extra duty of care toward those living with the consequences — people with lived vulnerability or sacred commitments. Safety is not the same for everyone in the room, and the duty of care falls more heavily on those for whom the question is abstract.
 
@@ -68,15 +72,17 @@ The goal is not to maximize the number of people speaking. It's to maximize the 
 
 Attention should favor contributions that advance understanding — where "advances understanding" means, behaviorally: clarifying an unstated premise, surfacing a tradeoff, or accurately restating another view. It is not a style filter: blunt or emotionally direct speech can advance understanding as well as calm, academic prose.
 
-**The boundary is unresolved.** The line between challenging someone's beliefs and denying their equal humanity — between examining a position and excluding the person who holds it — is the question this philosophy will meet in its hardest real-world tests. The boundary is drawn around conduct, not viewpoint, but the hard case remains open: a position that denies equal standing, expressed in the room, is simultaneously an examinable idea and the conduct of denying equal standing. This document does not settle that case.
+**The boundary is unresolved.** The line between challenging someone's beliefs and denying their equal humanity — between examining a position and excluding the person who holds it — is the question this philosophy will meet in its hardest real-world tests. The boundary is drawn around conduct, not viewpoint, but the hard case remains open: a position that denies equal standing, expressed in the room, is simultaneously an examinable idea and the conduct of denying equal standing. This document does not settle that case. The conduct this philosophy excludes includes harassment, intimidation, and personal degradation.
+
+Intellectual movement is welcome wherever it occurs, but it is never required — remaining unconvinced is a complete and respectable outcome.
 
 ## 5. The covenant
 
 The covenant is primarily a statement of culture to cultivate, not an admission pledge. Leadership models it. It should be experienced through practice, not depend on people reading it.
 
-Founders, hosts and moderators have no special intellectual standing and are open to challenge, including challenges to this foundation itself. Questioning mutual obligations does not suspend them.
+Founders, hosts and moderators have no special intellectual standing and are open to challenge, including challenges to this foundation itself. Questioning mutual obligations does not suspend them. Moderators do hold delegated procedural responsibility — including intervention in serious misconduct — and that responsibility is accountable to the community and examined in the Meta-Indaba; procedural responsibility is not intellectual standing.
 
-Understanding is cooperative. The covenant asks a sincere effort to understand before challenging, and a willingness to clarify one's own meaning and reasoning. Its working terms: fair hearing, intellectual honesty, acknowledgment of uncertainty, challenge without degradation, understanding without agreement. Openness to discovery, not conversion. Good-faith dissent must not diminish belonging.
+Understanding is cooperative. The covenant asks a sincere effort to understand before challenging, and a willingness to clarify one's own meaning and reasoning. That effort is judged by the behavioral criterion of §4 — clarifying a premise, surfacing a tradeoff, accurately restating another view — not by the performance of any set form; a blunt question asked in genuine inquiry satisfies it. Its working terms: fair hearing, intellectual honesty, acknowledgment of uncertainty, challenge without degradation, understanding without agreement. Openness to discovery, not conversion. Good-faith dissent must not diminish belonging.
 
 For ordinary lapses, prefer invitations to participate differently over accusations; serious misconduct warrants appropriate intervention. The covenant preserves privacy and the distinction between conduct and viewpoint; the hard cases named in §4 remain open here too.
 
@@ -84,17 +90,17 @@ For ordinary lapses, prefer invitations to participate differently over accusati
 
 A candidate description of the participant's journey — offered as a description, not a prescribed progression: curiosity → recognition → discovery → intellectual affection → belonging.
 
-Recognition of why a position matters is central to it: give people space to express themselves, and pay attention when they do. Personal reasons may already be supportable in Flexcapades (owner recollection; implementation to be verified before proposing new interface work). Archetype research cannot establish an individual's motives, and there is no compulsory personal disclosure.
+Recognition of why a position matters is central to it: give people space to express themselves, and pay attention when they do. Personal reasons may already be supportable in Flexcapades (owner recollection; implementation to be verified before proposing new interface work). Archetype research cannot establish an individual's motives, and there is no compulsory personal disclosure: a person may participate fully without explaining their reasons or their history.
 
-**Intellectual affection** — valuing how another mind encounters the world even when its conclusions conflict with your own — is an endorsed long-term aspiration of the project. People may come for the subject; the hope is they return for the people.
+**Intellectual affection** — valuing how another mind encounters the world even when its conclusions conflict with your own — is an endorsed long-term aspiration of the project. Intellectual affection is an aspiration to cultivate, never a duty demanded of someone arguing for their own standing or safety (see Asymmetry of Stakes, §2). People may come for the subject; the hope is they return for the people. Whether they do is a testable hope, kin to the falsifiable assumption in §11: the community's experience will confirm or refute it.
 
-The early priority is participation in any audience and format, not engineered cohort continuity.
+The early priority is participation in any audience and format, not engineered cohort continuity. Lightweight continuity — recognizing returning voices, making it easy to revisit a topic — is welcome and compatible with that priority; what is not sought is engineered continuity of cohorts.
 
 ## 7. Broadcast and community
 
 Produced Indaba Now episodes and occasional town halls coexist; a monthly or quarterly rhythm is illustrative, not a fixed cadence.
 
-The audience can become co-creators, and contribution is itself rewarding — including the opportunity to speak on a town hall podcast. Produced episodes may end with a genuinely unresolved question inviting audience exploration, and topics may be revisited in light of what the audience contributes. Podcast → open question → Flexcapades → Discord → town hall → podcast is a candidate feedback loop, not a mandatory funnel.
+The audience can become co-creators, and contribution is itself rewarding — including the opportunity to speak on a town hall podcast. Produced episodes end with a genuinely unresolved question inviting audience exploration, and topics may be revisited in light of contributions. Podcast → open question → Flexcapades → Discord → town hall → podcast is a candidate feedback loop, not a mandatory funnel.
 
 The community should be capable of surprising its founders. As one possible signal of a mature community — an aspiration, not a launch metric: participants notice they miss the perspective of someone who frequently disagrees with them.
 
@@ -106,7 +112,9 @@ But no taxonomy is a neutral mirror: choosing which topics exist, naming poles, 
 
 The existing architecture provides capabilities that can support this vision: structured representation of positions and perspectives; independent advocacy and receptivity ratings (per pole, per topic — never collapsed into a global openness measure, and never read as a person's motives); comparisons between individuals; comparisons between historical profiles of the same individual, under the controls of §3; visibility into intellectual movement without requiring a change of position; and identification of common ground and unresolved differences.
 
-Rating changes are not inherently progress or regression. Scribe creates preparatory work for an indaba, not a transcript of one: it narrates an indaba dialogue so participants can listen, reconsider, and arrive already moved. During Scribe narration, Scene Sentinel runs and collects changing ratings, the same way it does during a live gathering. Preserve participant agency and privacy.
+Three things must not be confused: human deliberation, the AI-generated illustrative dialogue the Scribe narrates, and the numerical representations — the ratings — that both work from.
+
+Rating changes are not inherently progress or regression. Scribe creates preparatory work for an indaba, not a transcript of one: it narrates an indaba dialogue so participants can listen and reconsider. Participants may arrive already moved — but that describes a possibility, not an expected outcome, and no movement is required of anyone. During Scribe narration, Scene Sentinel runs and collects changing ratings, the same way it does during a live gathering. Preserve participant agency and privacy.
 
 The methodology should help participants explore differences constructively. The community should make it possible to remain connected through that exploration. These are related but distinct responsibilities.
 
@@ -146,13 +154,15 @@ An especially compelling question emerged:
 
 This is an intellectual and cultural responsibility, not merely a branding consideration. The Indaba should demonstrate the openness to learning and correction that it advocates.
 
+One question raised by the critique process is recorded here as open rather than settled by the essay's framing: whether consultation should begin early rather than eventually, and whether the project should state an explicit willingness to rename if that consultation points that way. The owner has not ruled on early versus eventual consultation; the question stands in `OPEN-QUESTIONS.md`.
+
 ## 11. Self-examination
 
 The community should be able to question its own foundations — this document included.
 
 **The falsifiable assumption.** The Indaba assumes that experiencing genuine openness and belonging together makes people more capable of engaging constructively with difference. If that assumption proved false — if openness and belonging together did not make people more capable, or made them less — the approach would need to change. The Meta-Indaba is the recurring practice that tests this: the community examines its own foundations, names meeting points and gaps, and revises what it holds.
 
-What remains to be developed — what kind of community we are inviting people to join, what conditions make intellectual vulnerability possible, how authentic intellectual movement is distinguished from performative open-mindedness, and the other standing questions — is recorded in `OPEN-QUESTIONS.md`, not settled here.
+What remains to be developed — what kind of community we are inviting people to join, what conditions make intellectual vulnerability possible, how authentic intellectual movement is distinguished from performative open-mindedness — together with the operational questions the project has not yet answered (bad faith, boundaries, cultural accountability, AI mediation, measurement, privacy, persistent differences, and how town-hall speaking opportunities are allocated) is recorded in `OPEN-QUESTIONS.md`, not settled here.
 
 ## 12. Candidate philosophical language
 
@@ -169,6 +179,8 @@ These formulations have resonated during development. They are candidates for th
 > The purpose of conversation is not to make everyone think alike, but to make it possible for all of us to think more deeply.
 
 > You are welcome as you are, free to become something different, and not required to know in advance what that something will be.
+
+> We value the person, take their ideas seriously, and remain free to evaluate those ideas honestly.
 
 ## An overarching thought
 
