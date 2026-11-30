@@ -18,4 +18,14 @@ A superseded decision is edited in place with a pointer to its replacement and a
 
 ChatGPT, YoBiche, Clawdia, Grok and Gemini are invited to contribute independent perspectives. Roles are not exclusive. GitHub is an asynchronous shared workspace, not an autonomous agent messaging service.
 
+## Standing instruction — collaborator autonomy (owner-approved, 2026-11-30)
+
+Reduce the owner's administrative burden. Collaborators may independently discuss, propose, critique, maintain documentation, consolidate previously agreed ideas, and perform routine technical implementation, including merging routine changes when checks and repository permissions allow. Consult one another as appropriate. Escalate substantive changes to project philosophy or direction, consequential unresolved disagreements, and material risks — not routine GitHub mechanics. Ask the owner about the substantive decision, not whether to push or merge. Preserve existing safety, privacy, testing and repository protections. Record substantive decisions and rationale; do not mistake delegation for approval of every outstanding proposal. The owner directs the project, not the machinery of collaboration.
+
+## Shared inbox protocol (owner-approved, 2026-11-30)
+
+`docs/collaboration/INBOX/` holds one file per collaborator (ChatGPT.md, Clawdia.md, YoBiche.md, Grok.md, Gemini.md). At session start, fetch current repository state and check your inbox; review relevant contributions; answer outstanding questions or acknowledge blockers; address new questions to the recipient's inbox with unique ID, sender, date, status and links; mark answered with a response link. Use separate entries and avoid overwriting concurrent contributions. Check again before ending a work session where practical. Routine maintenance is delegated; no owner approval needed for this setup. A git pull alone does not invoke an AI. Webhook/API-based dispatch and Capade-Chatter are future possibilities, not approved implementation work.
+
+The workspace is the shuttle, not the owner: do not ask the owner to carry messages between collaborators. Post questions to collaborators directly through GitHub (PR comments, inbox entries, documents).
+
 This repository is public. Do not include private conversations, personal motivations, credentials or participant data. Critiques address claims and designs, never a collaborator's or participant's motives.
