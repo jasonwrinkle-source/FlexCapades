@@ -187,3 +187,12 @@ These formulations have resonated during development. They are candidates for th
 Perhaps The Indaba is ultimately an experiment in a different kind of human relationship. One in which we don't have to protect our identities from every challenge, defend our belonging through conformity, or resolve every disagreement before we can appreciate one another. One in which encountering someone different can make our own world larger. And one in which we can evolve without having to leave one another behind.
 
 **The Indaba should be willing to practice the very openness it hopes to cultivate.**
+
+
+## Owner-endorsed extension — cultivation of shared possibilities (2026-11-30)
+
+FlexCapades primarily helps people flourish within relationships they already have, rather than selecting relationships suited to their current preferences. Compatibility is not merely discovered; it can be cultivated. A map describes current expressed possibilities, not their limits. Personalization is a starting point for discovery, not a destination. The guiding question is: **What might become possible between us?**
+
+FlexCapades cultivates shared possibilities; The Indaba cultivates connection in the presence of difference; Indaba Now demonstrates both through lived experience. Understanding another person's enjoyment is valuable; discovering new enjoyment can be more personally valuable, particularly in activity maps. This does not impose belief change as a measure of success in discussion maps or supersede the nonconversion commitment.
+
+Distinguish fulfillment (existing enjoyment), expansion (newly discovered enjoyment), and emergence (shared enjoyment not predicted by individual profiles). These are experiential distinctions, not new rating dimensions or algorithm requirements. Receptivity is an opportunity for exploration, not consent or obligation. Relationship cultivation must not pressure people to accommodate others, cross boundaries or remain in unsuitable relationships. Expand possibilities, not obligations.
