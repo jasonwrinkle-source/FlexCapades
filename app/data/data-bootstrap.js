@@ -33553,6 +33553,19 @@ var sxScribeTargets = {
                 note: (story, single) => sxScribeIsDiscussion() && story ? "AI-agnostic discussion prompt generated from the selected profile data." : story ? "AI-agnostic story prompt generated from the selected profile data." : `AI-agnostic play guide generated from ${single ? "the loaded profile" : "the current Group and negotiation checklist"}.`
             }
         };
+        // One-line expectation for each operation, shown under both
+        // operation choosers (Scribe and Scene Setter) so the user
+        // knows what a choice will produce before picking it
+        // (2026-11-29, Jason's ruling).
+        function sxOperationExpectationText(op, castCount) {
+            const minusName = castCount >= 3 ? "Polylectic" : "Indaba";
+            return {
+                cross: "Communion (⋈) — built from the connection between the profiles: complementary fits and shared ground, woven together.",
+                straight: "Common ground (⊙) — only the overlap: what every profile holds in common, sequenced to discover agreement.",
+                minus: `${minusName} (⊖) — built from the sharpest differences: each side in its strongest form, working toward consensus.`,
+                full_arc: "Full arc (⋈⊙⊖) — all three movements in sequence: connection, common ground, then the differences."
+            }[op] || "";
+        }
         function sxScribeTargetInfo(target) {
             return sxScribeTargets[target] || sxScribeTargets.grok;
         }
@@ -36129,6 +36142,8 @@ var sxExpandHold = null;
             c && (c.disabled = !1),
             l && (l.textContent = "Prompt"), kg.open && sxCloseModalDialog(kg),
             Sg.open && sxCloseModalDialog(Sg), Oc.open && sxCloseModalDialog(Oc), jc.open && sxCloseModalDialog(jc), sxOpenModalDialog(Bc);
+            const opHelpEl = e.byId("scribeOperationHelp");
+            opHelpEl && (opHelpEl.textContent = sxOperationExpectationText(scribeOperation, t.length));
         }
         // Scene Setter -> Scribe handoff (feature pack 10e calls
         // this): the Setter's guide enters Scribe as an optional
@@ -36143,11 +36158,19 @@ var sxExpandHold = null;
         // inside it (owner cold-open, 2026-11-29). Validation runs
         // first, so a failed handoff never strands the user
         // viewless.
-        window.__sxSendGuideToScribe = function(ids, text, origin) {
+        window.__sxSendGuideToScribe = function(ids, text, origin, operation) {
             const t = (Array.isArray(ids) ? ids : []).filter(e => vt[e]);
             if (!t.length || !String(text || "").trim()) return !1;
             const ta = e.byId("scribeGuideBrief");
             ta && (ta.value = String(text), ta.dataset.origin = String(origin || ""));
+            // Handoff coherence (2026-11-29, Jason's ruling): the
+            // Setter's operation pre-selects the same operation in
+            // Scribe. Checking the radio before sxOpenScribeChoice is
+            // enough - it adopts the checked radio as its operation.
+            if ([ "cross", "straight", "minus", "full_arc" ].includes(operation || "")) {
+                const radio = document.querySelector(`input[name="scribeOperation"][value="${operation}"]`);
+                radio && (radio.checked = !0);
+            }
             const nd = e.byId("negotiationDialog");
             nd && sxCloseModalDialog(nd);
             return sxOpenScribeChoice(t), !0;
@@ -36617,6 +36640,8 @@ var sxExpandHold = null;
             r.addEventListener("change", () => {
                 if (r.checked) {
                     scribeOperation = r.value;
+                    const opHelp = e.byId("scribeOperationHelp");
+                    opHelp && (opHelp.textContent = sxOperationExpectationText(scribeOperation, (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]).length));
                     const briefEl = e.byId("sceneBrief");
                     if (briefEl && !briefEl.hidden) {
                         const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]);
@@ -36633,7 +36658,7 @@ var sxExpandHold = null;
             const ids = String(e.byId("negotiationDialog")?.dataset.participants || "").split(",").filter(Boolean);
             if (ids.length < 2) return;
             const st = sxSceneCastPrefs(ids), tg = ev.target, isNegotiationLength = "setterNegotiationLength" === tg.id || "setterNegotiationLengthUnit" === tg.id;
-            if ("setterLength" === tg.id) st.length = String(tg.value || "5").trim() || "5"; else if ("setterLengthUnit" === tg.id) st.lengthUnit = String(tg.value || "paragraphs"); else if ("setterDetailLevel" === tg.id) st.detail = String(tg.value || "balanced"); else if ("setterNegotiationLength" === tg.id) st.negotiationLength = String(tg.value || "1").trim() || "1"; else if ("setterNegotiationLengthUnit" === tg.id) st.negotiationLengthUnit = String(tg.value || "pages"); else return;
+            if ("setterLength" === tg.id) st.length = String(tg.value || "5").trim() || "5"; else if ("setterLengthUnit" === tg.id) st.lengthUnit = String(tg.value || "paragraphs"); else if ("setterDetailLevel" === tg.id) st.detail = String(tg.value || "balanced"); else if ("setterNegotiationLength" === tg.id) st.negotiationLength = String(tg.value || "1").trim() || "1"; else if ("setterNegotiationLengthUnit" === tg.id) st.negotiationLengthUnit = String(tg.value || "pages"); else if ("setterOperation" === tg.name) st.operation = String(tg.value || ""); else return;
             sxStoreSceneGuide(ids), isNegotiationLength ? e.byId("negotiationGuideStatus") && (e.byId("negotiationGuideStatus").textContent = sxSetterIsModeration() ? "Discussion agreement length saved." : "Negotiation guide length saved.") : e.byId("negotiationCopyStatus") && (e.byId("negotiationCopyStatus").textContent = sxSetterIsModeration() ? "Discussion plan settings saved." : "Play guide settings saved.");
         }), 
         e.byId("copyScenePrompt") && e.byId("copyScenePrompt").addEventListener("click", async function() {
@@ -36759,7 +36784,8 @@ var Au = new Map;
                 lengthUnit: "paragraphs",
                 detail: "balanced",
                 negotiationLength: "1",
-                negotiationLengthUnit: "pages"
+                negotiationLengthUnit: "pages",
+                operation: ""
             });
             const n = Au.get(t);
             return e.forEach(e => {
@@ -37062,12 +37088,50 @@ var Au = new Map;
         // negotiation handler starts with - read the dialog's
         // participant ids and re-render the stored documents when a
         // pair is selected.
+        // Setter operations (2026-11-29, Jason's ruling): the Setter
+        // mirrors Scribe's four operations. The operation shapes the
+        // AI conversation guides (framing + timed-plan format); the
+        // deterministic negotiation guide document is the record and
+        // stays invariant. Defaults preserve the historical frames -
+        // play genre runs Communion, moderation runs Indaba - so a
+        // cast that never touches the chooser gets byte-identical
+        // prompts: the framing section is only added, and the format
+        // only swapped, for a non-default operation.
+        function sxSetterOperationDefault() {
+            return sxSetterIsModeration() ? "minus" : "cross";
+        }
+        function sxSetterOperation(ids) {
+            const op = String(sxSceneCastPrefs(ids).operation || "");
+            return [ "cross", "straight", "minus", "full_arc" ].includes(op) ? op : sxSetterOperationDefault();
+        }
+        window.__sxSetterOperation = function() {
+            return sxSetterOperation(setterParticipantIds());
+        };
+        function sxSetterOperationFraming(ids) {
+            const op = sxSetterOperation(ids);
+            if (op === sxSetterOperationDefault()) return "";
+            return {
+                cross: "OPERATION — COMMUNION (⋈): Build this plan around the connection between the participants: where their positions mesh, what each brings that complements the other, and the shared ground they already stand on. Differences are context, not the subject; name them only where they bear on the connection.",
+                straight: "OPERATION — COMMON GROUND (⊙): Build this plan as a search for agreement. Sequence it from the most-shared ground toward the least: surface candidate agreements early, test each one explicitly (do we actually agree on this?), and park every divergence in a named 'not this conversation' list instead of arguing it. The plan succeeds if it ends with agreements the participants have actually found and confirmed. Do not manufacture consensus where none is recorded; if the shared ground is thin, the plan says so and works with what is there.",
+                minus: "OPERATION — INDABA (⊖): Build this guide around the differences: the discuss-first clashes and the places where the participants' positions pull apart. Give each side its strongest form, schedule the hard conversations explicitly with check-ins around them, and treat agreement as something discovered through the differences, not assumed before them. Every binding limit still binds, exactly as recorded.",
+                full_arc: "OPERATION — FULL ARC (⋈⊙⊖): Build this plan as a journey in three movements, in order: (1) connection — where the participants mesh and what they share; (2) common ground — the agreements they can confirm together; (3) differences — the divergences, each in its strongest form. Close by returning to what the journey established: what is agreed, what remains open, and what happens next. Keep the movements distinct and in sequence."
+            }[op] || "";
+        }
+        function sxSetterPlanFormat(ids, kind) {
+            const op = sxSetterOperation(ids), mod = sxSetterIsModeration();
+            if (mod) return { cross: SX_COMMUNION_PLAN_FORMAT, straight: SX_COMMON_GROUND_PLAN_FORMAT, minus: SX_DISCUSSION_PLAN_FORMAT, full_arc: SX_FULL_ARC_PLAN_FORMAT }[op];
+            if ("talk" === kind) return { cross: SX_NEGOTIATION_DISCUSSION_FORMAT, straight: SX_COMMON_GROUND_PLAN_FORMAT, minus: SX_NEGOTIATION_DISCUSSION_FORMAT, full_arc: SX_NEGOTIATION_DISCUSSION_FORMAT }[op];
+            return { cross: SX_PLAY_GUIDE_FORMAT, straight: SX_COMMON_GROUND_PLAN_FORMAT, minus: SX_PLAY_GUIDE_FORMAT, full_arc: SX_PLAY_GUIDE_FORMAT }[op];
+        }
         function playGuidePromptText() {
-            const t = e.byId("negotiationPanel"), x = [ setterPhaseSection(), setterDetailsSection() ].filter(Boolean).join("\n");
-            return (t?.dataset.copy || "") + (x ? "\n" + x : "") + "\n\n" + (sxSetterIsModeration() ? SX_DISCUSSION_PLAN_FORMAT : SX_PLAY_GUIDE_FORMAT);
+            const t = e.byId("negotiationPanel"), x = [ setterPhaseSection(), setterDetailsSection() ].filter(Boolean).join("\n"), ids = setterParticipantIds(), framing = sxSetterOperationFraming(ids);
+            return (t?.dataset.copy || "") + (x ? "\n" + x : "") + (framing ? "\n\n" + framing : "") + "\n\n" + sxSetterPlanFormat(ids, "guide");
         }
         window.__sxPlayGuidePromptText = playGuidePromptText;
 var SX_DISCUSSION_PLAN_FORMAT = [ "STRUCTURED DISCUSSION PLAN FORMAT — REQUIRED", "End your answer with a timed discussion plan in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start of the discussion, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned discussion length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Position statements; Rebuttal; Cross-examination; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each side states its position in two minutes, uninterrupted.", "[05:00-20:00] Position statements — The strongest form of each position, with its reasons.", "[20:00-25:00] Synthesis — Where the positions agree, where they part, and what follows.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+var SX_COMMUNION_PLAN_FORMAT = [ "STRUCTURED COMMUNION PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we mesh; Complementary strengths; Shared ground; Shared curiosities; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant says what they hope this conversation finds, uninterrupted.", "[05:00-20:00] Where we mesh — Walk the ground the participants already share, strongest overlaps first.", "[20:00-25:00] Synthesis — What the connection established, and what it makes possible next.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+var SX_COMMON_GROUND_PLAN_FORMAT = [ "STRUCTURED COMMON-GROUND PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we agree; Candidate agreements; Testing the agreement; Parked for later; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Sequence from the most-shared ground toward the least, and end with a Closing step that reads the found agreements back. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant names the agreement they most hope to find, uninterrupted.", "[05:00-20:00] Candidate agreements — Put each candidate agreement on the table, strongest shared ground first.", "[20:00-25:00] Closing — Read the confirmed agreements back; list what was parked for later.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+var SX_FULL_ARC_PLAN_FORMAT = [ "STRUCTURED FULL-ARC PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we mesh; Common ground; Where we differ; Cross-examination; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Run the movements in order — connection, then common ground, then differences — and end with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant states where they are starting from, uninterrupted.", "[05:00-15:00] Where we mesh — The connection: complementary fits and shared ground.", "[15:00-25:00] Where we differ — The divergences, each in its strongest form.", "[25:00-30:00] Synthesis — What the journey established: agreed, open, and next.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
 var SX_PLAY_GUIDE_FORMAT = [ "STRUCTURED PLAY GUIDE FORMAT — REQUIRED (Scene Sentinel Way B standard, guide-1106-0847)", "End your answer with a timed play guide in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start of the scene, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned scene length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Warm-up; Negotiation check; Bondage; Impact play; Sensation play; Teasing & denial; Oral; Manual stimulation; Penetrative sex; Orgasm control; Roleplay; Service; Worship; Free play; Aftercare; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with an Aftercare step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed guide as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the guide.", "Example:", "[00:00-05:00] Warm-up — Slow massage and teasing, building touch gradually.", "[05:00-20:00] Impact play — Flogging, starting light and checking in before building.", "[20:00-25:00] Aftercare — Water, blanket, quiet cuddling.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
 
         // Negotiation guide BYOK prompts (2026-11-28, queue item 54).
@@ -37093,16 +37157,18 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                 parts.push("", "DISCUSS FIRST — GREEN / RED CLASHES (each one is an explicit negotiation point in the plan — an open question to talk through, never assumed consent, never a planned action): " + (data.discuss.length ? data.discuss.map(x => `- ${x}`).join(" ") : "none found"));
                 data.safewords && parts.push("", "SAFEWORDS + STOP SIGNALS (state exactly as agreed): " + data.safewords);
             }
+            const opFraming = sxSetterOperationFraming(ids);
+            if (opFraming) parts.push("", opFraming);
             if (mod) {
                 if (ids.length >= 2) {
                     const m = sxSetterModerationData(ids);
                     parts.push("", sxGroundRulesBlock(m));
                 }
                 parts.push("", "Write the complete, timed discussion plan now in the EXACT required format specified above.");
-                return parts.join(" ") + "\n\n" + SX_DISCUSSION_PLAN_FORMAT;
+                return parts.join(" ") + "\n\n" + sxSetterPlanFormat(ids, "talk");
             }
             parts.push("", "Write the complete, timed negotiation discussion plan now in the EXACT required format specified above.");
-            return parts.join(" ") + "\n\n" + SX_NEGOTIATION_DISCUSSION_FORMAT;
+            return parts.join(" ") + "\n\n" + sxSetterPlanFormat(ids, "talk");
         }
         window.__sxNegotiationDiscussionPlanPromptText = negotiationDiscussionPlanPromptText;
         function negotiationReadablePromptText() {
@@ -37271,7 +37337,18 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
         // for the on-screen panel, instead of Fu recomputing the
         // full match a second time to rebuild the same documents.
         // Other callers pass nothing and Fu computes it, as before.
+        function sxSyncSetterOperationChooser(ids) {
+            const field = e.byId("setterOperationField");
+            if (!field) return;
+            const op = sxSetterOperation(ids), radio = field.querySelector(`input[name="setterOperation"][value="${op}"]`);
+            if (radio) radio.checked = true;
+            const minusLabel = e.byId("setterOpMinusLabel");
+            if (minusLabel) minusLabel.textContent = `${ids.length >= 3 ? "Polylectic" : "Indaba"} (⊖)`;
+            const exp = e.byId("setterOperationExpectation");
+            if (exp) exp.textContent = sxOperationExpectationText(op, ids.length);
+        }
         function sxStoreSceneGuide(t, precomputed, precomputedMod) {
+            sxSyncSetterOperationChooser(t);
             // Moderation branch (2026-11-16): on a vanilla skin the
             // stored documents are a discussion-moderation plan + a
             // discussion agreement, built from the pole stances. The
