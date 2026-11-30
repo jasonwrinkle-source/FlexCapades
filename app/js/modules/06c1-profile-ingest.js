@@ -184,6 +184,7 @@
             // being dropped as unrecognized (item 68).
             sxMigrateQuantaRenameKeys(e, r);
             sxMigrateMatterPoleRenames(e, r);
+            sxMigrateQuestCoherenceShapes(e, r);
             Object.keys(e.ratings).forEach(k => {
                 if (!isCatId(k) && !isSubId(k) && !r.has(k)) noteDropped(k, "ratings", e.ratings[k]),
                 delete e.ratings[k];
@@ -233,6 +234,68 @@
         // only when the topic is a current topic (in r); a value
         // already stored under the new key wins, mirroring
         // sxMigrateQuantaRenameKeys above.
+        // Quest rating-coherence shapes (owner order 2026-11-30,
+        // implementing the Quest audit fixes; the stored-profile path
+        // runs the same transforms as its v2 -> v3 step in
+        // 09-profile-storage.js). Three line topics became triangles:
+        // a stored line position converts to pole weights exactly (a
+        // position is an adjacent mix of the three poles). Teaching
+        // and Moral dilemmas became give/receive pairs: a single
+        // number lands on both flanks. The Phones and Character death
+        // singles were replaced by multi-pole topics whose scales
+        // cannot carry the old number, so those ratings are dropped
+        // here (they return as unrated, not converted).
+        function sxMigrateQuestCoherenceShapes(e, r) {
+            if (!e || !e.ratings || "object" != typeof e.ratings) return;
+            var skin = String((e.skin || "")).toLowerCase();
+            if (!skin) {
+                try { skin = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+            }
+            if (skin && skin !== "questcapades") return;
+            var lineTopics = {
+                xqu0080: ["the-point", "incidental", "a-tool"],
+                xqu0081: ["xp-based", "milestone-based", "skill-based"],
+                xqu0082: ["optimised", "expressive", "balanced"]
+            };
+            var lineToWeights = function (val, keys) {
+                var p = Math.max(-100, Math.min(100, Math.round(Number(val) || 0)));
+                var w = {};
+                if (p >= 0) { w[keys[0]] = 0; w[keys[1]] = 100 - p; w[keys[2]] = p; }
+                else { w[keys[0]] = -p; w[keys[1]] = 100 + p; w[keys[2]] = 0; }
+                return w;
+            };
+            ["xqu0063", "xqu0032"].forEach(function (tid) {
+                if (r && !r.has(tid)) return;
+                delete e.ratings[tid];
+            });
+            ["xqu0064", "xqu0044"].forEach(function (tid) {
+                if (r && !r.has(tid)) return;
+                if (typeof e.ratings[tid] === "number") {
+                    e.ratings[tid] = { give: e.ratings[tid], receive: e.ratings[tid] };
+                }
+            });
+            Object.keys(lineTopics).forEach(function (tid) {
+                if (r && !r.has(tid)) return;
+                var entry = e.ratings[tid];
+                if (!entry || "object" != typeof entry) return;
+                var keys = lineTopics[tid];
+                if (Number.isFinite(Number(entry.line))) {
+                    var w = lineToWeights(entry.line, keys);
+                    delete entry.line;
+                    Object.keys(w).forEach(function (k) { entry[k] = w[k]; });
+                }
+                ["advocacy", "receptivity"].forEach(function (flank) {
+                    var f = entry[flank];
+                    if (!f || "object" != typeof f) return;
+                    if (!Number.isFinite(Number(f.line))) return;
+                    var fw = lineToWeights(f.line, keys);
+                    delete f.line;
+                    Object.keys(fw).forEach(function (k) {
+                        if (!Object.prototype.hasOwnProperty.call(f, k)) f[k] = fw[k];
+                    });
+                });
+            });
+        }
         function sxMigrateMatterPoleRenames(e, r) {
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
             var skin = String((e.skin || "")).toLowerCase();

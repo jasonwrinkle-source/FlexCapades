@@ -7,7 +7,7 @@ __sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 2;
+  var PROFILE_STORAGE_VERSION = 3;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -67,6 +67,72 @@ __sxInit(function () {
           });
         });
         payload.v = 2;
+      }
+      if (v === 2) {
+        // v2 -> v3: Quest rating-coherence shapes (owner order
+        // 2026-11-30, implementing the Quest audit fixes). Three line
+        // topics became triangles (Loot, Advancement, Build
+        // optimisation — the last also reordered, which a bare line
+        // position cannot survive); Teaching and Moral dilemmas became
+        // give/receive pairs; the Phones and Character death singles
+        // were replaced by multi-pole topics whose scales cannot carry
+        // the old single number, so those two ratings retire to
+        // unrated. A line position converts to pole weights exactly:
+        // a position is an adjacent mix of the three poles. The import
+        // path runs the same transforms in
+        // sxMigrateQuestCoherenceShapes. Pre-rename Quanta profiles
+        // are skipped — their xqu keys are not Quest topics.
+        var lineTopics = {
+          xqu0080: ["the-point", "incidental", "a-tool"],
+          xqu0081: ["xp-based", "milestone-based", "skill-based"],
+          xqu0082: ["optimised", "expressive", "balanced"]
+        };
+        var pairTopics = ["xqu0064", "xqu0044"];
+        var retireTopics = ["xqu0063", "xqu0032"];
+        var lineToWeights = function (val, keys) {
+          var p = Math.max(-100, Math.min(100, Math.round(Number(val) || 0)));
+          var w = {};
+          if (p >= 0) { w[keys[0]] = 0; w[keys[1]] = 100 - p; w[keys[2]] = p; }
+          else { w[keys[0]] = -p; w[keys[1]] = 100 + p; w[keys[2]] = 0; }
+          return w;
+        };
+        var convertEntry = function (entry, keys) {
+          if (!entry || typeof entry !== "object") return entry;
+          if (Number.isFinite(Number(entry.line))) {
+            var w = lineToWeights(entry.line, keys);
+            delete entry.line;
+            Object.keys(w).forEach(function (k) { entry[k] = w[k]; });
+          }
+          ["advocacy", "receptivity"].forEach(function (flank) {
+            var f = entry[flank];
+            if (!f || typeof f !== "object") return;
+            if (!Number.isFinite(Number(f.line))) return;
+            var fw = lineToWeights(f.line, keys);
+            delete f.line;
+            Object.keys(fw).forEach(function (k) {
+              if (!Object.prototype.hasOwnProperty.call(f, k)) f[k] = fw[k];
+            });
+          });
+          return entry;
+        };
+        var profiles3 = payload.profiles || {};
+        Object.keys(profiles3).forEach(function (pid) {
+          var prof = profiles3[pid];
+          if (!prof || typeof prof !== "object") return;
+          if (String(prof.skin || "").toLowerCase() === "quantacapades") return;
+          var ratings = prof.ratings;
+          if (!ratings || typeof ratings !== "object") return;
+          retireTopics.forEach(function (tid) { delete ratings[tid]; });
+          pairTopics.forEach(function (tid) {
+            if (typeof ratings[tid] === "number") {
+              ratings[tid] = { give: ratings[tid], receive: ratings[tid] };
+            }
+          });
+          Object.keys(lineTopics).forEach(function (tid) {
+            if (ratings[tid]) ratings[tid] = convertEntry(ratings[tid], lineTopics[tid]);
+          });
+        });
+        payload.v = 3;
       }
       v = payload.v;
     }
