@@ -1,4 +1,5 @@
 const { test, expect } = require("./fixtures");
+const path = require("path");
 const { openApp } = require("./helpers");
 
 // Squad 9 — Scene Setter -> Scribe guide brief (2026-11-29).
@@ -16,9 +17,12 @@ const { openApp } = require("./helpers");
 // prompt is unchanged. The Setter's own guide is never moved.
 //
 // These tests pin the DOM surface and the bridge's guard contract.
-// The success path needs a loaded profile cast (vt), which the fleet
-// boot state does not provide; it is covered by the bridge's own
-// cast/text validation plus manual verification.
+// S9-04 imports the Adam Peasant fixture (the S1 pattern) to give
+// the bridge a real cast, and pins the view-switch behaviour: the
+// Setter is an app view and the view manager does not hide sibling
+// views on open, so the handoff must close the Setter view itself -
+// left open, Scribe renders stacked inside it (owner cold-open,
+// 2026-11-29).
 
 test.describe("Squad 9 — Setter guide brief for Scribe", () => {
   test("S9-01 brief field and Send to Scribe action exist in the shell", async ({ page }) => {
@@ -69,5 +73,38 @@ test.describe("Squad 9 — Setter guide brief for Scribe", () => {
       return { status: status ? status.textContent : "" };
     });
     expect(out.status).toMatch(/No guide to send yet/);
+  });
+
+  test("S9-04 handoff closes the Setter view and opens Scribe full-view with the brief loaded", async ({ page }) => {
+    await openApp(page, "#app/map");
+    const fixture = path.join(__dirname, "..", "fixtures", "adam-peasant.sexcapades.json");
+    await page.locator("#fileInput").setInputFiles(fixture);
+    await expect(page.locator("[data-profile-label]", { hasText: "Adam Peasant" })).toBeVisible({ timeout: 20000 });
+    const out = await page.evaluate(() => {
+      const tab = document.querySelector("button.profile-tab-button[data-view]");
+      const id = tab ? tab.dataset.view : null;
+      if (!id) return { setupFailed: true };
+      window.__sxDialog.openById("negotiationDialog");
+      const setterOpenBefore = !document.getElementById("negotiationDialog").hidden;
+      const ok = window.__sxSendGuideToScribe([id], "GUIDE TEXT FOR TEST", "Play Guide");
+      return {
+        setupFailed: false,
+        setterOpenBefore,
+        ok,
+        setterHiddenAfter: document.getElementById("negotiationDialog").hidden,
+        scribeOpenAfter: !document.getElementById("scribeChoiceDialog").hidden,
+        briefValue: document.getElementById("scribeGuideBrief").value,
+        briefOrigin: document.getElementById("scribeGuideBrief").dataset.origin || "",
+        activeView: document.body.dataset.sxView || ""
+      };
+    });
+    expect(out.setupFailed).toBe(false);
+    expect(out.setterOpenBefore).toBe(true);
+    expect(out.ok).toBe(true);
+    expect(out.setterHiddenAfter).toBe(true);
+    expect(out.scribeOpenAfter).toBe(true);
+    expect(out.briefValue).toBe("GUIDE TEXT FOR TEST");
+    expect(out.briefOrigin).toBe("Play Guide");
+    expect(out.activeView).toBe("scribe");
   });
 });

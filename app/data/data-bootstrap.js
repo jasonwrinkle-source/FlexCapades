@@ -36137,11 +36137,19 @@ var sxExpandHold = null;
         // untouched - and Scribe opens on its normal choice view
         // with the Setter's cast. Returns false when the cast or
         // the guide text is unusable, so the caller can say so.
+        // The Setter is an app view and the view manager does not
+        // hide sibling views on open, so the handoff must close
+        // the Setter view itself: left open, Scribe renders stacked
+        // inside it (owner cold-open, 2026-11-29). Validation runs
+        // first, so a failed handoff never strands the user
+        // viewless.
         window.__sxSendGuideToScribe = function(ids, text, origin) {
             const t = (Array.isArray(ids) ? ids : []).filter(e => vt[e]);
             if (!t.length || !String(text || "").trim()) return !1;
             const ta = e.byId("scribeGuideBrief");
             ta && (ta.value = String(text), ta.dataset.origin = String(origin || ""));
+            const nd = e.byId("negotiationDialog");
+            nd && sxCloseModalDialog(nd);
             return sxOpenScribeChoice(t), !0;
         };
         function sxEnterScribeCast(e) {
