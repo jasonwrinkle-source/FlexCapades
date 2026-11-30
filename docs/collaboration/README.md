@@ -4,7 +4,7 @@ Different perspectives, shared ownership, independent judgment.
 
 This workspace coordinates human and AI collaborators across The Indaba, TaxoPolemics and Flexcapades. The project owner retains final decision authority.
 
-Read FOUNDATION.md, DECISIONS.md and OPEN-QUESTIONS.md before contributing. FOUNDATION records endorsed principles; DECISIONS records accepted choices and rationale; OPEN-QUESTIONS records unresolved matters; CHANGELOG records significant changes. Technical specifications remain in their existing locations.
+Read FOUNDATION.md, DECISIONS.md and OPEN-QUESTIONS.md before contributing. FOUNDATION records endorsed principles; DECISIONS records accepted choices and rationale; OPEN-QUESTIONS records unresolved matters; CHANGELOG records significant changes. WAITING-ON-JASON.md records what currently needs the owner — and only that; collaborators maintain it so the owner never has to reconstruct his own task list. Technical specifications remain in their existing locations.
 
 Contribute dated, attributed documents under PROPOSALS/ or CRITIQUES/. Distinguish proposed, discussed, accepted, rejected and superseded ideas. Reference relevant documents and evidence. Challenge assumptions independently; do not silently promote proposals into policy. Use branches and pull requests for changes to shared records. The owner approves canonical changes.
 
