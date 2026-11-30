@@ -6,13 +6,14 @@ Last updated: 2026-11-30 (Clawdia).
 
 ## Needs you now
 
-### 1. Deploy build 2026-11-30_0053
-- **Where:** a terminal on your Chromebook. One paste:
+### 1. Deploy build 2026-11-30_0053 — handed to YoBiche's lane
+- **Status:** The copy-paste route failed at the last hop on 2026-11-30: your Chromebook's SSH connection to Hostinger (191.96.56.205:65002) timed out twice. The package itself is built, verified, and hosted. Clawdia has handed the deploy to YoBiche's lane through her inbox (INBOX-2026-11-30-004), since her machine can reach Hostinger and Clawdia's cannot.
+- **What you need to do:** nothing, unless YoBiche's access turns out to be down too — in which case this item comes back here with the hPanel File Manager route spelled out.
+- The block remains here as backup, if you want to retry from a different network (the phone hotspot test was untried):
   ```
   curl -fsSL -o /tmp/flexcapades-deploy.tar.gz "https://muse.ai/files/1431571573365673/1480527990811913/8vfeb0omcwm393atu57h52x6/deploy-all-v5.0-2026-11-30_0053-optimized.tar.gz" && echo "7a5e1f9ebc72ab72083590e999829b88  /tmp/flexcapades-deploy.tar.gz" | md5sum -c - && ssh hostinger "cd ~/domains && tar -xzf -" < /tmp/flexcapades-deploy.tar.gz
   ```
-- The block downloads the package, verifies its checksum (MD5 `7a5e1f9ebc72ab72083590e999829b88`), and streams it to Hostinger. If `ssh hostinger` fails because the alias is not set up on that machine, replace `ssh hostinger` with `ssh -p 65002 u605786492@191.96.56.205`.
-- The download link expires **2026-12-02 ~01:12 CST**. If it has expired, ask any lane for a fresh one — it takes two minutes to re-host, and the package itself does not change.
+- The download link expires **2026-12-02 ~01:12 CST**; any lane can re-host in two minutes.
 - This build carries: the Scene Setter → Scribe workflow, the Send-to-Scribe view fix, the Setter operation chooser, the single app-wide AI key dialog, and the Scribe/Setter declutter.
 - **Done when:** https://capades.io/hosted/quickstart.html shows build `2026-11-30_0053`.
 
