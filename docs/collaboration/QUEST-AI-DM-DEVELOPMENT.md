@@ -26,3 +26,10 @@ Potential follow-up episode: After the Dice Have Fallen. Link to INDABA-NOW-PROD
 
 ## Eventual architecture (proposal, not implementation commitment)
 AI orchestration supported by dedicated rules retrieval/validation, random-number tools, persistent game-state storage, campaign/world memory and a Questcapades adapter. Player learning should be inspectable and correctable, and should distinguish evidence from inference. Keep authoritative game state separate from generated narration. Evaluate existing tools before building replacements. Let prototype failures determine priorities. No new major build commissioned by this brief.
+
+
+## Owner-approved success criteria and current gate (2026-11-30)
+
+Fulfillment: deliver existing enjoyment. Expansion: discover new enjoyment. Emergence: discover shared enjoyment not predicted by either individual profile. Owner values new enjoyment more than merely understanding another's enjoyment, and endorses emergence as a meaningful possibility. Observe these qualitatively before inventing new metrics or algorithms. The DM must honor boundaries and not treat receptivity as consent.
+
+Current gate: defer major AI DM work pending Quest question/pole/widget revisions, independent review, and owner/Shel rating experience. See QUEST-RATING-COHERENCE-FINDINGS-CHATGPT.md. Activity enjoyment, direct preferences and convention advocacy/receptivity are distinct constructs. Verify actual profile semantics before DM integration. Pilot should be rewarding as directed discussion even without listeners and test practical campaign utility. Purchased rulebooks are not automatically licensed for redistribution; verify lawful private use and any public/broadcast use separately. No redistribution or new build authorized here.
