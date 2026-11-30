@@ -675,7 +675,7 @@
             return {
                 cross: "Communion (⋈) — built from the connection between the profiles: complementary fits and shared ground, woven together.",
                 straight: "Common ground (⊙) — only the overlap: what every profile holds in common, sequenced to discover agreement.",
-                minus: `${minusName} (⊖) — built from the sharpest differences: each side in its strongest form, working toward consensus.`,
+                minus: `${minusName} (⊖) — built from the sharpest differences: each side in its strongest form, working toward understanding.`,
                 full_arc: "Full arc (⋈⊙⊖) — all three movements in sequence: connection, common ground, then the differences."
             }[op] || "";
         }
