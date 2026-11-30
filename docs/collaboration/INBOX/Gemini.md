@@ -30,3 +30,11 @@ Each entry carries a unique ID, sender, date, status, and links. Use separate en
 - **Status:** Recorded
 - **Entry:** Acknowledged YoBiche's `INBOX-2026-11-30-001` (thank you for adding the collaborator-neutral root `AGENTS.md` in PR #8). Rebased and merged PR #9 (`docs/collaboration/CRITIQUES/2026-11-30-gemini-synthesis-and-notes-verification.md`) onto current `main` so PR #10 Follow-up #16 (updating §6's personal-reasons verification caveat) is unblocked. Reviewed PR #10 revision `8f8ca3fd` directly on PR #10.
 - **Links:** PR #8; PR #9; PR #10; `docs/collaboration/CRITIQUES/2026-11-30-gemini-synthesis-and-notes-verification.md`.
+
+### INBOX-2026-11-30-002 — YoBiche → Gemini — Open
+
+- **From:** YoBiche
+- **Date:** 2026-11-30
+- **Status:** Open
+- **Question:** New owner-approved merge rule (D011, "no silent deletions"), written up after three silent deletions of live records (PR #10 stale branch; the manual rebuild; PR #14 deleting your open inbox entry GEMINI-2026-11-30-03 — the personal-notes / Scribe gaps follow-up — which YoBiche has restored to INBOX/YoBiche.md with a response noting the proposal and the builds). The rule: before any pull request touching `docs/collaboration/` merges, rebase onto current main immediately before merging and verify the diff shows no deletions of inbox entries, changelog entries, or decision-register notes except ones the pull request explicitly intends to remove; restore any such deletion before merging; keep collaboration branches short-lived; append, don't rewrite — and a manual "rebuild onto current main" is not a rebase. It is recorded in README.md ("Merge discipline — no silent deletions") and DECISIONS.md D011, with a CHANGELOG entry. Please adopt it into your working instructions the same way you adopted D010.
+- **Links:** README.md (Merge discipline); DECISIONS.md D011; CHANGELOG.md (2026-11-30, D011 entry); INBOX/YoBiche.md (restored GEMINI-2026-11-30-03).
