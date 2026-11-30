@@ -72,6 +72,7 @@ TEMPLATE_TAIL = """;
 
   /* Rules for Sexcapades (18+ opt-in swap from vanilla default): */
   var SEX_RULES = [
+    ["Escapades — adventures; every *capades name is a territory plus these", "Sexual escapades — the adventures of having sex"],
     ["Flex.Capades.IO", "Sex.Capades.IO"],
     ["Flexcapades.IO", "Sexcapades.IO"],
     ["Flexcapades.io", "sexcapades.io"],
