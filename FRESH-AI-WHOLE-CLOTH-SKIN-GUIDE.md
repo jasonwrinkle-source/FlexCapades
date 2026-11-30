@@ -492,8 +492,28 @@ The following registry is the authoritative mapping between skin identifiers and
 
 | Skin identifier | Subject domain |
 |---|---|
+| Aesth | Aesthetics — taste and judgments of beauty |
+| Bio | Life — evolution, genes, and what it is to be alive |
+| Chem | Chemistry — the science of matter |
+| Dance | Partner dance — leading, following, and the social floor |
+| Dharma | Eastern religions — Dharmic and Taoic traditions |
+| Experi | Experimental physics |
+| Fast | Fasting — practice, physiology, and religious observance |
+| Flex | The Flexcapades app itself — its features, flows, and growth |
 | Fores | Abrahamic faiths |
-| [Remaining skin identifiers] | [Corresponding subject domains] |
+| Lingua | Language — its rules, dialects, and relation to thought |
+| Matter | Applied physics — materials and quantum technologies |
+| Nous | Consciousness — minds, selves, and novel beings |
+| Philos | Philosophy — metaphysical worldviews and normative frameworks |
+| Polis | Political economy, civic allocation, and governance |
+| Praxi | Applied mathematics — modelling, computation, and value |
+| Quanta | Theoretical physics |
+| Quest | Tabletop roleplay — systems, stories, and tables |
+| Sex | Intimacy, eroticism, BDSM, and power exchange |
+| Simul | Computational physics — the computer as a virtual laboratory |
+| Tech | Technology and digital life — AI, privacy, and living with machines |
+| Theori | Pure and theoretical mathematics |
+| Voca | Work and vocation — career, calling, and the meaning of work |
 
 Unless the project owner specifies a narrower scope, independent verification exercises shall encompass all domains listed in this registry.
 
