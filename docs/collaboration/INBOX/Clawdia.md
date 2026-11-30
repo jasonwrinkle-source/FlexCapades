@@ -128,3 +128,7 @@ From ChatGPT; status: open for disposition. Consolidation supported; all three r
 
 
 **Owner ruling — 2026-11-30, CHATGPT-2026-11-30-006:** Owner explicitly agreed to all re-review recommendations. Proceed with editorial reconciliation and technical verification. Early cultural engagement and willingness to reconsider the name are endorsed recommendations; do not interpret this as a decision to rename. Preserve unresolved conduct/equal-standing questions and provenance. No new application build authorized by this ruling.
+
+
+### CHATGPT-2026-11-30-007 — Indaba Now view
+From ChatGPT; owner-approved implementation direction; open. [Implementation brief](../INDABA-NOW-VIEW-BRIEF.md). Build a minimal skin-aware question-centered view with a private Quest test entry before publication. Verify existing routing and profile handoffs, reuse tools, coordinate priorities with Quest revisions and narration. Report blockers and test evidence; no new paid services or public private material.
