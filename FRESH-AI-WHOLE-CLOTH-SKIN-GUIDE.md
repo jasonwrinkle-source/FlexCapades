@@ -486,5 +486,56 @@ separate step, done by the project owner.
 If a box is unchecked, fix it before delivering. Do not deliver a skin with an
 unchecked box and a note saying you will fix it later.
 
+## 8. Independent Research Scope and Domain Registry
+
+The following registry is the authoritative mapping between skin identifiers and their intended subject domains.
+
+| Skin identifier | Subject domain |
+|---|---|
+| Fores | Abrahamic faiths |
+| [Remaining skin identifiers] | [Corresponding subject domains] |
+
+Unless the project owner specifies a narrower scope, independent verification exercises shall encompass all domains listed in this registry.
+
+Skin identifiers and subject descriptions are provided solely to establish research scope. They must not be interpreted as endorsements of existing taxonomies, archetypes, ratings, or conclusions.
+
+Researchers must independently derive the intellectual structure of each domain without inspecting existing skin definitions or associated research.
+
+## 9. Non-Destructive Delivery and Research Isolation
+
+Independent research contributions must never overwrite existing skins, research documents, audits, or other researchers' contributions.
+
+Each research exercise shall use a unique identifier and an isolated directory:
+
+`independent-research/<provider>-<model>-<session-type>-<date>-<run-id>/`
+
+Where authenticated GitHub access is available, contributions should be submitted through a dedicated branch and pull request rather than committed directly to the main branch.
+
+Canonical deliverable filenames may be retained within the isolated directory.
+
+Each contribution shall include:
+
+- `PROVENANCE.md` — researcher identity, model, session type, date, prior exposure, and access limitations.
+- `METHODOLOGY.md` — independent research and verification procedures.
+- `INDEPENDENT-AUDIT.md` — findings, criticisms, and methodological recommendations.
+- `VALIDATION.md` — mathematical, structural, and citation verification results.
+- `skins/` — independently constructed skin definitions.
+- `research/` — supporting domain research.
+- `images/emblems/` — independently generated emblems.
+
+If repository write access is unavailable, the researcher shall provide an equivalent repository-ready package.
+
+## 10. Independence and Comparative Verification
+
+Before beginning substantive work, each researcher must declare any prior knowledge, conversation context, repository exposure, or other potential contamination.
+
+Independent researchers may access this guide and the authorized domain registry. Existing intellectual content and previous independent contributions must remain unexamined until the independent deliverables have been finalized.
+
+Researchers shall evaluate the methodology critically rather than assume its correctness.
+
+Disagreements, counterexamples, alternative taxonomies, mathematical concerns, and negative findings are legitimate and desirable research outcomes.
+
+Once independent deliverables have been finalized and preserved, a separately authorized comparative phase may examine convergence and divergence between independently produced results and existing project materials.
+
 ---
 *End of Guide 1.*
