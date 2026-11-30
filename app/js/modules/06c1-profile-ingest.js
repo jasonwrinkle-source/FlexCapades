@@ -268,7 +268,7 @@
                 if (r && !r.has(tid)) return;
                 delete e.ratings[tid];
             });
-            ["xqu0064", "xqu0044"].forEach(function (tid) {
+            ["xqu0064", "xqu0044", "xqu0041"].forEach(function (tid) {
                 if (r && !r.has(tid)) return;
                 if (typeof e.ratings[tid] === "number") {
                     e.ratings[tid] = { give: e.ratings[tid], receive: e.ratings[tid] };

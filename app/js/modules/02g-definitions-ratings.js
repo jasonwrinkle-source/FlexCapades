@@ -541,7 +541,13 @@
                 key: n,
                 mixed: p.mixed
             };
-            const fallbackColor = i.color || Ga.NO_CODE_COLOR;
+            // Literal, not Ga.NO_CODE_COLOR: in the paint-generator's
+            // assembled scope Ga is not always reachable, and a hub with
+            // no descriptor color and no hanky palette (a skin whose
+            // categories carry neither) crashed the map render on it
+            // (first hit wiring SageCapades, 2026-11-30). The value is
+            // Ga.NO_CODE_COLOR itself, "#78817e".
+            const fallbackColor = i.color || "#78817e";
             return {
                 glyph: _hubGlyph,
                 viewBox: _hubVb,

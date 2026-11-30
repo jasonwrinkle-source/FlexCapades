@@ -679,6 +679,31 @@ const he = "@@DATA:alias-tables.he@@";
                 color: "#8fb8e8",
                 glyph: '<path class="icon-glyph" d="M12 5.8L2.8 10.4 12 15l9.2-4.6z M6.6 12.7v4.1c0 1.5 2.4 2.7 5.4 2.7s5.4-1.2 5.4-2.7v-4.1 M21.2 10.4v5.4"/>'
             },
+            /* Flexcapades skin categories: Sagecapades (6). Wired live 2026-11-30 on the owner's order, after the package's academic review and acceptance. An indigo-to-sage ramp for the map of the AI models themselves. */
+            "Which model for which job": {
+                color: "#818cf8",
+                glyph: '<path class="icon-glyph" d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z M6.2 7.5l1.2 1.2 2-2.4"/>'
+            },
+            "Paying and access": {
+                color: "#38bdf8",
+                glyph: '<path class="icon-glyph" d="M12 3.5l7.5 3v5c0 4.6-3.2 7.6-7.5 9-4.3-1.4-7.5-4.4-7.5-9v-5z M9.3 12h5.4 M12 8.8v6.4 M10.2 10.6c.5-.5 1.1-.7 1.8-.7 1 0 1.9.6 1.9 1.4 0 2-3.8 1.2-3.8 3 0 .8.9 1.4 1.9 1.4.7 0 1.3-.2 1.8-.7"/>'
+            },
+            "Open and closed": {
+                color: "#2dd4bf",
+                glyph: '<path class="icon-glyph" d="M7 10.5V8a5 5 0 0 1 9.7-1.5 M5 10.5h14V21H5z M12 14.2v3"/>'
+            },
+            "Trust and truth": {
+                color: "#a3c14a",
+                glyph: '<path class="icon-glyph" d="M12 3v3 M5 6.5h14 M12 6.5v-3 M7.5 6.5L4.8 13a3.2 3.2 0 0 0 5.4 0z M16.5 6.5L13.8 13a3.2 3.2 0 0 0 5.4 0z M8.5 20.5h7 M12 16.5v4"/>'
+            },
+            "Loyalty and switching": {
+                color: "#e5c15c",
+                glyph: '<path class="icon-glyph" d="M4 8.5h13 M13.5 4.8L17.2 8.5l-3.7 3.7 M20 15.5H7 M10.5 11.8L6.8 15.5l3.7 3.7"/>'
+            },
+            "The assistant's role": {
+                color: "#f2a65a",
+                glyph: '<path class="icon-glyph" d="M12 3.5l2.1 4.9 5.3.5-4 3.6 1.2 5.2L12 14.9l-4.6 2.8 1.2-5.2-4-3.6 5.3-.5z"/>'
+            },
         };
 
         const me = e => `<path class="icon-glyph" d="${e}"/>`, fe = (e, t, n) => `<circle class="icon-glyph" cx="${e}" cy="${t}" r="${n}"/>`, ye = {

@@ -7,7 +7,7 @@ __sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 3;
+  var PROFILE_STORAGE_VERSION = 4;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -133,6 +133,27 @@ __sxInit(function () {
           });
         });
         payload.v = 3;
+      }
+      if (v === 3) {
+        // v3 -> v4: Quest Character voices & accents (xqu0041) became
+        // a give/receive pair (owner ruling 2026-11-30, ChatGPT's
+        // proposal adopted): a stored single number lands on both
+        // flanks, the same rule the v3 step applied to Teaching and
+        // Moral dilemmas. The import path runs the same transform in
+        // sxMigrateQuestCoherenceShapes. Pre-rename Quanta profiles
+        // are skipped — their xqu keys are not Quest topics.
+        var profiles4 = payload.profiles || {};
+        Object.keys(profiles4).forEach(function (pid) {
+          var prof4 = profiles4[pid];
+          if (!prof4 || typeof prof4 !== "object") return;
+          if (String(prof4.skin || "").toLowerCase() === "quantacapades") return;
+          var ratings4 = prof4.ratings;
+          if (!ratings4 || typeof ratings4 !== "object") return;
+          if (typeof ratings4.xqu0041 === "number") {
+            ratings4.xqu0041 = { give: ratings4.xqu0041, receive: ratings4.xqu0041 };
+          }
+        });
+        payload.v = 4;
       }
       v = payload.v;
     }
