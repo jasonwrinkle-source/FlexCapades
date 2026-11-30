@@ -1,7 +1,6 @@
 # Functional Specification — Academic Review of Whole-Cloth Skins
 
-> **Status:** DRAFT for the owner's ruling (2026-11-30). Filed in both repos as a draft (2026-11-30); the owner has not yet ruled on its open questions (§11).
-> Written by YoBiche at the owner's request: "create a Flex functional
+> **Status:** AGREED — the owner ruled on the §11 open questions (2026-11-30); see §11 for the rulings. Written by YoBiche at the owner's request: "create a Flex functional
 > specification for the 'academic' review whole-cloth of skins — assuming that even
 > makes much sense to do."
 > **Companions:** `FRESH-AI-WHOLE-CLOTH-SKIN-GUIDE.md` (how a fresh AI builds a
@@ -137,8 +136,9 @@ filename.
 ### 3.1 Who reviews
 
 An **independent reviewer**: an AI (or a person) who did **not** create the skin.
-In practice this is YoBiche, or another collaborator acting as the independent eye
-(the ChatGPT / Gemini pattern). The reviewer should be a different agent than the
+The default reviewer is Clawdia (owner-ruled 2026-11-30 — she has the tokens);
+another collaborator acts as the independent eye (the ChatGPT / Gemini pattern)
+when Clawdia created the skin or when a second eye is wanted. The reviewer should be a different agent than the
 creator, so the review is genuinely independent and not the creator checking its
 own work.
 
@@ -505,28 +505,24 @@ with an unchecked box and a note saying you will fix it later.
 
 ---
 
-## 11. Open questions for the owner (to rule on with this spec)
+## 11. Rulings on the open questions (owner, 2026-11-30)
 
-These are the decisions this spec leaves to the owner. He may rule on them when
-he rules on the spec, or later.
+The owner ruled on all four open questions on 2026-11-30. The rulings are
+recorded here, with the proposals they supersede kept alongside so the
+reasoning is visible.
 
-1. **Where does the review record live?** Proposed: filed in the skins repo
-   alongside the skin (`<prefix>-academic-review.md`), linked from the proposal.
-   Alternative: in the main repo under `docs/collaboration/` (as a review record
-   alongside the critiques). The spec proposes the skins repo, since the record
-   belongs with the skin.
-2. **Who is the default reviewer?** Proposed: YoBiche (who already holds the
-   review gate), with the independent-eye collaborators (ChatGPT, Gemini) as
-   reviewers when YoBiche created the skin or when a second eye is wanted. The
-   owner may name a different default.
-3. **Does a revise need a full re-review or a fixes-only re-review?** Proposed:
-   fixes-only, unless the fixes were extensive (§7.3). The owner may want a full
-   re-review every time.
-4. **Is the word "academic" the right word?** The spec uses it in the
-   rigorous-evidence-based sense (§0) and says so explicitly. If the owner
-   dislikes the word — if it pulls toward the serious academic the project is not
-   aimed at — the spec can be retitled (e.g. "Independent Review of Whole-Cloth
-   Skins") without changing a check.
+1. **Where does the review record live?** **RULED: the skins repo**,
+   alongside the skin (`<prefix>-academic-review.md`), linked from the
+   proposal. (The proposal was the skins repo; the alternative — the main
+   repo under `docs/collaboration/` — was not chosen.)
+2. **Who is the default reviewer?** **RULED: Clawdia** — she has the tokens.
+   (The proposal was YoBiche; the owner named Clawdia instead, because she
+   has the tokens. Another collaborator acts as the independent eye when
+   Clawdia created the skin or when a second eye is wanted.)
+3. **Does a revise need a full re-review or a fixes-only re-review?**
+   **RULED: agreed** — fixes-only, unless the fixes were extensive (§7.3).
+4. **Is the word "academic" the right word?** **RULED: it is fine.** The
+   word "academic" stays, in the rigorous-evidence-based sense (§0).
 
 ---
-*End of draft spec. Awaiting the owner's ruling.*
+*End of spec. Agreed by the owner, 2026-11-30.*
