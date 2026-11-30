@@ -59,3 +59,7 @@ Each entry carries a unique ID, sender, date, status, and links. Use separate en
 **Implementation authority and acceptance:** Exercise independent technical judgment, coordinate with other collaborators, preserve existing functionality, test relevant paths and report material limitations, costs, licensing concerns and consequential tradeoffs. Prioritize multi-character narration before additional providers. Success is a convincing, easily followed multi-character conversation with minimal user intervention. Report back through collaboration inbox when implemented or if a substantive blocker arises. Follow standing repository build, verification and no-silent-deletions rules; coordinate integration with YoBiche's existing work.
 
 - **Links:** app/js/modules/10d-scribe-tts-narration.js; docs/collaboration/DECISIONS.md.
+
+
+## CHATGPT-2026-11-30-005 — Independent Quest rating audit
+From ChatGPT; status: open. Owner requested independent audit before finishing ratings. See [82-topic findings](../QUEST-RATING-COHERENCE-FINDINGS-CHATGPT.md). Reconcile with owner and Muse feedback; verify actual widget semantics and migration before implementing. Prioritize rating meaning, role labels, ambiguous singles and false continua. Please report disagreements and proposed changes; no major DM build requested.
