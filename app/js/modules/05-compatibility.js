@@ -124,6 +124,8 @@
             c && (c.disabled = !1),
             l && (l.textContent = "Prompt"), kg.open && sxCloseModalDialog(kg),
             Sg.open && sxCloseModalDialog(Sg), Oc.open && sxCloseModalDialog(Oc), jc.open && sxCloseModalDialog(jc), sxOpenModalDialog(Bc);
+            const opHelpEl = e.byId("scribeOperationHelp");
+            opHelpEl && (opHelpEl.textContent = sxOperationExpectationText(scribeOperation, t.length));
         }
         // Scene Setter -> Scribe handoff (feature pack 10e calls
         // this): the Setter's guide enters Scribe as an optional
@@ -138,11 +140,19 @@
         // inside it (owner cold-open, 2026-11-29). Validation runs
         // first, so a failed handoff never strands the user
         // viewless.
-        window.__sxSendGuideToScribe = function(ids, text, origin) {
+        window.__sxSendGuideToScribe = function(ids, text, origin, operation) {
             const t = (Array.isArray(ids) ? ids : []).filter(e => vt[e]);
             if (!t.length || !String(text || "").trim()) return !1;
             const ta = e.byId("scribeGuideBrief");
             ta && (ta.value = String(text), ta.dataset.origin = String(origin || ""));
+            // Handoff coherence (2026-11-29, Jason's ruling): the
+            // Setter's operation pre-selects the same operation in
+            // Scribe. Checking the radio before sxOpenScribeChoice is
+            // enough - it adopts the checked radio as its operation.
+            if ([ "cross", "straight", "minus", "full_arc" ].includes(operation || "")) {
+                const radio = document.querySelector(`input[name="scribeOperation"][value="${operation}"]`);
+                radio && (radio.checked = !0);
+            }
             const nd = e.byId("negotiationDialog");
             nd && sxCloseModalDialog(nd);
             return sxOpenScribeChoice(t), !0;
@@ -612,6 +622,8 @@
             r.addEventListener("change", () => {
                 if (r.checked) {
                     scribeOperation = r.value;
+                    const opHelp = e.byId("scribeOperationHelp");
+                    opHelp && (opHelp.textContent = sxOperationExpectationText(scribeOperation, (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]).length));
                     const briefEl = e.byId("sceneBrief");
                     if (briefEl && !briefEl.hidden) {
                         const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]);
@@ -628,7 +640,7 @@
             const ids = String(e.byId("negotiationDialog")?.dataset.participants || "").split(",").filter(Boolean);
             if (ids.length < 2) return;
             const st = sxSceneCastPrefs(ids), tg = ev.target, isNegotiationLength = "setterNegotiationLength" === tg.id || "setterNegotiationLengthUnit" === tg.id;
-            if ("setterLength" === tg.id) st.length = String(tg.value || "5").trim() || "5"; else if ("setterLengthUnit" === tg.id) st.lengthUnit = String(tg.value || "paragraphs"); else if ("setterDetailLevel" === tg.id) st.detail = String(tg.value || "balanced"); else if ("setterNegotiationLength" === tg.id) st.negotiationLength = String(tg.value || "1").trim() || "1"; else if ("setterNegotiationLengthUnit" === tg.id) st.negotiationLengthUnit = String(tg.value || "pages"); else return;
+            if ("setterLength" === tg.id) st.length = String(tg.value || "5").trim() || "5"; else if ("setterLengthUnit" === tg.id) st.lengthUnit = String(tg.value || "paragraphs"); else if ("setterDetailLevel" === tg.id) st.detail = String(tg.value || "balanced"); else if ("setterNegotiationLength" === tg.id) st.negotiationLength = String(tg.value || "1").trim() || "1"; else if ("setterNegotiationLengthUnit" === tg.id) st.negotiationLengthUnit = String(tg.value || "pages"); else if ("setterOperation" === tg.name) st.operation = String(tg.value || ""); else return;
             sxStoreSceneGuide(ids), isNegotiationLength ? e.byId("negotiationGuideStatus") && (e.byId("negotiationGuideStatus").textContent = sxSetterIsModeration() ? "Discussion agreement length saved." : "Negotiation guide length saved.") : e.byId("negotiationCopyStatus") && (e.byId("negotiationCopyStatus").textContent = sxSetterIsModeration() ? "Discussion plan settings saved." : "Play guide settings saved.");
         }), 
         e.byId("copyScenePrompt") && e.byId("copyScenePrompt").addEventListener("click", async function() {

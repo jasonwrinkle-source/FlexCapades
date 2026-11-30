@@ -244,7 +244,32 @@
 </div>
 <div class="dialog-body">
 <div class="scribe-choice-grid" id="setterSetup">
+<fieldset class="scribe-length-field scribe-operation-field" id="setterOperationField">
+<legend id="setterOperationLegend">Operation</legend>
+<div class="scribe-operation-controls" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:4px 0;">
+  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;">
+    <input type="radio" name="setterOperation" value="cross" id="setterOpCross" />
+    <span id="setterOpCrossLabel">Communion (⋈)</span>
+  </label>
+  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;">
+    <input type="radio" name="setterOperation" value="straight" id="setterOpStraight" />
+    <span id="setterOpStraightLabel">Common ground (⊙)</span>
+  </label>
+  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;">
+    <input type="radio" name="setterOperation" value="minus" id="setterOpMinus" />
+    <span id="setterOpMinusLabel">Indaba (⊖)</span>
+  </label>
+  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;">
+    <input type="radio" name="setterOperation" value="full_arc" id="setterOpFullArc" />
+    <span id="setterOpFullArcLabel">Full arc (⋈⊙⊖)</span>
+  </label>
+</div>
+<small id="setterOperationExpectation" style="color:#94a3b8;font-size:11px;"></small>
+</fieldset>
+<details class="scribe-optional-details" id="setterDetailsWrap" style="grid-column: 1 / -1;">
+<summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Scene details — optional</summary>
 <label class="scribe-details-field" for="setterDetails"><span id="setterDetailsLabel">Scene details <small>Optional</small></span><textarea aria-describedby="setterDetailsHelp" id="setterDetails" maxlength="2000" placeholder="The map provides your kinks and preferences. Describe the setting, scenario, mood, pacing, or specific situations to emphasize or avoid — e.g. “a slow build at home, focus on teasing and denial, ending with quiet cuddling.”" rows="3"></textarea><small id="setterDetailsHelp">Don’t re-enter your kinks here. Scene Setter already uses the selected hypermap data, and the binding checklist below still controls the plan.</small></label>
+</details>
 <fieldset class="scribe-length-field"><legend id="setterPlayGuideLegend">Play guide length</legend><div class="scribe-length-controls"><label><span class="sr-only">Play guide length amount</span><input aria-describedby="setterLengthHelp" autocomplete="off" id="setterLength" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Play guide length unit</span><select aria-label="Play guide length unit" id="setterLengthUnit"><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Play guide detail level</span><select aria-label="Play guide detail level" id="setterDetailLevel"><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div><small id="setterLengthHelp">Length for the AI play-guide prompt only: a word count, paragraphs, pages, or chapters. Enter one number or a range; blank defaults to 5 paragraphs.</small></fieldset>
 <fieldset class="scribe-length-field"><legend id="setterNegotiationLegend">Negotiation guide length</legend><div class="scribe-length-controls setter-negotiation-length-controls"><label><span class="sr-only">Negotiation guide length amount</span><input aria-describedby="setterNegotiationLengthHelp" autocomplete="off" id="setterNegotiationLength" inputmode="decimal" maxlength="9" placeholder="1" type="text"/></label><label><span class="sr-only">Negotiation guide length unit</span><select aria-label="Negotiation guide length unit" id="setterNegotiationLengthUnit"><option value="words">word count</option><option value="paragraphs">paragraphs</option><option selected="" value="pages">pages</option><option value="chapters">chapters</option></select></label></div><small id="setterNegotiationLengthHelp">Length for the standalone negotiation guide only. One page (or 500 words) is compact; larger targets add the rated-aftercare detail, then a full per-topic appendix. It never changes the play guide.</small></fieldset>
 <fieldset class="scribe-length-field scribe-phases-field"><legend id="setterPhasesLegend">Scene phases</legend><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseWarmupOn"><input checked="" id="setterPhaseWarmupOn" type="checkbox"/><span id="setterPhaseWarmupLabel">Warm-up</span></label><label><span class="sr-only">Warm-up intensity</span><select aria-label="Warm-up intensity" id="setterPhaseWarmupIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Warm-up duration</span><select aria-label="Warm-up duration" id="setterPhaseWarmupDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseMainOn"><input checked="" id="setterPhaseMainOn" type="checkbox"/><span id="setterPhaseMainLabel">Main phase</span></label><label><span class="sr-only">Main phase intensity</span><select aria-label="Main phase intensity" id="setterPhaseMainIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Main phase duration</span><select aria-label="Main phase duration" id="setterPhaseMainDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option><option value="marathon">marathon · largest portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseCooldownOn"><input checked="" id="setterPhaseCooldownOn" type="checkbox"/><span id="setterPhaseCooldownLabel">Cool-down / aftercare</span></label><label><span class="sr-only">Cool-down / aftercare style</span><select aria-label="Cool-down / aftercare style" id="setterPhaseCooldownStyle"><option selected="" value="tender aftercare">tender aftercare</option><option value="quiet rest">quiet rest</option><option value="playful wind-down">playful wind-down</option></select></label><label><span class="sr-only">Cool-down / aftercare duration</span><select aria-label="Cool-down / aftercare duration" id="setterPhaseCooldownDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><small id="setterPhasesHelp">Enabled phases are added to the generated play-guide prompt as a Scene structure section, in warm-up, main, cool-down order. Turn a phase off to leave it out.</small></fieldset>
@@ -263,9 +288,8 @@
 <span>Direct AI Discussion Plan &amp; Readable Version</span>
 <span style="font-size: 10px; text-transform: uppercase; padding: 2px 6px; background: rgba(103, 232, 249, 0.15); border: 1px solid rgba(103, 232, 249, 0.4); border-radius: 4px; color: #67e8f9; font-family: monospace;">BYOK</span>
 </h4>
-<a id="negGuideGetKeyLink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: #38bdf8; text-decoration: underline;">Get free Google AI Studio key ↗</a>
 </div>
-<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Use your personal API key (Google Gemini, xAI Grok, or OpenAI) to turn this negotiation guide into a discussion plan for the verbal negotiation, or a plain-language readable version of the agreement. Keys are saved only in your browser’s local storage and shared with Scribe and the play guide.</p>
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Turn this guide into a discussion plan for the verbal negotiation, or a plain-language readable version of the agreement — one key per provider, set once in the app-wide AI key dialog. Keys live only in your browser’s local storage.</p>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
 <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
 <span>Provider:</span>
@@ -277,11 +301,9 @@
 </label>
 </div>
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
-<input type="password" id="negGuideGeminiKey" placeholder="Paste Gemini API key (AIzaSy...)" autocomplete="off" style="flex: 1 1 240px; min-width: 200px; padding: 8px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-family: monospace; font-size: 13px;" />
-<button type="button" class="action-btn" id="negGuideSaveKeyBtn" style="padding: 8px 14px; font-size: 13px;">Save Key</button>
-<button type="button" class="action-btn" id="negGuideClearKeyBtn" style="padding: 8px 12px; font-size: 13px; opacity: 0.8;">Clear</button>
+<span id="negGuideKeyStatus" style="font-size: 11px; color: #94a3b8;"></span>
+<button type="button" class="action-btn ai-key-manage-btn" style="padding: 6px 12px; font-size: 12px;">Manage AI key</button>
 </div>
-<p id="negGuideKeyStatus" style="font-size: 11px; margin: -6px 0 12px 0; color: #94a3b8;"></p>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
 <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
 <span>Model:</span>
@@ -319,11 +341,16 @@
 <h4 id="playGuideOutputTitle">Play guide</h4>
 <p id="playGuideOutputDesc">The AI play-guide prompt, with the negotiation checklist embedded as its binding layer. It also carries the standard structured format — elapsed time codes like <strong>[00:00-05:00]</strong> and a fixed activity set — so whichever AI writes the guide, Scene Sentinel can read it back, run its timers, and match check-ins to the scheduled step.</p>
 <div class="setter-output-actions">
-<button class="action-btn primary" id="copyNegotiation" type="button">Copy play guide prompt</button>
-<button class="action-btn" id="downloadPlayGuide" type="button">Download play guide prompt (.txt)</button>
 <button class="action-btn primary" id="setterGenerateBtn" type="button">Pick your AI</button>
 <button class="action-btn" id="setterPlayBtn" type="button">▶ Play</button>
 </div>
+<details class="scribe-manual-path" id="setterManualPath">
+<summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">No AI key? Copy the prompt for another AI</summary>
+<div class="setter-output-actions" style="margin-top: 8px;">
+<button class="action-btn" id="copyNegotiation" type="button">Copy play guide prompt</button>
+<button class="action-btn" id="downloadPlayGuide" type="button">Download play guide prompt (.txt)</button>
+</div>
+</details>
 <span class="copy-status" id="negotiationCopyStatus" role="status"></span>
 
 <div class="scribe-ai-panel setter-ai-panel" id="setterAiPanel" style="margin-top: 16px; padding: 16px; background: rgba(15, 23, 42, 0.7); border: 1px solid #334155; border-radius: 8px;">
@@ -332,9 +359,8 @@
 <span>Direct AI Play Guide Generation</span>
 <span style="font-size: 10px; text-transform: uppercase; padding: 2px 6px; background: rgba(103, 232, 249, 0.15); border: 1px solid rgba(103, 232, 249, 0.4); border-radius: 4px; color: #67e8f9; font-family: monospace;">BYOK</span>
 </h4>
-<a id="setterGetKeyLink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: #38bdf8; text-decoration: underline;">Get free Google AI Studio key ↗</a>
 </div>
-<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Use your personal API key (Google Gemini, xAI Grok, or OpenAI) to generate a structured play guide directly with AI. Keys are saved only in your browser’s local storage and shared with Scribe.</p>
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Generate a structured play guide directly with AI — one key per provider, set once in the app-wide AI key dialog and shared with Scribe. Keys live only in your browser’s local storage.</p>
 
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
 <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
@@ -348,11 +374,9 @@
 </div>
 
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
-<input type="password" id="setterGeminiKey" placeholder="Paste Gemini API key (AIzaSy...)" autocomplete="off" style="flex: 1 1 240px; min-width: 200px; padding: 8px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-family: monospace; font-size: 13px;" />
-<button type="button" class="action-btn" id="setterSaveKeyBtn" style="padding: 8px 14px; font-size: 13px;">Save Key</button>
-<button type="button" class="action-btn" id="setterClearKeyBtn" style="padding: 8px 12px; font-size: 13px; opacity: 0.8;">Clear</button>
+<span id="setterKeyStatus" style="font-size: 11px; color: #94a3b8;"></span>
+<button type="button" class="action-btn ai-key-manage-btn" style="padding: 6px 12px; font-size: 12px;">Manage AI key</button>
 </div>
-<p id="setterKeyStatus" style="font-size: 11px; margin: -6px 0 12px 0; color: #94a3b8;"></p>
 
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
 <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
@@ -418,7 +442,7 @@
   </label>
   <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;">
     <input type="radio" name="scribeOperation" value="minus" id="scribeOpMinus" />
-    <span id="scribeOpMinusLabel">Dialectic (⊖)</span>
+    <span id="scribeOpMinusLabel">Indaba (⊖)</span>
   </label>
   <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;">
     <input type="radio" name="scribeOperation" value="full_arc" id="scribeOpFullArc" />
@@ -427,12 +451,15 @@
 </div>
 <small id="scribeOperationHelp" style="color:#94a3b8;font-size:11px;">Relational operation or full arc across the selected profiles.</small>
 </fieldset>
+<details class="scribe-optional-details" id="scribeBriefDetails" style="grid-column: 1 / -1;">
+<summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Brief &amp; details — optional</summary>
 <label class="scribe-details-field" for="scribeDetails"><span id="scribeDetailsLabel">Story details <small>Optional</small></span><textarea aria-describedby="scribeDetailsHelp" id="scribeDetails" maxlength="2000" placeholder="The map provides your kinks and preferences. Describe the setting, scenario, mood, characters, pacing, or specific situations to emphasize or avoid — e.g. “a rainy weekend cabin trip, slow build, focus on teasing and denial.”" rows="4"></textarea><small id="scribeDetailsHelp">Don’t re-enter your kinks here. Scribe already uses the selected hypermap data.</small></label>
 <label class="scribe-details-field" for="scribeGuideBrief"><span id="scribeGuideBriefLabel">Play Guide brief <small>Optional — from Scene Setter</small></span><textarea aria-describedby="scribeGuideBriefHelp" id="scribeGuideBrief" placeholder="Use “Send to Scribe” in Scene Setter to bring a Play Guide or Negotiation Guide here as the creative brief — or paste guide text. Scribe elaborates the guide into a finished work; the guide itself stays in Scene Setter." rows="4"></textarea><small id="scribeGuideBriefHelp">When present, the guide joins the prompt as the creative brief. Its binding limits still apply, and profile data wins on any conflict. Clear the field to return Scribe to its independent brief.</small></label>
+</details>
 <fieldset class="scribe-length-field"><legend>Target length</legend><div class="scribe-length-controls"><label><span class="sr-only">Length amount</span><input aria-describedby="scribePageCountHelp" autocomplete="off" id="scribePageCount" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Length unit</span><select aria-label="Length unit" id="scribeLengthUnit"><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="minutes">minutes</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Detail level</span><select aria-label="Detail level" id="scribeDetailLevel"><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div><small id="scribePageCountHelp">Stories and play guides can target a word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs.</small></fieldset>
 <fieldset class="scribe-length-field scribe-phases-field"><legend id="scribePhasesLegend">Scene phases</legend><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseWarmupOn"><input checked="" id="scribePhaseWarmupOn" type="checkbox"/><span id="scribePhaseWarmupLabel">Warm-up</span></label><label><span class="sr-only">Warm-up intensity</span><select aria-label="Warm-up intensity" id="scribePhaseWarmupIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Warm-up duration</span><select aria-label="Warm-up duration" id="scribePhaseWarmupDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseMainOn"><input checked="" id="scribePhaseMainOn" type="checkbox"/><span id="scribePhaseMainLabel">Main phase</span></label><label><span class="sr-only">Main phase intensity</span><select aria-label="Main phase intensity" id="scribePhaseMainIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Main phase duration</span><select aria-label="Main phase duration" id="scribePhaseMainDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option><option value="marathon">marathon · largest portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseCooldownOn"><input checked="" id="scribePhaseCooldownOn" type="checkbox"/><span id="scribePhaseCooldownLabel">Cool-down / aftercare</span></label><label><span class="sr-only">Cool-down / aftercare style</span><select aria-label="Cool-down / aftercare style" id="scribePhaseCooldownStyle"><option selected="" value="tender aftercare">tender aftercare</option><option value="quiet rest">quiet rest</option><option value="playful wind-down">playful wind-down</option></select></label><label><span class="sr-only">Cool-down / aftercare duration</span><select aria-label="Cool-down / aftercare duration" id="scribePhaseCooldownDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><small id="scribePhasesHelp">Enabled phases are added to the generated prompt as a Scene structure section, in warm-up, main, cool-down order. Turn a phase off to leave it out.</small></fieldset>
 <fieldset class="scribe-explicitness"><legend id="scribeExplicitnessLegend">Explicitness</legend><div class="scribe-explicitness-controls"><div class="scribe-explicitness-slider-col"><input aria-label="Explicitness level" id="scribeExplicitness" max="5" min="1" step="1" type="range" value="4"/><div class="scribe-explicitness-levels" id="scribeExplicitnessLevels"><span>1 · Tame</span><span>2 · Suggestive</span><span>3 · Explicit</span><span>4 · Uninhibited</span><span>5 · Extreme</span></div></div><output id="scribeExplicitnessLabel">4 · Uninhibited</output></div><small id="scribeExplicitnessHelp">Level 1 (Tame) is for strict AIs such as Gemini or ChatGPT. Limits are always hard-excluded.</small></fieldset>
-<div class="action-row scribe-compact-row"><button class="action-btn primary" id="generateScribePrompt" type="button">Prompt</button><button class="action-btn primary" id="scribeGenerateBtn" type="button">Pick your AI</button><button class="action-btn" id="scribePlayBtn" type="button">▶ Play</button></div>
+<div class="action-row scribe-compact-row" style="position: sticky; bottom: 0; background: rgba(2, 6, 23, 0.92); padding: 8px 0; z-index: 5;"><button class="action-btn primary" id="generateScribePrompt" type="button">Prompt</button><button class="action-btn primary" id="scribeGenerateBtn" type="button">Pick your AI</button><button class="action-btn" id="scribePlayBtn" type="button">▶ Play</button></div>
 </div>
 <section aria-labelledby="sceneBriefTitle" class="scribe-section scene-generator" id="sceneGeneratorSection" style="margin-top: 16px;">
 <div class="scene-generator-head">
@@ -443,12 +470,15 @@
 </div>
 <p aria-live="polite" class="scene-availability" id="sceneAvailability"></p>
 <article aria-live="polite" class="scene-brief" hidden="" id="sceneBrief">
+<details class="scribe-manual-path" id="scribeManualPath">
+<summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">No AI key? Copy the prompt for another AI</summary>
 <div class="scene-prompt">
 <p class="scribe-section-intro" id="scenePromptHelp">Copy the prompt below or download it as a text file, then give it to your chosen AI.</p>
 <p class="scribe-projection" id="scenePageProjection">Projected: ~5 paragraphs</p>
 <div class="scene-prompt-copy"><textarea aria-label="Generated Scribe prompt" id="scenePromptText" readonly="" rows="8"></textarea></div>
 <div class="action-row"><button class="action-btn primary" id="copyScenePrompt" type="button">Copy prompt</button><button class="action-btn" id="downloadScenePrompt" type="button">Download prompt .txt</button><span aria-live="polite" class="copy-status" id="sceneDownloadStatus" role="status"></span></div>
 </div>
+</details>
 
 <div class="scribe-ai-panel" id="scribeAiPanel" style="margin-top: 20px; padding: 16px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(103, 232, 249, 0.25); border-radius: 8px;">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
@@ -456,9 +486,8 @@
     <span>Direct AI Story Generation</span>
     <span style="font-size: 10px; text-transform: uppercase; padding: 2px 6px; background: rgba(103, 232, 249, 0.15); border-radius: 4px; color: #a5f3fc;" id="scribeProviderBadge">BYOK · Multi-Provider</span>
   </h4>
-  <a id="scribeGetKeyLink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: #38bdf8; text-decoration: underline;">Get free Google AI Studio key ↗</a>
 </div>
-<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Use your personal API key (Google Gemini, xAI Grok, or OpenAI) to generate stories directly in Scribe. Keys are saved exclusively in your browser's local storage and never sent to our servers.</p>
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Generate directly in Scribe with your own API key — one key per provider, set once in the app-wide AI key dialog and shared with Scene Setter. Keys live only in your browser's local storage.</p>
 
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
   <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
@@ -472,11 +501,9 @@
 </div>
 
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
-  <input type="password" id="scribeGeminiKey" placeholder="Paste Gemini API key (AIzaSy...)" autocomplete="off" style="flex: 1 1 240px; min-width: 200px; padding: 8px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-family: monospace; font-size: 13px;" />
-  <button type="button" class="action-btn" id="scribeSaveKeyBtn" style="padding: 8px 14px; font-size: 13px;">Save Key</button>
-  <button type="button" class="action-btn" id="scribeClearKeyBtn" style="padding: 8px 12px; font-size: 13px; opacity: 0.8;">Clear</button>
+  <span id="scribeKeyStatus" style="font-size: 11px; color: #94a3b8;"></span>
+  <button type="button" class="action-btn ai-key-manage-btn" style="padding: 6px 12px; font-size: 12px;">Manage AI key</button>
 </div>
-<p id="scribeKeyStatus" style="font-size: 11px; margin: -6px 0 12px 0; color: #94a3b8;"></p>
 
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
   <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
@@ -615,6 +642,32 @@
 </div>
 <p class="app-about-copy">Suno is better with friends: the songs on this site are made with Suno. Sign up with <a href="https://suno.com/invite/@jason_wrinkle_personal" rel="noopener" target="_blank">my invite link</a> and create 10 songs, and we both receive 250 free credits (limit 2,500 credits per person).</p>
 <div class="app-about-links app-about-copy"><a href="/hosted/methodology.html" rel="noopener" target="_blank">How we compute community stats</a><a data-open-references="" href="#references">External References</a><a href="/hosted/privacy.html" rel="noopener" target="_blank">Privacy Policy</a><a href="https://discord.gg/7Be3HVd26B" rel="noopener" target="_blank">Join the capades.io Discord</a><span>Questions? <a href="mailto:help@sexcapades.io">help@sexcapades.io</a></span><span class="app-about-copyright">© 2026 Jason Mark Wrinkle. All rights reserved.</span></div>
+</div>
+</dialog>
+<dialog aria-labelledby="aiKeyDialogTitle" id="aiKeyDialog">
+<div class="dialog-head">
+<h2 id="aiKeyDialogTitle">AI key — app-wide</h2>
+<button aria-label="Close AI key" class="close-btn" id="aiKeyCloseBtn" type="button">×</button>
+</div>
+<div class="dialog-body">
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">One key per provider, shared by Scribe, Scene Setter, and the negotiation guide. Set it once here; keys are saved only in this browser’s local storage and never sent to our servers.</p>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
+<label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
+<span>Provider:</span>
+<select id="aiKeyProvider" style="padding: 6px 10px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-size: 12px;">
+<option value="gemini" selected>Google Gemini (Free tier)</option>
+<option value="grok">xAI Grok (Erotica / Unfiltered)</option>
+<option value="openai">OpenAI (ChatGPT)</option>
+</select>
+</label>
+<a id="aiKeyGetLink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: #38bdf8; text-decoration: underline;">Get free Google AI Studio key ↗</a>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
+<input type="password" id="aiKeyInput" placeholder="Paste Gemini API key (AIzaSy...)" autocomplete="off" style="flex: 1 1 240px; min-width: 200px; padding: 8px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-family: monospace; font-size: 13px;" />
+<button type="button" class="action-btn" id="aiKeySaveBtn" style="padding: 8px 14px; font-size: 13px;">Save Key</button>
+<button type="button" class="action-btn" id="aiKeyClearBtn" style="padding: 8px 12px; font-size: 13px; opacity: 0.8;">Clear</button>
+</div>
+<p id="aiKeyStatus" style="font-size: 11px; margin: -6px 0 0 0; color: #94a3b8;"></p>
 </div>
 </dialog>
 <dialog aria-describedby="referencesIntro" aria-labelledby="referencesTitle" id="referencesDialog">

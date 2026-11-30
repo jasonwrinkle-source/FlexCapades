@@ -108,3 +108,110 @@ test.describe("Squad 9 — Setter guide brief for Scribe", () => {
     expect(out.activeView).toBe("scribe");
   });
 });
+
+// Squad 9b — the combined operations + declutter pass (2026-11-29,
+// Jason's rulings): Setter operations mirroring Scribe's, expectation
+// copy under both choosers, handoff operation pre-selection, the
+// single app-wide AI key dialog, and the BYOK-first declutter
+// (manual clipboard paths demoted into closed disclosures).
+
+test.describe("Squad 9b — Setter operations, AI key dialog, declutter", () => {
+  test("S9-05 Setter operation chooser exists and defaults to Communion on the play genre", async ({ page }) => {
+    await openApp(page);
+    const out = await page.evaluate(() => ({
+      radios: document.querySelectorAll('input[name="setterOperation"]').length,
+      expectationEl: !!document.getElementById("setterOperationExpectation"),
+      opType: typeof window.__sxSetterOperation,
+      defaultOp: typeof window.__sxSetterOperation === "function" ? window.__sxSetterOperation() : ""
+    }));
+    expect(out.radios).toBe(4);
+    expect(out.expectationEl).toBe(true);
+    expect(out.opType).toBe("function");
+    expect(out.defaultOp).toBe("cross");
+  });
+
+  test("S9-06 Scribe chooser shows the operation expectation line on open", async ({ page }) => {
+    await openApp(page, "#app/map");
+    const fixture = path.join(__dirname, "..", "fixtures", "adam-peasant.sexcapades.json");
+    await page.locator("#fileInput").setInputFiles(fixture);
+    await expect(page.locator("[data-profile-label]", { hasText: "Adam Peasant" })).toBeVisible({ timeout: 20000 });
+    const out = await page.evaluate(() => {
+      const tab = document.querySelector("button.profile-tab-button[data-view]");
+      const id = tab ? tab.dataset.view : null;
+      if (!id) return { setupFailed: true };
+      const ok = window.__sxSendGuideToScribe([id], "GUIDE TEXT", "Play Guide");
+      return { setupFailed: false, ok, help: (document.getElementById("scribeOperationHelp") || {}).textContent || "" };
+    });
+    expect(out.setupFailed).toBe(false);
+    expect(out.ok).toBe(true);
+    expect(out.help).toMatch(/Communion \(⋈\)/);
+  });
+
+  test("S9-07 handoff pre-selects the Setter's operation in Scribe", async ({ page }) => {
+    await openApp(page, "#app/map");
+    const fixture = path.join(__dirname, "..", "fixtures", "adam-peasant.sexcapades.json");
+    await page.locator("#fileInput").setInputFiles(fixture);
+    await expect(page.locator("[data-profile-label]", { hasText: "Adam Peasant" })).toBeVisible({ timeout: 20000 });
+    const out = await page.evaluate(() => {
+      const tab = document.querySelector("button.profile-tab-button[data-view]");
+      const id = tab ? tab.dataset.view : null;
+      if (!id) return { setupFailed: true };
+      const ok = window.__sxSendGuideToScribe([id], "GUIDE TEXT", "Play Guide · Indaba", "minus");
+      const checked = document.querySelector('input[name="scribeOperation"]:checked');
+      return { setupFailed: false, ok, checkedValue: checked ? checked.value : "" };
+    });
+    expect(out.setupFailed).toBe(false);
+    expect(out.ok).toBe(true);
+    expect(out.checkedValue).toBe("minus");
+  });
+
+  test("S9-08 one app-wide AI key dialog; panels keep only status + Manage", async ({ page }) => {
+    await openApp(page);
+    const out = await page.evaluate(async () => {
+      await window.__sxLoadFeatures();
+      const dialog = document.getElementById("aiKeyDialog");
+      const before = {
+        dialogExists: !!dialog,
+        panelKeyInputs: ["scribeGeminiKey", "setterGeminiKey", "negGuideGeminiKey"].filter(id => document.getElementById(id)).length,
+        manageButtons: document.querySelectorAll(".ai-key-manage-btn").length,
+        statusSpans: ["scribeKeyStatus", "setterKeyStatus", "negGuideKeyStatus"].filter(id => document.getElementById(id)).length,
+        openerType: typeof window.__sxOpenAiKeyDialog
+      };
+      if (typeof window.__sxOpenAiKeyDialog === "function") window.__sxOpenAiKeyDialog();
+      before.dialogOpen = dialog ? dialog.open : false;
+      return before;
+    });
+    expect(out.dialogExists).toBe(true);
+    expect(out.panelKeyInputs).toBe(0);
+    expect(out.manageButtons).toBe(3);
+    expect(out.statusSpans).toBe(3);
+    expect(out.openerType).toBe("function");
+    expect(out.dialogOpen).toBe(true);
+  });
+
+  test("S9-09 manual clipboard paths are demoted into closed disclosures", async ({ page }) => {
+    await openApp(page);
+    const out = await page.evaluate(() => {
+      const mp = document.getElementById("scribeManualPath");
+      const sp = document.getElementById("setterManualPath");
+      const brief = document.getElementById("scribeGuideBrief");
+      const copyBtn = document.getElementById("copyNegotiation");
+      return {
+        scribeManualIsDetails: !!mp && mp.tagName === "DETAILS",
+        scribeManualClosed: !!mp && !mp.open,
+        setterManualIsDetails: !!sp && sp.tagName === "DETAILS",
+        setterManualClosed: !!sp && !sp.open,
+        briefWrapped: !!brief && !!brief.closest("details"),
+        copyBtnInSetterManual: !!copyBtn && !!copyBtn.closest("#setterManualPath"),
+        promptInScribeManual: !!(document.getElementById("scenePromptText") || {}).closest ? !!document.getElementById("scenePromptText").closest("#scribeManualPath") : false
+      };
+    });
+    expect(out.scribeManualIsDetails).toBe(true);
+    expect(out.scribeManualClosed).toBe(true);
+    expect(out.setterManualIsDetails).toBe(true);
+    expect(out.setterManualClosed).toBe(true);
+    expect(out.briefWrapped).toBe(true);
+    expect(out.copyBtnInSetterManual).toBe(true);
+    expect(out.promptInScribeManual).toBe(true);
+  });
+});

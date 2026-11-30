@@ -68,6 +68,9 @@ __sxInit(function initScribeGeminiBYOK() {
 
   core.bindKeyControls(keyCtx);
   loadSavedKey();
+  // The app-wide AI key dialog is the only key form now; when it
+  // saves or clears, refresh this panel's status line and models.
+  window.addEventListener("sx-ai-key-changed", function() { loadSavedKey(); scribeSyncGenerateLabel(); });
 
   if (copyStoryBtn) {
     copyStoryBtn.addEventListener("click", async function() {
@@ -144,7 +147,7 @@ __sxInit(function initScribeGeminiBYOK() {
       var prov = getActiveProvider();
       var apiKey = core.getStoredOrInputKey(keyInput, prov);
       if (!apiKey) {
-        alert("Please enter and save your " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + " API key to generate " + (window.__SX_SCRIBE && "discussion" === window.__SX_SCRIBE.genre ? "discussions" : "stories") + " directly with AI.");
+        alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
         if (keyInput) keyInput.focus();
         return;
       }
@@ -376,7 +379,7 @@ __sxInit(function initScribeGeminiBYOK() {
           if (promptBtn0) promptBtn0.click();
         }
         scribeOpenAiPanel();
-        alert("Please enter and save your API key in Scribe to generate and narrate stories.");
+        alert("No API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
         return;
       }
 

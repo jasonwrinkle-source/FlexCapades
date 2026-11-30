@@ -104,6 +104,9 @@ __sxInit(function initSceneSetterAi() {
 
   core.bindKeyControls(keyCtx);
   loadSavedKey();
+  // The app-wide AI key dialog is the only key form now; when it
+  // saves or clears, refresh this panel's status line and models.
+  window.addEventListener("sx-ai-key-changed", function() { loadSavedKey(); setterSyncGenerateLabel(); });
 
   if (copyGuideBtn) {
     copyGuideBtn.addEventListener("click", async function() {
@@ -156,7 +159,14 @@ __sxInit(function initSceneSetterAi() {
         var pStr = diag ? diag.dataset.participants || "" : "";
         ids = pStr.split(",").filter(Boolean);
       }
-      if (typeof window.__sxSendGuideToScribe !== "function" || !window.__sxSendGuideToScribe(ids, text, origin)) {
+      // The brief's origin carries the Setter's operation, and the
+      // bridge pre-selects the same operation in Scribe (Jason's
+      // ruling, 2026-11-29): Setter designs under a lens, Scribe
+      // authors under it by default.
+      var setterOp = typeof window.__sxSetterOperation === "function" ? window.__sxSetterOperation() : "";
+      var setterOpName = { cross: "Communion", straight: "Common ground", minus: ids.length >= 3 ? "Polylectic" : "Indaba", full_arc: "Full arc" }[setterOp] || "";
+      if (setterOpName) origin = origin + " · " + setterOpName;
+      if (typeof window.__sxSendGuideToScribe !== "function" || !window.__sxSendGuideToScribe(ids, text, origin, setterOp)) {
         if (guideStatus) guideStatus.textContent = "Could not open Scribe with this guide.";
         return;
       }
@@ -198,7 +208,7 @@ __sxInit(function initSceneSetterAi() {
       var prov = getActiveProvider();
       var apiKey = core.getStoredOrInputKey(keyInput, prov);
       if (!apiKey) {
-        alert("Please enter and save your " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + (setterIsModeration() ? " API key to generate discussion plans directly with AI." : " API key to generate play guides directly with AI."));
+        alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
         if (keyInput) keyInput.focus();
         return;
       }
@@ -523,20 +533,18 @@ __sxInit(function initSceneSetterAi() {
   // saved in one panel shows as saved in the other without clobbering
   // a half-typed key or spamming the model list.
   function negGuideRefreshKeyUILight() {
-    if (!negGuideKeyInput || !negGuideKeyStatus) return;
+    if (!negGuideKeyStatus) return;
     try {
       var prov = negGuideGetActiveProvider();
       var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
-      if (!negGuideKeyInput.value) negGuideKeyInput.value = stored;
       core.updateKeyUI(negGuideKeyStatus, prov, Boolean(stored), "discussion plan");
     } catch (_) { __sxErrLog("03-setter-ai-byok:487", _); }
   }
   function playRefreshKeyUILight() {
-    if (!keyInput || !keyStatus) return;
+    if (!keyStatus) return;
     try {
       var prov = getActiveProvider();
       var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
-      if (!keyInput.value) keyInput.value = stored;
       core.updateKeyUI(keyStatus, prov, Boolean(stored), "play guide");
     } catch (_) { __sxErrLog("03-setter-ai-byok:496", _); }
   }
@@ -758,7 +766,7 @@ __sxInit(function initSceneSetterAi() {
       var prov = negGuideGetActiveProvider();
       var apiKey = core.getStoredOrInputKey(negGuideKeyInput, prov);
       if (!apiKey) {
-        if (negGuideStatus) negGuideStatus.textContent = "Enter and save your API key first.";
+        if (negGuideStatus) negGuideStatus.textContent = "No API key saved yet — use Manage AI key (one key works app-wide).";
         if (negGuideKeyInput) negGuideKeyInput.focus();
         return;
       }
@@ -1634,6 +1642,7 @@ __sxInit(function initSceneSetterAi() {
   } catch (_) { __sxErrLog("03-setter-ai-byok:1446", _); }
   core.bindKeyControls(negGuideKeyCtx);
   negGuideLoadSavedKey();
+  window.addEventListener("sx-ai-key-changed", function() { negGuideLoadSavedKey(); negGuideSyncGenerateLabel(); });
   try {
     if (negGuideModelSelect && modelSelect && modelSelect.value) {
       for (var nmi = 0; nmi < negGuideModelSelect.options.length; nmi++) {

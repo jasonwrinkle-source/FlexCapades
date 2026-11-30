@@ -516,3 +516,43 @@ var __sxAiByokCore = (function() {
   };
 })();
 window.__sxAiByokCore = __sxAiByokCore;
+
+// App-wide AI key dialog (2026-11-29, Jason's ruling): the ONE key
+// form in the app. The tool panels keep only a status line and a
+// Manage button (.ai-key-manage-btn); the keys were always shared -
+// one localStorage key per provider - so this is a pure UI
+// consolidation with no storage change. Panels listen for
+// "sx-ai-key-changed" to refresh their status line and model list
+// after a save or clear here.
+__sxInit(function initAiKeyDialog() {
+  var core = window.__sxAiByokCore;
+  var dialog = document.getElementById("aiKeyDialog");
+  if (!core || !dialog) return;
+  var ctx = {
+    providerSelect: document.getElementById("aiKeyProvider"),
+    keyInput: document.getElementById("aiKeyInput"),
+    saveKeyBtn: document.getElementById("aiKeySaveBtn"),
+    clearKeyBtn: document.getElementById("aiKeyClearBtn"),
+    keyStatus: document.getElementById("aiKeyStatus"),
+    getKeyLink: document.getElementById("aiKeyGetLink"),
+    modelSelect: null,
+    emptyNoun: function() { return "AI"; },
+    onStateChange: function() {
+      try { window.dispatchEvent(new CustomEvent("sx-ai-key-changed")); } catch (_) { __sxErrLog("10b-ai-key-dialog", _); }
+    }
+  };
+  core.bindKeyControls(ctx);
+  window.__sxOpenAiKeyDialog = function() {
+    core.loadSavedKey(ctx);
+    if (typeof dialog.showModal === "function") { if (!dialog.open) dialog.showModal(); }
+    else if (window.__sxDialog && typeof window.__sxDialog.open === "function") window.__sxDialog.open(dialog);
+  };
+  document.querySelectorAll(".ai-key-manage-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() { window.__sxOpenAiKeyDialog(); });
+  });
+  var closeBtn = document.getElementById("aiKeyCloseBtn");
+  if (closeBtn) closeBtn.addEventListener("click", function() {
+    if (typeof dialog.close === "function" && dialog.open) dialog.close();
+    else if (window.__sxDialog && typeof window.__sxDialog.close === "function") window.__sxDialog.close(dialog);
+  });
+});

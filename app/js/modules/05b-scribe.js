@@ -666,6 +666,19 @@
                 note: (story, single) => sxScribeIsDiscussion() && story ? "AI-agnostic discussion prompt generated from the selected profile data." : story ? "AI-agnostic story prompt generated from the selected profile data." : `AI-agnostic play guide generated from ${single ? "the loaded profile" : "the current Group and negotiation checklist"}.`
             }
         };
+        // One-line expectation for each operation, shown under both
+        // operation choosers (Scribe and Scene Setter) so the user
+        // knows what a choice will produce before picking it
+        // (2026-11-29, Jason's ruling).
+        function sxOperationExpectationText(op, castCount) {
+            const minusName = castCount >= 3 ? "Polylectic" : "Indaba";
+            return {
+                cross: "Communion (⋈) — built from the connection between the profiles: complementary fits and shared ground, woven together.",
+                straight: "Common ground (⊙) — only the overlap: what every profile holds in common, sequenced to discover agreement.",
+                minus: `${minusName} (⊖) — built from the sharpest differences: each side in its strongest form, working toward consensus.`,
+                full_arc: "Full arc (⋈⊙⊖) — all three movements in sequence: connection, common ground, then the differences."
+            }[op] || "";
+        }
         function sxScribeTargetInfo(target) {
             return sxScribeTargets[target] || sxScribeTargets.grok;
         }
