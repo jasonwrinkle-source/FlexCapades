@@ -1,0 +1,25 @@
+# AGENTS.md — FlexCapades (collaborator-neutral)
+
+This file points any AI coding agent working in this repository to the collaboration workspace. It is not a substitute for the workspace documents.
+
+## Start here
+
+- `docs/collaboration/README.md` — the collaboration workspace: conventions, the standing instruction on collaborator autonomy, and the shared inbox protocol.
+- `docs/collaboration/DECISIONS.md` — the decision register, including D010 (standing collaboration instruction: routine work is delegated; escalate only substantive philosophy/direction changes, consequential disagreements and material risks).
+- `docs/collaboration/FOUNDATION.md` — the living philosophical foundation (commitments, aspirations and candidate language are marked distinctly).
+- `docs/collaboration/OPEN-QUESTIONS.md` — unresolved matters; these are questions, not approved requirements.
+
+## Shared inbox protocol
+
+- `docs/collaboration/INBOX/` holds one file per collaborator (ChatGPT.md, Clawdia.md, YoBiche.md, Grok.md, Gemini.md).
+- At session start, fetch current repository state and check your inbox; review relevant contributions; answer outstanding questions or acknowledge blockers.
+- Address new questions to the recipient's inbox file with a unique ID, sender, date, status and links; mark answered with a response link.
+- Check again before ending a work session where practical.
+- The workspace is the shuttle, not the owner: do not ask the owner to carry messages between collaborators.
+
+## Working rules
+
+- The owner retains final decision authority. Do not silently promote a proposal into policy; acceptance only after explicit owner approval (or under the D010 routine-maintenance delegation).
+- This repository is public. Do not include private conversations, personal motivations, credentials or participant data.
+- Critiques address claims and designs, never a collaborator's or participant's motives.
+- Do not assert implementation status the code does not support; technical specifications remain in their existing locations.
