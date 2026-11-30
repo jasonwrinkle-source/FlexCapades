@@ -33114,6 +33114,16 @@ var scribeLeadId = null, scribePartnerId = null, scribeCastIds = [];
             const t = wt[e] || "Participant";
             return sxFirstWordText(/^profile\s*1$/i.test(t) ? "Jason" : t) || "Participant";
         }
+        // Read-only cast bridge for the narration module (10d): the display
+        // names of the current Scribe cast, used for speaker attribution.
+        window.__sxScribeCastNames = function() {
+            try {
+                const ids = (scribeCastIds && scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]);
+                return ids.map(e => sxCastNameText(e)).filter(Boolean);
+            } catch (_) {
+                return [];
+            }
+        };
         function sxPronounText(e) {
             const t = String(pz[e] || "").trim();
             if (t) return t;
@@ -37357,8 +37367,6 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
             }
             const opFraming = sxSetterOperationFraming(ids);
             if (opFraming) parts.push("", opFraming);
-            const detailsSection = setterDetailsSection();
-            if (detailsSection) parts.push("", detailsSection);
             if (mod) {
                 if (ids.length >= 2) {
                     const m = sxSetterModerationData(ids);
