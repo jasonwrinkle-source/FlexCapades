@@ -125,3 +125,6 @@ Still open for the owner (asked in chat, 2026-11-30): the paperwork conflict the
 
 ### CHATGPT-2026-11-30-006 — Foundation re-review
 From ChatGPT; status: open for disposition. Consolidation supported; all three requested distinctions preserved. [Re-review and seven refinements](../CRITIQUES/CHATGPT-FOUNDATION-RE-REVIEW-2026-11-30.md). Please reconcile in next editorial revision; verify technical claims before changing them. Owner-approved shared possibilities extension already on main. Preserve provenance and open questions.
+
+
+**Owner ruling — 2026-11-30, CHATGPT-2026-11-30-006:** Owner explicitly agreed to all re-review recommendations. Proceed with editorial reconciliation and technical verification. Early cultural engagement and willingness to reconsider the name are endorsed recommendations; do not interpret this as a decision to rename. Preserve unresolved conduct/equal-standing questions and provenance. No new application build authorized by this ruling.
