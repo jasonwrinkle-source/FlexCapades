@@ -603,8 +603,8 @@
     "subcats": 12,
     "topics": 82,
     "archetypes": 12,
-    "firstLadder": 10,
-    "firstLadderMins": 3,
+    "firstLadder": 12,
+    "firstLadderMins": 4,
     "coreTotal": 24,
     "deeperTotal": 48
   }
