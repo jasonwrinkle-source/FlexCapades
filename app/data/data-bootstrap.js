@@ -33562,7 +33562,7 @@ var sxScribeTargets = {
             return {
                 cross: "Communion (⋈) — built from the connection between the profiles: complementary fits and shared ground, woven together.",
                 straight: "Common ground (⊙) — only the overlap: what every profile holds in common, sequenced to discover agreement.",
-                minus: `${minusName} (⊖) — built from the sharpest differences: each side in its strongest form, working toward consensus.`,
+                minus: `${minusName} (⊖) — built from the sharpest differences: each side in its strongest form, working toward understanding.`,
                 full_arc: "Full arc (⋈⊙⊖) — all three movements in sequence: connection, common ground, then the differences."
             }[op] || "";
         }
@@ -34336,6 +34336,37 @@ var sxScribeTargets = {
             });
             return ` [RESEARCH — WHY EACH SIDE HOLDS ITS POSITION: ${parts.join(" | ")}]`;
         }
+        // Personal notes in Scribe/Setter prompts (2026-11-30, Gap 1):
+        // a participant's own written reason for a topic, quoted
+        // verbatim and attributed, alongside the archetype research.
+        // A note is read unless it is explicitly flagged private
+        // (note.shared === false); a missing flag means shared
+        // (owner's ruling: shared by default). Notes are stored as
+        // tt[profileId][topicId] = [text] (02j/03e1a), so the value
+        // is an array; a string or a {text, shared} object is also
+        // accepted. Returns "" when no cast profile has a readable
+        // note on the topic, so a topic with no note is byte-identical
+        // to today's output and nothing is invented.
+        function sxPersonalNoteText(topicId, profileIds) {
+            const notes = (typeof sxProfileNotes !== "undefined" && sxProfileNotes) || null;
+            if (!notes || "object" !== typeof notes) return "";
+            const parts = [];
+            (profileIds || []).forEach(pid => {
+                const per = notes[pid];
+                if (!per || "object" !== typeof per) return;
+                const v = per[topicId];
+                if (null == v) return;
+                if (v.shared === false) return;
+                let text = "";
+                if (Array.isArray(v)) text = v.join(" ").trim();
+                else if ("string" === typeof v) text = v.trim();
+                else if ("object" === typeof v && "string" === typeof v.text) text = v.text.trim();
+                if (!text) return;
+                const name = (typeof sxCastNameText === "function") ? sxCastNameText(pid) : "Participant";
+                parts.push(`[IN THEIR OWN WORDS — ${name}: "${text}"]`);
+            });
+            return parts.length ? ` ${parts.join(" ")}` : "";
+        }
         /* Sex research background texture for story prompts
            (2026-11-28): the reasons behind the activities in the
            story, from the skin topic's `research` field, as a
@@ -34414,25 +34445,25 @@ var sxScribeTargets = {
             const isGroup = o.length >= 3;
             const minusTerm = isGroup ? "Polylectic" : "Indaba";
             const castLine = s ? `${d} (one profile)` : w;
-            const fmtStance = e => `- ${e.label} (${Math.round(e.score)}%): ${sxAliasProfileOneText(e.detail)}${sxTopicResearchText(e.id, o)}`;
+            const fmtStance = e => `- ${e.label} (${Math.round(e.score)}%): ${sxAliasProfileOneText(e.detail)}${sxTopicResearchText(e.id, o)}${sxPersonalNoteText(e.id, o)}`;
 
             let opening, rules, stanceDetail, sharedLine, boundaryRule;
 
             if ("minus" === op) {
                 opening = pr.opening || (isGroup
-                    ? `Write an informed indaba across these profiles (${w}) on their sharpest differences: a meeting to talk toward consensus, where each side is heard in its strongest form, with its reasons.`
-                    : `Write an informed indaba between ${w} on their sharpest differences: a meeting to talk toward consensus, where each side is heard in its strongest form, with its reasons.`);
+                    ? `Write an informed indaba across these profiles (${w}) on their sharpest differences: a meeting to talk toward understanding, where each side is heard in its strongest form, with its reasons.`
+                    : `Write an informed indaba between ${w} on their sharpest differences: a meeting to talk toward understanding, where each side is heard in its strongest form, with its reasons.`);
                 stanceDetail = [
                     `LEAD DIVERGENCE STANCES (${minusTerm.toUpperCase()}): ${M.map(fmtStance).join(" ") || "none recorded"}.`,
                     `SECONDARY TENSIONS: ${I.map(fmtStance).join(" ") || "none recorded"}.`
                 ].join(" ");
                 rules = [
                     "- Explore the philosophical principles, practical rationale, trade-offs, and implications of each stance in depth, without introducing unlisted topics.",
-                    "- INDABA FORM — shape every topic this way (indaba: a meeting to talk toward consensus):",
+                    "- INDABA FORM — shape every topic this way (indaba: a meeting to talk toward understanding):",
                     "  1. Name the topic, then state EACH voice's position WITH the reasons behind it — the reasons are supplied in the stance detail; use them, do not invent others.",
                     "  2. Name the meeting points: where the voices agree, or where their reasons overlap enough to meet.",
                     "  3. Name the gaps: where they differ, and WHY — the reason, fact, or conviction the split turns on.",
-                    "  4. Close the topic with an open question: what would it take for this group to reach consensus here? Start from the 'what would move a holder' notes in the detail; do not invent others.",
+                    "  4. Close the topic with an open question: what premise, tradeoff, or lived stake remains genuinely unresolved here? Start from the 'what would move a holder' notes in the detail; do not invent others.",
                     "- For each lead topic, state one side's case, steelmanned, in its holders' terms, then the opposing side's case, steelmanned, in its holders' terms — both sides, every topic. A topic is never presented from one voice alone.",
                     "- An honest impasse is a legitimate ending; do not manufacture artificial agreement or force a consensus where deep disagreement exists. Name the gap plainly instead.",
                     isGroup ? "- Polylectic discipline: run this indaba discipline per side, a side being a party or coalition of parties holding that stance, attributing each case to its holders." : "- Attribution is essential: always state clearly who holds which position, with what conviction, and for what reason (e.g. 'Party A holds X at strength Y because ...; Party B holds Z at strength W because ...').",
@@ -34451,7 +34482,7 @@ var sxScribeTargets = {
                     "- Explore the real friction and underlying philosophical commitments dividing the participants on each named topic."
                 ].join("\n");
             } else if ("full_arc" === op) {
-                opening = pr.opening || `Write an informed full-arc indaba between ${w}, structured across three movements: Communion, Common Ground, and ${minusTerm} — every topic presented from both (or all) sides, with reasons, meeting points, gaps, and an open question toward consensus.`;
+                opening = pr.opening || `Write an informed full-arc indaba between ${w}, structured across three movements: Communion, Common Ground, and ${minusTerm} — every topic presented from both (or all) sides, with reasons, meeting points, gaps, and an open question about what remains unresolved.`;
                 const movs = f && f.movements ? f.movements : null;
                 const m1 = movs && movs.communion ? movs.communion : M.slice(0, Math.ceil(M.length / 3));
                 const m2 = movs && movs.commonGround ? movs.commonGround : M.slice(Math.ceil(M.length / 3), Math.ceil(M.length * 2 / 3));
@@ -34464,7 +34495,7 @@ var sxScribeTargets = {
                 ].join("\n\n");
                 rules = [
                     "- Explore the philosophical principles, practical rationale, trade-offs, and implications of each stance in depth, without introducing unlisted topics.",
-                    "- INDABA FORM — shape every topic this way (indaba: a meeting to talk toward consensus): name the topic, state EACH voice's position WITH the reasons behind it (the reasons are supplied in the stance detail; use them, do not invent others), name the meeting points where the voices agree or their reasons overlap, name the gaps where they differ and WHY, and close the topic with an open question: what would it take for this group to reach consensus here?",
+                    "- INDABA FORM — shape every topic this way (indaba: a meeting to talk toward understanding): name the topic, state EACH voice's position WITH the reasons behind it (the reasons are supplied in the stance detail; use them, do not invent others), name the meeting points where the voices agree or their reasons overlap, name the gaps where they differ and WHY, and close the topic with an open question: what premise, tradeoff, or lived stake remains genuinely unresolved here? Start from the 'what would move a holder' notes in the detail; do not invent others.",
                     "- Present both (or all) sides of every topic — a topic is never listed from one voice alone. The arc runs in both directions.",
                     "- Organize the discussion into THREE DISTINCT MOVEMENTS under one unified introduction and one closing:",
                     "  - MOVEMENT 1 — COMMUNION (⋈): The synergistic completions, where each party's perspectives complement the others and fill each other's inquiries.",
@@ -34491,7 +34522,7 @@ var sxScribeTargets = {
                 ].join(" ");
                 rules = [
                     "- Explore the philosophical principles, practical rationale, trade-offs, and implications of each stance in depth, without introducing unlisted topics.",
-                    "- INDABA FORM — shape every topic this way: name the topic, state EACH voice's position WITH the reasons behind it (the reasons are supplied in the stance detail; use them, do not invent others), name the meeting points where the voices agree or their reasons overlap, name the gaps where the shared ground thins and why, and close with an open question: what would it take for this group to reach consensus here?",
+                    "- INDABA FORM — shape every topic this way: name the topic, state EACH voice's position WITH the reasons behind it (the reasons are supplied in the stance detail; use them, do not invent others), name the meeting points where the voices agree or their reasons overlap, name the gaps where the shared ground thins and why, and close with an open question: what premise, tradeoff, or lived stake remains genuinely unresolved here? Start from the 'what would move a holder' notes in the detail; do not invent others.",
                     "- Focus on the shared ground: explore the principles, rationale, and shared convictions where the profiles align — and say WHY they align, using the supplied reasons.",
                     "- Explore the nuances, depth, and practical implications of these common agreements.",
                     "- Attribution: present each party's contribution to the shared conversation, reflecting their recorded intensity and their reasons.",
@@ -34510,7 +34541,7 @@ var sxScribeTargets = {
                 opening = pr.opening || "Write an informed discussion between the stances recorded on this map.";
                 const rawRules = Array.isArray(pr.rules) ? pr.rules : [];
                 rules = rawRules.map(r => r === "Do not invent positions, sources, or facts beyond the supplied data." ? "Explore the philosophical principles, practical rationale, trade-offs, and implications of each stance in depth, without introducing unlisted topics." : r).concat([
-                    "- INDABA FORM — shape every topic this way (indaba: a meeting to talk toward consensus): name the topic, state EACH voice's position WITH the reasons behind it (the reasons are supplied in the stance detail; use them, do not invent others), name the meeting points where the voices agree or their reasons overlap, name the gaps where they differ and WHY, and close with an open question: what would it take for this group to reach consensus here?",
+                    "- INDABA FORM — shape every topic this way (indaba: a meeting to talk toward understanding): name the topic, state EACH voice's position WITH the reasons behind it (the reasons are supplied in the stance detail; use them, do not invent others), name the meeting points where the voices agree or their reasons overlap, name the gaps where they differ and WHY, and close with an open question: what premise, tradeoff, or lived stake remains genuinely unresolved here? Start from the 'what would move a holder' notes in the detail; do not invent others.",
                     "- Present both (or all) sides of every topic — a topic is never listed from one voice alone.",
                     "- Attribution is essential: always state clearly who holds which position, with what conviction, and for what reason.",
                     "- Use only the reasons, statistics, and facts supplied in the stance detail. Never invent a statistic, a source, or a reason a voice did not give."
@@ -37226,7 +37257,7 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                 // Research WHY appended after the detail, exactly as
                 // the Scribe discussion composer does - the moderator
                 // and the on-screen panel both see the reasons.
-                fmt = e => `- ${e.label} (${Math.round(e.score)}%${null != e.agreement ? `; agreement ${Math.round(e.agreement * 100)}%` : ""}): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}`,
+                fmt = e => `- ${e.label} (${Math.round(e.score)}%${null != e.agreement ? `; agreement ${Math.round(e.agreement * 100)}%` : ""}): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`,
                 lines = [ `GROUND RULES — BINDING — ${mod.names.join(" + ")}` ];
             // Each side's anchor stances: the strongest recorded
             // positions per profile, so the moderator knows what each
@@ -37234,7 +37265,7 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
             // ground below carries the full overlap.
             mod.perPerson.forEach((p, i) => {
                 const top = (p.established || []).slice().sort((a, b) => Math.abs(b.score) - Math.abs(a.score)).slice(0, 5);
-                lines.push("", `${mod.names[i]} — STRONGEST RECORDED STANCES`, ...(top.length ? top.map(e => `- ${e.label} (${Math.round(e.score)}%): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}`) : [ "- No established stance recorded." ]));
+                lines.push("", `${mod.names[i]} — STRONGEST RECORDED STANCES`, ...(top.length ? top.map(e => `- ${e.label} (${Math.round(e.score)}%): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`) : [ "- No established stance recorded." ]));
             });
             lines.push("", "WHERE THEY AGREE", ...(mod.agree.length ? mod.agree.map(fmt) : [ "- No shared established stance." ]));
             lines.push("", "WHERE THEY PART", ...(mod.part.length ? mod.part.map(fmt) : [ "- No shared established stance where they part." ]));
