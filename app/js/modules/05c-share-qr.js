@@ -528,7 +528,7 @@
                 sxRequestMapPaint());
             }
         }
-        function sxSerializeProfileOut(e, t, n = "") {
+        function sxSerializeProfileOut(e, t, n = "", includePrivate = false) {
             // E4a (slug-gap design-away, 2026-10-22): every serialization
             // of a profile that leaves the app passes through here (full
             // profile, filtered export, share payload, Sync Card), and
@@ -538,6 +538,16 @@
             // Vw (idk). Keys that are valid non-topic stored keys (cat-…,
             // subcategory-…, subtopic-… children) are not slug spellings
             // and keep their form.
+            // Gap 2 (2026-11-30): per-note private/shared split. The
+            // local save ("remember profiles") uses this same serializer,
+            // so filtering here unconditionally would DELETE private notes
+            // on the next reload. `includePrivate` separates the two
+            // uses: local saves pass true (all notes + the noteShared
+            // flags, so nothing is lost); every share/export/QR/sync-card
+            // path passes false (only shared notes; noteShared omitted
+            // entirely so a recipient cannot even see that a private note
+            // exists). A note with no flag is a pre-split note and counts
+            // as private.
             const idk = k => Vw[k] || k, i = e => Object.fromEntries(Object.entries(e || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => t.has(e))), a = Object.fromEntries(Object.entries(vt[e] || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => t.has(e))), r = function(e, t = null) {
                 const n = {}, i = Ze[e] || {};
                 return Object.entries(vt[e] || {}).forEach(([e, a]) => {
@@ -550,6 +560,12 @@
                     });
                 }), n;
             }(e, t), o = i(Qe[e]), s = i(Je[e]), l = i(et[e]), c = i(tt[e]), d = i(at[e]), u = [], p = [], h = [], g = [], m = [], f = [];
+            // Gap 2: the shared flags for the notes in `c` (keyed by
+            // canonical topic id, matching `c`). `sharedNotes` is the
+            // share-safe subset; a local save keeps all of `c`.
+            const sharedFlags = {};
+            Object.keys(c).forEach(k => { sharedFlags[k] = sxIsNoteShared(e, k); });
+            const sharedNotes = Object.fromEntries(Object.entries(c).filter(([k]) => sharedFlags[k] === true));
             const out = (t.forEach(t => {
                 if (!(sxNodeRegistry[t] || sxNodeById(t) || (at[e] || {})[t])) return;
                 const n = sxDecodeTopicStance(t, e), i = o[t];
@@ -582,7 +598,8 @@
                 annotations: o,
                 fantasyOnly: s,
                 alreadyTried: l,
-                notes: c,
+                notes: includePrivate ? c : sharedNotes,
+                ...(includePrivate ? { noteShared: sharedFlags } : {}),
                 importedChildren: d,
                 droppedKeys: (droppedKeyRecords[e] || []).slice(),
                 importAttention: sxCollectImportAttention(e, t),

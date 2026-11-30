@@ -211,6 +211,15 @@
             const m = document.createElement("span");
             m.textContent = `Note about ${e.label}`;
             const f = document.createElement("textarea");
-            return f.rows = 2, f.maxLength = 800, f.dataset.outlineNoteInput = "", f.placeholder = "Add context, preferences, or anything you want to remember…", 
-            g.append(m, f), n.append(g), sxSyncOutlineRow(n), n;
+            f.rows = 2, f.maxLength = 800, f.dataset.outlineNoteInput = "", f.placeholder = "Add context, preferences, or anything you want to remember…";
+            // Gap 2 (2026-11-30): per-note share toggle. Shared by default
+            // (checked); uncheck to keep the note private on this device.
+            const sh = document.createElement("span");
+            sh.className = "outline-note-share";
+            const cb = document.createElement("input");
+            cb.type = "checkbox", cb.checked = !0, cb.dataset.outlineNoteShared = "", cb.setAttribute("aria-label", "Share this note");
+            const cl = document.createElement("span");
+            cl.textContent = "Share this note";
+            sh.append(cb, cl);
+            return g.append(m, f, sh), n.append(g), sxSyncOutlineRow(n), n;
         }

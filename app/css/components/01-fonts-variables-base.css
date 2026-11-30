@@ -1256,6 +1256,11 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .mark-note-field{display:grid;gap:5px}
 .mark-note-field span{font-size:12px;font-weight:800;color:color-mix(in srgb,var(--paper) 72%,transparent)}
 .mark-note-field textarea{width:100%;min-height:78px;resize:vertical;padding:9px 10px;border:1px solid color-mix(in srgb,var(--paper) 24%,transparent);border-radius:7px;background:color-mix(in srgb,var(--paper) 8%,transparent);color:var(--paper);font:500 14px/1.35 "Source Sans 3",sans-serif}
+/* Gap 2 (2026-11-30): per-note share toggle. Shared by default; uncheck
+   to keep the note private on this device. */
+.mark-note-share{display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--paper) 72%,transparent)}
+.mark-note-share input{margin-top:2px;accent-color:var(--focus)}
+.mark-note-share small{display:block;font-weight:500;color:color-mix(in srgb,var(--paper) 55%,transparent);line-height:1.35}
 .node-note-trigger{font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:1.42em;cursor:pointer;pointer-events:all}
 .node-marker-cluster{pointer-events:none}
 .node-marker{font-family:"Source Sans 3","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:18px;font-weight:850;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
@@ -1649,6 +1654,11 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .outline-mark[data-outline-flag=tried]{color:var(--green)}
 .outline-mark[data-outline-note]{color:var(--focus);font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:15px}
 .outline-mark[data-outline-note][data-has-note=true]{border-color:var(--focus);background:color-mix(in srgb,var(--focus) 15%,var(--paper));box-shadow:inset 0 0 0 1px var(--focus)}
+/* Gap 2 (2026-11-30): per-note share toggle in the outline note editor,
+   and a shared marker on the note button (a note that travels). */
+.outline-note-share{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--paper) 72%,transparent);margin-top:6px}
+.outline-note-share input{accent-color:var(--focus)}
+.outline-mark[data-outline-note][data-note-shared="true"][data-has-note=true]::after{content:"↗";font-size:10px;margin-left:2px;color:var(--focus)}
 .outline-mark[aria-pressed=true]{border-color:currentColor;background:color-mix(in srgb,currentColor 15%,var(--paper));box-shadow:inset 0 0 0 1px currentColor}
 .outline-rating-group{display:grid;gap:5px}
 .outline-cross-host{display:grid;gap:2px;min-width:0}

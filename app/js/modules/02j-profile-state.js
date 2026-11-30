@@ -13,6 +13,7 @@
             fantasyOnly: {},
             alreadyTried: {},
             profileNotes: {},
+            profileNoteShared: {},
             profileAbout: {},
             profileTerms: {},
             importedChildren: {},
@@ -35,7 +36,7 @@
             profileSkins: {},
             droppedKeys: {},
             curveBends: {}
-        }), {profileRecords: Ye, profileNameRecords: Xe, ratingSources: Ze, annotations: Qe, fantasyOnly: Je, alreadyTried: et, profileNotes: tt, profileAbout: nt, profileTerms: it, importedChildren: at, profileGenders: rt, profilePronouns: pz = {}, profileSexualities: ot, profileRoles: st, profileAges: lt, profileLocations: ct, profilePhotos: dt, profileContacts: ut, profileVeils: vpt, profileVeilEnabled: vht, loaderStates: gt, profileCompletionTimes: mt, profileComparisons: ft, profileDirty: yt, profileUuids: profileUuids, profileSampleFlags: sampleProfileFlags, profileSkins: profileSkins, droppedKeys: droppedKeyRecords, curveBends: bt} = Ve, vt = sxBlockDeleteProxy("profile", Ye), wt = sxBlockDeleteProxy("profile name", Xe), kt = {
+        }), {profileRecords: Ye, profileNameRecords: Xe, ratingSources: Ze, annotations: Qe, fantasyOnly: Je, alreadyTried: et, profileNotes: tt, profileNoteShared: sxNoteShared, profileAbout: nt, profileTerms: it, importedChildren: at, profileGenders: rt, profilePronouns: pz = {}, profileSexualities: ot, profileRoles: st, profileAges: lt, profileLocations: ct, profilePhotos: dt, profileContacts: ut, profileVeils: vpt, profileVeilEnabled: vht, loaderStates: gt, profileCompletionTimes: mt, profileComparisons: ft, profileDirty: yt, profileUuids: profileUuids, profileSampleFlags: sampleProfileFlags, profileSkins: profileSkins, droppedKeys: droppedKeyRecords, curveBends: bt} = Ve, vt = sxBlockDeleteProxy("profile", Ye), wt = sxBlockDeleteProxy("profile name", Xe), kt = {
             outline: "List rating",
             kinktest: "KinkTest.co.uk",
             checklist: "Yes / No / Maybe"
@@ -73,7 +74,7 @@
             }, sxTouchProfile(e));
         }
         const Et = "__empty-profile-preview__", At = {};
-        Ze[Et] = {}, Qe[Et] = {}, Je[Et] = {}, et[Et] = {}, tt[Et] = {}, at[Et] = {};
+        Ze[Et] = {}, Qe[Et] = {}, Je[Et] = {}, et[Et] = {}, tt[Et] = {}, sxNoteShared[Et] = {}, at[Et] = {};
         let Ct = !1, Mt = null, It = null, Pt = "all", Lt = null, Tt = "", Nt = null, Dt = null, Rt = !1, Ot = "all", Bt = !0;
         let sxSelEditorMirrored = null;
 
@@ -91,6 +92,34 @@
         const sxProfileVeils = vpt;
         const sxProfileVeilEnabled = vht;
         const sxProfileTimes = mt;
+        // Gap 2 (2026-11-30): per-note private/shared split. `sxNoteShared`
+        // is the durable flag map, profileNoteShared[profileId][topicId] =
+        // true (shared) / false (private). It is a plain object so it
+        // survives JSON persistence (local save / import / clone), unlike
+        // a property on the note array itself. The array's `.shared`
+        // property is a mirror kept for Gap 1's reader (05b2
+        // sxPersonalNoteText checks v.shared === false); the map is
+        // authoritative. A note with no flag entry is a pre-split note
+        // and counts as private (owner ruling (d)).
+        function sxIsNoteShared(pid, tid) {
+            const per = sxNoteShared && sxNoteShared[pid];
+            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return false;
+            return per[tid] === true;
+        }
+        function sxSetNoteShared(pid, tid, shared) {
+            if (!pid || !tid) return;
+            if (shared === undefined || shared === null) {
+                // Note deleted: drop the flag so a future note on this
+                // topic starts clean (shared by default for new notes).
+                sxNoteShared[pid] && delete sxNoteShared[pid][tid];
+                return;
+            }
+            sxNoteShared[pid] || (sxNoteShared[pid] = {});
+            sxNoteShared[pid][tid] = shared === true;
+            // Mirror onto the note array for Gap 1's reader.
+            const arr = tt && tt[pid] && tt[pid][tid];
+            if (Array.isArray(arr)) arr.shared = sxNoteShared[pid][tid];
+        }
 
         function sxGetActiveProfileId() { return Mt; }
         function sxSetActiveProfileId(id) { Mt = id; }

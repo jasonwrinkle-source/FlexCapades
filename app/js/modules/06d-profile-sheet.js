@@ -381,8 +381,11 @@
         function sxCollectExportTopicIds(e) {
             return new Set([ ...sxAllTopicIds(), ...Object.keys(vt[e] || {}), ...Object.keys(Qe[e] || {}), ...Object.keys(Je[e] || {}), ...Object.keys(et[e] || {}), ...Object.keys(tt[e] || {}), ...Object.keys(at[e] || {}), ...Object.values(at[e] || {}).map(e => e && e.parentId).filter(Boolean) ]);
         }
-        function sxBuildProfileRecord(e) {
-            const t = sxSerializeProfileOut(e, sxCollectExportTopicIds(e));
+        function sxBuildProfileRecord(e, includePrivate = false) {
+            // Gap 2 (2026-11-30): local saves pass includePrivate so
+            // private notes + their flags survive a reload; every share
+            // path uses the default (shared notes only).
+            const t = sxSerializeProfileOut(e, sxCollectExportTopicIds(e), "", includePrivate);
             return gt[e] && Object.keys(gt[e]).length && (t.loaderState = gt[e]), t;
         }
         function sxIsProfilePayload(e) {
