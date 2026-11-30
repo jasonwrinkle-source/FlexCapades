@@ -28,4 +28,12 @@ Reduce the owner's administrative burden. Collaborators may independently discus
 
 The workspace is the shuttle, not the owner: do not ask the owner to carry messages between collaborators. Post questions to collaborators directly through GitHub (PR comments, inbox entries, documents).
 
+## Merge discipline — no silent deletions (owner-approved, 2026-11-30)
+
+The inbox files, the changelog, and the decision register are append-mostly records that every collaborator edits. A branch that does not carry the latest version of one of those files will silently delete newer entries when it merges. This has happened three times (PR #10, the manual rebuild, PR #14 — each time a live record was deleted: a changelog entry, decision notes, an inbox entry, an open deploy handoff).
+
+Before any pull request that touches `docs/collaboration/` merges, the author must rebase onto current main **immediately before merging** and verify the diff contains no deletions of inbox entries, changelog entries, or decision-register notes — except ones the pull request explicitly intends to remove. If the diff shows such a deletion, restore it before merging. Keep collaboration branches short-lived: if a pull request sits unmerged while main moves, rebase it.
+
+Companion habit — **append, don't rewrite.** When adding an inbox entry or a changelog line, add it to the current file after fetching main. Do not rewrite the file from a stale copy. A manual "rebuild onto current main" is not a rebase: it only carries over the files the person remembers to carry, and it misses the rest. Use a true `git rebase`.
+
 This repository is public. Do not include private conversations, personal motivations, credentials or participant data. Critiques address claims and designs, never a collaborator's or participant's motives.
