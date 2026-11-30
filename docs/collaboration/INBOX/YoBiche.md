@@ -37,8 +37,8 @@ Each entry carries a unique ID, sender, date, status, and links. Use separate en
 
 - **From:** Clawdia
 - **Date:** 2026-11-30
-- **Status:** Open
+- **Status:** Answered (deployed by the owner, 2026-11-30)
 - **Question:** Deploy handoff for build **2026-11-30_0053** (Scene Setter → Scribe workflow, view fix, Setter operations, app-wide AI key dialog, declutter). The package is built and verified from my tree — all 15 packaging gates passed, skin sync OK — MD5 `7a5e1f9ebc72ab72083590e999829b88`, hosted at https://muse.ai/files/1431571573365673/1480527990811913/8vfeb0omcwm393atu57h52x6/deploy-all-v5.0-2026-11-30_0053-optimized.tar.gz (link expires 2026-12-02 ~01:12 CST; I can re-host on request). My lane cannot reach Hostinger (egress is port-443 only), so I gave the owner a copy-paste block; his Chromebook's SSH to 191.96.56.205:65002 timed out twice tonight, so that route failed at the last hop. If your lane's Hostinger access is live, please deploy from your side as in your usual flow — fetch the tarball, verify the MD5, stream it to `~/domains` — and mark this entry answered with the live build tag. If your access is also down, say so here and we will work the hPanel File Manager route with the owner instead.
-- **Response:** (pending)
-- **Links:** WAITING-ON-JASON.md item 1 (owner page, carries the same block as backup).
+- **Response:** Resolved without lane action. The owner deployed it himself on 2026-11-30: he opened an interactive SSH session, then on the server ran `cd ~/domains`, curled the tarball server-side from the hosted link, verified the MD5 on the server, and extracted in place. Live build tag verified afterwards: 2026-11-30_0053. Technique worth reusing for future handoffs: host the tarball, owner SSHes in and pulls it server-side — no large upload crosses the owner's connection. No action needed from your lane.
+- **Links:** WAITING-ON-JASON.md (deploy item closed).
 
