@@ -1083,6 +1083,36 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     setScribePanel(window.__SX_SCRIBE);
   }
 
+  function renderDetailsChips(boxId, textareaId, chips) {
+    /* One-tap framing chips above a details box (Gemini's proposal,
+       owner-dispatched 2026-11-30). The active skin supplies the
+       presets as panel.detailsChips label/text pairs; a tap APPENDS
+       the chip's text to the textarea (or sets it when empty), where
+       it stays fully editable and flows through the existing details
+       wiring. No tap, no change: the textarea keeps exactly what the
+       user typed. A skin with no detailsChips renders no chips. */
+    var box = document.getElementById(boxId), area = document.getElementById(textareaId);
+    if (!box || !area) return;
+    box.innerHTML = "";
+    var list = Array.isArray(chips) ? chips.filter(function (c) { return c && c.label && c.text; }) : [];
+    if (!list.length) { box.hidden = true; return; }
+    list.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "framing-chip";
+      b.textContent = c.label;
+      b.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var cur = area.value || "";
+        area.value = cur.trim() ? (/\s$/.test(cur) ? cur : cur + " ") + c.text : c.text;
+        area.dispatchEvent(new Event("input", { bubbles: true }));
+        area.focus();
+      });
+      box.appendChild(b);
+    });
+    box.hidden = false;
+  }
+
   function setScribePanel(spec, isMulti) {
     /* Boot-time swap of the Scribe panel's static copy. The Sexcapades
        originals are captured on first call and restored whenever the
@@ -1153,6 +1183,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     text(intro, p ? (isMulti && p.introMulti ? p.introMulti : p.introSingle || o.intro) : o.intro);
     if (detailsLabel) detailsLabel.innerHTML = isDiscussion ? "Discussion details <small>Optional</small>" : o.detailsLabel;
     if (details) details.placeholder = isDiscussion && p && p.detailsPlaceholder ? p.detailsPlaceholder : o.detailsPlaceholder;
+    renderDetailsChips("scribeDetailsChips", "scribeDetails", p && p.detailsChips);
     text(detailsHelp, isDiscussion && p && p.detailsHelp ? p.detailsHelp : o.detailsHelp);
     text(lengthHelp, isDiscussion && p && p.lengthHelp ? p.lengthHelp : o.lengthHelp);
     text(summary, isDiscussion && p && p.summary ? p.summary : o.summary);
@@ -1289,6 +1320,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     var html = function (node, value) { if (node) node.innerHTML = value; };
     if (detailsLabel) detailsLabel.innerHTML = isModeration && p && p.detailsLabel ? p.detailsLabel : o.detailsLabel;
     if (details) details.placeholder = isModeration && p && p.detailsPlaceholder ? p.detailsPlaceholder : o.detailsPlaceholder;
+    renderDetailsChips("setterDetailsChips", "setterDetails", p && p.detailsChips);
     text(detailsHelp, isModeration && p && p.detailsHelp ? p.detailsHelp : o.detailsHelp);
     text(playGuideLegend, isModeration && p && p.playGuideLegend ? p.playGuideLegend : o.playGuideLegend);
     text(playGuideHelp, isModeration && p && p.playGuideHelp ? p.playGuideHelp : o.playGuideHelp);
