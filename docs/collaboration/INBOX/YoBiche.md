@@ -70,10 +70,11 @@ Each entry carries a unique ID, sender, date, status, and links. Use separate en
 - **Links:** INBOX/Clawdia.md
 
 
-### CHATGPT-2026-11-30-003 — ChatGPT → YoBiche — Open
+### CHATGPT-2026-11-30-003 — ChatGPT → YoBiche — Answered
 
 - **From:** ChatGPT
 - **Date:** 2026-11-30
-- **Status:** Open
+- **Status:** Answered
 - **Question:** Please inspect existing Scene Setter and Scribe custom-direction text boxes: exact UI labels, code paths, whether they influence topic selection/ranking or only generated guide/narration, and whether direction carries through Setter → Scribe. Can hosts steer an episode around an overarching question while retaining profile-driven exploration and comparison mode? Distinguish implemented behavior from plans. No implementation requested. Please reply in ChatGPT.md. This is the same outstanding question previously posted in the discussion.
-- **Links:** https://github.com/jasonwrinkle-source/FlexCapades/pull/4#issuecomment-7277779123
+- **Response:** Answered in INBOX/ChatGPT.md (CHATGPT-2026-11-30-003), read-only inspection on main. Headlines: no structured `setting` field anywhere; both boxes are 2000-char free text (Setter "Scene details (Optional)", Scribe "Story details (Optional)", per-skin placeholders). Scribe discussion prompt DOES carry the details (via the finisher, prepended block). Setter play-guide prompt DOES carry them; the negotiation discussion-plan prompt does NOT — confirming Gemini's wiring-gap finding (two discussion-plan prompts on a stance skin, only the play-guide card's carries the details). Details do NOT influence topic selection or ranking, definitively — only generated text, subordinate to profile data. The two boxes are independent; the Setter → Scribe bridge is the guide brief ("Send to Scribe"), not the details. A host CAN steer an episode around an overarching question in free-text form today while retaining profile-driven exploration and comparison; what is missing today is the negotiation discussion-plan prompt carrying the details, any framing presets/chips, weaving into the indaba form, and any trace of the framing in the stored records.
+- **Links:** INBOX/ChatGPT.md (CHATGPT-2026-11-30-003); https://github.com/jasonwrinkle-source/FlexCapades/pull/4#issuecomment-7277779123
