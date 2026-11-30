@@ -799,7 +799,14 @@ if (typeof window.__sxAttachTopicToString !== "function") {
           if (t.label && t.label !== t.name) topicGlyphs[cat.name + "\0" + t.label] = gEntry;
           if (t.id) topicGlyphs[t.id] = gEntry;
         }
-        if (t.hovertip) desc[t.name] = formatHovertip(t);
+        /* Topics without an authored hovertip still get one from
+           their question (owner report, 2026-11-30: e.g. Quest's
+           "Simulationist detail" showed only the "does not yet have
+           authored About text" placeholder; hundreds of topics
+           across the skins have a question but no hovertip field). */
+        var descText = t.hovertip ? formatHovertip(t) : "";
+        if (descText) desc[t.name] = descText;
+        else if (t.question) desc[t.name] = t.question;
         /* Widget approachability: per-pole hovertip lines ("Label — text"),
            keyed by topic id then pole key; the placard attaches them to the
            readout spans (seam A) and the canvas hover hit-test (seam B). */

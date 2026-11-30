@@ -187,6 +187,19 @@
             let idx = shape.keys.indexOf(key);
             if (-1 === idx && shape.poleKeys) idx = shape.poleKeys.indexOf(key);
             if (-1 === idx) return null;
+            // Trilinear-line topics: the pole colors are the spectrum
+            // positions the row labels and placard labels already use
+            // in CSS (left red, centre amber, right green). Without
+            // this branch these topics fell through to the two-pole
+            // default below, so hovertips painted the first pole
+            // green, the second blue and the third not at all
+            // (owner report, 2026-11-30).
+            if ("trilinear-line" === shape.widget) {
+                const m = (shape.poleKeys || shape.keys).length;
+                if (3 === m) return (["#f87171", "#fbbf24", "#4ade80"][idx] || null);
+                if (2 === m) return (["#f87171", "#4ade80"][idx] || null);
+                return "#fbbf24";
+            }
             const n = shape.keys.length;
             const isOctad = Boolean(shape.octad || 8 === n);
             const isHeptad = Boolean(shape.heptad || 7 === n);

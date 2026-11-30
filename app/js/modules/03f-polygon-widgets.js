@@ -409,9 +409,21 @@
             const onDown = (evt) => {
                 const hit = sxHitPoleLabel(canvas, evt);
                 if (hit && evt.pointerType !== "mouse") {
-                    const line = sxPoleLine(canvas.__sxHoverTopicId || Qr, hit.key);
+                    // From unrated, a touch tap on a pole label must
+                    // place the puck, not just show the pole's tip
+                    // (owner report, 2026-11-30): the label zones sit
+                    // on the vertices, exactly where a first rating
+                    // tap lands. Once the topic is rated, a touch tap
+                    // on a label still shows its tip instead.
+                    const tipTopic = canvas.__sxHoverTopicId || Qr;
+                    let rated = false;
+                    try {
+                        const st = tipTopic ? sxDecodeTopicStance(tipTopic, pId) : null;
+                        rated = Boolean(st && (keys.some((k) => st[k + "Known"]) || (st.receptivity && Object.keys(st.receptivity).length)));
+                    } catch (e) { rated = false; }
+                    const line = rated ? sxPoleLine(tipTopic, hit.key) : null;
                     if (line) {
-                        window.__SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(canvas.__sxHoverTopicId || Qr, hit.key) : null);
+                        window.__SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(tipTopic, hit.key) : null);
                         return;
                     }
                 }

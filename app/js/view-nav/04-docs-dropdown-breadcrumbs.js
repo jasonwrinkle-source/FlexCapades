@@ -243,18 +243,28 @@ __sxInit(function () {
     if (!name) return "";
     var titles = [], n = row.parentElement;
     while (n && n.id !== "outlineDialog") {
-      if (n.matches && n.matches("details.outline-branch")) {
+      /* Ladder phase branches are skipped (owner ruling, 2026-11-30):
+         the phase heading already carries the phase and ladder names,
+         so repeating them as a path line on every topic in the phase
+         is noise. Category branches still contribute their codes. */
+      if (n.matches && n.matches("details.outline-branch") && !n.matches("details.outline-phase-branch")) {
         var tt = branchTitle(n);
         if (tt && tt !== name) titles.unshift(CODES[tt] || tt);
       }
       n = n.parentElement;
     }
+    if (!titles.length) return "";
     titles.push(name);
     return titles.join("\u203a");
   }
   function applyRow(row) {
     var path = pathFor(row);
-    if (!path) return;
+    if (!path) {
+      var copyEl = row.querySelector(".outline-topic-copy");
+      var stale = copyEl && copyEl.querySelector(":scope > .sx-path-line");
+      if (stale) stale.remove();
+      return;
+    }
     var label = row.querySelector(".outline-topic-label");
     /* No native title on the topic name (2026-11-19): the name already
        shows the shared description popup on hover, and a browser title

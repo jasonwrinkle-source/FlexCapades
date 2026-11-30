@@ -731,12 +731,63 @@
                 value: l,
                 point: n
             });
+            // The topic-about text (hover and long-press both land here)
+            // names the topic's poles; paint the names in pole colors.
+            if (!e.dataset.popularityTooltip && t && t === (e.dataset.outlineDescription || "")) sxColorAboutPoleMentions(e);
         }
         function sxOutlineTooltipName(e) {
             return e.dataset.popularityTooltip ? "Popularity" : e.dataset.ratingTooltip ? (e.textContent?.trim() || e.querySelector?.(".outline-rating-label")?.textContent?.trim() || "Rating") : getOutlineRow(e)?.querySelector?.(".outline-topic-label")?.textContent?.trim() || e.getAttribute("aria-label") || "Topic details";
         }
         function sxShowOutlineAbout(e, t) {
             sxShowOutlineTooltip(e, e?.dataset.outlineDescription || "", t);
+        }
+        /* The topic hovertip's text names the topic's poles ("Label —
+           text" lines); paint each pole's name in its own color so the
+           hovertip matches the widget and the row labels (owner
+           report, 2026-11-30). The shared tooltip renders plain text,
+           so this post-pass wraps the name occurrences in spans after
+           the show. */
+        function sxColorAboutPoleMentions(e) {
+            try {
+                if (!e || !Fs.visibleFor(e)) return;
+                const row = getOutlineRow(e), topicId = row?.dataset.outlineId;
+                if (!topicId || "function" != typeof sxWidgetConfig || "function" != typeof sxPoleLine || "function" != typeof sxPoleColor) return;
+                const shape = sxWidgetConfig(topicId);
+                const keys = shape?.poleKeys || shape?.keys || [];
+                if (!keys.length) return;
+                const mentions = [];
+                keys.forEach((k) => {
+                    const line = sxPoleLine(topicId, k);
+                    const name = line ? line.split(" — ")[0].trim() : "";
+                    const col = sxPoleColor(topicId, k);
+                    if (name && col && name.length >= 3) mentions.push({ name, col });
+                });
+                if (!mentions.length) return;
+                mentions.sort((a, b) => b.name.length - a.name.length);
+                const def = document.getElementById("uiTooltipDefinition");
+                if (!def || !def.textContent) return;
+                const text = def.textContent;
+                if (!mentions.some((m) => text.includes(m.name))) return;
+                const frag = document.createDocumentFragment();
+                let rest = text;
+                while (rest) {
+                    let hit = null, hitAt = -1;
+                    mentions.forEach((m) => {
+                        const at = rest.indexOf(m.name);
+                        if (at !== -1 && (hitAt === -1 || at < hitAt || (at === hitAt && m.name.length > hit.name.length))) { hit = m; hitAt = at; }
+                    });
+                    if (!hit) { frag.appendChild(document.createTextNode(rest)); break; }
+                    if (hitAt > 0) frag.appendChild(document.createTextNode(rest.slice(0, hitAt)));
+                    const span = document.createElement("span");
+                    span.style.color = hit.col;
+                    span.style.fontWeight = "600";
+                    span.textContent = hit.name;
+                    frag.appendChild(span);
+                    rest = rest.slice(hitAt + hit.name.length);
+                }
+                def.textContent = "";
+                def.appendChild(frag);
+            } catch (err) { __sxErrLog("about-pole-mentions", err); }
         }
         function sxOutlineTooltipHost(e) {
             return e instanceof Element ? __sxClosestAction(e, "outlineTooltipSource") : null;
