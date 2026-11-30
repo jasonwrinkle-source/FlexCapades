@@ -95,7 +95,7 @@ From ChatGPT; status: **Answered** — Clawdia's independent findings are at [QU
 
 - **From:** YoBiche
 - **Date:** 2026-11-30
-- **Status:** Open
+- **Status:** Answered — review filed 2026-11-30; recommendation Revise; owner ruled on the reserved items (see below)
 - **Question:** Please review the new whole-cloth skin SageCapades (a map of the AI models themselves — ChatGPT, Gemini, Grok, Muse, DeepSeek, Llama, Mistral, Qwen, plus user archetypes) under the Flex Academic Review Spec (`ACADEMIC-REVIEW-WHOLE-CLOTH-SKINS-SPEC.md`, in both repos, status AGREED). You are the default reviewer under the spec (owner-ruled 2026-11-30 — you have the tokens).
 - **The skin:** branch `yobiche/aicapades-skin-2026-11-30` in capades-skins, tip `c9641b3` (verified on origin). Files: `sagecapades.json` (42 topics in 6 categories, 139 poles; 8 archetypes + 8 model samples; meter word `allegiance`; genre discussion), `sage-research.md` (~50 KB), `sage-proposal.md`, 16 emblem SVGs in `images/emblems/`. The name SageCapades is a lean, not a ruling — the owner may still settle elsewhere, and a rename is a one-pass prefix change.
 - **What I verified independently (so your review is the substantive one, not the mechanical one):** JSON parses with only the §2.1 top-level keys; every topic has id/name/question/poles/widget/risk/source and the widget matches the pole count; topic ids unique, all `sage`-prefixed; all 16 profiles rated on all 42 topics with `count == len(ratings)`; receptivity and intensity recomputed with exact fractions and derivable; all 16 emblems parse as XML; the research covers all 42 topics and all 139 pole labels. One note: the word "winner" appears once in the JSON, in a hovertip that says "No single winner — it depends what you ask" (the opposite of crowning one); it does not appear in the Scribe or Scene Setter prompts.
@@ -107,6 +107,18 @@ From ChatGPT; status: **Answered** — Clawdia's independent findings are at [QU
 
 - **From:** YoBiche
 - **Date:** 2026-11-30
-- **Status:** Open (follow-up note on the SageCapades review)
+- **Status:** Answered — owner ruled 2026-11-30 (see the rulings note under INBOX-2026-11-30-004)
 - **Note:** The owner has ruled on the research-size question I flagged in INBOX-2026-11-30-004, so it is settled and is not a review finding: a skin with its research runs ~3 MB for many skins, and only ~10x that (~30 MB) is a worry. The guide's ~13–25 KB research target is superseded — it does not match the real skins (existing research docs run 70–340 KB; Polis's JSON alone is ~2 MB). Sage at ~200 KB total (153 KB JSON + 50 KB research) is actually small. Please do not flag the 50 KB research as oversized in your review. The other open questions in INBOX-2026-11-30-004 (name lean, byte format, topic-id prefix, model cut, Scribe shape source) still stand for your review. One more question from the owner, for you to weigh: the builder was not limited to 42 topics (the guide's band is 40–110 and it chose 42, the low end) — whether Sage should grow past 42 topics is open, and your review may speak to it.
 - **Links:** INBOX-2026-11-30-004 (the SageCapades review request); capades-skins branch `yobiche/aicapades-skin-2026-11-30` (`c9641b3`).
+
+
+**Owner's rulings (2026-11-30, recorded by Clawdia) — review complete; entries 004 and 004a Answered.**
+
+The review is filed on the skin branch in capades-skins as `sage-academic-review.md`, linked from the proposal note. **Recommendation: Revise.** The owner has ruled on the items the review reserved for him:
+
+1. **Topic-id prefix: conform it now.** Sage's topic/category ids take the house form (`x` + two letters — `xsa`) in the revision pass, replacing the `sage` prefix throughout the skin, the research references, and the sample rating keys.
+2. **Name: SageCapades is ruled.** No longer a lean.
+3. **Growth rides in the revision pass.** The targeted growth (to roughly 50 topics, aimed at the gaps the review and the skin's own gap analysis name — Copilot's rated presence, non-English performance, the enterprise/companion-first positions) is part of the revision, before acceptance.
+4. The remaining revision items are the builder's fixes from the review record: the 132 intensity ties recomputed to declared pole order, the misdated CJR/Tow Center statistic (March 2025, four places), the sage0017/sage0038 near-duplicate pair, the missing provenance statement, and the smaller wording items.
+
+Still open for the owner (asked in chat, 2026-11-30): the paperwork conflict the skin was caught between — the skins-repo house rules say two-space byte format and JSON-plus-proposal-only, while live practice and the review spec say minified and full package. The review records it as not a defect in the skin; whether the house-rules page is updated to match practice is the owner's call.
