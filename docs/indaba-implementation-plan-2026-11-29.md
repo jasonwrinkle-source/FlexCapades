@@ -2,6 +2,8 @@
 
 Date: 2026-11-29. Follows the unified architecture (`indaba-unified-session-architecture-2026-11-29.md`) and the room-scale addendum (`indaba-addendum-room-scale-2026-11-29.md`), and records the reconciliation rulings of 2026-11-29. GibberLink references are to Specification v1.2, byte-identical in Sexcapades-Web and GibberWear.
 
+**Status note (2026-11-29, later):** a companion design, `indaba-ble-message-model-2026-11-29.md` (PROPOSED, awaiting Jason's ruling), separates the logical message model from its transport encodings. If adopted it resolves §1.2's CFG-flag micro-decision (the CFG extension carries the session flag and session id), extends P2 with envelope fields (prompt id, sequence numbers, version negotiation), and changes P4's attribution from ledger inference to prompt-id verification. The rulings in §1 stand either way.
+
 Governing constraints, unchanged: the room-scale test plan (addendum §9) is the acceptance gate; no capacity is claimed from theoretical Web Bluetooth support — only measured results on the intended host hardware count. The division of responsibilities stands: Scene Setter defines the session, the host orchestrates it, GibberWear is a generic participant terminal, GibberLink is a transport vocabulary, the adaptive layer advises the moderator privately. No session choreography or business logic migrates into GibberLink or GibberWear.
 
 ---
