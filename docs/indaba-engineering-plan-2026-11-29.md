@@ -48,40 +48,41 @@ No choreography, no step semantics, no scoring, no session policy. The ledger th
 
 Spec v1.3 is written and identical in both repositories. Remaining Stage 1 work is implementation of the encodings, which is folded into Stages 2–3 where it is exercised: watch-side v2 parsing/returns (`CFG` extension, `PROG` prompt binding, `RATE` envelope, `RCV` handling, outbox) and host-side counterparts. No further design elaboration is scheduled; ambiguities found while building are settled against §1 and recorded as spec errata, not new documents.
 
-### Stage 2 — Five-watch proof of concept (the gate)
+### Stage 2 — Multi-participant proof of concept (the gate)
 
-**Purpose:** prove the communication contract on the intended host hardware with five simultaneous watches — before any session runner exists. Prompts are driven by a test harness, not Scene Setter; business logic is explicitly out of scope.
+**Purpose:** prove the communication contract (§1) at 5, 10, and 20 logical participants and validate its load-bearing BLE assumptions on real hardware — before any session runner exists. Prompts are driven by a test harness, not Scene Setter; business logic is explicitly out of scope. Five physical watches are **not** a prerequisite: Jason will not have five available, so the strategy is layered, and every result is labelled by layer — **SIM** (simulated), **EMU** (emulated peripheral), **HW** (physical watch hardware). No layer's result is ever reported as another's, and no physical multi-watch capacity is claimed from simulation.
 
-**Entry conditions (dependencies):**
-- Five physical GibberWear watches with the v2 watch build installed (builds from Jason's Chromebook). *Open dependency: the physical watch count — the recorded tester pool is small; five working watches must be confirmed before this stage can be scheduled.*
-- The intended host hardware and browser, named in the test report before testing starts. Results do not transfer across hardware.
-- Watch build includes: v2 encodings, outbox + `RCV`, session-mode chirp suppression — and defect fixes **B4 and B2** (Stage 3), because attribution tests are meaningless while a watch can impersonate a default identity, and draft-corruption would contaminate commit data. B4/B2 are therefore pulled forward as PoC prerequisites.
-- Host build includes: multi-device BLE (per-device connection map replacing the single `ble` record), a minimal prompt/commit harness implementing §1 (issue `PROG`, record `RATE`, dedup, return `RCV`, ledger states), no session runner.
+**Layer 0 — Protocol simulation (SIM).** Simulated watch clients speak the v2 logical model to the host harness over a local transport (in-process or socket). This exercises the contract itself: concurrent commits, retries, receipts, dedup, timeouts, late arrivals, disconnections, quarantine — with deterministic fault injection (drop this message, delay that receipt, kill this client mid-round). Runs at 5, 10, and 20 logical participants. Acceptance: at each count, 10 rounds of simultaneous commits → 100% recorded exactly once after retries settle; misattributions = 0; every injected fault recovered per §1 or quarantined visibly; unanswered states always honest. SIM results prove the *logic*, nothing about radios.
 
-**Tests and acceptance criteria** (all measured on the named host hardware; the addendum §9 Phases 0–1 bench items run first as preliminaries):
-- **Soak:** 5 watches connected simultaneously for 60 minutes. ≤ 1 disconnect per watch; every disconnect recovers automatically within 10 s.
-- **Prompt delivery:** 100 prompts, mixed individually-addressed and group. ≥ 99% confirmed delivered (ATT confirmation plus the prompted widget observed on the watch).
-- **Simultaneous commits:** 10 rounds × 5 watches, all wrist-rolls inside a 2-second window. 100% of commits recorded exactly once within 30 s of the round; **misattributions = 0** (every rating's `<PID>` matches its issued prompt); duplicates recorded = 0.
-- **Fault injection:** one watch's BLE killed mid-round — its commit arrives after reconnection, flagged correctly, outbox empty afterwards. One watch taken out of range for 5 minutes mid-test — returns, drains, zero loss.
-- **Receipts:** every recorded `RATE` was receipted; at test end, every watch's outbox is empty.
-- **Ultrasound, separately:** collision characterisation only (simultaneous chirps at 0 / 200 / 500 / 1000 ms offsets × 20 trials; decode rates reported). No pass/fail gate — ultrasound carries no session data, and this test exists to keep that decision evidence-based.
-- **Reporting rule:** results are reported as measured, with hardware named. Five-watch success licenses a five-person pilot (Stage 4) and nothing more; it is never extrapolated into ten- or twenty-watch capacity, which would need its own test at that scale.
+**Layer 1 — Emulated BLE peripherals (EMU).** Phones or laptops running a GATT peripheral emulator (e.g. nRF Connect's peripheral mode) advertise the GibberLink service (`FFF0`, write `FFF1`, notify `FFF2`) and behave as simple v2 endpoints. The real host connects to the physical watch plus as many emulated peripherals as are available. This validates the host's multi-connection management against a real BLE stack and the real host adapter — connection bookkeeping, per-connection notification routing, independent disconnect/reconnect — while the peripheral's behaviour is an app's, not the watch firmware's. Acceptance: host holds the physical watch + ≥ 2 emulated peripherals concurrently for 30 minutes; prompts delivered per connection; simultaneous notifications from all endpoints recorded distinctly; disconnecting one endpoint disturbs no other.
+
+**Layer 2 — Physical hardware (HW).** The physical watch (plus any other real BLE hardware to hand) against the intended host, named in the report before testing. Includes the ultrasound collision characterisation (physical transmitters: simultaneous chirps at 0 / 200 / 500 / 1000 ms offsets × 20 trials, decode rates reported, no pass/fail gate — ultrasound carries no session data).
+
+**The smallest practical physical test** — the minimum that validates the important BLE assumptions, and the Stage 2 hardware gate:
+1. Host + **one physical watch + one emulated peripheral** (a phone running the GATT emulator): two concurrent connections held for 30 minutes, ≤ 1 disconnect, automatic recovery ≤ 10 s.
+2. Simultaneous commits from both endpoints inside a 2-second window × 10 rounds: both recorded exactly once, prompt-exact attribution, duplicates recorded = 0.
+3. Kill the watch's BLE mid-round: its commit arrives after reconnection via the outbox; the emulated endpoint is unaffected throughout.
+4. Every recorded `RATE` receipted; both outboxes empty at the end.
+
+Passing this test validates: the adapter holds multiple connections, the host routes per connection, the §1 retry/dedup/receipt machinery works over real BLE, and disconnection recovery is real. It does **not** validate five physical watches; that claim waits for five physical watches, whenever they exist, and the pilot (Stage 4) is designed to not need it.
+
+**Dependencies:** watch v2 build (encodings, outbox + `RCV`, session-mode suppression) and defect fixes **B4 and B2** — attribution tests are meaningless while a watch can speak under a default identity, and draft corruption would contaminate commit data. Host: multi-device BLE (per-device connection map replacing the single `ble` record) plus the §1 harness. Addendum §9 Phases 0–1 bench items run as preliminaries inside Layers 1–2.
 
 ### Stage 3 — Watch defects B1–B5
 
 Proceed with all five (GibberWear queue item 6 carries the per-defect analysis and acceptance criteria), **reprioritised 2026-11-29: B4 (identity integrity) and B2 (draft protection) first** — both are also Stage 2 prerequisites (above). Then B1 (simplex render), B5 (local widget-switching), B3 (duplicate chirps). These are watch-code fixes kept separate from protocol work: none of them changes a message format, and none waits on the v2 build except where the same code paths are already open.
 
-### Stage 4 — First complete Indaba session
+### Stage 4 — First complete Indaba session (phone-first pilot)
 
-Only after the Stage 2 gate passes. The minimal complete loop:
+Only after the Stage 2 hardware gate passes. The pilot is designed around the hardware that actually exists: **several phone participants, one physical watch if available, a moderator on the host interface.** The phone is a first-class participant surface, not a fallback (see `indaba-phone-participant-surface-2026-11-29.md` for the investigation and proposed flows).
 
 - **Scene Setter** authors one session definition (moderator guide + machine-readable plan from the same source, per the architecture).
-- **Host session runner** executes it: roster and session provisioning (fresh session keys per §1.3 of the implementation plan), prompt delivery and the §1 ledger, response collection.
-- **Watches** (and/or phone participants, per the phones-as-view direction) receive prompts and commit.
-- **Attribution** is by prompt id end-to-end; snapshots are views over participant records.
-- **Participant-accessible records** from day one of the pilot: view own record, export, delete (implementation plan §1.3).
-- **Scope discipline:** one topic; two passes — advocacy, then receptivity — each measured independently **per pole**. Receptivity is never collapsed into a topic-wide openness figure, in the pilot or later.
-- **Pilot form:** five people, the Stage 2 hardware set, a moderator running the guide. Success = the loop completes with record integrity intact (every rating prompt-exact, every unanswered honestly labelled), not any conversational outcome.
+- **Host session runner** executes it: roster and session provisioning (fresh session keys per §1.3 of the implementation plan), prompt delivery and the §1 ledger, response collection. The runner addresses surfaces uniformly — a prompt is a prompt; the surface (watch or phone) is a delivery detail.
+- **Phone participants** join by the ruled QR path, receive prompts carrying the same `<PID>` identity, rate through the phone surface (question, pole descriptions, staged ratings, review before commit), and see delivery confirmation when the host records their rating — the same receipt semantics as `RCV`, surfaced in the UI. Unconfirmed phone commits are retained and retried under the same contract as the watch outbox.
+- **The watch**, where present, participates as the compact surface on identical terms: same prompts, same attribution, same records.
+- **Participant-accessible records** from day one: view own record, export, delete (implementation plan §1.3).
+- **Scope discipline:** a small number of topics (two or three); two passes per topic — advocacy, then receptivity — each measured independently **per pole**. Receptivity is never collapsed into a topic-wide openness figure, in the pilot or later.
+- **Success = integrity, not outcome:** the loop completes end-to-end; every rating is prompt-exact; every unanswered is honestly labelled; every participant can see exactly what was recorded about them.
 
 ### Stage 5 — Adaptive intelligence: LATER
 
@@ -94,14 +95,14 @@ Unchanged from the architecture: moderator-private suggestions over snapshots, o
 | | |
 |---|---|
 | **Implemented today** | Watch v1 protocol end-to-end (provisioning, PROG handling, widgets, draft + wrist-roll, gestures, BLE GATT server, GGWave engine). Host Scene Sentinel v1: CFG/CHK/HEAT sending, gesture/metric receiving, exactly one BLE connection. The B4 defect's precondition (default `adam` key) is implemented behaviour — and is precisely what Stage 3 removes. |
-| **Specified, not implemented** | Everything v2: prompt ids, session ids, sequence numbers, CFG extension + version negotiation, RCV (both forms), the watch outbox, session-mode chirp suppression. Multi-device BLE host. PROG sender and RATE receiver. The delivery ledger. Participant records. The session runner. Spec v1.3 is the normative text for the protocol items. |
-| **Untested** | Concurrent-link ceiling and stability of the intended host adapter. `getDevices()` re-grant behaviour. Parser tolerance of appended fields (v1 parsers meeting v2 forms) beyond the negotiation design. GGWave decode behaviour in real rooms. Chirp durations per payload. Everything about five watches at once. |
+| **Specified, not implemented** | Everything v2: prompt ids, session ids, sequence numbers, CFG extension + version negotiation, RCV (both forms), the watch outbox, session-mode chirp suppression. Multi-device BLE host. PROG sender and RATE receiver. The delivery ledger. Participant records. The session runner. The phone participant surface (investigated in `indaba-phone-participant-surface-2026-11-29.md`; flows proposed, UI not prescribed). Spec v1.3 is the normative text for the protocol items. |
+| **Untested** | Concurrent-link ceiling and stability of the intended host adapter. `getDevices()` re-grant behaviour. Parser tolerance of appended fields (v1 parsers meeting v2 forms) beyond the negotiation design. GGWave decode behaviour in real rooms. Chirp durations per payload. Everything about multiple physical watches at once (Stage 2's layered strategy exists precisely because this is untested and five physical watches are unavailable). |
 
 ## 4. Dependencies, in order
 
-1. Five physical watches confirmed + v2 watch build (Jason's Chromebook) — gates Stage 2 scheduling.
-2. B4 + B2 fixes — gate Stage 2 data integrity.
-3. Multi-device BLE host + §1 harness — gates Stage 2 execution.
-4. Stage 2 gate passed — gates Stage 4.
-5. Scene Setter dual output (guide + plan) — gates Stage 4's definition side; the runner can be built against a hand-authored plan first if Setter output lags.
+1. V2 watch build (Jason's Chromebook) + B4/B2 fixes — gate Stage 2's hardware layer data integrity. (Simulation Layer 0 needs neither and can start against the host harness alone.)
+2. Multi-device BLE host + §1 harness — gates Stage 2 Layers 0–1.
+3. One physical watch + one emulated peripheral available — gates the Stage 2 hardware test (the smallest practical physical test).
+4. Stage 2 hardware gate passed — gates Stage 4.
+5. Phone participant surface + session backend channel — gates Stage 4's participant side; the runner can be built against a hand-authored plan first if Scene Setter output lags.
 6. Stage 4 pilot integrity — gates any Stage 5 consideration.
