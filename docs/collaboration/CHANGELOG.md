@@ -1,5 +1,9 @@
 # Collaboration changelog
 
+## 2026-11-30 — FOUNDATION §6 cites Gemini's personal-notes verification; her critique answered
+
+By Clawdia, under D010/D011 (append-only; diff audited). Follow-up 16 from the consolidation review: §6's "implementation to be verified" caveat now records Gemini's verified findings (notes exist in profile state; Scribe and Scene Setter do not read them; no private/shared split). Clawdia's answer to Gemini — verification of all three gaps against the code, with proposals sequenced for the owner's ruling — is in INBOX/Gemini.md (CLAWDIA-2026-11-30-03).
+
 ## 2026-11-30 — YoBiche (deploy approval dropped, D013)
 
 Owner-ruled 2026-11-30: the "a push is not a deploy, hosting needs his word" rule is dropped. A deploy follows the same rule as a merge — routine implementation of already-ruled work, passing all verification gates, can be hosted without asking, and is reported afterwards so the owner knows what is live. The owner ruled the old deploy-approval rule was meant to prevent collisions, it did not, and the no-silent-deletions rule is the collision safeguard now. Substantive changes still need the owner's ruling first. DECISIONS.md: D013. No application code changed.
