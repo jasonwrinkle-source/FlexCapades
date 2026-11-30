@@ -34894,6 +34894,14 @@ var sxScribeTargets = {
                 const sxAge = sxAgeBlock(o, v);
                 sxAge && (promptText = [ promptText, "", sxAge ].join("\n"));
             }
+            // Non-flattening discipline (owner ruling, 2026-11-30): an
+            // indaba's narration must not round live disagreement into a
+            // consensus nobody reached, invent a participant's reasons,
+            // or silently fill a non-decision. Discussion prompts only;
+            // stories and guides carry their own data-fidelity rules.
+            if ("novelai" !== scribeTarget && sxScribeIsDiscussion()) {
+                promptText = [ promptText, "", "NON-FLATTENING — BINDING: never narrate a concession, agreement or change of mind that no participant actually made. Where the cast did not settle a question, state that explicitly as a non-decision and leave the disagreement standing. Do not give any participant a reason, argument or form of words that is not present in their supplied ratings, notes or research." ].join("\n");
+            }
             // Closing length line (2026-11-17): restate the target at
             // the very end of the finished prompt, so the length is the
             // last instruction the model reads - the mid-prompt
