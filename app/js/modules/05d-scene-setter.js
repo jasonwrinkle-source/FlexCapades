@@ -452,7 +452,7 @@
                 // Research WHY appended after the detail, exactly as
                 // the Scribe discussion composer does - the moderator
                 // and the on-screen panel both see the reasons.
-                fmt = e => `- ${e.label} (${Math.round(e.score)}%${null != e.agreement ? `; agreement ${Math.round(e.agreement * 100)}%` : ""}): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}`,
+                fmt = e => `- ${e.label} (${Math.round(e.score)}%${null != e.agreement ? `; agreement ${Math.round(e.agreement * 100)}%` : ""}): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`,
                 lines = [ `GROUND RULES — BINDING — ${mod.names.join(" + ")}` ];
             // Each side's anchor stances: the strongest recorded
             // positions per profile, so the moderator knows what each
@@ -460,7 +460,7 @@
             // ground below carries the full overlap.
             mod.perPerson.forEach((p, i) => {
                 const top = (p.established || []).slice().sort((a, b) => Math.abs(b.score) - Math.abs(a.score)).slice(0, 5);
-                lines.push("", `${mod.names[i]} — STRONGEST RECORDED STANCES`, ...(top.length ? top.map(e => `- ${e.label} (${Math.round(e.score)}%): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}`) : [ "- No established stance recorded." ]));
+                lines.push("", `${mod.names[i]} — STRONGEST RECORDED STANCES`, ...(top.length ? top.map(e => `- ${e.label} (${Math.round(e.score)}%): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`) : [ "- No established stance recorded." ]));
             });
             lines.push("", "WHERE THEY AGREE", ...(mod.agree.length ? mod.agree.map(fmt) : [ "- No shared established stance." ]));
             lines.push("", "WHERE THEY PART", ...(mod.part.length ? mod.part.map(fmt) : [ "- No shared established stance where they part." ]));
@@ -496,8 +496,11 @@
             // (sxTopicResearchText, 05b2) - reasons + a real statistic
             // + what would move a holder, for poles the cast holds;
             // "" when the topic carries no research, so nothing is
-            // invented and an unresearched stance is unchanged.
-            const fmtStance = e => `- ${e.label} (${Math.round(e.score)}%${null != e.agreement ? `; agreement ${Math.round(e.agreement * 100)}%` : ""}): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}`,
+            // invented and an unresearched stance is unchanged. The
+            // participant's own shared note is appended the same way
+            // (sxPersonalNoteText) - their own words, attributed; a
+            // private note is never read.
+            const fmtStance = e => `- ${e.label} (${Math.round(e.score)}%${null != e.agreement ? `; agreement ${Math.round(e.agreement * 100)}%` : ""}): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`,
                 stanceDetail = `ESTABLISHED STANCES: ${mod.established.map(fmtStance).join(" ") || "none recorded"}. CURIOUS STANCES: ${mod.curious.map(fmtStance).join(" ") || "none recorded"}.`;
             return [ "AI MODERATION-PLAN REQUEST", `${opening} targeting approximately ${a}. ${detailLine} Use DISCUSSION DATA as inspiration while treating GROUND RULES as binding. Give each side its strongest form before comparing, and never let one side speak for the other. Use only the named topics below as the positions in the discussion. Do not invent positions, sources, or facts beyond the supplied data. If a field is not filled out, leave a clear pre-discussion decision point instead of inventing an answer.`, "", `CAST: ${mod.names.join(" + ")} (by name only)`, "", `STANCE DETAIL: ${stanceDetail}`, "", sxDiscussionDataBlock(iuData), "", sxGroundRulesBlock(mod), "", sxTermsBlock(mod.ids, mod.names), "", `${sxIsVanillaSkin() ? "RED-LINE-EXCLUDED" : "HARD-EXCLUDED"} FROM DISCUSSION ${iuData.excluded.length ? iuData.excluded.map(x => `- ${x}`).join(" ") : iuData.mutuals.length ? "- no marked red lines; mutual deep-red exclusions follow" : iuData.terms && iuData.terms.some(Boolean) ? "- no marked red lines or mutual deep-red exclusions; red lines named in the Terms above still apply" : "- none marked"}${iuData.mutuals.length ? ` MUTUAL EXCLUSIONS — BOTH PARTNERS RATED DEEP-RED ${iuData.mutuals.map(x => `- ${x}`).join(" ")}` : ""}`, "", "Rules:", ...rules.map(r => `- ${r}`), rigorLine ? `- ${rigorLine}` : "" ].join(" ");
         }
@@ -519,9 +522,12 @@
                 // Research WHY appended after the detail, exactly as
                 // the Scribe discussion composer does - the stored
                 // agreement carries the reasons for the humans who meet.
-                L.push("", `${mod.names[i]} — RECORDED STANCES`, ...(top.length ? top.map(e => `- ${e.label} (${Math.round(e.score)}%): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}`) : [ "- No established stance recorded." ]));
+                // The participant's own shared note is appended the
+                // same way (sxPersonalNoteText) - their own words,
+                // attributed; a private note is never read.
+                L.push("", `${mod.names[i]} — RECORDED STANCES`, ...(top.length ? top.map(e => `- ${e.label} (${Math.round(e.score)}%): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`) : [ "- No established stance recorded." ]));
                 const cur = p.curious || [];
-                L.push("", `${mod.names[i]} — CURIOUS ABOUT`, ...(cur.length ? cur.slice(0, 5).map(e => `- ${e.label} (${Math.round(e.score)}%): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}`) : [ "- None recorded." ]));
+                L.push("", `${mod.names[i]} — CURIOUS ABOUT`, ...(cur.length ? cur.slice(0, 5).map(e => `- ${e.label} (${Math.round(e.score)}%): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`) : [ "- None recorded." ]));
             });
             L.push("", "WHERE THEY AGREE", ...list(mod.agree.map(e => `${e.label} (${Math.round(e.score)}%; agreement ${Math.round((null == e.agreement ? 1 : e.agreement) * 100)}%)`), "No shared established stance."));
             L.push("", "WHERE THEY PART", ...list(mod.part.map(e => `${e.label} (${Math.round(e.score)}%; agreement ${Math.round((null == e.agreement ? 1 : e.agreement) * 100)}%)`), "No shared established stance where they part."));
@@ -531,7 +537,7 @@
             if ("compact" === sp.tier) {
                 L.push("", "PER-TOPIC DETAIL — FOLDED AT THIS LENGTH", `- Topic detail folded: ${iuData.warmup.length} opening, ${iuData.main.length} development, and ${iuData.aftercare.length} closing ideas are recorded.`);
             } else {
-                L.push("", "PER-TOPIC DETAIL — SHARED GROUND", "", "Where they agree", ...list(mod.agree.map(e => `- ${e.label}: ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}`), "None."), "", "Where they part", ...list(mod.part.map(e => `- ${e.label}: ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}`), "None."));
+                L.push("", "PER-TOPIC DETAIL — SHARED GROUND", "", "Where they agree", ...list(mod.agree.map(e => `- ${e.label}: ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`), "None."), "", "Where they part", ...list(mod.part.map(e => `- ${e.label}: ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`), "None."));
             }
             if ("full" === sp.tier) {
                 L.push("", "APPENDIX — PER-TOPIC DETAIL", "", "Opening", ...list(iuData.warmup, "Agree on a gentle opening together."), "", "Development", ...list(iuData.main, "No shared development topic is recorded."), "", "Closing", ...list(iuData.aftercare, "No shared closing topic is recorded."));
