@@ -33743,7 +33743,9 @@ var sxScribeTargets = {
         }
         function setterDetailsSection() {
             const t = String(e.byId("setterDetails")?.value || "").trim();
-            return t ? [ "SCENE DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the play guide wherever they fit the binding negotiation checklist above. If any part conflicts with a hard limit, a red topic, or another binding requirement, omit the conflicting part." ].join("\n") : "";
+            if (!t) return "";
+            if (sxSetterIsModeration()) return [ "DISCUSSION DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the discussion plan wherever they fit the binding agreement above. If any part conflicts with a binding limit, an excluded topic, or another binding requirement, omit the conflicting part." ].join("\n");
+            return [ "SCENE DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the play guide wherever they fit the binding negotiation checklist above. If any part conflicts with a hard limit, a red topic, or another binding requirement, omit the conflicting part." ].join("\n");
         }
 
         // On-screen brief rendering (writers refactor, Phase 1):
@@ -37279,6 +37281,8 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
             }
             const opFraming = sxSetterOperationFraming(ids);
             if (opFraming) parts.push("", opFraming);
+            const detailsSection = setterDetailsSection();
+            if (detailsSection) parts.push("", detailsSection);
             if (mod) {
                 if (ids.length >= 2) {
                     const m = sxSetterModerationData(ids);
