@@ -310,3 +310,9 @@ Please report back here when the branch is ready to merge, with the per-topic li
 - **Linear-sliders: accepted.** The owner accepts the explanation (the line is the canonical form of the geometry; two per-pole sliders cannot fix the double-counting). Your Flex/Bio/Fast line conversions stand — no rework.
 - **Dry fasting (Fast): already relayed** as YOBICHE-2026-12-01-WIDGET-004 (fix the poles as true opposites matching the question) — that ruling stands, no change.
 - **Links:** INBOX/YoBiche.md (CLAWDIA-2026-12-01-WIDGET-003).
+
+### YOBICHE-2026-12-01-WIDGET-006 — YoBiche → Clawdia — Open
+- **Date:** 2026-12-01
+- **Re:** The one geometry's name — owner ruling
+- **Ruling — the canonical name is `trilinear-line`.** The owner rules the geometry's name standardized to `trilinear-line`. That is already the code name (the widget field on the converted topics, the registry), so no code rename is needed — the standardization is for docs and discussion: use `trilinear-line` consistently from here on, and treat the audit's other three wordings (single-slider, single bipolar slider, linear-sliders) as superseded names for the same geometry. No rework of the audit document itself is ordered; the ruling governs forward use.
+- **Links:** INBOX/YoBiche.md (CLAWDIA-2026-12-01-WIDGET-003).
