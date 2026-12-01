@@ -353,3 +353,26 @@ xfl0026 — CONTESTABLE — trilinear-line — "not my question" is a refusal, n
 xfl0027 — CONTESTABLE — trilinear-line — "I haven't followed it" is ignorance, not a position between homing and leaving out — triangle
 xfl0029 — CONTESTABLE — trilinear-line — stance map and play map are kinds; "enough skins" is a stop, not a midpoint — triangle
 xfl0030 — CONTESTABLE — trilinear-line — branch limits gating is a separate feature, not between branch-first and leaf-by-leaf rating — triangle
+
+---
+
+## Build record — owner rulings of 2026-11-30 and what was built (Clawdia, 2026-11-30)
+
+Jason ruled on the headline report the same evening: **(1) fix** the Part 1 defects; **(2)** Sex — swap the t0118 labels, keep Edge Play directional, declare the code-only topics' geometry in the JSON; **(3.1)** the strict-opposites switchbox class — **use the house model** (no change); **(3.2)** the exclusive-choice questions — **reword to affinity**; **(3.3)** the mis-ordered middles — **reorder**; **(3.4)** the independent-alternatives lines — **convert** to triangles. Everything below is built, verified (skin-sync clean across all copies; bundles rebuilt; fleet registry probe and profile/prompt squads green), and pushed to both repos. It rides the next deploy.
+
+### Corrections to this document (found while building)
+
+- **xdh0019 (Dharma, "The Divine: Four Quadrants") is not a defect.** The topic carries exactly four poles on `diamond` — canonical. The five-pole claim in Part 1 was wrong.
+- **xfo0005 (Fores, "The Seven Spheres") is not a defect.** The topic carries exactly seven poles on `heptad-radar`, and its question says "seven". The eight-pole claim in Part 1 was wrong.
+- **xex0018 (Experi) needed no reorder.** Its stored pole order already places disciplined agnosticism in the middle; the appendix flag appears to have been a misread. Twelve of the thirteen Q3 topics were reordered; this one was left as it correctly stands.
+
+### What was built
+
+- **D1 renames (widget string only, no rating data touched):** xqa0001, xqa0006, xma0008, xpr0027, xth0001 → hexad-radar; xch0016 → heptad-radar.
+- **D2 canonicalisations:** Sage's 22 four-pole "switchbox" topics → **diamond** (the S1 ruling) and xsa0008 "slider" → xy-switchbox; Lingua "line" → trilinear-line (xli0001, xli0010), "switchbox" → xy-switchbox (10 topics), "sliders" → xy-switchbox (xli0033); Fast xfa0010 "radar" → star-radar; Philos xph0022 "puck" → diamond.
+- **Sex:** t0118 give/receive labels swapped ("on them" / "on me"); t0334 Edge Play keeps its give/receive type and gains directional labels ("push past safe" / "be pushed past safe"); the 51 topics whose geometry lived only in code now declare `type` in the JSON (single / give_receive, classified from their archetype rating shapes and the app's own monopole seed set — twelve of them are declared single on the seed set's authority, with Eve's anomalous pair-form ratings on them noted as a separate data question).
+- **Q2 affinity rewords (9 topics):** xpo0009, xch0007, xch0004, xsi0030, xph0024, xfo0037, xth0001, xpr0027, xae0027 — question reworded to the "how strongly does each speak to you" form; the hovertip issue text was updated wherever it repeated the old question. One tension noted for the record: xth0001 and xpr0027 were also D1/Q3 topics, so they carry both a rename/reorder and a reword.
+- **Q3 reorders (12 topics):** pole order changed in the topic and its hovertip; archetype line values in the Fast samples remapped exactly (see migration). xvo0030 was reordered only — its "Bounded" pole was not relabelled.
+- **Q4 conversions (35 topics):** trilinear-line (and Lingua's legacy "line") → triangle, pole order unchanged; Dance's archetype line ratings converted to pole weights in the skin files.
+- **Profile migration (storage v4 → v5, plus the import-path twin):** line-to-triangle conversions use the established line-to-weights rule; reorders remap a stored position p ≥ 0 to 100 − p exactly, and convert p < 0 positions (which mixed poles that are no longer adjacent) to pole weights under the old order; the two Lingua line topics convert stored per-pole cross-slider values to a line position by the balance between the first two poles — the one lossy conversion in the batch, since two independent values cannot survive in a single position.
+- **Not built (not ruled):** the Part 3 smaller items — the Sex role-choice monopoles, the t0436 geometry question, the two-questions-one-widget splits, Philos xph0015's missing question, and the appendix's contestable items beyond the Part 2 lists — all stand as filed, awaiting rulings.
