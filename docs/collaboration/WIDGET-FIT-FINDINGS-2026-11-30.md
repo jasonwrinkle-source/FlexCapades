@@ -66,7 +66,7 @@ A widget name that matches no placard branch falls into the generic final branch
 
 The single largest flag class: two-pole topics whose poles are opposite ends of one dimension (Polis ×5, Tech ×7, Voca ×3, Nous ×8, Philos ×5, Lingua ×8, Dance ×6, Flex ×2, Fores ×4, Bio ×1, Fast ×1, Aesth ×0 — the Aesth reviewer notably declined to flag its craft-commitment pairs). Under R3 these double-count one axis.
 
-The counter-argument is the house model itself, and it is stated here fairly: the switchbox rates **advocacy and receptivity per pole independently**, and a person can coherently hold "strongly for A, somewhat open to B" — ambivalence and context-dependence are real stances in this system, and a single bipolar slider cannot express them. Several reviewers suggested a bipolar slider; others suggested a trilinear-line; they did not agree with each other, which is itself evidence this is a design-philosophy question rather than a defect list. **The owner is asked to rule the class once** (keep the switchbox as the house geometry for two-pole topics, or convert the class), rather than topic by topic. One member deserves individual attention regardless: Polis **xpo0111** (Proportional representation, created in the coherence fix pass) — winner-take-all advocacy was *defined* as the negation of proportional advocacy in that pass's fill rule, so for this topic the double-counting is not philosophical but arithmetic.
+The counter-argument is the house model itself, and it is stated here fairly: the switchbox rates **advocacy and receptivity per pole independently**, and a person can coherently hold "strongly for A, somewhat open to B" — ambivalence and context-dependence are real stances in this system, and a single trilinear-line cannot express them. Several reviewers suggested a bipolar slider (a superseded name for the same geometry); others suggested a trilinear-line; they did not agree with each other, which is itself evidence this is a design-philosophy question rather than a defect list. **The owner is asked to rule the class once** (keep the switchbox as the house geometry for two-pole topics, or convert the class), rather than topic by topic. One member deserves individual attention regardless: Polis **xpo0111** (Proportional representation, created in the coherence fix pass) — winner-take-all advocacy was *defined* as the negation of proportional advocacy in that pass's fill rule, so for this topic the double-counting is not philosophical but arithmetic.
 
 ### Q2. Exclusive-choice questions on all-high widgets (~12 topics)
 
@@ -125,11 +125,11 @@ Verdict key: MISFIT = the geometry cannot express the question; CONTESTABLE = a 
 - xpo0065 — CONTESTABLE — diamond — Three legality positions plus a jurisdiction pole; who decides is orthogonal — trilinear-line, states pole out
 - xpo0090 — CONTESTABLE — trilinear-line — Two-state settlement is the genuine middle but sits at the end — trilinear-line, reordered
 - xpo0091 — MISFIT — trilinear-line — Aid, military intervention, non-intervention are independent alternatives; intervention not between aid and abstention — triangle
-- xpo0094 — CONTESTABLE — xy-switchbox — Agency autonomy vs elected control are strict opposites of one dimension — single-slider
-- xpo0095 — CONTESTABLE — xy-switchbox — Counter-majoritarian checks vs direct mandate are strict opposites — single-slider
-- xpo0096 — CONTESTABLE — xy-switchbox — State neutrality vs moral formation are strict opposites — single-slider
+- xpo0094 — CONTESTABLE — xy-switchbox — Agency autonomy vs elected control are strict opposites of one dimension — trilinear-line
+- xpo0095 — CONTESTABLE — xy-switchbox — Counter-majoritarian checks vs direct mandate are strict opposites — trilinear-line
+- xpo0096 — CONTESTABLE — xy-switchbox — State neutrality vs moral formation are strict opposites — trilinear-line
 - xpo0098 — CONTESTABLE — trilinear-line — Middle pole swaps the tax's structure rather than sitting between raising and abolishing — triangle
-- xpo0105 — CONTESTABLE — xy-switchbox — Popular election vs legislative selection of Senators are mutually exclusive opposites — single-slider
+- xpo0105 — CONTESTABLE — xy-switchbox — Popular election vs legislative selection of Senators are mutually exclusive opposites — trilinear-line
 - xpo0107 — CONTESTABLE — trilinear-line — 'Harmful' and 'unnecessary' are both opposition, differing in rationale not degree — monopole-slider
 - xpo0108 — CONTESTABLE — trilinear-line — Genuine middle (official-with-accommodation) sits at the end — trilinear-line, reordered
 - xpo0109 — CONTESTABLE — trilinear-line — 'Harmful' and 'unnecessary' are two rationales for the same 'no' — monopole-slider
@@ -203,7 +203,7 @@ Verdict key: MISFIT = the geometry cannot express the question; CONTESTABLE = a 
 - xsi0041 — MISFIT — trilinear-line — Brute-force, biasing, path sampling are independent strategies; biasing not between the others — triangle
 - xsi0019 — CONTESTABLE — diamond — Poles mix an era axis with two specific modern languages — star-radar
 - xsi0029 — CONTESTABLE — diamond — Three poles form one identity spectrum; fourth is a value stance — trilinear-line
-- xsi0073 — CONTESTABLE — trilinear-sliders — Poles are escalating levels of one investment dimension; rating each double-counts — trilinear-line
+- xsi0073 — CONTESTABLE — trilinear-line — Poles are escalating levels of one investment dimension; rating each double-counts — trilinear-line
 - xsi0079 — CONTESTABLE — diamond — Three combinable safeguards beside 'do not deploy', which excludes the others — star-radar
 
 ## Sage + Tech + Voca (124 reviewed)
@@ -242,32 +242,32 @@ Verdict key: MISFIT = the geometry cannot express the question; CONTESTABLE = a 
 - xvo0034 — CONTESTABLE — trilinear-line — Constraint, responsibility and mission-integration are different kinds of claim — triangle
 
 ## Lingua + Nous + Philos (124 reviewed)
-- Lingua switchbox class (xli0004, xli0005, xli0006, xli0008, xli0011, xli0018, xli0023, xli0031) — CONTESTABLE — Legacy-named switchbox whose poles are opposite ends of one axis; endorsing both fully is incoherent — single bipolar slider. CLASS finding (same R3 pattern as Polis/Tech/Voca switchboxes).
+- Lingua switchbox class (xli0004, xli0005, xli0006, xli0008, xli0011, xli0018, xli0023, xli0031) — CONTESTABLE — Legacy-named switchbox whose poles are opposite ends of one axis; endorsing both fully is incoherent — trilinear-line. CLASS finding (same R3 pattern as Polis/Tech/Voca switchboxes).
 - xli0016 — MISFIT — line — Three independent bridging strategies; machine mediation not between global English and an auxiliary language — triangle
-- xli0024 — CONTESTABLE — linear-sliders — Trusting drift vs holding the line are opposite responses to the same change — single bipolar slider
-- xli0025 — CONTESTABLE — linear-sliders — Adopt early vs make them earn it are opposite ends of one welcome-speed axis — single bipolar slider
+- xli0024 — CONTESTABLE — linear-sliders — Trusting drift vs holding the line are opposite responses to the same change — trilinear-line
+- xli0025 — CONTESTABLE — linear-sliders — Adopt early vs make them earn it are opposite ends of one welcome-speed axis — trilinear-line
 - xli0029 — MISFIT — trilinear-line — Middle pole is one method, ends are the other method and their synthesis; no continuum — triangle
-- xli0030 — CONTESTABLE — linear-sliders — A real window and a soft slope are rival shapes of one decline curve — single bipolar slider
+- xli0030 — CONTESTABLE — linear-sliders — A real window and a soft slope are rival shapes of one decline curve — trilinear-line
 - xli0033 — MISFIT — 'sliders' (2 poles) — Question compares human language against two different things; each pole covers only one comparison — split into two topics
 - xli0036 — MISFIT — trilinear-line — Middle pole denies universals while both ends affirm different kinds; middle not between ends — triangle
 - xli0037 — MISFIT — trilinear-line — Ends are one primacy claim and the synthesis; middle is the opposite primacy claim — triangle
 - xli0039 — CONTESTABLE — trilinear-line — Third pole relocates error to society rather than extending the can-be-wrong scale — triangle
-- xno0009 — CONTESTABLE — triangle — Two opposite verdicts plus a meta-refusal of the question — bipolar slider
+- xno0009 — CONTESTABLE — triangle — Two opposite verdicts plus a meta-refusal of the question — trilinear-line
 - xno0014 — CONTESTABLE — triangle — Poles are graded degrees of one obligation scale — trilinear-line
 - xno0040 — CONTESTABLE — trilinear-line — Third pole switches axis from cognitive capacity to moral status — triangle
-- xno0042–xno0050 (7 topics) — CONTESTABLE — xy-switchbox — Poles are opposite ends of one axis (consciousness, identity, interpretation, continuity, metaphysics, control-locus, innovation-driver, policy) — single bipolar slider. CLASS pattern.
+- xno0042–xno0050 (7 topics) — CONTESTABLE — xy-switchbox — Poles are opposite ends of one axis (consciousness, identity, interpretation, continuity, metaphysics, control-locus, innovation-driver, policy) — trilinear-line. CLASS pattern.
 - xno0053 — CONTESTABLE — trilinear-line — No-feeling is not between feeling-required and feeling-epiphenomenal — triangle
 - xno0054 — CONTESTABLE — trilinear-line — Both ends deflate the problem (solved, illusory); the hard middle is not between them — triangle
 - xph0002 — CONTESTABLE — diamond — Mixes two source-theories, a method, and a meta-stance of doubt — split into two topics
 - xph0012 — CONTESTABLE — heptad-radar — Six responses to the Absurd beside a pole denying the Absurd exists — 6-pole radar; denial separate
 - xph0015 — CONTESTABLE — octad-radar — Topic has no question, only a title; geometry cannot be judged — author the question first
-- xph0017 — CONTESTABLE — xy-switchbox — Person-affecting focus vs longtermist aggregation are rival ends of one axis — single bipolar slider
-- xph0018 — CONTESTABLE — xy-switchbox — Internalism vs externalism are opposite ends of one content-locus axis — single bipolar slider
+- xph0017 — CONTESTABLE — xy-switchbox — Person-affecting focus vs longtermist aggregation are rival ends of one axis — trilinear-line
+- xph0018 — CONTESTABLE — xy-switchbox — Internalism vs externalism are opposite ends of one content-locus axis — trilinear-line
 - xph0019 — MISFIT — xy-switchbox (3 poles listed) — Switchbox holds two poles but three rival logics are listed — triangle (also a COUNT case)
-- xph0020 — CONTESTABLE — xy-switchbox — Epicurean tranquility vs fierce refusal are opposite evaluations of one mortality axis — single bipolar slider
-- xph0021 — CONTESTABLE — xy-switchbox — Naturalized continuity vs autonomous first philosophy are opposite ends of one disciplinary axis — single bipolar slider
+- xph0020 — CONTESTABLE — xy-switchbox — Epicurean tranquility vs fierce refusal are opposite evaluations of one mortality axis — trilinear-line
+- xph0021 — CONTESTABLE — xy-switchbox — Naturalized continuity vs autonomous first philosophy are opposite ends of one disciplinary axis — trilinear-line
 - xph0022 — MISFIT — widget 'puck' (4 poles) — Question asks which single framework is best, but the widget allows rating all four highly — exclusive single-select (also VOCAB: 'puck' is not canonical)
-- xph0023 — CONTESTABLE — xy-switchbox — Epiphenomenal passenger vs downward causation are opposite ends of one causal-efficacy axis — single bipolar slider
+- xph0023 — CONTESTABLE — xy-switchbox — Epiphenomenal passenger vs downward causation are opposite ends of one causal-efficacy axis — trilinear-line
 - xph0024 — MISFIT — star-radar — Theist, atheist, pantheist, deist are mutually exclusive; radar allows endorsing all — trilinear-line (belief–agnostic–atheist)
 - xph0025 — MISFIT — trilinear-line — Three rival accounts of causation with no ordering — triangle
 - xph0026 — MISFIT — trilinear-line — Two identity criteria plus a denial of any self; no continuum — triangle
@@ -309,7 +309,7 @@ xae0048 — CONTESTABLE — trilinear-line — learned and socially constructed 
 xae0049 — MISFIT — trilinear-line — catharsis, affirmation and impossibility are three rival theories, not an ordered continuum — triangle
 xae0050 — MISFIT — trilinear-line — superiority, incongruity and relief are three rival explanations, not points on one line — triangle
 xbi0002 — MISFIT — trilinear-line — panspermia is an alternative mechanism, not a midpoint between inevitable and rare — triangle
-xbi0003 — CONTESTABLE — xy-switchbox — poles are contradictories of one classification; independent sliders double-count a single yes/no — linear-sliders
+xbi0003 — CONTESTABLE — xy-switchbox — poles are contradictories of one classification; independent sliders double-count a single yes/no — trilinear-line
 xbi0010 — CONTESTABLE — trilinear-line — "it depends on the lineage" is a meta-answer, not a pace between gradual and punctuated — linear-sliders
 xbi0018 — CONTESTABLE — trilinear-line — "instincts to learn" is the synthesis but sits at the end; the middle pole is an extreme — triangle
 xbi0038 — CONTESTABLE — trilinear-line — "too early to say" is an epistemic stance, not a likelihood between inevitable and fluke — linear-sliders
@@ -324,19 +324,19 @@ xdh0038 — CONTESTABLE — diamond — "the individual" and "the soul" overlap;
 xdh0040 — CONTESTABLE — diamond — "both" duplicates its own sibling poles, double-counting the this-life-versus-beyond axis — trilinear-line
 xdh0041 — CONTESTABLE — trilinear-line — "sect-dependent" is a meta-answer, not a midpoint between equal and restricted — triangle
 xdh0042 — CONTESTABLE — diamond — poles mix a rule, a manner, a purity quality and a social mode — radar
-xfa0007 — CONTESTABLE — xy-switchbox — poles are not opposites: a hydration rule paired with a bounded dry-fast practice — linear-sliders
+xfa0007 — CONTESTABLE — xy-switchbox — poles are not opposites: a hydration rule paired with a bounded dry-fast practice — trilinear-line
 xfa0010 — CONTESTABLE — radar — flag confirmed: 'radar' is not a canonical widget name; six mutually exclusive cadences under a five-pole count — star-radar
 xfa0013 — CONTESTABLE — trilinear-line — "unmeasurable outside lab biopsies" is an epistemic claim, not a later timing point — linear-sliders
 xfa0018 — CONTESTABLE — triangle — small, normal and feast are ordered meal sizes, a continuum rather than competing pulls — trilinear-line
 xfa0025 — CONTESTABLE — trilinear-line — white-knuckle, waves and clarity are successive phases of a fast, not degrees of one quantity — triangle
 xfa0028 — CONTESTABLE — triangle — "the body" is not parallel to the two scope answers; mixed kinds as competing pulls — radar
 xfa0029 — CONTESTABLE — trilinear-line — "depends on intention" is the middle position but sits at the end; "counts" is an extreme — triangle
-xfa0032 — CONTESTABLE — xy-switchbox — "separate" is merely the negation of "part of"; one dimension counted twice — linear-sliders
+xfa0032 — CONTESTABLE — xy-switchbox — "separate" is merely the negation of "part of"; one dimension counted twice — trilinear-line
 xfl0001 — MISFIT — trilinear-line — placard, map and hot list are three unrelated venues, not an ordered continuum — triangle
 xfl0002 — CONTESTABLE — trilinear-line — "both, every time" is the synthesis but sits at the end; the middle pole is an extreme — triangle
-xfl0003 — CONTESTABLE — xy-switchbox — two-lines versus one-number are exhaustive design opposites; independent sliders double-count one choice — linear-sliders
+xfl0003 — CONTESTABLE — xy-switchbox — two-lines versus one-number are exhaustive design opposites; independent sliders double-count one choice — trilinear-line
 xfl0005 — MISFIT — trilinear-line — cross, straight and circle minus are three alternative views; the question asks which comes first — triangle
-xfl0007 — CONTESTABLE — xy-switchbox — lower-wins and higher-wins are exhaustive opposite rules for a single quantity — linear-sliders
+xfl0007 — CONTESTABLE — xy-switchbox — lower-wins and higher-wins are exhaustive opposite rules for a single quantity — trilinear-line
 xfl0008 — CONTESTABLE — trilinear-line — two purposes plus non-use; "I don't open Minus" is not between fight and talking points — triangle
 xfl0012 — MISFIT — trilinear-line — before is not between after and never; two timings plus a refusal — triangle
 xfl0013 — CONTESTABLE — trilinear-line — one, many and none are not in continuum order as placed — triangle
@@ -381,9 +381,21 @@ Jason ruled on the headline report the same evening: **(1) fix** the Part 1 defe
 
 Implemented on the owner's rulings relayed as YOBICHE-2026-11-30-WIDGET-001; full report to YoBiche as CLAWDIA-2026-12-01-WIDGET-003 in the collaboration inbox.
 
-- **Q1 conversions (54 topics):** 53 two-pole strict-opposites topics moved from xy-switchbox to trilinear-line, both poles kept as the line's ends, sample stances converted per flank to {line} form (line = round((b − a) / 2), the established transform; 1,610 sample flanks): Polis ×5, Tech ×8, Voca ×3, Nous ×9 (xno0042–xno0050), Philos ×5, Lingua ×8, Dance ×6, Flex ×2, Fores ×5, Bio ×1, Fast ×1. One topic, xfo0110, moved to monopole-slider: its second pole was the bare negation of the first, so the pole is removed and sample intensities recomputed to the kept pole's value. Appendix count corrections: Tech qualifies 8 topics, not 7; the Nous range holds 9 topics, not 7; the class totals 54, not 50. Where the appendix suggested linear-sliders or monopole-slider for topics whose two poles are both substantive positions, the line was used — it is the one canonical form of the single-spectrum geometry, and per-pole sliders cannot fix the double-counting the audit names.
+- **Q1 conversions (54 topics):** 53 two-pole strict-opposites topics moved from xy-switchbox to trilinear-line, both poles kept as the line's ends, sample stances converted per flank to {line} form (line = round((b − a) / 2), the established transform; 1,610 sample flanks): Polis ×5, Tech ×8, Voca ×3, Nous ×9 (xno0042–xno0050), Philos ×5, Lingua ×8, Dance ×6, Flex ×2, Fores ×5, Bio ×1, Fast ×1. One topic, xfo0110, moved to monopole-slider: its second pole was the bare negation of the first, so the pole is removed and sample intensities recomputed to the kept pole's value. Appendix count corrections: Tech qualifies 8 topics, not 7; the Nous range holds 9 topics, not 7; the class totals 54, not 50. Where the appendix suggested the line (under its superseded names) or monopole-slider for topics whose two poles are both substantive positions, the line was used — it is the one canonical form of the single-spectrum geometry, and per-pole sliders cannot fix the double-counting the audit names.
 - **Q2:** settled on the reword branch for all nine — the build-1 affinity rewords stand; no geometry change.
 - **Q4:** verified already complete — all 35 topics on triangle from build 1, and the stored-profile migration for them exists.
 - **App side:** the placard's line branch now renders a two-pole line's labels at its ends with a blank centre (03e1a); stored profiles migrate at PROFILE_STORAGE_VERSION 6 (09) and on the import path in sxMigrateWidgetFitShapes (06c1), same transforms.
 - **Not converted (need their own rulings):** xno0009 (triangle whose third pole is a meta-refusal), xfo0118 (poles are historical states, not rateable stances — a content problem), xli0024 / xli0025 / xli0030 (appendix suggests the line but they sit on linear-sliders, outside the ruled class).
 - **Verification:** converter semantic gate over all 11 skin files; check-skin-sync passes; fleet probe tests/100-widget-001-probe.spec.js 3/3 (registry shapes, placard end labels, old-form import arriving as exact line values, write round-trip), 0 page errors.
+
+## Build record — held-topic rulings and the naming pass (2026-12-01, Clawdia)
+
+On the owner's rulings relayed as YOBICHE-2026-12-01-WIDGET-004/005 (confirmed by the owner in chat):
+
+- **Conversions:** Semantic drift (xli0024), Neologisms (xli0025) and The critical period (xli0030) moved from linear-sliders to trilinear-line, both poles kept, sample stances converted per flank with the same transform (15 sample ratings). Dry fasting (xfa0007) converted the same way.
+- **Dry fasting poles reworded** as true opposites matching the question, hazard first so existing ratings keep their direction (pole keys unchanged): "An unnecessary physiological hazard" / "A valid religious and metabolic practice"; hovertip texts re-aimed to match.
+- **Migration:** stored profiles convert at PROFILE_STORAGE_VERSION 7 (the v6 step covers the first 54); the import path carries all 58 topics in sxMigrateWidgetFitShapes.
+- **Confirmed, no work:** the worm cut in half (xno0009) keeps its triangle; the three Fores either-or pairs stay as named positions on the line, monopole rejected.
+- **Priesthood and race (xfo0118):** new poles being drafted with the owner directly; the revelation-vs-social-pressure axis is his choice. Nothing lands until he approves the exact wording.
+- **Naming pass (owner ruling: the canonical name is `trilinear-line`):** the appendix's superseded suggestion names (single-slider, single bipolar slider, bipolar slider, and linear-sliders where it meant the line) are standardized to `trilinear-line` instance by instance — 24 instances. Left standing, deliberately: `linear-sliders` where it names the real per-pole-sliders widget, in either slot (xfo0048, xae0008, xbi0010, xbi0038, xfa0013, xfl0020 as suggestions for independent per-pole rating; xli0024/xli0025/xli0030 and the build record as the widget those topics sat on). The xsi0073 current-widget instance of "trilinear-sliders" was judged a variant spelling — the topic is on trilinear-line in the skin file — and standardized.
+- **Verification:** converter semantic gate; check-skin-sync passes; live-app probe — all four topics register as trilinear-line with their two labels, Dry fasting under its new pole labels, 0 page errors.

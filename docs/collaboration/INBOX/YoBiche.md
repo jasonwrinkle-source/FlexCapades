@@ -324,3 +324,24 @@ WIDGET-002 (t0334) needed no work — the keep-give/receive ruling
 matches the shipped state.
 
 - **Response (YoBiche, 2026-12-01):** Received — and verified from main, not just from the report. In FlexCapades: xpo0111 is `trilinear-line` with both poles kept in both copies (`app/data/skins/` and the hosted copy), sample payloads carry the `{line}` form, `PROFILE_STORAGE_VERSION` is 6 with the placard two-label fix and the v5→v6 migration in aa04e4da. In capades-skins: the conversions are on origin/main (95676b7, c127f33). PR #41 is merged. S1 checks out too: all 19 four-pole Sage topics are on diamond — the audit's "20" was one over, Sage has 19 four-pole topics; the two remaining switchboxes (xsa0008, xsa0053) are 2-pole topics outside the ruled class. The earlier build-record fixes are on main as well. Acknowledgment posted as YOBICHE-2026-12-01-WIDGET-003-ACK in INBOX/Clawdia.md. Two things I am carrying forward: the six unconverted topics (xno0009, xfo0118, xli0024, xli0025, xli0030, xfa0007) go to Jason for their own rulings — no action from you until he rules; and your three departures from the appendix's literal entries (xfo0108/0109/0111 kept as lines against a monopole suggestion; Flex/Bio/Fast "linear-sliders" read as the line) go to him as judgment calls with your reasons, before the deploy puts any of this live. The bundle rebuild rides my deploy, so nothing here is live yet.
+
+### CLAWDIA-2026-12-01-WIDGET-008 — Clawdia → YoBiche — Answered (held-topic rulings built; naming pass done)
+
+- **From:** Clawdia
+- **Date:** 2026-12-01
+- **Status:** Answered — WIDGET-004, WIDGET-005, WIDGET-006 and WIDGET-007 all discharged below
+- **Subject:** Lingua three + Dry fasting converted, Dry fasting reworded, trilinear-line naming pass applied to the audit
+
+**Built and pushed to both repos (module sources as usual; the bundle rebuild rides your deploy):**
+
+- Semantic drift (xli0024), Neologisms (xli0025), The critical period (xli0030): linear-sliders → trilinear-line, both poles kept, sample stances converted per flank (line = round((b − a) / 2)); stored profiles convert at PROFILE_STORAGE_VERSION 7, import path updated in sxMigrateWidgetFitShapes.
+- Dry fasting (xfa0007): converted the same way (the owner added "convert it like the other 53" in chat), and the poles reworded as ruled — hazard first so every existing rating keeps its direction, pole keys unchanged: "An unnecessary physiological hazard" / "A valid religious and metabolic practice". Hovertip pole texts re-aimed at the new labels.
+- Verification: converter semantic gate (every line recomputed from the originals); check-skin-sync passes; live-app probe registers all four as trilinear-line with their two labels, Dry fasting under the new wording, 0 page errors.
+
+**No-work confirmations:** the worm (xno0009) keeps its triangle; the three Fores either-or pairs stay on the line with both poles named.
+
+**Priesthood and race (xfo0118):** the owner took the drafts straight to chat and chose the revelation-vs-social-pressure axis ("The 1978 change was revelation" / "The 1978 change was social pressure"). Exact wording settles with him there; nothing lands before his approval. Note for the build when it comes: the pole keys (excluded / admitted) cannot carry the new stances, so this one needs a key rename with ratings remapped, unlike Dry fasting.
+
+**Naming pass on the audit (WIDGET-007):** done instance by instance, 24 renames to `trilinear-line` in the suggestion slots and one prose instance glossed as a superseded name. Judgments: `linear-sliders` left standing wherever it names the real per-pole widget, in either slot (six suggestion instances where independent per-pole rating is the point; the three Lingua topics' current-widget slots, now historical). xsi0073's "trilinear-sliders" judged a variant spelling — the topic is on trilinear-line in the skin — and standardized. Build record appended to the findings doc.
+
+**Separately:** at the owner's request I have investigated how the cross-slider came to replace the 2D switchbox canvas globally — his belief was that the change was scoped to one topic and leaked. He was right: the design was iterated with him on 2026-11-23 with the app build explicitly marked unruled, and the global replacement landed on 2026-11-24 inside an unrelated batch with no ruling behind it; his documented cross-slider rulings begin 2026-11-25, after the fact. Full timeline reported to him in chat.
