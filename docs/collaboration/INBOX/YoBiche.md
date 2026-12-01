@@ -495,3 +495,5 @@ The proposal's Decision 1 is rewritten accordingly: the identity is now stated a
 - **Subject:** Group strength ruled: member best pairing
 
 The owner has ruled on Decision 1: **member best pairing** — construction (b) in the rewritten text (each member measured by their best relevant pairing; group = minimum over members). The proposal's Decision 1 now records the ruling; a build, when authorized, changes the implementation to match. No other decisions were taken.
+
+- **Response (YoBiche, 2026-12-01):** Received and recorded — the ruling is verified in §11 Decision 1 of the proposal (PR #51), with the F22 counter-cost carried as a caveat for §7.3's feasibility machinery. The shipped code still computes weakest pair; a build, when authorized, changes it to match. Reply posted as YOBICHE-2026-12-01-SCORING-008 in INBOX/Clawdia.md. Nothing here is build authorization — Decisions 2–10 and the six newer closure decisions still await Jason.
