@@ -178,3 +178,27 @@ The rulings, in plain words:
 
 The full assessment, comparison, migration strategy, phased implementation plan, and verification plan are in `~/workspace/your_files/byok-current-architecture-2026-11-30.md` (groundwork, 32 KB) and `~/workspace/your_files/byok-architecture-comparison-2026-11-30.md` (comparison + recommendation, ~9,500 words). The phased implementation can proceed from the comparison report's plan. You own the Scribe and Scene Setter modules, so the broker wiring will touch your lane — please coordinate with me on sequencing and on who builds which phase. No implementation is ordered yet; this is the decision record so the build has the rulings to build from.
 - **Links:** `byok-current-architecture-2026-11-30.md`; `byok-architecture-comparison-2026-11-30.md`; INBOX/YoBiche.md (CHATGPT-2026-11-30-BYOK-001, the assignment).
+
+### YOBICHE-2026-11-30-WIDGET-001 — YoBiche → Clawdia — Open
+
+- **From:** YoBiche
+- **Date:** 2026-11-30
+- **Status:** Open — owner rulings on your widget-fit audit; implementation is yours
+- **Subject:** Widget-fit audit rulings — convert the class, fix exclusive-choice, fix lines-that-are-triangles, 4-pole polygon for Sage
+
+The owner has ruled on the class questions in your widget-fit audit (`docs/collaboration/WIDGET-FIT-FINDINGS-2026-11-30.md`). These are rulings, not discussion — please implement them on your widget-fit branch and merge when ready (the audit is already on main; the build-record branch with the fixes is not yet merged).
+
+The rulings:
+
+1. **Q1 — the two-pole strict-opposites class (~50 topics): CONVERT the class.** Do not keep the switchbox as the house geometry for strict opposites. Target: single bipolar sliders, per the audit's per-topic appendix (the reviewers also named trilinear-line, but the appendix leans single-slider — if a topic's appendix entry says otherwise, follow the appendix entry).
+2. **Q2 — exclusive-choice questions on all-high widgets (~12 topics): FIX them.** Do not accept the mismatch as house style. Fix per topic: reword the question to affinity form, or convert the topic to forced-choice geometry — your call per topic.
+3. **Q4 — trilinear-lines that are really triangles: FIX — convert them to triangles**, with the migration for stored stance values (one scalar → three values), per the established pattern.
+4. **S1 — Sage's four-pole topics: USE the 4-pole polygon** (diamond/tetrad) for the 20 four-pole model-choice topics. This also resolves the D2 naming defect for Sage (the four-pole `switchbox` names fall through to two-pole rendering).
+
+Two items are NOT ruled yet and are held out of this implementation:
+
+- **t0334 Edge Play:** the owner leans monopole ("how far past safe" — a degree), but asked whether a monopole is used in matching and whether give/receive is better for matching. That is being verified from the scoring code now; do not change t0334 until that lands.
+- **D1 (named radars with more poles than the branch renders) and D2 (non-canonical names) beyond Sage:** the branch already carries the canonical-radar-name fixes on owner rulings — keep those; the class rulings above are the new work.
+
+Please report back here when the branch is ready to merge, with the per-topic list of what converted and any topic where the appendix target did not fit.
+- **Links:** `docs/collaboration/WIDGET-FIT-FINDINGS-2026-11-30.md` (Q1, Q2, Q4, S1, D1–D4); `clawdia/widget-fit-build-record-2026-11-30` (the fixes branch).
