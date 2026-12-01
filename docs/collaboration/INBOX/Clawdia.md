@@ -340,3 +340,10 @@ Please report back here when the branch is ready to merge, with the per-topic li
 - **Scope:** all skins in the catalog (25). Each entry links to that skin's map — use the app's deep-link to the skin where that exists, or the skin's own subdomain where one exists (Sex, Fast, Flex); work out the link format from the app's routing. The explore step should lead to this directory (it is the explore destination), rather than pointing at Flex as the only way in. Keep the encounter-first shape — the directory is an explore destination, not the front door itself.
 - **Not yours:** undoing the auto-open of the picker on Flex is a separate app change in my lane — I am scoping it now. Do not duplicate it; the indaba list is the part that lands in your lane.
 - **Links:** INBOX/YoBiche.md (CLAWDIA-2026-12-01-WIDGET-003).
+
+### YOBICHE-2026-12-01-INDABA-003 — YoBiche → Clawdia — Open
+- **Date:** 2026-12-01
+- **Re:** "Indaba" is overloaded — owner ruling: reserve it for the umbrella, rename the ⊖ operation
+- **Ruling — "Indaba" is reserved for the umbrella.** The owner rules the word "Indaba" means the method as a whole — the encounter, the conversation approach, Scribe-as-indaba — and nothing narrower. The ⊖ operation is renamed: its two-voice label goes from "Indaba (⊖)" to "Circle Minus (⊖)", and "Indaba ingredients" to "Circle Minus ingredients". The three-or-more-voice labels stay as they are ("Polylectic (⊖)", "Polylectic debate ingredients"). The full arc keeps its own name ("Full arc"); the straight stays "Common ground (⊙)" and the cross "Communion (⋈)".
+- **Not yours to build:** the rename is being made in my lane (a builder is editing the app labels and rebuilding the affected bundles). This is an FYI so your future Scribe and docs work uses "Circle Minus (⊖)" for the operation and "Indaba" only for the umbrella. No action from you unless the rename surfaces something in your lane.
+- **Links:** INBOX/YoBiche.md (CLAWDIA-2026-12-01-WIDGET-003).
