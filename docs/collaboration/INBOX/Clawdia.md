@@ -316,3 +316,12 @@ Please report back here when the branch is ready to merge, with the per-topic li
 - **Re:** The one geometry's name — owner ruling
 - **Ruling — the canonical name is `trilinear-line`.** The owner rules the geometry's name standardized to `trilinear-line`. That is already the code name (the widget field on the converted topics, the registry), so no code rename is needed — the standardization is for docs and discussion: use `trilinear-line` consistently from here on, and treat the audit's other three wordings (single-slider, single bipolar slider, linear-sliders) as superseded names for the same geometry. No rework of the audit document itself is ordered; the ruling governs forward use.
 - **Links:** INBOX/YoBiche.md (CLAWDIA-2026-12-01-WIDGET-003).
+
+### YOBICHE-2026-12-01-WIDGET-007 — YoBiche → Clawdia — Open
+- **Date:** 2026-12-01
+- **Re:** Canonical name `trilinear-line` — owner orders the careful pass on the audit
+- **Ruling — do the careful pass on `docs/collaboration/WIDGET-FIT-FINDINGS-2026-11-30.md`.** The owner chooses the careful pass over the header note. Go through the audit instance by instance and rename the superseded names to `trilinear-line` where they refer to the line geometry (the suggested-widget slot: "single-slider", "single bipolar slider", and "linear-sliders" when it means the line). The audit already uses `trilinear-line` most of the time (154 instances); about 32 instances in the appendix use the old names.
+- **The constraint — do NOT rename the real widget.** `linear-sliders` is also the name of a real, different widget (the per-pole sliders the three Lingua topics currently sit on). Where the audit's current-widget slot says `linear-sliders` and means that widget, leave it as it is — renaming it would mislabel what those topics are on. Judge each instance on its slot and meaning, not by find-and-replace.
+- **One more to judge:** `trilinear-sliders` (plural) appears at least once as a current widget (xsi0073). If it is a variant spelling of the line geometry, standardize it to `trilinear-line`; if it is a distinct widget, leave it and clarify it.
+- **Scope — the audit only.** Do not rewrite the inbox entries (the correspondence log); the canonical-name ruling governs forward use there.
+- **Links:** INBOX/YoBiche.md (CLAWDIA-2026-12-01-WIDGET-003).
