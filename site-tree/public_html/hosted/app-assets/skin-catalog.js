@@ -1,8 +1,8 @@
 /* ---- Flexcapades Skin Catalog (Single Source of Truth) ----
-   Defines the authoritative catalog of all 23 hypermap skins:
+   Defines the authoritative catalog of all 25 hypermap skins:
    - 3 Activity Maps (dancecapades, questcapades, sexcapades)
-   - 20 Stance Maps (aesth, bio, chem, dharma, experi, fast, fores, lingua, matter,
-     meta, nous, philo, polis, praxi, quanta, sage, simul, tech, theori, voca)
+   - 22 Stance Maps (aesth, bio, chem, dharma, discourse, experi, fast, fores, lingua, matter,
+     meta, meta-indaba, nous, philo, polis, praxi, quanta, sage, simul, tech, theori, voca)
    Provides unified resolution for hostnames, subdomains, preload links,
    initial tab title painting, analytics skin tagging, and menu rendering.
 */
@@ -19,12 +19,14 @@
     biocapades: { id: "biocapades", prefix: "bio", name: "Biocapades", desc: "life itself", type: "stance" },
     chemcapades: { id: "chemcapades", prefix: "chem", name: "Chemcapades", desc: "chemistry", type: "stance" },
     dharmacapades: { id: "dharmacapades", prefix: "dharma", name: "Dharmacapades", desc: "eastern religions", type: "stance" },
+    discoursecapades: { id: "discoursecapades", prefix: "discourse", name: "DiscourseCapades", desc: "philosophies of dialogue", type: "stance" },
     expericapades: { id: "expericapades", prefix: "experi", name: "Expericapades", desc: "experimental physics", type: "stance" },
     fastcapades: { id: "fastcapades", prefix: "fast", name: "Fastcapades", desc: "the discipline of not eating", type: "stance" },
     forescapades: { id: "forescapades", prefix: "fores", name: "Forescapades", desc: "religion — Abrahamic faiths", type: "stance" },
     linguacapades: { id: "linguacapades", prefix: "lingua", name: "Linguacapades", desc: "the tongues we think in", type: "stance" },
     mattercapades: { id: "mattercapades", prefix: "matter", name: "Mattercapades", desc: "applied physics", type: "stance" },
     flexcapades: { id: "flexcapades", prefix: "flex", name: "Flexcapades", desc: "how you use Flexcapades, and how you want it to grow", type: "stance" },
+    metaindabacapades: { id: "metaindabacapades", prefix: "meta-indaba", name: "Meta-IndabaCapades", desc: "the Indaba itself", type: "stance" },
     nouscapades: { id: "nouscapades", prefix: "nous", name: "Nouscapades", desc: "what counts as a mind", type: "stance" },
     philoscapades: { id: "philoscapades", prefix: "philo", name: "Philoscapades", desc: "philosophy", type: "stance" },
     poliscapades: { id: "poliscapades", prefix: "polis", name: "Poliscapades", desc: "politics", type: "stance" },
