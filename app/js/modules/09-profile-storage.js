@@ -7,7 +7,7 @@ __sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 6;
+  var PROFILE_STORAGE_VERSION = 7;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -360,6 +360,46 @@ __sxInit(function () {
           });
         });
         payload.v = 6;
+      }
+      if (v === 6) {
+        // v6 -> v7: the held widget-fit topics ruled on 2026-12-01
+        // (relayed as YOBICHE-2026-12-01-WIDGET-005, confirmed by the
+        // owner in chat). Three Lingua topics convert from per-pole
+        // sliders to the trilinear line, and Dry fasting (xfa0007)
+        // converts the same way alongside its pole rewording; the
+        // transform is the v6 one. The import path runs the same
+        // transforms in sxMigrateWidgetFitShapes.
+        var WF7_BIPOLAR = {
+          linguacapades: { xli0024: ["trust-the-drift", "hold-the-line"], xli0025: ["adopt-early", "make-them-earn-it"], xli0030: ["a-real-window", "a-soft-slope"] },
+          fastcapades: { xfa0007: ["always-hydrate-generously", "dawn-to-dusk-or-short-dry-fasts"] }
+        };
+        var wf7BipolarEntry = function (entry, keys) {
+          if (!entry || typeof entry !== "object") return;
+          var conv = function (holder) {
+            if (!holder || typeof holder !== "object") return;
+            if (Number.isFinite(Number(holder.line))) return;
+            var a = Number(holder[keys[0]]), b = Number(holder[keys[1]]);
+            if (!Number.isFinite(a) && !Number.isFinite(b)) return;
+            var pos = Math.max(-100, Math.min(100, Math.round(((Number.isFinite(b) ? b : 0) - (Number.isFinite(a) ? a : 0)) / 2)));
+            delete holder[keys[0]]; delete holder[keys[1]];
+            holder.line = pos;
+          };
+          conv(entry);
+          ["advocacy", "receptivity"].forEach(function (flank) { conv(entry[flank]); });
+        };
+        var profiles7 = payload.profiles || {};
+        Object.keys(profiles7).forEach(function (pid) {
+          var prof = profiles7[pid];
+          if (!prof || typeof prof !== "object") return;
+          var skin = String(prof.skin || "").toLowerCase();
+          var ratings = prof.ratings;
+          if (!ratings || typeof ratings !== "object") return;
+          var bip = WF7_BIPOLAR[skin] || {};
+          Object.keys(bip).forEach(function (tid) {
+            if (ratings[tid]) wf7BipolarEntry(ratings[tid], bip[tid]);
+          });
+        });
+        payload.v = 7;
       }
       v = payload.v;
     }
