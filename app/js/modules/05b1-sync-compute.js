@@ -31,10 +31,27 @@
                 rec.pairOutcomes = relConv.map(pr => ({ a: pr.a, b: pr.b, outcome: pr.topicsById[id].outcome }));
                 if (relPlay.length) {
                     const mCount = relPlay.filter(pr => "match" === pr.topicsById[id].outcome).length,
-                        cCount = relPlay.filter(pr => "match" === pr.topicsById[id].outcome || "curious-fit" === pr.topicsById[id].outcome).length,
-                        strengths = relPlay.map(pr => pr.topicsById[id].strength).filter(s => null !== s);
-                    rec.playOutcome = mCount > relPlay.length / 2 ? "match" : cCount > relPlay.length / 2 ? "curious-fit" : "mismatched",
-                    rec.strength = strengths.length ? Math.min(...strengths) : null;
+                        cCount = relPlay.filter(pr => "match" === pr.topicsById[id].outcome || "curious-fit" === pr.topicsById[id].outcome).length;
+                    rec.playOutcome = mCount > relPlay.length / 2 ? "match" : cCount > relPlay.length / 2 ? "curious-fit" : "mismatched";
+                    /* Group strength = the WEAKEST MEMBER's strength
+                       (owner ruling, 2026-11-30, replacing the weakest
+                       PAIR): each member is measured by their weakest
+                       relevant pairing, and the group's strength is the
+                       minimum over members. Two members who would never
+                       pair off in group activity no longer set the number
+                       between themselves; every member must still be well
+                       served by somebody. The per-pair records above are
+                       unchanged. In a two-person cast this coincides with
+                       the old pair minimum. */
+                    const memberMin = new Map();
+                    relPlay.forEach(pr => {
+                        const s = pr.topicsById[id].strength;
+                        if (null === s) return;
+                        [pr.i, pr.j].forEach(m => {
+                            if (!memberMin.has(m) || s < memberMin.get(m)) memberMin.set(m, s);
+                        });
+                    });
+                    rec.strength = memberMin.size ? Math.min(...memberMin.values()) : null;
                 }
                 if (relConv.length) rec.conversationCounts = relConv.filter(pr => pr.topicsById[id].countClass).length > relConv.length / 2;
                 /* Play KF / Play MS group entries (six-scores

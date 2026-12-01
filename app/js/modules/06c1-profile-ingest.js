@@ -185,6 +185,7 @@
             sxMigrateQuantaRenameKeys(e, r);
             sxMigrateMatterPoleRenames(e, r);
             sxMigrateQuestCoherenceShapes(e, r);
+            sxMigrateWidgetFitShapes(e, r);
             Object.keys(e.ratings).forEach(k => {
                 if (!isCatId(k) && !isSubId(k) && !r.has(k)) noteDropped(k, "ratings", e.ratings[k]),
                 delete e.ratings[k];
@@ -295,6 +296,146 @@
                     });
                 });
             });
+        }
+
+        // Widget-fit shape migration (owner rulings, 2026-11-30):
+        // topics whose stored stance form changed in the skin files.
+        // triTopics: trilinear-line topics converted to triangles -- a
+        // stored line position converts to pole weights exactly (the
+        // Quest lineToWeights rule). reTopics: trilinear-line topics
+        // whose middle and end poles swapped places -- a stored line
+        // position at p >= 0 remaps exactly to 100 - p (the two swapped
+        // poles stay adjacent); at p < 0 the position mixed the first
+        // pole with the OLD middle, which are no longer adjacent, so it
+        // converts to pole weights under the OLD pole order instead.
+        // linguaLineTopics: Lingua topics that carried the legacy
+        // widget name "line" -- the placard never recognised it, so
+        // profiles hold per-pole cross-slider values for the first two
+        // poles; the line position keeps the balance between them,
+        // (second - first) / 2, and the third pole was never rateable.
+        var WIDGET_FIT_TRI = {
+            techcapades: { xte0034: ["safety-issue", "justice-issue", "price-worth-paying"], xte0037: ["commons-threat", "safety-tool", "technically-impossible"], xte0038: ["ban", "commons-problem", "inevitable"], xte0039: ["exploitation", "efficiency", "power-problem"], xte0040: ["break-up", "earned", "concentration-danger"] },
+            vocapades: { xvo0029: ["trap", "security", "responsibility"], xvo0031: ["duty", "cost", "part-of-mission"], xvo0033: ["rivals", "allies", "fellow-travellers"] },
+            simulcapades: { xsi0041: ["brute-force-long-unbiased-trajectories", "enhanced-biasing-metadynamics-umbrella", "path-sampling-and-markov-state-models"] },
+            chemcapades: { xch0041: ["design", "supply", "geopolitical"] },
+            poliscapades: { xpo0091: ["foreign-aid", "military-intervention", "non-intervention"] },
+            expericapades: { xex0032: ["generously", "sparingly", "differently"] },
+            mattercapades: { xma0031: ["manageable", "unmanageable", "proliferation"] },
+            forescapades: { xfo0048: ["sunday-is-kept-holy", "rest-from-labor", "sunday-is-for-worship"] },
+            dancecapades: { xda0084: ["ronda", "jam-circle", "lanes"], xda0085: ["part-of-the-dance", "irrelevant", "identity"], xda0086: ["drilling", "social", "improvisation"] },
+            flexcapades: { xfl0001: ["placard-first", "map-first", "hot-list-first"], xfl0005: ["cross-play", "straight-talk", "circle-minus-indaba"], xfl0012: ["after", "before", "dont-write"], xfl0019: ["count-every-visit", "count-nothing", "no-opinion"] },
+            biocapades: { xbi0042: ["instrumental", "intrinsic", "material"], xbi0043: ["selected-effect", "organizational", "designable"] },
+            aesthcapades: { xae0039: ["singular-physical-aura", "open-remix-collage", "generative-co-creation"], xae0049: ["catharsis", "affirmation", "impossible-now"], xae0050: ["superiority", "incongruity", "relief"] },
+            philoscapades: { xph0025: ["regular-succession", "real-powers", "manipulability"], xph0026: ["psychological", "bodily", "no-self"], xph0030: ["concrete-worlds", "only-actual", "ersatz"] },
+            quantacapades: { xqa0033: ["testable", "untestable", "question-misposed"] },
+            linguacapades: { xli0016: ["english", "auxiliary", "machine"], xli0029: ["immersion", "grammar-first", "both-in-turn"], xli0036: ["true-universals", "no-universals", "stylistic-universals"], xli0037: ["speech-primary", "writing-primary", "both-realisations"] },
+            dharmacapades: { xdh0041: ["equal", "restricted", "sect-dependent"] }
+        };
+        var WIDGET_FIT_RE = {
+            poliscapades: { xpo0090: ["stand-with-israel", "palestinian-self-determination", "two-state-negotiated-settlement"], xpo0108: ["official", "not-official", "accommodation"] },
+            expericapades: { xex0009: ["general", "specialized", "hybrid"] },
+            mattercapades: { xma0030: ["reduction", "irreducible", "grounded"] },
+            forescapades: { xfo0116: ["accept", "specially-created", "soul-added"] },
+            theoricapades: { xth0032: ["revisable", "not-revisable", "revisable-in-form"] },
+            philoscapades: { xph0027: ["realist", "instrumentalist", "structural-realist"] },
+            vocapades: { xvo0030: ["required", "wasteful", "bounded"] },
+            fastcapades: { xfa0029: ["does-not-count", "counts", "depends-on-intention"] },
+            flexcapades: { xfl0002: ["leaning-is-the-rating", "appetite-is-the-rating", "both-every-time"] },
+            biocapades: { xbi0018: ["instinct-leads", "learning-leads", "instincts-to-learn"] },
+            aesthcapades: { xae0046: ["gives-knowledge", "no-knowledge", "emotional-knowledge"] }
+        };
+        var WIDGET_FIT_LINGUA = { xli0001: ["standard", "register", "descriptivism"], xli0010: ["mentalese", "framing", "determinism"] };
+
+        function sxMigrateWidgetFitShapes(e, r) {
+            if (!e || !e.ratings || "object" != typeof e.ratings) return;
+            var skin = String((e.skin || "")).toLowerCase();
+            if (!skin) {
+                try { skin = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+            }
+            if (!skin) return;
+            var lineToWeights = function (val, keys) {
+                var p = Math.max(-100, Math.min(100, Math.round(Number(val) || 0)));
+                var w = {};
+                if (p >= 0) { w[keys[0]] = 0; w[keys[1]] = 100 - p; w[keys[2]] = p; }
+                else { w[keys[0]] = -p; w[keys[1]] = 100 + p; w[keys[2]] = 0; }
+                return w;
+            };
+            var convertFlank = function (f, fn) {
+                if (!f || "object" != typeof f) return;
+                if (!Number.isFinite(Number(f.line))) return;
+                fn(f);
+            };
+            var tri = WIDGET_FIT_TRI[skin] || {};
+            Object.keys(tri).forEach(function (tid) {
+                if (r && !r.has(tid)) return;
+                var entry = e.ratings[tid];
+                if (!entry || "object" != typeof entry) return;
+                var keys = tri[tid];
+                if (Number.isFinite(Number(entry.line))) {
+                    var w = lineToWeights(entry.line, keys);
+                    delete entry.line;
+                    Object.keys(w).forEach(function (k) { entry[k] = w[k]; });
+                }
+                ["advocacy", "receptivity"].forEach(function (flank) {
+                    convertFlank(entry[flank], function (f) {
+                        var fw = lineToWeights(f.line, keys);
+                        delete f.line;
+                        Object.keys(fw).forEach(function (k) {
+                            if (!Object.prototype.hasOwnProperty.call(f, k)) f[k] = fw[k];
+                        });
+                    });
+                });
+            });
+            var re = WIDGET_FIT_RE[skin] || {};
+            Object.keys(re).forEach(function (tid) {
+                if (r && !r.has(tid)) return;
+                var entry = e.ratings[tid];
+                if (!entry || "object" != typeof entry) return;
+                var keys = re[tid];
+                var remap = function (holder) {
+                    if (!holder || "object" != typeof holder) return;
+                    if (!Number.isFinite(Number(holder.line))) return;
+                    var p = Math.max(-100, Math.min(100, Math.round(Number(holder.line))));
+                    if (p >= 0) {
+                        holder.line = 100 - p;
+                        if (Number.isFinite(Number(holder.intensity))) holder.intensity = holder.line;
+                    } else {
+                        var w = lineToWeights(p, keys);
+                        delete holder.line;
+                        Object.keys(w).forEach(function (k) {
+                            if (!Object.prototype.hasOwnProperty.call(holder, k)) holder[k] = w[k];
+                        });
+                        // intensity: signed largest-|value| pole value in
+                        // the NEW declared order (first pole wins ties).
+                        var best = null;
+                        [keys[0], keys[2], keys[1]].forEach(function (k) {
+                            if (Number.isFinite(Number(holder[k])) && (null === best || Math.abs(holder[k]) > Math.abs(holder[best]))) best = k;
+                        });
+                        if (null !== best) holder.intensity = holder[best];
+                    }
+                };
+                remap(entry);
+                ["advocacy", "receptivity"].forEach(function (flank) { remap(entry[flank]); });
+            });
+            if ("linguacapades" === skin) {
+                Object.keys(WIDGET_FIT_LINGUA).forEach(function (tid) {
+                    if (r && !r.has(tid)) return;
+                    var entry = e.ratings[tid];
+                    if (!entry || "object" != typeof entry) return;
+                    var keys = WIDGET_FIT_LINGUA[tid];
+                    var conv = function (holder) {
+                        if (!holder || "object" != typeof holder) return;
+                        if (Number.isFinite(Number(holder.line))) return;
+                        var a = Number(holder[keys[0]]), b = Number(holder[keys[1]]);
+                        if (!Number.isFinite(a) && !Number.isFinite(b)) return;
+                        var pos = Math.max(-100, Math.min(100, Math.round(((Number.isFinite(b) ? b : 0) - (Number.isFinite(a) ? a : 0)) / 2)));
+                        delete holder[keys[0]]; delete holder[keys[1]]; delete holder[keys[2]];
+                        holder.line = pos;
+                    };
+                    conv(entry);
+                    ["advocacy", "receptivity"].forEach(function (flank) { conv(entry[flank]); });
+                });
+            }
         }
         function sxMigrateMatterPoleRenames(e, r) {
             if (!e || !e.ratings || "object" != typeof e.ratings) return;

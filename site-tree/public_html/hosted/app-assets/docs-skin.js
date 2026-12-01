@@ -88,7 +88,7 @@
     "cats": 8,
     "catsWithSub": 7,
     "subcats": 21,
-    "topics": 110,
+    "topics": 111,
     "archetypes": 20,
     "firstLadder": 6,
     "firstLadderMins": 2,
@@ -576,7 +576,7 @@
     "subcats": 15,
     "topics": 86,
     "archetypes": 10,
-    "firstLadder": 8,
+    "firstLadder": 7,
     "firstLadderMins": 3,
     "coreTotal": 27,
     "deeperTotal": 54
@@ -605,7 +605,7 @@
     "archetypes": 12,
     "firstLadder": 12,
     "firstLadderMins": 4,
-    "coreTotal": 24,
+    "coreTotal": 25,
     "deeperTotal": 48
   }
 };

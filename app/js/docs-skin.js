@@ -576,7 +576,7 @@
     "subcats": 15,
     "topics": 86,
     "archetypes": 10,
-    "firstLadder": 8,
+    "firstLadder": 7,
     "firstLadderMins": 3,
     "coreTotal": 27,
     "deeperTotal": 54
