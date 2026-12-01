@@ -984,13 +984,26 @@
                     giveLabel.innerHTML = "";
                     const poleBox = document.createElement("div");
                     poleBox.className = "mark-trilinear-poles";
-                    const triParts = [shape.labels[0] || "", shape.labels[1] || "", shape.labels[2] || ""];
+                    // Two-pole line topics (the strict-opposites class
+                    // converted under WIDGET-001) carry exactly two
+                    // labels: they belong at the line's ends, with the
+                    // centre left blank — not centre + right.
+                    const twoPoleLine = Boolean(shape.labels && shape.labels.length === 2);
+                    const triParts = twoPoleLine
+                        ? [shape.labels[0] || "", "", shape.labels[1] || ""]
+                        : [shape.labels[0] || "", shape.labels[1] || "", shape.labels[2] || ""];
+                    const triKeys = twoPoleLine
+                        ? [(shape.poleKeys && shape.poleKeys[0]) || (shape.keys && shape.keys[0]),
+                           null,
+                           (shape.poleKeys && shape.poleKeys[1]) || (shape.keys && shape.keys[1])]
+                        : null;
                     const poleClasses = ["tri-pole-left", "tri-pole-center", "tri-pole-right"];
                     triParts.forEach((p, i) => {
                         const sp = document.createElement("span");
                         sp.className = `mark-trilinear-pole ${poleClasses[i]}`;
                         sp.textContent = p;
-                        sxSetPoleTip(sp, id, (shape.poleKeys && shape.poleKeys[i]) || (shape.keys && shape.keys[i]));
+                        sxSetPoleTip(sp, id, triKeys ? triKeys[i]
+                            : ((shape.poleKeys && shape.poleKeys[i]) || (shape.keys && shape.keys[i])));
                         poleBox.appendChild(sp);
                     });
                     giveLabel.appendChild(poleBox);

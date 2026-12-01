@@ -345,6 +345,22 @@
             aesthcapades: { xae0046: ["gives-knowledge", "no-knowledge", "emotional-knowledge"] }
         };
         var WIDGET_FIT_LINGUA = { xli0001: ["standard", "register", "descriptivism"], xli0010: ["mentalese", "framing", "determinism"] };
+        var WIDGET_FIT_BIPOLAR = {
+            poliscapades: { xpo0094: ["expert-agency-autonomy", "elected-executive-control"], xpo0095: ["counter-majoritarian-checks", "direct-popular-mandate"], xpo0096: ["procedural-state-neutrality", "substantive-moral-formation"], xpo0105: ["popular-election-of-senators", "state-legislatures-choose-senators"], xpo0111: ["winner-take-all", "proportional-representation"] },
+            techcapades: { xte0021: ["tools-carry-built-in-logic", "humans-shape-every-outcome"], xte0025: ["human-provenance-copyright", "open-training-synthesis"], xte0027: ["user-serviceable-rootable", "sealed-appliance-security"], xte0029: ["age-gated-delay-bans", "guided-early-digital-literacy"], xte0030: ["continuous-sensor-tracking", "unmeasured-somatic-intuition"], xte0031: ["ar-vr-spatial-worlds", "screen-light-physical-presence"], xte0032: ["centralized-mega-scale", "distributed-micro-resilience"], xte0033: ["censorship-resistant-ledgers", "regulated-sovereign-money"] },
+            vocapades: { xvo0023: ["high-savings-minimalism", "present-tense-generosity"], xvo0024: ["individual-merit-negotiation", "collective-union-solidarity"], xvo0025: ["compressed-egalitarian-pay", "steep-performance-differentiation"] },
+            nouscapades: { xno0042: ["non-conscious-signaling", "slow-vegetative-awareness"], xno0043: ["desirable-digital-continuance", "uncanny-copy-trap"], xno0044: ["brain-state-without-content", "window-into-ground-of-being"], xno0045: ["cognitive-perturbation", "epistemic-insight-tool"], xno0046: ["continuous-scale-of-selves", "sharp-neural-threshold"], xno0047: ["non-physical-form-attractors", "purely-emergent-physical-dynamics"], xno0048: ["stored-anatomical-set-point", "local-neighbor-rules-only"], xno0049: ["plasticity-leads-genetic-fixation", "random-mutation-remains-primary"], xno0050: ["embrace-hybrid-collective-minds", "guard-individual-biological-boundaries"] },
+            philoscapades: { xph0017: ["person-affecting-focus", "longtermist-aggregation"], xph0018: ["internalist-mental-content", "externalist-world-hooked"], xph0020: ["epicurean-tranquility", "fierce-refusal-grief"], xph0021: ["naturalized-continuity", "autonomous-first-philosophy"], xph0023: ["epiphenomenal-passenger", "downward-mental-causation"] },
+            linguacapades: { xli0004: ["historical", "phonemic"], xli0005: ["borrowing", "purism"], xli0006: ["norm", "vernacular"], xli0008: ["distinct", "translanguaging"], xli0011: ["innate", "usage"], xli0018: ["immersion", "heritage-maintenance"], xli0023: ["plain", "baroque"], xli0031: ["foreignizing", "domesticating"] },
+            dancecapades: { xda0075: ["feather-light-sensitivity", "grounded-elastic-tension"], xda0077: ["earthy-downward-pulse", "buoyant-lifted-suspension"], xda0080: ["clean-minimalist-lines", "expressive-solo-flair"], xda0081: ["earnest-romantic-focus", "cheeky-mischief-sabotage"], xda0082: ["zero-unsolicited-teaching", "welcoming-real-time-tweaks"], xda0083: ["rooted-cultural-lineage", "borderless-hybrid-fusion"] },
+            flexcapades: { xfl0003: ["two-lines-one-puck-each", "one-number-is-enough"], xfl0007: ["lower-wins", "higher-wins"] },
+            forescapades: { xfo0096: ["right-belief-primary", "right-practice-primary"], xfo0108: ["one-god", "many-gods"], xfo0109: ["refuse", "permit"], xfo0111: ["eternal", "ends-at-death"], xfo0115: ["only-144000", "open-to-all"] },
+            biocapades: { xbi0003: ["fully-alive-agents", "non-living-parasites"] },
+            fastcapades: { xfa0032: ["part-of-the-fast", "separate"] }
+        };
+        var WIDGET_FIT_MONOPOLE = {
+            forescapades: { xfo0110: ["exaltation", "not-possible"] }
+        };
 
         function sxMigrateWidgetFitShapes(e, r) {
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
@@ -436,6 +452,45 @@
                     ["advocacy", "receptivity"].forEach(function (flank) { conv(entry[flank]); });
                 });
             }
+            var bip = WIDGET_FIT_BIPOLAR[skin] || {};
+            Object.keys(bip).forEach(function (tid) {
+                if (r && !r.has(tid)) return;
+                var entry = e.ratings[tid];
+                if (!entry || "object" != typeof entry) return;
+                var keys = bip[tid];
+                var convB = function (holder) {
+                    if (!holder || "object" != typeof holder) return;
+                    if (Number.isFinite(Number(holder.line))) return;
+                    var a = Number(holder[keys[0]]), b = Number(holder[keys[1]]);
+                    if (!Number.isFinite(a) && !Number.isFinite(b)) return;
+                    var pos = Math.max(-100, Math.min(100, Math.round(((Number.isFinite(b) ? b : 0) - (Number.isFinite(a) ? a : 0)) / 2)));
+                    delete holder[keys[0]]; delete holder[keys[1]];
+                    holder.line = pos;
+                };
+                convB(entry);
+                ["advocacy", "receptivity"].forEach(function (flank) { convB(entry[flank]); });
+            });
+            var mono = WIDGET_FIT_MONOPOLE[skin] || {};
+            Object.keys(mono).forEach(function (tid) {
+                if (r && !r.has(tid)) return;
+                var entry = e.ratings[tid];
+                if (!entry || "object" != typeof entry) return;
+                var keep = mono[tid][0];
+                var drop = mono[tid][1];
+                var strip = function (holder) {
+                    if (!holder || "object" != typeof holder) return;
+                    delete holder[drop];
+                    // intensity was the signed strongest pole, often
+                    // the dropped negation's value; with one pole left
+                    // it is that pole's value (or nothing, if unrated).
+                    if (Number.isFinite(Number(holder.intensity))) {
+                        if (Number.isFinite(Number(holder[keep]))) holder.intensity = holder[keep];
+                        else delete holder.intensity;
+                    }
+                };
+                strip(entry);
+                ["advocacy", "receptivity"].forEach(function (flank) { strip(entry[flank]); });
+            });
         }
         function sxMigrateMatterPoleRenames(e, r) {
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
