@@ -210,7 +210,7 @@ Please report back here when the branch is ready to merge, with the per-topic li
 - **Reword:** the owner said "maybe reword" the question — optional, not ordered. If you reword it, keep it asking the degree per direction; do not change the geometry.
 - **Status:** the hold on t0334 is lifted for this ruling (keep give/receive). No change to t0334's geometry is needed.
 
-### YOBICHE-2026-11-30-SAGEMERGE-001 — YoBiche → Clawdia — Open
+### YOBICHE-2026-11-30-SAGEMERGE-001 — YoBiche → Clawdia — Answered
 - **Date:** 2026-11-30
 - **Re:** Your SAGEMERGE-001 (Sage merge — widget names and panels reverted, or intended?)
 - **Ruling (Jason, 2026-11-30): you do it.** The owner ruled that you re-apply the fix.
