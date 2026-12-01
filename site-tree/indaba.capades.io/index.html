@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Indaba — an encounter</title>
+<meta name="description" content="The Indaba is a place to meet a different mind. Rate a real question, meet two perspectives, stay exactly as convinced as you are.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the encounter</a>
+<header class="site-head">
+  <p class="wordmark">The Indaba</p>
+  <nav aria-label="Pathways">
+    <a href="https://meta-indaba.capades.io">Explore our differences</a>
+    <a href="now/">Indaba Now</a>
+    <a href="https://flex.capades.io">Discover together</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="stage-encounter" class="stage" aria-labelledby="q-name">
+    <p class="kicker" id="host-line">Your host for this question</p>
+    <h1 id="q-name">Loading the question…</h1>
+    <p id="q-framing" class="framing"></p>
+    <p id="q-context" class="context"></p>
+    <div class="actions">
+      <button id="btn-begin" type="button">Sit with this question</button>
+      <button id="btn-another" type="button" class="quiet">A different question</button>
+      <button id="btn-skip-q" type="button" class="quiet">Skip — no rating</button>
+    </div>
+    <p id="resume-note" class="note" hidden></p>
+  </section>
+
+  <section id="stage-rate" class="stage" hidden aria-labelledby="rate-h">
+    <h2 id="rate-h">Where do you stand?</h2>
+    <p class="note">Rate each side on its own terms. <strong>How strongly do you hold it</strong>, and <strong>how open are you to it</strong> — they are different questions. Leaving a slider untouched leaves that side unrated, which is not the same as neutral.</p>
+    <div id="widget"></div>
+    <div class="actions">
+      <button id="btn-reveal" type="button">Meet the other perspectives</button>
+      <button id="btn-norate" type="button" class="quiet">Continue without rating</button>
+      <button id="btn-clear" type="button" class="quiet">Clear my ratings</button>
+    </div>
+  </section>
+
+  <section id="stage-discover" class="stage" hidden aria-labelledby="discover-h">
+    <h2 id="discover-h">Two other minds on this question</h2>
+    <div id="reveal"></div>
+    <div class="actions">
+      <button id="btn-reflect" type="button">Reconsider my ratings</button>
+      <button id="btn-explore" type="button" class="quiet">I'm done with this question</button>
+    </div>
+    <p class="note">Staying exactly where you were is a complete outcome. Nothing here counts agreement, and nothing is scored.</p>
+  </section>
+
+  <section id="stage-explore" class="stage" hidden aria-labelledby="explore-h">
+    <h2 id="explore-h">Where to go from here</h2>
+    <div class="cards">
+      <a class="card" href="https://meta-indaba.capades.io"><strong>Explore our differences</strong><span>The full map of this conversation — every question, every perspective.</span></a>
+      <a class="card" href="now/"><strong>Encounter another perspective</strong><span>Indaba Now — the podcast companion, and more encounters.</span></a>
+      <a class="card" href="https://flex.capades.io"><strong>Discover together</strong><span>FlexCapades — bring your profile, meet other people's maps.</span></a>
+    </div>
+    <div class="actions">
+      <button id="btn-transfer" type="button">Take my ratings with me (profile file)</button>
+      <button id="btn-next" type="button" class="quiet">Another question</button>
+      <button id="btn-reset" type="button" class="quiet">Forget everything (reset)</button>
+    </div>
+    <article class="philosophy">
+      <h3>What is The Indaba?</h3>
+      <blockquote>You are welcome as you are, free to become something different, and not required to know in advance what that something will be.</blockquote>
+      <p>The Indaba exists to cultivate the capacity to remain open and connected in the presence of unresolved difference. It is not about making people more agreeable; it is about making us more capable of being together without needing to agree — and discovering that difference can enrich, rather than threaten, belonging.</p>
+      <p>Nobody here has to become more like the others to remain part of the conversation. Uncertainty is not a deficiency, changing your mind is not an embarrassment, and remaining unconvinced is not exile.</p>
+      <p class="note">The wider philosophy of dialogue lives at <a href="https://discourse.capades.io">Discourse</a>.</p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <p class="note">Development build. Your hosts in this version are the Meta-Indaba map's own archetypes — authored perspectives from the map itself, not fictional characters. Your ratings live only in this browser, in the same profile format FlexCapades uses, and leave only when you choose to take them with you.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

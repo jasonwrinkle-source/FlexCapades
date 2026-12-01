@@ -1,0 +1,54 @@
+{
+ "skin": "metaindabacapades",
+ "note": "Development pool: hosts are the Meta-Indaba map's own archetypes (authored positions in the skin file), not Ensemble characters. Cast hosts require Shel's creative approval.",
+ "encounters": [
+  {
+   "topicId": "xmi0052",
+   "hostArchetypeId": "meta-indaba-recognizer",
+   "contrastArchetypeId": "meta-indaba-traditionalist",
+   "framing": "Every gathering makes a promise, whether it says so or not. What should this one promise the people who walk in?"
+  },
+  {
+   "topicId": "xmi0004",
+   "hostArchetypeId": "meta-indaba-dialogist",
+   "contrastArchetypeId": "meta-indaba-examiner",
+   "framing": "Two people can leave the same conversation with very different things. What is it, exactly, that a good conversation is for?"
+  },
+  {
+   "topicId": "xmi0021",
+   "hostArchetypeId": "meta-indaba-examiner",
+   "contrastArchetypeId": "meta-indaba-dialogist",
+   "framing": "Sometimes a person hears everything, considers it honestly \u2014 and stays exactly where they were. Is that a failure of the conversation, or one of its successes?"
+  },
+  {
+   "topicId": "xmi0017",
+   "hostArchetypeId": "meta-indaba-dialogist",
+   "contrastArchetypeId": "meta-indaba-skeptic",
+   "framing": "Nobody arrives fully formed. Do we grow each other in conversation, or is that a comforting story we tell about it?"
+  },
+  {
+   "topicId": "xmi0036",
+   "hostArchetypeId": "meta-indaba-recognizer",
+   "contrastArchetypeId": "meta-indaba-autonomist",
+   "framing": "Every community draws lines around what it will host. Where should the lines around speech and presence fall \u2014 and who draws them?"
+  },
+  {
+   "topicId": "xmi0010",
+   "hostArchetypeId": "meta-indaba-collaborator",
+   "contrastArchetypeId": "meta-indaba-skeptic",
+   "framing": "Some understanding only exists between people, never inside one head. Is that real, or is the group just a louder individual?"
+  },
+  {
+   "topicId": "xmi0028",
+   "hostArchetypeId": "meta-indaba-examiner",
+   "contrastArchetypeId": "meta-indaba-dialogist",
+   "framing": "There are many ways to ask a question \u2014 as an invitation, as an examination, as a trap. Does the way we ask change what can be answered?"
+  },
+  {
+   "topicId": "xmi0057",
+   "hostArchetypeId": "meta-indaba-skeptic",
+   "contrastArchetypeId": "meta-indaba-traditionalist",
+   "framing": "This conversation is happening on a map \u2014 a set of questions someone chose. What does the map itself leave out, and should it be trusted?"
+  }
+ ]
+}
