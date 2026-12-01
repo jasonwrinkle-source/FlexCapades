@@ -327,7 +327,7 @@ if os.path.isdir(sentinel_dir):
 # Sync auxiliary JS to hosted/app-assets (and docs-skin.js to hosted/js for docs pages).
 js_src_dir = os.path.join(base_dir, "../js")
 shell_js = [
-    "shell-head.js", "shell-boot.js", "shell-overlay.js", "shell-runtime.js", "shell-post.js", "firebase-ai-init.js",
+    "shell-head.js", "shell-boot.js", "shell-overlay.js", "shell-runtime.js", "shell-post.js",
     "view-nav.js", "layout-editor.js", "scene-sentinel.js", "pitch-pitcher.js", "pitch-pitcher-bank.js",
     "avatar-music.js", "sx-songbook.js", "skin-loader.js", "skin-catalog.js", "docs-skin.js"
 ]
