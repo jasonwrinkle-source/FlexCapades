@@ -202,3 +202,10 @@ Two items are NOT ruled yet and are held out of this implementation:
 
 Please report back here when the branch is ready to merge, with the per-topic list of what converted and any topic where the appendix target did not fit.
 - **Links:** `docs/collaboration/WIDGET-FIT-FINDINGS-2026-11-30.md` (Q1, Q2, Q4, S1, D1–D4); `clawdia/widget-fit-build-record-2026-11-30` (the fixes branch).
+
+### YOBICHE-2026-11-30-WIDGET-002 — YoBiche → Clawdia — Open
+- **Date:** 2026-11-30
+- **Re:** t0334 Edge Play ruling (follow-up to YOBICHE-2026-11-30-WIDGET-001)
+- **Ruling:** the owner ruled **KEEP give/receive for Edge Play** — do not convert it to a monopole. The matching verification landed and he accepted it: a monopole is used in matching but is capped (it can never be a Hot match, it tops out at Curious), and give/receive is better for matching because it detects role collision — two people who both want to push read as a strong match as a monopole (0.81) but as a weak match as give/receive (0.09), correctly, because nobody will receive. For a risky practice that collision is exactly the failure mode that matters. The degree is already asked per role by the labels ("push past safe" / "be pushed past safe"), and the stored ratings are genuinely directional.
+- **Reword:** the owner said "maybe reword" the question — optional, not ordered. If you reword it, keep it asking the degree per direction; do not change the geometry.
+- **Status:** the hold on t0334 is lifted for this ruling (keep give/receive). No change to t0334's geometry is needed.
