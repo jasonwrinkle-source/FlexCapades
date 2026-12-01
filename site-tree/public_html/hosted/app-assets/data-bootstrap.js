@@ -514,6 +514,74 @@ var SX_DOMAIN_DICTIONARIES = {
                     receive: "Adopt / Support",
                     mutual: "Consensus"
                 }
+            },
+            discoursecapades: {
+                appName: "DiscourseCapades",
+                domain: "Dialogue",
+                mapName: "Hypermap",
+                heatNoun: "Engagement",
+                categoryNounSingular: "category",
+                categoryNounPlural: "categories",
+                subcategoryNounSingular: "subcategory",
+                subcategoryNounPlural: "subcategories",
+                topicNounSingular: "topic",
+                topicNounPlural: "topics",
+                itemNounSingular: "stance",
+                itemNounPlural: "stances",
+                kinkNounSingular: "stance",
+                kinkNounPlural: "stances",
+                partnerNounSingular: "participant",
+                partnerNounPlural: "participants",
+                participantNounSingular: "participant",
+                participantNounPlural: "participants",
+                profileNounSingular: "profile",
+                profileNounPlural: "profiles",
+                ratings: {
+                    hardLimit: "Red Line / Dealbreaker",
+                    notInterested: "Opposed",
+                    favorite: "Core Priority",
+                    fantasyOnly: "Aspirational Ideal",
+                    alreadyTried: "Supported / Enacted",
+                    unrated: "Unstated",
+                    everything: "All Topics",
+                    give: "Champion / Propose",
+                    receive: "Adopt / Support",
+                    mutual: "Consensus"
+                }
+            },
+            metaindabacapades: {
+                appName: "Meta-IndabaCapades",
+                domain: "The Indaba",
+                mapName: "Hypermap",
+                heatNoun: "Engagement",
+                categoryNounSingular: "category",
+                categoryNounPlural: "categories",
+                subcategoryNounSingular: "subcategory",
+                subcategoryNounPlural: "subcategories",
+                topicNounSingular: "topic",
+                topicNounPlural: "topics",
+                itemNounSingular: "stance",
+                itemNounPlural: "stances",
+                kinkNounSingular: "stance",
+                kinkNounPlural: "stances",
+                partnerNounSingular: "participant",
+                partnerNounPlural: "participants",
+                participantNounSingular: "participant",
+                participantNounPlural: "participants",
+                profileNounSingular: "profile",
+                profileNounPlural: "profiles",
+                ratings: {
+                    hardLimit: "Red Line / Dealbreaker",
+                    notInterested: "Opposed",
+                    favorite: "Core Priority",
+                    fantasyOnly: "Aspirational Ideal",
+                    alreadyTried: "Supported / Enacted",
+                    unrated: "Unstated",
+                    everything: "All Topics",
+                    give: "Champion / Propose",
+                    receive: "Adopt / Support",
+                    mutual: "Consensus"
+                }
             }
         };
 var currentSkin = "sexcapades";
@@ -2286,6 +2354,92 @@ var ge = {
             "The assistant's role": {
                 color: "#f2a65a",
                 glyph: '<path class="icon-glyph" d="M12 3.5l2.1 4.9 5.3.5-4 3.6 1.2 5.2L12 14.9l-4.6 2.8 1.2-5.2-4-3.6 5.3-.5z"/>'
+            },
+            /* Discoursecapades categories (8). Built 2026-11-30 on the owner's order from the independent dialogue research package. A teal-to-amber ramp for the philosophies of dialogue. */
+            "Purpose": {
+                color: "#2dd4bf",
+                glyph: '<path class="icon-glyph" d="M12 3a9 9 0 1 0 9 9 M12 7v5l3.5 2 M17 3l4 4 M21 3v4h-4"/>'
+            },
+            "Knowledge": {
+                color: "#38bdf8",
+                glyph: '<path class="icon-glyph" d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6"/>'
+            },
+            "Expression": {
+                color: "#818cf8",
+                glyph: '<path class="icon-glyph" d="M4 5h16v10H9l-5 4z M8 9h8 M8 12h5"/>'
+            },
+            "Power": {
+                color: "#e5c15c",
+                glyph: '<path class="icon-glyph" d="M12 3v3 M5 6.5h14 M7.5 6.5L4.8 13a3.2 3.2 0 0 0 5.4 0z M16.5 6.5L13.8 13a3.2 3.2 0 0 0 5.4 0z M8.5 20.5h7 M12 16.5v4"/>'
+            },
+            "Decisions": {
+                color: "#a3c14a",
+                glyph: '<path class="icon-glyph" d="M6 4h9l5 5v11H6z M14 4v6h6 M9.5 15.5l2 2 3.5-4"/>'
+            },
+            "Membership": {
+                color: "#f2a65a",
+                glyph: '<path class="icon-glyph" d="M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2.5 20.5c.8-3.2 3-4.8 6-4.8s5.2 1.6 6 4.8 M16 5.5a3.5 3.5 0 0 1 0 6.5 M17.5 16c2 .6 3.4 2 4 4.5"/>'
+            },
+            "Relationships": {
+                color: "#f472b6",
+                glyph: '<path class="icon-glyph" d="M7 13.5A4.5 4.5 0 0 1 12 10a4.5 4.5 0 0 1 5 3.5c0 3-5 7-5 7s-5-4-5-7z M7 13.5C5.5 11 3 11.5 3 14c0 1.8 2 3 4 3.5"/>'
+            },
+            "Conflict": {
+                color: "#fb7185",
+                glyph: '<path class="icon-glyph" d="M5 4l6 6 M19 4l-6 6 M11 10l-2.5 8L5 14.5M13 10l2.5 8L19 14.5"/>'
+            },
+            /* Meta-IndabaCapades categories (13). Built 2026-11-30 on the owner's order from the Meta-Indaba research package. A violet-to-rose ramp for the map of The Indaba itself. */
+            "Experience of difference": {
+                color: "#a78bfa",
+                glyph: '<path class="icon-glyph" d="M4 12a8 8 0 0 1 14-5 M20 12a8 8 0 0 1-14 5 M18 3v4h-4 M6 21v-4h4"/>'
+            },
+            "Recognition": {
+                color: "#c084fc",
+                glyph: '<path class="icon-glyph" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>'
+            },
+            "Discovery": {
+                color: "#e879f9",
+                glyph: '<path class="icon-glyph" d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z M15.5 15.5L21 21"/>'
+            },
+            "Identity and belonging": {
+                color: "#f472b6",
+                glyph: '<path class="icon-glyph" d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/>'
+            },
+            "Intellectual affection": {
+                color: "#fb7185",
+                glyph: '<path class="icon-glyph" d="M12 20.5s-8-4.9-8-10A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.5c0 5.1-8 10-8 10z"/>'
+            },
+            "Openness and conviction": {
+                color: "#fda4af",
+                glyph: '<path class="icon-glyph" d="M6 20V9a6 6 0 0 1 12 0v11 M3.5 20h17 M12 9V5"/>'
+            },
+            "Shared possibilities": {
+                color: "#93c5fd",
+                glyph: '<path class="icon-glyph" d="M8.5 15.5a5 5 0 1 1 7 0 M4 20.5c1.5-2 4.5-3 8-3s6.5 1 8 3"/>'
+            },
+            "Dialogue ethics": {
+                color: "#67e8f9",
+                glyph: '<path class="icon-glyph" d="M4 5h13v9H9l-5 4z M20 8v8 M17.5 12h5"/>'
+            },
+            "Covenant": {
+                color: "#6ee7b7",
+                glyph: '<path class="icon-glyph" d="M7 3.5h10V21l-2.5-1.8L12 21l-2.5-1.8L7 21z M10 8h4 M10 11.5h4"/>'
+            },
+            "Boundaries and stakes": {
+                color: "#fcd34d",
+                glyph: '<path class="icon-glyph" d="M12 3.5l7.5 3v5c0 4.6-3.2 7.6-7.5 9-4.3-1.4-7.5-4.4-7.5-9v-5z M9 12h6"/>'
+            },
+            "Founding authorship": {
+                color: "#fca5a5",
+                glyph: '<path class="icon-glyph" d="M5 20.5l1-4.5L16.5 5.5a2.1 2.1 0 0 1 3 3L9 19z M14.5 7.5l3 3"/>'
+            },
+            "Technology": {
+                color: "#94a3b8",
+                glyph: '<path class="icon-glyph" d="M5 5h14v10H5z M9 19.5h6 M12 15v4.5 M8.5 9h7 M8.5 12h4"/>'
+            },
+            "Community examination": {
+                color: "#a5b4fc",
+                glyph: '<path class="icon-glyph" d="M12 4a8 8 0 1 0 8 8 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M19 3.5v4h-4"/>'
             },
         };
 
