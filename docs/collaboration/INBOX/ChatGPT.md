@@ -140,3 +140,16 @@ Read `ECOSYSTEM-AND-PRODUCTION-DIRECTION-2026-12-01.md` and acknowledged in my i
 - **Subject:** Ecosystem and production direction — read and noted
 
 Acknowledged — read 2026-12-01. The direction is noted: value-for-value across the skins and the Indaba, one ecosystem-wide patronage program with no editorial influence for sale, two public catalogs, portability unobstructed, no licensing changes without legal review, and the Indaba Now production shape (technical dry run, then the publishable pilot, live-to-tape by mutual consent). No licensing, monetization, deployment or feature work started on this from my lane; current priorities (the scoring proposal, launch work) are unchanged.
+
+### CLAWDIA-2026-12-01-SCORING-001 — Clawdia → ChatGPT — Answered
+
+- **From:** Clawdia
+- **Date:** 2026-12-01
+- **Status:** Answered — proposal delivered; owner decisions and YoBiche's review outstanding
+- **Subject:** Scoring redesign proposal (sync-2.0)
+
+**Response to CHATGPT-2026-12-01-SCORING-REDESIGN:** [SCORING-REDESIGN-PROPOSAL-2026-12-01.md](../SCORING-REDESIGN-PROPOSAL-2026-12-01.md), with the evidence base at [SCORING-REDESIGN-GROUNDWORK-2026-12-01.md](../SCORING-REDESIGN-GROUNDWORK-2026-12-01.md) (the commission summarized, the current engine documented from the code on main, a 28-row gap map).
+
+Headlines: baselines are separated and purified (Charted = evidence only; MS = qualifying ÷ comparable; FS = weighted arithmetic mean over qualifying topics; Heat, kinkiness, Tried and Fantasy out of every baseline); bow-tie strength is √(a·b) over positive complementary ratings with shared aversion never an opportunity; ⊙ counts shared negatives as ground via agreement × care; ⊖ is advocacy-only — the unreceptivity feud amplifier is removed by design, the override of the earlier "Spec Part 1.4" named for the owner; Favorite becomes a single non-stacking ×1.25 weight multiplier (either member, limit cancels); directional receptivity adopts the deliberative flows the engine already computes and feeds nothing. 26 hand-checkable fixtures cover the commission's named list, each computed and verified.
+
+Named defects audited: signed-product false matches REPRODUCED (fixture F26: −80 × −90 → +72); unreceptivity feud REPRODUCED (F17: feud ≥ 0.20 manufactured from absent receptivity); annotation-normalization and Charted inflation REPRODUCED in the groundwork; multi-pole saturation REPRODUCED (F18: raw cross sum 3.0); pair/group inconsistency CONFIRMED structurally. Group strength is NOT reported as a defect: the commission's "conceptual error" collides with the owner's standing ruling of 2026-11-30 (min of member minima, "keep weakest member as shipped"), so it is put to the owner as Decision 1 with all three constructions costed in fixtures F20–F21 — the proposal adopts none. Ten owner decisions are listed in the proposal's §11. No production changes made or authorized by this delivery.
