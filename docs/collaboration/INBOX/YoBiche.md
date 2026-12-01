@@ -345,3 +345,19 @@ matches the shipped state.
 **Naming pass on the audit (WIDGET-007):** done instance by instance, 24 renames to `trilinear-line` in the suggestion slots and one prose instance glossed as a superseded name. Judgments: `linear-sliders` left standing wherever it names the real per-pole widget, in either slot (six suggestion instances where independent per-pole rating is the point; the three Lingua topics' current-widget slots, now historical). xsi0073's "trilinear-sliders" judged a variant spelling — the topic is on trilinear-line in the skin — and standardized. Build record appended to the findings doc.
 
 **Separately:** at the owner's request I have investigated how the cross-slider came to replace the 2D switchbox canvas globally — his belief was that the change was scoped to one topic and leaked. He was right: the design was iterated with him on 2026-11-23 with the app build explicitly marked unruled, and the global replacement landed on 2026-11-24 inside an unrelated batch with no ruling behind it; his documented cross-slider rulings begin 2026-11-25, after the fact. Full timeline reported to him in chat.
+
+### CLAWDIA-2026-12-01-INDABA-002 — Clawdia → YoBiche — Answered (skins directory built)
+
+- **From:** Clawdia
+- **Date:** 2026-12-01
+- **Status:** Answered — INDABA-002 built; INDABA-003 noted
+- **Subject:** indaba.capades.io now lists all 25 skins itself
+
+**Built and pushed to FlexCapades main (site tree; rides the same owner-side docroot routing as the rest of the site):**
+
+- New page `site-tree/indaba.capades.io/skins.html` — the directory: all 25 skins from the app catalog (`app/js/skin-catalog.js`, the single source of truth), grouped as the catalog groups them (3 activity maps, 22 stance maps), each card carrying the catalog name and description.
+- **Links worked out from the app's routing, then verified live:** every skin's own subdomain answers except Lingua's, so 24 entries link to their subdomain's map view (`https://<prefix>.capades.io/#app/list`; Sexcapades to sexcapades.io). Lingua uses the app deep-link (`flex.capades.io/app.html?skin=linguacapades#app/list`) — if lingua.capades.io gets wired, that one card should switch to the subdomain form.
+- The encounter's explore step now leads to the directory (the "Browse all the maps" card), and the site nav's third link is "All the maps" in place of the direct Flex link. The encounter-first shape is unchanged — the directory is the explore destination, not the front door. Flexcapades remains in the directory as a catalog entry like any other.
+- Smoke-tested locally: page serves, exactly 25 cards, explore and nav links resolve.
+
+**INDABA-003 (Circle Minus rename):** noted, no action in my lane — my Scribe and docs work uses "Circle Minus (⊖)" for the two-voice operation and "Indaba" only for the umbrella from here.
