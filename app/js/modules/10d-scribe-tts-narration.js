@@ -33,7 +33,7 @@ __sxInit(function initScribeTtsNarration() {
     ];
     if (apiKey) {
       try {
-        var lmResp = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(apiKey));
+        var lmResp = await core.sxGeminiFetch("https://generativelanguage.googleapis.com/v1beta/models", apiKey);
         if (lmResp.ok) {
           var lmData = await lmResp.json();
           if (lmData && lmData.models && Array.isArray(lmData.models)) {
@@ -264,8 +264,8 @@ __sxInit(function initScribeTtsNarration() {
         var speakerName = liveNameById[item.speakerId] || "Narrator";
 
         var audioBase = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName);
-        var streamEndpoint = audioBase + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(apiKey);
-        var audioEndpoint = audioBase + ":generateContent?key=" + encodeURIComponent(apiKey);
+        var streamEndpoint = audioBase + ":streamGenerateContent?alt=sse";
+        var audioEndpoint = audioBase + ":generateContent";
         var payload = getAudioPayload(modelName, item.text.trim(), currentVoice);
 
         try {
@@ -273,13 +273,13 @@ __sxInit(function initScribeTtsNarration() {
             narrateStatus.textContent = "Narrating live — " + speakerName + " (" + modelName + " · " + currentVoice + ")…";
             narrateStatus.style.color = "#4ade80";
           }
-          await narrateStreamGeminiAudio(streamEndpoint, payload, audioAbortController ? audioAbortController.signal : null, token);
+          await narrateStreamGeminiAudio(streamEndpoint, payload, audioAbortController ? audioAbortController.signal : null, token, apiKey);
           narratePlaybackMode = "webaudio";
         } catch (streamErr) {
           if (token !== narrateGenToken) { isProcessing = false; return; }
           console.warn("[Live Story Narrator] Streaming chunk failed, attempting unary:", streamErr.message);
           try {
-            await narratePlayGeminiUnary(audioEndpoint, payload, audioAbortController ? audioAbortController.signal : null, modelName);
+            await narratePlayGeminiUnary(audioEndpoint, payload, audioAbortController ? audioAbortController.signal : null, modelName, apiKey);
           } catch (uErr) {
             if (token !== narrateGenToken) { isProcessing = false; return; }
             console.warn("[Live Story Narrator] Unary failed:", uErr.message);
@@ -388,8 +388,8 @@ __sxInit(function initScribeTtsNarration() {
     return bytes;
   }
 
-  async function narrateStreamGeminiAudio(streamEndpoint, payload, signal, myToken) {
-    var resp = await fetch(streamEndpoint, {
+  async function narrateStreamGeminiAudio(streamEndpoint, payload, signal, myToken, apiKey) {
+    var resp = await core.sxGeminiFetch(streamEndpoint, apiKey, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -463,8 +463,8 @@ __sxInit(function initScribeTtsNarration() {
     return played;
   }
 
-  async function narratePlayGeminiUnary(audioEndpoint, payload, signal, modelName) {
-    var resp = await fetch(audioEndpoint, {
+  async function narratePlayGeminiUnary(audioEndpoint, payload, signal, modelName, apiKey) {
+    var resp = await core.sxGeminiFetch(audioEndpoint, apiKey, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -1075,8 +1075,8 @@ __sxInit(function initScribeTtsNarration() {
         var modelEl = document.getElementById("scribeNarrateModel");
         var model = (modelEl && modelEl.value) ? modelEl.value : "gemini-2.5-flash-preview-tts";
         try {
-          var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
-          await narratePlayGeminiUnary(endpoint, getAudioPayload(model, line, entry.voice), null, model);
+          var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
+          await narratePlayGeminiUnary(endpoint, getAudioPayload(model, line, entry.voice), null, model, apiKey);
           if (narrateStatus) narrateStatus.textContent = "Auditioned " + entry.name + " (" + entry.voice + ").";
           return;
         } catch (audErr) {
@@ -1089,8 +1089,8 @@ __sxInit(function initScribeTtsNarration() {
   }
 
   // --- Multi-cast playback (Gemini, per-turn sequencing over the stream pipeline) ---
-  async function narrateFetchUnaryPcm(audioEndpoint, payload, signal) {
-    var resp = await fetch(audioEndpoint, {
+  async function narrateFetchUnaryPcm(audioEndpoint, payload, signal, apiKey) {
+    var resp = await core.sxGeminiFetch(audioEndpoint, apiKey, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -1172,13 +1172,13 @@ __sxInit(function initScribeTtsNarration() {
         var audioBase = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model);
         var payload = getAudioPayload(model, item.text, voice);
         try {
-          await narrateStreamGeminiAudio(audioBase + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(apiKey), payload, audioAbortController ? audioAbortController.signal : null, myToken);
+          await narrateStreamGeminiAudio(audioBase + ":streamGenerateContent?alt=sse", payload, audioAbortController ? audioAbortController.signal : null, myToken, apiKey);
           chunkDone = true;
           modelIdx = tryIdx;
         } catch (streamErr) {
           if (myToken !== narrateGenToken) return;
           try {
-            var pcm = await narrateFetchUnaryPcm(audioBase + ":generateContent?key=" + encodeURIComponent(apiKey), payload, audioAbortController ? audioAbortController.signal : null);
+            var pcm = await narrateFetchUnaryPcm(audioBase + ":generateContent", payload, audioAbortController ? audioAbortController.signal : null, apiKey);
             if (narrateQueuePcmChunk(pcm)) { chunkDone = true; modelIdx = tryIdx; }
           } catch (unaryErr) {
             if (myToken !== narrateGenToken) return;
@@ -1393,14 +1393,14 @@ __sxInit(function initScribeTtsNarration() {
         var chosenAudioModel = ttsFallbackModels[tmIdx];
         var currentPayload = getAudioPayload(chosenAudioModel, text, chosenVoice);
         var audioBase = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(chosenAudioModel);
-        var streamEndpoint = audioBase + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(apiKey);
-        var audioEndpoint = audioBase + ":generateContent?key=" + encodeURIComponent(apiKey);
+        var streamEndpoint = audioBase + ":streamGenerateContent?alt=sse";
+        var audioEndpoint = audioBase + ":generateContent";
 
         console.log("[Scribe Audio Narration] Selected TTS model (" + (tmIdx + 1) + "/" + ttsFallbackModels.length + "):", chosenAudioModel, "voice:", chosenVoice);
         if (narrateStatus) narrateStatus.textContent = "Connecting voice to " + chosenAudioModel + " (" + chosenVoice + ")…";
 
         try {
-          await narrateStreamGeminiAudio(streamEndpoint, currentPayload, audioAbortController.signal, myToken);
+          await narrateStreamGeminiAudio(streamEndpoint, currentPayload, audioAbortController.signal, myToken, apiKey);
           if (myToken !== narrateGenToken) return;
           narratePlaybackMode = "webaudio";
           if (narrateStatus) {
@@ -1433,7 +1433,7 @@ __sxInit(function initScribeTtsNarration() {
 
             try {
               if (narrateStatus) narrateStatus.textContent = "Generating voice with " + chosenAudioModel + " (" + chosenVoice + ")…";
-              await narratePlayGeminiUnary(audioEndpoint, currentPayload, audioAbortController.signal, chosenAudioModel);
+              await narratePlayGeminiUnary(audioEndpoint, currentPayload, audioAbortController.signal, chosenAudioModel, apiKey);
               if (myToken !== narrateGenToken) return;
               if (narrateStatus) {
                 narrateStatus.textContent = "Playing " + chosenAudioModel + " voice (" + chosenVoice + ")…";

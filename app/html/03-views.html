@@ -668,7 +668,7 @@
 <button aria-label="Close AI key" class="close-btn" id="aiKeyCloseBtn" type="button">×</button>
 </div>
 <div class="dialog-body">
-<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">One key per provider, shared by Scribe, Scene Setter, and the negotiation guide. Set it once here; keys are saved only in this browser’s local storage and never sent to our servers.</p>
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">One key per provider, shared by Scribe, Scene Setter, and the negotiation guide. Set it once here — saved only in this browser’s local storage — or once at the shared broker (ai-keys.capades.io) to use it on every Capades map. Keys are never sent to our servers.</p>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
 <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
 <span>Provider:</span>
@@ -685,7 +685,11 @@
 <button type="button" class="action-btn" id="aiKeySaveBtn" style="padding: 8px 14px; font-size: 13px;">Save Key</button>
 <button type="button" class="action-btn" id="aiKeyClearBtn" style="padding: 8px 12px; font-size: 13px; opacity: 0.8;">Clear</button>
 </div>
-<p id="aiKeyStatus" style="font-size: 11px; margin: -6px 0 0 0; color: #94a3b8;"></p>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px;">
+<button type="button" class="action-btn" id="aiKeyMoveBtn" style="padding: 8px 12px; font-size: 12px; opacity: 0.9;">Move this key to the shared broker</button>
+<span style="font-size: 11px; color: #94a3b8;">Moves the selected provider’s key to ai-keys.capades.io and removes it from this device, so every Capades map can use it.</span>
+</div>
+<p id="aiKeyStatus" style="font-size: 11px; margin: 8px 0 0 0; color: #94a3b8;"></p>
 </div>
 </dialog>
 <dialog aria-describedby="referencesIntro" aria-labelledby="referencesTitle" id="referencesDialog">

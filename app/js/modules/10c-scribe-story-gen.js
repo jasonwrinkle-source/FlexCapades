@@ -146,7 +146,8 @@ __sxInit(function initScribeGeminiBYOK() {
 
       var prov = getActiveProvider();
       var apiKey = await core.resolveApiKey(keyInput, prov);
-      if (!apiKey) {
+      if (!apiKey) await core.sxBrokerStatus();
+      if (!apiKey && !core.brokerHasKey(prov)) {
         alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
         if (keyInput) keyInput.focus();
         return;

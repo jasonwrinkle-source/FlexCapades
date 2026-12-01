@@ -1,141 +1,358 @@
-'use strict';
-/* The Indaba / FlexCapades AI key broker — ai-keys.capades.io
-   Keys are entered and stored ONLY on this origin. Allowlisted Capades
-   origins may request a key over postMessage; the key is returned only to
-   the requesting origin, never broadcast. Every served request is logged
-   (origin, time, provider, model — never the key, never prompt content).
-   Owner rulings: YOBICHE-2026-11-30-BYOK-001 (12 decisions, 2026-11-30). */
+/* Capades AI key broker — ai-keys.capades.io
+ *
+ * The trusted origin for AI keys across the Capades maps (owner rulings,
+ * 2026-11-30). Keys are entered ONLY on this origin and NEVER leave it:
+ * client maps ask the broker to perform a generation, and the broker
+ * returns the result — never the key (phased implementation plan, Phase 1).
+ * The single exception is the user-initiated "Move my keys" migration
+ * (Phase 2), where a client sends a key TO the broker once, at the user's
+ * explicit click, and then deletes its own copy.
+ *
+ * postMessage protocol (clients must be on the allowlist):
+ *   {sxBroker:1, type:'ping'}                       -> {type:'pong'}
+ *   {sxBroker:1, type:'status'}                     -> {type:'status', hasKey:{gemini,grok,openai}, choice}
+ *   {sxBroker:1, type:'generate', id, provider, model,
+ *      systemPrompt, fullPrompt, temperature, maxTokens,
+ *      useGeminiSystemInstruction}                 -> {type:'chunk', id, text}*
+ *                                                      {type:'done', id, hitTokenLimit, safety}
+ *                                                      {type:'genError', id, error}
+ *   {sxBroker:1, type:'abort', id}                  -> (aborts that generate)
+ *   {sxBroker:1, type:'storeKey', id, provider, key}-> {type:'keyStored', id, provider}
+ *   {sxBroker:1, type:'settings'}                   -> {type:'settings', settings}
+ *   {sxBroker:1, type:'setSettings', id, settings}  -> {type:'settingsSaved', id}
+ *        (narration settings + shared provider/model choice only;
+ *         keys are never settable except via the explicit storeKey move)
+ *
+ * Usage log records origin/time/provider/model only — never keys, never
+ * prompt or response content.
+ */
+(function() {
+  'use strict';
 
-// ALLOWLIST-BEGIN — one origin per line; add new skins with add-skin-origin.py
-const SX_BROKER_ALLOWLIST = [
-  'https://sexcapades.io',
-  'https://capades.io',
-  'https://flex.capades.io',
-  'https://indaba.capades.io',
-  'https://aesth.capades.io',
-  'https://bio.capades.io',
-  'https://chem.capades.io',
-  'https://dance.capades.io',
-  'https://dharma.capades.io',
-  'https://discourse.capades.io',
-  'https://experi.capades.io',
-  'https://fast.capades.io',
-  'https://flex.capades.io',
-  'https://fores.capades.io',
-  'https://lingua.capades.io',
-  'https://matter.capades.io',
-  'https://meta-indaba.capades.io',
-  'https://nous.capades.io',
-  'https://philo.capades.io',
-  'https://polis.capades.io',
-  'https://praxi.capades.io',
-  'https://quanta.capades.io',
-  'https://quest.capades.io',
-  'https://sage.capades.io',
-  'https://sex.capades.io',
-  'https://simul.capades.io',
-  'https://tech.capades.io',
-  'https://theori.capades.io',
-  'https://voca.capades.io'
-];
-// ALLOWLIST-END
+  // ALLOWLIST-BEGIN — one line per origin; maintained by add-skin-origin.py
+  var ALLOWLIST = [
+    "https://capades.io",
+    "https://aesth.capades.io",
+    "https://bio.capades.io",
+    "https://chem.capades.io",
+    "https://dance.capades.io",
+    "https://dharma.capades.io",
+    "https://discourse.capades.io",
+    "https://experi.capades.io",
+    "https://fast.capades.io",
+    "https://flex.capades.io",
+    "https://fores.capades.io",
+    "https://indaba.capades.io",
+    "https://lingua.capades.io",
+    "https://matter.capades.io",
+    "https://meta-indaba.capades.io",
+    "https://nous.capades.io",
+    "https://philo.capades.io",
+    "https://polis.capades.io",
+    "https://praxi.capades.io",
+    "https://quanta.capades.io",
+    "https://quest.capades.io",
+    "https://sage.capades.io",
+    "https://sexcapades.io",
+    "https://simul.capades.io",
+    "https://tech.capades.io",
+    "https://theori.capades.io",
+    "https://voca.capades.io"
+  ];
+  // ALLOWLIST-END
 
-const KEYS_LS = 'sx_broker_keys_v1';
-const SETTINGS_LS = 'sx_broker_settings_v1';
-const LOG_LS = 'sx_broker_log_v1';
-const RATE_MAX = 20;          // requests per origin per window
-const RATE_WINDOW_MS = 60000; // sliding window
-const rateSeen = new Map();   // origin -> [timestamps]
+  var KEYS_LS = 'sx_broker_keys_v1';
+  var SETTINGS_LS = 'sx_broker_settings_v1';
+  var LOG_LS = 'sx_broker_log_v1';
+  var PROVIDERS = ['gemini', 'grok', 'openai'];
+  var RATE_LIMIT = 20;          // requests per origin per window
+  var RATE_WINDOW_MS = 60000;
+  var rateHits = {};            // origin -> [timestamps]
+  var inflight = {};            // request id -> AbortController
 
-function loadJSON(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
-}
-function storeJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch { /* storage full/blocked */ } }
-function getKeys() { return loadJSON(KEYS_LS, {}); }
-function getSettings() { return loadJSON(SETTINGS_LS, {}); }
-function logUse(entry) {
-  const log = loadJSON(LOG_LS, []);
-  log.push(entry);
-  while (log.length > 500) log.shift();
-  storeJSON(LOG_LS, log);
-}
-function rateOk(origin) {
-  const now = Date.now();
-  const arr = (rateSeen.get(origin) || []).filter(t => now - t < RATE_WINDOW_MS);
-  if (arr.length >= RATE_MAX) { rateSeen.set(origin, arr); return false; }
-  arr.push(now); rateSeen.set(origin, arr); return true;
-}
+  // Test hook only: a page may set window.__SX_BROKER_TEST_BASE before this
+  // script loads to point the Gemini base at a mock provider. Unused in
+  // production (no page sets it).
+  var GEMINI_BASE = (typeof window !== 'undefined' && window.__SX_BROKER_TEST_BASE) || 'https://generativelanguage.googleapis.com';
+  var CHAT_ENDPOINTS = {
+    grok: 'https://api.x.ai/v1/chat/completions',
+    openai: 'https://api.openai.com/v1/chat/completions'
+  };
 
-window.addEventListener('message', event => {
-  if (!SX_BROKER_ALLOWLIST.includes(event.origin)) return;      // not our origins: silence
-  const d = event.data;
-  if (!d || d.sxBroker !== 1 || typeof d.id !== 'string') return;
-  const reply = payload => { if (event.source) event.source.postMessage(Object.assign({ sxBroker: 1, id: d.id }, payload), event.origin); };
-  if (!rateOk(event.origin)) { reply({ type: 'error', error: 'rate-limited' }); return; }
-  if (d.type === 'ping') { reply({ type: 'pong' }); return; }
-  if (d.type === 'key') {
-    const provider = String(d.provider || 'gemini');
-    const key = getKeys()[provider] || null;
-    logUse({ t: new Date().toISOString(), origin: event.origin, kind: 'key', provider, model: d.model || null, served: Boolean(key) });
-    reply({ type: 'key', provider, key });
-    return;
+  function loadJSON(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
   }
-  if (d.type === 'settings') {
-    logUse({ t: new Date().toISOString(), origin: event.origin, kind: 'settings', provider: null, model: null, served: true });
-    reply({ type: 'settings', settings: getSettings() });
+  function storeJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* storage full/blocked */ }
   }
-  if (d.type === 'setSettings') {
-    // Narration settings only. Keys are NEVER settable over the wire —
-    // they are entered on this page and nowhere else (ruling 3).
-    if (d.settings && typeof d.settings === 'object') {
-      storeJSON(SETTINGS_LS, d.settings);
-      logUse({ t: new Date().toISOString(), origin: event.origin, kind: 'settings-write', provider: null, model: null, served: true });
-      reply({ type: 'settingsSaved' });
-    } else reply({ type: 'error', error: 'bad-settings' });
-    return;
-  }
-});
+  function getKeys() { return loadJSON(KEYS_LS, {}); }
+  function getKey(provider) { return getKeys()[provider] || ''; }
+  function getSettings() { return loadJSON(SETTINGS_LS, {}); }
 
-/* ---- Vault UI (only when the page itself is opened directly) ---- */
-document.addEventListener('DOMContentLoaded', () => {
-  const rows = document.querySelectorAll('[data-provider]');
-  if (!rows.length) return;
-  const keys = getKeys();
-  rows.forEach(row => {
-    const provider = row.dataset.provider;
-    const input = row.querySelector('input');
-    const status = row.querySelector('.status');
-    if (keys[provider]) { input.placeholder = 'A key is saved on this origin — paste to replace'; status.textContent = 'Saved.'; }
-    row.querySelector('.save').addEventListener('click', () => {
-      const v = input.value.trim(); if (!v) return;
-      const k = getKeys(); k[provider] = v; storeJSON(KEYS_LS, k);
-      input.value = ''; input.placeholder = 'A key is saved on this origin — paste to replace'; status.textContent = 'Saved.';
-    });
-    row.querySelector('.clear').addEventListener('click', () => {
-      const k = getKeys(); delete k[provider]; storeJSON(KEYS_LS, k);
-      input.value = ''; input.placeholder = ''; status.textContent = 'Removed.';
-    });
+  function logUse(entry) {
+    var log = loadJSON(LOG_LS, []);
+    log.push(entry);
+    if (log.length > 500) log = log.slice(log.length - 500);
+    storeJSON(LOG_LS, log);
+  }
+
+  function rateOk(origin) {
+    var now = Date.now();
+    var hits = (rateHits[origin] || []).filter(function(t) { return now - t < RATE_WINDOW_MS; });
+    if (hits.length >= RATE_LIMIT) { rateHits[origin] = hits; return false; }
+    hits.push(now);
+    rateHits[origin] = hits;
+    return true;
+  }
+
+  function geminiPayload(d) {
+    var payload = {
+      contents: [{ role: 'user', parts: [{ text: d.fullPrompt || '' }] }],
+      safetySettings: [
+        { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+        { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
+        { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
+        { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' }
+      ],
+      generationConfig: { temperature: d.temperature != null ? d.temperature : 0.7, topP: 0.95 }
+    };
+    if (d.systemPrompt && d.useGeminiSystemInstruction) {
+      payload.systemInstruction = { parts: [{ text: d.systemPrompt }] };
+    }
+    if (d.maxTokens) payload.generationConfig.maxOutputTokens = Math.min(8192, d.maxTokens);
+    return payload;
+  }
+
+  async function streamSse(response, onData) {
+    var reader = response.body.getReader();
+    var decoder = new TextDecoder();
+    var buf = '';
+    for (;;) {
+      var step = await reader.read();
+      if (step.done) break;
+      buf += decoder.decode(step.value, { stream: true });
+      var lines = buf.split('\n');
+      buf = lines.pop();
+      for (var i = 0; i < lines.length; i++) {
+        var l = lines[i].trim();
+        if (l.indexOf('data: ') === 0) onData(l.slice(6).trim());
+      }
+    }
+  }
+
+  async function performGenerate(d, origin, reply) {
+    var provider = d.provider;
+    var key = getKey(provider);
+    if (!key) { reply({ type: 'genError', id: d.id, error: 'The broker holds no key for ' + provider + '.' }); return; }
+    var controller = new AbortController();
+    inflight[d.id] = controller;
+    var hitTokenLimit = false;
+    var safety = false;
+    try {
+      if (provider === 'gemini') {
+        var url = GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(d.model) + ':streamGenerateContent?alt=sse';
+        var resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify(geminiPayload(d)),
+          signal: controller.signal
+        });
+        if (resp.status === 401 || resp.status === 404) {
+          resp = await fetch(url + '&key=' + encodeURIComponent(key), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(geminiPayload(d)),
+            signal: controller.signal
+          });
+        }
+        if (!resp.ok) {
+          var gErr = null;
+          try { gErr = await resp.json(); } catch (e) { /* non-JSON error */ }
+          throw new Error((gErr && gErr.error && gErr.error.message) || ('HTTP ' + resp.status));
+        }
+        await streamSse(resp, function(dataStr) {
+          if (dataStr === '[DONE]') return;
+          try {
+            var j = JSON.parse(dataStr);
+            var cand = j.candidates && j.candidates[0];
+            if (cand && cand.content && cand.content.parts) {
+              var text = cand.content.parts.map(function(p) { return p.text || ''; }).join('');
+              if (text) reply({ type: 'chunk', id: d.id, text: text });
+            }
+            if (cand && cand.finishReason === 'MAX_TOKENS') hitTokenLimit = true;
+            if (cand && cand.finishReason === 'SAFETY') safety = true;
+          } catch (e) { /* skip malformed chunk */ }
+        });
+      } else {
+        var endpoint = CHAT_ENDPOINTS[provider];
+        if (!endpoint) throw new Error('Unknown provider: ' + provider);
+        var bodyObj = {
+          model: d.model,
+          messages: [
+            { role: 'system', content: d.systemPrompt || '' },
+            { role: 'user', content: d.fullPrompt || '' }
+          ],
+          temperature: d.temperature != null ? d.temperature : 0.7,
+          stream: true
+        };
+        if (d.maxTokens) bodyObj.max_tokens = Math.min(16384, d.maxTokens);
+        var cResp = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+          body: JSON.stringify(bodyObj),
+          signal: controller.signal
+        });
+        if (!cResp.ok) {
+          var cErr = null;
+          try { cErr = await cResp.json(); } catch (e) { /* non-JSON error */ }
+          throw new Error((cErr && cErr.error && cErr.error.message) || ('HTTP ' + cResp.status));
+        }
+        await streamSse(cResp, function(dataStr) {
+          if (dataStr === '[DONE]') return;
+          try {
+            var j = JSON.parse(dataStr);
+            var choice = j.choices && j.choices[0];
+            var delta = choice && choice.delta && choice.delta.content;
+            if (delta) reply({ type: 'chunk', id: d.id, text: delta });
+            if (choice && choice.finish_reason === 'length') hitTokenLimit = true;
+          } catch (e) { /* skip malformed chunk */ }
+        });
+      }
+      logUse({ t: new Date().toISOString(), origin: origin, kind: 'generate', provider: provider, model: d.model || null, served: true });
+      reply({ type: 'done', id: d.id, hitTokenLimit: hitTokenLimit, safety: safety });
+    } catch (err) {
+      logUse({ t: new Date().toISOString(), origin: origin, kind: 'generate', provider: provider, model: d.model || null, served: false });
+      reply({ type: 'genError', id: d.id, error: (err && err.name === 'AbortError') ? 'Aborted.' : String((err && err.message) || err) });
+    } finally {
+      delete inflight[d.id];
+    }
+  }
+
+  window.addEventListener('message', function(event) {
+    if (ALLOWLIST.indexOf(event.origin) === -1) return;   // strangers get silence
+    var d = event.data;
+    if (!d || d.sxBroker !== 1 || typeof d.type !== 'string') return;
+    var reply = function(msg) {
+      msg.sxBroker = 1;
+      if (d.id != null) msg.id = d.id;
+      event.source.postMessage(msg, event.origin);
+    };
+
+    if (d.type === 'ping') { reply({ type: 'pong' }); return; }
+
+    if (d.type === 'abort') {
+      var ctl = inflight[d.id];
+      if (ctl) { try { ctl.abort(); } catch (e) { /* already done */ } }
+      return;
+    }
+
+    if (!rateOk(event.origin)) { reply({ type: 'error', error: 'rate-limited' }); return; }
+
+    if (d.type === 'status') {
+      var keys = getKeys();
+      var hasKey = {};
+      PROVIDERS.forEach(function(p) { hasKey[p] = Boolean(keys[p]); });
+      reply({ type: 'status', hasKey: hasKey, choice: getSettings().choice || null });
+      return;
+    }
+
+    if (d.type === 'generate') {
+      if (PROVIDERS.indexOf(d.provider) === -1 || !d.model) { reply({ type: 'genError', error: 'bad-request' }); return; }
+      performGenerate(d, event.origin, reply);
+      return;
+    }
+
+    if (d.type === 'storeKey') {
+      // Phase 2 migration: the ONLY inbound key transit, sent by the client
+      // once at the user's explicit click in the key dialog.
+      if (PROVIDERS.indexOf(d.provider) !== -1 && typeof d.key === 'string' && d.key.trim()) {
+        var all = getKeys();
+        all[d.provider] = d.key.trim();
+        storeJSON(KEYS_LS, all);
+        logUse({ t: new Date().toISOString(), origin: event.origin, kind: 'key-store', provider: d.provider, model: null, served: true });
+        reply({ type: 'keyStored', provider: d.provider });
+      } else reply({ type: 'error', error: 'bad-key' });
+      return;
+    }
+
+    if (d.type === 'settings') {
+      reply({ type: 'settings', settings: getSettings() });
+      return;
+    }
+    if (d.type === 'setSettings') {
+      // Narration settings + shared choice only, merged key-by-key. Keys are
+      // never settable through this channel.
+      if (d.settings && typeof d.settings === 'object') {
+        var merged = getSettings();
+        Object.keys(d.settings).forEach(function(k) { merged[k] = d.settings[k]; });
+        storeJSON(SETTINGS_LS, merged);
+        logUse({ t: new Date().toISOString(), origin: event.origin, kind: 'settings-write', provider: null, model: null, served: true });
+        reply({ type: 'settingsSaved' });
+      } else reply({ type: 'error', error: 'bad-settings' });
+      return;
+    }
+
+    reply({ type: 'error', error: 'unknown-type' });
   });
-  const s = getSettings();
-  const ttsModel = document.getElementById('tts-model');
-  const ttsSpeed = document.getElementById('tts-speed');
-  const cast = document.getElementById('cast-json');
-  if (ttsModel) ttsModel.value = s.ttsModel || '';
-  if (ttsSpeed) ttsSpeed.value = s.ttsSpeed || '';
-  if (cast) cast.value = s.cast ? JSON.stringify(s.cast, null, 1) : '';
-  const saveSettings = document.getElementById('save-settings');
-  if (saveSettings) saveSettings.addEventListener('click', () => {
-    const out = { ttsModel: ttsModel.value.trim(), ttsSpeed: ttsSpeed.value.trim() };
-    try { out.cast = cast.value.trim() ? JSON.parse(cast.value) : {}; } catch { document.getElementById('settings-status').textContent = 'Cast is not valid JSON — settings not saved.'; return; }
-    storeJSON(SETTINGS_LS, out);
-    document.getElementById('settings-status').textContent = 'Settings saved.';
-  });
-  const logEl = document.getElementById('usage-log');
-  if (logEl) {
-    const log = loadJSON(LOG_LS, []);
-    logEl.textContent = log.length
-      ? log.slice(-50).reverse().map(e => e.t + '  ' + e.origin + '  ' + e.kind + (e.provider ? '  ' + e.provider : '') + (e.model ? '  ' + e.model : '') + (e.served ? '' : '  (no key saved)')).join('\n')
-      : 'No requests served yet.';
-    document.getElementById('clear-log').addEventListener('click', () => { storeJSON(LOG_LS, []); logEl.textContent = 'No requests served yet.'; });
+
+  /* ---- Vault UI (this page only) ---- */
+  function el(id) { return document.getElementById(id); }
+  function renderVault() {
+    var keys = getKeys();
+    PROVIDERS.forEach(function(p) {
+      var input = el('key-' + p);
+      var state = el('state-' + p);
+      if (input) input.value = keys[p] || '';
+      if (state) state.textContent = keys[p] ? 'Key saved on this origin.' : 'No key saved.';
+    });
+    var s = getSettings();
+    if (el('set-model')) el('set-model').value = s.ttsModel || '';
+    if (el('set-speed')) el('set-speed').value = s.ttsSpeed || '';
+    if (el('set-cast')) el('set-cast').value = s.cast ? JSON.stringify(s.cast, null, 1) : '';
+    if (el('set-choice')) el('set-choice').value = s.choice ? (s.choice.provider + ' / ' + (s.choice.model || '')) : '(not set)';
+    var log = loadJSON(LOG_LS, []);
+    if (el('log')) {
+      el('log').textContent = log.length
+        ? log.slice(-100).reverse().map(function(e) {
+            return e.t + '  ' + e.origin + '  ' + e.kind + (e.provider ? '  ' + e.provider : '') + (e.model ? '  ' + e.model : '') + (e.served === false ? '  (not served)' : '');
+          }).join('\n')
+        : 'No broker use recorded yet.';
+    }
   }
-});
+  document.addEventListener('DOMContentLoaded', function() {
+    PROVIDERS.forEach(function(p) {
+      var save = el('save-' + p);
+      var clear = el('clear-' + p);
+      if (save) save.addEventListener('click', function() {
+        var all = getKeys();
+        var v = (el('key-' + p).value || '').trim();
+        if (v) all[p] = v; else delete all[p];
+        storeJSON(KEYS_LS, all);
+        renderVault();
+      });
+      if (clear) clear.addEventListener('click', function() {
+        var all = getKeys();
+        delete all[p];
+        storeJSON(KEYS_LS, all);
+        renderVault();
+      });
+    });
+    var saveSettings = el('save-settings');
+    if (saveSettings) saveSettings.addEventListener('click', function() {
+      var s = getSettings();
+      s.ttsModel = el('set-model').value.trim();
+      s.ttsSpeed = el('set-speed').value.trim();
+      try { s.cast = el('set-cast').value.trim() ? JSON.parse(el('set-cast').value) : null; }
+      catch (e) { el('set-cast-state').textContent = 'Cast JSON did not parse — settings not saved.'; return; }
+      storeJSON(SETTINGS_LS, s);
+      el('set-cast-state').textContent = 'Settings saved.';
+      renderVault();
+    });
+    var clearLog = el('clear-log');
+    if (clearLog) clearLog.addEventListener('click', function() { storeJSON(LOG_LS, []); renderVault(); });
+    renderVault();
+  });
+})();

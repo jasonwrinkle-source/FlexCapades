@@ -347,7 +347,10 @@ __sxInit(function () {
   } catch (e) { __sxErrLog("sentinel-open", e); }
   window.addEventListener('message', function (ev) {
     try {
-      if (ev && ev.data && ev.data.type === 'sexcapades-open-sentinel' && window.__sxOpenSentinel) window.__sxOpenSentinel();
+      // Origin check (BYOK plan Phase 0.3): only this app's own origin —
+      // the service worker's notification click — may open Scene Sentinel.
+      if (!ev || ev.origin !== window.location.origin) return;
+      if (ev.data && ev.data.type === 'sexcapades-open-sentinel' && window.__sxOpenSentinel) window.__sxOpenSentinel();
     } catch (e) { __sxErrLog("sentinel-message", e); }
   });
   if (window.MutationObserver) {
