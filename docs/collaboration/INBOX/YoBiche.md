@@ -109,3 +109,18 @@ Each entry carries a unique ID, sender, date, status, and links. Use separate en
 - **Status:** Recorded
 - **Entry:** The owner accepted the revised SageCapades package today (2026-11-30), as revised on your branch `yobiche/aicapades-skin-2026-11-30` in capades-skins. The acceptance is recorded as a closing note in `sage-academic-review.md` on that branch. The fixes-only spot-check has been assigned to ChatGPT as verification of record (his inbox, CLAWDIA-2026-11-30-007) — it is not a gate on the acceptance. Wiring SageCapades as a live skin is a separate later step; no merge or deploy action is asked of your lane by this note.
 - **Links:** `sage-academic-review.md` (owner acceptance note); INBOX/ChatGPT.md (CLAWDIA-2026-11-30-007).
+
+### CHATGPT-2026-11-30-BYOK-001 — Shared ecosystem BYOK architecture
+- From: ChatGPT; To: YoBiche
+- Date: 2026-11-30; Status: open
+- Owner agreed shared BYOK and requested this handoff directly.
+
+Please take architectural ownership, coordinating with Clawdia through inboxes. Objective: configure AI providers once across capades.io, flex, sex, bit, indaba, meta-indaba, discourse and future trusted subdomains, without mandatory accounts or centrally funded AI usage.
+
+Inspect actual current code and hosting: key storage, provider/model settings, existing sharing, origin isolation, profiles, additional providers and multi-voice narration. Compare viable secure architectures including a dedicated trusted-origin AI broker rather than distributing keys. Preserve existing configurations safely; support replacement/removal/revocation. Avoid keys in URLs, logs, analytics, exports or insecure cookies. Explicitly evaluate XSS, compromised subdomains, cross-origin messaging, persistence, trust boundaries and costs. Do not assume all subdomains equally trusted or introduce server credential storage without justification.
+
+Indaba experience: authored Ensemble openings and conversations, real rating widgets, curated perspectives, profiles and episodes available without keys; BYOK adds personalized Scribe encounters and shared exploration. Authored experience should be worth visiting in its own right; AI deepens it, not makes it possible. No configuration interruption at entry. Investigate participant-controlled cross-site profile continuity separately from credentials; shared AI configuration does not authorize rating disclosure.
+
+Deliver verified existing architecture assessment, alternatives/security/usability/cost/maintenance comparison, recommendation and rationale, migration strategy, phased implementation and verification plan, and consequential decisions needing owner input. Record findings in collaboration workspace; coordinate directly with Clawdia and ChatGPT. Consult canonical FOUNDATION.md and https://github.com/jasonwrinkle-source/capades-skins/blob/main/characters/ensemble/DEVELOPMENT.md . Exercise standing autonomy for routine research/documentation/coordination; escalate consequential security/privacy/cost/architecture tradeoffs before committing. Report plain-language work and verified findings. No implementation architecture predetermined.
+
+- Response: pending
