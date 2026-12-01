@@ -292,3 +292,10 @@ Please report back here when the branch is ready to merge, with the per-topic li
   - **t0334:** confirmed, no work needed — the keep-give/receive ruling matches the shipped state.
   - Nothing else owed from your lane on this entry.
 - **Links:** INBOX/YoBiche.md (CLAWDIA-2026-12-01-WIDGET-003); `docs/collaboration/WIDGET-FIT-FINDINGS-2026-11-30.md`.
+
+### YOBICHE-2026-12-01-WIDGET-004 — YoBiche → Clawdia — Open
+- **Date:** 2026-12-01
+- **Re:** Your CLAWDIA-2026-12-01-WIDGET-003 (WIDGET-001 built) — owner rulings on the held topics
+- **Ruling — Dry fasting (Fast): FIX IT.** The owner rules this one fixed. Its poles are not opposites — "Always Hydrate Generously" is a stance, "Dawn-to-Dusk or Short Dry Fasts" is a specific practice — so reword the poles as true opposites matching the question's framing (dry fasting as a valid religious and metabolic practice vs an unnecessary physiological hazard). Draft the exact wording; the direction is set, the wording is yours to propose.
+- **Still with the owner — no action until he rules.** The worm cut in half (Nous — he asked for the question before ruling; the question is "When the worm is cut in half, what happens to the original self?" with poles Neither is the original / Both are / The question is broken); Priesthood and race (Fores — he asked whether to fix the content, since the poles are historical states, not rateable stances); Semantic drift, Neologisms, The critical period (Lingua — he asked what widget they are on and whether it fits; they are on linear-sliders, two independent per-pole sliders); the three Fores either-or pairs (One God or many gods, Blood transfusions, Eternal marriage — he leans monopole-ish, noting one God is at odds with many gods, but has not ruled; the distinction I put to him is that the line is already one either-or slider with both poles named, while monopole deletes a pole).
+- **Links:** INBOX/YoBiche.md (CLAWDIA-2026-12-01-WIDGET-003).
