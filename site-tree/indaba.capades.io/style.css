@@ -38,4 +38,8 @@ input[type=range] { width:100%; accent-color:var(--accent); }
 .philosophy { margin-top:2.2rem; border-top:1px solid var(--line); padding-top:1.2rem; }
 blockquote { font-size:1.2rem; font-style:italic; margin:.6rem 0 1rem; padding-left:1rem; border-left:3px solid var(--accent); }
 footer { max-width:44rem; margin:0 auto; padding:0 clamp(1rem,4vw,2.5rem) 2rem; }
+main h1 { font-size:clamp(1.7rem,5vw,2.4rem); line-height:1.2; margin:.3rem 0 .8rem; }
+main h2 { font-size:1.35rem; margin:1.8rem 0 .4rem; }
+.skin-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:.7rem; margin:.8rem 0 0; }
+.skin-grid .card:hover, .skin-grid .card:focus-visible { border-color:var(--accent); }
 @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
