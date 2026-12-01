@@ -54,11 +54,105 @@ var __sxAiByokCore = (function() {
     return key.trim();
   }
 
+  // ---- AI key broker (ai-keys.capades.io) -------------------------------
+  // Owner rulings YOBICHE-2026-11-30-BYOK-001: keys are entered only on the
+  // broker origin; allowlisted app origins ask over postMessage and use the
+  // key silently (the broker rate-limits and usage-logs). The per-origin
+  // keys above remain the fallback when the broker has no key or cannot be
+  // reached. A broker key is never written to this origin's storage, and
+  // keys are never settable over the wire — only narration settings are.
+  var SX_BROKER_ORIGIN = "https://ai-keys.capades.io";
+  var __sxBrokerFrame = null;
+  var __sxBrokerPending = {};
+  var __sxBrokerSeq = 0;
+  var __sxBrokerKeyCache = {};
+  var __sxBrokerDown = false;
+
+  function __sxBrokerEnsureFrame() {
+    if (__sxBrokerFrame) return __sxBrokerFrame;
+    var f = document.createElement("iframe");
+    f.src = SX_BROKER_ORIGIN + "/";
+    f.style.display = "none";
+    f.setAttribute("aria-hidden", "true");
+    document.body.appendChild(f);
+    __sxBrokerFrame = f;
+    window.addEventListener("message", function(event) {
+      if (event.origin !== SX_BROKER_ORIGIN) return;
+      var d = event.data;
+      if (!d || d.sxBroker !== 1 || !__sxBrokerPending[d.id]) return;
+      var p = __sxBrokerPending[d.id];
+      delete __sxBrokerPending[d.id];
+      p(d);
+    });
+    return f;
+  }
+
+  function sxBrokerRequest(type, provider, model, settings) {
+    return new Promise(function(resolve) {
+      var frame = __sxBrokerEnsureFrame();
+      var id = "b" + (++__sxBrokerSeq) + "-" + Date.now();
+      var timer = setTimeout(function() { delete __sxBrokerPending[id]; __sxBrokerDown = true; resolve(null); }, 2500);
+      __sxBrokerPending[id] = function(d) { clearTimeout(timer); resolve(d); };
+      var send = function() {
+        try {
+          frame.contentWindow.postMessage({ sxBroker: 1, type: type, id: id, provider: provider || null, model: model || null, settings: settings || null }, SX_BROKER_ORIGIN);
+        } catch (_) { clearTimeout(timer); delete __sxBrokerPending[id]; resolve(null); }
+      };
+      if (frame.dataset && frame.dataset.ready === "1") send();
+      else frame.addEventListener("load", function() { frame.dataset.ready = "1"; send(); }, { once: true });
+    });
+  }
+
+  async function primeBrokerKey(provider) {
+    if (__sxBrokerDown) return null;
+    var d = await sxBrokerRequest("key", provider, null);
+    if (d && d.type === "key" && d.key) { __sxBrokerKeyCache[provider] = d.key; return d.key; }
+    return null;
+  }
+
+  function brokerCachedKey(provider) { return __sxBrokerKeyCache[provider] || null; }
+
+  // Generation-path key resolution: typed input, then the broker, then
+  // this origin's saved key (the kept fallback).
+  async function resolveApiKey(keyInput, provider, model) {
+    var key = (keyInput ? keyInput.value : "").trim();
+    if (key) return key;
+    if (__sxBrokerKeyCache[provider]) return __sxBrokerKeyCache[provider];
+    var bk = await primeBrokerKey(provider);
+    if (bk) return bk;
+    try { key = localStorage.getItem(getStorageKey(provider)) || ""; } catch (_) { __sxErrLog("10b-broker:resolve", _); }
+    return (key || "").trim();
+  }
+
+  async function sxBrokerGetSettings() {
+    var d = await sxBrokerRequest("settings", null, null);
+    return d && d.type === "settings" ? (d.settings || {}) : null;
+  }
+
+  async function sxBrokerSetSettings(settings) {
+    var d = await sxBrokerRequest("setSettings", null, null, settings);
+    return Boolean(d && d.type === "settingsSaved");
+  }
+
+  // Gemini transport (ruling 7): the key travels in the x-goog-api-key
+  // header; if the provider rejects that form, retry once with ?key=.
+  // (Real-key verification, including keys beginning "AQ.", is still owed.)
+  async function sxGeminiFetch(url, apiKey, options) {
+    var opts = options || {};
+    var headers = Object.assign({}, opts.headers || {}, { "x-goog-api-key": apiKey });
+    var res = await fetch(url, Object.assign({}, opts, { headers: headers }));
+    if ((res.status === 400 || res.status === 401 || res.status === 403) && !/[?&]key=/.test(url)) {
+      var sep = url.indexOf("?") >= 0 ? "&" : "?";
+      res = await fetch(url + sep + "key=" + encodeURIComponent(apiKey), options);
+    }
+    return res;
+  }
+
   async function queryAvailableModels(apiKey, provider) {
     if (!apiKey) return [];
     if (provider === "gemini") {
       try {
-        var res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(apiKey));
+        var res = await sxGeminiFetch("https://generativelanguage.googleapis.com/v1beta/models", apiKey);
         if (!res.ok) return [];
         var data = await res.json();
         if (data && data.models) {
@@ -122,12 +216,21 @@ var __sxAiByokCore = (function() {
       ctx.getKeyLink.href = cfg.link;
       ctx.getKeyLink.textContent = cfg.linkText;
     }
+    var saved = "";
     try {
-      var saved = localStorage.getItem(getStorageKey(prov)) || "";
+      saved = localStorage.getItem(getStorageKey(prov)) || "";
       if (ctx.keyInput) ctx.keyInput.value = saved;
       updateKeyUI(ctx.keyStatus, prov, Boolean(saved), ctx.emptyNoun);
       populateModelOptions(ctx.modelSelect, saved, prov, ctx.modelOpts);
     } catch (_) { __sxErrLog("01b-ai-byok-core:128", _); }
+    primeBrokerKey(prov).then(function(bk) {
+      if (!bk || saved) return;
+      if (ctx.keyStatus) {
+        ctx.keyStatus.textContent = getProviderDisplayName(prov) + " API key available from your AI key broker (ai-keys.capades.io).";
+        ctx.keyStatus.style.color = "#4ade80";
+      }
+      populateModelOptions(ctx.modelSelect, bk, prov, ctx.modelOpts);
+    });
   }
 
   function bindKeyControls(ctx) {
@@ -373,7 +476,7 @@ var __sxAiByokCore = (function() {
 
       for (var mIdx = 0; mIdx < fallbackModels.length; mIdx++) {
         var currentAttemptModel = fallbackModels[mIdx];
-        var streamEndpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(currentAttemptModel) + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(apiKey);
+        var streamEndpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(currentAttemptModel) + ":streamGenerateContent?alt=sse";
         console.log("[" + logPrefix + " Gemini BYOK] Attempting (" + (mIdx + 1) + "/" + fallbackModels.length + ") streaming with model:", currentAttemptModel);
 
         if (statusEl) {
@@ -381,7 +484,7 @@ var __sxAiByokCore = (function() {
         }
 
         try {
-          var gResp = await fetch(streamEndpoint, {
+          var gResp = await sxGeminiFetch(streamEndpoint, apiKey, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
@@ -506,6 +609,12 @@ var __sxAiByokCore = (function() {
     getProviderDisplayName: getProviderDisplayName,
     getStorageKey: getStorageKey,
     getStoredOrInputKey: getStoredOrInputKey,
+    primeBrokerKey: primeBrokerKey,
+    brokerCachedKey: brokerCachedKey,
+    resolveApiKey: resolveApiKey,
+    sxBrokerGetSettings: sxBrokerGetSettings,
+    sxBrokerSetSettings: sxBrokerSetSettings,
+    sxGeminiFetch: sxGeminiFetch,
     queryAvailableModels: queryAvailableModels,
     populateModelOptions: populateModelOptions,
     updateKeyUI: updateKeyUI,
@@ -707,7 +816,7 @@ __sxInit(function initScribeGeminiBYOK() {
       }
 
       var prov = getActiveProvider();
-      var apiKey = core.getStoredOrInputKey(keyInput, prov);
+      var apiKey = await core.resolveApiKey(keyInput, prov);
       if (!apiKey) {
         alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
         if (keyInput) keyInput.focus();
@@ -754,7 +863,7 @@ __sxInit(function initScribeGeminiBYOK() {
 
       try {
         if (autoNarrateAfterStoryGen && narrateBridge && typeof narrateBridge.beginLiveSession === "function") {
-          var gemKey = core.getStoredOrInputKey(keyInput, "gemini");
+          var gemKey = await core.resolveApiKey(keyInput, "gemini");
           narrateBridge.beginLiveSession(gemKey);
         }
 
@@ -1092,6 +1201,7 @@ __sxInit(function initScribeTtsNarration() {
     narrateSpeedSelect.addEventListener("change", function() {
       var sp = getNarrateSpeed();
       try { localStorage.setItem("sx_scribe_narrate_speed", String(sp)); } catch (_) { __sxErrLog("02b-scribe-tts-narration:100", _); }
+      sxBrokerSyncOut();
       if (audioPlayer && !audioPlayer.hidden) {
         audioPlayer.playbackRate = sp;
       }
@@ -1532,6 +1642,7 @@ __sxInit(function initScribeTtsNarration() {
   if (narrateModelSelect) {
     narrateModelSelect.addEventListener("change", function() {
       try { localStorage.setItem("sx_scribe_narrate_model", narrateModelSelect.value); } catch (_) { __sxErrLog("02b-scribe-tts-narration:475", _); }
+      sxBrokerSyncOut();
     });
     try {
       var savedInit = localStorage.getItem("sx_scribe_narrate_model") || "";
@@ -1635,7 +1746,43 @@ __sxInit(function initScribeTtsNarration() {
   }
   function sxCastSaveStore(store) {
     try { localStorage.setItem(SX_CAST_STORE_KEY, JSON.stringify(store)); } catch (_) { __sxErrLog("10d-narration-cast:store-save", _); }
+    sxBrokerSyncOut();
   }
+
+  // Broker-held narration settings (ruling 11): ai-keys.capades.io holds the
+  // TTS model, speed and cast across subdomains. Local storage stays the
+  // working copy and the fallback: broker values prime in at load, filling
+  // only what local lacks, and local saves write through.
+  function sxBrokerSettingsSnapshot() {
+    var model = "", speed = "";
+    try { model = localStorage.getItem("sx_scribe_narrate_model") || ""; } catch (_) { __sxErrLog("10d-narration-cast:broker-snap", _); }
+    try { speed = localStorage.getItem("sx_scribe_narrate_speed") || ""; } catch (_) { __sxErrLog("10d-narration-cast:broker-snap", _); }
+    return { ttsModel: model, ttsSpeed: speed, cast: sxCastLoadStore() };
+  }
+  function sxBrokerSyncOut() {
+    try { if (core && typeof core.sxBrokerSetSettings === "function") core.sxBrokerSetSettings(sxBrokerSettingsSnapshot()); } catch (_) { __sxErrLog("10d-narration-cast:broker-out", _); }
+  }
+  function sxBrokerSyncIn() {
+    try {
+      if (!core || typeof core.sxBrokerGetSettings !== "function") return;
+      core.sxBrokerGetSettings().then(function(s) {
+        if (!s) return;
+        try {
+          if (s.cast && s.cast.voices && typeof s.cast.voices === "object") {
+            var local = sxCastLoadStore();
+            var merged = Object.assign({}, s.cast.voices, local.voices);
+            if (JSON.stringify(merged) !== JSON.stringify(local.voices)) {
+              local.voices = merged;
+              try { localStorage.setItem(SX_CAST_STORE_KEY, JSON.stringify(local)); } catch (_) { __sxErrLog("10d-narration-cast:broker-in", _); }
+            }
+          }
+          if (s.ttsModel && !localStorage.getItem("sx_scribe_narrate_model")) localStorage.setItem("sx_scribe_narrate_model", s.ttsModel);
+          if (s.ttsSpeed && !localStorage.getItem("sx_scribe_narrate_speed")) localStorage.setItem("sx_scribe_narrate_speed", s.ttsSpeed);
+        } catch (_) { __sxErrLog("10d-narration-cast:broker-in", _); }
+      });
+    } catch (_) { __sxErrLog("10d-narration-cast:broker-in", _); }
+  }
+  sxBrokerSyncIn();
   function sxSpeakerKey(name) {
     return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
   }
@@ -2669,7 +2816,8 @@ __sxInit(function initSceneSetterAi() {
   }
 
   function setterAiSetupReady() {
-    return Boolean(core.getStoredOrInputKey(keyInput, getActiveProvider()));
+    var prov = getActiveProvider();
+    return Boolean(core.getStoredOrInputKey(keyInput, prov) || (typeof core.brokerCachedKey === "function" && core.brokerCachedKey(prov)));
   }
 
   function setterSyncGenerateLabel() {
@@ -2796,7 +2944,7 @@ __sxInit(function initSceneSetterAi() {
       }
 
       var prov = getActiveProvider();
-      var apiKey = core.getStoredOrInputKey(keyInput, prov);
+      var apiKey = await core.resolveApiKey(keyInput, prov);
       if (!apiKey) {
         alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
         if (keyInput) keyInput.focus();
@@ -3116,7 +3264,8 @@ __sxInit(function initSceneSetterAi() {
     return core.getActiveProvider(negGuideProviderSelect);
   }
   function negGuideSetupReady() {
-    return Boolean(core.getStoredOrInputKey(negGuideKeyInput, negGuideGetActiveProvider()));
+    var prov = negGuideGetActiveProvider();
+    return Boolean(core.getStoredOrInputKey(negGuideKeyInput, prov) || (typeof core.brokerCachedKey === "function" && core.brokerCachedKey(prov)));
   }
   // Lightweight cross-panel key refresh (no model fetch): fill an empty
   // key input from storage and update the status line. Used so a key
@@ -3354,7 +3503,7 @@ __sxInit(function initSceneSetterAi() {
         return;
       }
       var prov = negGuideGetActiveProvider();
-      var apiKey = core.getStoredOrInputKey(negGuideKeyInput, prov);
+      var apiKey = await core.resolveApiKey(negGuideKeyInput, prov);
       if (!apiKey) {
         if (negGuideStatus) negGuideStatus.textContent = "No API key saved yet — use Manage AI key (one key works app-wide).";
         if (negGuideKeyInput) negGuideKeyInput.focus();

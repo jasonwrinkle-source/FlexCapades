@@ -98,6 +98,7 @@ __sxInit(function initScribeTtsNarration() {
     narrateSpeedSelect.addEventListener("change", function() {
       var sp = getNarrateSpeed();
       try { localStorage.setItem("sx_scribe_narrate_speed", String(sp)); } catch (_) { __sxErrLog("02b-scribe-tts-narration:100", _); }
+      sxBrokerSyncOut();
       if (audioPlayer && !audioPlayer.hidden) {
         audioPlayer.playbackRate = sp;
       }
@@ -538,6 +539,7 @@ __sxInit(function initScribeTtsNarration() {
   if (narrateModelSelect) {
     narrateModelSelect.addEventListener("change", function() {
       try { localStorage.setItem("sx_scribe_narrate_model", narrateModelSelect.value); } catch (_) { __sxErrLog("02b-scribe-tts-narration:475", _); }
+      sxBrokerSyncOut();
     });
     try {
       var savedInit = localStorage.getItem("sx_scribe_narrate_model") || "";
@@ -641,7 +643,43 @@ __sxInit(function initScribeTtsNarration() {
   }
   function sxCastSaveStore(store) {
     try { localStorage.setItem(SX_CAST_STORE_KEY, JSON.stringify(store)); } catch (_) { __sxErrLog("10d-narration-cast:store-save", _); }
+    sxBrokerSyncOut();
   }
+
+  // Broker-held narration settings (ruling 11): ai-keys.capades.io holds the
+  // TTS model, speed and cast across subdomains. Local storage stays the
+  // working copy and the fallback: broker values prime in at load, filling
+  // only what local lacks, and local saves write through.
+  function sxBrokerSettingsSnapshot() {
+    var model = "", speed = "";
+    try { model = localStorage.getItem("sx_scribe_narrate_model") || ""; } catch (_) { __sxErrLog("10d-narration-cast:broker-snap", _); }
+    try { speed = localStorage.getItem("sx_scribe_narrate_speed") || ""; } catch (_) { __sxErrLog("10d-narration-cast:broker-snap", _); }
+    return { ttsModel: model, ttsSpeed: speed, cast: sxCastLoadStore() };
+  }
+  function sxBrokerSyncOut() {
+    try { if (core && typeof core.sxBrokerSetSettings === "function") core.sxBrokerSetSettings(sxBrokerSettingsSnapshot()); } catch (_) { __sxErrLog("10d-narration-cast:broker-out", _); }
+  }
+  function sxBrokerSyncIn() {
+    try {
+      if (!core || typeof core.sxBrokerGetSettings !== "function") return;
+      core.sxBrokerGetSettings().then(function(s) {
+        if (!s) return;
+        try {
+          if (s.cast && s.cast.voices && typeof s.cast.voices === "object") {
+            var local = sxCastLoadStore();
+            var merged = Object.assign({}, s.cast.voices, local.voices);
+            if (JSON.stringify(merged) !== JSON.stringify(local.voices)) {
+              local.voices = merged;
+              try { localStorage.setItem(SX_CAST_STORE_KEY, JSON.stringify(local)); } catch (_) { __sxErrLog("10d-narration-cast:broker-in", _); }
+            }
+          }
+          if (s.ttsModel && !localStorage.getItem("sx_scribe_narrate_model")) localStorage.setItem("sx_scribe_narrate_model", s.ttsModel);
+          if (s.ttsSpeed && !localStorage.getItem("sx_scribe_narrate_speed")) localStorage.setItem("sx_scribe_narrate_speed", s.ttsSpeed);
+        } catch (_) { __sxErrLog("10d-narration-cast:broker-in", _); }
+      });
+    } catch (_) { __sxErrLog("10d-narration-cast:broker-in", _); }
+  }
+  sxBrokerSyncIn();
   function sxSpeakerKey(name) {
     return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
   }

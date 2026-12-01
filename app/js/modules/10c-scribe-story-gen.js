@@ -145,7 +145,7 @@ __sxInit(function initScribeGeminiBYOK() {
       }
 
       var prov = getActiveProvider();
-      var apiKey = core.getStoredOrInputKey(keyInput, prov);
+      var apiKey = await core.resolveApiKey(keyInput, prov);
       if (!apiKey) {
         alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
         if (keyInput) keyInput.focus();
@@ -192,7 +192,7 @@ __sxInit(function initScribeGeminiBYOK() {
 
       try {
         if (autoNarrateAfterStoryGen && narrateBridge && typeof narrateBridge.beginLiveSession === "function") {
-          var gemKey = core.getStoredOrInputKey(keyInput, "gemini");
+          var gemKey = await core.resolveApiKey(keyInput, "gemini");
           narrateBridge.beginLiveSession(gemKey);
         }
 

@@ -79,7 +79,8 @@ __sxInit(function initSceneSetterAi() {
   }
 
   function setterAiSetupReady() {
-    return Boolean(core.getStoredOrInputKey(keyInput, getActiveProvider()));
+    var prov = getActiveProvider();
+    return Boolean(core.getStoredOrInputKey(keyInput, prov) || (typeof core.brokerCachedKey === "function" && core.brokerCachedKey(prov)));
   }
 
   function setterSyncGenerateLabel() {
@@ -206,7 +207,7 @@ __sxInit(function initSceneSetterAi() {
       }
 
       var prov = getActiveProvider();
-      var apiKey = core.getStoredOrInputKey(keyInput, prov);
+      var apiKey = await core.resolveApiKey(keyInput, prov);
       if (!apiKey) {
         alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
         if (keyInput) keyInput.focus();
@@ -526,7 +527,8 @@ __sxInit(function initSceneSetterAi() {
     return core.getActiveProvider(negGuideProviderSelect);
   }
   function negGuideSetupReady() {
-    return Boolean(core.getStoredOrInputKey(negGuideKeyInput, negGuideGetActiveProvider()));
+    var prov = negGuideGetActiveProvider();
+    return Boolean(core.getStoredOrInputKey(negGuideKeyInput, prov) || (typeof core.brokerCachedKey === "function" && core.brokerCachedKey(prov)));
   }
   // Lightweight cross-panel key refresh (no model fetch): fill an empty
   // key input from storage and update the status line. Used so a key
@@ -764,7 +766,7 @@ __sxInit(function initSceneSetterAi() {
         return;
       }
       var prov = negGuideGetActiveProvider();
-      var apiKey = core.getStoredOrInputKey(negGuideKeyInput, prov);
+      var apiKey = await core.resolveApiKey(negGuideKeyInput, prov);
       if (!apiKey) {
         if (negGuideStatus) negGuideStatus.textContent = "No API key saved yet — use Manage AI key (one key works app-wide).";
         if (negGuideKeyInput) negGuideKeyInput.focus();
