@@ -7,7 +7,7 @@ __sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 7;
+  var PROFILE_STORAGE_VERSION = 8;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -400,6 +400,24 @@ __sxInit(function () {
           });
         });
         payload.v = 7;
+      }
+      if (v === 7) {
+        // v7 -> v8: Priesthood and race (xfo0118) was re-poled on
+        // 2026-12-01 (owner ruling). The old poles (excluded /
+        // admitted) were historical states; the new poles
+        // (revelation / social-pressure) are causes, so a stored
+        // rating on the old poles cannot be carried onto the new
+        // ones. The rating is dropped; the topic can be re-rated in
+        // its new form. The import path drops it the same way in
+        // sxMigrateWidgetFitShapes.
+        var profiles8 = payload.profiles || {};
+        Object.keys(profiles8).forEach(function (pid) {
+          var prof = profiles8[pid];
+          if (!prof || typeof prof !== "object") return;
+          if (String(prof.skin || "").toLowerCase() !== "forescapades") return;
+          if (prof.ratings) delete prof.ratings.xfo0118;
+        });
+        payload.v = 8;
       }
       v = payload.v;
     }

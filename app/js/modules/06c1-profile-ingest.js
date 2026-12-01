@@ -361,6 +361,16 @@
         var WIDGET_FIT_MONOPOLE = {
             forescapades: { xfo0110: ["exaltation", "not-possible"] }
         };
+        // Topics whose poles were replaced with a different axis
+        // (owner ruling, 2026-12-01): Priesthood and race (xfo0118)
+        // asked about historical states (excluded / admitted); its new
+        // poles (revelation / social-pressure) ask about causes, so a
+        // rating on the old poles cannot be carried onto the new ones
+        // and is dropped on import. The stored-profile path drops it
+        // the same way at PROFILE_STORAGE_VERSION 8.
+        var WIDGET_FIT_DROP = {
+            forescapades: ["xfo0118"]
+        };
 
         function sxMigrateWidgetFitShapes(e, r) {
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
@@ -490,6 +500,11 @@
                 };
                 strip(entry);
                 ["advocacy", "receptivity"].forEach(function (flank) { strip(entry[flank]); });
+            });
+            var drop = WIDGET_FIT_DROP[skin] || [];
+            drop.forEach(function (tid) {
+                if (r && !r.has(tid)) return;
+                if (e.ratings) delete e.ratings[tid];
             });
         }
         function sxMigrateMatterPoleRenames(e, r) {
