@@ -193,8 +193,23 @@
                     rec.playKFEntry = agreement * intensity;
                 } else {
                     const gvA = sxRawVal(a, "give"), rvA = sxRawVal(a, "receive"), gvB = sxRawVal(b, "give"), rvB = sxRawVal(b, "receive"),
-                        fitGive = null != gvA && null != rvB ? gvA * rvB / 100 : null,
-                        fitRecv = null != gvB && null != rvA ? gvB * rvA / 100 : null;
+                        // Appetite weights the cross-fit the way the stance
+                        // side weights by intensity: the smaller appetite
+                        // wins, a 0 drops the direction, opposite signs
+                        // cancel, both negative is shared aversion. An
+                        // unset appetite is full weight (100) — the same
+                        // default the deliberative flow uses — so ratings
+                        // that never set an appetite score exactly as before.
+                        appGiveA = null != a.giveIntensity ? a.giveIntensity : 100,
+                        appRecvA = null != a.receiveIntensity ? a.receiveIntensity : 100,
+                        appGiveB = null != b.giveIntensity ? b.giveIntensity : 100,
+                        appRecvB = null != b.receiveIntensity ? b.receiveIntensity : 100,
+                        relGive = sxRelevancePair(appGiveA, appRecvB),
+                        relRecv = sxRelevancePair(appGiveB, appRecvA),
+                        wGive = relGive.aversion || relGive.opposed ? 0 : relGive.factor,
+                        wRecv = relRecv.aversion || relRecv.opposed ? 0 : relRecv.factor,
+                        fitGive = null != gvA && null != rvB ? gvA * rvB / 100 * wGive : null,
+                        fitRecv = null != gvB && null != rvA ? gvB * rvA / 100 * wRecv : null;
                     rec.crossFitGive = fitGive, rec.crossFitReceive = fitRecv;
                     const totA = sxPlayMemberTotal(a), totB = sxPlayMemberTotal(b), totMax = Math.max(totA, totB),
                         gmRated = totMax > 0 ? sxPlayGeoMean([ totA / totMax, totB / totMax ]) : 0,

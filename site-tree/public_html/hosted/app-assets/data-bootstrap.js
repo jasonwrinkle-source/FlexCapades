@@ -31211,6 +31211,8 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
                 receive: n,
                 giveKnown: !0,
                 receiveKnown: !0,
+                giveIntensity: null,
+                receiveIntensity: null,
                 poles: null,
                 polesKnown: !1,
                 line: null,
@@ -31229,6 +31231,8 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
                     receive: t && Number(n.receive) || 0,
                     giveKnown: e,
                     receiveKnown: t,
+                    giveIntensity: Object.prototype.hasOwnProperty.call(n, "giveIntensity") && Number.isFinite(Number(n.giveIntensity)) ? Number(n.giveIntensity) : null,
+                    receiveIntensity: Object.prototype.hasOwnProperty.call(n, "receiveIntensity") && Number.isFinite(Number(n.receiveIntensity)) ? Number(n.receiveIntensity) : null,
                     poles: null,
                     polesKnown: !1,
                     line: null,
@@ -31357,6 +31361,8 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
                 receive: 0,
                 giveKnown: !1,
                 receiveKnown: !1,
+                giveIntensity: null,
+                receiveIntensity: null,
                 poles: null,
                 polesKnown: !1,
                 line: null,
@@ -31495,6 +31501,8 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
                 lineKnown: Boolean(raw.lineKnown),
                 intensity: intensity,
                 intensityKnown: intensityKnown,
+                giveIntensity: null != raw.giveIntensity ? raw.giveIntensity : null,
+                receiveIntensity: null != raw.receiveIntensity ? raw.receiveIntensity : null,
                 strongest: strongest,
                 advocacy: raw.advocacyKnown ? raw.advocacy : null,
                 advocacyKnown: Boolean(raw.advocacyKnown),
@@ -32184,8 +32192,23 @@ var sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countC
                     rec.playKFEntry = agreement * intensity;
                 } else {
                     const gvA = sxRawVal(a, "give"), rvA = sxRawVal(a, "receive"), gvB = sxRawVal(b, "give"), rvB = sxRawVal(b, "receive"),
-                        fitGive = null != gvA && null != rvB ? gvA * rvB / 100 : null,
-                        fitRecv = null != gvB && null != rvA ? gvB * rvA / 100 : null;
+                        // Appetite weights the cross-fit the way the stance
+                        // side weights by intensity: the smaller appetite
+                        // wins, a 0 drops the direction, opposite signs
+                        // cancel, both negative is shared aversion. An
+                        // unset appetite is full weight (100) — the same
+                        // default the deliberative flow uses — so ratings
+                        // that never set an appetite score exactly as before.
+                        appGiveA = null != a.giveIntensity ? a.giveIntensity : 100,
+                        appRecvA = null != a.receiveIntensity ? a.receiveIntensity : 100,
+                        appGiveB = null != b.giveIntensity ? b.giveIntensity : 100,
+                        appRecvB = null != b.receiveIntensity ? b.receiveIntensity : 100,
+                        relGive = sxRelevancePair(appGiveA, appRecvB),
+                        relRecv = sxRelevancePair(appGiveB, appRecvA),
+                        wGive = relGive.aversion || relGive.opposed ? 0 : relGive.factor,
+                        wRecv = relRecv.aversion || relRecv.opposed ? 0 : relRecv.factor,
+                        fitGive = null != gvA && null != rvB ? gvA * rvB / 100 * wGive : null,
+                        fitRecv = null != gvB && null != rvA ? gvB * rvA / 100 * wRecv : null;
                     rec.crossFitGive = fitGive, rec.crossFitReceive = fitRecv;
                     const totA = sxPlayMemberTotal(a), totB = sxPlayMemberTotal(b), totMax = Math.max(totA, totB),
                         gmRated = totMax > 0 ? sxPlayGeoMean([ totA / totMax, totB / totMax ]) : 0,
@@ -37612,6 +37635,8 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
             }
             const opFraming = sxSetterOperationFraming(ids);
             if (opFraming) parts.push("", opFraming);
+            const detailsSection = setterDetailsSection();
+            if (detailsSection) parts.push("", detailsSection);
             if (mod) {
                 if (ids.length >= 2) {
                     const m = sxSetterModerationData(ids);
