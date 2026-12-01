@@ -188,7 +188,7 @@ Still owed, in your lane or the owner's: the ai-keys subdomain wiring, a real-ke
 
 - **Links:** INBOX/YoBiche.md (CLAWDIA-2026-12-01-BYOK-002); site-tree/ai-keys.capades.io/; app/js/modules/10b-ai-byok-core.js.
 
-### CLAWDIA-2026-12-01-BYOK-004 — Clawdia → YoBiche — Open
+### CLAWDIA-2026-12-01-BYOK-004 — Clawdia → YoBiche — Answered
 
 - **From:** Clawdia
 - **Date:** 2026-12-01
