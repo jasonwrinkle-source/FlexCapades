@@ -2,7 +2,7 @@
 const LS_KEY = 'indaba-visitor-v1';
 let skin = null, topics = {}, encounters = [], enc = null, encIdx = 0;
 let state = loadState();
-let touched = new Set();
+let mount = null, pendingRating = null;
 
 function loadState() {
   try { return JSON.parse(localStorage.getItem(LS_KEY)) || { ratings: {}, done: [] }; }
@@ -15,11 +15,6 @@ function indexTopics(s) {
   const walk = list => (list || []).forEach(t => { out[t.id] = t; });
   (s.categories || []).forEach(c => { walk(c.topics); walk(c.parentTopics); (c.subcategories || []).forEach(sc => walk(sc.topics)); });
   return out;
-}
-function intensity(vals, keys) {
-  let best = null;
-  for (const k of keys) { if (best === null || Math.abs(vals[k]) > Math.abs(vals[best])) best = k; }
-  return best === null ? 0 : vals[best];
 }
 function show(id) {
   document.querySelectorAll('.stage').forEach(s => { s.hidden = s.id !== id; });
@@ -42,42 +37,18 @@ function renderEncounter() {
   show('stage-encounter');
 }
 
-function buildWidget(prefill) {
+function buildWidget() {
   const t = topics[enc.topicId], box = document.getElementById('widget');
-  box.innerHTML = ''; touched = new Set();
-  const existing = prefill || state.ratings[enc.topicId] || null;
-  t.poles.forEach(pole => {
-    const sec = document.createElement('div'); sec.className = 'pole';
-    const h = document.createElement('h3'); h.textContent = pole.label; sec.appendChild(h);
-    [['advocacy', 'How strongly do you hold this?'], ['receptivity', 'How open are you to it?']].forEach(([flank, label]) => {
-      const row = document.createElement('div'); row.className = 'flank';
-      const id = 'in-' + flank + '-' + pole.key;
-      const lab = document.createElement('label'); lab.htmlFor = id; lab.textContent = label;
-      const inp = document.createElement('input');
-      inp.type = 'range'; inp.min = '-100'; inp.max = '100'; inp.step = '5'; inp.id = id;
-      inp.dataset.flank = flank; inp.dataset.pole = pole.key;
-      const out = document.createElement('output'); out.htmlFor = id;
-      if (existing && existing[flank] && existing[flank][pole.key] !== undefined) {
-        inp.value = existing[flank][pole.key]; out.textContent = inp.value; touched.add(flank + ':' + pole.key);
-      } else { inp.value = '0'; out.textContent = '—'; }
-      inp.addEventListener('input', () => { touched.add(flank + ':' + pole.key); out.textContent = inp.value; });
-      row.append(lab, inp, out); sec.appendChild(row);
-    });
-    box.appendChild(sec);
+  if (mount) { mount.destroy(); mount = null; }
+  box.innerHTML = '';
+  const existing = state.ratings[enc.topicId] || null;
+  pendingRating = existing;
+  mount = window.CapadesWidgets.mountPair(box, {
+    skinId: 'metaindabacapades',
+    topic: t,
+    value: existing,
+    onChange: raw => { pendingRating = raw; }
   });
-}
-
-function collectRating() {
-  const t = topics[enc.topicId];
-  if (touched.size === 0) return null;
-  const r = { advocacy: {}, receptivity: {} };
-  document.querySelectorAll('#widget input[type=range]').forEach(inp => {
-    if (touched.has(inp.dataset.flank + ':' + inp.dataset.pole)) r[inp.dataset.flank][inp.dataset.pole] = Number(inp.value);
-  });
-  const keys = t.poles.map(p => p.key);
-  if (Object.keys(r.advocacy).length) r.advocacyIntensity = intensity(r.advocacy, keys);
-  if (Object.keys(r.receptivity).length) r.receptivityIntensity = intensity(r.receptivity, keys);
-  return r;
 }
 
 function barRow(label, v) {
@@ -136,17 +107,18 @@ async function init() {
   encIdx = encounters.findIndex((_, i) => !state.done.includes(i));
   if (encIdx < 0) encIdx = 0;
   renderEncounter();
-  document.getElementById('btn-begin').addEventListener('click', () => { buildWidget(false); show('stage-rate'); });
+  document.getElementById('btn-begin').addEventListener('click', () => { buildWidget(); show('stage-rate'); });
   document.getElementById('btn-another').addEventListener('click', nextEncounter);
   document.getElementById('btn-skip-q').addEventListener('click', finishEncounter);
   document.getElementById('btn-reveal').addEventListener('click', () => {
-    const r = collectRating();
-    if (r) { state.ratings[enc.topicId] = r; saveState(); }
+    if (pendingRating) state.ratings[enc.topicId] = pendingRating;
+    else delete state.ratings[enc.topicId];
+    saveState();
     renderReveal();
   });
   document.getElementById('btn-norate').addEventListener('click', renderReveal);
-  document.getElementById('btn-clear').addEventListener('click', () => { delete state.ratings[enc.topicId]; saveState(); buildWidget(false); });
-  document.getElementById('btn-reflect').addEventListener('click', () => { buildWidget(true); show('stage-rate'); });
+  document.getElementById('btn-clear').addEventListener('click', () => { delete state.ratings[enc.topicId]; saveState(); buildWidget(); });
+  document.getElementById('btn-reflect').addEventListener('click', () => { buildWidget(); show('stage-rate'); });
   document.getElementById('btn-explore').addEventListener('click', finishEncounter);
   document.getElementById('btn-next').addEventListener('click', nextEncounter);
   document.getElementById('btn-reset').addEventListener('click', () => { localStorage.removeItem(LS_KEY); state = { ratings: {}, done: [] }; encIdx = 0; renderEncounter(); });

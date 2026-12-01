@@ -6,6 +6,7 @@
 <title>The Indaba — an encounter</title>
 <meta name="description" content="The Indaba is a place to meet a different mind. Rate a real question, meet two perspectives, stay exactly as convinced as you are.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="widget-pack.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the encounter</a>
@@ -34,7 +35,7 @@
 
   <section id="stage-rate" class="stage" hidden aria-labelledby="rate-h">
     <h2 id="rate-h">Where do you stand?</h2>
-    <p class="note">Rate each side on its own terms. <strong>How strongly do you hold it</strong>, and <strong>how open are you to it</strong> — they are different questions. Leaving a slider untouched leaves that side unrated, which is not the same as neutral.</p>
+    <p class="note">Two lines, one for <strong>how strongly you hold it</strong> and one for <strong>how open you are to it</strong> — they are different questions. On each line, place the puck toward the side you lean to; how far is how much, and the puck's height is appetite or aversion. Drag a puck off the end of its line to leave that line unrated, which is not the same as neutral. This is the same rating widget the full app uses.</p>
     <div id="widget"></div>
     <div class="actions">
       <button id="btn-reveal" type="button">Meet the other perspectives</button>
@@ -78,6 +79,7 @@
 <footer>
   <p class="note">Development build. Your hosts in this version are the Meta-Indaba map's own archetypes — authored perspectives from the map itself, not fictional characters. Your ratings live only in this browser, in the same profile format FlexCapades uses, and leave only when you choose to take them with you.</p>
 </footer>
+<script src="widget-pack.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+/* Capades widget pack — pack-owned styles.
+ * The .xs cross-slider rules are extracted at build time from the app's
+ * own component stylesheet (app/css/components/07-polygon-cross-widgets.css)
+ * and appended after this file in widget-pack.css; only the mount chrome
+ * the pack itself adds lives here. Host pages should define --line
+ * (a border colour) and --curious (the neutral interest colour) if they
+ * theme differently from the app. */
+.wp-clear {
+    font: inherit;
+    font-size: 0.85em;
+    padding: 0.15em 0.7em;
+    margin: 0 0 0.4em;
+    border: 1px solid var(--line, #ccc);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
