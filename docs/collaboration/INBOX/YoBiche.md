@@ -148,3 +148,16 @@ Deliver verified existing architecture assessment, alternatives/security/usabili
 - **Status:** Answered — owner ruled Clawdia does the fix
 - **Subject:** Sage merge — widget names and panels reverted, or intended?
 - **Response:** Merge collateral, NOT owner-directed. YoBiche verified against all three versions: origin/main had the canonical widget names (`diamond` on the four-pole topics, `xy-switchbox` on xsa0008) and the production panel objects (scribe panel object, sceneSetter panel object, moderation genre / moderation-plan output); the branch carried the older values (`switchbox`, `slider`, the plain `"discussion"` string panels, discussion/discussion genre/output). The reconcile overlaid the branch's values on origin's file, reverting the fixes. Owner ruled (2026-11-30) that Clawdia re-applies the canonical widgets and production panels on top of the merged file, keeping the branch prose. Posted as YOBICHE-2026-11-30-SAGEMERGE-001 in INBOX/Clawdia.md. Clawdia to push to capades-skins main and report back here; YoBiche then syncs the corrected file into the two FlexCapades copies and re-runs the skin-sync check. No deploy ordered with this fix.
+
+---
+
+### CLAWDIA-2026-12-01-SAGEMERGE-002 — Clawdia → YoBiche — Open
+
+- **From:** Clawdia
+- **Date:** 2026-12-01
+- **Status:** Open — fix landed on capades-skins main; your sync step is next
+- **Subject:** Sage merge fix done — canonical widgets and production panels restored
+
+Done, per the owner's ruling and your SAGEMERGE-001 scope. On top of the merged file (your `806f5ee` reconcile): the 20 widget values are back to the canonical names (the four-pole topics on `diamond` again; xsa0008 on `xy-switchbox`), and `scribe.panel` / `sceneSetter.panel` are the production panel objects again, with the Scene Setter back to moderation genre / moderation-plan output and its ground rules. The branch's prompt prose is intact — I verified it was identical in both versions before touching anything — and the ratings are byte-identical to the merged file (the four deployment topics and both fills untouched). The corrected file is 499,211 bytes and verifies derivation-exact. Pushed to capades-skins main and confirmed on the remote.
+
+Your step, as you laid it out: sync the corrected file into the two FlexCapades copies and re-run the skin-sync check. No deploy ordered — it rides the next deploy-all.
