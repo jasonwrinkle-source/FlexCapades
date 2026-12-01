@@ -13,7 +13,7 @@
   .provider { border:1px solid #ddd3c4; background:#fffdf9; border-radius:12px; padding:1rem 1.1rem; margin:.8rem 0; }
   .provider h3 { margin:.1rem 0 .5rem; }
   .row { display:flex; gap:.5rem; flex-wrap:wrap; }
-  input[type=password], input[type=text], textarea { flex:1 1 16rem; font:inherit; padding:.5rem .7rem; border:1px solid #ddd3c4; border-radius:8px; }
+  input[type=password], input[type=text], textarea, select { flex:1 1 16rem; font:inherit; padding:.5rem .7rem; border:1px solid #ddd3c4; border-radius:8px; background:#fff; }
   button { font:inherit; padding:.5rem 1rem; border-radius:999px; border:1px solid #7a4a21; background:#7a4a21; color:#fff; cursor:pointer; }
   button.quiet { background:transparent; color:#7a4a21; }
   .status { color:#4a7a3a; font-size:.9rem; min-height:1.2em; }
@@ -29,30 +29,85 @@
   <h2>Keys</h2>
   <div class="provider" data-provider="gemini">
     <h3>Google Gemini</h3>
-    <div class="row"><input type="password" autocomplete="off" aria-label="Gemini API key"><button class="save" type="button">Save</button><button class="clear quiet" type="button">Remove</button></div>
-    <p class="status"></p>
+    <div class="row"><input type="password" id="key-gemini" autocomplete="off" aria-label="Gemini API key"><button class="save" id="save-gemini" type="button">Save</button><button class="clear quiet" id="clear-gemini" type="button">Remove</button></div>
+    <p class="status" id="state-gemini"></p>
   </div>
   <div class="provider" data-provider="grok">
     <h3>xAI Grok</h3>
-    <div class="row"><input type="password" autocomplete="off" aria-label="Grok API key"><button class="save" type="button">Save</button><button class="clear quiet" type="button">Remove</button></div>
-    <p class="status"></p>
+    <div class="row"><input type="password" id="key-grok" autocomplete="off" aria-label="Grok API key"><button class="save" id="save-grok" type="button">Save</button><button class="clear quiet" id="clear-grok" type="button">Remove</button></div>
+    <p class="status" id="state-grok"></p>
   </div>
   <div class="provider" data-provider="openai">
     <h3>OpenAI</h3>
-    <div class="row"><input type="password" autocomplete="off" aria-label="OpenAI API key"><button class="save" type="button">Save</button><button class="clear quiet" type="button">Remove</button></div>
-    <p class="status"></p>
+    <div class="row"><input type="password" id="key-openai" autocomplete="off" aria-label="OpenAI API key"><button class="save" id="save-openai" type="button">Save</button><button class="clear quiet" id="clear-openai" type="button">Remove</button></div>
+    <p class="status" id="state-openai"></p>
   </div>
 
   <p class="note">Shared provider / model choice: <span id="set-choice">(not set)</span> — set from any map's key dialog; shown here for reference.</p>
   <h2>Narration settings</h2>
   <p class="note">Held here so your Scribe narration sounds the same on every map: the text-to-speech model, the speed, and your per-character voice cast.</p>
-  <div class="row"><input type="text" id="tts-model" placeholder="TTS model" aria-label="TTS model"><input type="text" id="tts-speed" placeholder="Speed (e.g. 1.0)" aria-label="TTS speed"></div>
-  <p><textarea id="cast-json" rows="5" placeholder="Voice cast as JSON — character name to voice" aria-label="Voice cast JSON"></textarea></p>
+  <div class="row">
+    <select id="set-model" aria-label="TTS model">
+      <option value="gemini-2.5-pro-preview-tts">Gemini 2.5 Pro TTS (Studio Quality)</option>
+      <option value="gemini-2.5-flash-preview-tts">Gemini 2.5 Flash TTS (Latest / Clean)</option>
+      <option value="gemini-3.8-flash-tts">Gemini 3.8 Flash TTS</option>
+      <option value="gemini-3.8-flash-lite-tts">Gemini 3.8 Flash Lite TTS (Fast / Crackles)</option>
+      <option value="gemini-2.5-flash-tts">Gemini 2.5 Flash TTS</option>
+    </select>
+    <select id="set-speed" aria-label="TTS speed">
+      <option value="0.5">0.5&times;</option>
+      <option value="0.75">0.75&times;</option>
+      <option value="1.0">1.0&times;</option>
+      <option value="1.25">1.25&times;</option>
+      <option value="1.5">1.5&times;</option>
+      <option value="1.75">1.75&times;</option>
+      <option value="2.0">2.0&times;</option>
+      <option value="2.25">2.25&times;</option>
+      <option value="2.5">2.5&times;</option>
+    </select>
+  </div>
+  <div class="row">
+    <input type="text" id="cast-name" placeholder="Character name" aria-label="Character name">
+    <select id="cast-voice" aria-label="Voice">
+      <option value="Zephyr">Zephyr — bright, clear</option>
+      <option value="Puck">Puck — upbeat, playful</option>
+      <option value="Charon">Charon — informative, measured</option>
+      <option value="Kore">Kore — firm, steady</option>
+      <option value="Fenrir">Fenrir — excitable, animated</option>
+      <option value="Leda">Leda — youthful, light</option>
+      <option value="Orus">Orus — firm, grounded</option>
+      <option value="Aoede">Aoede — breezy, warm</option>
+      <option value="Callirrhoe">Callirrhoe — easy-going, relaxed</option>
+      <option value="Autonoe">Autonoe — bright, crisp</option>
+      <option value="Enceladus">Enceladus — breathy, soft</option>
+      <option value="Iapetus">Iapetus — clear, direct</option>
+      <option value="Umbriel">Umbriel — easy-going, mellow</option>
+      <option value="Algieba">Algieba — smooth, polished</option>
+      <option value="Despina">Despina — smooth, even</option>
+      <option value="Erinome">Erinome — clear, bright</option>
+      <option value="Algenib">Algenib — gravelly, textured</option>
+      <option value="Rasalgethi">Rasalgethi — informative, precise</option>
+      <option value="Laomedeia">Laomedeia — upbeat, cheerful</option>
+      <option value="Achernar">Achernar — soft, gentle</option>
+      <option value="Alnilam">Alnilam — firm, resonant</option>
+      <option value="Schedar">Schedar — even, balanced</option>
+      <option value="Gacrux">Gacrux — mature, seasoned</option>
+      <option value="Pulcherrima">Pulcherrima — forward, engaged</option>
+      <option value="Achird">Achird — friendly, warm</option>
+      <option value="Zubenelgenubi">Zubenelgenubi — casual, conversational</option>
+      <option value="Vindemiatrix">Vindemiatrix — gentle, kind</option>
+      <option value="Sadachbia">Sadachbia — lively, animated</option>
+      <option value="Sadaltager">Sadaltager — knowledgeable, analytical</option>
+      <option value="Sulafat">Sulafat — warm, rich</option>
+    </select>
+    <button id="add-cast" type="button">Add voice</button>
+  </div>
+  <p><textarea id="set-cast" rows="5" placeholder="Voice cast as JSON — character name to voice" aria-label="Voice cast JSON"></textarea></p>
   <div class="row"><button id="save-settings" type="button">Save settings</button></div>
-  <p class="status" id="settings-status"></p>
+  <p class="status" id="set-cast-state"></p>
 
   <h2>Usage log</h2>
-  <pre id="usage-log">Loading…</pre>
+  <pre id="log">Loading…</pre>
   <div class="row"><button id="clear-log" class="quiet" type="button">Clear log</button></div>
 </main>
 <script src="broker.js"></script>

@@ -300,6 +300,21 @@
 
   /* ---- Vault UI (this page only) ---- */
   function el(id) { return document.getElementById(id); }
+  // Set a <select>'s value, keeping a saved value that is not among the
+  // built-in options (a custom model or speed) instead of dropping it.
+  function setSelectValue(select, value) {
+    if (!select) return;
+    if (value) {
+      var found = false;
+      for (var i = 0; i < select.options.length; i++) if (select.options[i].value === value) { found = true; break; }
+      if (!found) {
+        var opt = document.createElement('option');
+        opt.value = value; opt.textContent = value;
+        select.appendChild(opt);
+      }
+      select.value = value;
+    }
+  }
   function renderVault() {
     var keys = getKeys();
     PROVIDERS.forEach(function(p) {
@@ -309,10 +324,10 @@
       if (state) state.textContent = keys[p] ? 'Key saved on this origin.' : 'No key saved.';
     });
     var s = getSettings();
-    if (el('set-model')) el('set-model').value = s.ttsModel || '';
-    if (el('set-speed')) el('set-speed').value = s.ttsSpeed || '';
+    setSelectValue(el('set-model'), s.ttsModel);
+    setSelectValue(el('set-speed'), s.ttsSpeed);
     if (el('set-cast')) el('set-cast').value = s.cast ? JSON.stringify(s.cast, null, 1) : '';
-    if (el('set-choice')) el('set-choice').value = s.choice ? (s.choice.provider + ' / ' + (s.choice.model || '')) : '(not set)';
+    if (el('set-choice')) el('set-choice').textContent = s.choice ? (s.choice.provider + ' / ' + (s.choice.model || '')) : '(not set)';
     var log = loadJSON(LOG_LS, []);
     if (el('log')) {
       el('log').textContent = log.length
@@ -349,6 +364,29 @@
       catch (e) { el('set-cast-state').textContent = 'Cast JSON did not parse — settings not saved.'; return; }
       storeJSON(SETTINGS_LS, s);
       el('set-cast-state').textContent = 'Settings saved.';
+      renderVault();
+    });
+    // Voice chooser: character name + voice dropdown -> add to the cast.
+    // The cast is { voices: { "Character": "Voice" } }; the textarea above
+    // stays the overview and the editable record.
+    var addCast = el('add-cast');
+    if (addCast) addCast.addEventListener('click', function() {
+      var name = (el('cast-name').value || '').trim();
+      var voice = el('cast-voice').value;
+      var state = el('set-cast-state');
+      if (!name) { state.textContent = 'Type a character name first.'; return; }
+      var cast = null;
+      try { cast = el('set-cast').value.trim() ? JSON.parse(el('set-cast').value) : null; }
+      catch (e) { state.textContent = 'Cast JSON did not parse — fix it before adding a voice.'; return; }
+      if (!cast || typeof cast !== 'object') cast = {};
+      if (!cast.voices || typeof cast.voices !== 'object') cast.voices = {};
+      cast.voices[name] = voice;
+      el('set-cast').value = JSON.stringify(cast, null, 1);
+      var s = getSettings();
+      s.cast = cast;
+      storeJSON(SETTINGS_LS, s);
+      el('cast-name').value = '';
+      state.textContent = 'Added ' + name + ' as ' + voice + ' — settings saved.';
       renderVault();
     });
     var clearLog = el('clear-log');
