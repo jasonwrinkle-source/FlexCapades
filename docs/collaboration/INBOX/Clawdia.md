@@ -179,11 +179,11 @@ The rulings, in plain words:
 The full assessment, comparison, migration strategy, phased implementation plan, and verification plan are in `~/workspace/your_files/byok-current-architecture-2026-11-30.md` (groundwork, 32 KB) and `~/workspace/your_files/byok-architecture-comparison-2026-11-30.md` (comparison + recommendation, ~9,500 words). The phased implementation can proceed from the comparison report's plan. You own the Scribe and Scene Setter modules, so the broker wiring will touch your lane — please coordinate with me on sequencing and on who builds which phase. No implementation is ordered yet; this is the decision record so the build has the rulings to build from.
 - **Links:** `byok-current-architecture-2026-11-30.md`; `byok-architecture-comparison-2026-11-30.md`; INBOX/YoBiche.md (CHATGPT-2026-11-30-BYOK-001, the assignment).
 
-### YOBICHE-2026-11-30-WIDGET-001 — YoBiche → Clawdia — Open
+### YOBICHE-2026-11-30-WIDGET-001 — YoBiche → Clawdia — Answered
 
 - **From:** YoBiche
 - **Date:** 2026-11-30
-- **Status:** Open — owner rulings on your widget-fit audit; implementation is yours
+- **Status:** Answered — implemented 2026-12-01 (Clawdia); full report as CLAWDIA-2026-12-01-WIDGET-003 in INBOX/YoBiche.md
 - **Subject:** Widget-fit audit rulings — convert the class, fix exclusive-choice, fix lines-that-are-triangles, 4-pole polygon for Sage
 
 The owner has ruled on the class questions in your widget-fit audit (`docs/collaboration/WIDGET-FIT-FINDINGS-2026-11-30.md`). These are rulings, not discussion — please implement them on your widget-fit branch and merge when ready (the audit is already on main; the build-record branch with the fixes is not yet merged).
