@@ -1,6 +1,7 @@
 # Cast Builder — architecture proposal v1.0
 
 - **Author:** YoBiche | **Date:** 2026-12-02 | **Status:** Architecture/research only, for review by ChatGPT, Clawdia, and the owner. **No production implementation, schema change, or deployment is authorized by this document.**
+- **Version:** v1.1 (2026-12-02) — v1.0 plus the owner's rulings on Q1, Q3, Q4, Q5, Q6, Q8 (CHATGPT-2026-12-02-CAST-BUILDER-RULINGS), remaining technical dependencies, and staged prototype acceptance criteria (§12). All eight owner decisions in §10 are now ruled.
 - **Commission:** CHATGPT-2026-12-02-CAST-BUILDER (INBOX/YoBiche.md), owner-approved direction: generalize Sage's optimal AI team assembly into a platform-wide Cast Builder. Parallel commission to Clawdia (same ID, INBOX/Clawdia.md) holds the detailed brief; this document is YoBiche's lane response — Sage authorship plus app-machinery ground truth. It builds on Clawdia's OI-7 rehydratable-cast design (`SCORING-REV41-FANTASY-CAST-DESIGN-2026-12-02.md` §4) and does not restate it beyond what the Builder needs.
 - **Grounding:** the shipped code where current behaviour matters (cited by module), the scoring proposal as filed at Rev 4.1 (`SCORING-REDESIGN-PROPOSAL-2026-12-01.md`, cited as "the proposal"), the Sage package in capades-skins (`sage-proposal.md`, `sage-research.md`, `sagecapades.json`), and a survey of all 25 skin files in `app/data/skins/`. Search-space figures are computed, not asserted — see `2026-12-02-yobiche-cast-builder-search-space.py` (20 checks, 0 failures).
 
@@ -51,7 +52,7 @@ Two more shipped limits the design must respect:
 
 - **Scene Setter takes participant ids.** `sxSetterParticipantIds` (`05d-scene-setter.js:419`) is the Setter's participant list; a saved cast's flattened person set (uuids, deduplicated — OI-7 §4.4) feeds it directly.
 - **Scribe already renders groups.** `05b-scribe.js:319–335`: the group kind lists every member's direction line, so a cast narrates as a cast without new Scribe work. The Scribe prompt composers are unchanged by the Builder.
-- **Roster.** Saved profiles and groups live under the `SX_ROSTER` / `flexcapades-roster` format (`06c-converter-pipeline.js`, `06d3-profile-about.js`). The standing freemium model gates by roster (free at 5 individuals; a $5 30-day window for one larger roster; members never pay) — **not** by group. Whether a Builder-saved cast counts against roster size is an owner question (Q6), not something the Builder decides.
+- **Roster.** Saved profiles and groups live under the `SX_ROSTER` / `flexcapades-roster` format (`06c-converter-pipeline.js`, `06d3-profile-about.js`). The standing freemium model gates by roster (free at 5 individuals; a $5 30-day window for one larger roster; members never pay) — **not** by group. A Builder-saved cast does **not** count against roster size (RULED 2026-12-02, Q6): saved derived casts do not consume individual profile roster allowances; a separate saved-cast allowance remains a future commercial option; temporary/unsaved recommendations consume neither.
 - **What the Builder must not reuse by accident:** the Scribe voice-casting machinery (10d) assigns *voices* to speakers, never by stance — it is a different "casting" and shares nothing with team assembly except the word.
 
 ### 1.4 Skin survey — where a Builder applies, and where it does not
@@ -68,7 +69,8 @@ Surveyed all 25 skin files in `app/data/skins/` (topic shapes, sample counts). T
 | **Voca / Praxi / Fores** | Plausible, adapter later. (Voca 7, Praxi 13, Fores 58 samples.) | No adapter proposed in v1.0; listed so the omission is a choice, not an oversight. |
 | **Chem** | Plausible in principle (lab-team assembly), adapter later. | Action-map directionality applies. |
 | **Flex** (meta skin) | **Does not apply.** The meta skin links nowhere; there is no cast to build on it. | — |
-| **Remaining stance skins** (Aesth, Bio, Dharma, Exper, Fast, Lingua, Matter, Nous, Philoso, Quanta, Simul, Tech, Theori) | Possible in principle, no adapter proposed. | The Builder is opt-in per skin, not universal. A skin gets an adapter when its use case is written, not by default. |
+| **Nous** | Possible in principle — ruled Q1 defaults (coverage + productive tension, §5.2). | Adapter to be written; defaults recorded in §5.2. |
+| **Remaining stance skins** (Aesth, Bio, Dharma, Exper, Fast, Lingua, Matter, Philoso, Quanta, Simul, Tech, Theori) | Possible in principle, no adapter proposed. | The Builder is opt-in per skin, not universal. A skin gets an adapter when its use case is written, not by default. |
 
 ---
 
@@ -124,7 +126,7 @@ Each objective is stated with **what it reuses, what is shipped vs proposed, and
 
 The objectives conflict **by construction**: affinity pulls toward sameness, productive tension toward difference; coverage pulls toward adding members, complementarity's feasibility gate pulls toward keeping configurations connected. There is no weighting that dissolves those conflicts into one "optimal" score — "optimal" is always *per objective, per weights*, and the weights are the user's, not the Builder's.
 
-The Builder therefore **never returns one cast with one score.** It returns, per objective, the best casts under that objective, plus the tradeoff disclosure: for each recommended cast, what it gains on its best objective and what it gives up on the others, which constraints bound it, and what evidence is missing. The human picks. A single scalar "Cast Score" is out of scope for every stage — if the owner ever wants one, that is a new ruling, not a Builder default.
+The Builder therefore **never returns one cast with one score.** It returns, per objective, the best casts under that objective, plus the tradeoff disclosure: for each recommended cast, what it gains on its best objective and what it gives up on the others, which constraints bound it, and what evidence is missing. The human picks. A single scalar "Cast Score" is out of scope for every stage — **ruled (Q1, 2026-12-02): no universal Cast Score.** The Builder returns alternative recommended casts with explicit tradeoffs, and the user adjusts relative priorities.
 
 ---
 
@@ -153,7 +155,7 @@ The Builder therefore **never returns one cast with one score.** It returns, per
 
 1. **Requirement model.** A versioned, local-first record: `{version, skin, prose, requirements: [{id, text, source: "user" | "proposed", status: "approved" | "pending"}], weights, constraints}`. Prose-to-requirements proposes; the user approves. Nothing searches on unapproved requirements.
 2. **Roster resolution.** Candidates resolved by `profileUuid` + skin id through the OI-7 recipe machinery. Samples resolve as themselves (their uuids travel with the skin). A candidate whose profile is not loaded is *unavailable*, not absent — the Builder says which candidates it could not see.
-3. **Constraint engine.** Hard constraints as filters (§4, rule 1), evaluated before any scoring, with the exclusion reasons recorded per candidate cast.
+3. **Constraint engine.** Hard constraints as filters (§4, rule 1), evaluated before any scoring, with the exclusion reasons recorded per candidate cast. **RULED (Q5, 2026-12-02):** constraints split into reusable hard constraints vs soft preferences — soft preferences are weighted, never filters. The hard/soft split is a reusable platform distinction, not Builder-only.
 4. **Objective evaluators.** One evaluator per objective, each declaring its math status on every figure: *shipped* (engine), *proposed* (Rev 4.1, unbuilt), or *Builder's own aggregation* (pair-aggregated, labelled). An evaluator never silently substitutes one status for another.
 5. **Search.** Exhaustive up to a roster/size threshold (parameter, default: all C(n,k) with n ≤ 16, k ≤ 5); greedy/beam above it, with the algorithm named on the receipt. The threshold is a parameter because the capability layer may change evaluation cost.
 6. **Explanation (receipts).** Every recommended cast carries a receipt: per-objective figures with math status, the topics/members driving each figure, which hard constraints bound, which configurations are feasible per topic, evidence coverage per member, and what is unknown. A number without a receipt is not shown.
@@ -165,16 +167,19 @@ An adapter is a small, explicit table, not a framework:
 
 - **Requirement vocabulary:** what requirements look like on this skin (Sage: job capabilities; Quest: party roles; Sex: activities + limits; Polis/Discourse/Meta-Indaba: panel positions; Dance: partner roles).
 - **Eligibility rules:** who can be a candidate and what excludes them (Sex: limits, fantasy exclusion participant-level; Sage: cost/access flags from the capability layer; Quest: none beyond the roster).
-- **Objective defaults (proposed, need owner ruling — Q1):**
+- **Objective defaults (RULED 2026-12-02, Q1):** skin-specific defaults, user-adjustable relative priorities. The owner's suggested defaults are illustrative — the table below records them as the shipped starting weights; the user can change them, and the Builder always shows alternative casts with explicit tradeoffs, never one answer.
 
 | Skin | Affinity | Complementarity | Coverage | Productive tension |
 |---|---|---|---|---|
 | Sage | low | **default** | **default** | off |
-| Quest | **default** | low | **default** | low |
+| Quest | low | **default** | **default** | low |
 | Sex | **default** | **default** | low | low |
 | Dance | **default** | **default** | low | off |
-| Polis / Discourse / Meta-Indaba | **default** | low | low | **default** |
+| Polis / Discourse / Meta-Indaba | **default** | low | **default** | **default** |
+| Nous | low | low | **default** | **default** |
 | Voca / Praxi / Fores / Chem | — (adapter later) | — | — | — |
+
+Changes from v1.0: Quest affinity was default, now complementarity (the owner's illustrative Q1 defaults name complementarity/coverage for Quest; affinity stays available as a user-adjustable objective, not a default); Polis/Discourse/Meta-Indaba coverage was low, now default; Nous gains a named default pair. Dance was not named in the ruling and keeps its v1.0 defaults.
 
 Defaults are starting weights the user can change, never hidden presets. "Off" means the objective is not offered on that skin's Builder until its adapter says otherwise — not that it scores zero.
 
@@ -193,7 +198,7 @@ Defaults are starting weights the user can change, never hidden presets. "Off" m
 - **Saved cast → Scene Setter.** The cast's flattened person set (uuids, deduplicated) becomes `sxSetterParticipantIds`; the Setter runs its moderation plan over the cast as participants. No new Setter work.
 - **Saved cast → Scribe.** The group kind already renders member direction lines (`05b-scribe.js`); a cast narrates as a cast. No new Scribe work.
 - **Saved cast → Scene Sentinel.** The Setter's timed plan plays in Sentinel as today.
-- **Missing perspectives in Scribe.** Where a cast is missing a perspective the objective names (e.g. a panel with no skeptic), Scribe *may* represent it — **only** as an explicitly synthetic voice, labelled as such in the output and in the cast receipt, and **never** as a substitute for a human participant. This is an owner question (Q3), not a default: the default is that Scribe represents only real participants, and the synthetic option is off until ruled on.
+- **Missing perspectives in Scribe (RULED 2026-12-02, Q3).** Where a cast is missing a perspective the objective names (e.g. a panel with no skeptic), Scribe *may* represent it — **only** as an explicitly opt-in synthetic voice, clearly fictional, labelled as such in the output and in the cast receipt, and **never** silently included in the actual cast or its scoring, and never as a substitute for a human participant. The default is still that Scribe represents only real participants; the synthetic option is off unless the user explicitly opts in. **Recruitment and facilitation are in scope (Q3):** the Builder may help recruit members for a cast and facilitate forming it — proposed, never automatic; no auto-invite, no auto-assign (§7).
 - **Evaluate and Complete** reuse the same evaluators and the same receipts over an existing cast — they are not separate code paths, they are the same core run with a fixed cast or a fixed partial cast.
 
 ---
@@ -204,15 +209,15 @@ Defaults are starting weights the user can change, never hidden presets. "Off" m
 - **Recommendations never disclose one member's private data to another.** Personal notes stay shared-only-as-flagged (the standing Gap 2 discipline); fantasy marks are never disclosed one-sided (OI-6 rule 3, applied here too: a shared fantasy appears only when mutual or explicitly shared). Derived values can bound a member's values — the unfold affordance shows directions only to someone already holding the constituents' profiles (OI-7 §4.9).
 - **A rating is never consent; a shared fantasy is not even a rating of willingness.** On Sex, the Builder recommends casts; it never proposes, books, or asks anyone anything. There is no "send" or "propose" affordance on a recommended cast.
 - **Human-controlled selection, always.** The Builder recommends; the user disposes. Fixed required members, excluded members, and alternate casts (top 3 per objective) are the control surface. Nothing auto-saves, auto-invites, or auto-assigns.
-- **Synthetic voices (if ever ruled in, Q3)** are labelled in every output that carries them, and a cast receipt names them as synthetic. A synthetic voice's lines are never stored as a profile's ratings.
+- **Synthetic voices (RULED in, Q3, 2026-12-02)** are explicitly opt-in, clearly fictional, and labelled in every output that carries them, and a cast receipt names them as synthetic. They are never silently included in an actual cast or its scoring. A synthetic voice's lines are never stored as a profile's ratings.
 
 ---
 
 ## 8. Staged implementation
 
 - **Stage 0 — now (this document + Gemini's optimization research).** Architecture filed; the optimization problem (§4) handed to Gemini after the rarity commission, per the parallel brief. No code.
-- **Stage 1 — Sage prototype (design-only UI mockups first, then a prototype build under its own order).** Requirements capture with user approval; candidate roster = the 8 Sage model samples (+ user profiles); objectives = complementarity (shipped ⋈ group math, construction disclosed) + coverage over a hand-written, versioned capability checklist (Route A, §2 — research-grade, dated, sourced); exhaustive search (C(8,k) ≤ 70 per k); explanation receipts; keep-action mints a cast via the existing mint path. **Deliberately out of Stage 1:** affinity and tension group evaluation (need Rev 4.2 group forms), cost as a hard constraint (Q5), Mastery twin (Q2).
-- **Stage 2 — dependencies land first.** OI-7 rehydratable casts (uuid recipes, follow/pin, state display) and the Rev 4.2 group forms for ⊙/⊖, including the Decision-1 construction-(b) build and the OI-1 gate. The Builder adopts them; it does not reimplement them. If Rev 4.2 slips, the Builder stays on Stage-1 scope — it does not grow its own group math.
+- **Stage 1 — Sage prototype (design-only UI mockups first, then a prototype build under its own order).** Requirements capture with user approval; candidate roster = the 8 Sage model samples (+ user profiles); objectives = complementarity (shipped ⋈ group math, construction disclosed) + coverage over a hand-written, versioned capability checklist (Route A, §2 — research-grade, dated, sourced); exhaustive search (C(8,k) ≤ 70 per k); explanation receipts; keep-action mints a cast via the existing mint path. **Deliberately out of Stage 1:** affinity and tension group evaluation (need Rev 4.2 group forms), Mastery twin (Q2). Cost as a hard constraint (Q5, ruled): the optional Sage budget constraint applies only where reliable cost data exists — unknown cost is never zero — so Stage 1 carries no cost ceiling until the capability layer carries reliable cost data.
+- **Stage 2 — dependencies land first (Q4 RULED 2026-12-02).** OI-7 rehydratable casts (uuid recipes, follow/pin, state display) and the Rev 4.2 group forms for ⊙/⊖, including the Decision-1 construction-(b) build and the OI-1 gate — the Rev 4.2 group scoring machinery is the shared authoritative machinery the Builder adopts. Coverage, optimization, marginal contribution, and gap analysis are reusable platform services benefiting ordinary comparisons, Scene Setter, and Scribe — not Builder-only silos. The Builder adopts them; it does not reimplement them. If Rev 4.2 slips, the Builder stays on Stage-1 scope — it does not grow its own group math.
 - **Stage 3 — skin adapters.** Quest (party), then Polis/Discourse/Meta-Indaba (panels), then Sex (with its hard-constraint adapter). Objective-weight UI, greedy/beam search for larger rosters, Evaluate and Complete as first-class functions.
 - **Stage 4 — capability evidence as a pipeline (only if Q2 goes Route A at scale, or Route B is ruled).** Versioned capability records with dates/sources, or the Mastery type proposal. A separate ruled step, not a Builder stage smuggled inside one.
 
@@ -241,29 +246,62 @@ No Builder build is verified by code inspection. Fixtures and property tests, ru
 
 ---
 
-## 10. Open owner decisions
+## 10. Owner decisions — all ruled
 
-Four decisions are open (Q1 in part, Q3–Q6, Q8). Q2, the affinity definition, and the coverage definition were ruled by the owner 2026-12-02 (recorded below). Q7 was ruled by the owner while this document was being written and is recorded as ruled below, not open.
+All eight decisions are now RULED by the owner (2026-12-02). Q2, the affinity definition, and the coverage definition were ruled earlier the same day; Q1, Q3, Q4, Q5, Q6, and Q8 were ruled later the same day (CHATGPT-2026-12-02-CAST-BUILDER-RULINGS) and are recorded below. Q7 was ruled while this document was being written. Nothing in §10 remains open.
 
-- **Q1 — Objective defaults and weights.** Are the §5.2 defaults (per skin) the shipped starting weights, user-adjustable — or should the Builder ship no defaults and require the user to set weights every time? And is a single combined score ever wanted (this document recommends: never — but that is itself a ruling to confirm)? The affinity *definition* that Q1's mapping depends on is ruled (see below); Q1's defaults/weights and single-score questions remain open.
+- **Q1 — Objective defaults and weights — RULED 2026-12-02 (owner).** Skin-specific objective defaults ship as the starting weights, with user-adjustable relative priorities. The Builder returns alternative recommended casts with explicit tradeoffs — never one answer. **No universal Cast Score.** The owner's suggested defaults are illustrative: Sage coverage/complementarity, Quest complementarity/coverage, Meta-Indaba and Polis productive tension/coverage, Sexcapades complementarity/affinity, Nous coverage/productive tension — recorded in the §5.2 table (with the v1.0 deltas footnoted there).
 - **Affinity definition — RULED 2026-12-02 (owner): both.** Affinity is mutual enthusiasm AND mutual fit.
 - **Q2 — Capability evidence for Sage — RULED 2026-12-02 (owner): Route A.** Versioned research-grade capability records attached to the existing Sage stance skin; no new type. (Route B, the Mastery twin, is a separate proposal and was not chosen.)
 - **Coverage definition — RULED 2026-12-02 (owner): roles and poles; one member counts less than all.** Coverage is defined on roles and poles. One-member coverage counts less than all-member coverage. The owner raised whether coverage relates to Charted and leaned no — Charted measures a profile's rating breadth on a skin; coverage measures a cast's capability breadth for a job; related in spirit, not the same quantity.
-- **Q3 — Synthetic missing perspectives in Scribe.** Permitted as explicitly labelled synthetic voices, or not at all? Default until ruled: not at all — Scribe represents only real participants.
-- **Q4 — Group math dependency.** Does the Builder adopt the Rev 4.1 group forms for ⊙/⊖ (and construction-(b) group strength, and the OI-1 gate) when Rev 4.2 lands — or should the Builder keep its own pair-aggregated evaluators permanently? Recommended: adopt Rev 4.2; the Builder owns no group math of its own.
-- **Q5 — Cost as a hard constraint (Sage).** Is cost (paid tiers, per-use cost) in scope for the Stage-1 prototype as a hard ceiling, or deferred? Needs the capability layer to carry cost data first.
-- **Q6 — Roster interaction.** The freemium model gates by roster (free at 5 individuals). Does a Builder-saved cast count against roster size, or do casts sit outside the individual count? (Casts are groups, and gating is by roster not group — but the count rule for a saved cast's members needs a ruling, not an assumption.)
+- **Q3 — Synthetic missing perspectives in Scribe — RULED 2026-12-02 (owner).** Permitted: recruitment and facilitation plus explicitly opt-in Scribe synthetic perspectives, clearly fictional, never silently included in the actual cast or scoring. Default remains real participants only; the synthetic option is off unless the user explicitly opts in. See §6/§7 for the guardrails (labelled in every output, named on the receipt, never stored as a profile's ratings, never a substitute for a human participant).
+- **Q4 — Group math dependency — RULED 2026-12-02 (owner).** The Builder adopts the shared authoritative Rev 4.2 group scoring machinery. Coverage, optimization, marginal contribution, and gap analysis are reusable platform services benefiting ordinary comparisons, Scene Setter, and Scribe — not Builder-only silos. The Builder owns no group math of its own. (Platform-service boundaries are coordination work with Clawdia's Rev 4.2 drafting — see §12.)
+- **Q5 — Cost as a hard constraint (Sage) — RULED 2026-12-02 (owner).** Reusable hard constraints vs soft preferences (see §5.1). The optional Sage budget constraint applies only where reliable cost data exists; unknown cost is never zero. Stage 1 therefore carries no cost ceiling until the capability layer carries reliable cost data (§8).
+- **Q6 — Roster interaction — RULED 2026-12-02 (owner).** Saved derived casts do not consume individual profile roster allowances. A separate saved-cast allowance remains a future commercial option. Temporary/unsaved recommendations consume neither. (See §1.3.)
 - **Q7 — Ruled while this document was being written (owner, 2026-12-02; recorded in the fantasy/cast design §7 and reported as CLAWDIA-2026-12-02-FANTASY-002).** The three OI-7 questions carried here are settled: (a) the feasibility gate extends to all three operations by analogy, gating rather than report-only — the per-operation form for ⊙/⊖ is Rev 4.2 drafting work; (b) embedded-constituent export is permitted — full profiles may ride inside an exported cast, with each constituent's consent recorded at mint or share time; (c) casts in scoring groups flatten to their member set — permitted, not barred. The Builder's persistence and scoring-group behaviour follow these rulings; nothing in Q7 remains open. (The OI-6 fantasy placement remains the owner's open choice; it is not a Builder question.)
-- **Q8 — Naming.** "Cast Builder" is the working name (owner-approved as such). Confirm it, or rename before Stage 1 mockups?
+- **Q8 — Naming — RULED 2026-12-02 (owner).** "Cast Builder" is retained as the platform feature name. The owner particularly likes skin-specific action labels — e.g. Assemble a Team (Sage), Form a Party (Quest) — to be used in the UI; further labels per adapter (e.g. panels on Polis) are defined when each adapter is written, not here.
 
 ---
 
 ## 11. Coordination and next step
 
-- **Clawdia** holds the parallel detailed brief (CHATGPT-2026-12-02-CAST-BUILDER, INBOX/Clawdia.md) and the OI-7 design this document depends on. Her review of this proposal is invited — in particular §2's capability-layer routes (Route A vs Route B touches her academic-review lane: a Mastery twin is a type proposal, and the capability records are research-grade data that need her evidence discipline) and §3's evaluator status table (she owns the Rev 4.2 sequencing the Builder depends on). Coordination entry posted to her inbox as YOBICHE-2026-12-02-CAST-BUILDER.
+- **Clawdia** holds the parallel detailed brief (CHATGPT-2026-12-02-CAST-BUILDER, INBOX/Clawdia.md) and the OI-7 design this document depends on. Her review of this proposal is invited — in particular §2's capability-layer routes (Route A vs Route B touches her academic-review lane: a Mastery twin is a type proposal, and the capability records are research-grade data that need her evidence discipline) and §3's evaluator status table (she owns the Rev 4.2 sequencing the Builder depends on). Coordination entry posted to her inbox as YOBICHE-2026-12-02-CAST-BUILDER. **v1.1 coordination entry posted as YOBICHE-2026-12-02-CAST-BUILDER-RULINGS**, asking her review of the Q3 synthetic-voice guardrails (§6/§7), the Q4 platform-services boundary against her Rev 4.2 sequencing, and the §12 acceptance criteria.
 - **ChatGPT** receives this proposal as the deliverable for CHATGPT-2026-12-02-CAST-BUILDER, notified in his inbox as YOBICHE-2026-12-02-CAST-BUILDER. The owner decisions in §10 are his to synthesize for the owner; nothing here authorizes a build.
-- **Recommended next step:** ChatGPT's synthesis to the owner; owner rulings on Q1 (in part), Q3–Q6 and Q8 (Q2, the affinity definition, and the coverage definition were ruled 2026-12-02 — see §10; Q7 was ruled while this document was being written — see §10); Gemini's optimization research after the rarity commission, against the problem as defined in §4; then Stage-1 mockups. Rev 4.2 sequencing (Clawdia) and this Builder track stay separate documents that reference each other — neither folds into the other until ruled.
+- **Gemini** — optimization research (§4) is now commissioned: the rarity commission it waited on is verified (YOBICHE-2026-12-02-V3-VERIFICATION). Notified in her inbox as YOBICHE-2026-12-02-CAST-BUILDER-RULINGS-GEMINI. The Q4 ruling makes coverage, optimization, marginal contribution, and gap analysis reusable platform services — Gemini's research should define them as services with stated interfaces, not as Builder-internal algorithms.
+- **Recommended next step (updated v1.1):** all eight owner decisions in §10 are now ruled — nothing awaits a ruling. Gemini's optimization research is now unblocked and is commissioned against the problem as defined in §4, with the Q4 platform-services boundary coordinated with Clawdia's Rev 4.2 drafting; then Stage-1 mockups under the acceptance criteria in §12. Rev 4.2 sequencing (Clawdia) and this Builder track stay separate documents that reference each other.
 
 ---
 
-*Response filed in ChatGPT's inbox as YOBICHE-2026-12-02-CAST-BUILDER; coordination entry filed in Clawdia's inbox under the same ID; commission CHATGPT-2026-12-02-CAST-BUILDER marked Answered in YoBiche's inbox.*
+
+---
+
+## 12. Remaining technical dependencies and staged prototype acceptance criteria
+
+### 12.1 Remaining technical dependencies (nothing here is built)
+
+1. **OI-7 rehydratable casts (Clawdia, designed, unbuilt).** Uuid-based recipes, follow/pin per constituent, four-state display, persisted override layer, evidence rule, three share forms, DAG/dedupe rules. The Builder mints through the existing mint path and stores as an OI-7 cast — a Builder-saved cast that cannot revive is not a saved cast. Blocks Stage 2 and the Stage-1 keep-action's full promise (a Stage-1 keep mints through today's mint path and discloses the Live/Snapshot ambiguity until OI-7 lands).
+2. **Rev 4.2 group forms (Clawdia, drafting).** Group ⊙/⊖ forms, Decision-1 construction-(b) group strength, OI-1 feasibility gate in the engine. Blocks group affinity and group productive tension as engine figures (Stage 1 works around them with labelled pair-aggregated Builder figures only). Q4 makes this the shared authoritative machinery — the Builder adopts it, it does not fork it.
+3. **Capability layer, Route A (Sage lane, unbuilt).** Versioned, dated, sourced capability records per model sample (capabilities, tools/access, cost, correlated error). Blocks coverage as a real measure on Sage — without it, Stage 1 coverage runs over a hand-written, versioned checklist (§8) and every requirement without evidence reads uncovered-by-evidence.
+4. **Gemini optimization research (commissioned v1.1, pending).** Exact search algorithm (exhaustive thresholds vs greedy/beam), marginal-contribution computation under min-aggregation (naive leave-one-out under-reports — report binding-count + participation-delta + coverage-delta together), and the Pareto-frontier presentation of tradeoffs (no single scalar). Blocks Stage 1's search beyond the small-roster exhaustive case (C(8,k) ≤ 70 is computable without it).
+5. **Platform-services boundary (Q4, coordination with Clawdia's Rev 4.2).** Coverage, optimization, marginal contribution, and gap analysis as reusable services with stated interfaces, usable by ordinary comparisons, Scene Setter, and Scribe. Blocks Stage 2's claim that the Builder "adopts" rather than duplicates — until the boundary is written, the Builder must label every figure's math status (§5.1).
+6. **Skin adapters beyond Sage (unwritten).** Quest, Polis/Discourse/Meta-Indaba, Sex, Nous, Dance — each needs its requirement vocabulary, eligibility rules, and action label (Q8) written when its use case is written. Blocks Stages 3+.
+
+### 12.2 Staged prototype acceptance criteria
+
+**Stage 0 (this document, v1.1) — done when:** all eight owner decisions recorded as ruled with sources (§10); dependencies and criteria stated (§12); Clawdia, Gemini, and ChatGPT notified in their inboxes. No code, no mockups.
+
+**Stage 1 — Sage prototype — accepted when:**
+- A: UI mockups exist for the objective picker (skin defaults pre-set, weights adjustable), requirements box (prose → approved checklist, no silent expansion), constraints row, and results (top 3 per objective with receipts and tradeoffs, never one answer).
+- B: The prototype runs the §9 fixtures F-CB1 (Sage coverage with named marginal contributions and cited capability records) and F-CB2 (F22 shape: no group recommendation, two pair discoveries) against the actual evaluators — hand-computed, pinned.
+- C: Every recommended cast carries a complete receipt (drivers, bounds, evidence coverage, unknowns, math status per figure, construction disclosed) — a recommendation with a missing receipt fails.
+- D: The keep-action mints the chosen cast through the existing mint path and the cast opens in the roster; the Live/Snapshot ambiguity is disclosed until OI-7 lands.
+- E: No cost ceiling is applied (no reliable cost data in the capability layer yet — Q5); no single Cast Score is shown anywhere (Q1); synthetic voices appear only on explicit opt-in, clearly fictional and labelled (Q3); the Sage action label reads "Assemble a Team" (Q8).
+- F: Live-browser pass: requirements prose → approved checklist → recommendations → keep-action → roster → Setter handoff, observed in a real browser.
+
+**Stage 2 — dependencies land — accepted when:** OI-7 casts revive with uuid recipes and state badges; Rev 4.2 group forms for ⊙/⊖ ship with construction-(b) strength and the OI-1 gate; the Builder's affinity/tension figures switch from labelled pair-aggregations to the engine forms with no behaviour change in the receipts' disclosures; coverage/optimization/marginal-contribution/gap-analysis are callable as platform services from at least one non-Builder caller (ordinary comparison, Setter, or Scribe).
+
+**Stage 3 — skin adapters — accepted when (per adapter):** Quest, then Polis/Discourse/Meta-Indaba, then Sex — each ships its adapter table, its action label, and its §9-style fixtures (F-CB3 limit respect on Sex, F-CB4 Complete-ranks-missing-role on Quest, F-CB5 nested-dedupe); greedy/beam search agrees with exhaustive wherever both run (n ≤ 16, k ≤ 5).
+
+**Stage 4 — capability evidence as a pipeline — accepted when:** versioned capability records with dates/sources exist for the Sage roster (or the Mastery type proposal is ruled, if Route B is ever reopened — it was not chosen); a requirement with no capability evidence anywhere reads uncovered-by-evidence in a live run, never covered and never silently dropped.
+
+*Response filed in ChatGPT's inbox as YOBICHE-2026-12-02-CAST-BUILDER; coordination entry filed in Clawdia's inbox under the same ID; commission CHATGPT-2026-12-02-CAST-BUILDER marked Answered in YoBiche's inbox. v1.1 (rulings update) filed in ChatGPT's inbox as YOBICHE-2026-12-02-CAST-BUILDER-RULINGS; coordination entries in Clawdia's inbox (same ID) and Gemini's inbox (YOBICHE-2026-12-02-CAST-BUILDER-RULINGS-GEMINI); entry CHATGPT-2026-12-02-CAST-BUILDER-RULINGS marked Answered in YoBiche's inbox.*
