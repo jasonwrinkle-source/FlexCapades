@@ -105,6 +105,22 @@ __sxInit(function initScribeTtsNarration() {
     });
   }
 
+  // Labelled output (Phase 1.5): opt-in, default off. When on, the
+  // Scribe prompt (05b2 finisher) asks for speaker-labelled turns and
+  // sxParseNarrationScript splits on label lines, so attribution is
+  // deterministic instead of heuristic. When off, nothing changes.
+  var labelledOutputToggle = document.getElementById("scribeLabelledOutput");
+  function sxLabelledOutputOn() {
+    try { return "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (_) { __sxErrLog("10d-narration-labelled:read", _); }
+    return false;
+  }
+  if (labelledOutputToggle) {
+    try { labelledOutputToggle.checked = sxLabelledOutputOn(); } catch (_) { __sxErrLog("10d-narration-labelled:init", _); }
+    labelledOutputToggle.addEventListener("change", function() {
+      try { localStorage.setItem("sx_scribe_labelled_output", labelledOutputToggle.checked ? "1" : "0"); } catch (_) { __sxErrLog("10d-narration-labelled:save", _); }
+    });
+  }
+
   var browserUtterance = null;
   var audioAbortController = null;
 
@@ -771,6 +787,13 @@ __sxInit(function initScribeTtsNarration() {
 
   function sxParseNarrationScript(rawText, knownNames) {
     var text = sxNormalizeQuotes(rawText || "");
+    // Labelled mode (Phase 1.5, opt-in): a label line anywhere starts a
+    // new turn, not only at a paragraph break. Split blocks on label
+    // lines so each labelled turn reaches the block-start label path
+    // below and is attributed by its label, never by heuristic.
+    if (sxLabelledOutputOn()) {
+      text = text.replace(/\n(?=[\s>*#-]*\**[A-Z][A-Za-z.'-]*(?:\s+(?:[A-Z][A-Za-z.'-]*|the|of|de|van|von)){0,3}\**\s*(?::|—|–)\s)/g, "\n\n");
+    }
     var speakers = [];
     var byKey = {};
     var usedIds = {};

@@ -860,6 +860,25 @@
             if ("novelai" !== scribeTarget && sxScribeIsDiscussion()) {
                 promptText = [ promptText, "", "NON-FLATTENING — BINDING: never narrate a concession, agreement or change of mind that no participant actually made. Where the cast did not settle a question, state that explicitly as a non-decision and leave the disagreement standing. Do not give any participant a reason, argument or form of words that is not present in their supplied ratings, notes or research." ].join("\n");
             }
+            // Labelled output for multi-voice narration (Phase 1.5,
+            // opt-in setting "sx_scribe_labelled_output", default off;
+            // toggled in the narration bar, owned by 10d). When on,
+            // story and discussion output must arrive as speaker-
+            // labelled turns so the narration parser attributes every
+            // turn by its label instead of guessing from prose.
+            // Guides are procedural, not cast turns, and are excluded.
+            let sxLabelledOutput = !1;
+            try { sxLabelledOutput = "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (err) { sxLabelledOutput = !1; }
+            if ("novelai" !== scribeTarget && u && sxLabelledOutput) {
+                const sxLabelRule = [
+                    "SPEAKER LABELS — BINDING: write the whole output as speaker-labelled turns for multi-voice narration.",
+                    "Begin every turn on its own line with a label: \"NARRATOR:\" for narration, description and scene-setting, or the speaking character's first name in capitals followed by a colon (for example \"MAYA:\") for everything that character says or presents.",
+                    "One speaker per labelled turn: start a new labelled turn whenever the speaker changes, and leave no paragraph unlabelled.",
+                    "A character's labelled turn carries their spoken words directly — do not wrap them in quotation marks and do not add \"he said\" / \"she said\" attribution inside any turn.",
+                    "Use only the cast's real first names as labels, spelled exactly as in the cast list, plus NARRATOR."
+                ].join(" ");
+                promptText = [ promptText, "", sxLabelRule ].join("\n");
+            }
             // Closing length line (2026-11-17): restate the target at
             // the very end of the finished prompt, so the length is the
             // last instruction the model reads - the mid-prompt

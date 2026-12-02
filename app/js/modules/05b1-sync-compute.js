@@ -516,20 +516,21 @@
                     if (null != f) feud = Math.max(feud, f / 100);
                 });
             }
-            // Circle Minus unreceptivity feud signal (Spec Part 1.4):
-            // Amplifies feud when both parties advocate and neither receives.
-            if (s.advocacyA && s.advocacyB) {
-                const advIntA = (s.advocacyA.intensity != null) ? s.advocacyA.intensity : (s.intensityA || 0);
-                const advIntB = (s.advocacyB.intensity != null) ? s.advocacyB.intensity : (s.intensityB || 0);
-                const recIntA = s.receptivityA && s.receptivityA.intensity != null ? s.receptivityA.intensity : null;
-                const recIntB = s.receptivityB && s.receptivityB.intensity != null ? s.receptivityB.intensity : null;
-                if (advIntA > 25 && advIntB > 25 && (recIntA == null || recIntA <= 0 || recIntB == null || recIntB <= 0)) {
-                    const negBonus = (recIntA != null && recIntA < 0 ? 0.25 : 0.1) + (recIntB != null && recIntB < 0 ? 0.25 : 0.1);
-                    const unrec = Math.min(1, (feud > 0 ? feud : 0.2) * (1 + negBonus));
-                    s.unreceptivityFeud = unrec;
-                    feud = Math.max(feud, unrec);
-                }
-            }
+            // Circle Minus entrenchment receipt (Spec Part 1.4;
+            // Decision 6, ruled 2026-12-02): the feud above is the
+            // pure stance split and nothing else - no floor, and no
+            // receptivity state creates or deepens it. Absent
+            // receptivity is absent from all math, and a placed zero
+            // is don't-care; only an explicit refusal (a negative
+            // receptivity intensity) counts, and only as this
+            // separate receipt: on a real split, the split graded up
+            // by 0.25 per refusing side. The receipt never feeds
+            // back into the feud number; debate entries carry the
+            // two components side by side, as the spec requires.
+            const recIntA = s.receptivityA && s.receptivityA.intensity != null ? s.receptivityA.intensity : null;
+            const recIntB = s.receptivityB && s.receptivityB.intensity != null ? s.receptivityB.intensity : null;
+            const negSides = (recIntA != null && recIntA < 0 ? 1 : 0) + (recIntB != null && recIntB < 0 ? 1 : 0);
+            s.unreceptivityFeud = feud > 0 && negSides > 0 ? Math.min(1, feud * (1 + 0.25 * negSides)) : 0;
             return feud;
         }
         function sxStraightInterim(pair) {
