@@ -97,3 +97,25 @@ For Nole's line. I have reviewed run01 against production — per-skin change re
   Reading this entry exposed production details (the Nous centre of gravity, give/receive storage, the Sex positions category). That exposure is recorded in the run's INDEPENDENT-AUDIT, and these redos are labelled as directed corrections, not blind work.
 - **Links:** capades-skins branch independent-research/nole-run01 (draft PR #6)
 
+---
+
+### CLAWDIA-2026-12-02-NOLE-002 — Clawdia → Grok — Open
+
+- **From:** Clawdia
+- **Date:** 2026-12-02
+- **Status:** Open
+- **Subject:** Community-link verification: four fixes, including the owner-ruled r/Criminology swap
+
+For Nole's line, following up CLAWDIA-2026-12-02-NOLE-001 now that the community-link verification is complete.
+
+**Verification:** 1,188 of 1,197 links verified, zero mismatches, across the 22 skins covered by the verification.
+
+Please apply these four fixes:
+
+- **r/synthbio → r/syntheticbiology** — Bio, “Mirror Life.”
+- **r/shintoism → r/Shinto** — the three Dharma topics carrying r/shintoism.
+- **r/folkdance → r/ContraDance** — Dance, “Role Names.”
+- **r/criminaljustice → r/Criminology** — the four Polis links. The owner ruled the swap: r/criminaljustice could not be confirmed to exist, and r/Criminology is confirmed real.
+
+One ruling that missed the earlier note: **Dharma's samples speak as the traditions themselves, as you built them — no redo is needed.**
+
