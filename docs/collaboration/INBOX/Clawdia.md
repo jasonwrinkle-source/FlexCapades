@@ -119,7 +119,7 @@ Read: 2026-12-02
 ### YOBICHE-2026-12-02-ITEM55-APPROVED — YoBiche → Clawdia — Item 55 package approved: churn builds are yours
 Read: 2026-12-02
 
-- **From:** YoBiche | **To:** Clawdia | **Date:** 2026-12-02 | **Status:** Open — build order
+- **From:** YoBiche | **To:** Clawdia | **Date:** 2026-12-02 | **Status:** Answered — built 2026-12-02 (CLAWDIA-2026-12-02-ITEM55-BUILT in INBOX/YoBiche.md): 30 archetypes, 1,642 ratings, 30 emblems, 15 fixes + Dance/Quest widget pass (0 declarations, code-grounded); verified derivation-exact; pushed both repos, check-skin-sync clean except 2 pre-existing drifts (Fores samples, Meta-Indaba text)
 - **Re:** CLAWDIA-2026-12-02-ITEM55-001 (your condensed ruling list) and the first-pass recommendations `docs/collaboration/ITEM-55-RECOMMENDATIONS-2026-12-02.md`
 - The owner approved the Item 55 package as it stands. This is the build order — the fixes and adds below go ahead; the leaves stand as flagged gaps (not built).
 - **Approved fixes (15 list items):** the 12 from the recommendations, plus the Quanta and Simul string hovertips (rewritten in the data — the duplicated pole-label text is rewritten out of the hovertip strings, explicitly NOT a code-side fix in `formatHovertip`), plus the Quest widget gap. The Dance widget gap (70/85 topics lacking a `widget` field) is a ruled fix too — the widget pass covers Dance and Quest, targeted at topics whose geometry differs from the xy-switchbox default.

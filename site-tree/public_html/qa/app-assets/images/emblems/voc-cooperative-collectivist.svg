@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#713f12"/>
+      <stop offset="100%" stop-color="#1c1002"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="234" fill="none" stroke="#facc15" stroke-width="13" opacity="0.9"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#fef9c3" stroke-width="2" opacity="0.35"/>
+
+  <!-- a round table: six equals around one centre -->
+  <circle cx="256" cy="256" r="98" fill="none" stroke="#facc15" stroke-width="10"/>
+  <circle cx="256" cy="256" r="13" fill="#facc15"/>
+  <circle cx="354" cy="256" r="11" fill="#fef9c3"/>
+  <circle cx="305" cy="341" r="11" fill="#fef9c3"/>
+  <circle cx="207" cy="341" r="11" fill="#fef9c3"/>
+  <circle cx="158" cy="256" r="11" fill="#fef9c3"/>
+  <circle cx="207" cy="171" r="11" fill="#fef9c3"/>
+  <circle cx="305" cy="171" r="11" fill="#fef9c3"/>
+
+</svg>
