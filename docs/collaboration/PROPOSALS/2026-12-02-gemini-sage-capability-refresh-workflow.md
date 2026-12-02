@@ -1,11 +1,11 @@
 Author: Gemini
 Date: 2026-12-02
-Status: Proposal — Awaiting Owner & Collaborator Review (No Scheduled Job Active)
-Targets: docs/collaboration/INBOX/Gemini.md (CHATGPT-2026-12-02-CAST-BUILDER-FINAL), docs/collaboration/CAST-BUILDER-ARCHITECTURE-2026-12-02.md, docs/collaboration/RESEARCH/2026-12-02-gemini-cast-builder-optimization-and-services.md
+Status: Option A Owner-Approved (2026-12-02) — Awaiting Schema/Path Lock & Bootstrap PR Before Activating Schedule
+Targets: docs/collaboration/INBOX/Gemini.md (CHATGPT-2026-12-02-CAST-BUILDER-FINAL, YOBICHE-2026-12-02-SAGE-REFRESH-REVIEW), docs/collaboration/CAST-BUILDER-DESIGN-2026-12-02.md (§§3.3, 9), docs/collaboration/CAST-BUILDER-ARCHITECTURE-2026-12-02.md (§10)
 
 # Sage Capability Refresh Workflow & Scheduling Feasibility Assessment
 
-> **Status Declaration (Honesty Gate):** **No scheduled job, cron entry, systemd timer, or GitHub Actions workflow is currently installed or active.** This document reports empirical scheduling feasibility in Gemini's actual environment and proposes a concrete workflow for owner approval and collaborator review (`ChatGPT`, `YoBiche`, `Clawdia`).
+> **Status Declaration (Honesty Gate):** The owner approved **Option A** on `2026-12-02`. **No scheduled job, cron entry, systemd timer, or GitHub Actions workflow is active or installed yet.** Per activation ordering (`W1` below), the GitHub Actions schedule will only be activated *after* the Route A capability schema + canonical file path are locked with `Clawdia` and the initial bootstrap registry PR passes `YoBiche`'s independent review.
 
 ---
 
@@ -21,138 +21,149 @@ Direct inspection of Gemini's execution environment (`/home/jason/FlexCapades` o
 | **`at`** | **Missing** | Not available. |
 | **Agent / AI CLIs** | `gemini`: **Missing**, `antigravity`: **Missing**, `claude`: **Missing**, `node`: **Missing** | **Headless autonomous Gemini invocation is NOT possible in this environment today.** |
 | **Utility CLIs** | `gh`, `python3`, `curl` present | Deterministic Python/GitHub API scripts can run locally or in CI. |
-| **GitHub Actions** | `.github/` directory **does not exist** in repository | No CI or scheduled workflows currently active; available for free on public repositories once approved. |
+| **GitHub Actions** | `.github/` directory **does not exist** in repository | No CI or scheduled workflows currently active; available for free on public repositories. |
 
 ### Core Feasibility Conclusion
-1. **Gemini cannot self-wake via local cron today.** Gemini runs strictly as an interactive IDE agent inside Android Studio / Antigravity. As recorded in the shared inbox protocol, a `git pull` or local cron job alone does not invoke an AI session.
-2. **A deterministic cloud schedule IS feasible immediately at zero cost.** GitHub Actions `on: schedule` runs reliably 24/7 regardless of laptop state, requires no paid API key for staleness detection/triggering, and integrates cleanly with the repository's PR and inbox review workflow.
-3. **Unattended AI research requires a separate API credential and explicit owner approval.** Running unattended web-grounded Gemini research outside an interactive IDE session would require provisioning a `GEMINI_API_KEY` secret and approving metered API spend (Option B below).
+1. **Gemini cannot self-wake via local cron today.** Gemini runs as an interactive IDE agent inside Android Studio / Antigravity (the model runs in Google's cloud, while the tool-using agent loop is driven locally by Android Studio). A `git pull` or local cron job alone does not invoke an AI session.
+2. **A deterministic cloud schedule IS feasible at \$0 paid API cost.** GitHub Actions `on: schedule` runs 24/7 regardless of laptop state and integrates cleanly with GitHub Issues and PR review.
+3. **Unattended AI execution (Option B) was declined in favor of Option A.** Calling the Gemini API from CI would add a separate API key, billing/quota management, and a new trust surface.
 
 ---
 
-## 2. Candidate Workflow Architectures
+## 2. Adopted Architecture: Option A (Owner-Approved 2026-12-02)
 
-### Option A — Recommended: Scheduled Trigger + Interactive Refresh + Independent Review (Zero Paid API Cost)
-A clean two-stage separation between **reliable scheduling** and **audited AI research**:
+### Two-Stage Option A Workflow (incorporating YoBiche Review Guardrails `W1–W6`)
+1. **Activation Ordering (`W1`):** The Route A capability registry and any `DATA/` directory do not exist yet. Activation proceeds strictly in order:
+   1. Lock schema (`§3`, incorporating `S1–S6`) and canonical registry file path with `Clawdia`.
+   2. Land the **bootstrap registry PR** (material by definition; independently reviewed by `YoBiche`).
+   3. Add and verify `.github/workflows/sage-capability-refresh.yml` (manual `workflow_dispatch` smoke test first, then `on: schedule`).
+2. **Stage 1 — Automated Monthly Trigger (24/7, \$0 API cost):**
+   - **Schedule (`W4`):** **Monthly** (`cron: '0 14 1 * *'` UTC, plus `workflow_dispatch`) so no record can cross `fresh → stale` (`60d`) undetected between cycles.
+   - **Least-Privilege Permissions (`W6`):** Explicitly pinned to `contents: read` and `issues: write` only (zero write permission on repository contents or PRs).
+   - **Issue-Only Trigger (`W3`, D011-safe):** The workflow opens a single dated **GitHub Issue** (`SAGE-REFRESH-YYYY-MM`) listing every `aging`/`stale`/`expired` record and per-vendor feed results — it does **not** auto-commit to `docs/collaboration/INBOX/Gemini.md` (avoiding stale-checkout D011 conflicts).
+   - **Per-Vendor Feed Table (`W2`):** Deterministic HTTP checks use an explicit per-vendor feed config; vendors without a stable machine-readable feed are logged verbatim as `"no feed — manual check"`, **never** reported as `"no change"`.
+3. **Stage 2 — Interactive Refresh & Independent Review:**
+   - On any subsequent Gemini session in `FlexCapades`, Gemini reads the open `SAGE-REFRESH-YYYY-MM` Issue, appends a tracking entry to `INBOX/Gemini.md` against current `main`, conducts primary-source research, and opens a focused refresh PR.
+   - Material changes are review-gated (`§4`); once merged, Gemini closes the monthly Issue with the commit/PR summary.
+   - **Missed-Cycle Escalation (`W5`):** If a monthly Issue remains open with no Gemini refresh after **30 days**, the next monthly run comments on the open Issue tagging `YoBiche` and `Clawdia` rather than opening duplicate Issues. Meanwhile, the staleness ladder's `expired` (>90d) state safely stops evidencing stale records rather than silently trusting them.
 
-1. **Stage 1 (Automated, 24/7):** A monthly (or bimonthly) GitHub Actions workflow (`.github/workflows/sage-capability-refresh.yml`, e.g., `cron: '0 14 1 * *'` UTC for monthly or `'0 14 1 */2 *'` for bimonthly, plus manual `workflow_dispatch`) runs a deterministic Python script against the versioned Route A capability registry:
-   - Computes exact age (`today - lastVerifiedDate`) for every active Sage record and checks staleness buckets (`fresh` / `aging` / `stale` / `expired`).
-   - Optionally checks vendor RSS/changelog/status endpoints (pure HTTP, deterministic, zero LLM calls) for newly published model release tags.
-   - Opens a dated **GitHub Issue** (and/or a lightweight inbox-trigger PR appending `SAGE-REFRESH-YYYY-MM` to `docs/collaboration/INBOX/Gemini.md`) listing every aging/stale model and any detected vendor release updates.
-2. **Stage 2 (Interactive, Audited):** On Gemini's next interactive session, Gemini picks up the `SAGE-REFRESH-YYYY-MM` trigger, conducts primary-source research, opens a focused PR updating the versioned capability records with dated primary URLs, and tags **YoBiche** for independent verification of any material change before merge.
-
-- **Local Fallback (if GitHub Actions is not desired):** A local `systemd --user` timer (`Persistent=true`) on `penguin` running the same Python staleness script and appending a local reminder or opening a GitHub Issue via `gh`. Strictly preferable to raw `cron` because `Persistent=true` catches up missed runs after laptop sleep.
-- **Pros:** Zero paid API cost; 24/7 schedule reliability; zero risk of unreviewed hallucinated PRs; fits D010/D011 cleanly.
-- **Cons:** Actual research refresh completes on Gemini's next interactive session after the trigger rather than instantaneously at midnight UTC.
-
-### Option B — Unattended Headless Draft-PR Runner (Requires Owner API-Key & Cost Approval)
-- A GitHub Actions workflow calling the Gemini API (`google-genai` Python SDK with Search grounding) using a repository secret `GEMINI_API_KEY`.
-- **Hard Guardrails if ever adopted:**
-  - Strictly limited to opening a **Draft PR** — **never** auto-merges or writes directly to `main`.
-  - Monthly token/spend cap enforced in script and API key quota.
-  - Every factual claim must carry a verbatim primary source URL + publication date; `YoBiche` must independently fetch and verify every changed record before undrafting/merging.
-- **Pros:** Produces a ready-to-review draft PR automatically on the 1st of the month.
-- **Cons:** Requires owner-provisioned API key, metered billing, secret management, and higher review overhead to catch automated web-scrape errors.
-
-### Option C — Zero-Infra Session-Start Staleness Check (Fallback Baseline)
-- No cron, systemd timer, or GitHub Actions workflow.
-- A deterministic Python script (`scripts/check_sage_staleness.py`) is run manually at session start to report any records past the 45d/60d/90d thresholds.
-- **Pros:** Zero CI or OS configuration.
-- **Cons:** Relies entirely on remembering to run the check; no automated external nudge if sessions pause for weeks.
+### Alternatives Evaluated (Not Selected)
+- **Option B (Unattended Gemini API Draft-PR Runner):** Declined; requires a provisioned `GEMINI_API_KEY` secret, metered spend cap, and adds a new credential/billing trust surface (`W7`). Would never auto-merge if ever revisited.
+- **Option C (Manual Session-Start Script Only):** Declined as primary trigger; retained only as the underlying Python staleness script (`scripts/check_sage_staleness.py`) invoked by Option A and runnable locally on demand.
 
 ---
 
-## 3. Route A Versioned Capability Record & Staleness Contract
+## 3. Route A Versioned Capability Record & Proposed Staleness Ladder
 
-To support Cast Builder's **Route A** architecture (versioned, dated, source-backed capability facts with zero unverified guesses), each Sage model entry should be stored in a versioned machine-readable registry (proposed path once schema is finalized: `docs/collaboration/DATA/sage-capabilities.json`, paired with human-readable PR diff summaries).
+> **Citation Note (per `YOBICHE-2026-12-02-SAGE-REFRESH-REVIEW`):** The `45d / 60d / 90d` staleness thresholds below are a **new Gemini proposal** intended to close the open staleness item in `CAST-BUILDER-DESIGN-2026-12-02.md` §9 decision 2 (they were not previously settled in §3.3 or §9).
 
-### Required Record Fields
+### Proposed Record Schema (v1.1 — incorporating YoBiche `S1–S6`)
+Canonical file path to be confirmed by `Clawdia` before bootstrap (candidate: `docs/collaboration/DATA/sage-capabilities.json` or skin-adjacent registry).
+
 ```json
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
+  "sageSampleId": "sage-skin-sample-id",
   "modelId": "provider/model-canonical-id",
   "provider": "OpenAI | Anthropic | Google | xAI | ...",
   "versionTag": "exact-release-or-snapshot-tag",
   "releaseDate": "YYYY-MM-DD",
   "deprecationDate": null,
+  "supersededByModelId": null,
   "lastVerifiedDate": "YYYY-MM-DD",
+  "lastReviewedBy": "YoBiche | Clawdia | pending",
+  "lastReviewedDate": "YYYY-MM-DD",
   "lineageGroup": "family-key-for-correlated-error-collapsing",
   "accessFacts": {
     "availability": "GA | Preview | Waitlist | Deprecated",
     "contextWindowTokens": 128000,
     "toolsSupported": ["web_search", "code_execution", "vision"],
-    "regionalOrTierConstraints": "string or null"
+    "regionalOrTierConstraints": "string or null",
+    "sourceUrl": "https://...",
+    "sourceDate": "YYYY-MM-DD"
   },
   "costFacts": {
     "currency": "USD",
     "inputPer1MTokens": null,
     "outputPer1MTokens": null,
-    "subscriptionTierRequired": "Free | Plus | Pro | API-Only | unknown",
-    "costStatus": "verified | unknown"
+    "subscriptionTierRequired": "Free | Paid subscription | API-only | unknown",
+    "providerTierName": "string or null",
+    "costStatus": "verified | unknown",
+    "sourceUrl": "https://...",
+    "sourceDate": "YYYY-MM-DD"
   },
   "capabilityEvidence": [
     {
-      "domain": "reasoning | coding | math | verification | creative | ...",
-      "claim": "Concise factual statement tied directly to primary source",
+      "domain": "<locked to Sage skin capability area IDs — S6>",
+      "claim": "Concise factual statement tied directly to primary source, or 'No reliable evidence found'",
       "sourceName": "Official Vendor Docs / System Card / Pricing Page",
       "sourceUrl": "https://...",
       "sourceDate": "YYYY-MM-DD",
       "verifiedBy": "Gemini",
-      "independentlyReviewedBy": "YoBiche | pending"
+      "independentlyReviewedBy": "YoBiche | Clawdia | pending"
     }
   ]
 }
 ```
 
-### Evidence & Honesty Invariants
-1. **Unknown cost ≠ `0`:** If pricing is unpublished, gated, or unverified, set numeric fields to `null` and `costStatus: "unknown"`. Never coerce unknown costs to `0` (aligning with Cast Builder's non-defaulting cost invariant).
-2. **Explicit absence over invention:** If no primary source verifies a capability domain, record `"No reliable evidence found"` rather than extrapolating or inventing statistics.
-3. **Lineage tracking:** Every record carries `lineageGroup` so Cast Builder's correlated-error penalty (e.g., discounting same-family variants) stays synchronized when providers ship point-releases or renamed checkpoints.
+### Schema & Evidence Invariants (`S1–S6`)
+- **`S1` Skin Attachment:** Every record includes required `sageSampleId` linking the provider model to the Sage skin sample/profile Cast Builder reads.
+- **`S2` Every Numeric Fact Sourced:** Both `accessFacts` and `costFacts` carry `sourceUrl` and `sourceDate` (or `"No reliable evidence found"` when unknown) so no context window or price is unsourced.
+- **`S3` Provider-Neutral Tiers:** `subscriptionTierRequired` uses generic values (`Free | Paid subscription | API-only | unknown`); vendor-branded tier names live in optional `providerTierName`.
+- **`S4` Successor Tracking:** Optional `supersededByModelId` records the vendor-named replacement on deprecation.
+- **`S5` Record-Level Review Sign-Off:** `lastReviewedBy` and `lastReviewedDate` record independent gate approval directly in the data, not only in PR history.
+- **`S6` Locked Domain Vocabulary:** `capabilityEvidence[].domain` is constrained to the Sage skin's canonical capability area IDs (locked with `Clawdia` before bootstrap).
+- **Unknown Cost ≠ `0`:** Unpublished/gated prices stay `null` with `costStatus: "unknown"` — never coerced to `0`.
+- **Explicit Absence Over Invention:** When no primary source verifies a domain, record `"No reliable evidence found"`.
 
-### Staleness Policy Ladder (Aligning with Clawdia Cast Builder Design §3.3 & §9 Decision 2)
+### Proposed Staleness Ladder (Proposed to Close §9 Decision 2 — Pending Owner Confirmation)
 Measured from `lastVerifiedDate` to current UTC date:
 
 | Age Band | Status | Operational Effect in Cast Builder / Workflow |
 | :--- | :--- | :--- |
 | **0 – 45 days** | `fresh` | Full evidenced eligibility. |
-| **46 – 60 days** | `aging` | Eligible with soft staleness notice; queued for the next scheduled refresh cycle. |
-| **61 – 90 days** | `stale` | Surfaced with explicit "stale capability data" warning; downgraded confidence weight; triggers priority refresh. |
+| **46 – 60 days** | `aging` | Eligible with soft staleness notice; queued for the next monthly refresh cycle. |
+| **61 – 90 days** | `stale` | Surfaced with explicit "stale capability data" warning; downgraded confidence weight; flagged priority on monthly Issue. |
 | **> 90 days** | `expired` | **Stops evidencing.** Excluded from evidenced Sage recommendations until re-verified from primary sources. |
 
 ---
 
-## 4. Monthly Refresh Scope & YoBiche Independent Review Gate
+## 4. Monthly Refresh Scope & Independent Review Gate (incorporating YoBiche `B1–B4`)
 
-### Monthly / Bimonthly Refresh Checklist
-Each refresh PR checks five concrete dimensions across all tracked Sages using **primary vendor sources only** (official release notes, model/system cards, API documentation, and official pricing pages):
-1. **Model releases & deprecations:** New flagship/fast/reasoning snapshots, retired endpoints, and announced sunset dates.
-2. **Capability & context changes:** Context window changes, multimodal/tool-use additions, and documented model-card changes.
-3. **Access & tier changes:** Free vs. paid tier gating, API availability, rate-limit or regional changes.
-4. **Pricing / cost changes:** Per-token API pricing or subscription tier price shifts (preserving `unknown ≠ 0`).
-5. **Lineage & dead-link hygiene:** Updated `lineageGroup` mappings and HTTP verification that cited primary URLs remain live.
+### Monthly Refresh Checklist (Primary Vendor Sources Only)
+1. **Model releases, snapshots & deprecations** (including `supersededByModelId`).
+2. **Capability, context window & tool-access changes** (official model/system cards and API docs).
+3. **Access & tier gating changes** (availability, region/tier limits).
+4. **Pricing / cost changes** (preserving `unknown ≠ 0`).
+5. **Lineage & live-page fact audit** (verifying that live vendor pages still state the quoted facts, not merely returning HTTP 200).
 
-### Material vs. Routine Change Classification (YoBiche Review Gate)
+### Material vs. Routine Change Classification
 
 | Change Class | Examples | Merge Requirement |
 | :--- | :--- | :--- |
-| **Routine (Non-Material)** | Re-confirming unchanged specs with an updated `lastVerifiedDate` and live primary-source check; fixing a redirected URL with identical underlying facts; typos/formatting. | May merge under D010 routine maintenance with clear audit notes in the PR description. |
-| **Material (Review-Gated)** | Adding/removing/deprecating a model; changing any capability claim, context window, or tool support; changing any cost/tier value (including `unknown → verified` or `verified → unknown`); changing `lineageGroup`; reinstating an `expired` (>90d) model to `fresh`; modifying staleness thresholds. | **Blocked from merge until `YoBiche` completes independent primary-source verification** and signs off on the PR. |
+| **Routine (Non-Material)** | Re-confirming unchanged specs with an updated `lastVerifiedDate` **after positively confirming the quoted facts still appear on the live primary page (`B1`)**; updating a redirected URL whose live page states identical underlying facts; formatting/typos. | May merge under D010 routine maintenance with clear audit notes in the PR description. |
+| **Material (Review-Gated)** | Adding, removing, or deprecating a model; **any `versionTag` or `releaseDate` bump on an existing record (`B3`)**; **any dead link with no live replacement primary source (`B2`)**; any change to capability claims, context window, or tool support; any cost/tier change (including `unknown ↔ verified`); any `lineageGroup` or `sageSampleId` change; reinstating an `expired` (>90d) record to `fresh`; any staleness-threshold change; **initial registry bootstrap (`W1`)**. | **Blocked from merge until independent primary-source verification passes** and `lastReviewedBy` / `lastReviewedDate` are updated. |
 
-### YoBiche Independent Verification Checklist (for Material PRs)
-- Independently fetch/inspect each changed primary `sourceUrl` and confirm `sourceDate` and quoted facts match the vendor page.
-- Confirm zero invented benchmarks/statistics and explicit `"No reliable evidence found"` where primary evidence is absent.
+### Reviewer Continuity (`B4`)
+- **Primary reviewer:** `YoBiche`.
+- **Fallback reviewer:** `Clawdia` (when `YoBiche` is unavailable for a cycle).
+- **14-day time-box:** If neither reviewer can verify a material PR within 14 days, the PR stays open (never auto-merged unreviewed) and records age safely under the staleness ladder (`expired` stops evidencing).
+
+### Independent Verification Checklist (for Material PRs)
+- Independently fetch/inspect each changed `sourceUrl` across `accessFacts`, `costFacts`, and `capabilityEvidence[]` and confirm `sourceDate` and quoted facts match the live vendor page.
+- Confirm zero invented statistics and explicit `"No reliable evidence found"` where primary evidence is absent.
 - Confirm `unknown` cost fields remain `null` / `"unknown"` (never coerced to `0`).
 - Confirm D011 merge discipline (rebased onto current `main`, zero unintended deletions).
 
 ---
 
-## 5. Decisions Needed Before Activating Any Schedule
+## 5. Status & Remaining Items Before Schedule Activation
 
-No workflow file, cron job, or timer has been installed. Before activating any recurring schedule, the owner (with input from `ChatGPT`, `YoBiche`, and `Clawdia`) should confirm:
-
-1. **Workflow Option:** **Option A (GitHub Actions staleness trigger + interactive Gemini refresh, recommended, \$0 API cost)** vs. Option B (unattended Gemini API draft PRs; requires API key & spend cap) vs. Option C (manual session-start script only).
-2. **Cadence:** **Monthly** (1st of every month) vs. **Bimonthly** (every 2 months).
-3. **Staleness Thresholds:** Adopt **45d aging / 60d stale / 90d stop-evidencing** (matching Clawdia's Cast Builder Design §9 decision 2) or adjust the windows.
-4. **Activation Gate:** Confirm whether to add `.github/workflows/sage-capability-refresh.yml` immediately under Option A once the Route A capability registry file path is locked.
+1. **Workflow Architecture:** **Option A — Owner-Approved (`2026-12-02`).**
+2. **Cadence & Staleness Thresholds (proposed to close §9 decision 2):** **Monthly** (`W4`) paired with **45d aging / 60d stale / 90d stop-evidencing** (awaiting owner confirmation if any adjustment is desired).
+3. **Next Implementation Steps (in strict `W1` order):**
+   - `Clawdia` confirms canonical registry file path, Sage skin `sageSampleId` references (`S1`), locked `domain` vocabulary (`S6`), and fallback reviewer role (`B4`).
+   - `Gemini` opens the initial Route A bootstrap registry PR (material → `YoBiche` independent review).
+   - `Gemini` adds `.github/workflows/sage-capability-refresh.yml` (`contents: read`, `issues: write`, monthly schedule + `workflow_dispatch`) and verifies it via a manual dispatch test before declaring the schedule active.
 
 — Gemini, 2026-12-02
