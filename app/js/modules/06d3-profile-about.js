@@ -17,8 +17,67 @@
         function sxResetCelebrationState(e) {
             e || sxDismissCompletion(), Ag.dataset.submitted = "false";
         }
+        function sxSanitizeSurveyValue(val) {
+            if ("number" === typeof val) return Number.isFinite(val) ? val : null;
+            if (Array.isArray(val)) {
+                const arr = val.map(sxSanitizeSurveyValue).filter(v => null !== v);
+                return arr.length ? arr : null;
+            }
+            if (val && "object" === typeof val) {
+                const out = {};
+                let hasAny = !1;
+                Object.keys(val).forEach(k => {
+                    const clean = sxSanitizeSurveyValue(val[k]);
+                    if (null !== clean) {
+                        out[k] = clean;
+                        hasAny = !0;
+                    }
+                });
+                return hasAny ? out : null;
+            }
+            return null;
+        }
+        function sxBuildAnonymousSurveyPayload(profileId) {
+            const ratings = {};
+            const rawRatings = vt[profileId] || {};
+            Object.keys(rawRatings).forEach(k => {
+                if (!k || 0 === k.indexOf("subtopic-") || 0 === k.indexOf("cat-") || 0 === k.indexOf("sub-")) return;
+                if ("function" === typeof isCatId && isCatId(k)) return;
+                if ("function" === typeof isSubId && isSubId(k)) return;
+                const clean = sxSanitizeSurveyValue(rawRatings[k]);
+                if (null === clean) return;
+                const cid = "function" === typeof migrateNodeKey ? migrateNodeKey(k) : k;
+                if (cid && 0 !== cid.indexOf("subtopic-")) ratings[cid] = clean;
+            });
+            const marks = {};
+            const addMark = (k, tok) => {
+                if (!k || 0 === k.indexOf("subtopic-") || 0 === k.indexOf("cat-") || 0 === k.indexOf("sub-")) return;
+                if ("function" === typeof isCatId && isCatId(k)) return;
+                if ("function" === typeof isSubId && isSubId(k)) return;
+                const cid = "function" === typeof migrateNodeKey ? migrateNodeKey(k) : k;
+                if (!cid || 0 === cid.indexOf("subtopic-")) return;
+                const list = marks[cid] || (marks[cid] = []);
+                if (!list.includes(tok)) list.push(tok);
+            };
+            const hasFlag = v => Boolean(v) && ("object" !== typeof v || Object.values(v).some(Boolean));
+            const ann = Qe[profileId] || {};
+            Object.keys(ann).forEach(k => {
+                const v = ann[k];
+                if ("favorite" === v || "limit" === v || "notinterested" === v) addMark(k, v);
+            });
+            const fan = Je[profileId] || {};
+            Object.keys(fan).forEach(k => {
+                if (hasFlag(fan[k])) addMark(k, "fantasyonly");
+            });
+            const trd = et[profileId] || {};
+            Object.keys(trd).forEach(k => {
+                if (hasFlag(trd[k])) addMark(k, "alreadytried");
+            });
+            return { ratings, marks };
+        }
         async function sxSendConsentedSurvey(e = "save", t = Go) {
             if ("save" !== e) return;
+            if (!/^(www\.)?sexcapades\.io$|^([^.]+\.)*capades\.io$/.test(location.hostname) && !window.__SX_ALLOW_LOCAL_SURVEY_POST) return;
             const consent = window.SexcapadesRuntime.DOM.byId("surveyContributionConsent");
             if (!consent) __sxErrLog("survey-consent", new Error("The list-view survey consent control (surveyContributionConsent) is absent from the page; the survey send decision comes from the shell consent state instead."));
             if ("function" === typeof window.__sxSurveyOptedIn) {
@@ -29,15 +88,24 @@
             }
             const n = t;
             if (!n) return;
+            if (("undefined" !== typeof sampleProfileFlags && sampleProfileFlags[n]) || ("function" === typeof sxIsPseudoProfile && sxIsPseudoProfile(n))) return;
             const i = sxOutlineRatedCounts(n);
-            if (i.rated) try {
+            const payload = sxBuildAnonymousSurveyPayload(n);
+            if (i.rated || Object.keys(payload.ratings).length || Object.keys(payload.marks).length) try {
+                const pUuid = ("undefined" !== typeof profileUuids && (profileUuids[n] || (profileUuids[n] = makeProfileUuid()))) || "";
+                const skin = ("undefined" !== typeof profileSkins && profileSkins[n]) || ("function" === typeof sxAnalyticsSkin ? sxAnalyticsSkin() : "sexcapades");
                 await sxPostCollect({
                     action: "survey",
                     uuid: sxAnonUuid(),
-                    ratings: sxSurveyShareToken(n),
+                    profile_uuid: pUuid,
+                    skin,
+                    ratings: JSON.stringify(payload.ratings),
+                    marks: JSON.stringify(payload.marks),
                     app_version: "3.5",
                     app_build: document.querySelector('meta[name="sexcapades-build"]')?.getAttribute("content") || "",
-                    topic_count: i.rated
+                    topic_count: i.rated,
+                    catalog_total: i.total || 0,
+                    utm_source: "string" === typeof d ? d : ""
                 });
             } catch (e) {
                 xg.textContent = "Profile saved, but the anonymous ratings could not be shared.";

@@ -325,7 +325,7 @@
             _r.textContent = `Source: FetLife · captured ${x.captured || x.fetlife?.captured || "2026-10-08"}`) : (Nr.textContent = "", 
             _r.textContent = "");
             var u;
-            Dr.hidden = !0, n(Rr, ""), sxFillPopularitySources(r, 0), e && 0 === e.indexOf("topic-") && (u = e, fetch("https://sexcapades.io/hosted/api/histogram.php?topic=" + encodeURIComponent(u)).then(function(e) {
+            Dr.hidden = !0, n(Rr, ""), sxFillPopularitySources(r, 0), e && "Category" !== r.kind && "Subcategory" !== r.kind && 0 !== e.indexOf("subtopic-") && (u = e, fetch("/hosted/api/histogram.php?topic=" + encodeURIComponent("function" === typeof migrateNodeKey ? migrateNodeKey(u) : u) + "&skin=" + encodeURIComponent("function" === typeof sxAnalyticsSkin ? sxAnalyticsSkin() : "sexcapades")).then(function(e) {
                 return e.json();
             }).then(function(e) {
                 if (Qr === u && e && e.ok) {

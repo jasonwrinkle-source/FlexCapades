@@ -30,32 +30,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-// Canonical 22-skin prefix <-> ID map for normalizing incoming `skin` values
-// and inferring the active skin from Origin / Referer / Host when omitted.
+// Canonical 25-skin prefix <-> ID map (matches app/js/skin-catalog.js) for
+// normalizing incoming `skin` values and inferring active skin from headers.
 $PREFIX_TO_SKIN = [
-    'sex'    => 'sexcapades',
-    'flex'   => 'flexcapades',
-    'meta'   => 'flexcapades',
-    'dance'  => 'dancecapades',
-    'quest'  => 'questcapades',
-    'aesth'  => 'aesthcapades',
-    'bio'    => 'biocapades',
-    'chem'   => 'chemcapades',
-    'dharma' => 'dharmacapades',
-    'experi' => 'expericapades',
-    'fast'   => 'fastcapades',
-    'fores'  => 'forescapades',
-    'lingua' => 'linguacapades',
-    'matter' => 'mattercapades',
-    'nous'   => 'nouscapades',
-    'philo'  => 'philoscapades',
-    'polis'  => 'poliscapades',
-    'praxi'  => 'praxicapades',
-    'quanta' => 'quantacapades',
-    'simul'  => 'simulcapades',
-    'tech'   => 'techcapades',
-    'theori' => 'theoricapades',
-    'voca'   => 'vocapades',
+    'sex'         => 'sexcapades',
+    'flex'        => 'flexcapades',
+    'meta'        => 'flexcapades',
+    'dance'       => 'dancecapades',
+    'quest'       => 'questcapades',
+    'aesth'       => 'aesthcapades',
+    'bio'         => 'biocapades',
+    'chem'        => 'chemcapades',
+    'dharma'      => 'dharmacapades',
+    'discourse'   => 'discoursecapades',
+    'experi'      => 'expericapades',
+    'fast'        => 'fastcapades',
+    'fores'       => 'forescapades',
+    'lingua'      => 'linguacapades',
+    'matter'      => 'mattercapades',
+    'meta-indaba' => 'metaindabacapades',
+    'metaindaba'  => 'metaindabacapades',
+    'nous'        => 'nouscapades',
+    'philo'       => 'philoscapades',
+    'polis'       => 'poliscapades',
+    'praxi'       => 'praxicapades',
+    'quanta'      => 'quantacapades',
+    'sage'        => 'sagecapades',
+    'simul'       => 'simulcapades',
+    'tech'        => 'techcapades',
+    'theori'      => 'theoricapades',
+    'voca'        => 'vocapades',
 ];
 $SKIN_TO_PREFIX = [];
 foreach ($PREFIX_TO_SKIN as $pfx => $sid) {
@@ -144,11 +148,17 @@ $db = new SQLite3($dbPath);
 // Create tables if not exist
 $db->exec('CREATE TABLE IF NOT EXISTS surveys (
     uuid TEXT PRIMARY KEY,
+    browser_uuid TEXT,
     profile_uuid TEXT,
+    skin TEXT,
     ratings TEXT,
+    marks TEXT,
     app_version TEXT,
     app_build TEXT,
     topic_count INTEGER,
+    catalog_total INTEGER,
+    utm_source TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 )');
 
@@ -186,9 +196,7 @@ if (!in_array('skin', $eventCols, true)) {
     $db->exec('ALTER TABLE events ADD COLUMN skin TEXT');
 }
 
-// Migration: add profile_uuid to surveys for per-profile analytics (Jason 2026-10-14)
-// Multiple profiles on the same device/browser share the browser UUID; profile_uuid
-// distinguishes them so one profile's survey doesn't overwrite another's.
+// Idempotent surveys migrations (2026-10-14, 2026-12-02 pipeline fix)
 $surveyCols = [];
 $scols = $db->query("PRAGMA table_info(surveys)");
 while ($scol = $scols->fetchArray(SQLITE3_ASSOC)) {
@@ -196,13 +204,32 @@ while ($scol = $scols->fetchArray(SQLITE3_ASSOC)) {
 }
 if (!in_array('profile_uuid', $surveyCols, true)) {
     $db->exec('ALTER TABLE surveys ADD COLUMN profile_uuid TEXT');
-    // Unique index so upserts can key on profile_uuid when provided
-    $db->exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_surveys_profile_uuid ON surveys(profile_uuid) WHERE profile_uuid IS NOT NULL AND profile_uuid != ""');
 }
-// Migration: add app_build to surveys so stats can break down by build number
+if (!in_array('browser_uuid', $surveyCols, true)) {
+    $db->exec('ALTER TABLE surveys ADD COLUMN browser_uuid TEXT');
+}
 if (!in_array('app_build', $surveyCols, true)) {
     $db->exec('ALTER TABLE surveys ADD COLUMN app_build TEXT');
 }
+if (!in_array('skin', $surveyCols, true)) {
+    $db->exec('ALTER TABLE surveys ADD COLUMN skin TEXT');
+}
+if (!in_array('marks', $surveyCols, true)) {
+    $db->exec('ALTER TABLE surveys ADD COLUMN marks TEXT');
+}
+if (!in_array('utm_source', $surveyCols, true)) {
+    $db->exec('ALTER TABLE surveys ADD COLUMN utm_source TEXT');
+}
+if (!in_array('catalog_total', $surveyCols, true)) {
+    $db->exec('ALTER TABLE surveys ADD COLUMN catalog_total INTEGER');
+}
+if (!in_array('created_at', $surveyCols, true)) {
+    // SQLite ALTER TABLE does not allow non-constant CURRENT_TIMESTAMP default
+    $db->exec('ALTER TABLE surveys ADD COLUMN created_at DATETIME');
+}
+// Lookup indexes (non-unique so pre-existing DBs with legacy duplicate rows never error on open)
+$db->exec('CREATE INDEX IF NOT EXISTS idx_surveys_profile_uuid_lookup ON surveys(profile_uuid)');
+$db->exec('CREATE INDEX IF NOT EXISTS idx_surveys_skin ON surveys(skin)');
 
 // Parse input
 $input = json_decode(file_get_contents('php://input'), true);
@@ -229,14 +256,92 @@ if ($action !== 'get_stats') {
 }
 
 if ($action === 'survey') {
-    // Upsert survey ratings
-    // Per-profile UUID (Jason 2026-10-14): if provided, key the upsert on profile_uuid
-    // so multiple profiles on the same device don't overwrite each other.
-    $ratings = $input['ratings'] ?? '';
-    $appVersion = $input['app_version'] ?? '';
-    $appBuild = substr($input['app_build'] ?? '', 0, 32);
-    $topicCount = intval($input['topic_count'] ?? 0);
-    $profileUuid = $input['profile_uuid'] ?? '';
+    // Upsert anonymous survey ratings & marks (2026-12-02 pipeline fix):
+    // - Single-row upsert keyed on profile_uuid when provided (else browser uuid),
+    //   preventing both cross-profile clobber and the legacy duplicate-row bug.
+    // - Stores skin, utm_source, catalog_total, marks (whitelisted tokens only),
+    //   and immutable created_at alongside updated_at.
+    $rawRatings = $input['ratings'] ?? '';
+    if (is_array($rawRatings)) {
+        $ratings = json_encode($rawRatings);
+        if ($ratings === false) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Invalid ratings JSON']);
+            exit;
+        }
+    } else {
+        $ratings = (string)$rawRatings;
+    }
+
+    if (strlen($ratings) > 120000) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Ratings too large']);
+        exit;
+    }
+    // If client sends JSON ratings (preferred), validate structure; still tolerate
+    // legacy SX Base64URL strings from cached clients during rollout.
+    $trimmedRatings = ltrim($ratings);
+    if ($trimmedRatings !== '' && ($trimmedRatings[0] === '{' || $trimmedRatings[0] === '[')) {
+        $decodedRatings = json_decode($ratings, true);
+        if (!is_array($decodedRatings)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Malformed ratings JSON']);
+            exit;
+        }
+    }
+
+    // Sanitize optional marks JSON: whitelist ONLY the 5 anonymous marker tokens
+    // so free-text notes or PII can never enter the database.
+    $allowedMarks = ['favorite', 'limit', 'notinterested', 'fantasyonly', 'alreadytried'];
+    $rawMarks = $input['marks'] ?? null;
+    $marksJson = '';
+    if ($rawMarks !== null && $rawMarks !== '') {
+        if (is_string($rawMarks)) {
+            if (strlen($rawMarks) > 30000) {
+                http_response_code(400);
+                echo json_encode(['error' => 'Marks too large']);
+                exit;
+            }
+            $decodedMarks = json_decode($rawMarks, true);
+        } elseif (is_array($rawMarks)) {
+            $decodedMarks = $rawMarks;
+        } else {
+            $decodedMarks = null;
+        }
+        if (is_array($decodedMarks)) {
+            $cleanMarks = [];
+            foreach ($decodedMarks as $tid => $mval) {
+                if (!is_string($tid) || strlen($tid) > 100 || !preg_match('/^[a-zA-Z0-9_-]+$/', $tid)) {
+                    continue;
+                }
+                $list = is_array($mval) ? $mval : [$mval];
+                $kept = [];
+                foreach ($list as $mk) {
+                    if (is_string($mk) && in_array($mk, $allowedMarks, true) && !in_array($mk, $kept, true)) {
+                        $kept[] = $mk;
+                    }
+                }
+                if (count($kept) === 1) {
+                    $cleanMarks[$tid] = $kept[0];
+                } elseif (count($kept) > 1) {
+                    $cleanMarks[$tid] = $kept;
+                }
+            }
+            $marksJson = empty($cleanMarks) ? '{}' : json_encode($cleanMarks);
+            if ($marksJson === false || strlen($marksJson) > 30000) {
+                $marksJson = '{}';
+            }
+        }
+    }
+
+    $appVersion = substr((string)($input['app_version'] ?? ''), 0, 32);
+    $appBuild = substr((string)($input['app_build'] ?? ''), 0, 32);
+    $topicCount = max(0, min(5000, intval($input['topic_count'] ?? 0)));
+    $catalogTotal = isset($input['catalog_total']) && $input['catalog_total'] !== ''
+        ? max(0, min(5000, intval($input['catalog_total'])))
+        : null;
+    $profileUuid = (string)($input['profile_uuid'] ?? '');
+    $utmSource = substr((string)($input['utm_source'] ?? ''), 0, 128);
 
     // Validate profile_uuid if provided
     if ($profileUuid !== '' && !preg_match('/^[a-zA-Z0-9-]{1,64}$/', $profileUuid)) {
@@ -244,72 +349,55 @@ if ($action === 'survey') {
         echo json_encode(['error' => 'Invalid profile UUID']);
         exit;
     }
-    
-    // Limit ratings size (prevent abuse)
-    if (strlen($ratings) > 50000) {
-        http_response_code(400);
-        echo json_encode(['error' => 'Ratings too large']);
-        exit;
+
+    $skin = normalizeSkinId($input['skin'] ?? '', $PREFIX_TO_SKIN);
+    if ($skin === '') {
+        $skin = inferSkinFromHeaders($PREFIX_TO_SKIN);
     }
-    
-    $stmt = $db->prepare('INSERT INTO surveys (uuid, profile_uuid, ratings, app_version, app_build, topic_count, updated_at)
-        VALUES (:uuid, :profile_uuid, :ratings, :app_version, :app_build, :topic_count, CURRENT_TIMESTAMP)
+    if ($skin === '') {
+        $skin = 'sexcapades';
+    }
+
+    // Single canonical row key: profile_uuid when provided, else browser uuid.
+    $rowKey = ($profileUuid !== '') ? $profileUuid : $uuid;
+
+    // Clean up any legacy duplicate row from pre-fix double-insert behavior.
+    if ($profileUuid !== '') {
+        $delStmt = $db->prepare('DELETE FROM surveys WHERE profile_uuid = :profile_uuid AND uuid != :row_key');
+        $delStmt->bindValue(':profile_uuid', $profileUuid, SQLITE3_TEXT);
+        $delStmt->bindValue(':row_key', $rowKey, SQLITE3_TEXT);
+        $delStmt->execute();
+    }
+
+    $stmt = $db->prepare('INSERT INTO surveys (uuid, browser_uuid, profile_uuid, skin, ratings, marks, app_version, app_build, topic_count, catalog_total, utm_source, created_at, updated_at)
+        VALUES (:row_key, :browser_uuid, :profile_uuid, :skin, :ratings, :marks, :app_version, :app_build, :topic_count, :catalog_total, :utm_source, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
         ON CONFLICT(uuid) DO UPDATE SET
+            browser_uuid = :browser_uuid,
             profile_uuid = :profile_uuid,
+            skin = :skin,
             ratings = :ratings,
+            marks = CASE WHEN :marks != "" THEN :marks ELSE surveys.marks END,
             app_version = :app_version,
             app_build = :app_build,
             topic_count = :topic_count,
+            catalog_total = COALESCE(:catalog_total, surveys.catalog_total),
+            utm_source = :utm_source,
+            created_at = COALESCE(surveys.created_at, CURRENT_TIMESTAMP),
             updated_at = CURRENT_TIMESTAMP');
-    $stmt->bindValue(':uuid', $uuid, SQLITE3_TEXT);
+    $stmt->bindValue(':row_key', $rowKey, SQLITE3_TEXT);
+    $stmt->bindValue(':browser_uuid', $uuid, SQLITE3_TEXT);
     $stmt->bindValue(':profile_uuid', $profileUuid, SQLITE3_TEXT);
+    $stmt->bindValue(':skin', $skin, SQLITE3_TEXT);
     $stmt->bindValue(':ratings', $ratings, SQLITE3_TEXT);
+    $stmt->bindValue(':marks', $marksJson, SQLITE3_TEXT);
     $stmt->bindValue(':app_version', $appVersion, SQLITE3_TEXT);
     $stmt->bindValue(':app_build', $appBuild, SQLITE3_TEXT);
     $stmt->bindValue(':topic_count', $topicCount, SQLITE3_INTEGER);
+    $stmt->bindValue(':catalog_total', $catalogTotal, $catalogTotal === null ? SQLITE3_NULL : SQLITE3_INTEGER);
+    $stmt->bindValue(':utm_source', $utmSource, SQLITE3_TEXT);
     $stmt->execute();
 
-    // If profile_uuid was provided, also upsert a profile_uuid-keyed row so that
-    // multiple profiles on the same browser UUID don't overwrite each other.
-    // The browser-UUID row above preserves backward compatibility for get_stats.
-    if ($profileUuid !== '') {
-        $pstmt = $db->prepare('INSERT INTO surveys (uuid, profile_uuid, ratings, app_version, app_build, topic_count, updated_at)
-            VALUES (:pkey, :profile_uuid, :ratings, :app_version, :app_build, :topic_count, CURRENT_TIMESTAMP)
-            ON CONFLICT(profile_uuid) DO UPDATE SET
-                uuid = :uuid,
-                ratings = :ratings,
-                app_version = :app_version,
-                app_build = :app_build,
-                topic_count = :topic_count,
-                updated_at = CURRENT_TIMESTAMP
-            WHERE profile_uuid = :pkey');
-        // Note: SQLite UPSERT with partial index needs the WHERE clause to match.
-        // Fallback: delete + insert if the upsert doesn't apply cleanly.
-        $pstmt->bindValue(':pkey', $profileUuid, SQLITE3_TEXT);
-        $pstmt->bindValue(':profile_uuid', $profileUuid, SQLITE3_TEXT);
-        $pstmt->bindValue(':uuid', $uuid, SQLITE3_TEXT);
-        $pstmt->bindValue(':ratings', $ratings, SQLITE3_TEXT);
-        $pstmt->bindValue(':app_version', $appVersion, SQLITE3_TEXT);
-        $pstmt->bindValue(':app_build', $appBuild, SQLITE3_TEXT);
-        $pstmt->bindValue(':topic_count', $topicCount, SQLITE3_INTEGER);
-        try {
-            $pstmt->execute();
-        } catch (Exception $e) {
-            // Fallback for older SQLite without partial-index upsert: delete + insert
-            $db->exec("DELETE FROM surveys WHERE profile_uuid = '" . SQLite3::escapeString($profileUuid) . "'");
-            $istmt = $db->prepare('INSERT INTO surveys (uuid, profile_uuid, ratings, app_version, app_build, topic_count, updated_at)
-                VALUES (:uuid, :profile_uuid, :ratings, :app_version, :app_build, :topic_count, CURRENT_TIMESTAMP)');
-            $istmt->bindValue(':uuid', $uuid, SQLITE3_TEXT);
-            $istmt->bindValue(':profile_uuid', $profileUuid, SQLITE3_TEXT);
-            $istmt->bindValue(':ratings', $ratings, SQLITE3_TEXT);
-            $istmt->bindValue(':app_version', $appVersion, SQLITE3_TEXT);
-            $istmt->bindValue(':app_build', $appBuild, SQLITE3_TEXT);
-            $istmt->bindValue(':topic_count', $topicCount, SQLITE3_INTEGER);
-            $istmt->execute();
-        }
-    }
-
-    echo json_encode(['ok' => true, 'action' => 'survey_upserted']);
+    echo json_encode(['ok' => true, 'action' => 'survey_upserted', 'skin' => $skin]);
     
 } elseif ($action === 'event') {
     // Log funnel event
