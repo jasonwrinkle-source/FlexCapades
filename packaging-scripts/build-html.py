@@ -55,6 +55,7 @@ PARTS = [
 # replacement must not see a path an earlier one already rewrote.
 REPLACEMENTS = [
     (b'href="css/app.css"', b'href="/hosted/app-assets/app.css"'),
+    (b'href="data/', b'href="/hosted/app-assets/'),
     (b'src="vendor/', b'src="/hosted/app-assets/vendor/'),
     (b'src="data/', b'src="/hosted/app-assets/'),
     (b'src="js/', b'src="/hosted/app-assets/'),

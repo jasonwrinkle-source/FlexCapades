@@ -15,6 +15,18 @@ ErrorDocument 404 /404.html
 # Clean URLs for SEO (rewrite /app -> /hosted/app.html, etc.)
 RewriteEngine On
 
+# Stamped-asset marker (2026-12-02, boot fix): the packager stamps
+# ?v=<build> onto every local .js/.css URL in the shipped pages
+# (stamp-asset-versions.py, run by package-deploy.py on every build), so
+# a request carrying ?v= names one exact build's bytes forever — the
+# next deploy mints new URLs rather than changing these. Tag those
+# requests so the cache block below can serve them immutable. This does
+# not weaken the 2026-10-20 discipline further down: that rule guards
+# UNSTAMPED code, whose bytes can change under a stable URL; a stamped
+# URL cannot change, by construction.
+RewriteCond %{QUERY_STRING} (^|&)v= [NC]
+RewriteRule \.(js|css)$ - [E=SX_STAMPED_ASSET:1]
+
 # Per-host PWA manifest (2026-11-27): the app page hardcodes the shared
 # /manifest.json (the Flex manifest) and only swaps to the per-skin file in
 # JavaScript, which can run after the browser has already read the manifest
@@ -73,6 +85,17 @@ RewriteRule ^terms/?$ /hosted/terms.html [L]
   </FilesMatch>
   <FilesMatch "\.(js|css)$">
     Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  # Stamped assets (2026-12-02, boot fix): a .js/.css request carrying
+  # ?v=<build> is build-immutable (see the marker rule above), so serve
+  # it for a year with no revalidation — repeat boots skip the per-file
+  # revalidation storm, and a deploy's cold download happens once per
+  # file instead of on every visit. Placed after the generic js rule so
+  # it wins when the marker is set (same pattern as the sw.js override
+  # below); the HTML rule above is untouched, so a new deploy's pages —
+  # pointing at the new stamp — still take effect immediately.
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable" env=SX_STAMPED_ASSET
   </FilesMatch>
   # sw.js exactly (2026-10-20): the service worker script itself must always
   # revalidate, so a browser's worker-update check always reaches the server

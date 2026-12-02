@@ -98,7 +98,7 @@ window.__sxProgressWidget=function(refs){
   function dismiss(abort){
     if(dismissed||finishing)return;
     finishing=true;
-    clearTimeout(failTimer);
+    if(bootWatchdog){clearInterval(bootWatchdog);bootWatchdog=null;}
     widget.show(100);
     if (abort) {
       revealFallback();
@@ -112,13 +112,49 @@ window.__sxProgressWidget=function(refs){
     if(dismissed||finishing)return;
     dismiss(true);
   }
-  var failTimer=null;
+  /* Boot watchdog (boot fix 2026-12-02): the old fail timer was a flat
+     12 s from DOMContentLoaded, re-armed only by engine progress — the
+     streamed loader's download progress never re-armed it, so a bundle
+     download slower than 12 s tripped the guard screen mid-boot while
+     the boot was still healthy. The watchdog now measures NO-PROGRESS
+     time instead: every sign of life (stream fetch start, chunk
+     progress, stream done, resource milestones, engine progress)
+     stamps lastBootActivity via armFailTimer, and the guard fires only
+     after 12 s with no progress at all and no stream in flight — or
+     after 60 s of a stream in flight without a single progress event
+     (a hung connection, not a slow one). A boot that keeps making
+     progress, however slowly, is never failed; a truly stuck boot
+     still surfaces the guard. */
+  var SX_BOOT_STALL_MS=12000;
+  var SX_BOOT_STREAM_STUCK_MS=60000;
+  var lastBootActivity=0;
+  var bootWatchdog=null;
   function armFailTimer(){
     if(dismissed||finishing)return;
-    clearTimeout(failTimer);
-    failTimer=setTimeout(fail,12000);
+    lastBootActivity=nowMs();
   }
-  document.addEventListener("DOMContentLoaded",armFailTimer);
+  function sxStreamsInFlight(){
+    var active=window.__sxBootStreamActive;
+    if(!active)return 0;
+    var n=0;
+    for(var k in active){
+      if(active[k]&&!(sxStream[k]&&sxStream[k].done))n++;
+    }
+    return n;
+  }
+  function sxBootWatchdogTick(){
+    if(dismissed||finishing||!lastBootActivity)return;
+    var idle=nowMs()-lastBootActivity;
+    if(sxStreamsInFlight()>0){
+      if(idle>=SX_BOOT_STREAM_STUCK_MS)fail();
+    }else if(idle>=SX_BOOT_STALL_MS){
+      fail();
+    }
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    armFailTimer();
+    if(!bootWatchdog)bootWatchdog=setInterval(sxBootWatchdogTick,1000);
+  });
   var SX_BOOT_FILES={
     bootstrap:{patterns:[/\/data-bootstrap\.js(\?|#|$)/,/\/app-data\.embedded\.js(\?|#|$)/],stream:true},
     appjs:{patterns:[/\/app\.js(\?|#|$)/],stream:true},
@@ -179,14 +215,21 @@ window.__sxProgressWidget=function(refs){
   function sxMilestone(key){
     if(!key||sxDlFired[key])return;
     if(sxStreamOwned(key))return;
+    armFailTimer();
     sxDlFired[key]=true;
     sxDlBytes+=SX_BUNDLE_BYTES[key]||0;
     sxNoteDownload(key);
     sxDlRaise();
   }
+  window.__sxBootStreamStart=function(key){
+    if(dismissed||finishing)return;
+    if(!sxBootIsStreamKey(key))return;
+    armFailTimer();
+  };
   window.__sxBootStreamProgress=function(key,loaded,total){
     if(dismissed||finishing)return;
     if(!sxBootIsStreamKey(key))return;
+    armFailTimer();
     var s=sxStream[key]||(sxStream[key]={loaded:0,total:0,done:false});
     if(typeof loaded==="number"&&loaded>s.loaded)s.loaded=loaded;
     if(typeof total==="number"&&total>0)s.total=total;
@@ -196,6 +239,7 @@ window.__sxProgressWidget=function(refs){
   };
   window.__sxBootStreamDone=function(key){
     if(!sxBootIsStreamKey(key))return;
+    armFailTimer();
     var s=sxStream[key]||(sxStream[key]={loaded:0,total:0,done:false});
     s.done=true;
     if(!dismissed&&!finishing)sxDlRaise();
@@ -249,6 +293,7 @@ window.__sxProgressWidget=function(refs){
   }
   arm("appjs");arm("bootstrap");
   function fetchText(url,key){
+    if(window.__sxBootStreamStart)window.__sxBootStreamStart(key);
     return fetch(url,{credentials:"same-origin"}).then(function(res){
       if(!res.ok)throw new Error("HTTP "+res.status);
       var total=parseInt(res.headers.get("content-length")||"0",10)||0;
