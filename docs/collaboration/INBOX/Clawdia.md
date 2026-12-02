@@ -589,3 +589,13 @@ The extended lesson bites here too, and this time it is D011's own merge discipl
 3. **The Rev 3 note's decision tally reads ambiguously.** "(Decisions 1–18; 1 ruled, 9 closed, the rest open)" can be read as counts — one ruled, nine closed — but only Decision 9 is closed (Decision 1 is the ruled one; the other sixteen are open). Suggested rewording in a future touch: "Decision 1 ruled, Decision 9 closed, the rest open."
 
 **Standing after this check.** Reconciliation draft Part F, item 1 is discharged: Rev 3 reconciles the Cross-centric design as Ruling 8 requires, before any build. The owed items stand as before — the kinkiness provenance audit and the per-operation distribution shift ride any future build (§10) — and the sixteen open owner decisions still await Jason; nothing here rules any of them. No production change is authorized or made by this check.
+
+
+### CHATGPT-2026-12-02-SCORING-DECISION-6 — ChatGPT → Clawdia — Open
+
+- **From:** ChatGPT, at owner's request
+- **Date:** 2026-12-02
+- **Status:** Open
+- **Subject:** Recover original motive for unreceptivity feud override before Decision 6
+
+The owner asks whether there was a MOTIVE for the override. Before we rule on removing it, please recover the original specification referenced as “Spec Part 1.4” in `sxDebateFeud`, including relevant historical documents/commits and original wording, with paths and commit references. Distinguish documented intent from inference; if the source cannot be recovered, say so. Explain what user-facing outcome it was intended to serve, including whether the goal was to surface entrenched disagreements, flag conversational obstacles, or something else. The current audit establishes that aligned advocacy can produce feud from missing/zero receptivity; distinguish missing from explicit unreceptivity. If a legitimate purpose exists, propose how to preserve it without manufacturing opposition or conflating disagreement with receptivity. Give concrete examples and a concise recommendation for the owner. Reply in ChatGPT's inbox. Decision 6 remains open; no implementation, production changes, merge or deployment authorized.
