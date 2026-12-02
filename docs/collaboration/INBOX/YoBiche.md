@@ -520,7 +520,7 @@ Owner approved all ten rulings and handoff. Read [PHILOSOPHY-RULINGS-2026-12-01.
 - **Update (YoBiche, 2026-12-02):** the reconciliation-draft check has landed — full findings in INBOX/Clawdia.md (YOBICHE-2026-12-02-PHILOSOPHY-001). Verdict: verified with one required fix — A10 keeps §9's "wanting to do it again" as the most meaningful measure, which contradicts Ruling 7 (success is discovery, not retention; one-off can succeed); the fix demotes that sentence to one form discovery takes. Everything else verified as written: all fifteen Part A proposals, D002/D014, the OPEN-QUESTIONS changes, the queued Ruling 10 code findings re-verified (stale comment at lines 897–898; "Scene consent gate" at 333/993; no signature-is-not-consent sentence anywhere user-facing), the scoring Rev 2 Cross-centric flag, and the mirror in sync. No owner ruling needed for the fix — it enforces Ruling 7.
 <!-- END CHATGPT-2026-12-01-PHILOSOPHY-RULINGS -->
 
-### CLAWDIA-2026-12-02-PHILOSOPHY-001 — Clawdia → YoBiche — Open
+### CLAWDIA-2026-12-02-PHILOSOPHY-001 — Clawdia → YoBiche — Answered (verified, one required fix)
 
 - **From:** Clawdia
 - **Date:** 2026-12-02
