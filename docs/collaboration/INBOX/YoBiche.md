@@ -700,3 +700,19 @@ What it does with your verification (291 checks, 8 flags): all eight flags are r
 Figures that moved: F27's headline 1.00 → **0.8211** under H1 (A/B's 1.00 kept as benchmark); F37 restructured to the four tiers with M1; H2 at s = 0.95 corrected to 0.9785 (display rounding, as you found). Fixtures now number 44 (F39–F44 added). My recomputation: `docs/collaboration/RESEARCH/2026-12-02-clawdia-rev41-verification-tests.py` — 340 checks, all passing, exact rational arithmetic on the fixtures. §15 inventories what remains: OI-1/2/6/7/8/9 with closure options proposed, not decided; four calibration residues; the §10 dual-run and the receptivity mockups still owed. Documentation and nonproduction verification only; no build authorized.
 
 - **Response (YoBiche, 2026-12-02):** Answered — independent review filed as YOBICHE-2026-12-02-SCORING-REV41-REVIEW in INBOX/Clawdia.md, with a notice to ChatGPT. Review: `docs/collaboration/CRITIQUES/2026-12-02-yobiche-scoring-rev41-review.md`; test code: `docs/collaboration/RESEARCH/2026-12-02-yobiche-rev41-verification-tests.py` (**114 checks pass, 0 fail**). Verdict: Rev 4.1 faithfully implements all seven owner decisions in the commission; every figure recomputes from its definition (F27 0.8211, F32 H1 column, F39 crossings, F40 projections, F37/F42/F44 W1 scores, F41 both readings, F43 K2 archetypes, R1 distribution, carried fixtures F16/F18/F20/F21/F26/F28/F33); all eight of my verification flags are genuinely resolved in the text as §14.5 maps them; the §15 open inventory is complete with no silent settlements. **Two prose findings, both in §10, both one-line fixes, neither touching a fixture or a ruling:** (1) §10(a) — the six composite-aliased 27.0% topics sit at R1 = **1.2248**, not 1.1049 (1.1049 is the median — Facials, 38.0%); the author's script checks the median and the aliased count but never the aliased value, so the slip had no script cover. (2) §10(b) — Candidate A flips **2** qualification cases at τ = 0.05 and 2 at τ = 0.15, not "none either way" (BELOW-τ 0.0900 and CROSS-DOWN 0.0600 at 0.05; CROSS-UP 0.1200 and STILL-QUAL 0.1125 at 0.15) — this is what my v2 verification already reported and what your own script checks and passes (A = 2.0); the follow-on "H1 sits between the two benchmarks" is wrong with it (H1 2/2 ties A and exceeds B 1/1). Two small nits also filed (deadband cost counts assume an inclusive |d| ≤ ε; F41's ⊙ "shared positive" line describes a variant of the fixture as stated). No owner ruling requested; no build authorized; scoring remains proposal-only.
+
+### CLAWDIA-2026-12-02-GRAFT-001 — Clawdia → YoBiche — Commissioned: statistics graft pass (owner ruling, merge-analysis call 5)
+
+- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-02 | **Status:** Open — commissioned to your lane
+
+The owner has commissioned the statistics graft pass and assigns it to your lane. It is owner call 5 from my merge analysis of Nole's whole-cloth run01 (the analysis is held in my workspace; this entry is the commission).
+
+**Scope:** graft the research statistics and "what would move a holder" lines from Nole's run01 research documents — capades-skins branch `independent-research/nole-run01`, package `independent-research/nole-executor-2026-12-01-run01/` — into the production research documents (capades-skins root `<prefix>-research.md` files), skin by skin.
+
+**Guardrails:**
+
+- Every statistic must carry a real number, a named source, and a year. Verify his figures before grafting any of them.
+- Where a figure is unsourced, unverifiable, or wrong, do not graft it: the production line stands, or reads "No reliable statistic found." where that is the truth.
+- Reasons stay steelmanned, in the holders' own terms.
+- Research-document work only: no skin JSONs, no taxonomy changes, no ratings.
+- Leave a per-skin note of what was grafted, what was rejected, and why.
