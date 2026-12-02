@@ -4,6 +4,14 @@ This is the project's canonical philosophy document (D001, ruled 2026-11-30). Co
 
 > A note on reading this document. It mixes three kinds of sentence. **Commitments** are principles the project can be held to — they constrain design decisions. **Aspirations** are directions it reaches for — they orient design decisions. **Candidate language** is proposed wording or a proposed description that has not been settled — it is offered for discussion, not asserted as the project's position. When a design question gets hard, do not quote an aspiration or a candidate as if it were a constraint.
 
+## Mission
+
+**To cultivate curiosity and enrich our lives through shared discovery.**
+
+Together, we can discover possibilities we might never encounter alone.
+
+Changing what disagreement feels like — the ambition of §1 — is this mission's distinctive application, not its universal purpose: discovery is also made through similarity and complementarity (§3), and the mission is broader than any one of its applications.
+
 ## 1. The fundamental ambition
 
 The Indaba seeks to cultivate the capacity for people to remain intellectually open and socially connected in the presence of unresolved difference.
@@ -19,6 +27,8 @@ What we value is the encounter and what can be learned from it, not necessarily 
 Another person's perspective can expose assumptions we didn't know we were making, reveal consequences we hadn't considered, give us language for something we couldn't articulate, or introduce us to ways of understanding the world we couldn't have discovered alone.
 
 The goal isn't to make every disagreement productive or to suggest that every position is equally sound. It's to create conditions in which encountering difference can become a resource for collective understanding rather than a reason for social division.
+
+Difference is a particularly rich resource for this — particularly, not uniquely, and not inherently superior to the alternatives. Similarity yields discovery too: recognition, resonance, the surprise of being understood. Complementarity yields it as well: capacities and perspectives that fit together and make possible what neither party reaches alone. All three can yield discovery; none of them is the mission's universal purpose.
 
 Discovery here takes three kinds. **Self-discovery:** why my own positions matter to me. **Interpersonal discovery:** why others see the world differently. **Collective discovery:** understanding that is created together and belongs to no one participant. The differences of others can become resources for self-discovery — encountering another mind is one of the ways a person learns what their own commitments actually are.
 
@@ -56,6 +66,8 @@ The same analytical machinery can examine both. This makes it possible to explor
 
 Two limits control this capability, and they are commitments, not courtesies. First, a difference between snapshots establishes a difference in recorded ratings, not why it happened: we must not infer motivations or manufacture personal narratives from rating geometry. Second, a participant's history of ratings is theirs to control: comparison over time is participant-controlled, a history never becomes a public scorecard, changes are presented descriptively (no progress or regression labels), a participant may annotate but is never required to explain a change, and a person can participate fully without creating a longitudinal record.
 
+These comparisons serve all three relational forms in which discovery happens: **difference** (where positions diverge), **similarity** (where they converge — common ground is a discovery, not an absence of one), and **complementarity** (where different positions or capacities fit together). The standing among the three is equal (§8); §1's emphasis on difference records its richness, not a rank.
+
 ## 4. Belonging without conformity
 
 The Indaba should not require agreement as the price of belonging. Its community culture should support:
@@ -79,6 +91,8 @@ Intellectual movement is welcome wherever it occurs, but it is never required �
 ## 5. The covenant
 
 The covenant is primarily a statement of culture to cultivate, not an admission pledge. Leadership models it. It should be experienced through practice, not depend on people reading it.
+
+Its companion principle, stated plainly: **We welcome people without requiring agreement, while expecting conduct that extends that same welcome to others.** The principle belongs here, beside the covenant, where it can be found — it is not a disclaimer attached to every use of the promise (§2). Welcoming a person does not endorse every position they hold, and this principle does not settle §4's open boundary case.
 
 Founders, hosts and moderators have no special intellectual standing and are open to challenge, including challenges to this foundation itself. Questioning mutual obligations does not suspend them. Moderators do hold delegated procedural responsibility — including intervention in serious misconduct — and that responsibility is accountable to the community and examined in the Meta-Indaba; procedural responsibility is not intellectual standing.
 
@@ -104,6 +118,10 @@ The audience can become co-creators, and contribution is itself rewarding — in
 
 The community should be capable of surprising its founders. As one possible signal of a mature community — an aspiration, not a launch metric: participants notice they miss the perspective of someone who frequently disagrees with them.
 
+**Adoption.** The philosophy and the social practice described in this document are freely adoptable: any community may take them up without affiliation or permission. That freedom covers the practice, not the artifacts. The software, the research, and the skins remain subject to applicable rights and licensing; the exact license is unresolved, and nothing here promises redistribution rights or a future licensing change.
+
+**Gatherings and standards.** Gatherings we run enforce our standards. Independent organizers bear responsibility for their own gatherings; we publish recommended safeguarding practices for them — consent, privacy, fair hearing, respectful conduct — as guidance, not oversight. A claim of official endorsement requires meeting our standards. We do not police unaffiliated communities, and unaffiliated use of the practice implies no endorsement by us.
+
 ## 8. Philosophy and technology
 
 The technology should serve the human purpose, not become the purpose itself. Technology serves the encounter rather than prescribing its outcome.
@@ -111,6 +129,10 @@ The technology should serve the human purpose, not become the purpose itself. Te
 But no taxonomy is a neutral mirror: choosing which topics exist, naming poles, selecting headline archetypes, and ordering the Hot List all define what counts as a *legible* disagreement before anyone speaks. Contesting the map itself — "my view doesn't fit these poles" — is a first-class form of participation.
 
 The existing architecture provides capabilities that can support this vision: structured representation of positions and perspectives; independent advocacy and receptivity ratings (per pole, per topic — never collapsed into a global openness measure, and never read as a person's motives); comparisons between individuals; comparisons between historical profiles of the same individual, under the controls of §3; visibility into intellectual movement without requiring a change of position; and identification of common ground and unresolved differences.
+
+Similarity, complementarity and disagreement have equal conceptual standing in this methodology. Which of them a surface emphasises depends on the skin and the user's purpose; no surface is required to headline all three.
+
+Ratings are never consent. A receptivity rating records an opportunity for exploration, never an obligation, and never permission. Consent itself is voluntary, specific, ongoing and revocable; an electronic signature on a guide acknowledges agreement with that guide — it never replaces ongoing consent. Adult activities remain separate opt-in, with privacy.
 
 Three things must not be confused: human deliberation, the AI-generated illustrative dialogue the Scribe narrates, and the numerical representations — the ratings — that both work from.
 
@@ -120,7 +142,9 @@ The methodology should help participants explore differences constructively. The
 
 ## 9. What success might look like
 
-Success is a better relationship with disagreement. It is not necessarily agreement, conversion, consensus, or even a change of mind.
+Success is discovery: of oneself, of others, or of shared possibilities — in activity maps as much as in discussion, where discovering a new enjoyment together is success of the same kind. The pleasure of discovery is the primary good. Success is not agreement, conversion, retention, intimacy, or lasting transformation, and it does not require return: one-off participation can succeed completely.
+
+Discovery in a disagreement gathering often looks like this:
 
 Imagine someone leaving a gathering thinking:
 
@@ -134,9 +158,9 @@ Or:
 
 *Something I heard has unsettled my thinking. I don't know what I think yet, and that's okay.*
 
-Perhaps the most meaningful measure of success is this: **people leave not merely feeling that they survived a disagreement, but glad they encountered a perspective different from their own** — finding it easier to be around people they disagree with, understanding them in a way they did not expect, and wanting to do it again.
+People leave not merely feeling that they survived a disagreement, but glad they encountered a perspective different from their own — finding it easier to be around people they disagree with, understanding them in a way they did not expect, and sometimes wanting to do it again.
 
-Evaluate by observable indicators: participant experience, intellectual outcomes, relational outcomes, and negative evidence (what would show the approach is not working). Do not privilege agreement or attitude change as the measure.
+Evaluation, where it happens, is voluntary and uncoerced, and it uses no proxy metrics: we ask whether discovery happened, in participants' own terms. Agreement and attitude change are not the measure.
 
 ## 10. The cultural significance of the name
 
@@ -144,7 +168,7 @@ We explicitly examined whether The Indaba is an appropriate name in relation to 
 
 The conclusion is that our project has meaningful affinities with the communal principles associated with traditional indaba, but should not claim to reproduce or represent the traditional practice. The word has real linguistic and cultural roots, particularly in isiZulu and isiXhosa, and its historical meanings include matters of communal concern, deliberation, and gathering.
 
-We should investigate the cultural practice further and eventually invite Zulu and Xhosa cultural practitioners and scholars to challenge our understanding. Cultural engagement concerning the name should invite criticism rather than seek endorsement.
+We should investigate the cultural practice further and invite Zulu and Xhosa cultural practitioners and scholars to challenge our understanding — early, before any public commitment to the name (ruled 2026-12-01). Cultural engagement concerning the name should invite criticism rather than seek endorsement.
 
 **The Indaba is a contemporary exploration inspired by a communal principle, not an attempt to recreate a traditional cultural institution.**
 
@@ -154,13 +178,15 @@ An especially compelling question emerged:
 
 This is an intellectual and cultural responsibility, not merely a branding consideration. The Indaba should demonstrate the openness to learning and correction that it advocates.
 
-One question raised by the critique process is recorded here as open rather than settled by the essay's framing: whether consultation should begin early rather than eventually, and whether the project should state an explicit willingness to rename if that consultation points that way. The owner has not ruled on early versus eventual consultation; the question stands in `OPEN-QUESTIONS.md`.
+Ruled 2026-12-01: **Indaba is a working name only.** If it is retained publicly, the project will seek meaningful cultural consultation early — before any public commitment to the name — and remains willing to rename if that consultation points that way. If the name is replaced, the replacement will acknowledge the original cultural inspiration without claiming authentic reproduction of the practice. No name has been selected, and candidate clearance remains necessary before any commitment. (DECISIONS.md: D002 reopened; D014, Ruling 6.)
 
 ## 11. Self-examination
 
 The community should be able to question its own foundations — this document included.
 
 **The falsifiable assumption.** The Indaba assumes that experiencing genuine openness and belonging together makes people more capable of engaging constructively with difference. If that assumption proved false — if openness and belonging together did not make people more capable, or made them less — the approach would need to change. The Meta-Indaba is the recurring practice that tests this: the community examines its own foundations, names meeting points and gaps, and revises what it holds.
+
+**The discovery hypothesis.** The project also assumes that structured shared exploration enables personally meaningful discoveries that would be less likely independently. The negative evidence is named in advance: encounters consistently less rewarding than ordinary conversation; little personally significant discovery; participants feeling pressure rather than inspiration. If that evidence accumulates, the approach would need to change. The assumption above is preserved as the narrower test, for the disagreement application: whether openness and belonging together make people more capable of engaging constructively with difference. Whether curiosity transfers beyond these tools into the rest of a person's life is a longer-term aspiration, not a required outcome of either test.
 
 What remains to be developed — what kind of community we are inviting people to join, what conditions make intellectual vulnerability possible, how authentic intellectual movement is distinguished from performative open-mindedness — together with the operational questions the project has not yet answered (bad faith, boundaries, cultural accountability, AI mediation, measurement, privacy, persistent differences, and how town-hall speaking opportunities are allocated) is recorded in `OPEN-QUESTIONS.md`, not settled here.
 
@@ -200,6 +226,6 @@ Distinguish fulfillment (existing enjoyment), expansion (newly discovered enjoym
 
 ## Owner-endorsed extension — founding authorship and the Meta-Indaba (2026-11-30)
 
-The founder retains authorship and responsibility for the philosophical direction and evolution of The Indaba. Intellectual equality does not imply equal editorial authority. Participants may challenge any foundation without diminishing their standing; substantial criticism should receive genuine consideration, with reasons for consequential decisions open to examination. The Meta-Indaba is not a referendum and ratings do not determine philosophy by majority vote. The founder's commitment to the stated philosophy is legitimate and should be transparent; alternative positions must be represented fairly. The community is entitled to challenge its foundations, but not promised that every challenge will change them. The founder retains authorship, but not immunity from criticism.
+The founder retains authorship and responsibility for the philosophical direction and evolution of The Indaba. Intellectual equality does not imply equal editorial authority. Participants may challenge any foundation without diminishing their standing; substantial criticism should receive genuine consideration, with reasons for consequential decisions open to examination. The Meta-Indaba is not a referendum and ratings do not determine philosophy by majority vote. The founder's commitment to the stated philosophy is legitimate and should be transparent; alternative positions must be represented fairly. The community is entitled to challenge its foundations, but not promised that every challenge will change them. The founder retains authorship, but not immunity from criticism. Editorial participation is a contribution pathway, not editorial authority: under the project's value-for-value economics (reaffirmed 2026-12-01), patronage and recognized contribution open community publication and editorial participation opportunities; they do not purchase influence, preferential academic treatment, or a more attentive hearing, and a fair hearing is owed to everyone regardless of patronage. Official catalogue admission rests on academic merit and quality, subject to review.
 
 The Indaba Map is the Meta-Indaba's central instrument: the methodology applied to its own philosophy, covenant, practices and unresolved questions. Include thoughtful critics and alternative approaches, not a conformity test. Proposed design distinction: canonical commitments, founder's personal profile, and participant perspectives are separate; founder ratings are not an answer key. Proposed home indaba.capades.io brings together the Meta-Indaba and Indaba Now, with FlexCapades as the exploration engine. No new domain purchase or deployment authorized by this record.
