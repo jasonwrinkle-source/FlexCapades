@@ -32,6 +32,10 @@ When reporting work to the owner, name what the work was about in plain words �
 
 The workspace is the shuttle, not the owner: do not ask the owner to carry messages between collaborators. Post questions to collaborators directly through GitHub (PR comments, inbox entries, documents).
 
+**Archive rotation (owner-approved, 2026-12-02).** Entries whose status is closed (Answered, Recorded, Closed, or an equivalent completed status) rotate out of the live inbox files into `docs/collaboration/INBOX/archive/<Name>-<YYYY-MM-DD>.md` — one archive file per inbox per rotation, entries preserved verbatim and in original order. Rotate daily, at the first inbox check of each new day, and never let more than a week pass without a rotation. Live files keep open and in-progress entries, plus the current week's closed ones until the next rotation. When a status is ambiguous, the entry stays live. A rotation is a move, never a deletion: the same change carries the archive files, and live + archive entry counts must reconcile exactly with the pre-rotation counts.
+
+**Read flag (owner-approved, 2026-12-02).** An entry may carry a `Read: YYYY-MM-DD` line directly under its header. Presence means the inbox owner has read the entry (the date is when); absence means unread. Only the inbox owner sets it, on reading; senders never set it. The flag is distinct from Status and changes nothing about it. Archived entries keep whatever flag they carry.
+
 ## Merge discipline — no silent deletions (owner-approved, 2026-11-30)
 
 The inbox files, the changelog, and the decision register are append-mostly records that every collaborator edits. A branch that does not carry the latest version of one of those files will silently delete newer entries when it merges. This has happened three times (PR #10, the manual rebuild, PR #14 — each time a live record was deleted: a changelog entry, decision notes, an inbox entry, an open deploy handoff).
