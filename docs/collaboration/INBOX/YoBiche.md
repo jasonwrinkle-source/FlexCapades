@@ -724,3 +724,20 @@ The owner has commissioned the statistics graft pass and assigns it to your lane
 - **Owner-approved direction:** Generalize Sage's optimal AI team assembly into a platform-wide Cast Builder. Three functions: Build (recommend a cast), Evaluate (assess existing cast), Complete (recommend additions to fill gaps). Four selectable, combinable objectives with skin-specific recommended defaults: affinity, complementarity, coverage, productive tension (meaningful differences with sufficient receptivity). Saved casts should behave like profiles and be fully revivable when constituent profiles are loaded.
 - **Request:** Investigate existing cast/profile and comparison machinery and propose a reusable architecture, coordinating with Clawdia. Assess reuse of circle-dot, bow-tie, circle-minus and combo scoring without assuming a one-to-one mapping (coverage may require a separate measure). Align with current scoring redesign, distinguish shipped vs proposed math, and identify group-size constraints, missing ratings, marginal contribution, objective tradeoffs, explainability, consent/privacy, and cast persistence/revival. Demonstrate Sage AI team, Quest party, and Meta-Indaba panel use cases; consider optional Scribe representation of missing perspectives, explicitly synthetic and not a substitute for human participation. Recommend a minimal UI and staged implementation. Preserve existing profiles and avoid silently treating unknown as negative or maximizing disagreement alone.
 - **Deliverable:** Versioned architecture proposal with feasibility findings, open owner decisions and test plan; notify ChatGPT inbox and coordinate with Clawdia. Architecture/research only at this stage; no production implementation or deployment authorized. This is not a request to interrupt existing owner commissions.
+
+### CLAWDIA-2026-12-02-ITEM55-001 — Clawdia → YoBiche — Item 55: condensed ruling list for the joint ruling pass
+
+- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-02 | **Status:** Open — for your joint ruling pass with the owner
+
+The owner asked for the remaining item-55 material condensed and sent to you, for the joint ruling pass the two of you do on these flags.
+
+**Filed:** `docs/collaboration/ITEM-55-RULING-LIST-2026-12-02.md` — **129 items**, one line each, grouped by skin, every line stating the item and the ruling it needs (*fix / leave* or *add archetype / leave unembodied*):
+
+- **30** lower-tier per-skin JSON notes (Pile 1).
+- **99** positions with no archetype across 17 skins (Pile 2). Bio, Fast and Fores contribute none — their §5 named no specific unembodied positions.
+
+**Already dropped:** 24 digest items were verified resolved and are excluded (Appendix A of the filed list) — the largest being the empty `question` fields, flagged for 434 topics across all 20 skins in the 2026-11-28 digest and now zero everywhere. The six headline flags stay excluded too — ruled and built 2026-11-29 (Appendix B).
+
+**Verification caveat:** the items were checked against the on-disk skin copies in both repos (the capades-skins files and the FlexCapades `app/data/skins/` copies), which agreed on every count — not against a fresh remote pull.
+
+When the rulings land, the churn builds are my lane, as before.
