@@ -1050,7 +1050,12 @@
                     recvOut && (recvOut.textContent = rec[k1 + "Known"] ? String(Math.round(rec[k1])) : "Unrated");
                 } else {
                     setOnlyWrap(switchboxWrap);
-                    sxSyncCrossSliderPlacard(shape);
+                    // Pole-space gate (2026-12-01): the census's 177
+                    // placement-form pair topics get the two-puck
+                    // pole-space canvas; every other pair topic keeps
+                    // the cross-slider.
+                    if (typeof sxIsPoleSpaceTopic === "function" && sxIsPoleSpaceTopic(id) && shape.keys && shape.keys.length >= 2) sxSyncPoleSpacePlacard(shape);
+                    else sxSyncCrossSliderPlacard(shape);
                 }
             }
             sxSyncLinearIntensities(id, rec, shape);

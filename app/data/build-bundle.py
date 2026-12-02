@@ -54,6 +54,7 @@ parts = [
     "03f-polygon-widgets.js",
     "03f2-switchbox-widget.js",
     "03f3-cross-slider.js",
+    "03f4-polespace-switchbox.js",
     "03e0-map-renderers.js",
     "03e4a-paint-preamble.js",
     "03e4-paint-generator.js",

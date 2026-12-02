@@ -40,6 +40,8 @@ input[type=range]#hotListWidgetIntensity,input[type=range]#hotListWidgetRecInten
 .mark-triangle-readout{display:flex;justify-content:space-around;background:rgba(0,0,0,0.3);padding:3px 6px;border-radius:4px;font-size:10px;color:#cbd5e1;flex-wrap:wrap;gap:4px;}
 .mark-tri-stat b{color:#38bdf8;}
 .mark-switchbox-stage{display:flex;flex-direction:column;align-items:center;gap:6px;}
+/* The pole-space stage (2026-12-01) swaps with the cross-slider host inside the switchbox wrap; author display:flex above would beat the UA [hidden] rule, as it did for the intensity boxes. */
+.mark-switchbox-stage[hidden]{display:none;}
 .mark-switchbox-canvas-box{position:relative;display:flex;align-items:center;justify-content:center;}
 .mark-switchbox-quadrants{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%;font-size:9px;}
 .mark-switchbox-quad{padding:3px 6px;border-radius:4px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;}

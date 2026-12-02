@@ -56,6 +56,14 @@
         }
         function sxSyncCrossSliderPlacard(shape) {
             sxBindCrossSliderPlacard();
+            // A pole-space topic may have used this wrap before this
+            // sync: put the cross-slider host back and the canvas away.
+            var psStage = e.byId("markPoleSpaceStage");
+            if (psStage) psStage.hidden = !0;
+            var csHost = e.byId("markCrossSliderHost");
+            if (csHost) csHost.hidden = !1;
+            var swTitle = e.byId("markSwitchboxTitle");
+            if (swTitle) swTitle.textContent = "Cross Slider";
             if (!sxCrossPlacard) return;
             var cfg = sxCrossSliderConfigFor(Qr, shape);
             sxCrossPlacardKeys = cfg.keys;
@@ -72,6 +80,76 @@
             }
             sxCrossPlacard.first.render();
             sxCrossPlacard.second.render();
+        }
+        // --- Pole-space placard glue (2026-12-01, Phase 1) ---
+        // The two-puck pole-space control for the gated topics of
+        // 03f4: one instance bound once to the restored canvas, re-
+        // pointed at the current topic on every sync, exactly the
+        // cross-slider pair's pattern. Its getters read the live
+        // decoded record; its writes set the flank's two pole values
+        // and its intensity through the placement persister, and a
+        // null write clears that flank through the placement clearer.
+        var sxPoleSpacePlacard = null;
+        var sxPoleSpacePlacardKeys = null;
+        function sxPoleSpacePlacardState(dir) {
+            if (!Qr || !sxPoleSpacePlacardKeys) return null;
+            var rec = sxDecodeTopicStance(Qr, sxActiveProfileId());
+            if (!rec || !rec[dir + "Known"] || !rec[dir] || "object" != typeof rec[dir]) return null;
+            var fs = sxCrossFlankState(rec, dir, sxPoleSpacePlacardKeys);
+            if (!fs) return null;
+            return {
+                v0: sxPoleSpaceClamp(rec[dir][sxPoleSpacePlacardKeys[0]]),
+                v1: sxPoleSpaceClamp(rec[dir][sxPoleSpacePlacardKeys[1]]),
+                intensity: fs.app
+            };
+        }
+        function sxPoleSpacePlacardWrite(dir, value) {
+            if (!Qr || !sxPoleSpacePlacardKeys) return;
+            if (null === value || undefined === value) {
+                if (typeof sxClearAdvocacyReceptivity === "function") sxClearAdvocacyReceptivity(Qr, dir, sxActiveProfileId());
+                return;
+            }
+            var vals = {};
+            vals[sxPoleSpacePlacardKeys[0]] = sxPoleSpaceClamp(value.v0);
+            vals[sxPoleSpacePlacardKeys[1]] = sxPoleSpaceClamp(value.v1);
+            sxPersistAdvocacyReceptivity(Qr, dir, vals, sxPoleSpaceClamp(value.intensity), sxActiveProfileId());
+        }
+        function sxPoleSpacePlacardRelease() {
+            if (Qr) { sxSyncMarkRatings(Qr); sxRequestMapPaint(); }
+        }
+        function sxBindPoleSpacePlacard() {
+            var canvas = e.byId("markPoleSpaceCanvas");
+            if (!canvas || canvas.dataset.bound) return;
+            canvas.dataset.bound = "1";
+            sxPoleSpacePlacard = sxCreatePoleSpaceSwitchbox(canvas, {
+                get: dir => sxPoleSpacePlacardState(dir),
+                onChange: (dir, v) => sxPoleSpacePlacardWrite(dir, v),
+                onRelease: () => sxPoleSpacePlacardRelease(),
+                readout: {
+                    advVal: e.byId("markPoleSpaceAdvVal"),
+                    recVal: e.byId("markPoleSpaceRecVal"),
+                    role: e.byId("markPoleSpaceRole"),
+                    advName: e.byId("markPoleSpaceAdvName"),
+                    recName: e.byId("markPoleSpaceRecName")
+                }
+            });
+        }
+        function sxSyncPoleSpacePlacard(shape) {
+            sxBindPoleSpacePlacard();
+            var stage = e.byId("markPoleSpaceStage");
+            if (stage) stage.hidden = !1;
+            var host = e.byId("markCrossSliderHost");
+            if (host) host.hidden = !0;
+            var title = e.byId("markSwitchboxTitle");
+            if (title) title.textContent = "Switchbox";
+            if (!sxPoleSpacePlacard) return;
+            var cfg = sxCrossSliderConfigFor(Qr, shape);
+            sxPoleSpacePlacardKeys = cfg.keys;
+            sxPoleSpacePlacard.setContext({
+                labels: [cfg.leftLabel, cfg.rightLabel],
+                flankNames: [cfg.firstLabel, cfg.secondLabel]
+            });
+            sxPoleSpacePlacard.render();
         }
         /* Placement intensities for the slider family + switchbox (2026-11-23):
            the canvas widgets carry disc/ring intensity sliders; the linear
@@ -154,6 +232,7 @@
             sxBindHeptadWidget();
             sxBindOctadWidget();
             sxBindCrossSliderPlacard();
+            sxBindPoleSpacePlacard();
             const give = e.byId("markGive"), recv = e.byId("markReceive"), giveOut = e.byId("markGiveOut"), recvOut = e.byId("markReceiveOut");
             if (!give || give.dataset.bound) return;
             give.dataset.bound = "1";
