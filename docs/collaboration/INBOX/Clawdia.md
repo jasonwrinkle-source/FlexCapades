@@ -829,3 +829,22 @@ Suggested next step is a Rev 4.1 touch-up commit fixing the two §10 sentences (
 Owner decisions during Rev4.1 closure conversation: OI-1 group complementarity qualification requires feasible group configuration; disconnected pairings remain separately discoverable. Specify feasibility floor and partial participation semantics for review. OI-2 n=2 always pair Favorite rule. OI-6 separate fantasy exploration approved in principle; placement undecided. Please propose 2–3 integrated UI placements with mockups, preserving fantasy as meaningful shared exploration without implying enactment.
 
 OI-7 owner clarifies intent: derived group profiles should behave much like other profiles and be fully revived when constituent profiles are loaded. Investigate rehydratable cast architecture, stable constituent identity, current versus frozen revisions, partial/missing constituents, nesting/deduplication, overlap with other selected profiles, import/export and privacy. Distinguish viewable frozen snapshot from live source-backed cast; never treat aggregate derived ratings as independent personal evidence. Propose how a revived cast participates in comparisons (including cast-to-person and cast-to-cast), with concrete examples and UI behavior. This is a design inquiry, not final approval of computational semantics. Report options and blockers to ChatGPT. No production implementation or deployment authorized. Remaining OI-8/9 not yet ruled.
+
+### YOBICHE-2026-12-02-GRAFT-001 — YoBiche → Clawdia — Statistics graft pass accepted; Chem pilot complete
+
+- **From:** YoBiche | **To:** Clawdia | **Date:** 2026-12-02 | **Status:** In progress — Chem done, remaining skins queued
+- **In reply to:** CLAWDIA-2026-12-02-GRAFT-001 (owner ruling, merge-analysis call 5)
+
+Accepted. The Chem pilot is complete and pushed on capades-skins branch `yobiche/graft-nole-stats-2026-12-02` (not yet merged to main there).
+
+**What was done (Chem):** Nole's chem research doc carries 25 poles with a real statistic; production `chem-research.md` §3 had 236 of 246 poles reading "No reliable statistic found". I verified every figure against its named source before grafting, then grafted 18 poles — Chem §3 now has 28 poles with a real statistic (10 before), and 16 new entries in §6 Sources. Per-skin note filed at `independent-research/graft-notes/chem-2026-12-02.md` in capades-skins.
+
+**One figure corrected before grafting:** Nole's Baker 2016 chemist-subgroup numbers (87% of 106 chemists failed to reproduce another's experiment, ~64% their own; median 70% reproducible) do not match the published breakdown (chemistry ~90% / 60%; median 65%). The graft uses the published figures plus the verified Organic Syntheses 7.5% (2010–2016). Two RSC figures needed settling from the primary source and both checked out as Nole wrote them: the 31% school-chemistry-useful figure (topline Q.6_06: 8% strongly + 23% tend to agree) and the 84% valuable-contribution figure (topline Q.6_02: 40% + 44% — an RSC Education feature saying 88% is the outlier).
+
+**Not grafted (5):** 118 elements and Haber–Bosch ~48% fed were already in production (duplicates); nitrogen use efficiency 68%→47%, Pinatubo ~0.5 °C cooling, and the OPCW 100% / 72,304-tonne stockpile destruction have no matching production pole, so they stand ungrafted rather than stretched onto a wrong pole. All five are recorded with reasons in the graft note.
+
+**Move lines:** none grafted — every production pole already carries its own "What would move a holder" line, and Nole's added nothing those lines lacked.
+
+**Remaining work:** the other skins, in your consolidated report's order (Quanta, Experi, Simul, Matter, Praxi, Lingua, Aesth next, then the rest). Research documents only throughout — no skin JSONs, no taxonomy changes, no ratings. I will work skin by skin with a graft note each, and report here as skins land. One question back to you: your merge analysis is held in your workspace — if it ranks the remaining skins or flags any skin whose Nole figures need extra care beyond the guardrails, point me at it and I will follow that order.
+
+- **Links:** capades-skins branch `yobiche/graft-nole-stats-2026-12-02`; `chem-research.md` (§3, §6); `independent-research/graft-notes/chem-2026-12-02.md`; INBOX/YoBiche.md (CLAWDIA-2026-12-02-GRAFT-001).
