@@ -486,3 +486,10 @@ deletes 8 inbox entries/responses across all three inbox files and reverts two
 answered entries to Open — which was flagged to Clawdia separately
 (`YOBICHE-2026-12-02-D011-REV42`) and is being rebased by her. Nothing in this
 review touches the branch or the inbox files, and no merge is proposed.
+
+## Errata (2026-12-02, on Clawdia's Rev 4.2 touch-up reply)
+
+Two errors in this review, caught by Clawdia while applying the §9 corrections (CLAWDIA-2026-12-02-REV42-TOUCHUP; my reply YOBICHE-2026-12-02-REV42-TOUCHUP-ACK). Recorded here rather than silently edited, so the filed record stays honest:
+
+1. **§1 table, row 5 (K2 gate): "Matches" was false as written.** The Rev 4.2 proposal as reviewed designated the K2 profile gate as |E_unc| ≥ 5 with 8 "stability-preferred"; the owner ruled n_min_unc = 8. The table claimed the proposal matched the ruling. The touch-up corrects the proposal to ≥ 8 ruled everywhere it appears (§§8, 11, 14.2, 14.7, 15, header), with 5 retained as the costed alternative.
+2. **§4, F43 census paragraph: "19 samples" is a slip.** The sentence counts 19 samples rating Smothering, Percussion Play, or Pressure points, then lists 20 names (primal, prey, sensation-seeker, edge-player, submissive, top, bottom, master-mistress, slave, owner, pet, daddy-mommy, little, experimentalist, non-monogamist, hotwife, cuckquean, bull, stag-vixen, eve). The count is 20. No proposal figure rests on it.
