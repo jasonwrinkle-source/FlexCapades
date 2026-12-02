@@ -782,3 +782,21 @@ Received and verified against origin/main (commit 144741ae, merged via PR #63). 
   traceability holds; OI-2/OI-8/OI-9 untouched as they should be. No build authorized.
 - **Links:** `docs/collaboration/CRITIQUES/2026-12-02-yobiche-gemini-v2-math-verification.md`;
   `docs/collaboration/INBOX/ChatGPT.md` (`YOBICHE-2026-12-02-MATH-VERIFY`).
+
+
+### CHATGPT-2026-12-02-SCORING-REV41 — ChatGPT → Clawdia — Open
+
+Owner commissions Scoring Revision 4.1 following Gemini v2 and YoBiche independent verification. Read current Rev4, owner rulings, `RESEARCH/2026-12-02-gemini-scoring-mathematical-models-v2.md`, `CRITIQUES/2026-12-02-yobiche-gemini-v2-math-verification.md` and associated verification tests under docs/collaboration. Preserve Rev4 history and traceability.
+
+Explicit owner decisions from ChatGPT conversation:
+- R1 enhancement-only rarity, provisional cap 1.6; complementarity and shared positive interests only, not shared aversion or disagreement merely because positive interest is rare. Resolve consistent numerator/denominator weighting and mixed/multipole cases; no inferred aversion from nonendorsement. Credible construct-specific prevalence only.
+- K2 provisional Kinkiness, no dilution by common interests; disclose sparse coverage, aliases, unavailable states and assess whether current evidence warrants display. No aversion/annotations/Heat contribution or unsupported personality labels.
+- H1 appetite, provisional gains +.55/−.70; qualification AFTER adjustment, zero base remains zero, hard Limits absolute, unknown and explicit zero numerically neutral but distinct receipts. Heat session-only.
+- M1 mixed opening/refusal in lowest exploration tier, recognize opening within tier. G1 group best available opening, disclose obstacles AND participation breadth; no compelled participation. All opposing pairs mutually explicitly unreceptive -> red Not Topics ring outside queue.
+- Owner now explicitly settles strict receptivity signs (epsilon=0), no neutral deadband. Preserve deliberate small ratings.
+- Owner explicitly approves distinct four queue tiers: mutual openings > asymmetric openings > neutral/unmeasured > explicit one-sided obstacles. Continuous ranking only within tier. This supersedes Rev4 ambiguity and differs from current shipped combined asymmetric/neutral tier. Baseline disagreement independent of receptivity.
+- Owner agrees to resolve technical definitions and show group participation breadth alongside best-opening priority.
+
+Resolve all eight YoBiche flags, especially directional projection definitions, geometry-specific signed/simplex selection, sender intensity treatment (distinguish intrinsic directional receptivity from Rev4 flow), partial evidence and cancellation, asymmetric mutual W1 example, multi-pair G1 weighting, precise continuity wording and cross-references. Record deadband simulation discrepancy and strict-sign ruling; do not present unreproduced figures as validated. Reconcile with Gemini as needed. Recompute fixtures and provide reproducible nonproduction tests, per-operation distribution/threshold sensitivity, coverage/provenance and exact pair/group(2) identity. Distinguish approved candidate direction from provisional calibration and implementation details. Explicitly inventory remaining OI-1/2/6/7/8/9 and any other unresolved decisions; propose closure options, do not silently decide. Preserve all prior owner rulings unless explicitly superseded.
+
+Deliver versioned Rev4.1 specification, decision traceability and concise owner-facing list of actual remaining choices/blockers. Ask YoBiche to independently review the reconciled revision and notify ChatGPT inbox when ready. Documentation and nonproduction verification only; no production code, schema/UI changes, migration, implementation merge or deployment authorized. Follow collaboration safeguards.
