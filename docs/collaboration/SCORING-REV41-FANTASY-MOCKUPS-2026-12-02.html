@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockups — OI-6 fantasy exploration placements (design inquiry, 2026-12-02)</title>
+<style>
+  body { font-family: sans-serif; background:#eee; color:#222; margin:2em; }
+  .panel { background:#fff; border:2px solid #888; max-width:640px; margin:0 auto 2.5em; padding:1em 1.2em; }
+  .panel h2 { margin-top:0; font-size:1.1em; }
+  .wire { border:1.5px dashed #999; padding:.8em; background:#fafafa; }
+  .bar { border:1px solid #999; padding:.4em .6em; margin:.4em 0; background:#f0f0f0; }
+  .seg { display:inline-block; border:1.5px solid #666; border-radius:50%; width:118px; height:118px; line-height:118px; text-align:center; margin:.3em; vertical-align:top; font-size:.85em; }
+  .fantasy { border-style:dashed; background:repeating-linear-gradient(45deg,#fff,#fff 6px,#eee 6px,#eee 12px); }
+  .row { border-bottom:1px solid #ccc; padding:.35em 0; display:flex; justify-content:space-between; }
+  .tag { border:1px solid #666; border-radius:8px; padding:0 .5em; font-size:.8em; }
+  .note { font-size:.85em; color:#444; }
+  .toggle { border:1px solid #666; padding:.2em .6em; }
+  .toggle.on { background:#ddd; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>OI-6 — Fantasy exploration placements: low-fidelity mockups</h1>
+<p class="note">Design-inquiry wireframes for <b>SCORING-REV41-FANTASY-CAST-DESIGN-2026-12-02.md §3</b>. Not production UI. Shared rules in all three: talk verbs only; no match language or scores; mutual means mutual (one-sided marks are never disclosed); no send/propose/ask affordance. A rating is never consent; a shared fantasy is not a rating of willingness.</p>
+
+<div class="panel">
+  <h2>Panel 1 — Option A: The Fantasy ring (bowtie view, pair selected)</h2>
+  <div class="wire">
+    <div class="bar">Comparing: <b>You</b> with <b>Alex</b> &nbsp;|&nbsp; Skin: Sexcapades</div>
+    <div>
+      <span class="seg">⋈ Communion<br>matches</span>
+      <span class="seg">⊙ Common<br>ground</span>
+      <span class="seg">⊖ Circle Minus<br>disagreement</span>
+      <span class="seg fantasy">Fantasies<br>for conversation</span>
+    </div>
+    <p class="note">Fantasy segment (hatched = its own register, no fill score). Contents, as you see them:</p>
+    <div class="row"><span>Topic: Roleplay scenarios</span><span class="tag">shared curiosity — you both marked this</span></div>
+    <div class="row"><span>Topic: Public play</span><span class="tag">yours — only you see it here</span></div>
+    <div class="row"><span>Topic: Group scenes</span><span class="tag">shared curiosity — opens a discussion topic</span></div>
+    <p class="note">Opening a topic opens its <i>discussion</i> reading (⊙/⊖). Fantasy topics never enter a ⋈ configuration and never appear in session recommendations.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Panel 2 — Option B: The in-profile Fantasies section (profile sheet)</h2>
+  <div class="wire">
+    <div class="bar"><b>Alex</b> — profile &nbsp;|&nbsp; sections: Ratings · Favorites · Limits · <b>Fantasies</b> · Notes</div>
+    <p class="note">Alex's Fantasies section, as Alex sees it (own view):</p>
+    <div class="row"><span>Roleplay scenarios</span><span>share with partners: <span class="toggle on">on</span></span></div>
+    <div class="row"><span>Public play</span><span>share with partners: <span class="toggle">off</span></span></div>
+    <div class="row"><span>Group scenes</span><span>share with partners: <span class="toggle on">on</span></span></div>
+    <p class="note">As <i>you</i> see Alex's section: only the shared topics appear. In a pair view, a door — not a score: “2 shared fantasies →”.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Panel 3 — Option C: The exploration lens (topic list, lens on)</h2>
+  <div class="wire">
+    <div class="bar">Show: <span class="toggle">All</span> <span class="toggle">Matches</span> <span class="toggle on">Fantasies</span> &nbsp;|&nbsp; with: <b>Alex</b></div>
+    <p class="note">Lens state is monochrome — match colouring is fully suppressed while the lens is on, so nothing here reads as a match.</p>
+    <div class="row"><span>Roleplay scenarios</span><span class="tag">shared curiosity · discussion strength shown per topic</span></div>
+    <div class="row"><span>Public play</span><span class="tag">your mark · not disclosed to Alex</span></div>
+    <div class="row"><span>Group scenes</span><span class="tag">shared curiosity · discussion strength shown per topic</span></div>
+    <p class="note">Same topics on the map under the lens. Turning the lens off restores the ordinary view; fantasy topics return to their set-aside state in ⋈.</p>
+  </div>
+</div>
+
+</body>
+</html>
