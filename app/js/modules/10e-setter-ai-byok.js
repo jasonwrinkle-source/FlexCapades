@@ -330,7 +330,7 @@ __sxInit(function initSceneSetterAi() {
       return;
     }
 
-    // Scene consent gate — PER-PROFILE (Jason, 2026-11-28, RULING): the
+    // Agreement/signature gate — PER-PROFILE (Jason, 2026-11-28, RULING): the
     // scene does not play until EACH participant has e-signed ONE OR THE
     // OTHER form — the written guide or the conversation record.
     // Moderation plans are discussions, not scenes, so the gate applies
@@ -451,7 +451,7 @@ __sxInit(function initSceneSetterAi() {
       }
     }
 
-    // Consent-gate hint on the scene Play buttons (per-profile): name who
+    // Signature-gate hint on the scene Play buttons (per-profile): name who
     // still needs to sign and which form each person signed, so the block
     // is never silent. Only when a written guide exists (no guide —
     // nothing to sign, no gate). Sex-only (item 64): other skins never
@@ -892,11 +892,17 @@ __sxInit(function initSceneSetterAi() {
   // discussion plan's timed steps are a third thing e-signed, to confirm
   // they were reviewed). Both documents are signed only at the end of
   // the conversation (see the gating below), but they attest different things.
-  // NOTE (Jason, 2026-11-28): the playback gate (all signatures before
-  // Sentinel plays the scene) was NOT his requirement — it "might be
-  // good" but was not the point. No gate is implemented here; the Play
-  // buttons are ungated. The core requirement is the e-sign covering
-  // the timings, not the gate.
+  // NOTE (Jason, 2026-11-28): in the conversation this comment first
+  // recorded, the playback gate was not the point — the core
+  // requirement was the e-sign covering the timings. The gate was then
+  // implemented under his per-profile ruling (see the agreement/
+  // signature gate at negGuideSceneUnlockState): for the Sex skin, the
+  // scene does not play until EACH participant has e-signed one or the
+  // other form. A signature attests agreement with the guide and that
+  // adequate discussion time was given — never consent to any act.
+  // Ongoing consent during play is not verifiable in code; it lives in
+  // the safeword/stop mechanism and the room, not in this gate, and the
+  // gate's existence must never be read as covering it.
   function negGuideSignatureStatement(isPlan) {
     if (isPlan) return "By signing, I confirm that adequate time was given to discuss the aspects of the dry, precise written document, and that the timings of the verbal conversation (the timed steps in this document) were gone over, following this discussion plan.";
     return setterIsModeration()
@@ -990,7 +996,7 @@ __sxInit(function initSceneSetterAi() {
       refreshNegGuideSignatures();
     }
   }
-  // Scene consent gate — PER-PROFILE (Jason, 2026-11-28, RULING,
+  // Agreement/signature gate — PER-PROFILE (Jason, 2026-11-28, RULING,
   // supersedes the earlier per-form OR gate): EACH participant must have
   // signed ONE OR THE OTHER form — the written guide (form 1) OR the
   // conversation record (form 2: conversation-time attestation + the
@@ -1353,6 +1359,15 @@ __sxInit(function initSceneSetterAi() {
     stmt.textContent = opts.statement;
     stmt.style.cssText = "font-size: 12px; color: #cbd5e1; margin: 0 0 10px 0;";
     container.appendChild(stmt);
+    // Signing is not consent (philosophy Ruling 10; Active Queue item
+    // 69): stated on both forms at the point of signing. A signature
+    // records agreement with the guide; consent to acts is separate,
+    // and during play it stays live, specific, and revocable through
+    // the safeword/stop mechanism — the gate never covers it.
+    var notConsent = document.createElement("p");
+    notConsent.textContent = "Signing records agreement with this guide. It is not consent to any act. Consent during play must remain live, specific, and revocable at any time, through the safewords and stop signals in the guide and in the room.";
+    notConsent.style.cssText = "font-size: 11px; color: #94a3b8; margin: 0 0 10px 0;";
+    container.appendChild(notConsent);
     if (!names.length) {
       var empty = document.createElement("p");
       empty.textContent = "Select two profiles in Scene Setter to sign.";
