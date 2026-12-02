@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="234" fill="none" stroke="#84cc16" stroke-width="13" opacity="0.9"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#d9f99d" stroke-width="2" opacity="0.35"/>
+
+  <!-- a web of mutually supporting beliefs: six nodes around a centre -->
+  <path d="M351 256 L303 338 L209 338 L161 256 L209 174 L303 174 Z" fill="none" stroke="#d9f99d" stroke-width="5"/>
+  <path d="M256 256 L351 256 M256 256 L303 338 M256 256 L209 338 M256 256 L161 256 M256 256 L209 174 M256 256 L303 174" fill="none" stroke="#d9f99d" stroke-width="5"/>
+  <circle cx="351" cy="256" r="9" fill="#d9f99d"/>
+  <circle cx="303" cy="338" r="9" fill="#d9f99d"/>
+  <circle cx="209" cy="338" r="9" fill="#d9f99d"/>
+  <circle cx="161" cy="256" r="9" fill="#d9f99d"/>
+  <circle cx="209" cy="174" r="9" fill="#d9f99d"/>
+  <circle cx="303" cy="174" r="9" fill="#d9f99d"/>
+  <circle cx="256" cy="256" r="12" fill="#84cc16"/>
+
+</svg>

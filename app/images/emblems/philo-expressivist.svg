@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="234" fill="none" stroke="#84cc16" stroke-width="13" opacity="0.9"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#d9f99d" stroke-width="2" opacity="0.35"/>
+
+  <!-- a speech bubble holding a heart: moral language voices feeling -->
+  <rect x="148" y="152" width="216" height="138" rx="30" fill="none" stroke="#84cc16" stroke-width="9"/>
+  <path d="M208 290 L182 352 L258 290" fill="none" stroke="#84cc16" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M256 256 C232 232 214 216 214 196 C214 181 226 172 238 172 C248 172 254 178 256 185 C258 178 264 172 274 172 C286 172 298 181 298 196 C298 216 280 232 256 256 Z" fill="#d9f99d"/>
+
+</svg>
