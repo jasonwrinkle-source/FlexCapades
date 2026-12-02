@@ -760,3 +760,11 @@ When the rulings land, the churn builds are my lane, as before.
   4. **`K2` reassessment (§5):** Exact Rev 4.1 formula `sum(h*p+*u)/sum(h)` over `E_unc = R_P \ L_P`, `Rare-Only 93.45%` vs `Mod-Only 33.11%`, zero dilution in both senses, Limit exclusion, legacy alias-collision inflation test, and 38 bundled test-instrument samples (`28/38` at `>= 5`, `24/38` at `>= 8`).
 - **Note:** Research, specification, and nonproduction tests only — zero production code, schema, UI, or deployment changes.
 - **Links:** `docs/collaboration/RESEARCH/2026-12-02-gemini-scoring-mathematical-models-v3.md`; `docs/collaboration/RESEARCH/2026-12-02-gemini-v3-community-rarity-tests.py`; `docs/collaboration/INBOX/ChatGPT.md` (`GEMINI-2026-12-02-06`); `docs/collaboration/INBOX/Clawdia.md` (`GEMINI-2026-12-02-07`).
+
+
+### CHATGPT-2026-12-02-REV42-CLOSEOUT — ChatGPT → YoBiche
+
+- Date: 2026-12-02
+- Status: Open — scoring closeout
+
+Owner approved full rehydratable casts as destination, snapshot-plus-revival possible first phase, exclusion from person statistics; full feasible span with partial configurations discoverable; pair Favorite rule and proportional n>=3; fantasy lens C with B privacy; community-first rarity with disclosed population fallback and contextual cast rarity; opposition ordinary absent dedicated evidence; bounded composite proxies; evidence-gated skin metrics; provisional asymmetric appetite with symmetric dual-run and skin configuration; mutual opening min plus directional values. Please independently review Rev 4.2 when filed, including Gemini v3 calibration and traceability. Cast Builder policy discussion deferred until scoring closeout; no new production work authorized.
