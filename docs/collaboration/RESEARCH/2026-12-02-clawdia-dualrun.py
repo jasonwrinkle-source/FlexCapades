@@ -18,7 +18,7 @@ Implements:
     (a) Rev 4.1 R1 over the 20 live Joyal topics, CAP 1.6;
     (b) Rev 4.2 waterfall: Tier-2 Q1 rank weights over the audited FetLife
         mapping (direct normalized matches + 4 lexical synonyms, rho_T2=0.75),
-        Tier-3 R1 fallback at rho_T3=0.50 for unmapped live Joyal topics;
+        Tier-3 R1 fallback at rho_T3=0.25 (ruled 2026-12-02; was 0.50 provisional) for unmapped live Joyal topics;
     (c) (b) with CAP 1.40 and CAP 1.80.
   * Tau sensitivity on the NEW engine: qualification flip rates at
     tau in {0.05, 0.15} vs 0.10, per operation, over all pair-topic instances.
@@ -533,7 +533,7 @@ def rarity_arm(sex):
         q = (less + 0.5 * ties) / M
         qu = min(0.5, q + 1.645 * math.sqrt(q * (1 - q) / (M + 20)))
         return (max(0.0, 0.5 - qu) / 0.5) ** 1.5
-    def waterfall(cap, rho2=0.75, rho3=0.50):
+    def waterfall(cap, rho2=0.75, rho3=0.25):  # touch-up: rho_T3 ruled 0.25 (was provisional 0.50)
         out = {}
         for tid, t in topics.items():
             name = t["name"]
@@ -727,12 +727,12 @@ FLAGS = [
  "OLD ENGINE — Heat: bundled samples carry no Heat; all old quantities are computed at Heat 0 (epsilon=1, stance threshold 35). Heat-dependent behaviors (promotion, teasers, shed floor) do not affect the headline means computed here beyond epsilon.",
  "OLD ENGINE — Debate KF intensity for give/receive topics uses placement/seeded intensity where present and 0 where unknown (per sxDebateFactor's documented 0-on-unknown), which zeroes many flank-topic Debate KF entries; Debate MS (= feud) is unaffected.",
  "NEW ENGINE — marks: bundled sample payloads carry marks for only 2 of 38 Sexcapades samples (annotations/lists/fantasyOnly/alreadyTried) and none on the other 24 skins, so Favorite x1.25, limits and fantasy set-aside are implemented in full but almost never fire on this data. No scope information beyond node-id annotations exists in samples; scope resolution is topic -> subcategory -> category over those node ids.",
- "NEW ENGINE — poleReading: only 28 of ~1,900 topics declare one. Default used where undeclared: 'complement' (all ordered i!=j pole pairs compatible except declared poleEnemies, which are empty arrays on every topic checked). 'same' topics: cross = 0. The diagonal (placement flows) is never edge-gated (§4.5).",
+ "NEW ENGINE — poleReading: only 30 of ~1,900 topics declare one on the 370-parse (28 'complement', 2 'same'; 33 on the full parse, including 3 parentTopics). Default used where undeclared: 'complement' (all ordered i!=j pole pairs compatible except declared poleEnemies, which are empty arrays on every topic checked). 'same' topics: cross = 0. The diagonal (placement flows) is never edge-gated (§4.5).",
  "NEW ENGINE — placement flow relevance factor reads the sender's advocacy intensity and the receiver's receptivity intensity; a missing intensity on either makes that flow unavailable (Ruling 14). Pole-vector bowtie relevance uses seeded intensities (signed largest-|value| pole, Groundwork §4).",
  "NEW ENGINE — odot/ominus signed components for placement topics are the advocacy poles known to both sides (receptivity is not a position; §4.4's advocacy-only rule is extended to odot, whose F18 reading uses the pole affinities). Bare numbers contribute give+receive components; generic pole maps contribute their pole keys.",
  "NEW ENGINE — rarity: rar(t)=1 in all pair aggregates (Proposal §3.3: no credible per-topic data is wired into the pair run; rarity is costed separately in the rarity arm). Favorite scope is the data's node-id annotations only.",
  "HIERARCHY SHARES: computed from each skin JSON's own category tree exactly as sxTopicShares is documented (branch = category; parents = subcategories plus each direct topic as its own parent). No ambiguity was found; no substitute tree was needed.",
- "RARITY ARM — Joyal n: the prevalence block carries percentages only; n=1516 is taken from Gemini v3 §2.1's audit of the same block (Joyal et al. 2015). R1 in arm (a) is undamped (Rev 4.1 configuration, rho=1); the waterfall's Tier-3 fallback damps by rho_T3=0.50 per Gemini v3 §3.1.",
+ "RARITY ARM — Joyal n: the prevalence block carries percentages only; n=1516 is taken from Gemini v3 §2.1's audit of the same block (Joyal et al. 2015). R1 in arm (a) is undamped (Rev 4.1 configuration, rho=1); the waterfall's Tier-3 fallback damps by rho_T3=0.25 (ruled 2026-12-02; Gemini v3 §7A corrected).",
  "RARITY ARM — FetLife direct mapping: exact name match gives only 197/370; Gemini's 215 'direct' matches are reproduced only under case/punctuation-normalized name matching (216, which already includes Crossdressing -> Cross-Dressing). This calculator uses normalized direct matching plus the remaining synonyms, reaching the same audited M=219 by a slightly different split (216 direct + 3 synonyms vs Gemini's stated 215 + 4). See the rarity section.",
 ]
 
@@ -794,20 +794,23 @@ def write_report(R):
         L.append(f"- MS median shift (new − old, median across skins), {op}: {d:+.1f} points.")
     L.append("- Biggest mover: ⊖ (disagreement). Old Debate MS is a weighted mean of per-topic "
              "feud over all shared topics (medians 0-19% across skins); new MS_⊖ is the breadth "
-             "of topics with real opposition (medians 14-57%) — the two are different quantities "
+             "of topics with real opposition (medians 14-57% over the 23 skins where opposition "
+             "exists; Discourse and Meta-Indaba read 0.0%) — the two are different quantities "
              "and the new one reads far higher almost everywhere.")
     L.append("- Second mover: ⋈ on stance skins. New ⋈ reads only placement flows and pole-vector "
              "crosses, so on skins whose samples' receptivity runs at ~0.35-0.45 of advocacy "
-             "(the archetype authoring ratio) FS_⋈ collapses to ~11-15% and MS_⋈ ranges from "
-             "0% (Fores, Voca medians) to 87% (Praxi) — versus old Play MS medians of 40-61% on "
+             "(the archetype authoring ratio) FS_⋈ collapses to ~11-32% and MS_⋈ ranges from "
+             "0% (Fores, Voca medians) to 87% (Praxi) — versus old Play MS medians of 40-73% on "
              "the same skins, which were carried by the agreement path. On the activity skins "
-             "(Dance, Quest, Sex) new MS_⋈ instead reads 70-75%, above old Play MS.")
-    L.append("- ⊙ moves least: new MS_⊙ medians (74-100%) sit near old Parlay MS (75-95%), "
+             "(Dance, Quest, Sex) new MS_⋈ instead reads 70-75% — above old Play MS for Dance "
+             "(71.3 vs 61.7) and Quest (74.7 vs 50.4) only; Sex reads 70.3 against an old 84.4.")
+    L.append("- ⊙ moves least: new MS_⊙ medians (70-100%) sit near old Parlay MS (75-92%), "
              "because both count shared negatives as ground; the sign gate removes only "
              "opposite-sign components. Charted: new >= old on most skins (any stored rating, "
              "including explicit 0, is evidence; the old ratedE test required a flank to clear "
-             "Heat-ε), with Sexcapades the exception at the median (its two real-user samples "
-             "pull the old weighted mean up via flag sums).")
+             "Heat-ε), with three exceptions at the median — Sexcapades (12.2% vs 14.2%; its two "
+             "real-user samples pull the old weighted mean up via flag sums), Philos (98.3% vs "
+             "99.0%) and Polis (95.5% vs 95.9%).")
     L.append("\n## τ sensitivity (new engine)\n")
     L.append("Instance = one comparable pair-topic strength for an operation. A flip = the "
              "instance's qualification state at the stated τ differs from its state at "

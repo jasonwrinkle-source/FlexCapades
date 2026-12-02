@@ -15,6 +15,10 @@ Rational fixtures are checked in exact fractions; transcendentals at full double
 precision against the printed 4-decimal values. Judgement items print as FLAG.
 This script is the author's own recomputation for Rev 4.1; it does not reuse
 YoBiche's test file (hers is the independent check on Gemini v2).
+Rev 4.2 touch-up (2026-12-02, on YoBiche's independent verification
+YOBICHE-2026-12-02-REV42-VERIFICATION): RHO3 0.50 -> 0.25 (ruled), F48(c)
+1.2353 -> 1.1177, the F43 census re-run on the full 382-parse (walkids2 now
+includes parentTopics), and the parentTopics share rule pinned (grouped).
 """
 import json, math, random, sys
 from fractions import Fraction as Fr
@@ -662,7 +666,7 @@ def u_Q1(c):
     qu = min(0.5, q + 1.645 * math.sqrt(q * (1 - q) / (MM + 20)))
     if qu >= 0.5: return 0.0, q, qu
     return ((0.5 - qu) / 0.5) ** 1.5, q, qu
-RHO2, RHO3 = 0.75, 0.50
+RHO2, RHO3 = 0.75, 0.25  # touch-up: rho_T3 ruled 0.25 (was provisional 0.50)
 def u_R1_of(phat, neff=1516):
     return math.tanh(max(0.0, logit(PREF) - logit(p_upper(phat, neff)[1])) / S)
 u_map, tier_map = {}, {}
@@ -684,7 +688,8 @@ print(f"  info Tier2 u>0={n_t2}, waterfall u>0={n_unc}, covered={len(u_map)} "
 check("F48(b) Retifism rar (Tier 2 max)", rar42("Retifism"), 1.4404)
 check("F48(a) Crossdressing rar (community overrules population)", rar42("Crossdressing"), 1.0000, tol=1e-9)
 check("F48(a) Crossdressing R1-alone counterfactual", rar_R1(p_upper(0.084, 1516)[1]), 1.4445)
-check("F48(c) Watersports rar (Tier 3 fallback)", rar42("Watersports"), 1.2353)
+check("F48(c) Watersports rar (Tier 3 fallback)", rar42("Watersports"), 1.1177)
+check("F48(c) Heels & boots rar (Tier 3 composite alias)", rar42("Heels & boots"), 1.0562)
 check("F48(c) Watersports tier", float(tier_map.get("Watersports", 0)), 3.0, tol=0.5)
 check("waterfall Tier 2 mapped count", float(MM), 226.0, tol=0.5)
 check("waterfall Tier 2 u>0 count", float(n_t2), 101.0, tol=0.5)
@@ -762,6 +767,8 @@ k_mo_u, _ = k2_of({n: 100 for n in mod5}, u_map)
 k_mo_s, _ = k2_of({n: 100 for n in mod5}, u_map, weights=share)
 print(f"  info Mod-Only (median-u 5) K2: uniform-h={k_mo_u}, share-h={k_mo_s} (Gemini v3 prints 33.11 for its moderate set)")
 check("F43 Rare-Only K2 (share-h)", k_ro_s, 93.94, tol=5e-3)
+check("F43 Rare-Only K2 (uniform-h, full parse)", k_ro_u, 93.64, tol=5e-3)
+check("F43 Mod-Only K2 (share-h)", k_mo_s, 29.8756, tol=5e-3)  # prints 29.9% at 1dp
 proxy7 = ["Bathroom Use Control", "Watersports", "Permission rituals", "Public Play",
           "Solitude", "Formal etiquette", "Creature fantasy"]
 t2u = {n: (u_map[n] if tier_map.get(n) == 2 else 0.0) for n in proxy7}
@@ -783,12 +790,15 @@ check("F43 zero-penalty sense 1 (raise common)", kb1, kb0, tol=1e-9)
 broad3 = {n: r for n, r in broad.items() if u_map.get(n, 0.0) > 0}
 kb2, _ = k2_of(broad3, u_map, weights=share)
 check("F43 zero-penalty sense 2 (drop common)", kb2, kb0, tol=1e-9)
+check("F43 Broad K2 (share-h)", kb0, 26.55, tol=5e-3)
 # 38-sample census under the waterfall (limits not carried in sample payloads; noted in proposal)
 name_by_id = {}
 def walkids2(x):
+    # touch-up: walk parentTopics too — the full 382-parse (was topics-only, 370)
     if isinstance(x, dict):
-        if isinstance(x.get("topics"), list):
-            for t in x["topics"]: name_by_id[t["id"]] = t["name"]
+        for key in ("topics", "parentTopics"):
+            if isinstance(x.get(key), list):
+                for t in x[key]: name_by_id[t["id"]] = t["name"]
         for v in x.values(): walkids2(v)
     elif isinstance(x, list):
         for v in x: walkids2(v)
@@ -803,12 +813,16 @@ ge5 = sum(1 for n, _ in census if n >= 5); ge8 = sum(1 for n, _ in census if n >
 mx = max(n for n, _ in census)
 gated = sorted(k for n, k in census if n >= 5 and k is not None)
 med = gated[len(gated)//2] if gated else None
+med_mm = (gated[len(gated)//2 - 1] + gated[len(gated)//2]) / 2 if gated else None
 print(f"  info census: |E_unc|>=5 -> {ge5}/38, >=8 -> {ge8}/38, max={mx}; gated K2 range "
-      f"{gated[0] if gated else None}..{gated[-1] if gated else None}, median {med}")
-check("F43 census |E_unc|>=5", float(ge5), 28.0, tol=0.5)
+      f"{gated[0] if gated else None}..{gated[-1] if gated else None}, median {med} (mean-of-middles {med_mm})")
+check("F43 census |E_unc|>=5", float(ge5), 30.0, tol=0.5)
 check("F43 census |E_unc|>=8", float(ge8), 27.0, tol=0.5)
-check("F43 census max |E_unc|", float(mx), 106.0, tol=0.5)
-print(f"  info (Gemini v3 waterfall row: >=5 28/38, >=8 27/38, max 106; T2*-only >=8 24/38)")
+check("F43 census max |E_unc|", float(mx), 109.0, tol=0.5)
+check("F43 census gated K2 min", gated[0], 2.9, tol=0.05)
+check("F43 census gated K2 max", gated[-1], 37.4, tol=0.05)
+check("F43 census gated K2 median (mean-of-middles)", med_mm, 8.06, tol=0.05)
+print(f"  info (Gemini v3 waterfall row on his 370-parse: >=5 28/38, >=8 27/38, max 106; T2*-only >=8 24/38)")
 
 # ---- I.6 Appetite dual-run: H1 asymmetric (.55/.70) vs symmetric (.55/.55) over the costed corpus
 corpus = [(nm, s, ag, ar) for (nm, s, (ag, ar), *_rest) in table31 if s > 0]
