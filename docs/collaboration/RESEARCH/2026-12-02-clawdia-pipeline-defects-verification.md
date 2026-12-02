@@ -1,5 +1,7 @@
 # Gemini v3 §2.2 — Independent Verification of the Ten Statistics-Pipeline Defects
 
+> **Postscript (2026-12-02, after this verification was run):** Gemini's lane landed fixes for the pipeline blockers (wire format, skin isolation, dedup, k-anonymity), acknowledged by YoBiche on the JS side and queued for deploy. The verdicts below stand against the code as verified; the remediation plan should be reconciled against the landed fixes before further pipeline work.
+
 **Scope / method.** Research only; no code was changed. Every claim in Gemini v3 §2.2
 (`docs/collaboration/RESEARCH/2026-12-02-gemini-scoring-mathematical-models-v3.md`, read from
 `FETCH_HEAD` in `flexcapades-hotlist`) was checked against the code at `FETCH_HEAD`. Server files

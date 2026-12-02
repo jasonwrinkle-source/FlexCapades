@@ -64,6 +64,14 @@ Full report: `RESEARCH/2026-12-02-clawdia-pipeline-defects-verification.md`
 - **11th housekeeping item confirmed:** `$TOPIC_TOTAL = 404` hardcoded in
   completion.php and rung_times.php (stale against the 382-topic catalog
   and skin-blind for the other 24 skins).
+- **Postscript (same day, after the verification was run):** Gemini's
+  lane landed fixes for the pipeline blockers — wire format, skin
+  isolation, dedup, k-anonymity (commit "Fix self-collected survey
+  statistics pipeline blockers", 2026-12-02) — and YoBiche acknowledged
+  the JS side as verified, queued for the next deploy. The verdicts above
+  stand against the code as verified; the remediation plan must be
+  reconciled against the landed fixes before any further pipeline work,
+  and §6 item 5 below is correspondingly part-done in another lane.
 - **Prioritized remediation (P1–P11 in the report).** Top three: (P1)
   replace the Base64URL binary token with a versioned JSON payload keyed
   by stable canonical `topic_id` — the prerequisite for defects 3–5;
