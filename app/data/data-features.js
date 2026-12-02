@@ -3060,7 +3060,7 @@ __sxInit(function initSceneSetterAi() {
       // ruling, 2026-11-29): Setter designs under a lens, Scribe
       // authors under it by default.
       var setterOp = typeof window.__sxSetterOperation === "function" ? window.__sxSetterOperation() : "";
-      var setterOpName = { cross: "Communion", straight: "Common ground", minus: ids.length >= 3 ? "Polylectic" : "Indaba", full_arc: "Full arc" }[setterOp] || "";
+      var setterOpName = { cross: "Communion", straight: "Common ground", minus: "Circle Minus", full_arc: "Full arc" }[setterOp] || "";
       if (setterOpName) origin = origin + " · " + setterOpName;
       if (typeof window.__sxSendGuideToScribe !== "function" || !window.__sxSendGuideToScribe(ids, text, origin, setterOp)) {
         if (guideStatus) guideStatus.textContent = "Could not open Scribe with this guide.";

@@ -105,7 +105,7 @@
                        fix, 2026-10-30): the SAME construction as the
                        Play group entries directly above, with the
                        Straight Match as basis instead of the
-                       Krossmatch. Member totals and table sums come
+                       Cross match. Member totals and table sums come
                        from each member's own topic data through
                        Parlay's OWN for-now table (sxParlayTableFlags:
                        Favorite 1 + Tried 1 + Fantasy 1 (full 1),
@@ -536,7 +536,7 @@
             if (!pair || !pair.straight) return { outer: null, inner: null };
             /* Parlay KF / Parlay MS (six-scores provisional build,
                2026-10-30): the Play formulas with the STRAIGHT match
-               as basis instead of the Krossmatch, on Parlay's OWN
+               as basis instead of the Cross match, on Parlay's OWN
                for-now table (sxParlayTableFlags: Favorite 1, Tried 1, Fantasy 1
                FULL). GROUND x FIT, as for Play: marks and
                fit existence determine the ground; the signed fit

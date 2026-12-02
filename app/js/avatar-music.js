@@ -56,7 +56,7 @@
     "layout-editor":   { slug: null, label: "Layout editor" },
     "about":           { slug: "the-explainer/e1/explainer-fixed-cut.mp3", label: "About" },
     /* match-bowtie live via the active match tab; match-circledot GAP by design; ring rows still reserved */
-    "match-bowtie":    { slug: "the-explainer/e1/verse-cast-compare.mp3", label: "Krossmatch" },
+    "match-bowtie":    { slug: "the-explainer/e1/verse-cast-compare.mp3", label: "Cross Match" },
     "match-circledot": { slug: null, label: "Straight Talk" },
     "match-circleminus": { slug: null, label: "Circle minus" },
     "ring-hot-topics": { slug: null, label: "Hot Topics" },

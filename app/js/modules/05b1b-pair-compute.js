@@ -49,7 +49,7 @@
                    provisional build, 2026-10-30). GROUND x FIT: marks
                    and whether something has a fit determine the
                    ground; the ground is multiplied by the TYPE of
-                   fit, positive or negative. Krossmatch fits, normed
+                   fit, positive or negative. Cross match fits, normed
                    by 100 to profile scale: give-fit = my give x your
                    receive / 100, receive-fit = my receive x your give
                    / 100, each in [-100, 100]; a direction with an

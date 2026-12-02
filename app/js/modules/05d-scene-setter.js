@@ -319,7 +319,7 @@
         // AI conversation guides (framing + timed-plan format); the
         // deterministic negotiation guide document is the record and
         // stays invariant. Defaults preserve the historical frames -
-        // play genre runs Communion, moderation runs Indaba - so a
+        // play genre runs Communion, moderation runs Circle Minus - so a
         // cast that never touches the chooser gets byte-identical
         // prompts: the framing section is only added, and the format
         // only swapped, for a non-default operation.
@@ -577,7 +577,7 @@
             const op = sxSetterOperation(ids), radio = field.querySelector(`input[name="setterOperation"][value="${op}"]`);
             if (radio) radio.checked = true;
             const minusLabel = e.byId("setterOpMinusLabel");
-            if (minusLabel) minusLabel.textContent = `${ids.length >= 3 ? "Polylectic" : "Indaba"} (⊖)`;
+            if (minusLabel) minusLabel.textContent = "Circle Minus (⊖)";
             const exp = e.byId("setterOperationExpectation");
             if (exp) exp.textContent = sxOperationExpectationText(op, ids.length);
         }

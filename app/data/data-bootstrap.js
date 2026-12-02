@@ -25718,13 +25718,26 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                     giveLabel.innerHTML = "";
                     const poleBox = document.createElement("div");
                     poleBox.className = "mark-trilinear-poles";
-                    const triParts = [shape.labels[0] || "", shape.labels[1] || "", shape.labels[2] || ""];
+                    // Two-pole line topics (the strict-opposites class
+                    // converted under WIDGET-001) carry exactly two
+                    // labels: they belong at the line's ends, with the
+                    // centre left blank — not centre + right.
+                    const twoPoleLine = Boolean(shape.labels && shape.labels.length === 2);
+                    const triParts = twoPoleLine
+                        ? [shape.labels[0] || "", "", shape.labels[1] || ""]
+                        : [shape.labels[0] || "", shape.labels[1] || "", shape.labels[2] || ""];
+                    const triKeys = twoPoleLine
+                        ? [(shape.poleKeys && shape.poleKeys[0]) || (shape.keys && shape.keys[0]),
+                           null,
+                           (shape.poleKeys && shape.poleKeys[1]) || (shape.keys && shape.keys[1])]
+                        : null;
                     const poleClasses = ["tri-pole-left", "tri-pole-center", "tri-pole-right"];
                     triParts.forEach((p, i) => {
                         const sp = document.createElement("span");
                         sp.className = `mark-trilinear-pole ${poleClasses[i]}`;
                         sp.textContent = p;
-                        sxSetPoleTip(sp, id, (shape.poleKeys && shape.poleKeys[i]) || (shape.keys && shape.keys[i]));
+                        sxSetPoleTip(sp, id, triKeys ? triKeys[i]
+                            : ((shape.poleKeys && shape.poleKeys[i]) || (shape.keys && shape.keys[i])));
                         poleBox.appendChild(sp);
                     });
                     giveLabel.appendChild(poleBox);
@@ -31189,7 +31202,7 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
             var T = (typeof window !== "undefined" && window.__SX_TERMS) || null;
             var v = T && T[key];
             if (typeof v === "string" && v) return v;
-            var fallback = { krossmatch: "Krossmatch", kinkFactor: "Kink Factor", playMode: "Play", parlayMode: "Parlay", conversationMode: "Conversation", playMS: "Play MS", playKF: "Play KF", parlayMS: "Parlay MS", parlayKF: "Parlay KF", debateMS: "Debate MS", debateKF: "Debate Kink Factor", getRatings: "Hot list · KinkTest · BDSMtest · Yes / No / Maybe · FetLife", heatMax: "Horndog", heatMin: "Turned off" };
+            var fallback = { krossmatch: "Cross Match", kinkFactor: "Kink Factor", playMode: "Play", parlayMode: "Parlay", conversationMode: "Conversation", playMS: "Play MS", playKF: "Play KF", parlayMS: "Parlay MS", parlayKF: "Parlay KF", debateMS: "Difference Score", debateKF: "Difference Factor", getRatings: "Hot list · KinkTest · BDSMtest · Yes / No / Maybe · FetLife", heatMax: "Horndog", heatMin: "Turned off" };
             return fallback[key] || key;
         }
         window.sxTerm = sxTerm;
@@ -32048,7 +32061,7 @@ var sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countC
                    provisional build, 2026-10-30). GROUND x FIT: marks
                    and whether something has a fit determine the
                    ground; the ground is multiplied by the TYPE of
-                   fit, positive or negative. Krossmatch fits, normed
+                   fit, positive or negative. Cross match fits, normed
                    by 100 to profile scale: give-fit = my give x your
                    receive / 100, receive-fit = my receive x your give
                    / 100, each in [-100, 100]; a direction with an
@@ -32586,7 +32599,7 @@ var sxCatalogCache = null;
                        fix, 2026-10-30): the SAME construction as the
                        Play group entries directly above, with the
                        Straight Match as basis instead of the
-                       Krossmatch. Member totals and table sums come
+                       Cross match. Member totals and table sums come
                        from each member's own topic data through
                        Parlay's OWN for-now table (sxParlayTableFlags:
                        Favorite 1 + Tried 1 + Fantasy 1 (full 1),
@@ -33017,7 +33030,7 @@ var sxShareCache = null;
             if (!pair || !pair.straight) return { outer: null, inner: null };
             /* Parlay KF / Parlay MS (six-scores provisional build,
                2026-10-30): the Play formulas with the STRAIGHT match
-               as basis instead of the Krossmatch, on Parlay's OWN
+               as basis instead of the Cross match, on Parlay's OWN
                for-now table (sxParlayTableFlags: Favorite 1, Tried 1, Fantasy 1
                FULL). GROUND x FIT, as for Play: marks and
                fit existence determine the ground; the signed fit
@@ -33992,7 +34005,7 @@ var sxScribeTargets = {
         // knows what a choice will produce before picking it
         // (2026-11-29, Jason's ruling).
         function sxOperationExpectationText(op, castCount) {
-            const minusName = castCount >= 3 ? "Polylectic" : "Indaba";
+            const minusName = "Circle Minus";
             return {
                 cross: "Communion (⋈) — built from the connection between the profiles: complementary fits and shared ground, woven together.",
                 straight: "Common ground (⊙) — only the overlap: what every profile holds in common, sequenced to discover agreement.",
@@ -34107,10 +34120,10 @@ var sxScribeTargets = {
             const curCountText = f && f.budgeted && f.totalCurious > f.curious.length
                 ? `Top ${f.curious.length} of ${f.totalCurious} curious`
                 : `${f.curious.length} curious`;
-            const opLabel = s ? "" : "full_arc" === scribeOperation ? "Full arc (⋈⊙⊖)" : "minus" === scribeOperation ? (o.length >= 3 ? "Polylectic (⊖)" : "Indaba (⊖)") : "straight" === scribeOperation ? "Common ground (⊙)" : "Communion (⋈)";
+            const opLabel = s ? "" : "full_arc" === scribeOperation ? "Full arc (⋈⊙⊖)" : "minus" === scribeOperation ? "Circle Minus (⊖)" : "straight" === scribeOperation ? "Common ground (⊙)" : "Communion (⋈)";
             n(e.byId("sceneBriefMeta"), `<span>${sxEscapeHtmlText(b)}</span>${opLabel ? `<span>${sxEscapeHtmlText(opLabel)}</span>` : ""}<span>${u ? (isDisc ? "Informed discussion" : targetInfo.storyMeta) : `${k} play guide`}</span><span>Target ${sxEscapeHtmlText(scribeLengthValue)} ${unitWord(scribeLengthValue, scribeLengthUnit)} · ${sxEscapeHtmlText("detailed" === scribeDetailLevel ? "high detail" : "concise" === scribeDetailLevel ? "concise" : "balanced detail")}</span>${s ? "" : `<span>Cast ${sxWriterLeniency}</span>`}<span>${estCountText}</span><span>${curCountText}</span>${g.length ? `<span>${g.length} ${sxMarkLabel("fantasyonly").label.toLowerCase()} ${u ? (isDisc ? "kept as ideas" : "kept fictional") : "excluded"}</span>` : ""}${m.length ? `<span>${m.length} ${sxMarkLabel("alreadytried").label.toLowerCase()}</span>` : ""}<span>${f.limits} ${sxMarkLabel("limit").label.toLowerCase()}${1 === f.limits ? "" : "s"} excluded</span>`);
             const establishedLabels = f.established.map(e => e.label).join(" · ") || "None recorded", curiousLabels = f.curious.map(e => e.label).join(" · ") || "None recorded";
-            e.byId("sceneNegotiationTitle").textContent = u ? (isDisc ? ("minus" === scribeOperation ? (o.length >= 3 ? "Polylectic debate ingredients" : "Indaba ingredients") : "straight" === scribeOperation ? "Common ground ingredients" : "full_arc" === scribeOperation ? "Full arc ingredients (3 movements)" : "Discussion ingredients") : ("minus" === scribeOperation ? "Contrasting story ingredients" : "Story ingredients")) : "Negotiation notes";
+            e.byId("sceneNegotiationTitle").textContent = u ? (isDisc ? ("minus" === scribeOperation ? "Circle Minus ingredients" : "straight" === scribeOperation ? "Common ground ingredients" : "full_arc" === scribeOperation ? "Full arc ingredients (3 movements)" : "Discussion ingredients") : ("minus" === scribeOperation ? "Contrasting story ingredients" : "Story ingredients")) : "Negotiation notes";
             const roleDynamicItem = p.length ? `<li><strong>Established role dynamic</strong><span>${sxEscapeHtmlText(h)} Keep these dominant/submissive roles stable; do not suggest switching them.</span></li>` : "";
             if (u) n(e.byId("sceneNegotiation"), `<li><strong>Cast</strong><span>${sxEscapeHtmlText(s ? (isDisc ? d : d + " with an unnamed adult partner") : w)}</span></li>${roleDynamicItem}<li><strong>${isDisc ? "Established stances" : "Want to do"}</strong><span>${sxEscapeHtmlText(establishedLabels)}</span></li><li><strong>${isDisc ? "Curious stances" : "Curious about"}</strong><span>${sxEscapeHtmlText(curiousLabels)}</span></li>${g.length ? `<li><strong>${sxMarkLabel("fantasyonly").label}</strong><span>${sxEscapeHtmlText(g.map(e => e.label).join(" · "))}. ${isDisc ? "Keep these as ideas; they do not signal a real-world position." : "Keep these fictional; they do not signal real-world willingness."}</span></li>` : ""}${m.length ? `<li><strong>${sxMarkLabel("alreadytried").label}</strong><span>${sxEscapeHtmlText(m.map(e => e.label).join(" · "))}. Past experience may shape the story without inventing details.</span></li>` : ""}`); else {
                 const t = s ? `<li><strong>Source profile</strong><span>${sxEscapeHtmlText(d)} only. A partner’s preferences are not assumed.</span></li>` : `<li><strong>Group profiles</strong><span>${sxEscapeHtmlText(w)}</span></li>`;
@@ -34168,7 +34181,7 @@ var sxScribeTargets = {
         function sxScribeCounts(precomputed, ids, isSingle) {
             const l = precomputed || sxScribeMatchData(ids, isSingle), c = l.established.length, d = l.curious.length, u = ids.filter(e => sxMissingDetailKeys(e).length), p = c + d;
             const op = isSingle ? "cross" : (scribeOperation || "cross");
-            const opName = op === "minus" ? (ids.length >= 3 ? "polylectic" : "indaba") : op === "straight" ? "common ground" : op === "full_arc" ? "full-arc" : "communion";
+            const opName = op === "minus" ? "circle minus" : op === "straight" ? "common ground" : op === "full_arc" ? "full-arc" : "communion";
             return {
                 data: l,
                 established: c,
@@ -34205,7 +34218,7 @@ var sxScribeTargets = {
                     opField.hidden = false;
                     const minusLabel = e.byId("scribeOpMinusLabel");
                     if (minusLabel) {
-                        minusLabel.textContent = n.length >= 3 ? "Polylectic (⊖)" : "Indaba (⊖)";
+                        minusLabel.textContent = "Circle Minus (⊖)";
                     }
                     const isDisc = sxScribeIsDiscussion();
                     const defaultOp = isDisc ? "full_arc" : "cross";
@@ -34879,7 +34892,7 @@ var sxScribeTargets = {
             const spec = window.__SX_SCRIBE || null, pr = (spec && spec.prompt) || {};
             const op = s ? "cross" : (scribeOperation || "cross");
             const isGroup = o.length >= 3;
-            const minusTerm = isGroup ? "Polylectic" : "Indaba";
+            const minusTerm = "Circle Minus";
             const castLine = s ? `${d} (one profile)` : w;
             const fmtStance = e => `- ${e.label} (${Math.round(e.score)}%): ${sxAliasProfileOneText(e.detail)}${sxTopicResearchText(e.id, o)}${sxPersonalNoteText(e.id, o)}`;
 
@@ -34902,7 +34915,7 @@ var sxScribeTargets = {
                     "  4. Close the topic with an open question: what premise, tradeoff, or lived stake remains genuinely unresolved here? Start from the 'what would move a holder' notes in the detail; do not invent others.",
                     "- For each lead topic, state one side's case, steelmanned, in its holders' terms, then the opposing side's case, steelmanned, in its holders' terms — both sides, every topic. A topic is never presented from one voice alone.",
                     "- An honest impasse is a legitimate ending; do not manufacture artificial agreement or force a consensus where deep disagreement exists. Name the gap plainly instead.",
-                    isGroup ? "- Polylectic discipline: run this indaba discipline per side, a side being a party or coalition of parties holding that stance, attributing each case to its holders." : "- Attribution is essential: always state clearly who holds which position, with what conviction, and for what reason (e.g. 'Party A holds X at strength Y because ...; Party B holds Z at strength W because ...').",
+                    isGroup ? "- Circle Minus discipline: run this indaba discipline per side, a side being a party or coalition of parties holding that stance, attributing each case to its holders." : "- Attribution is essential: always state clearly who holds which position, with what conviction, and for what reason (e.g. 'Party A holds X at strength Y because ...; Party B holds Z at strength W because ...').",
                     "- Discussion structure:",
                     "  - Opening: state the core question and set out each participant's starting convictions and their reasons.",
                     "  - Development: work through the topics in indaba form — positions with reasons, meeting points, gaps, open questions.",
@@ -36039,7 +36052,7 @@ var sxBuzzFired = new Set;
             stage.appendChild(sec), tab.section = sec;
         }
         /* Straight bands (Job 2, ruled equal thirds over the per-topic
-            straight range -20,000..+20,000): band index 0 = Debate band
+            straight range -20,000..+20,000): band index 0 = Difference band
             (sum <= -6,667), 1 = On-the-fence band (-6,666..+6,666),
             2 = Shop talk band (sum >= +6,667); -1 = no band. Membership is
             display-only, read off the straight register: shared topics with
@@ -36063,7 +36076,7 @@ var sxBuzzFired = new Set;
             // on the green slot, middle on yellow, negative on red - while
             // the labels, counts, and topic lists are the bands' own.
             const ringOrder = [ 2, 1, 0 ], counts = ringOrder.map(i => lists[i].length), shares = sxLargestRemainderPercents(counts),
-                names = [ "Shop talk band", "On-the-fence band", "Debate band" ], base = sxEmptyBuckets();
+                names = [ "Shop talk band", "On-the-fence band", "Difference band" ], base = sxEmptyBuckets();
             return base.map((b, i) => ({
                 ...b,
                 label: names[i],
@@ -36075,7 +36088,7 @@ var sxBuzzFired = new Set;
         /* Circle-minus buckets (ruled 2026-11-21): the minus tab's
            rings sort the pair's shared topics by what circle minus
            measures — a topic carrying a split (sxDebateFeud) and no
-           shared ground is Debate; a topic with both a split and
+           shared ground is Difference; a topic with both a split and
            shared ground is Mixed; shared ground with no split is
            Common ground. Ring slots keep the crossed tab's order:
            green, yellow, red. Membership is display-only, read off
@@ -36093,7 +36106,7 @@ var sxBuzzFired = new Set;
             debate.sort((x, y) => sxDebateFeud(y) - sxDebateFeud(x) || x.label.localeCompare(y.label)),
             mixed.sort((x, y) => x.label.localeCompare(y.label)), agree.sort((x, y) => x.label.localeCompare(y.label));
             const counts = [ agree.length, mixed.length, debate.length ], shares = sxLargestRemainderPercents(counts),
-                names = [ "Common ground", "Mixed", "Debate" ], lists = [ agree, mixed, debate ];
+                names = [ "Common ground", "Mixed", "Difference" ], lists = [ agree, mixed, debate ];
             return base.map((b, i) => ({
                 ...b,
                 label: names[i],
@@ -36116,9 +36129,9 @@ var sxBuzzFired = new Set;
             const bandLists = sxStraightBands(pair);
             /* Banded Straight Talk list (Job 3): the Job 1 ranked list,
                 split into the Job 2 band sections in ring order — Shop
-                talk, On-the-fence, Debate — over the same shared,
+                talk, On-the-fence, Difference — over the same shared,
                 non-null-sum record set sxStraightBands returns (already
-                sum-descending, ties by label). Debate topics join the
+                sum-descending, ties by label). Difference topics join the
                 list; limit-blocked and one-sided topics stay out. All
                 three sections render for a pair, even when empty. */
             // Match-view viewport (2026-10-26): the banded text lists, the
@@ -36180,7 +36193,7 @@ var sxBuzzFired = new Set;
             // only the viewport chrome above the map. With no tab active the
             // stage hides and the profile map stands exactly as before
             // (restore-exactly invariant preserved).
-            // Match-tab fix (2026-10-26): while a ⋈ Krossmatch tab is the
+            // Match-tab fix (2026-10-26): while a ⋈ Cross match tab is the
             // active tab the stage stays HIDDEN - the bowtie text panel is
             // not shown at all, and opening the bowtie goes straight to the
             // pair viewport (the map in the column below, painted by
@@ -36321,7 +36334,7 @@ var sxBuzzFired = new Set;
             if ("bowtie" === tab.kind && sxAutoCreateBowtie(tab.ids)) return;
             if ("circledot" === tab.kind && sxAutoCreateStraight(tab.ids)) return;
             if ("circleminus" === tab.kind && sxAutoCreateMinus(tab.ids)) return;
-            // Mode follows the tab (2026-10-26): ⋈ Krossmatch activates in
+            // Mode follows the tab (2026-10-26): ⋈ Cross match activates in
             // Play, ⊙ Straight Talk in Conversation. There is no in-tab
             // mode switch anymore. ⊖ keeps its own mode and paints no score.
             sxcv.mode = "circledot" === tab.kind ? "conversation" : "circleminus" === tab.kind ? "minus" : "play";
@@ -36452,7 +36465,7 @@ var sxDlgEl = e.byId("sxBuzzerDialog");
         // brief's displayed cast value in Jd, and the writers keep
         // their displayed cast number - neither is an input to any
         // computation.
-        // A Krossmatch or Straight map uses the same shared expand sets
+        // A Cross match or Straight map uses the same shared expand sets
         // as every profile. Opening one shows the full tree, the way an
         // ordinary profile does. The sets from before that open are held
         // and put back when a non-group profile is activated, so the
@@ -36588,7 +36601,7 @@ var sxExpandHold = null;
                     opField.hidden = false;
                     const minusLabel = e.byId("scribeOpMinusLabel");
                     if (minusLabel) {
-                        minusLabel.textContent = t.length >= 3 ? "Polylectic (⊖)" : "Indaba (⊖)";
+                        minusLabel.textContent = "Circle Minus (⊖)";
                     }
                     const isDisc = typeof sxScribeIsDiscussion === "function" && sxScribeIsDiscussion();
                     const defaultOp = isDisc ? "full_arc" : "cross";
@@ -37569,7 +37582,7 @@ var Au = new Map;
         // AI conversation guides (framing + timed-plan format); the
         // deterministic negotiation guide document is the record and
         // stays invariant. Defaults preserve the historical frames -
-        // play genre runs Communion, moderation runs Indaba - so a
+        // play genre runs Communion, moderation runs Circle Minus - so a
         // cast that never touches the chooser gets byte-identical
         // prompts: the framing section is only added, and the format
         // only swapped, for a non-default operation.
@@ -37827,7 +37840,7 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
             const op = sxSetterOperation(ids), radio = field.querySelector(`input[name="setterOperation"][value="${op}"]`);
             if (radio) radio.checked = true;
             const minusLabel = e.byId("setterOpMinusLabel");
-            if (minusLabel) minusLabel.textContent = `${ids.length >= 3 ? "Polylectic" : "Indaba"} (⊖)`;
+            if (minusLabel) minusLabel.textContent = "Circle Minus (⊖)";
             const exp = e.byId("setterOperationExpectation");
             if (exp) exp.textContent = sxOperationExpectationText(op, ids.length);
         }
@@ -45181,7 +45194,7 @@ var gw = "edit";
         // Profile-to-archetype projection (2026-11-17): match the profile
         // open in this dialog against every archetype in the current skin,
         // through the real pair engine (the same Play Match Score the
-        // Krossmatch tabs show), ranked best-first. Adam/Eve are samples,
+        // Cross match tabs show), ranked best-first. Adam/Eve are samples,
         // not archetypes, so they are left out; stacked entries (a
         // platform's or creed's dated layers) DO compete, one top layer
         // per stack, with the best historical layer reported separately
@@ -47044,6 +47057,22 @@ var importTopicNames = null;
             aesthcapades: { xae0046: ["gives-knowledge", "no-knowledge", "emotional-knowledge"] }
         };
         var WIDGET_FIT_LINGUA = { xli0001: ["standard", "register", "descriptivism"], xli0010: ["mentalese", "framing", "determinism"] };
+        var WIDGET_FIT_BIPOLAR = {
+            poliscapades: { xpo0094: ["expert-agency-autonomy", "elected-executive-control"], xpo0095: ["counter-majoritarian-checks", "direct-popular-mandate"], xpo0096: ["procedural-state-neutrality", "substantive-moral-formation"], xpo0105: ["popular-election-of-senators", "state-legislatures-choose-senators"], xpo0111: ["winner-take-all", "proportional-representation"] },
+            techcapades: { xte0021: ["tools-carry-built-in-logic", "humans-shape-every-outcome"], xte0025: ["human-provenance-copyright", "open-training-synthesis"], xte0027: ["user-serviceable-rootable", "sealed-appliance-security"], xte0029: ["age-gated-delay-bans", "guided-early-digital-literacy"], xte0030: ["continuous-sensor-tracking", "unmeasured-somatic-intuition"], xte0031: ["ar-vr-spatial-worlds", "screen-light-physical-presence"], xte0032: ["centralized-mega-scale", "distributed-micro-resilience"], xte0033: ["censorship-resistant-ledgers", "regulated-sovereign-money"] },
+            vocapades: { xvo0023: ["high-savings-minimalism", "present-tense-generosity"], xvo0024: ["individual-merit-negotiation", "collective-union-solidarity"], xvo0025: ["compressed-egalitarian-pay", "steep-performance-differentiation"] },
+            nouscapades: { xno0042: ["non-conscious-signaling", "slow-vegetative-awareness"], xno0043: ["desirable-digital-continuance", "uncanny-copy-trap"], xno0044: ["brain-state-without-content", "window-into-ground-of-being"], xno0045: ["cognitive-perturbation", "epistemic-insight-tool"], xno0046: ["continuous-scale-of-selves", "sharp-neural-threshold"], xno0047: ["non-physical-form-attractors", "purely-emergent-physical-dynamics"], xno0048: ["stored-anatomical-set-point", "local-neighbor-rules-only"], xno0049: ["plasticity-leads-genetic-fixation", "random-mutation-remains-primary"], xno0050: ["embrace-hybrid-collective-minds", "guard-individual-biological-boundaries"] },
+            philoscapades: { xph0017: ["person-affecting-focus", "longtermist-aggregation"], xph0018: ["internalist-mental-content", "externalist-world-hooked"], xph0020: ["epicurean-tranquility", "fierce-refusal-grief"], xph0021: ["naturalized-continuity", "autonomous-first-philosophy"], xph0023: ["epiphenomenal-passenger", "downward-mental-causation"] },
+            linguacapades: { xli0004: ["historical", "phonemic"], xli0005: ["borrowing", "purism"], xli0006: ["norm", "vernacular"], xli0008: ["distinct", "translanguaging"], xli0011: ["innate", "usage"], xli0018: ["immersion", "heritage-maintenance"], xli0023: ["plain", "baroque"], xli0031: ["foreignizing", "domesticating"], xli0024: ["trust-the-drift", "hold-the-line"], xli0025: ["adopt-early", "make-them-earn-it"], xli0030: ["a-real-window", "a-soft-slope"] },
+            dancecapades: { xda0075: ["feather-light-sensitivity", "grounded-elastic-tension"], xda0077: ["earthy-downward-pulse", "buoyant-lifted-suspension"], xda0080: ["clean-minimalist-lines", "expressive-solo-flair"], xda0081: ["earnest-romantic-focus", "cheeky-mischief-sabotage"], xda0082: ["zero-unsolicited-teaching", "welcoming-real-time-tweaks"], xda0083: ["rooted-cultural-lineage", "borderless-hybrid-fusion"] },
+            flexcapades: { xfl0003: ["two-lines-one-puck-each", "one-number-is-enough"], xfl0007: ["lower-wins", "higher-wins"] },
+            forescapades: { xfo0096: ["right-belief-primary", "right-practice-primary"], xfo0108: ["one-god", "many-gods"], xfo0109: ["refuse", "permit"], xfo0111: ["eternal", "ends-at-death"], xfo0115: ["only-144000", "open-to-all"] },
+            biocapades: { xbi0003: ["fully-alive-agents", "non-living-parasites"] },
+            fastcapades: { xfa0032: ["part-of-the-fast", "separate"], xfa0007: ["always-hydrate-generously", "dawn-to-dusk-or-short-dry-fasts"] }
+        };
+        var WIDGET_FIT_MONOPOLE = {
+            forescapades: { xfo0110: ["exaltation", "not-possible"] }
+        };
 
         function sxMigrateWidgetFitShapes(e, r) {
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
@@ -47135,6 +47164,45 @@ var importTopicNames = null;
                     ["advocacy", "receptivity"].forEach(function (flank) { conv(entry[flank]); });
                 });
             }
+            var bip = WIDGET_FIT_BIPOLAR[skin] || {};
+            Object.keys(bip).forEach(function (tid) {
+                if (r && !r.has(tid)) return;
+                var entry = e.ratings[tid];
+                if (!entry || "object" != typeof entry) return;
+                var keys = bip[tid];
+                var convB = function (holder) {
+                    if (!holder || "object" != typeof holder) return;
+                    if (Number.isFinite(Number(holder.line))) return;
+                    var a = Number(holder[keys[0]]), b = Number(holder[keys[1]]);
+                    if (!Number.isFinite(a) && !Number.isFinite(b)) return;
+                    var pos = Math.max(-100, Math.min(100, Math.round(((Number.isFinite(b) ? b : 0) - (Number.isFinite(a) ? a : 0)) / 2)));
+                    delete holder[keys[0]]; delete holder[keys[1]];
+                    holder.line = pos;
+                };
+                convB(entry);
+                ["advocacy", "receptivity"].forEach(function (flank) { convB(entry[flank]); });
+            });
+            var mono = WIDGET_FIT_MONOPOLE[skin] || {};
+            Object.keys(mono).forEach(function (tid) {
+                if (r && !r.has(tid)) return;
+                var entry = e.ratings[tid];
+                if (!entry || "object" != typeof entry) return;
+                var keep = mono[tid][0];
+                var drop = mono[tid][1];
+                var strip = function (holder) {
+                    if (!holder || "object" != typeof holder) return;
+                    delete holder[drop];
+                    // intensity was the signed strongest pole, often
+                    // the dropped negation's value; with one pole left
+                    // it is that pole's value (or nothing, if unrated).
+                    if (Number.isFinite(Number(holder.intensity))) {
+                        if (Number.isFinite(Number(holder[keep]))) holder.intensity = holder[keep];
+                        else delete holder.intensity;
+                    }
+                };
+                strip(entry);
+                ["advocacy", "receptivity"].forEach(function (flank) { strip(entry[flank]); });
+            });
         }
         function sxMigrateMatterPoleRenames(e, r) {
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
@@ -52140,7 +52208,7 @@ __sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 5;
+  var PROFILE_STORAGE_VERSION = 7;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -52417,6 +52485,122 @@ __sxInit(function () {
           }
         });
         payload.v = 5;
+      }
+      if (v === 5) {
+        // v5 -> v6: widget-fit strict-opposites conversions (owner
+        // ruling relayed as YOBICHE-2026-11-30-WIDGET-001, built
+        // 2026-12-01). Two-pole topics whose poles are opposite ends
+        // of one dimension moved from the switchbox to the trilinear
+        // line: a stored per-pole flank becomes the line position,
+        // keeping the balance between the poles ((b - a) / 2) — the
+        // same transform the v5 Lingua case applies. One Fores topic
+        // moved to a monopole slider: its dropped pole was the bare
+        // negation of the kept one, so the key is simply removed.
+        // The import path runs the same transforms in
+        // sxMigrateWidgetFitShapes.
+        var WF_BIPOLAR = {
+          poliscapades: { xpo0094: ["expert-agency-autonomy", "elected-executive-control"], xpo0095: ["counter-majoritarian-checks", "direct-popular-mandate"], xpo0096: ["procedural-state-neutrality", "substantive-moral-formation"], xpo0105: ["popular-election-of-senators", "state-legislatures-choose-senators"], xpo0111: ["winner-take-all", "proportional-representation"] },
+          techcapades: { xte0021: ["tools-carry-built-in-logic", "humans-shape-every-outcome"], xte0025: ["human-provenance-copyright", "open-training-synthesis"], xte0027: ["user-serviceable-rootable", "sealed-appliance-security"], xte0029: ["age-gated-delay-bans", "guided-early-digital-literacy"], xte0030: ["continuous-sensor-tracking", "unmeasured-somatic-intuition"], xte0031: ["ar-vr-spatial-worlds", "screen-light-physical-presence"], xte0032: ["centralized-mega-scale", "distributed-micro-resilience"], xte0033: ["censorship-resistant-ledgers", "regulated-sovereign-money"] },
+          vocapades: { xvo0023: ["high-savings-minimalism", "present-tense-generosity"], xvo0024: ["individual-merit-negotiation", "collective-union-solidarity"], xvo0025: ["compressed-egalitarian-pay", "steep-performance-differentiation"] },
+          nouscapades: { xno0042: ["non-conscious-signaling", "slow-vegetative-awareness"], xno0043: ["desirable-digital-continuance", "uncanny-copy-trap"], xno0044: ["brain-state-without-content", "window-into-ground-of-being"], xno0045: ["cognitive-perturbation", "epistemic-insight-tool"], xno0046: ["continuous-scale-of-selves", "sharp-neural-threshold"], xno0047: ["non-physical-form-attractors", "purely-emergent-physical-dynamics"], xno0048: ["stored-anatomical-set-point", "local-neighbor-rules-only"], xno0049: ["plasticity-leads-genetic-fixation", "random-mutation-remains-primary"], xno0050: ["embrace-hybrid-collective-minds", "guard-individual-biological-boundaries"] },
+          philoscapades: { xph0017: ["person-affecting-focus", "longtermist-aggregation"], xph0018: ["internalist-mental-content", "externalist-world-hooked"], xph0020: ["epicurean-tranquility", "fierce-refusal-grief"], xph0021: ["naturalized-continuity", "autonomous-first-philosophy"], xph0023: ["epiphenomenal-passenger", "downward-mental-causation"] },
+          linguacapades: { xli0004: ["historical", "phonemic"], xli0005: ["borrowing", "purism"], xli0006: ["norm", "vernacular"], xli0008: ["distinct", "translanguaging"], xli0011: ["innate", "usage"], xli0018: ["immersion", "heritage-maintenance"], xli0023: ["plain", "baroque"], xli0031: ["foreignizing", "domesticating"] },
+          dancecapades: { xda0075: ["feather-light-sensitivity", "grounded-elastic-tension"], xda0077: ["earthy-downward-pulse", "buoyant-lifted-suspension"], xda0080: ["clean-minimalist-lines", "expressive-solo-flair"], xda0081: ["earnest-romantic-focus", "cheeky-mischief-sabotage"], xda0082: ["zero-unsolicited-teaching", "welcoming-real-time-tweaks"], xda0083: ["rooted-cultural-lineage", "borderless-hybrid-fusion"] },
+          flexcapades: { xfl0003: ["two-lines-one-puck-each", "one-number-is-enough"], xfl0007: ["lower-wins", "higher-wins"] },
+          forescapades: { xfo0096: ["right-belief-primary", "right-practice-primary"], xfo0108: ["one-god", "many-gods"], xfo0109: ["refuse", "permit"], xfo0111: ["eternal", "ends-at-death"], xfo0115: ["only-144000", "open-to-all"] },
+          biocapades: { xbi0003: ["fully-alive-agents", "non-living-parasites"] },
+          fastcapades: { xfa0032: ["part-of-the-fast", "separate"] }
+        };
+        var WF_MONOPOLE = {
+          forescapades: { xfo0110: ["exaltation", "not-possible"] }
+        };
+        var wfBipolarEntry = function (entry, keys) {
+          if (!entry || typeof entry !== "object") return;
+          var conv = function (holder) {
+            if (!holder || typeof holder !== "object") return;
+            if (Number.isFinite(Number(holder.line))) return;
+            var a = Number(holder[keys[0]]), b = Number(holder[keys[1]]);
+            if (!Number.isFinite(a) && !Number.isFinite(b)) return;
+            var pos = Math.max(-100, Math.min(100, Math.round(((Number.isFinite(b) ? b : 0) - (Number.isFinite(a) ? a : 0)) / 2)));
+            delete holder[keys[0]]; delete holder[keys[1]];
+            holder.line = pos;
+          };
+          conv(entry);
+          ["advocacy", "receptivity"].forEach(function (flank) { conv(entry[flank]); });
+        };
+        var wfMonopoleEntry = function (entry, keep, drop) {
+          if (!entry || typeof entry !== "object") return;
+          var strip = function (holder) {
+            if (!holder || typeof holder !== "object") return;
+            delete holder[drop];
+            // intensity was the signed strongest pole, often the
+            // dropped negation's value; with one pole left it is
+            // that pole's value (or nothing, if unrated).
+            if (Number.isFinite(Number(holder.intensity))) {
+              if (Number.isFinite(Number(holder[keep]))) holder.intensity = holder[keep];
+              else delete holder.intensity;
+            }
+          };
+          strip(entry);
+          ["advocacy", "receptivity"].forEach(function (flank) { strip(entry[flank]); });
+        };
+        var profiles6 = payload.profiles || {};
+        Object.keys(profiles6).forEach(function (pid) {
+          var prof = profiles6[pid];
+          if (!prof || typeof prof !== "object") return;
+          var skin = String(prof.skin || "").toLowerCase();
+          var ratings = prof.ratings;
+          if (!ratings || typeof ratings !== "object") return;
+          var bip = WF_BIPOLAR[skin] || {};
+          Object.keys(bip).forEach(function (tid) {
+            if (ratings[tid]) wfBipolarEntry(ratings[tid], bip[tid]);
+          });
+          var mono = WF_MONOPOLE[skin] || {};
+          Object.keys(mono).forEach(function (tid) {
+            if (ratings[tid]) wfMonopoleEntry(ratings[tid], mono[tid][0], mono[tid][1]);
+          });
+        });
+        payload.v = 6;
+      }
+      if (v === 6) {
+        // v6 -> v7: the held widget-fit topics ruled on 2026-12-01
+        // (relayed as YOBICHE-2026-12-01-WIDGET-005, confirmed by the
+        // owner in chat). Three Lingua topics convert from per-pole
+        // sliders to the trilinear line, and Dry fasting (xfa0007)
+        // converts the same way alongside its pole rewording; the
+        // transform is the v6 one. The import path runs the same
+        // transforms in sxMigrateWidgetFitShapes.
+        var WF7_BIPOLAR = {
+          linguacapades: { xli0024: ["trust-the-drift", "hold-the-line"], xli0025: ["adopt-early", "make-them-earn-it"], xli0030: ["a-real-window", "a-soft-slope"] },
+          fastcapades: { xfa0007: ["always-hydrate-generously", "dawn-to-dusk-or-short-dry-fasts"] }
+        };
+        var wf7BipolarEntry = function (entry, keys) {
+          if (!entry || typeof entry !== "object") return;
+          var conv = function (holder) {
+            if (!holder || typeof holder !== "object") return;
+            if (Number.isFinite(Number(holder.line))) return;
+            var a = Number(holder[keys[0]]), b = Number(holder[keys[1]]);
+            if (!Number.isFinite(a) && !Number.isFinite(b)) return;
+            var pos = Math.max(-100, Math.min(100, Math.round(((Number.isFinite(b) ? b : 0) - (Number.isFinite(a) ? a : 0)) / 2)));
+            delete holder[keys[0]]; delete holder[keys[1]];
+            holder.line = pos;
+          };
+          conv(entry);
+          ["advocacy", "receptivity"].forEach(function (flank) { conv(entry[flank]); });
+        };
+        var profiles7 = payload.profiles || {};
+        Object.keys(profiles7).forEach(function (pid) {
+          var prof = profiles7[pid];
+          if (!prof || typeof prof !== "object") return;
+          var skin = String(prof.skin || "").toLowerCase();
+          var ratings = prof.ratings;
+          if (!ratings || typeof ratings !== "object") return;
+          var bip = WF7_BIPOLAR[skin] || {};
+          Object.keys(bip).forEach(function (tid) {
+            if (ratings[tid]) wf7BipolarEntry(ratings[tid], bip[tid]);
+          });
+        });
+        payload.v = 7;
       }
       v = payload.v;
     }

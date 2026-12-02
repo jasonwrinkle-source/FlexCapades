@@ -209,7 +209,7 @@
             stage.appendChild(sec), tab.section = sec;
         }
         /* Straight bands (Job 2, ruled equal thirds over the per-topic
-            straight range -20,000..+20,000): band index 0 = Debate band
+            straight range -20,000..+20,000): band index 0 = Difference band
             (sum <= -6,667), 1 = On-the-fence band (-6,666..+6,666),
             2 = Shop talk band (sum >= +6,667); -1 = no band. Membership is
             display-only, read off the straight register: shared topics with
@@ -233,7 +233,7 @@
             // on the green slot, middle on yellow, negative on red - while
             // the labels, counts, and topic lists are the bands' own.
             const ringOrder = [ 2, 1, 0 ], counts = ringOrder.map(i => lists[i].length), shares = sxLargestRemainderPercents(counts),
-                names = [ "Shop talk band", "On-the-fence band", "Debate band" ], base = sxEmptyBuckets();
+                names = [ "Shop talk band", "On-the-fence band", "Difference band" ], base = sxEmptyBuckets();
             return base.map((b, i) => ({
                 ...b,
                 label: names[i],
@@ -245,7 +245,7 @@
         /* Circle-minus buckets (ruled 2026-11-21): the minus tab's
            rings sort the pair's shared topics by what circle minus
            measures — a topic carrying a split (sxDebateFeud) and no
-           shared ground is Debate; a topic with both a split and
+           shared ground is Difference; a topic with both a split and
            shared ground is Mixed; shared ground with no split is
            Common ground. Ring slots keep the crossed tab's order:
            green, yellow, red. Membership is display-only, read off
@@ -263,7 +263,7 @@
             debate.sort((x, y) => sxDebateFeud(y) - sxDebateFeud(x) || x.label.localeCompare(y.label)),
             mixed.sort((x, y) => x.label.localeCompare(y.label)), agree.sort((x, y) => x.label.localeCompare(y.label));
             const counts = [ agree.length, mixed.length, debate.length ], shares = sxLargestRemainderPercents(counts),
-                names = [ "Common ground", "Mixed", "Debate" ], lists = [ agree, mixed, debate ];
+                names = [ "Common ground", "Mixed", "Difference" ], lists = [ agree, mixed, debate ];
             return base.map((b, i) => ({
                 ...b,
                 label: names[i],
@@ -286,9 +286,9 @@
             const bandLists = sxStraightBands(pair);
             /* Banded Straight Talk list (Job 3): the Job 1 ranked list,
                 split into the Job 2 band sections in ring order — Shop
-                talk, On-the-fence, Debate — over the same shared,
+                talk, On-the-fence, Difference — over the same shared,
                 non-null-sum record set sxStraightBands returns (already
-                sum-descending, ties by label). Debate topics join the
+                sum-descending, ties by label). Difference topics join the
                 list; limit-blocked and one-sided topics stay out. All
                 three sections render for a pair, even when empty. */
             // Match-view viewport (2026-10-26): the banded text lists, the
@@ -350,7 +350,7 @@
             // only the viewport chrome above the map. With no tab active the
             // stage hides and the profile map stands exactly as before
             // (restore-exactly invariant preserved).
-            // Match-tab fix (2026-10-26): while a ⋈ Krossmatch tab is the
+            // Match-tab fix (2026-10-26): while a ⋈ Cross match tab is the
             // active tab the stage stays HIDDEN - the bowtie text panel is
             // not shown at all, and opening the bowtie goes straight to the
             // pair viewport (the map in the column below, painted by
@@ -491,7 +491,7 @@
             if ("bowtie" === tab.kind && sxAutoCreateBowtie(tab.ids)) return;
             if ("circledot" === tab.kind && sxAutoCreateStraight(tab.ids)) return;
             if ("circleminus" === tab.kind && sxAutoCreateMinus(tab.ids)) return;
-            // Mode follows the tab (2026-10-26): ⋈ Krossmatch activates in
+            // Mode follows the tab (2026-10-26): ⋈ Cross match activates in
             // Play, ⊙ Straight Talk in Conversation. There is no in-tab
             // mode switch anymore. ⊖ keeps its own mode and paints no score.
             sxcv.mode = "circledot" === tab.kind ? "conversation" : "circleminus" === tab.kind ? "minus" : "play";
@@ -622,7 +622,7 @@
         // brief's displayed cast value in Jd, and the writers keep
         // their displayed cast number - neither is an input to any
         // computation.
-        // A Krossmatch or Straight map uses the same shared expand sets
+        // A Cross match or Straight map uses the same shared expand sets
         // as every profile. Opening one shows the full tree, the way an
         // ordinary profile does. The sets from before that open are held
         // and put back when a non-group profile is activated, so the

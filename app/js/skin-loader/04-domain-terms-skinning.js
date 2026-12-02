@@ -1,8 +1,10 @@
   /* ---- Domain-terms skinning (first i18n step, 2026-11-15) ----
      The shell's adult/kink-flavored words swap per skin: Sexcapades
      keeps them, every other skin gets the vanilla equivalents Jason
-     ruled (Krossmatch -> Cross match, Kink Factor -> Depth Factor,
-     Play -> Commune, Parlay -> Converse). The table lives HERE, in the
+     ruled (Kink Factor -> Depth Factor, Play -> Commune, Parlay ->
+     Converse). Krossmatch dropped 2026-12-01 — "Cross Match" everywhere;
+     the ⊖ score and factor are "Difference Score" and "Difference
+     Factor" on every skin (no per-skin swap). The table lives HERE, in the
      loader — the mappings are the same for every non-Sexcapades skin,
      so one table beats fourteen copies, and the loader already owns
      brand swapping (setBrand) with the same Sexcapades-special-case
@@ -36,7 +38,7 @@
      / Scene Sentinel (feature names); "Play guide" (a document name).
      "kink card" needed no change — the UI already says "sync card". */
   var SX_TERM_TABLE = {
-    krossmatch: { sex: "Krossmatch", vanilla: "Cross match" },
+    krossmatch: { sex: "Cross Match", vanilla: "Cross Match" },
     kinkFactor: { sex: "Kink Factor", vanilla: "Depth Factor" },
     playMode: { sex: "Play", vanilla: "Commune" },
     parlayMode: { sex: "Parlay", vanilla: "Converse" },
@@ -45,8 +47,8 @@
     playKF: { sex: "Play KF", vanilla: "Commune DF" },
     parlayMS: { sex: "Parlay MS", vanilla: "Converse MS" },
     parlayKF: { sex: "Parlay KF", vanilla: "Converse DF" },
-    debateMS: { sex: "Debate MS", vanilla: "Debate MS" },
-    debateKF: { sex: "Debate KF", vanilla: "Debate DF" },
+    debateMS: { sex: "Difference Score", vanilla: "Difference Score" },
+    debateKF: { sex: "Difference Factor", vanilla: "Difference Factor" },
     getRatings: { sex: "Hot list · KinkTest · BDSMtest · Yes / No / Maybe · FetLife", vanilla: "Hot list", exact: true },
     heatMax: { sex: "Horndog", vanilla: "Burning" },
     heatMin: { sex: "Turned off", vanilla: "Withdrawn" }
@@ -510,7 +512,10 @@
       });
     }, 25);
   })();
-  /* No skin picked (flex.capades.io / capades.io): open the skin menu
+  /* Owner ruling (2026-12-01): the auto-open below is UNDONE — bootShouldOpenMenu
+     now returns false, so this block returns early and the menu never auto-opens.
+     The mechanism is kept, not deleted; the picker opens on demand only.
+     No skin picked (flex.capades.io / capades.io): open the skin menu
      once the menu hook exists (view-nav registers it at boot) and the
      engine is ready, so the boot pull-back can't close it under us.
      Once only, and only when no ?skin= already picked one. */

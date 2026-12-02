@@ -668,7 +668,6 @@
     ["Flexcapades", "Sexcapades"],
     ["flex.capades.io", "sexcapades.io"],
     ["Depth Factor", "Kink Factor"],
-    ["Cross match", "Krossmatch"],
     ["Commune DF", "Play KF"],
     ["Commune MS", "Play MS"],
     ["Converse DF", "Parlay KF"],

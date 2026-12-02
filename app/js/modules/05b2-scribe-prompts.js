@@ -643,7 +643,7 @@
             const spec = window.__SX_SCRIBE || null, pr = (spec && spec.prompt) || {};
             const op = s ? "cross" : (scribeOperation || "cross");
             const isGroup = o.length >= 3;
-            const minusTerm = isGroup ? "Polylectic" : "Indaba";
+            const minusTerm = "Circle Minus";
             const castLine = s ? `${d} (one profile)` : w;
             const fmtStance = e => `- ${e.label} (${Math.round(e.score)}%): ${sxAliasProfileOneText(e.detail)}${sxTopicResearchText(e.id, o)}${sxPersonalNoteText(e.id, o)}`;
 
@@ -666,7 +666,7 @@
                     "  4. Close the topic with an open question: what premise, tradeoff, or lived stake remains genuinely unresolved here? Start from the 'what would move a holder' notes in the detail; do not invent others.",
                     "- For each lead topic, state one side's case, steelmanned, in its holders' terms, then the opposing side's case, steelmanned, in its holders' terms — both sides, every topic. A topic is never presented from one voice alone.",
                     "- An honest impasse is a legitimate ending; do not manufacture artificial agreement or force a consensus where deep disagreement exists. Name the gap plainly instead.",
-                    isGroup ? "- Polylectic discipline: run this indaba discipline per side, a side being a party or coalition of parties holding that stance, attributing each case to its holders." : "- Attribution is essential: always state clearly who holds which position, with what conviction, and for what reason (e.g. 'Party A holds X at strength Y because ...; Party B holds Z at strength W because ...').",
+                    isGroup ? "- Circle Minus discipline: run this indaba discipline per side, a side being a party or coalition of parties holding that stance, attributing each case to its holders." : "- Attribution is essential: always state clearly who holds which position, with what conviction, and for what reason (e.g. 'Party A holds X at strength Y because ...; Party B holds Z at strength W because ...').",
                     "- Discussion structure:",
                     "  - Opening: state the core question and set out each participant's starting convictions and their reasons.",
                     "  - Development: work through the topics in indaba form — positions with reasons, meeting points, gaps, open questions.",

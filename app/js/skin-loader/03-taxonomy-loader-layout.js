@@ -42,9 +42,12 @@
       if (touch) touch.setAttribute("href", "/icons/skins/" + prefix + "-apple-touch.png");
     } catch (e) { /* keep the shared apple-touch-icon */ __sxErrLog("03-taxonomy-loader-layout:43", e); }
   }
+  /* Owner ruling (2026-12-01): undo the auto-open of the skin picker on
+     Flex — the menu must never auto-open on boot; it opens on demand
+     only. bootShouldOpenMenu now always returns false; the function and
+     the window.__SX_BOOT_SHOULD_OPEN_MENU test hook stay intact. */
   function bootShouldOpenMenu(hostname) {
-    var host = (hostname || "").toLowerCase();
-    return host === "flex.capades.io" || host === "capades.io";
+    return false;
   }
   function skinFromUrl() {
     if (typeof window !== "undefined" && typeof window.__SX_SKIN_FROM_URL === "function" && window.__SX_SKIN_FROM_URL !== skinFromUrl) {
