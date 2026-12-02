@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockups — Ruling 10 receptivity display (§8) — design artifact, 2026-12-02</title>
+<style>
+  body { font-family: sans-serif; background:#eee; color:#222; margin:2em; }
+  .panel { background:#fff; border:2px solid #888; max-width:720px; margin:0 auto 2.5em; padding:1em 1.2em; }
+  .panel h2 { margin-top:0; font-size:1.1em; }
+  .wire { border:1.5px dashed #999; padding:.8em; background:#fafafa; }
+  .bar { border:1px solid #999; padding:.4em .6em; margin:.4em 0; background:#f0f0f0; }
+  .tab { display:inline-block; border:1.5px solid #666; padding:.15em .6em; margin-right:.3em; background:#fff; }
+  .tab.on { background:#ddd; font-weight:bold; }
+  .row { border-bottom:1px solid #ccc; padding:.35em 0; display:flex; justify-content:space-between; gap:1em; }
+  .tag { border:1px solid #666; border-radius:8px; padding:0 .5em; font-size:.8em; white-space:nowrap; }
+  .note { font-size:.85em; color:#444; }
+  .rule { font-size:.85em; border-left:4px solid #888; padding:.3em .6em; background:#f0f0f0; }
+  .mapbox { border:1.5px solid #aaa; background:#fff; text-align:center; color:#888; padding:1.2em .5em; font-size:.85em; margin-top:.6em; }
+  /* Directional semicircles: a half-disc per direction, flat edge down (the pair's shared baseline) */
+  .semis { display:flex; gap:2em; justify-content:center; margin:.8em 0 .2em; flex-wrap:wrap; }
+  .semiwrap { text-align:center; width:190px; }
+  .semi { width:150px; height:75px; margin:0 auto; border:2px solid #666; border-bottom:3px solid #666; border-radius:150px 150px 0 0; line-height:75px; font-size:1.25em; font-weight:bold; background:linear-gradient(to top,#ccc 0%,#ccc 36%,#fff 36%); }
+  .semi.b { background:linear-gradient(to top,#ccc 0%,#ccc 22%,#fff 22%); }
+  .semi.unavail { background:repeating-linear-gradient(45deg,#fff,#fff 6px,#eee 6px,#eee 12px); color:#999; border-style:dashed; }
+  .semilabel { font-size:.85em; margin-top:.35em; }
+  .count { font-size:.85em; color:#444; }
+  /* Concentric rings, as in the app: one SVG-style stack of circles, drawn here as nested bordered discs */
+  .rings { position:relative; width:170px; height:170px; margin:.5em auto; }
+  .ring { position:absolute; border:3px solid #666; border-radius:50%; background:#fff; }
+  .r-outer { inset:0; } .r-mid { inset:26px; } .r-inner { inset:52px; line-height:60px; text-align:center; font-size:.8em; }
+  .r-absent { inset:52px; border-style:dashed; border-color:#bbb; color:#aaa; line-height:60px; text-align:center; font-size:.75em; }
+  .sidebyside { display:flex; gap:1em; flex-wrap:wrap; }
+  .half { flex:1 1 300px; border:1px solid #bbb; padding:.6em; background:#fff; }
+  .half h3 { margin:.1em 0 .4em; font-size:.95em; }
+  table.matrix { border-collapse:collapse; margin:.6em auto; font-size:.9em; }
+  table.matrix th, table.matrix td { border:1.5px solid #888; padding:.45em .55em; text-align:center; min-width:86px; }
+  table.matrix th { background:#f0f0f0; }
+  table.matrix td.diag { background:repeating-linear-gradient(45deg,#fff,#fff 6px,#eee 6px,#eee 12px); color:#999; }
+  table.matrix td small { display:block; color:#555; font-size:.8em; }
+  .numbox { border:1.5px solid #666; padding:.5em .7em; background:#fff; min-width:200px; }
+  .numbox .big { font-size:1.3em; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>Ruling 10 — Receptivity display: low-fidelity mockups (§8)</h1>
+<p class="note">Design artifact for <b>PROPOSAL.md §8 and §10 (“Receptivity mockups (Ruling 10)”)</b>. Not production UI, no app code. Layout follows the real FlexCapades hypermap: profile tabs along the top (hold a tab to add it to a comparison), the <b>match stage</b> that opens above the map column for a pair/group tab (picker, rings, then the ring-listing surface underneath), and the hypermap card below. All profiles and values are <b>clearly fictional mockup data</b>: Mira, Theo, June and Ash are invented example profiles. Receptivity here is placement (advocacy → receptivity) only — give/receive is not receptivity and never feeds these displays (§8).</p>
+
+<div class="panel">
+  <h2>Panel 1 — Pair bowtie view: the two directional semicircles, with direction-known counts</h2>
+  <div class="wire">
+    <div class="bar">Profile tabs: <span class="tab on">Mira</span> <span class="tab on">Theo</span> <span class="tab">June</span> <span class="tab">+ profile</span> &nbsp;|&nbsp; Skin: Meta-Indaba (placement topics)</div>
+    <div class="bar">Match stage — bowtie ⋈ &nbsp;|&nbsp; Who's comparing? <b>Mira</b> with <b>Theo</b></div>
+    <div class="semis">
+      <div class="semiwrap">
+        <div class="semi">36%</div>
+        <div class="semilabel"><b>Mira → Theo</b><br>receptivity</div>
+        <div class="count">over <b>12</b> direction-known topics</div>
+      </div>
+      <div class="semiwrap">
+        <div class="semi b">22%</div>
+        <div class="semilabel"><b>Theo → Mira</b><br>receptivity</div>
+        <div class="count">over <b>9</b> direction-known topics</div>
+      </div>
+    </div>
+    <p class="note">The two counts may differ: a topic counts for a direction only when the sender's advocacy <i>and</i> the receiver's receptivity are both known for that direction. No symmetric average is taken — 36% one way and 22% the other is the finding, not a problem to smooth over.</p>
+    <div class="mapbox">[ hypermap card below the match stage — radial map, unchanged ]</div>
+  </div>
+  <p class="rule"><b>§8 rule demonstrated:</b> pair aggregate = weighted mean flow over <i>direction-known</i> placement topics only, per direction; the direction-known count is reported beside each semicircle, so 36% over 12 topics is not mistaken for 36% over 1.</p>
+</div>
+
+<div class="panel">
+  <h2>Panel 2 — Directional readout: alignment flow vs the receiver's intrinsic receptivity (two numbers, never merged)</h2>
+  <div class="wire">
+    <div class="bar">Ring-listing surface, opened from the Mira → Theo semicircle (as a ring listing opens under the match rings today)</div>
+    <div class="row">
+      <div class="numbox"><span class="tag">ALIGNMENT FLOW — with this partner</span><br><span class="big">36%</span><br><span class="note">Mira → Theo: how Theo's receptivity lines up with what Mira actually advocates, over the 12 direction-known topics.</span></div>
+      <div class="numbox"><span class="tag">INTRINSIC RECEPTIVITY — the receiver alone</span><br><span class="big">58%</span><br><span class="note">Theo's own mean positive receptivity on those topics — a property of Theo, independent of who is asking.</span></div>
+    </div>
+    <div class="row">
+      <div class="numbox"><span class="tag">ALIGNMENT FLOW — with this partner</span><br><span class="big">22%</span><br><span class="note">Theo → Mira, over the 9 direction-known topics.</span></div>
+      <div class="numbox"><span class="tag">INTRINSIC RECEPTIVITY — the receiver alone</span><br><span class="big">41%</span><br><span class="note">Mira's own mean positive receptivity on those topics.</span></div>
+    </div>
+    <p class="note">Why both: Theo is intrinsically quite open (58%) yet flows only 36% to Mira, because Mira's advocacy points partly where Theo is not receptive. A single merged number would hide which of those is true. The two numbers are labelled differently, sit in separate boxes, and are never averaged, added, or shown as one score.</p>
+  </div>
+  <p class="rule"><b>§8 rule demonstrated:</b> each direction reports <i>two</i> distinctly labelled numbers — the flow (alignment with this partner) and the receiver's intrinsic receptivity — because a flow mixes the sender's advocacy direction with the receiver's receptivity level.</p>
+</div>
+
+<div class="panel">
+  <h2>Panel 3 — Group view: the ordered-pair matrix (participant segments), cast of 4</h2>
+  <div class="wire">
+    <div class="bar">Profile tabs: <span class="tab on">Mira</span> <span class="tab on">Theo</span> <span class="tab on">June</span> <span class="tab on">Ash</span> &nbsp;|&nbsp; Group tab — receptivity shown as participant segments</div>
+    <table class="matrix">
+      <tr><th>sender ↓ &nbsp;→&nbsp; receiver</th><th>Mira</th><th>Theo</th><th>June</th><th>Ash</th></tr>
+      <tr><th>Mira</th><td class="diag">—</td><td>36%<small>over 12 topics</small></td><td>48%<small>over 7 topics</small></td><td>—<small>0 direction-known</small></td></tr>
+      <tr><th>Theo</th><td>22%<small>over 9 topics</small></td><td class="diag">—</td><td>31%<small>over 10 topics</small></td><td>27%<small>over 5 topics</small></td></tr>
+      <tr><th>June</th><td>44%<small>over 8 topics</small></td><td>19%<small>over 11 topics</small></td><td class="diag">—</td><td>39%<small>over 6 topics</small></td></tr>
+      <tr><th>Ash</th><td>—<small>0 direction-known</small></td><td>33%<small>over 5 topics</small></td><td>29%<small>over 6 topics</small></td><td class="diag">—</td></tr>
+    </table>
+    <p class="note">Every cell is the ordinary pair aggregate for that ordered pair, with its own direction-known count. Cells with no direction-known topics show “—”, not 0%. There is no single group receptivity number above the matrix, and no row or column is averaged into one.</p>
+    <div class="mapbox">[ hypermap card below the match stage — radial map, unchanged ]</div>
+  </div>
+  <p class="rule"><b>§8 rule demonstrated:</b> the group aggregate <i>is</i> the ordered-pair matrix — the pair aggregate computed for every ordered pair in the cast, displayed as participant segments. No new formula, no group-level receptivity score.</p>
+</div>
+
+<div class="panel">
+  <h2>Panel 4 — The third ring: present only where its aggregate is available</h2>
+  <div class="wire">
+    <div class="sidebyside">
+      <div class="half">
+        <h3>State A — skin with NO receptivity data (two rings, as today)</h3>
+        <div class="bar"><span class="tab on">Mira</span> Skin: Sexcapades (give/receive)</div>
+        <div class="rings">
+          <div class="ring r-outer"></div>
+          <div class="ring r-mid"></div>
+          <div class="r-absent">(no third ring)</div>
+        </div>
+        <div class="row"><span>Outer ring — Charted</span><span class="tag">71%</span></div>
+        <div class="row"><span>Inner ring — Personal factor (skin-specific)</span><span class="tag">54%</span></div>
+        <div class="row"><span>Receptivity ring</span><span class="tag">not rendered — no receptivity data on this skin</span></div>
+        <p class="note">No placeholder, no empty track, no 0% ring. The profile simply has the two rings it has today.</p>
+      </div>
+      <div class="half">
+        <h3>State B — placement skin WITH receptivity data (three rings)</h3>
+        <div class="bar"><span class="tab on">Mira</span> Skin: Meta-Indaba (placement)</div>
+        <div class="rings">
+          <div class="ring r-outer"></div>
+          <div class="ring r-mid"></div>
+          <div class="ring r-inner">41%</div>
+        </div>
+        <div class="row"><span>Outer ring — Charted</span><span class="tag">68%</span></div>
+        <div class="row"><span>Middle ring — Personal factor (skin-specific)</span><span class="tag">49%</span></div>
+        <div class="row"><span>Inner ring — Receptivity, Rec(Mira)</span><span class="tag">41%</span></div>
+        <p class="note">Rec(Mira) = hierarchy-weighted mean of Mira's positive receptivity, over the topics where Mira has receptivity ratings. Available, so the ring renders.</p>
+      </div>
+    </div>
+  </div>
+  <p class="rule"><b>§8 rule demonstrated:</b> the third ring renders only when the underlying aggregate is available; skins without receptivity data show two rings, unchanged. No global openness is inferred and no ring is fabricated to fill the slot.</p>
+</div>
+
+<div class="panel">
+  <h2>Panel 5 — Unavailable state: no direction-known placement topics</h2>
+  <div class="wire">
+    <div class="bar">Profile tabs: <span class="tab on">Mira</span> <span class="tab on">June</span> &nbsp;|&nbsp; Match stage — bowtie ⋈ &nbsp;|&nbsp; Skin: Meta-Indaba (placement topics)</div>
+    <div class="semis">
+      <div class="semiwrap">
+        <div class="semi unavail">—</div>
+        <div class="semilabel"><b>Mira → June</b><br>receptivity</div>
+        <div class="count">over <b>0</b> direction-known topics</div>
+      </div>
+      <div class="semiwrap">
+        <div class="semi unavail">—</div>
+        <div class="semilabel"><b>June → Mira</b><br>receptivity</div>
+        <div class="count">over <b>0</b> direction-known topics</div>
+      </div>
+    </div>
+    <p class="note" style="text-align:center"><b>Receptivity unavailable — no direction-known placement topics yet.</b><br>Rate placement topics with advocacy and receptivity on both sides and this reading appears.</p>
+    <p class="note">Same treatment when a single direction is blocked: a missing receiver receptivity map, or a missing placement intensity, makes that direction unavailable (dashed, “—”) — never 0% and never silently defaulted. The other direction, if direction-known, still shows its number and count normally.</p>
+    <div class="mapbox">[ hypermap card below the match stage — radial map, unchanged; the pair's other readings are unaffected ]</div>
+  </div>
+  <p class="rule"><b>§8 rule demonstrated:</b> unavailable when no placement topic is direction-known — the semicircles show the unavailable treatment (dashed, “—”, explanatory caption), not zeros; unknown is not neutral and is not a score.</p>
+</div>
+
+<p class="note">End of mockups. Required content per §10: two directional semicircles with direction-known counts (Panel 1) · two-number directional readout, distinctly labelled (Panel 2) · group ordered-pair matrix (Panel 3) · third ring only where its aggregate is available, two-ring skins unchanged (Panel 4) · unavailable state (Panel 5).</p>
+</body>
+</html>
