@@ -546,8 +546,8 @@
             // flags, so nothing is lost); every share/export/QR/sync-card
             // path passes false (only shared notes; noteShared omitted
             // entirely so a recipient cannot even see that a private note
-            // exists). A note with no flag is a pre-split note and counts
-            // as private.
+            // exists). A note with no flag is shared by default (owner's
+            // ruling); only an explicit false keeps a note home.
             const idk = k => Vw[k] || k, i = e => Object.fromEntries(Object.entries(e || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => t.has(e))), a = Object.fromEntries(Object.entries(vt[e] || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => t.has(e))), r = function(e, t = null) {
                 const n = {}, i = Ze[e] || {};
                 return Object.entries(vt[e] || {}).forEach(([e, a]) => {

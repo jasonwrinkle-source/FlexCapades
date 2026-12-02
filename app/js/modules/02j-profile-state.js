@@ -99,11 +99,14 @@
         // a property on the note array itself. The array's `.shared`
         // property is a mirror kept for Gap 1's reader (05b2
         // sxPersonalNoteText checks v.shared === false); the map is
-        // authoritative. A note with no flag entry is a pre-split note
-        // and counts as private (owner ruling (d)).
+        // authoritative. A note with no flag entry is shared (owner's
+        // ruling: notes are shared by default; only an explicit false
+        // makes a note private). Corrected 2026-12-02: the original
+        // Gap 2 default treated pre-split notes as private, which
+        // silently stopped every legacy note from travelling.
         function sxIsNoteShared(pid, tid) {
             const per = sxNoteShared && sxNoteShared[pid];
-            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return false;
+            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return true;
             return per[tid] === true;
         }
         function sxSetNoteShared(pid, tid, shared) {
