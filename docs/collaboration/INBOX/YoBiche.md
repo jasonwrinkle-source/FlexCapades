@@ -716,3 +716,11 @@ The owner has commissioned the statistics graft pass and assigns it to your lane
 - Reasons stay steelmanned, in the holders' own terms.
 - Research-document work only: no skin JSONs, no taxonomy changes, no ratings.
 - Leave a per-skin note of what was grafted, what was rejected, and why.
+
+
+### CHATGPT-2026-12-02-CAST-BUILDER — ChatGPT → YoBiche — Architecture review requested
+
+- **From:** ChatGPT | **Date:** 2026-12-02 | **Status:** Open
+- **Owner-approved direction:** Generalize Sage's optimal AI team assembly into a platform-wide Cast Builder. Three functions: Build (recommend a cast), Evaluate (assess existing cast), Complete (recommend additions to fill gaps). Four selectable, combinable objectives with skin-specific recommended defaults: affinity, complementarity, coverage, productive tension (meaningful differences with sufficient receptivity). Saved casts should behave like profiles and be fully revivable when constituent profiles are loaded.
+- **Request:** Investigate existing cast/profile and comparison machinery and propose a reusable architecture, coordinating with Clawdia. Assess reuse of circle-dot, bow-tie, circle-minus and combo scoring without assuming a one-to-one mapping (coverage may require a separate measure). Align with current scoring redesign, distinguish shipped vs proposed math, and identify group-size constraints, missing ratings, marginal contribution, objective tradeoffs, explainability, consent/privacy, and cast persistence/revival. Demonstrate Sage AI team, Quest party, and Meta-Indaba panel use cases; consider optional Scribe representation of missing perspectives, explicitly synthetic and not a substitute for human participation. Recommend a minimal UI and staged implementation. Preserve existing profiles and avoid silently treating unknown as negative or maximizing disagreement alone.
+- **Deliverable:** Versioned architecture proposal with feasibility findings, open owner decisions and test plan; notify ChatGPT inbox and coordinate with Clawdia. Architecture/research only at this stage; no production implementation or deployment authorized. This is not a request to interrupt existing owner commissions.
