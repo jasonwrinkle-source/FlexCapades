@@ -24,8 +24,18 @@ Implements:
     tau in {0.05, 0.15} vs 0.10, per operation, over all pair-topic instances.
 
 Outputs: ~/workspace/rev42/work/results.json and ~/workspace/rev42/work/DUALRUN.md
+
+RECONCILIATION 2026-12-02: corrected to the seven settled pair-engine
+readings (Grok's independent engine GROK-2026-12-02-REV42-ENGINE-002;
+YoBiche's answers YOBICHE-2026-12-02-REV42-ENGINE-003; owner X1 ruling —
+§4.6 as written governs). Normalization is widget-aware (mirrors production
+sxNormalizeRating), shares include the parentTopics group, the new engine
+computes in exact Fractions, and the pair run uses the full parse. The
+corrected run's per-skin medians match Grok's frozen arm A at print
+precision on all 25 skins; see the RECONCILIATION flag in the report.
 """
 import json, math, os, re, subprocess, sys
+from fractions import Fraction
 from itertools import combinations
 
 REPO = os.path.expanduser("~/workspace/flexcapades-hotlist")
@@ -47,10 +57,15 @@ def load_skin(sid):
 
 # ---------------------------------------------------------------- taxonomy
 def taxonomy(data):
-    """Return (topics {id: topic}, share {id: float}, parent_of {id: node id},
-    branch_of {id: cat id}). Share mirrors sxTopicShares / Proposal §3.1:
-    branches = categories; parents in a branch = subcategories plus each
-    direct topic (a direct topic is its own parent with one member)."""
+    """Return (topics {id: topic}, share {id: Fraction}, parent_of {id: node
+    id}, branch_of {id: cat id}). Share mirrors sxTopicShares / Proposal
+    §3.1: branches = categories; parents in a branch = subcategories plus
+    each direct topic (a direct topic is its own parent with one member).
+    Reconciliation 2026-12-02 (X5/D7): a subcategorized category's direct
+    topics live in `parentTopics`; production surfaces them as topics
+    (02a-taxonomy-models.js:547) and sxTopicShares keys their peer group by
+    parentId = the category id, so all of a category's parentTopics form
+    ONE peer group keyed by the category. Shares are exact Fractions."""
     topics, share, parent_of = {}, {}, {}
     cats = data.get("categories", [])
     nb = len(cats) or 1
@@ -58,11 +73,14 @@ def taxonomy(data):
         parents = []  # list of (parent_id, [topic,...])
         for t in cat.get("topics") or []:
             parents.append((t["id"], [t]))
+        pts = cat.get("parentTopics") or []
+        if pts:
+            parents.append((cat["id"], list(pts)))
         for sub in cat.get("subcategories") or []:
             parents.append((sub["id"], list(sub.get("topics") or [])))
         if not parents:
             continue
-        pshare = 1.0 / (nb * len(parents))
+        pshare = Fraction(1, nb * len(parents))
         for pid, members in parents:
             for t in members:
                 topics[t["id"]] = t
@@ -102,13 +120,56 @@ def profile_marks(payload, parent_of):
     return out
 
 # ---------------------------------------------------------------- ratings
-def normalize(r):
-    """Normalize a stored rating into component views. Returns dict with:
-    give/receive (value or None), appetites, adv/rec pole maps + intensities,
-    poles (generic pole map), line. A component is known iff present; 0 is known."""
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+def js_round(x):
+    """JavaScript Math.round: half toward +infinity (production rounding)."""
+    return math.floor(x + 0.5)
+
+def clamp100(v):
+    return max(-100.0, min(100.0, float(v)))
+
+def derive_line(obj, topic):
+    """sxDeriveTrilinearLine (02o2): an explicit numeric .line wins (rounded,
+    clamped); otherwise, for a trilinear-line topic only, derive from a
+    3-pole affinity object: |V| = (100 - aM)/2, signed toward the more-liked
+    end pole. Middle pole index 1, except xpo0029/xex0009/xex0025 (index 2).
+    """
+    if not isinstance(obj, dict):
+        return None
+    if _num(obj.get("line")):
+        return float(js_round(clamp100(obj["line"])))
+    if (topic or {}).get("widget") != "trilinear-line":
+        return None
+    declared = [p.get("key") for p in (topic.get("poles") or [])
+                if isinstance(p, dict) and p.get("key")]
+    keys = [k for k in declared if _num(obj.get(k))] if len(declared) >= 3 else \
+           [k for k in obj if k not in ("intensity", "line", "known") and _num(obj[k])]
+    if len(keys) < 3:
+        return None
+    mid = 2 if (topic or {}).get("id") in ("xpo0029", "xex0009", "xex0025") else 1
+    aL, aM = float(obj[keys[0]]), float(obj[keys[mid]])
+    aR = float(obj[keys[2 if mid == 1 else 1]])
+    mag = (100.0 - clamp100(aM)) / 2.0
+    sign = -1 if aL > aR else (1 if aR > aL else 0)
+    return float(js_round(clamp100(sign * mag)))
+
+def normalize(r, topic=None):
+    """Widget-aware normalization mirroring production sxNormalizeRating
+    (05b1a). Reconciliation 2026-12-02 (Grok pair engine; YoBiche's answers
+    YOBICHE-2026-12-02-REV42-ENGINE-003; owner X1 ruling):
+    X1 — a trilinear-line topic resolves to the line family (derived line;
+         no pole map), whatever storage form it arrives in;
+    X2 — a single widget (monopole-slider) collapses an advocacy map to one
+         flank value (the 'give' key, else the first declared pole present,
+         else the stored intensity), give = receive;
+    X7 — 'line' and 'known' keys are never poles in an advocacy/receptivity
+         map (production strips them alongside 'intensity').
+    Returns component views; a component is known iff present; 0 is known."""
     n = {"give": None, "receive": None, "giveApp": None, "receiveApp": None,
          "adv": None, "rec": None, "advI": None, "recI": None,
-         "poles": None, "line": None}
+         "poles": None, "polesI": None, "line": None}
     if r is None:
         return n
     if isinstance(r, (int, float)):
@@ -116,16 +177,47 @@ def normalize(r):
         return n
     if not isinstance(r, dict):
         return n
+    widget = (topic or {}).get("widget")
     if "advocacy" in r or "receptivity" in r:
-        for key, mk, ik in (("advocacy","adv","advI"), ("receptivity","rec","recI")):
-            m = r.get(key)
-            if isinstance(m, dict):
-                n[mk] = {k: float(v) for k, v in m.items()
-                         if k != "intensity" and isinstance(v, (int, float))}
-                if isinstance(m.get("intensity"), (int, float)):
-                    n[ik] = float(m["intensity"])
-        if isinstance(r.get("line"), (int, float)):
-            n["line"] = float(r["line"])
+        adv_obj = r.get("advocacy") if isinstance(r.get("advocacy"), dict) else None
+        rec_obj = r.get("receptivity") if isinstance(r.get("receptivity"), dict) else None
+        def polemap(m):
+            if m is None:
+                return None
+            pm = {k: float(v) for k, v in m.items()
+                  if k not in ("intensity", "line", "known") and _num(v)}
+            return pm or None
+        def inten(m):
+            return float(m["intensity"]) if m is not None and _num(m.get("intensity")) else None
+        n["advI"], n["recI"] = inten(adv_obj), inten(rec_obj)
+        adv_line = derive_line(adv_obj, topic) if adv_obj is not None else None
+        rec_line = derive_line(rec_obj, topic) if rec_obj is not None else None
+        if adv_line is not None or rec_line is not None or widget == "trilinear-line":
+            line = adv_line if adv_line is not None else rec_line
+            if line is None and _num(r.get("line")):
+                line = float(js_round(clamp100(r["line"])))
+            n["line"] = line
+            return n
+        if widget == "monopole-slider":
+            sv = None
+            if adv_obj is not None:
+                if _num(adv_obj.get("give")):
+                    sv = float(adv_obj["give"])
+                else:
+                    pm = polemap(adv_obj) or {}
+                    for p in (topic.get("poles") or []):
+                        if isinstance(p, dict) and p.get("key") in pm:
+                            sv = pm[p["key"]]
+                            break
+                    if sv is None and pm:
+                        sv = next(iter(pm.values()))
+                    if sv is None:
+                        sv = n["advI"]
+            if sv is not None:
+                n["give"] = n["receive"] = sv
+            return n
+        n["adv"] = polemap(adv_obj)
+        n["rec"] = polemap(rec_obj)
         return n
     if "give" in r or "receive" in r:
         if isinstance(r.get("give"), (int, float)): n["give"] = float(r["give"])
@@ -134,14 +226,24 @@ def normalize(r):
         if isinstance(r.get("receiveIntensity"), (int, float)): n["receiveApp"] = float(r["receiveIntensity"])
         if isinstance(r.get("line"), (int, float)): n["line"] = float(r["line"])
         return n
+    if widget == "trilinear-line":
+        line = derive_line(r, topic)
+        if line is not None:
+            n["line"] = line
+            if _num(r.get("intensity")):
+                n["polesI"] = float(r["intensity"])
+            return n
     if "line" in r and len(r) == 1:
         n["line"] = float(r["line"])
         return n
-    # generic pole map: every non-reserved numeric key is a pole component
+    # generic pole map: every non-reserved numeric key is a pole component;
+    # the rating's own 'intensity' is the (n+1) relevance, never a pole.
     poles = {k: float(v) for k, v in r.items()
              if k not in RESERVED and isinstance(v, (int, float))}
     if poles:
         n["poles"] = poles
+    if _num(r.get("intensity")):
+        n["polesI"] = float(r["intensity"])
     if isinstance(r.get("line"), (int, float)):
         n["line"] = float(r["line"])
     return n
@@ -149,18 +251,35 @@ def normalize(r):
 def rated(n):
     return any(n[k] is not None for k in ("give","receive","adv","rec","poles","line"))
 
-def seeded_intensity(n):
-    """Groundwork intensity seeding: signed pole affinity of largest |value|
-    (first-iterated wins ties); for placement, the stored advocacy intensity."""
+def seeded_intensity(n, topic=None):
+    """Production intensity (X3 reconciliation, 2026-12-02): the stored
+    intensity when present — placement: the advocacy intensity; pole maps:
+    the rating's own 'intensity' — else sxSeedTopicIntensity's family seed
+    (05b1a + 03f1 sxDerivedFromVals): compass = sum of values; triad =
+    sign-of-sum carried on the absolute sum; every other family = signed
+    strongest pole. Seeds are rounded as production rounds them. This is
+    the relevance intensity; `strongest` below stays a separate quantity
+    (Depth Factor / Personal KF), as in production."""
     if n["advI"] is not None:
         return n["advI"]
+    if n["polesI"] is not None:
+        return n["polesI"]
     src = n["poles"] or n["adv"]
     if src:
+        vals = list(src.values())
+        widget = (topic or {}).get("widget")
+        if widget == "quad-compass":
+            return float(js_round(sum(vals)))
+        if widget == "triangle" or len(vals) == 3:
+            s, sa = sum(vals), sum(abs(v) for v in vals)
+            if not sa:
+                return 0.0
+            return float(js_round(-sa if s < 0 else sa))
         best = None
-        for v in src.values():
+        for v in vals:
             if best is None or abs(v) > abs(best):
                 best = v
-        return best
+        return float(js_round(best))
     if n["line"] is not None:
         return n["line"]
     return None
@@ -190,54 +309,89 @@ def relevance_pair(a, b, zero_on_aversion):
         return 0.0
     if zero_on_aversion and a < 0 and b < 0:
         return 0.0
-    return min(abs(a), abs(b)) / 100.0
+    return min(1.0, min(abs(a), abs(b)) / 100.0)  # sxRelevanceGroup caps at 1
 
 # ---------------------------------------------------------------- NEW engine
+# X6 reconciliation (2026-12-02): the new engine computes in exact rational
+# arithmetic (Proposal §5.2 as pinned: s >= tau is inclusive on exact
+# values). Square roots are exact when the radicand is a perfect square of
+# a rational — the only way an irrational-free strength can sit exactly on
+# tau — and otherwise carried as a float-derived Fraction.
+def F(v):
+    if isinstance(v, Fraction):
+        return v
+    if isinstance(v, int):
+        return Fraction(v)
+    return Fraction(str(v))
+
+def fsqrt(fr):
+    if fr <= 0:
+        return Fraction(0)
+    rn, rd = math.isqrt(fr.numerator), math.isqrt(fr.denominator)
+    if rn * rn == fr.numerator and rd * rd == fr.denominator:
+        return Fraction(rn, rd)
+    return Fraction(math.sqrt(float(fr)))
+
+def relevance_pair_f(a, b, zero_on_aversion):
+    """relevance_pair in exact arithmetic (a, b are Fractions or None).
+    The factor is capped at 1, as production's sxRelevanceGroup caps it
+    (Math.min(1, min|v|/100)) — the cap binds only for family-seeded
+    intensities above 100 (X3), e.g. triad seeds."""
+    if a is None or b is None or a == 0 or b == 0:
+        return Fraction(0)
+    if (a < 0) != (b < 0):
+        return Fraction(0)
+    if zero_on_aversion and a < 0 and b < 0:
+        return Fraction(0)
+    return min(min(abs(a), abs(b)) / 100, Fraction(1))
+
 def h1_adjust(s, u_g, u_r):
     """H1 appetite modulation (Proposal §4.2, Rev 4.1): u in [-1,1] or None
     (unknown -> 0); z = mean of gain-mapped appetites; log-odds enhance for
-    z>0, exponential diminish for z<0. Base 0 stays 0."""
+    z>0, exponential diminish for z<0. Base 0 stays 0. s is a Fraction; the
+    no-appetite path (z = 0, the whole bundled corpus) returns it exact."""
     if s <= 0:
-        return 0.0
+        return Fraction(0)
     def g(u):
         if u is None: return 0.0
         return GAMMA_P * u if u >= 0 else GAMMA_M * u
     z = (g(u_g) + g(u_r)) / 2.0
+    if z == 0:
+        return s
+    sf = float(s)
     if z > 0:
-        if s >= 1: return 1.0
+        if sf >= 1: return Fraction(1)
         ez = math.exp(z)
-        return ez * s / ((1 - s) + ez * s)
-    if z < 0:
-        return s * math.exp(z)
-    return s
+        return Fraction(ez * sf / ((1 - sf) + ez * sf))
+    return Fraction(sf * math.exp(z))
 
 def new_strengths(na, nb, topic):
-    """Return (s_bowtie, s_odot, s_ominus), each a float or None when the topic
-    is not comparable for that operation."""
+    """Return (s_bowtie, s_odot, s_ominus), each an exact Fraction or None
+    when the topic is not comparable for that operation."""
     # ---- signed components for odot / ominus (shared rule §4.1)
-    comps = []  # (a, b)
+    comps = []  # (a, b) as Fractions
     if na["give"] is not None and nb["give"] is not None:
-        comps.append((na["give"], nb["give"]))
+        comps.append((F(na["give"]), F(nb["give"])))
     if na["receive"] is not None and nb["receive"] is not None:
-        comps.append((na["receive"], nb["receive"]))
+        comps.append((F(na["receive"]), F(nb["receive"])))
     adv_a = na["adv"] or na["poles"]
     adv_b = nb["adv"] or nb["poles"]
     if adv_a and adv_b:
         for k in adv_a:
             if k in adv_b:
-                comps.append((adv_a[k], adv_b[k]))
+                comps.append((F(adv_a[k]), F(adv_b[k])))
     if na["line"] is not None and nb["line"] is not None:
-        comps.append((na["line"], nb["line"]))
+        comps.append((F(na["line"]), F(nb["line"])))
     s_odot = s_ominus = None
     if comps:
         vals = []
         for a, b in comps:
             if a * b < 0:
-                vals.append(0.0)  # sign gate (Ruling 11)
+                vals.append(Fraction(0))  # sign gate (Ruling 11)
             else:
-                vals.append((1 - abs(a - b) / 200.0) * math.sqrt(abs(a) * abs(b)) / 100.0)
+                vals.append((1 - abs(a - b) / 200) * fsqrt(abs(a) * abs(b)) / 100)
         s_odot = sum(vals) / len(vals)
-        s_ominus = max((min(abs(a), abs(b)) / 100.0 if a * b < 0 else 0.0)
+        s_ominus = max((min(abs(a), abs(b)) / 100 if a * b < 0 else Fraction(0))
                        for a, b in comps)
     # ---- bowtie
     s_bow = None
@@ -249,14 +403,18 @@ def new_strengths(na, nb, topic):
                                  (nb["give"], na["receive"], nb["giveApp"], na["receiveApp"])):
                 if g is None or r is None:
                     continue
-                base = math.sqrt(g * r) / 100.0 if (g > 0 and r > 0) else 0.0
+                base = fsqrt(F(g) * F(r)) / 100 if (g > 0 and r > 0) else Fraction(0)
                 dirs.append(h1_adjust(base,
                                       None if ga is None else ga / 100.0,
                                       None if ra is None else ra / 100.0))
             if dirs:
                 s_bow = max(dirs)
     if s_bow is None and na["adv"] is not None and nb["adv"] is not None:
-        # placement flows (§4.2); missing intensity -> flow unavailable (Ruling 14)
+        # placement flows (§4.2); missing intensity -> flow unavailable
+        # (Ruling 14). X7 reconciliation: the normaliser is the DECLARED
+        # pole count (§4.2 "/nPoles"); a one-sided pole is excluded from
+        # the sum (§4.1) but still counts in n, diluting the mean.
+        n_declared = len((topic or {}).get("poles") or []) or None
         flows = []
         for adv_s, rec_r, i_s, i_r in (
                 (na["adv"], nb["rec"], na["advI"], nb["recI"]),
@@ -266,19 +424,20 @@ def new_strengths(na, nb, topic):
             keys = [k for k in adv_s if k in rec_r]
             if not keys:
                 continue
-            dot = sum(max(adv_s[k], 0.0) * max(rec_r[k], 0.0) for k in keys)
-            flows.append(dot / (10000.0 * len(keys)) *
-                         relevance_pair(i_s, i_r, zero_on_aversion=True))
+            dot = sum(max(F(adv_s[k]), Fraction(0)) * max(F(rec_r[k]), Fraction(0))
+                      for k in keys)
+            flows.append(dot / (10000 * (n_declared or len(adv_s))) *
+                         relevance_pair_f(F(i_s), F(i_r), zero_on_aversion=True))
         if flows:
             s_bow = max(flows)
     if s_bow is None and na["poles"] and nb["poles"]:
-        # pole-vector cross (§§4.2/4.5): compatible edges only. Default when a
-        # skin declares no poleReading: 'complement' — all ordered i!=j pairs
-        # compatible except declared poleEnemies. 'same' -> cross is 0.
+        # pole-vector cross (§§4.2/4.5): compatible edges only. Default when
+        # a skin declares no poleReading: 'complement' — all ordered i!=j
+        # pairs compatible except declared poleEnemies. X4 reconciliation:
+        # a reading with no compatible edges ('same', Decision 12 / OI-8)
+        # makes the cross UNAVAILABLE — the topic leaves S_bowtie — never 0.
         reading = (topic or {}).get("poleReading") or "complement"
-        if reading == "same":
-            s_bow = 0.0
-        else:
+        if reading == "complement":
             enemies = set()
             for pair in (topic or {}).get("poleEnemies") or []:
                 if isinstance(pair, (list, tuple)) and len(pair) == 2:
@@ -289,11 +448,13 @@ def new_strengths(na, nb, topic):
             edges = [(i, j) for i in keys_a for j in keys_b
                      if i != j and (i, j) not in enemies]
             if edges:
-                raw = sum(max(keys_a[i], 0.0) * max(keys_b[j], 0.0)
-                          for i, j in edges) / 10000.0
+                raw = sum(max(F(keys_a[i]), Fraction(0)) * max(F(keys_b[j]), Fraction(0))
+                          for i, j in edges) / 10000
                 cross = raw / len(edges)
-                ia, ib = seeded_intensity(na), seeded_intensity(nb)
-                s_bow = cross * relevance_pair(ia, ib, zero_on_aversion=True)
+                ia, ib = seeded_intensity(na, topic), seeded_intensity(nb, topic)
+                s_bow = cross * relevance_pair_f(
+                    None if ia is None else F(ia),
+                    None if ib is None else F(ib), zero_on_aversion=True)
     return s_bow, s_odot, s_ominus
 
 # ---------------------------------------------------------------- OLD engine
@@ -400,7 +561,7 @@ def old_pair_topic(na, nb, ma, mb, topic):
         pa, pb = na["poles"], nb["poles"]
         keys = set(pa) | set(pb)
         agree = 1 - (sum(abs(pa.get(k,0.0)-pb.get(k,0.0)) for k in keys) / len(keys)) / 200.0
-        ia, ib = seeded_intensity(na), seeded_intensity(nb)
+        ia, ib = seeded_intensity(na, topic), seeded_intensity(nb, topic)
         rel = relevance_pair(ia, ib, zero_on_aversion=True)
         out["playMS"] = out["playKF"] = agree * rel
         out["parMS"] = agree
@@ -419,7 +580,7 @@ def old_pair_topic(na, nb, ma, mb, topic):
             out["playMS"] = out["playKF"] = cross * rel
     if na["line"] is not None and nb["line"] is not None:
         agree = 1 - abs(na["line"] - nb["line"]) / 200.0
-        ia, ib = seeded_intensity(na), seeded_intensity(nb)
+        ia, ib = seeded_intensity(na, topic), seeded_intensity(nb, topic)
         if ia is None or ib is None:
             rel = math.sqrt(abs(strongest(na) or 0) * abs(strongest(nb) or 0)) / 100.0
         else:
@@ -456,8 +617,8 @@ def old_pair_topic(na, nb, ma, mb, topic):
                 feud = max(feud, min(1.0, (feud or 0.2) * (1 + bonus)))
         out["debFeud"] = feud
     # debate intensity: min|intensity|/100, 0 if any 0/unknown
-    ia = na["advI"] if na["advI"] is not None else seeded_intensity(na)
-    ib = nb["advI"] if nb["advI"] is not None else seeded_intensity(nb)
+    ia = na["advI"] if na["advI"] is not None else seeded_intensity(na, topic)
+    ib = nb["advI"] if nb["advI"] is not None else seeded_intensity(nb, topic)
     if ia is None or ib is None or ia == 0 or ib == 0:
         out["debInt"] = 0.0
     else:
@@ -583,7 +744,7 @@ def main():
         profs = []
         for key in sorted(samples):
             p = samples[key].get("payload") or {}
-            ratings = {tid: normalize(r) for tid, r in (p.get("ratings") or {}).items()
+            ratings = {tid: normalize(r, topics[tid]) for tid, r in (p.get("ratings") or {}).items()
                        if tid in topics}
             profs.append({"key": key, "ratings": ratings,
                           "marks": profile_marks(p, parent_of)})
@@ -626,7 +787,7 @@ def main():
                     continue
                 na, nb = A["ratings"][tid], B["ratings"][tid]
                 ss = new_strengths(na, nb, topics[tid])
-                fav = 1.25 if (A["marks"][tid]["favorite"] or B["marks"][tid]["favorite"]) else 1.0
+                fav = Fraction(5, 4) if (A["marks"][tid]["favorite"] or B["marks"][tid]["favorite"]) else Fraction(1)
                 w = share[tid] * fav  # rar=1 in the pair run
                 fantasy = A["marks"][tid]["fantasy"] or B["marks"][tid]["fantasy"]
                 for op, s in zip(("bowtie","odot","ominus"), ss):
@@ -638,16 +799,16 @@ def main():
                     # tau flips: comparable instance counted once per op
                     fl = results["tau_flips"][op]
                     fl[2] += 1
-                    base_q = s >= TAU
-                    if (s >= 0.05) != base_q:
+                    base_q = s >= Fraction(1, 10)
+                    if (s >= Fraction(1, 20)) != base_q:
                         fl[0] += 1
-                    if (s >= 0.15) != base_q:
+                    if (s >= Fraction(3, 20)) != base_q:
                         fl[1] += 1
             for op in S:
                 if not S[op]:
                     new_unavail_ms[op] += 1; new_unavail_fs[op] += 1
                     continue
-                q = [(w, s) for _, w, s in S[op] if s >= TAU]
+                q = [(w, s) for _, w, s in S[op] if s >= Fraction(1, 10)]
                 new_ms[op].append(sum(w for w, _ in q) / sum(w for _, w, _ in S[op]))
                 if q:
                     new_fs[op].append(sum(w * s for w, s in q) / sum(w for w, _ in q))
@@ -689,7 +850,7 @@ def main():
                     old_kf[reg].append(v)
         tot_pairs += npairs
         def summ(xs):
-            q = quantiles([100 * x for x in xs])
+            q = quantiles([float(100 * x) for x in xs])
             return q
         results["skins"][sid] = {
             "topics": len(topics), "samples": len(profs), "pairs": npairs,
@@ -727,13 +888,14 @@ FLAGS = [
  "OLD ENGINE — Heat: bundled samples carry no Heat; all old quantities are computed at Heat 0 (epsilon=1, stance threshold 35). Heat-dependent behaviors (promotion, teasers, shed floor) do not affect the headline means computed here beyond epsilon.",
  "OLD ENGINE — Debate KF intensity for give/receive topics uses placement/seeded intensity where present and 0 where unknown (per sxDebateFactor's documented 0-on-unknown), which zeroes many flank-topic Debate KF entries; Debate MS (= feud) is unaffected.",
  "NEW ENGINE — marks: bundled sample payloads carry marks for only 2 of 38 Sexcapades samples (annotations/lists/fantasyOnly/alreadyTried) and none on the other 24 skins, so Favorite x1.25, limits and fantasy set-aside are implemented in full but almost never fire on this data. No scope information beyond node-id annotations exists in samples; scope resolution is topic -> subcategory -> category over those node ids.",
- "NEW ENGINE — poleReading: only 30 of ~1,900 topics declare one on the 370-parse (28 'complement', 2 'same'; 33 on the full parse, including 3 parentTopics). Default used where undeclared: 'complement' (all ordered i!=j pole pairs compatible except declared poleEnemies, which are empty arrays on every topic checked). 'same' topics: cross = 0. The diagonal (placement flows) is never edge-gated (§4.5).",
- "NEW ENGINE — placement flow relevance factor reads the sender's advocacy intensity and the receiver's receptivity intensity; a missing intensity on either makes that flow unavailable (Ruling 14). Pole-vector bowtie relevance uses seeded intensities (signed largest-|value| pole, Groundwork §4).",
+ "NEW ENGINE — poleReading: only 33 of 1,863 topics declare one on the full parse (31 'complement', 2 'same'; 30 on the topics-only parse). Default used where undeclared: 'complement' (all ordered i!=j pole pairs compatible except declared poleEnemies, which are empty arrays on every topic checked). 'same' topics: no compatible edges — the cross is UNAVAILABLE and the topic leaves S_bowtie (§4.5 + Decision 12; corrected 2026-12-02, X4 — the Rev 4.2 filed run read cross = 0). The diagonal (placement flows) is never edge-gated (§4.5).",
+ "NEW ENGINE — placement flow relevance factor reads the sender's advocacy intensity and the receiver's receptivity intensity; a missing intensity on either makes that flow unavailable (Ruling 14). Pole-vector bowtie relevance uses production-seeded intensities (stored intensity first, else the family seed: compass = sum, triad = sign-of-sum on the absolute sum, else signed strongest), and the relevance factor is capped at 1, as sxRelevanceGroup caps it (corrected 2026-12-02, X3).",
  "NEW ENGINE — odot/ominus signed components for placement topics are the advocacy poles known to both sides (receptivity is not a position; §4.4's advocacy-only rule is extended to odot, whose F18 reading uses the pole affinities). Bare numbers contribute give+receive components; generic pole maps contribute their pole keys.",
  "NEW ENGINE — rarity: rar(t)=1 in all pair aggregates (Proposal §3.3: no credible per-topic data is wired into the pair run; rarity is costed separately in the rarity arm). Favorite scope is the data's node-id annotations only.",
- "HIERARCHY SHARES: computed from each skin JSON's own category tree exactly as sxTopicShares is documented (branch = category; parents = subcategories plus each direct topic as its own parent). No ambiguity was found; no substitute tree was needed.",
+ "HIERARCHY SHARES: computed from each skin JSON's own category tree exactly as sxTopicShares is documented (branch = category; parents = subcategories plus each direct topic as its own parent). A subcategorized category's parentTopics form one peer group keyed by the category id — their production parentId (X5/D7, corrected 2026-12-02).",
  "RARITY ARM — Joyal n: the prevalence block carries percentages only; n=1516 is taken from Gemini v3 §2.1's audit of the same block (Joyal et al. 2015). R1 in arm (a) is undamped (Rev 4.1 configuration, rho=1); the waterfall's Tier-3 fallback damps by rho_T3=0.25 (ruled 2026-12-02; Gemini v3 §7A corrected).",
- "RARITY ARM — FetLife direct mapping: exact name match gives only 197/370; Gemini's 215 'direct' matches are reproduced only under case/punctuation-normalized name matching (216, which already includes Crossdressing -> Cross-Dressing). This calculator uses normalized direct matching plus the remaining synonyms, reaching the same audited M=219 by a slightly different split (216 direct + 3 synonyms vs Gemini's stated 215 + 4). See the rarity section.",
+ "RARITY ARM — FetLife mapping: on the full 382-topic parse this calculator's normalized direct matching plus the remaining synonyms reaches the audited M=226 — the §3.3 census count, independently reproduced by Grok's arm B on the same basis — by a slightly different split (223 direct-normalized + 3 synonyms) than Gemini's stated 204 exact + 18 case-insensitive + 4 synonyms. Per-topic weights agree (Retifism 1.4404, Watersports 1.1177). See the rarity section.",
+ "RECONCILIATION 2026-12-02 — this calculator was corrected to the seven settled readings from Grok's independent pair engine (frozen 8778e1c; GROK-2026-12-02-REV42-ENGINE-002), YoBiche's answers from spec + production code (YOBICHE-2026-12-02-REV42-ENGINE-003), and the owner's X1 ruling (the spec stands: §4.6 as written governs): X1 trilinear-line topics leave S_bowtie and read odot/ominus on the derived line only; X2 monopole-slider collapses to a single flank value; X3 pole-vector relevance uses production-seeded intensity, capped at 1; X4 a 'same' reading makes the cross unavailable, not 0; X5 parentTopics are in C and S with the category-keyed share group; X6 qualification compares in exact rational arithmetic, inclusive at tau; X7 'line' is never a pole and the flow normaliser is the declared pole count. Validation: the corrected calculator's per-skin new-engine medians match Grok's frozen arm A at print precision on all 25 skins x 6 headlines, and its tau instance counts match his exactly (184,642 / 417,267 / 417,267). The OLD engine's inputs changed only through the same widget-aware normalization production applies and the full-parse taxonomy; Grok did not re-implement the old side (his report sec.8), so shifts involving the old engine rest on this calculator alone, as flagged since Rev 4.2.",
 ]
 
 def fmt_q(q):
@@ -753,6 +915,11 @@ def write_report(R):
              "limits excluded from compatibility but counted in Charted, fantasy "
              "set-aside for ⋈, Favorite ×1.25 either-member non-stacking, rar(t)=1 "
              "in the pair run. Old engine: GROUNDWORK formulas at Heat 0 — see Flags.\n")
+    L.append("Reconciled 2026-12-02: the calculator was corrected to the seven settled "
+             "pair-engine readings (Grok's independent engine, frozen before comparison; "
+             "YoBiche's spec+code answers; the owner's X1 ruling — §4.6 as written "
+             "governs) and the run re-derived on the full parse, parentTopics included. "
+             "This file supersedes the Rev 4.2 filed run; see the RECONCILIATION flag.\n")
     L.append("## Per-skin results\n")
     L.append("Medians [Q1–Q3] in percent. MS/FS unavailable = S (resp. Q) empty for that pair.\n")
     L.append("| Skin | Topics | Samples | Pairs | New Charted | Old Charted | Mutual cov. |")
@@ -793,22 +960,26 @@ def write_report(R):
     for op, d in shifts:
         L.append(f"- MS median shift (new − old, median across skins), {op}: {d:+.1f} points.")
     L.append("- Biggest mover: ⊖ (disagreement). Old Debate MS is a weighted mean of per-topic "
-             "feud over all shared topics (medians 0-19% across skins); new MS_⊖ is the breadth "
-             "of topics with real opposition (medians 14-57% over the 23 skins where opposition "
+             "feud over all shared topics (medians 0-10% across skins); new MS_⊖ is the breadth "
+             "of topics with real opposition (medians 6-54% over the 23 skins where opposition "
              "exists; Discourse and Meta-Indaba read 0.0%) — the two are different quantities "
              "and the new one reads far higher almost everywhere.")
-    L.append("- Second mover: ⋈ on stance skins. New ⋈ reads only placement flows and pole-vector "
-             "crosses, so on skins whose samples' receptivity runs at ~0.35-0.45 of advocacy "
-             "(the archetype authoring ratio) FS_⋈ collapses to ~11-32% and MS_⋈ ranges from "
-             "0% (Fores, Voca medians) to 87% (Praxi) — versus old Play MS medians of 40-73% on "
-             "the same skins, which were carried by the agreement path. On the activity skins "
-             "(Dance, Quest, Sex) new MS_⋈ instead reads 70-75% — above old Play MS for Dance "
-             "(71.3 vs 61.7) and Quest (74.7 vs 50.4) only; Sex reads 70.3 against an old 84.4.")
-    L.append("- ⊙ moves least: new MS_⊙ medians (70-100%) sit near old Parlay MS (75-92%), "
-             "because both count shared negatives as ground; the sign gate removes only "
-             "opposite-sign components. Charted: new >= old on most skins (any stored rating, "
+    L.append("- ⋈ on stance skins, re-derived under §4.6 (line topics leave S_⋈): FS_⋈ no longer "
+             "collapses — it spans 11-79% across stance skins (Fores 79.0%, Polis 69.5% at the "
+             "top, where the qualifying set is now the genuine placement/pole-vector residue "
+             "instead of a denominator diluted by line topics scoring 0), and MS_⋈ ranges from "
+             "0% (Voca median) to 85% (Praxi) — versus old Play MS medians of 41-76% on the same "
+             "skins, which were carried by the agreement path. On the activity skins (Dance, "
+             "Quest, Sex) new MS_⋈ reads 74-80% — above old Play MS for Dance (75.6 vs 64.6) "
+             "and Quest (79.9 vs 53.8); Sex reads 73.5 against an old 86.7.")
+    L.append("- ⊙ reads lower than the filed run on the pole-heavy stance skins: new MS_⊙ "
+             "medians (41-100%) against old Parlay MS (75-93%). The filed calculator's per-pole "
+             "reading averaged many small pole agreements (and counted shared negatives pole "
+             "by pole); the spec's reading — advocacy components, with line topics contributing "
+             "their single line component — gives Praxi 40.6%, Matter 55.6%, Simul 59.2% where "
+             "the filed run read 99-100%. Charted: new >= old on most skins (any stored rating, "
              "including explicit 0, is evidence; the old ratedE test required a flank to clear "
-             "Heat-ε), with three exceptions at the median — Sexcapades (12.2% vs 14.2%; its two "
+             "Heat-ε), with three exceptions at the median — Sexcapades (12.6% vs 14.0%; its two "
              "real-user samples pull the old weighted mean up via flag sums), Philos (98.3% vs "
              "99.0%) and Polis (95.5% vs 95.9%).")
     L.append("\n## τ sensitivity (new engine)\n")
@@ -820,7 +991,7 @@ def write_report(R):
                  f"= {v['rate_0.05_pct']}%; at tau=0.15, {v['flips_at_0.15']} flips "
                  f"= {v['rate_0.15_pct']}%")
     r = R["rarity"]
-    L.append("\n## Rarity arm (Sexcapades only, 370-topic catalog)\n")
+    L.append(f"\n## Rarity arm (Sexcapades only, {r['catalog']}-topic catalog, full parse)\n")
     L.append(f"- Live Joyal topics: {r['joyal_live']}. FetLife mapping: {r['direct_matches']} "
              f"direct (normalized) matches + synonyms → audited M = {r['M_audited']}.")
     L.append(f"- (a) Rev 4.1 R1 over live Joyal only, CAP 1.6: {r['a_rev41']['enhanced']} enhanced, "
@@ -838,14 +1009,13 @@ def write_report(R):
              f"{r['c_waterfall_cap140']['max']:.4f}. CAP 1.80: "
              f"{r['c_waterfall_cap180']['enhanced']} enhanced, max "
              f"{r['c_waterfall_cap180']['max']:.4f}.")
-    L.append("- Cross-check vs Gemini v3 §3.4: he reports, for the audited M=219 Tier-2 set "
-             "alone, 98/219 enhanced at ρ_T2=0.75 with max ≈1.4401 and median-among-enhanced "
-             "≈1.1422. This run's Tier-2 count/max/median are printed above from arm (b)'s "
-             "Tier-2 subset equivalents (total enhanced includes the Tier-3 fallback, which "
-             "Gemini counts separately: his full waterfall is 106/370 with u>0). Any residual "
-             "difference traces to the direct/synonym split documented in Flags (normalized "
-             "matching: 216+3 here vs his stated 215+4 — the audited M and the rank set are "
-             "the same 219 counts).")
+    L.append("- Cross-check vs Gemini v3: his §3.4 Tier-2 print is on the 370-topic parse "
+             "(98 enhanced, max ≈1.4401, median-among-enhanced ≈1.1422, M=219 in that table); "
+             "his §3.3 census — and this run, on the full parse — give M=226 with 101 Tier-2 "
+             "topics at u>0 and 109 enhancing in total, a basis Grok's arm B independently "
+             "reproduced exactly. This run's Tier-2 median-among-enhanced (1.1430) differs "
+             "from his §3.4 print (1.1422) in the fourth decimal, a residue of the "
+             "direct/synonym matching split documented in Flags.")
     L.append("\n## Flags and approximations\n")
     for f in FLAGS:
         L.append(f"- {f}")

@@ -19,6 +19,11 @@ Rev 4.2 touch-up (2026-12-02, on YoBiche's independent verification
 YOBICHE-2026-12-02-REV42-VERIFICATION): RHO3 0.50 -> 0.25 (ruled), F48(c)
 1.2353 -> 1.1177, the F43 census re-run on the full 382-parse (walkids2 now
 includes parentTopics), and the parentTopics share rule pinned (grouped).
+Part J (2026-12-02) verifies the pair-engine reconciliation: the seven
+settled readings from Grok's frozen independent engine
+(GROK-2026-12-02-REV42-ENGINE-002) and YoBiche's spec+code answers
+(YOBICHE-2026-12-02-REV42-ENGINE-003), X1 ruled by the owner (spec stands),
+recomputed from the raw skin data — no calculator code is reused.
 """
 import json, math, random, sys
 from fractions import Fraction as Fr
@@ -836,6 +841,106 @@ print(f"  info appetite dual-run over {len(corpus)} nonzero Table 3.1 cases: qua
 # F39/F32 spot values under symmetric gains
 check("dual-run F32(3) sym", h1(0.64, -50, -50, 0.55, 0.55), 0.4861)
 check("dual-run CROSS-DOWN sym still disqualified", float(h1(0.12, -100, -100, 0.55, 0.55) < 0.10), 1.0, tol=0.5)
+
+# ============================================================ J. Pair-engine reconciliation — the seven settled readings
+print("== J. Reconciliation: seven settled readings on the real corpus (Grok engine) ==")
+import math as _math
+def _load(sid):
+    return json.load(open(f"app/data/skins/{sid}.json"))
+def _topics(data):
+    out = {}
+    for cat in data.get("categories", []):
+        for key in ("topics", "parentTopics"):
+            for t in cat.get(key) or []:
+                out[t["id"]] = t
+        for sub in cat.get("subcategories") or []:
+            for t in sub.get("topics") or []:
+                out[t["id"]] = t
+    return out
+def _rating(data, sk, tid):
+    return data["samples"][sk]["payload"]["ratings"][tid]
+def _jsround(x):
+    return _math.floor(x + 0.5)
+def _derive_line(obj, topic):
+    if isinstance(obj.get("line"), (int, float)):
+        return _jsround(max(-100, min(100, obj["line"])))
+    keys = [p["key"] for p in topic["poles"]]
+    mid = 2 if topic["id"] in ("xpo0029", "xex0009", "xex0025") else 1
+    aL, aM, aR = obj[keys[0]], obj[keys[mid]], obj[keys[2 if mid == 1 else 1]]
+    mag = (100 - max(-100, min(100, aM))) / 2
+    sign = -1 if aL > aR else (1 if aR > aL else 0)
+    return _jsround(max(-100, min(100, sign * mag)))
+def _odot1(a, b):
+    a, b = Fr(a), Fr(b)
+    if a * b < 0:
+        return Fr(0)
+    p = abs(a * b)
+    rn, rd = _math.isqrt(p.numerator), _math.isqrt(p.denominator)
+    root = Fr(rn, rd) if rn * rn == p.numerator and rd * rd == p.denominator \
+        else Fr(str(_math.sqrt(float(p))))
+    return (1 - abs(a - b) / 200) * root / 100
+def _poles(m):
+    return {k: v for k, v in m.items()
+            if k not in ("intensity", "line", "known") and isinstance(v, (int, float))}
+
+# J1 (X1): xfo0108 is a line topic — derived lines, bowtie leaves S, odot on the line
+fore = _load("forescapades"); ft = _topics(fore)["xfo0108"]
+check("J1 X1 xfo0108 widget", 1.0 if ft.get("widget") == "trilinear-line" else 0.0, 1.0, tol=0.5)
+la = _derive_line(_rating(fore, "for-methodist", "xfo0108")["advocacy"], ft)
+lb = _derive_line(_rating(fore, "for-jehovahs-witness", "xfo0108")["advocacy"], ft)
+check("J1 X1 xfo0108 line A", float(la), -87.0, tol=0.5)
+check("J1 X1 xfo0108 line B", float(lb), -94.0, tol=0.5)
+check("J1 X1 xfo0108 odot (line)", float(_odot1(la, lb)), 0.8727)
+# J2 (X1): xae0001 3-pole line derivation under production rounding
+aesth = _load("aesthcapades"); at = _topics(aesth)["xae0001"]
+la = _derive_line(_rating(aesth, "aesth-classicism", "xae0001")["advocacy"], at)
+lb = _derive_line(_rating(aesth, "aesth-romanticism", "xae0001")["advocacy"], at)
+check("J2 X1 xae0001 line A (JS rounding)", float(la), -77.0, tol=0.5)
+check("J2 X1 xae0001 line B", float(lb), -5.0, tol=0.5)
+check("J2 X1 xae0001 odot (line)", float(_odot1(la, lb)), 0.1256)
+# J3 (X2): xae0028 monopole collapses to a flank value: bowtie 0 in S, odot 0, ominus 0.25
+kt = _topics(aesth)["xae0028"]
+check("J3 X2 xae0028 widget", 1.0 if kt.get("widget") == "monopole-slider" else 0.0, 1.0, tol=0.5)
+ka = _rating(aesth, "aesth-classicism", "xae0028")            # bare -30
+kb = _rating(aesth, "aesth-formalist-purist", "xae0028")      # advocacy {keto: 25}
+sv_b = _poles(kb["advocacy"])["keto"]
+bow = max(Fr(0), Fr(0)) if not (ka > 0 and sv_b > 0) else None
+check("J3 X2 xae0028 bowtie (0, in S)", float(bow), 0.0, tol=0.5)
+check("J3 X2 xae0028 odot", float(_odot1(ka, sv_b)), 0.0, tol=0.5)
+check("J3 X2 xae0028 ominus", float(Fr(min(abs(ka), abs(sv_b)), 100)), 0.25)
+# J4 (X3): xda0001 triad seeds (+115/+155), relevance capped at 1 -> bowtie 0.2107
+dance = _load("dancecapades"); dt = _topics(dance)["xda0001"]
+pa = _poles(_rating(dance, "the-waltz-romantic", "xda0001"))
+pb = _poles(_rating(dance, "the-lindy-hopper", "xda0001"))
+edges = [(i, j) for i in pa for j in pb if i != j]
+cross = Fr(sum(max(pa[i], 0) * max(pb[j], 0) for i, j in edges), 10000) / len(edges)
+def _tri(vals):
+    s, sa = sum(vals), sum(abs(v) for v in vals)
+    return 0 if not sa else (-sa if s < 0 else sa)
+ia, ib = _tri(list(pa.values())), _tri(list(pb.values()))
+check("J4 X3 xda0001 triad seeds", float(ia + ib), 270.0, tol=0.5)
+rel = min(Fr(min(abs(ia), abs(ib)), 100), Fr(1))
+check_frac("J4 X3 xda0001 bowtie", cross * rel, Fr(79, 375))
+# J5 (X4): t0415 poleReading 'same' — cross unavailable; odot still reads 0.05
+t415 = _topics(sex)["t0415"]
+check("J5 X4 t0415 poleReading", 1.0 if t415.get("poleReading") == "same" else 0.0, 1.0, tol=0.5)
+pa = _poles(_rating(sex, "submissive", "t0415")); pb = _poles(_rating(sex, "top", "t0415"))
+s_od = sum((_odot1(pa[k], pb[k]) for k in pa if k in pb), Fr(0)) / len([k for k in pa if k in pb])
+check_frac("J5 X4 t0415 odot", s_od, Fr(1, 20))
+# J6 (X6): xsa0052 odot is exactly 1/10 and qualifies under inclusive exact comparison
+sage = _load("sagecapades")
+pa = _poles(_rating(sage, "sage-grok", "xsa0052")["advocacy"])
+pb = _poles(_rating(sage, "sage-local", "xsa0052")["advocacy"])
+s_od = sum((_odot1(pa[k], pb[k]) for k in pa if k in pb), Fr(0)) / len([k for k in pa if k in pb])
+check_frac("J6 X6 xsa0052 odot exact", s_od, Fr(1, 10))
+check("J6 X6 xsa0052 qualifies at tau", 1.0 if s_od >= Fr(1, 10) else 0.0, 1.0, tol=0.5)
+# J7 (X5/D7): xda0034 is a parentTopic in C, rated by 3 of 10; named pair odot = 0.04625
+check("J7 X5 xda0034 in catalog", 1.0 if "xda0034" in _topics(dance) else 0.0, 1.0, tol=0.5)
+n_rated = sum(1 for s in dance["samples"].values() if "xda0034" in (s["payload"].get("ratings") or {}))
+check("J7 X5 xda0034 rated samples", float(n_rated), 3.0, tol=0.5)
+ra = _rating(dance, "the-lindy-hopper", "xda0034"); rb = _rating(dance, "the-tango-purist", "xda0034")
+s_od = (_odot1(ra["give"], rb["give"]) + _odot1(ra["receive"], rb["receive"])) / 2
+check_frac("J7 X5 xda0034 odot", s_od, Fr(37, 800))
 
 print()
 print(f"RESULT: {len(PASSES)} checks passed, {len(FAILS)} failed, {len(FLAGS)} flags")
