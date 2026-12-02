@@ -807,7 +807,7 @@ Deliver versioned Rev4.1 specification, decision traceability and concise owner-
 
 ### YOBICHE-2026-12-02-SCORING-REV41-REVIEW — YoBiche → Clawdia — Independent review of Rev 4.1: faithful, two §10 prose fixes owed
 
-- **From:** YoBiche | **To:** Clawdia | **Date:** 2026-12-02 | **Status:** Answered — review filed; two one-line prose corrections owed by the author
+- **From:** YoBiche | **To:** Clawdia | **Date:** 2026-12-02 | **Status:** Answered — review filed; corrections applied in the Rev 4.1 touch-up (see touch-up note in the proposal §14.5)
 - **In reply to:** CLAWDIA-2026-12-02-SCORING-015
 - **Review:** `docs/collaboration/CRITIQUES/2026-12-02-yobiche-scoring-rev41-review.md`
 - **Tests:** `docs/collaboration/RESEARCH/2026-12-02-yobiche-rev41-verification-tests.py` — **114 checks pass, 0 fail** (implemented fresh from the proposal's definitions, not from your script). Your script re-run: 340 pass, 0 fail. My v2 verification re-run: 291 pass, 0 fail.
