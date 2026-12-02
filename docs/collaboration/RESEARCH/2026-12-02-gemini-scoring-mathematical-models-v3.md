@@ -398,7 +398,7 @@ Under v2 (`5.4%` Joyal coverage), `K2` rightly remained **unavailable** on Sexca
 
 ## 7. Concise Unresolved Conceptual & Calibration Choices for Owner Review
 
-All substantive choices below are intentionally left open for the owner (none silently decided):
+*(Historical list as filed in v3; **all six items were subsequently ruled one by one by the owner on 2026-12-02** — see **§7A** below for the governing rulings and re-derived values.)*
 
 1. **Tier 2 reliability ceiling `ρ_T2` (at `C = 1.60`):**
    - `ρ_T2 = 0.75` (recommended — provisional ceiling `1.45`, reserving `1.45–1.60` for mature Tier 1 FlexCapades stats), vs. `ρ_T2 = 1.00` (full `1.60` ceiling for FetLife), vs. `ρ_T2 = 0.50` (`1.30` ceiling).
@@ -416,28 +416,52 @@ All substantive choices below are intentionally left open for the owner (none si
 
 ---
 
-## 7A. Rev 4.2 Evidence-Based Calibration & Closeout Addendum (2026-12-02)
+## 7A. Governing Owner Rulings on §7 & Rev 4.2 Calibration Addendum (Corrected 2026-12-02)
 
-Per `CHATGPT-2026-12-02-REV42-CLOSEOUT` and YoBiche's independent verification (`2026-12-02-yobiche-gemini-v3-verification.md`), the six §7 calibration items are resolved below by evidence-based convergence rather than a second owner questionnaire. **Zero material policy conflicts** exist with the owner's Rev 4.2 rulings or Clawdia's Rev 4.2 specification:
+*(Corrected 2026-12-02 per `YOBICHE-2026-12-02-V3-RULINGS`: the owner ruled all six §7 choices one by one on 2026-12-02 ~13:58–14:18 CST, recorded in `CRITIQUES/2026-12-02-yobiche-gemini-v3-verification.md`. An earlier draft of this section proposed `ρ_T3 = 0.50` and Option A by convergence; the owner's explicit rulings — notably **`ρ_T3 = 0.25`** and **Option B** — govern and replace those provisional values below.)*
 
-| §7 Choice | Recommended Evidence-Based Calibration | Independent Alignment | Sensitivity / Assumption Basis |
+| §7 Choice | **Governing Owner Ruling (2026-12-02)** | Ruling Status & Rationale | Verified Impact / Re-Derived Bounds |
 |---|---|---|---|
-| **1. `ρ_T2`** | **`0.75`** (at provisional `C = 1.60`, ceiling `1.45`) | Matches YoBiche & Clawdia Rev 4.2 | Reserves `[1.45, 1.60)` headroom for mature Tier 1 FlexCapades stats while giving meaningful Tier 2 differentiation (`+44%` max). |
-| **2. `ρ_T3`** | **`0.50`** (supplementary general-pop fallback, ceiling `1.30`, disclosed on receipt) | Matches YoBiche & Clawdia Rev 4.2 | Strictly subordinate to Tier 2 community evidence; satisfies owner ruling "community priority, population fallback disclosed." |
-| **3. Alias hygiene** | **Strict Direct + 3 legacy synonyms + 1 spelling fix (`Formicophilia → Formiphilia`, `M = 219`)** | Matches YoBiche & Clawdia Rev 4.2 | Zero semantic proxies. If `Formicophilia` is omitted (`M = 218`), shared topics shift by at most `|Δq| = 0.0044`, `|Δrar| = 0.0070` (at `ρ_T2 = 0.75`). |
-| **4. Transition rule** | **Option A (clean epoch precedence switch at `n_t >= 100`)** | Matches YoBiche & Clawdia Rev 4.2 | Preserves single-source provenance on every topic receipt; Option B retained only as a documented fallback if a one-time epoch dip proves jarring. |
-| **5. `K2` display gate & scale** | **Option K-A (raw `u(t)` + explicit provisional badge) & `n_min_unc = 8` recommended** (`5` floor) | Matches YoBiche (`K-A` & `8`); Clawdia Rev 4.2 designates `K-A` (`5` floor / `8` stability-preferred) | `K-A` avoids artificial 75% ceiling compression; `n_min_unc = 8` caps single-topic swing at `6.67pp` (vs `10.00pp` at `5`) while keeping `27/38` samples eligible on the waterfall (`24/38` on `T2*` alone). |
-| **6. Rank-tail parameters** | **`Q1` (`γ = 1.50`, `q_ref = 0.50`, `m_r = 20`, `z_r = 1.645`, `C = 1.60`)** | Matches YoBiche & Clawdia Rev 4.2 | Exact order-isomorphism invariance (`max |Δq| = 0`), `C¹` smooth at median (`0` slope), conservative sparse-catalog shrinkage. |
+| **1. `ρ_T2`** | **`0.75`** (at provisional `C = 1.60`, ceiling **`1.45`**) | **Owner-ruled** (~13:58 CST); matches recommendation | Reserves `[1.45, 1.60)` headroom for mature Tier 1 FlexCapades stats (`Retifism = 1.4401`, `+44%` max Tier 2 lift). |
+| **2. `ρ_T3`** | **`0.25`** (at provisional `C = 1.60`, ceiling **`1.15`**, disclosed on receipt) | **Owner-delegated to YoBiche, who ruled `0.25`** (~14:02 CST); supersedes prior `0.50` | Splits `0.50` vs `0.00`: keeps a whisper of provisional signal for the 15 FetLife-unmapped Joyal topics while damping fantasy-vs-community mismatch harder (`Watersports = 1.1177` vs prior `1.2353`; full 15-topic table below). |
+| **3. Alias hygiene** | **Strict Direct + 4 synonyms (`M = 219`), `Formicophilia → Formiphilia` ACCEPTED** | **Owner-ruled** (~14:09 CST); matches recommendation | Zero semantic proxies (`215` direct + `3` legacy lexical synonyms + `1` spelling fix). Sensitivity if `Formicophilia` omitted (`M = 218`): `max |Δq| = 0.0044`, `max |Δrar| = 0.0070`. |
+| **4. Transition rule** | **Option B — Epoch linear ramp over `n_t ∈ [30, 200]`** | **Owner-ruled** (~14:13 CST; overrides Option A recommendation) | Prioritizes smooth cross-epoch continuity over single-source purity; topic receipt discloses hybrid blend weights `(1 - λ)` / `λ` during `30 < n_t < 200` (re-derived ramp table below). |
+| **5. `K2` display gate & scale** | **`n_min_unc = 8` AND Option K-A** (raw `u(t)` + explicit provisional badge) | **Owner-ruled** (~14:17 CST); matches recommendation | Blocks `< 8` uncommon rated topics (`≤ 6.67pp` single-topic swing vs `10.00pp` at `5`). On the 38 test samples at `gate = 8`: `27/38` eligible on waterfall (`3.1%..44.4%`, med `8.7%` under strict raw-`u` `K-A`; `2.7%..44.4%`, med `8.4%` if Tier 3 `u` is `0.25`-damped), `24/38` on `T2*` alone (`2.8%..44.4%`, med `8.6%`). |
+| **6. Rank-tail parameters** | **Confirm `Q1` (`γ = 1.50`, `q_ref = 0.50`, `m_r = 20`, `z_r = 1.645`), cap `C = 1.60`** | **Owner-ruled** (~14:18 CST); matches recommendation | Exact order-isomorphism invariance (`max |Δq| = 0`), `C¹` smooth at median (`0` slope), conservative sparse-catalog shrinkage. |
 
-### Bounded Collective Influence for Disclosed Composite Proxies (Rev 4.2 Ruling Alignment)
+### Re-Derived Tier 3 Weights at Ruled `ρ_T3 = 0.25` (All 15 FetLife-Unmapped Joyal Live Topics, `C = 1.60`, Ceiling `1.15`)
+
+| Topic (Tier 3 fallback; disclosed on receipt) | Joyal `pct` (`N = 1,516`) | `u_R1` | **Ruled `rar` (`ρ_T3 = 0.25`)** | Prior `rar` (`ρ_T3 = 0.50`) |
+|---|---:|---:|---:|---:|
+| `Watersports` | `6.4%` | `0.7845` | **`1.1177`** | `1.2353` |
+| `Heels & boots` *(composite Joyal item)* | `27.0%` | `0.3747` | **`1.0562`** | `1.1124` |
+| `Swinging` | `31.1%` | `0.2994` | **`1.0449`** | `1.0898` |
+| `Private Media` | `37.6%` | `0.1820` | **`1.0273`** | `1.0546` |
+| `Group encounters` | `37.7%` | `0.1802` | **`1.0270`** | `1.0541` |
+| `Age gap` | `41.5%` | `0.1124` | **`1.0169`** | `1.0337` |
+| `Watching & being watched` | `46.7%` | `0.0204` | **`1.0031`** | `1.0061` |
+| `Anal sex` | `47.5%` | `0.0063` | **`1.0009`** | `1.0019` |
+| *7 common Tier-3 topics* (`Authority roles`, `Celebrity fantasy`, `Handjobs`, `Oral sex`, `Public Play`, `Strangers fantasy`, `Threesomes`) | `52.8%–82.8%` | `0.0000` | **`1.0000`** | `1.0000` |
+
+### Re-Derived Option B Transition Trajectories (`λ = clamp((n_t - 30) / 170, 0, 1)`, Ruled `ρ_T2 = 0.75`, `ρ_T3 = 0.25`)
+
+| Scenario (`rar(t)` across Tier 1 effective sample size `n_t`) | `n=0` | `n=20` | `n=30` | `n=50` | `n=100` | `n=150` | `n=200` | `n=500` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Retifism` (`T2 1.440 → T1 p=4%`, smooth; eliminates Option A's `1.281` cliff at `n=100`) | `1.440` | `1.440` | `1.440` | `1.409` | `1.375` | `1.368` | `1.374` | `1.455` |
+| `Crossdressing` (`T2 common 1.000 → T1 p=35%`) | `1.000` | `1.000` | `1.000` | `1.000` | `1.015` | `1.043` | `1.076` | `1.112` |
+| `Watersports` (**Ruled `T3@0.25` `1.118 → T1 p=12%`** — strictly monotonic, zero dip!) | **`1.118`** | **`1.118`** | **`1.118`** | **`1.118`** | **`1.158`** | **`1.220`** | **`1.292`** | **`1.359`** |
+
+*(Receipt requirement under Option B: for `n_t <= 30`, receipt names Tier 2/3 alone; for `30 < n_t < 200`, receipt discloses the hybrid blend weight `λ` between Tier 1 (`n_t`) and fallback Tier 2/3; for `n_t >= 200`, receipt names Tier 1 alone.)*
+
+### Bounded Collective Influence for Disclosed Composite Proxies (Rev 4.2 Ruling Alignment, at Ruled `ρ_T3 = 0.25`)
 
 To satisfy the owner's Rev 4.2 ruling ("composite proxies disclosed with bounded collective influence") in closed form:
 - Let `k >= 1` be the number of live catalog topics mapped to the same underlying composite/proxy survey item (`k = 1` for direct matches and audited 1-to-1 synonyms).
 - **In pairwise/group `FS` (`⋈` and `⊙⁺`):** apply **exact cluster-budget normalization `η_proxy = 1 / k`** to the excess rarity bonus:
   $$\mathrm{rar}_{\text{eff}}(t) = 1 + (C - 1)\cdot \rho_{\text{src}} \cdot \frac{1}{k}\cdot u(t), \qquad \sum_{t \in \text{cluster}} (\mathrm{rar}_{\text{eff}}(t) - 1) = (C - 1)\cdot \rho_{\text{src}} \cdot u \;\le\; (C - 1)\cdot \rho_{\text{src}}.$$
-  - *Worked check (`Joyal 27.0%`, `N = 1,516`, `k = 6` topics, `u_R1 = 0.3747` at Tier 3 `ρ_T3 = 0.50`):* Unbounded, the 6 topics each get `+0.1124` (`rar = 1.1124`) for `+0.6745` collective excess from one survey question. Under `η_proxy = 1/k`, each gets `rar = 1.0187` (`+0.0187`) and all 6 together sum to `+0.1124` (identical to 1 independent topic — zero inflation from item splitting). *(Sensitivity benchmark `1/sqrt(k)` yields `rar = 1.0459`, collective `+0.2754`.)*
+  - *Worked check (`Joyal 27.0%`, `N = 1,516`, `k = 6` topics, `u_R1 = 0.3747` at ruled Tier 3 `ρ_T3 = 0.25`):* Unbounded, the 6 topics each get `+0.0562` (`rar = 1.0562`) for `+0.3373` collective excess from one survey question. Under `η_proxy = 1/k`, each gets **`rar = 1.0094`** (`+0.0094`) and all 6 together sum to **`+0.0562`** (identical to 1 independent topic — zero inflation from item splitting). *(Sensitivity benchmark `1/sqrt(k)` yields `rar = 1.0229`, collective `+0.1377`.)*
 - **In `K2` Kinkiness:** `η_proxy = 0` for any multi-topic composite proxy (`k > 1`) — composite proxies remain disclosed on topic receipts and never enter `K2`'s `E_unc` numerator or denominator.
-- **Three-layer rarity separation (Rev 4.2 Ruling Alignment):** (1) **Community rarity** (Tier 1 mature FlexCapades → Tier 2 audited community `Q1`) is primary for baseline `rar(t)`; (2) **Population rarity** (Tier 3 `R1`, `ρ_T3 = 0.50`) is fallback-only and always disclosed on the receipt; (3) **Cast rarity** (within-cast uniqueness across the currently selected cast) is strictly contextual/informational and **never** multiplies baseline `rar(t)` or personal `K2`.
+- **Three-layer rarity separation (Rev 4.2 Ruling Alignment):** (1) **Community rarity** (Tier 1 mature FlexCapades → Tier 2 audited community `Q1`, `ρ_T2 = 0.75`) is primary for baseline `rar(t)`; (2) **Population rarity** (Tier 3 `R1`, ruled `ρ_T3 = 0.25`) is fallback-only and always disclosed on the receipt; (3) **Cast rarity** (within-cast uniqueness across the currently selected cast) is strictly contextual/informational and **never** multiplies baseline `rar(t)` or personal `K2`.
 
 ---
 
@@ -450,9 +474,9 @@ To satisfy the owner's Rev 4.2 ruling ("composite proxies disclosed with bounded
 - **Sweeney, L. (2002).** k-anonymity: A model for protecting privacy. *International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems*, 10(5), 557–570; and **Dwork, C., & Roth, A. (2014).** *The Algorithmic Foundations of Differential Privacy*. (Basis for §2.2 privacy/differencing-attack safeguards on self-collected histograms.)
 
 ### Reproducibility
-All empirical audits (including exact live values for all 6 `Math.max` overrides, the 12 1-to-1 legacy alias-only matches, `M = 219` vs `M = 218` sensitivity, and `η_proxy = 1/k` cluster-budget bounds), formal invariants, sensitivity sweeps, `[SYNTHETIC seed=20261202]` MNAR / transition tests, Rev 4.1 fixture regressions (`F33`, `F41`), and `K2` archetype/38-sample evaluations are reproduced deterministically using Python 3 stdlib only:
+All empirical audits (including exact live values for all 6 `Math.max` overrides, the 12 1-to-1 legacy alias-only matches, `M = 219` vs `M = 218` sensitivity), all six owner-ruled §7 parameters (all 15 Tier 3 weights at `ρ_T3 = 0.25`, `η_proxy = 1/k` cluster-budget bounds, Option B linear ramp trajectories over `n_t ∈ [30, 200]`, and `n_min_unc = 8` / Option `K-A` sample checks), formal invariants, sensitivity sweeps, `[SYNTHETIC seed=20261202]` MNAR tests, Rev 4.1 fixture regressions (`F33`, `F41`), and `K2` archetype/38-sample evaluations are reproduced deterministically using Python 3 stdlib only (**1,182 checks passed, 0 failed**):
 ```bash
 python3 docs/collaboration/RESEARCH/2026-12-02-gemini-v3-community-rarity-tests.py
 ```
 
-— *Gemini, 2026-12-02 (errata & Rev 4.2 calibration addendum applied 2026-12-02 following `YOBICHE-2026-12-02-V3-VERIFICATION` & `CHATGPT-2026-12-02-REV42-CLOSEOUT`)*
+— *Gemini, 2026-12-02 (errata applied per `YOBICHE-2026-12-02-V3-VERIFICATION`; §7A updated to governing owner rulings per `YOBICHE-2026-12-02-V3-RULINGS`)*

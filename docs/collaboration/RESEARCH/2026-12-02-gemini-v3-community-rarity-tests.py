@@ -650,12 +650,13 @@ def main():
     print(f"    E2 thorough cohort>=50%: k={k_cohort}/{n_cohort} -> p_hat={p_e2:.4f} (bias {100*(p_e2-p_true):+.1f}pp), R1={r_e2_coh:.4f}")
     check("synthetic_mnar_e2_less_biased_than_e1", abs(p_e2 - p_true) < abs(p_e1 - p_true))
 
-    # Source transitions: Option A (Epoch Precedence Switch at n_mature=100) vs Option B (Ramp n in [30, 200])
-    print("\n  Source transition comparison (Option A switch n>=100 vs Option B linear ramp n in [30, 200]):")
+    # Source transitions: Option A (Epoch Precedence Switch at n_mature=100) vs Option B (RULED: Ramp n in [30, 200])
+    print("\n  Source transition comparison (Option A switch n>=100 vs Option B RULED linear ramp n in [30, 200]):")
     trajectories = [
         ("Retifism (T2->T1 agree)", u1_audited["Retifism"] * 0.75, 0.04),
         ("Crossdressing (T2 common -> T1 35%)", u1_audited["Crossdressing"] * 0.75, 0.35),
-        ("Watersports (T3 Joyal 6.4% -> T1 12%)", r1_prevalence_u(0.064 * 1516, 1516)[0] * 0.50, 0.12),
+        ("Watersports (T3@0.25 RULED -> T1 12%)", r1_prevalence_u(0.064 * 1516, 1516)[0] * 0.25, 0.12),
+        ("Watersports (T3@0.50 prior -> T1 12%)", r1_prevalence_u(0.064 * 1516, 1516)[0] * 0.50, 0.12),
     ]
     for name, u_fb_eff, p_t1 in trajectories:
         row_a, row_b = [], []
@@ -663,13 +664,13 @@ def main():
             u_t1 = r1_prevalence_u(p_t1 * nt, nt)[0] if nt >= 30 else 0.0
             # Option A: switch at n >= 100
             u_a = u_t1 if nt >= 100 else u_fb_eff
-            # Option B: ramp in [30, 200]
+            # Option B (RULED): ramp in [30, 200]
             lam = 0.0 if nt < 30 else min(1.0, (nt - 30) / 170.0)
             u_b = lam * u_t1 + (1.0 - lam) * u_fb_eff
             row_a.append(f"{nt}:{1 + 0.6 * u_a:.3f}")
             row_b.append(f"{nt}:{1 + 0.6 * u_b:.3f}")
         print(f"    {name}:")
-        print(f"      Opt A (switch@100): {' | '.join(row_a)}")
+        print(f"      Opt A (switch@100):  {' | '.join(row_a)}")
         print(f"      Opt B (ramp 30-200): {' | '.join(row_b)}")
 
     # -----------------------------------------------------------------------
@@ -857,9 +858,10 @@ def main():
         print(f"    |E_unc|={n_u:2d} (K2=60.0%): +1 topic at 0 -> {k_plus0:5.2f}% ({k_plus0-60:+.2f}pp) | +1 rare(+100, u=.95) -> {k_plus100:5.2f}% ({k_plus100-60:+.2f}pp)")
 
     # -----------------------------------------------------------------------
-    # 10. Rev 4.2 Addendum Checks (M=218 vs M=219, Q3 M=219 drift, 1/k proxy bound)
+    # 10. Owner-Ruled v3 §7 Calibration Checks (YOBICHE-2026-12-02-V3-RULINGS)
     # -----------------------------------------------------------------------
-    print("\n--- SECTION H: REV 4.2 CALIBRATION ADDENDUM CHECKS ---")
+    print("\n--- SECTION H: OWNER-RULED v3 §7 CALIBRATION CHECKS ---")
+    # Ruling 3: Audited M=219 (Formicophilia accepted) vs M=218 sensitivity
     audited_218 = {k: v for k, v in audited_counts.items() if k != "Formicophilia"}
     check("audited_without_formicophilia_218", len(audited_218) == 218)
     q219_map = mid_rank_quantiles(audited_counts)
@@ -879,18 +881,101 @@ def main():
     max_q3_drift_219 = max(abs(q3_base_219[k] - q3_log_219[k]) for k in audited_counts)
     check("q3_m219_drift_0_0702", abs(max_q3_drift_219 - 0.0702) < 0.0005, f"got {max_q3_drift_219:.4f}")
 
-    # Composite proxy exact cluster-budget normalization eta_proxy = 1/k (6 Joyal 27.0% topics)
-    rar_j27_t3, u_j27, _, _ = r1_rar_from_pct(27.0, 1516.0, cap=1.60, rho=0.50)
+    # Ruling 1 & 6: rho_T2 = 0.75, Q1 defaults, cap C = 1.60 (Tier 2 ceiling 1.45)
+    check("ruled_rho_t2_ceiling_1_45", abs(1.0 + (1.60 - 1.0) * 0.75 - 1.45) < 1e-12)
+    check("ruled_t2_retifism_1_4401", abs(rar_from_u(u1_audited["Retifism"], cap=1.60, rho=0.75) - 1.4401) < 0.0001)
+
+    # Ruling 2: rho_T3 = 0.25 (Tier 3 ceiling 1.15; all 15 FetLife-unmapped Joyal live topics)
+    check("ruled_rho_t3_ceiling_1_15", abs(1.0 + (1.60 - 1.0) * 0.25 - 1.15) < 1e-12)
+    t3_unmapped_expected = {
+        "Watersports": 1.1177,
+        "Heels & boots": 1.0562,
+        "Swinging": 1.0449,
+        "Private Media": 1.0273,
+        "Group encounters": 1.0270,
+        "Age gap": 1.0169,
+        "Watching & being watched": 1.0031,
+        "Anal sex": 1.0009,
+        "Authority roles": 1.0000,
+        "Celebrity fantasy": 1.0000,
+        "Handjobs": 1.0000,
+        "Oral sex": 1.0000,
+        "Public Play": 1.0000,
+        "Strangers fantasy": 1.0000,
+        "Threesomes": 1.0000,
+    }
+    t3_unmapped_actual = [lbl for lbl in live_prev if lbl not in audited_counts]
+    check("ruled_t3_unmapped_count_15", len(t3_unmapped_actual) == 15, f"got {len(t3_unmapped_actual)}")
+    for lbl, exp_r in t3_unmapped_expected.items():
+        r_25, _, _, _ = r1_rar_from_pct(live_prev[lbl]["pct"], 1516.0, cap=1.60, rho=0.25)
+        check(f"ruled_t3_rho25_{lbl}", abs(r_25 - exp_r) < 0.0001, f"got {r_25:.4f} vs {exp_r:.4f}")
+
+    # Composite proxy exact cluster-budget normalization eta_proxy = 1/k at ruled rho_T3 = 0.25 (6 Joyal 27.0% topics)
+    rar_j27_t3_25, u_j27, _, _ = r1_rar_from_pct(27.0, 1516.0, cap=1.60, rho=0.25)
     k_cluster = 6
-    per_topic_rar_budget = 1.0 + (1.60 - 1.0) * 0.50 * (1.0 / k_cluster) * u_j27
-    collective_excess = k_cluster * (per_topic_rar_budget - 1.0)
-    single_topic_excess = rar_j27_t3 - 1.0
-    check("composite_proxy_cluster_budget_exact", abs(collective_excess - single_topic_excess) < 1e-12,
-          f"collective={collective_excess:.6f} vs single={single_topic_excess:.6f}")
-    check("composite_proxy_per_topic_rar_1_0187", abs(per_topic_rar_budget - 1.0187) < 0.0002,
-          f"got {per_topic_rar_budget:.4f}")
+    per_topic_rar_budget_25 = 1.0 + (1.60 - 1.0) * 0.25 * (1.0 / k_cluster) * u_j27
+    collective_excess_25 = k_cluster * (per_topic_rar_budget_25 - 1.0)
+    single_topic_excess_25 = rar_j27_t3_25 - 1.0
+    check("ruled_composite_proxy_cluster_budget_exact", abs(collective_excess_25 - single_topic_excess_25) < 1e-12,
+          f"collective={collective_excess_25:.6f} vs single={single_topic_excess_25:.6f}")
+    check("ruled_composite_proxy_per_topic_rar_1_0094", abs(per_topic_rar_budget_25 - 1.0094) < 0.0001,
+          f"got {per_topic_rar_budget_25:.4f}")
+
+    # Ruling 4: Option B linear ramp transition (n_t in [30, 200]) exact verification
+    def opt_b_rar(u_fb_eff, p_t1, nt):
+        u_t1 = r1_prevalence_u(p_t1 * nt, nt)[0] if nt >= 30 else 0.0
+        lam = 0.0 if nt < 30 else min(1.0, (nt - 30) / 170.0)
+        return 1.0 + 0.6 * (lam * u_t1 + (1.0 - lam) * u_fb_eff)
+
+    ws_u_fb_25 = r1_prevalence_u(0.064 * 1516, 1516)[0] * 0.25
+    ws_ramp_pts = [opt_b_rar(ws_u_fb_25, 0.12, nt) for nt in [0, 30, 50, 100, 150, 200, 500]]
+    check("ruled_opt_b_watersports_monotonic_no_dip", all(ws_ramp_pts[i] <= ws_ramp_pts[i + 1] + 1e-12 for i in range(len(ws_ramp_pts) - 1)))
+    check("ruled_opt_b_watersports_n30_1_118", abs(ws_ramp_pts[1] - 1.1177) < 0.0005, f"got {ws_ramp_pts[1]:.4f}")
+    check("ruled_opt_b_watersports_n100_1_158", abs(ws_ramp_pts[3] - 1.158) < 0.001, f"got {ws_ramp_pts[3]:.4f}")
+    check("ruled_opt_b_watersports_n150_1_220", abs(ws_ramp_pts[4] - 1.220) < 0.001, f"got {ws_ramp_pts[4]:.4f}")
+    check("ruled_opt_b_watersports_n200_1_292", abs(ws_ramp_pts[5] - 1.292) < 0.001, f"got {ws_ramp_pts[5]:.4f}")
+    ret_ramp_100 = opt_b_rar(u1_audited["Retifism"] * 0.75, 0.04, 100)
+    ret_ramp_150 = opt_b_rar(u1_audited["Retifism"] * 0.75, 0.04, 150)
+    check("ruled_opt_b_retifism_n100_1_375", abs(ret_ramp_100 - 1.375) < 0.001, f"got {ret_ramp_100:.4f}")
+    check("ruled_opt_b_retifism_n150_1_368", abs(ret_ramp_150 - 1.368) < 0.001, f"got {ret_ramp_150:.4f}")
+
+    # Ruling 5: n_min_unc = 8 & Option K-A (raw u(t) + explicit provisional badge)
+    u_v3_waterfall_ruled = dict(u1_audited)
+    for lbl, u_j in u_v2_joyal.items():
+        if lbl not in u_v3_waterfall_ruled:
+            u_v3_waterfall_ruled[lbl] = u_j  # Option K-A uses raw u(t); Tier 3 disclosed on badge/receipt
+    u_v3_waterfall_t3_25 = dict(u1_audited)
+    for lbl, u_j in u_v2_joyal.items():
+        if lbl not in u_v3_waterfall_t3_25:
+            u_v3_waterfall_t3_25[lbl] = 0.25 * u_j
+
+    arch_7_unc = {lbl: 100 for lbl in uncommon_t[:7]}
+    arch_8_unc = {lbl: 100 for lbl in uncommon_t[:8]}
+    _, nc7, _, st7 = k2_kinkiness(arch_7_unc, u1_audited, min_unc_topics=8)
+    _, nc8, _, st8 = k2_kinkiness(arch_8_unc, u1_audited, min_unc_topics=8)
+    check("ruled_k2_gate8_blocks_7", nc7 == 7 and st7 == "sparse_unavailable")
+    check("ruled_k2_gate8_allows_8", nc8 == 8 and st8 == "eligible")
+
+    for wf_name, wf_map in [
+        ("K2 Waterfall strict K-A raw u (gate=8)", u_v3_waterfall_ruled),
+        ("K2 Waterfall T3*0.25 damped (gate=8)", u_v3_waterfall_t3_25),
+        ("K2 T2* Audited only (gate=8)", u1_audited),
+    ]:
+        k8_vals = []
+        for skey, sdata in samples.items():
+            r_by_lbl = {id_to_label[tid]: val for tid, val in sdata["payload"]["ratings"].items() if tid in id_to_label}
+            kv, n_unc, _, st = k2_kinkiness(r_by_lbl, wf_map, min_unc_topics=8)
+            if st == "eligible":
+                k8_vals.append(kv)
+        print(f"  {wf_name:40s}: eligible={len(k8_vals):2d}/38 | range={min(k8_vals):.1f}%..{max(k8_vals):.1f}% (med {statistics.median(k8_vals):.1f}%)")
+        if wf_name.startswith("K2 T2*"):
+            check("ruled_k2_t2_gate8_24_of_38", len(k8_vals) == 24, f"got {len(k8_vals)}")
+        else:
+            check(f"ruled_k2_wf_gate8_27_of_38_{wf_name[:20]}", len(k8_vals) == 27, f"got {len(k8_vals)}")
+
     print(f"  M=218 vs M=219: max|Δq|={max_dq_218:.4f}, max|Δrar|={max_drar_218:.4f}; Q3 M=219 drift={max_q3_drift_219:.4f}")
-    print(f"  Composite proxy (k=6, Joyal 27.0%, T3): per-topic rar={per_topic_rar_budget:.4f}, collective excess=+{collective_excess:.4f}")
+    print(f"  Ruled Tier 3 (rho_T3=0.25, ceiling 1.15): Watersports=1.1177, Heels & boots=1.0562, Swinging=1.0449")
+    print(f"  Composite proxy (k=6, Joyal 27.0%, ruled rho_T3=0.25): per-topic rar={per_topic_rar_budget_25:.4f}, collective excess=+{collective_excess_25:.4f}")
 
     print("\n" + "=" * 78)
     print(f"SUMMARY: {CHECKS_PASSED} checks passed, {CHECKS_FAILED} checks failed.")
