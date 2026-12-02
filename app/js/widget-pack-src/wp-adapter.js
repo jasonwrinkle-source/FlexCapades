@@ -10,7 +10,8 @@
  *     (sxInterestColor, sxSignedIntensity, __sxErrLog);
  *   - the topic -> widget-shape conversion the app's skin loader runs
  *     (widgetConfigFor, adapted from skin-loader/03-taxonomy-loader-layout.js);
- *   - the public API: window.CapadesWidgets.mountPair(el, opts).
+ *   - the public API: window.CapadesWidgets.mountPair(el, opts) and
+ *     window.CapadesWidgets.mountPoleSpace(el, opts).
  *
  * Storage model (mirrors app/js/modules/03f1-placement-write.js for
  * stance skins): a pair topic's raw stance is
@@ -22,8 +23,11 @@
  *
  * Limits of this slice: one mounted pair widget per page (the adapter
  * holds a single active mount), stance skins only (dual placements),
- * pair topics (xy-switchbox) only. Pole hovertips (sxSetPoleTip) are an
- * app tooltip system and are not provided; scale labels render as text.
+ * pair topics (xy-switchbox) only. mountPoleSpace serves only the
+ * gated pole-space topics (03f4's sxIsPoleSpaceTopic) and refuses the
+ * rest — non-gated pair topics keep mountPair. Pole hovertips
+ * (sxSetPoleTip) are an app tooltip system and are not provided;
+ * scale labels render as text.
  */
 
 var WP = {
@@ -33,6 +37,7 @@ var WP = {
     raw: null,
     onChange: null,
     sliders: [],
+    poleSpace: null,
     clearBtn: null
 };
 
@@ -71,6 +76,16 @@ function sxSignedIntensity(vals) {
         if (Math.abs(v) > Math.abs(best)) best = v;
     }
     return best;
+}
+
+/* Copied from app/js/modules/03f1-polygon-math.js: the axis label
+ * up to any parenthetical ("X-Axis (Give / ...)" -> "X-Axis"). 03f4's
+ * corner and axis labels shorten through it when present. */
+function sxShortAxisWord(label) {
+    const s = String(label || "");
+    if (!s) return "";
+    const cut = s.indexOf(" (");
+    return (cut >= 0 ? s.slice(0, cut) : s).trim();
 }
 
 function wpClamp100(v) { return Math.max(-100, Math.min(100, Math.round(Number(v) || 0))); }
@@ -236,6 +251,7 @@ function wpMountPair(el, opts) {
     WP.raw = wpDeepCopy(opts.value || null);
     WP.onChange = typeof opts.onChange === "function" ? opts.onChange : null;
     WP.sliders = [];
+    WP.poleSpace = null;
     el.innerHTML = "";
     var cfg = sxCrossSliderConfigFor(topic.id, shape);
     var clearBtn = document.createElement("button");
@@ -287,8 +303,144 @@ function wpMountPair(el, opts) {
     };
 }
 
+/* --- Pole-space mount --------------------------------------------------
+ * CapadesWidgets.mountPoleSpace(el, {
+ *   skinId:  "metaindabacapades",
+ *   topic:   the topic object from the skin JSON,
+ *   value:   raw stance object (house shape) or null,
+ *   onChange: function (rawOrNull) {},
+ *   compact: false
+ * }) -> { getValue(), setValue(raw), destroy() }
+ *
+ * The two-puck pole-space switchbox (03f4), the same control the
+ * app's placard, Hot List popup and rows mount for the gated topics.
+ * The glue mirrors the placard's (03e1-mark-dialog.js): a flank's
+ * state reads through the decode seam with sxCrossFlankState
+ * carrying the intensity; a write persists the flank's two pole
+ * values and its intensity through the placement seam above; a null
+ * write clears the flank. The gate is 03f4's own sxIsPoleSpaceTopic
+ * over the skin id the host passes — a topic outside the gate is
+ * refused here, and its host keeps mountPair. The canvas is the
+ * placard's own 288 square with its tabindex (compact mounts draw
+ * at 240), and the readout block mirrors the placard's readout
+ * elements (flank names, per-flank values, the zone caption). */
+function wpPoleSpaceState(dir, keys) {
+    var rec = sxDecodeTopicStance(WP.topicId);
+    if (!rec || !rec[dir + "Known"] || !rec[dir] || typeof rec[dir] !== "object") return null;
+    var fs = sxCrossFlankState(rec, dir, keys);
+    if (!fs) return null;
+    return {
+        v0: sxPoleSpaceClamp(rec[dir][keys[0]]),
+        v1: sxPoleSpaceClamp(rec[dir][keys[1]]),
+        intensity: fs.app
+    };
+}
+
+function wpPoleSpaceWrite(dir, value, keys) {
+    if (null === value || undefined === value) {
+        sxClearAdvocacyReceptivity(WP.topicId, dir);
+        return;
+    }
+    var vals = {};
+    vals[keys[0]] = sxPoleSpaceClamp(value.v0);
+    vals[keys[1]] = sxPoleSpaceClamp(value.v1);
+    sxPersistAdvocacyReceptivity(WP.topicId, dir, vals, sxPoleSpaceClamp(value.intensity));
+}
+
+function wpMountPoleSpace(el, opts) {
+    opts = opts || {};
+    var topic = opts.topic;
+    if (!el || !topic || !topic.id) throw new Error("CapadesWidgets.mountPoleSpace: an element and a topic object are required");
+    var shape = wpWidgetConfigFor(topic);
+    if (!shape || shape.widget !== "xy-switchbox") throw new Error("CapadesWidgets.mountPoleSpace: topic " + topic.id + " is not a pair (xy-switchbox) topic");
+    WP.skinId = opts.skinId || null;
+    window.__SX_ACTIVE_SKIN = WP.skinId;
+    if (typeof sxIsPoleSpaceTopic !== "function" || !sxIsPoleSpaceTopic(topic.id)) {
+        throw new Error("CapadesWidgets.mountPoleSpace: topic " + topic.id + " is not a pole-space topic for skin " + (WP.skinId || "(none)") + " — use mountPair");
+    }
+    WP.topicId = topic.id;
+    WP.shape = shape;
+    WP.raw = wpDeepCopy(opts.value || null);
+    WP.onChange = typeof opts.onChange === "function" ? opts.onChange : null;
+    WP.sliders = [];
+    WP.poleSpace = null;
+    el.innerHTML = "";
+    var cfg = sxCrossSliderConfigFor(topic.id, shape);
+    var keys = cfg.keys;
+    var clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "wp-clear";
+    clearBtn.textContent = "Clear";
+    clearBtn.addEventListener("click", function () {
+        sxClearAdvocacyReceptivity(topic.id, "advocacy");
+        sxClearAdvocacyReceptivity(topic.id, "receptivity");
+        if (WP.poleSpace) WP.poleSpace.render();
+    });
+    el.appendChild(clearBtn);
+    WP.clearBtn = clearBtn;
+    var canvas = document.createElement("canvas");
+    var size = opts.compact ? 240 : 288;
+    canvas.width = size;
+    canvas.height = size;
+    canvas.className = "wp-ps-canvas";
+    canvas.tabIndex = 0;
+    el.appendChild(canvas);
+    var readoutBox = document.createElement("div");
+    readoutBox.className = "wp-ps-readout";
+    function readoutLine() {
+        var line = document.createElement("div");
+        var name = document.createElement("span");
+        name.className = "wp-ps-name";
+        var val = document.createElement("span");
+        line.appendChild(name);
+        line.appendChild(document.createTextNode(" "));
+        line.appendChild(val);
+        readoutBox.appendChild(line);
+        return { name: name, val: val };
+    }
+    var advLine = readoutLine();
+    var recLine = readoutLine();
+    var role = document.createElement("div");
+    role.className = "wp-ps-role";
+    readoutBox.appendChild(role);
+    el.appendChild(readoutBox);
+    var widget = sxCreatePoleSpaceSwitchbox(canvas, {
+        get: function (dir) { return wpPoleSpaceState(dir, keys); },
+        onChange: function (dir, v) { wpPoleSpaceWrite(dir, v, keys); },
+        onRelease: function () {},
+        readout: {
+            advVal: advLine.val,
+            recVal: recLine.val,
+            role: role,
+            advName: advLine.name,
+            recName: recLine.name
+        }
+    });
+    widget.setContext({
+        labels: [cfg.leftLabel, cfg.rightLabel],
+        flankNames: [cfg.firstLabel, cfg.secondLabel]
+    });
+    WP.poleSpace = widget;
+    return {
+        getValue: function () { return wpDeepCopy(WP.raw); },
+        setValue: function (raw) {
+            WP.raw = wpDeepCopy(raw || null);
+            if (WP.poleSpace) WP.poleSpace.render();
+        },
+        destroy: function () {
+            el.innerHTML = "";
+            WP.poleSpace = null;
+            WP.clearBtn = null;
+            WP.topicId = null;
+            WP.raw = null;
+            WP.onChange = null;
+        }
+    };
+}
+
 window.CapadesWidgets = {
     mountPair: wpMountPair,
+    mountPoleSpace: wpMountPoleSpace,
     widgetConfigFor: wpWidgetConfigFor,
-    version: "0.1.0"
+    version: "0.2.0"
 };

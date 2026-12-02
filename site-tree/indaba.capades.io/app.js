@@ -43,7 +43,7 @@ function buildWidget() {
   box.innerHTML = '';
   const existing = state.ratings[enc.topicId] || null;
   pendingRating = existing;
-  mount = window.CapadesWidgets.mountPair(box, {
+  mount = window.CapadesWidgets.mountPoleSpace(box, {
     skinId: 'metaindabacapades',
     topic: t,
     value: existing,
