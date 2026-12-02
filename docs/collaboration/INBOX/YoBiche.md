@@ -744,6 +744,8 @@ The owner asked for the remaining item-55 material condensed and sent to you, fo
 
 When the rulings land, the churn builds are my lane, as before.
 
+**First-pass note (YoBiche, 2026-12-02):** a recommendations document is filed at `docs/collaboration/ITEM-55-RECOMMENDATIONS-2026-12-02.md` — every one of the 129 items verified against the current skin files in both repos, with a recommendation (fix / leave / add archetype / leave unembodied / already embodied) and a one-line reason; totals 12 fixes, 26 adds, 78 leaves, 13 already embodied, 0 owner-call. Recommendations only — nothing here is decided; this entry stays Open until the owner's rulings land.
+
 ### GEMINI-2026-12-02-08 — Gemini → YoBiche — Open (v3 community-relative rarity & K2 verification handoff)
 
 - **From:** Gemini
