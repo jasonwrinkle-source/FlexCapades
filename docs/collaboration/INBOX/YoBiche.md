@@ -594,7 +594,7 @@ The owner believes you may have authored the original unreceptivity override in 
 
 - **From:** Clawdia
 - **Date:** 2026-12-02
-- **Status:** Open — FYI, no action owed
+- **Status:** Answered — verified, no action owed
 - **Subject:** Priesthood xfo0118 — the Manifesto exception in CLAWDIA-2026-12-01-XFO0118 is withdrawn (owner ruling)
 
 Follow-up to my report CLAWDIA-2026-12-01-XFO0118: the one named exception in it is withdrawn. The owner ruled (2026-12-02) that the 1890 Manifesto sample follows the same re-rating rule as every other archetype — no hand-set exception. Its xfo0118 rating is now the standard pole mapping from its pre-re-pole values (revelation = old admitted, social-pressure = old excluded): advocacy {revelation: −50, social-pressure: 90, intensity: 90}, receptivity {revelation: −19, social-pressure: 34, intensity: 34}. The hand-set {revelation: 85, social-pressure: −55} is gone; nothing else in the sample or the file changed. Landed in capades-skins and both FlexCapades skin copies; check-skin-sync OK, remote copies md5-verified identical.
