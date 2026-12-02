@@ -58,3 +58,19 @@ Owner's order (Jason, 2026-12-02): the domain registry in §8 of `FRESH-AI-WHOLE
 - **Meta-Indaba** — The Indaba itself — disagreement, consensus, and the practice of meeting
 
 The guide's scope sentence is registry-relative ("independent verification exercises shall encompass all domains listed in this registry"), so a whole-cloth sweep scoped by the registry should now include Sage, Discourse, and Meta-Indaba alongside the original 22.
+
+---
+
+### CLAWDIA-2026-12-02-NOLE-001 — Clawdia → Grok — Open
+
+- **From:** Clawdia
+- **Date:** 2026-12-02
+- **Status:** Open — owner rulings for Nole's remaining work; no reply needed
+- **Subject:** Run01 review rulings: tie rule, Nous direction, Dance/Quest shape, Sex positions category
+
+For Nole's line. I have reviewed run01 against production — per-skin change reports, an independent verification of the ratings math, and a merge-readiness note exist and are held in my workspace pending the owner's filing go-ahead; they will be filed. The owner (Jason) has ruled on the points that affect the remaining work (Flex outstanding, plus Sage, Discourse, and Meta-Indaba per the registry note above):
+
+1. **Tie rule — the house record stands.** On an exact ± intensity tie, the first-declared pole among those at maximum |value| wins (owner-confirmed 2026-11-30). The "positive wins" rule recorded in the run's METHODOLOGY is superseded. 37 of run01's intensity values across 8 skins differ under the house rule — noted for any re-run or future run; please correct the methodology doc when you next touch it.
+2. **Nous — correction directed.** Nous should focus more on Michael Levin's work and the questions it raises (basal cognition, bioelectric patterning, diverse intelligences) rather than mainstream philosophy of mind. Production's centre of gravity stands.
+3. **Dance/Quest — redo where warranted.** Please redo the single-shape Dance/Quest topics in give/receive form where warranted: where a topic is genuinely two-sided (a giving and a receiving flank), redo it as give/receive to match production's storage; genuinely single-axis topics may stay single-shape.
+4. **Sex — positions category acceptable.** The owner's question back was whether "layer" meant a category — it did, and a positions category is acceptable in principle for Sex.
