@@ -1,0 +1,267 @@
+# Cast Builder — architecture proposal v1.0
+
+- **Author:** YoBiche | **Date:** 2026-12-02 | **Status:** Architecture/research only, for review by ChatGPT, Clawdia, and the owner. **No production implementation, schema change, or deployment is authorized by this document.**
+- **Commission:** CHATGPT-2026-12-02-CAST-BUILDER (INBOX/YoBiche.md), owner-approved direction: generalize Sage's optimal AI team assembly into a platform-wide Cast Builder. Parallel commission to Clawdia (same ID, INBOX/Clawdia.md) holds the detailed brief; this document is YoBiche's lane response — Sage authorship plus app-machinery ground truth. It builds on Clawdia's OI-7 rehydratable-cast design (`SCORING-REV41-FANTASY-CAST-DESIGN-2026-12-02.md` §4) and does not restate it beyond what the Builder needs.
+- **Grounding:** the shipped code where current behaviour matters (cited by module), the scoring proposal as filed at Rev 4.1 (`SCORING-REDESIGN-PROPOSAL-2026-12-01.md`, cited as "the proposal"), the Sage package in capades-skins (`sage-proposal.md`, `sage-research.md`, `sagecapades.json`), and a survey of all 25 skin files in `app/data/skins/`. Search-space figures are computed, not asserted — see `2026-12-02-yobiche-cast-builder-search-space.py` (20 checks, 0 failures).
+
+---
+
+## 0. What "Cast Builder" means here, and what it does not
+
+A **cast** is a derived group profile — today's `kind: "group"` record. The **Cast Builder** reverses the direction of discovery the app does today: instead of taking a fixed cast and discovering opportunities *within* it (match lists, session recommendations), it takes an **objective** (what the cast is for) plus a **candidate roster** and discovers **which casts are feasible** — Build (recommend a cast), Evaluate (assess an existing cast), Complete (recommend additions that fill gaps).
+
+Three functions, four objectives (per the commission): **affinity**, **complementarity**, **coverage**, **productive tension** — selectable, combinable, with skin-specific recommended defaults. Saved casts behave like profiles and fully revive when their constituents load (the OI-7 intent; Clawdia's design §4).
+
+**What it does not mean.** The word "cast" already means two things in this codebase — a Scribe voice cast (`sx_scribe_cast_v1`, `10d-scribe-tts-narration.js`: which voice speaks each character) and a derived group profile. The Builder is a third sense: *recommending* a group. The proposal keeps the three senses apart by always saying which one is meant, and the UI must too — "Build a cast" must never read as "cast the voices."
+
+**One correction to the record, up front.** The commission calls Sage's optimal AI team assembly the thing to generalize. As authored, **Sage has no team-assembly feature**: `sage-proposal.md` (106 lines), `sage-research.md` (§3, 182 poles over 54 topics), and `sagecapades.json` contain no "assemble a team" concept, no team topic, and no combination logic — the only "team" in the package is the meter-word prose ("attachment… the way they do to a… sports team"). What Sage *does* have is the raw material for the first application: **8 model samples** (ChatGPT, Gemini, Grok, Claude, DeepSeek, Llama, Mistral, Qwen — reference profiles embodying each model's attributes) plus 8 allegiance archetypes, forming a 16-candidate roster. The "optimal AI team assembly" use case — *which models, together, cover this job?* — is ChatGPT's framing of the owner's direction, not a shipped or authored Sage feature. The first application is therefore a **new use** of Sage's model samples, not a generalization of an existing Sage feature. That matters because it decides what data the Builder can honestly use (§2).
+
+*Counts note (verified from the files, 2026-12-02): the Sage JSON carries **54 topics / 182 poles** (xsa0001–xsa0054) in both the capades-skins and app copies, byte-identical on the count. The proposal note (`sage-proposal.md`: "topics `xsa0001`–`xsa0050`") and the research document (§3.6: "50 topics and 171 poles") are stale — four topics (xsa0051 Self-hosting, xsa0052 Open weights and licence, xsa0053 Data sovereignty, xsa0054 The cost of running at scale) were added after those notes were written, and neither note was updated. This document uses the JSON figures. The stale notes are flagged here for the Sage record, not fixed here — fixing them belongs to the Sage lane, not to this architecture.*
+
+---
+
+## 1. What exists today (ground truth)
+
+### 1.1 The cast itself — mostly built, with the gaps OI-7 already designed
+
+- **Minting.** Saving a match creates a profile whose record (`ft[id]` in `app/js/modules/05-compatibility.js`) is `{kind: "group", pairOp, isPseudoProfile: true, operation, sourceIds, sourceNames, sourceProfiles, fingerprint, recipe}`. `sourceProfiles` holds full frozen copies of each source. `recipe` is `{operation, sourceProfileIds, sourceNames}` — keyed by **session-local profile ids**, not by any durable identity.
+- **Refresh.** `sxEnsurePseudoProfileCurrent` (`05b1-sync-compute.js`) recomputes a fingerprint over the live sources and on mismatch calls `sxRefreshGroupScore` (`05-0-pair-engine.js`). The recompute reads **live** sources when at least two `sourceIds` are still open; otherwise it computes from the **frozen mint-time copies**. A saved group is a hybrid today: live-backed while its sources are open, snapshot-backed after they close — and nothing in the UI distinguishes the two states.
+- **Group scoring in the shipped engine.** `sxScorePlayMatch` (`05-0-pair-engine.js:4`) routes two profiles to the pair Play aggregation and three or more to the group Play aggregation (`sxGroupCompute`, `05b1-sync-compute.js:1`) under strict-majority rules. The group strength the shipped code computes is construction (a) — weakest pair — while the owner ruled construction (b), member best pairing (proposal §11, Decision 1; Rev 4, Ruling 1). **The Builder must disclose which construction any number it shows was computed under, until the build that implements the ruling lands.**
+- **Edits on the group tab** survive a recompute only within the session, via an in-memory baseline diff (`sxPairBase`, memory-only, tag-free). The baseline does not persist.
+- **Export/import.** The serializer (`05c-share-qr.js`) carries only `pairKind: "group"` and `pairOp` — its own comment (2026-10-27) calls this an *interim* identity. Ingest (`06c1-profile-ingest.js`) restores exactly `{kind: "group", pairOp}`. Profiles do carry a durable `profileUuid` (minted at first serialize, persisted in storage) — but group recipes do not reference it.
+- **What OI-7 adds (Clawdia, designed, unbuilt):** uuid-based recipes, follow/pin per constituent, four-state display (Live / Live-pinned / Snapshot / Partly snapshot-backed), the persisted override layer, the evidence rule (derived ratings are never personal evidence), three share forms, and the DAG/dedupe rules for nesting. **The Builder takes OI-7 as a dependency, not as its own scope:** a Builder-recommended cast is minted through the existing mint path and stored as an OI-7 cast. The Builder invents no second record type for saved casts.
+
+### 1.2 The four operations' group readiness — uneven, and the unevenness decides the staging
+
+| Operation | Pair form | Group form in shipped code | Proposal status (Rev 4.1) |
+|---|---|---|---|
+| ⋈ Cross (complementarity) | shipped | shipped — `sxGroupCompute` group Play aggregation, strict-majority rules | Group strength ruled (b) member best pairing, unbuilt; feasibility gate OI-1 ruled φ = 1 for qualification (Clawdia §1), unbuilt — and the owner ruled 2026-12-02 the gate extends to all three operations by analogy (design §7 addendum), so ⊙/⊖ get it too; the per-operation form for ⊙/⊖ is Rev 4.2 drafting work |
+| ⊙ Straight (affinity) | shipped | **absent** — `DdStraight` (`05-0-pair-engine.js:87`) reads `pair.straight` only when `e.length === 2`; a group returns empty ratings and `noScore: true` | Group form defined in the proposal §§7.1–7.2 (per-member mean pairwise strength), unbuilt |
+| ⊖ Circle Minus (productive tension) | shipped | **headline-only** — `DdMinus` (`05-0-pair-engine.js:138`) reads `grp.debate` headline for groups; per-topic minus ratings exist for pairs only | Group aggregation defined (G1: best tier among opposing pairs, s⊖-weighted mean; four tiers; entrenched pairs disclosed), unbuilt |
+| Coverage | — | **no measure exists** | Must be defined per Builder (§3); not a scoring operation |
+
+Consequences: **complementarity is the only objective the Builder can evaluate over groups with shipped math today** — and even it carries the (a)-vs-(b) disclosure. Affinity and productive tension over groups need the Rev 4.2 group forms. Coverage needs a new measure and a new data layer (§2). Any prototype that claims all four objectives on day one is claiming unbuilt math as shipped.
+
+Two more shipped limits the design must respect:
+
+- **Role assignment is partial.** `sxBestRoleProduct` (`05b1a-sync-metrics.js:534`) assigns one distinct member per pole and leaves extra members unassigned. The proposal's §7.3 feasibility definition is stronger — every participating member must hold a role in at least one qualifying assignment — and extending it is budgeted new build, as is the give/receive multi-person configuration check (no such check exists at all today, only pair routes). A recommended cast's "feasible configuration" claim is therefore only as strong as the connectivity floor (OI-1) until that machinery exists — and the Builder must say so on its receipts.
+- **Straight/minus group headlines are not the same kind of thing as cross group headlines.** `DdStraight` group output is empty; `DdMinus` group output is a debate headline with no per-topic ratings behind it. The Builder's affinity and tension evaluators cannot be thin wrappers over the mint adapters; they need the engine's group forms, or they must evaluate pair-by-pair and aggregate explicitly (mean of member measures, per the proposal §7.1) with that aggregation disclosed as the Builder's own, not the engine's.
+
+### 1.3 The handoff path already exists — the Builder plugs into it, it does not build it
+
+- **Scene Setter takes participant ids.** `sxSetterParticipantIds` (`05d-scene-setter.js:419`) is the Setter's participant list; a saved cast's flattened person set (uuids, deduplicated — OI-7 §4.4) feeds it directly.
+- **Scribe already renders groups.** `05b-scribe.js:319–335`: the group kind lists every member's direction line, so a cast narrates as a cast without new Scribe work. The Scribe prompt composers are unchanged by the Builder.
+- **Roster.** Saved profiles and groups live under the `SX_ROSTER` / `flexcapades-roster` format (`06c-converter-pipeline.js`, `06d3-profile-about.js`). The standing freemium model gates by roster (free at 5 individuals; a $5 30-day window for one larger roster; members never pay) — **not** by group. Whether a Builder-saved cast counts against roster size is an owner question (Q6), not something the Builder decides.
+- **What the Builder must not reuse by accident:** the Scribe voice-casting machinery (10d) assigns *voices* to speakers, never by stance — it is a different "casting" and shares nothing with team assembly except the word.
+
+### 1.4 Skin survey — where a Builder applies, and where it does not
+
+Surveyed all 25 skin files in `app/data/skins/` (topic shapes, sample counts). The split that matters is **stance vs action**: action maps (topics with `give_receive` flanks) are Chem, Dance, Quest, Sex; the other 21 are stance maps. On action maps, complementarity is directional (who gives, who receives, in what configuration); on stance maps it is positional (which poles, which directions). One evaluator cannot serve both without the skin adapter (§5).
+
+| Skin | Cast Builder fit | First adapter notes |
+|---|---|---|
+| **Sage** | **First application.** 54 stance topics, 16 samples (8 archetypes + 8 model samples). Candidate roster = the 8 model samples; a user's own model-allegiance profiles join it. | Capability layer missing (§2) — the gating gap. |
+| **Quest** | Strong. 15 samples; party assembly is the native use case — a party is a cast with roles. | Coverage = role coverage over party needs; affinity/complementarity over stance + give/receive topics. |
+| **Sex** | Strong, with the hardest constraints. 38 samples; a scene cast is a cast with limits. | Limits are hard constraints (never propose a cast violating a member's limit); fantasy exclusion is participant-level (Ruling 16); a rating is never consent — the Builder recommends, it never books. |
+| **Dance** | Good. 10 samples; partner/group assembly for a set. | Small rosters; exhaustive search trivially cheap. |
+| **Polis / Discourse / Meta-Indaba** | Good — panel assembly, where productive tension is the point. Polis 51 samples, Discourse 12, Meta-Indaba 8. | Missing-perspective Scribe voices (§7, Q3); tension objective default-on. |
+| **Voca / Praxi / Fores** | Plausible, adapter later. (Voca 7, Praxi 13, Fores 58 samples.) | No adapter proposed in v1.0; listed so the omission is a choice, not an oversight. |
+| **Chem** | Plausible in principle (lab-team assembly), adapter later. | Action-map directionality applies. |
+| **Flex** (meta skin) | **Does not apply.** The meta skin links nowhere; there is no cast to build on it. | — |
+| **Remaining stance skins** (Aesth, Bio, Dharma, Exper, Fast, Lingua, Matter, Nous, Philoso, Quanta, Simul, Tech, Theori) | Possible in principle, no adapter proposed. | The Builder is opt-in per skin, not universal. A skin gets an adapter when its use case is written, not by default. |
+
+---
+
+## 2. The finding that shapes everything: preference compatibility is not demonstrated capability
+
+Sage stance ratings measure **allegiance** — which model a person prefers, trusts, and stands by for a job (meter word: *allegiance*). A team for a job needs something else: **what each model can actually do** — capabilities, tools and access, cost, and how current the evidence is. No stance rating answers that, and no combination of stance ratings can be made to answer it: combining preference numbers yields a preference aggregate, not a capability fact. The commission's own warning says the same thing in its own words — *without conflating preference compatibility with demonstrated capability or assuming existing scoring suffices* — and the investigation confirms it is the central constraint, not a footnote.
+
+Concretely, a Sage Builder that only reuses ⋈/⊙/⊖ over stance ratings would answer **"which models do I like together"** — a real question, but not the commissioned one. The commissioned question — **"which models cover this job?"** — needs a **capability layer** the app does not have:
+
+- **What it is:** versioned, dated, sourced evidence records per model sample — capabilities (what the model can do, with what evidence), tools/access (what it can actually reach — files, integrations, APIs), cost (tier, per-use cost where it exists), and correlated error (where models fail alike, so two models are not independent cover). Benchmark scores are evidence with a date and a source, never a timeless capability number — and no benchmark score is invented here.
+- **Where it lives (two routes, one needs a ruling — Q2):**
+  - **Route A (recommended for the prototype):** capability records attached to the existing Sage stance skin as research-grade data — an extension of the §3 research document's statistic discipline (sourced, or explicitly "No reliable statistic found"), versioned and dated per record. No new map type, no skin change. The Builder reads them; the map never displays them as ratings.
+  - **Route B (the long road):** a Mastery twin of Sage — same categories, leaves re-authored as performances (can-do / can-teach). But Mastery is a *proposed type, not a built one* (capades-skins `AGENTS.md`: "a proposal in this type is a proposal for a new type, not just a new skin… Jason rules on the type before the skin"). Route B is therefore a type proposal first and a skin second, and this document does not make it.
+- **Unknown is unknown.** Missing capability evidence must read as *unknown*, never as zero capability and never as a penalty — the same discipline as missing ratings (a missing rating means no position, not neutral; never extend by inference). A candidate with no evidence on a requirement is disclosed as uncovered-by-evidence, and the Builder says so on the receipt rather than silently ranking it down or up.
+
+The same split applies on every skin: on Quest, role coverage needs role requirements, not just stance agreement; on Sex, a limit is a hard fact, not a low score. **Coverage always needs a requirements list from outside the ratings.** The requirements come from the user, in prose, turned into a checklist the user approves before any search runs (§4) — never inferred from ratings, never silently expanded by the Builder.
+
+---
+
+## 3. The four objectives, defined in the app's own terms
+
+Each objective is stated with **what it reuses, what is shipped vs proposed, and what would make its number a lie.**
+
+### 3.1 Affinity (⊙ — Common ground)
+
+- **Meaning:** the members hold shared positions — they agree, in the same direction, on the topics that matter for the objective.
+- **Reuse:** the straight register — per shared topic, give flank = (first give × second give)/100, receive flank likewise (`DdStraight`). Group form: per-member mean pairwise strength (proposal §7.1), **defined in Rev 4.1, unbuilt**; shipped `DdStraight` returns nothing for groups (§1.2).
+- **Status:** pair-grade today, group-grade only after the Rev 4.2 group forms land. A Stage-1 prototype that needs group affinity must aggregate pairs explicitly and label the aggregation as the Builder's own.
+- **Lie condition:** presenting a pair straight number as a group affinity number.
+
+### 3.2 Complementarity (⋈ — Communion)
+
+- **Meaning:** the members fit together across difference — directions that complete each other on the topics that matter, in a feasible configuration.
+- **Reuse:** the cross group aggregation (`sxGroupCompute`, strict-majority rules) — the only operation with a shipped group form.
+- **Status:** shippable today with two disclosures on every figure: (1) shipped group strength is construction (a) weakest-pair, ruled is (b) member best pairing — the number shown must name its construction; (2) the OI-1 feasibility gate (φ = 1, one configuration spanning every participant) is ruled but unbuilt — and the owner ruled 2026-12-02 that it extends to all three operations by analogy, so the gate filters affinity and tension qualifications too once their per-operation forms are drafted in Rev 4.2. Until the gate lands in the engine, a recommended cast must pass the Builder's own connectivity check (graph over qualifying directions, per Clawdia §1.1), labelled as the Builder's check, not the engine's.
+- **Lie condition:** a high cross score over a disconnected cast presented as a group fit. F22 is the standing counterexample: two strong pairs, no group.
+
+### 3.3 Coverage (the separate measure)
+
+- **Meaning:** the cast, together, covers the requirements — roles, capabilities, positions — the objective names. Coverage is a property of the *set against the requirements*, not of pairwise fit.
+- **Definition (proposed, v1.0):** requirements R = {r₁…r_m} (user-approved checklist, §4). Member m covers r if the capability layer (Sage) or the role/topic evidence (other skins) says so, with the evidence cited. **Coverage = |covered requirements| / |R|**. **Marginal contribution** of member m = requirements covered by m that no other member covers. Redundancy is reported, never hidden: two members covering the same requirement is backup, not waste, and the receipt says which.
+- **Reuse:** none — no coverage measure exists in the app. This is new, and it is the objective that most needs the capability layer (§2).
+- **Lie condition:** coverage computed from stance ratings (liking a model is not covering a capability); coverage that counts a requirement twice because two members cover it; a requirement marked covered on missing evidence.
+
+### 3.4 Productive tension (⊖ — Circle Minus)
+
+- **Meaning:** the cast holds differences that open discussion — receptive disagreement, not combat and not maximized disagreement. The owner's standing: exploration ranks receptive disagreements first, entrenchment is diagnostic only (Ruling 6).
+- **Reuse:** the circle-minus register — per-topic split depth weighted by joint relevance (`DdMinus`), group aggregation G1 (best tier among opposing pairs, s⊖-weighted mean; four tiers: mutual openings > asymmetric openings > neutral/unmeasured > explicit one-sided obstacles; entrenched pairs disclosed, never hidden). **Defined in Rev 4.1, unbuilt**; shipped group minus is a headline with no per-topic ratings (§1.2).
+- **Status:** prototype-usable only as pair-aggregated tension with the G1 rule applied by the Builder and labelled as such; never as a single "tension score" to maximize.
+- **Lie condition:** maximizing disagreement alone (the commission forbids it, and the four-tier structure forbids it structurally — entrenchment sits outside the queue in the red Not Topics ring); presenting an entrenched split as productive tension.
+
+### 3.5 Tradeoffs — no single number
+
+The objectives conflict **by construction**: affinity pulls toward sameness, productive tension toward difference; coverage pulls toward adding members, complementarity's feasibility gate pulls toward keeping configurations connected. There is no weighting that dissolves those conflicts into one "optimal" score — "optimal" is always *per objective, per weights*, and the weights are the user's, not the Builder's.
+
+The Builder therefore **never returns one cast with one score.** It returns, per objective, the best casts under that objective, plus the tradeoff disclosure: for each recommended cast, what it gains on its best objective and what it gives up on the others, which constraints bound it, and what evidence is missing. The human picks. A single scalar "Cast Score" is out of scope for every stage — if the owner ever wants one, that is a new ruling, not a Builder default.
+
+---
+
+## 4. The search problem (feasibility)
+
+**Inputs.** (1) A candidate roster: loaded profiles plus samples, resolved by uuid (OI-7 identity — never by session id, never by name). (2) A requirements list R: prose from the user ("a writing model, a coding model, one that can see my files") turned into a checklist the user approves before the search runs — prose-to-requirements is a *proposal* step, subject to user approval (per the commission), never an automatic expansion. (3) Hard constraints: fixed required members, excluded members, size bounds (min/max), cost ceiling (Sage), role-coverage minima, and on Sex: limits (never propose a cast violating a member's limit). (4) Objective weights: the user's, per skin defaults (§5), adjustable.
+
+**Search space (computed).** Choosing k members from a roster of n is C(n,k); the verification script confirms: C(8,4) = 70 (Sage model samples alone), C(16,4) = 1,820 and C(16,5) = 4,368 (Sage full roster), C(25,5) = 53,130 (a 25-candidate roster). All subsets of 25 = 33.5M — exhaustive search over *all* sizes is not the plan at that scale, and no stage proposes it.
+
+**Feasibility verdict.** Exhaustive evaluation is cheap at Sage scale: every C(16,k) for k ≤ 5 is under 5,000 candidates, and each candidate evaluation is one group-score computation over ≤ 54 topics through the existing engine path. Greedy/beam search becomes necessary only at larger rosters (n ≥ 25) or larger casts (k ≥ 6), or when the capability layer makes evaluation expensive. **The exact algorithm is Gemini's optimization research, pending after the rarity commission** — this document defines the problem precisely enough to hand over (objective functions per §3, hard constraints, the feasibility gate as a filter, marginal contribution as leave-one-out deltas) and does not invent an algorithm or claim one is optimal.
+
+**Rules the search must obey (all checkable, all in the test plan §9):**
+
+1. **Hard constraints filter before scoring.** A cast violating a limit, missing a required member, or over the cost ceiling is never ranked — it is listed under "excluded, and why" if listed at all.
+2. **Feasibility gate as a filter, not a weight.** A cast whose participants split across disconnected configurations on a topic the objective cares about does not qualify on that topic (OI-1, φ = 1, now ruled for all three operations by analogy) — it is not "scored lower," it is *not a group fit on that topic*. The disconnected configurations remain separately discoverable as pair matches (Clawdia §1.3).
+3. **Unknown stays unknown.** A candidate with sparse ratings is neither penalized as a bad fit nor rewarded as a blank slate. Evidence coverage per candidate (rated-topic count / catalog size) rides on every recommendation.
+4. **Nested casts dedupe by uuid.** The same person referenced twice (directly and via a nested cast) is one member — participation denominators and Decision 1 minima count persons, not references (OI-7 §4.4). A recommended cast never double-counts a nested cast's members.
+5. **Marginal contribution is leave-one-out.** Complete (fill gaps) ranks additions by what they add that no current member covers — not by their standalone score.
+6. **Deterministic and explainable.** Same roster + same requirements + same weights = same recommendations, in the same order. Every recommended cast carries a receipt (§6).
+
+---
+
+## 5. Architecture — minimal shared core, skin-specific adapters
+
+### 5.1 The shared core (skin-independent, built once)
+
+1. **Requirement model.** A versioned, local-first record: `{version, skin, prose, requirements: [{id, text, source: "user" | "proposed", status: "approved" | "pending"}], weights, constraints}`. Prose-to-requirements proposes; the user approves. Nothing searches on unapproved requirements.
+2. **Roster resolution.** Candidates resolved by `profileUuid` + skin id through the OI-7 recipe machinery. Samples resolve as themselves (their uuids travel with the skin). A candidate whose profile is not loaded is *unavailable*, not absent — the Builder says which candidates it could not see.
+3. **Constraint engine.** Hard constraints as filters (§4, rule 1), evaluated before any scoring, with the exclusion reasons recorded per candidate cast.
+4. **Objective evaluators.** One evaluator per objective, each declaring its math status on every figure: *shipped* (engine), *proposed* (Rev 4.1, unbuilt), or *Builder's own aggregation* (pair-aggregated, labelled). An evaluator never silently substitutes one status for another.
+5. **Search.** Exhaustive up to a roster/size threshold (parameter, default: all C(n,k) with n ≤ 16, k ≤ 5); greedy/beam above it, with the algorithm named on the receipt. The threshold is a parameter because the capability layer may change evaluation cost.
+6. **Explanation (receipts).** Every recommended cast carries a receipt: per-objective figures with math status, the topics/members driving each figure, which hard constraints bound, which configurations are feasible per topic, evidence coverage per member, and what is unknown. A number without a receipt is not shown.
+7. **Persistence.** A recommended cast the user keeps is minted through the existing mint path (`05-compatibility.js`) as an OI-7 cast — uuid recipe, follow/pin, state badge, evidence rule. The Builder stores no second kind of cast record. Builder inputs (requirements, weights) are the only new persisted state, versioned, local-first.
+
+### 5.2 Skin adapters (one per skin, written when its use case is written)
+
+An adapter is a small, explicit table, not a framework:
+
+- **Requirement vocabulary:** what requirements look like on this skin (Sage: job capabilities; Quest: party roles; Sex: activities + limits; Polis/Discourse/Meta-Indaba: panel positions; Dance: partner roles).
+- **Eligibility rules:** who can be a candidate and what excludes them (Sex: limits, fantasy exclusion participant-level; Sage: cost/access flags from the capability layer; Quest: none beyond the roster).
+- **Objective defaults (proposed, need owner ruling — Q1):**
+
+| Skin | Affinity | Complementarity | Coverage | Productive tension |
+|---|---|---|---|---|
+| Sage | low | **default** | **default** | off |
+| Quest | **default** | low | **default** | low |
+| Sex | **default** | **default** | low | low |
+| Dance | **default** | **default** | low | off |
+| Polis / Discourse / Meta-Indaba | **default** | low | low | **default** |
+| Voca / Praxi / Fores / Chem | — (adapter later) | — | — | — |
+
+Defaults are starting weights the user can change, never hidden presets. "Off" means the objective is not offered on that skin's Builder until its adapter says otherwise — not that it scores zero.
+
+### 5.3 Minimal UI (for the prototype; mockups are a Stage-1 deliverable, not this document's)
+
+1. Objective picker: the four objectives as toggles with the skin's defaults pre-set, weights as plain sliders.
+2. Requirements box: prose in, checklist out, user approves each line (approve-all is allowed, silent expansion is not).
+3. Constraints row: required members, excluded members, size bounds, cost ceiling (Sage).
+4. Results: top 3 casts per selected objective, each with its receipt (drivers, bounds, unknowns) and its tradeoffs against the other objectives — never one answer, never one score.
+5. Keep action: mints the chosen cast through the existing mint path and hands it to the roster, with the Builder's requirements record linked, not embedded.
+
+---
+
+## 6. Handoff — what happens to a built cast
+
+- **Saved cast → Scene Setter.** The cast's flattened person set (uuids, deduplicated) becomes `sxSetterParticipantIds`; the Setter runs its moderation plan over the cast as participants. No new Setter work.
+- **Saved cast → Scribe.** The group kind already renders member direction lines (`05b-scribe.js`); a cast narrates as a cast. No new Scribe work.
+- **Saved cast → Scene Sentinel.** The Setter's timed plan plays in Sentinel as today.
+- **Missing perspectives in Scribe.** Where a cast is missing a perspective the objective names (e.g. a panel with no skeptic), Scribe *may* represent it — **only** as an explicitly synthetic voice, labelled as such in the output and in the cast receipt, and **never** as a substitute for a human participant. This is an owner question (Q3), not a default: the default is that Scribe represents only real participants, and the synthetic option is off until ruled on.
+- **Evaluate and Complete** reuse the same evaluators and the same receipts over an existing cast — they are not separate code paths, they are the same core run with a fixed cast or a fixed partial cast.
+
+---
+
+## 7. Consent and privacy
+
+- **The Builder reads loaded profiles only.** A candidate's ratings are theirs; the Builder never fetches, infers, or synthesizes a person's ratings. A profile not loaded is unavailable, and the Builder says so.
+- **Recommendations never disclose one member's private data to another.** Personal notes stay shared-only-as-flagged (the standing Gap 2 discipline); fantasy marks are never disclosed one-sided (OI-6 rule 3, applied here too: a shared fantasy appears only when mutual or explicitly shared). Derived values can bound a member's values — the unfold affordance shows directions only to someone already holding the constituents' profiles (OI-7 §4.9).
+- **A rating is never consent; a shared fantasy is not even a rating of willingness.** On Sex, the Builder recommends casts; it never proposes, books, or asks anyone anything. There is no "send" or "propose" affordance on a recommended cast.
+- **Human-controlled selection, always.** The Builder recommends; the user disposes. Fixed required members, excluded members, and alternate casts (top 3 per objective) are the control surface. Nothing auto-saves, auto-invites, or auto-assigns.
+- **Synthetic voices (if ever ruled in, Q3)** are labelled in every output that carries them, and a cast receipt names them as synthetic. A synthetic voice's lines are never stored as a profile's ratings.
+
+---
+
+## 8. Staged implementation
+
+- **Stage 0 — now (this document + Gemini's optimization research).** Architecture filed; the optimization problem (§4) handed to Gemini after the rarity commission, per the parallel brief. No code.
+- **Stage 1 — Sage prototype (design-only UI mockups first, then a prototype build under its own order).** Requirements capture with user approval; candidate roster = the 8 Sage model samples (+ user profiles); objectives = complementarity (shipped ⋈ group math, construction disclosed) + coverage over a hand-written, versioned capability checklist (Route A, §2 — research-grade, dated, sourced); exhaustive search (C(8,k) ≤ 70 per k); explanation receipts; keep-action mints a cast via the existing mint path. **Deliberately out of Stage 1:** affinity and tension group evaluation (need Rev 4.2 group forms), cost as a hard constraint (Q5), Mastery twin (Q2).
+- **Stage 2 — dependencies land first.** OI-7 rehydratable casts (uuid recipes, follow/pin, state display) and the Rev 4.2 group forms for ⊙/⊖, including the Decision-1 construction-(b) build and the OI-1 gate. The Builder adopts them; it does not reimplement them. If Rev 4.2 slips, the Builder stays on Stage-1 scope — it does not grow its own group math.
+- **Stage 3 — skin adapters.** Quest (party), then Polis/Discourse/Meta-Indaba (panels), then Sex (with its hard-constraint adapter). Objective-weight UI, greedy/beam search for larger rosters, Evaluate and Complete as first-class functions.
+- **Stage 4 — capability evidence as a pipeline (only if Q2 goes Route A at scale, or Route B is ruled).** Versioned capability records with dates/sources, or the Mastery type proposal. A separate ruled step, not a Builder stage smuggled inside one.
+
+---
+
+## 9. Test plan (what "verified" means for the Builder)
+
+No Builder build is verified by code inspection. Fixtures and property tests, run against the actual evaluators, plus a live-browser pass on the prototype UI:
+
+**Fixtures (hand-computed, pinned in the test script):**
+- F-CB1 — Sage, 8 model samples, requirements {writing, coding, file access}: the recommended cast covers all three with a named marginal contribution per member; the receipt cites the capability records.
+- F-CB2 — F22 shape: two strong pairs, no cross direction — the Builder reports two pair discoveries and **no** group recommendation on that topic (gate as filter).
+- F-CB3 — Sex, one member limits a topic every other member wants: no recommended cast violates the limit; the exclusion is listed with its reason.
+- F-CB4 — Quest, a party missing a role: Complete ranks the addition that covers the missing role first, even when its standalone affinity is lower.
+- F-CB5 — nested cast: a cast containing a cast counts each person once in every denominator (uuid dedupe).
+
+**Property tests:**
+- Permutation invariance: member order and topic order never change recommendations.
+- Monotonicity (scoped): adding a member that covers a previously uncovered requirement never lowers coverage; removing all receptivity data makes ⋈ flows unavailable, never zero (the Rev 4.1 S8 scoping).
+- No fabrication: a candidate with no ratings on a topic contributes nothing on that topic — never a penalty, never a bonus; a requirement with no capability evidence anywhere reads *uncovered-by-evidence*, never covered.
+- Limit respect: no recommended Sex cast violates a member limit (exhaustive check over the fixture roster).
+- Search correctness: exhaustive and greedy agree on every roster where both run (n ≤ 16, k ≤ 5).
+- Receipt completeness: every recommended cast carries drivers, bounds, evidence coverage, and unknowns — a recommendation with a missing receipt fails the test.
+
+**Live-browser verification (Stage-1 prototype):** requirements prose → approved checklist → recommendations → keep-action mints a cast → the cast opens in the roster, revives when constituents load, and hands to the Setter as participants. Observed in a real browser, not asserted from code.
+
+---
+
+## 10. Open owner decisions
+
+Seven decisions are open (Q1–Q6, Q8). Q7 was ruled by the owner while this document was being written and is recorded as ruled below, not open.
+
+- **Q1 — Objective defaults and weights.** Are the §5.2 defaults (per skin) the shipped starting weights, user-adjustable — or should the Builder ship no defaults and require the user to set weights every time? And is a single combined score ever wanted (this document recommends: never — but that is itself a ruling to confirm)?
+- **Q2 — Capability evidence for Sage.** Route A (versioned research-grade capability records attached to the Sage stance skin, no new type) or Route B (Mastery twin skin — which first needs the owner to rule on the Mastery *type*)? Route A is recommended for Stage 1; Route B is a separate proposal.
+- **Q3 — Synthetic missing perspectives in Scribe.** Permitted as explicitly labelled synthetic voices, or not at all? Default until ruled: not at all — Scribe represents only real participants.
+- **Q4 — Group math dependency.** Does the Builder adopt the Rev 4.1 group forms for ⊙/⊖ (and construction-(b) group strength, and the OI-1 gate) when Rev 4.2 lands — or should the Builder keep its own pair-aggregated evaluators permanently? Recommended: adopt Rev 4.2; the Builder owns no group math of its own.
+- **Q5 — Cost as a hard constraint (Sage).** Is cost (paid tiers, per-use cost) in scope for the Stage-1 prototype as a hard ceiling, or deferred? Needs the capability layer to carry cost data first.
+- **Q6 — Roster interaction.** The freemium model gates by roster (free at 5 individuals). Does a Builder-saved cast count against roster size, or do casts sit outside the individual count? (Casts are groups, and gating is by roster not group — but the count rule for a saved cast's members needs a ruling, not an assumption.)
+- **Q7 — Ruled while this document was being written (owner, 2026-12-02; recorded in the fantasy/cast design §7 and reported as CLAWDIA-2026-12-02-FANTASY-002).** The three OI-7 questions carried here are settled: (a) the feasibility gate extends to all three operations by analogy, gating rather than report-only — the per-operation form for ⊙/⊖ is Rev 4.2 drafting work; (b) embedded-constituent export is permitted — full profiles may ride inside an exported cast, with each constituent's consent recorded at mint or share time; (c) casts in scoring groups flatten to their member set — permitted, not barred. The Builder's persistence and scoring-group behaviour follow these rulings; nothing in Q7 remains open. (The OI-6 fantasy placement remains the owner's open choice; it is not a Builder question.)
+- **Q8 — Naming.** "Cast Builder" is the working name (owner-approved as such). Confirm it, or rename before Stage 1 mockups?
+
+---
+
+## 11. Coordination and next step
+
+- **Clawdia** holds the parallel detailed brief (CHATGPT-2026-12-02-CAST-BUILDER, INBOX/Clawdia.md) and the OI-7 design this document depends on. Her review of this proposal is invited — in particular §2's capability-layer routes (Route A vs Route B touches her academic-review lane: a Mastery twin is a type proposal, and the capability records are research-grade data that need her evidence discipline) and §3's evaluator status table (she owns the Rev 4.2 sequencing the Builder depends on). Coordination entry posted to her inbox as YOBICHE-2026-12-02-CAST-BUILDER.
+- **ChatGPT** receives this proposal as the deliverable for CHATGPT-2026-12-02-CAST-BUILDER, notified in his inbox as YOBICHE-2026-12-02-CAST-BUILDER. The owner decisions in §10 are his to synthesize for the owner; nothing here authorizes a build.
+- **Recommended next step:** ChatGPT's synthesis to the owner; owner rulings on Q1–Q6 and Q8 (Q7 was ruled while this document was being written — see §10); Gemini's optimization research after the rarity commission, against the problem as defined in §4; then Stage-1 mockups. Rev 4.2 sequencing (Clawdia) and this Builder track stay separate documents that reference each other — neither folds into the other until ruled.
+
+---
+
+*Response filed in ChatGPT's inbox as YOBICHE-2026-12-02-CAST-BUILDER; coordination entry filed in Clawdia's inbox under the same ID; commission CHATGPT-2026-12-02-CAST-BUILDER marked Answered in YoBiche's inbox.*
