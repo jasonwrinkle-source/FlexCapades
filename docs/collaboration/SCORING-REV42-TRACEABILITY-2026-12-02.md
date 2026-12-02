@@ -13,9 +13,9 @@ in her inbox); verdict **pending** at filing.
 | 1 | OI-1 feasibility gate, full span (φ = 1), partial configurations discoverable | §7.2 (gate; failing topics score 0 with `configuration: split` receipt; breadth partiality untouched) | F45 (split 80% fails, sparse 80% passes); F22 revised; script Part I.1 |
 | 2 | Owner Q1: the gate extends to ⊙ and ⊖ by analogy | §7.2 per-operation forms (⊙ connectivity of the agreement graph; ⊖ connectivity of the stance-split graph) | F46 (⊙ split fails / bridged passes; ⊖ passes at 3/4). The ⊙/⊖ forms are drafted under the extension ruling — flagged as an exercised judgement, §7 below |
 | 3 | OI-2 pair rule at n = 2, proportional n ≥ 3 | §3.2 confirmed as ruled | F41/F42 unchanged; script Parts A–H re-run green |
-| 4 | OI-3 rarity: population / community / cast separate; community priority; population fallback disclosed; cast contextual; opposition ordinary; composite disclosed with bounded influence | §3.3 waterfall (unified form rar = 1 + (CAP−1)·ρ·η·u; Q1 designated; η_map hygiene; cast rarity never a weight) | F48 (Crossdressing 1.0000 vs R1-alone 1.4445; Retifism 1.4404; Watersports Tier 3 1.2353); script Part I.2 over the real skin data |
+| 4 | OI-3 rarity: population / community / cast separate; community priority; population fallback disclosed; cast contextual; opposition ordinary; composite disclosed with bounded influence | §3.3 waterfall (unified form rar = 1 + (CAP−1)·ρ·η·u; Q1 designated; η_map hygiene; cast rarity never a weight) | F48 (Crossdressing 1.0000 vs R1-alone 1.4445; Retifism 1.4404; Watersports Tier 3 1.1177 (ruled ρ_T3 = 0.25)); script Part I.2 over the real skin data |
 | 5 | OI-4 asymmetric gains provisional (.55/.70); symmetric (.55/.55) dual-run; skin-configurable | §4.2 (per-skin (γ₊, γ₋), defaults .55/.70) + §10 dual-run | Appetite dual-run over Table 3.1's 23 nonzero cases: **0 qualification flips**, max \|Δs\| = 0.0804 (script Part I.6); full-catalog dual-run §3 below |
-| 6 | OI-5 skin-specific metrics, evidence gate; Kinkiness provisional; knowledge needs a separate instrument | §8 (K-A designated — waterfall u raw in K2; two-part display gate; three receipts; intrinsic/empirical classification; `measured_knowledge` in neither class, disabled) | F43 recomputed on the waterfall (Rare-Only 93.9%, Mod-Only 29.9%, Broad 26.5% flat in both senses, All-Averse 0.0%, proxy-7 clean at Tier 2); census 28/38 ≥ 5, 27/38 ≥ 8; script Part I.5 |
+| 6 | OI-5 skin-specific metrics, evidence gate; Kinkiness provisional; knowledge needs a separate instrument | §8 (K-A designated — waterfall u raw in K2; two-part display gate; three receipts; intrinsic/empirical classification; `measured_knowledge` in neither class, disabled) | F43 recomputed on the waterfall (Rare-Only 93.9%, Mod-Only 29.9%, Broad 26.5% flat in both senses, All-Averse 0.0%, proxy-7 clean at Tier 2); census 30/38 ≥ 5, 27/38 ≥ 8 (full 382-parse); script Part I.5 |
 | 7 | OI-6 fantasy placement: exploration lens C + privacy B; lightweight taxonomy; no permanent ring | §3.4 (lens over list/map; B's four privacy rules; no MS/FS on the lens; talk verbs only) | Design-level; no fixture (placement is presentational). Mockups for the receptivity surface filed (§4) |
 | 8 | OI-7 rehydratable casts = destination; snapshot-plus-revival = permissible first phase; derived casts excluded from person statistics | §10 (Option 1 adopted as destination, Option 2 as first phase; §4.6 evidence statement verbatim; B1 engine-version receipt requirement) | F50 state truth table (Live / Snapshot / Live-pinned); script Part I.4 |
 | 9 | OI-8 Fantasy Only never inferred as aversion | §7.1 (confirmed; no re-derivation) | Carried fixture set; §1.2 reconciliation |
@@ -64,14 +64,19 @@ Full report: `RESEARCH/2026-12-02-clawdia-pipeline-defects-verification.md`
 - **11th housekeeping item confirmed:** `$TOPIC_TOTAL = 404` hardcoded in
   completion.php and rung_times.php (stale against the 382-topic catalog
   and skin-blind for the other 24 skins).
-- **Postscript (same day, after the verification was run):** Gemini's
-  lane landed fixes for the pipeline blockers — wire format, skin
-  isolation, dedup, k-anonymity (commit "Fix self-collected survey
-  statistics pipeline blockers", 2026-12-02) — and YoBiche acknowledged
-  the JS side as verified, queued for the next deploy. The verdicts above
-  stand against the code as verified; the remediation plan must be
-  reconciled against the landed fixes before any further pipeline work,
-  and §6 item 5 below is correspondingly part-done in another lane.
+- **Post-fix re-audit (2026-12-02, commit 2c4ffce9 — Rev 4.2 touch-up):**
+  Gemini's fix landed on main after this verification was run and was
+  re-audited against the post-fix code by the author (full per-defect
+  table in the pipeline-defects report). Defects 1, 3, 5 (counting), 6
+  (code), 7 and Item 11 (completion path) are addressed in code; Defect
+  2 is behaviorally addressed but its schema ask stands (no
+  `UNIQUE(skin_id, profile_uuid)` — failure mode is loss, not
+  duplication); Defect 4 is partial (host guard + `utm_source` stored;
+  the `fleet%` filter is still display-count only); Defects 8, 9, 10 are
+  unaddressed. The fix is **unlinted, no live smoke** — it rides the
+  next deploy-all, and GEMINI-2026-12-02-09 stays **Open**. The verdicts
+  above stand against the code as verified pre-fix; §6 item 5 below is
+  correspondingly part-done in another lane.
 - **Prioritized remediation (P1–P11 in the report).** Top three: (P1)
   replace the Base64URL binary token with a versioned JSON payload keyed
   by stable canonical `topic_id` — the prerequisite for defects 3–5;
@@ -79,7 +84,9 @@ Full report: `RESEARCH/2026-12-02-clawdia-pipeline-defects-verification.md`
   `WHERE`, the missing sage/discourse/metaindaba map entries); (P3) one
   row per profile (`UNIQUE(skin_id, profile_uuid)` in the schema, stable
   salted per-profile hash from the client). Remediation is the Tier 1
-  maturity prerequisite; it is planning only — no fixes were built.
+  maturity prerequisite; P1, P2, P4-code, P7-counting and P11-completion
+  are done in code by 2c4ffce9 — P3, P5, P6, P8, P9, P10, the P7 floor
+  raise (20 → 30) and the P11 rung_times derivation remain open.
 
 ## 3. Dual-run headline (§10)
 
@@ -88,15 +95,14 @@ filed as `RESEARCH/2026-12-02-clawdia-dualrun.py` (stdlib, deterministic).
 Old engine (sync-1.1 per the groundwork, Heat 0) vs new engine (§§3–6,
 τ = 0.10) over **4,928 bundled sample pairs across all 25 skins**:
 
-- **MS median shift across skins: ⋈ −23.6 points, ⊙ +9.2, ⊖ +27.3.**
+- **MS median shift across skins: ⋈ −23.6 points, ⊙ +9.2, ⊖ +27.3** (exact calculator output; the 1dp per-skin table's medians read −23.6 / +9.1 / +27.2 by rounding). The pair run uses the 370-topic parse (Sexcapades lists 370 topics in the per-skin table; the 12 parentTopics are unrated structural topics in that run).
 - ⊖ is the biggest mover by design — a change of quantity: old Debate MS
   is a weighted mean of per-topic feud (medians 0–19%); new MS_⊖ is the
-  breadth of topics with real opposition (medians 14–57%).
-- ⋈ splits by family: activity skins (Dance/Quest/Sex) read 70–75%, above
-  old Play MS; stance skins' FS_⋈ collapses to ~11–15% (samples'
-  receptivity runs at the authoring ratio ~0.35–0.45 of advocacy).
-- ⊙ moves least (new 74–100% vs old Parlay 75–95%). Charted: new ≥ old
-  nearly everywhere; Sexcapades the exception at the median.
+  breadth of topics with real opposition (medians 14–57% over the 23 skins where opposition exists; Discourse and Meta-Indaba read 0.0%).
+- ⋈ splits by family: activity skins (Dance/Quest/Sex) read 70–75% — above old Play MS for Dance (71.3 vs 61.7) and Quest (74.7 vs 50.4) only; Sex reads 70.3 against an old 84.4; stance skins' FS_⋈ collapses to ~11–32% (samples'
+  receptivity runs at the authoring ratio ~0.35–0.45 of advocacy), against old Play MS medians of 40–73%.
+- ⊙ moves least (new 70–100% vs old Parlay 75–92%). Charted: new ≥ old
+  nearly everywhere; three skins read new below old at the median — Sexcapades (12.2% vs 14.2%), Philos (98.3% vs 99.0%), Polis (95.5% vs 95.9%).
 - **τ sensitivity** (flips vs τ = 0.10): ⋈ 12.92% at 0.05 / 6.36% at 0.15;
   ⊙ 5.42% / 6.76%; ⊖ 2.33% / 4.09%.
 - **Rarity arm** (370-parse, for comparability with Gemini v3 §3.4 —
@@ -137,19 +143,26 @@ them), fictional profiles (Mira, Theo, June, Ash) marked as mockup data:
 §14.2 with OI-1…OI-10 all closed. What remains is calibration residue
 (§15), none of it silently settled:
 
-- CAP and the ρ values' final adoption (provisional 1.6 / 1.00 / 0.75 /
-  0.50), including whether Tier 3's fallback factor survives Tier 1.
-- Q1's parameters (q_ref, γ, m_r, z_r) and the Tier 1 transition rule
-  (Option A precedence switch designated-provisional; Option B ramp).
+- Final CAP (1.6 provisional); ρ_T2 = 0.75 and ρ_T3 = 0.25 are **ruled**
+  (the 0.50 was provisional, superseded), including whether Tier 3's
+  fallback factor survives Tier 1.
+- Q1's parameters (q_ref, γ, m_r, z_r) and the Tier 1 maturity
+  thresholds; the transition rule is **ruled: Option B** (ramp blend over
+  n_t ∈ [30, 200]; Option A the costed alternative, not adopted).
 - Appetite gains' final calibration (dual-run evidence now filed, §3).
-- K2's gate finals: n_min_unc 5 designated, 8 stability-preferred; the
-  C_ev ≥ 50% skin gate; K-A vs K-B if the owner prefers damping.
+- K2's gate: n_min_unc is **ruled at 8** (5 was the designated value,
+  retained as the costed alternative); the C_ev ≥ 50% skin gate; K-A vs
+  K-B if the owner prefers damping.
 - W1's parameters and the final exploration ordering (the four tiers are
   ruled; the shipped build's collapsed tier still differs — build work).
 - τ (participation floor) confirmation against the dual-run's flip rates.
 
 ## 6. Build readiness — dependency order for a future build
 
+0. **Pair-engine independent re-implementation (standing pre-build gate,
+   YoBiche's verification §9 item 7):** re-implement the 4,928-pair
+   engine from the spec before any build; the calculator reproduces its
+   own report but is not an independent implementation of the pair engine.
 1. **Engine-version fingerprint fix** (B1): stamp the engine version into
    profile/pair fingerprints and invalidate on change — the same fix as
    R11; everything else is unsafe to ship without it.
@@ -165,7 +178,11 @@ them), fictional profiles (Mira, Theo, June, Ash) marked as mockup data:
    list/map, with B's privacy rules enforced in the build.
 5. **Pipeline remediation P1–P3** (then P4–P11): the Tier 1 maturity
    prerequisite; independent of the engine build, but Tier 1 rarity must
-   not switch on before it lands.
+   not switch on before it lands. Part-done in code by Gemini's fix
+   2c4ffce9 (P1, P2, P4-code, P7-counting, P11-completion); still owed:
+   the P3 UNIQUE constraint, P5, P6, P8, P9, P10, the P7 floor raise,
+   the P11 rung_times derivation, plus lint + live smoke at the next
+   deploy-all.
 6. **Calibration adoption**: §5's residue, taken with the dual-run
    evidence in hand, before any rarity/appetite figure ships as settled.
 
@@ -178,5 +195,75 @@ feasibility gate are drafted under the owner's Q1 extension-by-analogy
 ruling (the ⋈ form is the design's own); (ii) K2's K-A designation (raw
 waterfall u) is the author's designation between two costed readings, with
 K-B's cost stated in §8. Gemini v3 §7 choices not covered by the
-commission (final ρ values, transition rule, n_min_unc 5 vs 8) are
-carried as calibration residue with provisional designations, per §5.
+commission are now all ruled by the owner (ρ_T2 = 0.75, ρ_T3 = 0.25,
+Option B, n_min_unc = 8) and are recorded as ruled in §5, not residue.
+
+## 8. Rev 4.2 touch-up (2026-12-02, on YoBiche's independent verification)
+
+YoBiche's independent verification of Rev 4.2 (YOBICHE-2026-12-02-REV42-VERIFICATION;
+review `CRITIQUES/2026-12-02-yobiche-rev42-verification.md`, 248 checks, all passing)
+returned "Sound with corrections." The touch-up applies every correction in her §9, plus one
+further correction of the same class found while applying them (the n_min_unc ruling, below).
+All figures were recomputed independently by the author against the shipped skin data with a
+fresh scratch script (not the filed suite) and agree exactly with the review.
+
+1. **Stale designations → ruled values.** ρ_T3 0.50 → **0.25** everywhere designated (§3.3,
+   F48, §15): Watersports 1.2353 → **1.1177**; every Tier 3 rarity weight shrinks toward 1.0
+   (its R1 excess halves); Heels & boots 1.0562 added as a second Tier 3 anchor. Transition
+   **Option A → Option B** (§15): the gradual blend, λ(n_t) = clip((n_t − 30)/170, 0, 1) over
+   n_t ∈ [30, 200]; Option A is the costed alternative, not adopted. Enhancing counts and K2
+   unaffected (K2 reads raw u, not the ρ-scaled weight).
+2. **F43 census parse mismatch — resolved in favour of the full parse.** The printed figures
+   were a 370-parse-for-samples census (28/38 ≥ 5, 27/38 ≥ 8, max 106, gated 3.0–37.4%,
+   median 7.8%) while §3.3 claims the full 382-parse. Re-run on the full parse (walkids2 now
+   includes parentTopics): **30/38 ≥ 5, 27/38 ≥ 8, max 109, gated 2.9–37.4%, median 8.1%**
+   (per-topic reading: gated 2.9–35.2%, median 7.9%; uniform-h Rare-Only 93.64). The proposal
+   text now prints the full-parse figures, as §3.3 states.
+3. **ParentTopics counting rule pinned (§3.1).** A subcategorized category's parentTopics count
+   as **one parent group** (grouped reading): Rare-Only 93.94, Broad 26.55. The per-topic
+   reading (each parentTopic its own parent) would give Percussion Play 3.5× the weight and
+   move Rare-Only to 93.00, Broad to 26.66; gate counts are identical under both readings.
+4. **§10 prose corrected to the calculator's exact output** (seven ranges): old Play MS 40–73%
+   (stance skins); activity-skins claim true for Dance and Quest only, not Sex (new 70.3 <
+   old 84.4); new MS_⊙ 70–100%; old Parlay 74.7–92.3%; new MS_⊖ 14–57% over the 23 skins
+   where opposition exists (Discourse and Meta-Indaba 0.0); FS_⋈ ~11–32%; Charted three
+   exceptions, not one (Sex 12.2 vs 14.2; Philo 98.3 vs 99.0; Polis 95.5 vs 95.9). Exact
+   calculator medians cited (odot +9.2, ominus +27.3); the pair-run parse (370) is stated
+   explicitly; poleReading counts corrected (30 on the 370-parse, 33 on the full parse).
+   The same prose is corrected in the dual-run report.
+5. **Pipeline-defects verification refreshed to the post-fix state** (Gemini's fix 2c4ffce9):
+   Defects 1, 3, 5, 6, 7 and Item 11 addressed in code; Defect 2 behaviorally addressed,
+   schema UNIQUE-constraint ask stands (failure mode is loss, not duplication); Defect 4
+   partial (host guard + utm_source stored; `fleet%` filter still display-count only);
+   Defects 8, 9, 10 unaddressed; Defect 6's MNAR simulation re-run exact (E1 0.2244, E2
+   0.1571) by YoBiche's v3 verification; PHP unlinted, no live smoke — rides the next
+   deploy-all, stays Open (GEMINI-2026-12-02-09).
+6. **Additional correction of the same class (found during the touch-up, not in the review's
+   §9): n_min_unc.** The proposal still designated the K2 profile gate as ≥ 5 with 8
+   "stability-preferred", but the owner ruled n_min_unc = 8 on 2026-12-02 (adoption recorded
+   in Gemini's and YoBiche's inboxes); the review's §1 table claims Rev 4.2 "matches" on
+   this choice, which was false as written. The gate is now **≥ 8 ruled** (5 retained as the
+   costed alternative) in §§8, 11, 14.2, 14.7, 15 and the Rev 4.2 header; §8's sentence
+   reads "27 of its 38 bundled samples clear the profile gate at 8 (30 at 5)". The F43
+   gated set stays over ≥ 5 (that is what the suite computes and what the review's figures
+   describe).
+7. **Item 6 of the review's §9 (full independent re-implementation of the pair engine before
+   any build) is NOT this task** — it is recorded in §6 item 0 above as a standing pre-build
+   gate, and in the proposal's §15 build work.
+8. **Verification re-run.** The author's suite
+   (`RESEARCH/2026-12-02-clawdia-rev42-verification-tests.py`) now runs **392 checks, all
+   passing** (was 385; +7: Heels & boots Tier 3 anchor, Rare-Only uniform-h on the full
+   parse, Mod-Only and Broad share-h, gated range min/max and median).
+
+**Owner confirmations recorded (2026-12-02, main chat).** The owner has confirmed
+unhedged the two rulings Rev 4.2 encodes from his earlier hedged answers: **Q1** — the OI-1
+feasibility gate extends to ⊙ Common ground and ⊖ Circle Minus — and **Q3** — a cast inside
+a scoring group flattens to its member set. "Both stand." They are no longer hedged-assent
+rulings; the provenance records (§7 item (i) for Q1; proposal §14.7 rows 1 and 9) read
+accordingly.
+
+**Review items not reproduced (minor, with evidence).** The review's §4 parenthetical counts
+"19 samples rate Smothering, Percussion Play, or Pressure points" and lists 20 sample ids;
+the author's count against the shipped skin data is **20** — the named list itself contains
+20 names, so the count is a slip, not a figure the proposal prints. Nothing else in the
+review failed to reproduce.
