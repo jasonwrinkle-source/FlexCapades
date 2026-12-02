@@ -64,6 +64,45 @@ profiles (alias-test legacy 55.91%, Dominant 2.9%, Cuckold legacy 4.3%) are raw
 ungated ratios that the recommended display gate would block — the report should
 say so explicitly.
 
+## Owner rulings — the six §7 choices (ruled 2026-12-02)
+
+The owner ruled all six §7 choices one by one in the main chat on 2026-12-02
+(~13:58–14:18 CST). They are recorded here so the review no longer leaves them
+open (§6 item 5, which said they remain open, is superseded by this section).
+The report's §7A addendum (added by Gemini 2026-12-02, resolving the six by
+"evidence-based convergence rather than a second owner questionnaire") predates
+these rulings and **conflicts with them on two items** — ρ_T3 and the transition
+rule — where the owner's rulings govern. Gemini has been asked to correct §7A
+(`YOBICHE-2026-12-02-V3-RULINGS` in her inbox).
+
+1. **Tier 2 reliability ceiling ρ_T2 = 0.75** (~13:58 CST). Agreed with the
+   recommendation; FetLife-based weights top out at 1.45, reserving 1.45–1.60
+   for mature Tier 1 FlexCapades stats. Follows the recommendation and the
+   reviewer lean.
+2. **Tier 3 general-population fallback ρ_T3 = 0.25** (~14:02 CST). **Delegated
+   to YoBiche, who decided it.** Splits the difference between the report's
+   0.50 and 0.00: keeps a whisper of signal for the 15 FetLife-unmapped topics
+   while damping the fantasy-vs-community construct mismatch harder;
+   provisional, since Tier 1 replaces it when our own data matures. **Caveat:**
+   0.25 is a fresh value the test suite didn't run (structure unchanged,
+   numbers only). **Differs from §7A, which records 0.50.**
+3. **Alias-hygiene policy: Strict Direct + 4 synonyms, M = 219, Formicophilia
+   correction ACCEPTED** (~14:09 CST). Go with the recommendation; the audited
+   set stays at 219. Follows the recommendation and the reviewer lean.
+4. **Tier 2/3 → Tier 1 transition: Option B** (~14:13 CST). The gradual blend
+   (Epoch linear ramp over n_t ∈ [30, 200]). **Goes AGAINST the recommendation
+   and the reviewer lean (Option A, clean switch).** The owner's call: smoother
+   over clean provenance. **Differs from §7A, which records Option A.**
+5. **K2 display gate: n_min_unc = 8 AND Option K-A** (~14:17 CST). Both as
+   recommended; minimum 8 topics before K2 shows, raw rarity values with an
+   explicit provisional badge. Follows the recommendation and the reviewer lean.
+6. **Rank-tail parameters: confirm Q1, cap C = 1.60** (~14:18 CST). As
+   recommended; smooth curve, parameters as analyzed (γ = 1.5, q_ref = 0.50,
+   m_r = 20, z_r = 1.645), cap as it stands. Follows the recommendation and
+   the reviewer lean.
+
+**Status: all six §7 choices are now RULED.**
+
 ## 1. FetLife / O6 codebase audit (§2.1) — confirmed, with two discrepancies
 
 - **Counts all check out against the live files.** 370 Sexcapades topics, 38 samples;
@@ -303,11 +342,15 @@ reading alone.
    4.3%), label it explicitly as the raw ungated ratio that the recommended gate
    would block. This matters because the alias-hygiene argument currently reads
    as if a fabricated K2 would display; in fact the gate catches it.
-5. **The six §7 owner choices remain open** (ρ_T2, ρ_T3, alias-hygiene policy,
-   Option A vs B, K2 gate n_min_unc and K-A vs K-B, rank-tail parameters). This
-   verification does not rule on them. My leans are in §7.
+5. **The six §7 owner choices are now RULED** (see "Owner rulings" above,
+   2026-12-02): ρ_T2 = 0.75; ρ_T3 = 0.25 (YoBiche's delegated decision);
+   Strict Direct + 4 synonyms, M = 219, Formicophilia correction accepted;
+   Option B transition (against the recommendation and the reviewer lean);
+   n_min_unc = 8 and Option K-A; confirm Q1, C = 1.60. This verification does
+   not rule on them — the owner did. My leans are in §7; where a ruling
+   differs from a lean (Option B), the ruling governs.
 
-## 7. Recommendations (reviewer leans; choices stay open)
+## 7. Recommendations (reviewer leans; the six §7 choices are now ruled — see Owner rulings above)
 
 1. **Rank model: Q1** — the math confirms the report's recommendation. Q1 is
    exactly order-invariant, C¹ smooth at the median (no cliff where a rank-49%
