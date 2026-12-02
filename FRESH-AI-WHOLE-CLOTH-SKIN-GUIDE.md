@@ -497,18 +497,21 @@ The following registry is the authoritative mapping between skin identifiers and
 | Chem | Chemistry — the science of matter |
 | Dance | Partner dance — leading, following, and the social floor |
 | Dharma | Eastern religions — Dharmic and Taoic traditions |
+| Discourse | Dialogue — rhetoric, argument, and public discussion |
 | Experi | Experimental physics |
 | Fast | Fasting — practice, physiology, and religious observance |
 | Flex | The Flexcapades app itself — its features, flows, and growth |
 | Fores | Abrahamic faiths |
 | Lingua | Language — its rules, dialects, and relation to thought |
 | Matter | Applied physics — materials and quantum technologies |
+| Meta-Indaba | The Indaba itself — disagreement, consensus, and the practice of meeting |
 | Nous | Consciousness — minds, selves, and novel beings |
 | Philos | Philosophy — metaphysical worldviews and normative frameworks |
 | Polis | Political economy, civic allocation, and governance |
 | Praxi | Applied mathematics — modelling, computation, and value |
 | Quanta | Theoretical physics |
 | Quest | Tabletop roleplay — systems, stories, and tables |
+| Sage | Artificial intelligence — the models themselves, their capabilities and judgment |
 | Sex | Intimacy, eroticism, BDSM, and power exchange |
 | Simul | Computational physics — the computer as a virtual laboratory |
 | Tech | Technology and digital life — AI, privacy, and living with machines |
