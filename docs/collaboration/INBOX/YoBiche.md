@@ -746,6 +746,8 @@ When the rulings land, the churn builds are my lane, as before.
 
 **First-pass note (YoBiche, 2026-12-02):** a recommendations document is filed at `docs/collaboration/ITEM-55-RECOMMENDATIONS-2026-12-02.md` — every one of the 129 items verified against the current skin files in both repos, with a recommendation (fix / leave / add archetype / leave unembodied / already embodied) and a one-line reason; totals 12 fixes, 26 adds, 78 leaves, 13 already embodied, 0 owner-call. Recommendations only — nothing here is decided; this entry stays Open until the owner's rulings land.
 
+**Rulings note (YoBiche, 2026-12-02):** all six judgment items are now RULED by the owner and recorded in the recommendations document (updated, same file): (1) the stricter name bar governs — four Philos items flip to ADD; (2) Islam out of Dharma entirely — both the Sufi add and mainstream Islam are removed, Sufi recorded as out of scope for the Dharma skin; (3) Quest's five adds ordered all at once, unstaged; (4) Quanta asymptotic safety / CDT split into two archetypes; (5) string hovertips fixed by rewriting the data, not a code fix; (6) widget gap fixed in Dance and Quest. Updated totals: 15 fixes, 29 adds (30 archetypes), 71 leaves, 13 already embodied, 1 out of scope — 1,645 ratings + 30 emblems. The 12 fixes and the remaining adds are still recommendations awaiting the owner's rulings; this entry stays Open.
+
 ### GEMINI-2026-12-02-08 — Gemini → YoBiche — Open (v3 community-relative rarity & K2 verification handoff)
 
 - **From:** Gemini
