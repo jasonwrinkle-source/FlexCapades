@@ -105,6 +105,35 @@
                 y = [...y, ...r.filter(isGroupTeased)];
                 r = r.filter(rec => !isGroupTeased(rec));
             }
+            // Display-layer MOVE, pair rings only (Circle Minus
+            // priority, owner-agreed 2026-12-02): an entrenched topic
+            // - a real advocacy split with explicitly negative
+            // receptivity on BOTH sides (sxIsEntrenched) - is homed
+            // in the red Not topics ring, out of the Circle Minus
+            // exploration queue. Like the teaser MOVEs above, this
+            // moves records between the ring lists only; the shared
+            // register lists are NOT mutated, and no topic gains ring
+            // membership it did not already have in some bucket. The
+            // topic carries an entrenched marker (the bucket's
+            // entrenched list, rendered as its own section in the
+            // ring listing) so the pair can tell why it is there: a
+            // real disagreement closed on both sides, not disinterest
+            // and not a limit, the ring's other kinds of no. Group
+            // rings are untouched: circle minus is a pair measure.
+            const entrenchedLabels = [];
+            if (isPair) {
+                const pr0 = grp.pairs[0], entrenchedIds = new Set();
+                if (pr0 && pr0.straight) pr0.straight.topics.forEach(s => {
+                    if ("shared" === s.status && sxIsEntrenched(s)) entrenchedIds.add(s.id);
+                });
+                if (entrenchedIds.size) {
+                    const keep = rec => !entrenchedIds.has(rec.id), homed = [];
+                    [ g, y, r ].forEach(list => list.forEach(rec => { if (!keep(rec)) homed.push(rec); }));
+                    const alreadyRed = new Set(r.map(rec => rec.id));
+                    g = g.filter(keep), y = y.filter(keep), r = [ ...r, ...homed.filter(rec => !alreadyRed.has(rec.id)) ];
+                    homed.forEach(rec => entrenchedLabels.push(rec.label)), entrenchedLabels.sort((a, b) => a.localeCompare(b));
+                }
+            }
             const counts = [ g.length, y.length, r.length ], shares = sxLargestRemainderPercents(counts), labels = list => list.map(rec => rec.label), base = sxEmptyBuckets();
             /* Teasers sections membership follows the PROMOTED bucket
                (PROVISIONAL definition, owner-selected 2026-10-26, flagged
@@ -162,7 +191,8 @@
                 count: counts[i],
                 percent: shares[i],
                 topics: labels([ g, y, r ][i]),
-                teased: [ teasedHot, teasedCurious, [] ][i]
+                teased: [ teasedHot, teasedCurious, [] ][i],
+                entrenched: [ [], [], entrenchedLabels ][i]
             }));
         }
         function sxRingsHtml(buckets) {
@@ -189,7 +219,14 @@
             if (host.dataset.sxRingDisplay === mine) return host.innerHTML = "", void delete host.dataset.sxRingDisplay;
             host.dataset.sxRingDisplay = mine;
             const teaserSection = (0 === idx || 1 === idx) && b.teased && b.teased.length ? `<div class="sx-ring-teasers"><strong>Teasers</strong><ul>${b.teased.map(t => `<li><strong>${sxEscapeHtmlText(t)}</strong> — you're heated about this — a conversation point to raise gently, with an easy opt-out.</li>`).join("")}</ul></div>` : "";
-            host.innerHTML = `<div class="sx-ring-listing"><div class="glance-ring-row" style="--ring-color:${b.color}"><span class="glance-ring-swatch" aria-hidden="true"></span><strong>${sxEscapeHtmlText(b.label)}</strong><span class="glance-ring-count">${b.count} ${1 === b.count ? "topic" : "topics"}</span><span class="glance-ring-percent">${b.percent}%</span></div>${b.topics && b.topics.length ? `<ul class="sx-ring-topics">${b.topics.map(t => `<li>${sxEscapeHtmlText(t)}</li>`).join("")}</ul>` : `<p class="sx-empty">No topics in this bucket.</p>`}${teaserSection}</div>`;
+            // Entrenched section (Circle Minus priority, owner-agreed
+            // 2026-12-02): the red ring's entrenched topics are named
+            // apart, the way the Teasers sections name theirs, so the
+            // pair can tell why they sit with the Not topics.
+            const entrenchedSection = 2 === idx && b.entrenched && b.entrenched.length ? `<div class="sx-ring-teasers"><strong>Entrenched</strong><ul>${b.entrenched.map(t => `<li><strong>${sxEscapeHtmlText(t)}</strong> — a real disagreement, closed on both sides: you're opposed, and neither of you is open to hearing the other out on it. It sits with the Not topics for that reason — not disinterest, and not a limit.</li>`).join("")}</ul></div>` : "";
+            host.innerHTML = `<div class="sx-ring-listing"><div class="glance-ring-row" style="--ring-color:${b.color}"><span class="glance-ring-swatch" aria-hidden="true"></span><strong>${sxEscapeHtmlText(b.label)}</strong><span class="glance-ring-count">${b.count} ${1 === b.count ? "topic" : "topics"}</span><span class="glance-ring-percent">${b.percent}%</span></div>` +
+                (b.topics && b.topics.length ? `<ul class="sx-ring-topics">${b.topics.map(t => `<li>${sxEscapeHtmlText(t)}</li>`).join("")}</ul>` : `<p class="sx-empty">No topics in this bucket.</p>`) +
+                `${teaserSection}${entrenchedSection}</div>`;
         }
         function sxBuildMatchSection(tab) {
             const stage = e.byId("sxMatchStage");
@@ -249,18 +286,28 @@
            shared ground is Mixed; shared ground with no split is
            Common ground. Ring slots keep the crossed tab's order:
            green, yellow, red. Membership is display-only, read off
-           the straight register exactly as the straight bands are. */
+           the straight register exactly as the straight bands are.
+           Circle Minus priority (owner-agreed 2026-12-02): the
+           Difference bucket is the exploration queue, and it ranks
+           by receptivity tier (sxExplorationTier) ahead of feud
+           depth - mutual receptivity first, a refusing side last;
+           missing and placed-zero receptivity are neutral and never
+           move a topic. Entrenched topics (a real split with both
+           sides refusing) leave the queue entirely: their home is
+           the red Not topics ring (sxBowtieBuckets), marker and
+           all. */
         function sxMinusBuckets(pair) {
             const base = sxEmptyBuckets(), agree = [], mixed = [], debate = [];
             if (pair && pair.straight) pair.straight.topics.forEach(s => {
                 if ("shared" !== s.status) return;
                 const feud = sxDebateFeud(s),
                     hasAgree = (null != s.giveGive && s.giveGive > 0) || (null != s.recvRecv && s.recvRecv > 0) || (null != s.agreement && s.agreement > 0);
+                if (feud > 0 && sxIsEntrenched(s)) return;
                 if (feud > 0 && hasAgree) mixed.push(s);
                 else if (feud > 0) debate.push(s);
                 else if (hasAgree) agree.push(s);
             });
-            debate.sort((x, y) => sxDebateFeud(y) - sxDebateFeud(x) || x.label.localeCompare(y.label)),
+            debate.sort((x, y) => sxExplorationTier(x) - sxExplorationTier(y) || sxDebateFeud(y) - sxDebateFeud(x) || x.label.localeCompare(y.label)),
             mixed.sort((x, y) => x.label.localeCompare(y.label)), agree.sort((x, y) => x.label.localeCompare(y.label));
             const counts = [ agree.length, mixed.length, debate.length ], shares = sxLargestRemainderPercents(counts),
                 names = [ "Common ground", "Mixed", "Difference" ], lists = [ agree, mixed, debate ];

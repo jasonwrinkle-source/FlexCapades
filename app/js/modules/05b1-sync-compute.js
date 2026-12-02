@@ -533,6 +533,43 @@
             s.unreceptivityFeud = feud > 0 && negSides > 0 ? Math.min(1, feud * (1 + 0.25 * negSides)) : 0;
             return feud;
         }
+        // Receptivity signs on one shared straight-register record,
+        // counted per side (Circle Minus priority, owner-agreed
+        // 2026-12-02): a side counts as receptive only on an
+        // explicitly positive receptivity intensity, and as refusing
+        // only on an explicitly negative one. A missing receptivity
+        // and a placed zero are both neutral - neither counts
+        // either way, here or anywhere else in this ruling's math.
+        function sxReceptivitySigns(s) {
+            const ia = s.receptivityA && s.receptivityA.intensity != null ? s.receptivityA.intensity : null,
+                ib = s.receptivityB && s.receptivityB.intensity != null ? s.receptivityB.intensity : null;
+            return {
+                pos: (null != ia && ia > 0 ? 1 : 0) + (null != ib && ib > 0 ? 1 : 0),
+                neg: (null != ia && ia < 0 ? 1 : 0) + (null != ib && ib < 0 ? 1 : 0)
+            };
+        }
+        // Exploration tier for a disagreement topic (Circle Minus
+        // priority, owner-agreed 2026-12-02): 0 = mutual receptivity
+        // (both sides explicitly receptive), 1 = no refusing side
+        // (both neutral, or one-sided receptivity - these rank on
+        // the feud alone, exactly as before this ruling), 2 = one
+        // refusing side (asymmetric unreceptivity), 3 = both sides
+        // refusing (mutual explicit unreceptivity). Only an explicit
+        // negative ever moves a topic down a tier; the tier orders
+        // the exploration queue and never touches the feud number.
+        function sxExplorationTier(s) {
+            const signs = sxReceptivitySigns(s);
+            return 2 === signs.neg ? 3 : 1 === signs.neg ? 2 : 2 === signs.pos ? 0 : 1;
+        }
+        // Entrenchment (Circle Minus priority, owner-agreed
+        // 2026-12-02): a real advocacy split with explicitly
+        // negative receptivity on BOTH sides - a disagreement
+        // closed on both sides. Stricter than the Decision 6
+        // receipt above, which fires on a single refusing side;
+        // this test does not change the receipt's ruled semantics.
+        function sxIsEntrenched(s) {
+            return sxDebateFeud(s) > 0 && 2 === sxReceptivitySigns(s).neg;
+        }
         function sxStraightInterim(pair) {
             if (!pair || !pair.straight) return { outer: null, inner: null };
             /* Parlay KF / Parlay MS (six-scores provisional build,
