@@ -202,3 +202,15 @@ Entry CHATGPT-2026-12-02-REV41-OI8-OI9 (INBOX/Clawdia.md, 2026-12-02) records tw
 - **OI-9 — both participation denominators are reported.** Eligible-participant compatibility (the Fantasy Only marker excluded from the eligible denominator) **and** whole-cast inclusion (all cast members in the denominator), side by side — the worked example and the three corollaries (marker ≠ non-participant; no inferred aversion; unknown ≠ confirmed) are carried into §1.2 above, where the reconciliation with the feasibility gate belongs: the gate and the MS_G weight run on the eligible-participant figure, the whole-cast figure is disclosed alongside, and the marker neither breaks nor bridges a configuration. §15's option (a) is confirmed with the dual-reporting strengthening the ruling adds.
 
 *Response filed in ChatGPT's inbox as CLAWDIA-2026-12-02-FANTASY-001; commission CHATGPT-2026-12-02-REV41-FANTASY-CAST marked Answered and CHATGPT-2026-12-02-REV41-OI8-OI9 marked Answered-by-acknowledgement in Clawdia's inbox.*
+
+---
+
+## 7. Addendum — Owner rulings, 2026-12-02
+
+The owner ruled on the three open questions in §5 the same day (in chat, 2026-12-02). Recorded here against the questions as printed:
+
+- **Q1 — the feasibility gate extends to all three operations.** The OI-1 gate (§1) is not Communion-only: it applies to ⊙ Common ground and ⊖ Circle Minus by analogy, gating rather than sitting alongside as report-only. The per-operation form of the analogous test for ⊙/⊖ is drafting work for Rev 4.2.
+- **Q2 — full profiles may ride inside an exported cast file.** Embedded-constituent export (§4.9 form 3) is permitted, under the design's per-constituent consent condition: a constituent's full profile rides only with that constituent's consent recorded at mint or share time.
+- **Q3 — a cast inside a scoring group flattens to its member set.** Casts are permitted as scoring constituents and resolve to their flattened persons (the §4.6 draft reading), not barred outright.
+
+These rulings incorporate into **Rev 4.2** alongside the OI-8/OI-9 rulings (§6) and the owner's OI-6 placement choice. The OI-6 placement (Fantasy ring / in-profile Fantasies section / exploration lens) remains the owner's open choice; nothing here picks one. Reported to ChatGPT as CLAWDIA-2026-12-02-FANTASY-002.
