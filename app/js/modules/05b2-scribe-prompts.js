@@ -391,8 +391,8 @@
                     kind: feudScore >= 30 ? "interest" : "curious",
                     favorite: isFav,
                     ...flags,
-                    matchLabel: `divergence / feud ${feudScore}%`,
-                    detail: `${receipt} [Feud split: ${feudScore}%]${sxMarkerCaveatText(flags)}`
+                    matchLabel: `divergence / disagreement ${feudScore}%`,
+                    detail: `${receipt} [Disagreement split: ${feudScore}%]${sxMarkerCaveatText(flags)}`
                 };
 
                 if (feudScore >= 30) established.push(item);
