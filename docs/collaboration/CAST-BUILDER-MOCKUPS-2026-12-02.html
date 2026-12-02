@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockups — Cast Builder (design investigation, 2026-12-02)</title>
+<style>
+  body { font-family: sans-serif; background:#eee; color:#222; margin:2em; }
+  .panel { background:#fff; border:2px solid #888; max-width:680px; margin:0 auto 2.5em; padding:1em 1.2em; }
+  .panel h2 { margin-top:0; font-size:1.1em; }
+  .wire { border:1.5px dashed #999; padding:.8em; background:#fafafa; }
+  .bar { border:1px solid #999; padding:.4em .6em; margin:.4em 0; background:#f0f0f0; }
+  .row { border-bottom:1px solid #ccc; padding:.35em 0; display:flex; justify-content:space-between; gap:1em; }
+  .row span:first-child { flex:1; }
+  .tag { border:1px solid #666; border-radius:8px; padding:0 .5em; font-size:.8em; white-space:nowrap; }
+  .note { font-size:.85em; color:#444; }
+  .toggle { border:1px solid #666; padding:.2em .6em; }
+  .toggle.on { background:#ddd; font-weight:bold; }
+  .card { border:1.5px solid #666; padding:.6em .8em; margin:.6em 0; background:#fff; }
+  .card h3 { margin:.1em 0 .4em; font-size:1em; }
+  .slider { display:inline-block; width:110px; border-bottom:2px solid #999; position:relative; height:.7em; margin:0 .4em; }
+  .slider i { position:absolute; top:-.25em; width:.55em; height:.55em; background:#666; border-radius:50%; }
+  textarea { width:96%; font-family:sans-serif; }
+</style>
+</head>
+<body>
+<h1>Cast Builder — low-fidelity mockups</h1>
+<p class="note">Design-investigation wireframes for <b>CAST-BUILDER-DESIGN-2026-12-02.md</b>. Not production UI. Standing rules in all four panels: the builder proposes, the human decides; every number carries its receipt; nothing is ever labelled “optimal” — the label is <i>best found under these objectives, on this evidence</i>; unknown is shown as unknown, never as a negative.</p>
+
+<div class="panel">
+  <h2>Panel 1 — Build (Sage: Assemble a Team) — requirements step</h2>
+  <div class="wire">
+    <div class="bar">Cast Builder &nbsp;|&nbsp; Skin: <b>SageCapades</b> &nbsp;|&nbsp; Mode: <span class="toggle on">Build</span> <span class="toggle">Evaluate</span> <span class="toggle">Complete</span></div>
+    <p class="note">Describe the job in your own words. Any draft requirements drawn from it are a <b>proposal you approve</b> — nothing is searched until you do.</p>
+    <textarea rows="2">I need a team to draft our research write-up, check its claims hard, and keep costs down. One model must be able to work from local files only.</textarea>
+    <div class="bar">Draft requirements — <b>review and edit before searching</b></div>
+    <div class="row"><span>Jobs to cover: drafting · critical checking · summarising</span><span class="tag">from your text — editable</span></div>
+    <div class="row"><span>Hard constraint: at least one member works from local files only</span><span class="tag">hard — filters, never scores</span></div>
+    <div class="row"><span>Hard constraint: total cost ≤ your stated ceiling</span><span class="tag">hard</span></div>
+    <div class="row"><span>Cast size: 2–4 &nbsp;·&nbsp; Fixed members: none</span><span class="tag">editable</span></div>
+    <p class="note">Objectives (Sage defaults — yours to move):<br>
+    Affinity <span class="slider"><i style="left:25%"></i></span> low &nbsp;·&nbsp;
+    Complementarity <span class="slider"><i style="left:75%"></i></span> high &nbsp;·&nbsp;
+    Coverage <span class="slider"><i style="left:85%"></i></span> high &nbsp;·&nbsp;
+    Productive tension <span class="slider"><i style="left:50%"></i></span> medium</p>
+    <p class="note">Roster: 8 model samples + your added profiles. Evidence kinds kept separate on every result: <b>capability record</b> (versioned, sourced) · <b>your preferences</b> (your Sage profile) · the models’ authored positions are <i>not</i> capability evidence.</p>
+    <div class="bar">[ Approve requirements &amp; search ] &nbsp; [ Edit as a list instead ]</div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Panel 2 — Build results — the shortlist, with receipts</h2>
+  <div class="wire">
+    <div class="bar">3 casts found · greedy + swap over 8 eligible candidates · no cast here is “the best team” — each is best found under a different emphasis</div>
+    <div class="card">
+      <h3>Cast A — Claude · Llama · Gemini</h3>
+      <div class="row"><span>Coverage: all 3 jobs covered · 1 thin (summarising rests on one member)</span><span class="tag">coverage 3/3 · thin 1</span></div>
+      <div class="row"><span>Why each member: Claude — drafting (capability record, current); Llama — local-files constraint + checking support; Gemini — summarising</span><span class="tag">marginal contributions shown</span></div>
+      <div class="row"><span>Independence: checker and drafter share no lineage — verification counts as independent</span><span class="tag">correlated-error check</span></div>
+      <div class="row"><span>Your fit: you trust two of the three (your Sage profile) · Cost: within ceiling · Feasibility: one configuration on all core topics</span><span class="tag">gate: pass</span></div>
+      <div class="bar">[ Choose this cast ] [ Lock a member &amp; re-run ] [ Save as cast ]</div>
+    </div>
+    <div class="card">
+      <h3>Cast B — ChatGPT · DeepSeek</h3>
+      <div class="row"><span>Coverage: 2 of 3 jobs evidenced · summarising is <b>preference-covered only</b> (no capability evidence)</span><span class="tag">coverage 2/3 evidenced</span></div>
+      <div class="row"><span>Cheapest cast · strongest affinity with your profile · tension: low (the two rarely disagree in the evidence)</span><span class="tag">tradeoff stated, not hidden</span></div>
+      <div class="bar">[ Choose this cast ] [ Complete this cast instead → ]</div>
+    </div>
+    <p class="note">Cast C was found <b>split</b> on a core topic (two configurations, no bridge) — it is shown labelled split with its configurations, and cannot headline the shortlist. One roster member was excluded before scoring by the local-files constraint; the eligibility receipt lists every exclusion and its constraint.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Panel 3 — Complete (Quest: a table with a gap)</h2>
+  <div class="wire">
+    <div class="bar">Complete &nbsp;|&nbsp; Skin: <b>QuestCapades</b> &nbsp;|&nbsp; Fixed member: <b>The Forever GM</b> <span class="tag">pinned — in every result</span></div>
+    <div class="row"><span>Current table: GM + The Method Actor + The Loot Goblin</span><span class="tag">3 of 5 seats</span></div>
+    <div class="row"><span><b>Gap:</b> nobody covers the lore &amp; notes role; story-collaboration topics are thin (one holder)</span><span class="tag">from the cast’s own receipt</span></div>
+    <p class="note">Ranked additions — by what each adds to <i>this</i> table (marginal contribution), not by general merit:</p>
+    <div class="row"><span>1. The Lore Keeper — covers the gap outright; strong receptive fit with the GM on story topics</span><span class="tag">adds: role covered</span></div>
+    <div class="row"><span>2. The Collaborative Storyteller — backs the thin story topics (thin → backed); no role coverage</span><span class="tag">adds: depth</span></div>
+    <div class="row"><span>3. The Rules Lawyer — adds productive tension on systems topics (tier 1–2 disagreements, none entrenched)</span><span class="tag">adds: tension</span></div>
+    <p class="note">Quest is a <b>preference-only</b> skin (meter: fun) — this panel says so on its face. There is no capability evidence here and none is implied. You add members one at a time; the ranking re-computes after each pick.</p>
+    <div class="bar">[ Add selected ] [ Re-rank ] [ Done — save as cast ]</div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Panel 4 — Evaluate + handoff (Meta-Indaba Ensemble)</h2>
+  <div class="wire">
+    <div class="bar">Evaluate &nbsp;|&nbsp; Skin: <b>Meta-Indaba</b> &nbsp;|&nbsp; Cast: hand-picked Ensemble of 5</div>
+    <div class="row"><span>Pole coverage on the chosen topic: both poles held · process roles: steward present, mediator absent</span><span class="tag">coverage receipt</span></div>
+    <div class="row"><span>Productive tension: 4 topics in mutual-opening tier · 1 entrenched pairing — named, with its members</span><span class="tag">entrenchment disclosed</span></div>
+    <div class="row"><span>Redundant on current evidence: one member’s removal changes no objective — consider swapping for the missing mediator</span><span class="tag">leave-one-out receipt</span></div>
+    <div class="row"><span>A saved cast in the candidate pool enters <b>flattened to its members</b> — nobody is ever counted twice</span><span class="tag">nesting rule</span></div>
+    <p class="note">Hand off the cast you settle on. The requirement set and this receipt travel with it, so the Setter and the Scribe know what the cast was built <i>for</i>.</p>
+    <div class="bar">[ Save as cast ] &nbsp; [ Send to Scene Setter ] &nbsp; [ Send to Scribe as Ensemble ]</div>
+    <p class="note">Optional, off by default, owner’s decision: the Scribe may <i>represent</i> a missing perspective synthetically — labelled synthetic in the transcript, never counted as a participant, never a substitute for a person.</p>
+  </div>
+</div>
+
+</body>
+</html>
