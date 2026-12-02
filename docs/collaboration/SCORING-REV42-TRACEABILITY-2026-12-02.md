@@ -163,6 +163,9 @@ them), fictional profiles (Mira, Theo, June, Ash) marked as mockup data:
    YoBiche's verification §9 item 7):** re-implement the 4,928-pair
    engine from the spec before any build; the calculator reproduces its
    own report but is not an independent implementation of the pair engine.
+   **Discharged for the pair layer 2026-12-02** — Grok's frozen independent
+   engine and the reconciliation in §9 below; the gate stands for the
+   group layer, which has no independent implementation yet.
 1. **Engine-version fingerprint fix** (B1): stamp the engine version into
    profile/pair fingerprints and invalidate on change — the same fix as
    R11; everything else is unsafe to ship without it.
@@ -267,3 +270,112 @@ accordingly.
 the author's count against the shipped skin data is **20** — the named list itself contains
 20 names, so the count is a slip, not a figure the proposal prints. Nothing else in the
 review failed to reproduce.
+
+## 9. Calculator reconciliation (2026-12-02) — Grok's independent pair engine
+
+**Provenance.** Grok (Nole), commissioned by ChatGPT
+(CHATGPT-2026-12-02-REV42-INDEPENDENT-PAIR-ENGINE), implemented the Rev 4.2
+pair engine independently, froze it (8778e1c) before any comparison, and only
+then ran the filed calculator unmodified: its output reproduced the filed
+dual-run report byte-for-byte, and with his seven reading switches enabled
+his engine matched the calculator on all 4,928 pairs — the core formulas
+agree exactly; every difference was a reading (GROK-2026-12-02-REV42-ENGINE-002;
+report `RESEARCH/2026-12-02-grok-rev42-pair-engine-report.md`, draft PR #88,
+not merged). YoBiche answered all seven questions from the spec and the
+production code (YOBICHE-2026-12-02-REV42-ENGINE-003): on each, the
+calculator deviated from the spec or from production. This section records
+the reconciliation: the calculator corrected, §10 re-derived, fixtures
+checked. His verification of the §8 touch-up (YOBICHE-2026-12-02-REV42-TOUCHUP-ACK,
+on main) also owned the two slips §8 flagged — the §1 table's "Matches" row
+on n_min_unc and the "19 samples" count — in an errata appended to her review.
+
+**X1 — RULED by the owner (2026-12-02, via YOBICHE-2026-12-02-REV42-X1-FORK):
+the spec stands.** §4.6 as written governs — trilinear-line topics leave
+S_⋈ entirely ("a spectrum position is not a complementary role"); the
+calculator is fixed to §4.6. The §10 re-derivation under the spec reading
+below is therefore final, not contingent.
+
+**The seven settled readings and the calculator fixes.**
+
+1. **X1 (line family).** A trilinear-line topic resolves to its derived
+   line (production `sxDeriveTrilinearLine`, incl. its rounding): it leaves
+   S_⋈, and ⊙/⊖ read it through the single line component, never per pole.
+   The calculator's normalize never looked at the widget; it now mirrors
+   `sxNormalizeRating`'s widget routing.
+2. **X7 (normalisation).** (a) A stored `advocacy.line` is never a pole —
+   production strips `line`/`known` alongside `intensity` from the pole
+   maps; the calculator kept it, which manufactured zeros (xfo0108 ⋈ = 0).
+   (b) The placement-flow normaliser is the **declared pole count**
+   (§4.2 "/nPoles", §4.5): a one-sided pole is excluded from the sum (§4.1)
+   but still counts in n. The calculator divided by the intersecting-key
+   count.
+3. **X2 (monopole).** A monopole-slider advocacy map collapses to a single
+   flank value (the `give` key, else the first declared pole present, else
+   the stored intensity), give = receive — production's single-widget
+   branch. The topic then carries a real ⋈ = 0 in S where the values give
+   no opportunity, instead of dropping out as unavailable.
+4. **X5/D7 (parentTopics).** The 13 parentTopics are in C and S — the pair
+   run uses the full parse (Sexcapades 382, Dance 86, 1,863 corpus-wide) —
+   with the share rule pinned as in §8 item 3 (one peer group per category,
+   keyed by the category id; `sxTopicShares`' parentId rule). The filed
+   text's "unrated structural topics" was wrong: the 12 Sexcapades
+   parentTopics are each rated by 15–25 of 38 samples, Dance's Reggaeton
+   by 3 of 10 (Grok's counts; YoBiche's recount agrees).
+5. **X3 (pole-vector intensity).** Relevance intensity is the production
+   seed: the stored intensity first, else the family seed (compass = sum;
+   triad = sign-of-sum on the absolute sum; else signed strongest), never
+   the bare signed-strongest the calculator used for every family. One
+   sub-point surfaced by the hand-check: production's relevance factor is
+   **capped at 1** (`sxRelevanceGroup`: `Math.min(1, min|v|/100)`), which
+   binds only for seeds above 100 (xda0001: seeds +115/+155 → relevance
+   1.0, ⋈ = 0.2107, not 0.2423). Both engines' printed values use the cap;
+   the calculator now does too.
+6. **X4 (`same` readings).** A poleReading with no compatible edges makes
+   the cross **unavailable** — the topic leaves S_⋈ — per §4.5 + Decision
+   12 (OI-8). The calculator returned 0 in S.
+7. **X6 (τ comparison).** Inclusive on exact values, computed in exact
+   rational arithmetic; the proposal now pins this in §5.2 (a bare float
+   `s >= τ` misclassifies exact-τ strengths — 15,450 in this corpus). The
+   new engine computes in Fractions throughout.
+
+**Validation.** The corrected calculator (filed, same path) was re-run over
+the same corpus (the author's suite now runs **412 checks, all passing** —
+392 + 20 new Part J checks): its per-skin new-engine medians match Grok's frozen arm A
+at print precision on **all 25 skins × 6 headlines (0 diffs above 0.15pp)**;
+its τ instance counts match his exactly (**184,642 / 417,267 / 417,267**)
+and its flip rates equal his τ table (⋈ 12.09/8.15, ⊙ 5.16/7.01, ⊖
+3.66/4.23); its rarity arm lands on §3.3's census counts (M = 226, 101
+Tier-2 at u > 0, 109 enhancing) — his arm B figures on the same full-parse
+basis. The seven minimal repro cases are recomputed independently from the
+raw skin data in the author's suite (new Part J): xfo0108 leaves S_⋈ with
+⊙ = 0.8727; xae0001 lines −77/−5 under production's rounding (Grok prints
+−78 for the first line; his ⊙ = 0.1256 matches the production-rounded −77 —
+a rounding-convention residue in his report, no figure affected) with ⋈
+unavailable and ⊙ = 0.1256; xae0028 reads as a flank (⋈ = 0 in S, ⊙ = 0,
+⊖ = 0.25); xda0001 ⋈ = 0.2107; t0415 ⋈ unavailable with ⊙ = 0.05; xsa0052
+⊙ is exactly 1/10 and qualifies under the inclusive-exact comparison;
+xda0034 is in C and its named pair reads ⊙ = 0.04625.
+
+**What moved in §10 (all supersede the Rev 4.2 filed run).** MS median
+shifts: **⋈ −16.6, ⊙ −14.2, ⊖ +24.2** (filed: −23.6 / +9.2 / +27.3). The
+stance-skin ⋈ story reverses: with line topics out of S_⋈, FS_⋈ spans
+11–79% (Fores 79.0%, Polis 69.5%) instead of collapsing to ~11–32%. ⊙
+reads lower on pole-heavy stance skins (Praxi MS_⊙ 40.6%, was 99.5% as
+filed) because the per-pole reading averaged many small agreements the
+spec does not count. The **old engine was re-derived too**: its inputs
+changed only through the same widget-aware normalization production
+applies and the full-parse taxonomy/shares (old Play MS for Dance now
+64.6, was 61.7 as filed; old Debate MS medians now span 0–10%). Grok did
+not re-implement the old side (his report §8) — old-side figures rest on
+this calculator alone, as flagged in the report since Rev 4.2.
+
+**Fixtures.** No printed fixture value (F1–F50) changes: the fixtures are
+synthetic and spec-derived, and none rests on a calculator reading; the
+data-driven fixtures were already corrected in §8 (F43 census on the full
+parse; F48's per-topic weights are parse-invariant and re-verified). The
+suite gains Part J pinning the seven readings against the real corpus.
+
+**Gate.** §6 item 0's standing pre-build gate is discharged for the pair
+layer by this reconciliation (an independent implementation now exists
+and agrees); it stands for the group layer. Proposal §15's build-work
+list reads accordingly.
