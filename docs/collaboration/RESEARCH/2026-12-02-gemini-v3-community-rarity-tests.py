@@ -369,8 +369,34 @@ def main():
 
     check("legacy_02g_fetlife_271", len(legacy_counts) == 271, f"got {len(legacy_counts)}")
     check("legacy_max_alias_overrides_6", len(max_alias_overrides) == 6, f"got {len(max_alias_overrides)}")
+    # Exact live values for all 6 Math.max overrides (added per YOBICHE-2026-12-02-V3-VERIFICATION)
+    expected_overrides = {
+        "Edging": (481316.0, "Edge Play", 570643.0),
+        "Needle Play": (113922.0, "Piercings", 625669.0),
+        "Body Modification": (101744.0, "Tattoos", 806005.0),
+        "Chastity": (224811.0, "Chastity Devices", 495575.0),
+        "Facesitting": (503160.0, "Face sitting/smothering", 798773.0),
+        "Lactation": (155368.0, "Breastfeeding", 184199.0),
+    }
+    got_overrides = {lbl: (d_val, a_key, a_val) for lbl, d_val, a_key, a_val in max_alias_overrides}
+    check("legacy_max_alias_override_keys_exact", set(got_overrides.keys()) == set(expected_overrides.keys()), str(got_overrides))
+    for ov_lbl, exp_tuple in expected_overrides.items():
+        check(f"legacy_max_alias_override_exact_{ov_lbl}", got_overrides.get(ov_lbl) == exp_tuple,
+              f"got {got_overrides.get(ov_lbl)} vs {exp_tuple}")
     shared_fl = {k: c for k, c in Counter(legacy_keys.values()).items() if c > 1}
     check("legacy_shared_fl_keys_36", len(shared_fl) == 36, f"got {len(shared_fl)}")
+    # Exact 12 1-to-1 legacy alias-only matches (added per YOBICHE-2026-12-02-V3-VERIFICATION)
+    legacy_key_counts = Counter(legacy_keys.values())
+    one_to_one_legacy_aliases = sorted(
+        lbl for lbl in legacy_keys if lbl not in direct_counts and legacy_key_counts[legacy_keys[lbl]] == 1
+    )
+    check("legacy_1to1_alias_only_count_12", len(one_to_one_legacy_aliases) == 12,
+          f"got {len(one_to_one_legacy_aliases)}: {one_to_one_legacy_aliases}")
+    check("legacy_1to1_includes_biting_excludes_grooming_formicophilia",
+          "Biting & scratching" in one_to_one_legacy_aliases
+          and "Grooming rituals" not in one_to_one_legacy_aliases
+          and "Formicophilia" not in one_to_one_legacy_aliases,
+          str(one_to_one_legacy_aliases))
 
     # Prevalence live match audit
     live_prev = {k: v for k, v in prev.items() if k in label_to_id}
@@ -829,6 +855,42 @@ def main():
         k_plus0 = 100.0 * num0 / (n_u + 1)
         k_plus100 = 100.0 * (num0 + 0.95 * 1.0) / (n_u + 1)
         print(f"    |E_unc|={n_u:2d} (K2=60.0%): +1 topic at 0 -> {k_plus0:5.2f}% ({k_plus0-60:+.2f}pp) | +1 rare(+100, u=.95) -> {k_plus100:5.2f}% ({k_plus100-60:+.2f}pp)")
+
+    # -----------------------------------------------------------------------
+    # 10. Rev 4.2 Addendum Checks (M=218 vs M=219, Q3 M=219 drift, 1/k proxy bound)
+    # -----------------------------------------------------------------------
+    print("\n--- SECTION H: REV 4.2 CALIBRATION ADDENDUM CHECKS ---")
+    audited_218 = {k: v for k, v in audited_counts.items() if k != "Formicophilia"}
+    check("audited_without_formicophilia_218", len(audited_218) == 218)
+    q219_map = mid_rank_quantiles(audited_counts)
+    q218_map = mid_rank_quantiles(audited_218)
+    max_dq_218 = max(abs(q219_map[k] - q218_map[k]) for k in audited_218)
+    max_drar_218 = max(
+        abs(rar_from_u(u_q1(q219_map[k], 219)[0], cap=1.60, rho=0.75)
+            - rar_from_u(u_q1(q218_map[k], 218)[0], cap=1.60, rho=0.75))
+        for k in audited_218
+    )
+    check("m218_vs_m219_max_dq_tiny", max_dq_218 < 0.005, f"max_dq={max_dq_218:.6f}")
+    check("m218_vs_m219_max_drar_tiny", max_drar_218 < 0.008, f"max_drar={max_drar_218:.6f}")
+
+    # Q3 drift on audited M=219 (0.0702)
+    q3_base_219 = compute_q3_map(audited_counts)
+    q3_log_219 = compute_q3_map({k: math.log1p(v) for k, v in audited_counts.items()})
+    max_q3_drift_219 = max(abs(q3_base_219[k] - q3_log_219[k]) for k in audited_counts)
+    check("q3_m219_drift_0_0702", abs(max_q3_drift_219 - 0.0702) < 0.0005, f"got {max_q3_drift_219:.4f}")
+
+    # Composite proxy exact cluster-budget normalization eta_proxy = 1/k (6 Joyal 27.0% topics)
+    rar_j27_t3, u_j27, _, _ = r1_rar_from_pct(27.0, 1516.0, cap=1.60, rho=0.50)
+    k_cluster = 6
+    per_topic_rar_budget = 1.0 + (1.60 - 1.0) * 0.50 * (1.0 / k_cluster) * u_j27
+    collective_excess = k_cluster * (per_topic_rar_budget - 1.0)
+    single_topic_excess = rar_j27_t3 - 1.0
+    check("composite_proxy_cluster_budget_exact", abs(collective_excess - single_topic_excess) < 1e-12,
+          f"collective={collective_excess:.6f} vs single={single_topic_excess:.6f}")
+    check("composite_proxy_per_topic_rar_1_0187", abs(per_topic_rar_budget - 1.0187) < 0.0002,
+          f"got {per_topic_rar_budget:.4f}")
+    print(f"  M=218 vs M=219: max|Δq|={max_dq_218:.4f}, max|Δrar|={max_drar_218:.4f}; Q3 M=219 drift={max_q3_drift_219:.4f}")
+    print(f"  Composite proxy (k=6, Joyal 27.0%, T3): per-topic rar={per_topic_rar_budget:.4f}, collective excess=+{collective_excess:.4f}")
 
     print("\n" + "=" * 78)
     print(f"SUMMARY: {CHECKS_PASSED} checks passed, {CHECKS_FAILED} checks failed.")
