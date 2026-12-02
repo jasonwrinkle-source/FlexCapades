@@ -1,6 +1,29 @@
 # Gemini v3 §2.2 — Independent Verification of the Ten Statistics-Pipeline Defects
 
-> **Postscript (2026-12-02, after this verification was run):** Gemini's lane landed fixes for the pipeline blockers (wire format, skin isolation, dedup, k-anonymity), acknowledged by YoBiche on the JS side and queued for deploy. The verdicts below stand against the code as verified; the remediation plan should be reconciled against the landed fixes before further pipeline work.
+## Post-fix re-audit (2026-12-02, commit 2c4ffce9 — Rev 4.2 touch-up)
+
+Gemini's lane landed the pipeline fix (commit `2c4ffce9`, on main, 2026-12-02 13:52 CST) after this
+verification was run. The verdicts below stand against the code **as verified pre-fix**; this section
+re-audits each defect against the post-fix code (`git show FETCH_HEAD:<path>`, verified 2026-12-02
+by the author). The fix is **unlinted** (no PHP CLI on this VM; YoBiche's review records the same)
+and has had **no live smoke test** — it rides the next deploy-all, and GEMINI-2026-12-02-09 stays
+**Open** until then.
+
+| # | Defect | Post-fix state (2c4ffce9) |
+|---|---|---|
+| 1 | Wire-format break + byte overflow | **ADDRESSED in code.** `06d3` now posts JSON (`ratings: JSON.stringify(payload.ratings)`, `marks: JSON.stringify(payload.marks)`, `06d3:102–103`); `sxSurveyShareToken` is gone from `06d3` and `05a` (0 occurrences); `collect.php` parses JSON ratings. The binary-token path is removed. |
+| 2 | Duplicate-row / clobber bug | **BEHAVIORALLY addressed; schema ask STANDS.** `collect.php` upserts by (uuid, profile_uuid) with lookup indexes, but the comment at `collect.php:230` states the indexes are deliberately non-unique ("so pre-existing DBs with legacy duplicate rows never error on open") — no `UNIQUE(skin_id, profile_uuid)` in the `CREATE TABLE`. **Failure mode is loss, not duplication** (YoBiche's v3 verification, replicated in SQLite: the fallback DELETE removes the browser-keyed row). P3 stands as the schema-level ask. |
+| 3 | Missing skin isolation | **ADDRESSED.** `surveys` CREATE TABLE carries `skin TEXT` (`collect.php:153`) with a migration (`:214–215`); `collect.php:33–34` documents the canonical 25-skin prefix ↔ ID map; events carry skin since 2026-11-18. |
+| 4 | No dev-host / QA-fleet exclusion | **PARTIAL.** `06d3:80` blocks non-production hosts by default unless `window.__SX_ALLOW_LOCAL_SURVEY_POST`; `utm_source` is sent (`06d3:108`) and stored, so fleet rows are identifiable. But the `fleet%` filter (`collect.php:466–471`) is still display-count only ("only the displayed count excludes them") — fleet rows remain in the table and in every other aggregation. |
+| 5 | Flank double-counting & halved k-anonymity | **ADDRESSED in its counting part.** `histogram.php:291–296` dedupes by profile_uuid (dedupKey `p:`profile_uuid or `u:`uuid, newest row per profile wins; header line 9 documents it) and aggregates over the deduplicated skin respondent set. `$MIN_RATINGS` is still 20 (`histogram.php:19`) — the P7 raise to 30 was not taken. |
+| 6 | Missing `marks` column & MNAR bias | **ADDRESSED (code part).** `marks TEXT` in the `surveys` CREATE TABLE (`collect.php:155`) with a migration (`:217–218`); `collect.php:293–297` whitelists 5 anonymous marker tokens. **Simulation re-run:** YoBiche's v3 verification re-ran the MNAR simulation exactly (E1 0.2244, E2 0.1571); the behavioral premise (MNAR vs MAR) remains an assumption, not a measurement. The thorough-cohort prevalence definition (P4) is still owed as design, not code. |
+| 7 | No `created_at` / cohort tracking | **ADDRESSED.** `created_at` in the `surveys` CREATE TABLE with a migration (`collect.php:226–228`); `updated_at` present. First-seen/epoch bookkeeping (P9) is still owed. |
+| 8 | Privacy & quasi-identifier uniqueness | **UNADDRESSED.** The fix commit carries no snapshot/rounding/purge machinery; live exact counts and indefinite raw-vector retention are unchanged. |
+| 9 | Zero anti-gaming / Sybil defense | **UNADDRESSED.** No rate limiting, throttling, or 429 in `collect.php`. |
+| 10 | Closed-loop endogeneity | **UNADDRESSED.** The 02g popularity sort is still real, at `02g:442–444` (not :435, as the original verdict already corrected); no epoch freezing or movement caps landed. |
+| 11 | `$TOPIC_TOTAL = 404` hardcoded | **ADDRESSED in the completion path; partial elsewhere.** `completion.php:32` defaults to 370 with per-skin detection (`:229`, `$TOPIC_TOTAL = $detectedTotal > 0 ? $detectedTotal : $DEFAULT_TOPIC_TOTAL`). `rung_times.php` still carries the hardcoded 370 (`:16`) — the stale 404 is gone, but the per-skin derivation there is not done. |
+
+**Post-fix totals: 6 addressed (1, 3, 5-counting, 6-code, 7, 11-completion), 1 partial (4), 1 behaviorally-addressed-with-schema-ask-standing (2), 3 unaddressed (8, 9, 10).** Remediation plan status: P1, P2, P4-code, P7-counting, P11-completion done in code; P3 (UNIQUE constraint), P5 (fleet exclusion from snapshots, not just display), P6, P8, P9, P10 open; P7's floor raise (20 → 30) not taken; P11's rung_times derivation not taken.
 
 **Scope / method.** Research only; no code was changed. Every claim in Gemini v3 §2.2
 (`docs/collaboration/RESEARCH/2026-12-02-gemini-scoring-mathematical-models-v3.md`, read from
@@ -334,18 +357,18 @@ bands — and the >404 session rejection in `rung_times.php` — are correct for
 
 ## Score summary
 
-| # | Defect | Verdict |
-|---|---|---|
-| 1 | Wire-format break + byte overflow | **CONFIRMED** |
-| 2 | Duplicate-row / clobber bug | **CONFIRMED** (duplicate mechanism messier than described; branch currently dead because no client sends `profile_uuid`) |
-| 3 | Missing skin isolation | **CONFIRMED** |
-| 4 | No dev-host / QA-fleet exclusion | **PARTIALLY CONFIRMED** (true for survey contributions; analytics events *are* host-guarded; function/line misattributed) |
-| 5 | Flank double-counting & halved k-anonymity | **CONFIRMED** |
-| 6 | Missing `marks` column & MNAR bias | **PARTIALLY CONFIRMED** (code facts confirmed; simulation figures and MNAR premise not verified — simulation, not code) |
-| 7 | No `created_at` / cohort tracking | **CONFIRMED** |
-| 8 | Privacy & quasi-identifier uniqueness | **CONFIRMED** (code facts; attack consequence is standard inference from them) |
-| 9 | Zero anti-gaming / Sybil defense | **CONFIRMED** |
-| 10 | Closed-loop endogeneity | **PARTIALLY CONFIRMED** (popularity sort real, at 02g:442–444 not :435; loop through *self-collected* rarity not currently wired; dynamics hypothesized) |
-| 11 | `$TOPIC_TOTAL = 404` hardcoded | **CONFIRMED** |
+| # | Defect | Verdict (pre-fix) | Post-fix state (2c4ffce9) |
+|---|---|---|---|
+| 1 | Wire-format break + byte overflow | **CONFIRMED** | Addressed in code |
+| 2 | Duplicate-row / clobber bug | **CONFIRMED** (duplicate mechanism messier than described; branch currently dead because no client sends `profile_uuid`) | Behaviorally addressed; UNIQUE-constraint ask stands (failure mode is loss, not duplication) |
+| 3 | Missing skin isolation | **CONFIRMED** | Addressed |
+| 4 | No dev-host / QA-fleet exclusion | **PARTIALLY CONFIRMED** (true for survey contributions; analytics events *are* host-guarded; function/line misattributed) | Partial (host guard + utm_source stored; `fleet%` filter still display-only) |
+| 5 | Flank double-counting & halved k-anonymity | **CONFIRMED** | Addressed in counting (dedup by profile_uuid); `$MIN_RATINGS` still 20, raise to 30 not taken |
+| 6 | Missing `marks` column & MNAR bias | **PARTIALLY CONFIRMED** (code facts confirmed; simulation figures and MNAR premise not verified — simulation, not code) | Code addressed (marks column + token whitelist); simulation re-run exact (E1 0.2244, E2 0.1571); premise still an assumption |
+| 7 | No `created_at` / cohort tracking | **CONFIRMED** | Addressed |
+| 8 | Privacy & quasi-identifier uniqueness | **CONFIRMED** (code facts; attack consequence is standard inference from them) | Unaddressed |
+| 9 | Zero anti-gaming / Sybil defense | **CONFIRMED** | Unaddressed |
+| 10 | Closed-loop endogeneity | **PARTIALLY CONFIRMED** (popularity sort real, at 02g:442–444 not :435; loop through *self-collected* rarity not currently wired; dynamics hypothesized) | Unaddressed |
+| 11 | `$TOPIC_TOTAL = 404` hardcoded | **CONFIRMED** | Addressed in completion.php (detection + 370 default); rung_times.php still hardcoded 370 |
 
-**Totals: 7 confirmed, 3 partially confirmed, 0 refuted, 0 unverifiable (as whole defects).**
+**Totals (pre-fix): 7 confirmed, 3 partially confirmed, 0 refuted, 0 unverifiable (as whole defects). Post-fix: 6 addressed, 1 partial, 1 behaviorally-addressed-with-schema-ask-standing, 3 unaddressed. PHP unlinted, no live smoke — rides the next deploy-all; GEMINI-2026-12-02-09 stays Open.**
