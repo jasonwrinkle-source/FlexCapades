@@ -27,11 +27,12 @@ async function gotoSkin(page, skin) {
   return errors;
 }
 
-// Canvas geometry: the pole-space canvas is 288x288 with a 28-unit
-// pad, so the plot half-size is 116 units and the centre is (144,144).
+// Canvas geometry: the pole-space canvas is 288x288 with a 22-unit
+// pad (the legacy switchbox canvas's pad), so the plot half-size is
+// 122 units and the centre is (144,144).
 function planeMath(box) {
   const scale = box.width / 288;
-  return { scale, cx: box.x + 144 * scale, cy: box.y + 144 * scale, r: 116 * scale };
+  return { scale, cx: box.x + 144 * scale, cy: box.y + 144 * scale, r: 122 * scale };
 }
 function atValue(m, v0, v1) {
   return { x: m.cx + (v1 / 100) * m.r, y: m.cy - (v0 / 100) * m.r };

@@ -67,8 +67,16 @@
             // rescale the leanings.
             const isSwitch = is2Pole && !isCompass && !shape.single;
             if (slider) slider.disabled = isSwitch;
+            // Pole-space switchbox (Phase 2, 2026-12-01): the gated
+            // placement-form pair topics of 03f4 get the two-puck
+            // canvas here too, not the cross slider. The canvas is
+            // shared across opens and widget families, so a pole-space
+            // binding left over from an earlier open is stood down
+            // whenever this open is not a gated topic.
+            const isPoleSpace = isSwitch && typeof sxIsPoleSpaceTopic === "function" && sxIsPoleSpaceTopic(topicId);
+            if (canvas.__sxPoleSpace && !isPoleSpace) canvas.__sxPoleSpace.binding.enabled = () => false;
 
-            badgeEl && (badgeEl.textContent = isCompass ? "Political Compass" : isOctad ? "8-Pole Octad" : isHeptad ? "7-Pole Heptad" : isHexad ? "6-Pole Hexad" : isPentad ? "5-Pole Pentad" : isTetrad ? "4-Pole Tetrad" : isTriad ? "3-Pole Triad" : (shape.single ? "Monopole" : "Cross Slider"));
+            badgeEl && (badgeEl.textContent = isCompass ? "Political Compass" : isOctad ? "8-Pole Octad" : isHeptad ? "7-Pole Heptad" : isHexad ? "6-Pole Hexad" : isPentad ? "5-Pole Pentad" : isTetrad ? "4-Pole Tetrad" : isTriad ? "3-Pole Triad" : (shape.single ? "Monopole" : isPoleSpace ? "Switchbox" : "Cross Slider"));
 
             const keys = shape.keys || [];
             if (readoutEl) {
@@ -132,6 +140,63 @@
                 const obj = {};
                 keys.forEach((k, idx) => { obj[k] = Math.round(valsArr[idx]); });
                 sxPersistAdvocacyReceptivity(topicId, mode, obj, intensity, freshPid());
+            };
+            // Pole-space switchbox for gated pair topics (Phase 2,
+            // 2026-12-01): the placard's glue, mirrored -- state reads
+            // the decoded placement record, writes set the flank's two
+            // pole values and its intensity through the placement
+            // persister, a null write clears the flank. The factory
+            // instance binds ONCE per canvas (the dialog canvas is a
+            // single persistent element) behind a delegating record
+            // that each open re-points at its own topic and handlers;
+            // the record's enabled predicate stands the instance down
+            // whenever a non-gated topic owns the canvas.
+            var poleSpaceKeys = null;
+            const poleSpaceState = (dir) => {
+                if (!poleSpaceKeys) return null;
+                const rec = sxDecodeTopicStance(topicId, freshPid());
+                if (!rec || !rec[dir + "Known"] || !rec[dir] || "object" != typeof rec[dir]) return null;
+                const fs = sxCrossFlankState(rec, dir, poleSpaceKeys);
+                if (!fs) return null;
+                return {
+                    v0: sxPoleSpaceClamp(rec[dir][poleSpaceKeys[0]]),
+                    v1: sxPoleSpaceClamp(rec[dir][poleSpaceKeys[1]]),
+                    intensity: fs.app
+                };
+            };
+            const poleSpaceWrite = (dir, value) => {
+                if (!poleSpaceKeys) return;
+                if (null === value || undefined === value) {
+                    if (typeof sxClearAdvocacyReceptivity === "function") sxClearAdvocacyReceptivity(topicId, dir, freshPid());
+                } else {
+                    const vals = {};
+                    vals[poleSpaceKeys[0]] = sxPoleSpaceClamp(value.v0);
+                    vals[poleSpaceKeys[1]] = sxPoleSpaceClamp(value.v1);
+                    sxPersistAdvocacyReceptivity(topicId, dir, vals, sxPoleSpaceClamp(value.intensity), freshPid());
+                }
+                redraw();
+                paintRow();
+            };
+            const ensurePoleSpace = () => {
+                if (!canvas) return null;
+                let rec = canvas.__sxPoleSpace;
+                if (!rec) {
+                    const binding = { get: () => null, onChange: () => {}, onRelease: () => {}, enabled: () => false };
+                    const inst = sxCreatePoleSpaceSwitchbox(canvas, {
+                        pad: canvas.width <= 160 ? 12 : 22,
+                        enabled: () => binding.enabled(),
+                        get: (dir) => binding.get(dir),
+                        onChange: (dir, st) => binding.onChange(dir, st),
+                        onRelease: () => binding.onRelease()
+                    });
+                    rec = canvas.__sxPoleSpace = { inst: inst, binding: binding };
+                    if (canvas.tabIndex < 0) canvas.tabIndex = 0;
+                }
+                rec.binding.get = (dir) => poleSpaceState(dir);
+                rec.binding.onChange = (dir, value) => poleSpaceWrite(dir, value);
+                rec.binding.onRelease = () => finishGesture();
+                rec.binding.enabled = () => isPoleSpace;
+                return rec;
             };
             // Cross slider for pair topics (2026-11-24): two compact
             // lines, one puck per flank, appetite on the arm. Created
@@ -225,7 +290,24 @@
                 // Pair topics show the cross slider (compact), not the
                 // 2D plane: two lines, one puck per flank, appetite on
                 // the arm. The canvas stays hidden while it is up.
+                // Gated pole-space topics (Phase 2) are the exception:
+                // the canvas comes back, carrying the two pucks.
                 if (isSwitch) {
+                    if (isPoleSpace) {
+                        var pcfg = sxCrossSliderConfigFor(topicId, shape);
+                        poleSpaceKeys = pcfg.keys;
+                        var ps = ensurePoleSpace();
+                        if (canvas) canvas.style.display = "";
+                        if (crossHost) crossHost.hidden = true;
+                        if (ps) {
+                            ps.inst.setContext({
+                                labels: [pcfg.leftLabel, pcfg.rightLabel],
+                                flankNames: [pcfg.firstLabel, pcfg.secondLabel]
+                            });
+                            ps.inst.render();
+                        }
+                        return;
+                    }
                     var pair = ensureCrossPair();
                     if (canvas) canvas.style.display = "none";
                     if (pair) {
@@ -530,6 +612,17 @@
 
             if (clearBtn) {
                 clearBtn.onclick = () => {
+                    if (isPoleSpace) {
+                        // Gated topics clear through the placement
+                        // clearer, both flanks -- the flat setters
+                        // below would leave the placement record live.
+                        sxClearAdvocacyReceptivity(topicId, "advocacy", freshPid());
+                        sxClearAdvocacyReceptivity(topicId, "receptivity", freshPid());
+                        redraw();
+                        if (root) finishGesture();
+                        else paintRow();
+                        return;
+                    }
                     if (sxDualPlacements(topicId) && !isSwitch) {
                         sxClearAdvocacyReceptivity(topicId, "advocacy", pId);
                         sxClearAdvocacyReceptivity(topicId, "receptivity", pId);

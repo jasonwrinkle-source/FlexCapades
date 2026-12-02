@@ -81,6 +81,9 @@
             // of the range-input loop below (which finds no inputs
             // on such a row).
             if (e.__sxCrossPair) { e.__sxCrossPair.first.render(); e.__sxCrossPair.second.render(); }
+            // A row carrying the two-puck pole-space canvas (gated
+            // pair topics, Phase 2) re-renders it here the same way.
+            if (e.__sxPoleSpace) { e.__sxPoleSpace.render(); }
             e.querySelectorAll("[data-outline-direction]").forEach(e => {
                 const t = e.dataset.outlineDirection, place = e.dataset.placement;
                 let known, val, app;

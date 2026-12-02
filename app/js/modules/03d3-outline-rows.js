@@ -51,7 +51,10 @@
             if (i.octad || i.heptad || i.hexad || i.pentad || i.tetrad || i.triangle || i.triple) {
                 const inline = document.createElement("div");
                 inline.className = "outline-inline-widget";
-                inline.innerHTML = '<canvas class="outline-inline-canvas" width="148" height="148" aria-label="Topic widget"></canvas><label class="outline-inline-intensity"><span>Intensity</span><input class="outline-inline-slider mark-thumb-disc" type="range" min="-100" max="100" step="1" value="0" aria-label="Advocacy intensity"><output class="outline-inline-out">0</output></label><label class="outline-inline-intensity outline-inline-rec" hidden=""><span>○ Rec</span><input class="outline-inline-slider outline-inline-rec-slider mark-thumb-ring" type="range" min="-100" max="100" step="1" value="0" aria-label="Receptivity intensity"><output class="outline-inline-rec-out">—</output></label><button class="outline-inline-clear" type="button">Clear</button><div class="outline-inline-readout mark-triangle-readout"></div>';
+                inline.innerHTML = '<canvas class="outline-inline-canvas" width="148" height="148" aria-label="Topic widget"></canvas>' +
+                    '<label class="outline-inline-intensity"><span>Intensity</span><input class="outline-inline-slider mark-thumb-disc" type="range" min="-100" max="100" step="1" value="0" aria-label="Advocacy intensity"><output class="outline-inline-out">0</output></label>' +
+                    '<label class="outline-inline-intensity outline-inline-rec" hidden=""><span>○ Rec</span><input class="outline-inline-slider outline-inline-rec-slider mark-thumb-ring" type="range" min="-100" max="100" step="1" value="0" aria-label="Receptivity intensity"><output class="outline-inline-rec-out">—</output></label>' +
+                    '<button class="outline-inline-clear" type="button">Clear</button><div class="outline-inline-readout mark-triangle-readout"></div>';
                 h.append(inline);
                 typeof window.sxOpenHotListWidgetPopup === "function" && window.sxOpenHotListWidgetPopup(e.id, t, inline);
             } else if (i.widget === "trilinear-line") {
@@ -137,6 +140,55 @@
                 // has none of, and the row's click/dblclick guards
                 // ignore .outline-rating-group, so the slider's own
                 // gestures are undisturbed.
+                // Gated pole-space topics (Phase 2, 2026-12-01, owner
+                // ruling 6) mount the two-puck pole-space canvas in
+                // the row instead: 148x148, the cross pair's height.
+                // Its glue mirrors the placard's -- state from the
+                // decoded placement record, writes through the
+                // placement persister, a null write clears the flank.
+                if (typeof sxIsPoleSpaceTopic === "function" && sxIsPoleSpaceTopic(e.id)) {
+                    const psCfg = sxCrossSliderConfigFor(e.id, i);
+                    const psKeys = psCfg.keys;
+                    const psCanvas = document.createElement("canvas");
+                    psCanvas.className = "outline-polespace-canvas";
+                    psCanvas.width = 148;
+                    psCanvas.height = 148;
+                    psCanvas.tabIndex = 0;
+                    h.append(psCanvas);
+                    const psGet = (dir) => {
+                        const rec = sxDecodeTopicStance(e.id, Go);
+                        if (!rec || !rec[dir + "Known"] || !rec[dir] || "object" != typeof rec[dir]) return null;
+                        const fs = sxCrossFlankState(rec, dir, psKeys);
+                        if (!fs) return null;
+                        return {
+                            v0: sxPoleSpaceClamp(rec[dir][psKeys[0]]),
+                            v1: sxPoleSpaceClamp(rec[dir][psKeys[1]]),
+                            intensity: fs.app
+                        };
+                    };
+                    const psWrite = (dir, value) => {
+                        if (null === value || undefined === value) {
+                            if (typeof sxClearAdvocacyReceptivity === "function") sxClearAdvocacyReceptivity(e.id, dir, Go);
+                        } else {
+                            const vals = {};
+                            vals[psKeys[0]] = sxPoleSpaceClamp(value.v0);
+                            vals[psKeys[1]] = sxPoleSpaceClamp(value.v1);
+                            sxPersistAdvocacyReceptivity(e.id, dir, vals, sxPoleSpaceClamp(value.intensity), Go);
+                        }
+                        if (n.__sxPoleSpace) n.__sxPoleSpace.render();
+                    };
+                    const psInst = sxCreatePoleSpaceSwitchbox(psCanvas, {
+                        pad: 12,
+                        get: psGet,
+                        onChange: psWrite,
+                        onRelease: () => { sxSyncOutlineRow(n); }
+                    });
+                    psInst.setContext({
+                        labels: [psCfg.leftLabel, psCfg.rightLabel],
+                        flankNames: [psCfg.firstLabel, psCfg.secondLabel]
+                    });
+                    n.__sxPoleSpace = psInst;
+                } else {
                 const host = document.createElement("div");
                 host.className = "outline-cross-host";
                 h.append(host);
@@ -162,6 +214,7 @@
                 host.appendChild(pair.first.root);
                 host.appendChild(pair.second.root);
                 n.__sxCrossPair = pair;
+                }
             } else (i.single ? [ "give" ] : i.keys).forEach((n, a) => {
                 const r = document.createElement("label"), o = !i.single && "give" === i.labels[0] && "receive" === i.labels[1];
                 r.className = "outline-rating";

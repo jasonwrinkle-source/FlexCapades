@@ -12,6 +12,19 @@
         // intensity on the app's own interest scale (sxInterestColor),
         // the same red-to-green spectrum the cross-slider's pucks use.
         //
+        // Rendering (Phase 2, owner direction 2026-12-01): the canvas
+        // treatment is the legacy switchbox canvas's own (03f2's
+        // sxDrawSwitchboxWidget) carried over to the two-puck
+        // geometry -- the same quadrant tints, grid, diagonal and
+        // crosshairs, the same disc/ring marker sizes and strokes,
+        // the same parked ghosts and "Click or drag to rate" prompt,
+        // axis labels in the old bold 9px at the old 9-unit offset,
+        // and the plot pad of 22 the old draw used. What differs is
+        // the plotting itself (two independent pucks, no shared
+        // point to offset from) and the puck colour's meaning (the
+        // flank's intensity, as ruled, where the old markers were
+        // coloured per axis value).
+        //
         // Data is frozen: this control reads through sxDecodeTopicStance
         // and writes through sxPersistAdvocacyReceptivity /
         // sxClearAdvocacyReceptivity, setting the flank's two pole
@@ -103,7 +116,13 @@
         // writes it (null unrates the flank), opts.onRelease() runs
         // when a gesture settles. opts.readout carries the placard's
         // readout elements ({ advVal, recVal, role, advName, recName })
-        // or null. setContext points the instance at a topic.
+        // or null. opts.pad overrides the plot padding (default 22,
+        // the legacy canvas's pad; compact hosts pass less).
+        // opts.enabled, when given, gates
+        // the pointer/wheel/key handlers -- a host whose canvas is
+        // shared across widget families (the Hot List popup) passes a
+        // predicate that is true only while this control owns the
+        // canvas. setContext points the instance at a topic.
         function sxCreatePoleSpaceSwitchbox(canvas, opts) {
             opts = opts || {};
             var get = opts.get || function () { return null; };
@@ -115,7 +134,9 @@
             var flankNames = ["Advocacy", "Receptivity"];
             var focusDir = "advocacy";
             var drag = null;
-            var PAD = 28;
+            var PAD = (opts.pad != null && isFinite(Number(opts.pad))) ? Number(opts.pad) : 22;
+            var enabledFn = "function" == typeof opts.enabled ? opts.enabled : null;
+            function live() { return !enabledFn || enabledFn(); }
             function geom() {
                 var w = canvas.width || 288, h = canvas.height || 288;
                 return { w: w, h: h, cx: w / 2, cy: h / 2, r: Math.min(w, h) / 2 - PAD };
@@ -136,17 +157,18 @@
                 if (!st) {
                     // Unrated pucks park ghosted at the centre, the
                     // disc left and the ring right, as the old canvas
-                    // parked its two markers.
-                    return { x: g.cx + ("advocacy" === dir ? -10 : 10), y: g.cy };
+                    // parked its two markers (9 units either side).
+                    return { x: g.cx + ("advocacy" === dir ? -9 : 9), y: g.cy };
                 }
                 return { x: g.cx + (st.v1 / 100) * g.r, y: g.cy - (st.v0 / 100) * g.r };
             }
-            function fitText(ctx, text, maxW, basePx) {
+            function fitText(ctx, text, maxW, basePx, weight) {
+                var wgt = weight || "600";
                 var px = basePx;
-                ctx.font = "600 " + px + "px system-ui, sans-serif";
+                ctx.font = wgt + " " + px + "px system-ui, sans-serif";
                 while (px > 7 && ctx.measureText(text).width > maxW) {
                     px -= 0.5;
-                    ctx.font = "600 " + px + "px system-ui, sans-serif";
+                    ctx.font = wgt + " " + px + "px system-ui, sans-serif";
                 }
                 var t = text;
                 while (t.length > 3 && ctx.measureText(t).width > maxW) t = t.slice(0, -2);
@@ -161,12 +183,14 @@
                 var p = puckPos(dir, st, g);
                 var grey = Boolean(opts2 && opts2.grey);
                 if (!st) {
+                    // Parked ghosts, the old canvas's own: dashed,
+                    // the disc thinner and brighter than the ring.
                     ctx.save();
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, "advocacy" === dir ? 8 : 8.5, 0, 2 * Math.PI);
+                    ctx.arc(p.x, p.y, "advocacy" === dir ? 7.5 : 8, 0, 2 * Math.PI);
                     ctx.setLineDash([3, 3]);
                     ctx.lineWidth = "advocacy" === dir ? 1.5 : 3;
-                    ctx.strokeStyle = "rgba(255, 255, 255, 0.5)";
+                    ctx.strokeStyle = "advocacy" === dir ? "rgba(255, 255, 255, 0.55)" : "rgba(255, 255, 255, 0.45)";
                     ctx.stroke();
                     ctx.restore();
                     return;
@@ -175,28 +199,31 @@
                 ctx.save();
                 if (grey) ctx.globalAlpha = 0.5;
                 if ("advocacy" === dir) {
+                    // Solid disc, the old marker: r 8.5, white rim.
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, 10, 0, 2 * Math.PI);
+                    ctx.arc(p.x, p.y, 8.5, 0, 2 * Math.PI);
                     ctx.fillStyle = col;
                     ctx.fill();
                     ctx.lineWidth = 1.8;
                     ctx.strokeStyle = "#ffffff";
                     ctx.stroke();
                 } else {
+                    // Open ring, the old marker: r 9 at 4.5 weight,
+                    // with its thin white outer circle.
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, 10, 0, 2 * Math.PI);
-                    ctx.lineWidth = 5;
+                    ctx.arc(p.x, p.y, 9, 0, 2 * Math.PI);
+                    ctx.lineWidth = 4.5;
                     ctx.strokeStyle = col;
                     ctx.stroke();
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, 12.7, 0, 2 * Math.PI);
+                    ctx.arc(p.x, p.y, 11.2, 0, 2 * Math.PI);
                     ctx.lineWidth = 1.2;
                     ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
                     ctx.stroke();
                 }
                 if (dir === focusDir) {
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, 15.5, 0, 2 * Math.PI);
+                    ctx.arc(p.x, p.y, 13, 0, 2 * Math.PI);
                     ctx.setLineDash([3, 3]);
                     ctx.lineWidth = 1.2;
                     ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
@@ -266,29 +293,33 @@
                 ctx.textAlign = "right";
                 ctx.fillText(fitText(ctx, s1 + " ground", g.r - 10, 9), g.cx + g.r - 5, g.cy + g.r - 4);
                 ctx.restore();
-                // Axis labels: pole[0] vertical, pole[1] horizontal.
+                // Axis labels: pole[0] vertical, pole[1] horizontal --
+                // the old canvas's placement: bold 9px, centred on the
+                // axis, 9 units outside the plot edge, the side labels
+                // rotated tangent. (The old negative labels carried a
+                // "Limit" suffix from the give/receive frame; in pole
+                // space a negative pole value is opposition, not a
+                // limit, so the suffix does not carry over.)
                 ctx.save();
                 ctx.fillStyle = "#4ade80";
                 ctx.textAlign = "center";
-                ctx.textBaseline = "bottom";
-                ctx.fillText(fitText(ctx, "+ " + s0, g.w - 16, 10), g.cx, g.cy - g.r - 4);
+                ctx.textBaseline = "middle";
+                ctx.fillText(fitText(ctx, "+ " + s0, g.w - 16, 9, "700"), g.cx, g.cy - g.r - 9);
                 ctx.fillStyle = "#f87171";
-                ctx.textBaseline = "top";
-                ctx.fillText(fitText(ctx, "- " + s0, g.w - 16, 10), g.cx, g.cy + g.r + 4);
+                ctx.fillText(fitText(ctx, "- " + s0, g.w - 16, 9, "700"), g.cx, g.cy + g.r + 9);
                 ctx.fillStyle = "#4ade80";
                 ctx.textAlign = "left";
-                ctx.textBaseline = "middle";
                 ctx.save();
-                ctx.translate(g.cx + g.r + 8, g.cy);
+                ctx.translate(g.cx + g.r + 9, g.cy);
                 ctx.rotate(Math.PI / 2);
-                ctx.fillText(fitText(ctx, "+ " + s1, g.w - 16, 10), 0, 0);
+                ctx.fillText(fitText(ctx, "+ " + s1, g.w - 16, 9, "700"), 0, 0);
                 ctx.restore();
                 ctx.fillStyle = "#f87171";
                 ctx.textAlign = "right";
                 ctx.save();
-                ctx.translate(g.cx - g.r - 8, g.cy);
+                ctx.translate(g.cx - g.r - 9, g.cy);
                 ctx.rotate(Math.PI / 2);
-                ctx.fillText(fitText(ctx, "- " + s1, g.w - 16, 10), 0, 0);
+                ctx.fillText(fitText(ctx, "- " + s1, g.w - 16, 9, "700"), 0, 0);
                 ctx.restore();
                 ctx.restore();
                 // Pucks: the dragged one previews greyed at the clamped
@@ -297,6 +328,17 @@
                     var grey = Boolean(drag && drag.dir === dir && drag.offPlane);
                     drawPuck(ctx, dir, states[dir], g, { grey: grey });
                 });
+                // The old canvas's unrated prompt, verbatim, when
+                // neither flank is rated.
+                if (!states.advocacy && !states.receptivity) {
+                    ctx.save();
+                    ctx.font = "italic 10px system-ui, sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+                    ctx.fillText("Click or drag to rate", g.cx, g.cy - 16);
+                    ctx.restore();
+                }
                 // Readout + caption under the widget.
                 if (readout) {
                     var fmt = function (st) {
@@ -341,6 +383,7 @@
                 };
             }
             function start(e) {
+                if (!live()) return;
                 var g = geom();
                 var p = toCanvasPos(e);
                 // A press grabs the nearest puck -- rated position or
@@ -393,7 +436,11 @@
                 drag.offPlane = vals.off;
                 if (vals.off) { render(); return; }
                 var cur = get(drag.dir);
-                var intensity = cur ? cur.intensity : derivedIntensity(vals.v0, vals.v1);
+                // A puck being rated for the first time derives its
+                // intensity from where it currently sits (the stored
+                // intensity does not exist yet to preserve); a rated
+                // puck keeps its intensity while it is repositioned.
+                var intensity = (cur && !drag.wasUnrated) ? cur.intensity : derivedIntensity(vals.v0, vals.v1);
                 onChange(drag.dir, { v0: vals.v0, v1: vals.v1, intensity: intensity });
                 render();
             }
@@ -422,6 +469,7 @@
                 if (drag && e.preventDefault) e.preventDefault();
             }, { passive: false });
             canvas.addEventListener("wheel", function (e) {
+                if (!live()) return;
                 var g = geom();
                 var p = toCanvasPos(e);
                 var best = null, bestD = Infinity;
@@ -444,6 +492,7 @@
                 canvas._psWheelT = setTimeout(function () { render(); onRelease(); }, 450);
             }, { passive: false });
             canvas.addEventListener("keydown", function (e) {
+                if (!live()) return;
                 var dir = focusDir;
                 var st = get(dir);
                 var handled = !0;

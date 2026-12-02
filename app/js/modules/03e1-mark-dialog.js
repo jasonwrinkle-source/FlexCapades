@@ -119,7 +119,11 @@
         }
         function sxBindPoleSpacePlacard() {
             var canvas = e.byId("markPoleSpaceCanvas");
-            if (!canvas || canvas.dataset.bound) return;
+            if (!canvas) return;
+            // A boot-time sync can bind the canvas before this scope
+            // settles (the flag outlives the instance); re-bind when
+            // the instance is gone or the placard is inert.
+            if (sxPoleSpacePlacard && canvas.dataset.bound) return;
             canvas.dataset.bound = "1";
             sxPoleSpacePlacard = sxCreatePoleSpaceSwitchbox(canvas, {
                 get: dir => sxPoleSpacePlacardState(dir),
