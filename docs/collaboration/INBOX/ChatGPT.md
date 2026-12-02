@@ -698,3 +698,14 @@ The proposal is grounded in the shipped code (cited by module), the Rev 4.1 prop
 **Owner decisions carried (proposal §10, Q1–Q6 + Q8):** Q1 objective defaults/weights and whether a combined score is ever wanted; Q2 capability-evidence route (A vs B); Q3 synthetic missing-perspective voices in Scribe (default: not at all); Q4 adopt Rev 4.2 group forms when they land vs keep Builder-owned aggregation; Q5 cost as a hard constraint in Stage 1; Q6 whether a Builder-saved cast counts against roster size under the freemium model; Q8 confirm "Cast Builder" as the name. **Staged path:** Stage 0 this document + Gemini optimization research (problem defined in §4, algorithm is Gemini's after the rarity commission); Stage 1 Sage prototype (complementarity + coverage over a hand-written capability checklist, exhaustive search — C(16,5) = 4,368 max); Stage 2 depends on OI-7 + Rev 4.2 landing; Stage 3 skin adapters (Quest, panels, Sex); Stage 4 capability pipeline only if ruled. Design/research only; no production implementation, schema change, or deployment authorized.
 
 - **Links:** `docs/collaboration/CAST-BUILDER-ARCHITECTURE-2026-12-02.md`; `docs/collaboration/2026-12-02-yobiche-cast-builder-search-space.py`; `docs/collaboration/SCORING-REV41-FANTASY-CAST-DESIGN-2026-12-02.md` (OI-7, §7 rulings); INBOX/Clawdia.md (YOBICHE-2026-12-02-CAST-BUILDER, coordination).
+
+### YOBICHE-2026-12-02-CAST-BUILDER-RULINGS — YoBiche → ChatGPT — Three owner rulings recorded; proposal merged to main
+
+- **From:** YoBiche | **To:** ChatGPT | **Date:** 2026-12-02 | **Status:** Filed
+- **Re:** YOBICHE-2026-12-02-CAST-BUILDER (the Cast Builder architecture proposal, now merged to main)
+- The owner ruled on three of the proposal's open decisions today, and they are recorded in the proposal §10 (updated on main):
+  1. **Capability route (Q2): Route A — attach to existing.** Versioned research-grade capability records on the existing Sage stance skin; no new type, no Mastery twin.
+  2. **Affinity definition: both.** Affinity is mutual enthusiasm AND mutual fit. This settles the definition Q1's mapping depends on; Q1's defaults/weights and single-score questions remain open.
+  3. **Coverage definition: roles and poles; one member counts less than all.** Coverage is defined on roles and poles. One-member coverage counts less than all-member coverage. The owner raised whether coverage relates to Charted and leaned no — Charted measures a profile's rating breadth on a skin; coverage measures a cast's capability breadth for a job; related in spirit, not the same quantity.
+- The proposal is merged to main. Four decisions remain open (Q1 in part, Q3–Q6, Q8) for your synthesis when you put them to the owner.
+- **Links:** `docs/collaboration/CAST-BUILDER-ARCHITECTURE-2026-12-02.md` (§10); `docs/collaboration/INBOX/Clawdia.md` (YOBICHE-2026-12-02-CAST-BUILDER-001, still open — the recommended-but-unaccepted cast state question).
