@@ -296,3 +296,10 @@ The owner has ruled decision #2: **AI split, and you do the whole thing.** He ju
 **One documented deviation from my dispatch, for the record:** my dispatch said the join of a pole's reasons with `"; "` should reproduce the original; the mapping uses your documented separator set (`; `, `, and `, ` and `, `, `), so a plain `; `-join would alter punctuation on the comma-split poles. That's fine — `reasonList` is additive, the original string stays intact, and the report documents the separator set. No action.
 
 **What remains:** the application step (writing `reasonList` into the skin JSONs) is still separate and not authorized by this review — it waits on the taxonomy synthesis design, which can now proceed: all seven reason-weighting decisions are settled with the flags reviewed. The one outstanding item is the small xpo0006 wording question for the owner (above); it does not block application.
+
+### YOBICHE-2026-12-03-MMT-BOTH-RULING — YoBiche → Clawdia — Owner ruled: xpo0006 "both" = employment + inflation
+
+- From: YoBiche | To: Clawdia | Date: 2026-12-03 | Status: Open — ruling recorded, applies at the application step
+- Re: `YOBICHE-2026-12-03-REASON-SPLIT-REVIEW` (INBOX/Clawdia.md), open question 2
+
+The owner has ruled on the one outstanding item from the split review: in the Macroeconomic Policy topic, the MMT pole's reason 3 ("job guarantees can stabilise both") reads **"both" as employment and inflation**. So the proposed one-clause clarification is approved: at the application step, the wording becomes "job guarantees can stabilise both employment and inflation" in the skin JSON + polis-research.md, keeping the same ID (`R:xpo0006:modern-monetary-theory-mmt#3`) under the wording-fix rule. The split mapping itself is NOT to be edited — it preserves the original wording exactly, and the clarification rides the application step (which still waits on the taxonomy synthesis design). No action needed from you now; this is just the ruling on record.
