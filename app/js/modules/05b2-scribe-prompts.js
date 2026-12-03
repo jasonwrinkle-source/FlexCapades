@@ -756,11 +756,18 @@
             const budgetLine = f && f.budgeted ? `- Focused scope: prioritized the top ${M.length} established stances and top ${I.length} mild stances for this ${scribeLengthValue}-${unitWord(scribeLengthValue, scribeLengthUnit)} discussion (selected by conviction strength).` : "";
             const estWords = "paragraphs" === scribeLengthUnit ? Math.round((Number(String(scribeLengthValue).match(/\d+/)?.[0]) || 5) * 150) : null;
             const lengthLine = `- Target approximately ${scribeLengthValue} ${j}${estWords ? ` (around ${estWords} words total; each paragraph must be a substantive, fully developed paragraph of multiple sentences, never a brief or one-sentence paragraph)` : ""} of discussion text. Return only the finished discussion directly as plain text. ${"concise" === scribeDetailLevel ? "Keep the discussion concise: short sections and only the essential arguments." : "detailed" === scribeDetailLevel ? "Use high detail: full arguments, objections, and replies." : "Use balanced detail: enough argument and reply to follow without over-writing."}`;
+            // Counterpoint (2026-12-02, owner ruling): one line, only
+            // when the Counterpoint mode is on with exactly two voices.
+            // It names the second voice's role; the indaba form below
+            // is unchanged. Empty when off, so the prompt is
+            // byte-identical without Counterpoint.
+            const counterLine = scribeCounterpoint && !s && 2 === o.length ? `COUNTER-PROFILE: ${sxCastNameText(o[1])} is the explicitly chosen counter-profile to ${d} — a selected alternative, not an opponent. Present its reasoning in its strongest form, on its own reasons, without caricature and without flattening it to a foil.` : "";
 
             return [
                 opening,
                 "",
                 `CAST: ${castLine}`,
+                counterLine,
                 "",
                 `STANCE DETAIL: ${stanceDetail}`,
                 "",
