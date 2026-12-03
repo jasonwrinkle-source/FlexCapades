@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "registryStatus": "bootstrap-pending-independent-review",
+  "registryStatus": "active-independently-reviewed",
   "generatedDate": "2026-12-02",
   "maintainedBy": "Gemini",
   "primaryReviewer": "YoBiche",
@@ -123,8 +123,8 @@
       "deprecationDate": null,
       "supersededByModelId": null,
       "lastVerifiedDate": "2026-12-02",
-      "lastReviewedBy": "pending",
-      "lastReviewedDate": null,
+      "lastReviewedBy": "YoBiche",
+      "lastReviewedDate": "2026-12-02",
       "lineageGroup": "openai-gpt-6",
       "sourceStandard": "vendor-self-description",
       "accessFacts": {
@@ -159,7 +159,7 @@
           "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0004",
@@ -168,7 +168,7 @@
           "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0006",
@@ -177,7 +177,7 @@
           "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0042",
@@ -186,7 +186,7 @@
           "sourceUrl": null,
           "sourceDate": null,
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         }
       ]
     },
@@ -200,8 +200,8 @@
       "deprecationDate": null,
       "supersededByModelId": null,
       "lastVerifiedDate": "2026-12-02",
-      "lastReviewedBy": "pending",
-      "lastReviewedDate": null,
+      "lastReviewedBy": "YoBiche",
+      "lastReviewedDate": "2026-12-02",
       "lineageGroup": "google-gemini-4",
       "sourceStandard": "vendor-self-description",
       "accessFacts": {
@@ -238,7 +238,7 @@
           "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0003",
@@ -247,7 +247,7 @@
           "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0006",
@@ -256,7 +256,7 @@
           "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0007",
@@ -265,7 +265,7 @@
           "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         }
       ]
     },
@@ -279,8 +279,8 @@
       "deprecationDate": null,
       "supersededByModelId": null,
       "lastVerifiedDate": "2026-12-02",
-      "lastReviewedBy": "pending",
-      "lastReviewedDate": null,
+      "lastReviewedBy": "YoBiche",
+      "lastReviewedDate": "2026-12-02",
       "lineageGroup": "xai-grok-4",
       "sourceStandard": "vendor-self-description",
       "accessFacts": {
@@ -313,7 +313,7 @@
           "sourceUrl": "https://docs.grok.com/developers/models/grok-4.7",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0003",
@@ -322,7 +322,7 @@
           "sourceUrl": "https://docs.grok.com/developers/models/grok-4.7",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0007",
@@ -331,7 +331,7 @@
           "sourceUrl": "https://docs.grok.com/developers/pricing",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         }
       ]
     },
@@ -345,8 +345,8 @@
       "deprecationDate": null,
       "supersededByModelId": null,
       "lastVerifiedDate": "2026-12-02",
-      "lastReviewedBy": "pending",
-      "lastReviewedDate": null,
+      "lastReviewedBy": "YoBiche",
+      "lastReviewedDate": "2026-12-02",
       "lineageGroup": "anthropic-claude-5",
       "sourceStandard": "vendor-self-description",
       "accessFacts": {
@@ -380,7 +380,7 @@
           "sourceUrl": "https://platform.claude.com/docs/en/models/overview",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0003",
@@ -389,7 +389,7 @@
           "sourceUrl": "https://platform.claude.com/docs/en/models/overview",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0043",
@@ -398,7 +398,7 @@
           "sourceUrl": "https://platform.claude.com/docs/en/models/overview",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         }
       ]
     },
@@ -412,8 +412,8 @@
       "deprecationDate": null,
       "supersededByModelId": null,
       "lastVerifiedDate": "2026-12-02",
-      "lastReviewedBy": "pending",
-      "lastReviewedDate": null,
+      "lastReviewedBy": "YoBiche",
+      "lastReviewedDate": "2026-12-02",
       "lineageGroup": "deepseek-v4",
       "sourceStandard": "vendor-self-description",
       "accessFacts": {
@@ -447,7 +447,7 @@
           "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
           "sourceDate": "2026-11-18",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0006",
@@ -456,7 +456,7 @@
           "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
           "sourceDate": "2026-11-18",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0002",
@@ -465,7 +465,7 @@
           "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
           "sourceDate": "2026-11-18",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         }
       ]
     },
@@ -479,8 +479,8 @@
       "deprecationDate": null,
       "supersededByModelId": null,
       "lastVerifiedDate": "2026-12-02",
-      "lastReviewedBy": "pending",
-      "lastReviewedDate": null,
+      "lastReviewedBy": "YoBiche",
+      "lastReviewedDate": "2026-12-02",
       "lineageGroup": "meta-llama-4",
       "sourceStandard": "vendor-self-description",
       "accessFacts": {
@@ -511,7 +511,7 @@
           "sourceUrl": "https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0002",
@@ -520,7 +520,7 @@
           "sourceUrl": null,
           "sourceDate": null,
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         }
       ]
     },
@@ -534,8 +534,8 @@
       "deprecationDate": null,
       "supersededByModelId": null,
       "lastVerifiedDate": "2026-12-02",
-      "lastReviewedBy": "pending",
-      "lastReviewedDate": null,
+      "lastReviewedBy": "YoBiche",
+      "lastReviewedDate": "2026-12-02",
       "lineageGroup": "mistral-4",
       "sourceStandard": "vendor-self-description",
       "accessFacts": {
@@ -569,7 +569,7 @@
           "sourceUrl": "https://docs.mistral.ai/models/mistral-large-4-0",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0043",
@@ -578,7 +578,7 @@
           "sourceUrl": "https://docs.mistral.ai/models/mistral-large-4-0",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0006",
@@ -587,7 +587,7 @@
           "sourceUrl": "https://docs.mistral.ai/models/mistral-large-4-0",
           "sourceDate": "2026-12-02",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         }
       ]
     },
@@ -601,8 +601,8 @@
       "deprecationDate": null,
       "supersededByModelId": null,
       "lastVerifiedDate": "2026-12-02",
-      "lastReviewedBy": "pending",
-      "lastReviewedDate": null,
+      "lastReviewedBy": "YoBiche",
+      "lastReviewedDate": "2026-12-02",
       "lineageGroup": "alibaba-qwen-4",
       "sourceStandard": "vendor-self-description",
       "accessFacts": {
@@ -638,7 +638,7 @@
           "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
           "sourceDate": "2026-11-16",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0004",
@@ -647,7 +647,7 @@
           "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
           "sourceDate": "2026-11-16",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         },
         {
           "domain": "xsa0006",
@@ -656,7 +656,7 @@
           "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
           "sourceDate": "2026-11-16",
           "verifiedBy": "Gemini",
-          "independentlyReviewedBy": "pending"
+          "independentlyReviewedBy": "YoBiche"
         }
       ]
     }
