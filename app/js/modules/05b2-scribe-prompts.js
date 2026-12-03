@@ -188,6 +188,14 @@
         // lines - everything the story and guide composers share. Pure
         // text assembly from the match data; no DOM writes.
         function sxScribeSharedSections(o, s, u, p, f, g, m) {
+            // Counterpoint (2026-12-02, owner ruling; unhidden on Sex
+            // 2026-12-02): the same one-line role statement as the
+            // discussion composer, for the story prompt. It rides in H
+            // (below) so every story target carries it; empty when off,
+            // and H spreads it only when non-empty, so the prompt is
+            // byte-identical without Counterpoint. The lead name is the
+            // first cast member, as in the discussion line.
+            const counterLine = scribeCounterpoint && !s && 2 === o.length ? `COUNTER-PROFILE: ${sxCastNameText(o[1])} is the explicitly chosen counter-profile to ${sxCastNameText(o[0])} — a selected alternative, not an opponent. Present its reasoning in its strongest form, on its own reasons, without caricature and without flattening it to a foil.` : "";
             const A = o.map(e => `- ${function(e) {
                 const t = sxNormalizeGenders(rt[e]), n = sxNormalizeOrientations(ot[e]), i = sxCastNameText(e), r = sxRoleLabelsText(st[e], ", "), a = sxPronounText(e), l = String(pz[e] || "").trim();
                 return `${i}: gender: ${t.length ? sxGenderLabelsText(t, " and ") : "unspecified"}; orientation: ${n.length ? sxOrientationLabelsText(n, " and ") : "unspecified"}${r ? `; roles: ${r}` : ""}. Pronouns for ${i}: ${a}. Do not infer anatomy from gender labels. Gender, orientation, and roles guide identity and partner-gender choices only.`;
@@ -208,7 +216,7 @@
                 excludeFantasy: !u
             }), B = [ D, R, O, s ? "" : sxIndividualProfileTexts(o, f, {
                 excludeFantasy: !u
-            }) ].filter(Boolean).join("  "), j = unitWord(scribeLengthValue, scribeLengthUnit), z = "concise" === scribeDetailLevel ? "Keep the document concise: short phase notes and only essential check-ins." : "detailed" === scribeDetailLevel ? "Use high detail: specific phase timing, transitions, role cues, check-ins, stop options, and aftercare steps." : "Use balanced detail: enough timing, transitions, role cues, check-ins, and aftercare to follow without over-scripting.", budgetNote = f && f.budgeted ? ` Prioritized the top ${M.length} established ${u ? "interests" : "activities"} and top ${I.length} curious topics for this ${scribeLengthValue}-${j} ${u ? "story" : "guide"} (selected by preference strength).` : "", q = !u ? `- Plan approximately ${scribeLengthValue} ${j}, with flexible phase pacing that adds up to that target while allowing check-ins, pauses, or stopping. ${z}${budgetNote}` : `- Target approximately ${scribeLengthValue} ${j} of story text. Return only the finished story directly as plain text. ${z}${budgetNote}`, H = [ "", `CAST, GENDER & SEXUALITY: ${A}${C}`, s ? "" : ` ${B}`, "", `RATED PREFERENCE DETAIL: ${F}`, "", `HARD-EXCLUDED LIMITS: ${_}`, u ? sxSexResearchBackgroundText(M.concat(I), o) : "" ];
+            }) ].filter(Boolean).join("  "), j = unitWord(scribeLengthValue, scribeLengthUnit), z = "concise" === scribeDetailLevel ? "Keep the document concise: short phase notes and only essential check-ins." : "detailed" === scribeDetailLevel ? "Use high detail: specific phase timing, transitions, role cues, check-ins, stop options, and aftercare steps." : "Use balanced detail: enough timing, transitions, role cues, check-ins, and aftercare to follow without over-scripting.", budgetNote = f && f.budgeted ? ` Prioritized the top ${M.length} established ${u ? "interests" : "activities"} and top ${I.length} curious topics for this ${scribeLengthValue}-${j} ${u ? "story" : "guide"} (selected by preference strength).` : "", q = !u ? `- Plan approximately ${scribeLengthValue} ${j}, with flexible phase pacing that adds up to that target while allowing check-ins, pauses, or stopping. ${z}${budgetNote}` : `- Target approximately ${scribeLengthValue} ${j} of story text. Return only the finished story directly as plain text. ${z}${budgetNote}`, H = [ "", `CAST, GENDER & SEXUALITY: ${A}${C}`, ...(counterLine ? [ counterLine ] : []), s ? "" : ` ${B}`, "", `RATED PREFERENCE DETAIL: ${F}`, "", `HARD-EXCLUDED LIMITS: ${_}`, u ? sxSexResearchBackgroundText(M.concat(I), o) : "" ];
             return { A: A, C: C, M: M, I: I, F: F, _: _, D: D, R: R, O: O, B: B, j: j, q: q, H: H };
         }
         // Story composer (refactor F1): assembles the story-mode
