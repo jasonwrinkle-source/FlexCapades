@@ -85,10 +85,11 @@
             if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castText;
             if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castText;
             scribePartnerId = 2 === t.length ? t[1] : null;
-            // Counterpoint (2026-12-02, owner ruling): reset to off on
-            // open, show the checkbox only for a two-profile discussion
-            // cast, and rewrite the cast line with the role label when
-            // on. The sync overwrites the plain cast text above.
+            // Counterpoint (2026-12-02, owner ruling; unhidden on Sex
+            // 2026-12-02): reset to off on open, show the checkbox
+            // only for a two-profile cast, and rewrite the cast line
+            // with the role label when on. The sync overwrites the
+            // plain cast text above.
             if (typeof sxSyncCounterpointField === "function") sxSyncCounterpointField(!0);
             const a = t.filter(e => vt[e]).length > 1, l = e.byId("generateScribePrompt"), c = e.byId("scribeLengthUnit");
             const opField = e.byId("scribeOperationField");

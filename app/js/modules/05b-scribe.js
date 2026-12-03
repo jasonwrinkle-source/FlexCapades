@@ -696,22 +696,24 @@
         // implied. It is a label only — Counterpoint is not a fifth
         // operation; the four operations are unchanged.
         function sxCounterpointSuffix(id) {
-            return scribeCounterpoint && sxScribeIsDiscussion() && scribePartnerId && id === scribePartnerId ? " (counter-profile)" : "";
+            return scribeCounterpoint && scribePartnerId && id === scribePartnerId ? " (counter-profile)" : "";
         }
         function sxCounterpointCastText(ids) {
             return ids.filter(e => vt[e]).map(e => sxCastNameText(e) + sxCounterpointSuffix(e)).join(" + ");
         }
         // Show the Counterpoint checkbox only for a two-profile
-        // discussion cast (the only cast a counter-profile indaba can
-        // run on); otherwise hide it and switch the mode off. When
-        // reset is passed (dialog open) the box starts unchecked.
+        // cast (the only cast a counter-profile indaba can run on),
+        // on any skin — discussion and Sex alike (2026-12-02, owner
+        // ruling: unhide on Sex); otherwise hide it and switch the
+        // mode off. When reset is passed (dialog open) the box
+        // starts unchecked.
         // Also rewrites the dialog cast line with the role label and
         // wires the checkbox (property assignment, so re-wiring is
         // idempotent and never stacks handlers).
         function sxSyncCounterpointField(reset) {
             const field = e.byId("scribeCounterpointField"), box = e.byId("scribeCounterpoint");
             const ids = (scribeCastIds || []).filter(e => vt[e]);
-            const show = 2 === ids.length && sxScribeIsDiscussion();
+            const show = 2 === ids.length;
             if (!show) scribeCounterpoint = !1;
             if (field) field.hidden = !show;
             if (box) {
