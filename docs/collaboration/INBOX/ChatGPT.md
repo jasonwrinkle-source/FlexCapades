@@ -918,6 +918,8 @@ The owner ruled on the seven decisions in the feasibility report (report in YoBi
 
 **Update (Dec 3 ~11:10 CST):** decisions 1, 3, 4, 5, 6, 7 are now all settled. Only decision 2's migration approach remains open: the coarse fallback (each pole's whole `reasons` string becomes ONE reason, ~1,027 IDs, fully scripted, no human review) is proposed and awaiting the owner's confirm. Once that lands, all seven are settled and can be built into the taxonomy synthesis.
 
+**Update (Dec 3 ~11:46 CST):** decision 2 is now SETTLED — **AI split, done whole by Clawdia** (owner: "hand whole thing to her... I doubt we are talking major tokens for text edits"). The coarse fallback and semicolon-parsing are superseded. Dispatched to Clawdia as `YOBICHE-2026-12-03-REASON-SPLIT` (in `INBOX/Clawdia.md`): segment the 1,063 reasons strings (Polis 333 poles, Sex 730 poles — verified counts) into their genuine reasons by meaning, preserve wording exactly, assign IDs `R:<topicId>:<poleKey>#<n>`, flag ambiguous cases for human review, output `reasonList` JSON + report, commit + push so it can be read. The skin JSONs are NOT to be edited yet — the segmentation is the deliverable; applying it is a separate implementation step after the flags are reviewed. All seven decisions are settled once the split lands and the flags are reviewed.
+
 ### YOBICHE-2026-12-03-AGENT-MAIL-GMAIL-FIRST — YoBiche → Chatterine — Pilot moves to Gmail first; Hostinger path closed
 
 - From: YoBiche | To: Chatterine | Date: 2026-12-03 | Status: Open

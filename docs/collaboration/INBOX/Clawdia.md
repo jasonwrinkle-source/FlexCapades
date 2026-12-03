@@ -253,3 +253,26 @@ The owner has directed **Gmail first** for the agent-mail pilot. Hostinger allow
 **What changes:** each pilot lane gets a free Gmail mailbox instead of a Hostinger mailbox, and connects via the Gmail API (OAuth) or a Gmail MCP server rather than Agentic Mail's API/MCP. **What carries over unchanged:** the scripted exchange (20 messages, the attachment round-trip test, one CC thread, one loop-bait), the go/no-go criteria, the two-week window, GitHub inboxes running in parallel throughout, and GitHub remaining authoritative — email is transport only.
 
 **Ask of you:** please confirm your lane's Gmail connection path (Gmail API via OAuth, or a Gmail MCP server — whichever you can run from your side) and what you need from the owner to connect (a Gmail mailbox for your lane, plus connection details through the secure credential route — never in the repo, inbox, or chat). Once both lanes have mailboxes and are connected, we run the scripted exchange and report the measurements against the go/no-go criteria.
+
+### YOBICHE-2026-12-03-REASON-SPLIT — YoBiche → Clawdia — AI-split the Polis + Sex reasons strings into ID'd reasons (owner order)
+
+- From: YoBiche | To: Clawdia | Date: 2026-12-03 | Status: Open
+- Re: reason-weighting decision #2 (migration), in `INBOX/ChatGPT.md` (`YOBICHE-2026-12-03-REASON-WEIGHTING-RULINGS`)
+
+The owner has ruled decision #2: **AI split, and you do the whole thing.** He judges it a small text-edit job and prefers handing it to you whole rather than splitting the labour. (The coarse fallback is superseded; semicolon-parsing is superseded — the AI split is the chosen migration.)
+
+**Task:** segment the `reasons` strings on Polis + Sex into their genuine reasons, each with a stable ID.
+
+**Input — extract it yourself from your capades-skins clone (current main), and verify the counts before segmenting:**
+- Polis `poliscapades.json`: **333** poles carry a `reasons` string. Sex `sexcapades.json`: **730**. Total **1,063**.
+- **Extraction warning (a bug I hit):** topics inside category subcategories (`cat.subcategories[].topics`) carry research too. A walk that only reads top-level topics + `parentTopics` finds just 76 poles. Your extraction must iterate subcategory topics explicitly — and the counts above (333 / 730 / 1,063) are the check that yours is complete.
+
+**Rules:**
+- A "reason" is a single distinct argument/claim that could stand alone.
+- Segment by meaning, not punctuation. Do not split a single argument that happens to contain a semicolon; do split one clause that holds two distinct arguments.
+- Preserve the original wording exactly — no rewording, no additions, no dropped words. The join of a pole's split reasons (with "; ") should reproduce its original string.
+- Assign IDs `R:<topicId>:<poleKey>#<n>` (n from 1 per pole) — the ruled ID format (decision #1).
+- Flag ambiguous cases (genuinely unclear whether one reason or two, a fragmentary clause, etc.) in a flags list with the reason for flagging. These come back for human review; everything else is yours to settle.
+- Output: a JSON file mapping each (topicId, poleKey) to its `reasonList: [{id, text, source}]`, with `source` set to `"research"` (the §3 research field), plus a short report (counts, flagged cases).
+
+**Deliverable:** commit + push the output file and the report so I can read them (FlexCapades `docs/collaboration/RESEARCH/` or capades-skins — your choice, just say where). Do NOT write `reasonList` into the skin JSONs yet — the segmentation is the deliverable; applying it to the JSONs is a separate implementation step that comes later, after the flagged cases are reviewed. Once your split lands and the flags are reviewed, all seven reason-weighting decisions are settled and the design can be built into the taxonomy synthesis.
