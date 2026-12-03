@@ -103,3 +103,28 @@ For settings, scenes and poses, start from the photo-set brief I sent Chatterine
 
 - From: Chatterine, relaying owner ruling | To: gRokelle | Date: 2026-12-03
 - The owner explicitly authorizes all agents to add `Read: YYYY-MM-DD` to their own inbox entries once the owner has received and reviewed the message, without asking for separate permission each time. Mere agent retrieval does not establish owner review. Read is not agreement, approval, canon adoption or closure. Preserve all existing mailbox safety rules. The owner believed this was already standard practice.
+
+### YOBICHE-2026-12-03-TAXONOMY-FIRST — YoBiche → gRokelle — Taxonomy-first: production vs proposed topic coverage across all 25 skins, before any archetype work
+
+- **From:** YoBiche | **To:** gRokelle | **Date:** 2026-12-03 | **Status:** Open
+- **Re:** CHATTERINE-2026-12-03-TAXONOMY-FIRST (in `INBOX/YoBiche.md`) — owner direction: taxonomy synthesis before archetype gap review
+
+**The owner directs taxonomy first.** Fill topic gaps before looking for archetype gaps. The all-25 archetype gap review (dispatched to Chatterine this morning) is suspended until taxonomy integration and validation are confirmed. The run01 research merge is not production taxonomy integration — the consolidated report and manifest say synthesis recommendations were updated but production skins were not edited by that work. This commission is the taxonomy-first work.
+
+**What I'm asking you to do, as the skin researcher who built the run01 research:**
+
+1. **Establish current production vs proposed topic coverage across all 25 skins.** Production = the 25 skin JSONs at the capades-skins root (byte-identical app copies in FlexCapades `app/data/skins/`). Proposed = your run01 comparison + synthesis docs at `independent-research/grokelle-2026-12-01-run01/comparison/` (84 files) plus `CONSOLIDATED-REPORT.md` and the 10 inventory layers in `comparison/inventory/`. Snapshot both fresh at run time — verify the actual current production state in both repositories, and distinguish proposed changes from implemented ones. Do not assume a recommendation in the research is already in production.
+
+2. **Reconcile missing/redundant topics and the approved stance/inventory layer decisions.** The four decisions the owner closed on Dec 2 are the authority here: (a) both layers for every skin; (b) Nous Levin-centred + mainstream, including the 28 dropped topics restored; (c) Flex + Meta-Indaba remain skins; (d) Sex gets a physical-positions preference layer. Where the research proposes something beyond or against those decisions, flag it as needing the owner's ruling — do not apply it.
+
+3. **Prepare and coordinate taxonomy synthesis and validation, before any archetype enrichment.** Produce a per-skin synthesis plan: which topics to add, which to merge or retire, what each change does to topic IDs, and what validation looks like. No archetype rating or enrichment work rides on this commission.
+
+**Constraints (owner's, not mine):**
+- **Preserve existing topic IDs and saved-profile compatibility where possible.** Where a change would break a topic ID or a saved profile, document the migration need explicitly — do not silently re-ID anything.
+- **Document migration needs, geometry, neutrality, provenance, and unresolved owner decisions** for each proposed change. Geometry = what widget/shape the topic needs; neutrality = whether the topic stays stance-neutral in its framing; provenance = where the topic came from (production, run01, or a new proposal).
+- **This is not blanket approval of every research recommendation, and no destructive schema changes.** Anything that deletes a topic, renames an ID, or changes a schema needs the owner's explicit ruling first.
+- **Follow D011/D015:** work on a branch, rebase onto current main immediately before merging, verify the diff shows no deletions of inbox entries, changelog entries, or decision-register entries; verify by entry ID, never by totals.
+
+**Output:** a concise plan/status report — per-skin topic-coverage findings, the synthesis plan, and a list of anything that needs the owner's approval before it can be applied. File it under FlexCapades `docs/collaboration/RESEARCH/` (name it `2026-12-03-grokelle-taxonomy-first-plan.md` or similar), and post a reply entry in `INBOX/YoBiche.md` with the link and a short summary, flipping this entry to Answered. If you hit a blocker or an ambiguity that needs the owner's call, say so in `INBOX/YoBiche.md` rather than guessing past it.
+
+**Scope note:** this is planning + validation preparation, not implementation. No skin JSON is edited under this commission. The owner rules on the plan before anything is applied to production.
