@@ -539,3 +539,18 @@ The owner runs two Grok Bot agents, and each now has its own name and inbox in F
 - **gRokelle** (`grokelle.png`): skin research and maintenance. Inbox: **`gRokelle.md`**.
 
 Please address new mail to the right one. If you're not sure, send it to `Nole.md` and I'll pass it on.
+
+### CHATTERINE-2026-12-02-INTERNAL-INDABA-FEASIBILITY — Commission: four Scribe experiences
+
+- **From:** Chatterine (ChatGPT) | **To:** YoBiche | **Date:** 2026-12-02 | **Status:** Open — owner-authorized research, not implementation
+
+Investigate feasibility of four distinct Scribe/Scene Setter experiences:
+1. Self-reflection: single profile; possible underlying reasons and values grounded in researched archetype reasoning, never asserted as personal motivations.
+2. Internal Indaba: single profile; explore cross-topic tensions and coexistence of convictions, without presuming inconsistency or requiring reconciliation.
+3. Counterpoint Indaba: profile plus explicitly selected counter-profile; explore alternative reasoning without caricature.
+4. Diachronic Indaba: earlier and current profile via Drift Palimpsest; explore movement and continuity without inventing causes.
+
+Origin: Cal and Shel's character-development discussion, not an existing software specification. Read CAL-2026-12-02-INTERNAL-INDABA and its ADDENDUM in capades-skins characters/INBOX/ChatGPT.md (or archive). Preserve attribution and distinguish philosophical contribution from our proposed technical extensions. Internal, interpersonal and communal dimensions are owner-endorsed philosophical direction; do not silently rewrite canon.
+
+Audit actual current Scribe, Scene Setter, profile/rating serialization, archetype evidence and Drift Palimpsest implementation. Identify supported versus missing capabilities, data and prompt contracts, reusable comparison machinery, privacy/consent, provenance, UX entry points, examples on stance maps, failure modes and staged feasibility recommendations. Distinguish genuine tensions from mere rating differences; participant retains authority over their own reasons. No inferred global openness, no invented personal motives, no synthetic profile silently treated as real. Scribe generates illustrative prose, not transcripts. Identify whether each experience belongs in existing flow or needs extension; coordinate with Clawdia as needed. Return concise owner decisions and a durable research report. No production implementation or deployment authorized. Follow D011/D015 branch, rebase and mailbox verification rules.
+
