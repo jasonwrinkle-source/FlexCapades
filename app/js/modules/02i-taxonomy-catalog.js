@@ -32,5 +32,19 @@
                     (sub.parentTopics || []).forEach(register);
                 });
             });
+            /* Skin-registry merge (2026-12-02, FIX 2): the 02b catalog
+               is empty (Phase 5), so the h walk above registers nothing
+               for the active skin — give_receive topics never reached
+               We, and sxWidgetConfig fell back to generic
+               "give"/"receive". The skin loader publishes the active
+               skin's give/receive labels as window.__SX_ROLE_LABELS
+               when it registers widgets; merge them into We here. This
+               runs at init (registry not yet set: no-op) and from
+               __SX_SKIN_LAYOUT_SYNC after every skin load. */
+            const __sxRL = (typeof window !== "undefined" && window.__SX_ROLE_LABELS) || null;
+            if (__sxRL && "object" === typeof __sxRL) Object.keys(__sxRL).forEach(id => {
+                const v = __sxRL[id];
+                if (Array.isArray(v) && v.length >= 2 && v[0] && v[1]) We[id] = [ v[0], v[1] ];
+            });
         }
         sxSyncRoleLabels();

@@ -23,7 +23,13 @@
         function sxIsOutlineRated(e, t) {
             const n = sxDecodeTopicStance(e, t);
             const keys = (n.keys && Array.isArray(n.keys)) ? n.keys : [ "give", "receive" ];
-            return !!keys.some(k => Boolean(n[k + "Known"])) || !!Boolean((Qe[t] || {})[e]) || !!Boolean((Je[t] || {})[e]) || Boolean((et[t] || {})[e]);
+            // Owner ruling 2026-12-02: a topic counts as rated when ANY
+            // flank is rated, a flag is set, or a note is present. The
+            // per-pole Known flags come from ADVOCACY only (receptivity
+            // is not promoted into the line), so a receptivity-only
+            // rating was previously invisible here; the flank flags
+            // and the notes map close that gap.
+            return !!keys.some(k => Boolean(n[k + "Known"])) || Boolean(n.advocacyKnown) || Boolean(n.receptivityKnown) || !!Boolean((Qe[t] || {})[e]) || !!Boolean((Je[t] || {})[e]) || Boolean((et[t] || {})[e]) || (typeof tt !== "undefined" && Boolean((tt[t] || {})[e] && (tt[t][e] || []).length));
         }
         function sxOutlineRatedCounts(e, t = null) {
             const n = function(e) {

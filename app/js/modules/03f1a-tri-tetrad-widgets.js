@@ -296,6 +296,16 @@
                 }
             }
             if (!skipSync) sxSyncMarkRatings(topicId);
+            // Header-ring repaint (2026-12-02, FIX 4): dual-triangle
+            // writes persist via sxPersistAdvocacyReceptivity, which
+            // never requests a map paint, so the header Charted ring
+            // kept a stale dasharray after a centre rating even though
+            // the write and the computation were correct. (Classic
+            // triangles already paint via sxStorePolygon.) Request the
+            // same release-time repaint the cross-slider path gets.
+            // Gated on !skipSync so mid-drag writes (which pass
+            // skipSync) do not paint on every pointer move.
+            if (!skipSync && !isClassic && typeof sxRequestMapPaint === "function") sxRequestMapPaint();
         }
 
         function sxClearTriRatings(topicId) {

@@ -275,6 +275,7 @@
     var readings = {};
     var research = {};
     var topicGlyphs = {};
+    var roleLabels = {};
     var count = 0;
     data.categories.forEach(function (cat) {
       var all = (cat.topics || []).concat(cat.parentTopics || []);
@@ -284,6 +285,13 @@
       all.forEach(function (t) {
         var wc = widgetConfig(t);
         if (wc) widgets[t.id] = wc;
+        /* Role labels (2026-12-02, FIX 2): give_receive topics carry
+           their own give/receive labels (e.g. Flogging "flogs" /
+           "is flogged") but widgetConfig returns null for them, so they
+           never reach __SX_SKIN_WIDGETS and sxWidgetConfig falls back
+           to generic "give"/"receive". Publish them here so
+           sxSyncRoleLabels can merge them into the We role-label map. */
+        if (t.type === "give_receive" && t.give_label && t.receive_label && t.id) roleLabels[t.id] = [t.give_label, t.receive_label];
         if (t.glyph) {
           var gEntry = t.glyphLabel ? { glyph: t.glyph, label: t.glyphLabel } : t.glyph;
           topicGlyphs[cat.name + "\0" + t.name] = gEntry;
@@ -329,6 +337,7 @@
       });
     });
     window.__SX_SKIN_WIDGETS = widgets;
+    window.__SX_ROLE_LABELS = roleLabels;
     window.__SX_SKIN_DESCRIPTIONS = desc;
     window.__SX_POLE_LINES = poleLines;
     window.__SX_METER = { default: data.meter || null, topics: meterTopics };

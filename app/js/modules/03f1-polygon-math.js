@@ -383,6 +383,12 @@
             let w0 = ((V1.y - V2.y) * (px - V2.x) + (V2.x - V1.x) * (py - V2.y)) / det;
             let w1 = ((V2.y - V0.y) * (px - V2.x) + (V0.x - V2.x) * (py - V2.y)) / det;
             let w2 = 1 - w0 - w1;
+            // 'outside' (2026-12-02, drag-off-to-unrate): true when
+            // the point lies beyond a triangle edge. A -0.05 margin
+            // (~6px) keeps edge-hugging drags from unrating on
+            // pointer jitter. Callers that only read w0/w1/w2 are
+            // unaffected by the extra field.
+            var outside = w0 < -0.05 || w1 < -0.05 || w2 < -0.05;
             w0 = Math.max(0, w0);
             w1 = Math.max(0, w1);
             w2 = Math.max(0, w2);
@@ -394,7 +400,7 @@
             } else {
                 w0 = 1 / 3; w1 = 1 / 3; w2 = 1 / 3;
             }
-            return { w0, w1, w2 };
+            return { w0, w1, w2, outside };
         }
 
         function sxWrapPoleLines(ctx, text, maxWidth) {

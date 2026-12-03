@@ -489,6 +489,28 @@
                     root.dataset.dir = newDir;
                     if (typeof newGet === "function") get = newGet;
                     if (typeof newOnChange === "function") onChange = newOnChange;
+                    // Re-point reset (2026-12-02, FIX 3): this slider
+                    // pair is re-used across topics, so a topic change
+                    // must cancel any in-progress drag from the previous
+                    // topic and clear the dragging/off-end classes.
+                    // Otherwise render() below can leave the previous
+                    // topic's puck/vals on screen for a flank the user
+                    // dragged there — the unrated branch's puck reset is
+                    // guarded by !dragging, and a stale drag object
+                    // would keep feeding the old flank's position.
+                    // (A drag is never in progress when a sync runs
+                    // except across a topic change, so this is a no-op
+                    // on ordinary re-renders.)
+                    if (drag) {
+                        drag = null;
+                        window.removeEventListener("pointermove", move, true);
+                        window.removeEventListener("pointerup", end, true);
+                        window.removeEventListener("pointercancel", end, true);
+                    }
+                    root.classList.remove("dragging");
+                    root.classList.remove("off-end");
+                    puck.style.filter = "";
+                    puck.style.opacity = "";
                     render();
                 }
             };

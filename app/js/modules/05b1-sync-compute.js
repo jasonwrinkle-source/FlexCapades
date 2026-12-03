@@ -429,10 +429,15 @@
             }
             const ratedE = flanks.length > 0,
                 base = ratedE ? Math.max(...flanks) : 0, flags = sxFlagSum(td);
-            const attended = ratedE || flags > 0 || td.notInterested;
+            // Owner ruling 2026-12-02: a stored rating counts as attended
+            // even at centre (0,0). td.rated is the stored-rating flag
+            // (not epsilon-gated; an all-zero vector counts). Epsilon
+            // gates score strength only (flanks/base), not attendance.
+            const hasRating = Boolean(td.rated);
+            const attended = hasRating || flags > 0 || td.hasNote || td.notInterested;
             return {
                 personal: base + flags,
-                charted: attended ? (ratedE ? 1 : 0) + flags + (!ratedE && !flags && td.notInterested ? 1 : 0) : 0,
+                charted: attended ? (hasRating ? 1 : 0) + flags + (!hasRating && !flags && (td.hasNote || td.notInterested) ? 1 : 0) : 0,
                 attended: attended
             };
         }

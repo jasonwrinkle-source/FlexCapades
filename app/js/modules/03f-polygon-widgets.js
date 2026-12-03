@@ -674,6 +674,15 @@
             const recOut = e.byId("markTriangleRecIntensityOut");
             const recCol = e.byId("markTriangleRecCol");
             const clearBtn = e.byId("markTriangleClear");
+            // Slider thumb color (2026-12-02): the R-Y-G interest scale
+            // (window.zi), not the single-hue brightness ramp. The thumb
+            // reads the intensity value (red negative, yellow 0, green
+            // positive), matching the slider track gradient; the disc
+            // (adv) vs ring (rec) glyph still distinguishes the two
+            // sliders. Falls back to the old brightness ramp if zi is
+            // unavailable. Puck colors are untouched (brightness ramp,
+            // per the 2026-11-22 ruling).
+            const sliderRYG = (v, r, g, b) => (typeof window !== "undefined" && typeof window.zi === "function") ? window.zi(v) : sxIntensityRGB(r, g, b, v);
             if (!canvas || canvas.dataset.bound) return;
             canvas.dataset.bound = "1";
             sxBindPoleHover(canvas, () => sxTriState.isDragging);
@@ -695,9 +704,23 @@
                 const px = (clientX - rect.left) * (canvas.width / rect.width);
                 const py = (clientY - rect.top) * (canvas.height / rect.height);
                 const { V0, V1, V2 } = sxGetTriVertices(canvas.width, canvas.height);
-                const { w0, w1, w2 } = sxPointToBarycentric(px, py, V0, V1, V2);
+                const bary = sxPointToBarycentric(px, py, V0, V1, V2);
+                const { w0, w1, w2 } = bary;
+                // Drag-off tracking (2026-12-02): dragging off the
+                // triangle and releasing unrates the flank.
+                sxTriState.__sxOffTriangle = !!bary.outside;
                 const isClassic = !sxDualPlacements(sxTriState.topicId);
                 const mode = isClassic ? "advocacy" : (sxTriState.mode || "advocacy");
+                // Off the triangle: do not move the puck or store
+                // anything while outside; the release handler unrates
+                // if the drag ends here.
+                if (sxTriState.__sxOffTriangle) {
+                    if (Qr) {
+                        const shapeOff = sxWidgetConfig(Qr);
+                        sxDrawTriangleWidget(canvas, shapeOff, sxTriState, sxTriState.intensity);
+                    }
+                    return;
+                }
 
                 if (mode === "receptivity") {
                     sxTriState.recW0 = w0;
@@ -711,7 +734,7 @@
                             if (recOut) recOut.textContent = "70";
                         }
                     }
-                    if (recSlider) recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, sxTriState.recIntensity));
+                    if (recSlider) recSlider.style.setProperty("--rec-color", sliderRYG(sxTriState.recIntensity, 56, 189, 248));
                 } else {
                     sxTriState.w0 = w0;
                     sxTriState.w1 = w1;
@@ -721,7 +744,7 @@
                         if (advSlider) advSlider.value = "70";
                         if (advOut) advOut.textContent = "70";
                     }
-                    if (advSlider) advSlider.style.setProperty("--adv-color", sxIntensityRGB(255, 255, 255, sxTriState.intensity));
+                    if (advSlider) advSlider.style.setProperty("--adv-color", sliderRYG(sxTriState.intensity, 255, 255, 255));
                 }
 
                 if (Qr) {
@@ -777,7 +800,14 @@
                     sxTriState.isDragging = !1;
                     try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { __sxErrLog("03f-polygon-widgets:673", ignore); }
                     if (sxTriState.__sxApplyRaf) { cancelAnimationFrame(sxTriState.__sxApplyRaf); sxTriState.__sxApplyRaf = 0; }
-                    if (Qr) sxApplyTriRatings(Qr);
+                    // Releasing off the triangle unrates that flank
+                    // (2026-12-02); otherwise the drag's final
+                    // position is applied as before.
+                    if (Qr) {
+                        if (sxTriState.__sxOffTriangle) sxClearTriRatings(Qr);
+                        else sxApplyTriRatings(Qr);
+                    }
+                    sxTriState.__sxOffTriangle = !1;
                 }
             };
             canvas.addEventListener("pointerup", stopDrag);
@@ -817,7 +847,7 @@
                     sxTriState.recIntensity = Math.max(-400, Math.min(400, Math.round(current + step)));
                     if (recSlider) {
                         recSlider.value = String(Math.round(sxTriState.recIntensity));
-                        recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, sxTriState.recIntensity));
+                        recSlider.style.setProperty("--rec-color", sliderRYG(sxTriState.recIntensity, 56, 189, 248));
                     }
                     if (recOut) recOut.textContent = String(Math.round(sxTriState.recIntensity));
                     setMode("receptivity");
@@ -827,7 +857,7 @@
                     sxTriState.intensity = Math.max(-400, Math.min(400, Math.round(current + step)));
                     if (advSlider) {
                         advSlider.value = String(Math.round(sxTriState.intensity));
-                        advSlider.style.setProperty("--adv-color", sxIntensityRGB(255, 255, 255, sxTriState.intensity));
+                        advSlider.style.setProperty("--adv-color", sliderRYG(sxTriState.intensity, 255, 255, 255));
                     }
                     if (advOut) advOut.textContent = String(Math.round(sxTriState.intensity));
                     setMode("advocacy");
@@ -846,7 +876,7 @@
                     setMode("advocacy");
                     sxTriState.intensity = Math.max(-400, Math.min(400, Math.round(Number(advSlider.value) || 0)));
                     if (advOut) advOut.textContent = String(Math.round(sxTriState.intensity));
-                    advSlider.style.setProperty("--adv-color", sxIntensityRGB(255, 255, 255, sxTriState.intensity));
+                    advSlider.style.setProperty("--adv-color", sliderRYG(sxTriState.intensity, 255, 255, 255));
                     if (Qr) {
                         sxPersistIntensity(Qr, sxTriState.intensity);
                         const shape = sxWidgetConfig(Qr);
@@ -864,7 +894,7 @@
                     if (!sxTriState.recRated) sxTriState.recRated = true;
                     sxTriState.recIntensity = Math.max(-400, Math.min(400, Math.round(Number(recSlider.value) || 0)));
                     if (recOut) recOut.textContent = String(Math.round(sxTriState.recIntensity));
-                    recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, sxTriState.recIntensity));
+                    recSlider.style.setProperty("--rec-color", sliderRYG(sxTriState.recIntensity, 56, 189, 248));
                     if (Qr) {
                         const shape = sxWidgetConfig(Qr);
                         sxDrawTriangleWidget(canvas, shape, sxTriState, sxTriState.intensity);

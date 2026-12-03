@@ -28,9 +28,23 @@
                 const px = (clientX - rect.left) * (canvas.width / rect.width);
                 const py = (clientY - rect.top) * (canvas.height / rect.height);
                 const sq = sxGetCompassSquare(canvas.width, canvas.height);
+                // Drag-off tracking (2026-12-02): dragging off the
+                // square and releasing unrates the flank.
+                const offSquare = px < sq.x0 - 14 || px > sq.x1 + 14 || py < sq.y0 - 14 || py > sq.y1 + 14;
+                sxCompassState.__sxOffSquare = offSquare;
                 const { u, v } = sxCompassPointToUV(px, py, sq);
                 const isClassic = !sxDualPlacements(sxCompassState.topicId);
                 const mode = isClassic ? "advocacy" : (sxCompassState.mode || "advocacy");
+                // Off the square: do not move the puck or store
+                // anything while outside; the release handler unrates
+                // if the drag ends here.
+                if (offSquare) {
+                    if (Qr) {
+                        const shapeOff = sxWidgetConfig(Qr);
+                        sxDrawCompassWidget(canvas, shapeOff, sxCompassState);
+                    }
+                    return;
+                }
 
                 if (mode === "receptivity") {
                     sxCompassState.recU = u;
@@ -94,7 +108,14 @@
                 if (sxCompassState.isDragging) {
                     sxCompassState.isDragging = !1;
                     try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { __sxErrLog("03f1b-compass-pentad-widgets:96", ignore); }
-                    if (Qr) sxApplyCompassRatings(Qr);
+                    // Releasing off the square unrates that flank
+                    // (2026-12-02); otherwise the drag's final
+                    // position is applied as before.
+                    if (Qr) {
+                        if (sxCompassState.__sxOffSquare) sxClearCompassRatings(Qr);
+                        else sxApplyCompassRatings(Qr);
+                    }
+                    sxCompassState.__sxOffSquare = !1;
                 }
             };
             canvas.addEventListener("pointerup", stopDrag);

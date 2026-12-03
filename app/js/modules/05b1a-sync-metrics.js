@@ -315,7 +315,11 @@
                 notInterested: Boolean(sxAnnoScope(profile, id, meta, "notinterested")),
                 favorite: Boolean(sxAnnoScope(profile, id, meta, "favorite")),
                 fantasyScope: sxFlagScope(profile.fantasyOnly, id, meta),
-                triedScope: sxFlagScope(profile.alreadyTried, id, meta)
+                triedScope: sxFlagScope(profile.alreadyTried, id, meta),
+                // Owner ruling 2026-12-02: a note alone counts the topic
+                // as rated (Charted's attended gate). Notes live in the
+                // shared tt map, keyed by profile id then topic id.
+                hasNote: Boolean((tt[profile?.id] || {})[id] && (tt[profile.id][id] || []).length)
             };
         }
         function sxStance(value, known, T) {

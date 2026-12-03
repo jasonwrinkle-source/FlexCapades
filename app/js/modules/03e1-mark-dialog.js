@@ -45,7 +45,22 @@
                 });
             }
             var host = e.byId("markCrossSliderHost");
-            if (!host || host.dataset.bound) return;
+            // Self-healing bind (2026-12-02, FIX 2 + FIX 3): the bind
+            // guard used to be the host's dataset.bound flag alone, but
+            // that flag (a DOM attribute) can outlive the sxCrossPlacard
+            // registry (a JS variable) — bound set, registry null — and
+            // then every sxSyncCrossSliderPlacard early-returns, so the
+            // placard never re-points its labels or values on a topic
+            // change (stale "Give"/"Receive" labels; a dragged flank's
+            // values leak onto the next topic). If the registry is null,
+            // drop any orphaned sliders and re-bind cleanly. When the
+            // registry is set, this is the same early return as before.
+            if (!host) return;
+            if (host.dataset.bound && sxCrossPlacard) return;
+            if (!sxCrossPlacard) {
+                host.innerHTML = "";
+                delete host.dataset.bound;
+            }
             host.dataset.bound = "1";
             var fl = sxCrossPlacardFlanks();
             var first = sxCreateCrossSlider({ dir: fl[0], get: () => sxCrossPlacardState(fl[0]), onChange: v => sxCrossPlacardWrite(fl[0], v), onRelease: () => sxCrossPlacardRelease() });

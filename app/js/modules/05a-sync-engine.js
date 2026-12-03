@@ -370,6 +370,26 @@
                     if (wrapEl) wrapEl.hidden = true;
                 } else {
                     if (wrapEl) wrapEl.hidden = false;
+                    // Onboarding ladder (2026-12-02): render the LIVE Guided
+                    // Ladder phases (Greedy Orthogonal First Ladder, Branch
+                    // Round-Robin Core/Deeper, Full Map) with their real
+                    // cumulative topic counts and times for this skin,
+                    // replacing the stale hardcoded 54-topic example.
+                    try {
+                        var ladderOl = e.byId("horizonOnboardingLadder");
+                        var guided = (typeof window.__SX_GUIDED_LADDER === "function") ? window.__SX_GUIDED_LADDER() : null;
+                        var phases = (guided && guided.phases) || [];
+                        if (ladderOl && phases.length) {
+                            var methodByKey = { first: "Greedy Orthogonal", core: "Branch Round-Robin · 3/category", deeper: "Branch Round-Robin · 6/category" };
+                            var ladderHtml = "";
+                            phases.forEach(function(p) {
+                                var method = methodByKey[p.key];
+                                var label = p.shortLabel + (method ? " · " + method : "");
+                                ladderHtml += '<li><span aria-hidden="true" class="horizon-ladder-rung"></span><strong>' + sxEscapeHtmlText(label) + '</strong><span>' + Number(p.cumEnd || 0) + ' topics · ~' + Number(p.cumMinutes || 0) + ' min</span></li>';
+                            });
+                            ladderOl.innerHTML = ladderHtml;
+                        }
+                    } catch (err) { __sxErrLog("horizon-ladder", err); }
                     o && n(o, '<p style="font-size:12px;opacity:0.7;">Loading community stats...</p>');
                     sxOpenModalDialog(t);
                     (function(){ try { return fetch("/hosted/api/completion.php?skin=" + encodeURIComponent(activeSkin), { signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : void 0 }); } catch(e) { return Promise.reject(e); } })().then(function(e) {
