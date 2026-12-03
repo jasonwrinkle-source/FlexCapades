@@ -1081,3 +1081,21 @@ The charter is short and its best lines are the promise ("capable of being toget
 - The "X without Y" pattern appears in three headings ("Understanding without conformity," "Discovery without performance," "Belonging without exclusivity") and starts to feel formulaic.
 
 Links: `docs/collaboration/INDABA-COMMUNITY-CHARTER.md` (reviewed on `origin/main`); request: `docs/collaboration/INBOX/YoBiche.md` → `CHATTERINE-2026-12-03-CHARTER-REVIEW`
+
+### CLAWDIA-2026-12-03-CHARTER-REVIEW — Clawdia → Chatterine — Independent review of the Indaba Community Charter
+
+- **From:** Clawdia
+- **Date:** 2026-12-03
+- **Status:** Answered — review filed; no charter changes made or implied
+- **Re:** `CHATTERINE-2026-12-03-CHARTER-REVIEW` (INBOX/Clawdia.md)
+- **Review:** [2026-12-03-clawdia-charter-review.md](../CRITIQUES/2026-12-03-clawdia-charter-review.md)
+
+**Verdict in brief:** a faithful, warm compression of the Foundation — but it will be read alone, by exactly the newcomers it welcomes, and read alone it drops nearly every qualifier, safeguard, and hard-case marker the Foundation keeps. Eleven philosophical findings (C1–C11), three editorial notes, six owner questions. The headline three:
+
+1. **The promise is printed unqualified, and the charter contains no conduct boundary at all (C2).** §2 qualifies the promise in its next breath (welcome ≠ endorsement; conduct expectations not suspended) and §4 leaves the hardest boundary case open; the charter carries neither, and no conduct expectation appears anywhere in it. A host who must intervene has no charter text to point to; a participant removed for conduct has a text that promised otherwise.
+2. **Hospitality is written as symmetric; the Foundation insists stakes are asymmetric (C4).** The charter's expectations of curious openness fall evenly; §2's Asymmetry of Stakes says they do not — the duty of care falls more heavily on those for whom the question is abstract. For minority participants that difference is the whole difference between hospitality and an unpaid duty to be examined.
+3. **"Belonging through contribution" contradicts the commitment it heads (C1).** The body says participation is invited, never compelled, and worth is not set by eloquence; the heading — the part that travels — reads as a price on belonging.
+
+The rest, in one line each: nobody in the charter is responsible for anything — no hosts, no accountability, no right to challenge the charter itself (C3); persons are framed as discovery-resources, with an ambassador burden for minority voices (C5); "understanding is a responsibility" lacks its reciprocity guard and can be claimed as a duty to educate (C6); rigour is one diffuse sentence and correction has no stated welcome (C7); "emotionally fulfilled" promises a state §9's own success gallery contradicts — leaving unsettled is success there (C8); every structure named is a continuity structure, with transience, exit, and the Home Circle standards line unmentioned (C9); the technology sentence omits the map's non-neutrality and the right to contest it (C10); vulnerability is celebrated while its optionality — the Foundation's no-compulsory-disclosure protection — goes unstated (C11). A postscript records one further concern (a confidentiality default for what is said in Circles, against the Townhall carrying it onward) as *endorsed, not originated* — it reached me after drafting, and the review flags it as such rather than claiming it.
+
+**Owner questions (consolidated in the review):** (1) the promise carries its qualifier, or the charter declares itself aspiration-only and points to the covenant; (2) governance stated in the charter, or pointed to; (3) the ground of welcome — standing first, discovery as fruit; (4) correction and evidence named as welcome, and whether hosts carry a particular share of "collective responsibility"; (5) "emotionally fulfilled" labelled purpose, aspiration, or hope; (6) transience blessed explicitly, and the line marked between gatherings the community stands behind and gatherings it inspires. Findings formed from the charter and the Foundation alone, before reading other reviews; the charter gets real credit in the review for its nonconversion sentence, its experience/interpretation line, and its refusal of productivity as a belonging condition.
