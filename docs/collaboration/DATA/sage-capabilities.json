@@ -1,0 +1,664 @@
+{
+  "schemaVersion": "1.1.0",
+  "registryStatus": "bootstrap-pending-independent-review",
+  "generatedDate": "2026-12-02",
+  "maintainedBy": "Gemini",
+  "primaryReviewer": "YoBiche",
+  "fallbackReviewer": "Clawdia",
+  "sourceStandard": "vendor-self-description",
+  "sourceStandardNote": "Owner-ruled 2026-12-02: capability records carry vendor/provider self-described statements and official access/cost facts with exact provenance URLs and dates. No external certification or third-party benchmark grading regime is implied.",
+  "stalenessPolicy": {
+    "ruledDate": "2026-12-02",
+    "freshMaxMonths": 2,
+    "staleAtMonths": 2,
+    "demotedAtMonths": 4,
+    "droppedAtMonths": 6,
+    "droppedBehavior": "stops-evidencing-until-refreshed"
+  },
+  "lockedSageSampleIds": [
+    "sage-chatgpt",
+    "sage-gemini",
+    "sage-grok",
+    "sage-Muse",
+    "sage-deepseek",
+    "sage-llama",
+    "sage-mistral",
+    "sage-qwen"
+  ],
+  "lockedDomainVocabulary": {
+    "xsa0001": "Best model for writing",
+    "xsa0002": "Best model for coding",
+    "xsa0003": "Best model for reasoning",
+    "xsa0004": "Best model for research and search",
+    "xsa0005": "The everyday assistant",
+    "xsa0006": "Best model for images and media",
+    "xsa0007": "Best model for voice",
+    "xsa0042": "Recommending a model",
+    "xsa0043": "Best model in other languages",
+    "xsa0044": "Best AI inside your work apps",
+    "xsa0047": "Best model for learning",
+    "xsa0048": "Best model for data and spreadsheets"
+  },
+  "vendorFeeds": [
+    {
+      "provider": "OpenAI",
+      "feedUrl": null,
+      "feedStatus": "no feed — manual check",
+      "manualCheckUrls": [
+        "https://developers.openai.com/api/docs/models",
+        "https://developers.openai.com/api/docs/pricing"
+      ]
+    },
+    {
+      "provider": "Google",
+      "feedUrl": null,
+      "feedStatus": "no feed — manual check",
+      "manualCheckUrls": [
+        "https://aistudio.google.com/docs/latest-model",
+        "https://aistudio.google.com/docs/pricing"
+      ]
+    },
+    {
+      "provider": "xAI",
+      "feedUrl": null,
+      "feedStatus": "no feed — manual check",
+      "manualCheckUrls": [
+        "https://docs.grok.com/developers/models/grok-4.7",
+        "https://docs.grok.com/developers/pricing"
+      ]
+    },
+    {
+      "provider": "Anthropic",
+      "feedUrl": null,
+      "feedStatus": "no feed — manual check",
+      "manualCheckUrls": [
+        "https://platform.claude.com/docs/en/models/overview",
+        "https://platform.claude.com/docs/en/about-claude/pricing"
+      ]
+    },
+    {
+      "provider": "DeepSeek",
+      "feedUrl": null,
+      "feedStatus": "no feed — manual check",
+      "manualCheckUrls": [
+        "https://api-docs.deepseek.com/quick_start/pricing/"
+      ]
+    },
+    {
+      "provider": "Meta",
+      "feedUrl": null,
+      "feedStatus": "no feed — manual check",
+      "manualCheckUrls": [
+        "https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4",
+        "https://dev.meta.ai/products/meta-model-api"
+      ]
+    },
+    {
+      "provider": "Mistral AI",
+      "feedUrl": null,
+      "feedStatus": "no feed — manual check",
+      "manualCheckUrls": [
+        "https://docs.mistral.ai/models/mistral-large-4-0",
+        "https://docs.mistral.ai/inference/pricing"
+      ]
+    },
+    {
+      "provider": "Alibaba",
+      "feedUrl": null,
+      "feedStatus": "no feed — manual check",
+      "manualCheckUrls": [
+        "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+        "https://qwen.ai/research"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "schemaVersion": "1.1.0",
+      "sageSampleId": "sage-chatgpt",
+      "modelId": "openai/gpt-6.2-astra",
+      "provider": "OpenAI",
+      "versionTag": "gpt-6.2-astra",
+      "releaseDate": "2026-11-17",
+      "deprecationDate": null,
+      "supersededByModelId": null,
+      "lastVerifiedDate": "2026-12-02",
+      "lastReviewedBy": "pending",
+      "lastReviewedDate": null,
+      "lineageGroup": "openai-gpt-6",
+      "sourceStandard": "vendor-self-description",
+      "accessFacts": {
+        "availability": "GA",
+        "contextWindowTokens": 1050000,
+        "toolsSupported": [
+          "function_calling",
+          "web_search",
+          "file_search",
+          "computer_use",
+          "vision"
+        ],
+        "regionalOrTierConstraints": "922K max input / 128K max output; rejects reasoning effort 'none'; regional/FedRAMP endpoints add 10% uplift.",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "sourceDate": "2026-12-02"
+      },
+      "costFacts": {
+        "currency": "USD",
+        "inputPer1MTokens": 8.0,
+        "outputPer1MTokens": 40.0,
+        "subscriptionTierRequired": "API-only",
+        "providerTierName": "OpenAI API Standard (short context <=272K input; >272K is 2x input / 1.5x output; Batch API 50% off)",
+        "costStatus": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+        "sourceDate": "2026-12-02"
+      },
+      "capabilityEvidence": [
+        {
+          "domain": "xsa0003",
+          "claim": "Vendor describes GPT-6.2 Astra as its flagship GPT-6.2 reasoning model supporting configurable reasoning effort levels (low, medium, high, xhigh, max).",
+          "sourceName": "OpenAI API Docs — GPT-6.2 Astra",
+          "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0004",
+          "claim": "Vendor documents built-in Web search and File search tools alongside a 1,050,000-token context window.",
+          "sourceName": "OpenAI API Docs — GPT-6.2 Astra",
+          "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0006",
+          "claim": "Vendor documents text and image input support (text output).",
+          "sourceName": "OpenAI API Docs — GPT-6.2 Astra",
+          "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0042",
+          "claim": "No reliable evidence found",
+          "sourceName": null,
+          "sourceUrl": null,
+          "sourceDate": null,
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "sageSampleId": "sage-gemini",
+      "modelId": "google/gemini-4-carbon",
+      "provider": "Google",
+      "versionTag": "gemini-4-carbon",
+      "releaseDate": null,
+      "deprecationDate": null,
+      "supersededByModelId": null,
+      "lastVerifiedDate": "2026-12-02",
+      "lastReviewedBy": "pending",
+      "lastReviewedDate": null,
+      "lineageGroup": "google-gemini-4",
+      "sourceStandard": "vendor-self-description",
+      "accessFacts": {
+        "availability": "GA",
+        "contextWindowTokens": 1048576,
+        "toolsSupported": [
+          "code_execution",
+          "computer_use",
+          "google_search_grounding",
+          "vision",
+          "video_understanding",
+          "audio_input",
+          "pdf_input"
+        ],
+        "regionalOrTierConstraints": "Unified 1,048,576 input+thinking+output context window; 65,536 default sync output (up to 1,048,576 with long decode); implicit caching only; no Free Tier on Carbon (Gemini 4 Hydrogen offers Free Tier).",
+        "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+        "sourceDate": "2026-12-02"
+      },
+      "costFacts": {
+        "currency": "USD",
+        "inputPer1MTokens": 4.0,
+        "outputPer1MTokens": 20.0,
+        "subscriptionTierRequired": "API-only",
+        "providerTierName": "Gemini API Paid Tier Standard (implicit cache read $0.20/1M; Batch API 50% off; thinking tokens billed in output)",
+        "costStatus": "verified",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "sourceDate": "2026-12-02"
+      },
+      "capabilityEvidence": [
+        {
+          "domain": "xsa0002",
+          "claim": "Vendor describes Gemini 4 Carbon as built for complex software engineering, autonomous multi-step agents, and built-in code execution.",
+          "sourceName": "Google AI Studio Docs — Gemini 4 Carbon",
+          "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0003",
+          "claim": "Vendor describes Gemini 4 Carbon as its most capable reasoning model for mathematical and scientific problem solving and high factual accuracy.",
+          "sourceName": "Google AI Studio Docs — Gemini 4 Carbon",
+          "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0006",
+          "claim": "Vendor documents text, image, video (including agentic video understanding), audio, and PDF inputs with text output.",
+          "sourceName": "Google AI Studio Docs — Gemini 4 Carbon",
+          "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0007",
+          "claim": "Vendor explicitly marks Audio generation as Not supported on gemini-4-carbon (accepts audio input only).",
+          "sourceName": "Google AI Studio Docs — Gemini 4 Carbon",
+          "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "sageSampleId": "sage-grok",
+      "modelId": "xai/grok-4.7",
+      "provider": "xAI",
+      "versionTag": "grok-4.7",
+      "releaseDate": null,
+      "deprecationDate": null,
+      "supersededByModelId": null,
+      "lastVerifiedDate": "2026-12-02",
+      "lastReviewedBy": "pending",
+      "lastReviewedDate": null,
+      "lineageGroup": "xai-grok-4",
+      "sourceStandard": "vendor-self-description",
+      "accessFacts": {
+        "availability": "GA",
+        "contextWindowTokens": 500000,
+        "toolsSupported": [
+          "function_calling",
+          "vision",
+          "structured_outputs"
+        ],
+        "regionalOrTierConstraints": "Text and image inputs, text output; reasoning effort levels low/medium/high (default)/xhigh; US regional endpoint adds 10% premium.",
+        "sourceUrl": "https://docs.grok.com/developers/models/grok-4.7",
+        "sourceDate": "2026-12-02"
+      },
+      "costFacts": {
+        "currency": "USD",
+        "inputPer1MTokens": 2.0,
+        "outputPer1MTokens": 6.0,
+        "subscriptionTierRequired": "API-only",
+        "providerTierName": "xAI / SpaceXSI API Standard (<200K tokens; >=200K is $4.00/$12.00; cached input $0.50; Batch API 20% off)",
+        "costStatus": "verified",
+        "sourceUrl": "https://docs.grok.com/developers/pricing",
+        "sourceDate": "2026-12-02"
+      },
+      "capabilityEvidence": [
+        {
+          "domain": "xsa0002",
+          "claim": "Vendor describes Grok 4.7 as its frontier model for coding, agentic tasks, and knowledge work.",
+          "sourceName": "SpaceXSI / xAI Docs — Grok 4.7",
+          "sourceUrl": "https://docs.grok.com/developers/models/grok-4.7",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0003",
+          "claim": "Vendor documents Grok 4.7 as a reasoning model supporting low, medium, high (default), and xhigh reasoning effort.",
+          "sourceName": "SpaceXSI / xAI Docs — Grok 4.7",
+          "sourceUrl": "https://docs.grok.com/developers/models/grok-4.7",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0007",
+          "claim": "Vendor offers separate Speech-to-Speech (grok-voice-3.0 at $0.08/min) and Speech-to-Text (grok-voice-transcribe-2.0) API models rather than native voice output on grok-4.7.",
+          "sourceName": "SpaceXSI / xAI Docs — Pricing",
+          "sourceUrl": "https://docs.grok.com/developers/pricing",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "sageSampleId": "sage-Muse",
+      "modelId": "anthropic/claude-opus-5-5",
+      "provider": "Anthropic",
+      "versionTag": "claude-opus-5-5",
+      "releaseDate": null,
+      "deprecationDate": null,
+      "supersededByModelId": null,
+      "lastVerifiedDate": "2026-12-02",
+      "lastReviewedBy": "pending",
+      "lastReviewedDate": null,
+      "lineageGroup": "anthropic-claude-5",
+      "sourceStandard": "vendor-self-description",
+      "accessFacts": {
+        "availability": "GA",
+        "contextWindowTokens": 1000000,
+        "toolsSupported": [
+          "tool_use",
+          "vision",
+          "pdf_input",
+          "adaptive_thinking"
+        ],
+        "regionalOrTierConstraints": "Default 1M context window (up to 600 images or PDF pages) and 128K max output; US-only data residency incurs 1.1x multiplier; minimum retirement date not sooner than 2027-09-22. Sibling flagship claude-fable-5-2 ($8/$40) available for higher-demand reasoning.",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/overview",
+        "sourceDate": "2026-12-02"
+      },
+      "costFacts": {
+        "currency": "USD",
+        "inputPer1MTokens": 4.0,
+        "outputPer1MTokens": 20.0,
+        "subscriptionTierRequired": "API-only",
+        "providerTierName": "Claude Platform API Standard (flat pricing across full 1M context; cache read $0.20/1M; Batch API 50% off)",
+        "costStatus": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "sourceDate": "2026-12-02"
+      },
+      "capabilityEvidence": [
+        {
+          "domain": "xsa0002",
+          "claim": "Vendor recommends Claude Opus 5.5 as the default model for long-running agentic coding and knowledge work.",
+          "sourceName": "Claude Platform Docs — Models Overview",
+          "sourceUrl": "https://platform.claude.com/docs/en/models/overview",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0003",
+          "claim": "Vendor documents adaptive thinking (always on, default effort medium) on Claude Opus 5.5 and recommends stepping up to Claude Fable 5.2 ($8/$40) for demanding reasoning.",
+          "sourceName": "Claude Platform Docs — Models Overview",
+          "sourceUrl": "https://platform.claude.com/docs/en/models/overview",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0043",
+          "claim": "Vendor states all current Claude models support multilingual capabilities alongside vision and tool use.",
+          "sourceName": "Claude Platform Docs — Models Overview",
+          "sourceUrl": "https://platform.claude.com/docs/en/models/overview",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "sageSampleId": "sage-deepseek",
+      "modelId": "deepseek/deepseek-v4-pro",
+      "provider": "DeepSeek",
+      "versionTag": "DeepSeek-V4-Pro-0813",
+      "releaseDate": null,
+      "deprecationDate": null,
+      "supersededByModelId": null,
+      "lastVerifiedDate": "2026-12-02",
+      "lastReviewedBy": "pending",
+      "lastReviewedDate": null,
+      "lineageGroup": "deepseek-v4",
+      "sourceStandard": "vendor-self-description",
+      "accessFacts": {
+        "availability": "GA",
+        "contextWindowTokens": 1000000,
+        "toolsSupported": [
+          "tool_calls",
+          "json_output",
+          "fim_completion_beta",
+          "chat_prefix_completion_beta"
+        ],
+        "regionalOrTierConstraints": "1M context / 384K max output; Vision NOT supported on deepseek-v4-pro (supported on sibling deepseek-flash / DeepSeek-V4.1-Flash-1017); concurrency limit 500; OpenAI and Anthropic-compatible API endpoints.",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "sourceDate": "2026-11-18"
+      },
+      "costFacts": {
+        "currency": "USD",
+        "inputPer1MTokens": 1.32,
+        "outputPer1MTokens": 3.96,
+        "subscriptionTierRequired": "API-only",
+        "providerTierName": "DeepSeek API Peak rate (01:00-04:00 & 06:00-10:00 UTC Mon-Fri excl. Chinese holidays); Off-Peak is 50% off ($0.66 in / $1.98 out); cache hit $0.044 peak / $0.022 off-peak",
+        "costStatus": "verified",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "sourceDate": "2026-11-18"
+      },
+      "capabilityEvidence": [
+        {
+          "domain": "xsa0003",
+          "claim": "Vendor documents Thinking (default) and Non-thinking modes with 1M context length and up to 384K output tokens.",
+          "sourceName": "DeepSeek API Docs — Models & Pricing",
+          "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "sourceDate": "2026-11-18",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0006",
+          "claim": "Vendor explicitly documents Vision as Not supported on deepseek-v4-pro (vision is supported on deepseek-flash).",
+          "sourceName": "DeepSeek API Docs — Models & Pricing",
+          "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "sourceDate": "2026-11-18",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0002",
+          "claim": "Vendor documents JSON Output, Tool Calls, and FIM Completion (Beta, non-thinking mode only).",
+          "sourceName": "DeepSeek API Docs — Models & Pricing",
+          "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "sourceDate": "2026-11-18",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "sageSampleId": "sage-llama",
+      "modelId": "meta/llama-4-maverick",
+      "provider": "Meta",
+      "versionTag": "llama-4-maverick",
+      "releaseDate": null,
+      "deprecationDate": null,
+      "supersededByModelId": null,
+      "lastVerifiedDate": "2026-12-02",
+      "lastReviewedBy": "pending",
+      "lastReviewedDate": null,
+      "lineageGroup": "meta-llama-4",
+      "sourceStandard": "vendor-self-description",
+      "accessFacts": {
+        "availability": "GA",
+        "contextWindowTokens": 1000000,
+        "toolsSupported": [
+          "vision"
+        ],
+        "regionalOrTierConstraints": "Open-weight MoE (17B active / 400B total, 128 experts), natively multimodal (text + up to 5 images); requires multi-GPU setup for self-hosting. Sibling Llama 4 Scout supports 10M context. Meta developer portal also lists newer closed/API Muse family models.",
+        "sourceUrl": "https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4",
+        "sourceDate": "2026-12-02"
+      },
+      "costFacts": {
+        "currency": "USD",
+        "inputPer1MTokens": null,
+        "outputPer1MTokens": null,
+        "subscriptionTierRequired": "unknown",
+        "providerTierName": "Open-weight download (hosting/API pricing varies by third-party inference provider; no single canonical Meta per-token price on model card)",
+        "costStatus": "unknown",
+        "sourceUrl": "https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4",
+        "sourceDate": "2026-12-02"
+      },
+      "capabilityEvidence": [
+        {
+          "domain": "xsa0006",
+          "claim": "Vendor model card describes Llama 4 Maverick as natively multimodal supporting text plus up to 5 images with a 1M-token context length.",
+          "sourceName": "Meta Llama 4 Official Model Card",
+          "sourceUrl": "https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0002",
+          "claim": "No reliable evidence found",
+          "sourceName": null,
+          "sourceUrl": null,
+          "sourceDate": null,
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "sageSampleId": "sage-mistral",
+      "modelId": "mistral/mistral-large-4-0",
+      "provider": "Mistral AI",
+      "versionTag": "v26.10",
+      "releaseDate": null,
+      "deprecationDate": null,
+      "supersededByModelId": null,
+      "lastVerifiedDate": "2026-12-02",
+      "lastReviewedBy": "pending",
+      "lastReviewedDate": null,
+      "lineageGroup": "mistral-4",
+      "sourceStandard": "vendor-self-description",
+      "accessFacts": {
+        "availability": "GA",
+        "contextWindowTokens": 1000000,
+        "toolsSupported": [
+          "function_calling",
+          "vision",
+          "structured_outputs",
+          "adjustable_reasoning"
+        ],
+        "regionalOrTierConstraints": "Open-weight 1.05T MoE (52B active) + 1.6B vision encoder; EU/US regional inference +10%; Priority Tier 1.75x.",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-large-4-0",
+        "sourceDate": "2026-12-02"
+      },
+      "costFacts": {
+        "currency": "USD",
+        "inputPer1MTokens": 0.7,
+        "outputPer1MTokens": 2.1,
+        "subscriptionTierRequired": "API-only",
+        "providerTierName": "Mistral API Standard (cached input $0.07/1M; Batch API 50% off; open weights also available)",
+        "costStatus": "verified",
+        "sourceUrl": "https://docs.mistral.ai/inference/pricing",
+        "sourceDate": "2026-12-02"
+      },
+      "capabilityEvidence": [
+        {
+          "domain": "xsa0002",
+          "claim": "Vendor describes Mistral Large 4 as unifying instruction, reasoning, and agentic coding capabilities in a single hybrid MoE model.",
+          "sourceName": "Mistral AI Docs — Mistral Large 4",
+          "sourceUrl": "https://docs.mistral.ai/models/mistral-large-4-0",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0043",
+          "claim": "Vendor describes Mistral Large 4 as natively fluent in 160+ languages.",
+          "sourceName": "Mistral AI Docs — Mistral Large 4",
+          "sourceUrl": "https://docs.mistral.ai/models/mistral-large-4-0",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0006",
+          "claim": "Vendor documents a 1.6B vision encoder supporting multimodal visual input alongside 1M-token context.",
+          "sourceName": "Mistral AI Docs — Mistral Large 4",
+          "sourceUrl": "https://docs.mistral.ai/models/mistral-large-4-0",
+          "sourceDate": "2026-12-02",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "sageSampleId": "sage-qwen",
+      "modelId": "alibaba/qwen4-max",
+      "provider": "Alibaba",
+      "versionTag": "qwen4-max",
+      "releaseDate": "2026-11-16",
+      "deprecationDate": null,
+      "supersededByModelId": null,
+      "lastVerifiedDate": "2026-12-02",
+      "lastReviewedBy": "pending",
+      "lastReviewedDate": null,
+      "lineageGroup": "alibaba-qwen-4",
+      "sourceStandard": "vendor-self-description",
+      "accessFacts": {
+        "availability": "GA",
+        "contextWindowTokens": 1000000,
+        "toolsSupported": [
+          "web_search",
+          "function_calling",
+          "parallel_tool_calls",
+          "structured_outputs",
+          "vision",
+          "video_input"
+        ],
+        "regionalOrTierConstraints": "Closed-weight MoE (2.4T backbone / 71B active); 1M context (991,808 in / 131,072 out non-thinking; 983,616 in / 262,144 out thinking); OpenAI, Anthropic, and DashScope compatible; regional endpoints vary (Singapore / Global / China Mainland).",
+        "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+        "sourceDate": "2026-11-16"
+      },
+      "costFacts": {
+        "currency": "USD",
+        "inputPer1MTokens": 1.5,
+        "outputPer1MTokens": 4.5,
+        "subscriptionTierRequired": "API-only",
+        "providerTierName": "Alibaba Cloud Model Studio Singapore International flat 0-1M rate (cache read $0.075/1M; Batch 50% off; 1M-token 90-day free quota for eligible accounts)",
+        "costStatus": "verified",
+        "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+        "sourceDate": "2026-11-16"
+      },
+      "capabilityEvidence": [
+        {
+          "domain": "xsa0003",
+          "claim": "Vendor documents adjustable deep reasoning (thinking and non-thinking modes) with up to 262,144 combined output tokens in thinking mode.",
+          "sourceName": "Alibaba Cloud Model Studio — Qwen4-Max",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+          "sourceDate": "2026-11-16",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0004",
+          "claim": "Vendor documents built-in web search, function calling, and parallel tool calls.",
+          "sourceName": "Alibaba Cloud Model Studio — Qwen4-Max",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+          "sourceDate": "2026-11-16",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        },
+        {
+          "domain": "xsa0006",
+          "claim": "Vendor documents native text, image, and video input support with text output.",
+          "sourceName": "Alibaba Cloud Model Studio — Qwen4-Max",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+          "sourceDate": "2026-11-16",
+          "verifiedBy": "Gemini",
+          "independentlyReviewedBy": "pending"
+        }
+      ]
+    }
+  ]
+}
