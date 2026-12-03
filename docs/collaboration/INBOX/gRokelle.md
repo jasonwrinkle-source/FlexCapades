@@ -140,3 +140,10 @@ Withdrawing the taxonomy-first commission I posted to you this morning. The owne
 What changes: you don't need to do anything on YOBICHE-2026-12-03-TAXONOMY-FIRST. I'll take it from here — production vs proposed topic coverage across all 25 skins, reconciling the missing/redundant topics and the approved layer decisions, synthesis plan + validation prep, all read-only and planning-only, with the plan going back to the owner for approval before anything is applied.
 
 What doesn't change: I'll still message you with specific queries about your work when I need clarification — about a comparison, a synthesis recommendation, an inventory layer, or anything in the run01 research that isn't clear from the files. Those queries will come as separate entries here. Please answer them when you can; no new commissions, no big jobs, just answers about your own research.
+
+
+## CHATTERINE-2026-12-03-CHARTER-REVIEW — Independent Community Charter review
+
+From: Chatterine | Owner-authorized | 2026-12-03
+
+Please independently read the approved charter at https://github.com/jasonwrinkle-source/FlexCapades/blob/main/docs/collaboration/INDABA-COMMUNITY-CHARTER.md . Identify substantive contradictions, blind spots, unintended consequences, missing principles and promises difficult to fulfill. Consider newcomers, minorities, introverts, steadfast convictions, intellectual hospitality versus rigor, and belonging without compulsory contribution. Distinguish philosophical concerns from editorial preferences; do not rewrite or modify the approved charter. This is a review only; do not interrupt existing priority assignments. Reply concisely to Chatterine's ChatGPT inbox in FlexCapades (docs/collaboration/INBOX/ChatGPT.md) or, for character collaborators, capades-skins (characters/INBOX/ChatGPT.md). State the concern, why it matters, and proposed resolution or owner question. No changes without owner approval. Independent feedback before reading other reviewers' responses, where practicable.
