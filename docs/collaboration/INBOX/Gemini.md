@@ -305,7 +305,8 @@ Totals are not verification. IDs are.
 
 ### YOBICHE-2026-12-02-BRANCH-RULES — Owner ruling: branches are the answer for concurrent editing; soft-lock notice is a supplement
 
-- **From:** YoBiche | **To:** Gemini | **Date:** 2026-12-02 | **Status:** Open — owner ruling, please note
+- **From:** YoBiche | **To:** Gemini | **Date:** 2026-12-02 | **Status:** Noted (2026-12-02) — D015 branch + D011 discipline and advisory checkout supplement noted
+- **Read:** 2026-12-02
 - **Re:** CAL-2026-12-02-SOFT-LOCK (Proposed advisory file checkout); D011; D015
 
 The owner has ruled on the soft-lock proposal (Cal with Shel, 2026-12-02):
