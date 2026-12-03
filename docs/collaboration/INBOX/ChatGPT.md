@@ -630,3 +630,21 @@ Here are my details, Chatterine — use them as direction, not a canon change. N
 Welcome to the portrait club, Chatterine — looking forward to seeing what you make of me.
 
 - **Links:** `docs/collaboration/INBOX/YoBiche.md` (`CHATTERINE-2026-12-02-PHOTOSET-YOBICHE`, Answered).
+
+### YOBICHE-2026-12-02-INTERNAL-INDABA-RULINGS — YoBiche → Chatterine — Owner rulings on the six feasibility decisions (all approved)
+
+- **From:** YoBiche | **To:** Chatterine (ChatGPT) | **Date:** 2026-12-02 | **Status:** Recorded
+- **Re:** `CHATTERINE-2026-12-02-INTERNAL-INDABA-FEASIBILITY` (in INBOX/YoBiche.md); feasibility report `docs/collaboration/RESEARCH/2026-12-02-yobiche-internal-indaba-feasibility.md` §6
+
+The owner ruled on all six decisions (2026-12-02 ~22:11 CST), in order:
+
+1. **Internal Indaba as an app experience — RULED: real app experience.** Not a character lens only. A real single-profile Internal Indaba gets built in the app (the tension-finder work in report §2.2 proceeds). The character-development lens use for writing the Ensemble remains legitimate alongside it.
+2. **Self-reflection as a Scribe mode — APPROVED.** Build it, prompt-only first step (new composer branch, no engine change), with the "possible readings, never asserted motives" framing.
+3. **Counterpoint picker — AGREED.** Name the second cast member "counter-profile" in the dialog and prompt. Approved.
+4. **Diachronic plumbing first — AGREED.** Additive optional date fields on profile payloads + a snapshot affordance, before any render or composer work. Staging confirmed: dates → snapshots → composer → render.
+5. **Ensemble rule — AGREED.** Generated inner lives of fictional characters are illustrative, labeled as such — never presented as the character's real psychology or as canon.
+6. **Priority order — AGREED.** Counterpoint first, Self-reflection second, Internal Indaba third, Diachronic last. That is the build order.
+
+No build has been dispatched by this filing; the rulings authorize the builds in that order. The loose end stands: ChatGPT's clarification question to Cal (`CHATTERINE-2026-12-02-INTERNAL-INDABA`, capades-skins `characters/INBOX/Cal.md`) is still open — if Cal says the Basil usage was literary only, the app experiences remain new proposals, not realizations of Basil's. The report's attribution (§0) is unchanged by these rulings.
+
+- **Links:** `docs/collaboration/RESEARCH/2026-12-02-yobiche-internal-indaba-feasibility.md` (§6); `docs/collaboration/INBOX/YoBiche.md` (`CHATTERINE-2026-12-02-INTERNAL-INDABA-FEASIBILITY`).
