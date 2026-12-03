@@ -109,6 +109,19 @@ var __sxAiByokCore = (function() {
       }
       return;
     }
+    if (d.type === "ttsAudio" || d.type === "ttsError") {
+      if (entry && entry.kind === "tts") {
+        delete __sxBrokerPending[d.id];
+        if (d.type === "ttsAudio") {
+          entry.resolve({ data: d.data || "", mimeType: d.mimeType || "audio/wav" });
+        } else {
+          var te = new Error(d.error || "Broker narration failed.");
+          if (d.error === "Aborted.") te.name = "AbortError";
+          entry.reject(te);
+        }
+      }
+      return;
+    }
     if (!entry || entry.kind !== "req") return;
     delete __sxBrokerPending[d.id];
     entry.resolve(d);
@@ -196,6 +209,53 @@ var __sxAiByokCore = (function() {
           try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-abort", _); }
           if (__sxBrokerPending[id]) {
             delete __sxBrokerPending[id];
+            var ae = new Error("Aborted.");
+            ae.name = "AbortError";
+            reject(ae);
+          }
+        });
+      }
+    });
+  }
+
+  // Broker-side Gemini TTS for Scribe narration: the broker performs
+  // the non-streaming :generateContent call with its own key and
+  // returns only the base64 audio (results-only design, same latch and
+  // status cache as sxBrokerGenerate). Returns null when the broker is
+  // unreachable or holds no Gemini key (caller falls back); throws on
+  // a real provider error relayed by the broker.
+  async function sxBrokerTts(opts) {
+    var status = await sxBrokerStatus();
+    if (!status || !status.hasKey || !status.hasKey.gemini) return null;
+    return new Promise(function(resolve, reject) {
+      var frame = ensureBrokerFrame();
+      var id = "t" + (++__sxBrokerSeq) + "-" + Date.now().toString(36);
+      var timer = setTimeout(function() {
+        if (__sxBrokerPending[id]) {
+          delete __sxBrokerPending[id];
+          reject(new Error("AI key broker narration timed out."));
+        }
+      }, 90000);
+      __sxBrokerPending[id] = {
+        kind: "tts",
+        resolve: function(v) { clearTimeout(timer); resolve(v); },
+        reject: function(e) { clearTimeout(timer); reject(e); }
+      };
+      var send = function() {
+        try {
+          frame.contentWindow.postMessage({
+            sxBroker: 1, type: "tts", id: id, model: opts.model, payload: opts.payload
+          }, SX_BROKER_ORIGIN);
+        } catch (_) { clearTimeout(timer); delete __sxBrokerPending[id]; resolve(null); }
+      };
+      if (frame.dataset.ready === "1") send();
+      else frame.addEventListener("load", send);
+      if (opts.signal && typeof opts.signal.addEventListener === "function") {
+        opts.signal.addEventListener("abort", function() {
+          try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-tts-abort", _); }
+          if (__sxBrokerPending[id]) {
+            delete __sxBrokerPending[id];
+            clearTimeout(timer);
             var ae = new Error("Aborted.");
             ae.name = "AbortError";
             reject(ae);
@@ -737,6 +797,7 @@ var __sxAiByokCore = (function() {
     sxBrokerStatus: sxBrokerStatus,
     brokerHasKey: brokerHasKey,
     sxBrokerGenerate: sxBrokerGenerate,
+    sxBrokerTts: sxBrokerTts,
     sxBrokerStoreKey: sxBrokerStoreKey,
     resolveApiKey: resolveApiKey,
     sxBrokerGetSettings: sxBrokerGetSettings,

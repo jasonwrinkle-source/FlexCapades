@@ -16,6 +16,11 @@
  *      useGeminiSystemInstruction}                 -> {type:'chunk', id, text}*
  *                                                      {type:'done', id, hitTokenLimit, safety}
  *                                                      {type:'genError', id, error}
+ *   {sxBroker:1, type:'tts', id, model, payload}    -> {type:'ttsAudio', id, data, mimeType}
+ *                                                      {type:'ttsError', id, error}
+ *        (payload is the client's Gemini TTS generateContent body; the
+ *         broker performs the non-streaming :generateContent call with
+ *         its own Gemini key and returns only the base64 audio)
  *   {sxBroker:1, type:'abort', id}                  -> (aborts that generate)
  *   {sxBroker:1, type:'storeKey', id, provider, key}-> {type:'keyStored', id, provider}
  *   {sxBroker:1, type:'settings'}                   -> {type:'settings', settings}
@@ -105,6 +110,19 @@
     if (hits.length >= RATE_LIMIT) { rateHits[origin] = hits; return false; }
     hits.push(now);
     rateHits[origin] = hits;
+    return true;
+  }
+
+  // Narration makes one broker call per spoken chunk, so TTS gets its
+  // own, larger bucket instead of the generate bucket above.
+  var TTS_RATE_LIMIT = 240;     // narration requests per origin per window
+  var ttsRateHits = {};         // origin -> [timestamps]
+  function ttsRateOk(origin) {
+    var now = Date.now();
+    var hits = (ttsRateHits[origin] || []).filter(function(t) { return now - t < RATE_WINDOW_MS; });
+    if (hits.length >= TTS_RATE_LIMIT) { ttsRateHits[origin] = hits; return false; }
+    hits.push(now);
+    ttsRateHits[origin] = hits;
     return true;
   }
 
@@ -231,6 +249,63 @@
     }
   }
 
+  // Gemini TTS for Scribe narration: the client sends the generateContent
+  // body it built (contents + AUDIO speechConfig + safety settings); the
+  // broker performs the non-streaming call with its own key and returns
+  // only the base64 audio — the key and the audio request never cross
+  // back (results-only, same as generate).
+  async function performTts(d, origin, reply) {
+    var key = getKey('gemini');
+    if (!key) { reply({ type: 'ttsError', id: d.id, error: 'The broker holds no Gemini key.' }); return; }
+    if (!d.model || !d.payload || typeof d.payload !== 'object') { reply({ type: 'ttsError', id: d.id, error: 'bad-request' }); return; }
+    var controller = new AbortController();
+    inflight[d.id] = controller;
+    try {
+      var url = GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(d.model) + ':generateContent';
+      var resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify(d.payload),
+        signal: controller.signal
+      });
+      if (resp.status === 401 || resp.status === 404) {
+        resp = await fetch(url + '?key=' + encodeURIComponent(key), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(d.payload),
+          signal: controller.signal
+        });
+      }
+      if (!resp.ok) {
+        var tErr = null;
+        try { tErr = await resp.json(); } catch (e) { /* non-JSON error */ }
+        throw new Error((tErr && tErr.error && tErr.error.message) || ('HTTP ' + resp.status));
+      }
+      var result = await resp.json();
+      var audioPart = null;
+      var parts = result && result.candidates && result.candidates[0] && result.candidates[0].content && result.candidates[0].content.parts;
+      if (parts) {
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].inlineData && parts[i].inlineData.data) { audioPart = parts[i].inlineData; break; }
+        }
+      }
+      if (!audioPart) {
+        var reason = '';
+        var cand = result && result.candidates && result.candidates[0];
+        if (cand && cand.finishReason && cand.finishReason !== 'STOP') reason = ' (finish reason: ' + cand.finishReason + ')';
+        else if (result && result.promptFeedback && result.promptFeedback.blockReason) reason = ' (blocked: ' + result.promptFeedback.blockReason + ')';
+        throw new Error('No audio returned by the model.' + reason);
+      }
+      logUse({ t: new Date().toISOString(), origin: origin, kind: 'tts', provider: 'gemini', model: d.model || null, served: true });
+      reply({ type: 'ttsAudio', id: d.id, data: audioPart.data, mimeType: audioPart.mimeType || 'audio/wav' });
+    } catch (err) {
+      logUse({ t: new Date().toISOString(), origin: origin, kind: 'tts', provider: 'gemini', model: d.model || null, served: false });
+      reply({ type: 'ttsError', id: d.id, error: (err && err.name === 'AbortError') ? 'Aborted.' : String((err && err.message) || err) });
+    } finally {
+      delete inflight[d.id];
+    }
+  }
+
   window.addEventListener('message', function(event) {
     if (ALLOWLIST.indexOf(event.origin) === -1) return;   // strangers get silence
     var d = event.data;
@@ -246,6 +321,12 @@
     if (d.type === 'abort') {
       var ctl = inflight[d.id];
       if (ctl) { try { ctl.abort(); } catch (e) { /* already done */ } }
+      return;
+    }
+
+    if (d.type === 'tts') {
+      if (!ttsRateOk(event.origin)) { reply({ type: 'ttsError', error: 'rate-limited' }); return; }
+      performTts(d, event.origin, reply);
       return;
     }
 

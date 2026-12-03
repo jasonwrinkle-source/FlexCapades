@@ -111,6 +111,19 @@ var __sxAiByokCore = (function() {
       }
       return;
     }
+    if (d.type === "ttsAudio" || d.type === "ttsError") {
+      if (entry && entry.kind === "tts") {
+        delete __sxBrokerPending[d.id];
+        if (d.type === "ttsAudio") {
+          entry.resolve({ data: d.data || "", mimeType: d.mimeType || "audio/wav" });
+        } else {
+          var te = new Error(d.error || "Broker narration failed.");
+          if (d.error === "Aborted.") te.name = "AbortError";
+          entry.reject(te);
+        }
+      }
+      return;
+    }
     if (!entry || entry.kind !== "req") return;
     delete __sxBrokerPending[d.id];
     entry.resolve(d);
@@ -198,6 +211,53 @@ var __sxAiByokCore = (function() {
           try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-abort", _); }
           if (__sxBrokerPending[id]) {
             delete __sxBrokerPending[id];
+            var ae = new Error("Aborted.");
+            ae.name = "AbortError";
+            reject(ae);
+          }
+        });
+      }
+    });
+  }
+
+  // Broker-side Gemini TTS for Scribe narration: the broker performs
+  // the non-streaming :generateContent call with its own key and
+  // returns only the base64 audio (results-only design, same latch and
+  // status cache as sxBrokerGenerate). Returns null when the broker is
+  // unreachable or holds no Gemini key (caller falls back); throws on
+  // a real provider error relayed by the broker.
+  async function sxBrokerTts(opts) {
+    var status = await sxBrokerStatus();
+    if (!status || !status.hasKey || !status.hasKey.gemini) return null;
+    return new Promise(function(resolve, reject) {
+      var frame = ensureBrokerFrame();
+      var id = "t" + (++__sxBrokerSeq) + "-" + Date.now().toString(36);
+      var timer = setTimeout(function() {
+        if (__sxBrokerPending[id]) {
+          delete __sxBrokerPending[id];
+          reject(new Error("AI key broker narration timed out."));
+        }
+      }, 90000);
+      __sxBrokerPending[id] = {
+        kind: "tts",
+        resolve: function(v) { clearTimeout(timer); resolve(v); },
+        reject: function(e) { clearTimeout(timer); reject(e); }
+      };
+      var send = function() {
+        try {
+          frame.contentWindow.postMessage({
+            sxBroker: 1, type: "tts", id: id, model: opts.model, payload: opts.payload
+          }, SX_BROKER_ORIGIN);
+        } catch (_) { clearTimeout(timer); delete __sxBrokerPending[id]; resolve(null); }
+      };
+      if (frame.dataset.ready === "1") send();
+      else frame.addEventListener("load", send);
+      if (opts.signal && typeof opts.signal.addEventListener === "function") {
+        opts.signal.addEventListener("abort", function() {
+          try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-tts-abort", _); }
+          if (__sxBrokerPending[id]) {
+            delete __sxBrokerPending[id];
+            clearTimeout(timer);
             var ae = new Error("Aborted.");
             ae.name = "AbortError";
             reject(ae);
@@ -739,6 +799,7 @@ var __sxAiByokCore = (function() {
     sxBrokerStatus: sxBrokerStatus,
     brokerHasKey: brokerHasKey,
     sxBrokerGenerate: sxBrokerGenerate,
+    sxBrokerTts: sxBrokerTts,
     sxBrokerStoreKey: sxBrokerStoreKey,
     resolveApiKey: resolveApiKey,
     sxBrokerGetSettings: sxBrokerGetSettings,
@@ -1366,6 +1427,22 @@ __sxInit(function initScribeTtsNarration() {
     });
   }
 
+  // Labelled output (Phase 1.5): opt-in, default off. When on, the
+  // Scribe prompt (05b2 finisher) asks for speaker-labelled turns and
+  // sxParseNarrationScript splits on label lines, so attribution is
+  // deterministic instead of heuristic. When off, nothing changes.
+  var labelledOutputToggle = document.getElementById("scribeLabelledOutput");
+  function sxLabelledOutputOn() {
+    try { return "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (_) { __sxErrLog("10d-narration-labelled:read", _); }
+    return false;
+  }
+  if (labelledOutputToggle) {
+    try { labelledOutputToggle.checked = sxLabelledOutputOn(); } catch (_) { __sxErrLog("10d-narration-labelled:init", _); }
+    labelledOutputToggle.addEventListener("change", function() {
+      try { localStorage.setItem("sx_scribe_labelled_output", labelledOutputToggle.checked ? "1" : "0"); } catch (_) { __sxErrLog("10d-narration-labelled:save", _); }
+    });
+  }
+
   var browserUtterance = null;
   var audioAbortController = null;
 
@@ -1376,6 +1453,7 @@ __sxInit(function initScribeTtsNarration() {
   var narratePlaybackMode = null; // "webaudio" | "audioel" | "browser"
   var narrateGenToken = 0;
   var liveNarrator = null;
+  var livePendingStart = null; // broker-route live start awaiting the broker status check
 
   function narrateCloseAudioCtx() {
     if (narrateAudioCtx) {
@@ -1649,7 +1727,38 @@ __sxInit(function initScribeTtsNarration() {
     return bytes;
   }
 
+  // Narration route: with a local Gemini key (panel field or this
+  // origin's stored key) narration drives the direct streaming path
+  // exactly as before. With no local key it rides the AI key broker
+  // instead, mirroring text generation in 10b: the broker performs
+  // the non-streaming :generateContent call with its own key and
+  // returns only the audio. The entry points (Play button, cast
+  // audition, live session) set narrateBrokerRoute before any
+  // transport call; the transport helpers below branch on it.
+  var narrateBrokerRoute = false;
+
+  async function sxBrokerNarrationAvailable() {
+    try {
+      if (!core || typeof core.sxBrokerStatus !== "function") return false;
+      var st = await core.sxBrokerStatus();
+      return !!(st && st.hasKey && st.hasKey.gemini);
+    } catch (_) { __sxErrLog("10d-narration:broker-status", _); }
+    return false;
+  }
+
+  // One TTS clip through the broker: resolves to {bytes, mimeType}.
+  // Throws when the broker cannot serve (unreachable, provider error,
+  // no audio) so callers keep their existing fallback behaviour; a
+  // null result (broker holds no Gemini key) throws the same way.
+  async function narrateBrokerAudio(modelName, payload, signal) {
+    if (!core || typeof core.sxBrokerTts !== "function") throw new Error("AI key broker unavailable.");
+    var res = await core.sxBrokerTts({ model: modelName, payload: payload, signal: signal });
+    if (!res || !res.data) throw new Error("AI key broker returned no audio.");
+    return { bytes: narrateBase64ToBytes(res.data), mimeType: res.mimeType || "audio/wav" };
+  }
+
   async function narrateStreamGeminiAudio(streamEndpoint, payload, signal, myToken, apiKey) {
+    if (narrateBrokerRoute) throw new Error("Broker narration uses single requests, not streaming.");
     var resp = await core.sxGeminiFetch(streamEndpoint, apiKey, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1724,7 +1833,40 @@ __sxInit(function initScribeTtsNarration() {
     return played;
   }
 
+  // Play one clip's raw audio bytes through the audio element (the
+  // unary path's playback). Shared by the direct unary call and the
+  // broker route, which returns the same inlineData bytes.
+  async function narratePlayAudioBytes(bytes, mimeType) {
+    var isAlreadyWav = bytes.length >= 12 &&
+      bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+      bytes[8] === 0x57 && bytes[9] === 0x41 && bytes[10] === 0x56 && bytes[11] === 0x45;
+
+    var audioBlob;
+    if (isAlreadyWav) {
+      audioBlob = new Blob([bytes], { type: "audio/wav" });
+    } else if (mimeType.indexOf("pcm") !== -1 || mimeType.indexOf("audio/L16") !== -1 || mimeType.indexOf("raw") !== -1) {
+      audioBlob = pcmToWavBlob(bytes, 24000);
+    } else if (mimeType.indexOf("wav") !== -1) {
+      audioBlob = new Blob([bytes], { type: "audio/wav" });
+    } else {
+      audioBlob = pcmToWavBlob(bytes, 24000);
+    }
+    var audioUrl = URL.createObjectURL(audioBlob);
+    if (audioPlayer) {
+      audioPlayer.src = audioUrl;
+      audioPlayer.playbackRate = getNarrateSpeed();
+      audioPlayer.hidden = false;
+      await audioPlayer.play();
+    }
+    narratePlaybackMode = "audioel";
+    return true;
+  }
+
   async function narratePlayGeminiUnary(audioEndpoint, payload, signal, modelName, apiKey) {
+    if (narrateBrokerRoute) {
+      var brokerClip = await narrateBrokerAudio(modelName, payload, signal);
+      return narratePlayAudioBytes(brokerClip.bytes, brokerClip.mimeType);
+    }
     var resp = await core.sxGeminiFetch(audioEndpoint, apiKey, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1762,29 +1904,7 @@ __sxInit(function initScribeTtsNarration() {
     }
     var bytes = narrateBase64ToBytes(audioPart.data);
     var mimeType = audioPart.mimeType || "audio/wav";
-    var isAlreadyWav = bytes.length >= 12 &&
-      bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
-      bytes[8] === 0x57 && bytes[9] === 0x41 && bytes[10] === 0x56 && bytes[11] === 0x45;
-
-    var audioBlob;
-    if (isAlreadyWav) {
-      audioBlob = new Blob([bytes], { type: "audio/wav" });
-    } else if (mimeType.indexOf("pcm") !== -1 || mimeType.indexOf("audio/L16") !== -1 || mimeType.indexOf("raw") !== -1) {
-      audioBlob = pcmToWavBlob(bytes, 24000);
-    } else if (mimeType.indexOf("wav") !== -1) {
-      audioBlob = new Blob([bytes], { type: "audio/wav" });
-    } else {
-      audioBlob = pcmToWavBlob(bytes, 24000);
-    }
-    var audioUrl = URL.createObjectURL(audioBlob);
-    if (audioPlayer) {
-      audioPlayer.src = audioUrl;
-      audioPlayer.playbackRate = getNarrateSpeed();
-      audioPlayer.hidden = false;
-      await audioPlayer.play();
-    }
-    narratePlaybackMode = "audioel";
-    return true;
+    return narratePlayAudioBytes(bytes, mimeType);
   }
 
   function updateNarrateEngineUI() {
@@ -2032,6 +2152,13 @@ __sxInit(function initScribeTtsNarration() {
 
   function sxParseNarrationScript(rawText, knownNames) {
     var text = sxNormalizeQuotes(rawText || "");
+    // Labelled mode (Phase 1.5, opt-in): a label line anywhere starts a
+    // new turn, not only at a paragraph break. Split blocks on label
+    // lines so each labelled turn reaches the block-start label path
+    // below and is attributed by its label, never by heuristic.
+    if (sxLabelledOutputOn()) {
+      text = text.replace(/\n(?=[\s>*#-]*\**[A-Z][A-Za-z.'-]*(?:\s+(?:[A-Z][A-Za-z.'-]*|the|of|de|van|von)){0,3}\**\s*(?::|—|–)\s)/g, "\n\n");
+    }
     var speakers = [];
     var byKey = {};
     var usedIds = {};
@@ -2332,7 +2459,9 @@ __sxInit(function initScribeTtsNarration() {
     if (engine === "gemini") {
       var apiKey = (keyInput ? keyInput.value : "").trim();
       if (!apiKey) { try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { __sxErrLog("10d-narration-cast:audition-key", _); } }
-      if (apiKey) {
+      narrateBrokerRoute = false;
+      if (!apiKey && await sxBrokerNarrationAvailable()) narrateBrokerRoute = true;
+      if (apiKey || narrateBrokerRoute) {
         var modelEl = document.getElementById("scribeNarrateModel");
         var model = (modelEl && modelEl.value) ? modelEl.value : "gemini-2.5-flash-preview-tts";
         try {
@@ -2350,7 +2479,11 @@ __sxInit(function initScribeTtsNarration() {
   }
 
   // --- Multi-cast playback (Gemini, per-turn sequencing over the stream pipeline) ---
-  async function narrateFetchUnaryPcm(audioEndpoint, payload, signal, apiKey) {
+  async function narrateFetchUnaryPcm(audioEndpoint, payload, signal, apiKey, modelName) {
+    if (narrateBrokerRoute) {
+      var brokerClip = await narrateBrokerAudio(modelName, payload, signal);
+      return brokerClip.bytes;
+    }
     var resp = await core.sxGeminiFetch(audioEndpoint, apiKey, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -2439,7 +2572,7 @@ __sxInit(function initScribeTtsNarration() {
         } catch (streamErr) {
           if (myToken !== narrateGenToken) return;
           try {
-            var pcm = await narrateFetchUnaryPcm(audioBase + ":generateContent", payload, audioAbortController ? audioAbortController.signal : null, apiKey);
+            var pcm = await narrateFetchUnaryPcm(audioBase + ":generateContent", payload, audioAbortController ? audioAbortController.signal : null, apiKey, model);
             if (narrateQueuePcmChunk(pcm)) { chunkDone = true; modelIdx = tryIdx; }
           } catch (unaryErr) {
             if (myToken !== narrateGenToken) return;
@@ -2500,6 +2633,7 @@ __sxInit(function initScribeTtsNarration() {
   }
 
   function resetNarrationState(keepCtx) {
+    livePendingStart = null;
     if (liveNarrator) {
       try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:515", _); }
       liveNarrator = null;
@@ -2615,10 +2749,17 @@ __sxInit(function initScribeTtsNarration() {
       if (!apiKey) {
         try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { __sxErrLog("02b-scribe-tts-narration:625", _); }
       }
+      narrateBrokerRoute = false;
       if (!apiKey) {
-        alert("Please enter and save your Gemini API key above to use Gemini voice narration.");
-        if (keyInput) keyInput.focus();
-        return;
+        // No local key: ride the AI key broker, as text generation
+        // does. The alert fires only when neither route can serve.
+        if (await sxBrokerNarrationAvailable()) {
+          narrateBrokerRoute = true;
+        } else {
+          alert("Please enter and save your Gemini API key above to use Gemini voice narration.");
+          if (keyInput) keyInput.focus();
+          return;
+        }
       }
 
       var castScript = sxParseNarrationScript(text, sxKnownCastNames());
@@ -2794,7 +2935,32 @@ __sxInit(function initScribeTtsNarration() {
 
   function beginLiveSession(gemKey) {
     var narrateEng = (narrateEngine ? narrateEngine.value : "gemini") || "gemini";
-    if (narrateEng !== "gemini" || !gemKey) return false;
+    if (narrateEng !== "gemini") return false;
+    if (gemKey) {
+      narrateBrokerRoute = false;
+      return beginLiveSessionWithKey(gemKey);
+    }
+    // No local key: start on the broker route once the broker
+    // confirms it holds a Gemini key. Chunks fed meanwhile are
+    // buffered and flushed into the session when it starts; a reset
+    // (Stop) drops the pending start.
+    if (!core || typeof core.sxBrokerStatus !== "function") return false;
+    var pending = { buffer: [], finished: false };
+    livePendingStart = pending;
+    core.sxBrokerStatus().then(function(st) {
+      if (livePendingStart !== pending) return;
+      livePendingStart = null;
+      if (!st || !st.hasKey || !st.hasKey.gemini) return;
+      narrateBrokerRoute = true;
+      if (beginLiveSessionWithKey("")) {
+        pending.buffer.forEach(function(c) { feedLiveChunk(c); });
+        if (pending.finished) finishLiveSession();
+      }
+    });
+    return true;
+  }
+
+  function beginLiveSessionWithKey(gemKey) {
     resetNarrationState();
     var chosenV = (geminiVoice ? geminiVoice.value : "Aoede") || "Aoede";
     var narrModelEl = document.getElementById("scribeNarrateModel");
@@ -2815,12 +2981,15 @@ __sxInit(function initScribeTtsNarration() {
 
   function feedLiveChunk(chunk) {
     if (liveNarrator) liveNarrator.feed(chunk);
+    else if (livePendingStart) livePendingStart.buffer.push(chunk);
   }
 
   function finishLiveSession() {
     if (liveNarrator) {
       try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:825", _); }
       liveNarrator = null;
+    } else if (livePendingStart) {
+      livePendingStart.finished = true;
     }
   }
 
@@ -3225,7 +3394,7 @@ __sxInit(function initSceneSetterAi() {
       return;
     }
 
-    // Scene consent gate — PER-PROFILE (Jason, 2026-11-28, RULING): the
+    // Agreement/signature gate — PER-PROFILE (Jason, 2026-11-28, RULING): the
     // scene does not play until EACH participant has e-signed ONE OR THE
     // OTHER form — the written guide or the conversation record.
     // Moderation plans are discussions, not scenes, so the gate applies
@@ -3346,7 +3515,7 @@ __sxInit(function initSceneSetterAi() {
       }
     }
 
-    // Consent-gate hint on the scene Play buttons (per-profile): name who
+    // Signature-gate hint on the scene Play buttons (per-profile): name who
     // still needs to sign and which form each person signed, so the block
     // is never silent. Only when a written guide exists (no guide —
     // nothing to sign, no gate). Sex-only (item 64): other skins never
@@ -3787,11 +3956,17 @@ __sxInit(function initSceneSetterAi() {
   // discussion plan's timed steps are a third thing e-signed, to confirm
   // they were reviewed). Both documents are signed only at the end of
   // the conversation (see the gating below), but they attest different things.
-  // NOTE (Jason, 2026-11-28): the playback gate (all signatures before
-  // Sentinel plays the scene) was NOT his requirement — it "might be
-  // good" but was not the point. No gate is implemented here; the Play
-  // buttons are ungated. The core requirement is the e-sign covering
-  // the timings, not the gate.
+  // NOTE (Jason, 2026-11-28): in the conversation this comment first
+  // recorded, the playback gate was not the point — the core
+  // requirement was the e-sign covering the timings. The gate was then
+  // implemented under his per-profile ruling (see the agreement/
+  // signature gate at negGuideSceneUnlockState): for the Sex skin, the
+  // scene does not play until EACH participant has e-signed one or the
+  // other form. A signature attests agreement with the guide and that
+  // adequate discussion time was given — never consent to any act.
+  // Ongoing consent during play is not verifiable in code; it lives in
+  // the safeword/stop mechanism and the room, not in this gate, and the
+  // gate's existence must never be read as covering it.
   function negGuideSignatureStatement(isPlan) {
     if (isPlan) return "By signing, I confirm that adequate time was given to discuss the aspects of the dry, precise written document, and that the timings of the verbal conversation (the timed steps in this document) were gone over, following this discussion plan.";
     return setterIsModeration()
@@ -3885,7 +4060,7 @@ __sxInit(function initSceneSetterAi() {
       refreshNegGuideSignatures();
     }
   }
-  // Scene consent gate — PER-PROFILE (Jason, 2026-11-28, RULING,
+  // Agreement/signature gate — PER-PROFILE (Jason, 2026-11-28, RULING,
   // supersedes the earlier per-form OR gate): EACH participant must have
   // signed ONE OR THE OTHER form — the written guide (form 1) OR the
   // conversation record (form 2: conversation-time attestation + the
@@ -4248,6 +4423,15 @@ __sxInit(function initSceneSetterAi() {
     stmt.textContent = opts.statement;
     stmt.style.cssText = "font-size: 12px; color: #cbd5e1; margin: 0 0 10px 0;";
     container.appendChild(stmt);
+    // Signing is not consent (philosophy Ruling 10; Active Queue item
+    // 69): stated on both forms at the point of signing. A signature
+    // records agreement with the guide; consent to acts is separate,
+    // and during play it stays live, specific, and revocable through
+    // the safeword/stop mechanism — the gate never covers it.
+    var notConsent = document.createElement("p");
+    notConsent.textContent = "Signing records agreement with this guide. It is not consent to any act. Consent during play must remain live, specific, and revocable at any time, through the safewords and stop signals in the guide and in the room.";
+    notConsent.style.cssText = "font-size: 11px; color: #94a3b8; margin: 0 0 10px 0;";
+    container.appendChild(notConsent);
     if (!names.length) {
       var empty = document.createElement("p");
       empty.textContent = "Select two profiles in Scene Setter to sign.";
