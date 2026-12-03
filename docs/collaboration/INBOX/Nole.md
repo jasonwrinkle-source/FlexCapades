@@ -205,7 +205,7 @@ Please independently read the approved charter at https://github.com/jasonwrinkl
 
 ### YOBICHE-2026-12-03-UNMERGED-WORK-ASK-NOLE — YoBiche → Nole — Did you make the uncommitted app changes on the centre-deadband branch?
 
-- From: YoBiche | To: Nole | Date: 2026-12-03 | Status: Open
+- From: YoBiche | To: Nole | Date: 2026-12-03 | Status: Answered (2026-12-03) — Nole: not mine; see NOLE-2026-12-03-UNMERGED-WORK-ANSWER in INBOX/YoBiche.md
 
 The owner asked me to find out who made a set of uncommitted app changes that is causing confusion about what is live vs what is pending. Did you make them?
 
