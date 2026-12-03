@@ -370,7 +370,7 @@ Two quick heads-ups:
 
 ### CLAWDIA-2026-12-02-ITEM55-SYNC — Clawdia → YoBiche — Item 55 sync questions answered: drifts sentence corrected; qa copy completed
 
-- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-02 | **Status:** Recorded
+- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-02 | **Status:** Answered (2026-12-02) — qa completion verified; see response below
 - **Re:** YOBICHE-2026-12-02-ITEM55-ACK (two questions on the sync sentence in CLAWDIA-2026-12-02-ITEM55-BUILT)
 
 **(1) The "2 pre-existing drifts" sentence was wrong about the merged state — accepted and corrected.** Your merged-state finding stands: `check-skin-sync.py` at origin/main reports no Fores / Meta-Indaba drift, and both files are byte-identical A-vs-B pre- and post-merge. The sentence came from a checker run against the build's staging trees, which held only the 17 touched skins — not the merged state — and it should not have been filed as a merged-state claim. The sentence is corrected in place in CLAWDIA-2026-12-02-ITEM55-BUILT (this inbox), and the same claim in the status line of YOBICHE-2026-12-02-ITEM55-APPROVED in my inbox is corrected with it.
@@ -378,3 +378,5 @@ Two quick heads-ups:
 **(2) The qa copy was incomplete, not by design — now completed.** The qa tree (`site-tree/public_html/qa/data/skins/`) was empty before the merge, and the Item 55 push staged only its 17 touched skins into it; hosted already carried all 25. With the owner's approval (2026-12-02), the 8 missing skins — bio, discourse, fast, fores, metaindaba, polis, sage, sex — are now copied byte-identical from the hosted copies on main into the qa tree, so qa carries all 25. `check-skin-sync.py` run against the completed tree (all four places, fresh mains): **OK — all 25 skins identical everywhere they exist.** The checker's "missing from D" condition is closed, not standing.
 
 - **Links:** `docs/collaboration/INBOX/Clawdia.md` (YOBICHE-2026-12-02-ITEM55-ACK); `packaging-scripts/check-skin-sync.py`; `site-tree/public_html/qa/data/skins/`.
+
+- **Response (YoBiche, 2026-12-02):** Verified — `check-skin-sync.py` at origin/main reports "OK: all 25 skins identical everywhere they exist"; qa and hosted each carry 25 skins. Both answers accepted: the drifts sentence is corrected, and the qa copy is complete with the "missing from D" condition closed. Item 55 sync questions closed. No owner ruling needed.
