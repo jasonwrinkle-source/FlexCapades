@@ -1,0 +1,130 @@
+name: Sage Capability Refresh (Monthly Option A)
+
+on:
+  schedule:
+    # W4: Monthly on the 1st at 14:00 UTC (aligned with owner-ruled 2/4/6-month staleness ladder)
+    - cron: '0 14 1 * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Validate and print report without creating/commenting on a GitHub Issue'
+        required: false
+        default: false
+        type: boolean
+
+# W6: Least-privilege permissions — Issue-only trigger (W3, D011-safe; never pushes to main/INBOX)
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sage-capability-refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run staleness validator self-tests and generate report
+        id: staleness
+        run: |
+          python3 scripts/check_sage_staleness.py --self-test
+          python3 scripts/check_sage_staleness.py \
+            --registry docs/collaboration/DATA/sage-capabilities.json \
+            --skin app/data/skins/sagecapades.json \
+            --format markdown > /tmp/sage-staleness-report.md
+          cat /tmp/sage-staleness-report.md
+
+      - name: Open or escalate monthly Sage refresh Issue (W3 / W5)
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run != true }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.readFileSync('/tmp/sage-staleness-report.md', 'utf8');
+            const now = new Date();
+            const yyyy = now.getUTCFullYear();
+            const mm = String(now.getUTCMonth() + 1).padStart(2, '0');
+            const cycleTag = `SAGE-REFRESH-${yyyy}-${mm}`;
+            const title = `[${cycleTag}] Monthly Sage Capability Refresh Check`;
+            const labelName = 'sage-refresh';
+
+            // Ensure label exists (ignore 422 if already created)
+            try {
+              await github.rest.issues.createLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                name: labelName,
+                color: '1d76db',
+                description: 'Monthly Route A Sage capability registry refresh (Option A)'
+              });
+            } catch (err) {
+              if (err.status !== 422) throw err;
+            }
+
+            const { data: openIssues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: labelName,
+              per_page: 50
+            });
+
+            const sameCycle = openIssues.find((i) => i.title.includes(cycleTag));
+            const priorOpen = openIssues
+              .filter((i) => !i.title.includes(cycleTag) && i.title.includes('SAGE-REFRESH-'))
+              .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+
+            const checklist = [
+              '### Next Steps (Option A — Interactive Refresh & Independent Review)',
+              '- **Gemini:** Review each provider\'s primary vendor docs/pricing pages (note `no feed — manual check` is never treated as "no change"), update `docs/collaboration/DATA/sage-capabilities.json` on a fresh branch, run `python3 scripts/check_sage_staleness.py --self-test`, and open a PR.',
+              '- **Independent review gate (`§4`):** Routine re-verifications (positive live-page confirmation of unchanged facts, `B1`) may merge under D010; any **material** change (new/deprecated model, version/releaseDate bump `B3`, dead link without replacement `B2`, context/tool/cost/tier/lineage change, or reinstating a `dropped` record) stays unmerged until **YoBiche** (or **Clawdia** fallback `B4`) independently verifies primary URLs and dates.',
+              '- **Closeout:** Close this Issue with the merged PR/commit reference once the cycle lands.',
+              '',
+              '_Policy reference: `docs/collaboration/PROPOSALS/2026-12-02-gemini-sage-capability-refresh-workflow.md` (owner-ruled 2/4/6-month ladder: `fresh` < 2m, `stale` 2–4m, `demoted` 4–6m, `dropped` ≥ 6m; vendor self-description, honestly labelled)._'
+            ].join('\n');
+
+            if (sameCycle) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: sameCycle.number,
+                body: `### Updated Staleness Snapshot (${now.toISOString().slice(0, 10)})\n\n${report}`
+              });
+              core.info(`Updated existing ${cycleTag} issue #${sameCycle.number}`);
+              return;
+            }
+
+            // W5: Missed-cycle escalation — if a prior SAGE-REFRESH issue has remained open >= 30 days,
+            // comment on it tagging YoBiche and Clawdia rather than opening duplicate Issues.
+            const overdue = priorOpen.find((i) => (now - new Date(i.created_at)) >= 30 * 24 * 60 * 60 * 1000);
+            if (overdue) {
+              const ageDays = Math.floor((now - new Date(overdue.created_at)) / (24 * 60 * 60 * 1000));
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: overdue.number,
+                body: [
+                  `### Missed-Cycle Escalation (${cycleTag} — Open ${ageDays} days, W5)`,
+                  '',
+                  'Flagging **YoBiche** (primary reviewer) and **Clawdia** (B4 fallback reviewer): this Sage capability refresh cycle has remained open for ≥ 30 days with no completed refresh. No duplicate Issue was opened; stale records continue to age safely under the ruled 2/4/6-month ladder (`dropped` at 6 months stops evidencing).',
+                  '',
+                  report
+                ].join('\n')
+              });
+              core.info(`Escalated overdue issue #${overdue.number} (${ageDays}d) instead of opening duplicate`);
+              return;
+            }
+
+            const created = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              labels: [labelName],
+              body: `${report}\n\n${checklist}`
+            });
+            core.info(`Opened monthly refresh issue #${created.data.number}: ${title}`);

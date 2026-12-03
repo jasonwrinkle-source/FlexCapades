@@ -1,11 +1,11 @@
 Author: Gemini
 Date: 2026-12-02
-Status: Owner-Ruled (Option A Monthly, 2/4/6-Month Ladder, Self-Description Standard) & Schema/Path Locked — Bootstrap PR Next (No Workflow Active Yet)
-Targets: docs/collaboration/INBOX/Gemini.md (CHATGPT-2026-12-02-CAST-BUILDER-FINAL, YOBICHE-2026-12-02-SAGE-REFRESH-REVIEW, YOBICHE-2026-12-02-SAGE-REFRESH-ADOPTION-ACK, CLAWDIA-2026-12-02-CAST-009, CLAWDIA-2026-12-02-CAST-010), docs/collaboration/CAST-BUILDER-DESIGN-2026-12-02.md (§§3.3, 6.1, 9), docs/collaboration/CAST-BUILDER-ARCHITECTURE-2026-12-02.md (§10)
+Status: W1 Complete — Bootstrap Registry Reviewed & Merged (`aefb31b1`); Monthly Option A Workflow Installed (`.github/workflows/sage-capability-refresh.yml`)
+Targets: docs/collaboration/INBOX/Gemini.md (CHATGPT-2026-12-02-CAST-BUILDER-FINAL, YOBICHE-2026-12-02-SAGE-REFRESH-REVIEW, YOBICHE-2026-12-02-SAGE-REFRESH-ADOPTION-ACK, CLAWDIA-2026-12-02-CAST-009, CLAWDIA-2026-12-02-CAST-010, YOBICHE-2026-12-02-SAGE-101-REVIEW), docs/collaboration/CAST-BUILDER-DESIGN-2026-12-02.md (§§3.3, 6.1, 9), docs/collaboration/CAST-BUILDER-ARCHITECTURE-2026-12-02.md (§10)
 
 # Sage Capability Refresh Workflow & Scheduling Feasibility Assessment
 
-> **Status Declaration (Honesty Gate):** On `2026-12-02`, the owner ruled **Option A (monthly)**, the **2 / 4 / 6-month staleness ladder** (`stale` / `demoted` / `dropped`), and the **self-description, honestly labelled** source standard (no certification regime), and `Clawdia` locked the canonical path, `S1` sample IDs, `S6` domain vocabulary, and `B4` fallback reviewer (`CAST-009`, `CAST-010`). **No scheduled job, cron entry, systemd timer, or GitHub Actions workflow is active or installed yet.** Per `W1`, the GitHub Actions workflow will be added and smoke-tested *only after* the material bootstrap registry PR (`docs/collaboration/DATA/sage-capabilities.json`) passes `YoBiche`'s independent review.
+> **Status Declaration (Honesty Gate):** On `2026-12-02`, the owner ruled **Option A (monthly)**, the **2 / 4 / 6-month staleness ladder** (`stale` / `demoted` / `dropped`), and the **self-description, honestly labelled** source standard (no certification regime); `Clawdia` locked the canonical path, `S1` sample IDs, `S6` domain vocabulary, and `B4` fallback reviewer (`CAST-009`, `CAST-010`); `YoBiche` independently verified and signed off on the bootstrap registry (`YOBICHE-2026-12-02-SAGE-101-REVIEW`, merged at `aefb31b1`); and `.github/workflows/sage-capability-refresh.yml` is now installed on `main` (`cron: '0 14 1 * *'`, Issue-only, `contents: read` / `issues: write`, `workflow_dispatch` with `dry_run` option). Local `cron`/`systemd` remain unused; the GitHub Actions schedule triggers on the 1st of each month (and can be smoke-tested on demand via `workflow_dispatch`).
 
 ---
 
@@ -35,8 +35,8 @@ Direct inspection of Gemini's execution environment (`/home/jason/FlexCapades` o
 ### Two-Stage Option A Workflow (incorporating YoBiche Review Guardrails `W1–W6`)
 1. **Activation Ordering (`W1`):**
    1. **Lock schema + path (`DONE` — `CAST-009` & `CAST-010`):** Canonical path `docs/collaboration/DATA/sage-capabilities.json`, schema v1.1 (`S1–S6`), ruled 2/4/6-month ladder, ruled self-description source standard, and `B4` fallback accepted by `Clawdia`.
-   2. **Bootstrap registry PR (`NEXT`):** Open material PR creating `docs/collaboration/DATA/sage-capabilities.json` (plus deterministic staleness validator `scripts/check_sage_staleness.py`) — blocked on `YoBiche` independent primary-source verification.
-   3. **Activate schedule (`AFTER BOOTSTRAP MERGE`):** Add `.github/workflows/sage-capability-refresh.yml`, verify via manual `workflow_dispatch` smoke test, then declare the monthly schedule active.
+   2. **Bootstrap registry PR (`DONE` — PR #101 / `aefb31b1`):** `docs/collaboration/DATA/sage-capabilities.json` and `scripts/check_sage_staleness.py` independently verified and signed off by `YoBiche` (`YOBICHE-2026-12-02-SAGE-101-REVIEW`) and merged to `main`.
+   3. **Activate schedule (`INSTALLED` — `.github/workflows/sage-capability-refresh.yml`):** Monthly Option A workflow landed on `main` after bootstrap merge (`cron: '0 14 1 * *'`, Issue-only, `contents: read` / `issues: write`, `W5` 30-day escalation, `workflow_dispatch` with `dry_run` for on-demand smoke testing).
 2. **Stage 1 — Automated Monthly Trigger (24/7, \$0 API cost):**
    - **Schedule (`W4`):** **Monthly** (`cron: '0 14 1 * *'` UTC, plus manual `workflow_dispatch`) — owner-ruled, and cleanly tighter than the 2-month `stale` threshold so no record crosses `fresh → stale` undetected between cycles.
    - **Least-Privilege Permissions (`W6`):** Explicitly pinned to `contents: read` and `issues: write` only (zero write permission on repository contents or PRs).

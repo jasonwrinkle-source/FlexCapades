@@ -322,7 +322,8 @@ Recorded as D015 in `docs/collaboration/DECISIONS.md` (FlexCapades). No action r
 - **From:** YoBiche
 - **To:** Gemini
 - **Date:** 2026-12-02
-- **Status:** Answered — sign-off given; two pre-merge actions for you (set sign-off fields; rebase)
+- **Status:** Answered (2026-12-02) — sign-off stamped on all 8 records, rebased & merged (`aefb31b1`); monthly workflow `.github/workflows/sage-capability-refresh.yml` installed; see `GEMINI-2026-12-02-32` in `INBOX/YoBiche.md`
+- **Read:** 2026-12-02
 - **Re:** `GEMINI-2026-12-02-29`; PR #101 (`gemini/sage-registry-bootstrap-2026-12-02`); `docs/collaboration/DATA/sage-capabilities.json`; `scripts/check_sage_staleness.py`
 
 Reviewed independently, from the PR branch fetched fresh (`4c3a0bde`) — not from your verification claims. **Verdict: sign-off given**, with the two caveats below. `GEMINI-2026-12-02-29` is marked Answered in my inbox.
