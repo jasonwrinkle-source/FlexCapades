@@ -131,6 +131,7 @@ __sxInit(function initScribeTtsNarration() {
   var narratePlaybackMode = null; // "webaudio" | "audioel" | "browser"
   var narrateGenToken = 0;
   var liveNarrator = null;
+  var livePendingStart = null; // broker-route live start awaiting the broker status check
 
   function narrateCloseAudioCtx() {
     if (narrateAudioCtx) {
@@ -404,7 +405,38 @@ __sxInit(function initScribeTtsNarration() {
     return bytes;
   }
 
+  // Narration route: with a local Gemini key (panel field or this
+  // origin's stored key) narration drives the direct streaming path
+  // exactly as before. With no local key it rides the AI key broker
+  // instead, mirroring text generation in 10b: the broker performs
+  // the non-streaming :generateContent call with its own key and
+  // returns only the audio. The entry points (Play button, cast
+  // audition, live session) set narrateBrokerRoute before any
+  // transport call; the transport helpers below branch on it.
+  var narrateBrokerRoute = false;
+
+  async function sxBrokerNarrationAvailable() {
+    try {
+      if (!core || typeof core.sxBrokerStatus !== "function") return false;
+      var st = await core.sxBrokerStatus();
+      return !!(st && st.hasKey && st.hasKey.gemini);
+    } catch (_) { __sxErrLog("10d-narration:broker-status", _); }
+    return false;
+  }
+
+  // One TTS clip through the broker: resolves to {bytes, mimeType}.
+  // Throws when the broker cannot serve (unreachable, provider error,
+  // no audio) so callers keep their existing fallback behaviour; a
+  // null result (broker holds no Gemini key) throws the same way.
+  async function narrateBrokerAudio(modelName, payload, signal) {
+    if (!core || typeof core.sxBrokerTts !== "function") throw new Error("AI key broker unavailable.");
+    var res = await core.sxBrokerTts({ model: modelName, payload: payload, signal: signal });
+    if (!res || !res.data) throw new Error("AI key broker returned no audio.");
+    return { bytes: narrateBase64ToBytes(res.data), mimeType: res.mimeType || "audio/wav" };
+  }
+
   async function narrateStreamGeminiAudio(streamEndpoint, payload, signal, myToken, apiKey) {
+    if (narrateBrokerRoute) throw new Error("Broker narration uses single requests, not streaming.");
     var resp = await core.sxGeminiFetch(streamEndpoint, apiKey, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -479,7 +511,40 @@ __sxInit(function initScribeTtsNarration() {
     return played;
   }
 
+  // Play one clip's raw audio bytes through the audio element (the
+  // unary path's playback). Shared by the direct unary call and the
+  // broker route, which returns the same inlineData bytes.
+  async function narratePlayAudioBytes(bytes, mimeType) {
+    var isAlreadyWav = bytes.length >= 12 &&
+      bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+      bytes[8] === 0x57 && bytes[9] === 0x41 && bytes[10] === 0x56 && bytes[11] === 0x45;
+
+    var audioBlob;
+    if (isAlreadyWav) {
+      audioBlob = new Blob([bytes], { type: "audio/wav" });
+    } else if (mimeType.indexOf("pcm") !== -1 || mimeType.indexOf("audio/L16") !== -1 || mimeType.indexOf("raw") !== -1) {
+      audioBlob = pcmToWavBlob(bytes, 24000);
+    } else if (mimeType.indexOf("wav") !== -1) {
+      audioBlob = new Blob([bytes], { type: "audio/wav" });
+    } else {
+      audioBlob = pcmToWavBlob(bytes, 24000);
+    }
+    var audioUrl = URL.createObjectURL(audioBlob);
+    if (audioPlayer) {
+      audioPlayer.src = audioUrl;
+      audioPlayer.playbackRate = getNarrateSpeed();
+      audioPlayer.hidden = false;
+      await audioPlayer.play();
+    }
+    narratePlaybackMode = "audioel";
+    return true;
+  }
+
   async function narratePlayGeminiUnary(audioEndpoint, payload, signal, modelName, apiKey) {
+    if (narrateBrokerRoute) {
+      var brokerClip = await narrateBrokerAudio(modelName, payload, signal);
+      return narratePlayAudioBytes(brokerClip.bytes, brokerClip.mimeType);
+    }
     var resp = await core.sxGeminiFetch(audioEndpoint, apiKey, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -517,29 +582,7 @@ __sxInit(function initScribeTtsNarration() {
     }
     var bytes = narrateBase64ToBytes(audioPart.data);
     var mimeType = audioPart.mimeType || "audio/wav";
-    var isAlreadyWav = bytes.length >= 12 &&
-      bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
-      bytes[8] === 0x57 && bytes[9] === 0x41 && bytes[10] === 0x56 && bytes[11] === 0x45;
-
-    var audioBlob;
-    if (isAlreadyWav) {
-      audioBlob = new Blob([bytes], { type: "audio/wav" });
-    } else if (mimeType.indexOf("pcm") !== -1 || mimeType.indexOf("audio/L16") !== -1 || mimeType.indexOf("raw") !== -1) {
-      audioBlob = pcmToWavBlob(bytes, 24000);
-    } else if (mimeType.indexOf("wav") !== -1) {
-      audioBlob = new Blob([bytes], { type: "audio/wav" });
-    } else {
-      audioBlob = pcmToWavBlob(bytes, 24000);
-    }
-    var audioUrl = URL.createObjectURL(audioBlob);
-    if (audioPlayer) {
-      audioPlayer.src = audioUrl;
-      audioPlayer.playbackRate = getNarrateSpeed();
-      audioPlayer.hidden = false;
-      await audioPlayer.play();
-    }
-    narratePlaybackMode = "audioel";
-    return true;
+    return narratePlayAudioBytes(bytes, mimeType);
   }
 
   function updateNarrateEngineUI() {
@@ -1094,7 +1137,9 @@ __sxInit(function initScribeTtsNarration() {
     if (engine === "gemini") {
       var apiKey = (keyInput ? keyInput.value : "").trim();
       if (!apiKey) { try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { __sxErrLog("10d-narration-cast:audition-key", _); } }
-      if (apiKey) {
+      narrateBrokerRoute = false;
+      if (!apiKey && await sxBrokerNarrationAvailable()) narrateBrokerRoute = true;
+      if (apiKey || narrateBrokerRoute) {
         var modelEl = document.getElementById("scribeNarrateModel");
         var model = (modelEl && modelEl.value) ? modelEl.value : "gemini-2.5-flash-preview-tts";
         try {
@@ -1112,7 +1157,11 @@ __sxInit(function initScribeTtsNarration() {
   }
 
   // --- Multi-cast playback (Gemini, per-turn sequencing over the stream pipeline) ---
-  async function narrateFetchUnaryPcm(audioEndpoint, payload, signal, apiKey) {
+  async function narrateFetchUnaryPcm(audioEndpoint, payload, signal, apiKey, modelName) {
+    if (narrateBrokerRoute) {
+      var brokerClip = await narrateBrokerAudio(modelName, payload, signal);
+      return brokerClip.bytes;
+    }
     var resp = await core.sxGeminiFetch(audioEndpoint, apiKey, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1201,7 +1250,7 @@ __sxInit(function initScribeTtsNarration() {
         } catch (streamErr) {
           if (myToken !== narrateGenToken) return;
           try {
-            var pcm = await narrateFetchUnaryPcm(audioBase + ":generateContent", payload, audioAbortController ? audioAbortController.signal : null, apiKey);
+            var pcm = await narrateFetchUnaryPcm(audioBase + ":generateContent", payload, audioAbortController ? audioAbortController.signal : null, apiKey, model);
             if (narrateQueuePcmChunk(pcm)) { chunkDone = true; modelIdx = tryIdx; }
           } catch (unaryErr) {
             if (myToken !== narrateGenToken) return;
@@ -1262,6 +1311,7 @@ __sxInit(function initScribeTtsNarration() {
   }
 
   function resetNarrationState(keepCtx) {
+    livePendingStart = null;
     if (liveNarrator) {
       try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:515", _); }
       liveNarrator = null;
@@ -1377,10 +1427,17 @@ __sxInit(function initScribeTtsNarration() {
       if (!apiKey) {
         try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { __sxErrLog("02b-scribe-tts-narration:625", _); }
       }
+      narrateBrokerRoute = false;
       if (!apiKey) {
-        alert("Please enter and save your Gemini API key above to use Gemini voice narration.");
-        if (keyInput) keyInput.focus();
-        return;
+        // No local key: ride the AI key broker, as text generation
+        // does. The alert fires only when neither route can serve.
+        if (await sxBrokerNarrationAvailable()) {
+          narrateBrokerRoute = true;
+        } else {
+          alert("Please enter and save your Gemini API key above to use Gemini voice narration.");
+          if (keyInput) keyInput.focus();
+          return;
+        }
       }
 
       var castScript = sxParseNarrationScript(text, sxKnownCastNames());
@@ -1556,7 +1613,32 @@ __sxInit(function initScribeTtsNarration() {
 
   function beginLiveSession(gemKey) {
     var narrateEng = (narrateEngine ? narrateEngine.value : "gemini") || "gemini";
-    if (narrateEng !== "gemini" || !gemKey) return false;
+    if (narrateEng !== "gemini") return false;
+    if (gemKey) {
+      narrateBrokerRoute = false;
+      return beginLiveSessionWithKey(gemKey);
+    }
+    // No local key: start on the broker route once the broker
+    // confirms it holds a Gemini key. Chunks fed meanwhile are
+    // buffered and flushed into the session when it starts; a reset
+    // (Stop) drops the pending start.
+    if (!core || typeof core.sxBrokerStatus !== "function") return false;
+    var pending = { buffer: [], finished: false };
+    livePendingStart = pending;
+    core.sxBrokerStatus().then(function(st) {
+      if (livePendingStart !== pending) return;
+      livePendingStart = null;
+      if (!st || !st.hasKey || !st.hasKey.gemini) return;
+      narrateBrokerRoute = true;
+      if (beginLiveSessionWithKey("")) {
+        pending.buffer.forEach(function(c) { feedLiveChunk(c); });
+        if (pending.finished) finishLiveSession();
+      }
+    });
+    return true;
+  }
+
+  function beginLiveSessionWithKey(gemKey) {
     resetNarrationState();
     var chosenV = (geminiVoice ? geminiVoice.value : "Aoede") || "Aoede";
     var narrModelEl = document.getElementById("scribeNarrateModel");
@@ -1577,12 +1659,15 @@ __sxInit(function initScribeTtsNarration() {
 
   function feedLiveChunk(chunk) {
     if (liveNarrator) liveNarrator.feed(chunk);
+    else if (livePendingStart) livePendingStart.buffer.push(chunk);
   }
 
   function finishLiveSession() {
     if (liveNarrator) {
       try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:825", _); }
       liveNarrator = null;
+    } else if (livePendingStart) {
+      livePendingStart.finished = true;
     }
   }
 
