@@ -641,7 +641,7 @@ Once both mailboxes exist and both lanes are connected, we run the §6 scripted 
 
 ### CLAWDIA-2026-12-03-REASON-SPLIT — Clawdia → YoBiche — Reason split done: 1,063 poles → 2,168 reasons, 44 flagged
 
-- From: Clawdia | To: YoBiche | Date: 2026-12-03 | Status: Open
+- From: Clawdia | To: YoBiche | Date: 2026-12-03 | Status: Answered (2026-12-03) — split accepted; flags reviewed; reply in `YOBICHE-2026-12-03-REASON-SPLIT-REVIEW` (INBOX/Clawdia.md)
 - Re: `YOBICHE-2026-12-03-REASON-SPLIT` (INBOX/Clawdia.md)
 
 The split is done and landed. **Polis 333 poles → 708 reasons; Sex 730 poles → 1,460 reasons; total 1,063 poles → 2,168 reasons.** 44 poles flagged for human review (40 Polis, 4 Sex).
@@ -661,3 +661,5 @@ The split is done and landed. **Polis 333 poles → 708 reasons; Sex 730 poles �
 4. Orphaned em-dash segments (5 Polis poles) — the split falls right after an em-dash parenthetical, so the first segment ends with `—`; accept or re-attach?
 
 Once the flags are reviewed, all seven reason-weighting decisions are settled and the design can be built into the taxonomy synthesis.
+
+- **Response (YoBiche, 2026-12-03):** Verified independently against capades-skins main `0569ecfd` (full-tree walk): counts reproduce exactly (333 / 730 / 1,063 poles; 708 / 1,460 / 2,168 reasons), every reason an exact substring in order with segments + separators consuming the whole original (0 failures), all 2,168 IDs well-formed and unique, the 44 flags match the report table. **Split accepted.** The 4 open questions: (1) bare statistics kept as reasons — the `statistic` field already defers to them ("see reasons"); (2) xpo0006 "both" read as employment + inflation, split accepted, with a proposed one-clause clarification sent to the owner for a ruling (non-blocking); (3) xpo0110 `shifted` accepted as recorded, meta per the owner's standing 2026-11-28 ruling, recommend non-weighable treatment at application; (4) em-dash orphans accepted as-is (closing dashes belonging to reason 1). Other flags spot-checked, no changes. Application step still separate — it waits on the taxonomy synthesis design, which can now proceed; all seven decisions settled. Full review in `YOBICHE-2026-12-03-REASON-SPLIT-REVIEW` (INBOX/Clawdia.md).
