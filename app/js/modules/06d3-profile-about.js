@@ -226,11 +226,34 @@
                 // is 1 for identical vectors. Then rec.agreement,
                 // then give/receive diffs, then the receptivity
                 // placement similarity.
+                // Archetype advocacy strength on one topic (2026-12-02,
+                // targeted fix): how strongly the archetype holds this
+                // position, as a non-negative number. Stance topics use
+                // the advocacy flank's intensity; line / multi-pole
+                // topics use the stored intensity, else the strongest
+                // pole affinity; role topics use the strongest
+                // give/receive flank. The magnitude is used, so a
+                // strong aversion (negative advocacy) counts as
+                // defining just as a strong endorsement does — what an
+                // archetype stands against is part of its identity.
+                const archAdvocacy = (rb) => {
+                    if (!rb) return -1;
+                    if (rb.advocacyKnown && rb.advocacy && rb.advocacy.intensityKnown && Number.isFinite(Number(rb.advocacy.intensity))) return Math.abs(Number(rb.advocacy.intensity));
+                    if (rb.intensityKnown && Number.isFinite(Number(rb.intensity))) return Math.abs(Number(rb.intensity));
+                    if (rb.polesKnown && rb.poles) {
+                        let best = 0;
+                        Object.keys(rb.poles).forEach(k => { const v = Math.abs(Number(rb.poles[k]) || 0); if (v > best) best = v; });
+                        return best;
+                    }
+                    if (rb.lineKnown && Number.isFinite(Number(rb.line))) return Math.abs(Number(rb.line));
+                    if (rb.giveKnown || rb.receiveKnown) return Math.max(Math.abs(Number(rb.give) || 0), Math.abs(Number(rb.receive) || 0));
+                    return -1;
+                };
                 const identityAgreements = [];
                 const topicSims = [];
                 const pushSim = (rec, sim) => {
                     identityAgreements.push(sim);
-                    if (rec && rec.label) topicSims.push({ label: rec.label, sim: sim });
+                    if (rec && rec.label) topicSims.push({ label: rec.label, sim: sim, adv: archAdvocacy(rec.ratings && rec.ratings.b) });
                 };
                 const placementSim = (pa, pb) => {
                     if (!pa || !pb) return null;
@@ -288,11 +311,20 @@
                     const recSim = placementSim(rec.receptivityA, rec.receptivityB);
                     if (null != recSim) pushSim(rec, recSim);
                 });
-                if (!identityAgreements.length) return null;
-                const identityScore = Math.round(100 * identityAgreements.reduce((s, v) => s + v, 0) / identityAgreements.length);
-                topicSims.sort((a, b) => b.sim - a.sim || a.label.localeCompare(b.label));
-                const strongSims = topicSims.filter(x => x.sim >= 0.5);
-                const drivers = (strongSims.length ? strongSims : topicSims).slice(0, 3).map(x => x.label);
+                if (!identityAgreements.length || !topicSims.length) return null;
+                // Identity score (2026-12-02, targeted fix): rest the
+                // score on only the archetype's top-3 defining positions
+                // by advocacy — the shared topics it holds most
+                // strongly — not the mean over all shared topics. A
+                // broad archetype's mean over dozens of topics washes
+                // out differences and flattens the ranking, so the
+                // top-5 could not tell archetypes apart. Fewer than 3
+                // shared topics scores on what's there. The drivers
+                // are those defining positions, in advocacy order.
+                const byAdv = topicSims.slice().sort((a, b) => b.adv - a.adv || b.sim - a.sim || a.label.localeCompare(b.label));
+                const defining = byAdv.slice(0, 3);
+                const identityScore = Math.round(100 * defining.reduce((s, x) => s + x.sim, 0) / defining.length);
+                const drivers = defining.map(x => x.label);
                 return { key: key, name: entry.name || key, about: entry.about || "", score: identityScore, shared: shared, drivers: drivers };
             };
             // Palimpsest scoping (2026-11-22, Jason's ruling): entries
