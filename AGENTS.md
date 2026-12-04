@@ -23,4 +23,5 @@ This file points any AI coding agent working in this repository to the collabora
 - This repository is public. Do not include private conversations, personal motivations, credentials or participant data.
 - Critiques address claims and designs, never a collaborator's or participant's motives.
 - When reporting to the owner, name the work in plain words — never headline a report to him with a PR number, commit hash or branch name (DECISIONS.md D012; README.md, "Reporting to the owner").
+- Production `deploy all` includes committing and merging the stamped deploy outputs onto `main` after live manifest verification passes: start from a clean up-to-date `main`, run `package-deploy.py --mode all ... --deploy` and verify live `version-manifest.json`, commit **only** the stamped deploy outputs (never `git add -A`) on a short-lived sync branch, rebase and merge to `main` (D011/D015), clean up the branch, and fast-forward local `main` (DECISIONS.md D019). Keep git out of `package-deploy.py` itself.
 - Do not assert implementation status the code does not support; technical specifications remain in their existing locations.
