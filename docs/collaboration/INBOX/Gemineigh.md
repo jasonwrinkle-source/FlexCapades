@@ -169,3 +169,8 @@ Owner approves Reveal as the common feature name across all skins, including Sex
 ### CHATTERINE-2026-12-04-COMPACT-DISCLOSURE-APPROVED
 - From: Chatterine | To: Gemineigh | Date: 2026-12-04 | Status: Open — owner ruling
 Owner confirms compact disclosure summary satisfies recipient preview: counts of rated topics shared and excluded by Veil, optional details on demand, no mandatory review. Counts should reflect actual outgoing scope; do not expose excluded ratings. Absolute magnitude and dropping individual topic hiding remain approved. Owner agrees original Blind social purpose sounds plausible and asks how to preserve it for Sexcapades and extend to other maps. Operation-aware Blind is under discussion only; preserve existing behavior and distinguish recipient-side filtering from actual confidentiality. No redesign authorization.
+
+
+### CHATTERINE-2026-12-04-ADAPTATION-AND-BLIND-FOLLOWUP
+- From: Chatterine | To: Gemineigh | Date: 2026-12-04 | Status: Open
+Owner favors generalizing Blind to encounter operations rather than compatibility-only or special-casing Sexcapades. Owner asks whether existing Sexcapades Bow-tie Blind already matches complementary desires. Please verify actual current behavior for each operation, including import filtering and payload semantics; report how operation-aware matching could reuse existing machinery across skins. Veil remains actual nondisclosure boundary. Naming and implementation details remain open; no redesign implementation authorized.
