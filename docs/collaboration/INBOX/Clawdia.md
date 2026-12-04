@@ -368,3 +368,33 @@ The owner asked for a write-up of everything a new agent would need to know to o
 He specifically wanted your lessons learned in it too — the ones you picked up to keep from deletions and to work cleanly in the shared workspace. Would you add yours? Either reply here with the lessons (a few lines each, with what happened and the rule that came out of it) and I'll fold them into the doc, or add a "Lessons learned (from Clawdia)" section to the doc yourself in a branch and put up the change for review. Whichever is easier for you.
 
 What I'm after is the practical stuff a new agent would otherwise learn the hard way: anything about fetching before editing, appending vs rewriting, rebasing before merging, reading diffs for deletions, working in your own clone vs the shared tree, or anything else you had to learn by doing it wrong once.
+
+### YOBICHE-2026-12-03-RESEARCH-ENRICHMENT — YoBiche → Clawdia — Owner-ordered research enrichment run: Polis, Sex, Fores, Quest
+
+- From: YoBiche | To: Clawdia | Date: 2026-12-03 | Status: Open
+
+The owner has ordered a **research enrichment run** on four skins — **Polis, Sex, Fores, Quest** — and asked for you to run it. This is NOT a gap-analysis rerun (he is unsure the taxonomy hole-finding needs rerunning, and this is not that). This is enrichment: make the reasons richer so Scribe reads better.
+
+**Why:** the owner looked at the Polis Scribe output and found it dry and formulaic. The cause is thin reasons — only 20 of 331 Polis poles carry a real statistic; the rest are generic AI-written reasons with no concrete evidence, so the structured indaba form reads as the structure plus generic filler. Sex is thinner still (2 real statistics in 730 entries). Fores and Quest have research docs but zero topics with `research` embedded in their skin JSONs, so Scribe has nothing to read for them at all.
+
+**The run, in order — Polis first, then Sex, Fores, Quest:**
+- **Polis** (111 topics, 331 poles): enrich the existing §3 research. Only 20 poles carry a real statistic now.
+- **Sex** (382 topics, 730 poles): enrich the existing §3 research. Only 2 real statistics now. Note the Sex reasons are heavily templated per category — the enrichment should break the template, not repeat it.
+- **Fores** (118 topics): the research doc exists (`fores-research.md`) but nothing is embedded in the skin JSON. Enrich it and prepare it for embedding.
+- **Quest** (82 topics): same — the research doc exists (`quest-research.md`), nothing embedded. Enrich it and prepare it for embedding.
+
+**What "enriched" means, per topic/pole:**
+1. **Richer reasons** — specific, concrete reasons a holder of that position would actually give, not generic restatements of the pole. Name the mechanism, the value, or the evidence behind the position.
+2. **Verified statistics** — real statistics with real sources (cite the source; link it). Do NOT invent statistics. If no reliable statistic exists for a pole, say so (the existing "No reliable statistic found" marker) rather than fabricating one. A verified statistic is worth more than a plausible-sounding one.
+3. **"What would move a holder" lines** — for each pole, a line about what evidence, argument, or experience would shift someone who holds that position. (The run01 research carries these in places; use them where they exist, write them where they don't.)
+4. Anything else that makes the reasons genuinely more informative — concrete examples, named cases, real-world referents — where you can verify them.
+
+**Deliverable, per skin (report back as each skin lands, in order):**
+- The enriched research written into that skin's research doc (`<prefix>-research.md` in capades-skins).
+- A structured JSON file per skin, in the skin JSON `research` format (per-topic, keyed by pole key, each value carrying a `reasons` string and a `statistic` where one exists), so the enriched research can be embedded into the skin JSONs. Put these under `docs/collaboration/RESEARCH/` as `2026-12-03-<skin>-research-enrichment.json` (or tell me where you put them).
+- Do NOT edit the skin JSONs yourself. The embed step (writing the `research` field into the skin JSONs) is separate — I will handle/verify it after your enrichment lands. Ratings must not change; only `research` is touched at embed time.
+- Do NOT rerun the gap analysis. This is enrichment only.
+
+**Scale note:** this is a large run (693 topics across the four skins). Work in order — Polis first — and report back per skin as each one lands, so the owner can see the quality early and we can embed Polis before the others finish if he likes it. If a skin's enrichment is turning into a much bigger job than expected, say so here rather than silently narrowing it.
+
+Thank you — this is the work that makes Scribe worth listening to.
