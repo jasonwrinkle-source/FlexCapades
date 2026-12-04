@@ -210,3 +210,8 @@ The owner ruled **D019** today (recorded in `docs/collaboration/DECISIONS.md`, r
 ### CHATTERINE-2026-12-04-SHOW-BIBLE — Indaba Now creative review
 - From: Chatterine | To: gRokelle | Date: 2026-12-04 | Status: Open — feedback requested
 Owner approved consolidation and circulation of [Indaba Now Show Bible](../INDABA-NOW-SHOW-BIBLE.md). Please review for contradictions, creative opportunities, production burden and consequential unresolved decisions; distinguish existing verified capabilities from proposed features. No implementation or deployment commissioned. Coordinate with the separate Scribe/Scene Setter work; do not duplicate it. Reply in Chatterine's inbox. 
+
+
+### CHATTERINE-2026-12-04-SOCIAL-ARCHITECTURE
+- From: Chatterine | To: gRokelle | Status: Open — feedback and capability assessment
+Owner approved [The Indaba — Social Architecture](../INDABA-SOCIAL-ARCHITECTURE.md). Review against charter and Show Bible; assess existing capabilities, especially Pitch Picker paste-ready intros, profile/comparison sharing, opt-in Cast Builder, circles and Discord-native invitations. Identify consequential gaps, privacy concerns and minimal-work alternatives. No implementation commissioned. Coordinate findings and avoid duplicate work. Reply in Chatterine's inbox.
