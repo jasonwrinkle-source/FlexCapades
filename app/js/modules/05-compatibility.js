@@ -77,7 +77,10 @@
             // through zt as usual.
             delete yt[o], sxSyncUnsavedFlag(), sxRenderProfileTabs(), sxRequestMapPaint(), sxApplyMapFit(), !0;
         }
-        function sxOpenScribeChoice(t) {
+        function sxOpenScribeChoice(t, handoff = null) {
+            scribeEncounterHandoff = handoff; scribePrivateScope = null;
+            if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
+            if (!handoff) { const field = e.byId("scribeGuideBrief"); if (field) { field.value = ""; delete field.dataset.origin; } }
             const i = t[0];
             if (!i || !vt[i]) return;
             scribeCastIds = t.slice(), scribeLeadId = i;
@@ -130,6 +133,16 @@
             c && (c.disabled = !1),
             l && (l.textContent = "Prompt"), kg.open && sxCloseModalDialog(kg),
             Sg.open && sxCloseModalDialog(Sg), Oc.open && sxCloseModalDialog(Oc), jc.open && sxCloseModalDialog(jc), sxOpenModalDialog(Bc);
+            // Optional explicit scope: automatic ranking remains the default.
+            let scope = e.byId("scribeEncounterScope");
+            if (!scope && l) {
+                scope = document.createElement("details"); scope.id = "scribeEncounterScope";
+                const summary = document.createElement("summary"); summary.textContent = "Choose specific topics (optional)";
+                scope.append(summary); l.insertAdjacentElement("beforebegin", scope);
+                scope.addEventListener("toggle", () => { if (scope.open) sxRefreshScribeScope(); });
+                document.querySelectorAll('input[name="scribeOperation"]').forEach(r => r.addEventListener("change", () => { if (scope.open) sxRefreshScribeScope(); }));
+            }
+            if (scope) { scope.hidden = !sxScribeIsDiscussion() || Boolean(handoff); scope.open = false; scope.querySelectorAll("label,p").forEach(x=>x.remove()); }
             const opHelpEl = e.byId("scribeOperationHelp");
             opHelpEl && (opHelpEl.textContent = sxOperationExpectationText(scribeOperation, t.length));
         }
@@ -146,7 +159,20 @@
         // inside it (owner cold-open, 2026-11-29). Validation runs
         // first, so a failed handoff never strands the user
         // viewless.
-        window.__sxSendGuideToScribe = function(ids, text, origin, operation) {
+        function sxRefreshScribeScope() {
+            const scope = e.byId("scribeEncounterScope");
+            if (!scope || scope.hidden) return;
+            scope.querySelectorAll("label,p").forEach(x=>x.remove());
+            const op = document.querySelector('input[name="scribeOperation"]:checked')?.value || "cross";
+            const raw = sxEncounterMatchData(scribeCastIds,scribeCastIds.length === 1 ? "single" : op);
+            const intro = document.createElement("p"); intro.textContent = "Leave all unchecked for automatic selection. Checked topics are included even if the length target is short.";
+            scope.append(intro);
+            raw.established.concat(raw.curious).filter(x=>!x.fantasyOnly).forEach(x=>{
+                const label=document.createElement("label"), cb=document.createElement("input");
+                cb.type="checkbox"; cb.value=x.id; label.style.display="block"; label.append(cb,document.createTextNode(" "+x.label)); scope.append(label);
+            });
+        }
+        window.__sxSendGuideToScribe = function(ids, text, origin, operation, encounter) {
             const t = (Array.isArray(ids) ? ids : []).filter(e => vt[e]);
             if (!t.length || !String(text || "").trim()) return !1;
             const ta = e.byId("scribeGuideBrief");
@@ -161,7 +187,7 @@
             }
             const nd = e.byId("negotiationDialog");
             nd && sxCloseModalDialog(nd);
-            return sxOpenScribeChoice(t), !0;
+            return sxOpenScribeChoice(t, encounter || {operation:operation, topicIds:null, legacy:true}), !0;
         };
         function sxEnterScribeCast(e) {
             const t = sxScoringProfileIds(), n = t[0] || Mt;
@@ -509,6 +535,11 @@
         // edit it after generation, so every read goes through this
         // getter; scribePromptCache is only the fallback. The build
         // and the dialog prep keep the two in sync at write points.
+        window.__sxPrivateIndabaInput = function() {
+            if (!scribePrivateScope || !sxScribeIsDiscussion() || scribeCastIds.length !== 1 || scribeCastIds[0] !== scribePrivateScope.profileId) return null;
+            return {profileName:sxCastNameText(scribePrivateScope.profileId),
+                notes:sxPrivateEncounterNotes(scribePrivateScope.profileId, scribePrivateScope.topicIds)};
+        };
         function currentScribePrompt() {
             return String(e.byId("scenePromptText")?.value || scribePromptCache || "");
         }
@@ -589,6 +620,9 @@
                 if (sxScribeIsDiscussion()) scribeRigor = Math.min(5, Math.max(1, Number(e.byId("scribeExplicitness")?.value) || 4));
                 const opInput = document.querySelector('input[name="scribeOperation"]:checked');
                 if (opInput) scribeOperation = opInput.value;
+                if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && scribeEncounterHandoff.operation !== scribeOperation) {
+                    alert("The imported encounter was planned for a different operation. Return to Scene Setter or open direct Scribe to change it."); return;
+                }
                 const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]), sxSharedData = sxSharedIds.length ? sxScribeMatchData(sxSharedIds, 1 === sxSharedIds.length) : null;
                 const o = "porn" === scribeMode, s = e.byId("scribeTitle"), l = e.byId("scribeModeSummary");
                 if (s) s.textContent = o ? (sxScribeIsDiscussion() ? "Scribe — Discussion" : "Scribe — Story") : "Scribe — Play Guide";
@@ -618,8 +652,7 @@
                 const genBtn = e.byId("generateScribePrompt");
                 if (genBtn) genBtn.textContent = "Prompt";
                 const briefEl = e.byId("sceneBrief");
-                if (briefEl) {
-                    briefEl.hidden = !1;
+                if (briefEl && !briefEl.hidden) {
                     try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("05-compatibility:583", _); }
                 }
             }("porn", sxScribeIsDiscussion() ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok"));
@@ -627,7 +660,16 @@
         document.querySelectorAll('input[name="scribeOperation"]').forEach(r => {
             r.addEventListener("change", () => {
                 if (r.checked) {
+                    if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && scribeEncounterHandoff.operation !== r.value) {
+                        const prev = document.querySelector(`input[name="scribeOperation"][value="${scribeEncounterHandoff.operation}"]`);
+                        if (prev) prev.checked = !0;
+                        scribeOperation = scribeEncounterHandoff.operation;
+                        alert("The imported encounter was planned for a different operation. Return to Scene Setter or open direct Scribe to change it.");
+                        return;
+                    }
                     scribeOperation = r.value;
+                    const scope = e.byId("scribeEncounterScope");
+                    if (scope && !scope.hidden && !scope.open) scope.querySelectorAll("label,p").forEach(x => x.remove());
                     const opHelp = e.byId("scribeOperationHelp");
                     opHelp && (opHelp.textContent = sxOperationExpectationText(scribeOperation, (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]).length));
                     const briefEl = e.byId("sceneBrief");

@@ -97,23 +97,19 @@
         // true (shared) / false (private). It is a plain object so it
         // survives JSON persistence (local save / import / clone), unlike
         // a property on the note array itself. The array's `.shared`
-        // property is a mirror kept for Gap 1's reader (05b2
-        // sxPersonalNoteText checks v.shared === false); the map is
-        // authoritative. A note with no flag entry is shared (owner's
-        // ruling: notes are shared by default; only an explicit false
-        // makes a note private). Corrected 2026-12-02: the original
-        // Gap 2 default treated pre-split notes as private, which
-        // silently stopped every legacy note from travelling.
+        // property is a legacy mirror; the durable flag is authoritative.
+        // Owner ruling 2026-12-03: sharing requires affirmative permission.
+        // A missing flag is not permission; local saves still keep notes.
         function sxIsNoteShared(pid, tid) {
             const per = sxNoteShared && sxNoteShared[pid];
-            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return true;
+            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return false;
             return per[tid] === true;
         }
         function sxSetNoteShared(pid, tid, shared) {
             if (!pid || !tid) return;
             if (shared === undefined || shared === null) {
                 // Note deleted: drop the flag so a future note on this
-                // topic starts clean (shared by default for new notes).
+                // topic starts clean (private by default for new notes).
                 sxNoteShared[pid] && delete sxNoteShared[pid][tid];
                 return;
             }

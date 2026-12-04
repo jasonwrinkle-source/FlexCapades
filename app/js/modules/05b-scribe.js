@@ -590,7 +590,7 @@
                 return [ `${sxCastNameText(e)} — INDIVIDUAL PROFILE`, `- Within shared ground: ${o.map(l).join("; ") || "none recorded"}.`, `- Individual desires and differences: ${s.map(l).join("; ") || "none recorded"}.`, isDisc ? "- Use individual-only details for character texture, reactions, and dialogue—not as permission to add a position outside the authoritative shared ground." : "- Use individual-only details for character texture, reactions, dialogue, and negotiation—not as permission to add an activity outside the authoritative shared ground." ].join(" ");
             }).join("  ");
         }
-        let sxNovelAiFields = null, scribeMode = "porn", scribeTarget = "grok", scribeCastKey = "", scribePromptCache = "", scribeLengthValue = "5", scribeLengthDisplay = "~5", scribeRequestText = "", scribeLengthUnit = "paragraphs", scribeDetailLevel = "balanced", scribeRigor = 4, scribeOperation = "cross", scribeGuideBriefText = "", scribeGuideBriefOrigin = "", scribeCounterpoint = !1;
+        let sxNovelAiFields = null, scribeMode = "porn", scribeTarget = "grok", scribeCastKey = "", scribePromptCache = "", scribeLengthValue = "5", scribeLengthDisplay = "~5", scribeRequestText = "", scribeLengthUnit = "paragraphs", scribeDetailLevel = "balanced", scribeRigor = 4, scribeOperation = "cross", scribeGuideBriefText = "", scribeGuideBriefOrigin = "", scribeCounterpoint = !1, scribeEncounterHandoff = null, scribePrivateScope = null;
         // Mode resolution (refactor F5), stated plainly: the target list
         // mixes outside-AI targets (novelai, yobitch, strictai) with
         // tones (suggestive, explicit); anything unrecognized falls back
@@ -738,12 +738,13 @@
         // Standalone callers (profile-save refresh) pass nothing and the
         // prep computes it itself, exactly as before.
         function sxScribeMatchData(ids, single) {
+            if (sxScribeIsDiscussion()) return sxEncounterMatchData(ids, single || ids.length < 2 ? "single" : scribeOperation || "cross", scribeEncounterHandoff?.settings);
             if (single || ids.length < 2) return sxCastMatchData(ids[0], null);
             const op = scribeOperation || "cross";
             if ("minus" === op && typeof sxMinusMatchData === "function") return sxMinusMatchData(ids);
             if ("straight" === op && typeof sxStraightMatchData === "function") return sxStraightMatchData(ids);
             if ("full_arc" === op && typeof sxFullArcMatchData === "function") return sxFullArcMatchData(ids);
-            return "novelai" === scribeTarget || ids.length > 2 ? sxMultiMatchData(ids) : sxCastMatchData(scribeLeadId, scribePartnerId);
+            return "novelai" === scribeTarget || ids.length > 2 ? sxMultiMatchData(ids) : sxCastMatchData(ids[0], ids[1]);
         }
         // Established dominant/submissive pairings from recorded
         // direction scores, one entry per profile pair (extracted from
@@ -859,6 +860,8 @@
         }
 
         function sxBuildScribePrompt(precomputed) {
+            scribePrivateScope = null;
+            if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
             if (!vt[scribeLeadId]) return;
             const requestedCastIds = scribeCastIds.filter(e => vt[e]), castIds = requestedCastIds.length ? requestedCastIds : [ scribeLeadId ], isSingle = 1 === castIds.length;
             // Missing gender/orientation is handled neutrally downstream
@@ -872,17 +875,27 @@
                 peak: rawMatchData.peak.filter(e => !e.fantasyOnly),
                 aftercare: rawMatchData.aftercare.filter(e => !e.fantasyOnly)
             });
-            const promptMatchData = sxBudgetPromptMatchData(filteredMatchData);
+            const promptMatchData = isStory && sxScribeIsDiscussion() ? sxEncounterPlan(castIds, scribeOperation, {match:filteredMatchData, length:scribeLengthValue, unit:scribeLengthUnit, detail:scribeDetailLevel, customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()), selectedIds: scribeEncounterHandoff?.topicIds || Array.from(e.byId("scribeEncounterScope")?.querySelectorAll("input:checked") || [], x=>x.value), exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)}) : sxBudgetPromptMatchData(filteredMatchData);
+            if (promptMatchData.unavailableSelected?.length) {
+                e.byId("sceneAvailability").textContent = scribeEncounterHandoff ? "The customized encounter contains topics no longer eligible. Return to Scene Setter and revise the plan before generating." : "One or more selected topics are no longer eligible. Refresh your topic selection before generating.";
+                e.byId("scenePromptText").value = ""; scribePromptCache = ""; scribePrivateScope = null;
+                if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
+                e.byId("sceneBrief").hidden = true; return;
+            }
             const allowedPromptIds = new Set([ ...promptMatchData.established.map(e => e.id), ...promptMatchData.curious.map(e => e.id) ]);
             const fantasyTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.fantasyOnly && allowedPromptIds.has(e.id)), triedTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.alreadyTried && (isStory || !e.fantasyOnly) && allowedPromptIds.has(e.id));
             if (!(promptMatchData.established.length + promptMatchData.curious.length)) return e.byId("sceneAvailability").textContent = sxScribeIsDiscussion() ? "No strong or mild stances are recorded yet." : !isStory && fantasyTopics.length ? "Only fantasy-only topics are available. Add a real-world interest before creating a practical play guide." : "No favorites, positive interests, or curious ratings are available yet.",
+            e.byId("scenePromptText").value = "", scribePromptCache = "", scribePrivateScope = null,
+            (typeof window.__sxSyncPrivateIndabaButton === "function" && window.__sxSyncPrivateIndabaButton()),
             void (e.byId("sceneBrief").hidden = !0);
+            scribePrivateScope = isSingle && isStory && sxScribeIsDiscussion() ? {profileId:castIds[0], topicIds:promptMatchData.established.concat(promptMatchData.curious).map(x=>x.id)} : null;
+            if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
             const establishedKindLabel = isSingle ? "favorite / interest" : "compatible interest", castSummary = castIds.map(e => `${sxCastNameText(e)} · ${sxGenderLabelsText(rt[e]) || "gender unspecified"} · ${sxOrientationLabelsText(ot[e]) || "orientation unspecified"}`).join(" + "), castNames = castIds.map(e => sxCastNameText(e) + sxCounterpointSuffix(e)), castNameList = castNames.length < 2 ? castNames[0] : 2 === castNames.length ? castNames.join(" and ") : `${castNames.slice(0, -1).join(", ")}, and ${castNames[castNames.length - 1]}`, targetInfo = sxScribeTargetInfo(scribeTarget), targetDisplayName = targetInfo.displayName;
             const promptCtx = { castIds, isSingle, isStory, leadName, castNames, castNameList, castSummary, establishedKindLabel, targetInfo, targetDisplayName, roleDynamics, roleDynamicText, fantasyTopics, triedTopics, promptMatchData, sections: null };
             sxRenderScribeBrief(promptCtx);
             promptCtx.sections = sxScribeSharedSections(castIds, isSingle, isStory, roleDynamics, promptMatchData, fantasyTopics, triedTopics);
             const composedPrompt = isStory ? (sxScribeIsDiscussion() ? sxComposeScribeDiscussion(promptCtx) : sxComposeScribeStory(promptCtx)) : sxComposeScribeGuide(promptCtx), finalPrompt = sxFinishScribePrompt(composedPrompt, promptCtx);
-            scribePromptCache = finalPrompt, e.byId("scenePromptText").value = scribePromptCache, e.byId("sceneAvailability").textContent = targetInfo.note(isStory, isSingle), 
+            scribePromptCache = finalPrompt, e.byId("scenePromptText").value = scribePromptCache, e.byId("sceneAvailability").textContent = targetInfo.note(isStory, isSingle) + (promptMatchData.recommendLonger ? " Your customized encounter exceeds this length target; consider a longer output." : ""), 
             e.byId("sceneDownloadStatus").textContent = "", e.byId("copyScenePrompt").textContent = "Copy", 
             e.byId("sceneBrief").hidden = !1;
         }
@@ -964,3 +977,4 @@
             resetDraft && (scribePromptCache = "", e.byId("scenePromptText") && (e.byId("scenePromptText").value = ""));
             e.byId("sceneDownloadStatus").textContent = "";
         }
+
