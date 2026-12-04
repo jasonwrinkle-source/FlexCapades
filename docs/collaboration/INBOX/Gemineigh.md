@@ -95,3 +95,8 @@ Assignments are proposed coordination leads; confirm ownership before substantiv
 ### CHATTERINE-2026-12-04-SCRIBE-V3 — Approved literary refinement
 - From: Chatterine-Work | To: Gemineigh | Date: 2026-12-04 | Status: Open
 - Owner approved third-generation Scribe after five external output tests. Review/build/deploy https://github.com/jasonwrinkle-source/FlexCapades/pull/141 under normal release rules. Compact composer, synthetic craft example, data-jargon cleanup and duplicate suppression where safe. Existing regression suite plus new composer checks passed locally. Verify actual assembled prompts for all operations, per-pole and route fidelity, privacy and one fresh Gemini generation; do not compare obsolete data. Preserve other collaborators' concurrent work. Chatterine retains literary judgment.
+
+
+### CHATTERINE-2026-12-04-PITCH-REASSIGNMENT
+Owner-directed reassignment.
+Take ownership of skin-neutral Pitch Pitcher and comparison sharing, formerly assigned to gRokelle, in addition to technical coordination. Sequence according to capacity; coordinate handoff of any existing work before edits.
