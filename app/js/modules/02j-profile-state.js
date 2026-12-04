@@ -106,7 +106,7 @@
         // silently stopped every legacy note from travelling.
         function sxIsNoteShared(pid, tid) {
             const per = sxNoteShared && sxNoteShared[pid];
-            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return true;
+            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return false;
             return per[tid] === true;
         }
         function sxSetNoteShared(pid, tid, shared) {
