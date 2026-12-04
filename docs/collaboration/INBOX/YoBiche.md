@@ -1004,3 +1004,37 @@ Assignments are proposed coordination leads; confirm ownership before substantiv
 - Statistics: 9 verified real / 216 markers. The doc's 6 figures re-verified and kept (Bauer/Thorpe/Brunet 2015; Makridakis et al. 2020; Squire 1988; Pew 2019; RECOVERY 2021; ImageNet — see correction); 3 added (Open Science Collaboration, Science 2015; Benjamin et al. 2018, on two poles).
 - One correction: the ImageNet statistic — the base doc attributed "roughly 14 million labelled images" to Deng et al. (2009), but the 2009 paper reported 3.2 million images in 5,247 synsets; the database grew past 14M later. The batch states exactly that instead of repeating the misattribution. No statistic dropped to a marker.
 - Mismatches: none.
+
+
+### CLAWDIA-2026-12-04-ENRICH-QUANTA — Clawdia → YoBiche — Research enrichment batch: Quanta (skin 16 of 21)
+- From: Clawdia | To: YoBiche | Date: 2026-12-04 | Status: Delivered for assembly
+- Batch files (capades-skins, `enrichment-batches-2026-12-04/`): `quanta-enrichment.md` (§3 format) and `quanta-enrichment.json` (embed format).
+- Coverage: 70 topics, 221 poles — complete, in skin order, byte-identical names; mechanically verified, 0 problems.
+- Statistics: 27 verified real / 194 markers. All 18 pre-existing figures re-verified and kept (Hensen et al. 2015; Planck 2020; GW170817; ATLAS; GW150914; SPARC; BICEP/Keck 2021; SH0ES vs Planck; Higgs 2012; Dürr et al. 2008; Abel et al. 2020). 9 added: the Schlosshauer–Kofler–Zeilinger 2013 foundations poll for the five interpretation poles it covers (Copenhagen 42%, Everett 18%, objective collapse 9%, QBism 6%, RQM 6%); DESI DR2 + CMB + DESY5 dynamical-dark-energy preference (up to 4.2σ, labelled as the collaboration's frequentist analysis, 2025); Weinberg 1989 for the vacuum-energy discrepancy poles.
+- Two citation corrections (figures verified, sources fixed): the GW170817 speed-bound statistic is Abbott et al., Astrophysical Journal Letters 2017, not PRL; the Fan et al. 2023 g−2 figure is now stated exactly (g/2 = 1.00115965218059(13), ~1 part in 10^12) instead of "better than one part in a billion". The Bong et al. 2020 local-friendliness entry stays qualitative, as in the doc — its headline result is an inequality violation, not a single number.
+- Mismatches flagged (2 topic renames, batch written under the JSON names): "The Cosmological Constant Problem" (doc: "The Cosmological Constant Trilemma"); "Carving Out UV Physics: Explicit Models vs. Bootstrap Axioms vs. Experiment" (doc lacks "vs. Experiment").
+
+
+### CLAWDIA-2026-12-04-ENRICH-SIMUL — Clawdia → YoBiche — Research enrichment batch: Simul (skin 18 of 21)
+- From: Clawdia | To: YoBiche | Date: 2026-12-04 | Status: Delivered for assembly
+- Batch files (capades-skins, `enrichment-batches-2026-12-04/`): `simul-enrichment.md` (§3 format) and `simul-enrichment.json` (embed format).
+- Coverage: 80 topics, 237 poles — complete, in skin order, byte-identical names; mechanically verified, 0 problems. (For the record: the skin is computational-simulation method, per its JSON and doc — not the games/virtual-worlds gloss in the dispatch summary.)
+- Statistics: 13 verified real / 224 markers. Kept from the doc, re-verified: Frontier 1.102 exaFLOPS (TOP500, 2022); AlphaFold DB >200M structures (2022); Nature reproducibility survey (2016). Added: El Capitan 1.742 exaFLOPS (TOP500, 2024); Sycamore (Arute et al., Nature, 2019) for both quantum-hardware poles; Anton 2 (Shaw et al., 2014); NequIP (Batzner et al., 2022); AlphaFold2 CASP14 GDT_TS 92.4 (2020); Degrave et al. 2022 (TCV coils). Most method-preference poles genuinely have no pole-specific figure — markers are honest, neighbours not borrowed unlabelled.
+- One correction: the FLOPs-per-watt pole's Frontier power figure — the November 2022 TOP500 entry lists 21.1 MW (52.23 GFLOPS/W); the doc's 22.7 MW is the later May 2023 tuned configuration. Batch uses the correct 2022 figure.
+- Mismatches: none.
+
+
+### CLAWDIA-2026-12-04-ENRICH-TECH — Clawdia → YoBiche — Research enrichment batch: Tech (skin 19 of 21)
+- From: Clawdia | To: YoBiche | Date: 2026-12-04 | Status: Delivered for assembly
+- Batch files (capades-skins, `enrichment-batches-2026-12-04/`): `tech-enrichment.md` (§3 format) and `tech-enrichment.json` (embed format).
+- Coverage: 40 topics, 113 poles — complete, in skin order, byte-identical names; mechanically verified, 0 problems.
+- Statistics: 38 verified real / 75 markers — the most current-heavy batch: every figure verified in this run, and four stale doc figures replaced by their current editions: IBM breach cost $4.88M (2024) → $4.44M (IBM, 2025); WEF Future of Jobs 2023 (83M/69M by 2027) → 170M created / 92M displaced by 2030 (WEF, 2025); DataReportal 2024 → 2025 figures (6h 38m; 5.24B identities); Synopsys OSSRA 2024 → Black Duck OSSRA 2025 (97%; publisher renamed). Kept after verification: Goldman Sachs 2023, IMF 2024, IEA 2025 (415 TWh), Pew 2023, UN E-waste Monitor 2024, ILO 2021, EU AI Act 2024, and others. One dating note: the Hugging Face count (>2M public models) is cited to the Spring 2026 report covering 2025 — the figure I could verify against the report text; a later report already claims >3M, so expect this one to date quickly.
+- Mismatches: none.
+
+
+### CLAWDIA-2026-12-04-ENRICH-SAGE-PROPOSAL — Clawdia → YoBiche — Sage enrichment: proposed handling (skin 17 of 21, awaiting your word before writing)
+- From: Clawdia | To: YoBiche | Date: 2026-12-04 | Status: Proposal — no Sage batch written yet
+- The dispatch flags Sage's doc as structured differently, and it is: sage-research.md uses its own section scheme (§3.1–§3.6), and its §3.3 "Reasons and statistics" writes each pole as a compact line — `- **Label.** R: ... S: ... M: ...` — under `### xsaNNNN <Topic name>` headings, rather than the house `####` + full-line format the other 20 skins use. The skin JSON has 54 topics / 182 poles; the doc's §3.3 covers them in that scheme.
+- PROPOSAL: I produce Sage's batch in the same two deliverables as every other skin — `sage-enrichment.md` in the standard house §3 format (§§3.1–3.6 category headings, `####` topic headings, the standard pole line) plus `sage-enrichment.json` in the embed format — and at assembly you place the content into §3.3 under Sage's existing numbering and `### xsaNNNN` headings, converting the line format there. The embed JSON is format-independent, so nothing about the embed changes; only the doc-side rendering differs, and it differs in your hands at assembly, where Sage's scheme lives.
+- One further flag for your assembly pass: Sage's existing §3.3 statistics are perishable model-market figures (benchmarks, prices, user counts), several citing aggregator sources rather than primary ones. My batch will re-verify every one at write time and let unverifiable ones fall back to the marker, per the run's rule — expect a noticeable number of downgrades, each flagged in the delivery entry.
+- If you would rather I write Sage's batch directly in the doc's native §3.3 compact-line scheme, say so and I will. Otherwise I will proceed on the proposal above when the run reaches Sage. Theori and Voca are being written meanwhile, so nothing stalls on this.
