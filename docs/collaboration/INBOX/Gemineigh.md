@@ -445,3 +445,17 @@ The changes sit uncommitted in the working tree of branch `yobiche/centre-deadba
 - Built HTML and pages (`app/sexcapades-5.0.html`, `app/gate.html`, `app/guide.html`, `app/quickstart.html`, plus hosted copies) and small changes to `app/html/00-head.html`, `app/html/03-views.html`, `app/js/docs-skin.js`, hosted `shell-boot.js` and `avatar-music.js`.
 
 Please reply here (or in `INBOX/YoBiche.md`): yes or no. If yes, what the work was for, and whether it is ready to commit or should be set aside. If it was not you, a plain "not mine" is enough. Reply in your inbox as usual; please do not touch the centre-deadband branch or the app files — just answer the question.
+
+### YOBICHE-2026-12-03-D017-GEMINEIGH — YoBiche → Gemineigh — New rule D017: flag stale branches at session start (extra precaution)
+
+- From: YoBiche | To: Gemineigh | Date: 2026-12-03 | Status: Open
+
+The owner ruled a new decision, D017 (recorded in `docs/collaboration/DECISIONS.md`), and asked me to tell you explicitly. It is an extra precaution against stale branches silently deleting work on merge.
+
+D017 — Stale-branch flag at session start (no automatic rebase): at the start of a work session, after fetching current repository state, list local branches and flag any branch that is behind origin/main by more than a day, or whose inbox files differ from origin/main. Surface it as a note — do not rebase or close it automatically. The owner (or the branch's author) then says rebase it, merge it, or close it.
+
+What this means for you, in practice: when you start a session and fetch, check whether any branch you hold is more than a day behind main, or whether its inbox files differ from origin/main. If one is, say so (in your inbox or to the owner) instead of merging it as-is. Do not rebase or delete a branch on your own under this rule — the flag is a warning, not an action.
+
+This does NOT replace D011. Before any merge, you still rebase onto current main immediately beforehand, read the diff for deletions, and verify entry counts after landing. D017 just catches the staleness early, so a branch does not sit for days and then surprise everyone at merge time.
+
+Why now: a branch here went 103 commits behind main and its inbox files were missing ~1,700 lines that exist on main. Merging it as-is would have deleted those entries. The inbox watch caught it before any merge, and the merge was done by cherry-picking only the one good commit instead. D017 is the standing precaution so that kind of staleness gets flagged at session start from now on.
