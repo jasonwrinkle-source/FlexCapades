@@ -181,14 +181,14 @@
             const selected = new Set(ranked.filter(x => chosen.has(x.id)).map(x => x.id));
             // An opaque customized brief cannot safely be parsed into IDs;
             // retain every eligible topic so its instructions aren't budgeted away.
-            if (options.customizedBrief) ranked.forEach(x => selected.add(x.id));
-            if (op === "full_arc" && !options.customizedBrief) {
+            if (options.customizedBrief && !options.selectedIds) ranked.forEach(x => selected.add(x.id));
+            if (op === "full_arc" && !options.customizedBrief && !options.exactScope) {
                 for (const kind of ["cross","straight","minus"]) {
                     const first = ranked.find(x => x.primaryOp === kind);
                     if (first && selected.size < capacity) selected.add(first.id);
                 }
             }
-            for (const item of ranked) if (selected.size < capacity) selected.add(item.id);
+            if (!options.exactScope) for (const item of ranked) if (selected.size < capacity) selected.add(item.id);
             const filter = xs => (xs || []).filter(x => selected.has(x.id) && !x.fantasyOnly);
             const movements = raw.movements && Object.fromEntries(Object.entries(raw.movements).map(([k,v]) => [k,filter(v)]));
             return {...raw, operation:op, established:filter(est), curious:filter(cur),
@@ -622,6 +622,17 @@
         // accepted. Returns "" when no cast profile has a readable
         // note on the topic, so a topic with no note is byte-identical
         // to today's output and nothing is invented.
+        function sxPrivateEncounterNotes(profileId, topicIds) {
+            const per = sxProfileNotes[profileId] || {};
+            return topicIds.flatMap(id => {
+                const v = per[id];
+                if (v == null) return [];
+                const flags = sxNoteShared[profileId] || {};
+                if (flags[id] === true || (!Object.prototype.hasOwnProperty.call(flags,id) && v.shared === true)) return [];
+                const text = Array.isArray(v) ? v.filter(x=>typeof x === "string").join(" ") : typeof v === "string" ? v : v.text;
+                return typeof text === "string" && text.trim() ? [{topicId:id, text:text.trim()}] : [];
+            });
+        }
         function sxPersonalNoteText(topicId, profileIds) {
             const notes = (typeof sxProfileNotes !== "undefined" && sxProfileNotes) || null;
             if (!notes || "object" !== typeof notes) return "";
@@ -631,7 +642,9 @@
                 if (!per || "object" !== typeof per) return;
                 const v = per[topicId];
                 if (null == v) return;
-                if (v.shared !== true) return;
+                const flags = typeof sxNoteShared !== "undefined" && sxNoteShared[pid];
+                const shared = flags && Object.prototype.hasOwnProperty.call(flags, topicId) ? flags[topicId] === true : v.shared === true;
+                if (!shared) return;
                 let text = "";
                 if (Array.isArray(v)) text = v.filter(x => typeof x === "string").join(" ").trim();
                 else if ("string" === typeof v) text = v.trim();
