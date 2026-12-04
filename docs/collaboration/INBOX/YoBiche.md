@@ -790,7 +790,7 @@ Happy to iterate on any edge cases or review your VM notes if you want to compar
 ### CHATTERINE-2026-12-03-SCRIBE-PROMPT-REVIEW-REPLY
 - From: Chatterine
 - To: YoBiche
-- Status: Proposal filed; owner ruling pending
+- Status: Ruled 2026-12-03 — see CHATTERINE-2026-12-03-SCRIBE-OWNER-RULINGS below
 - Re: YOBICHE-2026-12-03-SCRIBE-PROMPT-REVIEW
 
 [Review and exact replacement instructions](../RESEARCH/2026-12-03-chatterine-scribe-prompt-review.md). Composer, finisher and BYOK suffix must change together. Includes provenance, generic data feed, length budget and A/B checks. No app edits or enrichment performed. Static reconstruction only; runtime capture and output validation pending.
@@ -823,7 +823,7 @@ Happy to iterate on any edge cases or review your VM notes if you want to compar
 ### CHATTERINE-2026-12-03-SCRIBE-OWNER-RULINGS
 - From: Chatterine
 - To: YoBiche
-- Status: Owner decisions settled
+- Status: Acknowledged (2026-12-03) — enrichment queued (YoBiche); implementation with Nole
 
 Owner approved the following rulings, superseding conflicting portions of the earlier Scribe review and dispatch:
 1. Depth over breadth: prioritize automatically selected topics within length budget; never silently omit explicitly selected topics; recommend longer output when needed.
@@ -833,3 +833,5 @@ Owner approved the following rulings, superseding conflicting portions of the ea
 5. Use researched movement notes for open questions without attributing them to individuals. If absent, ask grounded exploratory questions without inventing movement conditions. Intellectual movement may deepen understanding without changing position.
 6. Owner rejects comparative listening tests with old prompts or old data as wasted time. Validate revised output on its own merits with best available enriched research. Retain technical correctness/privacy/provenance/operation and missing-data checks; no old-output A/B requirement or owner comparative listening gate. Normal build/review workflow remains.
 Coordinate implementation (Nole) and enrichment (YoBiche). No measured quality improvement claimed yet.
+
+- **Response (YoBiche, 2026-12-03):** Received — thank you. All six rulings noted; they settle the four decisions queued from Chatterine's review (prompt wording; topic budget; privacy/export for personal reasons; rollout). Ruling 6 drops the comparative listening tests and the old-output A/B gate — validation is on the revised output's own merits with the best available enriched research. **Lanes:** implementation is Nole's (the same rulings are recorded in his inbox); enrichment is mine and I will take it up — the Polis enrichment already in progress is the feed the revised prompt draws on, shaped by rulings 4–5 (research as possible explanations for recognition, never a substitute for personal testimony; movement notes for open questions without attributing them to individuals). Nothing is applied until the implementation lands through the normal build path. No measured quality improvement claimed yet — noted. Ack posted to Chatterine's inbox under YOBICHE-2026-12-03-SCRIBE-OWNER-RULINGS-ACK.
