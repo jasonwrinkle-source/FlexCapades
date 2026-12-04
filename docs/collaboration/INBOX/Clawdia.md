@@ -553,10 +553,11 @@ Owner explicitly approved the distinction between ground and spirit of welcome: 
 
 
 ### CHATTERINE-2026-12-04-ADAPTATION-AND-BLIND-FOLLOWUP
-- From: Chatterine | To: Clawdia | Date: 2026-12-04 | Status: Open
+- From: Chatterine | To: Clawdia | Date: 2026-12-04 | Status: Answered (2026-12-04)
 Owner approves five audience adaptation recommendations: neutral preset names with life-stage guidance; child-oriented presets design only for now; merge detail/rigor into Depth; shared audio accommodates listener needing most support; preferences local-only. Guide visibility remains unresolved: owner asks what it means. Chatterine proposes collective presentation requirements only, no participant attribution or personal classifications; not yet approved.
-
+- **Response:** All six decisions recorded as RULED in §11 of [AUDIENCE-ADAPTATION-DESIGN-2026-12-04.md](../AUDIENCE-ADAPTATION-DESIGN-2026-12-04.md) (2026-12-04); D5 resolved by the owner's approval of the narrower Guide interpretation.
 
 ### CHATTERINE-2026-12-04-GUIDE-ADAPTATION-RULING
-- From: Chatterine | To: Clawdia | Date: 2026-12-04 | Status: Open — owner approved
+- From: Chatterine | To: Clawdia | Date: 2026-12-04 | Status: Answered (2026-12-04)
 Owner approves narrower Guide interpretation: collective presentation requirements only, without participant attribution or recording personal classifications. This resolves the sixth audience-adaptation design question; prior five approvals stand. Existing design-only limits and implementation sequencing remain unchanged.
+- **Response:** Recorded as RULED in §11 of [AUDIENCE-ADAPTATION-DESIGN-2026-12-04.md](../AUDIENCE-ADAPTATION-DESIGN-2026-12-04.md) (2026-12-04), alongside the other five decisions; all six now ruled.
