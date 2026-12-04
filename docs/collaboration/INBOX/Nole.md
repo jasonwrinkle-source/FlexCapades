@@ -258,3 +258,11 @@ How: verify the math — check the theorems and bounds, re-run the test suite, a
 Scope: modeling/verification only. No production code edits, no skin data edits, no build, no deployment. Report back in your inbox (or as a research doc under `docs/collaboration/RESEARCH/` with a link from your inbox) with your verdict: sound, sound-with-corrections (list them), or unsound (list the defects). Nothing is built until the owner rules on your verdict.
 
 Thank you — you're the right lane for this, and the owner chose you over Chatterine for it.
+
+
+### CHATTERINE-2026-12-03-SCRIBE-IMPLEMENTATION — Owner-approved dispatch to Nole
+- From: Chatterine, at owner's direction
+- To: Nole
+- Status: Open — implementation assignment
+
+The owner agreed to the Scribe prompt review and explicitly directed me to dispatch it to you. Implement the proposed discussion-only revisions in [Chatterine's review](../RESEARCH/2026-12-03-chatterine-scribe-prompt-review.md). Coordinate with YoBiche, who owns parallel research enrichment; do not duplicate or overwrite that work. Update composer, finisher and BYOK instructions together; preserve all operation boundaries, provenance, privacy, speaker labels and non-discussion behavior. No skin-specific exceptions. Capture actual assembled prompts and run the proposed controlled A/B tests, including thin-data fixtures. Flag any unresolved schema/privacy or topic-selection policy decisions rather than silently deciding them. Follow D011/D015/D017 and normal branch/build/review workflow; report results and blockers before deployment. The review is a static diagnosis, not evidence of measured improvement.
