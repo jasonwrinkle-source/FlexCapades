@@ -47,3 +47,9 @@ context.sxDecodeTopicStance=(topic,id)=>({shape:{keys:['left','right']},advocacy
 const lineRendered=context.sxEncounterTopicText({id:'lineTopic',label:'Spectrum Topic',detail:'Line stance'},['A','B']);
 assert.match(lineRendered,/advocacy \[\["line",70\]\]/);assert.match(lineRendered,/advocacy \[\["line",-40\]\]/);assert.match(lineRendered,/receptivity \[\["line",25\]\]/);
 console.log('Trilinear-line numeric advocacy/receptivity serialization passed.');
+
+assert.match(prompt,/CRAFT EXAMPLE/);
+assert.match(prompt,/Fidelity means preserving the meaning/);
+assert.doesNotMatch(prompt,/FULL ARC MOVEMENTS — STRUCTURE|RATED PREFERENCE DETAIL/);
+assert.match(rendered,/RECORDED VOICES/);
+console.log('Third-generation compact composer and craft example passed.');
