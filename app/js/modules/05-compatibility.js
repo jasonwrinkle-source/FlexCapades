@@ -132,6 +132,16 @@
             c && (c.disabled = !1),
             l && (l.textContent = "Prompt"), kg.open && sxCloseModalDialog(kg),
             Sg.open && sxCloseModalDialog(Sg), Oc.open && sxCloseModalDialog(Oc), jc.open && sxCloseModalDialog(jc), sxOpenModalDialog(Bc);
+            // Optional explicit scope: automatic ranking remains the default.
+            let scope = e.byId("scribeEncounterScope");
+            if (!scope && l) {
+                scope = document.createElement("details"); scope.id = "scribeEncounterScope";
+                const summary = document.createElement("summary"); summary.textContent = "Choose specific topics (optional)";
+                scope.append(summary); l.insertAdjacentElement("beforebegin", scope);
+                scope.addEventListener("toggle", () => { if (scope.open) sxRefreshScribeScope(); });
+                document.querySelectorAll('input[name="scribeOperation"]').forEach(r => r.addEventListener("change", () => { if (scope.open) sxRefreshScribeScope(); }));
+            }
+            if (scope) { scope.hidden = !sxScribeIsDiscussion() || Boolean(handoff); scope.open = false; scope.querySelectorAll("label,p").forEach(x=>x.remove()); }
             const opHelpEl = e.byId("scribeOperationHelp");
             opHelpEl && (opHelpEl.textContent = sxOperationExpectationText(scribeOperation, t.length));
         }
@@ -148,6 +158,19 @@
         // inside it (owner cold-open, 2026-11-29). Validation runs
         // first, so a failed handoff never strands the user
         // viewless.
+        function sxRefreshScribeScope() {
+            const scope = e.byId("scribeEncounterScope");
+            if (!scope || scope.hidden) return;
+            scope.querySelectorAll("label,p").forEach(x=>x.remove());
+            const op = document.querySelector('input[name="scribeOperation"]:checked')?.value || "cross";
+            const raw = sxEncounterMatchData(scribeCastIds,scribeCastIds.length === 1 ? "single" : op);
+            const intro = document.createElement("p"); intro.textContent = "Leave all unchecked for automatic selection. Checked topics are included even if the length target is short.";
+            scope.append(intro);
+            raw.established.concat(raw.curious).filter(x=>!x.fantasyOnly).forEach(x=>{
+                const label=document.createElement("label"), cb=document.createElement("input");
+                cb.type="checkbox"; cb.value=x.id; label.style.display="block"; label.append(cb,document.createTextNode(" "+x.label)); scope.append(label);
+            });
+        }
         window.__sxSendGuideToScribe = function(ids, text, origin, operation, encounter) {
             const t = (Array.isArray(ids) ? ids : []).filter(e => vt[e]);
             if (!t.length || !String(text || "").trim()) return !1;
