@@ -1225,24 +1225,32 @@ __sxInit(function initScribeGeminiBYOK() {
   if (scribePlayBtn) {
     scribePlayBtn.addEventListener("click", function() {
       var narrateBridge = window.__sxScribeNarrate;
-      if (narrateBridge && typeof narrateBridge.ensureAudioCtxRunning === "function") {
-        narrateBridge.ensureAudioCtxRunning();
-      }
 
-      // 1. If currently speaking/narrating, toggle pause/resume
+      // 1. If currently speaking or paused, toggle pause/resume WITHOUT
+      // calling ensureAudioCtxRunning() first (which would unpause a
+      // suspended AudioContext before checking its state).
       var playbackState = narrateBridge && typeof narrateBridge.getPlaybackState === "function"
         ? narrateBridge.getPlaybackState()
         : { isSpeaking: false, isPaused: false };
 
       if (playbackState.isSpeaking || playbackState.isPaused) {
-        var pauseNarrateBtn = document.getElementById("scribePauseNarrateBtn");
-        var stopNarrateBtn = document.getElementById("scribeStopNarrateBtn");
-        if (pauseNarrateBtn && !pauseNarrateBtn.hidden) {
-          pauseNarrateBtn.click();
-        } else if (playbackState.isSpeaking && stopNarrateBtn) {
-          stopNarrateBtn.click();
+        if (narrateBridge && typeof narrateBridge.togglePause === "function") {
+          narrateBridge.togglePause();
+        } else {
+          var pauseNarrateBtn = document.getElementById("scribePauseNarrateBtn");
+          var stopNarrateBtn = document.getElementById("scribeStopNarrateBtn");
+          if (pauseNarrateBtn && !pauseNarrateBtn.hidden) {
+            pauseNarrateBtn.click();
+          } else if (playbackState.isSpeaking && stopNarrateBtn) {
+            stopNarrateBtn.click();
+          }
         }
+        syncScribePlayBtnState();
         return;
+      }
+
+      if (narrateBridge && typeof narrateBridge.ensureAudioCtxRunning === "function") {
+        narrateBridge.ensureAudioCtxRunning();
       }
 
       // 2. If story generation is already running, mark to narrate when complete
@@ -1307,6 +1315,7 @@ __sxInit(function initScribeGeminiBYOK() {
     }
   }
 
+  window.addEventListener("sx-scribe-narration-state", syncScribePlayBtnState);
   setInterval(syncScribePlayBtnState, 500);
   syncScribePlayBtnState();
 
@@ -1410,6 +1419,18 @@ __sxInit(function initScribeTtsNarration() {
     return Math.max(0.5, Math.min(2.5, sp));
   }
 
+  function applyAudioPlayerSpeed() {
+    if (!audioPlayer) return;
+    var sp = getNarrateSpeed();
+    try {
+      audioPlayer.preservesPitch = true;
+      audioPlayer.mozPreservesPitch = true;
+      audioPlayer.webkitPreservesPitch = true;
+      audioPlayer.defaultPlaybackRate = sp;
+      audioPlayer.playbackRate = sp;
+    } catch (_) { __sxErrLog("10d-narration:audio-speed", _); }
+  }
+
   if (narrateSpeedSelect) {
     try {
       var savedSpeed = localStorage.getItem("sx_scribe_narrate_speed");
@@ -1422,7 +1443,12 @@ __sxInit(function initScribeTtsNarration() {
       try { localStorage.setItem("sx_scribe_narrate_speed", String(sp)); } catch (_) { __sxErrLog("02b-scribe-tts-narration:100", _); }
       sxBrokerSyncOut();
       if (audioPlayer && !audioPlayer.hidden) {
-        audioPlayer.playbackRate = sp;
+        applyAudioPlayerSpeed();
+      }
+      // Mid-playback Web Audio chunks pick up the new speed on the next
+      // ~0.3s WSOLA lookahead slice automatically with natural pitch.
+      if (narrateActive && !narratePaused && narratePlaybackMode === "webaudio") {
+        narratePumpAudio();
       }
     });
   }
@@ -1446,16 +1472,552 @@ __sxInit(function initScribeTtsNarration() {
   var browserUtterance = null;
   var audioAbortController = null;
 
-  // --- Streaming Gemini narration (Web Audio queue) ---
+  // --- Authoritative narration playback state ---
   var narrateAudioCtx = null;
   var narrateNextStart = 0;
   var narrateChunksPlayed = 0;
   var narratePlaybackMode = null; // "webaudio" | "audioel" | "browser"
   var narrateGenToken = 0;
+  var narrateActive = false;
+  var narratePaused = false;
+  var narrateStreamDone = true;
+  var narrateActiveSources = 0;
+  var narrateScheduledNodes = [];
+  var narratePcmQueue = []; // { samples: Float32Array, sampleRate: number, gapBefore: number, flushAfter: boolean }
+  var narratePcmOffset = 0;
+  var narratePendingSpeakerGap = 0;
+  var narratePumpTimer = null;
+  var narrateWsola = null;
+  var narratePendingAudioElPlay = false;
+  var narrateAudioElWaitResolve = null;
+  var narrateAudioElUrl = null;
+  var narrateFinishMessage = "Narration finished.";
   var liveNarrator = null;
   var livePendingStart = null; // broker-route live start awaiting the broker status check
 
+  // --- Pitch-preserving WSOLA time-scaler for 24 kHz mono speech PCM ---
+  // Replaces Web Audio AudioBufferSourceNode.playbackRate (which resamples
+  // linearly and produces chipmunk pitch shifts) with Waveform Similarity
+  // Overlap-Add: phase-locks glottal pitch pulses via normalized
+  // cross-correlation before exact COLA Hann crossfading. At speed ~ 1.0x
+  // it passes samples through bit-identically with zero correlation cost
+  // while keeping overlap state ready for click-free live speed changes.
+  function createWsolaTimeScaler(sampleRate) {
+    var sr = (sampleRate && sampleRate >= 8000 && sampleRate <= 96000) ? sampleRate : 24000;
+    var L = Math.max(120, Math.round(sr * 0.020));         // 20 ms half-window / overlap / synthesis hop (480 @ 24kHz)
+    var N = L * 2;                                         // 40 ms full frame (960 @ 24kHz)
+    var searchMax = Math.max(80, Math.round(sr * 0.015));  // +/-15 ms pitch-period search (360 @ 24kHz, down to ~67 Hz)
+    var hann = new Float32Array(L);
+    for (var hi = 0; hi < L; hi++) {
+      hann[hi] = 0.5 * (1 - Math.cos(Math.PI * (hi + 0.5) / L));
+    }
+
+    var buf = new Float32Array(Math.max(16384, N * 8));
+    var bufLen = 0;
+    var inPos = 0;
+    var naturalPos = -1;
+    var prevTail = new Float32Array(L);
+    var hasPrev = false;
+
+    function ensureCapacity(extra) {
+      var needed = bufLen + extra;
+      if (needed <= buf.length) return;
+      var newCap = buf.length;
+      while (newCap < needed) newCap *= 2;
+      var next = new Float32Array(newCap);
+      next.set(buf.subarray(0, bufLen), 0);
+      buf = next;
+    }
+
+    function compactBuffer() {
+      var keepFrom = Math.max(0, Math.floor(inPos) - searchMax - 16);
+      if (keepFrom > 4096 && keepFrom <= bufLen) {
+        buf.copyWithin(0, keepFrom, bufLen);
+        bufLen -= keepFrom;
+        inPos -= keepFrom;
+        if (naturalPos >= 0) naturalPos = naturalPos >= keepFrom ? (naturalPos - keepFrom) : -1;
+      }
+    }
+
+    function findBestPos(target, dMin, dMax) {
+      var tmplEnergy = 0;
+      for (var i = 0; i < L; i++) {
+        var tv = prevTail[i];
+        tmplEnergy += tv * tv;
+      }
+      if (tmplEnergy < 1e-8) return target;
+
+      var bestD = 0;
+      var bestScore = -1e9;
+      var coarseStep = 4;
+
+      function evalOffset(d) {
+        var base = target + d;
+        var dot = 0;
+        var candEnergy = 0;
+        for (var j = 0; j < L; j++) {
+          var cv = buf[base + j];
+          dot += prevTail[j] * cv;
+          candEnergy += cv * cv;
+        }
+        var denom = Math.sqrt(tmplEnergy * candEnergy + 1e-12);
+        return (dot / denom) - (0.002 * Math.abs(d) / searchMax);
+      }
+
+      for (var d = dMin; d <= dMax; d += coarseStep) {
+        var sc = evalOffset(d);
+        if (sc > bestScore) { bestScore = sc; bestD = d; }
+      }
+      var fMin = Math.max(dMin, bestD - coarseStep);
+      var fMax = Math.min(dMax, bestD + coarseStep);
+      for (var fd = fMin; fd <= fMax; fd++) {
+        var fsc = evalOffset(fd);
+        if (fsc > bestScore) { bestScore = fsc; bestD = fd; }
+      }
+      return target + bestD;
+    }
+
+    function drainFrames(speed, isFlush) {
+      var sp = Math.max(0.5, Math.min(2.5, Number(speed) || 1.0));
+      var unity = Math.abs(sp - 1.0) < 0.005;
+      var frames = [];
+
+      for (;;) {
+        if (!hasPrev) {
+          if (bufLen < N) break;
+          var firstOut = new Float32Array(L);
+          firstOut.set(buf.subarray(0, L), 0);
+          prevTail.set(buf.subarray(L, N), 0);
+          hasPrev = true;
+          naturalPos = L;
+          inPos = L * sp;
+          frames.push(firstOut);
+          continue;
+        }
+
+        var target = Math.round(inPos);
+        if (target < 0) target = 0;
+        var needed = isFlush ? (target + N) : (target + searchMax + N);
+        if (bufLen < needed) break;
+
+        var dMin = Math.max(-searchMax, -target);
+        var dMax = Math.min(searchMax, bufLen - N - target);
+        if (dMin > dMax) break;
+
+        var bestPos;
+        if (unity && target === naturalPos && target + N <= bufLen) {
+          bestPos = target;
+        } else {
+          bestPos = findBestPos(target, dMin, dMax);
+        }
+
+        var out = new Float32Array(L);
+        for (var j = 0; j < L; j++) {
+          var w = hann[j];
+          out[j] = prevTail[j] * (1 - w) + buf[bestPos + j] * w;
+        }
+        prevTail.set(buf.subarray(bestPos + L, bestPos + N), 0);
+        naturalPos = bestPos + L;
+        if (unity) {
+          inPos = naturalPos;
+        } else {
+          inPos += L * sp;
+        }
+        frames.push(out);
+        compactBuffer();
+      }
+
+      if (!frames.length) return new Float32Array(0);
+      if (frames.length === 1) return frames[0];
+      var merged = new Float32Array(frames.length * L);
+      for (var fi = 0; fi < frames.length; fi++) {
+        merged.set(frames[fi], fi * L);
+      }
+      return merged;
+    }
+
+    return {
+      sampleRate: sr,
+      push: function(samples, speed) {
+        if (!samples || !samples.length) return new Float32Array(0);
+        ensureCapacity(samples.length);
+        buf.set(samples, bufLen);
+        bufLen += samples.length;
+        return drainFrames(speed, false);
+      },
+      flush: function(speed) {
+        var main = drainFrames(speed, true);
+        var tail = null;
+        if (hasPrev) {
+          tail = new Float32Array(prevTail);
+          // Gentle 4 ms fade-out on the very end of the flushed turn so no DC click
+          var fadeLen = Math.min(tail.length, Math.round(sr * 0.004));
+          for (var i = 0; i < fadeLen; i++) {
+            tail[tail.length - 1 - i] *= (i / fadeLen);
+          }
+        } else if (bufLen > 0) {
+          tail = new Float32Array(buf.subarray(0, bufLen));
+        }
+        bufLen = 0;
+        inPos = 0;
+        naturalPos = -1;
+        hasPrev = false;
+        if (!tail || !tail.length) return main;
+        if (!main.length) return tail;
+        var res = new Float32Array(main.length + tail.length);
+        res.set(main, 0);
+        res.set(tail, main.length);
+        return res;
+      },
+      reset: function() {
+        bufLen = 0;
+        inPos = 0;
+        naturalPos = -1;
+        hasPrev = false;
+      },
+      hasPending: function() {
+        return hasPrev || bufLen > 0;
+      }
+    };
+  }
+
+  function decodePcm16ToFloat32(pcmBytes) {
+    if (!pcmBytes || pcmBytes.length < 2) return null;
+    var sampleRate = 24000;
+    var offset = 0;
+    var byteLen = pcmBytes.length;
+    if (pcmBytes.length > 44 &&
+        pcmBytes[0] === 0x52 && pcmBytes[1] === 0x49 && pcmBytes[2] === 0x46 && pcmBytes[3] === 0x46 &&
+        pcmBytes[8] === 0x57 && pcmBytes[9] === 0x41 && pcmBytes[10] === 0x56 && pcmBytes[11] === 0x45) {
+      var hdrView = new DataView(pcmBytes.buffer, pcmBytes.byteOffset, pcmBytes.byteLength);
+      var parsedSr = hdrView.getUint32(24, true);
+      if (parsedSr >= 8000 && parsedSr <= 96000) sampleRate = parsedSr;
+      // Locate actual "data" subchunk (standard is offset 36 -> audio at 44)
+      var pos = 12;
+      offset = 44;
+      while (pos + 8 <= pcmBytes.length) {
+        var c0 = pcmBytes[pos], c1 = pcmBytes[pos + 1], c2 = pcmBytes[pos + 2], c3 = pcmBytes[pos + 3];
+        var chunkSize = hdrView.getUint32(pos + 4, true);
+        if (c0 === 0x64 && c1 === 0x61 && c2 === 0x74 && c3 === 0x61) { // "data"
+          offset = pos + 8;
+          byteLen = Math.min(pcmBytes.length - offset, chunkSize > 0 ? chunkSize : (pcmBytes.length - offset));
+          break;
+        }
+        pos += 8 + chunkSize + (chunkSize & 1);
+      }
+    } else {
+      byteLen = pcmBytes.length;
+    }
+    var pcmData = pcmBytes.subarray(offset, offset + byteLen);
+    var len = Math.floor(pcmData.length / 2);
+    if (len < 1) return null;
+    var samples = new Float32Array(len);
+    var view = new DataView(pcmData.buffer, pcmData.byteOffset, pcmData.byteLength);
+    for (var i = 0; i < len; i++) samples[i] = view.getInt16(i * 2, true) / 32768;
+    return { samples: samples, sampleRate: sampleRate };
+  }
+
+  function syncNarrationPauseUI() {
+    if (pauseNarrateBtn) {
+      pauseNarrateBtn.textContent = narratePaused ? "Resume" : "Pause";
+      pauseNarrateBtn.setAttribute("aria-pressed", narratePaused ? "true" : "false");
+    }
+    try {
+      window.dispatchEvent(new CustomEvent("sx-scribe-narration-state", {
+        detail: { active: narrateActive, paused: narratePaused, mode: narratePlaybackMode }
+      }));
+    } catch (_) {}
+  }
+
+  async function waitIfPaused(token) {
+    while (narratePaused && token === narrateGenToken) {
+      await new Promise(function(r) { setTimeout(r, 100); });
+    }
+  }
+
+  function setNarrationPaused(wantPaused) {
+    if (!narrateActive) return false;
+    var target = Boolean(wantPaused);
+    if (narratePaused === target) {
+      syncNarrationPauseUI();
+      return narratePaused;
+    }
+    narratePaused = target;
+    syncNarrationPauseUI();
+
+    if (narratePaused) {
+      if (narrateAudioCtx && narrateAudioCtx.state !== "closed") {
+        try { narrateAudioCtx.suspend(); } catch (_) { __sxErrLog("10d-narration:suspend", _); }
+      }
+      if (audioPlayer && !audioPlayer.paused) {
+        try { audioPlayer.pause(); } catch (_) { __sxErrLog("10d-narration:audio-pause", _); }
+      }
+      if (window.speechSynthesis && (narratePlaybackMode === "browser" || window.speechSynthesis.speaking)) {
+        try { window.speechSynthesis.pause(); } catch (_) { __sxErrLog("10d-narration:synth-pause", _); }
+      }
+      if (narrateStatus) {
+        narrateStatus.textContent = "Paused";
+        narrateStatus.style.color = "#fbbf24";
+      }
+    } else {
+      if (narratePlaybackMode === "browser" && window.speechSynthesis) {
+        try { window.speechSynthesis.resume(); } catch (_) { __sxErrLog("10d-narration:synth-resume", _); }
+        if (narrateStatus) {
+          narrateStatus.textContent = "Speaking…";
+          narrateStatus.style.color = "#4ade80";
+        }
+      } else if (narratePlaybackMode === "audioel" && audioPlayer) {
+        applyAudioPlayerSpeed();
+        narratePendingAudioElPlay = false;
+        if (audioPlayer.src && !audioPlayer.ended) {
+          try {
+            var playRes = audioPlayer.play();
+            if (playRes && typeof playRes.catch === "function") playRes.catch(function() {});
+          } catch (_) { __sxErrLog("10d-narration:audio-resume", _); }
+        }
+        if (narrateStatus) {
+          narrateStatus.textContent = "Playing Gemini voice…";
+          narrateStatus.style.color = "#4ade80";
+        }
+      } else if (narratePlaybackMode === "webaudio" && narrateAudioCtx && narrateAudioCtx.state !== "closed") {
+        try { narrateAudioCtx.resume(); } catch (_) { __sxErrLog("10d-narration:resume", _); }
+        narrateStartPump();
+        narratePumpAudio();
+        if (narrateStatus) {
+          narrateStatus.textContent = "Playing Gemini voice…";
+          narrateStatus.style.color = "#4ade80";
+        }
+      } else {
+        if (narrateAudioCtx && narrateAudioCtx.state === "suspended") {
+          try { narrateAudioCtx.resume(); } catch (_) {}
+        }
+        if (narrateStatus) {
+          narrateStatus.textContent = "Resuming…";
+          narrateStatus.style.color = "#38bdf8";
+        }
+      }
+    }
+    return narratePaused;
+  }
+
+  function toggleNarrationPause() {
+    if (!narrateActive) return false;
+    return setNarrationPaused(!narratePaused);
+  }
+
+  function finishNarrationPlayback(token, message) {
+    if (token != null && token !== narrateGenToken) return;
+    narrateStopPump();
+    narrateActive = false;
+    narratePaused = false;
+    narrateStreamDone = true;
+    narratePendingAudioElPlay = false;
+    narratePlaybackMode = null;
+    if (startNarrateBtn) {
+      startNarrateBtn.textContent = "▶ Play Narration";
+      startNarrateBtn.disabled = false;
+    }
+    if (pauseNarrateBtn) {
+      pauseNarrateBtn.hidden = true;
+      pauseNarrateBtn.textContent = "Pause";
+    }
+    if (stopNarrateBtn) stopNarrateBtn.hidden = true;
+    if (narrateStatus) {
+      narrateStatus.textContent = message || narrateFinishMessage || "Narration finished.";
+      narrateStatus.style.color = "#4ade80";
+    }
+    syncNarrationPauseUI();
+  }
+
+  function maybeFinishWebAudio(token) {
+    if (token !== narrateGenToken) return;
+    if (!narrateActive || narratePlaybackMode !== "webaudio") return;
+    if (!narrateStreamDone) return;
+    if (narratePcmQueue.length > 0) return;
+    if (narrateWsola && narrateWsola.hasPending()) return;
+    if (narrateActiveSources > 0) return;
+    finishNarrationPlayback(token);
+  }
+
+  function markNarrationStreamDone(token, finishMsg) {
+    if (token !== narrateGenToken) return;
+    narrateStreamDone = true;
+    if (finishMsg) narrateFinishMessage = finishMsg;
+    if (narratePlaybackMode === "webaudio") {
+      if (!narratePaused) narratePumpAudio();
+      maybeFinishWebAudio(token);
+    }
+  }
+
+  if (audioPlayer) {
+    audioPlayer.addEventListener("pause", function() {
+      if (!narrateActive || narratePlaybackMode !== "audioel") return;
+      if (audioPlayer.ended) return;
+      if (!narratePaused) {
+        narratePaused = true;
+        if (narrateStatus) {
+          narrateStatus.textContent = "Paused";
+          narrateStatus.style.color = "#fbbf24";
+        }
+        syncNarrationPauseUI();
+      }
+    });
+    audioPlayer.addEventListener("play", function() {
+      if (!narrateActive || narratePlaybackMode !== "audioel") return;
+      applyAudioPlayerSpeed();
+      if (narratePaused) {
+        narratePaused = false;
+        if (narrateStatus) {
+          narrateStatus.textContent = "Playing Gemini voice…";
+          narrateStatus.style.color = "#4ade80";
+        }
+        syncNarrationPauseUI();
+      }
+    });
+    audioPlayer.addEventListener("ended", function() {
+      if (narrateAudioElWaitResolve) {
+        var r = narrateAudioElWaitResolve;
+        narrateAudioElWaitResolve = null;
+        r(true);
+      }
+      if (narrateActive && narratePlaybackMode === "audioel" && narrateStreamDone) {
+        finishNarrationPlayback(narrateGenToken);
+      }
+    });
+    audioPlayer.addEventListener("error", function() {
+      if (narrateAudioElWaitResolve) {
+        var re = narrateAudioElWaitResolve;
+        narrateAudioElWaitResolve = null;
+        re(false);
+      }
+    });
+  }
+
+  function narrateStopPump() {
+    if (narratePumpTimer) {
+      clearInterval(narratePumpTimer);
+      narratePumpTimer = null;
+    }
+  }
+
+  function narrateStartPump() {
+    if (narratePumpTimer) return;
+    narratePumpTimer = setInterval(function() {
+      if (!narrateActive || narratePlaybackMode !== "webaudio") {
+        narrateStopPump();
+        return;
+      }
+      if (!narratePaused) narratePumpAudio();
+    }, 80);
+  }
+
+  function narrateStopScheduledNodes() {
+    var nodes = narrateScheduledNodes;
+    narrateScheduledNodes = [];
+    narrateActiveSources = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      try { nodes[i].onended = null; nodes[i].stop(0); } catch (_) {}
+      try { nodes[i].disconnect(); } catch (_) {}
+    }
+  }
+
+  function narrateScheduleFloatChunk(floatSamples, sampleRate, myToken) {
+    if (!floatSamples || !floatSamples.length || !narrateAudioCtx || narrateAudioCtx.state === "closed") return;
+    if (myToken !== narrateGenToken) return;
+    var buf = narrateAudioCtx.createBuffer(1, floatSamples.length, sampleRate);
+    buf.getChannelData(0).set(floatSamples);
+    var src = narrateAudioCtx.createBufferSource();
+    src.buffer = buf;
+    // Always 1.0: time-scaling has already been applied by WSOLA with pitch preserved!
+    src.playbackRate.value = 1.0;
+    src.connect(narrateAudioCtx.destination);
+    var now = narrateAudioCtx.currentTime;
+    if (narrateNextStart < now + 0.02) narrateNextStart = now + 0.04;
+    src.start(narrateNextStart);
+    narrateNextStart += buf.duration;
+    narrateActiveSources++;
+    narrateScheduledNodes.push(src);
+    src.onended = function() {
+      var idx = narrateScheduledNodes.indexOf(src);
+      if (idx !== -1) narrateScheduledNodes.splice(idx, 1);
+      if (myToken !== narrateGenToken) return;
+      narrateActiveSources = Math.max(0, narrateActiveSources - 1);
+      if (!narratePaused) narratePumpAudio();
+      maybeFinishWebAudio(myToken);
+    };
+  }
+
+  function narratePumpAudio() {
+    if (!narrateActive || narratePaused || !narrateAudioCtx || narrateAudioCtx.state === "closed") return;
+    if (narratePlaybackMode !== "webaudio") return;
+    var myToken = narrateGenToken;
+    var LOOKAHEAD_SEC = 0.55;
+    var SLICE_SAMPLES = 7200; // ~0.30s at 24 kHz -> live speed changes take effect within ~0.5s
+
+    while (narrateActive && !narratePaused && myToken === narrateGenToken) {
+      var ahead = narrateNextStart - narrateAudioCtx.currentTime;
+      if (ahead >= LOOKAHEAD_SEC) break;
+
+      if (narratePcmQueue.length > 0) {
+        var head = narratePcmQueue[0];
+        var sr = head.sampleRate || 24000;
+        if (!narrateWsola || narrateWsola.sampleRate !== sr) {
+          if (narrateWsola && narrateWsola.hasPending()) {
+            var oldTail = narrateWsola.flush(getNarrateSpeed());
+            if (oldTail.length) narrateScheduleFloatChunk(oldTail, narrateWsola.sampleRate, myToken);
+          }
+          narrateWsola = createWsolaTimeScaler(sr);
+        }
+
+        if (head.gapBefore > 0 && narratePcmOffset === 0) {
+          if (narrateWsola.hasPending()) {
+            var preGap = narrateWsola.flush(getNarrateSpeed());
+            if (preGap.length) narrateScheduleFloatChunk(preGap, sr, myToken);
+          }
+          var nowG = narrateAudioCtx.currentTime;
+          if (narrateNextStart < nowG + 0.02) narrateNextStart = nowG + 0.04;
+          narrateNextStart += head.gapBefore;
+          head.gapBefore = 0;
+        }
+
+        var end = Math.min(head.samples.length, narratePcmOffset + SLICE_SAMPLES);
+        var slice = head.samples.subarray(narratePcmOffset, end);
+        narratePcmOffset = end;
+
+        var sp = getNarrateSpeed();
+        var out = narrateWsola.push(slice, sp);
+        if (out.length) narrateScheduleFloatChunk(out, sr, myToken);
+
+        if (narratePcmOffset >= head.samples.length) {
+          narratePcmQueue.shift();
+          narratePcmOffset = 0;
+          if (head.flushAfter && narrateWsola.hasPending()) {
+            var turnTail = narrateWsola.flush(sp);
+            if (turnTail.length) narrateScheduleFloatChunk(turnTail, sr, myToken);
+          }
+        }
+        continue;
+      }
+
+      if (narrateStreamDone && narrateWsola && narrateWsola.hasPending()) {
+        var finalTail = narrateWsola.flush(getNarrateSpeed());
+        if (finalTail.length) narrateScheduleFloatChunk(finalTail, narrateWsola.sampleRate, myToken);
+      }
+      break;
+    }
+
+    maybeFinishWebAudio(myToken);
+  }
+
+  function narrateFlushTurnBoundary() {
+    if (narratePcmQueue.length > 0) {
+      narratePcmQueue[narratePcmQueue.length - 1].flushAfter = true;
+    }
+  }
+
   function narrateCloseAudioCtx() {
+    narrateStopPump();
+    narrateStopScheduledNodes();
     if (narrateAudioCtx) {
       try { narrateAudioCtx.close(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:120", _); }
       narrateAudioCtx = null;
@@ -1465,6 +2027,8 @@ __sxInit(function initScribeTtsNarration() {
 
   function narrateEnsureAudioCtxRunning() {
     try {
+      // Never resume a user-paused context!
+      if (narratePaused) return narrateAudioCtx;
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       if (!narrateAudioCtx || narrateAudioCtx.state === "closed") {
@@ -1589,10 +2153,13 @@ __sxInit(function initScribeTtsNarration() {
       enqueueTurns([{ speakerId: liveCurrentSpeakerId, text: s }]);
     }
 
+    var prevLiveSpeaker = "";
+
     async function processQueue() {
       if (isProcessing) return;
       isProcessing = true;
       while (sentenceQueue.length > 0) {
+        await waitIfPaused(token);
         if (token !== narrateGenToken) { isProcessing = false; return; }
         var item = sentenceQueue.shift();
         if (!item || !item.text || !item.text.trim()) continue;
@@ -1601,6 +2168,10 @@ __sxInit(function initScribeTtsNarration() {
           ? ((geminiVoice ? geminiVoice.value : voiceName) || voiceName || "Aoede")
           : (liveVoiceById[item.speakerId] || voiceName || "Aoede");
         var speakerName = liveNameById[item.speakerId] || "Narrator";
+        if (prevLiveSpeaker && prevLiveSpeaker !== item.speakerId) {
+          narratePendingSpeakerGap = 0.25;
+        }
+        prevLiveSpeaker = item.speakerId;
 
         var audioBase = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName);
         var streamEndpoint = audioBase + ":streamGenerateContent?alt=sse";
@@ -1608,21 +2179,29 @@ __sxInit(function initScribeTtsNarration() {
         var payload = getAudioPayload(modelName, item.text.trim(), currentVoice);
 
         try {
-          if (narrateStatus) {
+          if (narrateStatus && !narratePaused) {
             narrateStatus.textContent = "Narrating live — " + speakerName + " (" + modelName + " · " + currentVoice + ")…";
             narrateStatus.style.color = "#4ade80";
           }
           await narrateStreamGeminiAudio(streamEndpoint, payload, audioAbortController ? audioAbortController.signal : null, token, apiKey);
+          narrateFlushTurnBoundary();
           narratePlaybackMode = "webaudio";
         } catch (streamErr) {
           if (token !== narrateGenToken) { isProcessing = false; return; }
           console.warn("[Live Story Narrator] Streaming chunk failed, attempting unary:", streamErr.message);
           try {
-            await narratePlayGeminiUnary(audioEndpoint, payload, audioAbortController ? audioAbortController.signal : null, modelName, apiKey);
+            var pcm = await narrateFetchUnaryPcm(audioEndpoint, payload, audioAbortController ? audioAbortController.signal : null, apiKey, modelName);
+            if (token !== narrateGenToken) { isProcessing = false; return; }
+            if (!narrateQueuePcmChunk(pcm, { flushAfter: true })) {
+              await narratePlayAudioBytes(pcm, "audio/wav", { waitForEnd: true, token: token });
+            }
           } catch (uErr) {
             if (token !== narrateGenToken) { isProcessing = false; return; }
             console.warn("[Live Story Narrator] Unary failed:", uErr.message);
             if (window.speechSynthesis && typeof window.SpeechSynthesisUtterance !== "undefined") {
+              await waitIfPaused(token);
+              if (token !== narrateGenToken) { isProcessing = false; return; }
+              narratePlaybackMode = "browser";
               try {
                 await new Promise(function(resolve) {
                   var utt = new SpeechSynthesisUtterance(item.text.trim());
@@ -1637,9 +2216,12 @@ __sxInit(function initScribeTtsNarration() {
         }
       }
       isProcessing = false;
-      if (isFinished && sentenceQueue.length === 0) {
-        if (narrateStatus) narrateStatus.textContent = "Finished live narration.";
-        if (startNarrateBtn) startNarrateBtn.disabled = false;
+      if (isFinished && sentenceQueue.length === 0 && token === narrateGenToken) {
+        if (narratePlaybackMode === "webaudio") {
+          markNarrationStreamDone(token, "Finished live narration.");
+        } else {
+          finishNarrationPlayback(token, "Finished live narration.");
+        }
       }
     }
 
@@ -1683,39 +2265,38 @@ __sxInit(function initScribeTtsNarration() {
     };
   }
 
-  function narrateQueuePcmChunk(pcmBytes) {
-    if (!pcmBytes || pcmBytes.length < 2) return false;
+  function narrateQueuePcmChunk(pcmBytes, opts) {
+    var decoded = decodePcm16ToFloat32(pcmBytes);
+    if (!decoded) return false;
     try {
-      if (!narrateAudioCtx) {
+      if (!narrateAudioCtx || narrateAudioCtx.state === "closed") {
         var AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return false;
         narrateAudioCtx = new AC();
       }
-      if (narrateAudioCtx.state === "suspended") narrateAudioCtx.resume();
-
-      var offset = 0;
-      if (pcmBytes.length > 44 &&
-          pcmBytes[0] === 0x52 && pcmBytes[1] === 0x49 && pcmBytes[2] === 0x46 && pcmBytes[3] === 0x46 &&
-          pcmBytes[8] === 0x57 && pcmBytes[9] === 0x41 && pcmBytes[10] === 0x56 && pcmBytes[11] === 0x45) {
-        offset = 44;
+      // Strictly respect user pause! Never auto-resume a paused AudioContext.
+      if (narratePaused) {
+        if (narrateAudioCtx.state === "running") {
+          try { narrateAudioCtx.suspend(); } catch (_) {}
+        }
+      } else if (narrateAudioCtx.state === "suspended") {
+        narrateAudioCtx.resume();
       }
-      var pcmData = offset > 0 ? pcmBytes.subarray(offset) : pcmBytes;
-      var len = Math.floor(pcmData.length / 2);
-      if (len < 1) return false;
-      var buf = narrateAudioCtx.createBuffer(1, len, 24000);
-      var ch = buf.getChannelData(0);
-      var view = new DataView(pcmData.buffer, pcmData.byteOffset, pcmData.byteLength);
-      for (var i = 0; i < len; i++) ch[i] = view.getInt16(i * 2, true) / 32768;
-      var src = narrateAudioCtx.createBufferSource();
-      src.buffer = buf;
-      var speed = getNarrateSpeed();
-      src.playbackRate.value = speed;
-      src.connect(narrateAudioCtx.destination);
-      var now = narrateAudioCtx.currentTime;
-      if (narrateNextStart < now) narrateNextStart = now + 0.05;
-      src.start(narrateNextStart);
-      narrateNextStart += (buf.duration / speed);
+
+      narratePlaybackMode = "webaudio";
+      var gap = narratePendingSpeakerGap || 0;
+      narratePendingSpeakerGap = 0;
+      narratePcmQueue.push({
+        samples: decoded.samples,
+        sampleRate: decoded.sampleRate,
+        gapBefore: gap,
+        flushAfter: Boolean(opts && opts.flushAfter)
+      });
       narrateChunksPlayed++;
+      if (!narratePaused) {
+        narrateStartPump();
+        narratePumpAudio();
+      }
       return true;
     } catch (_) { return false; }
   }
@@ -1836,7 +2417,9 @@ __sxInit(function initScribeTtsNarration() {
   // Play one clip's raw audio bytes through the audio element (the
   // unary path's playback). Shared by the direct unary call and the
   // broker route, which returns the same inlineData bytes.
-  async function narratePlayAudioBytes(bytes, mimeType) {
+  async function narratePlayAudioBytes(bytes, mimeType, opts) {
+    var token = opts && opts.token != null ? opts.token : null;
+    if (token !== null && token !== narrateGenToken) return false;
     var isAlreadyWav = bytes.length >= 12 &&
       bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
       bytes[8] === 0x57 && bytes[9] === 0x41 && bytes[10] === 0x56 && bytes[11] === 0x45;
@@ -1852,20 +2435,39 @@ __sxInit(function initScribeTtsNarration() {
       audioBlob = pcmToWavBlob(bytes, 24000);
     }
     var audioUrl = URL.createObjectURL(audioBlob);
-    if (audioPlayer) {
-      audioPlayer.src = audioUrl;
-      audioPlayer.playbackRate = getNarrateSpeed();
-      audioPlayer.hidden = false;
-      await audioPlayer.play();
+    if (narrateAudioElUrl) {
+      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) {}
     }
-    narratePlaybackMode = "audioel";
+    narrateAudioElUrl = audioUrl;
+
+    var waitPromise = null;
+    if (audioPlayer) {
+      if (opts && opts.waitForEnd) {
+        waitPromise = new Promise(function(resolve) {
+          narrateAudioElWaitResolve = resolve;
+        });
+      }
+      audioPlayer.src = audioUrl;
+      applyAudioPlayerSpeed();
+      audioPlayer.hidden = false;
+      if (narrateActive) narratePlaybackMode = "audioel";
+      if (narrateActive && narratePaused) {
+        // User paused while audio was fetching: keep loaded & paused until Resume.
+        narratePendingAudioElPlay = true;
+        syncNarrationPauseUI();
+      } else {
+        narratePendingAudioElPlay = false;
+        await audioPlayer.play();
+      }
+    }
+    if (waitPromise) await waitPromise;
     return true;
   }
 
-  async function narratePlayGeminiUnary(audioEndpoint, payload, signal, modelName, apiKey) {
+  async function narratePlayGeminiUnary(audioEndpoint, payload, signal, modelName, apiKey, opts) {
     if (narrateBrokerRoute) {
       var brokerClip = await narrateBrokerAudio(modelName, payload, signal);
-      return narratePlayAudioBytes(brokerClip.bytes, brokerClip.mimeType);
+      return narratePlayAudioBytes(brokerClip.bytes, brokerClip.mimeType, opts);
     }
     var resp = await core.sxGeminiFetch(audioEndpoint, apiKey, {
       method: "POST",
@@ -1904,7 +2506,7 @@ __sxInit(function initScribeTtsNarration() {
     }
     var bytes = narrateBase64ToBytes(audioPart.data);
     var mimeType = audioPart.mimeType || "audio/wav";
-    return narratePlayAudioBytes(bytes, mimeType);
+    return narratePlayAudioBytes(bytes, mimeType, opts);
   }
 
   function updateNarrateEngineUI() {
@@ -2426,8 +3028,10 @@ __sxInit(function initScribeTtsNarration() {
 
   function sxSpeakBrowserLine(text, castIndex, token) {
     return new Promise(function(resolve) {
+      if (token != null && token !== narrateGenToken) { resolve(false); return; }
       if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === "undefined") { resolve(false); return; }
       try {
+        if (narrateActive) narratePlaybackMode = "browser";
         var utt = new SpeechSynthesisUtterance(text);
         utt.rate = getNarrateSpeed();
         var vs = sxDeviceVoices();
@@ -2526,6 +3130,10 @@ __sxInit(function initScribeTtsNarration() {
     if (!queue.length) return;
 
     resetNarrationState(true);
+    narrateActive = true;
+    narratePaused = false;
+    narrateStreamDone = false;
+    narrateFinishMessage = "Narration finished.";
     narrateEnsureAudioCtxRunning();
     audioAbortController = new AbortController();
     var myToken = ++narrateGenToken;
@@ -2533,6 +3141,7 @@ __sxInit(function initScribeTtsNarration() {
     if (startNarrateBtn) startNarrateBtn.disabled = true;
     if (stopNarrateBtn) stopNarrateBtn.hidden = false;
     if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+    syncNarrationPauseUI();
 
     var narrateModelEl = document.getElementById("scribeNarrateModel");
     var preferredModel = (narrateModelEl && narrateModelEl.value) ? narrateModelEl.value : "gemini-2.5-pro-preview-tts";
@@ -2543,19 +3152,13 @@ __sxInit(function initScribeTtsNarration() {
     var anyPlayed = false;
 
     for (var qi = 0; qi < queue.length; qi++) {
-      if (myToken !== narrateGenToken) return;
-      // Honour a user pause between chunks (the pause button suspends the
-      // context and flips its label to Resume). A context suspended by the
-      // browser's autoplay policy is not a pause — the label tells them apart.
-      while (narrateAudioCtx && narrateAudioCtx.state === "suspended" && pauseNarrateBtn && pauseNarrateBtn.textContent === "Resume" && myToken === narrateGenToken) {
-        await new Promise(function(r) { setTimeout(r, 250); });
-      }
+      await waitIfPaused(myToken);
       if (myToken !== narrateGenToken) return;
       var item = queue[qi];
       var voice = voiceBySpeaker[item.speakerId] || sxNarratorVoiceChoice();
-      if (prevSpeaker && prevSpeaker !== item.speakerId) narrateNextStart += 0.35; // a beat between speakers
+      if (prevSpeaker && prevSpeaker !== item.speakerId) narratePendingSpeakerGap = 0.35; // a beat between speakers
       prevSpeaker = item.speakerId;
-      if (narrateStatus) {
+      if (narrateStatus && !narratePaused) {
         narrateStatus.textContent = "Narrating — " + (nameBySpeaker[item.speakerId] || "Narrator") + " (" + voice + ") · part " + (qi + 1) + " of " + queue.length;
         narrateStatus.style.color = "#38bdf8";
       }
@@ -2567,13 +3170,15 @@ __sxInit(function initScribeTtsNarration() {
         var payload = getAudioPayload(model, item.text, voice);
         try {
           await narrateStreamGeminiAudio(audioBase + ":streamGenerateContent?alt=sse", payload, audioAbortController ? audioAbortController.signal : null, myToken, apiKey);
+          narrateFlushTurnBoundary();
           chunkDone = true;
           modelIdx = tryIdx;
         } catch (streamErr) {
           if (myToken !== narrateGenToken) return;
           try {
             var pcm = await narrateFetchUnaryPcm(audioBase + ":generateContent", payload, audioAbortController ? audioAbortController.signal : null, apiKey, model);
-            if (narrateQueuePcmChunk(pcm)) { chunkDone = true; modelIdx = tryIdx; }
+            if (myToken !== narrateGenToken) return;
+            if (narrateQueuePcmChunk(pcm, { flushAfter: true })) { chunkDone = true; modelIdx = tryIdx; }
           } catch (unaryErr) {
             if (myToken !== narrateGenToken) return;
             console.warn("[Scribe Multi-Cast] Chunk failed on " + model + ":", unaryErr.message);
@@ -2583,6 +3188,8 @@ __sxInit(function initScribeTtsNarration() {
       }
       if (!chunkDone) {
         // Last resort for this chunk: device voice, so the performance continues.
+        await waitIfPaused(myToken);
+        if (myToken !== narrateGenToken) return;
         await sxSpeakBrowserLine(item.text, castIndexBySpeaker[item.speakerId] || 0, myToken);
       } else {
         anyPlayed = true;
@@ -2590,11 +3197,16 @@ __sxInit(function initScribeTtsNarration() {
       }
     }
     if (myToken !== narrateGenToken) return;
-    if (narrateStatus) {
+    if (narrateStatus && !narratePaused) {
       narrateStatus.textContent = anyPlayed ? "Playing cast narration (" + models[modelIdx] + ")…" : "Narration finished.";
       narrateStatus.style.color = "#4ade80";
     }
     if (startNarrateBtn) { startNarrateBtn.textContent = "Restart Narration"; startNarrateBtn.disabled = false; }
+    if (anyPlayed && narratePlaybackMode === "webaudio") {
+      markNarrationStreamDone(myToken, "Narration finished.");
+    } else {
+      finishNarrationPlayback(myToken, "Narration finished.");
+    }
   }
 
   // --- Multi-cast playback (browser engine, per-speaker device voices) ---
@@ -2618,30 +3230,58 @@ __sxInit(function initScribeTtsNarration() {
     });
     resetNarrationState();
     var myToken = narrateGenToken;
+    narrateActive = true;
+    narratePaused = false;
+    narrateStreamDone = false;
+    narratePlaybackMode = "browser";
     if (startNarrateBtn) { startNarrateBtn.textContent = "Restart"; startNarrateBtn.disabled = false; }
     if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
     if (stopNarrateBtn) stopNarrateBtn.hidden = false;
+    syncNarrationPauseUI();
     for (var qi = 0; qi < queue.length; qi++) {
+      await waitIfPaused(myToken);
       if (myToken !== narrateGenToken) return;
       var item = queue[qi];
-      if (narrateStatus) narrateStatus.textContent = "Speaking — " + (nameBySpeaker[item.speakerId] || "Narrator") + " · part " + (qi + 1) + " of " + queue.length;
+      if (narrateStatus && !narratePaused) narrateStatus.textContent = "Speaking — " + (nameBySpeaker[item.speakerId] || "Narrator") + " · part " + (qi + 1) + " of " + queue.length;
       await sxSpeakBrowserLine(item.text, castIndexBySpeaker[item.speakerId] || 0, myToken);
     }
     if (myToken !== narrateGenToken) return;
-    resetNarrationState();
-    if (narrateStatus) narrateStatus.textContent = "Finished narrating.";
+    finishNarrationPlayback(myToken, "Finished narrating.");
   }
 
   function resetNarrationState(keepCtx) {
+    narrateActive = false;
+    narratePaused = false;
+    narrateStreamDone = true;
+    narratePendingAudioElPlay = false;
+    narratePendingSpeakerGap = 0;
+    narratePcmQueue = [];
+    narratePcmOffset = 0;
+    if (narrateWsola) narrateWsola.reset();
+    narrateStopPump();
+    narrateStopScheduledNodes();
+
+    if (narrateAudioElWaitResolve) {
+      var rWait = narrateAudioElWaitResolve;
+      narrateAudioElWaitResolve = null;
+      rWait(false);
+    }
+
     livePendingStart = null;
     if (liveNarrator) {
       try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:515", _); }
       liveNarrator = null;
     }
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
     if (audioPlayer) {
-      audioPlayer.pause();
+      try { audioPlayer.pause(); } catch (_) {}
       audioPlayer.hidden = true;
+    }
+    if (narrateAudioElUrl) {
+      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) {}
+      narrateAudioElUrl = null;
     }
     if (audioAbortController) {
       audioAbortController.abort();
@@ -2659,48 +3299,23 @@ __sxInit(function initScribeTtsNarration() {
       startNarrateBtn.textContent = "▶ Play Narration";
       startNarrateBtn.disabled = false;
     }
-    if (pauseNarrateBtn) pauseNarrateBtn.hidden = true;
+    if (pauseNarrateBtn) {
+      pauseNarrateBtn.hidden = true;
+      pauseNarrateBtn.textContent = "Pause";
+    }
     if (stopNarrateBtn) stopNarrateBtn.hidden = true;
-    if (narrateStatus) narrateStatus.textContent = "Idle";
+    if (narrateStatus) {
+      narrateStatus.textContent = "Idle";
+      narrateStatus.style.color = "#94a3b8";
+    }
+    syncNarrationPauseUI();
   }
 
   if (stopNarrateBtn) stopNarrateBtn.addEventListener("click", function() { resetNarrationState(false); });
 
   if (pauseNarrateBtn) {
     pauseNarrateBtn.addEventListener("click", function() {
-      if (narrateEngine && narrateEngine.value === "browser" && window.speechSynthesis) {
-        if (window.speechSynthesis.speaking) {
-          if (window.speechSynthesis.paused) {
-            window.speechSynthesis.resume();
-            pauseNarrateBtn.textContent = "Pause";
-            if (narrateStatus) narrateStatus.textContent = "Speaking…";
-          } else {
-            window.speechSynthesis.pause();
-            pauseNarrateBtn.textContent = "Resume";
-            if (narrateStatus) narrateStatus.textContent = "Paused";
-          }
-        }
-      } else if (narratePlaybackMode === "webaudio" && narrateAudioCtx) {
-        if (narrateAudioCtx.state === "suspended") {
-          narrateAudioCtx.resume();
-          pauseNarrateBtn.textContent = "Pause";
-          if (narrateStatus) narrateStatus.textContent = "Playing Gemini voice…";
-        } else {
-          narrateAudioCtx.suspend();
-          pauseNarrateBtn.textContent = "Resume";
-          if (narrateStatus) narrateStatus.textContent = "Paused";
-        }
-      } else if (audioPlayer) {
-        if (audioPlayer.paused) {
-          audioPlayer.play();
-          pauseNarrateBtn.textContent = "Pause";
-          if (narrateStatus) narrateStatus.textContent = "Playing Gemini voice…";
-        } else {
-          audioPlayer.pause();
-          pauseNarrateBtn.textContent = "Resume";
-          if (narrateStatus) narrateStatus.textContent = "Paused";
-        }
-      }
+      toggleNarrationPause();
     });
   }
 
@@ -2722,23 +3337,32 @@ __sxInit(function initScribeTtsNarration() {
         var castScriptB = sxParseNarrationScript(text, sxKnownCastNames());
         if (castScriptB.speakers.length > 1) { narrateMultiCastBrowser(text, castScriptB); return; }
         resetNarrationState();
+        var myBrowserToken = narrateGenToken;
+        narrateActive = true;
+        narratePaused = false;
+        narrateStreamDone = true;
+        narratePlaybackMode = "browser";
+        if (narrateStatus) { narrateStatus.textContent = "Speaking…"; narrateStatus.style.color = "#4ade80"; }
+        if (startNarrateBtn) startNarrateBtn.textContent = "Restart";
+        if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+        if (stopNarrateBtn) stopNarrateBtn.hidden = false;
+        syncNarrationPauseUI();
+
         browserUtterance = new SpeechSynthesisUtterance(text);
         browserUtterance.rate = getNarrateSpeed() * 0.95;
         browserUtterance.pitch = 1.0;
 
         browserUtterance.onstart = function() {
-          if (narrateStatus) narrateStatus.textContent = "Speaking…";
-          if (startNarrateBtn) startNarrateBtn.textContent = "Restart";
-          if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
-          if (stopNarrateBtn) stopNarrateBtn.hidden = false;
+          if (myBrowserToken !== narrateGenToken) return;
+          if (narrateStatus && !narratePaused) narrateStatus.textContent = "Speaking…";
         };
         browserUtterance.onend = function() {
-          resetNarrationState();
-          if (narrateStatus) narrateStatus.textContent = "Finished narrating.";
+          if (myBrowserToken !== narrateGenToken) return;
+          finishNarrationPlayback(myBrowserToken, "Finished narrating.");
         };
         browserUtterance.onerror = function() {
-          resetNarrationState();
-          if (narrateStatus) narrateStatus.textContent = "Speech error.";
+          if (myBrowserToken !== narrateGenToken) return;
+          finishNarrationPlayback(myBrowserToken, "Speech error.");
         };
 
         window.speechSynthesis.speak(browserUtterance);
@@ -2770,6 +3394,10 @@ __sxInit(function initScribeTtsNarration() {
 
       var chosenVoice = (geminiVoice ? geminiVoice.value : "Aoede") || "Aoede";
       resetNarrationState(true);
+      narrateActive = true;
+      narratePaused = false;
+      narrateStreamDone = false;
+      narrateFinishMessage = "Narration finished.";
       narrateEnsureAudioCtxRunning();
 
       if (narrateStatus) {
@@ -2778,6 +3406,8 @@ __sxInit(function initScribeTtsNarration() {
       }
       if (startNarrateBtn) startNarrateBtn.disabled = true;
       if (stopNarrateBtn) stopNarrateBtn.hidden = false;
+      if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+      syncNarrationPauseUI();
 
       audioAbortController = new AbortController();
       var myToken = ++narrateGenToken;
@@ -2799,18 +3429,20 @@ __sxInit(function initScribeTtsNarration() {
         var audioEndpoint = audioBase + ":generateContent";
 
         console.log("[Scribe Audio Narration] Selected TTS model (" + (tmIdx + 1) + "/" + ttsFallbackModels.length + "):", chosenAudioModel, "voice:", chosenVoice);
-        if (narrateStatus) narrateStatus.textContent = "Connecting voice to " + chosenAudioModel + " (" + chosenVoice + ")…";
+        if (narrateStatus && !narratePaused) narrateStatus.textContent = "Connecting voice to " + chosenAudioModel + " (" + chosenVoice + ")…";
 
         try {
           await narrateStreamGeminiAudio(streamEndpoint, currentPayload, audioAbortController.signal, myToken, apiKey);
           if (myToken !== narrateGenToken) return;
           narratePlaybackMode = "webaudio";
-          if (narrateStatus) {
+          if (narrateStatus && !narratePaused) {
             narrateStatus.textContent = "Playing " + chosenAudioModel + " voice (" + chosenVoice + ", streaming)…";
             narrateStatus.style.color = "#4ade80";
           }
           if (startNarrateBtn) { startNarrateBtn.textContent = "Restart Narration"; startNarrateBtn.disabled = false; }
-          if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+          if (pauseNarrateBtn) pauseNarrateBtn.hidden = false;
+          syncNarrationPauseUI();
+          markNarrationStreamDone(myToken, "Narration finished.");
           narrationSucceeded = true;
           break;
         } catch (streamErr) {
@@ -2822,31 +3454,35 @@ __sxInit(function initScribeTtsNarration() {
           if (narrateChunksPlayed > 0) {
             console.warn("[Scribe Audio Narration] Stream ended after " + narrateChunksPlayed + " chunks:", streamErr);
             narratePlaybackMode = "webaudio";
-            if (narrateStatus) {
+            if (narrateStatus && !narratePaused) {
               narrateStatus.textContent = "Playing " + chosenAudioModel + " voice (" + chosenVoice + ", streaming)…";
               narrateStatus.style.color = "#4ade80";
             }
             if (startNarrateBtn) { startNarrateBtn.textContent = "Restart Narration"; startNarrateBtn.disabled = false; }
-            if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+            if (pauseNarrateBtn) pauseNarrateBtn.hidden = false;
+            syncNarrationPauseUI();
+            markNarrationStreamDone(myToken, "Narration finished.");
             narrationSucceeded = true;
             break;
           } else {
             console.warn("[Scribe Audio Narration] Streaming failed with " + chosenAudioModel + " (" + streamErr.message + "), trying unary whole clip…");
 
             try {
-              if (narrateStatus) narrateStatus.textContent = "Generating voice with " + chosenAudioModel + " (" + chosenVoice + ")…";
-              await narratePlayGeminiUnary(audioEndpoint, currentPayload, audioAbortController.signal, chosenAudioModel, apiKey);
+              if (narrateStatus && !narratePaused) narrateStatus.textContent = "Generating voice with " + chosenAudioModel + " (" + chosenVoice + ")…";
+              await narratePlayGeminiUnary(audioEndpoint, currentPayload, audioAbortController.signal, chosenAudioModel, apiKey, { token: myToken });
               if (myToken !== narrateGenToken) return;
-              if (narrateStatus) {
+              narrateStreamDone = true;
+              if (narrateStatus && !narratePaused) {
                 narrateStatus.textContent = "Playing " + chosenAudioModel + " voice (" + chosenVoice + ")…";
                 narrateStatus.style.color = "#4ade80";
               }
               if (startNarrateBtn) { startNarrateBtn.textContent = "Restart Narration"; startNarrateBtn.disabled = false; }
-              if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+              if (pauseNarrateBtn) pauseNarrateBtn.hidden = false;
+              syncNarrationPauseUI();
               narrationSucceeded = true;
               break;
             } catch (unaryErr) {
-              if (unaryErr.name === "AbortError") {
+              if (unaryErr.name === "AbortError" || myToken !== narrateGenToken) {
                 if (narrateStatus) narrateStatus.textContent = "Narration cancelled.";
                 if (startNarrateBtn) startNarrateBtn.disabled = false;
                 return;
@@ -2863,44 +3499,52 @@ __sxInit(function initScribeTtsNarration() {
         console.warn("[Scribe Audio Narration] Cloud TTS blocked or failed (" + errText + "), attempting SpeechSynthesis fallback…");
         if (window.speechSynthesis && typeof window.SpeechSynthesisUtterance !== "undefined") {
           try {
-            if (narrateStatus) {
+            narratePlaybackMode = "browser";
+            narrateStreamDone = true;
+            await waitIfPaused(myToken);
+            if (myToken !== narrateGenToken) return;
+            if (narrateStatus && !narratePaused) {
               narrateStatus.textContent = "Narrating with local device speech…";
               narrateStatus.style.color = "#4ade80";
             }
             var uttAll = new SpeechSynthesisUtterance(text);
             uttAll.rate = getNarrateSpeed();
             uttAll.onend = function() {
-              if (narrateStatus) narrateStatus.textContent = "Narration finished.";
-              if (startNarrateBtn) { startNarrateBtn.textContent = "▶ Start Narration"; startNarrateBtn.disabled = false; }
-              if (stopNarrateBtn) stopNarrateBtn.hidden = true;
+              if (myToken !== narrateGenToken) return;
+              finishNarrationPlayback(myToken, "Narration finished.");
             };
             uttAll.onerror = function() {
-              if (narrateStatus) {
-                narrateStatus.textContent = "Voice narration failed: " + errText;
-                narrateStatus.style.color = "#f87171";
-              }
-              if (startNarrateBtn) { startNarrateBtn.textContent = "▶ Start Narration"; startNarrateBtn.disabled = false; }
+              if (myToken !== narrateGenToken) return;
+              finishNarrationPlayback(myToken, "Voice narration failed: " + errText);
+              if (narrateStatus) narrateStatus.style.color = "#f87171";
             };
             window.speechSynthesis.speak(uttAll);
             narrationSucceeded = true;
             if (startNarrateBtn) { startNarrateBtn.textContent = "Restart Narration"; startNarrateBtn.disabled = false; }
             if (stopNarrateBtn) stopNarrateBtn.hidden = false;
+            if (pauseNarrateBtn) pauseNarrateBtn.hidden = false;
+            syncNarrationPauseUI();
           } catch (synthErr) {
             console.error("[Scribe SpeechSynthesis fallback failed]", synthErr);
           }
         }
         if (!narrationSucceeded) {
           console.error("[Scribe Audio Narration Failed]", errText);
+          narrateActive = false;
+          narratePaused = false;
+          narrateStreamDone = true;
+          narratePlaybackMode = null;
           if (narrateStatus) {
             narrateStatus.textContent = "Voice narration failed: " + errText;
             narrateStatus.style.color = "#f87171";
           }
           if (startNarrateBtn) {
-            startNarrateBtn.textContent = "▶ Start Narration";
+            startNarrateBtn.textContent = "▶ Play Narration";
             startNarrateBtn.disabled = false;
           }
           if (stopNarrateBtn) stopNarrateBtn.hidden = true;
           if (pauseNarrateBtn) pauseNarrateBtn.hidden = true;
+          syncNarrationPauseUI();
         }
       }
     });
@@ -2918,14 +3562,14 @@ __sxInit(function initScribeTtsNarration() {
   }
 
   function getPlaybackState() {
+    if (narrateActive) {
+      return { isSpeaking: !narratePaused, isPaused: narratePaused };
+    }
     var isSpeaking = false;
     var isPaused = false;
-    if (narratePlaybackMode === "webaudio" && narrateAudioCtx) {
-      if (narrateAudioCtx.state === "running") isSpeaking = true;
-      else if (narrateAudioCtx.state === "suspended") isPaused = true;
-    } else if (audioPlayer && audioPlayer.src && !audioPlayer.hidden) {
-      if (!audioPlayer.paused) isSpeaking = true;
-      else if (audioPlayer.currentTime > 0 && audioPlayer.currentTime < audioPlayer.duration) isPaused = true;
+    if (audioPlayer && audioPlayer.src && !audioPlayer.hidden) {
+      if (!audioPlayer.paused && !audioPlayer.ended) isSpeaking = true;
+      else if (audioPlayer.paused && audioPlayer.currentTime > 0 && audioPlayer.currentTime < audioPlayer.duration) isPaused = true;
     } else if (window.speechSynthesis && window.speechSynthesis.speaking) {
       if (window.speechSynthesis.paused) isPaused = true;
       else isSpeaking = true;
@@ -2962,6 +3606,10 @@ __sxInit(function initScribeTtsNarration() {
 
   function beginLiveSessionWithKey(gemKey) {
     resetNarrationState();
+    narrateActive = true;
+    narratePaused = false;
+    narrateStreamDone = false;
+    narrateFinishMessage = "Finished live narration.";
     var chosenV = (geminiVoice ? geminiVoice.value : "Aoede") || "Aoede";
     var narrModelEl = document.getElementById("scribeNarrateModel");
     var chosenNarrModel = (narrModelEl && narrModelEl.value) ? narrModelEl.value : "gemini-2.5-pro-preview-tts";
@@ -2976,6 +3624,7 @@ __sxInit(function initScribeTtsNarration() {
     if (startNarrateBtn) startNarrateBtn.disabled = true;
     if (stopNarrateBtn) stopNarrateBtn.hidden = false;
     if (pauseNarrateBtn) { pauseNarrateBtn.hidden = false; pauseNarrateBtn.textContent = "Pause"; }
+    syncNarrationPauseUI();
     return true;
   }
 
@@ -3006,6 +3655,10 @@ __sxInit(function initScribeTtsNarration() {
     chunksPlayed: function() { return narrateChunksPlayed; },
     mode: function() { return narratePlaybackMode; },
     audioState: function() { return narrateAudioCtx ? narrateAudioCtx.state : "none"; },
+    isPaused: function() { return narratePaused; },
+    setPaused: setNarrationPaused,
+    togglePause: toggleNarrationPause,
+    createTimeScaler: createWsolaTimeScaler,
     populateTtsModelOptions: populateTtsModelOptions,
     ensureAudioCtxRunning: narrateEnsureAudioCtxRunning,
     getPlaybackState: getPlaybackState,
