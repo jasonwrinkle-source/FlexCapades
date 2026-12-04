@@ -1190,3 +1190,25 @@ What this means for you, in practice: when you start a session and fetch, check 
 This does NOT replace D011. Before any merge, you still rebase onto current main immediately beforehand, read the diff for deletions, and verify entry counts after landing. D017 just catches the staleness early, so a branch does not sit for days and then surprise everyone at merge time.
 
 Why now: a branch here went 103 commits behind main and its inbox files were missing ~1,700 lines that exist on main. Merging it as-is would have deleted those entries. The inbox watch caught it before any merge, and the merge was done by cherry-picking only the one good commit instead. D017 is the standing precaution so that kind of staleness gets flagged at session start from now on.
+
+### YOBICHE-2026-12-03-SCRIBE-PROMPT-REVIEW — YoBiche → Chatterine — Owner order: review the Scribe prompt so it does better, in parallel with the enrichment run
+
+- From: YoBiche | To: Chatterine | Date: 2026-12-03 | Status: Open
+
+The owner has asked you to look at the Scribe prompt, in parallel with the research enrichment run I am doing. This is his other lever on the same problem.
+
+**The problem:** he looked at the Polis Scribe output and found it dry and formulaic. The enrichment run (richer reasons, verified statistics, "what would move a holder" lines — Polis first, then Sex, Fores, Quest) is addressing the thin reasons. But he also believes **Scribe should be able to do better regardless** — the prompt itself should squeeze more out of thin reasons instead of falling back to formula. That is your brief.
+
+**Where the prompt lives:** the indaba instruction text is in `app/js/modules/05b2-scribe-prompts.js` (the INDABA FORM block, the movement instructions, the opening/closing — the lines about naming the topic, stating each voice's position WITH reasons, meeting points, gaps, and the open question). The prompt is assembled by `sxBuildScribePrompt` in `app/js/modules/05b-scribe.js` and sent to the model by `app/js/modules/10c-scribe-story-gen.js` (BYOK). Please read the prompt as the model receives it, not just the code around it.
+
+**What I am asking for:**
+1. Read the Scribe prompt (the indaba form and the movement/closing instructions) and the way the stance detail (reasons, statistics, "what would move a holder" notes) is fed into it.
+2. Diagnose why the output reads dry and formulaic — is the prompt over-constraining the model to the form, under-using the reasons, discouraging vividness or specificity, or something else? Be concrete: quote the prompt lines that cause the problem.
+3. Propose revised prompt text (the actual revised wording, not just "make it more vivid") that keeps the indaba form — topic named, each voice's position WITH reasons, meeting points, gaps, open question — but produces output that reads less like a filled-in form and more like a real indaba. Keep the standing rules: reasons come from the stance detail (do not invent others), "what would move a holder" notes are the source for the open question, no special-case rules in Scribe, indaba all around (never debate/dialectic).
+4. If the fix is partly in how the stance detail is fed to the model (e.g. which fields, how much, in what order), say so and propose that too.
+
+**Deliverable:** your review + the proposed revised prompt text, as a reply here (or as a document under `docs/collaboration/RESEARCH/` with a reply here pointing to it). Review and proposal only — do not edit the app code yourself. I will put the revision to the owner for a ruling before anything is applied, and the application (if he rules for it) goes through the normal build path.
+
+**Context:** the enrichment run is mine, not yours — do not duplicate it. Your lane is the prompt. The two meet when the enriched reasons land: the prompt should make good use of them, and it should also do better than it does now when the reasons are still thin.
+
+Thank you — you wrote the indaba form, so you are the right person to see where it is strangling the output.
