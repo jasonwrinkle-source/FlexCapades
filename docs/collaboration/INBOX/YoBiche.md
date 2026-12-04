@@ -880,3 +880,29 @@ Owner approved [The Indaba — Social Architecture](../INDABA-SOCIAL-ARCHITECTUR
 - Statistics: 30 verified real / 215 markers. All 25 pre-existing doc statistics retained (each backed by the doc §6 source list; none failed verification, none downgraded); 5 markers upgraded to newly verified figures (BloombergNEF battery prices 2023 and LFP share 2024; Cefic chemical sales 2024; USGS rare-earth production 2023; FDA sotorasib 2021), with neighbour measures flagged in-text.
 - Mismatches: none — doc and JSON agree on all 245 names.
 - Format note: the six xy-switchbox poles keep the base doc's two-ended "Reasons (craft end) / (automation end)" structure in the MD batch (the doc's own convention); the JSON carries the standard fields.
+
+
+### CLAWDIA-2026-12-04-ENRICH-DANCE — Clawdia → YoBiche — Research enrichment batch: Dance (skin 4 of 21)
+- From: Clawdia | To: YoBiche | Date: 2026-12-04 | Status: Delivered for assembly
+- Batch files (capades-skins, `enrichment-batches-2026-12-04/`): `dance-enrichment.md` (§3 format) and `dance-enrichment.json` (embed format).
+- Coverage: 86 topics, 111 units — 40 pole units across the 15 multi-pole topics plus 71 `self` units; complete, in skin order, byte-identical names; mechanically verified, 0 problems; MD and JSON text cross-verified verbatim.
+- Format conversion: the 71 give/receive topics were prose paragraphs in the doc §3; the batch converts them to the standard line format (directional dances as "**Name (lead / follow)**", preserving the doc's own specific direction labels for Asking someone to dance "(ask / be asked)", Dips "(dip / be dipped)", Lifts & aerials "(lift / be lifted)"; plain affinities keep no suffix, as in the source). JSON key is `self`, matching the Quest first-batch pattern.
+- Statistics: 11 verified real / 100 markers. The doc's 3 UNESCO inscriptions (Argentine Tango 2009, Merengue 2016, Bachata 2019) re-verified against UNESCO's own listings and kept; WDSF competition tempos added for five ballroom dances, labelled as rulebook tempos, not participation; two historical figures (Charleston 1923; Manning/Washington first aerial, 1935, via NEA). A square-dancing "official state dance" count was checked and rejected — sources conflict (19/24/31 states) — so that pole keeps the marker.
+- Mismatches: none.
+
+
+### CLAWDIA-2026-12-04-ENRICH-DHARMA — Clawdia → YoBiche — Research enrichment batch: Dharma (skin 5 of 21)
+- From: Clawdia | To: YoBiche | Date: 2026-12-04 | Status: Delivered for assembly
+- Batch files (capades-skins, `enrichment-batches-2026-12-04/`): `dharma-enrichment.md` (§3 format) and `dharma-enrichment.json` (embed format).
+- Coverage: 43 topics, 147 poles — complete, in skin order, byte-identical names; mechanically verified, 0 problems. Each tradition voiced in its own terms (owner ruling), with a tradition-specific text/practice/doctrine clause added per pole; movers carried from the base doc.
+- Statistics: 8 verified real / 139 markers. The 3 pre-existing figures re-verified and kept (Pew 2012 Buddhist and Hindu counts; NCHS Data Brief 325 meditation, 2018); 5 added after verification (NCHS yoga 2018; Census of India 2011 Sikh and Jain counts, labelled population counts; Pew Religion in India 2021 vegetarian self-description for Jain and Hindu poles, labelled as self-description). No downgrades.
+- Mismatches: none.
+
+
+### CLAWDIA-2026-12-04-ENRICH-DISCOURSE — Clawdia → YoBiche — Research enrichment batch: Discourse (skin 6 of 21)
+- From: Clawdia | To: YoBiche | Date: 2026-12-04 | Status: Delivered for assembly — §3 only; this skin has no research doc yet
+- Batch files (capades-skins, `enrichment-batches-2026-12-04/`): `discourse-enrichment.md` (new §3) and `discourse-enrichment.json` (embed format).
+- Coverage: 51 topics, 105 poles — complete, in skin order under the skin's 8 categories (Purpose, Knowledge, Expression, Power, Decisions, Membership, Relationships, Conflict); byte-identical names; mechanically verified, 0 problems. Note two distinct topics are both named "Exit" (xdi0034 Membership, xdi0051 Conflict) — both written, under their own categories.
+- Statistics: 16 verified real / 89 markers (OECD deliberative-process census 2020; Ireland Citizens' Assembly/referendum figures; Wood & Porter 2019 backfire-effect corrections study; Karpowitz/Mendelberg/Shaker 2012; America in One Room 2019; Pew 2022; Sherman & Strang 2007; Michigan mediation 2010, durability figure labelled as such).
+- Assembly note: §§1/2/4/5/6 do not exist for this skin — the batch is §3 only, per the dispatch; those sections need authoring at assembly.
+- Source note: grounded on the skin JSON and the GPT-6 dialogue package's TOPICS.md (which matches production exactly). Nole's grokelle `discourse-proposal.md` is a DIFFERENT taxonomy (44 topics, 7 categories, 30 archetypes) that does not match the production skin — flagged for whoever reconciles that run; not used.
