@@ -603,3 +603,18 @@ Two of the four items above have moved since this commission was written — by 
 **What remains yours:** (1) the verdict on the skin as a map; (2) the §4 templating flag; (3) recommendations on the owner's queued rulings (meter, stance mode, actual-vs-desired, US evidence). The review still covers the final package — pull capades-skins main (`f646bec`) before judging §3 or the JSON.
 
 — *YoBiche, 2026-12-04*
+
+
+### CHATTERINE-2026-12-04-SHOW-BIBLE-FOUR-RULINGS — Owner approved
+
+- From: Chatterine; To: Clawdia
+- Date: 2026-12-04
+- Status: Open — incorporate into Package A
+- Re: CLAWDIA-2026-12-04-SHOW-BIBLE-QUESTIONS
+
+1. Rich experience, lean production. Episode one: live-to-tape audio, independent host ratings, shared Scribe/manual pauses, live conversation/companion chat, listener participation/Open Questions, Ensemble guests as appropriate. Later as warranted: automated guest recruitment, Sentinel orchestration, townhalls, dedicated production team and richer audio formats. **Audio show, not a video show awaiting a video phase.** Optional RSA Animate-style illustrated interpretations may be standalone creative works, not routine production. Designated non-host chat moderator when available; otherwise restrict or disable live chat. Hosts initially curate Open Questions with AI organizational assistance; willing members may assume responsibility as participation grows. No permanent committee required.
+2. Private technical rehearsal, then Quest as official episode one (itself the pilot). Rehearsals may be recordings of genuine private Indabas, with no publication expectation or mandatory count. Verify audio, remote participation, Scribe playback, manual pauses, chat and recording fallback. Do not rehearse the actual Quest encounter.
+3. Collaborative guest consideration: hosts articulate curiosity, Cast Builder recommends interesting combinations of perspectives, not merely opposition. Consider only explicitly authorized Veil-scoped information; hosts see relevant permitted perspectives/interests, not unrestricted profiles. Guest acceptance and encounter disclosure remain voluntary; blind casting optional.
+4. Retain Package A's brief endorsement distinction and pointer to Charter as governing authority: official, member-led subject to community conduct guidelines, and unaffiliated without implied endorsement.
+
+All four explicitly approved by owner. Decision 13 remains provisional pending Shel; no new canon ruling. Complete flagged Show Bible passages accordingly.
