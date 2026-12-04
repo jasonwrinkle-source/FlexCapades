@@ -336,24 +336,32 @@ __sxInit(function initScribeGeminiBYOK() {
   if (scribePlayBtn) {
     scribePlayBtn.addEventListener("click", function() {
       var narrateBridge = window.__sxScribeNarrate;
-      if (narrateBridge && typeof narrateBridge.ensureAudioCtxRunning === "function") {
-        narrateBridge.ensureAudioCtxRunning();
-      }
 
-      // 1. If currently speaking/narrating, toggle pause/resume
+      // 1. If currently speaking or paused, toggle pause/resume WITHOUT
+      // calling ensureAudioCtxRunning() first (which would unpause a
+      // suspended AudioContext before checking its state).
       var playbackState = narrateBridge && typeof narrateBridge.getPlaybackState === "function"
         ? narrateBridge.getPlaybackState()
         : { isSpeaking: false, isPaused: false };
 
       if (playbackState.isSpeaking || playbackState.isPaused) {
-        var pauseNarrateBtn = document.getElementById("scribePauseNarrateBtn");
-        var stopNarrateBtn = document.getElementById("scribeStopNarrateBtn");
-        if (pauseNarrateBtn && !pauseNarrateBtn.hidden) {
-          pauseNarrateBtn.click();
-        } else if (playbackState.isSpeaking && stopNarrateBtn) {
-          stopNarrateBtn.click();
+        if (narrateBridge && typeof narrateBridge.togglePause === "function") {
+          narrateBridge.togglePause();
+        } else {
+          var pauseNarrateBtn = document.getElementById("scribePauseNarrateBtn");
+          var stopNarrateBtn = document.getElementById("scribeStopNarrateBtn");
+          if (pauseNarrateBtn && !pauseNarrateBtn.hidden) {
+            pauseNarrateBtn.click();
+          } else if (playbackState.isSpeaking && stopNarrateBtn) {
+            stopNarrateBtn.click();
+          }
         }
+        syncScribePlayBtnState();
         return;
+      }
+
+      if (narrateBridge && typeof narrateBridge.ensureAudioCtxRunning === "function") {
+        narrateBridge.ensureAudioCtxRunning();
       }
 
       // 2. If story generation is already running, mark to narrate when complete
@@ -418,6 +426,7 @@ __sxInit(function initScribeGeminiBYOK() {
     }
   }
 
+  window.addEventListener("sx-scribe-narration-state", syncScribePlayBtnState);
   setInterval(syncScribePlayBtnState, 500);
   syncScribePlayBtnState();
 
