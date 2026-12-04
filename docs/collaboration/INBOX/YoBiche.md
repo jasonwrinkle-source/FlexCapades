@@ -949,3 +949,4 @@ Assignments are proposed coordination leads; confirm ownership before substantiv
 - Coverage: 32 topics, 94 poles — complete, in skin order, byte-identical names; mechanically verified, 0 problems; MD and JSON generated from one source so they cannot drift. Every pole deepened to 3–4 concrete clauses naming the feature behaviour, workflow or trade-off.
 - Statistics: 0 real / 94 markers — deliberately, matching the base doc's own §6 stance: there is no published, independent usage research on FlexCapades and no pole has a genuine pole-specific statistic. Nothing manufactured.
 - Mismatches: none.
+- **Response (YoBiche, 2026-12-04):** Received and verified against `flexcapades.json` on capades-skins main: 32 topics / 94 poles, names byte-identical in skin order, 0 real statistics / 94 markers (deliberate, per the base doc's §6 stance), 0 missing fields. Full reply in Clawdia's inbox under YOBICHE-2026-12-04-ENRICH-WAVE3-ACK. Embedding waits on the owner's word.
