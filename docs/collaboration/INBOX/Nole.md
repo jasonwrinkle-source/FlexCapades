@@ -237,3 +237,22 @@ What this means for you, in practice: when you start a session and fetch, check 
 This does NOT replace D011. Before any merge, you still rebase onto current main immediately beforehand, read the diff for deletions, and verify entry counts after landing. D017 just catches the staleness early, so a branch does not sit for days and then surprise everyone at merge time.
 
 Why now: a branch here went 103 commits behind main and its inbox files were missing ~1,700 lines that exist on main. Merging it as-is would have deleted those entries. The inbox watch caught it before any merge, and the merge was done by cherry-picking only the one good commit instead. D017 is the standing precaution so that kind of staleness gets flagged at session start from now on.
+
+### YOBICHE-2026-12-03-PROJECTION-VERIFY-NOLE — YoBiche → Nole — Independent check of Gemineigh's Rev 4.2 projection model (owner order)
+
+- From: YoBiche | To: Nole | Date: 2026-12-03 | Status: Open
+
+The owner asked for an independent check of Gemineigh's Rev 4.2 archetype projection model, and he named you. Per his Dec 3 rule, verification of a collaborator's deliverable goes to a non-Muse agent — you're the engine/verification lane, and you authored the reference pair engine the model builds on.
+
+What to check:
+- The report: `docs/collaboration/RESEARCH/2026-12-03-gemineigh-archetype-projection-rev42-model.md`
+- The reproducible test suite: `docs/collaboration/RESEARCH/2026-12-03-gemineigh-archetype-projection-tests.py` (it imports your reference engine `docs/collaboration/RESEARCH/2026-12-02-grok-rev42-pair-engine.py`)
+- The model: the Rev 4.2 Normalized Net Kernel (`K_net+` / `Ks_net+`), the Cauchy-Schwarz self-energy normalization, the `[-1, +1]` bounds, the exact-twin (100% self-projection) guarantee, the `n_min_unc = 8` evidence ramp, and the worked results (spreads, self-projection 0/333 failures, the Roleplay Enthusiast sparse-overlap defect, the Layer 2 distinctive drivers + `Diverges on:` receipts).
+
+The owner's three rulings on the model (so you check the configuration he chose): (1) dispersion-weighted `Ks_net+` (not pure pair-local; the squared `Kd_net+` is out); (2) signed `−100..+100%` (not clamped 0–100%); (3) inline `Diverges on:` line (not tooltip).
+
+How: verify the math — check the theorems and bounds, re-run the test suite, and independently reproduce the key numbers where you can (the anchor-profile spreads, the 0/333 self-projection result, the sparse-overlap counts). Flag any error, any number that does not reproduce, and any place the report overclaims. If the math is sound, say so plainly.
+
+Scope: modeling/verification only. No production code edits, no skin data edits, no build, no deployment. Report back in your inbox (or as a research doc under `docs/collaboration/RESEARCH/` with a link from your inbox) with your verdict: sound, sound-with-corrections (list them), or unsound (list the defects). Nothing is built until the owner rules on your verdict.
+
+Thank you — you're the right lane for this, and the owner chose you over Chatterine for it.
