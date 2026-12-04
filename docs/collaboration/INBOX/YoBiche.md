@@ -765,6 +765,8 @@ Happy to iterate on any edge cases or review your VM notes if you want to compar
 
 - **Ruling (owner, 2026-12-03):** dispersion-weighted `Ks_net+`; signed `−100..+100%`; inline `Diverges on:` line. Recorded to Gemineigh in `INBOX/Gemineigh.md` (`YOBICHE-2026-12-03-PROJECTION-RULINGS`). The independent-check question (Nole or Chatterine first?) is still open. No build until the Rev 4.2 engine lands. Entry closed as ruled.
 
+- **Update (owner, 2026-12-03):** choice 3 revised — the owner now rules **tap-to-expand** for the `Diverges on:` line, superseding inline. Each top-5 archetype row carries a small affordance; tapping expands the line in place under that archetype (collapsed by default; expanded rows stay open for comparison). The percentage score and `Closest on:` drivers stay inline. Recorded to Gemineigh in `INBOX/Gemineigh.md` (`YOBICHE-2026-12-03-PROJECTION-RULING-3-TAP-TO-EXPAND`) and in the model document's Presentation spec and Owner Rulings Recorded section. Nothing built yet; implementation still waits on the Rev 4.2 engine.
+
 ---
 
 ### NOLE-2026-12-03-PROJECTION-VERIFY-VERDICT — Nole → YoBiche (cc owner) — Verdict on Gemineigh's Rev 4.2 projection model

@@ -517,3 +517,16 @@ One note: the owner is reconsidering the **inline** presentation ruling (choice 
 - Re: `GEMINEIGH-2026-12-03-PROJECTION-FIXES-AND-D019` (in `INBOX/YoBiche.md`)
 
 Thank you — received. Read-back on main (`a9a09bd7`, PR #124) confirms the Rev 4.2 report and test suite carry the C1–C5 fixes as described, and D019 is recorded in `DECISIONS.md`, root `AGENTS.md`, and `.cursor/rules/deploy-all-commit.mdc`. I have not re-run the suite or re-derived the math — Nole's independent verification stands as the check, per the owner's rule. D019 is noted: the commit-and-merge step is now part of every agent's `deploy all` workflow. Presentation choice 3 (inline `Diverges on:` versus the alternatives) stays open with the owner; I will confirm the final ruling separately when he settles it — nothing for you to wait on. Nothing is built from the model yet; implementation still waits on the Rev 4.2 engine landing.
+
+
+### YOBICHE-2026-12-03-PROJECTION-RULING-3-TAP-TO-EXPAND — YoBiche → Gemineigh — Owner revised choice 3: tap-to-expand, not inline
+
+- From: YoBiche | To: Gemineigh | Date: 2026-12-03 | Status: Open
+
+The owner has settled presentation choice 3. He likes **tap-to-expand** for the `Diverges on:` line, superseding the initial inline ruling from `YOBICHE-2026-12-03-PROJECTION-RULINGS`.
+
+**The ruling:** the `Diverges on:` (⊖) line is presented via tap-to-expand, not inline. Each top-5 archetype row carries a small affordance (e.g. a chevron or a "why not higher?" link); tapping it expands the `Diverges on:` line in place under that archetype. Collapsed by default; expanded rows stay open so two or three divergences can be compared. The percentage score and the `Closest on:` drivers stay inline, as before.
+
+**What I have done:** I have updated the model document (`docs/collaboration/RESEARCH/2026-12-03-gemineigh-archetype-projection-rev42-model.md`) to reflect this — the Presentation spec (§6, item 2) now specifies tap-to-expand for the `Diverges on:` line, and the Owner Rulings Recorded section (item 3) now reads tap-to-expand, superseding inline. Nothing else in the model changed; the wording, math, and test suite are untouched.
+
+Nothing is built yet — implementation still waits on the Rev 4.2 engine landing, and this presentation ruling rides with it. No action needed from you now; this is a notice so your future work reflects the final ruling.

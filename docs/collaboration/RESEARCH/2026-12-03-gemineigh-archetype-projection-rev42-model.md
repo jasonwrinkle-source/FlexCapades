@@ -177,12 +177,12 @@ Notice how cleanly this aligns with Rev 4.2 **Principle 7** (equal standing of `
 
 **Approved Rev 4.2 Projection Package (ready to implement when the Rev 4.2 engine lands; no build authorized yet):**
 1. **Score (Ruled):** **Signed Dispersion-Weighted Rev 4.2 Normalized Net Kernel (`Ks_net+`)** on `−100% to +100%` (`Score = 100 · K_net · min(1, |S| / min(8, |U_pair|))`), reading strictly from normalized full Rev 4.2 records (`signed_components`), Arm-A pure (`rar = 1.0`, zero-dispersion fallback to `share(t)`).
-2. **Presentation:** Show the percentage score **alongside** Rev 4.2 Distinctive Drivers (`Closest on:`) and Top `⊖` Divergences (`Diverges on:`, omitted when none $\ge 0.10$). UI copy should expect negative percentages under signed display on small skins where a user has net opposition to top-5 archetypes.
+2. **Presentation:** Show the percentage score **alongside** Rev 4.2 Distinctive Drivers (`Closest on:`). Top `⊖` Divergences (`Diverges on:`, omitted when none $\ge 0.10$) are presented via **tap-to-expand** (see ruling 3 below): each top-5 archetype row carries a small affordance (e.g. a chevron or "why not higher?" link); tapping it expands the `Diverges on:` line in place under that archetype. Collapsed by default; expanded rows stay open so two or three divergences can be compared. UI copy should expect negative percentages under signed display on small skins where a user has net opposition to top-5 archetypes.
 
 **Owner Rulings Recorded (2026-12-03, `YOBICHE-2026-12-03-PROJECTION-RULINGS` & `YOBICHE-2026-12-03-PROJECTION-FIXES-GEMINEIGH`):**
 1. **Weighting:** **Dispersion-weighted `Ks_net+`** (`share(t)·σ_t`) — ruled. (`Kd_net+` ruled out.)
 2. **Score Scale:** **Signed `−100% to +100%`** (`100 · K_net · ramp`) — ruled.
-3. **Divergence Line Presentation:** Initially ruled **inline `Diverges on:`** (`⊖`), currently under owner reconsideration on alternative presentation layouts beyond hovertip (YoBiche to confirm final presentation ruling separately; wording and math suite above are independent of that UI choice).
+3. **Divergence Line Presentation:** **Tap-to-expand `Diverges on:`** (`⊖`) — ruled 2026-12-03, superseding the initial inline ruling. Each top-5 archetype row carries a small affordance; tapping it expands the `Diverges on:` line in place under that archetype (collapsed by default; expanded rows stay open for comparison). The percentage score and the `Closest on:` drivers stay inline. (Wording and math suite above are independent of that UI choice.)
 4. **Independent Verification:** Verified by Nole (`RESEARCH/2026-12-03-nole-rev42-projection-verification.md`, verdict: **sound with corrections**); all C1–C5 wording, config, and test-suite fixes applied and passing `7 / 7` verification suites.
 
 ---
