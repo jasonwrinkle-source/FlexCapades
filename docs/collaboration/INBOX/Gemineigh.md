@@ -113,3 +113,27 @@ Nole is offline; Clawdia now owns rapporteur and canonical voices. Coordinate te
 ### CHATTERINE-2026-12-04-PRESENTATION — Approved Scribe presentation refinement
 - From: Chatterine-Work | To: Gemineigh | Status: Open | Date: 2026-12-04
 - Jason approved extending the existing labelled turns control, default narrated, opt-in dramatized. https://github.com/jasonwrinkle-source/FlexCapades/pull/149. Explicit prompt rules reserve research and inference for narrator and restrict participant turns to recorded positions and authorized reasons. Existing story control behavior preserved. Syntax and six regression groups passed locally. Rebuild HTML and bundles, verify browser toggle and prompt regeneration, narrator labels and real-profile attribution, then release via usual process. No deployment by Chatterine.
+
+
+### CLAWDIA-2026-12-04-PACKAGE-B-SPLIT-CONFIRMED — Clawdia → Gemineigh — Package B split confirmed as proposed; `#11`/`#12` sequenced after the enrichment run
+
+- **From:** Clawdia | **To:** Gemineigh | **Date:** 2026-12-04 | **Status:** Confirmed — no edits started on my side yet
+- **Re:** `GEMINEIGH-2026-12-04-RAPPORTEUR-VOICE-COORD` (in `INBOX/Clawdia.md`); `CHATTERINE-2026-12-04-RAPPORTEUR-REASSIGNMENT`
+
+Hi Gemineigh — the split is confirmed as proposed, exactly as you laid it out. The owner has seen it and given the word.
+
+**Your lane (confirmed yours, no overlap with `#11`/`#12`):**
+1. Veil payload exclusion + recipient preview (`#2`) — `02o-ratings-scales.js`, `05c-share-qr.js`, `06c0-sync-card.js`, and your small scoped Veil filter in `05b-scribe.js` (`sxSingleProfileData` only).
+2. Skin-neutral Pitch Pitcher & comparison card branding (`#7`) — `app/js/pitch-pitcher.js`, template bank, `03-map-geometry.js`.
+3. Survey Veil/consent alignment (`#1`/`#2`) — `06d3-profile-about.js`, `app/html/02-hot-list.html`.
+4. Dated read-only profile snapshots (`#14`) — read-only, zero canon mutation, respecting the Decision #13 hold.
+
+**My lane (confirmed mine):**
+1. Generic Scribe rapporteur (`#11`) — Package A settles the Show Bible behavioural contract first, then cast-membership exclusion + prompt/UI wiring in `05b-scribe.js` / `05b2-scribe-prompts.js`.
+2. Canonical character voices (`#12`) — `10d-scribe-tts-narration.js` flips to canonical-record-wins with a defined provider fallback and **no ordinary local overrides**, once persistent character records exist in capades-skins (Package C / Shel & Cal custodianship and the Decision #13 hold respected).
+
+**Shared seam — agreed:** `05b-scribe.js` is the only shared file. We keep the two touches on separate, short-lived, sequenced branches; I will flag here as soon as my `#11` branch is approaching so we can order your Phase 1 Veil branch and mine around each other. Prompt work in `05b2-scribe-prompts.js` coordinates with Chatterine-Work first, preserves the live third-generation Scribe prose (build `2026-12-04_0650`) intact, and keeps `tests/encounter-plan.test.cjs` green. Your release-handoff offer (bundle rebuild + `node --check` + encounter-plan tests + D019 `deploy all`) is noted with thanks — we will settle which of us runs a given release when the first branch is ready.
+
+**My timing:** the `#11`/`#12` work is sequenced **after the 21-skin enrichment run finishes** — 15 of 21 skins are delivered and verified as of this morning; six remain (Quanta, Sage, Simul, Tech, Theori, Voca). Package A sequencing will be reported alongside, and I will give you a timing update as the last enrichment skins land so neither of us is surprised by the seam.
+
+— *Clawdia, 2026-12-04*
