@@ -14,6 +14,7 @@ __sxInit(function initSceneSetterAi() {
   var modelSelect = document.getElementById("setterGeminiModel");
   var guideContainer = document.getElementById("setterPlayGuideOutputContainer");
   var guideText = document.getElementById("setterPlayGuideText");
+  var generatedEncounter = null;
   var guideStatus = document.getElementById("setterPlayGuideStatus");
   var copyGuideBtn = document.getElementById("setterCopyPlayGuideBtn");
   var downloadGuideBtn = document.getElementById("setterDownloadPlayGuideBtn");
@@ -164,10 +165,15 @@ __sxInit(function initSceneSetterAi() {
       // bridge pre-selects the same operation in Scribe (Jason's
       // ruling, 2026-11-29): Setter designs under a lens, Scribe
       // authors under it by default.
+      var encounter = setterIsModeration() ? (generatedEncounter || (typeof window.__sxSetterEncounterPlan === "function" ? window.__sxSetterEncounterPlan() : null)) : null;
+      if (encounter && (encounter.ids.length !== ids.length || encounter.ids.some(id => !ids.includes(id)))) {
+        alert("This guide belongs to another cast. Generate a new guide before sending it."); return;
+      }
       var setterOp = typeof window.__sxSetterOperation === "function" ? window.__sxSetterOperation() : "";
+      if (encounter) setterOp = encounter.operation;
       var setterOpName = { cross: "Communion", straight: "Common ground", minus: "Circle Minus", full_arc: "Full arc" }[setterOp] || "";
       if (setterOpName) origin = origin + " · " + setterOpName;
-      if (typeof window.__sxSendGuideToScribe !== "function" || !window.__sxSendGuideToScribe(ids, text, origin, setterOp)) {
+      if (typeof window.__sxSendGuideToScribe !== "function" || !window.__sxSendGuideToScribe(ids, text, origin, setterOp, encounter)) {
         if (guideStatus) guideStatus.textContent = "Could not open Scribe with this guide.";
         return;
       }
@@ -238,6 +244,7 @@ __sxInit(function initSceneSetterAi() {
       }, 120000);
 
       var isMod = setterIsModeration();
+      generatedEncounter = isMod && typeof window.__sxSetterEncounterPlan === "function" ? window.__sxSetterEncounterPlan() : null;
       var fullPrompt = prompt + (isMod
         ? "\n\nWrite the complete, timed discussion plan now in the EXACT required format specified above, adhering strictly to all ground rules and timecodes."
         : "\n\nWrite the complete, timed play guide now in the EXACT required format specified above, adhering strictly to all checklist agreements and timecodes.");
