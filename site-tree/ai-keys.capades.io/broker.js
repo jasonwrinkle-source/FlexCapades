@@ -10,7 +10,7 @@
  *
  * postMessage protocol (clients must be on the allowlist):
  *   {sxBroker:1, type:'ping'}                       -> {type:'pong'}
- *   {sxBroker:1, type:'status'}                     -> {type:'status', hasKey:{gemini,grok,openai}, choice}
+ *   {sxBroker:1, type:'status'}                     -> {type:'status', hasKey:{gemini,grok,openai,anthropic}, choice}
  *   {sxBroker:1, type:'generate', id, provider, model,
  *      systemPrompt, fullPrompt, temperature, maxTokens,
  *      useGeminiSystemInstruction}                 -> {type:'chunk', id, text}*
@@ -69,7 +69,7 @@
   var KEYS_LS = 'sx_broker_keys_v1';
   var SETTINGS_LS = 'sx_broker_settings_v1';
   var LOG_LS = 'sx_broker_log_v1';
-  var PROVIDERS = ['gemini', 'grok', 'openai'];
+  var PROVIDERS = ['gemini', 'grok', 'openai', 'anthropic'];
   var RATE_LIMIT = 20;          // requests per origin per window
   var RATE_WINDOW_MS = 60000;
   var rateHits = {};            // origin -> [timestamps]
@@ -81,8 +81,15 @@
   var GEMINI_BASE = (typeof window !== 'undefined' && window.__SX_BROKER_TEST_BASE) || 'https://generativelanguage.googleapis.com';
   var CHAT_ENDPOINTS = {
     grok: 'https://api.x.ai/v1/chat/completions',
-    openai: 'https://api.openai.com/v1/chat/completions'
+    openai: 'https://api.openai.com/v1/chat/completions',
+    // Anthropic's Messages API is NOT OpenAI-shaped (see the anthropic
+    // branch in performGenerate): the key travels in x-api-key, the
+    // system prompt is a top-level `system` field, and browser-direct
+    // calls need the opt-in header below.
+    anthropic: 'https://api.anthropic.com/v1/messages'
   };
+  var ANTHROPIC_VERSION = '2023-06-01';
+  var ANTHROPIC_DEFAULT_MAX_TOKENS = 4096;
 
   function loadJSON(key, fallback) {
     try {
@@ -202,6 +209,47 @@
             }
             if (cand && cand.finishReason === 'MAX_TOKENS') hitTokenLimit = true;
             if (cand && cand.finishReason === 'SAFETY') safety = true;
+          } catch (e) { /* skip malformed chunk */ }
+        });
+      } else if (provider === 'anthropic') {
+        // Anthropic Messages API — NOT OpenAI-shaped. The system prompt
+        // is a top-level `system` field (never a system-role message);
+        // the key travels in `x-api-key`, not Authorization; `max_tokens`
+        // is required; and browser-direct calls need the documented
+        // opt-in header (the broker IS the browser here — the key is
+        // still the user's own, stored on this origin only, and the
+        // broker never returns it to any client).
+        var aBody = {
+          model: d.model,
+          max_tokens: d.maxTokens ? Math.min(16384, d.maxTokens) : ANTHROPIC_DEFAULT_MAX_TOKENS,
+          messages: [{ role: 'user', content: d.fullPrompt || '' }],
+          temperature: d.temperature != null ? d.temperature : 0.7,
+          stream: true
+        };
+        if (d.systemPrompt) aBody.system = d.systemPrompt;
+        var aResp = await fetch(CHAT_ENDPOINTS.anthropic, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': key,
+            'anthropic-version': ANTHROPIC_VERSION,
+            'anthropic-dangerous-direct-browser-access': 'true'
+          },
+          body: JSON.stringify(aBody),
+          signal: controller.signal
+        });
+        if (!aResp.ok) {
+          var aErr = null;
+          try { aErr = await aResp.json(); } catch (e) { /* non-JSON error */ }
+          throw new Error((aErr && aErr.error && aErr.error.message) || ('HTTP ' + aResp.status));
+        }
+        await streamSse(aResp, function(dataStr) {
+          try {
+            var j = JSON.parse(dataStr);
+            if (j.type === 'content_block_delta' && j.delta && j.delta.type === 'text_delta' && j.delta.text) {
+              reply({ type: 'chunk', id: d.id, text: j.delta.text });
+            }
+            if (j.type === 'message_delta' && j.delta && j.delta.stop_reason === 'max_tokens') hitTokenLimit = true;
           } catch (e) { /* skip malformed chunk */ }
         });
       } else {

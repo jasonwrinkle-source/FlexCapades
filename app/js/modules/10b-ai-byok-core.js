@@ -1,7 +1,7 @@
 // --------------------------------------------------------------------------
 // Shared AI BYOK Core Helpers (Scribe & Scene Setter)
 // Provides unified provider metadata, localStorage key helpers, model discovery,
-// stopwatch UI management, and streaming completions (OpenAI/Grok & Gemini SSE).
+// stopwatch UI management, and streaming completions (OpenAI/Grok, Anthropic & Gemini SSE).
 // --------------------------------------------------------------------------
 var __sxAiByokCore = (function() {
   var PROVIDER_CONFIG = {
@@ -25,8 +25,16 @@ var __sxAiByokCore = (function() {
       linkText: "Get OpenAI API key ↗",
       defaultModels: ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo"],
       endpoint: "https://api.openai.com/v1/chat/completions"
+    },
+    anthropic: {
+      placeholder: "Paste Anthropic API key (sk-ant-...)",
+      link: "https://console.anthropic.com/settings/keys",
+      linkText: "Get Anthropic API key ↗",
+      defaultModels: ["claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"],
+      endpoint: "https://api.anthropic.com/v1/messages"
     }
   };
+  var ANTHROPIC_VERSION = "2023-06-01";
 
   function getActiveProvider(providerSelect) {
     return (providerSelect ? providerSelect.value : "gemini") || "gemini";
@@ -35,12 +43,14 @@ var __sxAiByokCore = (function() {
   function getProviderDisplayName(provider) {
     if (provider === "grok") return "xAI Grok";
     if (provider === "openai") return "OpenAI";
+    if (provider === "anthropic") return "Anthropic Claude";
     return "Google Gemini";
   }
 
   function getStorageKey(provider) {
     if (provider === "grok") return "sx_grok_byok_api_key";
     if (provider === "openai") return "sx_openai_byok_api_key";
+    if (provider === "anthropic") return "sx_anthropic_byok_api_key";
     return "sx_gemini_byok_api_key";
   }
 
@@ -544,7 +554,88 @@ var __sxAiByokCore = (function() {
       }
     }
 
-    if (prov === "grok" || prov === "openai") {
+    if (prov === "anthropic") {
+      // Anthropic Messages API, direct per-origin path — NOT OpenAI-shaped.
+      // System prompt is a top-level `system` field (never a system-role
+      // message); the key travels in `x-api-key`; `max_tokens` is required;
+      // and browser-direct calls need the documented opt-in header (this
+      // is the user's own key on their own device — the same exposure as
+      // the per-origin keys for every other provider).
+      var anthropicEndpoint = PROVIDER_CONFIG.anthropic.endpoint;
+      console.log("[" + logPrefix + " ANTHROPIC] Sending streaming request to:", anthropicEndpoint);
+
+      if (statusEl && params.writingPrefix) {
+        statusEl.textContent = params.writingPrefix + "ANTHROPIC (" + model + ")…";
+      }
+
+      var aBodyObj = {
+        model: model,
+        max_tokens: maxTokens ? Math.min(16384, maxTokens) : 4096,
+        messages: [{ role: "user", content: fullPrompt }],
+        temperature: temperature,
+        stream: true
+      };
+      if (systemPrompt) aBodyObj.system = systemPrompt;
+
+      var aResponse = await fetch(anthropicEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": apiKey,
+          "anthropic-version": ANTHROPIC_VERSION,
+          "anthropic-dangerous-direct-browser-access": "true"
+        },
+        body: JSON.stringify(aBodyObj),
+        signal: signal
+      });
+
+      if (typeof onClearTimeout === "function") onClearTimeout();
+
+      if (!aResponse.ok) {
+        var aErrJson = null;
+        try { aErrJson = await aResponse.json(); } catch (_) { __sxErrLog("01b-ai-byok-core:anthropic-err", _); }
+        var aErrMsg = aErrJson && aErrJson.error && aErrJson.error.message ? aErrJson.error.message : ("HTTP " + aResponse.status);
+        throw new Error(aErrMsg);
+      }
+
+      if (aResponse.body && aResponse.body.getReader) {
+        var aReader = aResponse.body.getReader();
+        var aDecoder = new TextDecoder();
+        var aSseBuf = "";
+        for (;;) {
+          var aStep = await aReader.read();
+          if (aStep.done) break;
+          aSseBuf += aDecoder.decode(aStep.value, { stream: true });
+          var aLines = aSseBuf.split("\n");
+          aSseBuf = aLines.pop();
+          for (var ai = 0; ai < aLines.length; ai++) {
+            var al = aLines[ai].trim();
+            if (al.indexOf("data: ") === 0) {
+              var aDataStr = al.slice(6).trim();
+              try {
+                var aParsed = JSON.parse(aDataStr);
+                if (aParsed && aParsed.type === "content_block_delta" && aParsed.delta && aParsed.delta.type === "text_delta" && aParsed.delta.text) {
+                  totalText += aParsed.delta.text;
+                  if (onStreamChunk) onStreamChunk(aParsed.delta.text);
+                }
+                if (aParsed && aParsed.type === "message_delta" && aParsed.delta && aParsed.delta.stop_reason === "max_tokens") {
+                  hitTokenLimit = true;
+                  if (statusEl) statusEl.textContent = "Stopped at the token budget — the output was cut short at the length limit.";
+                }
+              } catch (_) { __sxErrLog("01b-ai-byok-core:anthropic-chunk", _); }
+            }
+          }
+        }
+      } else {
+        var aFallbackJson = await aResponse.json();
+        if (aFallbackJson.content) {
+          totalText = aFallbackJson.content.map(function(b) { return b.text || ""; }).join("");
+        }
+        if (aFallbackJson.stop_reason === "max_tokens") {
+          hitTokenLimit = true;
+        }
+      }
+    } else if (prov === "grok" || prov === "openai") {
       var chatEndpoint = PROVIDER_CONFIG[prov].endpoint;
       console.log("[" + logPrefix + " " + prov.toUpperCase() + "] Sending streaming request to:", chatEndpoint);
 

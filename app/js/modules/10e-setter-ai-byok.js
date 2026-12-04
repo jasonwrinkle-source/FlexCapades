@@ -210,12 +210,12 @@ __sxInit(function initSceneSetterAi() {
       var apiKey = await core.resolveApiKey(keyInput, prov);
       if (!apiKey) await core.sxBrokerStatus();
       if (!apiKey && !core.brokerHasKey(prov)) {
-        alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
+        alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : prov === "anthropic" ? "Anthropic Claude" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
         if (keyInput) keyInput.focus();
         return;
       }
 
-      var model = (modelSelect ? modelSelect.value : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : "gemini-flash-latest");
+      var model = (modelSelect ? modelSelect.value : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : prov === "anthropic" ? "claude-sonnet-5-5" : "gemini-flash-latest");
 
       if (guideContainer) guideContainer.hidden = false;
       if (guideText) guideText.value = "";
@@ -278,7 +278,7 @@ __sxInit(function initSceneSetterAi() {
         var finalElapsedSec = stopwatch.stop();
         var wordCount = (totalText.trim().match(/\S+/g) || []).length;
         if (guideStatus) {
-          guideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + ")";
+          guideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : prov === "anthropic" ? "Anthropic Claude" : "Gemini") + ")";
         }
       } catch (err) {
         stopwatch.stop();
@@ -774,7 +774,7 @@ __sxInit(function initSceneSetterAi() {
         if (negGuideKeyInput) negGuideKeyInput.focus();
         return;
       }
-      var model = (negGuideModelSelect ? negGuideModelSelect.value : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : "gemini-flash-latest");
+      var model = (negGuideModelSelect ? negGuideModelSelect.value : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : prov === "anthropic" ? "claude-sonnet-5-5" : "gemini-flash-latest");
       var isMod = setterIsModeration();
       var kindLabel = kind === "readable" ? "readable version" : "discussion plan";
       if (negGuideContainer) negGuideContainer.hidden = false;
@@ -839,7 +839,7 @@ __sxInit(function initSceneSetterAi() {
         var finalElapsedSec = stopwatch.stop();
         var wordCount = (totalText.trim().match(/\S+/g) || []).length;
         if (negGuideStatus) {
-          negGuideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + ")";
+          negGuideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : prov === "anthropic" ? "Anthropic Claude" : "Gemini") + ")";
         }
         if (kind === "plan") refreshNegGuidePlanSignatures();
       } catch (err) {

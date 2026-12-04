@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------
-// Scribe AI Story Generator (Gemini / Grok / OpenAI BYOK - Bring Your Own Key)
+// Scribe AI Story Generator (Gemini / Grok / OpenAI / Anthropic BYOK - Bring Your Own Key)
 // Uses shared helpers from 01b-ai-byok-core.js (__sxAiByokCore) and connects
 // with 02b-scribe-tts-narration.js (__sxScribeNarrate) for live/post narration.
 // --------------------------------------------------------------------------
@@ -37,7 +37,8 @@ __sxInit(function initScribeGeminiBYOK() {
     defaultModels: {
       gemini: ["gemini-flash-latest", "gemini-3.7-flash", "gemini-pro-latest"],
       grok: ["grok-2", "grok-2-latest", "grok-beta"],
-      openai: ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo"]
+      openai: ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo"],
+      anthropic: ["claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"]
     },
     onBeforePopulate: function(apiKey, provider) {
       if (provider === "gemini" && window.__sxScribeNarrate && typeof window.__sxScribeNarrate.populateTtsModelOptions === "function") {
@@ -148,14 +149,14 @@ __sxInit(function initScribeGeminiBYOK() {
       var apiKey = await core.resolveApiKey(keyInput, prov);
       if (!apiKey) await core.sxBrokerStatus();
       if (!apiKey && !core.brokerHasKey(prov)) {
-        alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
+        alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : prov === "anthropic" ? "Anthropic Claude" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
         if (keyInput) keyInput.focus();
         return;
       }
 
       var modelSelectEl = document.getElementById("scribeGeminiModel");
       var modelInput = document.getElementById("scribeGeminiModelInput");
-      var model = (modelSelectEl ? modelSelectEl.value : "") || (modelInput ? modelInput.value.trim() : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : "gemini-flash-latest");
+      var model = (modelSelectEl ? modelSelectEl.value : "") || (modelInput ? modelInput.value.trim() : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : prov === "anthropic" ? "claude-sonnet-5-5" : "gemini-flash-latest");
 
       if (storyContainer) storyContainer.hidden = false;
       if (storyText) storyText.value = "";
@@ -237,7 +238,7 @@ __sxInit(function initScribeGeminiBYOK() {
         var finalElapsedSec = stopwatch.stop();
         var wordCount = (totalText.trim().match(/\S+/g) || []).length;
         if (storyStatus) {
-          storyStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : "Gemini") + ")" + (hitTokenLimit ? " — stopped at the token budget; the output was cut short. Raise the target length or regenerate for the full length." : "");
+          storyStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : prov === "anthropic" ? "Anthropic Claude" : "Gemini") + ")" + (hitTokenLimit ? " — stopped at the token budget; the output was cut short. Raise the target length or regenerate for the full length." : "");
         }
 
         if (narrateBridge && typeof narrateBridge.finishLiveSession === "function") {
