@@ -77,7 +77,9 @@
             // through zt as usual.
             delete yt[o], sxSyncUnsavedFlag(), sxRenderProfileTabs(), sxRequestMapPaint(), sxApplyMapFit(), !0;
         }
-        function sxOpenScribeChoice(t) {
+        function sxOpenScribeChoice(t, handoff = null) {
+            scribeEncounterHandoff = handoff; scribePrivateScope = null;
+            if (!handoff) { const field = e.byId("scribeGuideBrief"); if (field) { field.value = ""; delete field.dataset.origin; } }
             const i = t[0];
             if (!i || !vt[i]) return;
             scribeCastIds = t.slice(), scribeLeadId = i;
@@ -146,7 +148,7 @@
         // inside it (owner cold-open, 2026-11-29). Validation runs
         // first, so a failed handoff never strands the user
         // viewless.
-        window.__sxSendGuideToScribe = function(ids, text, origin, operation) {
+        window.__sxSendGuideToScribe = function(ids, text, origin, operation, encounter) {
             const t = (Array.isArray(ids) ? ids : []).filter(e => vt[e]);
             if (!t.length || !String(text || "").trim()) return !1;
             const ta = e.byId("scribeGuideBrief");
@@ -161,7 +163,7 @@
             }
             const nd = e.byId("negotiationDialog");
             nd && sxCloseModalDialog(nd);
-            return sxOpenScribeChoice(t), !0;
+            return sxOpenScribeChoice(t, encounter || {operation:operation, topicIds:null, legacy:true}), !0;
         };
         function sxEnterScribeCast(e) {
             const t = sxScoringProfileIds(), n = t[0] || Mt;
@@ -509,6 +511,11 @@
         // edit it after generation, so every read goes through this
         // getter; scribePromptCache is only the fallback. The build
         // and the dialog prep keep the two in sync at write points.
+        window.__sxPrivateIndabaInput = function() {
+            if (!scribePrivateScope || !sxScribeIsDiscussion() || scribeCastIds.length !== 1 || scribeCastIds[0] !== scribePrivateScope.profileId) return null;
+            return {profileName:sxCastNameText(scribePrivateScope.profileId),
+                notes:sxPrivateEncounterNotes(scribePrivateScope.profileId, scribePrivateScope.topicIds)};
+        };
         function currentScribePrompt() {
             return String(e.byId("scenePromptText")?.value || scribePromptCache || "");
         }
@@ -589,6 +596,9 @@
                 if (sxScribeIsDiscussion()) scribeRigor = Math.min(5, Math.max(1, Number(e.byId("scribeExplicitness")?.value) || 4));
                 const opInput = document.querySelector('input[name="scribeOperation"]:checked');
                 if (opInput) scribeOperation = opInput.value;
+                if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && scribeEncounterHandoff.operation !== scribeOperation) {
+                    alert("The imported encounter was planned for a different operation. Return to Scene Setter or open direct Scribe to change it."); return;
+                }
                 const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]), sxSharedData = sxSharedIds.length ? sxScribeMatchData(sxSharedIds, 1 === sxSharedIds.length) : null;
                 const o = "porn" === scribeMode, s = e.byId("scribeTitle"), l = e.byId("scribeModeSummary");
                 if (s) s.textContent = o ? (sxScribeIsDiscussion() ? "Scribe — Discussion" : "Scribe — Story") : "Scribe — Play Guide";
