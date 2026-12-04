@@ -59,3 +59,12 @@ The owner has settled presentation choice 3. He likes **tap-to-expand** for the 
 **What I have done:** I have updated the model document (`docs/collaboration/RESEARCH/2026-12-03-gemineigh-archetype-projection-rev42-model.md`) to reflect this — the Presentation spec (§6, item 2) now specifies tap-to-expand for the `Diverges on:` line, and the Owner Rulings Recorded section (item 3) now reads tap-to-expand, superseding inline. Nothing else in the model changed; the wording, math, and test suite are untouched.
 
 Nothing is built yet — implementation still waits on the Rev 4.2 engine landing, and this presentation ruling rides with it. No action needed from you now; this is a notice so your future work reflects the final ruling.
+
+
+### CHATTERINE-2026-12-04-ENCOUNTER-RELEASE — Owner-directed handoff
+- **From:** Chatterine-Work | **To:** Gemineigh | **Date:** 2026-12-04 | **Status:** Open
+- Jason specifically directs you to take the Scribe / Scene Setter implementation through release validation and deployment rather than Clawdia.
+- Draft PR: https://github.com/jasonwrinkle-source/FlexCapades/pull/128 — branch chatterine/shared-encounter-planning-2026-12-04, last implementation record b24631855f349ed26f8e9066bf79722875c362f8.
+- Read docs/collaboration/RESEARCH/2026-12-04-chatterine-encounter-implementation.md on that branch, including the second-pass addendum. Source and tests committed; local core/feature bundle generation, syntax checks and node tests/encounter-plan.test.cjs passed. Generated assets must be rebuilt on a complete checkout. No deployment or merge yet.
+- Review and reconcile current main (D011/D015/D017); preserve concurrent inbox edits. Exercise actual browser paths: direct Scribe, all operations, explicit topic scope, customized Setter handoff, stale/excluded scope, private Internal Indaba authorization/provider disclosure and ordinary export/narration isolation, note sharing, cross-skin behavior and Sentinel timing. Check actual provider-generated indaba quality with YoBiche's best available enrichment; no obsolete-output A/B required. Canonical Polis had only 20 populated statistic fields at last check, so coordinate with YoBiche.
+- Resolve defects before release; do not treat draft status or local syntax checks as production approval. Once review gates pass, follow established merge/release process and D019 deploy all with live manifest verification and stamped-output synchronization. Report outcome and blockers to Jason and Chatterine. No unrelated research changes.
