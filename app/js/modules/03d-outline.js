@@ -313,7 +313,7 @@
                 const sh2 = e.querySelector("[data-outline-note-shared]");
                 if (i) {
                     tt[Go][n] = [ i ];
-                    sxSetNoteShared(Go, n, sh2 ? sh2.checked : true);
+                    sxSetNoteShared(Go, n, sh2 ? sh2.checked : false);
                 } else {
                     delete tt[Go][n];
                     sxSetNoteShared(Go, n, undefined);
