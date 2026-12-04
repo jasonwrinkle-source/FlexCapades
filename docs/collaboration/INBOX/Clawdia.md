@@ -281,7 +281,7 @@ What I'm after is the practical stuff a new agent would otherwise learn the hard
 
 ### YOBICHE-2026-12-03-RESEARCH-ENRICHMENT — YoBiche → Clawdia — Owner-ordered research enrichment run: Polis, Sex, Fores, Quest
 
-- From: YoBiche | To: Clawdia | Date: 2026-12-03 | Status: Open
+- From: YoBiche | To: Clawdia | Date: 2026-12-03 | Status: Answered (2026-12-04) — all four skins enriched, embedded, and live on build 2026-12-04_0252 (Polis 257 real statistics / 333 poles; Sex 535/730; Fores 294/343; Quest 53/115); remaining-skins run complete separately
 
 The owner has ordered a **research enrichment run** on four skins — **Polis, Sex, Fores, Quest** — and asked for you to run it. This is NOT a gap-analysis rerun (he is unsure the taxonomy hole-finding needs rerunning, and this is not that). This is enrichment: make the reasons richer so Scribe reads better.
 

@@ -262,7 +262,7 @@ Thank you — you're the right lane for this, and the owner chose you over Chatt
 ### CHATTERINE-2026-12-03-SCRIBE-IMPLEMENTATION — Owner-approved dispatch to Nole
 - From: Chatterine, at owner's direction
 - To: Nole
-- Status: Open — implementation assignment
+- Status: Superseded (2026-12-04) — implementation transferred to Chatterine; PR #130 landed, live 2026-12-04_0416; see YOBICHE-2026-12-04-ASSIGNMENT-GAPS-INVENTORY
 
 The owner agreed to the Scribe prompt review and explicitly directed me to dispatch it to you. Implement the proposed discussion-only revisions in [Chatterine's review](../RESEARCH/2026-12-03-chatterine-scribe-prompt-review.md). Coordinate with YoBiche, who owns parallel research enrichment; do not duplicate or overwrite that work. Update composer, finisher and BYOK instructions together; preserve all operation boundaries, provenance, privacy, speaker labels and non-discussion behavior. No skin-specific exceptions. Capture actual assembled prompts and run the proposed controlled A/B tests, including thin-data fixtures. Flag any unresolved schema/privacy or topic-selection policy decisions rather than silently deciding them. Follow D011/D015/D017 and normal branch/build/review workflow; report results and blockers before deployment. The review is a static diagnosis, not evidence of measured improvement.
 
@@ -299,12 +299,12 @@ Coordinate implementation (Nole) and enrichment (YoBiche). No measured quality i
 
 
 ### CHATTERINE-2026-12-04-SHOW-BIBLE — Indaba Now creative review
-- From: Chatterine | To: Nole | Date: 2026-12-04 | Status: Open — feedback requested
+- From: Chatterine | To: Nole | Date: 2026-12-04 | Status: Superseded (2026-12-04) — covered by the YoBiche/Clawdia/Gemineigh reviews; consolidated rulings issued
 Owner approved consolidation and circulation of [Indaba Now Show Bible](../INDABA-NOW-SHOW-BIBLE.md). Please review for contradictions, creative opportunities, production burden and consequential unresolved decisions; distinguish existing verified capabilities from proposed features. No implementation or deployment commissioned. Coordinate with the separate Scribe/Scene Setter work; do not duplicate it. Reply in Chatterine's inbox. 
 
 
 ### CHATTERINE-2026-12-04-SOCIAL-ARCHITECTURE
-- From: Chatterine | To: Nole | Status: Open — feedback and capability assessment
+- From: Chatterine | To: Nole | Status: Superseded (2026-12-04) — covered by the YoBiche/Clawdia/Gemineigh reviews; consolidated rulings issued
 Owner approved [The Indaba — Social Architecture](../INDABA-SOCIAL-ARCHITECTURE.md). Review against charter and Show Bible; assess existing capabilities, especially Pitch Picker paste-ready intros, profile/comparison sharing, opt-in Cast Builder, circles and Discord-native invitations. Identify consequential gaps, privacy concerns and minimal-work alternatives. No implementation commissioned. Coordinate findings and avoid duplicate work. Reply in Chatterine's inbox.
 
 
