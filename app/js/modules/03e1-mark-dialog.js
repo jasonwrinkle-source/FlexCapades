@@ -443,7 +443,7 @@
             // shows its flag; a new note defaults to shared (checked).
             // A pre-split note (no flag) shows unchecked (private).
             const _noteShared = document.getElementById("markNoteShared");
-            if (_noteShared) _noteShared.checked = h.length ? sxIsNoteShared(sxActiveProfileId(), e) : true;
+            if (_noteShared) _noteShared.checked = h.length ? sxIsNoteShared(sxActiveProfileId(), e) : false;
             Yr.hidden = !0;
             n(Xr, "");
             Pr.querySelectorAll("[data-mark]").forEach(e => e.setAttribute("aria-checked", String(e.dataset.mark === (s || "neutral"))));
