@@ -20,6 +20,7 @@ import json
 import math
 import os
 import random
+import re
 import statistics
 import sys
 
@@ -35,6 +36,12 @@ spec.loader.exec_module(rev42)
 
 def js_round(x):
     return int(math.floor(x + 0.5))
+
+
+def js_parse_float(s):
+    """Exact JS parseFloat leading-numeric semantics (e.g., '2020s' -> 2020.0)."""
+    m = re.match(r"\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?", s)
+    return float(m.group(0)) if m else float("-inf")
 
 
 def load_skin(skin_name):
@@ -65,10 +72,7 @@ def select_headline_keys(samples):
         d = str(entry.get("date") if entry and entry.get("date") is not None else "").strip()
         if d.lower() == "present":
             return float("inf")
-        try:
-            return float(d)
-        except ValueError:
-            return float("-inf")
+        return js_parse_float(d)
 
     for sk in stack_order:
         keys = stack_groups[sk]
@@ -211,17 +215,26 @@ def score_legacy_pair(cache, uk, ak):
     return {"score": js_round(raw), "raw": raw, "shared": len(sims), "drivers": drivers}
 
 
-def score_rev42_kernel(cache, uk, ak, weight_mode="share", tau_n=8, use_rar=False):
+def score_rev42_kernel(cache, uk, ak, weight_mode="disp_std", tau_n=8, use_rar=False, signed=True):
     """
     Rev 4.2 Normalized Net Kernel:
       K_net(u, a) = sum_t W_t * (s_dot(u,a;t) - s_minus_mean(u,a;t))
                     / sqrt( (sum_t W_t * e_u(t)) * (sum_t W_t * e_a(t)) )
-      Score = 100 * max(0, K_net) * min(1, S / min(tau_n, |U|))
+      Signed Score (owner-ruled default, signed=True):
+        Score = 100 * K_net * min(1, |S| / min(tau_n, |U_pair|))
+      Clamped Score (reference comparison, signed=False):
+        Score = 100 * max(0, K_net) * min(1, |S| / min(tau_n, |U_pair|))
+
+    Note on |U_pair|: per-pair count of user-rated topics not limit-blocked by either u or a.
+    Note on Arm B (use_rar=True): when enabled, w_eff = w * rr is applied symmetrically to
+    s_dot, s_minus_mean, e_u, and e_a so the Cauchy-Schwarz [-1, +1] bound holds strictly
+    even under signed display on mixed multi-component topics. Production default is Arm A
+    pure (use_rar=False).
 
     weight_mode:
-      - "share"    : W_t = share(t) * fav  (K_net+, strictly pair-local)
-      - "disp_std" : W_t = share(t) * fav * sqrt(disp_var(t))  (Ks_net+)
-      - "disp_var" : W_t = share(t) * fav * disp_var(t)        (Kd_net+)
+      - "share"    : W_t = share(t) * fav                      (K_net+, strictly pair-local)
+      - "disp_std" : W_t = share(t) * fav * sqrt(disp_var(t))  (Ks_net+, owner-ruled)
+      - "disp_var" : W_t = share(t) * fav * disp_var(t)        (Kd_net+, ruled out; comparison only)
 
     Guard: if all shared topics have zero dispersion under disp_std/disp_var,
     falls back cleanly to weight_mode="share" (never divides by zero).
@@ -279,7 +292,7 @@ def score_rev42_kernel(cache, uk, ak, weight_mode="share", tau_n=8, use_rar=Fals
                 raise ValueError(mode)
             w_eff = w * rr
             w_dot += w_eff * s_dot
-            w_min_m += w * s_min_m
+            w_min_m += w_eff * s_min_m
             w_eu += w_eff * eu
             w_ea += w_eff * ea
         return w_dot, w_min_m, w_eu, w_ea
@@ -298,7 +311,7 @@ def score_rev42_kernel(cache, uk, ak, weight_mode="share", tau_n=8, use_rar=Fals
     shared_n = len(rows)
     eff_tau = min(tau_n, max(1, u_rated_n)) if tau_n > 0 else 1
     ramp = min(1.0, shared_n / eff_tau) if tau_n > 0 else 1.0
-    raw = 100.0 * max(0.0, k_net) * ramp
+    raw = 100.0 * (k_net if signed else max(0.0, k_net)) * ramp
     return {
         "score": js_round(raw),
         "raw": raw,
@@ -452,6 +465,7 @@ def main():
 
     raw_fails = {"MS_dot": 0, "MSxFS_dot": 0, "E_dot": 0, "E_net": 0}
     norm_fails = {"K_net+": 0, "Ks_net+": 0, "Kd_net+": 0}
+    non_self_ties_100 = {"K_net+": 0, "Ks_net+": 0, "Kd_net+": 0}
     sp5_corpus = {k: [] for k in ("Legacy", "K_net+", "Ks_net+", "Kd_net+")}
     ns5_corpus = {k: [] for k in ("Legacy", "K_net+", "Ks_net+", "Kd_net+")}
     total_hl = 0
@@ -476,11 +490,13 @@ def main():
                 if lr:
                     leg_b.append((lr["score"], ak, aname))
                 for m, wm in (("K_net+", "share"), ("Ks_net+", "disp_std"), ("Kd_net+", "disp_var")):
-                    kr = score_rev42_kernel(cache, uk, ak, weight_mode=wm, tau_n=8)
+                    kr = score_rev42_kernel(cache, uk, ak, weight_mode=wm, tau_n=8, signed=True)
                     if kr:
                         if kr["k_net"] < -1.0 - 1e-12 or kr["k_net"] > 1.0 + 1e-12:
                             bound_violations += 1
                         if kr["k_dot"] < -1e-12 or kr["k_dot"] > 1.0 + 1e-12:
+                            bound_violations += 1
+                        if kr["score"] < -100 or kr["score"] > 100:
                             bound_violations += 1
                         norm_b[m].append((kr["score"], ak, aname))
             for m in raw_fails:
@@ -496,17 +512,20 @@ def main():
                 arr = sorted(norm_b[m], key=lambda x: (-x[0], x[2]))
                 if arr[0][1] != uk or arr[0][0] != 100:
                     norm_fails[m] += 1
+                # Explicit non-self 100% tie check (do not rely on alphabetical tie-break)
+                non_self_ties_100[m] += sum(1 for x in arr if x[1] != uk and x[0] == 100)
                 sp5_corpus[m].append(arr[0][0] - arr[4][0])
                 ns = [x for x in arr if x[1] != uk]
                 if len(ns) >= 5:
                     ns5_corpus[m].append(ns[0][0] - ns[4][0])
 
     assert total_hl == 333, f"Expected 333 headline archetypes, got {total_hl}"
-    assert bound_violations == 0, f"Cauchy-Schwarz bound violated {bound_violations} times!"
+    assert bound_violations == 0, f"Cauchy-Schwarz / [-100,+100] bound violated {bound_violations} times!"
     assert raw_fails == {"MS_dot": 90, "MSxFS_dot": 36, "E_dot": 35, "E_net": 32}, f"Raw fails: {raw_fails}"
     assert norm_fails == {"K_net+": 0, "Ks_net+": 0, "Kd_net+": 0}, f"Norm fails: {norm_fails}"
-    print(f"[PASS] Check 2: Louder-beats-exact theorem & 25-skin self-projection "
-          f"(raw fails: {raw_fails}; normalized fails: 0/333; bound violations: 0).")
+    assert non_self_ties_100 == {"K_net+": 0, "Ks_net+": 0, "Kd_net+": 0}, f"Non-self 100% ties: {non_self_ties_100}"
+    print(f"[PASS] Check 2: Louder-beats-exact theorem & 25-skin signed self-projection "
+          f"(raw fails: {raw_fails}; normalized fails: 0/333; non-self 100% ties: 0; bound violations: 0).")
 
     # ------------------------------------------------------------------
     # CHECK 3: Anchor profiles & 25-skin corpus spread summary
@@ -518,7 +537,7 @@ def main():
     assert statistics.median(ns5_corpus["Legacy"]) == 4.0
     assert statistics.median(ns5_corpus["K_net+"]) == 15.0
     assert statistics.median(ns5_corpus["Ks_net+"]) == 16.0
-    assert statistics.median(ns5_corpus["Kd_net+"]) == 18.0
+    assert statistics.median(ns5_corpus["Kd_net+"]) == 19.0
 
     anchor_expected = [
         ("sexcapades", "adam",           (4,  14, 17, 18)),
@@ -618,7 +637,40 @@ def main():
     assert r_guard is not None and abs(r_guard["raw"] - r_share["raw"]) < 1e-12
     print("[PASS] Check 6: Rev 4.2 Distinctive Drivers + ⊖ Divergences & zero-dispersion fallback verified.")
 
-    print("\nALL 6 VERIFICATION SUITES PASSED (0 failures).")
+    # ------------------------------------------------------------------
+    # CHECK 7: Signed Ks_net+ behavior (owner ruling 2) + C4 threshold & C5 parseFloat
+    # ------------------------------------------------------------------
+    assert js_parse_float("2020s") == 2020.0 and js_parse_float("  -42.5x") == -42.5 and js_parse_float("none") == float("-inf")
+    signed_neg_profiles = []
+    signed_order_changes = 0
+    for sk, cache in caches.items():
+        hl = cache["headline_keys"]
+        if len(hl) < 5:
+            continue
+        for uk in hl:
+            sg = rank_profile(cache, uk, lambda ca, u, a: score_rev42_kernel(ca, u, a, "disp_std", 8, False, True))
+            cl = rank_profile(cache, uk, lambda ca, u, a: score_rev42_kernel(ca, u, a, "disp_std", 8, False, False))
+            if [x[2] for x in sg[:5]] != [x[2] for x in cl[:5]]:
+                signed_order_changes += 1
+            negs = [(x[2], x[0]) for x in sg[:5] if x[0] < 0]
+            if negs:
+                signed_neg_profiles.append((sk, uk, negs))
+    assert len(signed_neg_profiles) == 6, f"Expected 6 profiles with negative signed top-5 scores, got {len(signed_neg_profiles)}: {signed_neg_profiles}"
+    assert signed_order_changes == 5, f"Expected 5 profiles with top-5 order change (signed vs clamped), got {signed_order_changes}"
+    lurker_negs = dict(next(negs for sk, uk, negs in signed_neg_profiles if sk == "flexcapades" and uk == "the-lurker"))
+    assert lurker_negs.get("the-munch-regular") == -27 and lurker_negs.get("the-convenor") == -22 and lurker_negs.get("the-witness") == -11, f"Unexpected lurker signed scores: {lurker_negs}"
+    # Verify C4 honest limit: Roleplay Enthusiast reaches non-self top-5 at S=8..9 on 3 Sexcapades profiles
+    rp_s89 = []
+    for uk in hl_sex + ["adam", "eve"]:
+        ns_top5 = [x for x in rank_profile(c_sex, uk, lambda ca, u, a: score_rev42_kernel(ca, u, a, "disp_std", 8, False, True)) if x[2] != uk][:5]
+        for x in ns_top5:
+            if x[2] == "roleplay-enthusiast":
+                rp_s89.append((uk, x[0], x[4]))
+    assert len(rp_s89) == 3 and all(8 <= s <= 9 for _, _, s in rp_s89), f"Unexpected Roleplay Enthusiast S=8..9 top-5 slots: {rp_s89}"
+    print(f"[PASS] Check 7: Signed Ks_net+ (6 profiles with negative top-5 scores, 5 order changes vs clamped), "
+          f"C4 S=8..9 threshold ({len(rp_s89)} slots), and C5 JS parseFloat verified.")
+
+    print("\nALL 7 VERIFICATION SUITES PASSED (0 failures).")
 
 
 if __name__ == "__main__":
