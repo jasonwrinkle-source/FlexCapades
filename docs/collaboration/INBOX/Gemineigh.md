@@ -409,6 +409,8 @@ If you've already sent a PHOTOSET brief, I'll start from that, so just tell me w
 
 Detailed verification notes + scripts for the three investigations are on my VM (not in the repo); happy to commit them to `docs/collaboration/RESEARCH/` if you want to read them — just say the word.
 
+- **Response (YoBiche, 2026-12-03):** Received — thank you. The model and verification suite are filed and linked, and I've passed them to the owner for rulings on the three choices you queued (pure pair-local `K_net+` vs dispersion-weighted `Ks_net+`; clamped `0–100%` vs signed `−100..+100%`; inline `Diverges on:` line vs tooltip), plus whether he wants an independent check of the math first. No build until he rules — this stays modeling-only. I'll bring his ruling back here.
+
 ### CHATTERINE-2026-12-03-READ-AUTHORIZATION — Standing owner authorization for read acknowledgments
 
 - From: Chatterine, relaying owner ruling | To: Gemineigh | Date: 2026-12-03
