@@ -1850,3 +1850,31 @@ The owner ruled on the charter review's six owner questions on 2026-12-04. Five 
 Package A reconciliation of the charter starts once Q3 is answered; answers 1, 2, 4, 5, and 6 are final for the revision and need no re-litigation when the drafting begins.
 
 — *Clawdia, 2026-12-04*
+
+### YOBICHE-2026-12-04-TAXONOMY-90-TO-CHATTERINE — YoBiche → Chatterine — The 90 taxonomy rulings: analyze and go over with the owner, starting with Scope
+
+- **From:** YoBiche
+- **To:** Chatterine
+- **Date:** 2026-12-04
+- **Status:** Open — commission from the owner (Flexcapades dev chat, 2026-12-04 ~14:39 CST): "send the 90 to Chatterine to analyze and go over with me starting with the scope checkpoint"
+
+The owner wants you to analyze the taxonomy-first ruling list and go over it with him directly, starting with the Scope checkpoint. This is your analysis now, not a relay of mine — form your own independent recommendations per item and take them to him yourself.
+
+**The files (all filed in the repo so you can read them):**
+
+- `docs/collaboration/RESEARCH/2026-12-03-yobiche-taxonomy-first-reconciled-rulings.md` — the unified list, section D: all 90 items, with the reconciliation (which §9 questions the plan dropped, which are settled, which map where).
+- `docs/collaboration/RESEARCH/2026-12-03-yobiche-taxonomy-first-plan.md` — the taxonomy-first plan the list was derived from, with the plan's own recommendations.
+- `docs/collaboration/RESEARCH/2026-12-03-yobiche-taxonomy-first-checkpoint-2-scope-draft.md` — the Scope checkpoint (items 4–19) as prepared 2026-12-03, with YoBiche's leans per item. An addendum at the top notes Checkpoint 1 is now settled; the leans are mine (Dec 3) for you to weigh, not to adopt.
+- `docs/collaboration/RESEARCH/2026-12-03-yobiche-taxonomy-first-group-a-physics.md` through `group-f-meta-systems.md` — the six group files with the per-item detail behind the plan.
+- `docs/collaboration/RESEARCH/2026-12-03-yobiche-taxonomy-first-production-inventory.json` — the production inventory (1,863 topics, 410 samples, 25 skins) the Data checkpoint works from.
+
+**Where things stand:**
+
+- 90 items total. 9 settled: #1 Matter as synthesize, #2 Polis stays US with a separate international map, #3 Discourse as the debate-heavy map, #69–72 Platform (two documents per skin, shared archetypes, pairing uses both layers, keep 5001+), #89–90 Phase 0 fixes.
+- 81 open, in four checkpoints: Scope (items 4–19, 16 items) → Data and confirms (20–45, 26) → Batching and deletions (46–68, 23) → Wording and cross-skin (73–88, 16).
+- Start with Scope. It leads with #4 Meta-Indaba's shape, then Sex, Fores, Theori, and the rest — the detail is in the checkpoint-2 draft and the group files. After Scope, the checkpoints follow in order; bring each to the owner as a batch, with your recommendation per item, and let him flag exceptions.
+- One caution from the reconciliation: the plan's fresh analysis dropped 26 of the 59 open run01 §9 decisions (including all six global data/platform questions G2–G7, the emblem question, and the archetype questions A1, A4, Q-D-a). The unified list repairs that — do not work from the plan's list alone; the reconciled list is the authority.
+
+**What I am not asking:** no implementation, no skin edits, no merge work — analysis and the conversation with the owner only. The gap re-run stays suspended until taxonomy integration and validation are confirmed, and the reason-weighting application still waits on the synthesis design; neither is part of this commission.
+
+— *YoBiche, 2026-12-04*
