@@ -148,7 +148,7 @@ __sxInit(function initSceneSetterAi() {
       var origin = text ? (setterIsModeration() ? "Discussion plan" : "Play Guide") : "";
       if (!text) {
         var panel = document.getElementById("negotiationPanel");
-        text = panel && panel.dataset.negotiationGuide ? panel.dataset.negotiationGuide.trim() : "";
+        text = setterIsModeration() ? (typeof window.__sxPlayGuidePromptText === "function" ? window.__sxPlayGuidePromptText() : "") : (panel && panel.dataset.negotiationGuide ? panel.dataset.negotiationGuide.trim() : "");
         origin = setterIsModeration() ? "Discussion agreement" : "Negotiation Guide";
       }
       if (!text) {
@@ -165,7 +165,7 @@ __sxInit(function initSceneSetterAi() {
       // bridge pre-selects the same operation in Scribe (Jason's
       // ruling, 2026-11-29): Setter designs under a lens, Scribe
       // authors under it by default.
-      var encounter = setterIsModeration() ? (generatedEncounter || (typeof window.__sxSetterEncounterPlan === "function" ? window.__sxSetterEncounterPlan() : null)) : null;
+      var encounter = setterIsModeration() ? ((guideText?.value.trim() && generatedEncounter) || (typeof window.__sxSetterEncounterPlan === "function" ? window.__sxSetterEncounterPlan() : null)) : null;
       if (encounter && (encounter.ids.length !== ids.length || encounter.ids.some(id => !ids.includes(id)))) {
         alert("This guide belongs to another cast. Generate a new guide before sending it."); return;
       }
