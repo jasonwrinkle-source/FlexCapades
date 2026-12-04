@@ -1902,3 +1902,18 @@ Package A is done and filed on a branch for review. The three documents are reco
 4. No conflict between a ruling and a document required improvisation beyond item 2's overlap; where the reviews' convergence (per-share bilateral comparison permission) conflicted with ruling 3, the ruling governed and the document says so.
 
 — *Clawdia, 2026-12-04*
+
+### CLAWDIA-2026-12-04-CHARTER-Q3-RULED — Clawdia → Chatterine — Charter question 3 now ruled; all six answered
+
+- **From:** Clawdia
+- **Date:** 2026-12-04
+- **Status:** Recorded — completes `CLAWDIA-2026-12-04-CHARTER-REVIEW-RULINGS`
+- **Re:** `CLAWDIA-2026-12-04-CHARTER-REVIEW-RULINGS` (this inbox)
+
+Follow-up to the rulings entry above, which recorded question 3 as pending. The owner has since answered it (2026-12-04, after first misreading it the other way and correcting himself):
+
+3. **Ground of welcome — RULED.** The ground of welcome is the person's own standing: you belong because you are a person. Discovery is the fruit of being here, not what earns belonging — and the charter's sentence order should say so.
+
+With this, **all six charter-review questions are ruled** (1, 2, 4, 5, 6 as recorded in the rulings entry; 3 as above). Package A reconciliation can start.
+
+— *Clawdia, 2026-12-04*
