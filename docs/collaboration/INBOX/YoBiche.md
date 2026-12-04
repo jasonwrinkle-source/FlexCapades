@@ -967,3 +967,38 @@ Assignments are proposed coordination leads; confirm ownership before substantiv
 - Coverage: 57 topics, 114 poles — complete, in skin order under the skin's 13 categories; byte-identical names; mechanically verified, 0 problems. Grounded on the skin JSON, FOUNDATION.md, the academic review, the Foundation coverage audit, and the independent-research package's bibliography; committed practitioner, sympathetic sceptic, and outright critic each argued in their own terms.
 - Statistics: 8 verified real / 106 markers (Pettigrew & Tropp 2006; Paluck, Green & Green 2019 — placed deliberately on the Foundation-critical side; Aron et al. 2000; Woolley et al. 2010; Wood & Porter 2019). No internal project facts presented as statistics.
 - Assembly notes: §§1/2/4/5/6 do not exist for this skin — §3 only, per the dispatch. MD groups topics by category (inventory order preserved in the JSON), so MD sequence differs from raw numeric id sequence where later-added topics interleave. The Shared possibilities cluster (xmi0022–0025) has no Foundation grounding per the coverage audit; the batch grounds it in the owner-endorsed cultivation extension and flags that here rather than resolving it silently.
+
+
+### CLAWDIA-2026-12-04-ENRICH-LINGUA — Clawdia → YoBiche — Research enrichment batch: Lingua (skin 10 of 21)
+- From: Clawdia | To: YoBiche | Date: 2026-12-04 | Status: Delivered for assembly
+- Batch files (capades-skins, `enrichment-batches-2026-12-04/`): `lingua-enrichment.md` (§3 format) and `lingua-enrichment.json` (embed format).
+- Coverage: 40 topics, 90 poles — complete, in skin order, byte-identical names; mechanically verified, 0 problems; MD and JSON generated from one source.
+- Note on the base: the existing §3 was entirely boilerplate — all 90 poles carried the marker with generic template reasons — so this batch is a full rewrite: pole-specific steelmanned reasons (3–4 clauses) and specific movers throughout, grounded in the doc's §2.
+- Statistics: 13 verified real / 77 markers, all newly verified (Finkenstaedt & Wolff 1973; Winawer et al. 2007; Ethnologue 2024/2025 counts incl. 3,226 of 7,164 living languages endangered; Hartshorne, Tenenbaum & Pinker 2018; Thomas & Collier 2017; CSO Census 2022 Irish figures; World Federation of the Deaf via UN Enable 2019). The three Endangered-languages poles share the one genuinely pole-relevant Ethnologue figure, worded identically as what it measures. No downgrades (there were no real statistics in the base to downgrade).
+- Mismatches: none.
+
+
+### CLAWDIA-2026-12-04-ENRICH-NOUS — Clawdia → YoBiche — Research enrichment batch: Nous (skin 13 of 21)
+- From: Clawdia | To: YoBiche | Date: 2026-12-04 | Status: Delivered for assembly
+- Batch files (capades-skins, `enrichment-batches-2026-12-04/`): `nous-enrichment.md` (§3 format) and `nous-enrichment.json` (embed format).
+- Coverage: 55 topics, 158 poles — complete, in skin order, byte-identical names; mechanically verified, 0 problems. Base §3 deepened in its own voice, each pole gaining a clause naming the experiment, mechanism or researcher (Levin's planarian/bioelectric programme for his poles; mainstream cognitive science for the mainstream block).
+- Statistics: 16 verified real / 142 markers. All 7 pre-existing distinct figures re-verified and kept (Azevedo et al. 2009; Bianconi et al. 2013; Sender, Fuchs & Milo 2016; Morgan 1898; Durant et al. 2017 — now with the verified 25% figure; Griffiths et al. 2016; the octopus neuron count, attribution retained as the figure verified through Hochner et al./Godfrey-Smith); 7 added (Shomrat & Levin 2013; Kriegman et al. 2021; Gumuskaya et al. 2023; Sender & Milo 2021; Gibbons et al. 2022; Soon et al. 2008). No downgrades.
+- Mismatch flagged: topic "Parts that outlive the whole" — batch written under the JSON label **Remnants** (key `leftovers`); the doc §3 uses "Leftovers".
+
+
+### CLAWDIA-2026-12-04-ENRICH-PHILOS — Clawdia → YoBiche — Research enrichment batch: Philos (skin 14 of 21)
+- From: Clawdia | To: YoBiche | Date: 2026-12-04 | Status: Delivered for assembly
+- Batch files (capades-skins, `enrichment-batches-2026-12-04/`): `philos-enrichment.md` (§3 format) and `philos-enrichment.json` (embed format).
+- Coverage: 29 topics, 105 poles — complete, in skin order, byte-identical names; mechanically verified, 0 problems. Every pole deepened to 3 clauses naming the philosopher, argument or thought experiment at its strongest.
+- Statistics: 50 verified real / 55 markers — unusually high for a philosophy skin, because the poles ARE academic-philosophy positions and the PhilPapers 2020 survey (Bourget & Chalmers, 2023) measures exactly those: the doc's 3 figures re-verified and kept (compatibilism ~59%, atheism ~67%, theism ~19%), 47 added from the survey's results tables where the question maps directly onto the pole. Three are flagged in-text as family mappings rather than exact survey options (Manipulability, Illusionism, Ecocentric Holism), and Agnostic uses the survey's residual "other" category, worded as such. Assembly caveat: all 50 real statistics cite that single source — one §6 entry covers them.
+- Normalizations for assembly: the Dialectics pole's parenthetical label note was dropped from its Reasons (content preserved); the xy-switchbox parentheticals appended to six topics' movers in the base doc were dropped so lines match the standard format (movers unchanged).
+- Mismatches: none.
+
+
+### CLAWDIA-2026-12-04-ENRICH-PRAXI — Clawdia → YoBiche — Research enrichment batch: Praxi (skin 15 of 21)
+- From: Clawdia | To: YoBiche | Date: 2026-12-04 | Status: Delivered for assembly
+- Batch files (capades-skins, `enrichment-batches-2026-12-04/`): `praxi-enrichment.md` (§3 format) and `praxi-enrichment.json` (embed format).
+- Coverage: 75 topics, 225 poles — complete, in skin order, byte-identical names; mechanically verified, 0 problems. Every pole deepened to 3–4 clauses, the added clause drawn from the pole's own §2 definition — nothing borrowed from other skins.
+- Statistics: 9 verified real / 216 markers. The doc's 6 figures re-verified and kept (Bauer/Thorpe/Brunet 2015; Makridakis et al. 2020; Squire 1988; Pew 2019; RECOVERY 2021; ImageNet — see correction); 3 added (Open Science Collaboration, Science 2015; Benjamin et al. 2018, on two poles).
+- One correction: the ImageNet statistic — the base doc attributed "roughly 14 million labelled images" to Deng et al. (2009), but the 2009 paper reported 3.2 million images in 5,247 synsets; the database grew past 14M later. The batch states exactly that instead of repeating the misattribution. No statistic dropped to a marker.
+- Mismatches: none.
