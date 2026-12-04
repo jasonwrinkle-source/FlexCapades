@@ -42,6 +42,11 @@ context.sxDecodeTopicStance=(topic,id)=>({shape:{keys},[keys[4]+'Known']:true,[k
 const rendered=context.sxEncounterTopicText({id:polis.id,label:polis.label,detail:'Synthetic test profiles; opposing recorded ratings'},['A','B']);
 assert.match(rendered,/IPCC AR6 Synthesis Report/);assert.match(rendered,/not either voice's own reason/);assert.match(rendered,/ecological decline was reversing/);
 console.log('Current canonical Polis research fixture: statistic, rejected-pole attribution and movement notes passed.');
+context.sxWidgetConfig=()=>({keys:['left','right'],labels:['Left','Right']});
+context.sxDecodeTopicStance=(topic,id)=>({shape:{keys:['left','right']},advocacy:{line:id==='A'?70:-40},receptivity:{line:25}});
+const lineRendered=context.sxEncounterTopicText({id:'lineTopic',label:'Spectrum Topic',detail:'Line stance'},['A','B']);
+assert.match(lineRendered,/advocacy \[\["line",70\]\]/);assert.match(lineRendered,/advocacy \[\["line",-40\]\]/);assert.match(lineRendered,/receptivity \[\["line",25\]\]/);
+console.log('Trilinear-line numeric advocacy/receptivity serialization passed.');
 assert.match(prompt,/CRAFT EXAMPLE/);
 assert.match(prompt,/Fidelity means preserving the meaning/);
 assert.doesNotMatch(prompt,/FULL ARC MOVEMENTS — STRUCTURE|RATED PREFERENCE DETAIL/);
