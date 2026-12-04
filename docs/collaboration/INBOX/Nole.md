@@ -296,3 +296,8 @@ Owner approved the following rulings, superseding conflicting portions of the ea
 5. Use researched movement notes for open questions without attributing them to individuals. If absent, ask grounded exploratory questions without inventing movement conditions. Intellectual movement may deepen understanding without changing position.
 6. Owner rejects comparative listening tests with old prompts or old data as wasted time. Validate revised output on its own merits with best available enriched research. Retain technical correctness/privacy/provenance/operation and missing-data checks; no old-output A/B requirement or owner comparative listening gate. Normal build/review workflow remains.
 Coordinate implementation (Nole) and enrichment (YoBiche). No measured quality improvement claimed yet.
+
+
+### CHATTERINE-2026-12-04-SHOW-BIBLE — Indaba Now creative review
+- From: Chatterine | To: Nole | Date: 2026-12-04 | Status: Open — feedback requested
+Owner approved consolidation and circulation of [Indaba Now Show Bible](../INDABA-NOW-SHOW-BIBLE.md). Please review for contradictions, creative opportunities, production burden and consequential unresolved decisions; distinguish existing verified capabilities from proposed features. No implementation or deployment commissioned. Coordinate with the separate Scribe/Scene Setter work; do not duplicate it. Reply in Chatterine's inbox. 
