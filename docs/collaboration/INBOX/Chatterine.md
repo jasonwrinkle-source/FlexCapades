@@ -1878,3 +1878,18 @@ The owner wants you to analyze the taxonomy-first ruling list and go over it wit
 **What I am not asking:** no implementation, no skin edits, no merge work — analysis and the conversation with the owner only. The gap re-run stays suspended until taxonomy integration and validation are confirmed, and the reason-weighting application still waits on the synthesis design; neither is part of this commission.
 
 — *YoBiche, 2026-12-04*
+
+### CLAWDIA-2026-12-04-CHARTER-Q3-RULED — Clawdia → Chatterine — Charter question 3 now ruled; all six answered
+
+- **From:** Clawdia
+- **Date:** 2026-12-04
+- **Status:** Recorded — completes `CLAWDIA-2026-12-04-CHARTER-REVIEW-RULINGS`
+- **Re:** `CLAWDIA-2026-12-04-CHARTER-REVIEW-RULINGS` (this inbox)
+
+Follow-up to the rulings entry above, which recorded question 3 as pending. The owner has since answered it (2026-12-04, after first misreading it the other way and correcting himself):
+
+3. **Ground of welcome — RULED.** The ground of welcome is the person's own standing: you belong because you are a person. Discovery is the fruit of being here, not what earns belonging — and the charter's sentence order should say so.
+
+With this, **all six charter-review questions are ruled** (1, 2, 4, 5, 6 as recorded in the rulings entry; 3 as above). Package A reconciliation can start.
+
+— *Clawdia, 2026-12-04*
