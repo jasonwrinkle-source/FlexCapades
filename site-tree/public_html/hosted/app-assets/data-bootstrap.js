@@ -3674,6 +3674,20 @@ var be = window.__SX_EXPORT_BE || {};
                     (sub.parentTopics || []).forEach(register);
                 });
             });
+            /* Skin-registry merge (2026-12-02, FIX 2): the 02b catalog
+               is empty (Phase 5), so the h walk above registers nothing
+               for the active skin — give_receive topics never reached
+               We, and sxWidgetConfig fell back to generic
+               "give"/"receive". The skin loader publishes the active
+               skin's give/receive labels as window.__SX_ROLE_LABELS
+               when it registers widgets; merge them into We here. This
+               runs at init (registry not yet set: no-op) and from
+               __SX_SKIN_LAYOUT_SYNC after every skin load. */
+            const __sxRL = (typeof window !== "undefined" && window.__SX_ROLE_LABELS) || null;
+            if (__sxRL && "object" === typeof __sxRL) Object.keys(__sxRL).forEach(id => {
+                const v = __sxRL[id];
+                if (Array.isArray(v) && v.length >= 2 && v[0] && v[1]) We[id] = [ v[0], v[1] ];
+            });
         }
         sxSyncRoleLabels();
 
@@ -3985,11 +3999,14 @@ var sxProfileTimes = mt;
         // a property on the note array itself. The array's `.shared`
         // property is a mirror kept for Gap 1's reader (05b2
         // sxPersonalNoteText checks v.shared === false); the map is
-        // authoritative. A note with no flag entry is a pre-split note
-        // and counts as private (owner ruling (d)).
+        // authoritative. A note with no flag entry is shared (owner's
+        // ruling: notes are shared by default; only an explicit false
+        // makes a note private). Corrected 2026-12-02: the original
+        // Gap 2 default treated pre-split notes as private, which
+        // silently stopped every legacy note from travelling.
         function sxIsNoteShared(pid, tid) {
             const per = sxNoteShared && sxNoteShared[pid];
-            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return false;
+            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return true;
             return per[tid] === true;
         }
         function sxSetNoteShared(pid, tid, shared) {
@@ -18741,6 +18758,12 @@ var SX_POLE_LABEL_OFFSET = 13;
             let w0 = ((V1.y - V2.y) * (px - V2.x) + (V2.x - V1.x) * (py - V2.y)) / det;
             let w1 = ((V2.y - V0.y) * (px - V2.x) + (V0.x - V2.x) * (py - V2.y)) / det;
             let w2 = 1 - w0 - w1;
+            // 'outside' (2026-12-02, drag-off-to-unrate): true when
+            // the point lies beyond a triangle edge. A -0.05 margin
+            // (~6px) keeps edge-hugging drags from unrating on
+            // pointer jitter. Callers that only read w0/w1/w2 are
+            // unaffected by the extra field.
+            var outside = w0 < -0.05 || w1 < -0.05 || w2 < -0.05;
             w0 = Math.max(0, w0);
             w1 = Math.max(0, w1);
             w2 = Math.max(0, w2);
@@ -18752,7 +18775,7 @@ var SX_POLE_LABEL_OFFSET = 13;
             } else {
                 w0 = 1 / 3; w1 = 1 / 3; w2 = 1 / 3;
             }
-            return { w0, w1, w2 };
+            return { w0, w1, w2, outside };
         }
 
         function sxWrapPoleLines(ctx, text, maxWidth) {
@@ -20116,6 +20139,16 @@ var sxIntensitySeeded = new Set;
                 }
             }
             if (!skipSync) sxSyncMarkRatings(topicId);
+            // Header-ring repaint (2026-12-02, FIX 4): dual-triangle
+            // writes persist via sxPersistAdvocacyReceptivity, which
+            // never requests a map paint, so the header Charted ring
+            // kept a stale dasharray after a centre rating even though
+            // the write and the computation were correct. (Classic
+            // triangles already paint via sxStorePolygon.) Request the
+            // same release-time repaint the cross-slider path gets.
+            // Gated on !skipSync so mid-drag writes (which pass
+            // skipSync) do not paint on every pointer move.
+            if (!skipSync && !isClassic && typeof sxRequestMapPaint === "function") sxRequestMapPaint();
         }
 
         function sxClearTriRatings(topicId) {
@@ -20516,9 +20549,23 @@ var SX_COMPASS_COLORS = ["#22c55e", "#eab308", "#ef4444", "#3b82f6"];
                 const px = (clientX - rect.left) * (canvas.width / rect.width);
                 const py = (clientY - rect.top) * (canvas.height / rect.height);
                 const sq = sxGetCompassSquare(canvas.width, canvas.height);
+                // Drag-off tracking (2026-12-02): dragging off the
+                // square and releasing unrates the flank.
+                const offSquare = px < sq.x0 - 14 || px > sq.x1 + 14 || py < sq.y0 - 14 || py > sq.y1 + 14;
+                sxCompassState.__sxOffSquare = offSquare;
                 const { u, v } = sxCompassPointToUV(px, py, sq);
                 const isClassic = !sxDualPlacements(sxCompassState.topicId);
                 const mode = isClassic ? "advocacy" : (sxCompassState.mode || "advocacy");
+                // Off the square: do not move the puck or store
+                // anything while outside; the release handler unrates
+                // if the drag ends here.
+                if (offSquare) {
+                    if (Qr) {
+                        const shapeOff = sxWidgetConfig(Qr);
+                        sxDrawCompassWidget(canvas, shapeOff, sxCompassState);
+                    }
+                    return;
+                }
 
                 if (mode === "receptivity") {
                     sxCompassState.recU = u;
@@ -20582,7 +20629,14 @@ var SX_COMPASS_COLORS = ["#22c55e", "#eab308", "#ef4444", "#3b82f6"];
                 if (sxCompassState.isDragging) {
                     sxCompassState.isDragging = !1;
                     try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { __sxErrLog("03f1b-compass-pentad-widgets:96", ignore); }
-                    if (Qr) sxApplyCompassRatings(Qr);
+                    // Releasing off the square unrates that flank
+                    // (2026-12-02); otherwise the drag's final
+                    // position is applied as before.
+                    if (Qr) {
+                        if (sxCompassState.__sxOffSquare) sxClearCompassRatings(Qr);
+                        else sxApplyCompassRatings(Qr);
+                    }
+                    sxCompassState.__sxOffSquare = !1;
                 }
             };
             canvas.addEventListener("pointerup", stopDrag);
@@ -20967,8 +21021,16 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             // rescale the leanings.
             const isSwitch = is2Pole && !isCompass && !shape.single;
             if (slider) slider.disabled = isSwitch;
+            // Pole-space switchbox (Phase 2, 2026-12-01): the gated
+            // placement-form pair topics of 03f4 get the two-puck
+            // canvas here too, not the cross slider. The canvas is
+            // shared across opens and widget families, so a pole-space
+            // binding left over from an earlier open is stood down
+            // whenever this open is not a gated topic.
+            const isPoleSpace = isSwitch && typeof sxIsPoleSpaceTopic === "function" && sxIsPoleSpaceTopic(topicId);
+            if (canvas.__sxPoleSpace && !isPoleSpace) canvas.__sxPoleSpace.binding.enabled = () => false;
 
-            badgeEl && (badgeEl.textContent = isCompass ? "Political Compass" : isOctad ? "8-Pole Octad" : isHeptad ? "7-Pole Heptad" : isHexad ? "6-Pole Hexad" : isPentad ? "5-Pole Pentad" : isTetrad ? "4-Pole Tetrad" : isTriad ? "3-Pole Triad" : (shape.single ? "Monopole" : "Cross Slider"));
+            badgeEl && (badgeEl.textContent = isCompass ? "Political Compass" : isOctad ? "8-Pole Octad" : isHeptad ? "7-Pole Heptad" : isHexad ? "6-Pole Hexad" : isPentad ? "5-Pole Pentad" : isTetrad ? "4-Pole Tetrad" : isTriad ? "3-Pole Triad" : (shape.single ? "Monopole" : isPoleSpace ? "Switchbox" : "Cross Slider"));
 
             const keys = shape.keys || [];
             if (readoutEl) {
@@ -21032,6 +21094,63 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 const obj = {};
                 keys.forEach((k, idx) => { obj[k] = Math.round(valsArr[idx]); });
                 sxPersistAdvocacyReceptivity(topicId, mode, obj, intensity, freshPid());
+            };
+            // Pole-space switchbox for gated pair topics (Phase 2,
+            // 2026-12-01): the placard's glue, mirrored -- state reads
+            // the decoded placement record, writes set the flank's two
+            // pole values and its intensity through the placement
+            // persister, a null write clears the flank. The factory
+            // instance binds ONCE per canvas (the dialog canvas is a
+            // single persistent element) behind a delegating record
+            // that each open re-points at its own topic and handlers;
+            // the record's enabled predicate stands the instance down
+            // whenever a non-gated topic owns the canvas.
+            var poleSpaceKeys = null;
+            const poleSpaceState = (dir) => {
+                if (!poleSpaceKeys) return null;
+                const rec = sxDecodeTopicStance(topicId, freshPid());
+                if (!rec || !rec[dir + "Known"] || !rec[dir] || "object" != typeof rec[dir]) return null;
+                const fs = sxCrossFlankState(rec, dir, poleSpaceKeys);
+                if (!fs) return null;
+                return {
+                    v0: sxPoleSpaceClamp(rec[dir][poleSpaceKeys[0]]),
+                    v1: sxPoleSpaceClamp(rec[dir][poleSpaceKeys[1]]),
+                    intensity: fs.app
+                };
+            };
+            const poleSpaceWrite = (dir, value) => {
+                if (!poleSpaceKeys) return;
+                if (null === value || undefined === value) {
+                    if (typeof sxClearAdvocacyReceptivity === "function") sxClearAdvocacyReceptivity(topicId, dir, freshPid());
+                } else {
+                    const vals = {};
+                    vals[poleSpaceKeys[0]] = sxPoleSpaceClamp(value.v0);
+                    vals[poleSpaceKeys[1]] = sxPoleSpaceClamp(value.v1);
+                    sxPersistAdvocacyReceptivity(topicId, dir, vals, sxPoleSpaceClamp(value.intensity), freshPid());
+                }
+                redraw();
+                paintRow();
+            };
+            const ensurePoleSpace = () => {
+                if (!canvas) return null;
+                let rec = canvas.__sxPoleSpace;
+                if (!rec) {
+                    const binding = { get: () => null, onChange: () => {}, onRelease: () => {}, enabled: () => false };
+                    const inst = sxCreatePoleSpaceSwitchbox(canvas, {
+                        pad: canvas.width <= 160 ? 12 : 22,
+                        enabled: () => binding.enabled(),
+                        get: (dir) => binding.get(dir),
+                        onChange: (dir, st) => binding.onChange(dir, st),
+                        onRelease: () => binding.onRelease()
+                    });
+                    rec = canvas.__sxPoleSpace = { inst: inst, binding: binding };
+                    if (canvas.tabIndex < 0) canvas.tabIndex = 0;
+                }
+                rec.binding.get = (dir) => poleSpaceState(dir);
+                rec.binding.onChange = (dir, value) => poleSpaceWrite(dir, value);
+                rec.binding.onRelease = () => finishGesture();
+                rec.binding.enabled = () => isPoleSpace;
+                return rec;
             };
             // Cross slider for pair topics (2026-11-24): two compact
             // lines, one puck per flank, appetite on the arm. Created
@@ -21125,7 +21244,24 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 // Pair topics show the cross slider (compact), not the
                 // 2D plane: two lines, one puck per flank, appetite on
                 // the arm. The canvas stays hidden while it is up.
+                // Gated pole-space topics (Phase 2) are the exception:
+                // the canvas comes back, carrying the two pucks.
                 if (isSwitch) {
+                    if (isPoleSpace) {
+                        var pcfg = sxCrossSliderConfigFor(topicId, shape);
+                        poleSpaceKeys = pcfg.keys;
+                        var ps = ensurePoleSpace();
+                        if (canvas) canvas.style.display = "";
+                        if (crossHost) crossHost.hidden = true;
+                        if (ps) {
+                            ps.inst.setContext({
+                                labels: [pcfg.leftLabel, pcfg.rightLabel],
+                                flankNames: [pcfg.firstLabel, pcfg.secondLabel]
+                            });
+                            ps.inst.render();
+                        }
+                        return;
+                    }
                     var pair = ensureCrossPair();
                     if (canvas) canvas.style.display = "none";
                     if (pair) {
@@ -21430,6 +21566,17 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
 
             if (clearBtn) {
                 clearBtn.onclick = () => {
+                    if (isPoleSpace) {
+                        // Gated topics clear through the placement
+                        // clearer, both flanks -- the flat setters
+                        // below would leave the placement record live.
+                        sxClearAdvocacyReceptivity(topicId, "advocacy", freshPid());
+                        sxClearAdvocacyReceptivity(topicId, "receptivity", freshPid());
+                        redraw();
+                        if (root) finishGesture();
+                        else paintRow();
+                        return;
+                    }
                     if (sxDualPlacements(topicId) && !isSwitch) {
                         sxClearAdvocacyReceptivity(topicId, "advocacy", pId);
                         sxClearAdvocacyReceptivity(topicId, "receptivity", pId);
@@ -21481,6 +21628,15 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             const recOut = e.byId("markTriangleRecIntensityOut");
             const recCol = e.byId("markTriangleRecCol");
             const clearBtn = e.byId("markTriangleClear");
+            // Slider thumb color (2026-12-02): the R-Y-G interest scale
+            // (window.zi), not the single-hue brightness ramp. The thumb
+            // reads the intensity value (red negative, yellow 0, green
+            // positive), matching the slider track gradient; the disc
+            // (adv) vs ring (rec) glyph still distinguishes the two
+            // sliders. Falls back to the old brightness ramp if zi is
+            // unavailable. Puck colors are untouched (brightness ramp,
+            // per the 2026-11-22 ruling).
+            const sliderRYG = (v, r, g, b) => (typeof window !== "undefined" && typeof window.zi === "function") ? window.zi(v) : sxIntensityRGB(r, g, b, v);
             if (!canvas || canvas.dataset.bound) return;
             canvas.dataset.bound = "1";
             sxBindPoleHover(canvas, () => sxTriState.isDragging);
@@ -21502,9 +21658,23 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 const px = (clientX - rect.left) * (canvas.width / rect.width);
                 const py = (clientY - rect.top) * (canvas.height / rect.height);
                 const { V0, V1, V2 } = sxGetTriVertices(canvas.width, canvas.height);
-                const { w0, w1, w2 } = sxPointToBarycentric(px, py, V0, V1, V2);
+                const bary = sxPointToBarycentric(px, py, V0, V1, V2);
+                const { w0, w1, w2 } = bary;
+                // Drag-off tracking (2026-12-02): dragging off the
+                // triangle and releasing unrates the flank.
+                sxTriState.__sxOffTriangle = !!bary.outside;
                 const isClassic = !sxDualPlacements(sxTriState.topicId);
                 const mode = isClassic ? "advocacy" : (sxTriState.mode || "advocacy");
+                // Off the triangle: do not move the puck or store
+                // anything while outside; the release handler unrates
+                // if the drag ends here.
+                if (sxTriState.__sxOffTriangle) {
+                    if (Qr) {
+                        const shapeOff = sxWidgetConfig(Qr);
+                        sxDrawTriangleWidget(canvas, shapeOff, sxTriState, sxTriState.intensity);
+                    }
+                    return;
+                }
 
                 if (mode === "receptivity") {
                     sxTriState.recW0 = w0;
@@ -21518,7 +21688,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                             if (recOut) recOut.textContent = "70";
                         }
                     }
-                    if (recSlider) recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, sxTriState.recIntensity));
+                    if (recSlider) recSlider.style.setProperty("--rec-color", sliderRYG(sxTriState.recIntensity, 56, 189, 248));
                 } else {
                     sxTriState.w0 = w0;
                     sxTriState.w1 = w1;
@@ -21528,7 +21698,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                         if (advSlider) advSlider.value = "70";
                         if (advOut) advOut.textContent = "70";
                     }
-                    if (advSlider) advSlider.style.setProperty("--adv-color", sxIntensityRGB(255, 255, 255, sxTriState.intensity));
+                    if (advSlider) advSlider.style.setProperty("--adv-color", sliderRYG(sxTriState.intensity, 255, 255, 255));
                 }
 
                 if (Qr) {
@@ -21584,7 +21754,14 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     sxTriState.isDragging = !1;
                     try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { __sxErrLog("03f-polygon-widgets:673", ignore); }
                     if (sxTriState.__sxApplyRaf) { cancelAnimationFrame(sxTriState.__sxApplyRaf); sxTriState.__sxApplyRaf = 0; }
-                    if (Qr) sxApplyTriRatings(Qr);
+                    // Releasing off the triangle unrates that flank
+                    // (2026-12-02); otherwise the drag's final
+                    // position is applied as before.
+                    if (Qr) {
+                        if (sxTriState.__sxOffTriangle) sxClearTriRatings(Qr);
+                        else sxApplyTriRatings(Qr);
+                    }
+                    sxTriState.__sxOffTriangle = !1;
                 }
             };
             canvas.addEventListener("pointerup", stopDrag);
@@ -21624,7 +21801,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     sxTriState.recIntensity = Math.max(-400, Math.min(400, Math.round(current + step)));
                     if (recSlider) {
                         recSlider.value = String(Math.round(sxTriState.recIntensity));
-                        recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, sxTriState.recIntensity));
+                        recSlider.style.setProperty("--rec-color", sliderRYG(sxTriState.recIntensity, 56, 189, 248));
                     }
                     if (recOut) recOut.textContent = String(Math.round(sxTriState.recIntensity));
                     setMode("receptivity");
@@ -21634,7 +21811,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     sxTriState.intensity = Math.max(-400, Math.min(400, Math.round(current + step)));
                     if (advSlider) {
                         advSlider.value = String(Math.round(sxTriState.intensity));
-                        advSlider.style.setProperty("--adv-color", sxIntensityRGB(255, 255, 255, sxTriState.intensity));
+                        advSlider.style.setProperty("--adv-color", sliderRYG(sxTriState.intensity, 255, 255, 255));
                     }
                     if (advOut) advOut.textContent = String(Math.round(sxTriState.intensity));
                     setMode("advocacy");
@@ -21653,7 +21830,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     setMode("advocacy");
                     sxTriState.intensity = Math.max(-400, Math.min(400, Math.round(Number(advSlider.value) || 0)));
                     if (advOut) advOut.textContent = String(Math.round(sxTriState.intensity));
-                    advSlider.style.setProperty("--adv-color", sxIntensityRGB(255, 255, 255, sxTriState.intensity));
+                    advSlider.style.setProperty("--adv-color", sliderRYG(sxTriState.intensity, 255, 255, 255));
                     if (Qr) {
                         sxPersistIntensity(Qr, sxTriState.intensity);
                         const shape = sxWidgetConfig(Qr);
@@ -21671,7 +21848,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     if (!sxTriState.recRated) sxTriState.recRated = true;
                     sxTriState.recIntensity = Math.max(-400, Math.min(400, Math.round(Number(recSlider.value) || 0)));
                     if (recOut) recOut.textContent = String(Math.round(sxTriState.recIntensity));
-                    recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, sxTriState.recIntensity));
+                    recSlider.style.setProperty("--rec-color", sliderRYG(sxTriState.recIntensity, 56, 189, 248));
                     if (Qr) {
                         const shape = sxWidgetConfig(Qr);
                         sxDrawTriangleWidget(canvas, shape, sxTriState, sxTriState.intensity);
@@ -22435,6 +22612,568 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     root.dataset.dir = newDir;
                     if (typeof newGet === "function") get = newGet;
                     if (typeof newOnChange === "function") onChange = newOnChange;
+                    // Re-point reset (2026-12-02, FIX 3): this slider
+                    // pair is re-used across topics, so a topic change
+                    // must cancel any in-progress drag from the previous
+                    // topic and clear the dragging/off-end classes.
+                    // Otherwise render() below can leave the previous
+                    // topic's puck/vals on screen for a flank the user
+                    // dragged there — the unrated branch's puck reset is
+                    // guarded by !dragging, and a stale drag object
+                    // would keep feeding the old flank's position.
+                    // (A drag is never in progress when a sync runs
+                    // except across a topic change, so this is a no-op
+                    // on ordinary re-renders.)
+                    if (drag) {
+                        drag = null;
+                        window.removeEventListener("pointermove", move, true);
+                        window.removeEventListener("pointerup", end, true);
+                        window.removeEventListener("pointercancel", end, true);
+                    }
+                    root.classList.remove("dragging");
+                    root.classList.remove("off-end");
+                    puck.style.filter = "";
+                    puck.style.opacity = "";
+                    render();
+                }
+            };
+        }
+
+/* --- Module: 03f4-polespace-switchbox.js --- */
+        // --- Two-Puck Pole-Space Switchbox (2026-12-01, Phase 1) ---
+        // The pole-space reading of the pair geometry, ruled by the
+        // owner on 2026-12-01: the axes of the plane are the topic's
+        // two poles (pole[0] vertical, pole[1] horizontal), and each
+        // flank gets its own puck whose position IS that flank's pair
+        // of pole values -- so a puck's quadrant shows the relation
+        // between the poles for that flank (holding both, against
+        // both, one pole's ground), and the two pucks' separation
+        // shows advocacy against receptivity at a glance. The solid
+        // disc is advocacy, the open ring is receptivity (the puck
+        // shapes settled 2026-11-23). A puck's colour is its flank's
+        // intensity on the app's own interest scale (sxInterestColor),
+        // the same red-to-green spectrum the cross-slider's pucks use.
+        //
+        // Rendering (Phase 2, owner direction 2026-12-01): the canvas
+        // treatment is the legacy switchbox canvas's own (03f2's
+        // sxDrawSwitchboxWidget) carried over to the two-puck
+        // geometry -- the same quadrant tints, grid, diagonal and
+        // crosshairs, the same disc/ring marker sizes and strokes,
+        // the same parked ghosts and "Click or drag to rate" prompt,
+        // axis labels in the old bold 9px at the old 9-unit offset,
+        // and the plot pad of 22 the old draw used. What differs is
+        // the plotting itself (two independent pucks, no shared
+        // point to offset from) and the puck colour's meaning (the
+        // flank's intensity, as ruled, where the old markers were
+        // coloured per axis value).
+        //
+        // Data is frozen: this control reads through sxDecodeTopicStance
+        // and writes through sxPersistAdvocacyReceptivity /
+        // sxClearAdvocacyReceptivity, setting the flank's two pole
+        // values and its intensity exactly as the placement storage
+        // contract specifies. No storage version, no migration.
+        //
+        // Interactions (ruled): drag moves the grabbed puck (a press
+        // grabs the nearest puck; pucks pass through each other);
+        // dragging a puck off the plane's edge and releasing unrates
+        // that flank only; the mouse wheel over a puck adjusts that
+        // flank's intensity; Tab switches the focused puck and the
+        // arrow keys move it (keyboard parity with the cross-slider);
+        // + / - adjust the focused puck's intensity. An unrated
+        // flank's puck parks ghosted at the centre, as the old canvas
+        // parked its ghosts.
+        //
+        // The gate below limits this control to the topics that can
+        // actually be drawn in pole space -- a per-pole pair of values
+        // per flank in placement storage. Every other pair topic
+        // (classic skin, Quest's flat topics, all others) keeps the
+        // cross-slider exactly as before.
+        // Pole-space gate (generated 2026-12-01 by script from
+        // app/data/skins/*.json; do not hand-edit): the topics whose
+        // declared xy-switchbox geometry has placement-form storage
+        // (per-pole values per flank) -- the Phase 0 census's 177.
+        // Only these topics get the two-puck pole-space placard
+        // control; every other pair topic keeps the cross-slider.
+        var SX_POLESPACE_TOPICS = {
+            aesthcapades: ["xae0033", "xae0034", "xae0035", "xae0036", "xae0037", "xae0038", "xae0040", "xae0041",
+                "xae0043", "xae0044"],
+            biocapades: ["xbi0007", "xbi0008", "xbi0009", "xbi0016", "xbi0023", "xbi0024", "xbi0025", "xbi0026",
+                "xbi0028", "xbi0029", "xbi0033"],
+            chemcapades: ["xch0047", "xch0075"],
+            dharmacapades: ["xdh0029", "xdh0030", "xdh0031", "xdh0032", "xdh0033", "xdh0034"],
+            discoursecapades: ["xdi0001", "xdi0002", "xdi0003", "xdi0005", "xdi0006", "xdi0007", "xdi0008", "xdi0009",
+                "xdi0010", "xdi0011", "xdi0012", "xdi0013", "xdi0014", "xdi0015", "xdi0016", "xdi0017",
+                "xdi0018", "xdi0019", "xdi0020", "xdi0021", "xdi0022", "xdi0023", "xdi0024", "xdi0026",
+                "xdi0027", "xdi0028", "xdi0029", "xdi0030", "xdi0031", "xdi0032", "xdi0033", "xdi0034",
+                "xdi0035", "xdi0036", "xdi0037", "xdi0038", "xdi0039", "xdi0040", "xdi0041", "xdi0042",
+                "xdi0043", "xdi0044", "xdi0045", "xdi0047", "xdi0048", "xdi0049", "xdi0050", "xdi0051"],
+            expericapades: ["xex0045"],
+            fastcapades: ["xfa0002", "xfa0003", "xfa0004", "xfa0008", "xfa0009", "xfa0011", "xfa0012", "xfa0014",
+                "xfa0016", "xfa0017", "xfa0020", "xfa0021", "xfa0022", "xfa0023", "xfa0024", "xfa0026",
+                "xfa0027", "xfa0033"],
+            forescapades: ["xfo0065", "xfo0093", "xfo0094", "xfo0098", "xfo0118"],
+            linguacapades: ["xli0026", "xli0027", "xli0033", "xli0040"],
+            metaindabacapades: ["xmi0001", "xmi0002", "xmi0003", "xmi0004", "xmi0005", "xmi0006", "xmi0007", "xmi0008",
+                "xmi0009", "xmi0010", "xmi0011", "xmi0012", "xmi0013", "xmi0014", "xmi0015", "xmi0016",
+                "xmi0017", "xmi0018", "xmi0019", "xmi0020", "xmi0021", "xmi0022", "xmi0023", "xmi0024",
+                "xmi0025", "xmi0026", "xmi0027", "xmi0028", "xmi0029", "xmi0030", "xmi0031", "xmi0032",
+                "xmi0033", "xmi0034", "xmi0035", "xmi0036", "xmi0037", "xmi0038", "xmi0039", "xmi0040",
+                "xmi0041", "xmi0042", "xmi0043", "xmi0044", "xmi0045", "xmi0046", "xmi0047", "xmi0048",
+                "xmi0049", "xmi0050", "xmi0051", "xmi0052", "xmi0053", "xmi0054", "xmi0055", "xmi0056",
+                "xmi0057"],
+            nouscapades: ["xno0002"],
+            philoscapades: ["xph0019"],
+            poliscapades: ["xpo0024", "xpo0029", "xpo0046", "xpo0067"],
+            praxicapades: ["xpr0069"],
+            quantacapades: ["xqa0065"],
+            sagecapades: ["xsa0008", "xsa0053"],
+            simulcapades: ["xsi0017", "xsi0074"],
+            theoricapades: ["xth0043"],
+            vocapades: ["xvo0022", "xvo0026"]
+        };
+        function sxIsPoleSpaceTopic(topicId) {
+            if (!topicId) return !1;
+            var skin = "";
+            try { skin = String(window.__SX_ACTIVE_SKIN || "").toLowerCase(); } catch (err) { skin = ""; }
+            var list = SX_POLESPACE_TOPICS[skin];
+            return Boolean(list && list.indexOf(topicId) !== -1);
+        }
+        function sxPoleSpaceClamp(v) { return Math.max(-100, Math.min(100, Math.round(Number(v) || 0))); }
+        // The zone a puck sits in, from its flank's two pole values
+        // (v0 = pole[0], vertical; v1 = pole[1], horizontal). Zone
+        // names as ruled in the Phase 0 mockup.
+        function sxPoleSpaceZone(v0, v1, label0, label1) {
+            var s0 = v0 > 10 ? 1 : v0 < -10 ? -1 : 0;
+            var s1 = v1 > 10 ? 1 : v1 < -10 ? -1 : 0;
+            if (0 === s0 && 0 === s1) return "Uncommitted";
+            if (s0 > 0 && s1 > 0) return "Holding both";
+            if (s0 < 0 && s1 < 0) return "Against both";
+            if (s0 > 0) return label0 + " ground";
+            if (s1 > 0) return label1 + " ground";
+            return "Against both";
+        }
+        // Instance factory, the shape sxCreateCrossSlider proved: one
+        // instance binds one canvas; opts.get(dir) reads a flank as
+        // { v0, v1, intensity } or null, opts.onChange(dir, state|null)
+        // writes it (null unrates the flank), opts.onRelease() runs
+        // when a gesture settles. opts.readout carries the placard's
+        // readout elements ({ advVal, recVal, role, advName, recName })
+        // or null. opts.pad overrides the plot padding (default 22,
+        // the legacy canvas's pad; compact hosts pass less).
+        // opts.enabled, when given, gates
+        // the pointer/wheel/key handlers -- a host whose canvas is
+        // shared across widget families (the Hot List popup) passes a
+        // predicate that is true only while this control owns the
+        // canvas. setContext points the instance at a topic.
+        function sxCreatePoleSpaceSwitchbox(canvas, opts) {
+            opts = opts || {};
+            var get = opts.get || function () { return null; };
+            var onChange = opts.onChange || function () {};
+            var onRelease = opts.onRelease || function () {};
+            var readout = opts.readout || null;
+            var dirs = ["advocacy", "receptivity"];
+            var labels = ["Pole 1", "Pole 2"];
+            var flankNames = ["Advocacy", "Receptivity"];
+            var focusDir = "advocacy";
+            var drag = null;
+            var PAD = (opts.pad != null && isFinite(Number(opts.pad))) ? Number(opts.pad) : 22;
+            var enabledFn = "function" == typeof opts.enabled ? opts.enabled : null;
+            function live() { return !enabledFn || enabledFn(); }
+            function geom() {
+                var w = canvas.width || 288, h = canvas.height || 288;
+                return { w: w, h: h, cx: w / 2, cy: h / 2, r: Math.min(w, h) / 2 - PAD };
+            }
+            function interestColor(v) {
+                if (typeof sxInterestColor === "function") return sxInterestColor(v);
+                return v > 20 ? "#4ade80" : v < -20 ? "#f87171" : "#d7bd55";
+            }
+            function derivedIntensity(v0, v1) {
+                // A flank rated for the first time carries the intensity
+                // the storage contract derives for it when none is
+                // stored: the signed strongest holding (the same
+                // derivation sxPlacementIntensity applies on read).
+                if (typeof sxSignedIntensity === "function") return sxPoleSpaceClamp(sxSignedIntensity([v0, v1]));
+                return Math.abs(v0) >= Math.abs(v1) ? v0 : v1;
+            }
+            function puckPos(dir, st, g) {
+                if (!st) {
+                    // Unrated pucks park ghosted at the centre, the
+                    // disc left and the ring right, as the old canvas
+                    // parked its two markers (9 units either side).
+                    return { x: g.cx + ("advocacy" === dir ? -9 : 9), y: g.cy };
+                }
+                return { x: g.cx + (st.v1 / 100) * g.r, y: g.cy - (st.v0 / 100) * g.r };
+            }
+            function fitText(ctx, text, maxW, basePx, weight) {
+                var wgt = weight || "600";
+                var px = basePx;
+                ctx.font = wgt + " " + px + "px system-ui, sans-serif";
+                while (px > 7 && ctx.measureText(text).width > maxW) {
+                    px -= 0.5;
+                    ctx.font = wgt + " " + px + "px system-ui, sans-serif";
+                }
+                var t = text;
+                while (t.length > 3 && ctx.measureText(t).width > maxW) t = t.slice(0, -2);
+                if (t !== text) t = t.slice(0, -1) + "…";
+                return t;
+            }
+            function shortLabel(label) {
+                if (typeof sxShortAxisWord === "function") return sxShortAxisWord(label);
+                return String(label || "");
+            }
+            function drawPuck(ctx, dir, st, g, opts2) {
+                var p = puckPos(dir, st, g);
+                var grey = Boolean(opts2 && opts2.grey);
+                if (!st) {
+                    // Parked ghosts, the old canvas's own: dashed,
+                    // the disc thinner and brighter than the ring.
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, "advocacy" === dir ? 7.5 : 8, 0, 2 * Math.PI);
+                    ctx.setLineDash([3, 3]);
+                    ctx.lineWidth = "advocacy" === dir ? 1.5 : 3;
+                    ctx.strokeStyle = "advocacy" === dir ? "rgba(255, 255, 255, 0.55)" : "rgba(255, 255, 255, 0.45)";
+                    ctx.stroke();
+                    ctx.restore();
+                    return;
+                }
+                var col = grey ? "#8a8a8a" : interestColor(st.intensity);
+                ctx.save();
+                if (grey) ctx.globalAlpha = 0.5;
+                if ("advocacy" === dir) {
+                    // Solid disc, the old marker: r 8.5, white rim.
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 8.5, 0, 2 * Math.PI);
+                    ctx.fillStyle = col;
+                    ctx.fill();
+                    ctx.lineWidth = 1.8;
+                    ctx.strokeStyle = "#ffffff";
+                    ctx.stroke();
+                } else {
+                    // Open ring, the old marker: r 9 at 4.5 weight,
+                    // with its thin white outer circle.
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 9, 0, 2 * Math.PI);
+                    ctx.lineWidth = 4.5;
+                    ctx.strokeStyle = col;
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 11.2, 0, 2 * Math.PI);
+                    ctx.lineWidth = 1.2;
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+                    ctx.stroke();
+                }
+                if (dir === focusDir) {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 13, 0, 2 * Math.PI);
+                    ctx.setLineDash([3, 3]);
+                    ctx.lineWidth = 1.2;
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+            function render() {
+                var ctx = canvas.getContext("2d");
+                if (!ctx) return;
+                var g = geom();
+                var states = { advocacy: get("advocacy"), receptivity: get("receptivity") };
+                ctx.clearRect(0, 0, g.w, g.h);
+                // Quadrant tints: the old canvas's four, in pole-space
+                // positions (TR both poles held, BL both refused).
+                ctx.fillStyle = "rgba(34, 197, 94, 0.12)";
+                ctx.fillRect(g.cx, g.cy - g.r, g.r, g.r);
+                ctx.fillStyle = "rgba(59, 130, 246, 0.10)";
+                ctx.fillRect(g.cx - g.r, g.cy - g.r, g.r, g.r);
+                ctx.fillStyle = "rgba(239, 68, 68, 0.12)";
+                ctx.fillRect(g.cx - g.r, g.cy, g.r, g.r);
+                ctx.fillStyle = "rgba(234, 179, 8, 0.10)";
+                ctx.fillRect(g.cx, g.cy, g.r, g.r);
+                // Grid at +/- 50 and the equal-holding diagonal.
+                ctx.save();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
+                ctx.strokeRect(g.cx - g.r, g.cy - g.r, 2 * g.r, 2 * g.r);
+                ctx.setLineDash([2, 2]);
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+                ctx.beginPath();
+                ctx.moveTo(g.cx - g.r * 0.5, g.cy - g.r); ctx.lineTo(g.cx - g.r * 0.5, g.cy + g.r);
+                ctx.moveTo(g.cx + g.r * 0.5, g.cy - g.r); ctx.lineTo(g.cx + g.r * 0.5, g.cy + g.r);
+                ctx.moveTo(g.cx - g.r, g.cy - g.r * 0.5); ctx.lineTo(g.cx + g.r, g.cy - g.r * 0.5);
+                ctx.moveTo(g.cx - g.r, g.cy + g.r * 0.5); ctx.lineTo(g.cx + g.r, g.cy + g.r * 0.5);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(g.cx - g.r, g.cy + g.r);
+                ctx.lineTo(g.cx + g.r, g.cy - g.r);
+                ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.beginPath();
+                ctx.moveTo(g.cx - g.r, g.cy); ctx.lineTo(g.cx + g.r, g.cy);
+                ctx.moveTo(g.cx, g.cy - g.r); ctx.lineTo(g.cx, g.cy + g.r);
+                ctx.lineWidth = 1.2;
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(g.cx, g.cy, 4, 0, 2 * Math.PI);
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
+                ctx.stroke();
+                ctx.restore();
+                // Zone names in the plane's corners.
+                var s0 = shortLabel(labels[0]), s1 = shortLabel(labels[1]);
+                ctx.save();
+                ctx.font = "600 9px system-ui, sans-serif";
+                ctx.fillStyle = "rgba(203, 213, 225, 0.75)";
+                ctx.textBaseline = "top";
+                ctx.textAlign = "left";
+                ctx.fillText(fitText(ctx, s0 + " ground", g.r - 10, 9), g.cx - g.r + 5, g.cy - g.r + 4);
+                ctx.textAlign = "right";
+                ctx.fillText(fitText(ctx, "Holding both", g.r - 10, 9), g.cx + g.r - 5, g.cy - g.r + 4);
+                ctx.textBaseline = "bottom";
+                ctx.textAlign = "left";
+                ctx.fillText(fitText(ctx, "Against both", g.r - 10, 9), g.cx - g.r + 5, g.cy + g.r - 4);
+                ctx.textAlign = "right";
+                ctx.fillText(fitText(ctx, s1 + " ground", g.r - 10, 9), g.cx + g.r - 5, g.cy + g.r - 4);
+                ctx.restore();
+                // Axis labels: pole[0] vertical, pole[1] horizontal --
+                // the old canvas's placement: bold 9px, centred on the
+                // axis, 9 units outside the plot edge, the side labels
+                // rotated tangent. (The old negative labels carried a
+                // "Limit" suffix from the give/receive frame; in pole
+                // space a negative pole value is opposition, not a
+                // limit, so the suffix does not carry over.)
+                ctx.save();
+                ctx.fillStyle = "#4ade80";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(fitText(ctx, "+ " + s0, g.w - 16, 9, "700"), g.cx, g.cy - g.r - 9);
+                ctx.fillStyle = "#f87171";
+                ctx.fillText(fitText(ctx, "- " + s0, g.w - 16, 9, "700"), g.cx, g.cy + g.r + 9);
+                ctx.fillStyle = "#4ade80";
+                ctx.textAlign = "left";
+                ctx.save();
+                ctx.translate(g.cx + g.r + 9, g.cy);
+                ctx.rotate(Math.PI / 2);
+                ctx.fillText(fitText(ctx, "+ " + s1, g.w - 16, 9, "700"), 0, 0);
+                ctx.restore();
+                ctx.fillStyle = "#f87171";
+                ctx.textAlign = "right";
+                ctx.save();
+                ctx.translate(g.cx - g.r - 9, g.cy);
+                ctx.rotate(Math.PI / 2);
+                ctx.fillText(fitText(ctx, "- " + s1, g.w - 16, 9, "700"), 0, 0);
+                ctx.restore();
+                ctx.restore();
+                // Pucks: the dragged one previews greyed at the clamped
+                // edge while the pointer is off the plane.
+                dirs.forEach(function (dir) {
+                    var grey = Boolean(drag && drag.dir === dir && drag.offPlane);
+                    drawPuck(ctx, dir, states[dir], g, { grey: grey });
+                });
+                // The old canvas's unrated prompt, verbatim, when
+                // neither flank is rated.
+                if (!states.advocacy && !states.receptivity) {
+                    ctx.save();
+                    ctx.font = "italic 10px system-ui, sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+                    ctx.fillText("Click or drag to rate", g.cx, g.cy - 16);
+                    ctx.restore();
+                }
+                // Readout + caption under the widget.
+                if (readout) {
+                    var fmt = function (st) {
+                        if (!st) return "Unrated";
+                        var sign = function (v) { return (v > 0 ? "+" : "") + v; };
+                        return labels[0] + " " + sign(st.v0) + " · " + labels[1] + " " + sign(st.v1) + " · intensity " + sign(st.intensity);
+                    };
+                    if (readout.advVal) readout.advVal.textContent = fmt(states.advocacy);
+                    if (readout.recVal) readout.recVal.textContent = fmt(states.receptivity);
+                    if (readout.advName) readout.advName.textContent = flankNames[0];
+                    if (readout.recName) readout.recName.textContent = flankNames[1];
+                    if (readout.role) {
+                        var zoneOf = function (st, i) {
+                            return flankNames[i] + ": " + (st ? sxPoleSpaceZone(st.v0, st.v1, labels[0], labels[1]) : "Unrated");
+                        };
+                        readout.role.textContent = (drag && drag.offPlane)
+                            ? "Release to unrate " + flankNames["advocacy" === drag.dir ? 0 : 1]
+                            : zoneOf(states.advocacy, 0) + " · " + zoneOf(states.receptivity, 1);
+                    }
+                }
+                canvas.setAttribute("aria-label", "Pole-space switchbox. " +
+                    flankNames[0] + ": " + (states.advocacy ? (labels[0] + " " + states.advocacy.v0 + ", " + labels[1] + " " + states.advocacy.v1 + ", intensity " + states.advocacy.intensity) : "unrated") + ". " +
+                    flankNames[1] + ": " + (states.receptivity ? (labels[0] + " " + states.receptivity.v0 + ", " + labels[1] + " " + states.receptivity.v1 + ", intensity " + states.receptivity.intensity) : "unrated") + ". " +
+                    "Tab switches puck; arrow keys move the focused puck; plus and minus adjust its intensity.");
+            }
+            function toCanvasPos(e) {
+                var rect = canvas.getBoundingClientRect();
+                var clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+                var clientY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
+                return {
+                    x: (clientX - rect.left) * (canvas.width / rect.width),
+                    y: (clientY - rect.top) * (canvas.height / rect.height)
+                };
+            }
+            function posToValues(p, g) {
+                var dx = p.x - g.cx, dy = g.cy - p.y;
+                if (Math.hypot(p.x - g.cx, p.y - g.cy) < 6) { dx = 0; dy = 0; }
+                return {
+                    v0: sxPoleSpaceClamp((dy / g.r) * 100),
+                    v1: sxPoleSpaceClamp((dx / g.r) * 100),
+                    off: p.x < g.cx - g.r - 14 || p.x > g.cx + g.r + 14 || p.y < g.cy - g.r - 14 || p.y > g.cy + g.r + 14
+                };
+            }
+            function start(e) {
+                if (!live()) return;
+                var g = geom();
+                var p = toCanvasPos(e);
+                // A press grabs the nearest puck -- rated position or
+                // parked ghost -- and the pucks pass through each
+                // other, so proximity is the only priority.
+                var best = null, bestD = Infinity;
+                dirs.forEach(function (dir) {
+                    var pp = puckPos(dir, get(dir), g);
+                    var d = Math.hypot(pp.x - p.x, pp.y - p.y);
+                    if (d < bestD) { bestD = d; best = dir; }
+                });
+                if (!best) return;
+                focusDir = best;
+                drag = {
+                    id: e.pointerId,
+                    dir: best,
+                    wasUnrated: !get(best),
+                    moved: !1,
+                    offPlane: !1,
+                    startX: p.x,
+                    startY: p.y
+                };
+                try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) { __sxErrLog("03f4-polespace-switchbox:start", err); }
+                window.addEventListener("pointermove", move, true);
+                window.addEventListener("pointerup", end, true);
+                window.addEventListener("pointercancel", end, true);
+                if (e.preventDefault) e.preventDefault();
+                // A press on the plane places a RATED puck where it
+                // lands (the old canvas's click-to-rate); an unrated
+                // ghost is not rated by a mere grab -- it rates once
+                // the press actually moves, as the cross-slider's
+                // unrated puck does.
+                if (!drag.wasUnrated) {
+                    var vals = posToValues(p, g);
+                    if (!vals.off) {
+                        var cur = get(drag.dir);
+                        drag.moved = !0;
+                        onChange(drag.dir, { v0: vals.v0, v1: vals.v1, intensity: cur ? cur.intensity : derivedIntensity(vals.v0, vals.v1) });
+                    }
+                }
+                render();
+            }
+            function move(e) {
+                if (!drag || e.pointerId !== drag.id) return;
+                var g = geom();
+                var p = toCanvasPos(e);
+                if (!drag.moved && Math.hypot(p.x - drag.startX, p.y - drag.startY) < 4) return;
+                drag.moved = !0;
+                var vals = posToValues(p, g);
+                drag.offPlane = vals.off;
+                if (vals.off) { render(); return; }
+                var cur = get(drag.dir);
+                // A puck being rated for the first time derives its
+                // intensity from where it currently sits (the stored
+                // intensity does not exist yet to preserve); a rated
+                // puck keeps its intensity while it is repositioned.
+                var intensity = (cur && !drag.wasUnrated) ? cur.intensity : derivedIntensity(vals.v0, vals.v1);
+                onChange(drag.dir, { v0: vals.v0, v1: vals.v1, intensity: intensity });
+                render();
+            }
+            function end(e) {
+                if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+                var done = drag;
+                drag = null;
+                window.removeEventListener("pointermove", move, true);
+                window.removeEventListener("pointerup", end, true);
+                window.removeEventListener("pointercancel", end, true);
+                // Releasing off the plane's edge unrates that flank
+                // only; an unrated flank dragged off simply stays
+                // unrated.
+                if (done.offPlane && !done.wasUnrated) onChange(done.dir, null);
+                render();
+                onRelease();
+            }
+            canvas.addEventListener("pointerdown", start);
+            canvas.addEventListener("pointermove", move);
+            canvas.addEventListener("pointerup", end);
+            canvas.addEventListener("pointercancel", end);
+            canvas.addEventListener("lostpointercapture", function () {
+                if (drag) end({ pointerId: drag.id });
+            });
+            canvas.addEventListener("touchmove", function (e) {
+                if (drag && e.preventDefault) e.preventDefault();
+            }, { passive: false });
+            canvas.addEventListener("wheel", function (e) {
+                if (!live()) return;
+                var g = geom();
+                var p = toCanvasPos(e);
+                var best = null, bestD = Infinity;
+                dirs.forEach(function (dir) {
+                    var st = get(dir);
+                    if (!st) return;
+                    var pp = puckPos(dir, st, g);
+                    var d = Math.hypot(pp.x - p.x, pp.y - p.y);
+                    if (d < bestD) { bestD = d; best = dir; }
+                });
+                if (!best || bestD > 44) return; // the wheel turns a puck's intensity, nothing else
+                if (e.preventDefault) e.preventDefault();
+                if (e.stopPropagation) e.stopPropagation();
+                var st = get(best);
+                focusDir = best;
+                var step = (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 1 : 5);
+                onChange(best, { v0: st.v0, v1: st.v1, intensity: sxPoleSpaceClamp(st.intensity + step) });
+                render();
+                clearTimeout(canvas._psWheelT);
+                canvas._psWheelT = setTimeout(function () { render(); onRelease(); }, 450);
+            }, { passive: false });
+            canvas.addEventListener("keydown", function (e) {
+                if (!live()) return;
+                var dir = focusDir;
+                var st = get(dir);
+                var handled = !0;
+                if ("Tab" === e.key) {
+                    focusDir = "advocacy" === dir ? "receptivity" : "advocacy";
+                } else if ("ArrowLeft" === e.key || "ArrowRight" === e.key || "ArrowUp" === e.key || "ArrowDown" === e.key) {
+                    // Arrows re-rate an unrated flank from the centre,
+                    // the cross-slider's mid-line parity.
+                    var base = st || { v0: 0, v1: 0, intensity: 0 };
+                    var nv = { v0: base.v0, v1: base.v1, intensity: base.intensity };
+                    if ("ArrowLeft" === e.key) nv.v1 = sxPoleSpaceClamp(base.v1 - 4);
+                    if ("ArrowRight" === e.key) nv.v1 = sxPoleSpaceClamp(base.v1 + 4);
+                    if ("ArrowUp" === e.key) nv.v0 = sxPoleSpaceClamp(base.v0 + 4);
+                    if ("ArrowDown" === e.key) nv.v0 = sxPoleSpaceClamp(base.v0 - 4);
+                    if (!st) nv.intensity = derivedIntensity(nv.v0, nv.v1);
+                    onChange(dir, nv);
+                } else if ("+" === e.key || "=" === e.key || "PageUp" === e.key) {
+                    if (!st) return;
+                    onChange(dir, { v0: st.v0, v1: st.v1, intensity: sxPoleSpaceClamp(st.intensity + 4) });
+                } else if ("-" === e.key || "_" === e.key || "PageDown" === e.key) {
+                    if (!st) return;
+                    onChange(dir, { v0: st.v0, v1: st.v1, intensity: sxPoleSpaceClamp(st.intensity - 4) });
+                } else handled = !1;
+                if (handled) {
+                    if (e.preventDefault) e.preventDefault();
+                    render();
+                    clearTimeout(canvas._psKeyT);
+                    canvas._psKeyT = setTimeout(function () { render(); onRelease(); }, 600);
+                }
+            });
+            render();
+            return {
+                canvas: canvas,
+                render: render,
+                setContext: function (ctx2) {
+                    if (ctx2) {
+                        if (ctx2.labels && ctx2.labels.length >= 2) labels = [String(ctx2.labels[0] || "Pole 1"), String(ctx2.labels[1] || "Pole 2")];
+                        if (ctx2.flankNames && ctx2.flankNames.length >= 2) flankNames = [String(ctx2.flankNames[0] || "Advocacy"), String(ctx2.flankNames[1] || "Receptivity")];
+                    }
                     render();
                 }
             };
@@ -25718,13 +26457,26 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                     giveLabel.innerHTML = "";
                     const poleBox = document.createElement("div");
                     poleBox.className = "mark-trilinear-poles";
-                    const triParts = [shape.labels[0] || "", shape.labels[1] || "", shape.labels[2] || ""];
+                    // Two-pole line topics (the strict-opposites class
+                    // converted under WIDGET-001) carry exactly two
+                    // labels: they belong at the line's ends, with the
+                    // centre left blank — not centre + right.
+                    const twoPoleLine = Boolean(shape.labels && shape.labels.length === 2);
+                    const triParts = twoPoleLine
+                        ? [shape.labels[0] || "", "", shape.labels[1] || ""]
+                        : [shape.labels[0] || "", shape.labels[1] || "", shape.labels[2] || ""];
+                    const triKeys = twoPoleLine
+                        ? [(shape.poleKeys && shape.poleKeys[0]) || (shape.keys && shape.keys[0]),
+                           null,
+                           (shape.poleKeys && shape.poleKeys[1]) || (shape.keys && shape.keys[1])]
+                        : null;
                     const poleClasses = ["tri-pole-left", "tri-pole-center", "tri-pole-right"];
                     triParts.forEach((p, i) => {
                         const sp = document.createElement("span");
                         sp.className = `mark-trilinear-pole ${poleClasses[i]}`;
                         sp.textContent = p;
-                        sxSetPoleTip(sp, id, (shape.poleKeys && shape.poleKeys[i]) || (shape.keys && shape.keys[i]));
+                        sxSetPoleTip(sp, id, triKeys ? triKeys[i]
+                            : ((shape.poleKeys && shape.poleKeys[i]) || (shape.keys && shape.keys[i])));
                         poleBox.appendChild(sp);
                     });
                     giveLabel.appendChild(poleBox);
@@ -25771,7 +26523,12 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                     recvOut && (recvOut.textContent = rec[k1 + "Known"] ? String(Math.round(rec[k1])) : "Unrated");
                 } else {
                     setOnlyWrap(switchboxWrap);
-                    sxSyncCrossSliderPlacard(shape);
+                    // Pole-space gate (2026-12-01): the census's 177
+                    // placement-form pair topics get the two-puck
+                    // pole-space canvas; every other pair topic keeps
+                    // the cross-slider.
+                    if (typeof sxIsPoleSpaceTopic === "function" && sxIsPoleSpaceTopic(id) && shape.keys && shape.keys.length >= 2) sxSyncPoleSpacePlacard(shape);
+                    else sxSyncCrossSliderPlacard(shape);
                 }
             }
             sxSyncLinearIntensities(id, rec, shape);
@@ -25832,7 +26589,22 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                 });
             }
             var host = e.byId("markCrossSliderHost");
-            if (!host || host.dataset.bound) return;
+            // Self-healing bind (2026-12-02, FIX 2 + FIX 3): the bind
+            // guard used to be the host's dataset.bound flag alone, but
+            // that flag (a DOM attribute) can outlive the sxCrossPlacard
+            // registry (a JS variable) — bound set, registry null — and
+            // then every sxSyncCrossSliderPlacard early-returns, so the
+            // placard never re-points its labels or values on a topic
+            // change (stale "Give"/"Receive" labels; a dragged flank's
+            // values leak onto the next topic). If the registry is null,
+            // drop any orphaned sliders and re-bind cleanly. When the
+            // registry is set, this is the same early return as before.
+            if (!host) return;
+            if (host.dataset.bound && sxCrossPlacard) return;
+            if (!sxCrossPlacard) {
+                host.innerHTML = "";
+                delete host.dataset.bound;
+            }
             host.dataset.bound = "1";
             var fl = sxCrossPlacardFlanks();
             var first = sxCreateCrossSlider({ dir: fl[0], get: () => sxCrossPlacardState(fl[0]), onChange: v => sxCrossPlacardWrite(fl[0], v), onRelease: () => sxCrossPlacardRelease() });
@@ -25843,6 +26615,14 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
         }
         function sxSyncCrossSliderPlacard(shape) {
             sxBindCrossSliderPlacard();
+            // A pole-space topic may have used this wrap before this
+            // sync: put the cross-slider host back and the canvas away.
+            var psStage = e.byId("markPoleSpaceStage");
+            if (psStage) psStage.hidden = !0;
+            var csHost = e.byId("markCrossSliderHost");
+            if (csHost) csHost.hidden = !1;
+            var swTitle = e.byId("markSwitchboxTitle");
+            if (swTitle) swTitle.textContent = "Cross Slider";
             if (!sxCrossPlacard) return;
             var cfg = sxCrossSliderConfigFor(Qr, shape);
             sxCrossPlacardKeys = cfg.keys;
@@ -25859,6 +26639,80 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             }
             sxCrossPlacard.first.render();
             sxCrossPlacard.second.render();
+        }
+        // --- Pole-space placard glue (2026-12-01, Phase 1) ---
+        // The two-puck pole-space control for the gated topics of
+        // 03f4: one instance bound once to the restored canvas, re-
+        // pointed at the current topic on every sync, exactly the
+        // cross-slider pair's pattern. Its getters read the live
+        // decoded record; its writes set the flank's two pole values
+        // and its intensity through the placement persister, and a
+        // null write clears that flank through the placement clearer.
+        var sxPoleSpacePlacard = null;
+        var sxPoleSpacePlacardKeys = null;
+        function sxPoleSpacePlacardState(dir) {
+            if (!Qr || !sxPoleSpacePlacardKeys) return null;
+            var rec = sxDecodeTopicStance(Qr, sxActiveProfileId());
+            if (!rec || !rec[dir + "Known"] || !rec[dir] || "object" != typeof rec[dir]) return null;
+            var fs = sxCrossFlankState(rec, dir, sxPoleSpacePlacardKeys);
+            if (!fs) return null;
+            return {
+                v0: sxPoleSpaceClamp(rec[dir][sxPoleSpacePlacardKeys[0]]),
+                v1: sxPoleSpaceClamp(rec[dir][sxPoleSpacePlacardKeys[1]]),
+                intensity: fs.app
+            };
+        }
+        function sxPoleSpacePlacardWrite(dir, value) {
+            if (!Qr || !sxPoleSpacePlacardKeys) return;
+            if (null === value || undefined === value) {
+                if (typeof sxClearAdvocacyReceptivity === "function") sxClearAdvocacyReceptivity(Qr, dir, sxActiveProfileId());
+                return;
+            }
+            var vals = {};
+            vals[sxPoleSpacePlacardKeys[0]] = sxPoleSpaceClamp(value.v0);
+            vals[sxPoleSpacePlacardKeys[1]] = sxPoleSpaceClamp(value.v1);
+            sxPersistAdvocacyReceptivity(Qr, dir, vals, sxPoleSpaceClamp(value.intensity), sxActiveProfileId());
+        }
+        function sxPoleSpacePlacardRelease() {
+            if (Qr) { sxSyncMarkRatings(Qr); sxRequestMapPaint(); }
+        }
+        function sxBindPoleSpacePlacard() {
+            var canvas = e.byId("markPoleSpaceCanvas");
+            if (!canvas) return;
+            // A boot-time sync can bind the canvas before this scope
+            // settles (the flag outlives the instance); re-bind when
+            // the instance is gone or the placard is inert.
+            if (sxPoleSpacePlacard && canvas.dataset.bound) return;
+            canvas.dataset.bound = "1";
+            sxPoleSpacePlacard = sxCreatePoleSpaceSwitchbox(canvas, {
+                get: dir => sxPoleSpacePlacardState(dir),
+                onChange: (dir, v) => sxPoleSpacePlacardWrite(dir, v),
+                onRelease: () => sxPoleSpacePlacardRelease(),
+                readout: {
+                    advVal: e.byId("markPoleSpaceAdvVal"),
+                    recVal: e.byId("markPoleSpaceRecVal"),
+                    role: e.byId("markPoleSpaceRole"),
+                    advName: e.byId("markPoleSpaceAdvName"),
+                    recName: e.byId("markPoleSpaceRecName")
+                }
+            });
+        }
+        function sxSyncPoleSpacePlacard(shape) {
+            sxBindPoleSpacePlacard();
+            var stage = e.byId("markPoleSpaceStage");
+            if (stage) stage.hidden = !1;
+            var host = e.byId("markCrossSliderHost");
+            if (host) host.hidden = !0;
+            var title = e.byId("markSwitchboxTitle");
+            if (title) title.textContent = "Switchbox";
+            if (!sxPoleSpacePlacard) return;
+            var cfg = sxCrossSliderConfigFor(Qr, shape);
+            sxPoleSpacePlacardKeys = cfg.keys;
+            sxPoleSpacePlacard.setContext({
+                labels: [cfg.leftLabel, cfg.rightLabel],
+                flankNames: [cfg.firstLabel, cfg.secondLabel]
+            });
+            sxPoleSpacePlacard.render();
         }
         /* Placement intensities for the slider family + switchbox (2026-11-23):
            the canvas widgets carry disc/ring intensity sliders; the linear
@@ -25941,6 +26795,7 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             sxBindHeptadWidget();
             sxBindOctadWidget();
             sxBindCrossSliderPlacard();
+            sxBindPoleSpacePlacard();
             const give = e.byId("markGive"), recv = e.byId("markReceive"), giveOut = e.byId("markGiveOut"), recvOut = e.byId("markReceiveOut");
             if (!give || give.dataset.bound) return;
             give.dataset.bound = "1";
@@ -26029,7 +26884,7 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             _r.textContent = `Source: FetLife · captured ${x.captured || x.fetlife?.captured || "2026-10-08"}`) : (Nr.textContent = "", 
             _r.textContent = "");
             var u;
-            Dr.hidden = !0, n(Rr, ""), sxFillPopularitySources(r, 0), e && 0 === e.indexOf("topic-") && (u = e, fetch("https://sexcapades.io/hosted/api/histogram.php?topic=" + encodeURIComponent(u)).then(function(e) {
+            Dr.hidden = !0, n(Rr, ""), sxFillPopularitySources(r, 0), e && "Category" !== r.kind && "Subcategory" !== r.kind && 0 !== e.indexOf("subtopic-") && (u = e, fetch("/hosted/api/histogram.php?topic=" + encodeURIComponent("function" === typeof migrateNodeKey ? migrateNodeKey(u) : u) + "&skin=" + encodeURIComponent("function" === typeof sxAnalyticsSkin ? sxAnalyticsSkin() : "sexcapades")).then(function(e) {
                 return e.json();
             }).then(function(e) {
                 if (Qr === u && e && e.ok) {
@@ -26537,7 +27392,13 @@ var milestoneProfileId = null, milestoneValue = 0;
         function sxIsOutlineRated(e, t) {
             const n = sxDecodeTopicStance(e, t);
             const keys = (n.keys && Array.isArray(n.keys)) ? n.keys : [ "give", "receive" ];
-            return !!keys.some(k => Boolean(n[k + "Known"])) || !!Boolean((Qe[t] || {})[e]) || !!Boolean((Je[t] || {})[e]) || Boolean((et[t] || {})[e]);
+            // Owner ruling 2026-12-02: a topic counts as rated when ANY
+            // flank is rated, a flag is set, or a note is present. The
+            // per-pole Known flags come from ADVOCACY only (receptivity
+            // is not promoted into the line), so a receptivity-only
+            // rating was previously invisible here; the flank flags
+            // and the notes map close that gap.
+            return !!keys.some(k => Boolean(n[k + "Known"])) || Boolean(n.advocacyKnown) || Boolean(n.receptivityKnown) || !!Boolean((Qe[t] || {})[e]) || !!Boolean((Je[t] || {})[e]) || Boolean((et[t] || {})[e]) || (typeof tt !== "undefined" && Boolean((tt[t] || {})[e] && (tt[t][e] || []).length));
         }
         function sxOutlineRatedCounts(e, t = null) {
             const n = function(e) {
@@ -27416,6 +28277,9 @@ var xs = 0;
             // of the range-input loop below (which finds no inputs
             // on such a row).
             if (e.__sxCrossPair) { e.__sxCrossPair.first.render(); e.__sxCrossPair.second.render(); }
+            // A row carrying the two-puck pole-space canvas (gated
+            // pair topics, Phase 2) re-renders it here the same way.
+            if (e.__sxPoleSpace) { e.__sxPoleSpace.render(); }
             e.querySelectorAll("[data-outline-direction]").forEach(e => {
                 const t = e.dataset.outlineDirection, place = e.dataset.placement;
                 let known, val, app;
@@ -27525,7 +28389,10 @@ var xs = 0;
             if (i.octad || i.heptad || i.hexad || i.pentad || i.tetrad || i.triangle || i.triple) {
                 const inline = document.createElement("div");
                 inline.className = "outline-inline-widget";
-                inline.innerHTML = '<canvas class="outline-inline-canvas" width="148" height="148" aria-label="Topic widget"></canvas><label class="outline-inline-intensity"><span>Intensity</span><input class="outline-inline-slider mark-thumb-disc" type="range" min="-100" max="100" step="1" value="0" aria-label="Advocacy intensity"><output class="outline-inline-out">0</output></label><label class="outline-inline-intensity outline-inline-rec" hidden=""><span>○ Rec</span><input class="outline-inline-slider outline-inline-rec-slider mark-thumb-ring" type="range" min="-100" max="100" step="1" value="0" aria-label="Receptivity intensity"><output class="outline-inline-rec-out">—</output></label><button class="outline-inline-clear" type="button">Clear</button><div class="outline-inline-readout mark-triangle-readout"></div>';
+                inline.innerHTML = '<canvas class="outline-inline-canvas" width="148" height="148" aria-label="Topic widget"></canvas>' +
+                    '<label class="outline-inline-intensity"><span>Intensity</span><input class="outline-inline-slider mark-thumb-disc" type="range" min="-100" max="100" step="1" value="0" aria-label="Advocacy intensity"><output class="outline-inline-out">0</output></label>' +
+                    '<label class="outline-inline-intensity outline-inline-rec" hidden=""><span>○ Rec</span><input class="outline-inline-slider outline-inline-rec-slider mark-thumb-ring" type="range" min="-100" max="100" step="1" value="0" aria-label="Receptivity intensity"><output class="outline-inline-rec-out">—</output></label>' +
+                    '<button class="outline-inline-clear" type="button">Clear</button><div class="outline-inline-readout mark-triangle-readout"></div>';
                 h.append(inline);
                 typeof window.sxOpenHotListWidgetPopup === "function" && window.sxOpenHotListWidgetPopup(e.id, t, inline);
             } else if (i.widget === "trilinear-line") {
@@ -27611,6 +28478,55 @@ var xs = 0;
                 // has none of, and the row's click/dblclick guards
                 // ignore .outline-rating-group, so the slider's own
                 // gestures are undisturbed.
+                // Gated pole-space topics (Phase 2, 2026-12-01, owner
+                // ruling 6) mount the two-puck pole-space canvas in
+                // the row instead: 148x148, the cross pair's height.
+                // Its glue mirrors the placard's -- state from the
+                // decoded placement record, writes through the
+                // placement persister, a null write clears the flank.
+                if (typeof sxIsPoleSpaceTopic === "function" && sxIsPoleSpaceTopic(e.id)) {
+                    const psCfg = sxCrossSliderConfigFor(e.id, i);
+                    const psKeys = psCfg.keys;
+                    const psCanvas = document.createElement("canvas");
+                    psCanvas.className = "outline-polespace-canvas";
+                    psCanvas.width = 148;
+                    psCanvas.height = 148;
+                    psCanvas.tabIndex = 0;
+                    h.append(psCanvas);
+                    const psGet = (dir) => {
+                        const rec = sxDecodeTopicStance(e.id, Go);
+                        if (!rec || !rec[dir + "Known"] || !rec[dir] || "object" != typeof rec[dir]) return null;
+                        const fs = sxCrossFlankState(rec, dir, psKeys);
+                        if (!fs) return null;
+                        return {
+                            v0: sxPoleSpaceClamp(rec[dir][psKeys[0]]),
+                            v1: sxPoleSpaceClamp(rec[dir][psKeys[1]]),
+                            intensity: fs.app
+                        };
+                    };
+                    const psWrite = (dir, value) => {
+                        if (null === value || undefined === value) {
+                            if (typeof sxClearAdvocacyReceptivity === "function") sxClearAdvocacyReceptivity(e.id, dir, Go);
+                        } else {
+                            const vals = {};
+                            vals[psKeys[0]] = sxPoleSpaceClamp(value.v0);
+                            vals[psKeys[1]] = sxPoleSpaceClamp(value.v1);
+                            sxPersistAdvocacyReceptivity(e.id, dir, vals, sxPoleSpaceClamp(value.intensity), Go);
+                        }
+                        if (n.__sxPoleSpace) n.__sxPoleSpace.render();
+                    };
+                    const psInst = sxCreatePoleSpaceSwitchbox(psCanvas, {
+                        pad: 12,
+                        get: psGet,
+                        onChange: psWrite,
+                        onRelease: () => { sxSyncOutlineRow(n); }
+                    });
+                    psInst.setContext({
+                        labels: [psCfg.leftLabel, psCfg.rightLabel],
+                        flankNames: [psCfg.firstLabel, psCfg.secondLabel]
+                    });
+                    n.__sxPoleSpace = psInst;
+                } else {
                 const host = document.createElement("div");
                 host.className = "outline-cross-host";
                 h.append(host);
@@ -27636,6 +28552,7 @@ var xs = 0;
                 host.appendChild(pair.first.root);
                 host.appendChild(pair.second.root);
                 n.__sxCrossPair = pair;
+                }
             } else (i.single ? [ "give" ] : i.keys).forEach((n, a) => {
                 const r = document.createElement("label"), o = !i.single && "give" === i.labels[0] && "receive" === i.labels[1];
                 r.className = "outline-rating";
@@ -27918,12 +28835,12 @@ var __sxParkedSectionNames = {
             const value = rec.value, clone = v => v && "object" == typeof v ? JSON.parse(JSON.stringify(v)) : v;
             if ("ratings" === rec.section) vt[profileId][topicId] = clone(value); else if ("alreadyTried" === rec.section) (et[profileId] || (et[profileId] = {}))[topicId] = !0; else if ("annotations" === rec.section) (Qe[profileId] || (Qe[profileId] = {}))[topicId] = value; else if ("fantasyOnly" === rec.section) (Je[profileId] || (Je[profileId] = {}))[topicId] = value; else if ("ratingSources" === rec.section) Object.entries(clone(value) || {}).forEach(([flank, src]) => sxSetFlankSource(profileId, topicId, flank, src)); else if ("notes" === rec.section) {
                 // Gap 2 (2026-11-30): the JSON clone drops the array's
-                // `.shared` mirror, so re-attach it from the flag map
-                // (authoritative, untouched by the clone). A note with
-                // no flag is a pre-split note: private.
+                // `.shared` mirror, so re-attach it via sxIsNoteShared
+                // (the flag map is authoritative, untouched by the
+                // clone; no flag means shared by default, 2026-12-02).
                 (tt[profileId] || (tt[profileId] = {}))[topicId] = clone(value);
                 const _arr = tt[profileId][topicId];
-                if (Array.isArray(_arr)) _arr.shared = sxNoteShared[profileId] && sxNoteShared[profileId][topicId] === true;
+                if (Array.isArray(_arr)) _arr.shared = sxIsNoteShared(profileId, topicId);
             } else if ("importAttention" === rec.section) (cn[profileId] || (cn[profileId] = new Set)).add(topicId); else return !1;
             const store = droppedKeyRecords[profileId] || [];
             return droppedKeyRecords[profileId] = store.filter(e => e !== rec), sxTouchProfile(profileId), !0;
@@ -31019,9 +31936,29 @@ var sxUpdateGlance = function() { return sxRefreshSyncGlance(); };
                     if (wrapEl) wrapEl.hidden = true;
                 } else {
                     if (wrapEl) wrapEl.hidden = false;
+                    // Onboarding ladder (2026-12-02): render the LIVE Guided
+                    // Ladder phases (Greedy Orthogonal First Ladder, Branch
+                    // Round-Robin Core/Deeper, Full Map) with their real
+                    // cumulative topic counts and times for this skin,
+                    // replacing the stale hardcoded 54-topic example.
+                    try {
+                        var ladderOl = e.byId("horizonOnboardingLadder");
+                        var guided = (typeof window.__SX_GUIDED_LADDER === "function") ? window.__SX_GUIDED_LADDER() : null;
+                        var phases = (guided && guided.phases) || [];
+                        if (ladderOl && phases.length) {
+                            var methodByKey = { first: "Greedy Orthogonal", core: "Branch Round-Robin · 3/category", deeper: "Branch Round-Robin · 6/category" };
+                            var ladderHtml = "";
+                            phases.forEach(function(p) {
+                                var method = methodByKey[p.key];
+                                var label = p.shortLabel + (method ? " · " + method : "");
+                                ladderHtml += '<li><span aria-hidden="true" class="horizon-ladder-rung"></span><strong>' + sxEscapeHtmlText(label) + '</strong><span>' + Number(p.cumEnd || 0) + ' topics · ~' + Number(p.cumMinutes || 0) + ' min</span></li>';
+                            });
+                            ladderOl.innerHTML = ladderHtml;
+                        }
+                    } catch (err) { __sxErrLog("horizon-ladder", err); }
                     o && n(o, '<p style="font-size:12px;opacity:0.7;">Loading community stats...</p>');
                     sxOpenModalDialog(t);
-                    (function(){ try { return fetch("/hosted/api/completion.php", { signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : void 0 }); } catch(e) { return Promise.reject(e); } })().then(function(e) {
+                    (function(){ try { return fetch("/hosted/api/completion.php?skin=" + encodeURIComponent(activeSkin), { signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : void 0 }); } catch(e) { return Promise.reject(e); } })().then(function(e) {
                         return e.json();
                     }).then(function(e) {
                         (t.open || t.hasAttribute("open")) && function(e) {
@@ -31030,7 +31967,7 @@ var sxUpdateGlance = function() { return sxRefreshSyncGlance(); };
                                     var s = Math.round(t[r] / i * 100);
                                     a += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;font-size:11px;"><span style="width:90px;flex-shrink:0;opacity:0.8;">' + (e.bin_labels ? e.bin_labels[r] : "Bin " + (r + 1)) + '</span><div style="flex:1;background:var(--line,#333);border-radius:3px;height:14px;position:relative;"><div style="position:absolute;left:0;top:0;bottom:0;width:' + s + '%;background:linear-gradient(90deg,#2a8a6e,#3dbb96);border-radius:3px;"></div></div><span style="width:36px;text-align:right;opacity:0.8;">' + t[r] + "</span></div>";
                                 }
-                                a += "</div>", null != e.avg_topics && (a += '<p style="font-size:11px;opacity:0.7;margin:6px 0;">Average: ' + Math.round(e.avg_topics) + " of 403 topics rated.</p>"),
+                                a += "</div>", null != e.avg_topics && (a += '<p style="font-size:11px;opacity:0.7;margin:6px 0;">Average: ' + Math.round(e.avg_topics) + " of " + (e.topic_total || 370) + " topics rated.</p>"),
                                 n(o, a);
                             } else n(o, '<p class="horizon-no-data" style="font-size:12px;margin:8px 0;"><strong>No data yet.</strong> ' + e.count + " of " + e.min_required + " surveys submitted; community comparisons appear after the minimum is reached.</p>"); else n(o, '<p class="horizon-no-data" style="font-size:12px;margin:8px 0;"><strong>No data yet.</strong> Community completion data is not available.</p>');
                         }(e);
@@ -31189,7 +32126,7 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
             var T = (typeof window !== "undefined" && window.__SX_TERMS) || null;
             var v = T && T[key];
             if (typeof v === "string" && v) return v;
-            var fallback = { krossmatch: "Krossmatch", kinkFactor: "Kink Factor", playMode: "Play", parlayMode: "Parlay", conversationMode: "Conversation", playMS: "Play MS", playKF: "Play KF", parlayMS: "Parlay MS", parlayKF: "Parlay KF", debateMS: "Debate MS", debateKF: "Debate Kink Factor", getRatings: "Hot list · KinkTest · BDSMtest · Yes / No / Maybe · FetLife", heatMax: "Horndog", heatMin: "Turned off" };
+            var fallback = { krossmatch: "Cross Match", kinkFactor: "Kink Factor", playMode: "Play", parlayMode: "Parlay", conversationMode: "Conversation", playMS: "Play MS", playKF: "Play KF", parlayMS: "Parlay MS", parlayKF: "Parlay KF", debateMS: "Difference Score", debateKF: "Difference Factor", getRatings: "Hot list · KinkTest · BDSMtest · Yes / No / Maybe · FetLife", heatMax: "Horndog", heatMin: "Turned off" };
             return fallback[key] || key;
         }
         window.sxTerm = sxTerm;
@@ -31512,7 +32449,11 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
                 notInterested: Boolean(sxAnnoScope(profile, id, meta, "notinterested")),
                 favorite: Boolean(sxAnnoScope(profile, id, meta, "favorite")),
                 fantasyScope: sxFlagScope(profile.fantasyOnly, id, meta),
-                triedScope: sxFlagScope(profile.alreadyTried, id, meta)
+                triedScope: sxFlagScope(profile.alreadyTried, id, meta),
+                // Owner ruling 2026-12-02: a note alone counts the topic
+                // as rated (Charted's attended gate). Notes live in the
+                // shared tt map, keyed by profile id then topic id.
+                hasNote: Boolean((tt[profile?.id] || {})[id] && (tt[profile.id][id] || []).length)
             };
         }
         function sxStance(value, known, T) {
@@ -32048,7 +32989,7 @@ var sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countC
                    provisional build, 2026-10-30). GROUND x FIT: marks
                    and whether something has a fit determine the
                    ground; the ground is multiplied by the TYPE of
-                   fit, positive or negative. Krossmatch fits, normed
+                   fit, positive or negative. Cross match fits, normed
                    by 100 to profile scale: give-fit = my give x your
                    receive / 100, receive-fit = my receive x your give
                    / 100, each in [-100, 100]; a direction with an
@@ -32586,7 +33527,7 @@ var sxCatalogCache = null;
                        fix, 2026-10-30): the SAME construction as the
                        Play group entries directly above, with the
                        Straight Match as basis instead of the
-                       Krossmatch. Member totals and table sums come
+                       Cross match. Member totals and table sums come
                        from each member's own topic data through
                        Parlay's OWN for-now table (sxParlayTableFlags:
                        Favorite 1 + Tried 1 + Fantasy 1 (full 1),
@@ -32910,10 +33851,15 @@ var sxShareCache = null;
             }
             const ratedE = flanks.length > 0,
                 base = ratedE ? Math.max(...flanks) : 0, flags = sxFlagSum(td);
-            const attended = ratedE || flags > 0 || td.notInterested;
+            // Owner ruling 2026-12-02: a stored rating counts as attended
+            // even at centre (0,0). td.rated is the stored-rating flag
+            // (not epsilon-gated; an all-zero vector counts). Epsilon
+            // gates score strength only (flanks/base), not attendance.
+            const hasRating = Boolean(td.rated);
+            const attended = hasRating || flags > 0 || td.hasNote || td.notInterested;
             return {
                 personal: base + flags,
-                charted: attended ? (ratedE ? 1 : 0) + flags + (!ratedE && !flags && td.notInterested ? 1 : 0) : 0,
+                charted: attended ? (hasRating ? 1 : 0) + flags + (!hasRating && !flags && (td.hasNote || td.notInterested) ? 1 : 0) : 0,
                 attended: attended
             };
         }
@@ -32997,27 +33943,65 @@ var sxShareCache = null;
                     if (null != f) feud = Math.max(feud, f / 100);
                 });
             }
-            // Circle Minus unreceptivity feud signal (Spec Part 1.4):
-            // Amplifies feud when both parties advocate and neither receives.
-            if (s.advocacyA && s.advocacyB) {
-                const advIntA = (s.advocacyA.intensity != null) ? s.advocacyA.intensity : (s.intensityA || 0);
-                const advIntB = (s.advocacyB.intensity != null) ? s.advocacyB.intensity : (s.intensityB || 0);
-                const recIntA = s.receptivityA && s.receptivityA.intensity != null ? s.receptivityA.intensity : null;
-                const recIntB = s.receptivityB && s.receptivityB.intensity != null ? s.receptivityB.intensity : null;
-                if (advIntA > 25 && advIntB > 25 && (recIntA == null || recIntA <= 0 || recIntB == null || recIntB <= 0)) {
-                    const negBonus = (recIntA != null && recIntA < 0 ? 0.25 : 0.1) + (recIntB != null && recIntB < 0 ? 0.25 : 0.1);
-                    const unrec = Math.min(1, (feud > 0 ? feud : 0.2) * (1 + negBonus));
-                    s.unreceptivityFeud = unrec;
-                    feud = Math.max(feud, unrec);
-                }
-            }
+            // Circle Minus entrenchment receipt (Spec Part 1.4;
+            // Decision 6, ruled 2026-12-02): the feud above is the
+            // pure stance split and nothing else - no floor, and no
+            // receptivity state creates or deepens it. Absent
+            // receptivity is absent from all math, and a placed zero
+            // is don't-care; only an explicit refusal (a negative
+            // receptivity intensity) counts, and only as this
+            // separate receipt: on a real split, the split graded up
+            // by 0.25 per refusing side. The receipt never feeds
+            // back into the feud number; debate entries carry the
+            // two components side by side, as the spec requires.
+            const recIntA = s.receptivityA && s.receptivityA.intensity != null ? s.receptivityA.intensity : null;
+            const recIntB = s.receptivityB && s.receptivityB.intensity != null ? s.receptivityB.intensity : null;
+            const negSides = (recIntA != null && recIntA < 0 ? 1 : 0) + (recIntB != null && recIntB < 0 ? 1 : 0);
+            s.unreceptivityFeud = feud > 0 && negSides > 0 ? Math.min(1, feud * (1 + 0.25 * negSides)) : 0;
             return feud;
+        }
+        // Receptivity signs on one shared straight-register record,
+        // counted per side (Circle Minus priority, owner-agreed
+        // 2026-12-02): a side counts as receptive only on an
+        // explicitly positive receptivity intensity, and as refusing
+        // only on an explicitly negative one. A missing receptivity
+        // and a placed zero are both neutral - neither counts
+        // either way, here or anywhere else in this ruling's math.
+        function sxReceptivitySigns(s) {
+            const ia = s.receptivityA && s.receptivityA.intensity != null ? s.receptivityA.intensity : null,
+                ib = s.receptivityB && s.receptivityB.intensity != null ? s.receptivityB.intensity : null;
+            return {
+                pos: (null != ia && ia > 0 ? 1 : 0) + (null != ib && ib > 0 ? 1 : 0),
+                neg: (null != ia && ia < 0 ? 1 : 0) + (null != ib && ib < 0 ? 1 : 0)
+            };
+        }
+        // Exploration tier for a disagreement topic (Circle Minus
+        // priority, owner-agreed 2026-12-02): 0 = mutual receptivity
+        // (both sides explicitly receptive), 1 = no refusing side
+        // (both neutral, or one-sided receptivity - these rank on
+        // the feud alone, exactly as before this ruling), 2 = one
+        // refusing side (asymmetric unreceptivity), 3 = both sides
+        // refusing (mutual explicit unreceptivity). Only an explicit
+        // negative ever moves a topic down a tier; the tier orders
+        // the exploration queue and never touches the feud number.
+        function sxExplorationTier(s) {
+            const signs = sxReceptivitySigns(s);
+            return 2 === signs.neg ? 3 : 1 === signs.neg ? 2 : 2 === signs.pos ? 0 : 1;
+        }
+        // Entrenchment (Circle Minus priority, owner-agreed
+        // 2026-12-02): a real advocacy split with explicitly
+        // negative receptivity on BOTH sides - a disagreement
+        // closed on both sides. Stricter than the Decision 6
+        // receipt above, which fires on a single refusing side;
+        // this test does not change the receipt's ruled semantics.
+        function sxIsEntrenched(s) {
+            return sxDebateFeud(s) > 0 && 2 === sxReceptivitySigns(s).neg;
         }
         function sxStraightInterim(pair) {
             if (!pair || !pair.straight) return { outer: null, inner: null };
             /* Parlay KF / Parlay MS (six-scores provisional build,
                2026-10-30): the Play formulas with the STRAIGHT match
-               as basis instead of the Krossmatch, on Parlay's OWN
+               as basis instead of the Cross match, on Parlay's OWN
                for-now table (sxParlayTableFlags: Favorite 1, Tried 1, Fantasy 1
                FULL). GROUND x FIT, as for Play: marks and
                fit existence determine the ground; the signed fit
@@ -33992,7 +34976,7 @@ var sxScribeTargets = {
         // knows what a choice will produce before picking it
         // (2026-11-29, Jason's ruling).
         function sxOperationExpectationText(op, castCount) {
-            const minusName = castCount >= 3 ? "Polylectic" : "Indaba";
+            const minusName = "Circle Minus";
             return {
                 cross: "Communion (⋈) — built from the connection between the profiles: complementary fits and shared ground, woven together.",
                 straight: "Common ground (⊙) — only the overlap: what every profile holds in common, sequenced to discover agreement.",
@@ -34107,10 +35091,10 @@ var sxScribeTargets = {
             const curCountText = f && f.budgeted && f.totalCurious > f.curious.length
                 ? `Top ${f.curious.length} of ${f.totalCurious} curious`
                 : `${f.curious.length} curious`;
-            const opLabel = s ? "" : "full_arc" === scribeOperation ? "Full arc (⋈⊙⊖)" : "minus" === scribeOperation ? (o.length >= 3 ? "Polylectic (⊖)" : "Indaba (⊖)") : "straight" === scribeOperation ? "Common ground (⊙)" : "Communion (⋈)";
+            const opLabel = s ? "" : "full_arc" === scribeOperation ? "Full arc (⋈⊙⊖)" : "minus" === scribeOperation ? "Circle Minus (⊖)" : "straight" === scribeOperation ? "Common ground (⊙)" : "Communion (⋈)";
             n(e.byId("sceneBriefMeta"), `<span>${sxEscapeHtmlText(b)}</span>${opLabel ? `<span>${sxEscapeHtmlText(opLabel)}</span>` : ""}<span>${u ? (isDisc ? "Informed discussion" : targetInfo.storyMeta) : `${k} play guide`}</span><span>Target ${sxEscapeHtmlText(scribeLengthValue)} ${unitWord(scribeLengthValue, scribeLengthUnit)} · ${sxEscapeHtmlText("detailed" === scribeDetailLevel ? "high detail" : "concise" === scribeDetailLevel ? "concise" : "balanced detail")}</span>${s ? "" : `<span>Cast ${sxWriterLeniency}</span>`}<span>${estCountText}</span><span>${curCountText}</span>${g.length ? `<span>${g.length} ${sxMarkLabel("fantasyonly").label.toLowerCase()} ${u ? (isDisc ? "kept as ideas" : "kept fictional") : "excluded"}</span>` : ""}${m.length ? `<span>${m.length} ${sxMarkLabel("alreadytried").label.toLowerCase()}</span>` : ""}<span>${f.limits} ${sxMarkLabel("limit").label.toLowerCase()}${1 === f.limits ? "" : "s"} excluded</span>`);
             const establishedLabels = f.established.map(e => e.label).join(" · ") || "None recorded", curiousLabels = f.curious.map(e => e.label).join(" · ") || "None recorded";
-            e.byId("sceneNegotiationTitle").textContent = u ? (isDisc ? ("minus" === scribeOperation ? (o.length >= 3 ? "Polylectic debate ingredients" : "Indaba ingredients") : "straight" === scribeOperation ? "Common ground ingredients" : "full_arc" === scribeOperation ? "Full arc ingredients (3 movements)" : "Discussion ingredients") : ("minus" === scribeOperation ? "Contrasting story ingredients" : "Story ingredients")) : "Negotiation notes";
+            e.byId("sceneNegotiationTitle").textContent = u ? (isDisc ? ("minus" === scribeOperation ? "Circle Minus ingredients" : "straight" === scribeOperation ? "Common ground ingredients" : "full_arc" === scribeOperation ? "Full arc ingredients (3 movements)" : "Discussion ingredients") : ("minus" === scribeOperation ? "Contrasting story ingredients" : "Story ingredients")) : "Negotiation notes";
             const roleDynamicItem = p.length ? `<li><strong>Established role dynamic</strong><span>${sxEscapeHtmlText(h)} Keep these dominant/submissive roles stable; do not suggest switching them.</span></li>` : "";
             if (u) n(e.byId("sceneNegotiation"), `<li><strong>Cast</strong><span>${sxEscapeHtmlText(s ? (isDisc ? d : d + " with an unnamed adult partner") : w)}</span></li>${roleDynamicItem}<li><strong>${isDisc ? "Established stances" : "Want to do"}</strong><span>${sxEscapeHtmlText(establishedLabels)}</span></li><li><strong>${isDisc ? "Curious stances" : "Curious about"}</strong><span>${sxEscapeHtmlText(curiousLabels)}</span></li>${g.length ? `<li><strong>${sxMarkLabel("fantasyonly").label}</strong><span>${sxEscapeHtmlText(g.map(e => e.label).join(" · "))}. ${isDisc ? "Keep these as ideas; they do not signal a real-world position." : "Keep these fictional; they do not signal real-world willingness."}</span></li>` : ""}${m.length ? `<li><strong>${sxMarkLabel("alreadytried").label}</strong><span>${sxEscapeHtmlText(m.map(e => e.label).join(" · "))}. Past experience may shape the story without inventing details.</span></li>` : ""}`); else {
                 const t = s ? `<li><strong>Source profile</strong><span>${sxEscapeHtmlText(d)} only. A partner’s preferences are not assumed.</span></li>` : `<li><strong>Group profiles</strong><span>${sxEscapeHtmlText(w)}</span></li>`;
@@ -34168,7 +35152,7 @@ var sxScribeTargets = {
         function sxScribeCounts(precomputed, ids, isSingle) {
             const l = precomputed || sxScribeMatchData(ids, isSingle), c = l.established.length, d = l.curious.length, u = ids.filter(e => sxMissingDetailKeys(e).length), p = c + d;
             const op = isSingle ? "cross" : (scribeOperation || "cross");
-            const opName = op === "minus" ? (ids.length >= 3 ? "polylectic" : "indaba") : op === "straight" ? "common ground" : op === "full_arc" ? "full-arc" : "communion";
+            const opName = op === "minus" ? "circle minus" : op === "straight" ? "common ground" : op === "full_arc" ? "full-arc" : "communion";
             return {
                 data: l,
                 established: c,
@@ -34205,7 +35189,7 @@ var sxScribeTargets = {
                     opField.hidden = false;
                     const minusLabel = e.byId("scribeOpMinusLabel");
                     if (minusLabel) {
-                        minusLabel.textContent = n.length >= 3 ? "Polylectic (⊖)" : "Indaba (⊖)";
+                        minusLabel.textContent = "Circle Minus (⊖)";
                     }
                     const isDisc = sxScribeIsDiscussion();
                     const defaultOp = isDisc ? "full_arc" : "cross";
@@ -34627,8 +35611,8 @@ var sxScribeTargets = {
                     kind: feudScore >= 30 ? "interest" : "curious",
                     favorite: isFav,
                     ...flags,
-                    matchLabel: `divergence / feud ${feudScore}%`,
-                    detail: `${receipt} [Feud split: ${feudScore}%]${sxMarkerCaveatText(flags)}`
+                    matchLabel: `divergence / disagreement ${feudScore}%`,
+                    detail: `${receipt} [Disagreement split: ${feudScore}%]${sxMarkerCaveatText(flags)}`
                 };
 
                 if (feudScore >= 30) established.push(item);
@@ -34879,7 +35863,7 @@ var sxScribeTargets = {
             const spec = window.__SX_SCRIBE || null, pr = (spec && spec.prompt) || {};
             const op = s ? "cross" : (scribeOperation || "cross");
             const isGroup = o.length >= 3;
-            const minusTerm = isGroup ? "Polylectic" : "Indaba";
+            const minusTerm = "Circle Minus";
             const castLine = s ? `${d} (one profile)` : w;
             const fmtStance = e => `- ${e.label} (${Math.round(e.score)}%): ${sxAliasProfileOneText(e.detail)}${sxTopicResearchText(e.id, o)}${sxPersonalNoteText(e.id, o)}`;
 
@@ -34902,7 +35886,7 @@ var sxScribeTargets = {
                     "  4. Close the topic with an open question: what premise, tradeoff, or lived stake remains genuinely unresolved here? Start from the 'what would move a holder' notes in the detail; do not invent others.",
                     "- For each lead topic, state one side's case, steelmanned, in its holders' terms, then the opposing side's case, steelmanned, in its holders' terms — both sides, every topic. A topic is never presented from one voice alone.",
                     "- An honest impasse is a legitimate ending; do not manufacture artificial agreement or force a consensus where deep disagreement exists. Name the gap plainly instead.",
-                    isGroup ? "- Polylectic discipline: run this indaba discipline per side, a side being a party or coalition of parties holding that stance, attributing each case to its holders." : "- Attribution is essential: always state clearly who holds which position, with what conviction, and for what reason (e.g. 'Party A holds X at strength Y because ...; Party B holds Z at strength W because ...').",
+                    isGroup ? "- Circle Minus discipline: run this indaba discipline per side, a side being a party or coalition of parties holding that stance, attributing each case to its holders." : "- Attribution is essential: always state clearly who holds which position, with what conviction, and for what reason (e.g. 'Party A holds X at strength Y because ...; Party B holds Z at strength W because ...').",
                     "- Discussion structure:",
                     "  - Opening: state the core question and set out each participant's starting convictions and their reasons.",
                     "  - Development: work through the topics in indaba form — positions with reasons, meeting points, gaps, open questions.",
@@ -35095,6 +36079,25 @@ var sxScribeTargets = {
             // stories and guides carry their own data-fidelity rules.
             if ("novelai" !== scribeTarget && sxScribeIsDiscussion()) {
                 promptText = [ promptText, "", "NON-FLATTENING — BINDING: never narrate a concession, agreement or change of mind that no participant actually made. Where the cast did not settle a question, state that explicitly as a non-decision and leave the disagreement standing. Do not give any participant a reason, argument or form of words that is not present in their supplied ratings, notes or research." ].join("\n");
+            }
+            // Labelled output for multi-voice narration (Phase 1.5,
+            // opt-in setting "sx_scribe_labelled_output", default off;
+            // toggled in the narration bar, owned by 10d). When on,
+            // story and discussion output must arrive as speaker-
+            // labelled turns so the narration parser attributes every
+            // turn by its label instead of guessing from prose.
+            // Guides are procedural, not cast turns, and are excluded.
+            let sxLabelledOutput = !1;
+            try { sxLabelledOutput = "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (err) { sxLabelledOutput = !1; }
+            if ("novelai" !== scribeTarget && u && sxLabelledOutput) {
+                const sxLabelRule = [
+                    "SPEAKER LABELS — BINDING: write the whole output as speaker-labelled turns for multi-voice narration.",
+                    "Begin every turn on its own line with a label: \"NARRATOR:\" for narration, description and scene-setting, or the speaking character's first name in capitals followed by a colon (for example \"MAYA:\") for everything that character says or presents.",
+                    "One speaker per labelled turn: start a new labelled turn whenever the speaker changes, and leave no paragraph unlabelled.",
+                    "A character's labelled turn carries their spoken words directly — do not wrap them in quotation marks and do not add \"he said\" / \"she said\" attribution inside any turn.",
+                    "Use only the cast's real first names as labels, spelled exactly as in the cast list, plus NARRATOR."
+                ].join(" ");
+                promptText = [ promptText, "", sxLabelRule ].join("\n");
             }
             // Closing length line (2026-11-17): restate the target at
             // the very end of the finished prompt, so the length is the
@@ -35935,6 +36938,35 @@ var sxBuzzFired = new Set;
                 y = [...y, ...r.filter(isGroupTeased)];
                 r = r.filter(rec => !isGroupTeased(rec));
             }
+            // Display-layer MOVE, pair rings only (Circle Minus
+            // priority, owner-agreed 2026-12-02): an entrenched topic
+            // - a real advocacy split with explicitly negative
+            // receptivity on BOTH sides (sxIsEntrenched) - is homed
+            // in the red Not topics ring, out of the Circle Minus
+            // exploration queue. Like the teaser MOVEs above, this
+            // moves records between the ring lists only; the shared
+            // register lists are NOT mutated, and no topic gains ring
+            // membership it did not already have in some bucket. The
+            // topic carries an entrenched marker (the bucket's
+            // entrenched list, rendered as its own section in the
+            // ring listing) so the pair can tell why it is there: a
+            // real disagreement closed on both sides, not disinterest
+            // and not a limit, the ring's other kinds of no. Group
+            // rings are untouched: circle minus is a pair measure.
+            const entrenchedLabels = [];
+            if (isPair) {
+                const pr0 = grp.pairs[0], entrenchedIds = new Set();
+                if (pr0 && pr0.straight) pr0.straight.topics.forEach(s => {
+                    if ("shared" === s.status && sxIsEntrenched(s)) entrenchedIds.add(s.id);
+                });
+                if (entrenchedIds.size) {
+                    const keep = rec => !entrenchedIds.has(rec.id), homed = [];
+                    [ g, y, r ].forEach(list => list.forEach(rec => { if (!keep(rec)) homed.push(rec); }));
+                    const alreadyRed = new Set(r.map(rec => rec.id));
+                    g = g.filter(keep), y = y.filter(keep), r = [ ...r, ...homed.filter(rec => !alreadyRed.has(rec.id)) ];
+                    homed.forEach(rec => entrenchedLabels.push(rec.label)), entrenchedLabels.sort((a, b) => a.localeCompare(b));
+                }
+            }
             const counts = [ g.length, y.length, r.length ], shares = sxLargestRemainderPercents(counts), labels = list => list.map(rec => rec.label), base = sxEmptyBuckets();
             /* Teasers sections membership follows the PROMOTED bucket
                (PROVISIONAL definition, owner-selected 2026-10-26, flagged
@@ -35992,7 +37024,8 @@ var sxBuzzFired = new Set;
                 count: counts[i],
                 percent: shares[i],
                 topics: labels([ g, y, r ][i]),
-                teased: [ teasedHot, teasedCurious, [] ][i]
+                teased: [ teasedHot, teasedCurious, [] ][i],
+                entrenched: [ [], [], entrenchedLabels ][i]
             }));
         }
         function sxRingsHtml(buckets) {
@@ -36019,7 +37052,14 @@ var sxBuzzFired = new Set;
             if (host.dataset.sxRingDisplay === mine) return host.innerHTML = "", void delete host.dataset.sxRingDisplay;
             host.dataset.sxRingDisplay = mine;
             const teaserSection = (0 === idx || 1 === idx) && b.teased && b.teased.length ? `<div class="sx-ring-teasers"><strong>Teasers</strong><ul>${b.teased.map(t => `<li><strong>${sxEscapeHtmlText(t)}</strong> — you're heated about this — a conversation point to raise gently, with an easy opt-out.</li>`).join("")}</ul></div>` : "";
-            host.innerHTML = `<div class="sx-ring-listing"><div class="glance-ring-row" style="--ring-color:${b.color}"><span class="glance-ring-swatch" aria-hidden="true"></span><strong>${sxEscapeHtmlText(b.label)}</strong><span class="glance-ring-count">${b.count} ${1 === b.count ? "topic" : "topics"}</span><span class="glance-ring-percent">${b.percent}%</span></div>${b.topics && b.topics.length ? `<ul class="sx-ring-topics">${b.topics.map(t => `<li>${sxEscapeHtmlText(t)}</li>`).join("")}</ul>` : `<p class="sx-empty">No topics in this bucket.</p>`}${teaserSection}</div>`;
+            // Entrenched section (Circle Minus priority, owner-agreed
+            // 2026-12-02): the red ring's entrenched topics are named
+            // apart, the way the Teasers sections name theirs, so the
+            // pair can tell why they sit with the Not topics.
+            const entrenchedSection = 2 === idx && b.entrenched && b.entrenched.length ? `<div class="sx-ring-teasers"><strong>Entrenched</strong><ul>${b.entrenched.map(t => `<li><strong>${sxEscapeHtmlText(t)}</strong> — a real disagreement, closed on both sides: you're opposed, and neither of you is open to hearing the other out on it. It sits with the Not topics for that reason — not disinterest, and not a limit.</li>`).join("")}</ul></div>` : "";
+            host.innerHTML = `<div class="sx-ring-listing"><div class="glance-ring-row" style="--ring-color:${b.color}"><span class="glance-ring-swatch" aria-hidden="true"></span><strong>${sxEscapeHtmlText(b.label)}</strong><span class="glance-ring-count">${b.count} ${1 === b.count ? "topic" : "topics"}</span><span class="glance-ring-percent">${b.percent}%</span></div>` +
+                (b.topics && b.topics.length ? `<ul class="sx-ring-topics">${b.topics.map(t => `<li>${sxEscapeHtmlText(t)}</li>`).join("")}</ul>` : `<p class="sx-empty">No topics in this bucket.</p>`) +
+                `${teaserSection}${entrenchedSection}</div>`;
         }
         function sxBuildMatchSection(tab) {
             const stage = e.byId("sxMatchStage");
@@ -36039,7 +37079,7 @@ var sxBuzzFired = new Set;
             stage.appendChild(sec), tab.section = sec;
         }
         /* Straight bands (Job 2, ruled equal thirds over the per-topic
-            straight range -20,000..+20,000): band index 0 = Debate band
+            straight range -20,000..+20,000): band index 0 = Difference band
             (sum <= -6,667), 1 = On-the-fence band (-6,666..+6,666),
             2 = Shop talk band (sum >= +6,667); -1 = no band. Membership is
             display-only, read off the straight register: shared topics with
@@ -36063,7 +37103,7 @@ var sxBuzzFired = new Set;
             // on the green slot, middle on yellow, negative on red - while
             // the labels, counts, and topic lists are the bands' own.
             const ringOrder = [ 2, 1, 0 ], counts = ringOrder.map(i => lists[i].length), shares = sxLargestRemainderPercents(counts),
-                names = [ "Shop talk band", "On-the-fence band", "Debate band" ], base = sxEmptyBuckets();
+                names = [ "Shop talk band", "On-the-fence band", "Difference band" ], base = sxEmptyBuckets();
             return base.map((b, i) => ({
                 ...b,
                 label: names[i],
@@ -36075,25 +37115,35 @@ var sxBuzzFired = new Set;
         /* Circle-minus buckets (ruled 2026-11-21): the minus tab's
            rings sort the pair's shared topics by what circle minus
            measures — a topic carrying a split (sxDebateFeud) and no
-           shared ground is Debate; a topic with both a split and
+           shared ground is Difference; a topic with both a split and
            shared ground is Mixed; shared ground with no split is
            Common ground. Ring slots keep the crossed tab's order:
            green, yellow, red. Membership is display-only, read off
-           the straight register exactly as the straight bands are. */
+           the straight register exactly as the straight bands are.
+           Circle Minus priority (owner-agreed 2026-12-02): the
+           Difference bucket is the exploration queue, and it ranks
+           by receptivity tier (sxExplorationTier) ahead of feud
+           depth - mutual receptivity first, a refusing side last;
+           missing and placed-zero receptivity are neutral and never
+           move a topic. Entrenched topics (a real split with both
+           sides refusing) leave the queue entirely: their home is
+           the red Not topics ring (sxBowtieBuckets), marker and
+           all. */
         function sxMinusBuckets(pair) {
             const base = sxEmptyBuckets(), agree = [], mixed = [], debate = [];
             if (pair && pair.straight) pair.straight.topics.forEach(s => {
                 if ("shared" !== s.status) return;
                 const feud = sxDebateFeud(s),
                     hasAgree = (null != s.giveGive && s.giveGive > 0) || (null != s.recvRecv && s.recvRecv > 0) || (null != s.agreement && s.agreement > 0);
+                if (feud > 0 && sxIsEntrenched(s)) return;
                 if (feud > 0 && hasAgree) mixed.push(s);
                 else if (feud > 0) debate.push(s);
                 else if (hasAgree) agree.push(s);
             });
-            debate.sort((x, y) => sxDebateFeud(y) - sxDebateFeud(x) || x.label.localeCompare(y.label)),
+            debate.sort((x, y) => sxExplorationTier(x) - sxExplorationTier(y) || sxDebateFeud(y) - sxDebateFeud(x) || x.label.localeCompare(y.label)),
             mixed.sort((x, y) => x.label.localeCompare(y.label)), agree.sort((x, y) => x.label.localeCompare(y.label));
             const counts = [ agree.length, mixed.length, debate.length ], shares = sxLargestRemainderPercents(counts),
-                names = [ "Common ground", "Mixed", "Debate" ], lists = [ agree, mixed, debate ];
+                names = [ "Common ground", "Mixed", "Difference" ], lists = [ agree, mixed, debate ];
             return base.map((b, i) => ({
                 ...b,
                 label: names[i],
@@ -36116,9 +37166,9 @@ var sxBuzzFired = new Set;
             const bandLists = sxStraightBands(pair);
             /* Banded Straight Talk list (Job 3): the Job 1 ranked list,
                 split into the Job 2 band sections in ring order — Shop
-                talk, On-the-fence, Debate — over the same shared,
+                talk, On-the-fence, Difference — over the same shared,
                 non-null-sum record set sxStraightBands returns (already
-                sum-descending, ties by label). Debate topics join the
+                sum-descending, ties by label). Difference topics join the
                 list; limit-blocked and one-sided topics stay out. All
                 three sections render for a pair, even when empty. */
             // Match-view viewport (2026-10-26): the banded text lists, the
@@ -36180,7 +37230,7 @@ var sxBuzzFired = new Set;
             // only the viewport chrome above the map. With no tab active the
             // stage hides and the profile map stands exactly as before
             // (restore-exactly invariant preserved).
-            // Match-tab fix (2026-10-26): while a ⋈ Krossmatch tab is the
+            // Match-tab fix (2026-10-26): while a ⋈ Cross match tab is the
             // active tab the stage stays HIDDEN - the bowtie text panel is
             // not shown at all, and opening the bowtie goes straight to the
             // pair viewport (the map in the column below, painted by
@@ -36321,7 +37371,7 @@ var sxBuzzFired = new Set;
             if ("bowtie" === tab.kind && sxAutoCreateBowtie(tab.ids)) return;
             if ("circledot" === tab.kind && sxAutoCreateStraight(tab.ids)) return;
             if ("circleminus" === tab.kind && sxAutoCreateMinus(tab.ids)) return;
-            // Mode follows the tab (2026-10-26): ⋈ Krossmatch activates in
+            // Mode follows the tab (2026-10-26): ⋈ Cross match activates in
             // Play, ⊙ Straight Talk in Conversation. There is no in-tab
             // mode switch anymore. ⊖ keeps its own mode and paints no score.
             sxcv.mode = "circledot" === tab.kind ? "conversation" : "circleminus" === tab.kind ? "minus" : "play";
@@ -36452,7 +37502,7 @@ var sxDlgEl = e.byId("sxBuzzerDialog");
         // brief's displayed cast value in Jd, and the writers keep
         // their displayed cast number - neither is an input to any
         // computation.
-        // A Krossmatch or Straight map uses the same shared expand sets
+        // A Cross match or Straight map uses the same shared expand sets
         // as every profile. Opening one shows the full tree, the way an
         // ordinary profile does. The sets from before that open are held
         // and put back when a non-group profile is activated, so the
@@ -36588,7 +37638,7 @@ var sxExpandHold = null;
                     opField.hidden = false;
                     const minusLabel = e.byId("scribeOpMinusLabel");
                     if (minusLabel) {
-                        minusLabel.textContent = t.length >= 3 ? "Polylectic (⊖)" : "Indaba (⊖)";
+                        minusLabel.textContent = "Circle Minus (⊖)";
                     }
                     const isDisc = typeof sxScribeIsDiscussion === "function" && sxScribeIsDiscussion();
                     const defaultOp = isDisc ? "full_arc" : "cross";
@@ -37569,7 +38619,7 @@ var Au = new Map;
         // AI conversation guides (framing + timed-plan format); the
         // deterministic negotiation guide document is the record and
         // stays invariant. Defaults preserve the historical frames -
-        // play genre runs Communion, moderation runs Indaba - so a
+        // play genre runs Communion, moderation runs Circle Minus - so a
         // cast that never touches the chooser gets byte-identical
         // prompts: the framing section is only added, and the format
         // only swapped, for a non-default operation.
@@ -37827,7 +38877,7 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
             const op = sxSetterOperation(ids), radio = field.querySelector(`input[name="setterOperation"][value="${op}"]`);
             if (radio) radio.checked = true;
             const minusLabel = e.byId("setterOpMinusLabel");
-            if (minusLabel) minusLabel.textContent = `${ids.length >= 3 ? "Polylectic" : "Indaba"} (⊖)`;
+            if (minusLabel) minusLabel.textContent = "Circle Minus (⊖)";
             const exp = e.byId("setterOperationExpectation");
             if (exp) exp.textContent = sxOperationExpectationText(op, ids.length);
         }
@@ -38400,8 +39450,8 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             // flags, so nothing is lost); every share/export/QR/sync-card
             // path passes false (only shared notes; noteShared omitted
             // entirely so a recipient cannot even see that a private note
-            // exists). A note with no flag is a pre-split note and counts
-            // as private.
+            // exists). A note with no flag is shared by default (owner's
+            // ruling); only an explicit false keeps a note home.
             const idk = k => Vw[k] || k, i = e => Object.fromEntries(Object.entries(e || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => t.has(e))), a = Object.fromEntries(Object.entries(vt[e] || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => t.has(e))), r = function(e, t = null) {
                 const n = {}, i = Ze[e] || {};
                 return Object.entries(vt[e] || {}).forEach(([e, a]) => {
@@ -45122,8 +46172,67 @@ var Kv = {
         function sxResetCelebrationState(e) {
             e || sxDismissCompletion(), Ag.dataset.submitted = "false";
         }
+        function sxSanitizeSurveyValue(val) {
+            if ("number" === typeof val) return Number.isFinite(val) ? val : null;
+            if (Array.isArray(val)) {
+                const arr = val.map(sxSanitizeSurveyValue).filter(v => null !== v);
+                return arr.length ? arr : null;
+            }
+            if (val && "object" === typeof val) {
+                const out = {};
+                let hasAny = !1;
+                Object.keys(val).forEach(k => {
+                    const clean = sxSanitizeSurveyValue(val[k]);
+                    if (null !== clean) {
+                        out[k] = clean;
+                        hasAny = !0;
+                    }
+                });
+                return hasAny ? out : null;
+            }
+            return null;
+        }
+        function sxBuildAnonymousSurveyPayload(profileId) {
+            const ratings = {};
+            const rawRatings = vt[profileId] || {};
+            Object.keys(rawRatings).forEach(k => {
+                if (!k || 0 === k.indexOf("subtopic-") || 0 === k.indexOf("cat-") || 0 === k.indexOf("sub-")) return;
+                if ("function" === typeof isCatId && isCatId(k)) return;
+                if ("function" === typeof isSubId && isSubId(k)) return;
+                const clean = sxSanitizeSurveyValue(rawRatings[k]);
+                if (null === clean) return;
+                const cid = "function" === typeof migrateNodeKey ? migrateNodeKey(k) : k;
+                if (cid && 0 !== cid.indexOf("subtopic-")) ratings[cid] = clean;
+            });
+            const marks = {};
+            const addMark = (k, tok) => {
+                if (!k || 0 === k.indexOf("subtopic-") || 0 === k.indexOf("cat-") || 0 === k.indexOf("sub-")) return;
+                if ("function" === typeof isCatId && isCatId(k)) return;
+                if ("function" === typeof isSubId && isSubId(k)) return;
+                const cid = "function" === typeof migrateNodeKey ? migrateNodeKey(k) : k;
+                if (!cid || 0 === cid.indexOf("subtopic-")) return;
+                const list = marks[cid] || (marks[cid] = []);
+                if (!list.includes(tok)) list.push(tok);
+            };
+            const hasFlag = v => Boolean(v) && ("object" !== typeof v || Object.values(v).some(Boolean));
+            const ann = Qe[profileId] || {};
+            Object.keys(ann).forEach(k => {
+                const v = ann[k];
+                if ("favorite" === v || "limit" === v || "notinterested" === v) addMark(k, v);
+            });
+            const fan = Je[profileId] || {};
+            Object.keys(fan).forEach(k => {
+                if (hasFlag(fan[k])) addMark(k, "fantasyonly");
+            });
+            const trd = et[profileId] || {};
+            Object.keys(trd).forEach(k => {
+                if (hasFlag(trd[k])) addMark(k, "alreadytried");
+            });
+            return { ratings, marks };
+        }
         async function sxSendConsentedSurvey(e = "save", t = Go) {
             if ("save" !== e) return;
+            if (!/^(www\.)?sexcapades\.io$|^([^.]+\.)*capades\.io$/.test(location.hostname) && !window.__SX_ALLOW_LOCAL_SURVEY_POST) return;
             const consent = window.SexcapadesRuntime.DOM.byId("surveyContributionConsent");
             if (!consent) __sxErrLog("survey-consent", new Error("The list-view survey consent control (surveyContributionConsent) is absent from the page; the survey send decision comes from the shell consent state instead."));
             if ("function" === typeof window.__sxSurveyOptedIn) {
@@ -45134,15 +46243,24 @@ var Kv = {
             }
             const n = t;
             if (!n) return;
+            if (("undefined" !== typeof sampleProfileFlags && sampleProfileFlags[n]) || ("function" === typeof sxIsPseudoProfile && sxIsPseudoProfile(n))) return;
             const i = sxOutlineRatedCounts(n);
-            if (i.rated) try {
+            const payload = sxBuildAnonymousSurveyPayload(n);
+            if (i.rated || Object.keys(payload.ratings).length || Object.keys(payload.marks).length) try {
+                const pUuid = ("undefined" !== typeof profileUuids && (profileUuids[n] || (profileUuids[n] = makeProfileUuid()))) || "";
+                const skin = ("undefined" !== typeof profileSkins && profileSkins[n]) || ("function" === typeof sxAnalyticsSkin ? sxAnalyticsSkin() : "sexcapades");
                 await sxPostCollect({
                     action: "survey",
                     uuid: sxAnonUuid(),
-                    ratings: sxSurveyShareToken(n),
+                    profile_uuid: pUuid,
+                    skin,
+                    ratings: JSON.stringify(payload.ratings),
+                    marks: JSON.stringify(payload.marks),
                     app_version: "3.5",
                     app_build: document.querySelector('meta[name="sexcapades-build"]')?.getAttribute("content") || "",
-                    topic_count: i.rated
+                    topic_count: i.rated,
+                    catalog_total: i.total || 0,
+                    utm_source: "string" === typeof d ? d : ""
                 });
             } catch (e) {
                 xg.textContent = "Profile saved, but the anonymous ratings could not be shared.";
@@ -45181,7 +46299,7 @@ var gw = "edit";
         // Profile-to-archetype projection (2026-11-17): match the profile
         // open in this dialog against every archetype in the current skin,
         // through the real pair engine (the same Play Match Score the
-        // Krossmatch tabs show), ranked best-first. Adam/Eve are samples,
+        // Cross match tabs show), ranked best-first. Adam/Eve are samples,
         // not archetypes, so they are left out; stacked entries (a
         // platform's or creed's dated layers) DO compete, one top layer
         // per stack, with the best historical layer reported separately
@@ -47044,6 +48162,32 @@ var importTopicNames = null;
             aesthcapades: { xae0046: ["gives-knowledge", "no-knowledge", "emotional-knowledge"] }
         };
         var WIDGET_FIT_LINGUA = { xli0001: ["standard", "register", "descriptivism"], xli0010: ["mentalese", "framing", "determinism"] };
+        var WIDGET_FIT_BIPOLAR = {
+            poliscapades: { xpo0094: ["expert-agency-autonomy", "elected-executive-control"], xpo0095: ["counter-majoritarian-checks", "direct-popular-mandate"], xpo0096: ["procedural-state-neutrality", "substantive-moral-formation"], xpo0105: ["popular-election-of-senators", "state-legislatures-choose-senators"], xpo0111: ["winner-take-all", "proportional-representation"] },
+            techcapades: { xte0021: ["tools-carry-built-in-logic", "humans-shape-every-outcome"], xte0025: ["human-provenance-copyright", "open-training-synthesis"], xte0027: ["user-serviceable-rootable", "sealed-appliance-security"], xte0029: ["age-gated-delay-bans", "guided-early-digital-literacy"], xte0030: ["continuous-sensor-tracking", "unmeasured-somatic-intuition"], xte0031: ["ar-vr-spatial-worlds", "screen-light-physical-presence"], xte0032: ["centralized-mega-scale", "distributed-micro-resilience"], xte0033: ["censorship-resistant-ledgers", "regulated-sovereign-money"] },
+            vocapades: { xvo0023: ["high-savings-minimalism", "present-tense-generosity"], xvo0024: ["individual-merit-negotiation", "collective-union-solidarity"], xvo0025: ["compressed-egalitarian-pay", "steep-performance-differentiation"] },
+            nouscapades: { xno0042: ["non-conscious-signaling", "slow-vegetative-awareness"], xno0043: ["desirable-digital-continuance", "uncanny-copy-trap"], xno0044: ["brain-state-without-content", "window-into-ground-of-being"], xno0045: ["cognitive-perturbation", "epistemic-insight-tool"], xno0046: ["continuous-scale-of-selves", "sharp-neural-threshold"], xno0047: ["non-physical-form-attractors", "purely-emergent-physical-dynamics"], xno0048: ["stored-anatomical-set-point", "local-neighbor-rules-only"], xno0049: ["plasticity-leads-genetic-fixation", "random-mutation-remains-primary"], xno0050: ["embrace-hybrid-collective-minds", "guard-individual-biological-boundaries"] },
+            philoscapades: { xph0017: ["person-affecting-focus", "longtermist-aggregation"], xph0018: ["internalist-mental-content", "externalist-world-hooked"], xph0020: ["epicurean-tranquility", "fierce-refusal-grief"], xph0021: ["naturalized-continuity", "autonomous-first-philosophy"], xph0023: ["epiphenomenal-passenger", "downward-mental-causation"] },
+            linguacapades: { xli0004: ["historical", "phonemic"], xli0005: ["borrowing", "purism"], xli0006: ["norm", "vernacular"], xli0008: ["distinct", "translanguaging"], xli0011: ["innate", "usage"], xli0018: ["immersion", "heritage-maintenance"], xli0023: ["plain", "baroque"], xli0031: ["foreignizing", "domesticating"], xli0024: ["trust-the-drift", "hold-the-line"], xli0025: ["adopt-early", "make-them-earn-it"], xli0030: ["a-real-window", "a-soft-slope"] },
+            dancecapades: { xda0075: ["feather-light-sensitivity", "grounded-elastic-tension"], xda0077: ["earthy-downward-pulse", "buoyant-lifted-suspension"], xda0080: ["clean-minimalist-lines", "expressive-solo-flair"], xda0081: ["earnest-romantic-focus", "cheeky-mischief-sabotage"], xda0082: ["zero-unsolicited-teaching", "welcoming-real-time-tweaks"], xda0083: ["rooted-cultural-lineage", "borderless-hybrid-fusion"] },
+            flexcapades: { xfl0003: ["two-lines-one-puck-each", "one-number-is-enough"], xfl0007: ["lower-wins", "higher-wins"] },
+            forescapades: { xfo0096: ["right-belief-primary", "right-practice-primary"], xfo0108: ["one-god", "many-gods"], xfo0109: ["refuse", "permit"], xfo0111: ["eternal", "ends-at-death"], xfo0115: ["only-144000", "open-to-all"] },
+            biocapades: { xbi0003: ["fully-alive-agents", "non-living-parasites"] },
+            fastcapades: { xfa0032: ["part-of-the-fast", "separate"], xfa0007: ["always-hydrate-generously", "dawn-to-dusk-or-short-dry-fasts"] }
+        };
+        var WIDGET_FIT_MONOPOLE = {
+            forescapades: { xfo0110: ["exaltation", "not-possible"] }
+        };
+        // Topics whose poles were replaced with a different axis
+        // (owner ruling, 2026-12-01): Priesthood and race (xfo0118)
+        // asked about historical states (excluded / admitted); its new
+        // poles (revelation / social-pressure) ask about causes, so a
+        // rating on the old poles cannot be carried onto the new ones
+        // and is dropped on import. The stored-profile path drops it
+        // the same way at PROFILE_STORAGE_VERSION 8.
+        var WIDGET_FIT_DROP = {
+            forescapades: ["xfo0118"]
+        };
 
         function sxMigrateWidgetFitShapes(e, r) {
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
@@ -47135,6 +48279,50 @@ var importTopicNames = null;
                     ["advocacy", "receptivity"].forEach(function (flank) { conv(entry[flank]); });
                 });
             }
+            var bip = WIDGET_FIT_BIPOLAR[skin] || {};
+            Object.keys(bip).forEach(function (tid) {
+                if (r && !r.has(tid)) return;
+                var entry = e.ratings[tid];
+                if (!entry || "object" != typeof entry) return;
+                var keys = bip[tid];
+                var convB = function (holder) {
+                    if (!holder || "object" != typeof holder) return;
+                    if (Number.isFinite(Number(holder.line))) return;
+                    var a = Number(holder[keys[0]]), b = Number(holder[keys[1]]);
+                    if (!Number.isFinite(a) && !Number.isFinite(b)) return;
+                    var pos = Math.max(-100, Math.min(100, Math.round(((Number.isFinite(b) ? b : 0) - (Number.isFinite(a) ? a : 0)) / 2)));
+                    delete holder[keys[0]]; delete holder[keys[1]];
+                    holder.line = pos;
+                };
+                convB(entry);
+                ["advocacy", "receptivity"].forEach(function (flank) { convB(entry[flank]); });
+            });
+            var mono = WIDGET_FIT_MONOPOLE[skin] || {};
+            Object.keys(mono).forEach(function (tid) {
+                if (r && !r.has(tid)) return;
+                var entry = e.ratings[tid];
+                if (!entry || "object" != typeof entry) return;
+                var keep = mono[tid][0];
+                var drop = mono[tid][1];
+                var strip = function (holder) {
+                    if (!holder || "object" != typeof holder) return;
+                    delete holder[drop];
+                    // intensity was the signed strongest pole, often
+                    // the dropped negation's value; with one pole left
+                    // it is that pole's value (or nothing, if unrated).
+                    if (Number.isFinite(Number(holder.intensity))) {
+                        if (Number.isFinite(Number(holder[keep]))) holder.intensity = holder[keep];
+                        else delete holder.intensity;
+                    }
+                };
+                strip(entry);
+                ["advocacy", "receptivity"].forEach(function (flank) { strip(entry[flank]); });
+            });
+            var drop = WIDGET_FIT_DROP[skin] || [];
+            drop.forEach(function (tid) {
+                if (r && !r.has(tid)) return;
+                if (e.ratings) delete e.ratings[tid];
+            });
         }
         function sxMigrateMatterPoleRenames(e, r) {
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
@@ -52140,7 +53328,7 @@ __sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 5;
+  var PROFILE_STORAGE_VERSION = 8;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -52417,6 +53605,140 @@ __sxInit(function () {
           }
         });
         payload.v = 5;
+      }
+      if (v === 5) {
+        // v5 -> v6: widget-fit strict-opposites conversions (owner
+        // ruling relayed as YOBICHE-2026-11-30-WIDGET-001, built
+        // 2026-12-01). Two-pole topics whose poles are opposite ends
+        // of one dimension moved from the switchbox to the trilinear
+        // line: a stored per-pole flank becomes the line position,
+        // keeping the balance between the poles ((b - a) / 2) — the
+        // same transform the v5 Lingua case applies. One Fores topic
+        // moved to a monopole slider: its dropped pole was the bare
+        // negation of the kept one, so the key is simply removed.
+        // The import path runs the same transforms in
+        // sxMigrateWidgetFitShapes.
+        var WF_BIPOLAR = {
+          poliscapades: { xpo0094: ["expert-agency-autonomy", "elected-executive-control"], xpo0095: ["counter-majoritarian-checks", "direct-popular-mandate"], xpo0096: ["procedural-state-neutrality", "substantive-moral-formation"], xpo0105: ["popular-election-of-senators", "state-legislatures-choose-senators"], xpo0111: ["winner-take-all", "proportional-representation"] },
+          techcapades: { xte0021: ["tools-carry-built-in-logic", "humans-shape-every-outcome"], xte0025: ["human-provenance-copyright", "open-training-synthesis"], xte0027: ["user-serviceable-rootable", "sealed-appliance-security"], xte0029: ["age-gated-delay-bans", "guided-early-digital-literacy"], xte0030: ["continuous-sensor-tracking", "unmeasured-somatic-intuition"], xte0031: ["ar-vr-spatial-worlds", "screen-light-physical-presence"], xte0032: ["centralized-mega-scale", "distributed-micro-resilience"], xte0033: ["censorship-resistant-ledgers", "regulated-sovereign-money"] },
+          vocapades: { xvo0023: ["high-savings-minimalism", "present-tense-generosity"], xvo0024: ["individual-merit-negotiation", "collective-union-solidarity"], xvo0025: ["compressed-egalitarian-pay", "steep-performance-differentiation"] },
+          nouscapades: { xno0042: ["non-conscious-signaling", "slow-vegetative-awareness"], xno0043: ["desirable-digital-continuance", "uncanny-copy-trap"], xno0044: ["brain-state-without-content", "window-into-ground-of-being"], xno0045: ["cognitive-perturbation", "epistemic-insight-tool"], xno0046: ["continuous-scale-of-selves", "sharp-neural-threshold"], xno0047: ["non-physical-form-attractors", "purely-emergent-physical-dynamics"], xno0048: ["stored-anatomical-set-point", "local-neighbor-rules-only"], xno0049: ["plasticity-leads-genetic-fixation", "random-mutation-remains-primary"], xno0050: ["embrace-hybrid-collective-minds", "guard-individual-biological-boundaries"] },
+          philoscapades: { xph0017: ["person-affecting-focus", "longtermist-aggregation"], xph0018: ["internalist-mental-content", "externalist-world-hooked"], xph0020: ["epicurean-tranquility", "fierce-refusal-grief"], xph0021: ["naturalized-continuity", "autonomous-first-philosophy"], xph0023: ["epiphenomenal-passenger", "downward-mental-causation"] },
+          linguacapades: { xli0004: ["historical", "phonemic"], xli0005: ["borrowing", "purism"], xli0006: ["norm", "vernacular"], xli0008: ["distinct", "translanguaging"], xli0011: ["innate", "usage"], xli0018: ["immersion", "heritage-maintenance"], xli0023: ["plain", "baroque"], xli0031: ["foreignizing", "domesticating"] },
+          dancecapades: { xda0075: ["feather-light-sensitivity", "grounded-elastic-tension"], xda0077: ["earthy-downward-pulse", "buoyant-lifted-suspension"], xda0080: ["clean-minimalist-lines", "expressive-solo-flair"], xda0081: ["earnest-romantic-focus", "cheeky-mischief-sabotage"], xda0082: ["zero-unsolicited-teaching", "welcoming-real-time-tweaks"], xda0083: ["rooted-cultural-lineage", "borderless-hybrid-fusion"] },
+          flexcapades: { xfl0003: ["two-lines-one-puck-each", "one-number-is-enough"], xfl0007: ["lower-wins", "higher-wins"] },
+          forescapades: { xfo0096: ["right-belief-primary", "right-practice-primary"], xfo0108: ["one-god", "many-gods"], xfo0109: ["refuse", "permit"], xfo0111: ["eternal", "ends-at-death"], xfo0115: ["only-144000", "open-to-all"] },
+          biocapades: { xbi0003: ["fully-alive-agents", "non-living-parasites"] },
+          fastcapades: { xfa0032: ["part-of-the-fast", "separate"] }
+        };
+        var WF_MONOPOLE = {
+          forescapades: { xfo0110: ["exaltation", "not-possible"] }
+        };
+        var wfBipolarEntry = function (entry, keys) {
+          if (!entry || typeof entry !== "object") return;
+          var conv = function (holder) {
+            if (!holder || typeof holder !== "object") return;
+            if (Number.isFinite(Number(holder.line))) return;
+            var a = Number(holder[keys[0]]), b = Number(holder[keys[1]]);
+            if (!Number.isFinite(a) && !Number.isFinite(b)) return;
+            var pos = Math.max(-100, Math.min(100, Math.round(((Number.isFinite(b) ? b : 0) - (Number.isFinite(a) ? a : 0)) / 2)));
+            delete holder[keys[0]]; delete holder[keys[1]];
+            holder.line = pos;
+          };
+          conv(entry);
+          ["advocacy", "receptivity"].forEach(function (flank) { conv(entry[flank]); });
+        };
+        var wfMonopoleEntry = function (entry, keep, drop) {
+          if (!entry || typeof entry !== "object") return;
+          var strip = function (holder) {
+            if (!holder || typeof holder !== "object") return;
+            delete holder[drop];
+            // intensity was the signed strongest pole, often the
+            // dropped negation's value; with one pole left it is
+            // that pole's value (or nothing, if unrated).
+            if (Number.isFinite(Number(holder.intensity))) {
+              if (Number.isFinite(Number(holder[keep]))) holder.intensity = holder[keep];
+              else delete holder.intensity;
+            }
+          };
+          strip(entry);
+          ["advocacy", "receptivity"].forEach(function (flank) { strip(entry[flank]); });
+        };
+        var profiles6 = payload.profiles || {};
+        Object.keys(profiles6).forEach(function (pid) {
+          var prof = profiles6[pid];
+          if (!prof || typeof prof !== "object") return;
+          var skin = String(prof.skin || "").toLowerCase();
+          var ratings = prof.ratings;
+          if (!ratings || typeof ratings !== "object") return;
+          var bip = WF_BIPOLAR[skin] || {};
+          Object.keys(bip).forEach(function (tid) {
+            if (ratings[tid]) wfBipolarEntry(ratings[tid], bip[tid]);
+          });
+          var mono = WF_MONOPOLE[skin] || {};
+          Object.keys(mono).forEach(function (tid) {
+            if (ratings[tid]) wfMonopoleEntry(ratings[tid], mono[tid][0], mono[tid][1]);
+          });
+        });
+        payload.v = 6;
+      }
+      if (v === 6) {
+        // v6 -> v7: the held widget-fit topics ruled on 2026-12-01
+        // (relayed as YOBICHE-2026-12-01-WIDGET-005, confirmed by the
+        // owner in chat). Three Lingua topics convert from per-pole
+        // sliders to the trilinear line, and Dry fasting (xfa0007)
+        // converts the same way alongside its pole rewording; the
+        // transform is the v6 one. The import path runs the same
+        // transforms in sxMigrateWidgetFitShapes.
+        var WF7_BIPOLAR = {
+          linguacapades: { xli0024: ["trust-the-drift", "hold-the-line"], xli0025: ["adopt-early", "make-them-earn-it"], xli0030: ["a-real-window", "a-soft-slope"] },
+          fastcapades: { xfa0007: ["always-hydrate-generously", "dawn-to-dusk-or-short-dry-fasts"] }
+        };
+        var wf7BipolarEntry = function (entry, keys) {
+          if (!entry || typeof entry !== "object") return;
+          var conv = function (holder) {
+            if (!holder || typeof holder !== "object") return;
+            if (Number.isFinite(Number(holder.line))) return;
+            var a = Number(holder[keys[0]]), b = Number(holder[keys[1]]);
+            if (!Number.isFinite(a) && !Number.isFinite(b)) return;
+            var pos = Math.max(-100, Math.min(100, Math.round(((Number.isFinite(b) ? b : 0) - (Number.isFinite(a) ? a : 0)) / 2)));
+            delete holder[keys[0]]; delete holder[keys[1]];
+            holder.line = pos;
+          };
+          conv(entry);
+          ["advocacy", "receptivity"].forEach(function (flank) { conv(entry[flank]); });
+        };
+        var profiles7 = payload.profiles || {};
+        Object.keys(profiles7).forEach(function (pid) {
+          var prof = profiles7[pid];
+          if (!prof || typeof prof !== "object") return;
+          var skin = String(prof.skin || "").toLowerCase();
+          var ratings = prof.ratings;
+          if (!ratings || typeof ratings !== "object") return;
+          var bip = WF7_BIPOLAR[skin] || {};
+          Object.keys(bip).forEach(function (tid) {
+            if (ratings[tid]) wf7BipolarEntry(ratings[tid], bip[tid]);
+          });
+        });
+        payload.v = 7;
+      }
+      if (v === 7) {
+        // v7 -> v8: Priesthood and race (xfo0118) was re-poled on
+        // 2026-12-01 (owner ruling). The old poles (excluded /
+        // admitted) were historical states; the new poles
+        // (revelation / social-pressure) are causes, so a stored
+        // rating on the old poles cannot be carried onto the new
+        // ones. The rating is dropped; the topic can be re-rated in
+        // its new form. The import path drops it the same way in
+        // sxMigrateWidgetFitShapes.
+        var profiles8 = payload.profiles || {};
+        Object.keys(profiles8).forEach(function (pid) {
+          var prof = profiles8[pid];
+          if (!prof || typeof prof !== "object") return;
+          if (String(prof.skin || "").toLowerCase() !== "forescapades") return;
+          if (prof.ratings) delete prof.ratings.xfo0118;
+        });
+        payload.v = 8;
       }
       v = payload.v;
     }

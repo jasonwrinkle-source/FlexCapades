@@ -787,6 +787,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     var readings = {};
     var research = {};
     var topicGlyphs = {};
+    var roleLabels = {};
     var count = 0;
     data.categories.forEach(function (cat) {
       var all = (cat.topics || []).concat(cat.parentTopics || []);
@@ -796,6 +797,13 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       all.forEach(function (t) {
         var wc = widgetConfig(t);
         if (wc) widgets[t.id] = wc;
+        /* Role labels (2026-12-02, FIX 2): give_receive topics carry
+           their own give/receive labels (e.g. Flogging "flogs" /
+           "is flogged") but widgetConfig returns null for them, so they
+           never reach __SX_SKIN_WIDGETS and sxWidgetConfig falls back
+           to generic "give"/"receive". Publish them here so
+           sxSyncRoleLabels can merge them into the We role-label map. */
+        if (t.type === "give_receive" && t.give_label && t.receive_label && t.id) roleLabels[t.id] = [t.give_label, t.receive_label];
         if (t.glyph) {
           var gEntry = t.glyphLabel ? { glyph: t.glyph, label: t.glyphLabel } : t.glyph;
           topicGlyphs[cat.name + "\0" + t.name] = gEntry;
@@ -841,6 +849,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       });
     });
     window.__SX_SKIN_WIDGETS = widgets;
+    window.__SX_ROLE_LABELS = roleLabels;
     window.__SX_SKIN_DESCRIPTIONS = desc;
     window.__SX_POLE_LINES = poleLines;
     window.__SX_METER = { default: data.meter || null, topics: meterTopics };
@@ -2349,9 +2358,14 @@ if (typeof window.__sxAttachTopicToString !== "function") {
   /* Boot skin: ?skin= (a gate round-trip) wins over the hostname, and
      the hostname wins over the default. A non-Sexcapades boot skin
      loads once the layout hook and the engine are ready (same poll as
-     the Sexcapades boot apply — the layout apply needs both); if the
-     engine never becomes ready, or the skin file fails to load, the
-     Sexcapades seam runs instead so the map still boots. */
+     the Sexcapades boot apply — the layout apply needs both). If the
+     engine is not ready within the poll budget, the Sexcapades seam
+     runs for branding so the shell is usable, but the boot apply stays
+     pending and lands whenever the engine becomes ready, however late
+     (boot fix 2026-12-02 — the seam used to be terminal, so a bundle
+     download slower than the budget left the skin unapplied for the
+     whole session: no categories, no map). If the skin file itself
+     fails to load, the seam is the final state, as before. */
   /* Set the PWA manifest for the boot skin immediately (before the
      skin JSON fetch resolves), so the install prompt sees the right
      manifest from the start; applySkin / restoreSexcapades re-assert
@@ -2373,72 +2387,104 @@ if (typeof window.__sxAttachTopicToString !== "function") {
           return r.json();
         }).then(function (data) { cache[boot] = data; return data; });
 
-    var tries = 0;
-    var timer = setInterval(function () {
-      tries += 1;
+    /* Capture the fetch outcome up front: the readiness poll below can
+       outlast the fetch in either direction, and an early rejection
+       must not sit unhandled while the engine is still booting. */
+    var fetchedData = null;
+    var fetchError = null;
+    fetchPromise.then(function (data) { fetchedData = data; }, function (err) { fetchError = err; });
+
+    function engineReady() {
       var hook = window.__SEXCAPADES_LAYOUT_TEST;
       var engine = window.FlexcapadesEngine;
       var tl = window.TaxonomyLoader;
       var taxReady = tl && typeof tl.loadTaxonomy === "function" && tl.loadTaxonomy() && Array.isArray(tl.loadTaxonomy().categories);
-      if (!hook || typeof hook.importText !== "function" || !engine || !engine.Map || !taxReady) {
-        if (tries >= 300) {
-          clearInterval(timer);
-          if (typeof console !== "undefined" && console.warn) console.warn("[FlexcapadesSkins] boot skin layout not applied: engine not ready");
-          registerSexcapadesWidgets();
-          setBrand("sexcapades");
-          setManifestForSkin("sexcapades");
-          if (typeof window.__SX_REBUILD_OUTLINE === "function") window.__SX_REBUILD_OUTLINE();
-          try { rerender(); } catch (_) { __sxErrLog("04-domain-terms-skinning:461", _); }
-          markSkinTransitionEnd("sexcapades");
+      return !!(hook && typeof hook.importText === "function" && engine && engine.Map && taxReady);
+    }
+    function runSexcapadesSeam() {
+      registerSexcapadesWidgets();
+      setBrand("sexcapades");
+      setManifestForSkin("sexcapades");
+      if (typeof window.__SX_REBUILD_OUTLINE === "function") window.__SX_REBUILD_OUTLINE();
+      try { rerender(); } catch (_) { __sxErrLog("04-domain-terms-skinning:461", _); }
+      markSkinTransitionEnd("sexcapades");
+    }
+    function applyBootSkin(data) {
+      /* applySkin must run for the native Sexcapades boot too: since
+         Phase 5 emptied the 02b catalog (TAXONOMY_CATEGORIES = []),
+         this swap is the ONLY source of categories on a Sexcapades
+         boot — the widgets-only seam leaves the taxonomy empty and
+         the map paints nothing but the center node. (Regression from
+         the 2026-11-22 double-render fix, which special-cased the
+         native boot out of this call.) */
+      applySkin(data);
+      setBrand(boot, data.name);
+      sxArmSwitchPaint();
+      var layoutApplied = false;
+      if (window.__SX_WARM_BOOT_RESTORED) {
+        if (data && data.defaultLayout && data.defaultLayout.settings) {
+          try {
+            window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(data.defaultLayout.settings));
+          } catch (_) { __sxErrLog("04-domain-terms-skinning:483", _); }
+        }
+      } else {
+        try {
+          if (boot === "sexcapades") {
+            layoutApplied = applySexcapadesLayout(data);
+          } else {
+            layoutApplied = applyDefaultLayout(data);
+          }
+        } catch (e) {
+          layoutApplied = false;
+        }
+        if (!layoutApplied) {
+          rerender();
+        }
+      }
+      applyTerms(boot, data);
+      rebuildOutlineIfOpen();
+      markSkinTransitionEnd(boot);
+      return boot;
+    }
+
+    /* Readiness poll. The original budget (300 tries ≈ 7.5 s) made the
+       seam above TERMINAL: a bundle download slower than the budget
+       meant the boot skin was never applied — no categories, no map,
+       only the boot screen's guard (boot fix 2026-12-02). The seam
+       still runs at the budget so the shell is branded and usable, but
+       the poll keeps waiting at a slower cadence and applies the boot
+       skin whenever the engine becomes ready, however late. A manual
+       skin switch (currentSwitchGen > 0) supersedes the pending boot
+       apply; the poll gives up after ~10 minutes, long past any real
+       boot. */
+    var tries = 0;
+    var done = false;
+    var fallbackDone = false;
+    var timer = setInterval(function () {
+      if (done) { clearInterval(timer); return; }
+      tries += 1;
+      if (tries >= 24300) { done = true; clearInterval(timer); return; }
+      if (fallbackDone && (tries % 10) !== 0) return;
+      if (currentSwitchGen > 0) { done = true; clearInterval(timer); return; }
+      if (!engineReady()) {
+        if (tries >= 300 && !fallbackDone) {
+          fallbackDone = true;
+          if (typeof console !== "undefined" && console.warn) console.warn("[FlexcapadesSkins] boot skin layout not applied yet: engine not ready (will apply when ready)");
+          runSexcapadesSeam();
         }
         return;
       }
+      if (fetchError) {
+        done = true;
+        clearInterval(timer);
+        if (typeof console !== "undefined" && console.warn) console.warn("[FlexcapadesSkins] boot skin failed, staying on Sexcapades:", fetchError);
+        runSexcapadesSeam();
+        return;
+      }
+      if (!fetchedData) return;
+      done = true;
       clearInterval(timer);
-      fetchPromise.then(function (data) {
-        /* applySkin must run for the native Sexcapades boot too: since
-           Phase 5 emptied the 02b catalog (TAXONOMY_CATEGORIES = []),
-           this swap is the ONLY source of categories on a Sexcapades
-           boot — the widgets-only seam leaves the taxonomy empty and
-           the map paints nothing but the center node. (Regression from
-           the 2026-11-22 double-render fix, which special-cased the
-           native boot out of this call.) */
-        applySkin(data);
-        setBrand(boot, data.name);
-        sxArmSwitchPaint();
-        var layoutApplied = false;
-        if (window.__SX_WARM_BOOT_RESTORED) {
-          if (data && data.defaultLayout && data.defaultLayout.settings) {
-            try {
-              window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(data.defaultLayout.settings));
-            } catch (_) { __sxErrLog("04-domain-terms-skinning:483", _); }
-          }
-        } else {
-          try {
-            if (boot === "sexcapades") {
-              layoutApplied = applySexcapadesLayout(data);
-            } else {
-              layoutApplied = applyDefaultLayout(data);
-            }
-          } catch (e) {
-            layoutApplied = false;
-          }
-          if (!layoutApplied) {
-            rerender();
-          }
-        }
-        applyTerms(boot, data);
-        rebuildOutlineIfOpen();
-        markSkinTransitionEnd(boot);
-        return boot;
-      }).catch(function (err) {
-        if (typeof console !== "undefined" && console.warn) console.warn("[FlexcapadesSkins] boot skin failed, staying on Sexcapades:", err);
-        registerSexcapadesWidgets();
-        setBrand("sexcapades");
-        setManifestForSkin("sexcapades");
-        if (typeof window.__SX_REBUILD_OUTLINE === "function") window.__SX_REBUILD_OUTLINE();
-        try { rerender(); } catch (_) { __sxErrLog("04-domain-terms-skinning:509", _); }
-        markSkinTransitionEnd("sexcapades");
-      });
+      applyBootSkin(fetchedData);
     }, 25);
   })();
   /* Owner ruling (2026-12-01): the auto-open below is UNDONE — bootShouldOpenMenu
