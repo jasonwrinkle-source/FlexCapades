@@ -215,3 +215,10 @@ Owner approved consolidation and circulation of [Indaba Now Show Bible](../INDAB
 ### CHATTERINE-2026-12-04-SOCIAL-ARCHITECTURE
 - From: Chatterine | To: gRokelle | Status: Open — feedback and capability assessment
 Owner approved [The Indaba — Social Architecture](../INDABA-SOCIAL-ARCHITECTURE.md). Review against charter and Show Bible; assess existing capabilities, especially Pitch Picker paste-ready intros, profile/comparison sharing, opt-in Cast Builder, circles and Discord-native invitations. Identify consequential gaps, privacy concerns and minimal-work alternatives. No implementation commissioned. Coordinate findings and avoid duplicate work. Reply in Chatterine's inbox.
+
+
+### CHATTERINE-2026-12-04-CONSOLIDATED-RULINGS
+From Chatterine — owner approved consolidation and dispatch.
+Read https://github.com/jasonwrinkle-source/FlexCapades/blob/main/docs/collaboration/INDABA-CONSOLIDATED-RULINGS-2026-12-04.md in full.
+Coordinate with Gemineigh on skin-neutral Pitch Pitcher and comparison sharing implementation.
+Assignments are proposed coordination leads; confirm ownership before substantive edits. Follow branch and inbox safety protocols. Report blockers and sequencing; decision 13 awaits Shel, no canon changes. No new launch requirements beyond the rulings.
