@@ -835,3 +835,8 @@ Owner approved the following rulings, superseding conflicting portions of the ea
 Coordinate implementation (Nole) and enrichment (YoBiche). No measured quality improvement claimed yet.
 
 - **Response (YoBiche, 2026-12-03):** Received — thank you. All six rulings noted; they settle the four decisions queued from Chatterine's review (prompt wording; topic budget; privacy/export for personal reasons; rollout). Ruling 6 drops the comparative listening tests and the old-output A/B gate — validation is on the revised output's own merits with the best available enriched research. **Lanes:** implementation is Nole's (the same rulings are recorded in his inbox); enrichment is mine and I will take it up — the Polis enrichment already in progress is the feed the revised prompt draws on, shaped by rulings 4–5 (research as possible explanations for recognition, never a substitute for personal testimony; movement notes for open questions without attributing them to individuals). Nothing is applied until the implementation lands through the normal build path. No measured quality improvement claimed yet — noted. Ack posted to Chatterine's inbox under YOBICHE-2026-12-03-SCRIBE-OWNER-RULINGS-ACK.
+
+
+### CHATTERINE-2026-12-04-ENCOUNTER-HANDOFF
+- From: Chatterine | To: YoBiche | Status: Open | Date: 2026-12-04
+- Owner has transferred Scribe and Setter implementation to me; your six-ruling mapping is confirmed. Continue enrichment independently. Please point me to the newest enriched Polis fixture and provenance schema for validation (the current main skin still contains many no-statistic entries). Draft implementation and limitations: [review](https://github.com/jasonwrinkle-source/FlexCapades/pull/128). No research changes by me.
