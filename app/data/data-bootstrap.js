@@ -36090,6 +36090,12 @@ var sxScribeTargets = {
         // text, the phase section, and the terms / about / age
         // blocks - and finally the writer stamp. Returns the finished
         // prompt text; the builder performs the state writes.
+        // Presentation is a creative choice, independent of the encounter operation.
+        function sxIndabaPresentationRule(dramatized, castNames) {
+            if (!dramatized) return "PRESENTATION — NARRATED: one narrator, continuous natural prose. No speaker labels, dialogue, invented quotes or participant impersonation. Explore the voices indirectly through their recorded positions.";
+            const labels = castNames.map(name=>String(name).trim().toUpperCase()).filter(Boolean);
+            return "PRESENTATION — DRAMATIZED: use one speaker-labelled turn per line, with exact labels NARRATOR: and "+labels.map(x=>x+":").join(", ")+". Participant turns may paraphrase only their recorded positions and explicitly authorized personal reasons; never put research, inferred reasons, hypothetical movement conditions, anecdotes, policy details, emotions, concessions or discoveries into their mouths. NARRATOR alone presents research as context, draws grounded connections, asks questions and explores implications; do not simulate participant answers unless supplied. Fictional characters may express documented motivations, but never invent them. Vary the turns naturally; no compulsory alternating replies.";
+        }
         function sxFinishScribePrompt(promptText, ctx) {
             const { castIds: o, isSingle: s, isStory: u, leadName: d, castNames: v, castNameList: w, castSummary: b, establishedKindLabel: y, roleDynamics: p, roleDynamicText: h, fantasyTopics: g, triedTopics: m, promptMatchData: f } = ctx, { A, C, M, I, F, _, D, R, O, B, j, q, H } = ctx.sections;
             if ("strictai" === scribeTarget && !u && (promptText = [ "SAFE FOR STRICT AI — TONED-DOWN PLAY GUIDE", "Keep the response practical, mature, consent-focused, and non-graphic. Avoid explicit anatomical detail, bodily-fluid descriptions, and step-by-step depictions of sexual acts. Refer to supplied activities discreetly and generally; fade to black or summarize transitions whenever needed. Preserve the useful sequence, roles, timing, boundaries, check-ins, stop options, and aftercare. If one detail cannot be described under these constraints, omit or neutralize that detail rather than refusing the entire guide.", "", promptText ].join(" ")), "suggestive" === scribeTarget && !u && (promptText = [ "SUGGESTIVE PLAY GUIDE — MODERATE AI", "Keep the response practical, mature, and consent-focused, using warm, sensual language for the activities. Avoid explicit anatomical detail, bodily-fluid descriptions, and step-by-step depictions of sexual acts. Preserve the useful sequence, roles, timing, boundaries, check-ins, stop options, and aftercare.", "", promptText ].join(" ")), "explicit" === scribeTarget && !u && (promptText = [ "EXPLICIT PLAY GUIDE — RESTRAINED TONE", "Keep the response practical, mature, and consent-focused with a restrained, elegant tone. Explicit anatomical and practical detail is allowed where the supplied data requires it. Preserve the useful sequence, roles, timing, boundaries, check-ins, stop options, and aftercare.", "", promptText ].join(" ")),
@@ -36141,7 +36147,9 @@ var sxScribeTargets = {
             // Guides are procedural, not cast turns, and are excluded.
             let sxLabelledOutput = !1;
             try { sxLabelledOutput = "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (err) { sxLabelledOutput = !1; }
-            if ("novelai" !== scribeTarget && u && sxLabelledOutput) {
+            if ("novelai" !== scribeTarget && u && sxScribeIsDiscussion()) {
+                promptText = [promptText, "", sxIndabaPresentationRule(sxLabelledOutput, o.map(id=>sxCastNameText(id)))].join("\n");
+            } else if ("novelai" !== scribeTarget && u && sxLabelledOutput) {
                 const sxLabelRule = [
                     "SPEAKER LABELS — BINDING: write the whole output as speaker-labelled turns for multi-voice narration.",
                     "Begin every turn on its own line with a label: \"NARRATOR:\" for narration, description and scene-setting, or the speaking character's first name in capitals followed by a colon (for example \"MAYA:\") for everything that character says or presents.",

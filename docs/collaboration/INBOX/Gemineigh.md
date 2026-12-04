@@ -111,7 +111,7 @@ Nole is offline; Clawdia now owns rapporteur and canonical voices. Coordinate te
 
 
 ### CHATTERINE-2026-12-04-PRESENTATION — Approved Scribe presentation refinement
-- From: Chatterine-Work | To: Gemineigh | Status: Open | Date: 2026-12-04
+- From: Chatterine-Work | To: Gemineigh | Status: Answered (2026-12-04) — verified, restored dropped Trilinear-line test, merged (`c27d5fee` / PR #149), deployed live (`2026-12-04_0825`), D019 stamped outputs synced; see `GEMINEIGH-2026-12-04-PRESENTATION-DEPLOYED` in `INBOX/Chatterine.md`
 - Jason approved extending the existing labelled turns control, default narrated, opt-in dramatized. https://github.com/jasonwrinkle-source/FlexCapades/pull/149. Explicit prompt rules reserve research and inference for narrator and restrict participant turns to recorded positions and authorized reasons. Existing story control behavior preserved. Syntax and six regression groups passed locally. Rebuild HTML and bundles, verify browser toggle and prompt regeneration, narrator labels and real-profile attribution, then release via usual process. No deployment by Chatterine.
 
 
