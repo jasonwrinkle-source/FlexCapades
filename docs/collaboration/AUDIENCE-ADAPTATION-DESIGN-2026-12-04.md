@@ -235,11 +235,17 @@ Design-stage test requirements, written now so the implementation cannot drift f
 ## 11. Decisions needed before implementation
 
 - **D1 — Preset labels.** Should the user-facing labels be the life-stage names (Pre-K … wisdom years) or neutral rendering names (e.g. "Listening", "First readers", "Standard", "Unhurried")? The stage names communicate instantly and stigmatise in the same motion; the neutral names are kinder and vaguer. The design works either way; the labels are the owner's call, including whether "wisdom years" survives as a name at all (§5.6).
+  - **Status: RULED (2026-12-04)** — neutral preset names with life-stage guidance.
 - **D2 — Child presets: scope and the gate.** Are Pre-K through 9–12 presets to be *built* (for encounters on non-adult skins and the Indaba front door), or designed-only for now? And is the existing self-declared age gate the eligibility mechanism the owner wants this framework to rest on, or does child participation imply a stronger gate decision first? The design's safe default (§7.2.3) holds either way, but build scope depends on the answer.
+  - **Status: RULED (2026-12-04)** — child-oriented presets are design-only for now.
 - **D3 — Depth fold.** Confirm that Depth absorbs the existing detail-level/rigor controls (one dial, re-expressed) rather than sitting beside them (two dials that can contradict each other).
+  - **Status: RULED (2026-12-04)** — detail/rigor merges into the Depth axis.
 - **D4 — Shared-audio pacing.** Confirm §6.3: in shared listening, pacing defaults to the most-supported participant's setting, while text access stays per-person.
+  - **Status: RULED (2026-12-04)** — shared audio accommodates the listener needing the most support.
 - **D5 — Guide visibility.** Confirm §6.4: the guide sees *that and where* renderings differed (segment-level notes), but no participant's preset is recorded in the encounter record or visible as a personal attribute.
+  - **Status: RULED (2026-12-04)** — the guide sees collective presentation requirements only — no participant attribution, no recording of personal classifications (narrower Guide interpretation).
 - **D6 — Where rendering profiles may live.** Confirm local-only storage (§7.4) — never in profiles, payloads, or sync cards — accepting the consequence that a participant re-selects their rendering on a new device.
+  - **Status: RULED (2026-12-04)** — adaptation preferences are local-only.
 
 ---
 
