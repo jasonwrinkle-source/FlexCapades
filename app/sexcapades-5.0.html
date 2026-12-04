@@ -6,9 +6,9 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="The Sexcapades hypermap: rate 400+ kinks across 18 categories on the visual map or in the Hot list, compare profiles with a partner, and generate stories and play guides." name="description"/>
 <meta content="dark" name="color-scheme"/>
-<meta content="2026-12-01_1115" name="sexcapades-build"/>
-<meta content="release-5.0-1201-1115" name="sexcapades-build-tag"/>
-<!-- BUILD-MANIFEST {"build": "2026-12-01_1115", "version": "5.0", "channel": "release"} -->
+<meta content="2026-12-02_1930" name="sexcapades-build"/>
+<meta content="release-5.0-1202-1930" name="sexcapades-build-tag"/>
+<!-- BUILD-MANIFEST {"build": "2026-12-02_1930", "version": "5.0", "channel": "release"} -->
 <link href="/hosted/favicon.ico" rel="icon"/>
 <title>Sex.Capades.IO</title>
 <script src="js/skin-catalog.js"></script>
@@ -19,6 +19,16 @@
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <link href="css/app.css" rel="stylesheet"/>
+<!-- BOOT PRELOAD (2026-12-02): start the bundle download at parse time
+     instead of when the tail script tag is reached. as="fetch" with
+     crossorigin="anonymous" matches the boot stream loader's fetch
+     (CORS mode, same-origin credentials), so the streamed loader
+     consumes this one download instead of starting a second. The
+     packager stamps this href with the same ?v=<build> as the script
+     tag in 09-tail.html, and build-html.py rewrites the href for the
+     hosted shell exactly like the script's src, so the two URLs stay
+     identical in every shell. -->
+<link as="fetch" crossorigin="anonymous" href="data/data-bootstrap.js?v=4.1.4" rel="preload"/>
 </head>
 <body>
 <div aria-label="Loading Sexcapades" aria-live="polite" id="sxBootDialog" role="status">
@@ -68,19 +78,11 @@
 <button aria-label="Close" data-close-dialog="" type="button">×</button>
 </div>
 <div class="dialog-body">
-<p class="horizon-intro" data-sx-term="kinkFactor">The two rings around the avatar carry the headline numbers. The <strong>outer ring is Charted</strong>: the share of the whole map you have attended to — rated on either side, or marked with a favorite, tried, or fantasy mark (a Not Interested mark on its own counts too; a Limit counts nothing). The <strong>inner ring is your Personal Kink Factor</strong>: how far into the map your strongest direction reaches, with favorites, tried, and fantasy marks adding on top. Both are weighted so rarer topics count for more, and neither is capped at 100%.</p>
+<p class="horizon-intro" data-sx-term="kinkFactor">The two rings around the avatar carry the headline numbers. The <strong>outer ring is Charted</strong>: the share of the whole map you have attended to — rated on either side, given a note, or marked with a favorite, tried, or fantasy mark (a Not Interested mark on its own counts too; a Limit counts nothing). The <strong>inner ring is your Personal Kink Factor</strong>: how far into the map your strongest direction reaches, with favorites, tried, and fantasy marks adding on top. Both are weighted so rarer topics count for more, and neither is capped at 100%.</p>
 <p class="horizon-personal" id="horizonDialogPersonal"></p>
 <div id="horizonCommunityWrap">
 <strong style="font-size:13px;">Community completion</strong>
-<ol aria-label="Onboarding ladder" class="horizon-onboarding-ladder">
-<li><span aria-hidden="true" class="horizon-ladder-rung"></span><strong>Quick start</strong><span>54 topics · ~18 min</span></li>
-<li><span aria-hidden="true" class="horizon-ladder-rung"></span><strong>Next pass</strong><span>108 topics · ~36 min</span></li>
-<li><span aria-hidden="true" class="horizon-ladder-rung"></span><strong>Explore</strong><span>162 topics · ~54 min</span></li>
-<li><span aria-hidden="true" class="horizon-ladder-rung"></span><strong>Go deeper</strong><span>216 topics · ~72 min</span></li>
-<li><span aria-hidden="true" class="horizon-ladder-rung"></span><strong>270 topics</strong><span>~90 min</span></li>
-<li><span aria-hidden="true" class="horizon-ladder-rung"></span><strong>324 topics</strong><span>~108 min</span></li>
-<li><span aria-hidden="true" class="horizon-ladder-rung"></span><strong>378 topics</strong><span>~126 min</span></li>
-<li><span aria-hidden="true" class="horizon-ladder-rung"></span><strong>Full map</strong><span>400+ topics · ~134 min</span></li>
+<ol aria-label="Onboarding ladder" class="horizon-onboarding-ladder" id="horizonOnboardingLadder">
 </ol>
 <div id="horizonCommunityBody"></div>
 </div>
@@ -935,6 +937,10 @@
             <option value="1.5">1.5×</option>
           </select>
         </label>
+        <label style="font-size: 11px; color: #cbd5e1; display: flex; align-items: center; gap: 4px;" title="Ask the Scribe to label every speaker turn (NARRATOR: / NAME:) so multi-voice narration attributes turns exactly instead of guessing. Applies to newly generated stories and discussions.">
+          <input type="checkbox" id="scribeLabelledOutput" style="margin: 0;">
+          <span>Labelled turns</span>
+        </label>
       </div>
     </div>
 
@@ -1001,8 +1007,8 @@
 <h2 id="appAboutTitle">About Sex.Capades.IO</h2>
 <div class="app-about-header-meta">
 <div class="app-about-version-cluster">
-<span class="app-about-version">Version 5.0 · Build 2026-12-01_1115</span>
-<span class="app-about-version app-about-buildtag">release-5.0-1201-1115</span>
+<span class="app-about-version">Version 5.0 · Build 2026-12-02_1930</span>
+<span class="app-about-version app-about-buildtag">release-5.0-1202-1930</span>
 <label class="remember-profile-label"><input id="rememberProfileCheckbox2x" type="checkbox"/><span>Remember this tab's profiles on this device</span></label>
 <button class="flush-profiles-btn" id="flushProfilesBtn2x" title="Clear all saved profiles from this device" type="button">Flush profiles</button>
 </div>
@@ -1880,6 +1886,16 @@
 <span class="mark-triangle-title" id="markSwitchboxTitle">Cross Slider</span>
 <div class="mark-switchbox-tools">
 <button class="mark-tri-clear-btn" id="markSwitchboxClear" type="button">Clear</button>
+</div>
+</div>
+<div class="mark-switchbox-stage" hidden="" id="markPoleSpaceStage">
+<div class="mark-switchbox-canvas-box">
+<canvas class="mark-switchbox-canvas" height="288" id="markPoleSpaceCanvas" tabindex="0" width="288"></canvas>
+</div>
+<div class="mark-switchbox-readout" id="markPoleSpaceReadout">
+<span class="mark-switchbox-stat">● <span id="markPoleSpaceAdvName">Advocacy</span>: <b id="markPoleSpaceAdvVal">Unrated</b></span>
+<span class="mark-switchbox-stat">○ <span id="markPoleSpaceRecName">Receptivity</span>: <b id="markPoleSpaceRecVal">Unrated</b></span>
+<span class="mark-switchbox-role" id="markPoleSpaceRole"></span>
 </div>
 </div>
 <div id="markCrossSliderHost"></div>

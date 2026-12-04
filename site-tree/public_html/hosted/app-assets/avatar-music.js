@@ -56,7 +56,7 @@
     "layout-editor":   { slug: null, label: "Layout editor" },
     "about":           { slug: "the-explainer/e1/explainer-fixed-cut.mp3", label: "About" },
     /* match-bowtie live via the active match tab; match-circledot GAP by design; ring rows still reserved */
-    "match-bowtie":    { slug: "the-explainer/e1/verse-cast-compare.mp3", label: "Krossmatch" },
+    "match-bowtie":    { slug: "the-explainer/e1/verse-cast-compare.mp3", label: "Cross Match" },
     "match-circledot": { slug: null, label: "Straight Talk" },
     "match-circleminus": { slug: null, label: "Circle minus" },
     "ring-hot-topics": { slug: null, label: "Hot Topics" },
@@ -321,9 +321,10 @@
   /* ---- background songbook cueing (cache warm only) ----
      Warms the browser HTTP cache for the songbook bank so a later tap on
      the avatar can start from cache. Never touches the audio element,
-     never plays, never renders UI. Runs once per page load, after load,
-     at idle, and stands down on constrained connections or once playback
-     has started. State is exposed read-only as SX_AVATAR_MUSIC.cue. */
+     never plays, never renders UI. Runs once per page load, after load
+     AND after the app has finished booting, at idle, and stands down on
+     constrained connections or once playback has started. State is
+     exposed read-only as SX_AVATAR_MUSIC.cue. */
   var cue = { queued: [], warmed: [], skipped: [], done: false };
   var cueStarted = false;
 
@@ -381,15 +382,38 @@
     step();
   }
 
+  /* Boot gate for the cue (boot fix 2026-12-02): keying off window load
+     alone was too early — the boot stream loader's fetch does not hold
+     load, so load (and the idle slot after it) landed mid-boot and the
+     28-song bank warmed DURING the critical boot window, competing with
+     the bundle download. The cue now waits until the boot dialog has
+     dismissed (the app's post-boot signal) before idling in. Surfaces
+     without a boot dialog count as booted; a boot that never settles is
+     capped at 30 s so warming still happens exactly once. Playback is
+     untouched: the cue only warms cache, and runCue still stands down
+     the moment a song is actually playing. */
+  function appBooted() {
+    var dlg = document.getElementById("sxBootDialog");
+    return !dlg || dlg.hidden || dlg.classList.contains("is-done");
+  }
+
   function scheduleCue() {
     if (cueStarted) return;
     cueStarted = true;
     var afterLoad = function () {
-      if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(runCue, { timeout: 5000 });
-      } else {
-        setTimeout(runCue, 1500);
-      }
+      var waited = 0;
+      (function whenBooted() {
+        if (appBooted() || waited >= 30000) {
+          if (typeof window.requestIdleCallback === "function") {
+            window.requestIdleCallback(runCue, { timeout: 5000 });
+          } else {
+            setTimeout(runCue, 1500);
+          }
+          return;
+        }
+        waited += 500;
+        setTimeout(whenBooted, 500);
+      })();
     };
     if (document.readyState === "complete") afterLoad();
     else window.addEventListener("load", afterLoad);
