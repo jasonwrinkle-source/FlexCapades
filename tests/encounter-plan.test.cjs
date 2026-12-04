@@ -23,3 +23,14 @@ const data=context.sxEncounterPlan(['A','B'],'minus',{match:{established:[a],cur
 const prompt=context.sxComposeScribeDiscussion({castIds:['A','B'],isSingle:false,castNameList:'A and B',leadName:'A',promptMatchData:data,sections:{M:data.established,I:[],_:'none',j:'paragraphs'}});
 assert.match(prompt,/receptivity \[\["right",50\]\]/);assert.match(prompt,/receptivity unrecorded/);assert.match(prompt,/possible reason/);assert.match(prompt,/new evidence/);assert.doesNotMatch(prompt,/secret|legacy|No reliable statistic found/);assert.match(prompt,/Equal standing|equal standing/);
 console.log('Assembled discussion composer: research context, per-pole receptivity, missing data, explicit note sharing and literary guidance passed.');
+p=context.sxEncounterPlan(['A','B'],'full_arc',{match:raw,length:10,unit:'paragraphs',selectedIds:['b'],exactScope:true,customizedBrief:true});
+assert.deepEqual(Array.from(p.established,x=>x.id),['b']);
+p=context.sxEncounterPlan(['A','B'],'full_arc',{match:raw,selectedIds:['f'],exactScope:true});
+assert.deepEqual(Array.from(p.unavailableSelected),['f']);
+context.sxProfileNotes={A:{a:['private'],b:['shared'],c:['legacy']},B:{a:['other']}}; context.sxNoteShared={A:{a:false,b:true}};
+assert.match(context.sxPersonalNoteText('b',['A']),/shared/);
+assert.equal(context.sxPersonalNoteText('a',['A']),'');
+assert.equal(context.sxPersonalNoteText('c',['A']),'');
+assert.deepEqual(Array.from(context.sxPrivateEncounterNotes('A',['a','b']),x=>x.text),['private']);
+assert.deepEqual(Array.from(context.sxPrivateEncounterNotes('A',['b']),x=>x.text),[]);
+console.log('Exact handoff scope, stale excluded selection, authoritative durable flags and private-only extraction passed.');
