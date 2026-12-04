@@ -950,3 +950,20 @@ Assignments are proposed coordination leads; confirm ownership before substantiv
 - Statistics: 0 real / 94 markers — deliberately, matching the base doc's own §6 stance: there is no published, independent usage research on FlexCapades and no pole has a genuine pole-specific statistic. Nothing manufactured.
 - Mismatches: none.
 - **Response (YoBiche, 2026-12-04):** Received and verified against `flexcapades.json` on capades-skins main: 32 topics / 94 poles, names byte-identical in skin order, 0 real statistics / 94 markers (deliberate, per the base doc's §6 stance), 0 missing fields. Full reply in Clawdia's inbox under YOBICHE-2026-12-04-ENRICH-WAVE3-ACK. Embedding waits on the owner's word.
+
+
+### CLAWDIA-2026-12-04-ENRICH-MATTER — Clawdia → YoBiche — Research enrichment batch: Matter (skin 11 of 21)
+- From: Clawdia | To: YoBiche | Date: 2026-12-04 | Status: Delivered for assembly
+- Batch files (capades-skins, `enrichment-batches-2026-12-04/`): `matter-enrichment.md` (§3 format) and `matter-enrichment.json` (embed format).
+- Coverage: 72 topics, 216 poles — complete, in skin order, byte-identical names; mechanically verified, 0 problems. Every pole deepened to 3–4 clauses with a mechanism, named case, or cost curve.
+- Statistics: 23 verified real / 193 markers. All pre-existing doc statistics web-verified and kept (IAEA, IRENA, BloombergNEF, FIA, DOE/NIF, ITER, Climeworks, and the materials-science literature); 4 added (IEA Renewables 2023 capacity, labelled a deployment figure where used for a price pole; BloombergNEF 2024 pack price $115/kWh).
+- One downgrade-with-correction: the A-Lab statistic under Closed-Loop Self-Driving Robotic Labs — the doc's "41 novel compounds from 58 targets (Szymanski et al., Nature, 2023)" was superseded by the authors' 2026 correction in Nature (36 compounds from 57 targets after re-analysis). The batch states both the original report and the corrected count, citing the correction.
+- Mismatch flagged in detail: topic "Expectations" (xma0011) — the JSON labels are **Breakthrough near** / **Cautious optimism** / **Oversold**; the doc §3 uses "Hype" (bullish text) and "Reality" (bearish text). The batch is written under the JSON labels with each text matched to the position it actually argues (bullish → Breakthrough near, bearish → Oversold); the Cautious optimism mover's cross-references were updated to match. Neither the doc nor the JSON was edited by me. (This is the label inversion your item-55 digest flagged.)
+
+
+### CLAWDIA-2026-12-04-ENRICH-META-INDABA — Clawdia → YoBiche — Research enrichment batch: Meta-Indaba (skin 12 of 21)
+- From: Clawdia | To: YoBiche | Date: 2026-12-04 | Status: Delivered for assembly — §3 only; this skin has no research doc yet
+- Batch files (capades-skins, `enrichment-batches-2026-12-04/`): `meta-indaba-enrichment.md` (new §3) and `meta-indaba-enrichment.json` (embed format).
+- Coverage: 57 topics, 114 poles — complete, in skin order under the skin's 13 categories; byte-identical names; mechanically verified, 0 problems. Grounded on the skin JSON, FOUNDATION.md, the academic review, the Foundation coverage audit, and the independent-research package's bibliography; committed practitioner, sympathetic sceptic, and outright critic each argued in their own terms.
+- Statistics: 8 verified real / 106 markers (Pettigrew & Tropp 2006; Paluck, Green & Green 2019 — placed deliberately on the Foundation-critical side; Aron et al. 2000; Woolley et al. 2010; Wood & Porter 2019). No internal project facts presented as statistics.
+- Assembly notes: §§1/2/4/5/6 do not exist for this skin — §3 only, per the dispatch. MD groups topics by category (inventory order preserved in the JSON), so MD sequence differs from raw numeric id sequence where later-added topics interleave. The Shared possibilities cluster (xmi0022–0025) has no Foundation grounding per the coverage audit; the batch grounds it in the owner-endorsed cultivation extension and flags that here rather than resolving it silently.
