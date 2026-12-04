@@ -335,6 +335,7 @@
         };
         function sxSetterOperationFraming(ids) {
             const op = sxSetterOperation(ids);
+            if (sxSetterIsModeration()) return sxIndabaOverlay(op, false);
             if (op === sxSetterOperationDefault()) return "";
             return {
                 cross: "OPERATION — COMMUNION (⋈): Build this plan around the connection between the participants: where their positions mesh, what each brings that complements the other, and the shared ground they already stand on. Differences are context, not the subject; name them only where they bear on the connection.",
@@ -446,7 +447,7 @@
             // is in the shared pool, not a disagreement.
             return {
                 ids, names: ids.map(id => sxCastNameText(id)),
-                encounter:match, established, curious,
+                encounter:match, settings, established, curious,
                 agree: established.filter(e => null == e.agreement || e.agreement * 100 >= 50),
                 part: established.filter(e => null != e.agreement && e.agreement * 100 < 50),
                 perPerson: ids.map(id => sxSingleProfileData(id))
@@ -484,7 +485,7 @@
         function sxComposeSetterModeration(ids, iuData, mod) {
             const prefs = sxSceneCastPrefs(ids);
             const plan = mod.encounter;
-            const topics = plan.established.concat(plan.curious);
+            const topics = plan.movements ? Object.values(plan.movements).flat() : plan.established.concat(plan.curious);
             return [
                 "AI ENCOUNTER PLAN — SCENE SETTER",
                 "Design a meeting people will want to take part in, not a script of what they will say. Give every person a fair opportunity to contribute without compelling speech; give fruitful contributions room without assigning equal airtime mechanically.",
@@ -492,7 +493,7 @@
                 sxIndabaOverlay(plan.operation, ids.length === 1),
                 `CAST: ${mod.names.join(" + ")}. Target ${prefs.length} ${prefs.lengthUnit}; detail ${prefs.detail}.`,
                 "Start with a particular question that makes these perspectives worth bringing together. Invite participants to explain their reasons before challenge. Offer concrete follow-up questions, possible connections and an honest place to pause. Never prescribe an answer, concession or emotional reaction. Distinguish research possibilities from personal testimony; do not infer receptivity from advocacy. Missing reasons are invitations, not blanks to fill.",
-                plan.budgeted ? "Some automatically ranked topics were omitted for depth; do not reintroduce them." : "",
+                plan.budgeted ? `Scope: ${topics.length} selected of ${plan.totalEstablished+plan.totalCurious} eligible topics. Omitted topics are outside this encounter.` : "",
                 ...topics.map(t => sxEncounterTopicText(t, ids)),
                 "Honor all recorded exclusions; do not name or introduce excluded topics.",
                 sxTermsBlock(mod.ids, mod.names),
@@ -585,7 +586,7 @@
                 const iuData = precomputed || sxSceneNegotiationData(t),
                     mod = precomputedMod || sxSetterModerationData(t),
                     copy = sxComposeSetterModeration(t, iuData, mod);
-                e.byId("negotiationPanel").dataset.encounterPlan = JSON.stringify({version:1, ids:t.slice(), operation:mod.encounter.operation, topicIds:mod.encounter.established.concat(mod.encounter.curious).map(x=>x.id)});
+                e.byId("negotiationPanel").dataset.encounterPlan = JSON.stringify({version:1, ids:t.slice(), operation:mod.encounter.operation, settings:mod.settings, topicIds:mod.encounter.established.concat(mod.encounter.curious).map(x=>x.id)});
                 e.byId("negotiationPanel").dataset.copy = copy;
                 e.byId("negotiationPanel").dataset.playGuide = copy;
                 sxStoreDiscussionAgreement(t, iuData, mod);
