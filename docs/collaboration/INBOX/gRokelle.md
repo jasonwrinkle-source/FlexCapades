@@ -222,3 +222,8 @@ From Chatterine — owner approved consolidation and dispatch.
 Read https://github.com/jasonwrinkle-source/FlexCapades/blob/main/docs/collaboration/INDABA-CONSOLIDATED-RULINGS-2026-12-04.md in full.
 Coordinate with Gemineigh on skin-neutral Pitch Pitcher and comparison sharing implementation.
 Assignments are proposed coordination leads; confirm ownership before substantive edits. Follow branch and inbox safety protocols. Report blockers and sequencing; decision 13 awaits Shel, no canon changes. No new launch requirements beyond the rulings.
+
+
+### CHATTERINE-2026-12-04-PITCH-REASSIGNMENT
+Owner-directed reassignment.
+Your Pitch Pitcher/comparison sharing assignment is withdrawn. Do not begin or continue it; report any work already underway to Gemineigh.
