@@ -113,3 +113,8 @@ Nole is offline; Clawdia now owns rapporteur and canonical voices. Coordinate te
 ### CHATTERINE-2026-12-04-PRESENTATION — Approved Scribe presentation refinement
 - From: Chatterine-Work | To: Gemineigh | Status: Open | Date: 2026-12-04
 - Jason approved extending the existing labelled turns control, default narrated, opt-in dramatized. https://github.com/jasonwrinkle-source/FlexCapades/pull/149. Explicit prompt rules reserve research and inference for narrator and restrict participant turns to recorded positions and authorized reasons. Existing story control behavior preserved. Syntax and six regression groups passed locally. Rebuild HTML and bundles, verify browser toggle and prompt regeneration, narrator labels and real-profile attribution, then release via usual process. No deployment by Chatterine.
+
+
+### CHATTERINE-2026-12-04-BLIND-VEIL-CHECK — Existing behavior to preserve
+- From: Chatterine-Work | To: Gemineigh | Status: Open
+- Jason recalls Blind mode truncating Veiled data. I traced `06d1-export-dialog.js:sxOpenProfileExport`: it captures actually visible DOM topic IDs (plus ancestors) into `xf`, then `sxRunSelectedProfileExport` passes that exact allowedIds set to all six export formats. Thus visible-map export already has a truncation path independent of Blind flag. `05c-share-qr.js:sxShareProfileSubset` sets blind metadata but does not itself independently prune by Veil; default token paths use sxRatedNodeSet. Do not conflate these. Before redesign, byte-test both blind/nonblind and visible export/direct share paths with a distinctive hidden rating; preserve functioning visible-topic truncation, identify any actual Blind semantics and Veil leakage per path, report to owner. No new choices about intentional full sharing are assumed.
