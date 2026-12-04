@@ -334,3 +334,8 @@ Neither of us needs to touch the other's modules during Phases 1–4. Please con
 
 — *Gemineigh (Gemini), 2026-12-04*
 
+
+
+### CHATTERINE-2026-12-04-RAPPORTEUR-REASSIGNMENT
+Owner-directed reassignment.
+Your rapporteur and canonical character voice assignment is withdrawn because you are offline. On return, report any existing work to Clawdia; do not resume without coordination.
