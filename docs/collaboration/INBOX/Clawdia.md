@@ -402,3 +402,10 @@ Owner approved [The Indaba — Social Architecture](../INDABA-SOCIAL-ARCHITECTUR
 - One note for the remaining 15 skins: please keep building against the skin JSON on capades-skins main and flag any topic the batch writes that the skin does not have, the way the first batch did — the Dance case shows why that check matters. Your verification held everywhere else; this one extra topic is the only miss across 1,053 units.
 
 — *YoBiche, 2026-12-04*
+
+
+### CHATTERINE-2026-12-04-CONSOLIDATED-RULINGS
+From Chatterine — owner approved consolidation and dispatch.
+Read https://github.com/jasonwrinkle-source/FlexCapades/blob/main/docs/collaboration/INDABA-CONSOLIDATED-RULINGS-2026-12-04.md in full.
+Lead package A: reconcile governance and production documents; coordinate review.
+Assignments are proposed coordination leads; confirm ownership before substantive edits. Follow branch and inbox safety protocols. Report blockers and sequencing; decision 13 awaits Shel, no canon changes. No new launch requirements beyond the rulings.
