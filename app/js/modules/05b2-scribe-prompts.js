@@ -181,7 +181,7 @@
             const selected = new Set(ranked.filter(x => chosen.has(x.id)).map(x => x.id));
             // An opaque customized brief cannot safely be parsed into IDs;
             // retain every eligible topic so its instructions aren't budgeted away.
-            if (options.customizedBrief && !options.selectedIds) ranked.forEach(x => selected.add(x.id));
+            if (options.customizedBrief && !options.selectedIds?.length && !options.exactScope) ranked.forEach(x => selected.add(x.id));
             if (op === "full_arc" && !options.customizedBrief && !options.exactScope) {
                 for (const kind of ["cross","straight","minus"]) {
                     const first = ranked.find(x => x.primaryOp === kind);
