@@ -738,12 +738,13 @@
         // Standalone callers (profile-save refresh) pass nothing and the
         // prep computes it itself, exactly as before.
         function sxScribeMatchData(ids, single) {
+            if (sxScribeIsDiscussion()) return sxEncounterMatchData(ids, single || ids.length < 2 ? "single" : scribeOperation || "cross");
             if (single || ids.length < 2) return sxCastMatchData(ids[0], null);
             const op = scribeOperation || "cross";
             if ("minus" === op && typeof sxMinusMatchData === "function") return sxMinusMatchData(ids);
             if ("straight" === op && typeof sxStraightMatchData === "function") return sxStraightMatchData(ids);
             if ("full_arc" === op && typeof sxFullArcMatchData === "function") return sxFullArcMatchData(ids);
-            return "novelai" === scribeTarget || ids.length > 2 ? sxMultiMatchData(ids) : sxCastMatchData(scribeLeadId, scribePartnerId);
+            return "novelai" === scribeTarget || ids.length > 2 ? sxMultiMatchData(ids) : sxCastMatchData(ids[0], ids[1]);
         }
         // Established dominant/submissive pairings from recorded
         // direction scores, one entry per profile pair (extracted from
@@ -872,7 +873,7 @@
                 peak: rawMatchData.peak.filter(e => !e.fantasyOnly),
                 aftercare: rawMatchData.aftercare.filter(e => !e.fantasyOnly)
             });
-            const promptMatchData = sxBudgetPromptMatchData(filteredMatchData);
+            const promptMatchData = isStory && sxScribeIsDiscussion() ? sxEncounterPlan(castIds, scribeOperation, {match:filteredMatchData, length:scribeLengthValue, unit:scribeLengthUnit, detail:scribeDetailLevel, customizedBrief: Boolean(String(scribeGuideBriefText || "").trim())}) : sxBudgetPromptMatchData(filteredMatchData);
             const allowedPromptIds = new Set([ ...promptMatchData.established.map(e => e.id), ...promptMatchData.curious.map(e => e.id) ]);
             const fantasyTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.fantasyOnly && allowedPromptIds.has(e.id)), triedTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.alreadyTried && (isStory || !e.fantasyOnly) && allowedPromptIds.has(e.id));
             if (!(promptMatchData.established.length + promptMatchData.curious.length)) return e.byId("sceneAvailability").textContent = sxScribeIsDiscussion() ? "No strong or mild stances are recorded yet." : !isStory && fantasyTopics.length ? "Only fantasy-only topics are available. Add a real-world interest before creating a practical play guide." : "No favorites, positive interests, or curious ratings are available yet.",
@@ -882,7 +883,7 @@
             sxRenderScribeBrief(promptCtx);
             promptCtx.sections = sxScribeSharedSections(castIds, isSingle, isStory, roleDynamics, promptMatchData, fantasyTopics, triedTopics);
             const composedPrompt = isStory ? (sxScribeIsDiscussion() ? sxComposeScribeDiscussion(promptCtx) : sxComposeScribeStory(promptCtx)) : sxComposeScribeGuide(promptCtx), finalPrompt = sxFinishScribePrompt(composedPrompt, promptCtx);
-            scribePromptCache = finalPrompt, e.byId("scenePromptText").value = scribePromptCache, e.byId("sceneAvailability").textContent = targetInfo.note(isStory, isSingle), 
+            scribePromptCache = finalPrompt, e.byId("scenePromptText").value = scribePromptCache, e.byId("sceneAvailability").textContent = targetInfo.note(isStory, isSingle) + (promptMatchData.recommendLonger ? " Your customized encounter exceeds this length target; consider a longer output." : ""), 
             e.byId("sceneDownloadStatus").textContent = "", e.byId("copyScenePrompt").textContent = "Copy", 
             e.byId("sceneBrief").hidden = !1;
         }
@@ -964,3 +965,4 @@
             resetDraft && (scribePromptCache = "", e.byId("scenePromptText") && (e.byId("scenePromptText").value = ""));
             e.byId("sceneDownloadStatus").textContent = "";
         }
+
