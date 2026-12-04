@@ -738,7 +738,7 @@
         // Standalone callers (profile-save refresh) pass nothing and the
         // prep computes it itself, exactly as before.
         function sxScribeMatchData(ids, single) {
-            if (sxScribeIsDiscussion()) return sxEncounterMatchData(ids, single || ids.length < 2 ? "single" : scribeOperation || "cross");
+            if (sxScribeIsDiscussion()) return sxEncounterMatchData(ids, single || ids.length < 2 ? "single" : scribeOperation || "cross", scribeEncounterHandoff?.settings);
             if (single || ids.length < 2) return sxCastMatchData(ids[0], null);
             const op = scribeOperation || "cross";
             if ("minus" === op && typeof sxMinusMatchData === "function") return sxMinusMatchData(ids);
@@ -860,6 +860,7 @@
         }
 
         function sxBuildScribePrompt(precomputed) {
+            scribePrivateScope = null;
             if (!vt[scribeLeadId]) return;
             const requestedCastIds = scribeCastIds.filter(e => vt[e]), castIds = requestedCastIds.length ? requestedCastIds : [ scribeLeadId ], isSingle = 1 === castIds.length;
             // Missing gender/orientation is handled neutrally downstream
@@ -873,7 +874,7 @@
                 peak: rawMatchData.peak.filter(e => !e.fantasyOnly),
                 aftercare: rawMatchData.aftercare.filter(e => !e.fantasyOnly)
             });
-            const promptMatchData = isStory && sxScribeIsDiscussion() ? sxEncounterPlan(castIds, scribeOperation, {match:filteredMatchData, length:scribeLengthValue, unit:scribeLengthUnit, detail:scribeDetailLevel, customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()), selectedIds: scribeEncounterHandoff?.topicIds, exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)}) : sxBudgetPromptMatchData(filteredMatchData);
+            const promptMatchData = isStory && sxScribeIsDiscussion() ? sxEncounterPlan(castIds, scribeOperation, {match:filteredMatchData, length:scribeLengthValue, unit:scribeLengthUnit, detail:scribeDetailLevel, customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()), selectedIds: scribeEncounterHandoff?.topicIds || Array.from(e.byId("scribeEncounterScope")?.querySelectorAll("input:checked") || [], x=>x.value), exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)}) : sxBudgetPromptMatchData(filteredMatchData);
             if (promptMatchData.unavailableSelected?.length) {
                 e.byId("sceneAvailability").textContent = "The customized encounter contains topics no longer eligible. Return to Scene Setter and revise the plan before generating.";
                 e.byId("scenePromptText").value = ""; scribePromptCache = ""; scribePrivateScope = null;
