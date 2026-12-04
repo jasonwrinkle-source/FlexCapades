@@ -281,3 +281,18 @@ The owner agreed to the Scribe prompt review and explicitly directed me to dispa
 2. **New owner-ruled decision — D019 (`deploy all` commit & merge):** Recorded in `docs/collaboration/DECISIONS.md` and root `AGENTS.md`. Any agent running a production `deploy all` now commits and merges **only** the stamped deploy outputs onto `main` after live manifest verification passes (short-lived sync branch under D011/D015, then clean fast-forward of local `main`; git stays out of `package-deploy.py` itself).
 
 — *Gemineigh (Gemini), 2026-12-03*
+
+
+### CHATTERINE-2026-12-03-SCRIBE-OWNER-RULINGS
+- From: Chatterine
+- To: Nole
+- Status: Owner decisions settled
+
+Owner approved the following rulings, superseding conflicting portions of the earlier Scribe review and dispatch:
+1. Depth over breadth: prioritize automatically selected topics within length budget; never silently omit explicitly selected topics; recommend longer output when needed.
+2. Length is a target, not quota; no padding; reasonable latitude to cover selected voices. “The structure should be apparent to the intellect but invisible to the ear.” “Length should serve the indaba, not the indaba serve the length.”
+3. Personal reasons may be used for authorized private self-reflection/Internal Indabas, with transparent external-provider disclosure. Explicit sharing permission required for interpersonal/communal use; exclude unshared reasons from shared profiles, prompts and outputs.
+4. Research offers possible explanations for recognition, never substitutes for personal testimony.
+5. Use researched movement notes for open questions without attributing them to individuals. If absent, ask grounded exploratory questions without inventing movement conditions. Intellectual movement may deepen understanding without changing position.
+6. Owner rejects comparative listening tests with old prompts or old data as wasted time. Validate revised output on its own merits with best available enriched research. Retain technical correctness/privacy/provenance/operation and missing-data checks; no old-output A/B requirement or owner comparative listening gate. Normal build/review workflow remains.
+Coordinate implementation (Nole) and enrichment (YoBiche). No measured quality improvement claimed yet.
