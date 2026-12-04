@@ -135,8 +135,12 @@ __sxInit(function initScribeTtsNarration() {
     try { labelledOutputToggle.checked = sxLabelledOutputOn(); } catch (_) { __sxErrLog("10d-narration-labelled:init", _); }
     labelledOutputToggle.addEventListener("change", function() {
       try { localStorage.setItem("sx_scribe_labelled_output", labelledOutputToggle.checked ? "1" : "0"); } catch (_) { __sxErrLog("10d-narration-labelled:save", _); }
-      var status = document.getElementById("sceneDownloadStatus");
-      if (status) status.textContent = "Presentation changed. Regenerate the prompt to apply it to new writing.";
+      if (typeof window.__sxSyncScribePresentation === "function") {
+        window.__sxSyncScribePresentation(true);
+      } else {
+        var status = document.getElementById("sceneDownloadStatus");
+        if (status) status.textContent = "Presentation changed. Regenerate the prompt to apply it to new writing.";
+      }
     });
   }
 

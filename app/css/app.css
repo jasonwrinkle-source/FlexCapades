@@ -965,6 +965,7 @@ select,.name-field input{height:38px;border:1px solid var(--line);background:var
 .scribe-phase-row label{min-width:0}
 .scribe-phase-toggle{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:750;line-height:1.25;cursor:pointer}
 .scribe-phases-field .scribe-phase-toggle input{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:var(--focus)}
+.scribe-length-field input[type=radio],.scribe-length-field input[type=checkbox]{width:16px;height:16px;flex:0 0 16px;margin:0;padding:0;accent-color:var(--focus)}
 .scribe-phases-field select:disabled{opacity:.45}
 @media(max-width:620px){
 .scribe-phase-row{grid-template-columns:1fr}

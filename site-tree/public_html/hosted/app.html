@@ -626,7 +626,7 @@
 </div>
 <small id="setterOperationExpectation" style="color:#94a3b8;font-size:11px;"></small>
 </fieldset>
-<details class="scribe-optional-details" id="setterDetailsWrap" style="grid-column: 1 / -1;">
+<details class="scribe-optional-details" id="setterDetailsWrap" open="" style="grid-column: 1 / -1;">
 <summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Scene details — optional</summary>
 <label class="scribe-details-field" for="setterDetails"><span id="setterDetailsLabel">Scene details <small>Optional</small></span><span class="framing-chips" id="setterDetailsChips" hidden></span><textarea aria-describedby="setterDetailsHelp" id="setterDetails" maxlength="2000" placeholder="The map provides your kinks and preferences. Describe the setting, scenario, mood, pacing, or specific situations to emphasize or avoid — e.g. “a slow build at home, focus on teasing and denial, ending with quiet cuddling.”" rows="3"></textarea><small id="setterDetailsHelp">Don’t re-enter your kinks here. Scene Setter already uses the selected hypermap data, and the binding checklist below still controls the plan.</small></label>
 </details>
@@ -821,9 +821,23 @@
 </label>
 <small style="color:#94a3b8;font-size:11px;">The second profile is the explicitly chosen counter-position to the first. Its reasoning is explored in its strongest form, on its own reasons, without caricature.</small>
 </fieldset>
+<fieldset class="scribe-length-field scribe-presentation-field" id="scribePresentationField">
+<legend id="scribePresentationLegend">Presentation</legend>
+<div class="scribe-operation-controls" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:4px 0;">
+  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;">
+    <input type="radio" name="scribePresentation" value="narrated" id="scribePresNarrated" checked="" />
+    <span id="scribePresNarratedLabel">Narrated</span>
+  </label>
+  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;">
+    <input type="radio" name="scribePresentation" value="dramatized" id="scribePresDramatized" />
+    <span id="scribePresDramatizedLabel">Dramatized (labelled turns)</span>
+  </label>
+</div>
+<small id="scribePresentationHelp" style="color:#94a3b8;font-size:11px;">Narrated writes continuous prose in one narrator voice. Dramatized uses speaker-labelled turns (NARRATOR + cast) for multi-voice narration.</small>
+</fieldset>
+<label class="scribe-details-field" for="scribeDetails" style="grid-column: 1 / -1;"><span id="scribeDetailsLabel">Story details <small>Optional</small></span><span class="framing-chips" id="scribeDetailsChips" hidden></span><textarea aria-describedby="scribeDetailsHelp" id="scribeDetails" maxlength="2000" placeholder="The map provides your kinks and preferences. Describe the setting, scenario, mood, characters, pacing, or specific situations to emphasize or avoid — e.g. “a rainy weekend cabin trip, slow build, focus on teasing and denial.”" rows="4"></textarea><small id="scribeDetailsHelp">Don’t re-enter your kinks here. Scribe already uses the selected hypermap data.</small></label>
 <details class="scribe-optional-details" id="scribeBriefDetails" style="grid-column: 1 / -1;">
-<summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Brief &amp; details — optional</summary>
-<label class="scribe-details-field" for="scribeDetails"><span id="scribeDetailsLabel">Story details <small>Optional</small></span><span class="framing-chips" id="scribeDetailsChips" hidden></span><textarea aria-describedby="scribeDetailsHelp" id="scribeDetails" maxlength="2000" placeholder="The map provides your kinks and preferences. Describe the setting, scenario, mood, characters, pacing, or specific situations to emphasize or avoid — e.g. “a rainy weekend cabin trip, slow build, focus on teasing and denial.”" rows="4"></textarea><small id="scribeDetailsHelp">Don’t re-enter your kinks here. Scribe already uses the selected hypermap data.</small></label>
+<summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Play Guide brief — optional (from Scene Setter)</summary>
 <label class="scribe-details-field" for="scribeGuideBrief"><span id="scribeGuideBriefLabel">Play Guide brief <small>Optional — from Scene Setter</small></span><textarea aria-describedby="scribeGuideBriefHelp" id="scribeGuideBrief" placeholder="Use “Send to Scribe” in Scene Setter to bring a Play Guide or Negotiation Guide here as the creative brief — or paste guide text. Scribe elaborates the guide into a finished work; the guide itself stays in Scene Setter." rows="4"></textarea><small id="scribeGuideBriefHelp">When present, the guide joins the prompt as the creative brief. Its binding limits still apply, and profile data wins on any conflict. Clear the field to return Scribe to its independent brief.</small></label>
 </details>
 <fieldset class="scribe-length-field"><legend>Target length</legend><div class="scribe-length-controls"><label><span class="sr-only">Length amount</span><input aria-describedby="scribePageCountHelp" autocomplete="off" id="scribePageCount" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Length unit</span><select aria-label="Length unit" id="scribeLengthUnit"><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="minutes">minutes</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Detail level</span><select aria-label="Detail level" id="scribeDetailLevel"><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div><small id="scribePageCountHelp">Stories and play guides can target a word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs.</small></fieldset>

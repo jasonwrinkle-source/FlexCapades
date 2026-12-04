@@ -966,6 +966,7 @@
             // two-profile discussion cast; no reset here (the refresh
             // path must not wipe a choice the user already made).
             if (typeof sxSyncCounterpointField === "function") sxSyncCounterpointField(!1);
+            if (typeof window.__sxSyncScribePresentation === "function") window.__sxSyncScribePresentation(!1);
             if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = counts.availability;
             if (e.byId("sceneBrief")) e.byId("sceneBrief").hidden = !0;
             // Draft ownership (writers refactor): the generated prompt

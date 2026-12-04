@@ -80,7 +80,8 @@
         function sxOpenScribeChoice(t, handoff = null) {
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
             if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
-            if (!handoff) { const field = e.byId("scribeGuideBrief"); if (field) { field.value = ""; delete field.dataset.origin; } }
+            if (!handoff) { const field = e.byId("scribeGuideBrief"); if (field) { field.value = ""; delete field.dataset.origin; } const bd = e.byId("scribeBriefDetails"); if (bd) bd.open = false; }
+            if (typeof window.__sxSyncScribePresentation === "function") window.__sxSyncScribePresentation(!1);
             const i = t[0];
             if (!i || !vt[i]) return;
             scribeCastIds = t.slice(), scribeLeadId = i;
@@ -177,6 +178,8 @@
             if (!t.length || !String(text || "").trim()) return !1;
             const ta = e.byId("scribeGuideBrief");
             ta && (ta.value = String(text), ta.dataset.origin = String(origin || ""));
+            const bd = e.byId("scribeBriefDetails");
+            bd && (bd.open = true);
             // Handoff coherence (2026-11-29, Jason's ruling): the
             // Setter's operation pre-selects the same operation in
             // Scribe. Checking the radio before sxOpenScribeChoice is
@@ -683,6 +686,38 @@
                 }
             });
         }),
+        (function sxWireScribePresentation() {
+            function syncPresentation(rebuildIfVisible) {
+                let isDramatized = !1;
+                try { isDramatized = "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (_) { isDramatized = !1; }
+                const rNarr = e.byId("scribePresNarrated"), rDram = e.byId("scribePresDramatized"), cb = e.byId("scribeLabelledOutput");
+                if (rNarr) rNarr.checked = !isDramatized;
+                if (rDram) rDram.checked = isDramatized;
+                if (cb) cb.checked = isDramatized;
+                if (rebuildIfVisible) {
+                    const briefEl = e.byId("sceneBrief");
+                    if (briefEl && !briefEl.hidden) {
+                        const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]);
+                        if (sxSharedIds.length) {
+                            sxPrepScribeDialog(null, true);
+                            sxBuildScribePrompt();
+                            const status = e.byId("sceneDownloadStatus");
+                            if (status) status.textContent = "Presentation updated (" + (isDramatized ? "Dramatized" : "Narrated") + ").";
+                        }
+                    }
+                }
+            }
+            window.__sxSyncScribePresentation = syncPresentation;
+            document.querySelectorAll('input[name="scribePresentation"]').forEach(r => {
+                r.addEventListener("change", () => {
+                    if (!r.checked) return;
+                    const isDramatized = "dramatized" === r.value;
+                    try { localStorage.setItem("sx_scribe_labelled_output", isDramatized ? "1" : "0"); } catch (_) { __sxErrLog("05-compatibility:presentation-save", _); }
+                    syncPresentation(!0);
+                });
+            });
+            syncPresentation(!1);
+        })(),
         sxWirePhaseToggles("scribe"), sxWirePhaseToggles("setter"),
         e.byId("setterSetup") && e.byId("setterSetup").addEventListener("input", ev => {
             const ids = String(e.byId("negotiationDialog")?.dataset.participants || "").split(",").filter(Boolean);

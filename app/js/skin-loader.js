@@ -1102,18 +1102,83 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     setScribePanel(window.__SX_SCRIBE);
   }
 
+  var DEFAULT_DETAILS_CHIPS = {
+    discussionScribe: [
+      { label: "Exploratory campfire", text: "Write this as an exploratory campfire conversation: curious and unhurried, nobody has to win, and interesting threads are worth following." },
+      { label: "Socratic inquiry", text: "Write this as Socratic inquiry: the voices proceed by questions, define their terms before arguing them, and test each claim against its strongest counterexample." },
+      { label: "Structured indaba", text: "Write this as a structured indaba: steelman every voice in its own terms before any reply, and name disagreements precisely rather than smoothing them over." },
+      { label: "Asymmetry of stakes", text: "Keep the asymmetry of stakes in view: some voices are arguing about their own standing or safety, not an abstract question, and that deserves weight." }
+    ],
+    moderationSetter: [
+      { label: "Exploratory campfire", text: "Frame this as an exploratory campfire conversation: curious and unhurried, nobody has to win, and interesting threads are worth following." },
+      { label: "Socratic inquiry", text: "Frame this as Socratic inquiry: proceed by questions, define the key terms before arguing them, and test each claim against its strongest counterexample." },
+      { label: "Structured indaba", text: "Frame this as a structured indaba: every position is steelmanned in its holders' own terms before any response, and disagreements are named precisely rather than smoothed over." },
+      { label: "Asymmetry of stakes", text: "Keep the asymmetry of stakes in view: some participants are arguing about their own standing or safety, not an abstract question, and that deserves weight." }
+    ],
+    sexScribe: [
+      { label: "Cabin trip", text: "Setting: a rainy weekend cabin trip \u2014 nowhere to go, nothing to rush." },
+      { label: "Slow build", text: "A slow build: stretch the anticipation across the whole story." },
+      { label: "Teasing & denial", text: "Focus on teasing and denial: build, edge, and make them wait." }
+    ],
+    sexSetter: [
+      { label: "Slow build", text: "A slow build: take time warming up and let anticipation do the work; don't rush to the main event." },
+      { label: "Teasing & denial", text: "Focus on teasing and denial: build arousal, edge it, and make them wait." },
+      { label: "At home", text: "Setting: at home, unhurried, with nowhere to be afterwards." },
+      { label: "Gentle finish", text: "End with quiet cuddling and aftercare, winding down slowly." }
+    ],
+    danceScribe: [
+      { label: "Slow start", text: "A slow start at a milonga: ease into the night and don't peak early." },
+      { label: "One perfect tanda", text: "Build toward one perfect tanda \u2014 the set the whole night is remembered by." },
+      { label: "Home by midnight", text: "Home by midnight: a short, sweet night with no after-party drift." }
+    ],
+    danceSetter: [
+      { label: "Beginner-friendly", text: "A beginner-friendly social: a welcoming floor and patient partners, nothing intimidating." },
+      { label: "Mostly swing", text: "Mostly swing tonight: keep the music and the dances in that pocket." },
+      { label: "No aerials", text: "No aerials or lifts: keep the dancing grounded." }
+    ]
+  };
+
+  function normalizeDetailsChips(chips) {
+    if (!Array.isArray(chips)) return [];
+    var out = [];
+    chips.forEach(function (c) {
+      if (typeof c === "string") {
+        var s = c.trim();
+        if (s) out.push({ label: s, text: s });
+      } else if (c && c.label && c.text) {
+        out.push({ label: String(c.label), text: String(c.text) });
+      }
+    });
+    return out;
+  }
+
+  function resolveDetailsChips(panelChips, surface, isDiscussionOrMod) {
+    var explicit = normalizeDetailsChips(panelChips);
+    if (explicit.length) return explicit;
+    if (isDiscussionOrMod) {
+      return surface === "setter" ? DEFAULT_DETAILS_CHIPS.moderationSetter : DEFAULT_DETAILS_CHIPS.discussionScribe;
+    }
+    var active = String(window.__SX_ACTIVE_SKIN || "").toLowerCase();
+    if (active === "dancecapades") {
+      return surface === "setter" ? DEFAULT_DETAILS_CHIPS.danceSetter : DEFAULT_DETAILS_CHIPS.danceScribe;
+    }
+    return surface === "setter" ? DEFAULT_DETAILS_CHIPS.sexSetter : DEFAULT_DETAILS_CHIPS.sexScribe;
+  }
+
   function renderDetailsChips(boxId, textareaId, chips) {
     /* One-tap framing chips above a details box (Gemini's proposal,
        owner-dispatched 2026-11-30). The active skin supplies the
-       presets as panel.detailsChips label/text pairs; a tap APPENDS
-       the chip's text to the textarea (or sets it when empty), where
-       it stays fully editable and flows through the existing details
-       wiring. No tap, no change: the textarea keeps exactly what the
-       user typed. A skin with no detailsChips renders no chips. */
+       presets as panel.detailsChips label/text pairs (or plain
+       strings), falling back to genre-appropriate defaults so a
+       skin sync never leaves the details box chip-less. A tap
+       APPENDS the chip's text to the textarea (or sets it when
+       empty), where it stays fully editable and flows through the
+       existing details wiring. No tap, no change: the textarea keeps
+       exactly what the user typed. */
     var box = document.getElementById(boxId), area = document.getElementById(textareaId);
     if (!box || !area) return;
     box.innerHTML = "";
-    var list = Array.isArray(chips) ? chips.filter(function (c) { return c && c.label && c.text; }) : [];
+    var list = normalizeDetailsChips(chips);
     if (!list.length) { box.hidden = true; return; }
     list.forEach(function (c) {
       var b = document.createElement("button");
@@ -1202,8 +1267,12 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     text(intro, p ? (isMulti && p.introMulti ? p.introMulti : p.introSingle || o.intro) : o.intro);
     if (detailsLabel) detailsLabel.innerHTML = isDiscussion ? "Discussion details <small>Optional</small>" : o.detailsLabel;
     if (details) details.placeholder = isDiscussion && p && p.detailsPlaceholder ? p.detailsPlaceholder : o.detailsPlaceholder;
-    renderDetailsChips("scribeDetailsChips", "scribeDetails", p && p.detailsChips);
+    renderDetailsChips("scribeDetailsChips", "scribeDetails", resolveDetailsChips(p && p.detailsChips, "scribe", isDiscussion));
     text(detailsHelp, isDiscussion && p && p.detailsHelp ? p.detailsHelp : o.detailsHelp);
+    var presHelp = el("scribePresentationHelp");
+    if (presHelp) presHelp.textContent = isDiscussion
+      ? "Narrated writes continuous prose in one narrator voice. Dramatized uses speaker-labelled turns (NARRATOR + cast) for recorded positions, with narrator-led research."
+      : "Narrated writes continuous story prose. Dramatized uses speaker-labelled turns (NARRATOR + cast) for multi-voice narration.";
     text(lengthHelp, isDiscussion && p && p.lengthHelp ? p.lengthHelp : o.lengthHelp);
     text(summary, isDiscussion && p && p.summary ? p.summary : o.summary);
     text(phasesLegend, isDiscussion && ph && ph.legend ? ph.legend : o.phasesLegend);
@@ -1339,7 +1408,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     var html = function (node, value) { if (node) node.innerHTML = value; };
     if (detailsLabel) detailsLabel.innerHTML = isModeration && p && p.detailsLabel ? p.detailsLabel : o.detailsLabel;
     if (details) details.placeholder = isModeration && p && p.detailsPlaceholder ? p.detailsPlaceholder : o.detailsPlaceholder;
-    renderDetailsChips("setterDetailsChips", "setterDetails", p && p.detailsChips);
+    renderDetailsChips("setterDetailsChips", "setterDetails", resolveDetailsChips(p && p.detailsChips, "setter", isModeration));
     text(detailsHelp, isModeration && p && p.detailsHelp ? p.detailsHelp : o.detailsHelp);
     text(playGuideLegend, isModeration && p && p.playGuideLegend ? p.playGuideLegend : o.playGuideLegend);
     text(playGuideHelp, isModeration && p && p.playGuideHelp ? p.playGuideHelp : o.playGuideHelp);
