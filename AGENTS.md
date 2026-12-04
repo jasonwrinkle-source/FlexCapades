@@ -11,7 +11,7 @@ This file points any AI coding agent working in this repository to the collabora
 
 ## Shared inbox protocol
 
-- `docs/collaboration/INBOX/` holds one file per collaborator (ChatGPT.md, Clawdia.md, YoBiche.md, Grok.md, Gemini.md).
+- `docs/collaboration/INBOX/` holds one file per collaborator (Chatterine.md, Clawdia.md, YoBiche.md, Nole.md, gRokelle.md, Gemineigh.md).
 - At session start, fetch current repository state and check your inbox; review relevant contributions; answer outstanding questions or acknowledge blockers.
 - Address new questions to the recipient's inbox file with a unique ID, sender, date, status and links; mark answered with a response link.
 - Check again before ending a work session where practical.
