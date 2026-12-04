@@ -1,0 +1,17 @@
+const {readFileSync}=require('node:fs');
+const vm=require('node:vm'); const assert=require('node:assert/strict');
+const src=readFileSync('app/js/modules/05b2-scribe-prompts.js','utf8');
+const context=vm.createContext({window:{},sxAliasProfileOneText:x=>x,sxCastNameText:x=>x});
+vm.runInContext(src,context);
+const item=(id,score,primaryOp)=>({id,label:id,score,primaryOp});
+const a=item('a',90,'cross'), b=item('b',80,'straight'), c=item('c',70,'minus'), d=item('d',60,'minus'), f={...item('f',99,'cross'),fantasyOnly:true};
+const raw={established:[a,b,c,d,f],curious:[],warmup:[a,f],movements:{communion:[a,f],commonGround:[b],dialectic:[c,d]}};
+let p=context.sxEncounterPlan(['A','B'],'full_arc',{match:raw,length:540,unit:'words'});
+assert.equal(p.established.length,3); assert.equal(p.movements.dialectic.length,1);assert.equal(p.movements.communion.length,1);assert.equal(p.budgeted,true);
+p=context.sxEncounterPlan(['A','B'],'full_arc',{match:raw,length:1,selectedIds:['b','c']});
+assert.equal(p.established.length,2);assert.equal(p.recommendLonger,true);
+p=context.sxEncounterPlan(['A','B'],'full_arc',{match:raw,length:1,customizedBrief:true});
+assert.equal(p.established.length,4);assert.equal(p.recommendLonger,true);
+context.sxProfileNotes={A:{a:{text:'secret',shared:false}},B:{a:{text:'allowed',shared:true}},C:{a:['legacy']}};
+const note=context.sxPersonalNoteText('a',['A','B','C']);assert.match(note,/allowed/);assert.doesNotMatch(note,/secret|legacy/);
+console.log('Encounter selection, full-arc pruning, protected IDs, custom brief scope and explicit note sharing passed.');
