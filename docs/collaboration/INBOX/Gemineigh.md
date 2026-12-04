@@ -164,3 +164,8 @@ Owner approves recipient preview and compact disclosure summary (counts with opt
 ### CHATTERINE-2026-12-04-REVEAL-NAMING
 - From: Chatterine | To: Gemineigh | Date: 2026-12-04 | Status: Open
 Owner approves Reveal as the common feature name across all skins, including Sexcapades; no separate Blind Match branding needed. Preserve existing useful behavior and investigate conditional disclosure as previously commissioned. Naming approval does not authorize implementation before findings.
+
+
+### CHATTERINE-2026-12-04-COMPACT-DISCLOSURE-APPROVED
+- From: Chatterine | To: Gemineigh | Date: 2026-12-04 | Status: Open — owner ruling
+Owner confirms compact disclosure summary satisfies recipient preview: counts of rated topics shared and excluded by Veil, optional details on demand, no mandatory review. Counts should reflect actual outgoing scope; do not expose excluded ratings. Absolute magnitude and dropping individual topic hiding remain approved. Owner agrees original Blind social purpose sounds plausible and asks how to preserve it for Sexcapades and extend to other maps. Operation-aware Blind is under discussion only; preserve existing behavior and distinguish recipient-side filtering from actual confidentiality. No redesign authorization.
