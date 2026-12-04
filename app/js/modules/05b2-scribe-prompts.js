@@ -173,7 +173,7 @@
             const est = (raw.established || []).filter(x => !x.fantasyOnly);
             const cur = (raw.curious || []).filter(x => !x.fantasyOnly);
             const unit = String(options.unit || "paragraphs");
-            const amount = Number(options.length) || 5;
+            const amount = Number(String(options.length || "5").match(/\d+(?:\.\d+)?/)?.[0]) || 5;
             const words = amount * ({words:1, paragraphs:150, pages:450, minutes:140, chapters:900}[unit] || 150);
             const capacity = Math.max(1, Math.floor(words / (options.detail === "detailed" ? 240 : 180)));
             const ranked = est.concat(cur).sort((a,b) => b.score-a.score);
@@ -199,8 +199,19 @@
                 recommendLonger:selected.size > capacity, unavailableSelected:[...chosen].filter(id=>!selected.has(id))};
         }
         function sxEncounterTopicText(item, ids) {
+            const voices = ids.map(id => {
+                let stance;
+                try { stance = sxDecodeTopicStance(item.id, id); } catch (_) { return ""; }
+                const shape = stance.shape || {};
+                const keys = Array.isArray(shape.poleKeys) && shape.poleKeys.length ? shape.poleKeys : shape.keys || [];
+                const fields = obj => keys.filter(k => obj && typeof obj[k] === "number" && Number.isFinite(obj[k]))
+                    .map(k => [k, obj[k]]);
+                const rec = fields(stance.receptivity);
+                const adv = fields(stance.advocacy);
+                return `${sxCastNameText(id)}: advocacy ${adv.length ? JSON.stringify(adv) : "see recorded stance detail"}; receptivity ${rec.length ? JSON.stringify(rec) : "unrecorded"}`;
+            }).filter(Boolean);
             return [`TOPIC: ${item.label} [${item.id}]`, `RECORDED VOICES / ENGINE RELATION: ${sxAliasProfileOneText(item.detail || "")}`,
-                sxTopicResearchText(item.id, ids) || "RESEARCH CONTEXT: unavailable.",
+                ...voices, sxTopicResearchText(item.id, ids) || "RESEARCH CONTEXT: unavailable.",
                 sxPersonalNoteText(item.id, ids) || "PERSONAL REASONS: none authorized for this prompt."].join("\n");
         }
         function sxBudgetPromptMatchData(data) {
@@ -557,7 +568,7 @@
             const research = (typeof window !== "undefined" && typeof window.__SX_RESEARCH_FOR_TOPIC === "function") ? window.__SX_RESEARCH_FOR_TOPIC(topicId) : null;
             if (!research || "object" !== typeof research) return "";
             const w = (typeof sxWidgetConfig === "function") ? sxWidgetConfig(topicId) : null;
-            if (!w || !Array.isArray(w.keys) || w.single) return "";
+            if (!w || !Array.isArray(w.keys)) return "";
             const seen = new Set(), poleKeys = [], polarity = {};
             const addKey = (k, pole) => {
                 if (!k || !research[k]) return;
@@ -575,7 +586,7 @@
                     else if (pk[1]) addKey(pk[1], "recorded");
                     return;
                 }
-                w.keys.filter(k => "give" !== k && "receive" !== k).forEach(k => {
+                w.keys.forEach(k => {
                     if (!s[k + "Known"]) return;
                     const v = Number(s[k]) || 0;
                     if (v > 20) addKey(k, "affirmed");
@@ -592,9 +603,10 @@
                     : "mixed" === polarity[k]
                     ? "Context for a pole one voice affirms and another rejects, not either voice's own reason"
                     : "Possible explanations, not a participant's own reason";
-                let text = `${frame}: "${label}" — Reasons: ${r.reasons}`;
+                let text = `${frame}: "${label}" — Reasons: ${r.reasons || "not supplied"}`;
                 const stat = r.statistic ? String(r.statistic).trim() : "";
                 if (stat && "No reliable statistic found." !== stat && !/^No reliable statistic/i.test(stat)) text += ` Statistic: ${stat}`;
+                if (r.source) text += ` Source as supplied: ${JSON.stringify(r.source)}`;
                 if (r.move) text += ` What would move a holder: ${r.move}`;
                 return text;
             });
@@ -603,9 +615,8 @@
         // Personal notes in Scribe/Setter prompts (2026-11-30, Gap 1):
         // a participant's own written reason for a topic, quoted
         // verbatim and attributed, alongside the archetype research.
-        // A note is read unless it is explicitly flagged private
-        // (note.shared === false); a missing flag means shared
-        // (owner's ruling: shared by default). Notes are stored as
+        // Owner ruling 2026-12-03 supersedes the old shared-by-default
+        // behavior: an explicit sharing flag is required. Notes are stored as
         // tt[profileId][topicId] = [text] (02j/03e1a), so the value
         // is an array; a string or a {text, shared} object is also
         // accepted. Returns "" when no cast profile has a readable
