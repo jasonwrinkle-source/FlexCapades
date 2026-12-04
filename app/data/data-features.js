@@ -1159,14 +1159,16 @@ __sxInit(function initScribeGeminiBYOK() {
       }, 120000);
 
       var isDisc = Boolean(window.__SX_SCRIBE && "discussion" === window.__SX_SCRIBE.genre);
+      var indabaCopy = window.__SX_INDABA_COPY || null;
       var systemPrompt = isDisc
-        ? "You are an expert essayist, philosopher, and analytical discussion moderator specializing in deeply thoughtful, balanced, and intellectually rigorous discourse between differing viewpoints."
+        ? (indabaCopy && indabaCopy.system ? indabaCopy.system : "You are Scribe, a writer of exemplary indabas: meetings of distinct perspectives toward understanding. Write for a listener who wants to discover what makes these perspectives intelligible to one another. Your work is an imagined exploration grounded in supplied profiles, not a transcript or a prediction of what real people will say. Intellectual fidelity and human readability are equally essential. Do not manufacture movement, consensus, evidence or personal motives.")
         : "You are an expert creative writer specializing in rich, consensual, descriptive adult fiction and Literotica-style narratives.";
 
       var scribeBudget = scribeTokenBudget(prompt);
       var fullPrompt = prompt + (isDisc
-        ? ("\n\nWrite the complete, comprehensive, and intellectually rigorous discussion now as plain text. Return ONLY plain text prose: do NOT generate code, Python scripts, ReportLab commands, or meta commentary." +
-           "\n\nTarget length: approximately " + scribeBudget.text + " (around " + scribeBudget.words + " words total). Each paragraph must be rich, substantive, and fully developed across multiple sentences, thoroughly examining the principles, objections, and implications. Do not output brief or one-sentence paragraphs. Do not stop early: keep writing until the full target length is reached.")
+        ? (indabaCopy && typeof indabaCopy.byok === "function"
+            ? indabaCopy.byok(scribeBudget)
+            : ("\n\nWrite the finished indaba now, in the requested output format. Aim for " + (scribeBudget.text || "the supplied length budget") + "; prioritize fidelity, coverage and natural pacing over exact paragraph count. No code, file output or meta commentary. Keep speaker labels if requested."))
         : ("\n\nWrite the complete, immersive narrative scene now as plain text, strictly honoring all character roles, boundaries, and pacing detailed above. Return ONLY plain text prose: do NOT generate code, Python scripts, ReportLab commands, or PDF/file outputs." +
            "\n\nTarget length: " + scribeBudget.text + ". Do not stop early: keep writing until the full target length is reached."));
 
