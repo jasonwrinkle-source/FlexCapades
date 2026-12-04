@@ -114,12 +114,16 @@ __sxInit(function initScribeGeminiBYOK() {
   if (genStoryBtn) {
     var privateBtn = document.createElement("button");
     privateBtn.type = "button";
+    privateBtn.id = "scribePrivateIndabaBtn";
+    privateBtn.className = genStoryBtn.className || "btn-secondary";
+    privateBtn.style.marginLeft = "8px";
     privateBtn.textContent = "Private Internal Indaba";
     genStoryBtn.insertAdjacentElement("afterend", privateBtn);
     function syncPrivateButton() {
       privateBtn.hidden = !(window.__SX_SCRIBE && window.__SX_SCRIBE.genre === "discussion" &&
         typeof window.__sxPrivateIndabaInput === "function" && window.__sxPrivateIndabaInput());
     }
+    window.__sxSyncPrivateIndabaButton = syncPrivateButton;
     document.getElementById("generateScribePrompt")?.addEventListener("click", syncPrivateButton);
     syncPrivateButton();
     privateBtn.addEventListener("click", async function() {
@@ -127,15 +131,21 @@ __sxInit(function initScribeGeminiBYOK() {
       var prompt = String(document.getElementById("scenePromptText")?.value || "").trim();
       if (!input || !prompt) return;
       var prov = getActiveProvider();
-      if (!confirm("Private Internal Indaba for " + input.profileName + ". Confirm this is your own profile or you have its owner's explicit permission. The selected private notes and prompt will be sent to " + prov + " under that provider's data policy. The result stays in a separate temporary viewer; do not share it without permission. Continue?")) return;
+      var noteCount = Array.isArray(input.notes) ? input.notes.length : 0;
+      if (!confirm("Private Internal Indaba for " + input.profileName + " (" + noteCount + " private note" + (noteCount === 1 ? "" : "s") + " in selected scope). Confirm this is your own profile or you have its owner's explicit permission. The selected private notes and prompt will be sent to " + prov + " under that provider's data policy. The result stays in a separate temporary viewer and is cleared on close; do not share it without permission. Continue?")) return;
       var apiKey = await core.resolveApiKey(keyInput, prov);
       if (!apiKey) await core.sxBrokerStatus();
       if (!apiKey && !core.brokerHasKey(prov)) { alert("Set up your AI key first."); return; }
       var model = modelSelect?.value || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : prov === "anthropic" ? "claude-sonnet-5-5" : "gemini-flash-latest");
       var dialog = document.createElement("dialog"), heading = document.createElement("h3"), output = document.createElement("textarea"), status = document.createElement("p"), close = document.createElement("button");
+      dialog.id = "privateInternalIndabaDialog";
+      dialog.style.cssText = "max-width:720px;width:min(92vw,720px);padding:18px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;";
       heading.textContent = "Private Internal Indaba — not for sharing";
-      output.readOnly = true; output.rows = 16; output.style.width = "100%";
-      close.type = "button"; close.textContent = "Close and clear";
+      heading.style.marginTop = "0";
+      output.readOnly = true; output.rows = 16; output.style.cssText = "width:100%;box-sizing:border-box;background:#020617;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:10px;";
+      status.style.cssText = "font-size:13px;color:#94a3b8;";
+      close.type = "button"; close.textContent = "Close and clear"; close.className = genStoryBtn.className || "";
+      close.style.marginTop = "10px";
       dialog.append(heading,status,output,close); document.body.append(dialog);
       var abort = new AbortController();
       var cleanup = function() { abort.abort(); output.value = ""; dialog.remove(); privateBtn.disabled = false; };

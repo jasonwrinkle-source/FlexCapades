@@ -299,10 +299,10 @@
                 const t = r(e);
                 t && (c[t] = !0);
             });
-            const d = {};
+            const d = {}, dShared = {};
             return (e.t || []).forEach(e => {
                 const t = r(e[0]);
-                t && (d[t] = [ String(e[1] || "") ]);
+                t && (d[t] = [ String(e[1] || "") ], dShared[t] = !0);
             }), {
                 app: "sexcapades",
                 version: 17,
@@ -327,6 +327,7 @@
                 fantasyOnly: l,
                 alreadyTried: c,
                 notes: d,
+                noteShared: dShared,
                 importedChildren: i
             };
         }
@@ -599,7 +600,7 @@
                 fantasyOnly: s,
                 alreadyTried: l,
                 notes: includePrivate ? c : sharedNotes,
-                ...(includePrivate ? { noteShared: sharedFlags } : {}),
+                noteShared: includePrivate ? sharedFlags : Object.fromEntries(Object.keys(sharedNotes).map(k => [ k, true ])),
                 importedChildren: d,
                 droppedKeys: (droppedKeyRecords[e] || []).slice(),
                 importAttention: sxCollectImportAttention(e, t),

@@ -204,8 +204,12 @@
                 try { stance = sxDecodeTopicStance(item.id, id); } catch (_) { return ""; }
                 const shape = stance.shape || {};
                 const keys = Array.isArray(shape.poleKeys) && shape.poleKeys.length ? shape.poleKeys : shape.keys || [];
-                const fields = obj => keys.filter(k => obj && typeof obj[k] === "number" && Number.isFinite(obj[k]))
-                    .map(k => [k, obj[k]]);
+                const fields = obj => {
+                    if (!obj || typeof obj !== "object") return [];
+                    const out = keys.filter(k => typeof obj[k] === "number" && Number.isFinite(obj[k])).map(k => [k, obj[k]]);
+                    if (!out.length && typeof obj.line === "number" && Number.isFinite(obj.line)) out.push(["line", obj.line]);
+                    return out;
+                };
                 const rec = fields(stance.receptivity);
                 const adv = fields(stance.advocacy);
                 return `${sxCastNameText(id)}: advocacy ${adv.length ? JSON.stringify(adv) : "see recorded stance detail"}; receptivity ${rec.length ? JSON.stringify(rec) : "unrecorded"}`;

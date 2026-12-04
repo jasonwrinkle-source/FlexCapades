@@ -270,7 +270,7 @@
             const sh = document.createElement("span");
             sh.className = "outline-note-share";
             const cb = document.createElement("input");
-            cb.type = "checkbox", cb.checked = !0, cb.dataset.outlineNoteShared = "", cb.setAttribute("aria-label", "Share this note");
+            cb.type = "checkbox", cb.checked = !1, cb.dataset.outlineNoteShared = "", cb.setAttribute("aria-label", "Share this note");
             const cl = document.createElement("span");
             cl.textContent = "Share this note";
             sh.append(cb, cl);

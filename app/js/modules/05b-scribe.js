@@ -861,6 +861,7 @@
 
         function sxBuildScribePrompt(precomputed) {
             scribePrivateScope = null;
+            if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
             if (!vt[scribeLeadId]) return;
             const requestedCastIds = scribeCastIds.filter(e => vt[e]), castIds = requestedCastIds.length ? requestedCastIds : [ scribeLeadId ], isSingle = 1 === castIds.length;
             // Missing gender/orientation is handled neutrally downstream
@@ -876,15 +877,19 @@
             });
             const promptMatchData = isStory && sxScribeIsDiscussion() ? sxEncounterPlan(castIds, scribeOperation, {match:filteredMatchData, length:scribeLengthValue, unit:scribeLengthUnit, detail:scribeDetailLevel, customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()), selectedIds: scribeEncounterHandoff?.topicIds || Array.from(e.byId("scribeEncounterScope")?.querySelectorAll("input:checked") || [], x=>x.value), exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)}) : sxBudgetPromptMatchData(filteredMatchData);
             if (promptMatchData.unavailableSelected?.length) {
-                e.byId("sceneAvailability").textContent = "The customized encounter contains topics no longer eligible. Return to Scene Setter and revise the plan before generating.";
+                e.byId("sceneAvailability").textContent = scribeEncounterHandoff ? "The customized encounter contains topics no longer eligible. Return to Scene Setter and revise the plan before generating." : "One or more selected topics are no longer eligible. Refresh your topic selection before generating.";
                 e.byId("scenePromptText").value = ""; scribePromptCache = ""; scribePrivateScope = null;
+                if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
                 e.byId("sceneBrief").hidden = true; return;
             }
-            scribePrivateScope = isSingle && isStory && sxScribeIsDiscussion() ? {profileId:castIds[0], topicIds:promptMatchData.established.concat(promptMatchData.curious).map(x=>x.id)} : null;
             const allowedPromptIds = new Set([ ...promptMatchData.established.map(e => e.id), ...promptMatchData.curious.map(e => e.id) ]);
             const fantasyTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.fantasyOnly && allowedPromptIds.has(e.id)), triedTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.alreadyTried && (isStory || !e.fantasyOnly) && allowedPromptIds.has(e.id));
             if (!(promptMatchData.established.length + promptMatchData.curious.length)) return e.byId("sceneAvailability").textContent = sxScribeIsDiscussion() ? "No strong or mild stances are recorded yet." : !isStory && fantasyTopics.length ? "Only fantasy-only topics are available. Add a real-world interest before creating a practical play guide." : "No favorites, positive interests, or curious ratings are available yet.",
+            e.byId("scenePromptText").value = "", scribePromptCache = "", scribePrivateScope = null,
+            (typeof window.__sxSyncPrivateIndabaButton === "function" && window.__sxSyncPrivateIndabaButton()),
             void (e.byId("sceneBrief").hidden = !0);
+            scribePrivateScope = isSingle && isStory && sxScribeIsDiscussion() ? {profileId:castIds[0], topicIds:promptMatchData.established.concat(promptMatchData.curious).map(x=>x.id)} : null;
+            if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
             const establishedKindLabel = isSingle ? "favorite / interest" : "compatible interest", castSummary = castIds.map(e => `${sxCastNameText(e)} · ${sxGenderLabelsText(rt[e]) || "gender unspecified"} · ${sxOrientationLabelsText(ot[e]) || "orientation unspecified"}`).join(" + "), castNames = castIds.map(e => sxCastNameText(e) + sxCounterpointSuffix(e)), castNameList = castNames.length < 2 ? castNames[0] : 2 === castNames.length ? castNames.join(" and ") : `${castNames.slice(0, -1).join(", ")}, and ${castNames[castNames.length - 1]}`, targetInfo = sxScribeTargetInfo(scribeTarget), targetDisplayName = targetInfo.displayName;
             const promptCtx = { castIds, isSingle, isStory, leadName, castNames, castNameList, castSummary, establishedKindLabel, targetInfo, targetDisplayName, roleDynamics, roleDynamicText, fantasyTopics, triedTopics, promptMatchData, sections: null };
             sxRenderScribeBrief(promptCtx);

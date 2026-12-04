@@ -79,6 +79,7 @@
         }
         function sxOpenScribeChoice(t, handoff = null) {
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
+            if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
             if (!handoff) { const field = e.byId("scribeGuideBrief"); if (field) { field.value = ""; delete field.dataset.origin; } }
             const i = t[0];
             if (!i || !vt[i]) return;
@@ -651,8 +652,7 @@
                 const genBtn = e.byId("generateScribePrompt");
                 if (genBtn) genBtn.textContent = "Prompt";
                 const briefEl = e.byId("sceneBrief");
-                if (briefEl) {
-                    briefEl.hidden = !1;
+                if (briefEl && !briefEl.hidden) {
                     try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("05-compatibility:583", _); }
                 }
             }("porn", sxScribeIsDiscussion() ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok"));
@@ -660,7 +660,16 @@
         document.querySelectorAll('input[name="scribeOperation"]').forEach(r => {
             r.addEventListener("change", () => {
                 if (r.checked) {
+                    if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && scribeEncounterHandoff.operation !== r.value) {
+                        const prev = document.querySelector(`input[name="scribeOperation"][value="${scribeEncounterHandoff.operation}"]`);
+                        if (prev) prev.checked = !0;
+                        scribeOperation = scribeEncounterHandoff.operation;
+                        alert("The imported encounter was planned for a different operation. Return to Scene Setter or open direct Scribe to change it.");
+                        return;
+                    }
                     scribeOperation = r.value;
+                    const scope = e.byId("scribeEncounterScope");
+                    if (scope && !scope.hidden && !scope.open) scope.querySelectorAll("label,p").forEach(x => x.remove());
                     const opHelp = e.byId("scribeOperationHelp");
                     opHelp && (opHelp.textContent = sxOperationExpectationText(scribeOperation, (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]).length));
                     const briefEl = e.byId("sceneBrief");

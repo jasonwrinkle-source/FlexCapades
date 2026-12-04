@@ -335,7 +335,7 @@
         };
         function sxSetterOperationFraming(ids) {
             const op = sxSetterOperation(ids);
-            if (sxSetterIsModeration()) return sxIndabaOverlay(op, false);
+            if (sxSetterIsModeration()) return "";
             if (op === sxSetterOperationDefault()) return "";
             return {
                 cross: "OPERATION — COMMUNION (⋈): Build this plan around the connection between the participants: where their positions mesh, what each brings that complements the other, and the shared ground they already stand on. Differences are context, not the subject; name them only where they bear on the connection.",

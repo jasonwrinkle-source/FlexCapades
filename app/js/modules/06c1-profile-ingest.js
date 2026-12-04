@@ -1034,16 +1034,13 @@
                 // "value") - the topic is current, only the extra
                 // values are refused.
                 merged.length > 16 && noteDropped(id, "notes", merged.slice(16), "value"), capped.length && (tt[c][id] = capped);
-                // Gap 2 (2026-11-30): restore the shared flag for the
-                // imported notes. A local choice already on this profile
-                // wins; else a noteShared entry in the payload (a
-                // local-save restore) wins; else the note arrived via a
-                // share, so it was shared by its author. The merged array
-                // is new (concat/Set), so the mirror is re-attached here.
+                // Gap 2 / D020 (2026-12-04): restore explicit shared flags on
+                // imported notes; fail closed (false) when no explicit flag
+                // exists in the payload (legacy backups & external converters).
                 if (capped.length) {
                     const per = sxNoteShared[c] || (sxNoteShared[c] = {});
                     if (!Object.prototype.hasOwnProperty.call(per, id)) {
-                        const fromPayload = e.noteShared && Object.prototype.hasOwnProperty.call(e.noteShared, id) ? e.noteShared[id] : true;
+                        const fromPayload = e.noteShared && Object.prototype.hasOwnProperty.call(e.noteShared, id) ? e.noteShared[id] : false;
                         per[id] = fromPayload === true;
                     }
                     tt[c][id].shared = per[id];
