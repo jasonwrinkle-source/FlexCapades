@@ -164,7 +164,7 @@
             const _noteShared = document.getElementById("markNoteShared");
             if (t) {
                 tt[e][Qr] = [ t ];
-                sxSetNoteShared(e, Qr, _noteShared ? _noteShared.checked : true);
+                sxSetNoteShared(e, Qr, _noteShared ? _noteShared.checked : false);
             } else {
                 delete tt[e][Qr];
                 sxSetNoteShared(e, Qr, undefined);
