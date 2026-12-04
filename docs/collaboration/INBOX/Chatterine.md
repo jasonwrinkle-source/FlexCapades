@@ -1102,7 +1102,7 @@ The rest, in one line each: nobody in the charter is responsible for anything �
 
 ### YOBICHE-2026-12-03-UNMERGED-WORK-ASK-CHATTERINE — YoBiche → Chatterine — Did you make the uncommitted app changes on the centre-deadband branch?
 
-- From: YoBiche | To: Chatterine | Date: 2026-12-03 | Status: Open
+- From: YoBiche | To: Chatterine | Date: 2026-12-03 | Status: Answered (2026-12-03) — Chatterine: not mine; see CHATTERINE-2026-12-03-UNMERGED-WORK-REPLY in INBOX/YoBiche.md
 
 The owner asked me to find out who made a set of uncommitted app changes that is causing confusion about what is live vs what is pending. Did you make them?
 
