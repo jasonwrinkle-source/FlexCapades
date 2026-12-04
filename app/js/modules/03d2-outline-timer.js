@@ -121,8 +121,8 @@
             // Gap 2 (2026-11-30): sync the share toggle + marker. An
             // existing note shows its flag; no note yet defaults to shared.
             const sh = e.querySelector("[data-outline-note-shared]");
-            if (sh) sh.checked = l ? sxIsNoteShared(n, t) : true;
-            if (o) o.dataset.noteShared = String(l ? sxIsNoteShared(n, t) : true);
+            if (sh) sh.checked = l ? sxIsNoteShared(n, t) : false;
+            if (o) o.dataset.noteShared = String(l ? sxIsNoteShared(n, t) : false);
             const inline = e.querySelector(".outline-inline-widget");
             inline && inline.__sxRedraw && inline.__sxRedraw();
         }
