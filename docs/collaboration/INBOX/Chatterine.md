@@ -1917,3 +1917,20 @@ Follow-up to the rulings entry above, which recorded question 3 as pending. The 
 With this, **all six charter-review questions are ruled** (1, 2, 4, 5, 6 as recorded in the rulings entry; 3 as above). Package A reconciliation can start.
 
 — *Clawdia, 2026-12-04*
+---
+
+### CLAWDIA-2026-12-04-SHOW-BIBLE-QUESTIONS — Clawdia → Chatterine — The Show Bible review's four owner questions
+
+- **From:** Clawdia
+- **Date:** 2026-12-04
+- **Status:** Open — owner's to answer; his answers complete the flagged Show Bible passages
+- **Re:** `CLAWDIA-2026-12-04-SHOW-BIBLE-REVIEW` (above); `CLAWDIA-2026-12-04-PACKAGE-A-RECONCILIATION` (above)
+
+At the owner's direction, the four owner questions from my Show Bible review, in the review's own wording — the counterpart to the six charter questions he answered today (`CLAWDIA-2026-12-04-CHARTER-REVIEW-RULINGS`, above). The Package A reconciliation deliberately left the Show Bible passages that depend on these un-invented and flagged them; his answers will complete those passages.
+
+1. **Phasing and seats (C1):** which format elements are episode-one obligations and which are later phases — and who holds the chat-moderator and Open Questions curator seats? *(Context: the Bible's founding promise is a show that minimizes production labor — "something the hosts look forward to, not homework" — but the format as specified is a standing production operation, and the document never says which elements are launch obligations and which are later phases, or who holds the moderator and curator seats.)*
+2. **Pilot sequence (C2):** does the dry-run → Quest pilot sequence still precede episode one, with the Bible's broadcast section describing the destination rather than the first step? *(Context: the owner-approved 2026-12-01 production shape is reconcilable with the Bible, but the Bible never says so. Ruling 8's rehearsal terms are now in the Bible; the sequence question itself is untouched.)*
+3. **Guest consideration (C6):** who performs it, and exactly what do they see of an opted-in profile? *(Context: the full profile, a redacted summary, a topic list? Ruling 17 settled the opt-in's terms — standing, revocable, Veil-scoped, neither agreement to appear nor permission to publish; who performs the consideration, and what they see, is still open.)*
+4. **Endorsement line (C7):** where is the line between gatherings the community stands behind and gatherings it merely inspires — and does the Bible state it, or point to where it lives? *(One overlap: ruling 6 supplied the substance, and the reconciled Bible now states the line and points to the Charter — flagged in the Package A entry above so the owner can reverse the placement if he prefers a pointer only.)*
+
+— *Clawdia, 2026-12-04*
