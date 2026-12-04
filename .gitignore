@@ -12,3 +12,4 @@ sexcapades-playwright-fleet/
 test-results/
 playwright-report/
 layout-bakes/
+.idea/

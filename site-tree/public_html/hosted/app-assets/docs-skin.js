@@ -533,7 +533,7 @@
     "name": "Fastcapades",
     "brand": "Fast.Capades.IO",
     "desc": "the discipline of not eating",
-    "domain": "fast.capades.io",
+    "domain": "Fasting \u2014 Metabolic Health, Discipline & the Practice of Voluntary Abstinence",
     "about": "Fasting in practice and theory: religious observance, metabolic health, protocols, physiology debates, refeeding, and the interior and social life of voluntary abstention.",
     "aboutSummary": "Fasting in practice and theory: protocols, metabolic health, refeeding, and voluntary abstention.",
     "meter": "discipline",

@@ -34885,7 +34885,7 @@ var scribeLeadId = null, scribePartnerId = null, scribeCastIds = [];
                 return [ `${sxCastNameText(e)} — INDIVIDUAL PROFILE`, `- Within shared ground: ${o.map(l).join("; ") || "none recorded"}.`, `- Individual desires and differences: ${s.map(l).join("; ") || "none recorded"}.`, isDisc ? "- Use individual-only details for character texture, reactions, and dialogue—not as permission to add a position outside the authoritative shared ground." : "- Use individual-only details for character texture, reactions, dialogue, and negotiation—not as permission to add an activity outside the authoritative shared ground." ].join(" ");
             }).join("  ");
         }
-var sxNovelAiFields = null, scribeMode = "porn", scribeTarget = "grok", scribeCastKey = "", scribePromptCache = "", scribeLengthValue = "5", scribeLengthDisplay = "~5", scribeRequestText = "", scribeLengthUnit = "paragraphs", scribeDetailLevel = "balanced", scribeRigor = 4, scribeOperation = "cross", scribeGuideBriefText = "", scribeGuideBriefOrigin = "";
+var sxNovelAiFields = null, scribeMode = "porn", scribeTarget = "grok", scribeCastKey = "", scribePromptCache = "", scribeLengthValue = "5", scribeLengthDisplay = "~5", scribeRequestText = "", scribeLengthUnit = "paragraphs", scribeDetailLevel = "balanced", scribeRigor = 4, scribeOperation = "cross", scribeGuideBriefText = "", scribeGuideBriefOrigin = "", scribeCounterpoint = !1;
         // Mode resolution (refactor F5), stated plainly: the target list
         // mixes outside-AI targets (novelai, yobitch, strictai) with
         // tones (suggestive, explicit); anything unrecognized falls back
@@ -34983,6 +34983,45 @@ var sxScribeTargets = {
                 minus: `${minusName} (⊖) — built from the sharpest differences: each side in its strongest form, working toward understanding.`,
                 full_arc: "Full arc (⋈⊙⊖) — all three movements in sequence: connection, common ground, then the differences."
             }[op] || "";
+        }
+        // Counterpoint (2026-12-02, owner ruling): when on, the
+        // second cast member is the explicitly chosen counter-profile.
+        // The role rides the name wherever the cast is listed (dialog
+        // cast line, brief, prompt CAST line) so it is visible, not
+        // implied. It is a label only — Counterpoint is not a fifth
+        // operation; the four operations are unchanged.
+        function sxCounterpointSuffix(id) {
+            return scribeCounterpoint && scribePartnerId && id === scribePartnerId ? " (counter-profile)" : "";
+        }
+        function sxCounterpointCastText(ids) {
+            return ids.filter(e => vt[e]).map(e => sxCastNameText(e) + sxCounterpointSuffix(e)).join(" + ");
+        }
+        // Show the Counterpoint checkbox only for a two-profile
+        // cast (the only cast a counter-profile indaba can run on),
+        // on any skin — discussion and Sex alike (2026-12-02, owner
+        // ruling: unhide on Sex); otherwise hide it and switch the
+        // mode off. When reset is passed (dialog open) the box
+        // starts unchecked.
+        // Also rewrites the dialog cast line with the role label and
+        // wires the checkbox (property assignment, so re-wiring is
+        // idempotent and never stacks handlers).
+        function sxSyncCounterpointField(reset) {
+            const field = e.byId("scribeCounterpointField"), box = e.byId("scribeCounterpoint");
+            const ids = (scribeCastIds || []).filter(e => vt[e]);
+            const show = 2 === ids.length;
+            if (!show) scribeCounterpoint = !1;
+            if (field) field.hidden = !show;
+            if (box) {
+                if (reset) box.checked = !1;
+                if (reset) scribeCounterpoint = !1;
+                box.onchange = () => {
+                    scribeCounterpoint = !!box.checked;
+                    sxSyncCounterpointField(!1);
+                };
+            }
+            const text = sxCounterpointCastText(ids.length ? ids : [ scribeLeadId ]);
+            if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = text;
+            if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = text;
         }
         function sxScribeTargetInfo(target) {
             return sxScribeTargets[target] || sxScribeTargets.grok;
@@ -35133,7 +35172,7 @@ var sxScribeTargets = {
             const fantasyTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.fantasyOnly && allowedPromptIds.has(e.id)), triedTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.alreadyTried && (isStory || !e.fantasyOnly) && allowedPromptIds.has(e.id));
             if (!(promptMatchData.established.length + promptMatchData.curious.length)) return e.byId("sceneAvailability").textContent = sxScribeIsDiscussion() ? "No strong or mild stances are recorded yet." : !isStory && fantasyTopics.length ? "Only fantasy-only topics are available. Add a real-world interest before creating a practical play guide." : "No favorites, positive interests, or curious ratings are available yet.",
             void (e.byId("sceneBrief").hidden = !0);
-            const establishedKindLabel = isSingle ? "favorite / interest" : "compatible interest", castSummary = castIds.map(e => `${sxCastNameText(e)} · ${sxGenderLabelsText(rt[e]) || "gender unspecified"} · ${sxOrientationLabelsText(ot[e]) || "orientation unspecified"}`).join(" + "), castNames = castIds.map(e => sxCastNameText(e)), castNameList = castNames.length < 2 ? castNames[0] : 2 === castNames.length ? castNames.join(" and ") : `${castNames.slice(0, -1).join(", ")}, and ${castNames[castNames.length - 1]}`, targetInfo = sxScribeTargetInfo(scribeTarget), targetDisplayName = targetInfo.displayName;
+            const establishedKindLabel = isSingle ? "favorite / interest" : "compatible interest", castSummary = castIds.map(e => `${sxCastNameText(e)} · ${sxGenderLabelsText(rt[e]) || "gender unspecified"} · ${sxOrientationLabelsText(ot[e]) || "orientation unspecified"}`).join(" + "), castNames = castIds.map(e => sxCastNameText(e) + sxCounterpointSuffix(e)), castNameList = castNames.length < 2 ? castNames[0] : 2 === castNames.length ? castNames.join(" and ") : `${castNames.slice(0, -1).join(", ")}, and ${castNames[castNames.length - 1]}`, targetInfo = sxScribeTargetInfo(scribeTarget), targetDisplayName = targetInfo.displayName;
             const promptCtx = { castIds, isSingle, isStory, leadName, castNames, castNameList, castSummary, establishedKindLabel, targetInfo, targetDisplayName, roleDynamics, roleDynamicText, fantasyTopics, triedTopics, promptMatchData, sections: null };
             sxRenderScribeBrief(promptCtx);
             promptCtx.sections = sxScribeSharedSections(castIds, isSingle, isStory, roleDynamics, promptMatchData, fantasyTopics, triedTopics);
@@ -35205,6 +35244,10 @@ var sxScribeTargets = {
             }
 
             const counts = sxScribeCounts(precomputed, n, i);
+            // Counterpoint: keep the checkbox visible only for a
+            // two-profile discussion cast; no reset here (the refresh
+            // path must not wipe a choice the user already made).
+            if (typeof sxSyncCounterpointField === "function") sxSyncCounterpointField(!1);
             if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = counts.availability;
             if (e.byId("sceneBrief")) e.byId("sceneBrief").hidden = !0;
             // Draft ownership (writers refactor): the generated prompt
@@ -35408,6 +35451,14 @@ var sxScribeTargets = {
         // lines - everything the story and guide composers share. Pure
         // text assembly from the match data; no DOM writes.
         function sxScribeSharedSections(o, s, u, p, f, g, m) {
+            // Counterpoint (2026-12-02, owner ruling; unhidden on Sex
+            // 2026-12-02): the same one-line role statement as the
+            // discussion composer, for the story prompt. It rides in H
+            // (below) so every story target carries it; empty when off,
+            // and H spreads it only when non-empty, so the prompt is
+            // byte-identical without Counterpoint. The lead name is the
+            // first cast member, as in the discussion line.
+            const counterLine = scribeCounterpoint && !s && 2 === o.length ? `COUNTER-PROFILE: ${sxCastNameText(o[1])} is the explicitly chosen counter-profile to ${sxCastNameText(o[0])} — a selected alternative, not an opponent. Present its reasoning in its strongest form, on its own reasons, without caricature and without flattening it to a foil.` : "";
             const A = o.map(e => `- ${function(e) {
                 const t = sxNormalizeGenders(rt[e]), n = sxNormalizeOrientations(ot[e]), i = sxCastNameText(e), r = sxRoleLabelsText(st[e], ", "), a = sxPronounText(e), l = String(pz[e] || "").trim();
                 return `${i}: gender: ${t.length ? sxGenderLabelsText(t, " and ") : "unspecified"}; orientation: ${n.length ? sxOrientationLabelsText(n, " and ") : "unspecified"}${r ? `; roles: ${r}` : ""}. Pronouns for ${i}: ${a}. Do not infer anatomy from gender labels. Gender, orientation, and roles guide identity and partner-gender choices only.`;
@@ -35428,7 +35479,7 @@ var sxScribeTargets = {
                 excludeFantasy: !u
             }), B = [ D, R, O, s ? "" : sxIndividualProfileTexts(o, f, {
                 excludeFantasy: !u
-            }) ].filter(Boolean).join("  "), j = unitWord(scribeLengthValue, scribeLengthUnit), z = "concise" === scribeDetailLevel ? "Keep the document concise: short phase notes and only essential check-ins." : "detailed" === scribeDetailLevel ? "Use high detail: specific phase timing, transitions, role cues, check-ins, stop options, and aftercare steps." : "Use balanced detail: enough timing, transitions, role cues, check-ins, and aftercare to follow without over-scripting.", budgetNote = f && f.budgeted ? ` Prioritized the top ${M.length} established ${u ? "interests" : "activities"} and top ${I.length} curious topics for this ${scribeLengthValue}-${j} ${u ? "story" : "guide"} (selected by preference strength).` : "", q = !u ? `- Plan approximately ${scribeLengthValue} ${j}, with flexible phase pacing that adds up to that target while allowing check-ins, pauses, or stopping. ${z}${budgetNote}` : `- Target approximately ${scribeLengthValue} ${j} of story text. Return only the finished story directly as plain text. ${z}${budgetNote}`, H = [ "", `CAST, GENDER & SEXUALITY: ${A}${C}`, s ? "" : ` ${B}`, "", `RATED PREFERENCE DETAIL: ${F}`, "", `HARD-EXCLUDED LIMITS: ${_}`, u ? sxSexResearchBackgroundText(M.concat(I), o) : "" ];
+            }) ].filter(Boolean).join("  "), j = unitWord(scribeLengthValue, scribeLengthUnit), z = "concise" === scribeDetailLevel ? "Keep the document concise: short phase notes and only essential check-ins." : "detailed" === scribeDetailLevel ? "Use high detail: specific phase timing, transitions, role cues, check-ins, stop options, and aftercare steps." : "Use balanced detail: enough timing, transitions, role cues, check-ins, and aftercare to follow without over-scripting.", budgetNote = f && f.budgeted ? ` Prioritized the top ${M.length} established ${u ? "interests" : "activities"} and top ${I.length} curious topics for this ${scribeLengthValue}-${j} ${u ? "story" : "guide"} (selected by preference strength).` : "", q = !u ? `- Plan approximately ${scribeLengthValue} ${j}, with flexible phase pacing that adds up to that target while allowing check-ins, pauses, or stopping. ${z}${budgetNote}` : `- Target approximately ${scribeLengthValue} ${j} of story text. Return only the finished story directly as plain text. ${z}${budgetNote}`, H = [ "", `CAST, GENDER & SEXUALITY: ${A}${C}`, ...(counterLine ? [ counterLine ] : []), s ? "" : ` ${B}`, "", `RATED PREFERENCE DETAIL: ${F}`, "", `HARD-EXCLUDED LIMITS: ${_}`, u ? sxSexResearchBackgroundText(M.concat(I), o) : "" ];
             return { A: A, C: C, M: M, I: I, F: F, _: _, D: D, R: R, O: O, B: B, j: j, q: q, H: H };
         }
         // Story composer (refactor F1): assembles the story-mode
@@ -35976,11 +36027,18 @@ var sxScribeTargets = {
             const budgetLine = f && f.budgeted ? `- Focused scope: prioritized the top ${M.length} established stances and top ${I.length} mild stances for this ${scribeLengthValue}-${unitWord(scribeLengthValue, scribeLengthUnit)} discussion (selected by conviction strength).` : "";
             const estWords = "paragraphs" === scribeLengthUnit ? Math.round((Number(String(scribeLengthValue).match(/\d+/)?.[0]) || 5) * 150) : null;
             const lengthLine = `- Target approximately ${scribeLengthValue} ${j}${estWords ? ` (around ${estWords} words total; each paragraph must be a substantive, fully developed paragraph of multiple sentences, never a brief or one-sentence paragraph)` : ""} of discussion text. Return only the finished discussion directly as plain text. ${"concise" === scribeDetailLevel ? "Keep the discussion concise: short sections and only the essential arguments." : "detailed" === scribeDetailLevel ? "Use high detail: full arguments, objections, and replies." : "Use balanced detail: enough argument and reply to follow without over-writing."}`;
+            // Counterpoint (2026-12-02, owner ruling): one line, only
+            // when the Counterpoint mode is on with exactly two voices.
+            // It names the second voice's role; the indaba form below
+            // is unchanged. Empty when off, so the prompt is
+            // byte-identical without Counterpoint.
+            const counterLine = scribeCounterpoint && !s && 2 === o.length ? `COUNTER-PROFILE: ${sxCastNameText(o[1])} is the explicitly chosen counter-profile to ${d} — a selected alternative, not an opponent. Present its reasoning in its strongest form, on its own reasons, without caricature and without flattening it to a foil.` : "";
 
             return [
                 opening,
                 "",
                 `CAST: ${castLine}`,
+                counterLine,
                 "",
                 `STANCE DETAIL: ${stanceDetail}`,
                 "",
@@ -37629,6 +37687,12 @@ var sxExpandHold = null;
             if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castText;
             if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castText;
             scribePartnerId = 2 === t.length ? t[1] : null;
+            // Counterpoint (2026-12-02, owner ruling; unhidden on Sex
+            // 2026-12-02): reset to off on open, show the checkbox
+            // only for a two-profile cast, and rewrite the cast line
+            // with the role label when on. The sync overwrites the
+            // plain cast text above.
+            if (typeof sxSyncCounterpointField === "function") sxSyncCounterpointField(!0);
             const a = t.filter(e => vt[e]).length > 1, l = e.byId("generateScribePrompt"), c = e.byId("scribeLengthUnit");
             const opField = e.byId("scribeOperationField");
             if (opField) {
