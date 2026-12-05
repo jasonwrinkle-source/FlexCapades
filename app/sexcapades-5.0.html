@@ -1229,6 +1229,36 @@
 <div class="fetlife-broad-actions"><button class="action-btn primary" id="dismissImportResult" type="button">OK</button></div>
 </div>
 </dialog>
+<dialog id="stewardRoom" aria-labelledby="stewardRoomTitle">
+<div class="dialog-head"><h2 id="stewardRoomTitle">Scene Steward — shared-device room</h2></div>
+<div class="dialog-body">
+<p id="stewardRoomDisclosure"></p>
+<p>Selected AI provider receives the guide and explicitly submitted turns. Provider records may persist. This device keeps the conversation in memory until the room ends. Speaker selection is self-attribution, not authentication.</p>
+<p id="stewardRoomProvider"></p>
+<label><input type="checkbox" id="stewardRoomConsent"> Everyone named has agreed to this encounter and provider disclosure.</label>
+<button type="button" class="action-btn" id="stewardRoomStart">Start room</button>
+<div id="stewardRoomActive" hidden>
+<label for="stewardRoomSpeaker">Speaking as</label><select id="stewardRoomSpeaker"></select>
+<div id="stewardRoomTranscript" role="log" aria-live="polite" style="max-height:260px;overflow:auto;white-space:pre-wrap"></div>
+<label for="stewardRoomTurn">Your contribution</label>
+<textarea id="stewardRoomTurn" maxlength="4000" rows="3"></textarea>
+<button type="button" class="action-btn" id="stewardRoomSend">Add contribution</button>
+<button type="button" class="action-btn" id="stewardRoomPass">Pass</button>
+<button type="button" class="action-btn" id="stewardRoomAsk">Invite Steward</button>
+<button type="button" class="action-btn" id="stewardRoomSynthesize">Synthesize</button>
+<fieldset id="stewardRoomConfirmations" hidden><legend>Confirm this exact proposed revision</legend></fieldset>
+<button type="button" class="action-btn" id="stewardRoomReview" disabled>Review revised guide</button>
+<label for="stewardRoomSummary">Optional group-reviewed recap of earlier contributions (not consent)</label>
+<textarea id="stewardRoomSummary" maxlength="4000" rows="2"></textarea>
+<small>Only the latest 12 turns plus this optional recap are sent. Earlier turns remain visible locally. No recap is treated as approval.</small>
+<button type="button" class="action-btn" id="stewardRoomVoice">Dictate contribution</button>
+<button type="button" class="action-btn" id="stewardRoomRead">Read latest reply aloud</button>
+<button type="button" class="action-btn" id="stewardRoomSilence">Stop audio</button>
+<button type="button" class="action-btn" id="stewardRoomRetract">Clear local conversation and close room</button>
+</div>
+<p id="stewardRoomStatus" role="status"></p>
+<button type="button" class="action-btn" id="stewardRoomStop">Stop / end room</button>
+</div></dialog>
 <dialog aria-labelledby="stewardImportTitle" id="stewardImportDialog">
 <div class="dialog-head">
 <div><h2 id="stewardImportTitle">Scene Steward — Import revised guide</h2><p>Paste the Muse / ChatGPT reply (delimited <code>&lt;&lt;&lt;SENTINEL_GUIDE_START&gt;&gt;&gt;</code> block or timed guide). Review the diff before applying.</p></div>

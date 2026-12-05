@@ -1879,18 +1879,25 @@ __sxInit(function initSceneSetterAi() {
     }
     function open(fromSentinel, fromScribe) {
       clear();
-      var engine=window.__sxStewardEngine, guide=fromSentinel&&engine?engine.getGuideState():null;
-      var text=guide&&guide.text||(guideText&&guideText.value)||"", cast=negGuideParticipantIds();
-      var opts=fromScribe ? window.__sxScribeStewardContext() : {guideText:text,castIds:cast,rev:((guide&&guide.revision)||0)+1,includeHardExcluded:false};
-      if(!opts){el("Start").disabled=true;status("No eligible shared Scribe topics. Select two or more participants and review the scope.");dlg.showModal();return;}
-      text=opts.guideText;cast=opts.castIds;
-      var data=window.__sxSceneStewardPromptData(opts), provider=fromScribe?core.getActiveProvider(document.getElementById("scribeAiProvider")):getActiveProvider(), model=fromScribe?document.getElementById("scribeGeminiModel")?.value:modelSelect&&modelSelect.value;
-      if(!text.trim()||cast.length<2||!data.operation||data.names.length!==cast.length||new Set(data.names).size!==cast.length||!model){
-        el("Start").disabled=true; status("Prepare a guide, select two or more distinctly named participants, an operation and AI model first."); dlg.showModal(); return;
+      el("Disclosure").textContent=""; el("Provider").textContent="";
+      try{
+        var engine=window.__sxStewardEngine, guide=fromSentinel&&engine?engine.getGuideState():null;
+        var text=guide&&guide.text||(guideText&&guideText.value)||"", cast=negGuideParticipantIds();
+        var opts=fromScribe ? window.__sxScribeStewardContext() : {guideText:text,castIds:cast,rev:((guide&&guide.revision)||0)+1,includeHardExcluded:false};
+        if(!opts){el("Start").disabled=true;status("No eligible shared Scribe topics. Select two or more participants and review the scope.");dlg.showModal();return;}
+        text=opts.guideText;cast=opts.castIds;
+        var data=window.__sxSceneStewardPromptData(opts), provider=fromScribe?core.getActiveProvider(document.getElementById("scribeAiProvider")):getActiveProvider(), model=fromScribe?document.getElementById("scribeGeminiModel")?.value:modelSelect&&modelSelect.value;
+        if(!text.trim()||cast.length<2||!data.operation||data.names.length!==cast.length||new Set(data.names).size!==cast.length||!model){
+          el("Start").disabled=true; status("Prepare a guide, select two or more distinctly named participants, an operation and AI model first."); dlg.showModal(); return;
+        }
+        room={opts:opts,data:data,provider:provider,model:model,turns:[],proposal:"",confirmed:new Set(),started:false,fromSentinel:fromSentinel,fromScribe:fromScribe};
+        el("Disclosure").textContent=data.disclosure+" · "+data.names.join(", ")+" · "+data.operation;
+        el("Provider").textContent=provider+" / "+model; status("Confirm group agreement before starting.");
+      }catch(_){
+        clear(); el("Disclosure").textContent="";el("Provider").textContent="";
+        el("Start").disabled=true; status("Could not prepare the room. Check the guide, participants and provider, then reopen.");
       }
-      room={opts:opts,data:data,provider:provider,model:model,turns:[],proposal:"",confirmed:new Set(),started:false,fromSentinel:fromSentinel,fromScribe:fromScribe};
-      el("Disclosure").textContent=data.disclosure+" · "+data.names.join(", ")+" · "+data.operation;
-      el("Provider").textContent=provider+" / "+model; status("Confirm group agreement before starting."); dlg.showModal();
+      dlg.showModal();
     }
     el("Start").onclick=function(){
       if(!room||!el("Consent").checked)return status("Confirm everyone's agreement first.");
@@ -1914,11 +1921,17 @@ __sxInit(function initSceneSetterAi() {
       var currentOpts=here.fromScribe?window.__sxScribeStewardContext():Object.assign({},here.opts,{castIds:negGuideParticipantIds(),guideText:currentText,rev:((active&&active.revision)||0)+1});
       return currentOpts && window.__sxSceneStewardPromptData(currentOpts);
     }
+    function contextMatches(here){
+      try{return JSON.stringify(currentContext(here))===JSON.stringify(here.data);}catch(_){return false;}
+    }
+    function rejectContext(message){
+      clear();el("Start").disabled=true;el("Disclosure").textContent="";el("Provider").textContent="";status(message);
+    }
     async function invite(synth){
       if(!room||!room.started||pending)return;
       var here=room,ticket=++serial;
       if(here.turns.length>=200)return status("Local room limit reached. End this room and start fresh.");
-      if(JSON.stringify(currentContext(here))!==JSON.stringify(here.data)){clear();return status("Disclosure changed. Reopen and renew agreement.");}
+      if(!contextMatches(here))return rejectContext("Disclosure changed or could not be verified. Reopen and renew agreement.");
       here.proposal="";resetConfirmations();
       var recent=here.turns.slice(-12), recap=el("Summary").value.trim();
       var messages=[];
@@ -1934,8 +1947,10 @@ __sxInit(function initSceneSetterAi() {
       try{
         var key=await core.resolveApiKey(null,here.provider);
         if(signal.aborted||serial!==ticket)return;
+        if(!contextMatches(here))return rejectContext("Disclosure changed or could not be verified before sending. Reopen and renew agreement.");
         var result=await core.streamTextGeneration({provider:here.provider,model:here.model,apiKey:key,systemPrompt:window.__sxBuildSceneStewardPrompt(here.opts),messages:messages,fullPrompt:messages.map(function(m){return m.role+": "+m.content;}).join("\n\n"),useGeminiSystemInstruction:true,signal:signal,maxTokens:1600,temperature:0.5,logPrefix:"Scene Steward"});
         if(serial!==ticket||signal.aborted)return;
+        if(!contextMatches(here))return rejectContext("Disclosure changed or could not be verified while awaiting reply. Reopen and renew agreement.");
         var reply=String(result.totalText||"").trim();if(!reply)throw Error("Empty reply");
         here.turns.push({role:"assistant",content:reply});
         var engine=window.__sxStewardEngine,parsed=engine&&engine.extractDelimitedGuideBlock(reply);
@@ -1949,7 +1964,7 @@ __sxInit(function initSceneSetterAi() {
     el("Ask").onclick=function(){invite(false);};el("Synthesize").onclick=function(){invite(true);};
     el("Review").onclick=function(){
       if(!room||!room.proposal||pending||room.confirmed.size!==room.data.names.length)return;
-      if(JSON.stringify(currentContext(room))!==JSON.stringify(room.data)){clear();return status("Disclosure changed; renew agreement.");}
+      if(!contextMatches(room))return rejectContext("Disclosure changed or could not be verified; reopen and renew agreement.");
       var proposal=room.proposal;
       clear();dlg.close();var input=document.getElementById("stewardImportInput");
       if(input&&window.__sxStewardEngine){input.value=proposal;window.__sxStewardEngine.openImportDialog();}
