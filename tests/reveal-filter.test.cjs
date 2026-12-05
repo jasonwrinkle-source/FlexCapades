@@ -63,3 +63,8 @@ pairs=ctx.sxRevealPairs(['A','B','C']);
 assert.equal(ctx.sxRevealEligibleTopic('opposed',['A','B','C'],'minus',pairs,'C'),false);
 assert.equal(ctx.sxRevealEligibleTopic('opposed',['A','B','C'],'minus',pairs),true);
 console.log('Line stance and group incoming-participant privacy checks passed.');
+put('A',{opposed:{advocacy:{line:85,intensity:85},receptivity:{line:70,intensity:70}}});
+put('B',{opposed:{advocacy:{line:80,intensity:80},receptivity:{line:65,intensity:65}}});
+pairs=ctx.sxRevealPairs(['A','B']);
+assert.equal(ctx.sxRevealEligibleTopic('opposed',['A','B'],'straight',pairs,'B'),true);
+console.log('Positive stance Common Ground passed.');
