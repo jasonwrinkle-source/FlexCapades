@@ -6,9 +6,9 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="The Sexcapades hypermap: rate 400+ kinks across 18 categories on the visual map or in the Hot list, compare profiles with a partner, and generate stories and play guides." name="description"/>
 <meta content="dark" name="color-scheme"/>
-<meta content="2026-12-04_2216" name="sexcapades-build"/>
-<meta content="release-5.0-1204-2216" name="sexcapades-build-tag"/>
-<!-- BUILD-MANIFEST {"build": "2026-12-04_2216", "version": "5.0", "channel": "release"} -->
+<meta content="2026-12-05_1006" name="sexcapades-build"/>
+<meta content="release-5.0-1205-1006" name="sexcapades-build-tag"/>
+<!-- BUILD-MANIFEST {"build": "2026-12-05_1006", "version": "5.0", "channel": "release"} -->
 <link href="/hosted/favicon.ico" rel="icon"/>
 <title>Sex.Capades.IO</title>
 <script src="/hosted/app-assets/skin-catalog.js"></script>
@@ -107,7 +107,7 @@
 <section aria-label="Profile and overlay controls" class="toolbar">
 <div class="toolbar-note" hidden=""><span class="overlay-status" id="overlayStatus"></span></div>
 <div class="toolbar-main">
-<div class="scribe-zone" hidden=""><button class="filter-chip partner-view" data-ui-tooltip="Write a Literotica-style erotic story from one profile, or a practical play guide from a multi-select." hidden="" id="scribeTab" type="button">Scribe</button><button class="filter-chip partner-view" data-ui-tooltip="Build a shared negotiation document and an AI-ready play guide from two or more selected profiles." hidden="" id="openNegotiation" type="button">Scene Setter</button><button class="filter-chip partner-view" data-ui-tooltip="For during and after a scene: signal your partner, keep check-ins on schedule, and have help one tap away." hidden="" id="openSentinel" type="button">Scene Sentinel</button><div aria-label="Interest filters" class="filters" hidden="" role="group"><button aria-pressed="true" class="filter-chip" data-filter="all" data-ui-tooltip="Show every visible topic." type="button">All</button><!-- FQ2-BAKEIN: filter chip "Want to do" -> "Hot topics"; filter chip "Curious about" -> "Curiosity?"; Blind Mode tooltip "shared Want to do topics" -> "shared Hot topics" (redundant trailing "topics" dropped: the new name already ends in "topics") --><button aria-pressed="false" class="filter-chip" data-filter="mutual" data-ui-tooltip="Show topics the selected profiles can enjoy together: one person wants to give what another wants to receive." type="button">Hot topics</button><button aria-pressed="false" class="filter-chip" data-filter="explore" data-ui-tooltip="Show promising topics where at least one selected profile is interested and another is open or moderately interested." type="button">Curiosity?</button><button aria-pressed="false" class="filter-chip" data-filter="mismatch" data-ui-tooltip="Show topics where the selected profiles’ directions conflict or a hard limit is present—use these for discussion, not assumptions." type="button">Mismatched</button><button aria-pressed="false" class="filter-chip blind-mode-toggle" data-ui-tooltip="Hide individual ratings and reveal only shared Hot topics for the selected profiles." id="blindModeToggle" type="button">Blind Mode</button></div></div>
+<div class="scribe-zone" hidden=""><button class="filter-chip partner-view" data-ui-tooltip="Write a Literotica-style erotic story from one profile, or a practical play guide from a multi-select." hidden="" id="scribeTab" type="button">Scribe</button><button class="filter-chip partner-view" data-ui-tooltip="Build a shared negotiation document and an AI-ready play guide from two or more selected profiles." hidden="" id="openNegotiation" type="button">Scene Setter</button><button class="filter-chip partner-view" data-ui-tooltip="For during and after a scene: signal your partner, keep check-ins on schedule, and have help one tap away." hidden="" id="openSentinel" type="button">Scene Sentinel</button><div aria-label="Interest filters" class="filters" hidden="" role="group"><button aria-pressed="true" class="filter-chip" data-filter="all" data-ui-tooltip="Show every visible topic." type="button">All</button><!-- FQ2-BAKEIN: filter chip "Want to do" -> "Hot topics"; filter chip "Curious about" -> "Curiosity?"; Blind Mode tooltip "shared Want to do topics" -> "shared Hot topics" (redundant trailing "topics" dropped: the new name already ends in "topics") --><button aria-pressed="false" class="filter-chip" data-filter="mutual" data-ui-tooltip="Show topics the selected profiles can enjoy together: one person wants to give what another wants to receive." type="button">Hot topics</button><button aria-pressed="false" class="filter-chip" data-filter="explore" data-ui-tooltip="Show promising topics where at least one selected profile is interested and another is open or moderately interested." type="button">Curiosity?</button><button aria-pressed="false" class="filter-chip" data-filter="mismatch" data-ui-tooltip="Show topics where the selected profiles’ directions conflict or a hard limit is present—use these for discussion, not assumptions." type="button">Mismatched</button><button aria-pressed="false" class="filter-chip blind-mode-toggle" data-ui-tooltip="Reveal qualifying topics for the selected encounter operation; local display filter, not confidentiality." id="blindModeToggle" type="button">Reveal</button></div></div>
 <span aria-hidden="true" class="toolbar-separator scribe-separator" hidden=""></span>
 <span aria-hidden="true" class="toolbar-separator actions-separator"></span>
 <div class="profile-actions">
@@ -171,7 +171,7 @@
 <p class="map-compare-empty-hint">Compare two or more profiles to reveal shared interests, mismatches, and blind spots. Hold a profile tab to add it; on a computer, Ctrl+click (Cmd+click on Mac) also works.</p>
 </div>
 <section aria-live="polite" class="blind-mode-summary" hidden="" id="blindModeSummary">
-<div><h2 id="blindModeHeading">You match on 0 topics</h2><p>Only shared green interests are visible. Individual ratings stay hidden.</p></div>
+<div><h2 id="blindModeHeading">You match on 0 topics</h2><p>Only topics qualifying for the selected encounter operation are visible. Individual ratings stay hidden in this local view.</p></div>
 <ul class="blind-mode-list" id="blindModeList"></ul>
 </section>
 <section class="map-safe-fallback" hidden="" id="mapSafeFallback" role="alert">
@@ -1043,8 +1043,8 @@
 <h2 id="appAboutTitle">About Sex.Capades.IO</h2>
 <div class="app-about-header-meta">
 <div class="app-about-version-cluster">
-<span class="app-about-version">Version 5.0 · Build 2026-12-04_2216</span>
-<span class="app-about-version app-about-buildtag">release-5.0-1204-2216</span>
+<span class="app-about-version">Version 5.0 · Build 2026-12-05_1006</span>
+<span class="app-about-version app-about-buildtag">release-5.0-1205-1006</span>
 <label class="remember-profile-label"><input id="rememberProfileCheckbox2x" type="checkbox"/><span>Remember this tab's profiles on this device</span></label>
 <button class="flush-profiles-btn" id="flushProfilesBtn2x" title="Clear all saved profiles from this device" type="button">Flush profiles</button>
 </div>
@@ -1372,7 +1372,7 @@
 <button class="action-btn" id="chooseFile" type="button">Upload exported file</button>
 <input accept=".CapadesIO,.hypermap,.svg,.svgz,.jpg,.jpeg,.png,.pdf,.json,image/svg+xml,image/jpeg,image/png,application/pdf,application/json" hidden="" id="fileInput" type="file"/>
 </div>
-<small><strong>Blind comparison files:</strong> First select at least two profile tabs for the comparison group, then import the file. Only green / Want to do topics shared by the incoming profile and everyone already selected are kept in the imported copy; its other ratings, markers, notes, and imported subtopics are permanently discarded from memory. The original file keeps its full data. Without a group selected before import, the full profile is loaded.</small>
+<small><strong>Reveal files:</strong> Select the agreed encounter participants and operation before importing. Only qualifying incoming topics are retained, with no unfiltered fallback. The static file still contains its Veil-cleared ratings; this is a local filter, not confidentiality.</small>
 </div>
 </div>
 </dialog>
@@ -1428,7 +1428,7 @@
 <div class="lowres-photo-grid" id="exportPhotoGrid"></div>
 <p aria-live="polite" class="lowres-photo-summary" id="exportPhotoSummary"></p>
 </section>
-<label class="contact-export-optin"><input checked="" id="blindProfileExport" type="checkbox"/><span>Blind comparison (recommended)<small>Marks this file for blind comparison. When the receiver imports it, they should select a comparison group first — only topics that everyone in the group has rated will load. Everything else stays in the file; they can re-import it later without selecting a group to see your full profile.</small></span></label>
+<label class="contact-export-optin"><input checked="" id="blindProfileExport" type="checkbox"/><span>Reveal (local file filter)<small>Filters topics in the recipient app for the agreed encounter operation. This file still contains its Veil-cleared ratings; use Veil to exclude topics completely. Reveal is not confidentiality.</small></span></label>
 <label class="about-export-edit"><span>About Me <small>Optional — saved to the profile and printed on the export.</small></span><textarea id="exportAboutMe" maxlength="975" placeholder="A few lines about you for people who receive this export." rows="4"></textarea><small class="char-count" id="exportAboutMeCount"></small></label>
 <fieldset aria-labelledby="exportFormatHeading" class="export-group export-picker">
 <legend id="exportFormatHeading">Save as</legend>

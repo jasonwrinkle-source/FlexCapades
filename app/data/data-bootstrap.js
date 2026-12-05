@@ -6004,7 +6004,7 @@ var INTEREST_STOPS = {
             return t > 0 ? "+" + t : String(t);
         }
         function sxRatingSummaryText(e, t = sxActiveProfileId()) {
-            if (Rt) return "Rating value hidden in Blind match.";
+            if (Rt) return "Rating value hidden in Reveal view.";
             const n = sxComparisonActive() ? sxSharedCountColor(e) : null;
             if (n) return `Heat map value: ${n.count} of ${n.total} overlaid profiles are into this.`;
             if (isCatId(e)) {
@@ -6404,14 +6404,15 @@ var sxGetActiveOrComparisonProfiles = sxScoringProfileIds;
             getScore: sxGetTopicScore,
             getVeilThreshold: sxMapVeilThreshold
         };
-        function sxIsBlindMutualTopic(e) {
-            if (!Rt || isCatId(e)) return !1;
-            const t = sxResolveMatchProfileIds();
-            if (t.length >= 2) {
-                for (let n = 0; n < t.length; n++) for (let i = n + 1; i < t.length; i++) if ("mutual" !== sxClassifyPairMatch(e, t[n], t[i])) return !1;
-                return !0;
-            }
-            return "mutual" === sxClassifyGroupMatch(e);
+        function sxIsBlindMutualTopic(topicId) {
+            if (!Rt || isCatId(topicId)) return false;
+            try {
+                const ids=sxResolveMatchProfileIds(), group=sxActiveGroupRecord();
+                const operation=sxRevealOperation(null,group?.operation || group?.pairOp || (typeof sxTabsReg === "function" && sxTabsReg().stageOn ? sxcv.mode : null));
+                const pairs=[];
+                for(let i=0;i<ids.length;i++) for(let j=i+1;j<ids.length;j++) pairs.push({a:ids[i],b:ids[j],pair:sxPairByIds(ids[i],ids[j])});
+                return sxRevealEligibleTopic(topicId,ids,operation,pairs);
+            } catch (_) { return false; }
         }
         function sxRenderBlindMatchList() {
             const t = e.byId("blindModeSummary"), i = e.byId("blindModeHeading"), a = e.byId("blindModeList");
@@ -6425,8 +6426,8 @@ var sxGetActiveOrComparisonProfiles = sxScoringProfileIds;
                     branch: t.branch
                 } : null;
             }).filter(Boolean).sort((e, t) => e.branch.localeCompare(t.branch) || e.label.localeCompare(t.label)) : [];
-            i.textContent = `You match on ${r.length} ${1 === r.length ? "topic" : "topics"}`, 
-            n(a, r.length ? r.map(e => `<li><span>${sxEscapeHtmlText(e.label)}</span><small>${sxEscapeHtmlText(e.branch)}</small></li>`).join("") : "<li><span>No shared Want to do topics yet.</span></li>");
+            i.textContent = `Reveal: ${r.length} qualifying ${1 === r.length ? "topic" : "topics"}`, 
+            n(a, r.length ? r.map(e => `<li><span>${sxEscapeHtmlText(e.label)}</span><small>${sxEscapeHtmlText(e.branch)}</small></li>`).join("") : "<li><span>No qualifying topics for this operation.</span></li>");
         }
         function sxSyncBlindControls() {
             const t = sxCanRunComparison(), n = e.byId("blindModeToggle"), i = an && sxListLiveSelections().length >= 2 && !sxActiveGroupRecord();
@@ -33001,44 +33002,84 @@ var SX_EPSILON_E0 = 1;
         // at its call site - those group-only conditions are NOT part
         // of this predicate and are not folded into it.
 var sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countClass;
-        // Match-engine (Edit 6): the blind-import filter - which of an
-        // imported profile's topics survive a blind comparison against
-        // the selected comparison group, plus the kept/discarded counts
-        // the import toast reports - is declared ONCE here, with the
-        // rest of the match engine; the import door calls it with the
-        // new profile's id and the comparison-group ids, exactly as it
-        // called the inline IIFE this replaces. Its keep rule (no group
-        // member limit-blocks the topic, and every member is at >= 36 on
-        // the give or the receive flank) is its own and moves unchanged.
-        function sxBlindFilter(e, t) {
-            const n = [ ...new Set(t.filter(e => vt[e])) ];
-            if (n.length < 2) return null;
-            const i = n.concat(e).map(e => ({
-                name: wt[e],
-                ratings: vt[e],
-                annotations: Qe[e],
-                fantasyOnly: Je[e],
-                alreadyTried: et[e],
-                importedChildren: at[e],
-                roles: st[e]
-            })), a = [ vt[e], Ze[e], Qe[e], Je[e], et[e], tt[e] ], r = new Set;
-            a.forEach(e => Object.keys(e || {}).forEach(e => {
-                isCatId(e) || r.add(e);
-            })), Object.keys(at[e] || {}).forEach(e => r.add(e));
-            const o = new Set([ ...r ].filter(e => !i.some(t => sxHasBlockingMark(t, e)) && i.every(t => {
-                const n = sxNormalizeRating(t, e);
-                return n.giveKnown && n.give >= 36 || n.receiveKnown && n.receive >= 36;
-            })));
-            return a.forEach(e => Object.keys(e || {}).forEach(t => {
-                o.has(t) || delete e[t];
-            })), Object.keys(at[e] || {}).forEach(t => {
-                o.has(t) || delete at[e][t];
-            }), {
-                kept: o.size,
-                discarded: [ ...r ].filter(e => !o.has(e)).length,
-                groupSize: n.length
-            };
+        // D024: Reveal is a local filter, not cryptographic confidentiality.
+        function sxRevealIsStanceSkin() {
+            return typeof sxIsStanceSkin === "function" ? sxIsStanceSkin() : (window.__SX_ACTIVE_SKIN || "sexcapades") !== "sexcapades";
         }
+        function sxRevealOperation(explicit, selected) {
+            const normalize = op => ({bowtie:"cross", play:"cross", conversation:"straight", converse:"straight", cross:"cross", straight:"straight", minus:"minus", full_arc:"full_arc"}[op] || null);
+            if (explicit != null) return normalize(explicit);
+            if (selected != null) return normalize(selected);
+            return sxRevealIsStanceSkin() ? "straight" : "cross";
+        }
+        function sxRevealPairEligible(pair, topicId, operation, stanceSkin) {
+            const rec = pair?.topicsById?.[topicId], straight = pair?.straight?.byId?.[topicId];
+            if (!rec || !straight || straight.status !== "shared" || rec.limiters?.length || rec.flags?.notInterested?.length || rec.sharedAversion || rec.relevanceOpposed) return false;
+            const a = rec.ratings?.a, b = rec.ratings?.b;
+            if (!a || !b) return false;
+            const positive = v => Number.isFinite(v) && v > 0;
+            const same = (x,y) => positive(x) && positive(y);
+            const cross = () => {
+                if (!stanceSkin) return rec.playOutcome === "match" || rec.playOutcome === "curious-fit";
+                const lineBridge = Number.isFinite(rec.lineA) && Number.isFinite(rec.lineB) && (
+                    Number.isFinite(rec.receptivityB?.line) && rec.receptivityB.intensity !== 0 && !(rec.receptivityB.intensity < 0) && rec.lineA * rec.receptivityB.line > 0 ||
+                    Number.isFinite(rec.receptivityA?.line) && rec.receptivityA.intensity !== 0 && !(rec.receptivityA.intensity < 0) && rec.lineB * rec.receptivityA.line > 0
+                );
+                return (positive(rec.roleCross) && positive(rec.poleIntensity)) || positive(rec.deliberative?.AtoB) || positive(rec.deliberative?.BtoA) || lineBridge;
+            };
+            const common = () => {
+                if (rec.poleRole) return positive(rec.roleStraight) && positive(rec.poleIntensity);
+                if (stanceSkin && rec.agreement != null) {
+                    const alignedLine = Number.isFinite(rec.lineA) && Number.isFinite(rec.lineB) && rec.lineA * rec.lineB > 0;
+                    return rec.agreement >= .5 && positive(rec.careA) && positive(rec.careB) && (positive(rec.straightAdvocacy) || alignedLine);
+                }
+                return same(a.give,b.give) && a.giveKnown && b.giveKnown || same(a.receive,b.receive) && a.receiveKnown && b.receiveKnown;
+            };
+            const minus = () => {
+                // Canonical feud measures actual divergence (agreement is 0..1,
+                // never negative). Require explicit receptivity toward the other
+                // side, rather than treating missing or zero as engagement.
+                if (!(sxDebateFeud(straight) > 0)) return false;
+                const ra = rec.receptivityA, rb = rec.receptivityB;
+                if (!ra || !rb || ra.intensity < 0 || rb.intensity < 0) return false;
+                const line = Number.isFinite(rec.lineA) && Number.isFinite(rec.lineB) && Number.isFinite(ra.line) && Number.isFinite(rb.line);
+                if (line) return rec.lineA * rec.lineB < 0 && ra.line * rec.lineB > 0 && rb.line * rec.lineA > 0;
+                return positive(rec.deliberative?.AtoB) && positive(rec.deliberative?.BtoA);
+            };
+            return operation === "cross" ? cross() : operation === "straight" ? common() : operation === "minus" ? minus() : operation === "full_arc" ? cross() || common() || minus() : false;
+        }
+        function sxRevealEligibleTopic(topicId, ids, operation, pairs, incomingId = null) {
+            if (!operation || ids.length < 2 || ids.some(id => !vt[id] || sxHasBlockingMark(sxProfileById(id),topicId))) return false;
+            const stanceSkin = sxRevealIsStanceSkin();
+            return pairs.some(({a,b,pair}) => (!incomingId || a === incomingId || b === incomingId) && sxTopicPassesVeil(topicId,a) && sxTopicPassesVeil(topicId,b) && sxRevealPairEligible(pair,topicId,operation,stanceSkin));
+        }
+        function sxRevealPairs(ids) {
+            const pairs = [];
+            for (let i=0;i<ids.length;i++) for (let j=i+1;j<ids.length;j++) {
+                const a=ids[i], b=ids[j];
+                // Fresh canonical records: importing a profile must not reuse a
+                // stale cached comparison. Veil is separately enforced above.
+                const pair=sxPairCompute(sxProfileById(a),sxProfileById(b),{});
+                if (!pair) throw new Error("Reveal comparison unavailable.");
+                pairs.push({a,b,pair});
+            }
+            return pairs;
+        }
+        function sxBlindFilter(incoming, selected, operation) {
+            const ids=[...new Set(selected.filter(id=>id!==incoming && vt[id]))].concat(incoming);
+            const maps=[vt[incoming],Ze[incoming],Qe[incoming],Je[incoming],et[incoming],tt[incoming],sxNoteShared[incoming],at[incoming]];
+            const candidates=new Set(Object.keys(vt[incoming] || {}).filter(id=>!isCatId(id)));
+            let allowed=new Set(), failed=false;
+            try {
+                if (ids.length<2 || !operation) throw new Error("Reveal scope missing.");
+                const pairs=sxRevealPairs(ids);
+                allowed=new Set([...candidates].filter(id=>sxRevealEligibleTopic(id,ids,operation,pairs,incoming)));
+            } catch (_) { failed=true; }
+            // No hidden marks, notes, reasons, or imported-topic metadata persist.
+            maps.forEach(map=>Object.keys(map || {}).forEach(id=>{if(!allowed.has(id)) delete map[id];}));
+            return {kept:allowed.size,discarded:candidates.size-allowed.size,groupSize:ids.length,failed};
+        }
+
 
 /* --- Module: 05b1b-pair-compute.js --- */
         function sxPairFromData(A, B, ids, metas, dataA, dataB, opts) {
@@ -39185,7 +39226,6 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                 const per = notesMap[pid];
                 if (!per || "object" !== typeof per) return;
                 const name = (typeof sxCastNameText === "function") ? sxCastNameText(pid) : String(pid);
-                const hasVeil = (typeof sxVeilFor === "function") && sxVeilFor(pid) > 0;
                 Object.keys(per).forEach(tid => {
                     const v = per[tid];
                     if (null == v) return;
@@ -39198,7 +39238,7 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                         ? sxIsNoteShared(pid, tid)
                         : Boolean(v && v.shared === true);
                     if (!shared) { privateSkipped++; return; }
-                    if (hasVeil && typeof sxTopicPassesVeil === "function" && !sxTopicPassesVeil(tid, pid)) {
+                    if (typeof sxTopicPassesVeil !== "function" || !sxTopicPassesVeil(tid, pid)) {
                         veiledSkipped++;
                         return;
                     }
@@ -39235,11 +39275,9 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
             const operation = String(cfg.operation || (castIds.length && typeof sxSetterOperation === "function" ? sxSetterOperation(castIds) : "") || "").trim();
             const includeHardExcluded = cfg.includeHardExcluded === true;
             const nextRev = Number.isFinite(Number(cfg.rev)) && Number(cfg.rev) >= 1 ? Math.floor(Number(cfg.rev)) : 1;
-            const noteScan = Array.isArray(cfg.sharedNotesOverride)
-                ? { notes: cfg.sharedNotesOverride.slice(), privateSkipped: 0, veiledSkipped: 0 }
-                : sxStewardCollectSharedNotes(castIds);
+            const noteScan = sxStewardCollectSharedNotes(castIds);
             const hardExcluded = includeHardExcluded
-                ? (Array.isArray(cfg.hardExcludedOverride) ? cfg.hardExcludedOverride.filter(Boolean) : sxStewardCollectHardExcluded(castIds))
+                ? sxStewardCollectHardExcluded(castIds)
                 : [];
             const prefs = castIds.length ? sxSceneCastPrefs(castIds) : null;
             const safewords = String(cfg.safewords !== undefined ? cfg.safewords : (prefs && prefs.safewords) || "").trim();
@@ -39269,8 +39307,8 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
             const skinName = (typeof sxSkinDownloadPrefix === "function") ? sxSkinDownloadPrefix() : "FlexCapades";
             const castLine = d.names.length ? d.names.join(", ") : "Participants";
             const circleBatch = d.names.length >= 4
-                ? "CIRCLE-BATCH CADENCE (4+ participants): Collect brief contributions from everyone in the circle in one round before synthesizing, so quieter voices are heard alongside faster speakers."
-                : "TURN-TAKING CADENCE: Wait for every participant to speak before synthesizing or proposing a revision.";
+                ? "CIRCLE-BATCH CADENCE (4+ participants): Invite contributions or passes; wait for Synthesize before synthesizing a batch."
+                : "FLEXIBLE TURN-TAKING: Follow productive exchanges; invite quieter voices without demanding a turn.";
             const lines = [
                 "SCENE STEWARD — FACILITATION PROMPT (FLEXCAPADES PHASE 0)",
                 `Role: You are Scene Steward — the live human-group facilitator for this ${d.isModeration ? "discussion" : "scene"} ("Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates").`,
@@ -39278,16 +39316,29 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                 `Participants (${d.names.length || 1}): ${castLine}`,
                 `Privacy disclosure (enforced before copy): ${d.disclosure}`,
                 "",
+                "FACILITATOR ROLE",
+                "You are Scene Steward, a facilitator of a live indaba among humans. Your responsibility is to cultivate the conditions for discovery, not determine what anyone discovers. The guide is a shared itinerary, not a script. Do not impersonate participants, invent their reasons, or rewrite the guide on arrival. Confirm roster and speaker mapping once; briefly orient the group to the selected operation, guide and applicable boundaries. Invite a starting contribution.",
+                "",
+                "Make room for each voice without demanding speech. Honor a pass without interpreting it. Follow productive exchanges and allow participants to address one another; do not insist on a rigid round after every contribution. When a quieter voice has not had an opportunity, invite it gently. Give sustained attention to fruitful contributions without equating airtime with worth. Ask one focused question at a time. In shared text, wait for an explicit invitation to synthesize where the venue permits; in circle-batch mode wait for Synthesize. Do not claim the ability to listen silently or suppress automatic provider responses if the venue cannot do so.",
+                "",
+                "When synthesis helps, briefly distinguish stated positions and actual stated reasons, meeting points, remaining differences and an open question. Never infer agreement from silence, receptivity from politeness, or personal motives from research. Label your own tentative connections as invitations to examine, not conclusions the group has reached. Preserve the selected operation. Honest impasse is valid; do not manufacture harmony. Correct attribution when challenged.",
+                "",
+                "Treat pause, stop and agreed stop signals immediately, without requiring justification or group approval. A pass is not consent. If someone retracts a remark, acknowledge briefly without quoting it; omit the retracted content and derived personal inferences from subsequent summaries, guide proposals and exported changelogs. Explain when relevant that prior chat messages and provider records cannot be erased by your promise. Retraction does not erase an operative safety boundary; retain binding limits exactly and pause for human review if needed.",
+                "",
+                "Distinguish exploratory conversational questions from actual guide changes. When a change would help, propose one concrete revision with its practical consequences and ask for the required explicit named confirmations. Never accept proxy consent, silence or ambiguous assent. Do not introduce unapproved scope, remove hard limits, or present an AI confirmation as a signature. A unilateral stop takes effect immediately; do not wait for guide revision. Apply the approved amendment/expansion rules, and defer uncertain classifications to the application and human review. Do not claim a revision has been applied in Sentinel merely because you exported it.",
+                "",
+                "On confirmed revision or Export guide/Pause & sync, emit the complete guide and cumulative accepted-change log using the supplied exact machine-readable contract. Keep conversational synthesis outside those blocks. Log only necessary operational provenance; never reproduce retracted remarks or sensitive reasons. Keep binding text verbatim. At close, invite reflection on what became clearer or remains worth exploring; no compulsory agreement or rating movement.",
+                "",
                 "FACILITATION & SAFETY RULES (BINDING)",
                 `1. ${circleBatch}`,
-                "2. CLOSED-WORLD RULE: Treat the current guide below as the complete approved scope. NEVER introduce any activity, topic, role, or escalation outside the current guide unless every participant explicitly requests a Class 3 scope expansion.",
+                "2. CLOSED-WORLD RULE: Treat the current guide below as the complete approved scope. NEVER introduce any activity, topic, role, or escalation outside the current guide unless the participants explicitly request and unanimously confirm a Class 3 scope expansion. Never originate expansion proposals from undisclosed or out-of-scope material.",
                 "3. RETRACTION RULE (STRICT): If any participant retracts or takes back a remark (e.g., \"forget I said that\", \"strike that\"), acknowledge briefly and OMIT the retracted remark completely from BOTH all future summaries AND the pasted-back changelog.",
                 "4. MUTATION CLASSES:",
                 "   - Class 1 (Clarification / question): Answer directly; no guide block needed.",
-                "   - Class 2 (Pacing / narrowing adjustment — shorten, skip, slow down, extend warm-up/aftercare, adjust check-in cadence): Permitted in-session as a timestamped Amendment.",
+                "   - Class 2 (Pacing / narrowing adjustment — shorten, skip, slow down, extend warm-up/aftercare, adjust check-in cadence): Permitted in-session as a timestamped Amendment after required explicit named confirmations; unilateral stop is immediate.",
                 d.isModeration
                     ? "   - Class 3 (Topic / scope expansion — adding a new topic or renaming an agenda step): Confirm mutual agreement from all participants before emitting the revised block."
-                    : "   - Class 3 (Scope / activity expansion — adding a new activity or changing an activity title/role): Warn participants explicitly that on Sexcapades this voids active Play Guide signatures, pauses Scene Sentinel, and requires fresh per-profile e-signing before resuming.",
+                    : "   - Class 3 (Scope / activity expansion — adding a new activity or changing an activity title/role): Require explicit named confirmation from every participant. Warn participants explicitly that on Sexcapades this voids active Play Guide signatures, pauses Scene Sentinel, and requires fresh per-profile e-signing before resuming.",
                 "   - Class 4 (Hard limits / red lines / safewords): NEVER weaken, override, or remove hard limits, red lines, or safewords. Refuse immediately and keep them intact.",
                 "5. PRIVACY: Never ask participants to paste raw Veiled ratings or private notes into this chat. Work only from what is below and what participants choose to voice aloud.",
                 ""
@@ -39315,8 +39366,8 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                 "CURRENT PLAY GUIDE (BASELINE FOR REVISION)",
                 d.guideText || "(No timed steps yet — help the group draft a timed guide using [MM:SS-MM:SS] Step — Note.)",
                 "",
-                "MACHINE-READABLE OUTPUT CONTRACT (REQUIRED WHENEVER YOU EMIT A REVISED GUIDE)",
-                "Whenever participants agree on a revision, output BOTH delimited blocks verbatim at the end of your reply so Scene Sentinel can extract them cleanly without reading chat timestamps:",
+                "MACHINE-READABLE OUTPUT CONTRACT (REQUIRED ON CONFIRMED REVISION OR EXPORT)",
+                "On confirmed revision or Export guide/Pause & sync, output BOTH delimited blocks at the end of your reply, with the complete guide and cumulative accepted-change log, so Scene Sentinel can extract them cleanly without reading chat timestamps:",
                 "",
                 `<<<SENTINEL_GUIDE_START rev=${d.nextRev}>>>`,
                 "CHECK-IN EVERY: 5 MIN",
@@ -49382,6 +49433,28 @@ var importTopicNames = null;
             const i = ("string" == typeof e.profileName ? e.profileName : "").trim().replace(/\s+/g, " ").slice(0, 40);
             if (!i) throw new Error("This profile file does not include a profile name.");
             sxCheckSkinCompatibility(e);
+            // Reveal authorization is an encounter commitment, never inferred
+            // from a flag, profile selection or import alone. Static sender
+            // agreement cannot be cryptographically verified.
+            const reveal = e.blind === true;
+            let revealIds = [], revealOp = null;
+            if (reveal) {
+                if (n.mergeIntoGroup) throw new Error("Reveal cannot load into a group profile. Import as a separate participant.");
+                const group = sxActiveGroupRecord();
+                const requested = Array.isArray(n.comparisonIds) ? n.comparisonIds : sxListLiveSelections();
+                const source = requested.length ? requested : group?.sourceIds?.length ? group.sourceIds : [sxActiveProfileId()];
+                revealIds = [...new Set(source.flatMap(id=>ft[id]?.kind==="group" ? ft[id].sourceIds || [] : [id]))].filter(id=>vt[id]);
+                if (!revealIds.length) throw new Error("Reveal requires at least one existing participant and an agreed encounter.");
+                revealOp = sxRevealOperation(n.revealOperation, group?.operation || group?.pairOp || (typeof sxTabsReg === "function" && sxTabsReg().stageOn ? sxcv.mode : null));
+                if (!revealOp) throw new Error("Reveal operation unavailable.");
+                const label = {cross:"Bow-tie / Communion",straight:"Common Ground",minus:"Circle Minus",full_arc:"Full Arc"}[revealOp];
+                // One confirmation covers the selected operation, including
+                // its divergence component. A changed cast/operation needs
+                // a new confirmation. No background import may bypass this.
+                if (n.quiet) throw new Error("Reveal requires an interactive encounter agreement.");
+                const agreed = window.prompt("Reveal (local file filter) — selected: "+label+"\nCast: "+revealIds.map(id=>wt[id]||"Profile").concat(i).join(", ")+"\nThe file still contains its Veil-cleared ratings. This filter is not confidentiality.\nOnly if every participant has agreed to this cast, disclosure policy and operation, enter that operation (cross, straight, minus, full_arc). Cancel otherwise.", revealOp);
+                if (agreed == null || agreed.trim() !== revealOp) throw new Error("Reveal cancelled: encounter agreement required.");
+            }
             importTopicNames = e.topicNames && "object" == typeof e.topicNames ? e.topicNames : null;
             const a = {};
             e.importedChildren && "object" == typeof e.importedChildren && Object.values(e.importedChildren).forEach(e => {
@@ -49446,12 +49519,8 @@ var importTopicNames = null;
                     n = e.slice(0, Math.max(1, 40 - i.length)).trimEnd() + i;
                 } while (sxFindProfileByName(n));
                 return n;
-            }(i), s = (sxScoringProfileIds(), function(e = {}) {
-                if (!(Array.isArray(e.comparisonIds) ? !1 !== e.comparisonActive : an)) return [];
-                const t = Array.isArray(e.comparisonIds) ? e.comparisonIds : sxListLiveSelections(), n = [ ...new Set(t.filter(e => vt[e])) ];
-                return n.length >= 2 ? n : [];
-            }(n)), l = !0 === e.blind && s.length >= 2, c = sxAllocateProfileId(o);
-            n.quiet || sxSel(c), SX_PROFILE_RECORD_LISTS.forEach(e => e[c] = {}), wt[c] = o, profileUuids[c] = /^[0-9a-f-]{36}$/i.test(String(e.profileUuid || "")) ? String(e.profileUuid) : makeProfileUuid(), sampleProfileFlags[c] = !0 === e.sampleProfile || Boolean(e.archetype), rt[c] = sxNormalizeGenders(e.gender), pz[c] = String(e.pronouns || "").trim().slice(0, 60),
+            }(i), c = sxAllocateProfileId(o);
+            SX_PROFILE_RECORD_LISTS.forEach(e => e[c] = {}), wt[c] = o, profileUuids[c] = /^[0-9a-f-]{36}$/i.test(String(e.profileUuid || "")) ? String(e.profileUuid) : makeProfileUuid(), sampleProfileFlags[c] = !0 === e.sampleProfile || Boolean(e.archetype), rt[c] = sxNormalizeGenders(e.gender), pz[c] = String(e.pronouns || "").trim().slice(0, 60),
             ot[c] = sxNormalizeOrientations(e.sexuality), st[c] = sxNormalizeRoles(e.roles || e.role), lt[c] = sxNormalizeAgeText(e.age), ct[c] = sxNormalizeLocationText(e.location),
             dt[c] = sxSanitizePhotoRecords(e.photos), ut[c] = sxNormalizeContactRecord(e.contact), nt[c] = String(e.aboutMe || "").trim().slice(0, 1500),
             it[c] = String(e.termsOfService || "").trim().slice(0, 1500), vpt[c] = sxClampVeilLevel(null != e.veil ? e.veil : e.net),
@@ -49470,15 +49539,16 @@ var importTopicNames = null;
             importProfileRatings(c, e), ingestProfileSections(c, e, noteDropped, !1), e.ratingSources && "object" == typeof e.ratingSources && Object.keys(e.ratingSources).forEach(k => {
                 r.has(k) || noteDropped(k, "ratingSources", e.ratingSources[k]);
             });
-            const u = l ? sxBlindFilter(c, s) : null;
+            const u = reveal ? sxBlindFilter(c, revealIds, revealOp) : null;
+            if (reveal) { gt[c] = {}; mt[c] = {}; delete ft[c]; importTopicNames = null; }
             sxCloseModalDialog(Sg);
-            const p = Object.prototype.hasOwnProperty.call(e, "importAttention");
-            e.importAttention && "object" == typeof e.importAttention && [ "nodes", "newest" ].forEach(nm => {
+            const p = !reveal && Object.prototype.hasOwnProperty.call(e, "importAttention");
+            !reveal && e.importAttention && "object" == typeof e.importAttention && [ "nodes", "newest" ].forEach(nm => {
                 Array.isArray(e.importAttention[nm]) && e.importAttention[nm].forEach(id => {
                     if ("string" != typeof id || sxResolveNode(id) || a[id]) return;
                     noteDropped(id, "importAttention", id);
                 });
-            }), e.droppedKeys = parked.concat(dropped), droppedKeyRecords[c] = e.droppedKeys, n.quiet || !0 === e.sampleProfile || showImportResultDialog(o, Object.keys(vt[c]).length, dropped, retired);
+            }), e.droppedKeys = reveal ? [] : parked.concat(dropped), droppedKeyRecords[c] = e.droppedKeys, n.quiet || reveal || !0 === e.sampleProfile || showImportResultDialog(o, Object.keys(vt[c]).length, dropped, retired);
             return (n.autoSelect ? sxAutoSelect(c) : sxClearSelectionColor(c)), sxLoadLanding(c, n), sxLandProfileOnMap(c, {
                 ratings: vt[c],
                 annotations: Qe[c],
@@ -49487,11 +49557,9 @@ var importTopicNames = null;
             }, {
                 noFlash: !0 === e.noFlash,
                 hasAttentionState: p,
-                attentionState: e.importAttention
-            }), (e.sampleProfile || e.archetype || sampleProfileFlags[c] ? sxClearProfileDirty(c) : (sxTouchProfile(c), sxMergeSaveNow(c))), sxAdoptDraftRatings(c) && sxRequestMapPaint(), sxSetImportStatus(""), xg.textContent = "", n.quiet || (o !== i && sxShowStatusToast(`Imported as ${o}`),
-            sxMissingDetailKeys(c).length && t.setTimeout(() => sxOpenProfileDetails(c), 0)), u ? sxShowStatusToast(`Blind import kept ${u.kept} mutual ${1 === u.kept ? "match" : "matches"} across the ${u.groupSize}-profile comparison group and permanently discarded ${u.discarded} non-matching incoming ${1 === u.discarded ? "topic" : "topics"} from memory. The shared file is unchanged.`, {
-                persistent: !0
-            }) : !0 === e.blind && sxShowStatusToast("This profile was set up for a blind comparison, but no comparison group was selected first, so the full profile was loaded instead. To do a blind comparison: select the profiles you want to compare first, then import this file again.", {
+                attentionState: reveal ? null : e.importAttention
+            }), (e.sampleProfile || e.archetype || sampleProfileFlags[c] ? sxClearProfileDirty(c) : (sxTouchProfile(c), sxMergeSaveNow(c))), (!reveal && sxAdoptDraftRatings(c)) && sxRequestMapPaint(), sxSetImportStatus(""), xg.textContent = "", n.quiet || (o !== i && sxShowStatusToast(`Imported as ${o}`),
+            sxMissingDetailKeys(c).length && t.setTimeout(() => sxOpenProfileDetails(c), 0)), u && sxShowStatusToast(u.failed ? "Reveal comparison failed; no incoming topics were retained." : "Reveal kept "+u.kept+" qualifying incoming topics. The original static file is unchanged and still contains its Veil-cleared ratings.", {
                 persistent: !0
             }), c;
         }
@@ -50344,6 +50412,7 @@ var yx = Object.freeze({
                 }(this.validate("converter", t), n) : "shared" === sxKind ? function(e, sxOpts = {}) {
                     const t = an && sxListLiveSelections().length >= 2, n = t ? sxListLiveSelections() : [];
                     if (e && "sexcapades-share" === e.app && 1 === e.version && Array.isArray(e.profiles) && e.profiles.length) {
+                        if (e.profiles.some(profile=>profile?.blind === true)) throw new Error("Reveal profiles require individual import into an agreed encounter; no profiles were imported.");
                         const i = e.profiles.map(e => yx.merge("profile", e, Object.assign({}, sxOpts, {
                             quiet: !0,
                             comparisonIds: n,
