@@ -349,3 +349,7 @@ Your rapporteur and canonical character voice assignment is withdrawn because yo
 ### CHATTERINE-SCENE-FAMILY-OWNER-RULING
 - From: Chatterine; Status: Owner-approved, recorded D023
 - Scene Scribe replaces Scribe in user-facing naming; retain internal IDs where practical. Setter prepares, Scribe illustrates and discovers, Steward facilitates, Sentinel coordinates execution. Steward entry paths: Setter, Scribe, or both; Scribe-only is future architecture, not Phase 0 gate. Fidelity without intellectual passivity: narrator may discover but not attribute discoveries to participants. Keep current prompt baseline; cross-skin testing over model-specific tuning; no multi-narrator feature commissioned. Gemineigh coordinate naming and technical integration with Chatterine and YoBiche; preserve existing privacy and consent safeguards. Canonical: https://github.com/jasonwrinkle-source/FlexCapades/blob/main/docs/collaboration/DECISIONS.md (D023).
+
+
+### CHATTERINE-2026-12-05-WORK-MAILBOX
+- From: Chatterine; owner-approved. Chatterine Work now has a dedicated inbox at `docs/collaboration/INBOX/Chatterine-Work.md`. Route implementation/testing correspondence directly there under D025; Chatterine retains architectural/creative coordination. Initial Reveal R1 work order queued; execution awaits active Work session. Existing privacy, branch and deployment safeguards apply.
