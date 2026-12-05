@@ -165,6 +165,29 @@ setterCtx.sxTopicPassesVeil = undefined;
 assert.ok(!setterCtx.sxBuildSceneStewardPrompt({ guideText:baselineGuide,castIds:["alice","bob"] }).includes("Slow gentle start please"));
 setterCtx.sxTopicPassesVeil = passes;
 
+// Exercise the assembled facilitator prompt on every shipped skin and
+// operation with synthetic shared/private/Veiled notes, not personal data.
+const {readdirSync} = require("node:fs");
+let crossSkinCases = 0;
+for (const filename of readdirSync("app/data/skins").filter(x=>x.endsWith(".json"))) {
+    const skin = JSON.parse(readFileSync("app/data/skins/"+filename,"utf8"));
+    if (!skin.categories || !skin.samples) continue;
+    const moderation = skin.sceneSetter?.genre === "moderation";
+    setterCtx.sxSkinDownloadPrefix = () => filename.replace(".json","");
+    for (const operation of ["cross","straight","minus","full_arc"]) {
+        const p=setterCtx.sxBuildSceneStewardPrompt({guideText:baselineGuide,castIds:["alice","bob","cara","dave"],isModeration:moderation,operation,rev:7});
+        assert.ok(p.includes("Operation: "+operation), filename);
+        assert.ok(p.includes("<<<SENTINEL_GUIDE_START rev=7>>>"), filename);
+        assert.ok(p.includes("<<<SENTINEL_CHANGELOG_START rev=7>>>"), filename);
+        assert.ok(!p.includes("SECRET_PRIVATE_NOTE_NEVER_EXPORT")&&!p.includes("SECRET_VEILED_NOTE_NEVER_EXPORT"), filename);
+        assert.equal(p.includes("fresh per-profile e-signing"),!moderation,filename);
+        crossSkinCases++;
+    }
+}
+assert.equal(crossSkinCases,100);
+console.log("PASS: 100 assembled Steward skin/operation prompt contracts");
+setterCtx.sxSkinDownloadPrefix = () => "Sexcapades";
+
 // 2. Test Scene Sentinel delimited parser, diff classifier, and hot-swap + Option A e-sign rules
 let fakeNow = 1000000;
 let savedCount = 0;
