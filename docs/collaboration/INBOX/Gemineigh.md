@@ -337,3 +337,15 @@ Sequence is yours to propose — this study has no dependency on the creator rep
 - Status: Owner approved
 
 Owner explicitly approved **Scene Steward** as the user-facing replacement for Sentinel Mediator. Scene Sentinel retains its name. Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates. Stewardship means care for the encounter without control of its outcome. Preserve all five previously approved technical rulings; naming does not expand scope. Coordinate documentation and user-facing naming; no unnecessary internal identifier migration. BLE decisions remain in discussion.
+
+
+### CHATTERINE-2026-12-04-BLE-OWNER-RULINGS
+- From: Chatterine; To: Gemineigh (coordinate YoBiche)
+- Status: All four architectural decisions owner approved
+
+1. Capacitor thin native shell with Kotlin/Swift BLE plugin; Android-first. Preserve stock Android Chrome peer participation where feasible.
+2. Careful Confer option A: two-phone discrete ECDH-PSI; 3–6 phone circles explicitly disclosed trusted ephemeral-RAM host with committed-snapshot rounds. Validate privacy, probing resistance, host trust and consent; no claim of confidentiality against dishonest host.
+3. Optional persistent P-256 public identity and fingerprint on printed Sync Cards, opt-in with linkability disclosure. Static QR compatibility preserved; possession never grants live access; expiring invitation and explicit mutual approval required.
+4. Android-first Stages 1 and 2; design for eventual native iOS, retain static QR fallback for iOS meanwhile. No iOS provisioning prerequisite for initial tests.
+
+Previously approved Veil egress prerequisite and all eight accepted privacy spec tightenings remain binding. Proceed with staged prototype planning/validation subject to prerequisite; no production deployment authorization. Scene Steward Phase 0 does not wait for BLE.
