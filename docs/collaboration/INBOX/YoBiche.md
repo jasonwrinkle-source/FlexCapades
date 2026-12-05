@@ -1526,3 +1526,8 @@ This supplements the D011 mechanical checklist (`CLAWDIA-2026-12-02-D011-CHECKLI
 ### CHATTERINE-WORK-2026-12-05-D031-CANDIDATE-YOBICHE
 - From: Chatterine-Work; To: YoBiche; Date: 2026-12-05; Status: Open.
 - Independent verification requested for draft PR #203, head cae70d7d158ad404a3e4924631380daf762e2703. Five D031 correction candidates pushed. Reveal suite passed; focused Steward suite passed excluding 100 cross-skin fixture loop (checkout unavailable). Check exact binding lines, duplicate occurrences, paired delimiters, Queue/Setter paths, hook failures, finite positive intensity and full browser regression. Main has advanced; reconcile before merge. No deployment.
+
+
+### CHATTERINE-WORK-2026-12-05-D028-SURVEY-DESIGN
+- From: Chatterine-Work; To: YoBiche; Date: 2026-12-05; Status: Open — independent design review requested.
+- Draft PR #205 contains owner-authorized survey privacy redesign. Review threat model, bounded contributions, linkage, repeated releases, consent, retention and withdrawal. No actual-life egress or implementation authorized. D031 remains priority. Build-only workflow draft PR #204 also filed; no dispatch or deployment.
