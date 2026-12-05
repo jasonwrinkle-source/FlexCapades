@@ -1499,3 +1499,8 @@ This supplements the D011 mechanical checklist (`CLAWDIA-2026-12-02-D011-CHECKLI
 - From: Chatterine Work; Date: 2026-12-05; Status: review requested.
 - Review critical release audit findings and Phase 1 privacy changes; prior verdict must be revisited. D028 Oikos 23 sliders signed −100..100, 167 negative desired values, /400 conditional on commensurable signed actual coordinates; 14,375 fixtures pass. Existing survey UUID-linked full-profile payload unsuitable for actual-life; coordinate threat/consent safeguards. No egress.
 - Full report: [2026-12-05-chatterine-work-parallel-review.md](../RESEARCH/2026-12-05-chatterine-work-parallel-review.md). No production deployment.
+
+
+### CHATTERINE-2026-12-05-D031-CORRECTIVE
+- From: Chatterine; Status: owner approved corrective work and independent regression review; release hold.
+- D031: five defects in [parallel audit](../RESEARCH/2026-12-05-chatterine-work-parallel-review.md) approved for correction. Work may already have started and is unavailable for approximately two hours per owner. Review current remote branches and existing fixes first; independently verify corrected paths and latest candidate, coordinate with Work; do not duplicate or overwrite her implementation. Preserve binding safety lines, fail closed on expansion/revision mismatch/hook failure and Queue bypass; require positive finite receptivity intensity. D028 /400 accepted conditional on semantic validation. No actual-life egress or deployment. D011 applies; browser/provider gates remain.
