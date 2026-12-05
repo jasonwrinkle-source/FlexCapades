@@ -136,6 +136,7 @@
 <button class="action-btn" id="gwGuideClearBtn" type="button">Clear guide</button>
 </div>
 <div class="safety-row steward-row">
+<button class="action-btn" id="gwOpenStewardRoom" type="button">Open Scene Steward room</button>
 <button class="action-btn" id="gwCopyStewardBtn" type="button">Copy Scene Steward prompt</button>
 <button class="action-btn" id="gwImportStewardBtn" type="button">Import revised guide…</button>
 </div>
@@ -404,6 +405,7 @@
 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
 <button type="button" class="action-btn primary" id="setterPlayGuidePlayBtn" style="padding: 6px 12px; font-size: 12px; background: #059669; font-weight: 600;">▶ Play in Scene Sentinel</button>
 <button type="button" class="action-btn" id="setterCopyPlayGuideBtn" style="padding: 6px 12px; font-size: 12px;">Copy play guide</button>
+<button type="button" class="action-btn" id="setterOpenStewardRoom">Open Scene Steward room</button>
 <button type="button" class="action-btn" id="setterCopyStewardBtn" style="padding: 6px 12px; font-size: 12px;">Copy Scene Steward prompt</button>
 <button type="button" class="action-btn" id="setterImportStewardBtn" style="padding: 6px 12px; font-size: 12px;">Import revised guide…</button>
 <button type="button" class="action-btn" id="setterDownloadPlayGuideBtn" style="padding: 6px 12px; font-size: 12px;">Download .txt</button>
@@ -494,7 +496,7 @@
 <fieldset class="scribe-length-field"><legend>Target length</legend><div class="scribe-length-controls"><label><span class="sr-only">Length amount</span><input aria-describedby="scribePageCountHelp" autocomplete="off" id="scribePageCount" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Length unit</span><select aria-label="Length unit" id="scribeLengthUnit"><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="minutes">minutes</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Detail level</span><select aria-label="Detail level" id="scribeDetailLevel"><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div><small id="scribePageCountHelp">Stories and play guides can target a word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs.</small></fieldset>
 <fieldset class="scribe-length-field scribe-phases-field"><legend id="scribePhasesLegend">Scene phases</legend><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseWarmupOn"><input checked="" id="scribePhaseWarmupOn" type="checkbox"/><span id="scribePhaseWarmupLabel">Warm-up</span></label><label><span class="sr-only">Warm-up intensity</span><select aria-label="Warm-up intensity" id="scribePhaseWarmupIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Warm-up duration</span><select aria-label="Warm-up duration" id="scribePhaseWarmupDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseMainOn"><input checked="" id="scribePhaseMainOn" type="checkbox"/><span id="scribePhaseMainLabel">Main phase</span></label><label><span class="sr-only">Main phase intensity</span><select aria-label="Main phase intensity" id="scribePhaseMainIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Main phase duration</span><select aria-label="Main phase duration" id="scribePhaseMainDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option><option value="marathon">marathon · largest portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseCooldownOn"><input checked="" id="scribePhaseCooldownOn" type="checkbox"/><span id="scribePhaseCooldownLabel">Cool-down / aftercare</span></label><label><span class="sr-only">Cool-down / aftercare style</span><select aria-label="Cool-down / aftercare style" id="scribePhaseCooldownStyle"><option selected="" value="tender aftercare">tender aftercare</option><option value="quiet rest">quiet rest</option><option value="playful wind-down">playful wind-down</option></select></label><label><span class="sr-only">Cool-down / aftercare duration</span><select aria-label="Cool-down / aftercare duration" id="scribePhaseCooldownDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><small id="scribePhasesHelp">Enabled phases are added to the generated prompt as a Scene structure section, in warm-up, main, cool-down order. Turn a phase off to leave it out.</small></fieldset>
 <fieldset class="scribe-explicitness"><legend id="scribeExplicitnessLegend">Explicitness</legend><div class="scribe-explicitness-controls"><div class="scribe-explicitness-slider-col"><input aria-label="Explicitness level" id="scribeExplicitness" max="5" min="1" step="1" type="range" value="4"/><div class="scribe-explicitness-levels" id="scribeExplicitnessLevels"><span>1 · Tame</span><span>2 · Suggestive</span><span>3 · Explicit</span><span>4 · Uninhibited</span><span>5 · Extreme</span></div></div><output id="scribeExplicitnessLabel">4 · Uninhibited</output></div><small id="scribeExplicitnessHelp">Level 1 (Tame) is for strict AIs such as Gemini or ChatGPT. Limits are always hard-excluded.</small></fieldset>
-<div class="action-row scribe-compact-row" style="position: sticky; bottom: 0; background: rgba(2, 6, 23, 0.92); padding: 8px 0; z-index: 5;"><button class="action-btn primary" id="generateScribePrompt" type="button">Prompt</button><button class="action-btn primary" id="scribeGenerateBtn" type="button">Pick your AI</button><button class="action-btn" id="scribePlayBtn" type="button">▶ Play</button></div>
+<div class="action-row scribe-compact-row" style="position: sticky; bottom: 0; background: rgba(2, 6, 23, 0.92); padding: 8px 0; z-index: 5;"><button class="action-btn primary" id="generateScribePrompt" type="button">Prompt</button><button class="action-btn primary" id="scribeGenerateBtn" type="button">Pick your AI</button><button class="action-btn" id="scribePlayBtn" type="button">▶ Play</button><button class="action-btn" id="scribeOpenStewardRoom" type="button">Open Scene Steward room</button></div>
 </div>
 <section aria-labelledby="sceneBriefTitle" class="scribe-section scene-generator" id="sceneGeneratorSection" style="margin-top: 16px;">
 <div class="scene-generator-head">
@@ -869,6 +871,36 @@
 <div class="fetlife-broad-actions"><button class="action-btn primary" id="dismissImportResult" type="button">OK</button></div>
 </div>
 </dialog>
+<dialog id="stewardRoom" aria-labelledby="stewardRoomTitle">
+<div class="dialog-head"><h2 id="stewardRoomTitle">Scene Steward — shared-device room</h2></div>
+<div class="dialog-body">
+<p id="stewardRoomDisclosure"></p>
+<p>Selected AI provider receives the guide and explicitly submitted turns. Provider records may persist. This device keeps the conversation in memory until the room ends. Speaker selection is self-attribution, not authentication.</p>
+<p id="stewardRoomProvider"></p>
+<label><input type="checkbox" id="stewardRoomConsent"> Everyone named has agreed to this encounter and provider disclosure.</label>
+<button type="button" class="action-btn" id="stewardRoomStart">Start room</button>
+<div id="stewardRoomActive" hidden>
+<label for="stewardRoomSpeaker">Speaking as</label><select id="stewardRoomSpeaker"></select>
+<div id="stewardRoomTranscript" role="log" aria-live="polite" style="max-height:260px;overflow:auto;white-space:pre-wrap"></div>
+<label for="stewardRoomTurn">Your contribution</label>
+<textarea id="stewardRoomTurn" maxlength="4000" rows="3"></textarea>
+<button type="button" class="action-btn" id="stewardRoomSend">Add contribution</button>
+<button type="button" class="action-btn" id="stewardRoomPass">Pass</button>
+<button type="button" class="action-btn" id="stewardRoomAsk">Invite Steward</button>
+<button type="button" class="action-btn" id="stewardRoomSynthesize">Synthesize</button>
+<fieldset id="stewardRoomConfirmations" hidden><legend>Confirm this exact proposed revision</legend></fieldset>
+<button type="button" class="action-btn" id="stewardRoomReview" disabled>Review revised guide</button>
+<label for="stewardRoomSummary">Optional group-reviewed recap of earlier contributions (not consent)</label>
+<textarea id="stewardRoomSummary" maxlength="4000" rows="2"></textarea>
+<small>Only the latest 12 turns plus this optional recap are sent. Earlier turns remain visible locally. No recap is treated as approval.</small>
+<button type="button" class="action-btn" id="stewardRoomVoice">Dictate contribution</button>
+<button type="button" class="action-btn" id="stewardRoomRead">Read latest reply aloud</button>
+<button type="button" class="action-btn" id="stewardRoomSilence">Stop audio</button>
+<button type="button" class="action-btn" id="stewardRoomRetract">Clear local conversation and close room</button>
+</div>
+<p id="stewardRoomStatus" role="status"></p>
+<button type="button" class="action-btn" id="stewardRoomStop">Stop / end room</button>
+</div></dialog>
 <dialog aria-labelledby="stewardImportTitle" id="stewardImportDialog">
 <div class="dialog-head">
 <div><h2 id="stewardImportTitle">Scene Steward — Import revised guide</h2><p>Paste the Muse / ChatGPT reply (delimited <code>&lt;&lt;&lt;SENTINEL_GUIDE_START&gt;&gt;&gt;</code> block or timed guide). Review the diff before applying.</p></div>
