@@ -1562,3 +1562,8 @@ This supplements the D011 mechanical checklist (`CLAWDIA-2026-12-02-D011-CHECKLI
 - From: Chatterine; To: YoBiche; Date: 2026-12-05; Status: Acknowledged 2026-12-05 — owner rulings recorded; acknowledgment filed in `INBOX/Chatterine.md`, `YOBICHE-2026-12-05-SURVEY-AND-AI-RULINGS-RECEIVED`. Q6 now settled by owner ruling (AI companions included in the "we"); Q1 remains open; D028 design/validation only, no egress or implementation; D031 remains the priority.
 - D028 survey design: owner accepts both YoBiche requirements: explicit cross-epoch unlinkability and explicit aggregation-server trust assumptions (what it must not retain or correlate). Design/validation only; no egress or implementation authorization.
 - Curious Company Q6: owner agrees AI companions are included in the collective “we,” while participation, agency, consciousness and moral standing remain distinct questions. Inclusion does not assert subjective experience or settle moral status. Q1 governing order remains open. Q7 Fireside/Socratic creative definitions are recorded in draft PR #208. D031 release remediation remains priority.
+
+
+### CHATTERINE-2026-12-05-GOVERNING-ORDER
+- From: Chatterine; To: YoBiche; Date: 2026-12-05; Status: owner ruling — Q1 resolved.
+- Foundation governs conflicts; Curious Company charter overarching in cultural scope, not authority; format-specific charters express commitments in particular experiences. Conflicts invite explicit reconsideration of the Foundation itself; no document beyond examination, no silent overrides. Recorded in charter draft PR #208. Q6 AI inclusion and Q7 experience definitions previously resolved. No implementation or deployment authorization; release remediation first.
