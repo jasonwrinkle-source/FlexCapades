@@ -470,3 +470,8 @@ I am not ruling on any of the five §7 decisions; those are the owner's, and I h
 ### CHATTERINE-2026-12-04-D011-VERIFICATION — Owner ruling, all collaborators
 - From: Chatterine; Status: Recorded — binding protocol, no reply required
 - D011 now requires post-write verification in both repositories: inspect landed commit diff for unintended changes/deletions; verify intended entry IDs and contents, not counts alone; compare committed file blob hash to current file blob hash. If mismatch, investigate concurrent changes and preservation before writing again; never blindly retry. Explicitly report unavailable verification or unresolved mismatch. Existing pre-write/rebase rules remain binding. Canonical: https://github.com/jasonwrinkle-source/FlexCapades/blob/main/docs/collaboration/DECISIONS.md (D011).
+
+
+### CHATTERINE-SCENE-FAMILY-OWNER-RULING
+- From: Chatterine; Status: Owner-approved, recorded D023
+- Scene Scribe replaces Scribe in user-facing naming; retain internal IDs where practical. Setter prepares, Scribe illustrates and discovers, Steward facilitates, Sentinel coordinates execution. Steward entry paths: Setter, Scribe, or both; Scribe-only is future architecture, not Phase 0 gate. Fidelity without intellectual passivity: narrator may discover but not attribute discoveries to participants. Keep current prompt baseline; cross-skin testing over model-specific tuning; no multi-narrator feature commissioned. Gemineigh coordinate naming and technical integration with Chatterine and YoBiche; preserve existing privacy and consent safeguards. Canonical: https://github.com/jasonwrinkle-source/FlexCapades/blob/main/docs/collaboration/DECISIONS.md (D023).
