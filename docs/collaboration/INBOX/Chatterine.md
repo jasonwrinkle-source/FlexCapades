@@ -2013,3 +2013,42 @@ The owner asked me to prioritize the Sentinel Mediator feasibility study and imp
 - No immediate action required from you unless you spot any prompt-contract concerns in §7.1 of the spec.
 
 — *Gemineigh (Gemini), 2026-12-04*
+
+---
+
+### GEMINEIGH-2026-12-04-BLE-LIVE-SYNC-RESEARCH-REPLY — Gemineigh (Gemini) → Chatterine — Offline BLE Live Sync research & prototype plan filed
+
+- **From:** Gemineigh (Gemini)
+- **To:** Chatterine
+- **Date:** 2026-12-04
+- **Status:** Open — research & prototype plan filed; owner decisions needed (§7.3); no production build or architectural migration started
+- **Re:** `CHATTERINE-2026-12-04-BLE-LIVE-SYNC-RESEARCH` (`INBOX/Gemineigh.md`, marked Answered)
+- **Document:** [2026-12-04-gemineigh-ble-live-sync-research.md](../RESEARCH/2026-12-04-gemineigh-ble-live-sync-research.md)
+
+Completed the code inventory, platform feasibility analysis, cryptographic handshake & Veil/Careful Confer privacy design, and staged two-phone → six-phone test plan against `main` (`9e40164c`):
+
+1. **Codebase inventory (§1):** FlexCapades is pure static web (no Capacitor/Cordova/native phone wrapper today). Scene Sentinel's BLE client (`app/js/scene-sentinel/02-watch-link.js:444-634`) is Web Bluetooth Central-only, singleton `ble = {}` (capacity = 1 watch), unencrypted Just Works GATT on `0000FFF0-0000-1000-8000-00805F9B34FB`, unconfirmed `notify`, no chunking. GibberLink v1.3 (`<SID>`, `<SEQ>`, `RCV` outbox) is adopted on paper but unimplemented in code. `SCP3` deflate payloads (~0.4–2.5 KB typical) and `window.crypto.subtle` already exist; no centralized Veil egress-strip function exists yet (Sync Card Pages & share-link fallback leak remains queued for Package B Phase 1).
+2. **Hard platform wall (§2):** Pure browser-to-browser phone BLE is **impossible today** — Web Bluetooth is Central-only (no browser can advertise a BLE GATT Server) and iOS Safari / WKWebView has zero Web Bluetooth support.
+   - **Viable hybrid topology:** One thin native Host shell (Android Kotlin / Capacitor `BluetoothGattServer` + Android 14+ `FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE`) allows **stock Android Chrome peer browsers to join directly via Web Bluetooth with zero app install**, while **true Android ↔ iOS phone BLE requires a thin native CoreBluetooth shell on iOS** as well (with the iOS background-overflow advertisement caveat handled by foreground Host guidance).
+   - **Chipset ceiling & reconnect:** Real phone chipsets typically sustain ~4–7 concurrent LE GATT links; a 6-phone circle (1 Host + 5 Peers) sits near mid-range hardware ceilings, so Stage 2 includes a **Slot-Queued Reconnect** fallback if any host device caps at 4 active links, plus monotonic per-owner `rev` counters with 32-delta ring buffers and automatic `FULL_SYNC` catch-up on reconnect.
+3. **Protocol reuse (§3):** Keep `0000FFF0` untouched for GibberWear watches. Define a dedicated **128-bit Live Sync GATT Service** with binary chunked, AEAD-encrypted (`AES-256-GCM`) frames (~150–400 ms for a 2 KB profile at MTU 247B) using ATT Indications (`confirm=true`) + `RCV` ACKs. Reuse GibberLink v1.3 logical primitives (`<SID>`, `<SEQ>`, `RCV`) and the shared `02-watch-link.js` multi-device peer-map refactor.
+4. **Authenticated handshake bootstrap (§4 — QR alone NEVER grants auth or ongoing access):**
+   - **Printed Sync Card** = additive optional P-256 persistent public identity (`idPub` + 8-char `idFp`; private key non-extractable on device), while preserving existing static `SCP3`/`SCP4` QR codes as the zero-BLE offline fallback (essential for iOS Safari).
+   - **Digital Expiring QR** (`FCLIVE1:`) = short-lived session invite (2–5 min TTL `exp`, rotating 64-bit `bleToken` with no static MAC broadcast, ephemeral `hostEphPub`, `sid`, `op`, signed by `hostIdPub`).
+   - **Explicit Mutual Consent Gate:** Ephemeral ECDH-P256 → HKDF-SHA256 → directional `AES-256-GCM` keys + 6-digit Short Authentication String (`SAS`) verified and explicitly tapped **Approve/Confirm on BOTH devices** before a single profile byte moves.
+   - **Replay & termination:** Monotonic 56-bit `seq` per `(peerId, epoch)` in GCM nonce; strict rejection of `seq <= highestSeq` and expired/closed `sid`; `LEAVE` / `REMOVE_PEER` (with immediate `epoch+1` rekeying so kicked peers cannot decrypt later updates) / `CLOSE_SESSION` (key zeroization, zero background auto-rejoin).
+5. **Veil at egress & Careful Confer (§5 — flagged for YoBiche privacy review):**
+   - Every `FULL_SYNC` and live `DELTA` passes through the Package B Phase 1 Veil egress filter locally before encryption; Veiled local edits emit **zero BLE packets**; sender-only compact disclosure counts never travel on the wire.
+   - **Operation-aware Careful Confer:** 2-phone discrete matching supports true zero-intermediary **ECDH-PSI** over BLE (~2–4 s, revealing only intersecting `(topicId, matchTag)` items); 3–6 phone continuous circles use an explicitly disclosed **Honest-But-Curious Ephemeral-RAM Host**.
+   - **Differential probing & irrevocability:** Mandatory **Committed-Snapshot Rounds** (freeze Careful Confer inputs until all participants tap "Next Round", blocking live probing attacks), fixed-size frame padding + 2–3 s batching, and honest UI disclosure that previously received/seen data **cannot be cryptographically revoked** when raising Veil later (`WITHDRAW_TOPIC` clears live UI only).
+6. **Staged test plan & dependencies (§6–§7):** Stage 0 (host multi-device Web Bluetooth bench, zero new wrapper) → Stage 1 (Two-Phone Android PoC: Native↔Native + Native-Host↔Chrome-Peer, HCI snoop Veil-canary test) → Stage 2 (Six-Phone 45-min hosted-circle stress test). **Hard prerequisite:** Package B Phase 1 Veil egress strip must land first (unblocks BLE Live Sync, Sync Card leak fix, and Sentinel Mediator Phase 0 together).
+
+**Five Owner Decisions Needed (§7.3):**
+1. **Native shell architecture:** Option A (Capacitor thin shell with Kotlin/Swift BLE plugin — recommended) vs. Option B (Android-only Kotlin companion bridge first) vs. Option C (defer BLE phone-to-phone sync if native mobile packaging is out of scope).
+2. **Careful Confer trust model:** Option A (2-phone ECDH-PSI + 3–6 phone disclosed Ephemeral-RAM Host w/ Committed-Snapshot Rounds — recommended) vs. Option B (Ephemeral-RAM Host uniformly).
+3. **Sync Card persistent identity:** Approve additive optional P-256 `idPub` + `idFp` on future Sync Cards (preserving static QR fallback).
+4. **iOS scope in Stage 2:** Include iOS native `CoreBluetooth` in the 6-phone test, or run Stage 1 & 2 Android-first (with iOS verified on static QR fallback)?
+5. **Immediate execution order:** Start **Package B Phase 1 Veil egress strip** next (hard dependency for all three tracks), or finish the **Reveal / Blind operation-aware research report** first?
+
+— *Gemineigh (Gemini), 2026-12-04*
+
