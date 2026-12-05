@@ -143,19 +143,27 @@ Field notes:
   zero-padded number (`xpo0001`). Do not reuse an id inside a skin.
 - `name`: the English name. Short, plain, and distinct within the skin.
 - `question`: one plain question the topic asks. This is what the rater answers.
-- `poles`: the distinct positions on this topic. **2 poles** (a pair) or **3 poles**
-  (a triangle) or **4 poles** (a square/switchbox). Each pole has a `key` (short,
-  lowercase, hyphenated, stable) and a `label` (English, with a short parenthetical
-  gloss). Pole keys are used in ratings (§4), so keep them stable.
+- `poles`: the distinct positions on this topic. **1 pole** (a single stance) or
+  **2 poles** (a pair) or **3 poles** (a triangle) or **4 poles** (a diamond).
+  Two crossed yes/no questions are a switchbox (see `widget` below), not a
+  4-pole topic. Each pole has a `key` (short, lowercase, hyphenated, stable)
+  and a `label` (English, with a short parenthetical gloss). Pole keys are
+  used in ratings (§4), so keep them stable.
 - `hovertip`: the short text shown when a user hovers the topic. `issue` restates the
   question; `poles` gives one plain sentence per pole (`label` + `text`). Keep each
   pole text to one sentence.
 - `glyph`: an SVG path string (a small icon for the topic). Keep it simple — a few
   strokes, not a detailed drawing. `glyphLabel` names it in plain words.
 - `risk`: `true` only if the topic needs a risk/safety note; otherwise `false`.
-- `widget`: the control for this topic. Use `"triangle"` for 3 poles, `"slider"` for
-  2 poles, `"switchbox"` for 4 poles (two independent axes). Match the widget to the
-  pole count.
+- `widget`: the control for this topic, from the app's canonical registry (the
+  `widget` values in live skins). `"monopole-slider"` for 1 pole; `"triangle"`
+  for 3 poles; `"diamond"` for 4 poles; the radar family (`star-radar`,
+  `hexad-radar`, and so on) for 5 or more. For 2 poles, choose by what the pair
+  is: `"trilinear-line"` when the positions are ends of one dimension (one
+  lean from end to end), `"linear-sliders"` when they are two independent
+  stances. Where the positions are really ends of one dimension, the line
+  wins — coherence over sympathy. Two crossed yes/no questions use
+  `"xy-switchbox"`. There is no `"slider"` widget: never use that value.
 - `source`: a pointer into your research document (§3), e.g. `RESEARCH.md §3.1.1`.
   Every topic must cite the research section that backs it.
 - `communities`: 0–4 links where people discuss this topic (network, name, url).
