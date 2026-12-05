@@ -109,3 +109,6 @@ A superseded decision is edited in place with a pointer to its replacement and a
 
 - **D029 — Shared planning depth UI policy (2026-12-05).** One shared encounter planning depth governs breadth versus development/topic selection; individual presentation depth governs rendering. Recommend median of expressed depth preferences; any participant may propose adjustment; guide confirms. Preserve existing default selection, explicit topic selections, eligibility, Veil, positions, operation semantics and local-only personal rendering preferences; no participant attribution in shared records. Reconcile privacy-preserving recommendation mechanics and edge cases in design before implementation. No immediate implementation or deployment.
   - Ruled by: Owner, direct approvals in Chatterine session, 2026-12-05. Status: Ruled.
+
+
+- **D030 — Projection integration (2026-12-05).** Owner approves PR #193 merge following YoBiche's independent review and D027, subject to current-head reconciliation, D011 and passing regression checks. Browser display proof remains outstanding and is a release gate. No deployment or general scoring engine expansion authorized. Keep projection separate from release-priority candidate until revalidated. Status: Ruled.
