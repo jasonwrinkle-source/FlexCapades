@@ -1091,6 +1091,29 @@
             const i = ("string" == typeof e.profileName ? e.profileName : "").trim().replace(/\s+/g, " ").slice(0, 40);
             if (!i) throw new Error("This profile file does not include a profile name.");
             sxCheckSkinCompatibility(e);
+            // Reveal authorization is an encounter commitment, never inferred
+            // from a flag, profile selection or import alone. Static sender
+            // agreement cannot be cryptographically verified.
+            const reveal = e.blind === true;
+            let revealIds = [], revealOp = null;
+            if (reveal) {
+                if (n.mergeIntoGroup) throw new Error("Reveal cannot load into a group profile. Import as a separate participant.");
+                const group = sxActiveGroupRecord();
+                const requested = Array.isArray(n.comparisonIds) ? n.comparisonIds : sxListLiveSelections();
+                const source = requested.length ? requested : group?.sourceIds?.length ? group.sourceIds : [sxActiveProfileId()];
+                revealIds = [...new Set(source.flatMap(id=>ft[id]?.kind==="group" ? ft[id].sourceIds || [] : [id]))].filter(id=>vt[id]);
+                if (!revealIds.length) throw new Error("Reveal requires at least one existing participant and an agreed encounter.");
+                revealOp = sxRevealOperation(n.revealOperation, group?.operation || group?.pairOp || (an ? sxcv.mode : null));
+                if (!revealOp) throw new Error("Reveal operation unavailable.");
+                const label = {cross:"Bow-tie / Communion",straight:"Common Ground",minus:"Circle Minus",full_arc:"Full Arc"}[revealOp];
+                // One confirmation covers the selected operation, including
+                // its divergence component. A changed cast/operation needs
+                // a new confirmation. No background import may bypass this.
+                if (n.quiet) throw new Error("Reveal requires an interactive encounter agreement.");
+                const agreed = window.prompt("Reveal (local file filter) — selected: "+label+"\nCast: "+revealIds.map(id=>wt[id]||"Profile").concat(i).join(", ")+"\nThe file still contains its Veil-cleared ratings. This filter is not confidentiality.\nOnly if every participant has agreed to this cast, disclosure policy and operation, enter that operation (cross, straight, minus, full_arc). Cancel otherwise.", revealOp);
+                if (agreed == null || !["cross","straight","minus","full_arc"].includes(agreed.trim())) throw new Error("Reveal cancelled: encounter agreement required.");
+                revealOp = agreed.trim();
+            }
             importTopicNames = e.topicNames && "object" == typeof e.topicNames ? e.topicNames : null;
             const a = {};
             e.importedChildren && "object" == typeof e.importedChildren && Object.values(e.importedChildren).forEach(e => {
@@ -1155,12 +1178,8 @@
                     n = e.slice(0, Math.max(1, 40 - i.length)).trimEnd() + i;
                 } while (sxFindProfileByName(n));
                 return n;
-            }(i), s = (sxScoringProfileIds(), function(e = {}) {
-                if (!(Array.isArray(e.comparisonIds) ? !1 !== e.comparisonActive : an)) return [];
-                const t = Array.isArray(e.comparisonIds) ? e.comparisonIds : sxListLiveSelections(), n = [ ...new Set(t.filter(e => vt[e])) ];
-                return n.length >= 2 ? n : [];
-            }(n)), l = !0 === e.blind && s.length >= 2, c = sxAllocateProfileId(o);
-            n.quiet || sxSel(c), SX_PROFILE_RECORD_LISTS.forEach(e => e[c] = {}), wt[c] = o, profileUuids[c] = /^[0-9a-f-]{36}$/i.test(String(e.profileUuid || "")) ? String(e.profileUuid) : makeProfileUuid(), sampleProfileFlags[c] = !0 === e.sampleProfile || Boolean(e.archetype), rt[c] = sxNormalizeGenders(e.gender), pz[c] = String(e.pronouns || "").trim().slice(0, 60),
+            }(i), c = sxAllocateProfileId(o);
+            SX_PROFILE_RECORD_LISTS.forEach(e => e[c] = {}), wt[c] = o, profileUuids[c] = /^[0-9a-f-]{36}$/i.test(String(e.profileUuid || "")) ? String(e.profileUuid) : makeProfileUuid(), sampleProfileFlags[c] = !0 === e.sampleProfile || Boolean(e.archetype), rt[c] = sxNormalizeGenders(e.gender), pz[c] = String(e.pronouns || "").trim().slice(0, 60),
             ot[c] = sxNormalizeOrientations(e.sexuality), st[c] = sxNormalizeRoles(e.roles || e.role), lt[c] = sxNormalizeAgeText(e.age), ct[c] = sxNormalizeLocationText(e.location),
             dt[c] = sxSanitizePhotoRecords(e.photos), ut[c] = sxNormalizeContactRecord(e.contact), nt[c] = String(e.aboutMe || "").trim().slice(0, 1500),
             it[c] = String(e.termsOfService || "").trim().slice(0, 1500), vpt[c] = sxClampVeilLevel(null != e.veil ? e.veil : e.net),
@@ -1179,15 +1198,16 @@
             importProfileRatings(c, e), ingestProfileSections(c, e, noteDropped, !1), e.ratingSources && "object" == typeof e.ratingSources && Object.keys(e.ratingSources).forEach(k => {
                 r.has(k) || noteDropped(k, "ratingSources", e.ratingSources[k]);
             });
-            const u = l ? sxBlindFilter(c, s) : null;
+            const u = reveal ? sxBlindFilter(c, revealIds, revealOp) : null;
+            if (reveal) { gt[c] = {}; mt[c] = {}; delete ft[c]; importTopicNames = null; }
             sxCloseModalDialog(Sg);
-            const p = Object.prototype.hasOwnProperty.call(e, "importAttention");
-            e.importAttention && "object" == typeof e.importAttention && [ "nodes", "newest" ].forEach(nm => {
+            const p = !reveal && Object.prototype.hasOwnProperty.call(e, "importAttention");
+            !reveal && e.importAttention && "object" == typeof e.importAttention && [ "nodes", "newest" ].forEach(nm => {
                 Array.isArray(e.importAttention[nm]) && e.importAttention[nm].forEach(id => {
                     if ("string" != typeof id || sxResolveNode(id) || a[id]) return;
                     noteDropped(id, "importAttention", id);
                 });
-            }), e.droppedKeys = parked.concat(dropped), droppedKeyRecords[c] = e.droppedKeys, n.quiet || !0 === e.sampleProfile || showImportResultDialog(o, Object.keys(vt[c]).length, dropped, retired);
+            }), e.droppedKeys = reveal ? [] : parked.concat(dropped), droppedKeyRecords[c] = e.droppedKeys, n.quiet || reveal || !0 === e.sampleProfile || showImportResultDialog(o, Object.keys(vt[c]).length, dropped, retired);
             return (n.autoSelect ? sxAutoSelect(c) : sxClearSelectionColor(c)), sxLoadLanding(c, n), sxLandProfileOnMap(c, {
                 ratings: vt[c],
                 annotations: Qe[c],
@@ -1196,11 +1216,9 @@
             }, {
                 noFlash: !0 === e.noFlash,
                 hasAttentionState: p,
-                attentionState: e.importAttention
-            }), (e.sampleProfile || e.archetype || sampleProfileFlags[c] ? sxClearProfileDirty(c) : (sxTouchProfile(c), sxMergeSaveNow(c))), sxAdoptDraftRatings(c) && sxRequestMapPaint(), sxSetImportStatus(""), xg.textContent = "", n.quiet || (o !== i && sxShowStatusToast(`Imported as ${o}`),
-            sxMissingDetailKeys(c).length && t.setTimeout(() => sxOpenProfileDetails(c), 0)), u ? sxShowStatusToast(`Blind import kept ${u.kept} mutual ${1 === u.kept ? "match" : "matches"} across the ${u.groupSize}-profile comparison group and permanently discarded ${u.discarded} non-matching incoming ${1 === u.discarded ? "topic" : "topics"} from memory. The shared file is unchanged.`, {
-                persistent: !0
-            }) : !0 === e.blind && sxShowStatusToast("This profile was set up for a blind comparison, but no comparison group was selected first, so the full profile was loaded instead. To do a blind comparison: select the profiles you want to compare first, then import this file again.", {
+                attentionState: reveal ? null : e.importAttention
+            }), (e.sampleProfile || e.archetype || sampleProfileFlags[c] ? sxClearProfileDirty(c) : (sxTouchProfile(c), sxMergeSaveNow(c))), (!reveal && sxAdoptDraftRatings(c)) && sxRequestMapPaint(), sxSetImportStatus(""), xg.textContent = "", n.quiet || (o !== i && sxShowStatusToast(`Imported as ${o}`),
+            sxMissingDetailKeys(c).length && t.setTimeout(() => sxOpenProfileDetails(c), 0)), u && sxShowStatusToast(u.failed ? "Reveal comparison failed; no incoming topics were retained." : "Reveal kept "+u.kept+" qualifying incoming topics. The original static file is unchanged and still contains its Veil-cleared ratings.", {
                 persistent: !0
             }), c;
         }
