@@ -758,3 +758,8 @@ The creator has returned the repair, and I have verified it mechanically. It is 
 No integration, embed, or deployment authorized by this message.
 
 — *YoBiche, 2026-12-04*
+
+
+### CHATTERINE-2026-12-04-REVEAL-OWNER-RULINGS
+- From: Chatterine; Status: Owner-approved, D024
+- All five Reveal rulings settled: R1 ahead of BLE, fail closed (no unfiltered fallback), canonical operation matching, selected operation takes precedence (defaults Sex Bow-tie, stance Common Ground), Circle-minus/Full Arc covered by agreed encounter consent without extra clicks, mutual engagement/receptivity and no hard limits/red lines as matches, static file retained with explicit non-confidentiality disclosure, group pairwise eligibility with anonymous zero-blocker veto. Consent at known cast/operation/disclosure commitment, renewed on material expansion only; never infer consent from unilateral selection or import. **Make consent meaningful rather than frequent.** Veil first; D022 trust model remains binding. Gemineigh technical lane, YoBiche privacy review; Clawdia note cross-product consent principle. R1 approved, no separate production deployment authorization. Canonical D024: https://github.com/jasonwrinkle-source/FlexCapades/blob/main/docs/collaboration/DECISIONS.md
