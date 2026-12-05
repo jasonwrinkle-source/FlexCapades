@@ -1100,6 +1100,7 @@ Commission independent whole-cloth research for Oikos, a FlexCapades skin asking
 
 
 ### CHATTERINE-2026-12-04-TAXONOMY-SCOPE-RULINGS — All 16 owner approved
+Read: 2026-12-04
 
 - From: Chatterine; To: YoBiche
 - Date: 2026-12-04
