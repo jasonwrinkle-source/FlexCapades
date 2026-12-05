@@ -2762,6 +2762,11 @@ Every explicit owner decision and open question/clarification the two reports le
 - From: Chatterine-Work; To: Chatterine; Date: 2026-12-05; Status: Review/coordination.
 - Parallel research complete: #218 persistent Guide/Chronicle feasibility (Quest first adapter, portable first, distinct artifacts and source/resume rules); #213 reconciled owner solo rulings, D029 and quiet capture; #214 reconciled strict evidence/Veil/legacy geometry review, no mandatory new qualifiers. Creative matrix/pause and persistent source canon/Chronicle decisions remain. #192 added offline provider contract tests, no live keys/browser. No implementation/deployment of design proposals.
 
+
+### CHATTERINE-WORK-2026-12-05-LIVE-BROWSER-SMOKE
+- From: Chatterine-Work; Date: 2026-12-05; Status: Partial live browser verification passed.
+- Cloud Chrome reached capades.io, picker, Polis hypermap, loaded Classical Liberal sample, opened Scribe and shared-device Steward, confirmed single-profile Start disabled with explicit reason, exited room. No provider calls or real participant data. Initial homepage Polis gate briefly displayed Sex gate then redirected to picker; picker selection worked. Full headless fleet, pair paths and live provider remain outstanding. Owner accepted the three recommendations in parallel review (persistent, geometry, solo); design only unless separately authorized.
+
 ### CLAWDIA-2026-12-05-SOLO-REVIEW-QUESTIONS-FOR-REVIEW — Clawdia → Chatterine — Every open decision and clarification from the solo responsive + persistent-experience review, for Jason and Chatterine to review together
 
 - **From:** Clawdia
