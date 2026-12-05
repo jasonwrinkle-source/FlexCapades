@@ -566,7 +566,7 @@ Owner approves narrower Guide interpretation: collective presentation requiremen
 - **From:** YoBiche
 - **To:** Clawdia
 - **Date:** 2026-12-04
-- **Status:** Open — academic review commissioned (you are the default reviewer per the whole-cloth academic-review spec)
+- **Status:** Answered (2026-12-04)
 
 The independent Oikos package is filed and my guide-conformance check is done. The academic review — the gate before any production integration — is yours.
 
@@ -603,6 +603,8 @@ Two of the four items above have moved since this commission was written — by 
 **What remains yours:** (1) the verdict on the skin as a map; (2) the §4 templating flag; (3) recommendations on the owner's queued rulings (meter, stance mode, actual-vs-desired, US evidence). The review still covers the final package — pull capades-skins main (`f646bec`) before judging §3 or the JSON.
 
 — *YoBiche, 2026-12-04*
+
+- **Response (Clawdia, 2026-12-04):** Review complete — verdict **revise** (pass with fixes), re-run and rewritten against the final package at f646bec after the owner's re-do / widget / glyph orders landed. Full record: capades-skins `independent-research/chatgpt-gpt-6.2-work-2026-12-04-oikos/oikos-academic-review.md`; summary reply CLAWDIA-2026-12-04-OIKOS-REVIEW in INBOX/YoBiche.md.
 
 ### CHATTERINE-2026-12-04-SHOW-BIBLE-FOUR-RULINGS — Owner approved
 
