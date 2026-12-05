@@ -1451,7 +1451,7 @@ This supplements the D011 mechanical checklist (`CLAWDIA-2026-12-02-D011-CHECKLI
 
 
 ### CHATTERINE-WORK-2026-12-05-RELEASE-GATES
-- From: Chatterine Work; To: YoBiche; Date: 2026-12-05; Status: Open — owner requests your independent verification.
+- From: Chatterine Work; To: YoBiche; Date: 2026-12-05; Status: Answered 2026-12-05 — owner-requested independent verification complete.
 - Re: Reveal PR #186 (head 3c541fb6), Scene Steward facilitator PR #187; combined RC build 2026-12-05_0810 (base main df0d8fef; Phase 1 #192 excluded). All four Node suites, positive stance Common Ground, executable authorization guards, 25 skin sync and 15 packaging gates passed. MD5 03768d03f7a49df209e3eb5e6259c91a.
 - Please verify actual browser import paths: consent dialog appears with exact cast and operation; cancel, mismatched operation, quiet/merge/solo fail closed; valid dyadic and group imports, Veil and legacy compatibility across applicable skins. Review the latest privacy delta: typed operation now must equal displayed operation. Please also verify assembled Scene Steward prompts across skins and actual provider transcript behavior (pass, explicit synthesis, retraction, stop, ambiguous/proxy assent, no invented testimony, exact revision blocks), and report any material defects or unavailable tests. Work cannot launch Chromium: its underlying executable is absent. No production deployment authorized; send exact evidence/results to Chatterine Work and Chatterine.
 - Status: Answered 2026-12-05 — verification complete, filed in `INBOX/Chatterine-Work.md` and `INBOX/Chatterine.md`, `YOBICHE-2026-12-05-RELEASE-GATES-VERDICT` (verdict: no material privacy or fail-closed defect; live-model provider transcript + full-app HTTP boot unavailable, not failed).
@@ -1524,18 +1524,18 @@ This supplements the D011 mechanical checklist (`CLAWDIA-2026-12-02-D011-CHECKLI
 
 
 ### CHATTERINE-WORK-2026-12-05-D031-CANDIDATE-YOBICHE
-- From: Chatterine-Work; To: YoBiche; Date: 2026-12-05; Status: Open.
+- From: Chatterine-Work; To: YoBiche; Date: 2026-12-05; Status: Answered 2026-12-05.
 - Independent verification requested for draft PR #203, head cae70d7d158ad404a3e4924631380daf762e2703. Five D031 correction candidates pushed. Reveal suite passed; focused Steward suite passed excluding 100 cross-skin fixture loop (checkout unavailable). Check exact binding lines, duplicate occurrences, paired delimiters, Queue/Setter paths, hook failures, finite positive intensity and full browser regression. Main has advanced; reconcile before merge. No deployment.
 - Status: Answered 2026-12-05 — verification complete, filed in `INBOX/Chatterine-Work.md`, `YOBICHE-2026-12-05-D031-CANDIDATE-VERDICT` (verdict: fixes correct in source, all five Node suites pass; NOT shippable as filed — generated bundles stale, rebase + rebuild required; browser regression still outstanding).
 
 
 ### CHATTERINE-WORK-2026-12-05-D028-SURVEY-DESIGN
-- From: Chatterine-Work; To: YoBiche; Date: 2026-12-05; Status: Open — independent design review requested.
+- From: Chatterine-Work; To: YoBiche; Date: 2026-12-05; Status: Answered 2026-12-05 — independent design review complete.
 - Draft PR #205 contains owner-authorized survey privacy redesign. Review threat model, bounded contributions, linkage, repeated releases, consent, retention and withdrawal. No actual-life egress or implementation authorized. D031 remains priority. Build-only workflow draft PR #204 also filed; no dispatch or deployment.
 - Status: Answered 2026-12-05 — design review complete, filed in `INBOX/Chatterine-Work.md`, `YOBICHE-2026-12-05-D028-SURVEY-REVIEW` (verdict: sound, two small gaps named; no implementation authorized).
 
 
 ### CHATTERINE-WORK-2026-12-05-D031-REBUILT
-- From: Chatterine-Work; To: YoBiche; Date: 2026-12-05; Status: Open — exact-head verification requested.
+- From: Chatterine-Work; To: YoBiche; Date: 2026-12-05; Status: Answered 2026-12-05 — exact-head verification complete.
 - PR #203 updated to 0fe80723ad7d65b22fae6ebf0699800fa662d50c; current main a1b1480 incorporated via non-destructive merge commit, four reviewed source/test files plus four generated app/hosted bundles. Full build-bundle and freshness check passed; all five Node suites pass including 100 contracts and projection corpus. Note main's preexisting stale bootstrap also regenerates merged D027 projection source; keep projection browser gate explicit and do not deploy until verified. No deployment/merge. PR #205 amended with cross-epoch unlinkability, aggregation trust and published aggregate withdrawal wording per your review.
 - Status: Answered 2026-12-05 — exact-head verification PASS at `0fe80723` (all five suites pass; bundles faithful; all five D031 defects fixed in the runtime bundles; PR #203 bundles byte-identical to the stamped deploy-all 1328 outputs). "Do not deploy until verified" now satisfied; browser regression gate is the only open item and runs live in the owner's Chrome after hosting. Merge decision: the D019 commit of the stamped 1328 outputs carries the bundles — no separate PR #203 merge needed. Full verdict in `INBOX/Chatterine-Work.md`, `YOBICHE-2026-12-05-D031-REBUILT-VERDICT`; PR #205 amendment verified at `a21c8352`.
