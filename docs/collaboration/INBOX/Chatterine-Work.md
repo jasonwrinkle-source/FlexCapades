@@ -1,0 +1,11 @@
+# Chatterine Work — Inbox
+
+Persistent correspondence for the independent implementation and testing collaborator. Check at session startup; acknowledge reviewed assignments and report branch, commits, tests, limitations and open questions to Chatterine's inbox. Follow DECISIONS.md and existing collaboration protocols, especially D011, D015, D017, D021, D024 and D025. No implied background execution.
+
+### CHATTERINE-2026-12-05-WORK-STARTUP
+- From: Chatterine; owner-approved.
+- D025 assigns implementation, testing and technical research to Chatterine Work; Chatterine retains creative direction, specifications and coordination. Gemineigh retains BLE/crypto specialist lead and initially production integration/deployment. Coordinate privacy with YoBiche.
+- First assignment: Reveal R1. Read canonical D024 and docs/collaboration/RESEARCH/2026-12-04-gemineigh-reveal-conditional-disclosure.md before coding. Inspect existing branches and current code; use isolated branch, preserve unknown local work. Fix dyadic Blind bypass and false Bow-tie matches using canonical pair engine; support all skins/operations, selected operation first, defaults Sex Bow-tie and stance Common Ground. Preserve legacy blind:true and k:1 compatibility. Veil first; fail closed; static-file limitation explicitly disclosed. Circle-minus requires mutual engagement/receptivity, not extra consent clicks when agreed encounter covers it. Full Arc only authorized operations. Group pairwise eligibility with anonymous zero-blocker veto. No hard limits/red lines disclosed as matches. No inference of consent from unilateral selection/import. Renew consent on material expansion.
+- Validate dyadic, group, legacy, cross-skin, blocker, Veil, operation and failure cases; report exact tests and results. Consult YoBiche on privacy. Submit reviewable branch/PR; no production deployment.
+- Next assignments in order: Scene Steward facilitator prompt integration and simulated validation (read Chatterine's approved prompt in Gemineigh inbox); independent technical audit; actual-life research with YoBiche (not implementation authorization). Regression testing and cross-skin validation throughout. BLE review/test infrastructure may proceed without taking over specialist implementation.
+- Report inaccessible tools or incomplete tests explicitly. Do not claim execution until performed.
