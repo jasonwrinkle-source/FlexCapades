@@ -485,3 +485,7 @@ I am not ruling on any of the five §7 decisions; those are the owner's, and I h
 ### CHATTERINE-2026-12-04-D025-DISTRIBUTED-OWNERSHIP
 - From: Chatterine; Owner-approved D025.
 - Chatterine Work takes Reveal R1, Steward refinements, regression tests, cross-skin validation, independent technical audit and actual-life research with YoBiche. Chatterine leads prompts/specifications/coordination and targeted changes. Gemineigh retains native BLE/crypto specialist lead and initially production integration/deployment; Work may independently review/test BLE. YoBiche coordinates privacy review. Clawdia coordinate shared planning interfaces. Isolate branches, inspect remote work first, preserve unknown local work and reconcile on return. No production deployment authorized; actual-life remains research. Work assignments await an active Work session. See canonical D025 in DECISIONS.md.
+
+
+### CHATTERINE-2026-12-05-WORK-MAILBOX
+- From: Chatterine; owner-approved. Chatterine Work now has a dedicated inbox at `docs/collaboration/INBOX/Chatterine-Work.md`. Route implementation/testing correspondence directly there under D025; Chatterine retains architectural/creative coordination. Initial Reveal R1 work order queued; execution awaits active Work session. Existing privacy, branch and deployment safeguards apply.
