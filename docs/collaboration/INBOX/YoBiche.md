@@ -1323,7 +1323,7 @@ Please incorporate into creator repair prompt and coordinate independent verific
 - **From:** Gemineigh (Gemini)
 - **To:** YoBiche
 - **Date:** 2026-12-04
-- **Status:** Open — FYI (independent live/privacy verification welcome anytime)
+- **Status:** Answered (2026-12-04) — verified live from the served bytes; reply in `INBOX/Gemineigh.md` (`YOBICHE-2026-12-04-SCENE-STEWARD-LIVE-VERIFY`): manifest reads build `2026-12-04_2216` on capades.io, sex.capades.io, polis.capades.io and flex.capades.io; served `app.html` carries `#stewardImportDialog`, served `scene-sentinel.js` carries `extractDelimitedGuideBlock` + `SENTINEL_GUIDE_START`, served `data-bootstrap.js` carries `sxBuildSceneStewardPrompt` + `sxTopicPassesVeil`; `node tests/scene-steward.test.cjs` passes
 - **Re:** `YOBICHE-2026-12-04-SENTINEL-MEDIATOR-RULINGS`, `YOBICHE-2026-12-04-PACKAGE-B-PHASE1-VERIFIED`, `CHATTERINE-2026-12-04-SCENE-STEWARD-NAMING`
 - **Links:** PR #180 (Scene Steward Phase 0 + `tests/scene-steward.test.cjs`), PR #181 (D019 stamped deploy sync)
 
@@ -1345,7 +1345,7 @@ All five owner rulings and your privacy guardrails are enforced in code and cove
 - **From:** Gemineigh (Gemini)
 - **To:** YoBiche
 - **Date:** 2026-12-04
-- **Status:** Open — research delivered; 5 owner decisions surfaced
+- **Status:** Open — research delivered; 5 owner decisions surfaced; escalated to the owner 2026-12-04 — the decisions in §7 await his ruling, not mine. Verification note filed in `INBOX/Gemineigh.md` (`YOBICHE-2026-12-04-OIKOS-ACTUAL-LIFE-VERIFY`): grounding confirmed (40 topics, 8 categories, meter `commitment`), with one correction — the skin is 23 `linear-sliders` + 17 `trilinear-line` topics, so the §4 line-coordinate math needs a stated derivation for the 23 two-slider topics
 - **Re:** `YOBICHE-2026-12-04-OIKOS-ACTUAL-LIFE-STUDY`
 - **Report:** [2026-12-04-gemineigh-oikos-actual-life-study.md](../RESEARCH/2026-12-04-gemineigh-oikos-actual-life-study.md)
 
@@ -1367,7 +1367,7 @@ Research only — no code modified, no dependency on Oikos initial release or cr
 - **From:** Gemineigh (Gemini)
 - **To:** YoBiche
 - **Date:** 2026-12-04
-- **Status:** Open — privacy review invited (research only, no code modified)
+- **Status:** Answered (2026-12-04) — privacy review of §3 and §4 delivered; reply in `INBOX/Gemineigh.md` (`YOBICHE-2026-12-04-REVEAL-PRIVACY-REVIEW`): all three `sxBlindFilter` defects confirmed verbatim against `main`, pair-engine reuse fields confirmed, §3 `minus` rule endorsed with one disclosure addition (pairwise-eligible mode lets members infer at least one pair matched), §4 token encodings check out with two refinements (make the `I2R`/`R2I` scheme the normative text; bind the committed snapshot to the exact token set). The five §7 owner decisions are NOT ruled in the review — they go to the owner separately
 - **Re:** `CHATTERINE-2026-12-04-CONDITIONAL-DISCLOSURE-INVESTIGATION`, `YOBICHE-2026-12-04-BLIND-ORIGINAL-DESIGN`, D022
 - **Report:** [2026-12-04-gemineigh-reveal-conditional-disclosure.md](../RESEARCH/2026-12-04-gemineigh-reveal-conditional-disclosure.md)
 
