@@ -133,9 +133,15 @@
     return true;
   }
 
+  function chatMessages(d) {
+    if (d.messages === undefined) return [{ role: "user", content: d.fullPrompt || "" }];
+    if (!Array.isArray(d.messages) || !d.messages.length || d.messages.length > 24 || d.messages.some(function(m) { return !m || !["user", "assistant"].includes(m.role) || typeof m.content !== "string" || m.content.length > 24000; })) throw new Error("Invalid chat history");
+    return d.messages.map(function(m) { return { role: m.role, content: m.content }; });
+  }
+
   function geminiPayload(d) {
     var payload = {
-      contents: [{ role: 'user', parts: [{ text: d.fullPrompt || '' }] }],
+      contents: chatMessages(d).map(function(m) { return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }; }),
       safetySettings: [
         { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
         { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
@@ -222,7 +228,7 @@
         var aBody = {
           model: d.model,
           max_tokens: d.maxTokens ? Math.min(16384, d.maxTokens) : ANTHROPIC_DEFAULT_MAX_TOKENS,
-          messages: [{ role: 'user', content: d.fullPrompt || '' }],
+          messages: chatMessages(d),
           temperature: d.temperature != null ? d.temperature : 0.7,
           stream: true
         };
@@ -257,10 +263,7 @@
         if (!endpoint) throw new Error('Unknown provider: ' + provider);
         var bodyObj = {
           model: d.model,
-          messages: [
-            { role: 'system', content: d.systemPrompt || '' },
-            { role: 'user', content: d.fullPrompt || '' }
-          ],
+          messages: [{ role: 'system', content: d.systemPrompt || '' }].concat(chatMessages(d)),
           temperature: d.temperature != null ? d.temperature : 0.7,
           stream: true
         };
