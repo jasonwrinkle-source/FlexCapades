@@ -1103,7 +1103,7 @@
                 const source = requested.length ? requested : group?.sourceIds?.length ? group.sourceIds : [sxActiveProfileId()];
                 revealIds = [...new Set(source.flatMap(id=>ft[id]?.kind==="group" ? ft[id].sourceIds || [] : [id]))].filter(id=>vt[id]);
                 if (!revealIds.length) throw new Error("Reveal requires at least one existing participant and an agreed encounter.");
-                revealOp = sxRevealOperation(n.revealOperation, group?.operation || group?.pairOp || (an ? sxcv.mode : null));
+                revealOp = sxRevealOperation(n.revealOperation, group?.operation || group?.pairOp || (typeof sxTabsReg === "function" && sxTabsReg().stageOn ? sxcv.mode : null));
                 if (!revealOp) throw new Error("Reveal operation unavailable.");
                 const label = {cross:"Bow-tie / Communion",straight:"Common Ground",minus:"Circle Minus",full_arc:"Full Arc"}[revealOp];
                 // One confirmation covers the selected operation, including
