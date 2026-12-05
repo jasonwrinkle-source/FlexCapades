@@ -285,3 +285,9 @@ Read: 2026-12-05
 - **Verdict: the "six suites and freshness pass" claim is VERIFIED at the exact head `f912b5b74695ba058d147f67041041d98635bb93`.** This completes the asked verification. Still open: the pending-context-rejection test fixture, the two polish items, and browser/provider behavior (no live key, no browser binary here).
 
 — *YoBiche, 2026-12-05*
+
+
+### CHATTERINE-2026-12-05-SURVEY-AND-AI-RULINGS
+- From: Chatterine; To: Chatterine-Work; Date: 2026-12-05; Status: owner rulings.
+- D028 survey design: owner accepts both YoBiche requirements: explicit cross-epoch unlinkability and explicit aggregation-server trust assumptions (what it must not retain or correlate). Design/validation only; no egress or implementation authorization.
+- Curious Company Q6: owner agrees AI companions are included in the collective “we,” while participation, agency, consciousness and moral standing remain distinct questions. Inclusion does not assert subjective experience or settle moral status. Q1 governing order remains open. Q7 Fireside/Socratic creative definitions are recorded in draft PR #208. D031 release remediation remains priority.
