@@ -245,6 +245,31 @@
             syncCardPaperSizeRow && (syncCardPaperSizeRow.hidden = !meta.usesPaperSize),
             exportFetlifeLink && (exportFetlifeLink.hidden = "function" == typeof sxIsVanillaSkin && sxIsVanillaSkin());
         }
+        const exportDisclosureSummary = e.byId("exportDisclosureSummary"), exportDisclosureCounts = e.byId("exportDisclosureCounts"), exportDisclosureDetails = e.byId("exportDisclosureDetails"), exportDisclosureToggle = e.byId("exportDisclosureToggle"), exportDisclosureList = e.byId("exportDisclosureList"), exportComparisonConsentNote = e.byId("exportComparisonConsentNote");
+        function sxRenderExportDisclosure(profId, allowedIds) {
+            if (!exportDisclosureSummary || !exportDisclosureCounts) return;
+            const summary = "function" == typeof sxComputeVeilDisclosureSummary ? sxComputeVeilDisclosureSummary(profId, allowedIds) : null;
+            if (!summary) {
+                exportDisclosureSummary.hidden = !0;
+                return;
+            }
+            exportDisclosureSummary.hidden = !1;
+            const sharedWord = 1 === summary.sharedCount ? "rated topic" : "rated topics";
+            const veilNote = summary.veilActive ? ` (Veil ${summary.veilThreshold})` : "";
+            const mapHidden = summary.viewExcludedCount > 0 ? ` · <strong>${summary.viewExcludedCount}</strong> hidden on map` : "";
+            exportDisclosureCounts.innerHTML = `<strong>Outgoing scope:</strong> <strong>${summary.sharedCount}</strong> ${sharedWord} shared · <strong>${summary.veilExcludedCount}</strong> excluded by Veil${veilNote}${mapHidden}`;
+            if (exportDisclosureDetails && exportDisclosureToggle && exportDisclosureList) {
+                exportDisclosureDetails.open = !1;
+                if (summary.sharedTopics.length) {
+                    exportDisclosureDetails.hidden = !1;
+                    exportDisclosureToggle.textContent = `View shared topics (${summary.sharedTopics.length})`;
+                    exportDisclosureList.innerHTML = summary.sharedTopics.map(item => `<li>${sxEscapeHtmlText(item.label)}</li>`).join("");
+                } else {
+                    exportDisclosureDetails.hidden = !0;
+                    exportDisclosureList.replaceChildren();
+                }
+            }
+        }
         function sxOpenProfileExport(e) {
             if (!sxProfileRatings[e] || !sxCanRunProfileAction(e, "capturing this profile", () => sxOpenProfileExport(e))) return;
             const exportProfileName = String(sxProfileNames[e] || "").trim();
@@ -280,12 +305,16 @@
                         animate: !1
                     }));
                 }
-                return r;
+                return "function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(e, r) : r;
             }(e), Em.checked = !1, Cm.checked = !0, $f = !0, xm.textContent = `Export ${sxProfileNames[e]}`,
             Sm.textContent = "Choose a file type to export. On mobile, image exports may take a minute or two.";
             const t = (dt[e] || []).length;
             exportPhotoSelection = new Set(Array.from({ length: t }, (e, t) => t));
-            $m.textContent = `Exports what's currently visible on your map. Every format limits embedded profile data to those same visible topics${t ? ` and can include ${t} attached ${1 === t ? "photo" : "photos"} when profile info is included` : ""}.`,
+            const veilOn = "function" == typeof sxIsVeilEnabled && sxIsVeilEnabled(e);
+            $m.textContent = `Exports what's currently visible on your map. Every format limits embedded profile data to those same visible topics${veilOn ? " and strips all Veiled topics" : ""}${t ? ` and can include ${t} attached ${1 === t ? "photo" : "photos"} when profile info is included` : ""}.`,
+            sxRenderExportDisclosure(e, xf);
+            const isCompExport = Boolean((ft[e] && "group" === ft[e].kind) || ("function" == typeof sxComparisonActive && sxComparisonActive()));
+            exportComparisonConsentNote && (exportComparisonConsentNote.hidden = !isCompExport);
             sxSyncProfileInfoToggle(), Mm.value = String(nt[e] || ""), sxRefreshExportAboutCount(), sxSyncExportFormatUi(), sxOpenModalDialog(km);
         }
         function sxRunSelectedProfileExport(a) {

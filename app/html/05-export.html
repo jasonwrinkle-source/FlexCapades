@@ -4,6 +4,14 @@
 <button aria-label="Close export choices" class="close-btn" id="closeProfileExport" type="button">×</button>
 </div>
 <div class="dialog-body">
+<section aria-live="polite" class="export-disclosure-summary" hidden="" id="exportDisclosureSummary">
+<p class="export-disclosure-counts" id="exportDisclosureCounts"></p>
+<details class="export-disclosure-details" hidden="" id="exportDisclosureDetails">
+<summary id="exportDisclosureToggle">View shared topics</summary>
+<ul class="export-disclosure-list" id="exportDisclosureList"></ul>
+</details>
+</section>
+<p class="export-consent-reminder" hidden="" id="exportComparisonConsentNote"><strong>Consent reminder:</strong> Permission to compare maps is not permission to publish or share another person’s map. Share only with their clear agreement.</p>
 <label class="contact-export-optin"><input id="includeContactInfo" type="checkbox"/><span>Include profile info (name, contact)<small id="includeContactInfoHelp">Off by default. Shared exports contain ratings and markers without your name or contact details.</small></span></label>
 <p class="export-sharing-note"><strong>Export data:</strong> Re-importable files include an anonymous profile identifier so updates to the same profile can be matched. It is not your name or contact information.</p>
 <section aria-labelledby="exportPhotoHeading" class="export-photo-picker" id="exportPhotoPicker">

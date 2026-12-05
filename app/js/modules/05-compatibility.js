@@ -225,18 +225,21 @@
             i + Math.min(l.length, o) * r;
         }
         function sxRatedNodeSet(e) {
-            const t = new Set;
+            const t = new Set, veilOn = "function" == typeof sxIsVeilEnabled && sxIsVeilEnabled(e);
             return h.forEach(n => {
                 if (!sxIsBranchVeilShown(n, e)) return;
                 const i = catId(n.name);
                 let a = !1;
                 n.topics.forEach(n => {
-                    const i = sxResolveTopicId(n);
-                    if (sxIsLimitOrUninterested(i, e)) return;
-                    const r = t => sxHasKnownRating(t, e) || Boolean(Qe[e]?.[t]) || Boolean(Je[e]?.[t]) || Boolean(et[e]?.[t]) || Boolean(tt[e]?.[t]?.length), o = sxListImportedChildIds(i, e).filter(t => r(t) && !sxIsLimitOrUninterested(t, e));
-                    (r(i) || o.length) && (t.add(i), o.forEach(e => t.add(e)), a = !0);
+                    const id = sxResolveTopicId(n);
+                    if (sxIsLimitOrUninterested(id, e)) return;
+                    const r = k => sxHasKnownRating(k, e) || Boolean(Qe[e]?.[k]) || Boolean(Je[e]?.[k]) || Boolean(et[e]?.[k]) || Boolean(tt[e]?.[k]?.length);
+                    const topicVisible = r(id) && (!veilOn || sxTopicPassesVeil(id, e));
+                    const o = sxListImportedChildIds(id, e).filter(k => r(k) && !sxIsLimitOrUninterested(k, e) && (!veilOn || sxTopicPassesVeil(k, e)));
+                    if (topicVisible) t.add(id), a = !0;
+                    if (o.length) o.forEach(k => t.add(k)), a = !0;
                 }), a && t.add(i);
-            }), !t.size && sxHasNoRatedCategory(e) && h.forEach(e => t.add(catId(e.name))), t;
+            }), !t.size && !veilOn && sxHasNoRatedCategory(e) && h.forEach(e => t.add(catId(e.name))), t;
         }
         // F8 companion note (sharing-sync refactor): nu performs the
         // same solo-switch / collect / restore shape as the export
