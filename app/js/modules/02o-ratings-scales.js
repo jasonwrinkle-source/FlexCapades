@@ -551,7 +551,7 @@
             if (!Rt || isCatId(topicId)) return false;
             try {
                 const ids=sxResolveMatchProfileIds(), group=sxActiveGroupRecord();
-                const operation=sxRevealOperation(null,group?.operation || group?.pairOp || (an ? sxcv.mode : null));
+                const operation=sxRevealOperation(null,group?.operation || group?.pairOp || (typeof sxTabsReg === "function" && sxTabsReg().stageOn ? sxcv.mode : null));
                 const pairs=[];
                 for(let i=0;i<ids.length;i++) for(let j=i+1;j<ids.length;j++) pairs.push({a:ids[i],b:ids[j],pair:sxPairByIds(ids[i],ids[j])});
                 return sxRevealEligibleTopic(topicId,ids,operation,pairs);
