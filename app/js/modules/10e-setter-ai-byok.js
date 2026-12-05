@@ -1848,6 +1848,7 @@ __sxInit(function initSceneSetterAi() {
         return (t.role === "assistant" ? "Steward: " : "") + t.content;
       }).join("\n\n") : "";
       el("Review").disabled = !room || !room.proposal || !!pending || room.confirmed.size !== room.data.names.length;
+      el("CopyRoomPrompt").disabled = !room;
       ["Send","Pass","Ask","Synthesize"].forEach(function(k){el(k).disabled=!!pending;});
     }
     function resetConfirmations() {
@@ -1868,12 +1869,66 @@ __sxInit(function initSceneSetterAi() {
       if(recognition){try{recognition.abort();}catch(_){}recognition=null;}
       if(window.speechSynthesis)window.speechSynthesis.cancel();
     }
+    // Persistence (2026-12-05, owner-ordered): the conversation is saved on
+    // this device only when every named participant agrees to keep it. The
+    // stored copy is keyed by a hash of the room's full context (participants,
+    // guide text, operation, revision), so a different room never restores
+    // another room's transcript. All storage access is guarded: when
+    // localStorage is unavailable the room simply stays in-memory.
+    function fnv1aHex(s) {
+      var h = 0x811c9dc5, i;
+      for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+      return ("0000000" + h.toString(16)).slice(-8);
+    }
+    function roomStorageKey(d) { return "sx_steward_room_" + fnv1aHex(JSON.stringify(d)); }
+    function storeGet(k) { try { if (typeof localStorage === "undefined") return null; return localStorage.getItem(k); } catch (_) { return null; } }
+    function storeSet(k, v) { try { if (typeof localStorage === "undefined") return false; localStorage.setItem(k, v); return true; } catch (_) { return false; } }
+    function storeRemove(k) { try { if (typeof localStorage === "undefined") return; localStorage.removeItem(k); } catch (_) {} }
+    function persistKey() { return room ? roomStorageKey(room.data) : null; }
+    function savePersisted() {
+      if (!room || room.persistAgreed.size !== room.data.names.length) return false;
+      var k = persistKey(); if (!k) return false;
+      var payload = { v: 1, data: room.data, turns: room.turns.slice(0, 200), provider: room.provider, model: room.model, persistAgreed: Array.from(room.persistAgreed), savedAt: new Date().toISOString() };
+      try { return storeSet(k, JSON.stringify(payload)); } catch (_) { return false; }
+    }
+    function clearStored() { var k = persistKey(); if (k) storeRemove(k); }
+    function loadPersisted(r) {
+      var k = roomStorageKey(r.data), raw = storeGet(k), p = null, i;
+      if (!raw) return null;
+      try { p = JSON.parse(raw); } catch (_) { storeRemove(k); return null; }
+      if (!p || p.v !== 1 || !Array.isArray(p.turns) || !Array.isArray(p.persistAgreed) || !p.data) { storeRemove(k); return null; }
+      if (JSON.stringify(p.data) !== JSON.stringify(r.data)) { storeRemove(k); return null; }
+      if (p.persistAgreed.length !== r.data.names.length) { storeRemove(k); return null; }
+      for (i = 0; i < p.persistAgreed.length; i++) { if (r.data.names.indexOf(p.persistAgreed[i]) < 0) { storeRemove(k); return null; } }
+      return p;
+    }
+    function renderPersistBoxes() {
+      var wrap = el("Persist"), box = el("PersistBoxes");
+      box.replaceChildren(); wrap.hidden = true;
+      if (!room) return;
+      wrap.hidden = false;
+      room.data.names.forEach(function(name) {
+        var label = document.createElement("label"), input = document.createElement("input");
+        input.type = "checkbox"; input.checked = room.persistAgreed.has(name);
+        input.addEventListener("change", function() {
+          if (!room) return;
+          if (input.checked) room.persistAgreed.add(name); else room.persistAgreed.delete(name);
+          if (room.persistAgreed.size === room.data.names.length) savePersisted(); else clearStored();
+        });
+        label.appendChild(input); label.appendChild(document.createTextNode(" " + name + " agrees to keep this conversation"));
+        box.appendChild(label);
+      });
+    }
     function clear() {
       stopAudio(); serial++; if(pending) pending.abort(); pending=null; room=null;
-      el("Turn").value=""; el("Summary").value=""; resetConfirmations(); el("Consent").checked=false; el("Consent").disabled=false;
+      el("Turn").value=""; el("Summary").value=""; el("CopyFallback").value=""; el("CopyFallback").hidden=true; resetConfirmations(); renderPersistBoxes(); el("Consent").checked=false; el("Consent").disabled=false;
       el("Active").hidden=true; el("Start").disabled=false; render();
     }
     function stop() {
+      if(typeof window.__sxPauseGuideIfRunning==="function") window.__sxPauseGuideIfRunning();
+      clearStored(); clear(); dlg.close();
+    }
+    function closeKeep() {
       if(typeof window.__sxPauseGuideIfRunning==="function") window.__sxPauseGuideIfRunning();
       clear(); dlg.close();
     }
@@ -1890,9 +1945,15 @@ __sxInit(function initSceneSetterAi() {
         if(!text.trim()||cast.length<2||!data.operation||data.names.length!==cast.length||new Set(data.names).size!==cast.length||!model){
           el("Start").disabled=true; status("Prepare a guide, select two or more distinctly named participants, an operation and AI model first."); dlg.showModal(); return;
         }
-        room={opts:opts,data:data,provider:provider,model:model,turns:[],proposal:"",confirmed:new Set(),started:false,fromSentinel:fromSentinel,fromScribe:fromScribe};
+        room={opts:opts,data:data,provider:provider,model:model,turns:[],proposal:"",confirmed:new Set(),persistAgreed:new Set(),started:false,fromSentinel:fromSentinel,fromScribe:fromScribe};
+        var saved=loadPersisted(room);
+        if(saved){
+          room.turns=saved.turns.slice(0,200);
+          saved.persistAgreed.forEach(function(n){room.persistAgreed.add(n);});
+        }
+        renderPersistBoxes(); render();
         el("Disclosure").textContent=data.disclosure+" · "+data.names.join(", ")+" · "+data.operation;
-        el("Provider").textContent=provider+" / "+model; status("Confirm group agreement before starting.");
+        el("Provider").textContent=provider+" / "+model; status(saved&&saved.turns.length?"Restored saved conversation ("+room.turns.length+" turns). Confirm group agreement before starting.":"Confirm group agreement before starting.");
       }catch(_){
         clear(); el("Disclosure").textContent="";el("Provider").textContent="";
         el("Start").disabled=true; status("Could not prepare the room. Check the guide, participants and provider, then reopen.");
@@ -1910,7 +1971,7 @@ __sxInit(function initSceneSetterAi() {
       var name=el("Speaker").value, value=pass?"Pass.":el("Turn").value.trim();
       if(!name||!value)return status("Select your name and enter a contribution.");
       if(room.turns.length>=200)return status("Local room limit reached. Start a fresh room from the reviewed guide.");
-      room.turns.push({role:"user",content:name+": "+value});room.proposal="";resetConfirmations();
+      room.turns.push({role:"user",content:name+": "+value});room.proposal="";resetConfirmations();savePersisted();
       el("Turn").value="";el("Speaker").selectedIndex=-1;render();status("Added locally. Invite Steward when ready.");
     }
     el("Send").onclick=function(){add(false);};el("Pass").onclick=function(){add(true);};
@@ -1925,7 +1986,7 @@ __sxInit(function initSceneSetterAi() {
       try{return JSON.stringify(currentContext(here))===JSON.stringify(here.data);}catch(_){return false;}
     }
     function rejectContext(message){
-      clear();el("Start").disabled=true;el("Disclosure").textContent="";el("Provider").textContent="";status(message);
+      clearStored();clear();el("Start").disabled=true;el("Disclosure").textContent="";el("Provider").textContent="";status(message);
     }
     async function invite(synth){
       if(!room||!room.started||pending)return;
@@ -1952,7 +2013,7 @@ __sxInit(function initSceneSetterAi() {
         if(serial!==ticket||signal.aborted)return;
         if(!contextMatches(here))return rejectContext("Disclosure changed or could not be verified while awaiting reply. Reopen and renew agreement.");
         var reply=String(result.totalText||"").trim();if(!reply)throw Error("Empty reply");
-        here.turns.push({role:"assistant",content:reply});
+        here.turns.push({role:"assistant",content:reply}); savePersisted();
         var engine=window.__sxStewardEngine,parsed=engine&&engine.extractDelimitedGuideBlock(reply);
         here.proposal=!here.fromScribe&&!result.hitTokenLimit&&parsed&&parsed.delimited&&parsed.revision===here.data.nextRev&&parsed.parsed.steps.length&&reply.includes("<<<SENTINEL_CHANGELOG_END>>>")?reply:"";
         resetConfirmations();
@@ -1968,6 +2029,19 @@ __sxInit(function initSceneSetterAi() {
       var proposal=room.proposal;
       clear();dlg.close();var input=document.getElementById("stewardImportInput");
       if(input&&window.__sxStewardEngine){input.value=proposal;window.__sxStewardEngine.openImportDialog();}
+    };
+    el("CopyRoomPrompt").onclick=function(){
+      if(!room)return status("Open the room first.");
+      var text="";
+      try{ text=(typeof window.__sxBuildSceneStewardRoomExport==="function")?window.__sxBuildSceneStewardRoomExport(room.opts):""; }catch(_){ text=""; }
+      if(!text)return status("Could not build the room prompt. Check the guide and participants, then try again.");
+      var box=el("CopyFallback"); box.value=text; box.hidden=false; if(typeof box.select==="function")box.select();
+      var nav=(typeof navigator!=="undefined")?navigator:null;
+      if(nav&&nav.clipboard&&typeof nav.clipboard.writeText==="function"){
+        nav.clipboard.writeText(text).then(function(){ status("Room prompt copied. Paste it into any AI chat to run the room there."); }).catch(function(){ status("Clipboard copy blocked — the prompt is shown below; copy it manually."); });
+      }else{
+        status("Clipboard unavailable — the prompt is shown below; copy it manually.");
+      }
     };
     el("Voice").onclick=function(){
       if(!room||!room.started||pending||!el("Speaker").value)return status("Select your name first.");
@@ -1990,7 +2064,7 @@ __sxInit(function initSceneSetterAi() {
     };
     el("Silence").onclick=stopAudio;
     el("Retract").onclick=function(){stop();window.alert("Local conversation cleared. Provider records may remain. Binding limits are unchanged.");};
-    el("Stop").onclick=stop;dlg.addEventListener("cancel",function(e){e.preventDefault();stop();});dlg.addEventListener("close",clear);
+    el("Stop").onclick=stop;el("Close").onclick=closeKeep;dlg.addEventListener("cancel",function(e){e.preventDefault();closeKeep();});dlg.addEventListener("close",clear);
     var a=document.getElementById("setterOpenStewardRoom"),b=document.getElementById("gwOpenStewardRoom");
     if(a)a.onclick=function(){open(false);};if(b)b.onclick=function(){open(true);};
     var c=document.getElementById("scribeOpenStewardRoom");if(c)c.onclick=function(){open(false,true);};

@@ -785,7 +785,158 @@
             }
             return lines.join("\n");
         }
+        // Pasteable room export (2026-12-05, owner-ordered): the app
+        // generates a copy of the room to paste into any AI chat, carrying
+        // the live profile and match data with it — the same way Scribe
+        // and Scene Setter already export pasteable prompts. The Steward
+        // system prompt is reused verbatim (never rewritten here). Profile
+        // positions come from the participants' recorded ratings, in the
+        // app's own prose, on the room's topics; match numbers are the
+        // app's computed values, never estimated. Privacy follows the
+        // room's own rules: only topics every participant's rating
+        // passes the Veil on are listed, and no private notes are ever
+        // included (shared notes already appear inside the reused system
+        // prompt, which is the only place they are carried).
+        function sxBuildSceneStewardRoomExport(opts) {
+            var d = null;
+            try { d = sxSceneStewardPromptData(opts); } catch (_) { return ""; }
+            if (!d || !Array.isArray(d.castIds) || d.castIds.length < 2) return "";
+            var castIds = d.castIds, names = d.names;
+            var op = String(d.operation || "");
+            var opName = { cross: "Cross (Communion)", straight: "Straight (Common ground)", minus: "Circle Minus", full_arc: "Full arc" }[op] || "Cross (Communion)";
+            // Topic list: the room's own scope when the room carries it
+            // (Scribe path, opts.topicIds); otherwise the pair's live
+            // disagreement topics — the differences the room exists to
+            // explore (Sentinel path, where the guide carries no topic
+            // list of its own). Veil-filtered for every participant.
+            var topicIds = (opts && Array.isArray(opts.topicIds) && opts.topicIds.length) ? opts.topicIds.slice() : null;
+            var topicSource = "the room's scope";
+            if (!topicIds) {
+                topicSource = "the topics where the participants' positions diverge";
+                try {
+                    var minus = sxMinusMatchData(castIds);
+                    topicIds = (minus.established || []).concat(minus.curious || []).map(function (x) { return x.id; });
+                } catch (_) { topicIds = []; }
+            }
+            topicIds = topicIds.filter(function (id) {
+                return castIds.every(function (pid) {
+                    try { return sxTopicPassesVeil(id, pid); } catch (_) { return false; }
+                });
+            });
+            var positionLines = topicIds.map(function (id) {
+                var label = sxSceneNodeLabel(id, castIds);
+                var parts = castIds.map(function (pid) {
+                    var st = null;
+                    try { st = sxDecodeTopicStance(id, pid); } catch (_) { st = null; }
+                    var prose = "";
+                    try { prose = st ? (sxRatingProseText(st, id) || "") : ""; } catch (_) { prose = ""; }
+                    return sxCastNameText(pid) + ": " + (prose || "no recorded position");
+                });
+                var research = "";
+                try { research = sxTopicResearchText(id, castIds) || ""; } catch (_) { research = ""; }
+                return "- " + label + " — " + parts.join(" vs ") + (research ? research : "");
+            });
+            // Match data, computed by the app's pair engine (never estimated here).
+            var profiles = castIds.map(function (id) { try { return sxProfileById(id); } catch (_) { return null; } }).filter(Boolean);
+            var rings = null;
+            try { rings = sxRingValuesForCast(profiles, "minus"); } catch (_) { rings = null; }
+            var diffScore = rings && null != rings.outer ? Math.round(rings.outer) + "%" : "not computable from the carried data";
+            var diffFactor = rings && null != rings.inner ? Math.round(rings.inner) + "%" : "not computable from the carried data";
+            var entrenched = [];
+            try {
+                var grp = sxGroupCompute(profiles, {});
+                (grp.pairs || []).forEach(function (pr) {
+                    if (!pr.straight) return;
+                    pr.straight.topics.forEach(function (s) {
+                        if ("shared" === s.status && sxIsEntrenched(s)) {
+                            var lbl = sxSceneNodeLabel(s.id, castIds);
+                            if (entrenched.indexOf(lbl) < 0) entrenched.push(lbl);
+                        }
+                    });
+                });
+            } catch (_) {}
+            var systemPrompt = "";
+            try { systemPrompt = sxBuildSceneStewardPrompt(opts); } catch (_) { return ""; }
+            if (!systemPrompt) return "";
+            // Guide label (export text only — nothing is renamed in the
+            // app): "the guide" on its own collides with the user manual,
+            // so the exported section says plainly what it is.
+            var guideLabel = (opts && opts.discussionOnly)
+                ? "DISCUSSION PLAN — the conversational scope for this room (not the user manual)"
+                : (d.isModeration
+                    ? "DISCUSSION PLAN — the timed itinerary for this conversation (not the user manual)"
+                    : "PLAY GUIDE — the timed itinerary for this conversation (not the user manual)");
+            // Scribe output, when it genuinely exists for this room. It
+            // lives in the Scribe state (scribePromptCache, mirrored in
+            // the Scribe dialog's prompt text): the indaba the app's
+            // Scribe composed — positions, reasons, meeting points, gaps
+            // and one open question. It is carried only when the room was
+            // opened from Scribe AND a cached output exists AND it names
+            // every current participant and at least one current room
+            // topic (so a stale output from an earlier cast or scope is
+            // never carried). Otherwise the section is omitted entirely —
+            // never a stub, never a blank. Caveat: a Scribe output that
+            // was budgeted for length may omit some topics, so the topic
+            // check asks for at least one match, not all; the positions
+            // and match sections above stay the current, authoritative
+            // record either way.
+            var scribeOutput = "";
+            if (opts && opts.discussionOnly === true && Array.isArray(opts.topicIds) && opts.topicIds.length) {
+                try {
+                    var cached = (typeof scribePromptCache !== "undefined") ? scribePromptCache : "";
+                    if (typeof cached === "string" && cached.trim()) {
+                        var namesOk = names.every(function (n) { return cached.indexOf(n) >= 0; });
+                        var topicsOk = topicIds.some(function (id) { return cached.indexOf(sxSceneNodeLabel(id, castIds)) >= 0; });
+                        if (namesOk && topicsOk) scribeOutput = cached.trim();
+                    }
+                } catch (_) { scribeOutput = ""; }
+            }
+            var displayNames = castIds.map(function (id, i) {
+                var full = "";
+                try { full = (sxProfileById(id) || {}).name || ""; } catch (_) {}
+                var short = names[i] || "Participant";
+                return full && full !== short ? short + " (" + full + ")" : short;
+            });
+            var sections = [
+                "SCENE STEWARD ROOM — PASTEABLE ROOM (from the app)",
+                "",
+                "HOW TO USE",
+                "Paste this whole block into a fresh chat with any AI (ChatGPT, Claude, Gemini). Then talk: each person types their own contributions, starting with their name (for example: \"Alex: I think...\"). To pass, type your name followed by \"Pass.\" To ask the Steward to step in, type \"Steward, help us here.\" To wrap up, type \"Wrap up\" — the Steward produces a discovery receipt (see the wrap-up section below). A proposed guide revision is just text here: copy it back into the app yourself if you want it applied.",
+                "",
+                "SCENE STEWARD — SYSTEM PROMPT (as the app uses it)",
+                systemPrompt,
+                "",
+                "PARTICIPANTS AND THEIR RECORDED POSITIONS",
+                "Participants: " + displayNames.join(", ") + ".",
+                "Positions below are the participants' recorded positions from the app at export time, on " + topicSource + ", in the app's own words. Work from these and from what participants say here; do not invent positions.",
+                ...(positionLines.length ? positionLines : [ "- No recorded positions on the room's topics yet." ]),
+                "",
+                "MATCH DATA (computed by the app — do not re-estimate)",
+                "Operation: " + opName + ".",
+                "Difference Score: " + diffScore + ".",
+                "Difference Factor: " + diffFactor + ".",
+                entrenched.length ? "Entrenched topics (strong split, low receptivity on both sides): " + entrenched.join(", ") + "." : "Entrenched topics: none recorded.",
+                "",
+                guideLabel,
+                d.guideText || "(No guide text yet.)",
+                ...(scribeOutput ? ["", "SCRIBE OUTPUT — the Scribe prompt the app composed for these participants and topics (positions, reasons, research, and the frame for meeting points, gaps and one open question)", scribeOutput] : []),
+                "",
+                "WRAP-UP — DISCOVERY RECEIPT",
+                "When any participant types \"Wrap up\" (or the group asks to close), stop facilitating and produce a discovery receipt in this form, using the carried data above and what was actually said in this chat (never invent reasons, and omit anything retracted):",
+                "- Positions stated: for each participant, what they said they hold, in their own words, and the reason they gave.",
+                "- Meeting points: where the stated positions actually agree or overlap.",
+                "- Remaining differences: where they still differ, stated plainly.",
+                "- Open question: one question that would help this group go further.",
+                "- Difference: the Difference Score and Difference Factor carried above (" + diffScore + " / " + diffFactor + "). Use those numbers; do not estimate new ones.",
+                "- What would move someone: for each position, what the carried research or the conversation named as something that could change the holder's mind, if anything was named. If nothing was named, say so honestly.",
+                "Do not add a compulsory agreement, a verdict, or a rating movement. End by inviting reflection on what became clearer or remains worth exploring.",
+                "",
+                "SNAPSHOT NOTE: This is a snapshot of the profiles and match data at export time. Ratings changed in the app after export will not be reflected here."
+            ];
+            return sections.join("\n");
+        }
         window.__sxSceneStewardPromptData = sxSceneStewardPromptData;
         window.__sxSceneStewardDisclosure = sxSceneStewardDisclosure;
         window.__sxBuildSceneStewardPrompt = sxBuildSceneStewardPrompt;
+        window.__sxBuildSceneStewardRoomExport = sxBuildSceneStewardRoomExport;
 
