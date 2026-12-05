@@ -33022,8 +33022,8 @@ var sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countC
             const cross = () => {
                 if (!stanceSkin) return rec.playOutcome === "match" || rec.playOutcome === "curious-fit";
                 const lineBridge = Number.isFinite(rec.lineA) && Number.isFinite(rec.lineB) && (
-                    Number.isFinite(rec.receptivityB?.line) && rec.receptivityB.intensity !== 0 && !(rec.receptivityB.intensity < 0) && rec.lineA * rec.receptivityB.line > 0 ||
-                    Number.isFinite(rec.receptivityA?.line) && rec.receptivityA.intensity !== 0 && !(rec.receptivityA.intensity < 0) && rec.lineB * rec.receptivityA.line > 0
+                    Number.isFinite(rec.receptivityB?.line) && positive(rec.receptivityB.intensity) && rec.lineA * rec.receptivityB.line > 0 ||
+                    Number.isFinite(rec.receptivityA?.line) && positive(rec.receptivityA.intensity) && rec.lineB * rec.receptivityA.line > 0
                 );
                 return (positive(rec.roleCross) && positive(rec.poleIntensity)) || positive(rec.deliberative?.AtoB) || positive(rec.deliberative?.BtoA) || lineBridge;
             };
@@ -33041,7 +33041,7 @@ var sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countC
                 // side, rather than treating missing or zero as engagement.
                 if (!(sxDebateFeud(straight) > 0)) return false;
                 const ra = rec.receptivityA, rb = rec.receptivityB;
-                if (!ra || !rb || ra.intensity < 0 || rb.intensity < 0) return false;
+                if (!ra || !rb || !positive(ra.intensity) || !positive(rb.intensity)) return false;
                 const line = Number.isFinite(rec.lineA) && Number.isFinite(rec.lineB) && Number.isFinite(ra.line) && Number.isFinite(rb.line);
                 if (line) return rec.lineA * rec.lineB < 0 && ra.line * rec.lineB > 0 && rb.line * rec.lineA > 0;
                 return positive(rec.deliberative?.AtoB) && positive(rec.deliberative?.BtoA);
@@ -46821,22 +46821,81 @@ var gw = "edit";
             _g.querySelector(".dialog-head p").textContent = Hy ? `Profile: ${wt[Hy] || "Profile"}` : "Name the profile and choose the identity language used by the scene builder.");
             if ("about" === gw && Hy) sxSyncLocalSampleBtn();
         }
-        // Profile-to-archetype projection (2026-11-17): match the profile
-        // open in this dialog against every archetype in the current skin,
-        // through the real pair engine (the same Play Match Score the
-        // Cross match tabs show), ranked best-first. Adam/Eve are samples,
-        // not archetypes, so they are left out; stacked entries (a
-        // platform's or creed's dated layers) DO compete, one top layer
-        // per stack, with the best historical layer reported separately
-        // (2026-11-22 scoping, below). A partly-rated profile
-        // still projects - the score rests on the topics both sides rated,
-        // and the note under the list says how many that was.
+        // D027: identity resemblance only. Arm A; no compatibility, relevance,
+        // rarity, heat or receptivity contributions. Full normalized records.
+        function sxProjectionComponents(raw) {
+            const out = {};
+            const put = (key, value) => { if (Number.isFinite(value) && Math.abs(value) <= 100) out[key] = value; };
+            if (raw.lineKnown) put("line", raw.line);
+            else if (raw.polesKnown && raw.poles) Object.keys(raw.poles).forEach(k => put("pole:" + k, raw.poles[k]));
+            else {
+                if (raw.giveKnown) put("give", raw.give);
+                if (raw.receiveKnown) put("receive", raw.receive);
+            }
+            return out;
+        }
+        function sxProjectionDispersion(pool, ids) {
+            const result = {};
+            for (const id of ids) {
+                const vectors = pool.map(p => p[id]).filter(r => r && !r.blocked && !r.fantasy).map(r => r.components);
+                const keys = new Set(vectors.flatMap(Object.keys)), vars = [];
+                for (const k of keys) {
+                    const values = vectors.filter(v => Object.hasOwn(v,k)).map(v => v[k]);
+                    if (values.length < 2) continue;
+                    const mean = values.reduce((a,b)=>a+b,0)/values.length;
+                    vars.push(values.reduce((a,b)=>a+(b-mean)**2,0)/values.length/10000);
+                }
+                result[id] = vars.length ? vars.reduce((a,b)=>a+b,0)/vars.length : 0;
+            }
+            return result;
+        }
+        function sxProjectionKernel(user, arch, ids, shares, variance) {
+            let rated=0; const rows=[];
+            for (const id of ids) {
+                const a=user[id], b=arch[id];
+                if (!a || a.blocked || a.fantasy || b?.blocked || b?.fantasy) continue;
+                const ak=Object.keys(a.components);
+                if (ak.length) rated++;
+                if (!b) continue;
+                const keys=ak.filter(k=>Object.hasOwn(b.components,k));
+                if (!keys.length) continue;
+                let dot=0, minus=0, divergence=0, eu=0, ea=0;
+                for (const k of keys) {
+                    const x=a.components[k], y=b.components[k];
+                    eu+=Math.abs(x)/100; ea+=Math.abs(y)/100;
+                    if(x*y<0){const m=Math.min(Math.abs(x),Math.abs(y))/100;minus+=m;divergence=Math.max(divergence,m);}
+                    else dot+=(1-Math.abs(x-y)/200)*Math.sqrt(Math.abs(x*y))/100;
+                }
+                const n=keys.length, base=(shares[id]||0)*(a.favorite||b.favorite?1.25:1);
+                rows.push({id,base,variance:variance[id]||0,dot:dot/n,minus:minus/n,divergence,eu:eu/n,ea:ea/n});
+            }
+            if(!rows.length)return null;
+            function aggregate(dispersion){
+                let net=0,x=0,y=0;
+                for(const r of rows){const w=r.base*(dispersion?Math.sqrt(r.variance):1);net+=w*(r.dot-r.minus);x+=w*r.eu;y+=w*r.ea;}
+                const denom=Math.sqrt(x*y);return denom>0?net/denom:null;
+            }
+            let kernel=aggregate(true), fallback=false;
+            if(kernel===null){kernel=aggregate(false);fallback=true;}
+            if(kernel===null || !Number.isFinite(kernel))return null;
+            const ramp=Math.min(1,rows.length/Math.min(8,Math.max(1,rated)));
+            const raw=100*Math.max(-1,Math.min(1,kernel))*ramp;
+            return {score:Math.round(raw)||0,raw,shared:rows.length,ramp,fallback,rows};
+        }
+        function sxProjectionReceipts(rows, means, label) {
+            const drivers=rows.filter(r=>r.dot>=.10).map(r=>({name:label(r.id),weight:(r.dot-(means[r.id]||0))*Math.sqrt(r.variance+1e-6)}));
+            const divergence=rows.filter(r=>r.divergence>=.10).map(r=>({name:label(r.id),weight:r.divergence}));
+            const sort=(a,b)=>b.weight-a.weight||a.name.localeCompare(b.name);
+            return {drivers:drivers.sort(sort).slice(0,3).map(r=>r.name),divergences:divergence.sort(sort).slice(0,2).map(r=>r.name)};
+        }
+        // Profile-to-archetype projection: signed resemblance using the
+        // D027 kernel above. Headline and historical layers remain distinct.
         function sxArchetypeProjection() {
             const resultsEl = e.byId("profileArchetypeResults");
             if (!resultsEl) return;
             const engine = window.__SEXCAPADES_SYNC_ENGINE;
             const samples = window.SEXCAPADES_SAMPLE_PROFILES;
-            if (!engine || !engine.pair || !engine.profileById) {
+            if (!engine || !engine.profileById) {
                 resultsEl.innerHTML = `<p class="profile-archetype-note">The match engine is not available right now — try again after the map finishes loading.</p>`;
                 return;
             }
@@ -46845,7 +46904,7 @@ var gw = "edit";
                 return;
             }
             const user = engine.profileById(Hy);
-            const userRated = Object.keys(user.ratings || {}).length;
+            const userRated = Object.keys(user.ratings || {}).filter(id => sxTopicPassesVeil(id,Hy)).length;
             if (!userRated) {
                 resultsEl.innerHTML = `<p class="profile-archetype-note">Rate some topics first — the projection needs your ratings to find your closest archetype.</p>`;
                 return;
@@ -46854,127 +46913,6 @@ var gw = "edit";
                 resultsEl.innerHTML = `<p class="profile-archetype-note">This map has no archetypes to compare against.</p>`;
                 return;
             }
-            // Score one candidate entry against the open profile with
-            // the identity measure below; null when it cannot be
-            // scored (no pair, no shared topics, no comparable flank).
-            const scoreEntry = (key, entry) => {
-                if (!entry || !entry.payload || !entry.payload.ratings) return null;
-                const arch = {
-                    id: "archetype:" + key,
-                    name: entry.name || key,
-                    ratings: entry.payload.ratings,
-                    annotations: {},
-                    fantasyOnly: {},
-                    alreadyTried: {},
-                    importedChildren: {},
-                    genders: [],
-                    orientations: []
-                };
-                let pair = null;
-                try { pair = engine.pair(user, arch, {}); } catch (err) { pair = null; }
-                if (!pair || !pair.play || !pair.coverage) return null;
-                const shared = pair.coverage.shared || 0;
-                if (!shared) return null;
-                // Identity score - "which archetype am I?": same-flank
-                // similarity over the shared set (both rated, not
-                // limit-blocked, not fantasy). The old score was the
-                // pair engine's Play match score, which measures
-                // whether both sides rated the crossed flanks at all,
-                // not agreement - so every archetype scored 100.
-                // Multi-pole topics use their agreement fraction
-                // (already a same-position comparison); two-pole
-                // topics compare each flank with itself (give with
-                // give, receive with receive), skipping a flank
-                // either side left unrated.
-                // Per-topic similarity preference (2026-11-27, merged
-                // c89f700 + 63d5926): rec.poleAgreement first — the
-                // pair engine's positional same-position agreement
-                // (sxPoleAgreement: 1 - mean|diff|/200 over the union
-                // of pole keys, or the line fraction), which is 1 for
-                // identical vectors and keeps stance projections from
-                // scoring 0%. If the pair engine did not set it (older
-                // bundle), a role topic's rec.agreement is the coverage
-                // straight (diagonal of the joint engagement, sum of
-                // squared holdings / 10000), NOT a same-position
-                // agreement — a spread vector scores < 1 against
-                // itself (a 55/50/45 blend scores 0.755; a single pole
-                // at 85 scores 0.7225), so an archetype projected onto
-                // itself read ~70% in Fores (56% in Sex). For those
-                // role topics the branch below computes the true
-                // same-position agreement from the pole vectors
-                // instead (the same sxPoleAgreement formula), which
-                // is 1 for identical vectors. Then rec.agreement,
-                // then give/receive diffs, then the receptivity
-                // placement similarity.
-                const identityAgreements = [];
-                const topicSims = [];
-                const pushSim = (rec, sim) => {
-                    identityAgreements.push(sim);
-                    if (rec && rec.label) topicSims.push({ label: rec.label, sim: sim });
-                };
-                const placementSim = (pa, pb) => {
-                    if (!pa || !pb) return null;
-                    if (pa.lineKnown && pb.lineKnown) return 1 - Math.abs(pa.line - pb.line) / 200;
-                    if (pa.poles && pb.poles) {
-                        const pKeys = [...new Set([...Object.keys(pa.poles), ...Object.keys(pb.poles)])];
-                        if (!pKeys.length) return null;
-                        let sum = 0;
-                        pKeys.forEach(k => {
-                            const va = k in pa.poles ? pa.poles[k] : 0;
-                            const vb = k in pb.poles ? pb.poles[k] : 0;
-                            sum += Math.abs(va - vb);
-                        });
-                        return 1 - (sum / pKeys.length) / 200;
-                    }
-                    return null;
-                };
-                (pair.topics || []).forEach(rec => {
-                    if (!rec || !rec.ratings || !rec.ratings.a || !rec.ratings.b) return;
-                    if ((rec.limiters || []).length) return;
-                    if (((rec.flags || {}).fantasyBy || []).length) return;
-                    const ra = rec.ratings.a, rb = rec.ratings.b;
-                    const aAny = ra.giveKnown || ra.receiveKnown || ra.polesKnown || ra.lineKnown || ra.advocacyKnown || ra.receptivityKnown;
-                    const bAny = rb.giveKnown || rb.receiveKnown || rb.polesKnown || rb.lineKnown || rb.advocacyKnown || rb.receptivityKnown;
-                    if (!aAny || !bAny) return;
-                    if (null != rec.poleAgreement) { pushSim(rec, rec.poleAgreement); return; }
-                    // ROLE TOPICS (2026-11-27, 63d5926, fallback): when
-                    // the pair engine did not set poleAgreement (older
-                    // bundle), a role topic's rec.agreement is the
-                    // coverage straight, NOT a same-position agreement,
-                    // so compute it from the pole vectors (the
-                    // sxPoleAgreement formula: 1 - mean|diff|/200 over
-                    // the union of pole keys), which is 1 for identical
-                    // vectors. This is the same value poleAgreement
-                    // carries when the new pair engine set it
-                    // (rec.polesA/rec.polesB ARE a.poles/b.poles), so
-                    // it only fires when poleAgreement is absent.
-                    if (rec.poleRole && rec.polesA && rec.polesB) {
-                        const pKeys = [...new Set([...Object.keys(rec.polesA), ...Object.keys(rec.polesB)])];
-                        if (pKeys.length) {
-                            let pSum = 0;
-                            pKeys.forEach(k => { pSum += Math.abs((Number(rec.polesA[k]) || 0) - (Number(rec.polesB[k]) || 0)); });
-                            pushSim(rec, 1 - (pSum / pKeys.length) / 200);
-                            return;
-                        }
-                    }
-                    if (null != rec.agreement) { pushSim(rec, rec.agreement); return; }
-                    const diffs = [];
-                    if (ra.giveKnown && rb.giveKnown) diffs.push(Math.abs(ra.give - rb.give));
-                    if (ra.receiveKnown && rb.receiveKnown) diffs.push(Math.abs(ra.receive - rb.receive));
-                    if (diffs.length) {
-                        pushSim(rec, 1 - diffs.reduce((s, v) => s + v, 0) / (200 * diffs.length));
-                        return;
-                    }
-                    const recSim = placementSim(rec.receptivityA, rec.receptivityB);
-                    if (null != recSim) pushSim(rec, recSim);
-                });
-                if (!identityAgreements.length) return null;
-                const identityScore = Math.round(100 * identityAgreements.reduce((s, v) => s + v, 0) / identityAgreements.length);
-                topicSims.sort((a, b) => b.sim - a.sim || a.label.localeCompare(b.label));
-                const strongSims = topicSims.filter(x => x.sim >= 0.5);
-                const drivers = (strongSims.length ? strongSims : topicSims).slice(0, 3).map(x => x.label);
-                return { key: key, name: entry.name || key, about: entry.about || "", score: identityScore, shared: shared, drivers: drivers };
-            };
             // Palimpsest scoping (2026-11-22, Jason's ruling): entries
             // carrying stack fields are dated layers of ONE identity
             // (a party's platforms, a creed's documents), so a stack
@@ -47014,18 +46952,35 @@ var gw = "edit";
                 headlineKeys.push(topKey);
                 keys.forEach(k => { if (k !== topKey) histKeys.push(k); });
             });
-            const scored = [];
-            headlineKeys.forEach(key => {
-                const s = scoreEntry(key, samples[key]);
-                if (s) scored.push(s);
-            });
-            const histScored = [];
-            if (hasMultiLayerStack) histKeys.forEach(key => {
-                const s = scoreEntry(key, samples[key]);
-                if (s) histScored.push(s);
-            });
+            const ids = sxAllTopicIds(), shares = sxTopicShares();
+            const normalize = (profile, isUser) => Object.fromEntries(ids.map(id => {
+                const meta = sxMeta(id, null);
+                if (isUser && !sxTopicPassesVeil(id, Hy)) return [id, null];
+                return [id, {
+                    components: sxProjectionComponents(sxNormalizeRating(profile, id)),
+                    blocked: Boolean(sxAnnoScope(profile,id,meta,"limit")),
+                    fantasy: Boolean(sxFlagScope(profile.fantasyOnly,id,meta)),
+                    favorite: Boolean(sxAnnoScope(profile,id,meta,"favorite"))
+                }];
+            }));
+            const userRows=normalize(user,true), cache={};
+            for(const key of headlineKeys.concat(histKeys)) {
+                const payload=samples[key].payload;
+                cache[key]=normalize({...payload,id:"archetype:"+key},false);
+            }
+            const variance=sxProjectionDispersion(headlineKeys.map(key=>cache[key]),ids);
+            const scoreEntry=key=>{
+                const result=sxProjectionKernel(userRows,cache[key],ids,shares,variance);
+                return result && {...result,key,name:samples[key].name||key,about:samples[key].about||""};
+            };
+            const scored=headlineKeys.map(scoreEntry).filter(Boolean);
+            const histScored=hasMultiLayerStack?histKeys.map(scoreEntry).filter(Boolean):[];
+            const means={},counts={};
+            for(const s of scored)for(const r of s.rows){means[r.id]=(means[r.id]||0)+r.dot;counts[r.id]=(counts[r.id]||0)+1;}
+            Object.keys(means).forEach(id=>means[id]/=counts[id]);
+            for(const s of scored)Object.assign(s,sxProjectionReceipts(s.rows,means,id=>sxMeta(id,null)?.label||id));
             if (!scored.length) {
-                resultsEl.innerHTML = `<p class="profile-archetype-note">No shared topics yet — rate a few of the topics these archetypes cover and try again.</p>`;
+                resultsEl.innerHTML = `<p class="profile-archetype-note">Projection unavailable — no comparable nonzero evidence after exclusions. Rate a few more topics and try again.</p>`;
                 return;
             }
             scored.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
@@ -47038,10 +46993,11 @@ var gw = "edit";
                 // touch users tap once to read it; tabindex lets
                 // keyboard users focus the row and read it the same way.
                 const tip = s.about ? ` data-ui-tooltip="${sxEscapeHtmlText(s.about)}" data-tooltip-name="${sxEscapeHtmlText(s.name)}" data-tooltip-tap-first tabindex="0"` : "";
-                return `<div class="profile-archetype-row"${tip}><div class="profile-archetype-row-top"><span class="profile-archetype-name">${i + 1}. ${sxEscapeHtmlText(s.name)}</span><span class="profile-archetype-score">${s.score}%</span></div>${drivers}</div>`;
+                const divergence = s.divergences.length ? `<details><summary>Why not higher?</summary><p class="profile-archetype-drivers">Diverges on: ${s.divergences.map(sxEscapeHtmlText).join(", ")}</p></details>` : "";
+                return `<div class="profile-archetype-row"${tip}><div class="profile-archetype-row-top"><span class="profile-archetype-name">${i + 1}. ${sxEscapeHtmlText(s.name)}</span><span class="profile-archetype-score">${s.score}%</span></div><p class="profile-archetype-note">${s.shared} shared topics</p>${drivers}${divergence}</div>`;
             }).join("");
             const best = top[0];
-            let html = rows + `<p class="profile-archetype-note">Compared against ${scored.length} archetype${1 === scored.length ? "" : "s"} · your closest archetype is ${sxEscapeHtmlText(best.name)} at ${best.score}% on ${best.shared} shared topic${1 === best.shared ? "" : "s"} · you rated ${userRated} topic${1 === userRated ? "" : "s"}.</p>`;
+            let html = rows + `<p class="profile-archetype-note">Resemblance, not interpersonal compatibility (−100% to +100%). Sparse evidence reduces the magnitude toward zero. Compared against ${scored.length} archetype${1 === scored.length ? "" : "s"} · your closest archetype is ${sxEscapeHtmlText(best.name)} at ${best.score}% on ${best.shared} shared topic${1 === best.shared ? "" : "s"} · you rated ${userRated} topic${1 === userRated ? "" : "s"}.</p>`;
             // Secondary readout: the best-matching historical layer
             // across every stack in the pool - which era of which
             // identity sits closest, even though only top layers
