@@ -254,8 +254,10 @@
             const t = sxCastNameText(e), n = [], i = [];
             let a = 0;
             const isDisc = sxScribeIsDiscussion();
+            const veilOn = "function" == typeof sxIsVeilEnabled && sxIsVeilEnabled(e);
             return sxAllTopicIds().forEach(r => {
                 if (sxIsLimitOrUninterested(r, e)) return void a++;
+                if (veilOn && "function" == typeof sxTopicPassesVeil && !sxTopicPassesVeil(r, e)) return;
                 const o = sxNodeRegistry[r];
                 if (!o) return;
                 // Multi-pole / line topic: the strongest pole

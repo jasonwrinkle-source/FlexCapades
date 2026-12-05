@@ -478,6 +478,7 @@
                     blind: s,
                     paperSize: n,
                     background: t.background || "black",
+                    allowedIds: t.allowedIds,
                     progress: (e, t, n) => sxFlushExportProgress(r, Math.min(94, e), t, n)
                 });
                 if (r !== vf) return;
@@ -523,7 +524,7 @@
                     } finally {
                         URL.revokeObjectURL(r);
                     }
-                    const s = sxTileCardSheet(o, !1, t.paperSize), l = t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds || []), c = n ? wt[e] || "Profile" : "Shared profile";
+                    const s = sxTileCardSheet(o, !1, t.paperSize), l = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), c = n ? wt[e] || "Profile" : "Shared profile";
                     return sxEmbedProfilePng(s, yx.serialize("envelope", {
                         bundleKind: "profile",
                         profiles: [ sxSerializeCardPayload(e, l, c, n, i) ]
@@ -532,6 +533,7 @@
                     includeProfileInfo: i,
                     blind: a,
                     background: t.background || "black",
+                    allowedIds: t.allowedIds,
                     progress: (e, t, i) => sxFlushExportProgress(n, Math.min(88, e), t, i)
                 });
                 if (n !== vf) return;
@@ -569,7 +571,7 @@
                     } finally {
                         URL.revokeObjectURL(r);
                     }
-                    const s = sxTileCardSheet(o, !0, t.paperSize), l = t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds || []), c = n ? wt[e] || "Profile" : "Shared profile";
+                    const s = sxTileCardSheet(o, !0, t.paperSize), l = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), c = n ? wt[e] || "Profile" : "Shared profile";
                     return sxEmbedProfilePng(s, yx.serialize("envelope", {
                         bundleKind: "profile",
                         profiles: [ sxSerializeCardPayload(e, l, c, n, i) ]
@@ -578,6 +580,7 @@
                     includeProfileInfo: i,
                     blind: a,
                     background: t.background || "black",
+                    allowedIds: t.allowedIds,
                     progress: (e, t, i) => sxFlushExportProgress(n, Math.min(88, e), t, i)
                 });
                 if (n !== vf) return;
@@ -873,7 +876,7 @@
                     const t = u ? u + " " + e : e;
                     s.measureText(t).width > c && u ? (d.push(u), u = e) : u = t;
                 }), u && d.push(u);
-                const p = o ? d.slice(0, 3) : [], h = p.length ? 44 * p.length + 16 : 0, g = t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds || []), m = chunkPayload(await sxEncodeShareToken(e, g, n, i), {
+                const p = o ? d.slice(0, 3) : [], h = p.length ? 44 * p.length + 16 : 0, g = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), m = chunkPayload(await sxEncodeShareToken(e, g, n, i), {
                     chunkSize: 700
                 });
                 await sxFlushExportProgress(r, 28, "Generating QR codes", 1 === m.length ? "Creating one high-correction profile-data QR…" : `Creating ${m.length} numbered high-correction QR codes…`);

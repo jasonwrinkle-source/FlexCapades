@@ -38,6 +38,8 @@
             return null;
         }
         function sxBuildAnonymousSurveyPayload(profileId) {
+            const veilActive = "function" === typeof sxIsVeilEnabled && sxIsVeilEnabled(profileId);
+            const topicAllowed = cid => !veilActive || "function" !== typeof sxTopicPassesVeil || sxTopicPassesVeil(cid, profileId);
             const ratings = {};
             const rawRatings = vt[profileId] || {};
             Object.keys(rawRatings).forEach(k => {
@@ -47,7 +49,9 @@
                 const clean = sxSanitizeSurveyValue(rawRatings[k]);
                 if (null === clean) return;
                 const cid = "function" === typeof migrateNodeKey ? migrateNodeKey(k) : k;
-                if (cid && 0 !== cid.indexOf("subtopic-")) ratings[cid] = clean;
+                if (!cid || 0 === cid.indexOf("subtopic-")) return;
+                if (!topicAllowed(cid)) return;
+                ratings[cid] = clean;
             });
             const marks = {};
             const addMark = (k, tok) => {
@@ -56,6 +60,7 @@
                 if ("function" === typeof isSubId && isSubId(k)) return;
                 const cid = "function" === typeof migrateNodeKey ? migrateNodeKey(k) : k;
                 if (!cid || 0 === cid.indexOf("subtopic-")) return;
+                if (!topicAllowed(cid)) return;
                 const list = marks[cid] || (marks[cid] = []);
                 if (!list.includes(tok)) list.push(tok);
             };
@@ -91,7 +96,8 @@
             if (("undefined" !== typeof sampleProfileFlags && sampleProfileFlags[n]) || ("function" === typeof sxIsPseudoProfile && sxIsPseudoProfile(n))) return;
             const i = sxOutlineRatedCounts(n);
             const payload = sxBuildAnonymousSurveyPayload(n);
-            if (i.rated || Object.keys(payload.ratings).length || Object.keys(payload.marks).length) try {
+            const sentCount = new Set([ ...Object.keys(payload.ratings), ...Object.keys(payload.marks) ]).size;
+            if (sentCount) try {
                 const pUuid = ("undefined" !== typeof profileUuids && (profileUuids[n] || (profileUuids[n] = makeProfileUuid()))) || "";
                 const skin = ("undefined" !== typeof profileSkins && profileSkins[n]) || ("function" === typeof sxAnalyticsSkin ? sxAnalyticsSkin() : "sexcapades");
                 await sxPostCollect({
@@ -103,7 +109,7 @@
                     marks: JSON.stringify(payload.marks),
                     app_version: "3.5",
                     app_build: document.querySelector('meta[name="sexcapades-build"]')?.getAttribute("content") || "",
-                    topic_count: i.rated,
+                    topic_count: sentCount,
                     catalog_total: i.total || 0,
                     utm_source: "string" === typeof d ? d : ""
                 });

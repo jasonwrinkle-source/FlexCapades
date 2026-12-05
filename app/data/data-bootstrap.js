@@ -6158,22 +6158,129 @@ var INTEREST_STOPS = {
             if (n && ("limit" === n[e] || "notinterested" === n[e] || isBranchLimited)) return -100;
             if (n && "favorite" === n[e] && !isBranchLimited) return 100;
             const i = t && t[e];
-            if ("number" == typeof i && Number.isFinite(Number(i))) return Number(i);
+            // Stance skins (owner ruling, 2026-12-04): score Veil by absolute
+            // rating magnitude so strong conviction on either pole survives
+            // symmetrically; Sexcapades keeps signed scoring so negative/dislike
+            // ratings stay concealed behind a positive Veil.
+            const useAbs = "function" == typeof sxIsStanceSkin && sxIsStanceSkin();
+            const norm = v => useAbs ? Math.abs(Number(v)) : Number(v);
+            if ("number" == typeof i && Number.isFinite(Number(i))) return norm(i);
             if (i && "object" == typeof i) {
                 const shape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(e) : null;
                 const keys = (shape && Array.isArray(shape.keys) && shape.keys.length) ? shape.keys : [ "give", "receive" ];
                 const a = [];
-                keys.forEach(k => {
-                    Object.prototype.hasOwnProperty.call(i, k) && Number.isFinite(Number(i[k])) && a.push(Number(i[k]));
-                });
+                const pushFrom = obj => {
+                    if (!obj || "object" != typeof obj) return;
+                    keys.forEach(k => {
+                        Object.prototype.hasOwnProperty.call(obj, k) && Number.isFinite(Number(obj[k])) && a.push(norm(obj[k]));
+                    });
+                    if (useAbs && Object.prototype.hasOwnProperty.call(obj, "line") && Number.isFinite(Number(obj.line))) {
+                        a.push(Math.abs(Number(obj.line)));
+                    }
+                    if (useAbs && Object.prototype.hasOwnProperty.call(obj, "intensity") && Number.isFinite(Number(obj.intensity))) {
+                        a.push(Math.abs(Number(obj.intensity)));
+                    }
+                };
+                pushFrom(i);
+                if (useAbs) {
+                    pushFrom(i.advocacy);
+                    pushFrom(i.receptivity);
+                    if (Object.prototype.hasOwnProperty.call(i, "advocacyIntensity") && Number.isFinite(Number(i.advocacyIntensity))) a.push(Math.abs(Number(i.advocacyIntensity)));
+                    if (Object.prototype.hasOwnProperty.call(i, "receptivityIntensity") && Number.isFinite(Number(i.receptivityIntensity))) a.push(Math.abs(Number(i.receptivityIntensity)));
+                }
                 if (!a.length) {
                     Object.keys(i).forEach(k => {
-                        k !== "intensity" && Number.isFinite(Number(i[k])) && a.push(Number(i[k]));
+                        if (!useAbs && "intensity" === k) return;
+                        Number.isFinite(Number(i[k])) && a.push(norm(i[k]));
                     });
                 }
                 return a.length ? Math.max(...a) : null;
             }
             return null;
+        }
+        function sxIsStructuralNodeId(id) {
+            if (!id) return !0;
+            if ("function" == typeof isCatId && isCatId(id)) return !0;
+            if ("function" == typeof isSubId && isSubId(id)) return !0;
+            return 0 === String(id).indexOf("cat-") || 0 === String(id).indexOf("sub-");
+        }
+        function sxVeilFilterAllowedIds(profId, allowedIds) {
+            const idk = k => ("undefined" != typeof Vw && Vw[k]) ? Vw[k] : k;
+            const hasExplicit = Boolean(allowedIds && "string" != typeof allowedIds && (allowedIds instanceof Set || Array.isArray(allowedIds) || "function" == typeof allowedIds[Symbol.iterator]));
+            const raw = hasExplicit ? Array.from(allowedIds, idk).filter(Boolean) : Array.from("function" == typeof sxRatedNodeSet ? sxRatedNodeSet(profId) : [], idk).filter(Boolean);
+            const base = new Set(raw);
+            if (!profId || !vt[profId] || !sxIsVeilEnabled(profId)) return base;
+            const out = new Set;
+            base.forEach(id => {
+                if (sxIsStructuralNodeId(id)) return;
+                if (!sxTopicPassesVeil(id, profId)) return;
+                out.add(id);
+                const ancestors = "function" == typeof sxNodeAncestorIds ? sxNodeAncestorIds(id, profId) : [];
+                ancestors.forEach(ancId => {
+                    const canon = idk(ancId);
+                    if (!canon) return;
+                    if (!hasExplicit || base.has(canon)) out.add(canon);
+                });
+            });
+            return out;
+        }
+        function sxComputeVeilDisclosureSummary(profId, allowedIds) {
+            const idk = k => ("undefined" != typeof Vw && Vw[k]) ? Vw[k] : k;
+            const veilActive = Boolean(profId && vt[profId] && sxIsVeilEnabled(profId));
+            const veilThreshold = profId && vt[profId] ? sxClampVeilThreshold(vpt[profId]) : 0;
+            if (!profId || !vt[profId]) {
+                return {
+                    veilActive: !1,
+                    veilThreshold: 0,
+                    totalRatedCount: 0,
+                    sharedCount: 0,
+                    veilExcludedCount: 0,
+                    viewExcludedCount: 0,
+                    sharedTopics: []
+                };
+            }
+            const effectiveAllowed = sxVeilFilterAllowedIds(profId, allowedIds);
+            const candidateIds = new Set;
+            const addKeys = map => {
+                if (!map || "object" != typeof map) return;
+                Object.keys(map).forEach(k => {
+                    const id = idk(k);
+                    if (!id || sxIsStructuralNodeId(id)) return;
+                    candidateIds.add(id);
+                });
+            };
+            addKeys(vt[profId]);
+            addKeys(Qe[profId]);
+            addKeys(Je[profId]);
+            addKeys(et[profId]);
+            const sharedTopics = [];
+            let totalRatedCount = 0, veilExcludedCount = 0, viewExcludedCount = 0;
+            candidateIds.forEach(id => {
+                const isRated = sxHasKnownRating(id, profId) || Boolean(Qe[profId]?.[id]) || Boolean(Je[profId]?.[id]) || Boolean(et[profId]?.[id]);
+                if (!isRated) return;
+                totalRatedCount++;
+                if (veilActive && !sxTopicPassesVeil(id, profId)) {
+                    veilExcludedCount++;
+                    return;
+                }
+                if (effectiveAllowed.has(id)) {
+                    const node = sxNodeRegistry[id] || sxNodeById(id) || (at[profId] || {})[id];
+                    const label = (node && node.label) || ("undefined" != typeof topicLabelById && topicLabelById[id]) || id;
+                    sharedTopics.push({ id, label: String(label) });
+                } else {
+                    viewExcludedCount++;
+                }
+            });
+            sharedTopics.sort((a, b) => a.label.localeCompare(b.label));
+            return {
+                veilActive,
+                veilThreshold,
+                totalRatedCount,
+                sharedCount: sharedTopics.length,
+                veilExcludedCount,
+                viewExcludedCount,
+                sharedTopics
+            };
         }
         function sxTopicPassesVeil(topicId, profId, seen) {
             if (!profId || !vt[profId]) return !0;
@@ -34545,8 +34652,10 @@ var scribeLeadId = null, scribePartnerId = null, scribeCastIds = [];
             const t = sxCastNameText(e), n = [], i = [];
             let a = 0;
             const isDisc = sxScribeIsDiscussion();
+            const veilOn = "function" == typeof sxIsVeilEnabled && sxIsVeilEnabled(e);
             return sxAllTopicIds().forEach(r => {
                 if (sxIsLimitOrUninterested(r, e)) return void a++;
+                if (veilOn && "function" == typeof sxTopicPassesVeil && !sxTopicPassesVeil(r, e)) return;
                 const o = sxNodeRegistry[r];
                 if (!o) return;
                 // Multi-pole / line topic: the strongest pole
@@ -37834,18 +37943,21 @@ var sxExpandHold = null;
             i + Math.min(l.length, o) * r;
         }
         function sxRatedNodeSet(e) {
-            const t = new Set;
+            const t = new Set, veilOn = "function" == typeof sxIsVeilEnabled && sxIsVeilEnabled(e);
             return h.forEach(n => {
                 if (!sxIsBranchVeilShown(n, e)) return;
                 const i = catId(n.name);
                 let a = !1;
                 n.topics.forEach(n => {
-                    const i = sxResolveTopicId(n);
-                    if (sxIsLimitOrUninterested(i, e)) return;
-                    const r = t => sxHasKnownRating(t, e) || Boolean(Qe[e]?.[t]) || Boolean(Je[e]?.[t]) || Boolean(et[e]?.[t]) || Boolean(tt[e]?.[t]?.length), o = sxListImportedChildIds(i, e).filter(t => r(t) && !sxIsLimitOrUninterested(t, e));
-                    (r(i) || o.length) && (t.add(i), o.forEach(e => t.add(e)), a = !0);
+                    const id = sxResolveTopicId(n);
+                    if (sxIsLimitOrUninterested(id, e)) return;
+                    const r = k => sxHasKnownRating(k, e) || Boolean(Qe[e]?.[k]) || Boolean(Je[e]?.[k]) || Boolean(et[e]?.[k]) || Boolean(tt[e]?.[k]?.length);
+                    const topicVisible = r(id) && (!veilOn || sxTopicPassesVeil(id, e));
+                    const o = sxListImportedChildIds(id, e).filter(k => r(k) && !sxIsLimitOrUninterested(k, e) && (!veilOn || sxTopicPassesVeil(k, e)));
+                    if (topicVisible) t.add(id), a = !0;
+                    if (o.length) o.forEach(k => t.add(k)), a = !0;
                 }), a && t.add(i);
-            }), !t.size && sxHasNoRatedCategory(e) && h.forEach(e => t.add(catId(e.name))), t;
+            }), !t.size && !veilOn && sxHasNoRatedCategory(e) && h.forEach(e => t.add(catId(e.name))), t;
         }
         // F8 companion note (sharing-sync refactor): nu performs the
         // same solo-switch / collect / restore shape as the export
@@ -39594,13 +39706,15 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             // local save ("remember profiles") uses this same serializer,
             // so filtering here unconditionally would DELETE private notes
             // on the next reload. `includePrivate` separates the two
-            // uses: local saves pass true (all notes + the noteShared
-            // flags, so nothing is lost); every share/export/QR/sync-card
-            // path passes false (only shared notes; noteShared omitted
-            // entirely so a recipient cannot even see that a private note
-            // exists). A note with no flag is shared by default (owner's
-            // ruling); only an explicit false keeps a note home.
-            const idk = k => Vw[k] || k, i = e => Object.fromEntries(Object.entries(e || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => t.has(e))), a = Object.fromEntries(Object.entries(vt[e] || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => t.has(e))), r = function(e, t = null) {
+            // uses: local saves pass true (all ratings, Veil-hidden topics,
+            // and all notes + noteShared flags, so nothing is lost); every
+            // share/export/QR/sync-card path passes false (Veiled topics
+            // stripped at egress per 2026-12-04 ruling; only explicitly
+            // shared notes with `sxIsNoteShared(e, k) === true` travel).
+            // A note is private by default (owner's ruling); only an
+            // explicit true includes a note on shared surfaces.
+            const effAllowed = includePrivate ? t : ("function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(e, t) : t);
+            const idk = k => Vw[k] || k, i = e => Object.fromEntries(Object.entries(e || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => effAllowed.has(e))), a = Object.fromEntries(Object.entries(vt[e] || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => effAllowed.has(e))), r = function(e, t = null) {
                 const n = {}, i = Ze[e] || {};
                 return Object.entries(vt[e] || {}).forEach(([e, a]) => {
                     const k = idk(e);
@@ -39611,14 +39725,14 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                         s && "manual" !== s && ((n[k] || (n[k] = {}))[t] = s);
                     });
                 }), n;
-            }(e, t), o = i(Qe[e]), s = i(Je[e]), l = i(et[e]), c = i(tt[e]), d = i(at[e]), u = [], p = [], h = [], g = [], m = [], f = [];
+            }(e, effAllowed), o = i(Qe[e]), s = i(Je[e]), l = i(et[e]), c = i(tt[e]), d = i(at[e]), u = [], p = [], h = [], g = [], m = [], f = [];
             // Gap 2: the shared flags for the notes in `c` (keyed by
             // canonical topic id, matching `c`). `sharedNotes` is the
             // share-safe subset; a local save keeps all of `c`.
             const sharedFlags = {};
             Object.keys(c).forEach(k => { sharedFlags[k] = sxIsNoteShared(e, k); });
             const sharedNotes = Object.fromEntries(Object.entries(c).filter(([k]) => sharedFlags[k] === true));
-            const out = (t.forEach(t => {
+            const out = (effAllowed.forEach(t => {
                 if (!(sxNodeRegistry[t] || sxNodeById(t) || (at[e] || {})[t])) return;
                 const n = sxDecodeTopicStance(t, e), i = o[t];
                 "favorite" === i && h.push(t), "limit" === i && g.push(t), s[t] && m.push(t), l[t] && f.push(t), 
@@ -39653,8 +39767,8 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                 notes: includePrivate ? c : sharedNotes,
                 noteShared: includePrivate ? sharedFlags : Object.fromEntries(Object.keys(sharedNotes).map(k => [ k, true ])),
                 importedChildren: d,
-                droppedKeys: (droppedKeyRecords[e] || []).slice(),
-                importAttention: sxCollectImportAttention(e, t),
+                droppedKeys: includePrivate || !("function" == typeof sxIsVeilEnabled && sxIsVeilEnabled(e)) ? (droppedKeyRecords[e] || []).slice() : [],
+                importAttention: sxCollectImportAttention(e, effAllowed),
                 completionTimes: sxNormalizeTimers(mt[e]),
                 contact: sxCountFilledContacts(ut[e]) ? sxNormalizeContactRecord(ut[e]) : void 0,
                 aboutMe: String(nt[e] || ""),
@@ -40437,6 +40551,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     blind: s,
                     paperSize: n,
                     background: t.background || "black",
+                    allowedIds: t.allowedIds,
                     progress: (e, t, n) => sxFlushExportProgress(r, Math.min(94, e), t, n)
                 });
                 if (r !== vf) return;
@@ -40482,7 +40597,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     } finally {
                         URL.revokeObjectURL(r);
                     }
-                    const s = sxTileCardSheet(o, !1, t.paperSize), l = t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds || []), c = n ? wt[e] || "Profile" : "Shared profile";
+                    const s = sxTileCardSheet(o, !1, t.paperSize), l = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), c = n ? wt[e] || "Profile" : "Shared profile";
                     return sxEmbedProfilePng(s, yx.serialize("envelope", {
                         bundleKind: "profile",
                         profiles: [ sxSerializeCardPayload(e, l, c, n, i) ]
@@ -40491,6 +40606,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     includeProfileInfo: i,
                     blind: a,
                     background: t.background || "black",
+                    allowedIds: t.allowedIds,
                     progress: (e, t, i) => sxFlushExportProgress(n, Math.min(88, e), t, i)
                 });
                 if (n !== vf) return;
@@ -40528,7 +40644,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     } finally {
                         URL.revokeObjectURL(r);
                     }
-                    const s = sxTileCardSheet(o, !0, t.paperSize), l = t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds || []), c = n ? wt[e] || "Profile" : "Shared profile";
+                    const s = sxTileCardSheet(o, !0, t.paperSize), l = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), c = n ? wt[e] || "Profile" : "Shared profile";
                     return sxEmbedProfilePng(s, yx.serialize("envelope", {
                         bundleKind: "profile",
                         profiles: [ sxSerializeCardPayload(e, l, c, n, i) ]
@@ -40537,6 +40653,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     includeProfileInfo: i,
                     blind: a,
                     background: t.background || "black",
+                    allowedIds: t.allowedIds,
                     progress: (e, t, i) => sxFlushExportProgress(n, Math.min(88, e), t, i)
                 });
                 if (n !== vf) return;
@@ -40832,7 +40949,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     const t = u ? u + " " + e : e;
                     s.measureText(t).width > c && u ? (d.push(u), u = e) : u = t;
                 }), u && d.push(u);
-                const p = o ? d.slice(0, 3) : [], h = p.length ? 44 * p.length + 16 : 0, g = t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds || []), m = chunkPayload(await sxEncodeShareToken(e, g, n, i), {
+                const p = o ? d.slice(0, 3) : [], h = p.length ? 44 * p.length + 16 : 0, g = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), m = chunkPayload(await sxEncodeShareToken(e, g, n, i), {
                     chunkSize: 700
                 });
                 await sxFlushExportProgress(r, 28, "Generating QR codes", 1 === m.length ? "Creating one high-correction profile-data QR…" : `Creating ${m.length} numbered high-correction QR codes…`);
@@ -44377,6 +44494,31 @@ var SX_EXPORT_FORMATS = {
             syncCardPaperSizeRow && (syncCardPaperSizeRow.hidden = !meta.usesPaperSize),
             exportFetlifeLink && (exportFetlifeLink.hidden = "function" == typeof sxIsVanillaSkin && sxIsVanillaSkin());
         }
+var exportDisclosureSummary = e.byId("exportDisclosureSummary"), exportDisclosureCounts = e.byId("exportDisclosureCounts"), exportDisclosureDetails = e.byId("exportDisclosureDetails"), exportDisclosureToggle = e.byId("exportDisclosureToggle"), exportDisclosureList = e.byId("exportDisclosureList"), exportComparisonConsentNote = e.byId("exportComparisonConsentNote");
+        function sxRenderExportDisclosure(profId, allowedIds) {
+            if (!exportDisclosureSummary || !exportDisclosureCounts) return;
+            const summary = "function" == typeof sxComputeVeilDisclosureSummary ? sxComputeVeilDisclosureSummary(profId, allowedIds) : null;
+            if (!summary) {
+                exportDisclosureSummary.hidden = !0;
+                return;
+            }
+            exportDisclosureSummary.hidden = !1;
+            const sharedWord = 1 === summary.sharedCount ? "rated topic" : "rated topics";
+            const veilNote = summary.veilActive ? ` (Veil ${summary.veilThreshold})` : "";
+            const mapHidden = summary.viewExcludedCount > 0 ? ` · <strong>${summary.viewExcludedCount}</strong> hidden on map` : "";
+            exportDisclosureCounts.innerHTML = `<strong>Outgoing scope:</strong> <strong>${summary.sharedCount}</strong> ${sharedWord} shared · <strong>${summary.veilExcludedCount}</strong> excluded by Veil${veilNote}${mapHidden}`;
+            if (exportDisclosureDetails && exportDisclosureToggle && exportDisclosureList) {
+                exportDisclosureDetails.open = !1;
+                if (summary.sharedTopics.length) {
+                    exportDisclosureDetails.hidden = !1;
+                    exportDisclosureToggle.textContent = `View shared topics (${summary.sharedTopics.length})`;
+                    exportDisclosureList.innerHTML = summary.sharedTopics.map(item => `<li>${sxEscapeHtmlText(item.label)}</li>`).join("");
+                } else {
+                    exportDisclosureDetails.hidden = !0;
+                    exportDisclosureList.replaceChildren();
+                }
+            }
+        }
         function sxOpenProfileExport(e) {
             if (!sxProfileRatings[e] || !sxCanRunProfileAction(e, "capturing this profile", () => sxOpenProfileExport(e))) return;
             const exportProfileName = String(sxProfileNames[e] || "").trim();
@@ -44412,12 +44554,16 @@ var SX_EXPORT_FORMATS = {
                         animate: !1
                     }));
                 }
-                return r;
+                return "function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(e, r) : r;
             }(e), Em.checked = !1, Cm.checked = !0, $f = !0, xm.textContent = `Export ${sxProfileNames[e]}`,
             Sm.textContent = "Choose a file type to export. On mobile, image exports may take a minute or two.";
             const t = (dt[e] || []).length;
             exportPhotoSelection = new Set(Array.from({ length: t }, (e, t) => t));
-            $m.textContent = `Exports what's currently visible on your map. Every format limits embedded profile data to those same visible topics${t ? ` and can include ${t} attached ${1 === t ? "photo" : "photos"} when profile info is included` : ""}.`,
+            const veilOn = "function" == typeof sxIsVeilEnabled && sxIsVeilEnabled(e);
+            $m.textContent = `Exports what's currently visible on your map. Every format limits embedded profile data to those same visible topics${veilOn ? " and strips all Veiled topics" : ""}${t ? ` and can include ${t} attached ${1 === t ? "photo" : "photos"} when profile info is included` : ""}.`,
+            sxRenderExportDisclosure(e, xf);
+            const isCompExport = Boolean((ft[e] && "group" === ft[e].kind) || ("function" == typeof sxComparisonActive && sxComparisonActive()));
+            exportComparisonConsentNote && (exportComparisonConsentNote.hidden = !isCompExport);
             sxSyncProfileInfoToggle(), Mm.value = String(nt[e] || ""), sxRefreshExportAboutCount(), sxSyncExportFormatUi(), sxOpenModalDialog(km);
         }
         function sxRunSelectedProfileExport(a) {
@@ -46341,6 +46487,8 @@ var Kv = {
             return null;
         }
         function sxBuildAnonymousSurveyPayload(profileId) {
+            const veilActive = "function" === typeof sxIsVeilEnabled && sxIsVeilEnabled(profileId);
+            const topicAllowed = cid => !veilActive || "function" !== typeof sxTopicPassesVeil || sxTopicPassesVeil(cid, profileId);
             const ratings = {};
             const rawRatings = vt[profileId] || {};
             Object.keys(rawRatings).forEach(k => {
@@ -46350,7 +46498,9 @@ var Kv = {
                 const clean = sxSanitizeSurveyValue(rawRatings[k]);
                 if (null === clean) return;
                 const cid = "function" === typeof migrateNodeKey ? migrateNodeKey(k) : k;
-                if (cid && 0 !== cid.indexOf("subtopic-")) ratings[cid] = clean;
+                if (!cid || 0 === cid.indexOf("subtopic-")) return;
+                if (!topicAllowed(cid)) return;
+                ratings[cid] = clean;
             });
             const marks = {};
             const addMark = (k, tok) => {
@@ -46359,6 +46509,7 @@ var Kv = {
                 if ("function" === typeof isSubId && isSubId(k)) return;
                 const cid = "function" === typeof migrateNodeKey ? migrateNodeKey(k) : k;
                 if (!cid || 0 === cid.indexOf("subtopic-")) return;
+                if (!topicAllowed(cid)) return;
                 const list = marks[cid] || (marks[cid] = []);
                 if (!list.includes(tok)) list.push(tok);
             };
@@ -46394,7 +46545,8 @@ var Kv = {
             if (("undefined" !== typeof sampleProfileFlags && sampleProfileFlags[n]) || ("function" === typeof sxIsPseudoProfile && sxIsPseudoProfile(n))) return;
             const i = sxOutlineRatedCounts(n);
             const payload = sxBuildAnonymousSurveyPayload(n);
-            if (i.rated || Object.keys(payload.ratings).length || Object.keys(payload.marks).length) try {
+            const sentCount = new Set([ ...Object.keys(payload.ratings), ...Object.keys(payload.marks) ]).size;
+            if (sentCount) try {
                 const pUuid = ("undefined" !== typeof profileUuids && (profileUuids[n] || (profileUuids[n] = makeProfileUuid()))) || "";
                 const skin = ("undefined" !== typeof profileSkins && profileSkins[n]) || ("function" === typeof sxAnalyticsSkin ? sxAnalyticsSkin() : "sexcapades");
                 await sxPostCollect({
@@ -46406,7 +46558,7 @@ var Kv = {
                     marks: JSON.stringify(payload.marks),
                     app_version: "3.5",
                     app_build: document.querySelector('meta[name="sexcapades-build"]')?.getAttribute("content") || "",
-                    topic_count: i.rated,
+                    topic_count: sentCount,
                     catalog_total: i.total || 0,
                     utm_source: "string" === typeof d ? d : ""
                 });
@@ -50048,12 +50200,13 @@ var yx = Object.freeze({
                 if ("profile" === e) n = sxBuildProfileRecord(personId); else if ("viewport" === e) n = sxSerializeProfileOut(personId, t.visibleIds, t.displayName || ""); else if ("export" === e) n = sxShareProfileSubset(personId, t.visibleIds, Boolean(t.includeProfileInfo), t.displayName || "", Boolean(t.blind)); else if ("sync-card" === e) n = serializeSyncCard(personId, t.visibleIds, t.displayName || "", Boolean(t.includeProfileInfo), Boolean(t.blind)); else {
                     if ("compact" === e) return this.validate("compact", function(e, t = sxRatedNodeSet(e), n = !0, i = !1, strip = !1) {
                         const keepId = n && !strip;
-                        // Gap 2 (2026-11-30): the compact record is a share
-                        // (QR data), so its notes are shared-only. `pid`
-                        // captures the profile id because the filters below
-                        // shadow `e` with the topic id.
+                        // Gap 2 (2026-11-30) + Package B Phase 1 (2026-12-04): the compact record is a share
+                        // (QR / share-link data), so Veiled topics are stripped at egress and its notes are
+                        // shared-only. `pid` captures the profile id because the filters below shadow `e`.
                         const pid = e;
-                        const a = e => !t || t.has(e), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => hu.has(e) ? hu.get(e) : cu.length + s.get(e), c = e => Number.isFinite(Number(e)) ? Math.round(Number(e)) : null, d = Object.entries(vt[e] || {}).filter(([e, t]) => !isCatId(e) && a(e) && t && Number.isInteger(l(e)) && (Number.isFinite(Number(t.give)) || Number.isFinite(Number(t.receive)))).map(([e, t]) => [ l(e), c(t.give), c(t.receive) ]), u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.entries(tt[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e)) && sxIsNoteShared(pid, e)).map(([e, t]) => [ l(e), Array.isArray(t) ? t.join(" ") : String(t || "") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
+                        const idk = k => ("undefined" != typeof Vw && Vw[k]) ? Vw[k] : k;
+                        const veilAllowed = "function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(pid, t) : t;
+                        const a = id => !veilAllowed || veilAllowed.has(idk(id)), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => hu.has(e) ? hu.get(e) : cu.length + s.get(e), c = e => Number.isFinite(Number(e)) ? Math.round(Number(e)) : null, d = Object.entries(vt[e] || {}).filter(([e, t]) => !isCatId(e) && a(e) && t && Number.isInteger(l(e)) && (Number.isFinite(Number(t.give)) || Number.isFinite(Number(t.receive)))).map(([e, t]) => [ l(e), c(t.give), c(t.receive) ]), u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.entries(tt[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e)) && sxIsNoteShared(pid, e)).map(([e, t]) => [ l(e), Array.isArray(t) ? t.join(" ") : String(t || "") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
                             a: "sexcapades",
                             v: 7,
                             n: n ? wt[e] || "Profile" : "Shared profile",

@@ -457,6 +457,12 @@ a.action-btn{display:inline-flex;align-items:center;justify-content:center;text-
 #profileDetailsDialog .dialog-body{padding:12px 14px 14px;gap:11px}
 }
 #profileExportDialog{width:min(740px,calc(100vw - 24px))}
+.export-disclosure-summary{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);font-size:13px;line-height:1.45}
+.export-disclosure-counts{margin:0;color:var(--ink)}
+.export-disclosure-details summary{cursor:pointer;color:var(--focus);font-size:12.5px;font-weight:700;user-select:none}
+.export-disclosure-list{margin:8px 0 0;padding:0 0 0 18px;max-height:160px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:3px 14px;color:var(--muted);font-size:12px}
+.export-consent-reminder{margin:0;padding:9px 12px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--amber) 8%,var(--paper-2));color:var(--muted);font-size:12.5px;line-height:1.45}
+.export-consent-reminder strong{color:var(--amber)}
 .export-sharing-note{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);color:var(--muted);font-size:12.5px;line-height:1.45}
 .export-sharing-note strong{color:var(--amber)}
 #lowResPhotoDialog{width:min(620px,calc(100vw - 24px))}

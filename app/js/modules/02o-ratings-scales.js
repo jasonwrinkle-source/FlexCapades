@@ -301,22 +301,129 @@
             if (n && ("limit" === n[e] || "notinterested" === n[e] || isBranchLimited)) return -100;
             if (n && "favorite" === n[e] && !isBranchLimited) return 100;
             const i = t && t[e];
-            if ("number" == typeof i && Number.isFinite(Number(i))) return Number(i);
+            // Stance skins (owner ruling, 2026-12-04): score Veil by absolute
+            // rating magnitude so strong conviction on either pole survives
+            // symmetrically; Sexcapades keeps signed scoring so negative/dislike
+            // ratings stay concealed behind a positive Veil.
+            const useAbs = "function" == typeof sxIsStanceSkin && sxIsStanceSkin();
+            const norm = v => useAbs ? Math.abs(Number(v)) : Number(v);
+            if ("number" == typeof i && Number.isFinite(Number(i))) return norm(i);
             if (i && "object" == typeof i) {
                 const shape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(e) : null;
                 const keys = (shape && Array.isArray(shape.keys) && shape.keys.length) ? shape.keys : [ "give", "receive" ];
                 const a = [];
-                keys.forEach(k => {
-                    Object.prototype.hasOwnProperty.call(i, k) && Number.isFinite(Number(i[k])) && a.push(Number(i[k]));
-                });
+                const pushFrom = obj => {
+                    if (!obj || "object" != typeof obj) return;
+                    keys.forEach(k => {
+                        Object.prototype.hasOwnProperty.call(obj, k) && Number.isFinite(Number(obj[k])) && a.push(norm(obj[k]));
+                    });
+                    if (useAbs && Object.prototype.hasOwnProperty.call(obj, "line") && Number.isFinite(Number(obj.line))) {
+                        a.push(Math.abs(Number(obj.line)));
+                    }
+                    if (useAbs && Object.prototype.hasOwnProperty.call(obj, "intensity") && Number.isFinite(Number(obj.intensity))) {
+                        a.push(Math.abs(Number(obj.intensity)));
+                    }
+                };
+                pushFrom(i);
+                if (useAbs) {
+                    pushFrom(i.advocacy);
+                    pushFrom(i.receptivity);
+                    if (Object.prototype.hasOwnProperty.call(i, "advocacyIntensity") && Number.isFinite(Number(i.advocacyIntensity))) a.push(Math.abs(Number(i.advocacyIntensity)));
+                    if (Object.prototype.hasOwnProperty.call(i, "receptivityIntensity") && Number.isFinite(Number(i.receptivityIntensity))) a.push(Math.abs(Number(i.receptivityIntensity)));
+                }
                 if (!a.length) {
                     Object.keys(i).forEach(k => {
-                        k !== "intensity" && Number.isFinite(Number(i[k])) && a.push(Number(i[k]));
+                        if (!useAbs && "intensity" === k) return;
+                        Number.isFinite(Number(i[k])) && a.push(norm(i[k]));
                     });
                 }
                 return a.length ? Math.max(...a) : null;
             }
             return null;
+        }
+        function sxIsStructuralNodeId(id) {
+            if (!id) return !0;
+            if ("function" == typeof isCatId && isCatId(id)) return !0;
+            if ("function" == typeof isSubId && isSubId(id)) return !0;
+            return 0 === String(id).indexOf("cat-") || 0 === String(id).indexOf("sub-");
+        }
+        function sxVeilFilterAllowedIds(profId, allowedIds) {
+            const idk = k => ("undefined" != typeof Vw && Vw[k]) ? Vw[k] : k;
+            const hasExplicit = Boolean(allowedIds && "string" != typeof allowedIds && (allowedIds instanceof Set || Array.isArray(allowedIds) || "function" == typeof allowedIds[Symbol.iterator]));
+            const raw = hasExplicit ? Array.from(allowedIds, idk).filter(Boolean) : Array.from("function" == typeof sxRatedNodeSet ? sxRatedNodeSet(profId) : [], idk).filter(Boolean);
+            const base = new Set(raw);
+            if (!profId || !vt[profId] || !sxIsVeilEnabled(profId)) return base;
+            const out = new Set;
+            base.forEach(id => {
+                if (sxIsStructuralNodeId(id)) return;
+                if (!sxTopicPassesVeil(id, profId)) return;
+                out.add(id);
+                const ancestors = "function" == typeof sxNodeAncestorIds ? sxNodeAncestorIds(id, profId) : [];
+                ancestors.forEach(ancId => {
+                    const canon = idk(ancId);
+                    if (!canon) return;
+                    if (!hasExplicit || base.has(canon)) out.add(canon);
+                });
+            });
+            return out;
+        }
+        function sxComputeVeilDisclosureSummary(profId, allowedIds) {
+            const idk = k => ("undefined" != typeof Vw && Vw[k]) ? Vw[k] : k;
+            const veilActive = Boolean(profId && vt[profId] && sxIsVeilEnabled(profId));
+            const veilThreshold = profId && vt[profId] ? sxClampVeilThreshold(vpt[profId]) : 0;
+            if (!profId || !vt[profId]) {
+                return {
+                    veilActive: !1,
+                    veilThreshold: 0,
+                    totalRatedCount: 0,
+                    sharedCount: 0,
+                    veilExcludedCount: 0,
+                    viewExcludedCount: 0,
+                    sharedTopics: []
+                };
+            }
+            const effectiveAllowed = sxVeilFilterAllowedIds(profId, allowedIds);
+            const candidateIds = new Set;
+            const addKeys = map => {
+                if (!map || "object" != typeof map) return;
+                Object.keys(map).forEach(k => {
+                    const id = idk(k);
+                    if (!id || sxIsStructuralNodeId(id)) return;
+                    candidateIds.add(id);
+                });
+            };
+            addKeys(vt[profId]);
+            addKeys(Qe[profId]);
+            addKeys(Je[profId]);
+            addKeys(et[profId]);
+            const sharedTopics = [];
+            let totalRatedCount = 0, veilExcludedCount = 0, viewExcludedCount = 0;
+            candidateIds.forEach(id => {
+                const isRated = sxHasKnownRating(id, profId) || Boolean(Qe[profId]?.[id]) || Boolean(Je[profId]?.[id]) || Boolean(et[profId]?.[id]);
+                if (!isRated) return;
+                totalRatedCount++;
+                if (veilActive && !sxTopicPassesVeil(id, profId)) {
+                    veilExcludedCount++;
+                    return;
+                }
+                if (effectiveAllowed.has(id)) {
+                    const node = sxNodeRegistry[id] || sxNodeById(id) || (at[profId] || {})[id];
+                    const label = (node && node.label) || ("undefined" != typeof topicLabelById && topicLabelById[id]) || id;
+                    sharedTopics.push({ id, label: String(label) });
+                } else {
+                    viewExcludedCount++;
+                }
+            });
+            sharedTopics.sort((a, b) => a.label.localeCompare(b.label));
+            return {
+                veilActive,
+                veilThreshold,
+                totalRatedCount,
+                sharedCount: sharedTopics.length,
+                veilExcludedCount,
+                viewExcludedCount,
+                sharedTopics
+            };
         }
         function sxTopicPassesVeil(topicId, profId, seen) {
             if (!profId || !vt[profId]) return !0;

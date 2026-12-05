@@ -543,13 +543,15 @@
             // local save ("remember profiles") uses this same serializer,
             // so filtering here unconditionally would DELETE private notes
             // on the next reload. `includePrivate` separates the two
-            // uses: local saves pass true (all notes + the noteShared
-            // flags, so nothing is lost); every share/export/QR/sync-card
-            // path passes false (only shared notes; noteShared omitted
-            // entirely so a recipient cannot even see that a private note
-            // exists). A note with no flag is shared by default (owner's
-            // ruling); only an explicit false keeps a note home.
-            const idk = k => Vw[k] || k, i = e => Object.fromEntries(Object.entries(e || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => t.has(e))), a = Object.fromEntries(Object.entries(vt[e] || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => t.has(e))), r = function(e, t = null) {
+            // uses: local saves pass true (all ratings, Veil-hidden topics,
+            // and all notes + noteShared flags, so nothing is lost); every
+            // share/export/QR/sync-card path passes false (Veiled topics
+            // stripped at egress per 2026-12-04 ruling; only explicitly
+            // shared notes with `sxIsNoteShared(e, k) === true` travel).
+            // A note is private by default (owner's ruling); only an
+            // explicit true includes a note on shared surfaces.
+            const effAllowed = includePrivate ? t : ("function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(e, t) : t);
+            const idk = k => Vw[k] || k, i = e => Object.fromEntries(Object.entries(e || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => effAllowed.has(e))), a = Object.fromEntries(Object.entries(vt[e] || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => effAllowed.has(e))), r = function(e, t = null) {
                 const n = {}, i = Ze[e] || {};
                 return Object.entries(vt[e] || {}).forEach(([e, a]) => {
                     const k = idk(e);
@@ -560,14 +562,14 @@
                         s && "manual" !== s && ((n[k] || (n[k] = {}))[t] = s);
                     });
                 }), n;
-            }(e, t), o = i(Qe[e]), s = i(Je[e]), l = i(et[e]), c = i(tt[e]), d = i(at[e]), u = [], p = [], h = [], g = [], m = [], f = [];
+            }(e, effAllowed), o = i(Qe[e]), s = i(Je[e]), l = i(et[e]), c = i(tt[e]), d = i(at[e]), u = [], p = [], h = [], g = [], m = [], f = [];
             // Gap 2: the shared flags for the notes in `c` (keyed by
             // canonical topic id, matching `c`). `sharedNotes` is the
             // share-safe subset; a local save keeps all of `c`.
             const sharedFlags = {};
             Object.keys(c).forEach(k => { sharedFlags[k] = sxIsNoteShared(e, k); });
             const sharedNotes = Object.fromEntries(Object.entries(c).filter(([k]) => sharedFlags[k] === true));
-            const out = (t.forEach(t => {
+            const out = (effAllowed.forEach(t => {
                 if (!(sxNodeRegistry[t] || sxNodeById(t) || (at[e] || {})[t])) return;
                 const n = sxDecodeTopicStance(t, e), i = o[t];
                 "favorite" === i && h.push(t), "limit" === i && g.push(t), s[t] && m.push(t), l[t] && f.push(t), 
@@ -602,8 +604,8 @@
                 notes: includePrivate ? c : sharedNotes,
                 noteShared: includePrivate ? sharedFlags : Object.fromEntries(Object.keys(sharedNotes).map(k => [ k, true ])),
                 importedChildren: d,
-                droppedKeys: (droppedKeyRecords[e] || []).slice(),
-                importAttention: sxCollectImportAttention(e, t),
+                droppedKeys: includePrivate || !("function" == typeof sxIsVeilEnabled && sxIsVeilEnabled(e)) ? (droppedKeyRecords[e] || []).slice() : [],
+                importAttention: sxCollectImportAttention(e, effAllowed),
                 completionTimes: sxNormalizeTimers(mt[e]),
                 contact: sxCountFilledContacts(ut[e]) ? sxNormalizeContactRecord(ut[e]) : void 0,
                 aboutMe: String(nt[e] || ""),

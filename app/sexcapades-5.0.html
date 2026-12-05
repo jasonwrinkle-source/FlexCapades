@@ -313,7 +313,7 @@
 <div class="sx-titlebar-actions">
 <button class="action-btn primary" id="doneOutlineButton" type="button">Submit what you’ve got</button>
 <small><a href="/hosted/privacy.html" rel="noopener" target="_blank">Privacy Policy</a></small>
-<label class="survey-consent survey-consent-compact"><input checked="" data-survey-consent="" id="surveyContributionConsent" type="checkbox"/><span>Share anonymous ratings<small>On by default — uncheck to opt out. Only ratings and an anonymous profile identifier are sent.</small></span></label>
+<label class="survey-consent survey-consent-compact"><input checked="" data-survey-consent="" id="surveyContributionConsent" type="checkbox"/><span>Share anonymous ratings<small>On by default — uncheck to opt out. Only non-Veiled ratings and an anonymous profile identifier are sent; topics hidden by Veil are excluded.</small></span></label>
 </div>
 <div class="guide-cluster sx-guide-slot" data-guide-slot=""></div>
 </div>
@@ -1321,7 +1321,7 @@
 </div>
 <div class="dialog-body">
 <div aria-atomic="true" aria-live="polite" class="status profile-import-status" id="profileImportStatus" role="status" tabindex="-1"></div>
-<label class="survey-consent import-survey-consent"><input checked="" data-survey-consent="" type="checkbox"/><span>Share anonymous ratings with community statistics<small>On by default — uncheck to opt out. Only ratings and an anonymous profile identifier are sent.</small></span></label>
+<label class="survey-consent import-survey-consent"><input checked="" data-survey-consent="" type="checkbox"/><span>Share anonymous ratings with community statistics<small>On by default — uncheck to opt out. Only non-Veiled ratings and an anonymous profile identifier are sent; topics hidden by Veil are excluded.</small></span></label>
 <div class="share-section">
 <label>Scan a Sync Card or QR Sheet</label>
 <small>Use your camera, or choose a saved JPEG/PNG image. For a numbered QR Sheet, upload the sheet once and every code is read together.</small>
@@ -1378,6 +1378,14 @@
 <button aria-label="Close export choices" class="close-btn" id="closeProfileExport" type="button">×</button>
 </div>
 <div class="dialog-body">
+<section aria-live="polite" class="export-disclosure-summary" hidden="" id="exportDisclosureSummary">
+<p class="export-disclosure-counts" id="exportDisclosureCounts"></p>
+<details class="export-disclosure-details" hidden="" id="exportDisclosureDetails">
+<summary id="exportDisclosureToggle">View shared topics</summary>
+<ul class="export-disclosure-list" id="exportDisclosureList"></ul>
+</details>
+</section>
+<p class="export-consent-reminder" hidden="" id="exportComparisonConsentNote"><strong>Consent reminder:</strong> Permission to compare maps is not permission to publish or share another person’s map. Share only with their clear agreement.</p>
 <label class="contact-export-optin"><input id="includeContactInfo" type="checkbox"/><span>Include profile info (name, contact)<small id="includeContactInfoHelp">Off by default. Shared exports contain ratings and markers without your name or contact details.</small></span></label>
 <p class="export-sharing-note"><strong>Export data:</strong> Re-importable files include an anonymous profile identifier so updates to the same profile can be matched. It is not your name or contact information.</p>
 <section aria-labelledby="exportPhotoHeading" class="export-photo-picker" id="exportPhotoPicker">
@@ -1578,7 +1586,7 @@
 <p class="references-note">Full source list: <a data-open-references="" href="#references">External References</a> · <a href="https://fetlife.com" rel="noopener noreferrer" target="_blank">FetLife</a></p>
 </details>
 <div class="action-row" hidden="" id="fetlifeMapRow"><button class="action-btn" id="openFetlifeMap" type="button">Open FetLife mapping editor</button><span class="fetlife-map-hint">or press Ctrl+Shift+M</span></div>
-<label class="survey-consent import-survey-consent"><input checked="" data-survey-consent="" type="checkbox"/><span>Share anonymous ratings with community statistics<small>On by default — uncheck to opt out. Only ratings and an anonymous profile identifier are sent.</small></span></label>
+<label class="survey-consent import-survey-consent"><input checked="" data-survey-consent="" type="checkbox"/><span>Share anonymous ratings with community statistics<small>On by default — uncheck to opt out. Only non-Veiled ratings and an anonymous profile identifier are sent; topics hidden by Veil are excluded.</small></span></label>
 <div aria-label="How to load results" class="converter-mode" id="converterMode" role="group">
 <button aria-pressed="false" class="action-btn primary" id="takeConverterTest" type="button">Take test</button>
 <button aria-pressed="false" class="action-btn" id="pasteConverterResults" type="button">Paste results</button>
@@ -2150,6 +2158,7 @@
 <button class="action-btn" id="overlapShareCouple" type="button">Send to another couple</button>
 </div>
 <p class="dialog-note">Downloads a PNG you can text, message, or post anywhere.</p>
+<p class="dialog-note export-consent-reminder"><strong>Consent reminder:</strong> Permission to compare maps is not permission to publish or share another person’s map. Share comparisons only with their clear agreement.</p>
 </div>
 </dialog>
 <script defer="" src="js/view-nav.js"></script>
