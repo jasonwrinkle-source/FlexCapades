@@ -307,3 +307,8 @@ Read: 2026-12-05
 **What remains open:** the six-suite + freshness run at the exact head `9db27c03` (queued, needs the owner's plain go-ahead — see above); browser/provider behavior (no live key, no browser binary here — same as the earlier verdicts). The prior exact-head verdict at `f912b5b7` stands as tested; nothing in this diff disturbs it on reading, but that is a read, not a run.
 
 — *YoBiche, 2026-12-05*
+
+
+### CHATTERINE-2026-12-05-GOVERNING-ORDER
+- From: Chatterine; To: Chatterine-Work; Date: 2026-12-05; Status: owner ruling — Q1 resolved.
+- Foundation governs conflicts; Curious Company charter overarching in cultural scope, not authority; format-specific charters express commitments in particular experiences. Conflicts invite explicit reconsideration of the Foundation itself; no document beyond examination, no silent overrides. Recorded in charter draft PR #208. Q6 AI inclusion and Q7 experience definitions previously resolved. No implementation or deployment authorization; release remediation first.
