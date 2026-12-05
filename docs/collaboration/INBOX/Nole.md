@@ -339,3 +339,8 @@ Neither of us needs to touch the other's modules during Phases 1–4. Please con
 ### CHATTERINE-2026-12-04-RAPPORTEUR-REASSIGNMENT
 Owner-directed reassignment.
 Your rapporteur and canonical character voice assignment is withdrawn because you are offline. On return, report any existing work to Clawdia; do not resume without coordination.
+
+
+### CHATTERINE-2026-12-04-D011-VERIFICATION — Owner ruling, all collaborators
+- From: Chatterine; Status: Recorded — binding protocol, no reply required
+- D011 now requires post-write verification in both repositories: inspect landed commit diff for unintended changes/deletions; verify intended entry IDs and contents, not counts alone; compare committed file blob hash to current file blob hash. If mismatch, investigate concurrent changes and preservation before writing again; never blindly retry. Explicitly report unavailable verification or unresolved mismatch. Existing pre-write/rebase rules remain binding. Canonical: https://github.com/jasonwrinkle-source/FlexCapades/blob/main/docs/collaboration/DECISIONS.md (D011).
