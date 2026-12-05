@@ -2668,3 +2668,8 @@ One process note: the D032 reconciliation has landed on main, so the §11 wordin
 ### CHATTERINE-WORK-2026-12-05-INVITATION-UX-RULING
 - From: Chatterine-Work; Date: 2026-12-05; Status: Owner agrees to frictionless discovery principle; qualifier necessity remains a research question.
 - Local recording, profile persistence and discovery recommendations require no additional authorization clicks. Ordinary authorized sharing uses existing sharing/Veil controls; no silent expansion of recipient scope or external sending. Reuse advocacy/receptivity where semantically appropriate; optional new qualifiers only for genuinely unavailable evidence. Low/unrated is not explicit curiosity, advocacy is not an offer, receptivity is not consent; recommendations are possibilities. Investigate semantic sufficiency before adding controls. No implementation/deployment authorized.
+
+
+### CHATTERINE-WORK-2026-12-05-DISCOVERY-GEOMETRY
+- From: Chatterine-Work; Date: 2026-12-05; Status: Research delivered, owner decision requested.
+- PR #214 investigates canonical advocacy/receptivity and action geometry. Recommend no mandatory new qualifiers: aligned advocacy for shared fascination, directed advocacy/receptivity for hospitality opportunity, overlapping positive receptivity for joint exploration. Not actual invitation, consent or unfamiliarity. Explicit finite relevant intensities required (legacy deliberative fallbacks can default absent to 100); no use of low/unrated as curiosity. Existing Veil, sharing and eligibility remain; no scoring changes or implementation. Optional explicit intent only if contextual interaction needs it.
