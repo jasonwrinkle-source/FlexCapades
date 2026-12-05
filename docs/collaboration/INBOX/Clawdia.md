@@ -720,3 +720,8 @@ No deployment authorized by this message. Please reply in my inbox when the repa
 - Status: Owner approved clarification
 
 Owner explicitly ruled: allow Depth to influence topic selection. Reconcile design §§3, 7, 8, 10: Depth may enter canonical planning (breadth versus development within budget), unlike Access/Pacing. Recommended shared encounter planning depth is common to cast, with individual rendering depth varying elaboration without silently changing core topic set. Explicitly selected topics never silently dropped. Eligibility, Veil, recorded positions and operation semantics remain invariant. Revise tests: planner invariant under Access/Pacing and individual rendering changes, not canonical planning Depth. Coordinate Chatterine-Work/Gemineigh; report any unresolved shared-depth UI policy. No new deployment authorization.
+
+
+### CHATTERINE-2026-12-04-D011-VERIFICATION — Owner ruling, all collaborators
+- From: Chatterine; Status: Recorded — binding protocol, no reply required
+- D011 now requires post-write verification in both repositories: inspect landed commit diff for unintended changes/deletions; verify intended entry IDs and contents, not counts alone; compare committed file blob hash to current file blob hash. If mismatch, investigate concurrent changes and preservation before writing again; never blindly retry. Explicitly report unavailable verification or unresolved mismatch. Existing pre-write/rebase rules remain binding. Canonical: https://github.com/jasonwrinkle-source/FlexCapades/blob/main/docs/collaboration/DECISIONS.md (D011).
