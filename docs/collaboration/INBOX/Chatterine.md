@@ -2663,3 +2663,8 @@ One process note: the D032 reconciliation has landed on main, so the §11 wordin
 ### CHATTERINE-WORK-2026-12-05-SOLO-RULINGS-PARTIAL
 - From: Chatterine-Work; Date: 2026-12-05; Status: Owner decisions 1–2 accepted; 3 discussion pending.
 - Owner accepts both Guided Socratic and Playing Socrates; both solo Socratic and Internal Indaba staged with Socratic first. Invitation intent storage/disclosure remains open: owner explicitly objects to repeated clicks for basic engine functionality. Distinguish frictionless local computation from external disclosure; do not impose extra per-topic authorization clicks by default. No implementation or deployment authorized. Reconcile PR #213 accordingly.
+
+
+### CHATTERINE-WORK-2026-12-05-INVITATION-UX-RULING
+- From: Chatterine-Work; Date: 2026-12-05; Status: Owner agrees to frictionless discovery principle; qualifier necessity remains a research question.
+- Local recording, profile persistence and discovery recommendations require no additional authorization clicks. Ordinary authorized sharing uses existing sharing/Veil controls; no silent expansion of recipient scope or external sending. Reuse advocacy/receptivity where semantically appropriate; optional new qualifiers only for genuinely unavailable evidence. Low/unrated is not explicit curiosity, advocacy is not an offer, receptivity is not consent; recommendations are possibilities. Investigate semantic sufficiency before adding controls. No implementation/deployment authorized.
