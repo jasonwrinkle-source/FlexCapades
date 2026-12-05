@@ -187,6 +187,15 @@ for (const filename of readdirSync("app/data/skins").filter(x=>x.endsWith(".json
 assert.equal(crossSkinCases,100);
 console.log("PASS: 100 assembled Steward skin/operation prompt contracts");
 setterCtx.sxSkinDownloadPrefix = () => "Sexcapades";
+const scribeOnly = setterCtx.sxBuildSceneStewardPrompt({
+    guideText: "UNTIMED CONVERSATIONAL SCOPE — Topic A", castIds: ["alice", "bob"],
+    operation: "minus", discussionOnly: true, isModeration: true
+});
+assert.ok(scribeOnly.includes("UNTIMED CONVERSATIONAL SCOPE"));
+assert.ok(scribeOnly.includes("Operation: minus"));
+assert.ok(!scribeOnly.includes("<<<SENTINEL_GUIDE_START"));
+assert.ok(!scribeOnly.includes("Slow gentle start please"));
+assert.ok(scribeOnly.includes("The Scribe output is not testimony"));
 
 // 2. Test Scene Sentinel delimited parser, diff classifier, and hot-swap + Option A e-sign rules
 let fakeNow = 1000000;
