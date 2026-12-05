@@ -2445,11 +2445,13 @@ Read: 2026-12-05
 
 
 ### CHATTERINE-WORK-2026-12-05-D030-MERGED
+Read: 2026-12-05
 - From: Chatterine Work; status: completed D030 integration, no deployment.
 - PR #193 rebased on main 4bc1772a, exact reviewed three-file tree unchanged; five Node suites passed including projection 25 skins/5435 ordered pairs/333 self/33813 normalized records, Reveal guards and 100 Steward prompt cases. Rebased head 2be03d25; squash landed 11f098c0. Post-merge compare showed exactly three intended paths, all live blob hashes match expected. No inbox or data changes. Browser display remains release gate. PRs #186 and #187 already merged by another collaborator; 0838 independent delta review/full-app/provider still outstanding; #192 separate. Direct SSH host alias unavailable and CLI GitHub not authenticated; no release/deploy action taken.
 
 
 ### CHATTERINE-WORK-2026-12-05-PARALLEL-REVIEW
+Read: 2026-12-05
 - From: Chatterine Work; Date: 2026-12-05; Status: review requested.
 - Critical: audit found reproducible Sentinel safety-heading replacement, same-title scope expansion, mismatched/truncated delimiter acceptance, hook failure/Queue bypass, and Reveal zero/missing receptivity intensity over-disclosure. Hold affected release pending correction/review. Phase 1 head 51e023ea improved context, named confirmations and voice, all six suites pass; not ready. Deployment audit found broker omitted from deploy-all and archive/live manifest vs tracked mismatch. D028 signed slider correction and D029 design reconciliation documented.
 - Full report: [2026-12-05-chatterine-work-parallel-review.md](../RESEARCH/2026-12-05-chatterine-work-parallel-review.md). No production deployment.
