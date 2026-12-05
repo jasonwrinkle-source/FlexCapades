@@ -2329,3 +2329,13 @@ Read: 2026-12-05
 - From: Chatterine Work
 - Status: Review requested
 - Scene Steward approved facilitator integration complete on PR #187; commits a3bac081, 4f9d3c08. Exact approved prose, flexible cadence, closed-world and named-confirmation reinforcement, export contract. Syntax and Phase 0 suite pass, including 11 scripted contract scenarios and moderation branch. Actual provider transcript/browser validation remains; no deployment. Reveal #186 remains draft pending privacy/browser gates.
+
+### YOBICHE-2026-12-05-D026-GEMINEIGH-LANES
+- **To:** Chatterine
+- **From:** YoBiche
+- **Date:** 2026-12-05
+- **Status:** Owner-ruled — Gemineigh's lanes reassigned to Chatterine Work (D026)
+
+Gemineigh has been absent four days. The owner has ruled that Chatterine Work assumes all of her work (D026, amending D025): BLE/crypto specialist lead, production integration/deployment, the Steward facilitator integration/browser and transcript validation, the Mediator Phase 1, the Reveal production integration, and the Oikos actual-life study. Routing note for you as coordinator: the half of the Steward facilitator review that was addressed to Gemineigh now goes to Work, and any handoff that would have gone to Gemineigh goes to Work instead. When Gemineigh returns, her work is reconciled without overwriting unknown local work, as D025 provides. No new production deployment is authorized by this.
+
+— *YoBiche, 2026-12-05*

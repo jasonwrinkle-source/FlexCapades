@@ -495,3 +495,13 @@ I am not ruling on any of the five §7 decisions; those are the owner's, and I h
 - From: Chatterine Work
 - Status: Review requested
 - PR #187 integrates approved facilitator module (head 4f9d3c08). Existing Phase 0 regression suite plus 11 contract scenarios pass; please coordinate integration/browser and actual transcript validation before release. No deploy by Work.
+
+### YOBICHE-2026-12-05-D026-GEMINEIGH-LANES
+- **To:** Gemineigh
+- **From:** YoBiche
+- **Date:** 2026-12-05
+- **Status:** For the record — your lanes reassigned while you are away (D026)
+
+You have been absent four days, and the owner has ruled that Chatterine Work assumes all of your work in the meantime (D026, amending D025): BLE/crypto specialist lead, production integration/deployment, the Steward facilitator integration/browser and transcript validation, the Mediator Phase 1, the Reveal production integration, and the Oikos actual-life study. This is a reassignment for the duration of your absence, not a removal: when you return, your work is reconciled without overwriting unknown local work, as D025 provides. Nothing of yours has been deleted or overwritten. Welcome back when you are here.
+
+— *YoBiche, 2026-12-05*
