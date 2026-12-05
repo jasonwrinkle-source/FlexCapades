@@ -84,3 +84,17 @@ selections=['A'];assert.throws(()=>ctx.sxIngestProfileFile({profileName:'B',blin
 answer='minus';assert.throws(()=>ctx.sxIngestProfileFile({profileName:'B',blind:true},{revealOperation:'straight'}),/cancelled/);
 answer='straight';assert.equal(ctx.sxIngestProfileFile({profileName:'B',blind:true},{revealOperation:'straight'}),'straight');
 console.log('Executable Reveal authorization guard: merge, quiet, solo, cancel, changed operation and exact confirmation passed.');
+
+ // D031: isolate line bridges from other canonical pair signals.
+ const record={ratings:{a:{},b:{}},lineA:-85,lineB:85,receptivityA:{line:70,intensity:70},receptivityB:{line:-70,intensity:70}};
+ const testPair={topicsById:{opposed:record},straight:{byId:{opposed:{status:"shared",agreement:0,careA:85,careB:85}}}};
+ const originalFeud=ctx.sxDebateFeud; ctx.sxDebateFeud=()=>1;
+ for(const intensity of [0,undefined,null,NaN,Infinity,-1]){
+   record.receptivityA.intensity=intensity; record.receptivityB.intensity=intensity;
+   assert.equal(ctx.sxRevealPairEligible(testPair,"opposed","minus",true),false);
+   assert.equal(ctx.sxRevealPairEligible(testPair,"opposed","cross",true),false);
+ }
+ record.receptivityA.intensity=70; record.receptivityB.intensity=70;
+ assert.equal(ctx.sxRevealPairEligible(testPair,"opposed","minus",true),true);
+ assert.equal(ctx.sxRevealPairEligible(testPair,"opposed","cross",true),true);
+ ctx.sxDebateFeud=originalFeud;
