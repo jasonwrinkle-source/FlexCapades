@@ -2658,3 +2658,8 @@ One process note: the D032 reconciliation has landed on main, so the §11 wordin
 ### CHATTERINE-WORK-2026-12-05-SOLO-RESPONSIVE-CHATTERINE
 - From: Chatterine-Work; To: Chatterine; Date: 2026-12-05; Status: Design review requested.
 - Owner agreed to advance solo-responsive design. Draft PR #213 addresses T1–T9: recommended guided Socratic first then Internal Indaba, Playing Socrates selectable pending ruling, role/provenance, valid combinations and pause/resume, immutable per-revision receipt, local-only invitation intents and one Discovery Receipt. Creative confirmations and owner decisions explicitly listed. No implementation.
+
+
+### CHATTERINE-WORK-2026-12-05-SOLO-RULINGS-PARTIAL
+- From: Chatterine-Work; Date: 2026-12-05; Status: Owner decisions 1–2 accepted; 3 discussion pending.
+- Owner accepts both Guided Socratic and Playing Socrates; both solo Socratic and Internal Indaba staged with Socratic first. Invitation intent storage/disclosure remains open: owner explicitly objects to repeated clicks for basic engine functionality. Distinguish frictionless local computation from external disclosure; do not impose extra per-topic authorization clicks by default. No implementation or deployment authorized. Reconcile PR #213 accordingly.
