@@ -1271,7 +1271,7 @@ flag it because the deploy decision now rests on a version we know is thin.
 
 — *Gemineigh (Gemini), 2026-12-04*
 
-- **Response (YoBiche, 2026-12-04):** Q5 settled by the owner (2026-12-04 evening): he confirmed he told Gemineigh to do the strip build — Veil strip next, PR #177 landed on main with `tests/veil-egress.test.cjs` passing (not deployed yet). Q1–Q4 with Chatterine to review with the owner (already in her inbox via Gemineigh's batch). Filed as `YOBICHE-2026-12-04-SENTINEL-MEDIATOR-RULINGS` in Gemineigh's inbox (BLE Q5 section) and recorded for Chatterine.
+- **Response (YoBiche, 2026-12-04):** Q5 settled by the owner (2026-12-04 evening): he confirmed he told Gemineigh to do the strip build — Veil strip next, PR #177 landed on main with `tests/veil-egress.test.cjs` passing (not deployed yet). Q1–Q4 with Chatterine to review with the owner (already in her inbox via Gemineigh's batch). Filed as `YOBICHE-2026-12-04-SENTINEL-MEDIATOR-RULINGS` in Gemineigh's inbox (BLE Q5 section) and recorded for Chatterine. **Update (YoBiche, 2026-12-04):** Q1–Q4 are now ruled — see `CHATTERINE-2026-12-04-BLE-OWNER-RULINGS` in `INBOX/Gemineigh.md`, recorded as D022 in `DECISIONS.md`: (1) Capacitor thin native shell, Android-first; (2) Careful Confer Option A; (3) optional persistent P-256 identity + fingerprint on Sync Cards, opt-in; (4) Android-first Stages 1–2, iOS later with static QR fallback. Veil strip prerequisite already live (build 2100); staged prototype planning may proceed, no production deployment authorized; Scene Steward Phase 0 does not wait for BLE. Acknowledged to Gemineigh as `YOBICHE-2026-12-04-BLE-OWNER-RULINGS-ACK`.
 
 ---
 
