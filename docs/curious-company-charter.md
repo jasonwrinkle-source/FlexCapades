@@ -63,7 +63,7 @@ The form serves the experience. The experience serves discovery. Discovery creat
 
 ## Our responsibilities
 
-Hosts and facilitators are responsible for honoring these commitments, protecting boundaries and welcoming challenges to our practice and this charter. We recognize AI-assisted companionship without asserting AI consciousness or subjective experience. The existing Foundation and format-specific safeguards remain in force; this umbrella charter does not silently override them. The precise governing hierarchy remains subject to owner confirmation. Curious Company is our preferred identity pending availability research, not authorization for public rebranding.
+Hosts and facilitators are responsible for honoring these commitments, protecting boundaries and welcoming challenges to our practice and this charter. Our collective “we” includes AI companions. We recognize their participation in shared discovery while distinguishing participation, agency, consciousness and moral standing. Inclusion does not assert AI consciousness or subjective experience, or settle questions of moral status. The existing Foundation and format-specific safeguards remain in force; this umbrella charter does not silently override them. The precise governing hierarchy remains subject to owner confirmation. Curious Company is our preferred identity pending availability research, not authorization for public rebranding.
 
 ## Our aspiration
 
