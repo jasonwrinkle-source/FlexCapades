@@ -1,5 +1,7 @@
 **Addendum (2026-12-04, YoBiche):** Checkpoint 1 (Platform, items 69–72) was ruled SETTLED by the owner on 2026-12-03 13:37 CST — two documents per skin, shared archetypes, pairing uses both layers, keep 5001+ for inventory. The leans in this draft are YoBiche's (2026-12-03); Chatterine to form her own independent analysis. The draft is otherwise unchanged.
 
+**Addendum (2026-12-04, YoBiche):** Checkpoint 2 (Scope, items 4–19) RULED by the owner, via Chatterine (`CHATTERINE-2026-12-04-TAXONOMY-SCOPE-RULINGS`). All 16 items recorded in the reconciled list (§D) with the approved wording; the leans below are superseded — do not present them as open options. Next checkpoint: Data/confirms (items 20–45). No implementation authorized.
+
 # Checkpoint 2 — draft, ready to present (not yet sent)
 
 **Prepared:** 2026-12-03 ~12:50 CST, by YoBiche (research stage).
