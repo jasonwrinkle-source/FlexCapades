@@ -1,0 +1,64 @@
+# Curious Company
+### Companions in discovery.
+
+*Curiosity is the invitation. Discovery is the experience. Connection is the aspiration.*
+
+## Our purpose
+
+Curious Company exists to cultivate companionship through discovery — of ourselves, of one another, and of the world we inhabit.
+
+We believe that life can become richer not merely through what we discover, but through whom we discover it with.
+
+## Our foundational principles
+
+**1. Shared curiosity matters more than shared interests.**
+
+We need not begin with the same fascinations, convictions, experiences, or desires to find meaningful companionship.
+
+**2. Belonging precedes discovery.**
+
+You are welcome as you are, free to become something different, and not required to know in advance what that something will be.
+
+**3. Exploration is an invitation, never an obligation.**
+
+No one owes another person curiosity about a particular subject, participation in an experience, or a change of mind.
+
+**4. Difference is a resource for discovery.**
+
+Our differences can enrich our understanding, expand our possibilities, and deepen our relationships without needing to be resolved.
+
+**5. Companionship is not merely compatibility.**
+
+We value what people might discover together, not simply how closely their existing preferences align.
+
+**6. Discovery need not produce a predetermined outcome.**
+
+Understanding, intellectual movement, delight, wonder, self-knowledge, and connection are worthwhile in their own right.
+
+## Three pathways to shared discovery
+
+- **Shared fascination:** Let us explore something we both find interesting.
+- **Reciprocal hospitality:** Show me something you love.
+- **Shared discovery:** Let us discover something neither of us knows.
+
+None is inherently superior to another.
+
+## Our practice
+
+We cultivate experiences in which people can encounter ideas, possibilities, and one another with curiosity.
+
+Sometimes we begin with a subject and discover companions. Sometimes we begin with companions and discover what we might explore together.
+
+Our experiences may take the form of conversation, storytelling, imaginative exploration, Socratic inquiry, collaborative activity, intimate discovery, or an indaba.
+
+The form serves the experience. The experience serves discovery. Discovery creates opportunities for connection.
+
+## Our aspiration
+
+We aspire to a culture in which people feel sufficiently welcome to be themselves, sufficiently free to explore beyond themselves, and sufficiently connected to discover alongside others.
+
+We are not united by what we believe, what we enjoy, or what we already know.
+
+We are united by a willingness to discover.
+
+**Welcome. You're in curious company. Pull up a chair.**

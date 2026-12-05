@@ -17,6 +17,7 @@ const e=k=>node('stewardRoom'+k);
  node('setterOpenStewardRoom').onclick();
  e('Start').onclick();assert.equal(e('Active').hidden,true);
  e('Consent').checked=true;e('Start').onclick();assert.equal(e('Active').hidden,false);
+ e('Speaker').value='Unknown';e('Turn').value='invalid';e('Send').onclick();assert.equal(e('Transcript').textContent,'');
  e('Speaker').value='A';e('Turn').value='A question';e('Send').onclick();assert.equal(requests.length,0);
  e('Speaker').value='B';e('Pass').onclick();assert.equal(requests.length,0);
  e('Ask').onclick();await new Promise(r=>setTimeout(r,10));assert.equal(requests.length,1);

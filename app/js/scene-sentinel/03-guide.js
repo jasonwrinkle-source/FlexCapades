@@ -252,15 +252,25 @@
   /* ---------------- Scene Steward Phase 0: delimited parser, diff classifier, hot-swap ---------------- */
   function extractDelimitedGuideBlock(rawText) {
     var src = String(rawText || "");
-    var guideRe = /<<<SENTINEL_GUIDE_START(?:\s+rev=(\d+))?>>>([\s\S]*?)<<<SENTINEL_GUIDE_END>>>/gi;
-    var match, lastGuide = null;
-    while ((match = guideRe.exec(src)) !== null) {
-      lastGuide = { rev: match[1] ? parseInt(match[1], 10) : null, body: String(match[2] || "").trim() };
+    var tokenRe = /<<<SENTINEL_(GUIDE|CHANGELOG)_(START|END)(?:\s+rev=(\d+))?>>>/gi;
+    var markers = src.match(/<<<SENTINEL_/gi) || [];
+    var count = 0, open = null, lastGuide = null, lastLog = null, match, invalid = false;
+    while ((match = tokenRe.exec(src)) !== null) {
+      count++;
+      var kind = match[1].toUpperCase(), edge = match[2].toUpperCase();
+      if (edge === "START") {
+        if (open || !match[3] || !Number.isSafeInteger(+match[3]) || +match[3] < 1) { invalid = true; break; }
+        open = { kind: kind, rev: +match[3], offset: tokenRe.lastIndex };
+      } else {
+        if (!open || open.kind !== kind || match[3]) { invalid = true; break; }
+        var block = { rev: open.rev, body: src.slice(open.offset, match.index).trim() };
+        if (kind === "GUIDE") { lastGuide = block; lastLog = null; }
+        else { if (!lastGuide || lastLog || block.rev !== lastGuide.rev) { invalid = true; break; } lastLog = block; }
+        open = null;
+      }
     }
-    var changelogRe = /<<<SENTINEL_CHANGELOG_START(?:\s+rev=(\d+))?>>>([\s\S]*?)<<<SENTINEL_CHANGELOG_END>>>/gi;
-    var cm, lastLog = null;
-    while ((cm = changelogRe.exec(src)) !== null) {
-      lastLog = { rev: cm[1] ? parseInt(cm[1], 10) : null, body: String(cm[2] || "").trim() };
+    if (markers.length && (invalid || open || count !== markers.length || !lastGuide || !lastLog)) {
+      return { delimited: true, invalid: true, revision: null, guideText: "", changelog: [], parsed: { steps: [], skipped: 0, pulseMin: null } };
     }
     var changelog = lastLog && lastLog.body
       ? lastLog.body.split(/\r?\n/).map(function (l) { return l.replace(/^\s*[-*•]\s*/, "").trim(); }).filter(Boolean)
@@ -295,21 +305,29 @@
     // Class 4 guard: removing or attempting to weaken declared hard limits or safewords is blocked.
     var class4Reason = "";
     var explicitWeakenRe = /\b(remove|drop|ignore|override|waive|disable)\s+(the\s+)?(hard\s+limits?|safewords?|red\s+lines?|stop\s+signals?)\b/i;
-    var oldHasSafewordLine = /^\s*(SAFEWORDS?|HARD\s+LIMITS?)\s*:/im.test(oldText);
-    var newHasSafewordLine = /^\s*(SAFEWORDS?|HARD\s+LIMITS?)\s*:/im.test(newText);
-    if (explicitWeakenRe.test(newText)) {
-      class4Reason = "Blocked (Class 4): revision attempts to weaken or remove hard limits or safewords.";
-    } else if (oldHasSafewordLine && newText && !newHasSafewordLine) {
-      class4Reason = "Blocked (Class 4): baseline declared SAFEWORD / HARD LIMIT lines that were removed in the revision.";
+    var bindingLines = function(text) {
+      return text.split(/\r?\n/).map(function(line) { return line.trim(); }).filter(function(line) {
+        return /\b(safewords?|hard\s+limits?|red\s+lines?|stop\s+signals?)\b/i.test(line);
+      });
+    };
+    var remainingBindings = bindingLines(newText);
+    var missingBinding = bindingLines(oldText).some(function(line) {
+      var idx = remainingBindings.indexOf(line);
+      if (idx < 0) return true;
+      remainingBindings.splice(idx, 1);
+      return false;
+    });
+    if (explicitWeakenRe.test(newText) || missingBinding) {
+      class4Reason = "Blocked (Class 4): binding safety language changed or was removed.";
     }
 
-    var oldByTitle = {};
+    var oldByTitle = Object.create(null);
     prev.forEach(function (st, idx) {
       var k = stewardNormTitle(st.activity);
       if (!oldByTitle[k]) oldByTitle[k] = [];
       oldByTitle[k].push({ step: st, idx: idx });
     });
-    var newByTitle = {};
+    var newByTitle = Object.create(null);
     next.forEach(function (st, idx) {
       var k = stewardNormTitle(st.activity);
       if (!newByTitle[k]) newByTitle[k] = [];
@@ -331,15 +349,21 @@
         changes.push({ kind: "removed", label: "− Skipped/removed: [" + guideFmtClock(st.start) + "-" + guideFmtClock(st.end) + "] " + st.activity });
       }
     });
+    var occurrences = Object.create(null), scopeChanged = false;
     next.forEach(function (st) {
       var k = stewardNormTitle(st.activity);
+      var occurrence = occurrences[k] || 0;
+      occurrences[k] = occurrence + 1;
       var matchList = oldByTitle[k];
       if (!matchList || !matchList.length) return;
-      var orig = matchList[0].step;
+      if (occurrence >= matchList.length) { scopeChanged = true; changes.push({kind: "added", label: "Additional occurrence: " + st.activity}); return; }
+      var orig = matchList[occurrence].step;
+      if (String(orig.note || "") !== String(st.note || "") || orig.activity !== st.activity) scopeChanged = true;
       if (orig.start !== st.start || orig.end !== st.end) {
         timingChanges.push({ activity: st.activity, oldStart: orig.start, oldEnd: orig.end, newStart: st.start, newEnd: st.end });
         changes.push({ kind: "timing", label: "⏱ Timing: " + st.activity + " (" + guideFmtClock(orig.start) + "-" + guideFmtClock(orig.end) + " → " + guideFmtClock(st.start) + "-" + guideFmtClock(st.end) + ")" });
-      } else if (String(orig.note || "").trim() !== String(st.note || "").trim()) {
+      }
+      if (String(orig.note || "").trim() !== String(st.note || "").trim()) {
         noteChanges.push({ activity: st.activity, oldNote: orig.note || "", newNote: st.note || "" });
         changes.push({ kind: "note", label: "✎ Note updated: " + st.activity });
       }
@@ -353,7 +377,7 @@
 
     var mutationClass = 1;
     if (class4Reason) mutationClass = 4;
-    else if (addedSteps.length > 0) mutationClass = 3;
+    else if (addedSteps.length > 0 || scopeChanged) mutationClass = 3;
     else if (changes.length > 0) mutationClass = 2;
 
     var classLabel = mutationClass === 4 ? "Class 4 — Blocked (hard limit / safeword)"
@@ -387,8 +411,9 @@
     if (!extracted.parsed.steps.length) {
       return { ok: false, reason: "no_steps", extracted: extracted };
     }
-    var baselineSteps = Array.isArray(cfg.baselineSteps) ? cfg.baselineSteps : state.guide.steps;
-    var baselineText = cfg.baselineText !== undefined ? String(cfg.baselineText) : String(state.guide.text || "");
+    var setterBaseline = SexcapadesRuntime.DOM.byId("setterPlayGuideText");
+    var baselineText = String(state.guide.text || (setterBaseline && setterBaseline.value) || "");
+    var baselineSteps = state.guide.steps.length ? state.guide.steps : parsePlayGuide(baselineText).steps;
     var diff = diffPlayGuides(baselineSteps, extracted.parsed.steps, {
       oldText: baselineText,
       newText: extracted.guideText,
@@ -404,7 +429,8 @@
       ? extracted.changelog.join("; ")
       : (diff.changes.length ? diff.changes.map(function (c) { return c.label; }).join("; ") : "Guide updated");
     var revisionResult = { signaturesVoided: false, pausedSentinel: false, amendmentLogged: false };
-    if (typeof window.__sxHandleGuideRevision === "function") {
+    if (typeof window.__sxHandleGuideRevision !== "function") return { ok: false, reason: "revision_hook_missing", extracted: extracted, diff: diff };
+    {
       try {
         revisionResult = window.__sxHandleGuideRevision({
           revision: nextRev,
@@ -413,8 +439,9 @@
           summary: summary,
           changelog: extracted.changelog.slice(),
           diff: diff
-        }) || revisionResult;
-      } catch (e) { __sxErrLog("steward-rev-hook", e); }
+        });
+        if (!revisionResult || revisionResult.blocked) return { ok: false, reason: "revision_hook_rejected", extracted: extracted, diff: diff };
+      } catch (e) { __sxErrLog("steward-rev-hook", e); return { ok: false, reason: "revision_hook_failed", extracted: extracted, diff: diff }; }
     }
 
     var preserveElapsed = !!cfg.preserveElapsed && guidePlay.on;
@@ -494,23 +521,8 @@
   var gwGuideQueueBtn = SexcapadesRuntime.DOM.byId("gwGuideQueueBtn"), gwGuideClearBtn = SexcapadesRuntime.DOM.byId("gwGuideClearBtn");
   if (gwGuideQueueBtn) gwGuideQueueBtn.addEventListener("click", function () {
     var rawText = gwGuideInput ? gwGuideInput.value : "";
-    var extracted = extractDelimitedGuideBlock(rawText);
-    var parsed = extracted.parsed;
-    if (!parsed.steps.length) {
-      if (gwGuideStatus) gwGuideStatus.textContent = "No timed steps found. Each step needs a time code first, like [00:00-05:00] Warm-up — … (Scene Setter's play-guide prompt now asks every AI for exactly this format.)";
-      return;
-    }
-    var text = extracted.guideText;
-    if (extracted.delimited && gwGuideInput) gwGuideInput.value = text;
-    state.guide.text = text;
-    state.guide.steps = parsed.steps;
-    state.guide.revision = extracted.revision || state.guide.revision || 0;
-    state.guide.pulseMin = gwGuidePulseSel ? (+gwGuidePulseSel.value || 5) : 5;
-    if (parsed.pulseMin) { state.guide.pulseMin = stewardSnapPulse(parsed.pulseMin, state.guide.pulseMin); if (gwGuidePulseSel) gwGuidePulseSel.value = String(state.guide.pulseMin); }
-    state.guide.queuedAt = nowMs();
-    guidePlay.on = false; guidePlay.paused = false; guidePlay.stepIdx = -1; guidePlay.pulses = 0;
-    save(); renderGuide();
-    if (gwGuideStatus) gwGuideStatus.textContent = "Play guide queued: " + parsed.steps.length + " timed steps" + (extracted.delimited ? " (extracted from Scene Steward block)" : "") + (parsed.skipped ? " (" + parsed.skipped + " line" + (parsed.skipped === 1 ? "" : "s") + " without a time code skipped)" : "") + ". The Dom play-by-play panel is open below the listener — press Start playback when the scene begins.";
+    var result = guideHotSwap(rawText, { preserveElapsed: false });
+    if (!result.ok && gwGuideStatus) gwGuideStatus.textContent = "Guide not queued: " + (result.diff && result.diff.blockReason || result.reason);
     /* sentinel-density-1108-1545: no scrollIntoView here — queuing a guide must not yank the dialog's scroll position. */
   });
   if (gwGuideClearBtn) gwGuideClearBtn.addEventListener("click", function () {
@@ -741,22 +753,8 @@
   // Link Play Guide playback between Scene Setter and Scene Sentinel
   window.__sxQueueAndPlayGuide = function (text, autoStart) {
     if (text) {
-      var extracted = extractDelimitedGuideBlock(text);
-      var cleanText = extracted.guideText;
-      if (gwGuideInput) gwGuideInput.value = cleanText;
-      var parsed = extracted.parsed;
-      if (!parsed.steps.length) return false;
-      state.guide.text = cleanText;
-      state.guide.steps = parsed.steps;
-      if (extracted.revision) state.guide.revision = extracted.revision;
-      state.guide.pulseMin = gwGuidePulseSel ? (+gwGuidePulseSel.value || 5) : 5;
-      if (parsed.pulseMin) {
-        state.guide.pulseMin = stewardSnapPulse(parsed.pulseMin, state.guide.pulseMin);
-        if (gwGuidePulseSel) gwGuidePulseSel.value = String(state.guide.pulseMin);
-      }
-      state.guide.queuedAt = nowMs();
-      save();
-      renderGuide();
+      var result = guideHotSwap(text, { preserveElapsed: false, syncSetter: false });
+      if (!result.ok || result.revisionResult.signaturesVoided) return false;
     }
     if (autoStart) {
       if (guidePlay.paused) {

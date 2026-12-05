@@ -784,8 +784,8 @@
             const cross = () => {
                 if (!stanceSkin) return rec.playOutcome === "match" || rec.playOutcome === "curious-fit";
                 const lineBridge = Number.isFinite(rec.lineA) && Number.isFinite(rec.lineB) && (
-                    Number.isFinite(rec.receptivityB?.line) && rec.receptivityB.intensity !== 0 && !(rec.receptivityB.intensity < 0) && rec.lineA * rec.receptivityB.line > 0 ||
-                    Number.isFinite(rec.receptivityA?.line) && rec.receptivityA.intensity !== 0 && !(rec.receptivityA.intensity < 0) && rec.lineB * rec.receptivityA.line > 0
+                    Number.isFinite(rec.receptivityB?.line) && positive(rec.receptivityB.intensity) && rec.lineA * rec.receptivityB.line > 0 ||
+                    Number.isFinite(rec.receptivityA?.line) && positive(rec.receptivityA.intensity) && rec.lineB * rec.receptivityA.line > 0
                 );
                 return (positive(rec.roleCross) && positive(rec.poleIntensity)) || positive(rec.deliberative?.AtoB) || positive(rec.deliberative?.BtoA) || lineBridge;
             };
@@ -803,7 +803,7 @@
                 // side, rather than treating missing or zero as engagement.
                 if (!(sxDebateFeud(straight) > 0)) return false;
                 const ra = rec.receptivityA, rb = rec.receptivityB;
-                if (!ra || !rb || ra.intensity < 0 || rb.intensity < 0) return false;
+                if (!ra || !rb || !positive(ra.intensity) || !positive(rb.intensity)) return false;
                 const line = Number.isFinite(rec.lineA) && Number.isFinite(rec.lineB) && Number.isFinite(ra.line) && Number.isFinite(rb.line);
                 if (line) return rec.lineA * rec.lineB < 0 && ra.line * rec.lineB > 0 && rb.line * rec.lineA > 0;
                 return positive(rec.deliberative?.AtoB) && positive(rec.deliberative?.BtoA);

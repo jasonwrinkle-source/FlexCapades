@@ -1901,7 +1901,7 @@ __sxInit(function initSceneSetterAi() {
     function add(pass){
       if(!room||!room.started||pending)return;
       var name=el("Speaker").value, value=pass?"Pass.":el("Turn").value.trim();
-      if(!name||!value)return status("Select your name and enter a contribution.");
+      if(!room.data.names.includes(name)||!value)return status("Select your name and enter a contribution.");
       if(room.turns.length>=200)return status("Local room limit reached. Start a fresh room from the reviewed guide.");
       room.turns.push({role:"user",content:name+": "+value});room.proposal="";resetConfirmations();
       el("Turn").value="";el("Speaker").selectedIndex=-1;render();status("Added locally. Invite Steward when ready.");
@@ -1936,10 +1936,11 @@ __sxInit(function initSceneSetterAi() {
         if(signal.aborted||serial!==ticket)return;
         var result=await core.streamTextGeneration({provider:here.provider,model:here.model,apiKey:key,systemPrompt:window.__sxBuildSceneStewardPrompt(here.opts),messages:messages,fullPrompt:messages.map(function(m){return m.role+": "+m.content;}).join("\n\n"),useGeminiSystemInstruction:true,signal:signal,maxTokens:1600,temperature:0.5,logPrefix:"Scene Steward"});
         if(serial!==ticket||signal.aborted)return;
+        if(JSON.stringify(currentContext(here))!==JSON.stringify(here.data)){clear();return status("Disclosure changed while awaiting reply. Reopen and renew agreement.");}
         var reply=String(result.totalText||"").trim();if(!reply)throw Error("Empty reply");
         here.turns.push({role:"assistant",content:reply});
         var engine=window.__sxStewardEngine,parsed=engine&&engine.extractDelimitedGuideBlock(reply);
-        here.proposal=!here.fromScribe&&!result.hitTokenLimit&&parsed&&parsed.delimited&&parsed.revision===here.data.nextRev&&parsed.parsed.steps.length&&reply.includes("<<<SENTINEL_CHANGELOG_END>>>")?reply:"";
+        here.proposal=!here.fromScribe&&!result.hitTokenLimit&&parsed&&!parsed.invalid&&parsed.delimited&&parsed.revision===here.data.nextRev&&parsed.parsed.steps.length&&reply.includes("<<<SENTINEL_CHANGELOG_END>>>")?reply:"";
         resetConfirmations();
         status(result.hitTokenLimit?"Reply truncated; no revision available.":"Steward replied. No guide change applied.");
       }catch(e){if(serial===ticket)status("Request failed or stopped. No revision applied.");}

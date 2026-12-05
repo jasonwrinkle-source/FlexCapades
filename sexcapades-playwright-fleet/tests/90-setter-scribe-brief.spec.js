@@ -189,29 +189,42 @@ test.describe("Squad 9b — Setter operations, AI key dialog, declutter", () => 
     expect(out.dialogOpen).toBe(true);
   });
 
-  test("S9-09 manual clipboard paths are demoted into closed disclosures", async ({ page }) => {
+  test("S9-09 copy/download buttons rest beside the 'No AI key?' text, outside the disclosures", async ({ page }) => {
     await openApp(page);
     const out = await page.evaluate(() => {
       const mp = document.getElementById("scribeManualPath");
       const sp = document.getElementById("setterManualPath");
       const brief = document.getElementById("scribeGuideBrief");
-      const copyBtn = document.getElementById("copyNegotiation");
+      const setterCopy = document.getElementById("copyNegotiation");
+      const setterDownload = document.getElementById("downloadPlayGuide");
+      const scribeCopy = document.getElementById("copyScenePrompt");
+      const scribeDownload = document.getElementById("downloadScenePrompt");
+      const inDetails = el => !!el && !!el.closest("details");
+      const scribeRow = scribeCopy ? scribeCopy.closest(".action-row") : null;
       return {
         scribeManualIsDetails: !!mp && mp.tagName === "DETAILS",
         scribeManualClosed: !!mp && !mp.open,
         setterManualIsDetails: !!sp && sp.tagName === "DETAILS",
-        setterManualClosed: !!sp && !sp.open,
         briefWrapped: !!brief && !!brief.closest("details"),
-        copyBtnInSetterManual: !!copyBtn && !!copyBtn.closest("#setterManualPath"),
+        setterCopyInManualRow: !!setterCopy && !!setterCopy.closest("#setterManualPath"),
+        setterCopyInDetails: inDetails(setterCopy),
+        setterDownloadInDetails: inDetails(setterDownload),
+        scribeCopyInDetails: inDetails(scribeCopy),
+        scribeDownloadInDetails: inDetails(scribeDownload),
+        scribeButtonsBesideText: !!scribeRow && !!mp && scribeRow.parentElement === mp.parentElement,
         promptInScribeManual: !!(document.getElementById("scenePromptText") || {}).closest ? !!document.getElementById("scenePromptText").closest("#scribeManualPath") : false
       };
     });
     expect(out.scribeManualIsDetails).toBe(true);
     expect(out.scribeManualClosed).toBe(true);
-    expect(out.setterManualIsDetails).toBe(true);
-    expect(out.setterManualClosed).toBe(true);
+    expect(out.setterManualIsDetails).toBe(false);
     expect(out.briefWrapped).toBe(true);
-    expect(out.copyBtnInSetterManual).toBe(true);
+    expect(out.setterCopyInManualRow).toBe(true);
+    expect(out.setterCopyInDetails).toBe(false);
+    expect(out.setterDownloadInDetails).toBe(false);
+    expect(out.scribeCopyInDetails).toBe(false);
+    expect(out.scribeDownloadInDetails).toBe(false);
+    expect(out.scribeButtonsBesideText).toBe(true);
     expect(out.promptInScribeManual).toBe(true);
   });
 });

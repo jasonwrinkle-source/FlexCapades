@@ -6004,7 +6004,7 @@ var INTEREST_STOPS = {
             return t > 0 ? "+" + t : String(t);
         }
         function sxRatingSummaryText(e, t = sxActiveProfileId()) {
-            if (Rt) return "Rating value hidden in Blind match.";
+            if (Rt) return "Rating value hidden in Reveal view.";
             const n = sxComparisonActive() ? sxSharedCountColor(e) : null;
             if (n) return `Heat map value: ${n.count} of ${n.total} overlaid profiles are into this.`;
             if (isCatId(e)) {
@@ -6404,14 +6404,15 @@ var sxGetActiveOrComparisonProfiles = sxScoringProfileIds;
             getScore: sxGetTopicScore,
             getVeilThreshold: sxMapVeilThreshold
         };
-        function sxIsBlindMutualTopic(e) {
-            if (!Rt || isCatId(e)) return !1;
-            const t = sxResolveMatchProfileIds();
-            if (t.length >= 2) {
-                for (let n = 0; n < t.length; n++) for (let i = n + 1; i < t.length; i++) if ("mutual" !== sxClassifyPairMatch(e, t[n], t[i])) return !1;
-                return !0;
-            }
-            return "mutual" === sxClassifyGroupMatch(e);
+        function sxIsBlindMutualTopic(topicId) {
+            if (!Rt || isCatId(topicId)) return false;
+            try {
+                const ids=sxResolveMatchProfileIds(), group=sxActiveGroupRecord();
+                const operation=sxRevealOperation(null,group?.operation || group?.pairOp || (typeof sxTabsReg === "function" && sxTabsReg().stageOn ? sxcv.mode : null));
+                const pairs=[];
+                for(let i=0;i<ids.length;i++) for(let j=i+1;j<ids.length;j++) pairs.push({a:ids[i],b:ids[j],pair:sxPairByIds(ids[i],ids[j])});
+                return sxRevealEligibleTopic(topicId,ids,operation,pairs);
+            } catch (_) { return false; }
         }
         function sxRenderBlindMatchList() {
             const t = e.byId("blindModeSummary"), i = e.byId("blindModeHeading"), a = e.byId("blindModeList");
@@ -6425,8 +6426,8 @@ var sxGetActiveOrComparisonProfiles = sxScoringProfileIds;
                     branch: t.branch
                 } : null;
             }).filter(Boolean).sort((e, t) => e.branch.localeCompare(t.branch) || e.label.localeCompare(t.label)) : [];
-            i.textContent = `You match on ${r.length} ${1 === r.length ? "topic" : "topics"}`, 
-            n(a, r.length ? r.map(e => `<li><span>${sxEscapeHtmlText(e.label)}</span><small>${sxEscapeHtmlText(e.branch)}</small></li>`).join("") : "<li><span>No shared Want to do topics yet.</span></li>");
+            i.textContent = `Reveal: ${r.length} qualifying ${1 === r.length ? "topic" : "topics"}`, 
+            n(a, r.length ? r.map(e => `<li><span>${sxEscapeHtmlText(e.label)}</span><small>${sxEscapeHtmlText(e.branch)}</small></li>`).join("") : "<li><span>No qualifying topics for this operation.</span></li>");
         }
         function sxSyncBlindControls() {
             const t = sxCanRunComparison(), n = e.byId("blindModeToggle"), i = an && sxListLiveSelections().length >= 2 && !sxActiveGroupRecord();
@@ -33001,44 +33002,84 @@ var SX_EPSILON_E0 = 1;
         // at its call site - those group-only conditions are NOT part
         // of this predicate and are not folded into it.
 var sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countClass;
-        // Match-engine (Edit 6): the blind-import filter - which of an
-        // imported profile's topics survive a blind comparison against
-        // the selected comparison group, plus the kept/discarded counts
-        // the import toast reports - is declared ONCE here, with the
-        // rest of the match engine; the import door calls it with the
-        // new profile's id and the comparison-group ids, exactly as it
-        // called the inline IIFE this replaces. Its keep rule (no group
-        // member limit-blocks the topic, and every member is at >= 36 on
-        // the give or the receive flank) is its own and moves unchanged.
-        function sxBlindFilter(e, t) {
-            const n = [ ...new Set(t.filter(e => vt[e])) ];
-            if (n.length < 2) return null;
-            const i = n.concat(e).map(e => ({
-                name: wt[e],
-                ratings: vt[e],
-                annotations: Qe[e],
-                fantasyOnly: Je[e],
-                alreadyTried: et[e],
-                importedChildren: at[e],
-                roles: st[e]
-            })), a = [ vt[e], Ze[e], Qe[e], Je[e], et[e], tt[e] ], r = new Set;
-            a.forEach(e => Object.keys(e || {}).forEach(e => {
-                isCatId(e) || r.add(e);
-            })), Object.keys(at[e] || {}).forEach(e => r.add(e));
-            const o = new Set([ ...r ].filter(e => !i.some(t => sxHasBlockingMark(t, e)) && i.every(t => {
-                const n = sxNormalizeRating(t, e);
-                return n.giveKnown && n.give >= 36 || n.receiveKnown && n.receive >= 36;
-            })));
-            return a.forEach(e => Object.keys(e || {}).forEach(t => {
-                o.has(t) || delete e[t];
-            })), Object.keys(at[e] || {}).forEach(t => {
-                o.has(t) || delete at[e][t];
-            }), {
-                kept: o.size,
-                discarded: [ ...r ].filter(e => !o.has(e)).length,
-                groupSize: n.length
-            };
+        // D024: Reveal is a local filter, not cryptographic confidentiality.
+        function sxRevealIsStanceSkin() {
+            return typeof sxIsStanceSkin === "function" ? sxIsStanceSkin() : (window.__SX_ACTIVE_SKIN || "sexcapades") !== "sexcapades";
         }
+        function sxRevealOperation(explicit, selected) {
+            const normalize = op => ({bowtie:"cross", play:"cross", conversation:"straight", converse:"straight", cross:"cross", straight:"straight", minus:"minus", full_arc:"full_arc"}[op] || null);
+            if (explicit != null) return normalize(explicit);
+            if (selected != null) return normalize(selected);
+            return sxRevealIsStanceSkin() ? "straight" : "cross";
+        }
+        function sxRevealPairEligible(pair, topicId, operation, stanceSkin) {
+            const rec = pair?.topicsById?.[topicId], straight = pair?.straight?.byId?.[topicId];
+            if (!rec || !straight || straight.status !== "shared" || rec.limiters?.length || rec.flags?.notInterested?.length || rec.sharedAversion || rec.relevanceOpposed) return false;
+            const a = rec.ratings?.a, b = rec.ratings?.b;
+            if (!a || !b) return false;
+            const positive = v => Number.isFinite(v) && v > 0;
+            const same = (x,y) => positive(x) && positive(y);
+            const cross = () => {
+                if (!stanceSkin) return rec.playOutcome === "match" || rec.playOutcome === "curious-fit";
+                const lineBridge = Number.isFinite(rec.lineA) && Number.isFinite(rec.lineB) && (
+                    Number.isFinite(rec.receptivityB?.line) && positive(rec.receptivityB.intensity) && rec.lineA * rec.receptivityB.line > 0 ||
+                    Number.isFinite(rec.receptivityA?.line) && positive(rec.receptivityA.intensity) && rec.lineB * rec.receptivityA.line > 0
+                );
+                return (positive(rec.roleCross) && positive(rec.poleIntensity)) || positive(rec.deliberative?.AtoB) || positive(rec.deliberative?.BtoA) || lineBridge;
+            };
+            const common = () => {
+                if (rec.poleRole) return positive(rec.roleStraight) && positive(rec.poleIntensity);
+                if (stanceSkin && rec.agreement != null) {
+                    const alignedLine = Number.isFinite(rec.lineA) && Number.isFinite(rec.lineB) && rec.lineA * rec.lineB > 0;
+                    return rec.agreement >= .5 && positive(rec.careA) && positive(rec.careB) && (positive(rec.straightAdvocacy) || alignedLine);
+                }
+                return same(a.give,b.give) && a.giveKnown && b.giveKnown || same(a.receive,b.receive) && a.receiveKnown && b.receiveKnown;
+            };
+            const minus = () => {
+                // Canonical feud measures actual divergence (agreement is 0..1,
+                // never negative). Require explicit receptivity toward the other
+                // side, rather than treating missing or zero as engagement.
+                if (!(sxDebateFeud(straight) > 0)) return false;
+                const ra = rec.receptivityA, rb = rec.receptivityB;
+                if (!ra || !rb || !positive(ra.intensity) || !positive(rb.intensity)) return false;
+                const line = Number.isFinite(rec.lineA) && Number.isFinite(rec.lineB) && Number.isFinite(ra.line) && Number.isFinite(rb.line);
+                if (line) return rec.lineA * rec.lineB < 0 && ra.line * rec.lineB > 0 && rb.line * rec.lineA > 0;
+                return positive(rec.deliberative?.AtoB) && positive(rec.deliberative?.BtoA);
+            };
+            return operation === "cross" ? cross() : operation === "straight" ? common() : operation === "minus" ? minus() : operation === "full_arc" ? cross() || common() || minus() : false;
+        }
+        function sxRevealEligibleTopic(topicId, ids, operation, pairs, incomingId = null) {
+            if (!operation || ids.length < 2 || ids.some(id => !vt[id] || sxHasBlockingMark(sxProfileById(id),topicId))) return false;
+            const stanceSkin = sxRevealIsStanceSkin();
+            return pairs.some(({a,b,pair}) => (!incomingId || a === incomingId || b === incomingId) && sxTopicPassesVeil(topicId,a) && sxTopicPassesVeil(topicId,b) && sxRevealPairEligible(pair,topicId,operation,stanceSkin));
+        }
+        function sxRevealPairs(ids) {
+            const pairs = [];
+            for (let i=0;i<ids.length;i++) for (let j=i+1;j<ids.length;j++) {
+                const a=ids[i], b=ids[j];
+                // Fresh canonical records: importing a profile must not reuse a
+                // stale cached comparison. Veil is separately enforced above.
+                const pair=sxPairCompute(sxProfileById(a),sxProfileById(b),{});
+                if (!pair) throw new Error("Reveal comparison unavailable.");
+                pairs.push({a,b,pair});
+            }
+            return pairs;
+        }
+        function sxBlindFilter(incoming, selected, operation) {
+            const ids=[...new Set(selected.filter(id=>id!==incoming && vt[id]))].concat(incoming);
+            const maps=[vt[incoming],Ze[incoming],Qe[incoming],Je[incoming],et[incoming],tt[incoming],sxNoteShared[incoming],at[incoming]];
+            const candidates=new Set(Object.keys(vt[incoming] || {}).filter(id=>!isCatId(id)));
+            let allowed=new Set(), failed=false;
+            try {
+                if (ids.length<2 || !operation) throw new Error("Reveal scope missing.");
+                const pairs=sxRevealPairs(ids);
+                allowed=new Set([...candidates].filter(id=>sxRevealEligibleTopic(id,ids,operation,pairs,incoming)));
+            } catch (_) { failed=true; }
+            // No hidden marks, notes, reasons, or imported-topic metadata persist.
+            maps.forEach(map=>Object.keys(map || {}).forEach(id=>{if(!allowed.has(id)) delete map[id];}));
+            return {kept:allowed.size,discarded:candidates.size-allowed.size,groupSize:ids.length,failed};
+        }
+
 
 /* --- Module: 05b1b-pair-compute.js --- */
         function sxPairFromData(A, B, ids, metas, dataA, dataB, opts) {
@@ -35259,6 +35300,26 @@ var sxScribeTargets = {
             renderPhaseList("sceneAftercare", u ? [] : f.aftercare, u ? (isDisc ? "Close by drawing the threads together." : "End with a satisfying erotic denouement after the climax.") : "No aftercare preference is recorded. Agree on aftercare before beginning.");
         }
 
+        // A Scribe-only Steward room starts from canonical eligible topics,
+        // never from generated fiction or imagined participant speech.
+        window.__sxScribeStewardContext = function() {
+            const ids = (scribeCastIds || []).filter(id => vt[id]);
+            if (ids.length < 2) return null;
+            const raw = sxScribeMatchData(ids, false);
+            const plan = sxEncounterPlan(ids, scribeOperation, {
+                match: raw, length: scribeLengthValue, unit: scribeLengthUnit, detail: scribeDetailLevel,
+                customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()),
+                selectedIds: scribeEncounterHandoff?.topicIds || Array.from(e.byId("scribeEncounterScope")?.querySelectorAll("input:checked") || [], x => x.value),
+                exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)
+            });
+            if (plan.unavailableSelected?.length) return null;
+            const topics = [...plan.established, ...plan.curious].filter(x => !x.fantasyOnly && ids.every(id => sxTopicPassesVeil(x.id, id)));
+            if (!topics.length) return null;
+            const lines = topics.map(x => "- " + sxSceneNodeLabel(x.id, ids) + (x.primaryOp ? " (" + x.primaryOp + ")" : ""));
+            return {castIds: ids, operation: plan.operation, topicIds: topics.map(x => x.id),
+                guideText: "UNTIMED CONVERSATIONAL SCOPE — not a play guide, not consent to activities.\n" + lines.join("\n"),
+                isModeration: sxScribeIsDiscussion(), rev: 1, includeHardExcluded: false, discussionOnly: true};
+        };
         function sxBuildScribePrompt(precomputed) {
             scribePrivateScope = null;
             if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
@@ -39185,7 +39246,6 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                 const per = notesMap[pid];
                 if (!per || "object" !== typeof per) return;
                 const name = (typeof sxCastNameText === "function") ? sxCastNameText(pid) : String(pid);
-                const hasVeil = (typeof sxVeilFor === "function") && sxVeilFor(pid) > 0;
                 Object.keys(per).forEach(tid => {
                     const v = per[tid];
                     if (null == v) return;
@@ -39198,7 +39258,7 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                         ? sxIsNoteShared(pid, tid)
                         : Boolean(v && v.shared === true);
                     if (!shared) { privateSkipped++; return; }
-                    if (hasVeil && typeof sxTopicPassesVeil === "function" && !sxTopicPassesVeil(tid, pid)) {
+                    if (typeof sxTopicPassesVeil !== "function" || !sxTopicPassesVeil(tid, pid)) {
                         veiledSkipped++;
                         return;
                     }
@@ -39235,14 +39295,13 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
             const operation = String(cfg.operation || (castIds.length && typeof sxSetterOperation === "function" ? sxSetterOperation(castIds) : "") || "").trim();
             const includeHardExcluded = cfg.includeHardExcluded === true;
             const nextRev = Number.isFinite(Number(cfg.rev)) && Number(cfg.rev) >= 1 ? Math.floor(Number(cfg.rev)) : 1;
-            const noteScan = Array.isArray(cfg.sharedNotesOverride)
-                ? { notes: cfg.sharedNotesOverride.slice(), privateSkipped: 0, veiledSkipped: 0 }
-                : sxStewardCollectSharedNotes(castIds);
+            const noteScan = sxStewardCollectSharedNotes(castIds);
             const hardExcluded = includeHardExcluded
-                ? (Array.isArray(cfg.hardExcludedOverride) ? cfg.hardExcludedOverride.filter(Boolean) : sxStewardCollectHardExcluded(castIds))
+                ? sxStewardCollectHardExcluded(castIds)
                 : [];
             const prefs = castIds.length ? sxSceneCastPrefs(castIds) : null;
             const safewords = String(cfg.safewords !== undefined ? cfg.safewords : (prefs && prefs.safewords) || "").trim();
+            if (cfg.discussionOnly) noteScan.notes = [];
             const disclosure = `Included: ${stepCount} step${stepCount === 1 ? "" : "s"}, ${noteScan.notes.length} shared note${noteScan.notes.length === 1 ? "" : "s"}, 0 Veiled ratings, 0 private notes` + (includeHardExcluded ? `, ${hardExcluded.length} mutually reviewed hard-excluded topic${hardExcluded.length === 1 ? "" : "s"}` : ", hard-excluded names omitted (closed-world rule)");
             return {
                 castIds,
@@ -39269,8 +39328,8 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
             const skinName = (typeof sxSkinDownloadPrefix === "function") ? sxSkinDownloadPrefix() : "FlexCapades";
             const castLine = d.names.length ? d.names.join(", ") : "Participants";
             const circleBatch = d.names.length >= 4
-                ? "CIRCLE-BATCH CADENCE (4+ participants): Collect brief contributions from everyone in the circle in one round before synthesizing, so quieter voices are heard alongside faster speakers."
-                : "TURN-TAKING CADENCE: Wait for every participant to speak before synthesizing or proposing a revision.";
+                ? "CIRCLE-BATCH CADENCE (4+ participants): Invite contributions or passes; wait for Synthesize before synthesizing a batch."
+                : "FLEXIBLE TURN-TAKING: Follow productive exchanges; invite quieter voices without demanding a turn.";
             const lines = [
                 "SCENE STEWARD — FACILITATION PROMPT (FLEXCAPADES PHASE 0)",
                 `Role: You are Scene Steward — the live human-group facilitator for this ${d.isModeration ? "discussion" : "scene"} ("Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates").`,
@@ -39278,16 +39337,29 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                 `Participants (${d.names.length || 1}): ${castLine}`,
                 `Privacy disclosure (enforced before copy): ${d.disclosure}`,
                 "",
+                "FACILITATOR ROLE",
+                "You are Scene Steward, a facilitator of a live indaba among humans. Your responsibility is to cultivate the conditions for discovery, not determine what anyone discovers. The guide is a shared itinerary, not a script. Do not impersonate participants, invent their reasons, or rewrite the guide on arrival. Confirm roster and speaker mapping once; briefly orient the group to the selected operation, guide and applicable boundaries. Invite a starting contribution.",
+                "",
+                "Make room for each voice without demanding speech. Honor a pass without interpreting it. Follow productive exchanges and allow participants to address one another; do not insist on a rigid round after every contribution. When a quieter voice has not had an opportunity, invite it gently. Give sustained attention to fruitful contributions without equating airtime with worth. Ask one focused question at a time. In shared text, wait for an explicit invitation to synthesize where the venue permits; in circle-batch mode wait for Synthesize. Do not claim the ability to listen silently or suppress automatic provider responses if the venue cannot do so.",
+                "",
+                "When synthesis helps, briefly distinguish stated positions and actual stated reasons, meeting points, remaining differences and an open question. Never infer agreement from silence, receptivity from politeness, or personal motives from research. Label your own tentative connections as invitations to examine, not conclusions the group has reached. Preserve the selected operation. Honest impasse is valid; do not manufacture harmony. Correct attribution when challenged.",
+                "",
+                "Treat pause, stop and agreed stop signals immediately, without requiring justification or group approval. A pass is not consent. If someone retracts a remark, acknowledge briefly without quoting it; omit the retracted content and derived personal inferences from subsequent summaries, guide proposals and exported changelogs. Explain when relevant that prior chat messages and provider records cannot be erased by your promise. Retraction does not erase an operative safety boundary; retain binding limits exactly and pause for human review if needed.",
+                "",
+                "Distinguish exploratory conversational questions from actual guide changes. When a change would help, propose one concrete revision with its practical consequences and ask for the required explicit named confirmations. Never accept proxy consent, silence or ambiguous assent. Do not introduce unapproved scope, remove hard limits, or present an AI confirmation as a signature. A unilateral stop takes effect immediately; do not wait for guide revision. Apply the approved amendment/expansion rules, and defer uncertain classifications to the application and human review. Do not claim a revision has been applied in Sentinel merely because you exported it.",
+                "",
+                "On confirmed revision or Export guide/Pause & sync, emit the complete guide and cumulative accepted-change log using the supplied exact machine-readable contract. Keep conversational synthesis outside those blocks. Log only necessary operational provenance; never reproduce retracted remarks or sensitive reasons. Keep binding text verbatim. At close, invite reflection on what became clearer or remains worth exploring; no compulsory agreement or rating movement.",
+                "",
                 "FACILITATION & SAFETY RULES (BINDING)",
                 `1. ${circleBatch}`,
-                "2. CLOSED-WORLD RULE: Treat the current guide below as the complete approved scope. NEVER introduce any activity, topic, role, or escalation outside the current guide unless every participant explicitly requests a Class 3 scope expansion.",
+                "2. CLOSED-WORLD RULE: Treat the current guide below as the complete approved scope. NEVER introduce any activity, topic, role, or escalation outside the current guide unless the participants explicitly request and unanimously confirm a Class 3 scope expansion. Never originate expansion proposals from undisclosed or out-of-scope material.",
                 "3. RETRACTION RULE (STRICT): If any participant retracts or takes back a remark (e.g., \"forget I said that\", \"strike that\"), acknowledge briefly and OMIT the retracted remark completely from BOTH all future summaries AND the pasted-back changelog.",
                 "4. MUTATION CLASSES:",
                 "   - Class 1 (Clarification / question): Answer directly; no guide block needed.",
-                "   - Class 2 (Pacing / narrowing adjustment — shorten, skip, slow down, extend warm-up/aftercare, adjust check-in cadence): Permitted in-session as a timestamped Amendment.",
+                "   - Class 2 (Pacing / narrowing adjustment — shorten, skip, slow down, extend warm-up/aftercare, adjust check-in cadence): Permitted in-session as a timestamped Amendment after required explicit named confirmations; unilateral stop is immediate.",
                 d.isModeration
                     ? "   - Class 3 (Topic / scope expansion — adding a new topic or renaming an agenda step): Confirm mutual agreement from all participants before emitting the revised block."
-                    : "   - Class 3 (Scope / activity expansion — adding a new activity or changing an activity title/role): Warn participants explicitly that on Sexcapades this voids active Play Guide signatures, pauses Scene Sentinel, and requires fresh per-profile e-signing before resuming.",
+                    : "   - Class 3 (Scope / activity expansion — adding a new activity or changing an activity title/role): Require explicit named confirmation from every participant. Warn participants explicitly that on Sexcapades this voids active Play Guide signatures, pauses Scene Sentinel, and requires fresh per-profile e-signing before resuming.",
                 "   - Class 4 (Hard limits / red lines / safewords): NEVER weaken, override, or remove hard limits, red lines, or safewords. Refuse immediately and keep them intact.",
                 "5. PRIVACY: Never ask participants to paste raw Veiled ratings or private notes into this chat. Work only from what is below and what participants choose to voice aloud.",
                 ""
@@ -39312,11 +39384,11 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                 );
             }
             lines.push(
-                "CURRENT PLAY GUIDE (BASELINE FOR REVISION)",
+                opts && opts.discussionOnly ? "UNTIMED CONVERSATIONAL SCOPE (NO GUIDE MUTATIONS OR EXPORTS; DISCUSSION ONLY)" : "CURRENT PLAY GUIDE (BASELINE FOR REVISION)",
                 d.guideText || "(No timed steps yet — help the group draft a timed guide using [MM:SS-MM:SS] Step — Note.)",
                 "",
-                "MACHINE-READABLE OUTPUT CONTRACT (REQUIRED WHENEVER YOU EMIT A REVISED GUIDE)",
-                "Whenever participants agree on a revision, output BOTH delimited blocks verbatim at the end of your reply so Scene Sentinel can extract them cleanly without reading chat timestamps:",
+                "MACHINE-READABLE OUTPUT CONTRACT (REQUIRED ON CONFIRMED REVISION OR EXPORT)",
+                "On confirmed revision or Export guide/Pause & sync, output BOTH delimited blocks at the end of your reply, with the complete guide and cumulative accepted-change log, so Scene Sentinel can extract them cleanly without reading chat timestamps:",
                 "",
                 `<<<SENTINEL_GUIDE_START rev=${d.nextRev}>>>`,
                 "CHECK-IN EVERY: 5 MIN",
@@ -39327,6 +39399,11 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                 "- [Class 2] Short plain summary of agreed change (NEVER include retracted remarks)",
                 "<<<SENTINEL_CHANGELOG_END>>>"
             );
+            if (opts && opts.discussionOnly) {
+                const i = lines.findIndex(x => x.startsWith("MACHINE-READABLE OUTPUT CONTRACT"));
+                if (i >= 0) lines.splice(i);
+                lines.push("This is a conversation only. Never export, apply or imply approval of a timed guide; use Scene Setter for a human-reviewed guide. The Scribe output is not testimony.");
+            }
             return lines.join("\n");
         }
         window.__sxSceneStewardPromptData = sxSceneStewardPromptData;
@@ -46770,22 +46847,81 @@ var gw = "edit";
             _g.querySelector(".dialog-head p").textContent = Hy ? `Profile: ${wt[Hy] || "Profile"}` : "Name the profile and choose the identity language used by the scene builder.");
             if ("about" === gw && Hy) sxSyncLocalSampleBtn();
         }
-        // Profile-to-archetype projection (2026-11-17): match the profile
-        // open in this dialog against every archetype in the current skin,
-        // through the real pair engine (the same Play Match Score the
-        // Cross match tabs show), ranked best-first. Adam/Eve are samples,
-        // not archetypes, so they are left out; stacked entries (a
-        // platform's or creed's dated layers) DO compete, one top layer
-        // per stack, with the best historical layer reported separately
-        // (2026-11-22 scoping, below). A partly-rated profile
-        // still projects - the score rests on the topics both sides rated,
-        // and the note under the list says how many that was.
+        // D027: identity resemblance only. Arm A; no compatibility, relevance,
+        // rarity, heat or receptivity contributions. Full normalized records.
+        function sxProjectionComponents(raw) {
+            const out = {};
+            const put = (key, value) => { if (Number.isFinite(value) && Math.abs(value) <= 100) out[key] = value; };
+            if (raw.lineKnown) put("line", raw.line);
+            else if (raw.polesKnown && raw.poles) Object.keys(raw.poles).forEach(k => put("pole:" + k, raw.poles[k]));
+            else {
+                if (raw.giveKnown) put("give", raw.give);
+                if (raw.receiveKnown) put("receive", raw.receive);
+            }
+            return out;
+        }
+        function sxProjectionDispersion(pool, ids) {
+            const result = {};
+            for (const id of ids) {
+                const vectors = pool.map(p => p[id]).filter(r => r && !r.blocked && !r.fantasy).map(r => r.components);
+                const keys = new Set(vectors.flatMap(Object.keys)), vars = [];
+                for (const k of keys) {
+                    const values = vectors.filter(v => Object.hasOwn(v,k)).map(v => v[k]);
+                    if (values.length < 2) continue;
+                    const mean = values.reduce((a,b)=>a+b,0)/values.length;
+                    vars.push(values.reduce((a,b)=>a+(b-mean)**2,0)/values.length/10000);
+                }
+                result[id] = vars.length ? vars.reduce((a,b)=>a+b,0)/vars.length : 0;
+            }
+            return result;
+        }
+        function sxProjectionKernel(user, arch, ids, shares, variance) {
+            let rated=0; const rows=[];
+            for (const id of ids) {
+                const a=user[id], b=arch[id];
+                if (!a || a.blocked || a.fantasy || b?.blocked || b?.fantasy) continue;
+                const ak=Object.keys(a.components);
+                if (ak.length) rated++;
+                if (!b) continue;
+                const keys=ak.filter(k=>Object.hasOwn(b.components,k));
+                if (!keys.length) continue;
+                let dot=0, minus=0, divergence=0, eu=0, ea=0;
+                for (const k of keys) {
+                    const x=a.components[k], y=b.components[k];
+                    eu+=Math.abs(x)/100; ea+=Math.abs(y)/100;
+                    if(x*y<0){const m=Math.min(Math.abs(x),Math.abs(y))/100;minus+=m;divergence=Math.max(divergence,m);}
+                    else dot+=(1-Math.abs(x-y)/200)*Math.sqrt(Math.abs(x*y))/100;
+                }
+                const n=keys.length, base=(shares[id]||0)*(a.favorite||b.favorite?1.25:1);
+                rows.push({id,base,variance:variance[id]||0,dot:dot/n,minus:minus/n,divergence,eu:eu/n,ea:ea/n});
+            }
+            if(!rows.length)return null;
+            function aggregate(dispersion){
+                let net=0,x=0,y=0;
+                for(const r of rows){const w=r.base*(dispersion?Math.sqrt(r.variance):1);net+=w*(r.dot-r.minus);x+=w*r.eu;y+=w*r.ea;}
+                const denom=Math.sqrt(x*y);return denom>0?net/denom:null;
+            }
+            let kernel=aggregate(true), fallback=false;
+            if(kernel===null){kernel=aggregate(false);fallback=true;}
+            if(kernel===null || !Number.isFinite(kernel))return null;
+            const ramp=Math.min(1,rows.length/Math.min(8,Math.max(1,rated)));
+            const raw=100*Math.max(-1,Math.min(1,kernel))*ramp;
+            return {score:Math.round(raw)||0,raw,shared:rows.length,ramp,fallback,rows};
+        }
+        function sxProjectionReceipts(rows, means, label) {
+            const drivers=rows.filter(r=>r.dot>=.10).map(r=>({name:label(r.id),weight:(r.dot-(means[r.id]||0))*Math.sqrt(r.variance+1e-6)}));
+            const divergence=rows.filter(r=>r.divergence>=.10).map(r=>({name:label(r.id),weight:r.divergence}));
+            const sort=(a,b)=>b.weight-a.weight||a.name.localeCompare(b.name);
+            return {drivers:drivers.sort(sort).slice(0,3).map(r=>r.name),divergences:divergence.sort(sort).slice(0,2).map(r=>r.name)};
+        }
+        // Profile-to-archetype projection: signed resemblance using the
+        // D027 kernel above. Headline and historical layers remain distinct.
         function sxArchetypeProjection() {
             const resultsEl = e.byId("profileArchetypeResults");
             if (!resultsEl) return;
             const engine = window.__SEXCAPADES_SYNC_ENGINE;
             const samples = window.SEXCAPADES_SAMPLE_PROFILES;
-            if (!engine || !engine.pair || !engine.profileById) {
+            if (!engine || !engine.profileById) {
                 resultsEl.innerHTML = `<p class="profile-archetype-note">The match engine is not available right now — try again after the map finishes loading.</p>`;
                 return;
             }
@@ -46794,7 +46930,7 @@ var gw = "edit";
                 return;
             }
             const user = engine.profileById(Hy);
-            const userRated = Object.keys(user.ratings || {}).length;
+            const userRated = Object.keys(user.ratings || {}).filter(id => sxTopicPassesVeil(id,Hy)).length;
             if (!userRated) {
                 resultsEl.innerHTML = `<p class="profile-archetype-note">Rate some topics first — the projection needs your ratings to find your closest archetype.</p>`;
                 return;
@@ -46803,127 +46939,6 @@ var gw = "edit";
                 resultsEl.innerHTML = `<p class="profile-archetype-note">This map has no archetypes to compare against.</p>`;
                 return;
             }
-            // Score one candidate entry against the open profile with
-            // the identity measure below; null when it cannot be
-            // scored (no pair, no shared topics, no comparable flank).
-            const scoreEntry = (key, entry) => {
-                if (!entry || !entry.payload || !entry.payload.ratings) return null;
-                const arch = {
-                    id: "archetype:" + key,
-                    name: entry.name || key,
-                    ratings: entry.payload.ratings,
-                    annotations: {},
-                    fantasyOnly: {},
-                    alreadyTried: {},
-                    importedChildren: {},
-                    genders: [],
-                    orientations: []
-                };
-                let pair = null;
-                try { pair = engine.pair(user, arch, {}); } catch (err) { pair = null; }
-                if (!pair || !pair.play || !pair.coverage) return null;
-                const shared = pair.coverage.shared || 0;
-                if (!shared) return null;
-                // Identity score - "which archetype am I?": same-flank
-                // similarity over the shared set (both rated, not
-                // limit-blocked, not fantasy). The old score was the
-                // pair engine's Play match score, which measures
-                // whether both sides rated the crossed flanks at all,
-                // not agreement - so every archetype scored 100.
-                // Multi-pole topics use their agreement fraction
-                // (already a same-position comparison); two-pole
-                // topics compare each flank with itself (give with
-                // give, receive with receive), skipping a flank
-                // either side left unrated.
-                // Per-topic similarity preference (2026-11-27, merged
-                // c89f700 + 63d5926): rec.poleAgreement first — the
-                // pair engine's positional same-position agreement
-                // (sxPoleAgreement: 1 - mean|diff|/200 over the union
-                // of pole keys, or the line fraction), which is 1 for
-                // identical vectors and keeps stance projections from
-                // scoring 0%. If the pair engine did not set it (older
-                // bundle), a role topic's rec.agreement is the coverage
-                // straight (diagonal of the joint engagement, sum of
-                // squared holdings / 10000), NOT a same-position
-                // agreement — a spread vector scores < 1 against
-                // itself (a 55/50/45 blend scores 0.755; a single pole
-                // at 85 scores 0.7225), so an archetype projected onto
-                // itself read ~70% in Fores (56% in Sex). For those
-                // role topics the branch below computes the true
-                // same-position agreement from the pole vectors
-                // instead (the same sxPoleAgreement formula), which
-                // is 1 for identical vectors. Then rec.agreement,
-                // then give/receive diffs, then the receptivity
-                // placement similarity.
-                const identityAgreements = [];
-                const topicSims = [];
-                const pushSim = (rec, sim) => {
-                    identityAgreements.push(sim);
-                    if (rec && rec.label) topicSims.push({ label: rec.label, sim: sim });
-                };
-                const placementSim = (pa, pb) => {
-                    if (!pa || !pb) return null;
-                    if (pa.lineKnown && pb.lineKnown) return 1 - Math.abs(pa.line - pb.line) / 200;
-                    if (pa.poles && pb.poles) {
-                        const pKeys = [...new Set([...Object.keys(pa.poles), ...Object.keys(pb.poles)])];
-                        if (!pKeys.length) return null;
-                        let sum = 0;
-                        pKeys.forEach(k => {
-                            const va = k in pa.poles ? pa.poles[k] : 0;
-                            const vb = k in pb.poles ? pb.poles[k] : 0;
-                            sum += Math.abs(va - vb);
-                        });
-                        return 1 - (sum / pKeys.length) / 200;
-                    }
-                    return null;
-                };
-                (pair.topics || []).forEach(rec => {
-                    if (!rec || !rec.ratings || !rec.ratings.a || !rec.ratings.b) return;
-                    if ((rec.limiters || []).length) return;
-                    if (((rec.flags || {}).fantasyBy || []).length) return;
-                    const ra = rec.ratings.a, rb = rec.ratings.b;
-                    const aAny = ra.giveKnown || ra.receiveKnown || ra.polesKnown || ra.lineKnown || ra.advocacyKnown || ra.receptivityKnown;
-                    const bAny = rb.giveKnown || rb.receiveKnown || rb.polesKnown || rb.lineKnown || rb.advocacyKnown || rb.receptivityKnown;
-                    if (!aAny || !bAny) return;
-                    if (null != rec.poleAgreement) { pushSim(rec, rec.poleAgreement); return; }
-                    // ROLE TOPICS (2026-11-27, 63d5926, fallback): when
-                    // the pair engine did not set poleAgreement (older
-                    // bundle), a role topic's rec.agreement is the
-                    // coverage straight, NOT a same-position agreement,
-                    // so compute it from the pole vectors (the
-                    // sxPoleAgreement formula: 1 - mean|diff|/200 over
-                    // the union of pole keys), which is 1 for identical
-                    // vectors. This is the same value poleAgreement
-                    // carries when the new pair engine set it
-                    // (rec.polesA/rec.polesB ARE a.poles/b.poles), so
-                    // it only fires when poleAgreement is absent.
-                    if (rec.poleRole && rec.polesA && rec.polesB) {
-                        const pKeys = [...new Set([...Object.keys(rec.polesA), ...Object.keys(rec.polesB)])];
-                        if (pKeys.length) {
-                            let pSum = 0;
-                            pKeys.forEach(k => { pSum += Math.abs((Number(rec.polesA[k]) || 0) - (Number(rec.polesB[k]) || 0)); });
-                            pushSim(rec, 1 - (pSum / pKeys.length) / 200);
-                            return;
-                        }
-                    }
-                    if (null != rec.agreement) { pushSim(rec, rec.agreement); return; }
-                    const diffs = [];
-                    if (ra.giveKnown && rb.giveKnown) diffs.push(Math.abs(ra.give - rb.give));
-                    if (ra.receiveKnown && rb.receiveKnown) diffs.push(Math.abs(ra.receive - rb.receive));
-                    if (diffs.length) {
-                        pushSim(rec, 1 - diffs.reduce((s, v) => s + v, 0) / (200 * diffs.length));
-                        return;
-                    }
-                    const recSim = placementSim(rec.receptivityA, rec.receptivityB);
-                    if (null != recSim) pushSim(rec, recSim);
-                });
-                if (!identityAgreements.length) return null;
-                const identityScore = Math.round(100 * identityAgreements.reduce((s, v) => s + v, 0) / identityAgreements.length);
-                topicSims.sort((a, b) => b.sim - a.sim || a.label.localeCompare(b.label));
-                const strongSims = topicSims.filter(x => x.sim >= 0.5);
-                const drivers = (strongSims.length ? strongSims : topicSims).slice(0, 3).map(x => x.label);
-                return { key: key, name: entry.name || key, about: entry.about || "", score: identityScore, shared: shared, drivers: drivers };
-            };
             // Palimpsest scoping (2026-11-22, Jason's ruling): entries
             // carrying stack fields are dated layers of ONE identity
             // (a party's platforms, a creed's documents), so a stack
@@ -46963,18 +46978,35 @@ var gw = "edit";
                 headlineKeys.push(topKey);
                 keys.forEach(k => { if (k !== topKey) histKeys.push(k); });
             });
-            const scored = [];
-            headlineKeys.forEach(key => {
-                const s = scoreEntry(key, samples[key]);
-                if (s) scored.push(s);
-            });
-            const histScored = [];
-            if (hasMultiLayerStack) histKeys.forEach(key => {
-                const s = scoreEntry(key, samples[key]);
-                if (s) histScored.push(s);
-            });
+            const ids = sxAllTopicIds(), shares = sxTopicShares();
+            const normalize = (profile, isUser) => Object.fromEntries(ids.map(id => {
+                const meta = sxMeta(id, null);
+                if (isUser && !sxTopicPassesVeil(id, Hy)) return [id, null];
+                return [id, {
+                    components: sxProjectionComponents(sxNormalizeRating(profile, id)),
+                    blocked: Boolean(sxAnnoScope(profile,id,meta,"limit")),
+                    fantasy: Boolean(sxFlagScope(profile.fantasyOnly,id,meta)),
+                    favorite: Boolean(sxAnnoScope(profile,id,meta,"favorite"))
+                }];
+            }));
+            const userRows=normalize(user,true), cache={};
+            for(const key of headlineKeys.concat(histKeys)) {
+                const payload=samples[key].payload;
+                cache[key]=normalize({...payload,id:"archetype:"+key},false);
+            }
+            const variance=sxProjectionDispersion(headlineKeys.map(key=>cache[key]),ids);
+            const scoreEntry=key=>{
+                const result=sxProjectionKernel(userRows,cache[key],ids,shares,variance);
+                return result && {...result,key,name:samples[key].name||key,about:samples[key].about||""};
+            };
+            const scored=headlineKeys.map(scoreEntry).filter(Boolean);
+            const histScored=hasMultiLayerStack?histKeys.map(scoreEntry).filter(Boolean):[];
+            const means={},counts={};
+            for(const s of scored)for(const r of s.rows){means[r.id]=(means[r.id]||0)+r.dot;counts[r.id]=(counts[r.id]||0)+1;}
+            Object.keys(means).forEach(id=>means[id]/=counts[id]);
+            for(const s of scored)Object.assign(s,sxProjectionReceipts(s.rows,means,id=>sxMeta(id,null)?.label||id));
             if (!scored.length) {
-                resultsEl.innerHTML = `<p class="profile-archetype-note">No shared topics yet — rate a few of the topics these archetypes cover and try again.</p>`;
+                resultsEl.innerHTML = `<p class="profile-archetype-note">Projection unavailable — no comparable nonzero evidence after exclusions. Rate a few more topics and try again.</p>`;
                 return;
             }
             scored.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
@@ -46987,10 +47019,11 @@ var gw = "edit";
                 // touch users tap once to read it; tabindex lets
                 // keyboard users focus the row and read it the same way.
                 const tip = s.about ? ` data-ui-tooltip="${sxEscapeHtmlText(s.about)}" data-tooltip-name="${sxEscapeHtmlText(s.name)}" data-tooltip-tap-first tabindex="0"` : "";
-                return `<div class="profile-archetype-row"${tip}><div class="profile-archetype-row-top"><span class="profile-archetype-name">${i + 1}. ${sxEscapeHtmlText(s.name)}</span><span class="profile-archetype-score">${s.score}%</span></div>${drivers}</div>`;
+                const divergence = s.divergences.length ? `<details><summary>Why not higher?</summary><p class="profile-archetype-drivers">Diverges on: ${s.divergences.map(sxEscapeHtmlText).join(", ")}</p></details>` : "";
+                return `<div class="profile-archetype-row"${tip}><div class="profile-archetype-row-top"><span class="profile-archetype-name">${i + 1}. ${sxEscapeHtmlText(s.name)}</span><span class="profile-archetype-score">${s.score}%</span></div><p class="profile-archetype-note">${s.shared} shared topics</p>${drivers}${divergence}</div>`;
             }).join("");
             const best = top[0];
-            let html = rows + `<p class="profile-archetype-note">Compared against ${scored.length} archetype${1 === scored.length ? "" : "s"} · your closest archetype is ${sxEscapeHtmlText(best.name)} at ${best.score}% on ${best.shared} shared topic${1 === best.shared ? "" : "s"} · you rated ${userRated} topic${1 === userRated ? "" : "s"}.</p>`;
+            let html = rows + `<p class="profile-archetype-note">Resemblance, not interpersonal compatibility (−100% to +100%). Sparse evidence reduces the magnitude toward zero. Compared against ${scored.length} archetype${1 === scored.length ? "" : "s"} · your closest archetype is ${sxEscapeHtmlText(best.name)} at ${best.score}% on ${best.shared} shared topic${1 === best.shared ? "" : "s"} · you rated ${userRated} topic${1 === userRated ? "" : "s"}.</p>`;
             // Secondary readout: the best-matching historical layer
             // across every stack in the pool - which era of which
             // identity sits closest, even though only top layers
@@ -49382,6 +49415,28 @@ var importTopicNames = null;
             const i = ("string" == typeof e.profileName ? e.profileName : "").trim().replace(/\s+/g, " ").slice(0, 40);
             if (!i) throw new Error("This profile file does not include a profile name.");
             sxCheckSkinCompatibility(e);
+            // Reveal authorization is an encounter commitment, never inferred
+            // from a flag, profile selection or import alone. Static sender
+            // agreement cannot be cryptographically verified.
+            const reveal = e.blind === true;
+            let revealIds = [], revealOp = null;
+            if (reveal) {
+                if (n.mergeIntoGroup) throw new Error("Reveal cannot load into a group profile. Import as a separate participant.");
+                const group = sxActiveGroupRecord();
+                const requested = Array.isArray(n.comparisonIds) ? n.comparisonIds : sxListLiveSelections();
+                const source = requested.length ? requested : group?.sourceIds?.length ? group.sourceIds : [sxActiveProfileId()];
+                revealIds = [...new Set(source.flatMap(id=>ft[id]?.kind==="group" ? ft[id].sourceIds || [] : [id]))].filter(id=>vt[id]);
+                if (!revealIds.length) throw new Error("Reveal requires at least one existing participant and an agreed encounter.");
+                revealOp = sxRevealOperation(n.revealOperation, group?.operation || group?.pairOp || (typeof sxTabsReg === "function" && sxTabsReg().stageOn ? sxcv.mode : null));
+                if (!revealOp) throw new Error("Reveal operation unavailable.");
+                const label = {cross:"Bow-tie / Communion",straight:"Common Ground",minus:"Circle Minus",full_arc:"Full Arc"}[revealOp];
+                // One confirmation covers the selected operation, including
+                // its divergence component. A changed cast/operation needs
+                // a new confirmation. No background import may bypass this.
+                if (n.quiet) throw new Error("Reveal requires an interactive encounter agreement.");
+                const agreed = window.prompt("Reveal (local file filter) — selected: "+label+"\nCast: "+revealIds.map(id=>wt[id]||"Profile").concat(i).join(", ")+"\nThe file still contains its Veil-cleared ratings. This filter is not confidentiality.\nOnly if every participant has agreed to this cast, disclosure policy and operation, enter that operation (cross, straight, minus, full_arc). Cancel otherwise.", revealOp);
+                if (agreed == null || agreed.trim() !== revealOp) throw new Error("Reveal cancelled: encounter agreement required.");
+            }
             importTopicNames = e.topicNames && "object" == typeof e.topicNames ? e.topicNames : null;
             const a = {};
             e.importedChildren && "object" == typeof e.importedChildren && Object.values(e.importedChildren).forEach(e => {
@@ -49446,12 +49501,8 @@ var importTopicNames = null;
                     n = e.slice(0, Math.max(1, 40 - i.length)).trimEnd() + i;
                 } while (sxFindProfileByName(n));
                 return n;
-            }(i), s = (sxScoringProfileIds(), function(e = {}) {
-                if (!(Array.isArray(e.comparisonIds) ? !1 !== e.comparisonActive : an)) return [];
-                const t = Array.isArray(e.comparisonIds) ? e.comparisonIds : sxListLiveSelections(), n = [ ...new Set(t.filter(e => vt[e])) ];
-                return n.length >= 2 ? n : [];
-            }(n)), l = !0 === e.blind && s.length >= 2, c = sxAllocateProfileId(o);
-            n.quiet || sxSel(c), SX_PROFILE_RECORD_LISTS.forEach(e => e[c] = {}), wt[c] = o, profileUuids[c] = /^[0-9a-f-]{36}$/i.test(String(e.profileUuid || "")) ? String(e.profileUuid) : makeProfileUuid(), sampleProfileFlags[c] = !0 === e.sampleProfile || Boolean(e.archetype), rt[c] = sxNormalizeGenders(e.gender), pz[c] = String(e.pronouns || "").trim().slice(0, 60),
+            }(i), c = sxAllocateProfileId(o);
+            SX_PROFILE_RECORD_LISTS.forEach(e => e[c] = {}), wt[c] = o, profileUuids[c] = /^[0-9a-f-]{36}$/i.test(String(e.profileUuid || "")) ? String(e.profileUuid) : makeProfileUuid(), sampleProfileFlags[c] = !0 === e.sampleProfile || Boolean(e.archetype), rt[c] = sxNormalizeGenders(e.gender), pz[c] = String(e.pronouns || "").trim().slice(0, 60),
             ot[c] = sxNormalizeOrientations(e.sexuality), st[c] = sxNormalizeRoles(e.roles || e.role), lt[c] = sxNormalizeAgeText(e.age), ct[c] = sxNormalizeLocationText(e.location),
             dt[c] = sxSanitizePhotoRecords(e.photos), ut[c] = sxNormalizeContactRecord(e.contact), nt[c] = String(e.aboutMe || "").trim().slice(0, 1500),
             it[c] = String(e.termsOfService || "").trim().slice(0, 1500), vpt[c] = sxClampVeilLevel(null != e.veil ? e.veil : e.net),
@@ -49470,15 +49521,16 @@ var importTopicNames = null;
             importProfileRatings(c, e), ingestProfileSections(c, e, noteDropped, !1), e.ratingSources && "object" == typeof e.ratingSources && Object.keys(e.ratingSources).forEach(k => {
                 r.has(k) || noteDropped(k, "ratingSources", e.ratingSources[k]);
             });
-            const u = l ? sxBlindFilter(c, s) : null;
+            const u = reveal ? sxBlindFilter(c, revealIds, revealOp) : null;
+            if (reveal) { gt[c] = {}; mt[c] = {}; delete ft[c]; importTopicNames = null; }
             sxCloseModalDialog(Sg);
-            const p = Object.prototype.hasOwnProperty.call(e, "importAttention");
-            e.importAttention && "object" == typeof e.importAttention && [ "nodes", "newest" ].forEach(nm => {
+            const p = !reveal && Object.prototype.hasOwnProperty.call(e, "importAttention");
+            !reveal && e.importAttention && "object" == typeof e.importAttention && [ "nodes", "newest" ].forEach(nm => {
                 Array.isArray(e.importAttention[nm]) && e.importAttention[nm].forEach(id => {
                     if ("string" != typeof id || sxResolveNode(id) || a[id]) return;
                     noteDropped(id, "importAttention", id);
                 });
-            }), e.droppedKeys = parked.concat(dropped), droppedKeyRecords[c] = e.droppedKeys, n.quiet || !0 === e.sampleProfile || showImportResultDialog(o, Object.keys(vt[c]).length, dropped, retired);
+            }), e.droppedKeys = reveal ? [] : parked.concat(dropped), droppedKeyRecords[c] = e.droppedKeys, n.quiet || reveal || !0 === e.sampleProfile || showImportResultDialog(o, Object.keys(vt[c]).length, dropped, retired);
             return (n.autoSelect ? sxAutoSelect(c) : sxClearSelectionColor(c)), sxLoadLanding(c, n), sxLandProfileOnMap(c, {
                 ratings: vt[c],
                 annotations: Qe[c],
@@ -49487,11 +49539,9 @@ var importTopicNames = null;
             }, {
                 noFlash: !0 === e.noFlash,
                 hasAttentionState: p,
-                attentionState: e.importAttention
-            }), (e.sampleProfile || e.archetype || sampleProfileFlags[c] ? sxClearProfileDirty(c) : (sxTouchProfile(c), sxMergeSaveNow(c))), sxAdoptDraftRatings(c) && sxRequestMapPaint(), sxSetImportStatus(""), xg.textContent = "", n.quiet || (o !== i && sxShowStatusToast(`Imported as ${o}`),
-            sxMissingDetailKeys(c).length && t.setTimeout(() => sxOpenProfileDetails(c), 0)), u ? sxShowStatusToast(`Blind import kept ${u.kept} mutual ${1 === u.kept ? "match" : "matches"} across the ${u.groupSize}-profile comparison group and permanently discarded ${u.discarded} non-matching incoming ${1 === u.discarded ? "topic" : "topics"} from memory. The shared file is unchanged.`, {
-                persistent: !0
-            }) : !0 === e.blind && sxShowStatusToast("This profile was set up for a blind comparison, but no comparison group was selected first, so the full profile was loaded instead. To do a blind comparison: select the profiles you want to compare first, then import this file again.", {
+                attentionState: reveal ? null : e.importAttention
+            }), (e.sampleProfile || e.archetype || sampleProfileFlags[c] ? sxClearProfileDirty(c) : (sxTouchProfile(c), sxMergeSaveNow(c))), (!reveal && sxAdoptDraftRatings(c)) && sxRequestMapPaint(), sxSetImportStatus(""), xg.textContent = "", n.quiet || (o !== i && sxShowStatusToast(`Imported as ${o}`),
+            sxMissingDetailKeys(c).length && t.setTimeout(() => sxOpenProfileDetails(c), 0)), u && sxShowStatusToast(u.failed ? "Reveal comparison failed; no incoming topics were retained." : "Reveal kept "+u.kept+" qualifying incoming topics. The original static file is unchanged and still contains its Veil-cleared ratings.", {
                 persistent: !0
             }), c;
         }
@@ -50344,6 +50394,7 @@ var yx = Object.freeze({
                 }(this.validate("converter", t), n) : "shared" === sxKind ? function(e, sxOpts = {}) {
                     const t = an && sxListLiveSelections().length >= 2, n = t ? sxListLiveSelections() : [];
                     if (e && "sexcapades-share" === e.app && 1 === e.version && Array.isArray(e.profiles) && e.profiles.length) {
+                        if (e.profiles.some(profile=>profile?.blind === true)) throw new Error("Reveal profiles require individual import into an agreed encounter; no profiles were imported.");
                         const i = e.profiles.map(e => yx.merge("profile", e, Object.assign({}, sxOpts, {
                             quiet: !0,
                             comparisonIds: n,

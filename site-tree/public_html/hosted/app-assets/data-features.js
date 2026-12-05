@@ -195,6 +195,7 @@ var __sxAiByokCore = (function() {
   // per-origin key); throws on a real provider error relayed by the broker.
   async function sxBrokerGenerate(opts) {
     var status = await sxBrokerStatus();
+    if (opts.signal && opts.signal.aborted) throw new DOMException("Aborted", "AbortError");
     if (!status || !status.hasKey || !status.hasKey[opts.provider]) return null;
     var model = opts.model;
     if (opts.provider === "gemini" && (!model || model === "gemini-2.0-flash" || model === "gemini-flash-latest")) {
@@ -205,10 +206,11 @@ var __sxAiByokCore = (function() {
       var id = "g" + (++__sxBrokerSeq) + "-" + Date.now().toString(36);
       __sxBrokerPending[id] = { kind: "stream", totalText: "", onChunk: opts.onChunk || null, resolve: resolve, reject: reject };
       var send = function() {
+        if (!__sxBrokerPending[id] || (opts.signal && opts.signal.aborted)) return;
         try {
           frame.contentWindow.postMessage({
             sxBroker: 1, type: "generate", id: id, provider: opts.provider, model: model,
-            systemPrompt: opts.systemPrompt || "", fullPrompt: opts.fullPrompt || "",
+            systemPrompt: opts.systemPrompt || "", fullPrompt: opts.fullPrompt || "", messages: opts.messages,
             temperature: opts.temperature, maxTokens: opts.maxTokens,
             useGeminiSystemInstruction: !!opts.useGeminiSystemInstruction
           }, SX_BROKER_ORIGIN);
@@ -528,6 +530,7 @@ var __sxAiByokCore = (function() {
     var model = params.model;
     var systemPrompt = params.systemPrompt;
     var fullPrompt = params.fullPrompt;
+    var messages = params.messages || [{ role: "user", content: fullPrompt }];
     var temperature = params.temperature != null ? params.temperature : 0.7;
     var maxTokens = params.maxTokens;
     var signal = params.signal;
@@ -544,7 +547,7 @@ var __sxAiByokCore = (function() {
       // result means the broker has no key either — fall through to the
       // direct path, which surfaces the usual no-key error.
       var brokerResult = await sxBrokerGenerate({
-        provider: prov, model: model, systemPrompt: systemPrompt, fullPrompt: fullPrompt,
+        provider: prov, model: model, systemPrompt: systemPrompt, fullPrompt: fullPrompt, messages: params.messages,
         temperature: temperature, maxTokens: maxTokens,
         useGeminiSystemInstruction: params.useGeminiSystemInstruction,
         signal: signal, onChunk: onStreamChunk
@@ -573,7 +576,7 @@ var __sxAiByokCore = (function() {
       var aBodyObj = {
         model: model,
         max_tokens: maxTokens ? Math.min(16384, maxTokens) : 4096,
-        messages: [{ role: "user", content: fullPrompt }],
+        messages: messages,
         temperature: temperature,
         stream: true
       };
@@ -647,10 +650,7 @@ var __sxAiByokCore = (function() {
 
       var bodyObj = {
         model: model,
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: fullPrompt }
-        ],
+        messages: [{ role: "system", content: systemPrompt }].concat(messages),
         temperature: temperature,
         stream: true
       };
@@ -718,12 +718,7 @@ var __sxAiByokCore = (function() {
     } else {
       // Google Gemini API with SSE streaming & fallback cascade
       var payload = {
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: fullPrompt }]
-          }
-        ],
+        contents: messages.map(function(m) { return { role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }; }),
         safetySettings: [
           { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
           { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
@@ -5710,6 +5705,151 @@ __sxInit(function initSceneSetterAi() {
       }
     });
   }
+
+  // In-app Steward: local turns, explicit egress, human-reviewed revisions.
+  (function initStewardRoom() {
+    function el(id) { return document.getElementById("stewardRoom" + id); }
+    var dlg = el(""), room = null, pending = null, serial = 0, recognition = null;
+    if (!dlg) return;
+    function status(s) { el("Status").textContent = s; }
+    function render() {
+      el("Transcript").textContent = room ? room.turns.map(function(t) {
+        return (t.role === "assistant" ? "Steward: " : "") + t.content;
+      }).join("\n\n") : "";
+      el("Review").disabled = !room || !room.proposal || !!pending || room.confirmed.size !== room.data.names.length;
+      ["Send","Pass","Ask","Synthesize"].forEach(function(k){el(k).disabled=!!pending;});
+    }
+    function resetConfirmations() {
+      var box=el("Confirmations"); box.replaceChildren(); box.hidden=true;
+      if(!room)return;
+      room.confirmed.clear();
+      if(!room.proposal)return;
+      box.hidden=false;
+      room.data.names.forEach(function(name){
+        var label=document.createElement("label"), input=document.createElement("input");
+        input.type="checkbox"; input.addEventListener("change",function(){
+          if(!room)return; if(input.checked)room.confirmed.add(name);else room.confirmed.delete(name);render();
+        });
+        label.appendChild(input); label.appendChild(document.createTextNode(" "+name+" confirms this exact revision")); box.appendChild(label);
+      });
+    }
+    function stopAudio(){
+      if(recognition){try{recognition.abort();}catch(_){}recognition=null;}
+      if(window.speechSynthesis)window.speechSynthesis.cancel();
+    }
+    function clear() {
+      stopAudio(); serial++; if(pending) pending.abort(); pending=null; room=null;
+      el("Turn").value=""; el("Summary").value=""; resetConfirmations(); el("Consent").checked=false; el("Consent").disabled=false;
+      el("Active").hidden=true; el("Start").disabled=false; render();
+    }
+    function stop() {
+      if(typeof window.__sxPauseGuideIfRunning==="function") window.__sxPauseGuideIfRunning();
+      clear(); dlg.close();
+    }
+    function open(fromSentinel, fromScribe) {
+      clear();
+      var engine=window.__sxStewardEngine, guide=fromSentinel&&engine?engine.getGuideState():null;
+      var text=guide&&guide.text||(guideText&&guideText.value)||"", cast=negGuideParticipantIds();
+      var opts=fromScribe ? window.__sxScribeStewardContext() : {guideText:text,castIds:cast,rev:((guide&&guide.revision)||0)+1,includeHardExcluded:false};
+      if(!opts){el("Start").disabled=true;status("No eligible shared Scribe topics. Select two or more participants and review the scope.");dlg.showModal();return;}
+      text=opts.guideText;cast=opts.castIds;
+      var data=window.__sxSceneStewardPromptData(opts), provider=fromScribe?core.getActiveProvider(document.getElementById("scribeAiProvider")):getActiveProvider(), model=fromScribe?document.getElementById("scribeGeminiModel")?.value:modelSelect&&modelSelect.value;
+      if(!text.trim()||cast.length<2||!data.operation||data.names.length!==cast.length||new Set(data.names).size!==cast.length||!model){
+        el("Start").disabled=true; status("Prepare a guide, select two or more distinctly named participants, an operation and AI model first."); dlg.showModal(); return;
+      }
+      room={opts:opts,data:data,provider:provider,model:model,turns:[],proposal:"",confirmed:new Set(),started:false,fromSentinel:fromSentinel,fromScribe:fromScribe};
+      el("Disclosure").textContent=data.disclosure+" · "+data.names.join(", ")+" · "+data.operation;
+      el("Provider").textContent=provider+" / "+model; status("Confirm group agreement before starting."); dlg.showModal();
+    }
+    el("Start").onclick=function(){
+      if(!room||!el("Consent").checked)return status("Confirm everyone's agreement first.");
+      room.started=true; el("Start").disabled=true; el("Consent").disabled=true; el("Active").hidden=false;
+      el("Speaker").replaceChildren(); room.data.names.forEach(function(name){var o=document.createElement("option");o.value=name;o.textContent=name;el("Speaker").appendChild(o);});
+      el("Speaker").selectedIndex=-1; status("Select your own name before contributing.");
+    };
+    function add(pass){
+      if(!room||!room.started||pending)return;
+      var name=el("Speaker").value, value=pass?"Pass.":el("Turn").value.trim();
+      if(!room.data.names.includes(name)||!value)return status("Select your name and enter a contribution.");
+      if(room.turns.length>=200)return status("Local room limit reached. Start a fresh room from the reviewed guide.");
+      room.turns.push({role:"user",content:name+": "+value});room.proposal="";resetConfirmations();
+      el("Turn").value="";el("Speaker").selectedIndex=-1;render();status("Added locally. Invite Steward when ready.");
+    }
+    el("Send").onclick=function(){add(false);};el("Pass").onclick=function(){add(true);};
+    function currentContext(here){
+
+      var engineNow=window.__sxStewardEngine, active=here.fromSentinel&&engineNow?engineNow.getGuideState():null;
+      var currentText=active&&active.text||(guideText&&guideText.value)||"";
+      var currentOpts=here.fromScribe?window.__sxScribeStewardContext():Object.assign({},here.opts,{castIds:negGuideParticipantIds(),guideText:currentText,rev:((active&&active.revision)||0)+1});
+      return currentOpts && window.__sxSceneStewardPromptData(currentOpts);
+    }
+    async function invite(synth){
+      if(!room||!room.started||pending)return;
+      var here=room,ticket=++serial;
+      if(here.turns.length>=200)return status("Local room limit reached. End this room and start fresh.");
+      if(JSON.stringify(currentContext(here))!==JSON.stringify(here.data)){clear();return status("Disclosure changed. Reopen and renew agreement.");}
+      here.proposal="";resetConfirmations();
+      var recent=here.turns.slice(-12), recap=el("Summary").value.trim();
+      var messages=[];
+      if(here.turns.length>recent.length)messages.push({role:"user",content:"Earlier turns omitted from this provider context. Do not infer their contents or consent. "+(recap?"Group-entered recap (not authorization): "+recap:"No recap supplied.")});
+      else if(recap)messages.push({role:"user",content:"Group-entered recap (not authorization): "+recap});
+      messages=messages.concat(recent.map(function(t){return {role:t.role,content:t.content};}));
+      messages.push({role:"user",content:synth?"Human invitation: Synthesize.":"Human invitation: facilitate the next useful exchange."});
+      messages=messages.reduce(function(a,m){var last=a[a.length-1];if(last&&last.role===m.role)last.content+="\n"+m.content;else a.push(m);return a;},[]);
+      while(messages.length>1 && messages[0].role==="assistant")messages.shift();
+      if(messages.some(function(m){return m.content.length>24000;}))return status("Recent contributions exceed provider context; shorten your recap or start a new room.");
+      pending=new AbortController();var signal=pending.signal,timer=setTimeout(function(){if(pending&&serial===ticket)pending.abort();},60000);
+      render();status("Waiting for Steward…");
+      try{
+        var key=await core.resolveApiKey(null,here.provider);
+        if(signal.aborted||serial!==ticket)return;
+        var result=await core.streamTextGeneration({provider:here.provider,model:here.model,apiKey:key,systemPrompt:window.__sxBuildSceneStewardPrompt(here.opts),messages:messages,fullPrompt:messages.map(function(m){return m.role+": "+m.content;}).join("\n\n"),useGeminiSystemInstruction:true,signal:signal,maxTokens:1600,temperature:0.5,logPrefix:"Scene Steward"});
+        if(serial!==ticket||signal.aborted)return;
+        if(JSON.stringify(currentContext(here))!==JSON.stringify(here.data)){clear();return status("Disclosure changed while awaiting reply. Reopen and renew agreement.");}
+        var reply=String(result.totalText||"").trim();if(!reply)throw Error("Empty reply");
+        here.turns.push({role:"assistant",content:reply});
+        var engine=window.__sxStewardEngine,parsed=engine&&engine.extractDelimitedGuideBlock(reply);
+        here.proposal=!here.fromScribe&&!result.hitTokenLimit&&parsed&&!parsed.invalid&&parsed.delimited&&parsed.revision===here.data.nextRev&&parsed.parsed.steps.length&&reply.includes("<<<SENTINEL_CHANGELOG_END>>>")?reply:"";
+        resetConfirmations();
+        status(result.hitTokenLimit?"Reply truncated; no revision available.":"Steward replied. No guide change applied.");
+      }catch(e){if(serial===ticket)status("Request failed or stopped. No revision applied.");}
+      finally{clearTimeout(timer);if(serial===ticket){pending=null;render();}}
+    }
+    el("Summary").addEventListener("input",function(){if(room){room.proposal="";resetConfirmations();render();}});
+    el("Ask").onclick=function(){invite(false);};el("Synthesize").onclick=function(){invite(true);};
+    el("Review").onclick=function(){
+      if(!room||!room.proposal||pending||room.confirmed.size!==room.data.names.length)return;
+      if(JSON.stringify(currentContext(room))!==JSON.stringify(room.data)){clear();return status("Disclosure changed; renew agreement.");}
+      var proposal=room.proposal;
+      clear();dlg.close();var input=document.getElementById("stewardImportInput");
+      if(input&&window.__sxStewardEngine){input.value=proposal;window.__sxStewardEngine.openImportDialog();}
+    };
+    el("Voice").onclick=function(){
+      if(!room||!room.started||pending||!el("Speaker").value)return status("Select your name first.");
+      var STT=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!STT)return status("Speech recognition unavailable in this browser.");
+      if(!window.confirm("Speech recognition may send audio to your browser's speech provider. Dictate only your own contribution; review the text before adding it."))return;
+      stopAudio(); var here=room, who=el("Speaker").value;
+      recognition=new STT();recognition.interimResults=false;recognition.maxAlternatives=1;
+      recognition.onresult=function(e){if(room===here&&el("Speaker").value===who)el("Turn").value=String(e.results[0][0].transcript||"").slice(0,4000);};
+      recognition.onerror=function(){status("Dictation unavailable; type instead.");};
+      try{recognition.start();}catch(_){status("Dictation unavailable; type instead.");}
+    };
+    el("Read").onclick=function(){
+      if(!room||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return status("Read-aloud unavailable.");
+      var last=room.turns.slice().reverse().find(t=>t.role==="assistant");
+      if(!last)return status("No Steward reply yet.");
+      var voice=window.speechSynthesis.getVoices().find(v=>v.localService);
+      if(!voice)return status("No local speech voice available.");
+      stopAudio();var utterance=new window.SpeechSynthesisUtterance(last.content);utterance.voice=voice;window.speechSynthesis.speak(utterance);
+    };
+    el("Silence").onclick=stopAudio;
+    el("Retract").onclick=function(){stop();window.alert("Local conversation cleared. Provider records may remain. Binding limits are unchanged.");};
+    el("Stop").onclick=stop;dlg.addEventListener("cancel",function(e){e.preventDefault();stop();});dlg.addEventListener("close",clear);
+    var a=document.getElementById("setterOpenStewardRoom"),b=document.getElementById("gwOpenStewardRoom");
+    if(a)a.onclick=function(){open(false);};if(b)b.onclick=function(){open(true);};
+    var c=document.getElementById("scribeOpenStewardRoom");if(c)c.onclick=function(){open(false,true);};
+  })();
 
   // Negotiation guide panel init: default provider to the play guide
   // panel's provider, then load the shared saved key.
