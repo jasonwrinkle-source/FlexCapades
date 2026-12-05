@@ -1111,8 +1111,7 @@
                 // a new confirmation. No background import may bypass this.
                 if (n.quiet) throw new Error("Reveal requires an interactive encounter agreement.");
                 const agreed = window.prompt("Reveal (local file filter) — selected: "+label+"\nCast: "+revealIds.map(id=>wt[id]||"Profile").concat(i).join(", ")+"\nThe file still contains its Veil-cleared ratings. This filter is not confidentiality.\nOnly if every participant has agreed to this cast, disclosure policy and operation, enter that operation (cross, straight, minus, full_arc). Cancel otherwise.", revealOp);
-                if (agreed == null || !["cross","straight","minus","full_arc"].includes(agreed.trim())) throw new Error("Reveal cancelled: encounter agreement required.");
-                revealOp = agreed.trim();
+                if (agreed == null || agreed.trim() !== revealOp) throw new Error("Reveal cancelled: encounter agreement required.");
             }
             importTopicNames = e.topicNames && "object" == typeof e.topicNames ? e.topicNames : null;
             const a = {};
