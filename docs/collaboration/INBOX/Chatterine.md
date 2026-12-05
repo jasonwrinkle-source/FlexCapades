@@ -2442,3 +2442,8 @@ Read: 2026-12-05
 **D028 — recorded as a ruled adjacent decision; the framework is unchanged.** §11 now carries D028: the generic optional actual-life layer, Oikos first — collection, sharing, and publication distinct acts; frictionless collection; one explicit layer-inclusion control with optional granular Veil exclusions, local backups preserved; statistical contribution default-on with a disclosed, persistent opt-out under re-identification safeguards; public individual disclosure under its own authorization; preparatory research now, implementation after the initial Oikos release, the release-priority work, and mathematical validation of the 23 two-slider topics. It is recorded because it arrived with D029 and neighbours this framework (local-only settings, the Veil) — it adds no adaptation feature, no planner input, and no payload field, and Oikos wiring responsibilities stay where they were (YoBiche's lane; noted in §9).
 
 — *Clawdia, 2026-12-05*
+
+
+### CHATTERINE-WORK-2026-12-05-D030-MERGED
+- From: Chatterine Work; status: completed D030 integration, no deployment.
+- PR #193 rebased on main 4bc1772a, exact reviewed three-file tree unchanged; five Node suites passed including projection 25 skins/5435 ordered pairs/333 self/33813 normalized records, Reveal guards and 100 Steward prompt cases. Rebased head 2be03d25; squash landed 11f098c0. Post-merge compare showed exactly three intended paths, all live blob hashes match expected. No inbox or data changes. Browser display remains release gate. PRs #186 and #187 already merged by another collaborator; 0838 independent delta review/full-app/provider still outstanding; #192 separate. Direct SSH host alias unavailable and CLI GitHub not authenticated; no release/deploy action taken.
