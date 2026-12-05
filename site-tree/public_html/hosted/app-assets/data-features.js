@@ -4404,6 +4404,9 @@ __sxInit(function initSceneSetterAi() {
   var negGuideLastCompleteKey = "";
   var negGuideSigState = {};
   var negGuidePlanSigState = {};
+  var negGuideSignedPlayGuideBaseline = "";
+  var negGuideAmendments = [];
+  var negGuideStewardNoticeText = "";
 
   function negGuideGetActiveProvider() {
     return core.getActiveProvider(negGuideProviderSelect);
@@ -4819,6 +4822,83 @@ __sxInit(function initSceneSetterAi() {
     var p = document.getElementById("negotiationPanel");
     return "guide:" + (p ? (p.dataset.negotiationGuide || "") : "");
   }
+  function negGuidePlayGuideKey() {
+    var gt = document.getElementById("setterPlayGuideText");
+    return "playguide:" + (gt ? String(gt.value || "").trim() : "");
+  }
+  function negGuideHasAnySignature() {
+    return Object.keys(negGuideSigState).length > 0 || Object.keys(negGuidePlanSigState).length > 0;
+  }
+  function negGuideCaptureSignedBaseline() {
+    if (!negGuideIsSexSkin()) return;
+    var gt = document.getElementById("setterPlayGuideText");
+    var cur = gt ? String(gt.value || "").trim() : "";
+    if (cur && !negGuideSignedPlayGuideBaseline && negGuideHasAnySignature()) {
+      negGuideSignedPlayGuideBaseline = cur;
+    }
+  }
+  function negGuideVoidSignaturesForScopeExpansion(reasonText) {
+    Object.keys(negGuideSigState).forEach(function(n) { delete negGuideSigState[n]; });
+    Object.keys(negGuidePlanSigState).forEach(function(n) { delete negGuidePlanSigState[n]; });
+    negGuideSignedPlayGuideBaseline = "";
+    negGuideAmendments = [];
+    negGuideStewardNoticeText = reasonText || "Scope expanded (Class 3) — active Play Guide signatures cleared and Scene Sentinel paused. Re-sign before resuming.";
+    var paused = false;
+    if (typeof window.__sxPauseGuideIfRunning === "function") {
+      try { paused = Boolean(window.__sxPauseGuideIfRunning()); } catch (_) {}
+    }
+    var stEl = document.getElementById("setterPlayGuideStatus");
+    if (stEl) stEl.textContent = negGuideStewardNoticeText;
+    refreshNegGuideSignatures();
+    refreshNegGuidePlanSignatures();
+    return { signaturesVoided: true, pausedSentinel: paused, amendmentLogged: false };
+  }
+  function negGuideHandleGuideRevision(info) {
+    var cfg = info && typeof info === "object" ? info : {};
+    // Moderation / stance skins stay unsigned (D013 / Option A ruling).
+    if (!negGuideIsSexSkin()) {
+      return { signaturesVoided: false, pausedSentinel: false, amendmentLogged: false };
+    }
+    var mc = Number(cfg.mutationClass) || 1;
+    if (mc === 4) {
+      return { signaturesVoided: false, pausedSentinel: false, amendmentLogged: false, blocked: true };
+    }
+    negGuideCaptureSignedBaseline();
+    var signed = negGuideHasAnySignature();
+    if (mc === 3) {
+      if (signed) {
+        return negGuideVoidSignaturesForScopeExpansion("Scope expanded (Class 3, Rev " + (cfg.revision || 1) + ") — Sexcapades Play Guide signatures cleared and Scene Sentinel paused. Re-sign before resuming.");
+      }
+      return { signaturesVoided: false, pausedSentinel: false, amendmentLogged: false };
+    }
+    if (mc === 2) {
+      var entry = {
+        at: new Date().toISOString(),
+        rev: cfg.revision || (negGuideAmendments.length + 1),
+        mutationClass: 2,
+        summary: String(cfg.summary || "Pacing / narrowing adjustment"),
+        changelog: Array.isArray(cfg.changelog) ? cfg.changelog.slice() : [],
+        timingSupersedes: true
+      };
+      negGuideAmendments.push(entry);
+      negGuideStewardNoticeText = "In-session Amendment logged (Rev " + entry.rev + ", Class 2) alongside immutable signed baseline.";
+      var stEl = document.getElementById("setterPlayGuideStatus");
+      if (stEl) stEl.textContent = negGuideStewardNoticeText;
+      return { signaturesVoided: false, pausedSentinel: false, amendmentLogged: true, amendment: entry };
+    }
+    return { signaturesVoided: false, pausedSentinel: false, amendmentLogged: false };
+  }
+  window.__sxHandleGuideRevision = negGuideHandleGuideRevision;
+  window.__sxActiveSkinIsSex = function() { return negGuideIsSexSkin(); };
+  window.__sxGetSignedPlayGuideState = function() {
+    return {
+      playGuideKey: negGuidePlayGuideKey(),
+      signedBaseline: negGuideSignedPlayGuideBaseline,
+      amendments: negGuideAmendments.slice(),
+      sigCount: Object.keys(negGuideSigState).length + Object.keys(negGuidePlanSigState).length,
+      unlock: negGuideSceneUnlockState()
+    };
+  };
   function negGuideIsConversationComplete() {
     if (!negGuideConversationDoneKey) return false;
     return negGuideConversationDoneKey === negGuidePlanKey() || negGuideConversationDoneKey === negGuideGuideKey();
@@ -5007,6 +5087,21 @@ __sxInit(function initSceneSetterAi() {
           doc.text("No play guide generated yet.", margin, y); y += 6;
         }
       }
+      // Option A (2026-12-04): immutable signed baseline preserved above;
+      // Class 2 pacing/narrowing adjustments logged via Scene Steward are
+      // appended here with an honest timing-supersedes disclosure.
+      if (Array.isArray(opts.amendments) && opts.amendments.length) {
+        y += 6;
+        ensureSpace(16);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(12);
+        doc.text("In-Session Amendments (Scene Steward — Class 2)", margin, y); y += 7;
+        writeLines("The signed baseline plan above is preserved unchanged. The pacing/narrowing amendments below were agreed in-session via Scene Steward and supersede the attested baseline timings.", 9.5, 5, false);
+        y += 2;
+        opts.amendments.forEach(function(am) {
+          var line = "Rev " + (am.rev || "?") + " (" + (am.at || "") + ") — " + (am.summary || "Pacing/narrowing adjustment");
+          writeLines(line, 10, 5.5, false);
+        });
+      }
       // Signatures.
       y += 6;
       ensureSpace(20);
@@ -5134,7 +5229,8 @@ __sxInit(function initSceneSetterAi() {
         title: setterIsModeration() ? "Discussion Agreement" : "Negotiation Guide",
         subtitle: subtitle,
         bodyText: guideText,
-        agreedPlan: negGuideAgreedPlanText(),
+        agreedPlan: negGuideSignedPlayGuideBaseline || negGuideAgreedPlanText(),
+        amendments: negGuideAmendments.slice(),
         statement: negGuideSignatureStatement(false),
         names: names,
         state: negGuideSigState,
@@ -5467,7 +5563,8 @@ __sxInit(function initSceneSetterAi() {
           title: setterIsModeration() ? "Discussion Agreement" : "Negotiation Guide",
           subtitle: names.join(" + ") + " · " + negGuideTodayISO(),
           bodyText: p ? (p.dataset.negotiationGuide || "") : "",
-          agreedPlan: negGuideAgreedPlanText()
+          agreedPlan: negGuideSignedPlayGuideBaseline || negGuideAgreedPlanText(),
+          amendments: negGuideAmendments.slice()
         };
       },
       pdfFilename: negGuideSignedPdfFilename(setterIsModeration() ? "signed-discussion-agreement" : "signed-negotiation-guide"),
@@ -5475,6 +5572,7 @@ __sxInit(function initSceneSetterAi() {
       state: negGuideSigState,
       statusEl: document.getElementById("negotiationGuideStatus")
     });
+    negGuideCaptureSignedBaseline();
   }
   function refreshNegGuidePlanSignatures() {
     if (!negGuidePlanSigSection) return;
@@ -5533,6 +5631,84 @@ __sxInit(function initSceneSetterAi() {
       state: negGuidePlanSigState,
       statusEl: negGuideStatus
     });
+    negGuideCaptureSignedBaseline();
+  }
+
+  // Close the Play Guide e-sign hash gap on manual edits to #setterPlayGuideText:
+  // if Sexcapades is signed and a manual edit adds a new/changed activity (Class 3),
+  // void signatures immediately and require re-signing.
+  var playGuideTextareaEl = document.getElementById("setterPlayGuideText");
+  if (playGuideTextareaEl) {
+    playGuideTextareaEl.addEventListener("change", function() {
+      if (!negGuideIsSexSkin() || !negGuideHasAnySignature()) return;
+      if (!negGuideSignedPlayGuideBaseline) { negGuideCaptureSignedBaseline(); return; }
+      var nextVal = String(playGuideTextareaEl.value || "").trim();
+      if (nextVal === negGuideSignedPlayGuideBaseline) return;
+      var eng = window.__sxStewardEngine;
+      if (eng && typeof eng.extractDelimitedGuideBlock === "function" && typeof eng.diffPlayGuides === "function") {
+        var oldParsed = eng.extractDelimitedGuideBlock(negGuideSignedPlayGuideBaseline).parsed;
+        var newParsed = eng.extractDelimitedGuideBlock(nextVal).parsed;
+        var diff = eng.diffPlayGuides(oldParsed.steps, newParsed.steps, { oldText: negGuideSignedPlayGuideBaseline, newText: nextVal });
+        if (diff.mutationClass === 3 || diff.mutationClass === 4) {
+          negGuideVoidSignaturesForScopeExpansion("Manual Play Guide edit expanded scope (Class 3) — signatures cleared. Re-sign before playing.");
+        }
+      }
+    });
+  }
+
+  // Scene Steward Phase 0 controls in Scene Setter
+  var setterCopyStewardBtn = document.getElementById("setterCopyStewardBtn");
+  var setterImportStewardBtn = document.getElementById("setterImportStewardBtn");
+  var setterStewardIncludeExcl = document.getElementById("setterStewardIncludeExcl");
+  var setterStewardDisclosureEl = document.getElementById("setterStewardDisclosure");
+
+  function refreshSetterStewardDisclosure() {
+    if (!setterStewardDisclosureEl || typeof window.__sxSceneStewardDisclosure !== "function") return;
+    var gt = document.getElementById("setterPlayGuideText");
+    var castIds = (typeof negGuideParticipantIds === "function") ? negGuideParticipantIds() : [];
+    var names = (typeof negGuideParticipantNames === "function") ? negGuideParticipantNames() : [];
+    setterStewardDisclosureEl.textContent = window.__sxSceneStewardDisclosure({
+      guideText: gt ? gt.value : "",
+      castIds: castIds,
+      names: names,
+      includeHardExcluded: Boolean(setterStewardIncludeExcl && setterStewardIncludeExcl.checked)
+    });
+  }
+  if (setterStewardIncludeExcl) setterStewardIncludeExcl.addEventListener("change", refreshSetterStewardDisclosure);
+  if (playGuideTextareaEl) playGuideTextareaEl.addEventListener("input", refreshSetterStewardDisclosure);
+  if (setterCopyStewardBtn) {
+    setterCopyStewardBtn.addEventListener("click", function() {
+      if (typeof window.__sxBuildSceneStewardPrompt !== "function") return;
+      var gt = document.getElementById("setterPlayGuideText");
+      var castIds = (typeof negGuideParticipantIds === "function") ? negGuideParticipantIds() : [];
+      var names = (typeof negGuideParticipantNames === "function") ? negGuideParticipantNames() : [];
+      var curRev = (typeof window.__sxGetGuidePlayState === "function" && window.__sxGetGuidePlayState().revision) || 0;
+      var opts = {
+        guideText: gt ? gt.value : "",
+        castIds: castIds,
+        names: names,
+        includeHardExcluded: Boolean(setterStewardIncludeExcl && setterStewardIncludeExcl.checked),
+        rev: curRev + 1
+      };
+      var promptText = window.__sxBuildSceneStewardPrompt(opts);
+      refreshSetterStewardDisclosure();
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(promptText).then(function() {
+          var stEl = document.getElementById("setterPlayGuideStatus");
+          if (stEl) stEl.textContent = "Scene Steward prompt copied for Muse / ChatGPT.";
+        }).catch(function() {
+          var stEl = document.getElementById("setterPlayGuideStatus");
+          if (stEl) stEl.textContent = "Clipboard copy blocked — please allow clipboard access.";
+        });
+      }
+    });
+  }
+  if (setterImportStewardBtn) {
+    setterImportStewardBtn.addEventListener("click", function() {
+      if (window.__sxStewardEngine && typeof window.__sxStewardEngine.openImportDialog === "function") {
+        window.__sxStewardEngine.openImportDialog();
+      }
+    });
   }
 
   // Negotiation guide panel init: default provider to the play guide
@@ -5552,6 +5728,7 @@ __sxInit(function initSceneSetterAi() {
   } catch (_) { __sxErrLog("03-setter-ai-byok:1455", _); }
   negGuideSetMode("plan");
   refreshNegGuideSignatures();
+  refreshSetterStewardDisclosure();
   setInterval(function() { refreshNegGuideSignatures(); }, 1000);
 
   window.addEventListener("storage", function() {
@@ -5565,6 +5742,7 @@ __sxInit(function initSceneSetterAi() {
     negDialog.addEventListener("click", function() {
       setterSyncGenerateLabel();
       refreshNegGuideSignatures();
+      refreshSetterStewardDisclosure();
     });
   }
 });

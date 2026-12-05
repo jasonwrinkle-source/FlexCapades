@@ -249,26 +249,272 @@
     }
     if (safetyDlg && safetyDlg.open) renderGuidePlayback();
   }
+  /* ---------------- Scene Steward Phase 0: delimited parser, diff classifier, hot-swap ---------------- */
+  function extractDelimitedGuideBlock(rawText) {
+    var src = String(rawText || "");
+    var guideRe = /<<<SENTINEL_GUIDE_START(?:\s+rev=(\d+))?>>>([\s\S]*?)<<<SENTINEL_GUIDE_END>>>/gi;
+    var match, lastGuide = null;
+    while ((match = guideRe.exec(src)) !== null) {
+      lastGuide = { rev: match[1] ? parseInt(match[1], 10) : null, body: String(match[2] || "").trim() };
+    }
+    var changelogRe = /<<<SENTINEL_CHANGELOG_START(?:\s+rev=(\d+))?>>>([\s\S]*?)<<<SENTINEL_CHANGELOG_END>>>/gi;
+    var cm, lastLog = null;
+    while ((cm = changelogRe.exec(src)) !== null) {
+      lastLog = { rev: cm[1] ? parseInt(cm[1], 10) : null, body: String(cm[2] || "").trim() };
+    }
+    var changelog = lastLog && lastLog.body
+      ? lastLog.body.split(/\r?\n/).map(function (l) { return l.replace(/^\s*[-*•]\s*/, "").trim(); }).filter(Boolean)
+      : [];
+    var guideText = lastGuide ? lastGuide.body : src;
+    var parsed = parsePlayGuide(guideText);
+    return {
+      delimited: !!lastGuide,
+      revision: lastGuide && lastGuide.rev ? lastGuide.rev : (lastLog && lastLog.rev ? lastLog.rev : null),
+      guideText: guideText,
+      changelog: changelog,
+      parsed: parsed
+    };
+  }
+
+  function stewardNormTitle(s) {
+    return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function diffPlayGuides(oldSteps, newSteps, opts) {
+    var cfg = opts && typeof opts === "object" ? opts : {};
+    var prev = Array.isArray(oldSteps) ? oldSteps : [];
+    var next = Array.isArray(newSteps) ? newSteps : [];
+    var oldText = String(cfg.oldText || "");
+    var newText = String(cfg.newText || "");
+    var changes = [];
+    var addedSteps = [];
+    var removedSteps = [];
+    var timingChanges = [];
+    var noteChanges = [];
+
+    // Class 4 guard: removing or attempting to weaken declared hard limits or safewords is blocked.
+    var class4Reason = "";
+    var explicitWeakenRe = /\b(remove|drop|ignore|override|waive|disable)\s+(the\s+)?(hard\s+limits?|safewords?|red\s+lines?|stop\s+signals?)\b/i;
+    var oldHasSafewordLine = /^\s*(SAFEWORDS?|HARD\s+LIMITS?)\s*:/im.test(oldText);
+    var newHasSafewordLine = /^\s*(SAFEWORDS?|HARD\s+LIMITS?)\s*:/im.test(newText);
+    if (explicitWeakenRe.test(newText)) {
+      class4Reason = "Blocked (Class 4): revision attempts to weaken or remove hard limits or safewords.";
+    } else if (oldHasSafewordLine && newText && !newHasSafewordLine) {
+      class4Reason = "Blocked (Class 4): baseline declared SAFEWORD / HARD LIMIT lines that were removed in the revision.";
+    }
+
+    var oldByTitle = {};
+    prev.forEach(function (st, idx) {
+      var k = stewardNormTitle(st.activity);
+      if (!oldByTitle[k]) oldByTitle[k] = [];
+      oldByTitle[k].push({ step: st, idx: idx });
+    });
+    var newByTitle = {};
+    next.forEach(function (st, idx) {
+      var k = stewardNormTitle(st.activity);
+      if (!newByTitle[k]) newByTitle[k] = [];
+      newByTitle[k].push({ step: st, idx: idx });
+    });
+
+    // Any new activity title not present in baseline -> Class 3 (conservative default).
+    next.forEach(function (st) {
+      var k = stewardNormTitle(st.activity);
+      if (prev.length && !oldByTitle[k]) {
+        addedSteps.push(st);
+        changes.push({ kind: "added", label: "+ Added step: [" + guideFmtClock(st.start) + "-" + guideFmtClock(st.end) + "] " + st.activity });
+      }
+    });
+    prev.forEach(function (st) {
+      var k = stewardNormTitle(st.activity);
+      if (!newByTitle[k]) {
+        removedSteps.push(st);
+        changes.push({ kind: "removed", label: "− Skipped/removed: [" + guideFmtClock(st.start) + "-" + guideFmtClock(st.end) + "] " + st.activity });
+      }
+    });
+    next.forEach(function (st) {
+      var k = stewardNormTitle(st.activity);
+      var matchList = oldByTitle[k];
+      if (!matchList || !matchList.length) return;
+      var orig = matchList[0].step;
+      if (orig.start !== st.start || orig.end !== st.end) {
+        timingChanges.push({ activity: st.activity, oldStart: orig.start, oldEnd: orig.end, newStart: st.start, newEnd: st.end });
+        changes.push({ kind: "timing", label: "⏱ Timing: " + st.activity + " (" + guideFmtClock(orig.start) + "-" + guideFmtClock(orig.end) + " → " + guideFmtClock(st.start) + "-" + guideFmtClock(st.end) + ")" });
+      } else if (String(orig.note || "").trim() !== String(st.note || "").trim()) {
+        noteChanges.push({ activity: st.activity, oldNote: orig.note || "", newNote: st.note || "" });
+        changes.push({ kind: "note", label: "✎ Note updated: " + st.activity });
+      }
+    });
+
+    var oldPulse = cfg.oldPulseMin ? +cfg.oldPulseMin : null;
+    var newPulse = cfg.newPulseMin ? +cfg.newPulseMin : null;
+    if (oldPulse && newPulse && oldPulse !== newPulse) {
+      changes.push({ kind: "pulse", label: "⏱ Check-in pulse: every " + oldPulse + " min → every " + newPulse + " min" });
+    }
+
+    var mutationClass = 1;
+    if (class4Reason) mutationClass = 4;
+    else if (addedSteps.length > 0) mutationClass = 3;
+    else if (changes.length > 0) mutationClass = 2;
+
+    var classLabel = mutationClass === 4 ? "Class 4 — Blocked (hard limit / safeword)"
+      : mutationClass === 3 ? "Class 3 — Scope / activity expansion"
+      : mutationClass === 2 ? "Class 2 — Pacing / narrowing adjustment"
+      : "Class 1 — No structural changes";
+
+    return {
+      mutationClass: mutationClass,
+      classLabel: classLabel,
+      blocked: mutationClass === 4,
+      blockReason: class4Reason,
+      addedSteps: addedSteps,
+      removedSteps: removedSteps,
+      timingChanges: timingChanges,
+      noteChanges: noteChanges,
+      changes: changes
+    };
+  }
+
+  function stewardSnapPulse(pulseMin, fallback) {
+    if (!pulseMin) return fallback || 5;
+    var opts = [1, 2, 5, 10, 15], snap = opts[0];
+    opts.forEach(function (o) { if (Math.abs(o - pulseMin) < Math.abs(snap - pulseMin)) snap = o; });
+    return snap;
+  }
+
+  function guideHotSwap(rawText, opts) {
+    var cfg = opts && typeof opts === "object" ? opts : {};
+    var extracted = extractDelimitedGuideBlock(rawText);
+    if (!extracted.parsed.steps.length) {
+      return { ok: false, reason: "no_steps", extracted: extracted };
+    }
+    var baselineSteps = Array.isArray(cfg.baselineSteps) ? cfg.baselineSteps : state.guide.steps;
+    var baselineText = cfg.baselineText !== undefined ? String(cfg.baselineText) : String(state.guide.text || "");
+    var diff = diffPlayGuides(baselineSteps, extracted.parsed.steps, {
+      oldText: baselineText,
+      newText: extracted.guideText,
+      oldPulseMin: state.guide.pulseMin,
+      newPulseMin: extracted.parsed.pulseMin || state.guide.pulseMin
+    });
+    if (diff.blocked) {
+      return { ok: false, reason: "blocked_class4", extracted: extracted, diff: diff };
+    }
+
+    var nextRev = extracted.revision || ((+state.guide.revision || 0) + 1);
+    var summary = extracted.changelog.length
+      ? extracted.changelog.join("; ")
+      : (diff.changes.length ? diff.changes.map(function (c) { return c.label; }).join("; ") : "Guide updated");
+    var revisionResult = { signaturesVoided: false, pausedSentinel: false, amendmentLogged: false };
+    if (typeof window.__sxHandleGuideRevision === "function") {
+      try {
+        revisionResult = window.__sxHandleGuideRevision({
+          revision: nextRev,
+          mutationClass: diff.mutationClass,
+          newGuideText: extracted.guideText,
+          summary: summary,
+          changelog: extracted.changelog.slice(),
+          diff: diff
+        }) || revisionResult;
+      } catch (e) { __sxErrLog("steward-rev-hook", e); }
+    }
+
+    var preserveElapsed = !!cfg.preserveElapsed && guidePlay.on;
+    state.guide.text = extracted.guideText;
+    state.guide.steps = extracted.parsed.steps;
+    state.guide.revision = nextRev;
+    if (extracted.parsed.pulseMin) {
+      state.guide.pulseMin = stewardSnapPulse(extracted.parsed.pulseMin, state.guide.pulseMin || 5);
+      if (gwGuidePulseSel) gwGuidePulseSel.value = String(state.guide.pulseMin);
+    }
+    if (!Array.isArray(state.guide.amendments)) state.guide.amendments = [];
+    if (diff.mutationClass === 2) {
+      state.guide.amendments.push({ at: nowMs(), rev: nextRev, mutationClass: 2, summary: summary, changelog: extracted.changelog.slice() });
+    }
+    state.guide.queuedAt = nowMs();
+
+    if (gwGuideInput) gwGuideInput.value = extracted.guideText;
+    if (cfg.syncSetter !== false) {
+      var setterTa = SexcapadesRuntime.DOM.byId("setterPlayGuideText");
+      if (setterTa) setterTa.value = extracted.guideText;
+    }
+
+    if (revisionResult.signaturesVoided && guidePlay.on && !guidePlay.paused) {
+      guidePlay.paused = true;
+      guidePlay.pausedAt = nowMs();
+      revisionResult.pausedSentinel = true;
+    } else if (preserveElapsed) {
+      // Keep startedAt, pausedAccum, pulses, and journal intact; re-index active step against live elapsed time.
+      var curStep = guideStepAt(guideElapsedSec());
+      guidePlay.stepIdx = curStep ? state.guide.steps.indexOf(curStep) : -1;
+      if (extracted.parsed.pulseMin && !guidePlay.paused) {
+        guidePlay.nextPulseAt = nowMs() + state.guide.pulseMin * 60000;
+      }
+    } else {
+      guidePlay.on = false;
+      guidePlay.paused = false;
+      guidePlay.stepIdx = -1;
+      guidePlay.pulses = 0;
+    }
+
+    var jEntry = {
+      id: "rev" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36),
+      t: nowMs(),
+      code: "GUIDE_REVISED",
+      source: "steward",
+      profileId: "",
+      activity: "Guide revised (Rev " + nextRev + " · Class " + diff.mutationClass + ")",
+      sched: summary,
+      domEnjoy: null,
+      domAt: 0
+    };
+    state.journal.unshift(jEntry);
+    if (state.journal.length > 200) state.journal.length = 200;
+
+    save();
+    renderGuide();
+    renderJournal();
+    if (gwGuideStatus) {
+      gwGuideStatus.textContent = revisionResult.signaturesVoided
+        ? "Rev " + nextRev + " loaded (Class 3 — scope expanded). Sexcapades signatures were cleared and playback paused — re-sign before resuming."
+        : (preserveElapsed
+          ? "Rev " + nextRev + " hot-swapped (" + diff.classLabel + ") — timer and scene journal preserved."
+          : "Rev " + nextRev + " queued (" + diff.classLabel + "): " + state.guide.steps.length + " steps ready.");
+    }
+    return {
+      ok: true,
+      revision: nextRev,
+      preservedElapsed: preserveElapsed,
+      elapsedSec: guideElapsedSec(),
+      extracted: extracted,
+      diff: diff,
+      revisionResult: revisionResult,
+      journalEntry: jEntry
+    };
+  }
+
   var gwGuideQueueBtn = SexcapadesRuntime.DOM.byId("gwGuideQueueBtn"), gwGuideClearBtn = SexcapadesRuntime.DOM.byId("gwGuideClearBtn");
   if (gwGuideQueueBtn) gwGuideQueueBtn.addEventListener("click", function () {
-    var text = gwGuideInput ? gwGuideInput.value : "";
-    var parsed = parsePlayGuide(text);
+    var rawText = gwGuideInput ? gwGuideInput.value : "";
+    var extracted = extractDelimitedGuideBlock(rawText);
+    var parsed = extracted.parsed;
     if (!parsed.steps.length) {
       if (gwGuideStatus) gwGuideStatus.textContent = "No timed steps found. Each step needs a time code first, like [00:00-05:00] Warm-up — … (Scene Setter's play-guide prompt now asks every AI for exactly this format.)";
       return;
     }
+    var text = extracted.guideText;
+    if (extracted.delimited && gwGuideInput) gwGuideInput.value = text;
     state.guide.text = text;
     state.guide.steps = parsed.steps;
+    state.guide.revision = extracted.revision || state.guide.revision || 0;
     state.guide.pulseMin = gwGuidePulseSel ? (+gwGuidePulseSel.value || 5) : 5;
-    if (parsed.pulseMin) { var opts = [1, 2, 5, 10, 15], snap = opts[0]; opts.forEach(function (o) { if (Math.abs(o - parsed.pulseMin) < Math.abs(snap - parsed.pulseMin)) snap = o; }); state.guide.pulseMin = snap; if (gwGuidePulseSel) gwGuidePulseSel.value = String(snap); }
+    if (parsed.pulseMin) { state.guide.pulseMin = stewardSnapPulse(parsed.pulseMin, state.guide.pulseMin); if (gwGuidePulseSel) gwGuidePulseSel.value = String(state.guide.pulseMin); }
     state.guide.queuedAt = nowMs();
     guidePlay.on = false; guidePlay.paused = false; guidePlay.stepIdx = -1; guidePlay.pulses = 0;
     save(); renderGuide();
-    if (gwGuideStatus) gwGuideStatus.textContent = "Play guide queued: " + parsed.steps.length + " timed steps" + (parsed.skipped ? " (" + parsed.skipped + " line" + (parsed.skipped === 1 ? "" : "s") + " without a time code skipped)" : "") + ". The Dom play-by-play panel is open below the listener — press Start playback when the scene begins.";
+    if (gwGuideStatus) gwGuideStatus.textContent = "Play guide queued: " + parsed.steps.length + " timed steps" + (extracted.delimited ? " (extracted from Scene Steward block)" : "") + (parsed.skipped ? " (" + parsed.skipped + " line" + (parsed.skipped === 1 ? "" : "s") + " without a time code skipped)" : "") + ". The Dom play-by-play panel is open below the listener — press Start playback when the scene begins.";
     /* sentinel-density-1108-1545: no scrollIntoView here — queuing a guide must not yank the dialog's scroll position. */
   });
   if (gwGuideClearBtn) gwGuideClearBtn.addEventListener("click", function () {
-    state.guide = { text: "", steps: [], pulseMin: state.guide.pulseMin || 5, queuedAt: 0 };
+    state.guide = { text: "", steps: [], pulseMin: state.guide.pulseMin || 5, queuedAt: 0, revision: 0, amendments: [] };
     guidePlay.on = false; guidePlay.paused = false; guidePlay.stepIdx = -1; guidePlay.pulses = 0;
     save(); renderGuide();
   });
@@ -300,6 +546,166 @@
     renderGuidePlayback();
   });
 
+  /* ---------------- Scene Steward Import / Diff Dialog ---------------- */
+  var stewardDlg = SexcapadesRuntime.DOM.byId("stewardImportDialog"),
+      stewardCloseBtn = SexcapadesRuntime.DOM.byId("closeStewardImport"),
+      stewardInput = SexcapadesRuntime.DOM.byId("stewardImportInput"),
+      stewardBadge = SexcapadesRuntime.DOM.byId("stewardDiffBadge"),
+      stewardMeta = SexcapadesRuntime.DOM.byId("stewardDiffMeta"),
+      stewardDiffList = SexcapadesRuntime.DOM.byId("stewardDiffList"),
+      stewardChangelogBox = SexcapadesRuntime.DOM.byId("stewardChangelogBox"),
+      stewardSignNotice = SexcapadesRuntime.DOM.byId("stewardSignNotice"),
+      stewardHotSwapBtn = SexcapadesRuntime.DOM.byId("stewardHotSwapBtn"),
+      stewardReplaceBtn = SexcapadesRuntime.DOM.byId("stewardReplaceBtn"),
+      stewardStatus = SexcapadesRuntime.DOM.byId("stewardImportStatus");
+
+  function refreshStewardImportPreview() {
+    if (!stewardInput) return;
+    var raw = stewardInput.value || "";
+    if (!raw.trim()) {
+      if (stewardBadge) { stewardBadge.textContent = "Paste Muse / ChatGPT reply above"; stewardBadge.setAttribute("data-class", "0"); }
+      if (stewardMeta) stewardMeta.textContent = "";
+      if (stewardDiffList) stewardDiffList.innerHTML = "";
+      if (stewardChangelogBox) { stewardChangelogBox.hidden = true; stewardChangelogBox.textContent = ""; }
+      if (stewardSignNotice) { stewardSignNotice.hidden = true; stewardSignNotice.textContent = ""; }
+      if (stewardHotSwapBtn) stewardHotSwapBtn.disabled = true;
+      if (stewardReplaceBtn) stewardReplaceBtn.disabled = true;
+      return;
+    }
+    var extracted = extractDelimitedGuideBlock(raw);
+    if (!extracted.parsed.steps.length) {
+      if (stewardBadge) { stewardBadge.textContent = "No timed steps detected"; stewardBadge.setAttribute("data-class", "0"); }
+      if (stewardMeta) stewardMeta.textContent = "Expected <<<SENTINEL_GUIDE_START rev=N>>> … <<<SENTINEL_GUIDE_END>>> or timed [MM:SS-MM:SS] lines.";
+      if (stewardDiffList) stewardDiffList.innerHTML = "";
+      if (stewardChangelogBox) stewardChangelogBox.hidden = true;
+      if (stewardSignNotice) stewardSignNotice.hidden = true;
+      if (stewardHotSwapBtn) stewardHotSwapBtn.disabled = true;
+      if (stewardReplaceBtn) stewardReplaceBtn.disabled = true;
+      return;
+    }
+    var setterTa = SexcapadesRuntime.DOM.byId("setterPlayGuideText");
+    var baseSteps = state.guide.steps.length ? state.guide.steps : (setterTa && setterTa.value ? parsePlayGuide(setterTa.value).steps : []);
+    var baseText = state.guide.text || (setterTa ? setterTa.value : "");
+    var diff = diffPlayGuides(baseSteps, extracted.parsed.steps, {
+      oldText: baseText,
+      newText: extracted.guideText,
+      oldPulseMin: state.guide.pulseMin,
+      newPulseMin: extracted.parsed.pulseMin || state.guide.pulseMin
+    });
+    if (stewardBadge) {
+      stewardBadge.textContent = diff.classLabel;
+      stewardBadge.setAttribute("data-class", String(diff.mutationClass));
+    }
+    if (stewardMeta) {
+      var totalSec = extracted.parsed.steps[extracted.parsed.steps.length - 1].end;
+      stewardMeta.textContent = (extracted.delimited ? "Delimited block" : "Plain timed guide")
+        + (extracted.revision ? " · Rev " + extracted.revision : "")
+        + " · " + extracted.parsed.steps.length + " steps (" + guideFmtClock(totalSec) + " total)"
+        + (extracted.parsed.pulseMin ? " · pulse every " + extracted.parsed.pulseMin + " min" : "");
+    }
+    if (stewardDiffList) {
+      stewardDiffList.innerHTML = "";
+      var items = diff.blocked ? [{ label: diff.blockReason }] : (diff.changes.length ? diff.changes : [{ label: "Matches current guide steps." }]);
+      items.forEach(function (it) {
+        var li = document.createElement("li");
+        li.textContent = it.label;
+        stewardDiffList.appendChild(li);
+      });
+    }
+    if (stewardChangelogBox) {
+      if (extracted.changelog.length) {
+        stewardChangelogBox.hidden = false;
+        stewardChangelogBox.textContent = "Changelog: " + extracted.changelog.join(" · ");
+      } else {
+        stewardChangelogBox.hidden = true;
+        stewardChangelogBox.textContent = "";
+      }
+    }
+    var isSex = (typeof window.__sxActiveSkinIsSex === "function") ? window.__sxActiveSkinIsSex() : (String(window.__SX_ACTIVE_SKIN || "sexcapades") === "sexcapades");
+    if (stewardSignNotice) {
+      if (diff.blocked) {
+        stewardSignNotice.hidden = false;
+        stewardSignNotice.textContent = diff.blockReason;
+      } else if (isSex && diff.mutationClass === 3) {
+        stewardSignNotice.hidden = false;
+        stewardSignNotice.textContent = "Sexcapades Option A rule: Scope expansion (Class 3) clears active Play Guide signatures, pauses Scene Sentinel if running, and requires fresh per-profile e-signing before resuming.";
+      } else if (isSex && diff.mutationClass === 2) {
+        stewardSignNotice.hidden = false;
+        stewardSignNotice.textContent = "Sexcapades Option A rule: Pacing/narrowing adjustment (Class 2) logs a timestamped Amendment alongside your immutable signed baseline without voiding signatures.";
+      } else {
+        stewardSignNotice.hidden = true;
+        stewardSignNotice.textContent = "";
+      }
+    }
+    if (stewardHotSwapBtn) {
+      stewardHotSwapBtn.disabled = diff.blocked || !guidePlay.on;
+      stewardHotSwapBtn.title = guidePlay.on ? "Swap upcoming steps while keeping the live timer and scene journal" : "Available while Scene Sentinel playback is running";
+    }
+    if (stewardReplaceBtn) stewardReplaceBtn.disabled = diff.blocked;
+  }
+
+  function openStewardImportDialog() {
+    if (!stewardDlg) return;
+    if (stewardStatus) stewardStatus.textContent = "";
+    refreshStewardImportPreview();
+    if (typeof stewardDlg.showModal === "function") {
+      try { stewardDlg.showModal(); } catch (_) { stewardDlg.setAttribute("open", ""); }
+    } else {
+      stewardDlg.setAttribute("open", "");
+    }
+    if (stewardInput) stewardInput.focus();
+  }
+
+  if (stewardInput) stewardInput.addEventListener("input", refreshStewardImportPreview);
+  if (stewardCloseBtn) stewardCloseBtn.addEventListener("click", function () {
+    if (stewardDlg && typeof stewardDlg.close === "function") stewardDlg.close();
+    else if (stewardDlg) stewardDlg.removeAttribute("open");
+  });
+  function applyStewardImport(preserveElapsed) {
+    if (!stewardInput) return;
+    var res = guideHotSwap(stewardInput.value, { preserveElapsed: preserveElapsed });
+    if (!res.ok) {
+      if (stewardStatus) stewardStatus.textContent = res.diff && res.diff.blockReason ? res.diff.blockReason : "Could not import guide — check timed step formatting.";
+      return;
+    }
+    if (stewardStatus) {
+      stewardStatus.textContent = res.revisionResult && res.revisionResult.signaturesVoided
+        ? "Imported Rev " + res.revision + " — signatures cleared and playback paused for fresh re-signing."
+        : (res.preservedElapsed
+          ? "Hot-swapped Rev " + res.revision + " — timer (" + guideFmtClock(res.elapsedSec) + ") and journal preserved."
+          : "Queued Rev " + res.revision + " (" + res.diff.classLabel + ").");
+    }
+    stewardInput.value = "";
+    if (stewardDlg && typeof stewardDlg.close === "function") stewardDlg.close();
+    else if (stewardDlg) stewardDlg.removeAttribute("open");
+  }
+  if (stewardHotSwapBtn) stewardHotSwapBtn.addEventListener("click", function () { applyStewardImport(true); });
+  if (stewardReplaceBtn) stewardReplaceBtn.addEventListener("click", function () { applyStewardImport(false); });
+
+  var gwCopyStewardBtn = SexcapadesRuntime.DOM.byId("gwCopyStewardBtn"),
+      gwImportStewardBtn = SexcapadesRuntime.DOM.byId("gwImportStewardBtn"),
+      gwStewardDisclosure = SexcapadesRuntime.DOM.byId("gwStewardDisclosure");
+  if (gwCopyStewardBtn) gwCopyStewardBtn.addEventListener("click", function () {
+    if (typeof window.__sxBuildSceneStewardPrompt !== "function") return;
+    var setterTa = SexcapadesRuntime.DOM.byId("setterPlayGuideText");
+    var includeExclEl = SexcapadesRuntime.DOM.byId("setterStewardIncludeExcl");
+    var opts = {
+      guideText: state.guide.text || (gwGuideInput && gwGuideInput.value) || (setterTa && setterTa.value) || "",
+      includeHardExcluded: !!(includeExclEl && includeExclEl.checked),
+      rev: (+state.guide.revision || 0) + 1
+    };
+    var prompt = window.__sxBuildSceneStewardPrompt(opts);
+    var disc = typeof window.__sxSceneStewardDisclosure === "function" ? window.__sxSceneStewardDisclosure(opts) : "";
+    if (gwStewardDisclosure) { gwStewardDisclosure.hidden = false; gwStewardDisclosure.textContent = disc; }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(prompt).then(function () {
+        if (gwGuideStatus) gwGuideStatus.textContent = "Scene Steward prompt copied for Muse / ChatGPT. " + disc;
+      }).catch(function () {
+        if (gwGuideStatus) gwGuideStatus.textContent = "Clipboard blocked — copy from Scene Setter instead.";
+      });
+    }
+  });
+  if (gwImportStewardBtn) gwImportStewardBtn.addEventListener("click", openStewardImportDialog);
 
   /* ---------------- Close button + timers ---------------- */
   var closeSafety = SexcapadesRuntime.DOM.byId("closeSafetyButton");
@@ -335,17 +741,18 @@
   // Link Play Guide playback between Scene Setter and Scene Sentinel
   window.__sxQueueAndPlayGuide = function (text, autoStart) {
     if (text) {
-      if (gwGuideInput) gwGuideInput.value = text;
-      var parsed = parsePlayGuide(text);
+      var extracted = extractDelimitedGuideBlock(text);
+      var cleanText = extracted.guideText;
+      if (gwGuideInput) gwGuideInput.value = cleanText;
+      var parsed = extracted.parsed;
       if (!parsed.steps.length) return false;
-      state.guide.text = text;
+      state.guide.text = cleanText;
       state.guide.steps = parsed.steps;
+      if (extracted.revision) state.guide.revision = extracted.revision;
       state.guide.pulseMin = gwGuidePulseSel ? (+gwGuidePulseSel.value || 5) : 5;
       if (parsed.pulseMin) {
-        var opts = [1, 2, 5, 10, 15], snap = opts[0];
-        opts.forEach(function (o) { if (Math.abs(o - parsed.pulseMin) < Math.abs(snap - parsed.pulseMin)) snap = o; });
-        state.guide.pulseMin = snap;
-        if (gwGuidePulseSel) gwGuidePulseSel.value = String(snap);
+        state.guide.pulseMin = stewardSnapPulse(parsed.pulseMin, state.guide.pulseMin);
+        if (gwGuidePulseSel) gwGuidePulseSel.value = String(state.guide.pulseMin);
       }
       state.guide.queuedAt = nowMs();
       save();
@@ -366,6 +773,16 @@
     return true;
   };
 
+  window.__sxPauseGuideIfRunning = function () {
+    if (guidePlay.on && !guidePlay.paused) {
+      guidePlay.paused = true;
+      guidePlay.pausedAt = nowMs();
+      renderGuidePlayback();
+      return true;
+    }
+    return false;
+  };
+
   window.__sxGetGuidePlayState = function () {
     var curActivity = guideCurrentSched();
     return {
@@ -376,7 +793,8 @@
       currentActivity: curActivity,
       pulses: guidePlay.pulses,
       elapsedSec: guideElapsedSec(),
-      queuedText: state.guide.text || ""
+      queuedText: state.guide.text || "",
+      revision: state.guide.revision || 0
     };
   };
 
@@ -387,6 +805,16 @@
       if (gwPlayBtn) gwPlayBtn.click();
     }
     return guidePlay.on && !guidePlay.paused;
+  };
+
+  window.__sxStewardEngine = {
+    extractDelimitedGuideBlock: extractDelimitedGuideBlock,
+    diffPlayGuides: diffPlayGuides,
+    guideHotSwap: guideHotSwap,
+    openImportDialog: openStewardImportDialog,
+    getGuideState: function () { return state.guide; },
+    getJournal: function () { return state.journal; },
+    getPlayState: function () { return guidePlay; }
   };
 
   load();
