@@ -861,6 +861,26 @@
             renderPhaseList("sceneAftercare", u ? [] : f.aftercare, u ? (isDisc ? "Close by drawing the threads together." : "End with a satisfying erotic denouement after the climax.") : "No aftercare preference is recorded. Agree on aftercare before beginning.");
         }
 
+        // A Scribe-only Steward room starts from canonical eligible topics,
+        // never from generated fiction or imagined participant speech.
+        window.__sxScribeStewardContext = function() {
+            const ids = (scribeCastIds || []).filter(id => vt[id]);
+            if (ids.length < 2) return null;
+            const raw = sxScribeMatchData(ids, false);
+            const plan = sxEncounterPlan(ids, scribeOperation, {
+                match: raw, length: scribeLengthValue, unit: scribeLengthUnit, detail: scribeDetailLevel,
+                customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()),
+                selectedIds: scribeEncounterHandoff?.topicIds || Array.from(e.byId("scribeEncounterScope")?.querySelectorAll("input:checked") || [], x => x.value),
+                exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)
+            });
+            if (plan.unavailableSelected?.length) return null;
+            const topics = [...plan.established, ...plan.curious].filter(x => !x.fantasyOnly && ids.every(id => sxTopicPassesVeil(x.id, id)));
+            if (!topics.length) return null;
+            const lines = topics.map(x => "- " + sxSceneNodeLabel(x.id, ids) + (x.primaryOp ? " (" + x.primaryOp + ")" : ""));
+            return {castIds: ids, operation: plan.operation, topicIds: topics.map(x => x.id),
+                guideText: "UNTIMED CONVERSATIONAL SCOPE — not a play guide, not consent to activities.\n" + lines.join("\n"),
+                isModeration: sxScribeIsDiscussion(), rev: 1, includeHardExcluded: false, discussionOnly: true};
+        };
         function sxBuildScribePrompt(precomputed) {
             scribePrivateScope = null;
             if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();

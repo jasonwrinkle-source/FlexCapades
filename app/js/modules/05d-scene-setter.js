@@ -680,6 +680,7 @@
                 : [];
             const prefs = castIds.length ? sxSceneCastPrefs(castIds) : null;
             const safewords = String(cfg.safewords !== undefined ? cfg.safewords : (prefs && prefs.safewords) || "").trim();
+            if (cfg.discussionOnly) noteScan.notes = [];
             const disclosure = `Included: ${stepCount} step${stepCount === 1 ? "" : "s"}, ${noteScan.notes.length} shared note${noteScan.notes.length === 1 ? "" : "s"}, 0 Veiled ratings, 0 private notes` + (includeHardExcluded ? `, ${hardExcluded.length} mutually reviewed hard-excluded topic${hardExcluded.length === 1 ? "" : "s"}` : ", hard-excluded names omitted (closed-world rule)");
             return {
                 castIds,
@@ -762,7 +763,7 @@
                 );
             }
             lines.push(
-                "CURRENT PLAY GUIDE (BASELINE FOR REVISION)",
+                opts && opts.discussionOnly ? "UNTIMED CONVERSATIONAL SCOPE (NO GUIDE MUTATIONS OR EXPORTS; DISCUSSION ONLY)" : "CURRENT PLAY GUIDE (BASELINE FOR REVISION)",
                 d.guideText || "(No timed steps yet — help the group draft a timed guide using [MM:SS-MM:SS] Step — Note.)",
                 "",
                 "MACHINE-READABLE OUTPUT CONTRACT (REQUIRED ON CONFIRMED REVISION OR EXPORT)",
@@ -777,6 +778,11 @@
                 "- [Class 2] Short plain summary of agreed change (NEVER include retracted remarks)",
                 "<<<SENTINEL_CHANGELOG_END>>>"
             );
+            if (opts && opts.discussionOnly) {
+                const i = lines.findIndex(x => x.startsWith("MACHINE-READABLE OUTPUT CONTRACT"));
+                if (i >= 0) lines.splice(i);
+                lines.push("This is a conversation only. Never export, apply or imply approval of a timed guide; use Scene Setter for a human-reviewed guide. The Scribe output is not testimony.");
+            }
             return lines.join("\n");
         }
         window.__sxSceneStewardPromptData = sxSceneStewardPromptData;
