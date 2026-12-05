@@ -149,6 +149,22 @@ setterCtx.sxSetterIsModeration = () => false;
 setterCtx.sxSetterOperation = () => "cross";
 setterCtx.sxSkinDownloadPrefix = () => "Sexcapades";
 
+// Veil can be enabled at zero and inherited by a group. Trust the actual
+// predicate, never the slider value, and reject caller-supplied note overrides.
+setterCtx.sxVeilFor = () => 0;
+const zeroVeil = setterCtx.sxBuildSceneStewardPrompt({
+    guideText: baselineGuide, castIds:["alice","bob"],
+    sharedNotesOverride:[{name:"Alice",label:"private",text:"OVERRIDE_CANARY"}],
+    includeHardExcluded:true, hardExcludedOverride:["EXCLUSION_OVERRIDE_CANARY"]
+});
+assert.ok(!zeroVeil.includes("SECRET_VEILED_NOTE_NEVER_EXPORT"));
+assert.ok(!zeroVeil.includes("OVERRIDE_CANARY"));
+assert.ok(zeroVeil.includes("Slow gentle start please"));
+const passes = setterCtx.sxTopicPassesVeil;
+setterCtx.sxTopicPassesVeil = undefined;
+assert.ok(!setterCtx.sxBuildSceneStewardPrompt({ guideText:baselineGuide,castIds:["alice","bob"] }).includes("Slow gentle start please"));
+setterCtx.sxTopicPassesVeil = passes;
+
 // 2. Test Scene Sentinel delimited parser, diff classifier, and hot-swap + Option A e-sign rules
 let fakeNow = 1000000;
 let savedCount = 0;
