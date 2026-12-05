@@ -495,6 +495,11 @@
 <button class="action-btn primary" id="gwGuideQueueBtn" type="button">Queue play guide</button>
 <button class="action-btn" id="gwGuideClearBtn" type="button">Clear guide</button>
 </div>
+<div class="safety-row steward-row">
+<button class="action-btn" id="gwCopyStewardBtn" type="button">Copy Scene Steward prompt</button>
+<button class="action-btn" id="gwImportStewardBtn" type="button">Import revised guide…</button>
+</div>
+<p class="steward-disclosure" hidden="" id="gwStewardDisclosure" role="status"></p>
 <p class="safety-status" id="gwGuideStatus" role="status">No play guide queued.</p>
 <div class="gw-guide-steps" hidden="" id="gwGuideSteps"></div>
 </section>
@@ -759,9 +764,15 @@
 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
 <button type="button" class="action-btn primary" id="setterPlayGuidePlayBtn" style="padding: 6px 12px; font-size: 12px; background: #059669; font-weight: 600;">▶ Play in Scene Sentinel</button>
 <button type="button" class="action-btn" id="setterCopyPlayGuideBtn" style="padding: 6px 12px; font-size: 12px;">Copy play guide</button>
+<button type="button" class="action-btn" id="setterCopyStewardBtn" style="padding: 6px 12px; font-size: 12px;">Copy Scene Steward prompt</button>
+<button type="button" class="action-btn" id="setterImportStewardBtn" style="padding: 6px 12px; font-size: 12px;">Import revised guide…</button>
 <button type="button" class="action-btn" id="setterDownloadPlayGuideBtn" style="padding: 6px 12px; font-size: 12px;">Download .txt</button>
 <button type="button" class="action-btn" id="setterSendToScribeBtn" style="padding: 6px 12px; font-size: 12px;">Send to Scribe</button>
 </div>
+</div>
+<div class="steward-bar" id="setterStewardBar">
+<span class="steward-disclosure" id="setterStewardDisclosure" role="status">Included: 0 steps, 0 shared notes, 0 Veiled ratings, 0 private notes, hard-excluded names omitted (closed-world rule)</span>
+<label class="steward-optin"><input id="setterStewardIncludeExcl" type="checkbox" /> <span>Include mutually reviewed hard-excluded topic names (off by default — closed-world rule applies)</span></label>
 </div>
 <textarea id="setterPlayGuideText" rows="12" placeholder="Your generated play guide will stream here in real time…" style="width: 100%; box-sizing: border-box; padding: 14px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-family: monospace, monospace; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
 <p style="font-size: 11px; color: #94a3b8; margin: 6px 0 0 0;">You can edit the play guide here before copying or downloading — structured time codes like [00:00-05:00] will be read by Scene Sentinel.</p>
@@ -1214,6 +1225,30 @@
 <ul class="import-result-dropped-list" id="importResultNotAppliedList"></ul>
 </div>
 <div class="fetlife-broad-actions"><button class="action-btn primary" id="dismissImportResult" type="button">OK</button></div>
+</div>
+</dialog>
+<dialog aria-labelledby="stewardImportTitle" id="stewardImportDialog">
+<div class="dialog-head">
+<div><h2 id="stewardImportTitle">Scene Steward — Import revised guide</h2><p>Paste the Muse / ChatGPT reply (delimited <code>&lt;&lt;&lt;SENTINEL_GUIDE_START&gt;&gt;&gt;</code> block or timed guide). Review the diff before applying.</p></div>
+<button aria-label="Close Scene Steward import" class="close-btn" id="closeStewardImport" type="button">×</button>
+</div>
+<div class="dialog-body steward-import-body">
+<label class="gw-guide-label" for="stewardImportInput">Muse / ChatGPT output</label>
+<textarea class="steward-import-textarea" id="stewardImportInput" placeholder="Paste the full reply containing &lt;&lt;&lt;SENTINEL_GUIDE_START rev=1&gt;&gt;&gt; … &lt;&lt;&lt;SENTINEL_GUIDE_END&gt;&gt;&gt;" rows="7"></textarea>
+<div class="steward-diff-panel">
+<div class="steward-diff-head">
+<span class="steward-class-badge" data-class="0" id="stewardDiffBadge">Paste Muse / ChatGPT reply above</span>
+<span class="steward-diff-meta" id="stewardDiffMeta"></span>
+</div>
+<ul class="steward-diff-list" id="stewardDiffList"></ul>
+<p class="steward-changelog" hidden="" id="stewardChangelogBox"></p>
+<p class="steward-sign-notice" hidden="" id="stewardSignNotice" role="alert"></p>
+</div>
+<p class="safety-status" id="stewardImportStatus" role="status"></p>
+<div class="safety-row steward-import-actions">
+<button class="action-btn primary" disabled="" id="stewardHotSwapBtn" type="button">Hot-swap upcoming steps (keep timer &amp; journal)</button>
+<button class="action-btn" disabled="" id="stewardReplaceBtn" type="button">Replace &amp; reset timer</button>
+</div>
 </div>
 </dialog>
 <dialog aria-labelledby="profileDetailsTitle" id="profileDetailsDialog">

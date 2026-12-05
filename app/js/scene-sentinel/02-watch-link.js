@@ -36,7 +36,9 @@
     if (gwIsMetric(entry)) { var v = +entry.value || 0; return v >= 34 ? 2 : (v <= -34 ? 0 : 1); }
     return gwSubMeta(entry).level;
   }
+  function gwIsRevision(entry) { return !!(entry && entry.code === "GUIDE_REVISED"); }
   function gwEntrySubText(entry) {
+    if (gwIsRevision(entry)) return "Scene Steward revision" + (entry.sched ? " — " + entry.sched : "");
     var tag = entry.code + (entry.source === "ble" ? ", Bluetooth" : "") + (entry.profileId ? ", profile " + entry.profileId : ", broadcast (no key)");
     if (gwIsMetric(entry)) return GW_METRICS[entry.metric].name + " " + gwFmtVal(+entry.value || 0) + " [" + tag + "]";
     return gwSubMeta(entry).detail + " [" + tag + "]";
@@ -65,10 +67,11 @@
   function gwIsMismatch(entry) {
     /* The one approved rule: sub only kind of enjoying it (double-tap)
        AND Dom not enjoying it (rating 0). Nothing else is a mismatch. */
-    if (!entry || entry.domEnjoy === null || entry.domEnjoy === undefined) return false;
+    if (!entry || gwIsRevision(entry) || entry.domEnjoy === null || entry.domEnjoy === undefined) return false;
     return entry.code === "DBL" && entry.domEnjoy === 0;
   }
   function gwAlignment(entry) {
+    if (gwIsRevision(entry)) return { tone: "aligned", label: "Guide revised (Scene Steward)" };
     if (!entry || entry.domEnjoy === null || entry.domEnjoy === undefined) return { tone: "pending", label: "Waiting on Dom rating" };
     if (gwIsMismatch(entry)) return { tone: "mismatch", label: "Mismatch — should have stopped" };
     var sub = gwSubLevel(entry);
@@ -76,7 +79,7 @@
     if (sub === 2 && entry.domEnjoy === 3) return { tone: "aligned", label: "Aligned" };
     return { tone: "differed", label: "Differed — talk it over" };
   }
-  function gwLatest() { for (var i = 0; i < state.journal.length; i++) { if (!gwIsMetric(state.journal[i])) return state.journal[i]; } return null; }
+  function gwLatest() { for (var i = 0; i < state.journal.length; i++) { if (!gwIsMetric(state.journal[i]) && !gwIsRevision(state.journal[i])) return state.journal[i]; } return null; }
   function gwBeep() {
     try {
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;

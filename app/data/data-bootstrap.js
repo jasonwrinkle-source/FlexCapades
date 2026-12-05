@@ -39159,6 +39159,180 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
             e.byId("negotiationPanel").dataset.copy = [ "AI PLAY-GUIDE REQUEST", `Create or randomize a practical play guide targeting approximately ${a}. ${r} Use PLAY GUIDE DATA as inspiration while treating NEGOTIATION CHECKLIST DATA as binding. Keep every hard limit completely out. Treat every red topic as a no for that person. Mention each discuss-first clash only as an explicit negotiation point, never as assumed consent or planned action. Work the agreed safewords and stop signals naturally into the guide, and build the aftercare section from every participant’s stated aftercare needs. If a field is not filled out, leave a clear pre-scene decision point instead of inventing an answer.`, "", sxPlayGuideSourceText(n = precomputed || sxSceneNegotiationData(t)), "", sxNegotiationChecklistText(n), "", sxRolesBlock(n.ids, n.names), "", sxCastBlock(n.ids, n.names), "", sxTermsBlock(n.ids, n.names), "", sxAgeBlock(n.ids, n.names), "", `HARD-EXCLUDED FROM SCENE GENERATION ${n.excluded.length ? n.excluded.map(e => `- ${e}`).join(" ") : n.mutuals.length ? "- no marked limits; mutual deep-red exclusions follow" : n.terms && n.terms.some(Boolean) ? "- no marked limits or mutual deep-red exclusions; limits named in the Terms above still apply" : "- none marked"}${n.mutuals.length ? ` MUTUAL EXCLUSIONS — BOTH PARTNERS RATED DEEP-RED ${n.mutuals.map(e => `- ${e}`).join(" ")}` : ""}` ].join(" "), e.byId("negotiationPanel").dataset.playGuide = e.byId("negotiationPanel").dataset.copy, sxStoreNegotiationGuide(n);
         }
 
+        /* ---------------- Scene Steward Phase 0 (Owner-Approved 2026-12-04) ----------------
+           Zero-backend, model-agnostic facilitation prompt builder for Muse / ChatGPT.
+           Naming: "Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates."
+           Privacy: strictly reuses Package B Phase 1 Veil egress filtering (sxTopicPassesVeil +
+           sxIsNoteShared === true) BEFORE prompt assembly; Veiled ratings and private notes
+           never enter the prompt. Option A closed-world default: omits individual HARD-EXCLUDED
+           topic names unless the participant explicitly opts in after mutual review. */
+        function sxStewardCountSteps(guideText) {
+            const lines = String(guideText || "").split(/\r?\n/);
+            let count = 0;
+            const re = /^\[(\d{1,3}:\d{2})(?:\s*[-–—]\s*(\d{1,3}:\d{2}))?\]\s*(.+)$/;
+            for (let i = 0; i < lines.length; i++) {
+                if (re.test(lines[i].trim())) count++;
+            }
+            return count;
+        }
+        function sxStewardCollectSharedNotes(castIds) {
+            const notesMap = (typeof sxProfileNotes !== "undefined" && sxProfileNotes) ? sxProfileNotes : null;
+            const out = [];
+            let privateSkipped = 0;
+            let veiledSkipped = 0;
+            if (!notesMap || "object" !== typeof notesMap) return { notes: out, privateSkipped, veiledSkipped };
+            (castIds || []).forEach(pid => {
+                const per = notesMap[pid];
+                if (!per || "object" !== typeof per) return;
+                const name = (typeof sxCastNameText === "function") ? sxCastNameText(pid) : String(pid);
+                const hasVeil = (typeof sxVeilFor === "function") && sxVeilFor(pid) > 0;
+                Object.keys(per).forEach(tid => {
+                    const v = per[tid];
+                    if (null == v) return;
+                    let text = "";
+                    if (Array.isArray(v)) text = v.filter(x => "string" === typeof x).join(" ").trim();
+                    else if ("string" === typeof v) text = v.trim();
+                    else if ("object" === typeof v && "string" === typeof v.text) text = v.text.trim();
+                    if (!text) return;
+                    const shared = (typeof sxIsNoteShared === "function")
+                        ? sxIsNoteShared(pid, tid)
+                        : Boolean(v && v.shared === true);
+                    if (!shared) { privateSkipped++; return; }
+                    if (hasVeil && typeof sxTopicPassesVeil === "function" && !sxTopicPassesVeil(tid, pid)) {
+                        veiledSkipped++;
+                        return;
+                    }
+                    const label = (typeof sxSceneNodeLabel === "function") ? sxSceneNodeLabel(tid, castIds) : tid;
+                    out.push({ pid, name, topicId: tid, label, text });
+                });
+            });
+            return { notes: out, privateSkipped, veiledSkipped };
+        }
+        function sxStewardCollectHardExcluded(castIds) {
+            if (!Array.isArray(castIds) || !castIds.length) return [];
+            try {
+                const data = sxSceneNegotiationData(castIds);
+                const merged = [ ...new Set([ ...(data.excluded || []), ...(data.mutuals || []) ]) ];
+                return merged.filter(Boolean);
+            } catch (_) {
+                return [];
+            }
+        }
+        function sxSceneStewardPromptData(opts) {
+            const cfg = opts && "object" === typeof opts ? opts : {};
+            const rawCast = Array.isArray(cfg.castIds) && cfg.castIds.length
+                ? cfg.castIds
+                : ((typeof Ye !== "undefined" && typeof vt !== "undefined")
+                    ? Object.keys(vt).filter(id => Ye[id])
+                    : []);
+            const castIds = [ ...new Set(rawCast.filter(Boolean)) ];
+            const names = Array.isArray(cfg.names) && cfg.names.length
+                ? cfg.names.slice()
+                : castIds.map(id => (typeof sxCastNameText === "function") ? sxCastNameText(id) : String(id));
+            const guideText = String(cfg.guideText || "").trim();
+            const stepCount = sxStewardCountSteps(guideText);
+            const isMod = cfg.isModeration !== undefined ? Boolean(cfg.isModeration) : (typeof sxSetterIsModeration === "function" ? sxSetterIsModeration() : false);
+            const operation = String(cfg.operation || (castIds.length && typeof sxSetterOperation === "function" ? sxSetterOperation(castIds) : "") || "").trim();
+            const includeHardExcluded = cfg.includeHardExcluded === true;
+            const nextRev = Number.isFinite(Number(cfg.rev)) && Number(cfg.rev) >= 1 ? Math.floor(Number(cfg.rev)) : 1;
+            const noteScan = Array.isArray(cfg.sharedNotesOverride)
+                ? { notes: cfg.sharedNotesOverride.slice(), privateSkipped: 0, veiledSkipped: 0 }
+                : sxStewardCollectSharedNotes(castIds);
+            const hardExcluded = includeHardExcluded
+                ? (Array.isArray(cfg.hardExcludedOverride) ? cfg.hardExcludedOverride.filter(Boolean) : sxStewardCollectHardExcluded(castIds))
+                : [];
+            const prefs = castIds.length ? sxSceneCastPrefs(castIds) : null;
+            const safewords = String(cfg.safewords !== undefined ? cfg.safewords : (prefs && prefs.safewords) || "").trim();
+            const disclosure = `Included: ${stepCount} step${stepCount === 1 ? "" : "s"}, ${noteScan.notes.length} shared note${noteScan.notes.length === 1 ? "" : "s"}, 0 Veiled ratings, 0 private notes` + (includeHardExcluded ? `, ${hardExcluded.length} mutually reviewed hard-excluded topic${hardExcluded.length === 1 ? "" : "s"}` : ", hard-excluded names omitted (closed-world rule)");
+            return {
+                castIds,
+                names,
+                guideText,
+                stepCount,
+                isModeration: isMod,
+                operation,
+                includeHardExcluded,
+                nextRev,
+                sharedNotes: noteScan.notes,
+                privateSkipped: noteScan.privateSkipped,
+                veiledSkipped: noteScan.veiledSkipped,
+                hardExcluded,
+                safewords,
+                disclosure
+            };
+        }
+        function sxSceneStewardDisclosure(opts) {
+            return sxSceneStewardPromptData(opts).disclosure;
+        }
+        function sxBuildSceneStewardPrompt(opts) {
+            const d = sxSceneStewardPromptData(opts);
+            const skinName = (typeof sxSkinDownloadPrefix === "function") ? sxSkinDownloadPrefix() : "FlexCapades";
+            const castLine = d.names.length ? d.names.join(", ") : "Participants";
+            const circleBatch = d.names.length >= 4
+                ? "CIRCLE-BATCH CADENCE (4+ participants): Collect brief contributions from everyone in the circle in one round before synthesizing, so quieter voices are heard alongside faster speakers."
+                : "TURN-TAKING CADENCE: Wait for every participant to speak before synthesizing or proposing a revision.";
+            const lines = [
+                "SCENE STEWARD — FACILITATION PROMPT (FLEXCAPADES PHASE 0)",
+                `Role: You are Scene Steward — the live human-group facilitator for this ${d.isModeration ? "discussion" : "scene"} ("Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates").`,
+                `Skin / Context: ${skinName}${d.operation ? ` · Operation: ${d.operation}` : ""}`,
+                `Participants (${d.names.length || 1}): ${castLine}`,
+                `Privacy disclosure (enforced before copy): ${d.disclosure}`,
+                "",
+                "FACILITATION & SAFETY RULES (BINDING)",
+                `1. ${circleBatch}`,
+                "2. CLOSED-WORLD RULE: Treat the current guide below as the complete approved scope. NEVER introduce any activity, topic, role, or escalation outside the current guide unless every participant explicitly requests a Class 3 scope expansion.",
+                "3. RETRACTION RULE (STRICT): If any participant retracts or takes back a remark (e.g., \"forget I said that\", \"strike that\"), acknowledge briefly and OMIT the retracted remark completely from BOTH all future summaries AND the pasted-back changelog.",
+                "4. MUTATION CLASSES:",
+                "   - Class 1 (Clarification / question): Answer directly; no guide block needed.",
+                "   - Class 2 (Pacing / narrowing adjustment — shorten, skip, slow down, extend warm-up/aftercare, adjust check-in cadence): Permitted in-session as a timestamped Amendment.",
+                d.isModeration
+                    ? "   - Class 3 (Topic / scope expansion — adding a new topic or renaming an agenda step): Confirm mutual agreement from all participants before emitting the revised block."
+                    : "   - Class 3 (Scope / activity expansion — adding a new activity or changing an activity title/role): Warn participants explicitly that on Sexcapades this voids active Play Guide signatures, pauses Scene Sentinel, and requires fresh per-profile e-signing before resuming.",
+                "   - Class 4 (Hard limits / red lines / safewords): NEVER weaken, override, or remove hard limits, red lines, or safewords. Refuse immediately and keep them intact.",
+                "5. PRIVACY: Never ask participants to paste raw Veiled ratings or private notes into this chat. Work only from what is below and what participants choose to voice aloud.",
+                ""
+            ];
+            if (!d.isModeration && d.safewords) {
+                lines.push("AGREED SAFEWORDS / STOP SIGNALS (IMMUTABLE)", `- ${d.safewords}`, "");
+            }
+            if (d.includeHardExcluded) {
+                lines.push(
+                    "MUTUALLY REVIEWED HARD-EXCLUDED TOPICS (OPT-IN — NEVER INTRODUCE OR SUGGEST)",
+                    ...(d.hardExcluded.length ? d.hardExcluded.map(x => `- ${x}`) : [ "- None listed." ]),
+                    ""
+                );
+            } else {
+                lines.push("EXCLUSION PRIVACY: Individual hard-excluded topic names are intentionally omitted by default. Enforce the Closed-World Rule strictly.", "");
+            }
+            if (d.sharedNotes.length) {
+                lines.push(
+                    "SHARED PARTICIPANT NOTES (EXPLICITLY SHARED & VEIL-CLEARED ONLY)",
+                    ...d.sharedNotes.map(n => `- ${n.name} on ${n.label}: "${n.text}"`),
+                    ""
+                );
+            }
+            lines.push(
+                "CURRENT PLAY GUIDE (BASELINE FOR REVISION)",
+                d.guideText || "(No timed steps yet — help the group draft a timed guide using [MM:SS-MM:SS] Step — Note.)",
+                "",
+                "MACHINE-READABLE OUTPUT CONTRACT (REQUIRED WHENEVER YOU EMIT A REVISED GUIDE)",
+                "Whenever participants agree on a revision, output BOTH delimited blocks verbatim at the end of your reply so Scene Sentinel can extract them cleanly without reading chat timestamps:",
+                "",
+                `<<<SENTINEL_GUIDE_START rev=${d.nextRev}>>>`,
+                "CHECK-IN EVERY: 5 MIN",
+                "[00:00-05:00] Step title — Brief cue",
+                "<<<SENTINEL_GUIDE_END>>>",
+                "",
+                `<<<SENTINEL_CHANGELOG_START rev=${d.nextRev}>>>`,
+                "- [Class 2] Short plain summary of agreed change (NEVER include retracted remarks)",
+                "<<<SENTINEL_CHANGELOG_END>>>"
+            );
+            return lines.join("\n");
+        }
+        window.__sxSceneStewardPromptData = sxSceneStewardPromptData;
+        window.__sxSceneStewardDisclosure = sxSceneStewardDisclosure;
+        window.__sxBuildSceneStewardPrompt = sxBuildSceneStewardPrompt;
+
 
 /* --- Module: 05c-share-qr.js --- */
         // Share-link door (refactor item 3, ruled 2026-10-29): Nu is
