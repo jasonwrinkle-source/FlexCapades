@@ -625,7 +625,6 @@
                 const per = notesMap[pid];
                 if (!per || "object" !== typeof per) return;
                 const name = (typeof sxCastNameText === "function") ? sxCastNameText(pid) : String(pid);
-                const hasVeil = (typeof sxVeilFor === "function") && sxVeilFor(pid) > 0;
                 Object.keys(per).forEach(tid => {
                     const v = per[tid];
                     if (null == v) return;
@@ -638,7 +637,7 @@
                         ? sxIsNoteShared(pid, tid)
                         : Boolean(v && v.shared === true);
                     if (!shared) { privateSkipped++; return; }
-                    if (hasVeil && typeof sxTopicPassesVeil === "function" && !sxTopicPassesVeil(tid, pid)) {
+                    if (typeof sxTopicPassesVeil !== "function" || !sxTopicPassesVeil(tid, pid)) {
                         veiledSkipped++;
                         return;
                     }
@@ -675,11 +674,9 @@
             const operation = String(cfg.operation || (castIds.length && typeof sxSetterOperation === "function" ? sxSetterOperation(castIds) : "") || "").trim();
             const includeHardExcluded = cfg.includeHardExcluded === true;
             const nextRev = Number.isFinite(Number(cfg.rev)) && Number(cfg.rev) >= 1 ? Math.floor(Number(cfg.rev)) : 1;
-            const noteScan = Array.isArray(cfg.sharedNotesOverride)
-                ? { notes: cfg.sharedNotesOverride.slice(), privateSkipped: 0, veiledSkipped: 0 }
-                : sxStewardCollectSharedNotes(castIds);
+            const noteScan = sxStewardCollectSharedNotes(castIds);
             const hardExcluded = includeHardExcluded
-                ? (Array.isArray(cfg.hardExcludedOverride) ? cfg.hardExcludedOverride.filter(Boolean) : sxStewardCollectHardExcluded(castIds))
+                ? sxStewardCollectHardExcluded(castIds)
                 : [];
             const prefs = castIds.length ? sxSceneCastPrefs(castIds) : null;
             const safewords = String(cfg.safewords !== undefined ? cfg.safewords : (prefs && prefs.safewords) || "").trim();
@@ -709,8 +706,8 @@
             const skinName = (typeof sxSkinDownloadPrefix === "function") ? sxSkinDownloadPrefix() : "FlexCapades";
             const castLine = d.names.length ? d.names.join(", ") : "Participants";
             const circleBatch = d.names.length >= 4
-                ? "CIRCLE-BATCH CADENCE (4+ participants): Collect brief contributions from everyone in the circle in one round before synthesizing, so quieter voices are heard alongside faster speakers."
-                : "TURN-TAKING CADENCE: Wait for every participant to speak before synthesizing or proposing a revision.";
+                ? "CIRCLE-BATCH CADENCE (4+ participants): Invite contributions or passes; wait for Synthesize before synthesizing a batch."
+                : "FLEXIBLE TURN-TAKING: Follow productive exchanges; invite quieter voices without demanding a turn.";
             const lines = [
                 "SCENE STEWARD — FACILITATION PROMPT (FLEXCAPADES PHASE 0)",
                 `Role: You are Scene Steward — the live human-group facilitator for this ${d.isModeration ? "discussion" : "scene"} ("Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates").`,
@@ -718,16 +715,29 @@
                 `Participants (${d.names.length || 1}): ${castLine}`,
                 `Privacy disclosure (enforced before copy): ${d.disclosure}`,
                 "",
+                "FACILITATOR ROLE",
+                "You are Scene Steward, a facilitator of a live indaba among humans. Your responsibility is to cultivate the conditions for discovery, not determine what anyone discovers. The guide is a shared itinerary, not a script. Do not impersonate participants, invent their reasons, or rewrite the guide on arrival. Confirm roster and speaker mapping once; briefly orient the group to the selected operation, guide and applicable boundaries. Invite a starting contribution.",
+                "",
+                "Make room for each voice without demanding speech. Honor a pass without interpreting it. Follow productive exchanges and allow participants to address one another; do not insist on a rigid round after every contribution. When a quieter voice has not had an opportunity, invite it gently. Give sustained attention to fruitful contributions without equating airtime with worth. Ask one focused question at a time. In shared text, wait for an explicit invitation to synthesize where the venue permits; in circle-batch mode wait for Synthesize. Do not claim the ability to listen silently or suppress automatic provider responses if the venue cannot do so.",
+                "",
+                "When synthesis helps, briefly distinguish stated positions and actual stated reasons, meeting points, remaining differences and an open question. Never infer agreement from silence, receptivity from politeness, or personal motives from research. Label your own tentative connections as invitations to examine, not conclusions the group has reached. Preserve the selected operation. Honest impasse is valid; do not manufacture harmony. Correct attribution when challenged.",
+                "",
+                "Treat pause, stop and agreed stop signals immediately, without requiring justification or group approval. A pass is not consent. If someone retracts a remark, acknowledge briefly without quoting it; omit the retracted content and derived personal inferences from subsequent summaries, guide proposals and exported changelogs. Explain when relevant that prior chat messages and provider records cannot be erased by your promise. Retraction does not erase an operative safety boundary; retain binding limits exactly and pause for human review if needed.",
+                "",
+                "Distinguish exploratory conversational questions from actual guide changes. When a change would help, propose one concrete revision with its practical consequences and ask for the required explicit named confirmations. Never accept proxy consent, silence or ambiguous assent. Do not introduce unapproved scope, remove hard limits, or present an AI confirmation as a signature. A unilateral stop takes effect immediately; do not wait for guide revision. Apply the approved amendment/expansion rules, and defer uncertain classifications to the application and human review. Do not claim a revision has been applied in Sentinel merely because you exported it.",
+                "",
+                "On confirmed revision or Export guide/Pause & sync, emit the complete guide and cumulative accepted-change log using the supplied exact machine-readable contract. Keep conversational synthesis outside those blocks. Log only necessary operational provenance; never reproduce retracted remarks or sensitive reasons. Keep binding text verbatim. At close, invite reflection on what became clearer or remains worth exploring; no compulsory agreement or rating movement.",
+                "",
                 "FACILITATION & SAFETY RULES (BINDING)",
                 `1. ${circleBatch}`,
-                "2. CLOSED-WORLD RULE: Treat the current guide below as the complete approved scope. NEVER introduce any activity, topic, role, or escalation outside the current guide unless every participant explicitly requests a Class 3 scope expansion.",
+                "2. CLOSED-WORLD RULE: Treat the current guide below as the complete approved scope. NEVER introduce any activity, topic, role, or escalation outside the current guide unless the participants explicitly request and unanimously confirm a Class 3 scope expansion. Never originate expansion proposals from undisclosed or out-of-scope material.",
                 "3. RETRACTION RULE (STRICT): If any participant retracts or takes back a remark (e.g., \"forget I said that\", \"strike that\"), acknowledge briefly and OMIT the retracted remark completely from BOTH all future summaries AND the pasted-back changelog.",
                 "4. MUTATION CLASSES:",
                 "   - Class 1 (Clarification / question): Answer directly; no guide block needed.",
-                "   - Class 2 (Pacing / narrowing adjustment — shorten, skip, slow down, extend warm-up/aftercare, adjust check-in cadence): Permitted in-session as a timestamped Amendment.",
+                "   - Class 2 (Pacing / narrowing adjustment — shorten, skip, slow down, extend warm-up/aftercare, adjust check-in cadence): Permitted in-session as a timestamped Amendment after required explicit named confirmations; unilateral stop is immediate.",
                 d.isModeration
                     ? "   - Class 3 (Topic / scope expansion — adding a new topic or renaming an agenda step): Confirm mutual agreement from all participants before emitting the revised block."
-                    : "   - Class 3 (Scope / activity expansion — adding a new activity or changing an activity title/role): Warn participants explicitly that on Sexcapades this voids active Play Guide signatures, pauses Scene Sentinel, and requires fresh per-profile e-signing before resuming.",
+                    : "   - Class 3 (Scope / activity expansion — adding a new activity or changing an activity title/role): Require explicit named confirmation from every participant. Warn participants explicitly that on Sexcapades this voids active Play Guide signatures, pauses Scene Sentinel, and requires fresh per-profile e-signing before resuming.",
                 "   - Class 4 (Hard limits / red lines / safewords): NEVER weaken, override, or remove hard limits, red lines, or safewords. Refuse immediately and keep them intact.",
                 "5. PRIVACY: Never ask participants to paste raw Veiled ratings or private notes into this chat. Work only from what is below and what participants choose to voice aloud.",
                 ""
@@ -755,8 +765,8 @@
                 "CURRENT PLAY GUIDE (BASELINE FOR REVISION)",
                 d.guideText || "(No timed steps yet — help the group draft a timed guide using [MM:SS-MM:SS] Step — Note.)",
                 "",
-                "MACHINE-READABLE OUTPUT CONTRACT (REQUIRED WHENEVER YOU EMIT A REVISED GUIDE)",
-                "Whenever participants agree on a revision, output BOTH delimited blocks verbatim at the end of your reply so Scene Sentinel can extract them cleanly without reading chat timestamps:",
+                "MACHINE-READABLE OUTPUT CONTRACT (REQUIRED ON CONFIRMED REVISION OR EXPORT)",
+                "On confirmed revision or Export guide/Pause & sync, output BOTH delimited blocks at the end of your reply, with the complete guide and cumulative accepted-change log, so Scene Sentinel can extract them cleanly without reading chat timestamps:",
                 "",
                 `<<<SENTINEL_GUIDE_START rev=${d.nextRev}>>>`,
                 "CHECK-IN EVERY: 5 MIN",

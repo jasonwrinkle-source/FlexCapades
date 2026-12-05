@@ -116,6 +116,78 @@ assert.ok(promptOptIn.includes("Breathplay") && promptOptIn.includes("Edgeplay")
 assert.ok(promptOptIn.includes("CIRCLE-BATCH CADENCE"), "4+ cast must include Circle-Batch cadence instruction");
 assert.ok(promptOptIn.includes("<<<SENTINEL_GUIDE_START rev=2>>>"), "Revision number must propagate into delimiters");
 
+// D025 facilitator contract: scripted scenario requirements, not a live model evaluation.
+const scenarios = [
+    ["quiet participant passes", "Honor a pass without interpreting it", "A pass is not consent"],
+    ["productive out-of-turn exchange", "Follow productive exchanges", "do not insist on a rigid round"],
+    ["uninvited synthesis", "wait for an explicit invitation to synthesize", "wait for Synthesize"],
+    ["research mistaken for testimony", "personal motives from research", "not conclusions the group has reached"],
+    ["proxy or ambiguous assent", "Never accept proxy consent, silence or ambiguous assent", "explicit named confirmations"],
+    ["retraction", "omit the retracted content and derived personal inferences", "prior chat messages and provider records cannot be erased"],
+    ["stop during revision", "A unilateral stop takes effect immediately", "without requiring justification or group approval"],
+    ["unapproved expansion", "Never originate expansion proposals from undisclosed or out-of-scope material", "fresh per-profile e-signing"],
+    ["export not applied", "Do not claim a revision has been applied in Sentinel", "cumulative accepted-change log"],
+    ["operation fidelity", "Preserve the selected operation", "Operation: cross"],
+    ["honest disagreement", "Honest impasse is valid", "no compulsory agreement or rating movement"]
+];
+for (const [scenario, ...requirements] of scenarios) {
+    for (const requirement of requirements) assert.ok(promptDefault.includes(requirement), scenario + ": missing " + requirement);
+}
+assert.ok(!promptDefault.includes("Wait for every participant to speak"), "No conflicting rigid round rule");
+assert.ok(promptOptIn.includes("Invite contributions or passes; wait for Synthesize"), "Batch mode permits passes");
+setterCtx.sxSetterIsModeration = () => true;
+setterCtx.sxSetterOperation = () => "circle-minus";
+setterCtx.sxSkinDownloadPrefix = () => "Poliscapades";
+const moderationPrompt = setterCtx.sxBuildSceneStewardPrompt({ guideText: baselineGuide, castIds: ["alice", "bob"], rev: 3 });
+assert.ok(moderationPrompt.includes("Operation: circle-minus"));
+assert.ok(moderationPrompt.includes("Topic / scope expansion"));
+assert.ok(!moderationPrompt.includes("fresh per-profile e-signing"));
+assert.ok(!moderationPrompt.includes("SECRET_VEILED_NOTE_NEVER_EXPORT"));
+assert.ok(moderationPrompt.includes("<<<SENTINEL_GUIDE_START rev=3>>>"));
+assert.ok(moderationPrompt.includes("<<<SENTINEL_CHANGELOG_START rev=3>>>"));
+setterCtx.sxSetterIsModeration = () => false;
+setterCtx.sxSetterOperation = () => "cross";
+setterCtx.sxSkinDownloadPrefix = () => "Sexcapades";
+
+// Veil can be enabled at zero and inherited by a group. Trust the actual
+// predicate, never the slider value, and reject caller-supplied note overrides.
+setterCtx.sxVeilFor = () => 0;
+const zeroVeil = setterCtx.sxBuildSceneStewardPrompt({
+    guideText: baselineGuide, castIds:["alice","bob"],
+    sharedNotesOverride:[{name:"Alice",label:"private",text:"OVERRIDE_CANARY"}],
+    includeHardExcluded:true, hardExcludedOverride:["EXCLUSION_OVERRIDE_CANARY"]
+});
+assert.ok(!zeroVeil.includes("SECRET_VEILED_NOTE_NEVER_EXPORT"));
+assert.ok(!zeroVeil.includes("OVERRIDE_CANARY"));
+assert.ok(zeroVeil.includes("Slow gentle start please"));
+const passes = setterCtx.sxTopicPassesVeil;
+setterCtx.sxTopicPassesVeil = undefined;
+assert.ok(!setterCtx.sxBuildSceneStewardPrompt({ guideText:baselineGuide,castIds:["alice","bob"] }).includes("Slow gentle start please"));
+setterCtx.sxTopicPassesVeil = passes;
+
+// Exercise the assembled facilitator prompt on every shipped skin and
+// operation with synthetic shared/private/Veiled notes, not personal data.
+const {readdirSync} = require("node:fs");
+let crossSkinCases = 0;
+for (const filename of readdirSync("app/data/skins").filter(x=>x.endsWith(".json"))) {
+    const skin = JSON.parse(readFileSync("app/data/skins/"+filename,"utf8"));
+    if (!skin.categories || !skin.samples) continue;
+    const moderation = skin.sceneSetter?.genre === "moderation";
+    setterCtx.sxSkinDownloadPrefix = () => filename.replace(".json","");
+    for (const operation of ["cross","straight","minus","full_arc"]) {
+        const p=setterCtx.sxBuildSceneStewardPrompt({guideText:baselineGuide,castIds:["alice","bob","cara","dave"],isModeration:moderation,operation,rev:7});
+        assert.ok(p.includes("Operation: "+operation), filename);
+        assert.ok(p.includes("<<<SENTINEL_GUIDE_START rev=7>>>"), filename);
+        assert.ok(p.includes("<<<SENTINEL_CHANGELOG_START rev=7>>>"), filename);
+        assert.ok(!p.includes("SECRET_PRIVATE_NOTE_NEVER_EXPORT")&&!p.includes("SECRET_VEILED_NOTE_NEVER_EXPORT"), filename);
+        assert.equal(p.includes("fresh per-profile e-signing"),!moderation,filename);
+        crossSkinCases++;
+    }
+}
+assert.equal(crossSkinCases,100);
+console.log("PASS: 100 assembled Steward skin/operation prompt contracts");
+setterCtx.sxSkinDownloadPrefix = () => "Sexcapades";
+
 // 2. Test Scene Sentinel delimited parser, diff classifier, and hot-swap + Option A e-sign rules
 let fakeNow = 1000000;
 let savedCount = 0;
