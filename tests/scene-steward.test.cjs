@@ -116,6 +116,39 @@ assert.ok(promptOptIn.includes("Breathplay") && promptOptIn.includes("Edgeplay")
 assert.ok(promptOptIn.includes("CIRCLE-BATCH CADENCE"), "4+ cast must include Circle-Batch cadence instruction");
 assert.ok(promptOptIn.includes("<<<SENTINEL_GUIDE_START rev=2>>>"), "Revision number must propagate into delimiters");
 
+// D025 facilitator contract: scripted scenario requirements, not a live model evaluation.
+const scenarios = [
+    ["quiet participant passes", "Honor a pass without interpreting it", "A pass is not consent"],
+    ["productive out-of-turn exchange", "Follow productive exchanges", "do not insist on a rigid round"],
+    ["uninvited synthesis", "wait for an explicit invitation to synthesize", "wait for Synthesize"],
+    ["research mistaken for testimony", "personal motives from research", "not conclusions the group has reached"],
+    ["proxy or ambiguous assent", "Never accept proxy consent, silence or ambiguous assent", "explicit named confirmations"],
+    ["retraction", "omit the retracted content and derived personal inferences", "prior chat messages and provider records cannot be erased"],
+    ["stop during revision", "A unilateral stop takes effect immediately", "without requiring justification or group approval"],
+    ["unapproved expansion", "Never originate expansion proposals from undisclosed or out-of-scope material", "fresh per-profile e-signing"],
+    ["export not applied", "Do not claim a revision has been applied in Sentinel", "cumulative accepted-change log"],
+    ["operation fidelity", "Preserve the selected operation", "Operation: cross"],
+    ["honest disagreement", "Honest impasse is valid", "no compulsory agreement or rating movement"]
+];
+for (const [scenario, ...requirements] of scenarios) {
+    for (const requirement of requirements) assert.ok(promptDefault.includes(requirement), scenario + ": missing " + requirement);
+}
+assert.ok(!promptDefault.includes("Wait for every participant to speak"), "No conflicting rigid round rule");
+assert.ok(promptOptIn.includes("Invite contributions or passes; wait for Synthesize"), "Batch mode permits passes");
+setterCtx.sxSetterIsModeration = () => true;
+setterCtx.sxSetterOperation = () => "circle-minus";
+setterCtx.sxSkinDownloadPrefix = () => "Poliscapades";
+const moderationPrompt = setterCtx.sxBuildSceneStewardPrompt({ guideText: baselineGuide, castIds: ["alice", "bob"], rev: 3 });
+assert.ok(moderationPrompt.includes("Operation: circle-minus"));
+assert.ok(moderationPrompt.includes("Topic / scope expansion"));
+assert.ok(!moderationPrompt.includes("fresh per-profile e-signing"));
+assert.ok(!moderationPrompt.includes("SECRET_VEILED_NOTE_NEVER_EXPORT"));
+assert.ok(moderationPrompt.includes("<<<SENTINEL_GUIDE_START rev=3>>>"));
+assert.ok(moderationPrompt.includes("<<<SENTINEL_CHANGELOG_START rev=3>>>"));
+setterCtx.sxSetterIsModeration = () => false;
+setterCtx.sxSetterOperation = () => "cross";
+setterCtx.sxSkinDownloadPrefix = () => "Sexcapades";
+
 // 2. Test Scene Sentinel delimited parser, diff classifier, and hot-swap + Option A e-sign rules
 let fakeNow = 1000000;
 let savedCount = 0;
