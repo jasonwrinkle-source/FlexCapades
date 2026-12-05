@@ -625,7 +625,6 @@
                 const per = notesMap[pid];
                 if (!per || "object" !== typeof per) return;
                 const name = (typeof sxCastNameText === "function") ? sxCastNameText(pid) : String(pid);
-                const hasVeil = (typeof sxVeilFor === "function") && sxVeilFor(pid) > 0;
                 Object.keys(per).forEach(tid => {
                     const v = per[tid];
                     if (null == v) return;
@@ -638,7 +637,7 @@
                         ? sxIsNoteShared(pid, tid)
                         : Boolean(v && v.shared === true);
                     if (!shared) { privateSkipped++; return; }
-                    if (hasVeil && typeof sxTopicPassesVeil === "function" && !sxTopicPassesVeil(tid, pid)) {
+                    if (typeof sxTopicPassesVeil !== "function" || !sxTopicPassesVeil(tid, pid)) {
                         veiledSkipped++;
                         return;
                     }
@@ -675,11 +674,9 @@
             const operation = String(cfg.operation || (castIds.length && typeof sxSetterOperation === "function" ? sxSetterOperation(castIds) : "") || "").trim();
             const includeHardExcluded = cfg.includeHardExcluded === true;
             const nextRev = Number.isFinite(Number(cfg.rev)) && Number(cfg.rev) >= 1 ? Math.floor(Number(cfg.rev)) : 1;
-            const noteScan = Array.isArray(cfg.sharedNotesOverride)
-                ? { notes: cfg.sharedNotesOverride.slice(), privateSkipped: 0, veiledSkipped: 0 }
-                : sxStewardCollectSharedNotes(castIds);
+            const noteScan = sxStewardCollectSharedNotes(castIds);
             const hardExcluded = includeHardExcluded
-                ? (Array.isArray(cfg.hardExcludedOverride) ? cfg.hardExcludedOverride.filter(Boolean) : sxStewardCollectHardExcluded(castIds))
+                ? sxStewardCollectHardExcluded(castIds)
                 : [];
             const prefs = castIds.length ? sxSceneCastPrefs(castIds) : null;
             const safewords = String(cfg.safewords !== undefined ? cfg.safewords : (prefs && prefs.safewords) || "").trim();
