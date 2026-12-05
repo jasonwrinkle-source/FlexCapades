@@ -112,3 +112,6 @@ A superseded decision is edited in place with a pointer to its replacement and a
 
 
 - **D030 — Projection integration (2026-12-05).** Owner approves PR #193 merge following YoBiche's independent review and D027, subject to current-head reconciliation, D011 and passing regression checks. Browser display proof remains outstanding and is a release gate. No deployment or general scoring engine expansion authorized. Keep projection separate from release-priority candidate until revalidated. Status: Ruled.
+
+
+- **D031 — Release corrective work (2026-12-05).** Owner approves correction and independent regression review of five defects in Work's parallel audit: binding safety lines, scope expansion/signatures, revision delimiter pairing, hook/Queue fail-closed enforcement, Reveal positive finite receptivity intensity. Hold affected release pending correction and independent verification. Accept D028 signed-slider denominator 400 conditional on semantic commensurability; no actual-life implementation or egress. Work temporarily unavailable per owner; reconcile existing branches/local work before further edits, avoid duplicate implementation. No deployment authorized.
