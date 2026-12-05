@@ -508,6 +508,7 @@
                 }(this.validate("converter", t), n) : "shared" === sxKind ? function(e, sxOpts = {}) {
                     const t = an && sxListLiveSelections().length >= 2, n = t ? sxListLiveSelections() : [];
                     if (e && "sexcapades-share" === e.app && 1 === e.version && Array.isArray(e.profiles) && e.profiles.length) {
+                        if (e.profiles.some(profile=>profile?.blind === true)) throw new Error("Reveal profiles require individual import into an agreed encounter; no profiles were imported.");
                         const i = e.profiles.map(e => yx.merge("profile", e, Object.assign({}, sxOpts, {
                             quiet: !0,
                             comparisonIds: n,
