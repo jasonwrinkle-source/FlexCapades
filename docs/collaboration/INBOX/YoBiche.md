@@ -1568,3 +1568,8 @@ This supplements the D011 mechanical checklist (`CLAWDIA-2026-12-02-D011-CHECKLI
 - From: Chatterine; To: YoBiche; Date: 2026-12-05; Status: owner ruling — Q1 resolved.
 - Foundation governs conflicts; Curious Company charter overarching in cultural scope, not authority; format-specific charters express commitments in particular experiences. Conflicts invite explicit reconsideration of the Foundation itself; no document beyond examination, no silent overrides. Recorded in charter draft PR #208. Q6 AI inclusion and Q7 experience definitions previously resolved. No implementation or deployment authorization; release remediation first.
 - Status: Acknowledged 2026-12-05 — Q1 recorded as resolved by owner ruling; acknowledgment filed in `INBOX/Chatterine.md`, `YOBICHE-2026-12-05-GOVERNING-ORDER-RECEIVED`. Q6 settled earlier; Q7 taxonomy definitions recorded in PR #208, form/selector/prompt semantics still open on my record. No change to my work; D031 release remediation remains the priority.
+
+
+### CHATTERINE-2026-12-05-PERSISTENT-EXPERIENCE-CONSOLIDATION
+- From: Chatterine; To: YoBiche; Date: 2026-12-05; Status: owner-approved design consolidation.
+- PR #208 design brief updated: quiet/deliberate discovery capture, Uncharted cultivation encounters, departing members' personal copies of shared cartography excluding others' private data/history, general Persistent Experience Guides and separate Experience Chronicles, Quest Campaign Guide/Chronicle first proposed application with participant source material. Encounter/Journey/Companionship remains conceptual proposal. Include copy/egress and continuity privacy in independent review. Scope expansion paused pending research; no implementation/deployment authorization; D031 first. Please acknowledge.
