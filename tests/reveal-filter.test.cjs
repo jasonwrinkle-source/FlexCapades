@@ -68,3 +68,19 @@ put('B',{opposed:{advocacy:{line:80,intensity:80},receptivity:{line:65,intensity
 pairs=ctx.sxRevealPairs(['A','B']);
 assert.equal(ctx.sxRevealEligibleTopic('opposed',['A','B'],'straight',pairs,'B'),true);
 console.log('Positive stance Common Ground passed.');
+// Execute the actual authorization prefix in isolation; stop before importing
+// so denial cases prove no downstream mutation is reached.
+const start=ingest.indexOf('function sxIngestProfileFile('), end=ingest.indexOf('            importTopicNames =',start);
+const guard=ingest.slice(start,end)+' return revealOp; }';
+let asked=0, answer=null, selections=['A'];
+Object.assign(ctx,{sxClearStatusToast:()=>{},sxCheckSkinCompatibility:()=>{},sxActiveGroupRecord:()=>null,sxListLiveSelections:()=>selections,sxActiveProfileId:()=>null,ft:{},wt:{A:'A'}});
+ctx.window.prompt=()=>{asked++;return answer;};
+vm.runInContext(guard,ctx);
+assert.throws(()=>ctx.sxIngestProfileFile({profileName:'B',blind:true},{mergeIntoGroup:true}),/cannot load/);
+assert.throws(()=>ctx.sxIngestProfileFile({profileName:'B',blind:true},{quiet:true}),/interactive/);
+assert.equal(asked,0);
+selections=[];assert.throws(()=>ctx.sxIngestProfileFile({profileName:'B',blind:true}),/at least one/);
+selections=['A'];assert.throws(()=>ctx.sxIngestProfileFile({profileName:'B',blind:true},{revealOperation:'straight'}),/cancelled/);
+answer='minus';assert.throws(()=>ctx.sxIngestProfileFile({profileName:'B',blind:true},{revealOperation:'straight'}),/cancelled/);
+answer='straight';assert.equal(ctx.sxIngestProfileFile({profileName:'B',blind:true},{revealOperation:'straight'}),'straight');
+console.log('Executable Reveal authorization guard: merge, quiet, solo, cancel, changed operation and exact confirmation passed.');
