@@ -35300,6 +35300,26 @@ var sxScribeTargets = {
             renderPhaseList("sceneAftercare", u ? [] : f.aftercare, u ? (isDisc ? "Close by drawing the threads together." : "End with a satisfying erotic denouement after the climax.") : "No aftercare preference is recorded. Agree on aftercare before beginning.");
         }
 
+        // A Scribe-only Steward room starts from canonical eligible topics,
+        // never from generated fiction or imagined participant speech.
+        window.__sxScribeStewardContext = function() {
+            const ids = (scribeCastIds || []).filter(id => vt[id]);
+            if (ids.length < 2) return null;
+            const raw = sxScribeMatchData(ids, false);
+            const plan = sxEncounterPlan(ids, scribeOperation, {
+                match: raw, length: scribeLengthValue, unit: scribeLengthUnit, detail: scribeDetailLevel,
+                customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()),
+                selectedIds: scribeEncounterHandoff?.topicIds || Array.from(e.byId("scribeEncounterScope")?.querySelectorAll("input:checked") || [], x => x.value),
+                exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)
+            });
+            if (plan.unavailableSelected?.length) return null;
+            const topics = [...plan.established, ...plan.curious].filter(x => !x.fantasyOnly && ids.every(id => sxTopicPassesVeil(x.id, id)));
+            if (!topics.length) return null;
+            const lines = topics.map(x => "- " + sxSceneNodeLabel(x.id, ids) + (x.primaryOp ? " (" + x.primaryOp + ")" : ""));
+            return {castIds: ids, operation: plan.operation, topicIds: topics.map(x => x.id),
+                guideText: "UNTIMED CONVERSATIONAL SCOPE — not a play guide, not consent to activities.\n" + lines.join("\n"),
+                isModeration: sxScribeIsDiscussion(), rev: 1, includeHardExcluded: false, discussionOnly: true};
+        };
         function sxBuildScribePrompt(precomputed) {
             scribePrivateScope = null;
             if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
@@ -39281,6 +39301,7 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                 : [];
             const prefs = castIds.length ? sxSceneCastPrefs(castIds) : null;
             const safewords = String(cfg.safewords !== undefined ? cfg.safewords : (prefs && prefs.safewords) || "").trim();
+            if (cfg.discussionOnly) noteScan.notes = [];
             const disclosure = `Included: ${stepCount} step${stepCount === 1 ? "" : "s"}, ${noteScan.notes.length} shared note${noteScan.notes.length === 1 ? "" : "s"}, 0 Veiled ratings, 0 private notes` + (includeHardExcluded ? `, ${hardExcluded.length} mutually reviewed hard-excluded topic${hardExcluded.length === 1 ? "" : "s"}` : ", hard-excluded names omitted (closed-world rule)");
             return {
                 castIds,
@@ -39363,7 +39384,7 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                 );
             }
             lines.push(
-                "CURRENT PLAY GUIDE (BASELINE FOR REVISION)",
+                opts && opts.discussionOnly ? "UNTIMED CONVERSATIONAL SCOPE (NO GUIDE MUTATIONS OR EXPORTS; DISCUSSION ONLY)" : "CURRENT PLAY GUIDE (BASELINE FOR REVISION)",
                 d.guideText || "(No timed steps yet — help the group draft a timed guide using [MM:SS-MM:SS] Step — Note.)",
                 "",
                 "MACHINE-READABLE OUTPUT CONTRACT (REQUIRED ON CONFIRMED REVISION OR EXPORT)",
@@ -39378,6 +39399,11 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION DISCUSSION PLAN
                 "- [Class 2] Short plain summary of agreed change (NEVER include retracted remarks)",
                 "<<<SENTINEL_CHANGELOG_END>>>"
             );
+            if (opts && opts.discussionOnly) {
+                const i = lines.findIndex(x => x.startsWith("MACHINE-READABLE OUTPUT CONTRACT"));
+                if (i >= 0) lines.splice(i);
+                lines.push("This is a conversation only. Never export, apply or imply approval of a timed guide; use Scene Setter for a human-reviewed guide. The Scribe output is not testimony.");
+            }
             return lines.join("\n");
         }
         window.__sxSceneStewardPromptData = sxSceneStewardPromptData;

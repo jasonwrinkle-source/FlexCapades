@@ -195,6 +195,7 @@ var __sxAiByokCore = (function() {
   // per-origin key); throws on a real provider error relayed by the broker.
   async function sxBrokerGenerate(opts) {
     var status = await sxBrokerStatus();
+    if (opts.signal && opts.signal.aborted) throw new DOMException("Aborted", "AbortError");
     if (!status || !status.hasKey || !status.hasKey[opts.provider]) return null;
     var model = opts.model;
     if (opts.provider === "gemini" && (!model || model === "gemini-2.0-flash" || model === "gemini-flash-latest")) {
@@ -205,10 +206,11 @@ var __sxAiByokCore = (function() {
       var id = "g" + (++__sxBrokerSeq) + "-" + Date.now().toString(36);
       __sxBrokerPending[id] = { kind: "stream", totalText: "", onChunk: opts.onChunk || null, resolve: resolve, reject: reject };
       var send = function() {
+        if (!__sxBrokerPending[id] || (opts.signal && opts.signal.aborted)) return;
         try {
           frame.contentWindow.postMessage({
             sxBroker: 1, type: "generate", id: id, provider: opts.provider, model: model,
-            systemPrompt: opts.systemPrompt || "", fullPrompt: opts.fullPrompt || "",
+            systemPrompt: opts.systemPrompt || "", fullPrompt: opts.fullPrompt || "", messages: opts.messages,
             temperature: opts.temperature, maxTokens: opts.maxTokens,
             useGeminiSystemInstruction: !!opts.useGeminiSystemInstruction
           }, SX_BROKER_ORIGIN);
@@ -528,6 +530,7 @@ var __sxAiByokCore = (function() {
     var model = params.model;
     var systemPrompt = params.systemPrompt;
     var fullPrompt = params.fullPrompt;
+    var messages = params.messages || [{ role: "user", content: fullPrompt }];
     var temperature = params.temperature != null ? params.temperature : 0.7;
     var maxTokens = params.maxTokens;
     var signal = params.signal;
@@ -544,7 +547,7 @@ var __sxAiByokCore = (function() {
       // result means the broker has no key either — fall through to the
       // direct path, which surfaces the usual no-key error.
       var brokerResult = await sxBrokerGenerate({
-        provider: prov, model: model, systemPrompt: systemPrompt, fullPrompt: fullPrompt,
+        provider: prov, model: model, systemPrompt: systemPrompt, fullPrompt: fullPrompt, messages: params.messages,
         temperature: temperature, maxTokens: maxTokens,
         useGeminiSystemInstruction: params.useGeminiSystemInstruction,
         signal: signal, onChunk: onStreamChunk
@@ -573,7 +576,7 @@ var __sxAiByokCore = (function() {
       var aBodyObj = {
         model: model,
         max_tokens: maxTokens ? Math.min(16384, maxTokens) : 4096,
-        messages: [{ role: "user", content: fullPrompt }],
+        messages: messages,
         temperature: temperature,
         stream: true
       };
@@ -647,10 +650,7 @@ var __sxAiByokCore = (function() {
 
       var bodyObj = {
         model: model,
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: fullPrompt }
-        ],
+        messages: [{ role: "system", content: systemPrompt }].concat(messages),
         temperature: temperature,
         stream: true
       };
@@ -718,12 +718,7 @@ var __sxAiByokCore = (function() {
     } else {
       // Google Gemini API with SSE streaming & fallback cascade
       var payload = {
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: fullPrompt }]
-          }
-        ],
+        contents: messages.map(function(m) { return { role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }; }),
         safetySettings: [
           { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
           { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
@@ -5782,7 +5777,7 @@ __sxInit(function initSceneSetterAi() {
     function add(pass){
       if(!room||!room.started||pending)return;
       var name=el("Speaker").value, value=pass?"Pass.":el("Turn").value.trim();
-      if(!room.data.names.includes(name)||!value)return status("Select your name and enter a contribution.");
+      if(!name||!value)return status("Select your name and enter a contribution.");
       if(room.turns.length>=200)return status("Local room limit reached. Start a fresh room from the reviewed guide.");
       room.turns.push({role:"user",content:name+": "+value});room.proposal="";resetConfirmations();
       el("Turn").value="";el("Speaker").selectedIndex=-1;render();status("Added locally. Invite Steward when ready.");
@@ -5828,7 +5823,7 @@ __sxInit(function initSceneSetterAi() {
         var reply=String(result.totalText||"").trim();if(!reply)throw Error("Empty reply");
         here.turns.push({role:"assistant",content:reply});
         var engine=window.__sxStewardEngine,parsed=engine&&engine.extractDelimitedGuideBlock(reply);
-        here.proposal=!here.fromScribe&&!result.hitTokenLimit&&parsed&&!parsed.invalid&&parsed.delimited&&parsed.revision===here.data.nextRev&&parsed.parsed.steps.length&&reply.includes("<<<SENTINEL_CHANGELOG_END>>>")?reply:"";
+        here.proposal=!here.fromScribe&&!result.hitTokenLimit&&parsed&&parsed.delimited&&parsed.revision===here.data.nextRev&&parsed.parsed.steps.length&&reply.includes("<<<SENTINEL_CHANGELOG_END>>>")?reply:"";
         resetConfirmations();
         status(result.hitTokenLimit?"Reply truncated; no revision available.":"Steward replied. No guide change applied.");
       }catch(e){if(serial===ticket)status("Request failed or stopped. No revision applied.");}
