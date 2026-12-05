@@ -523,5 +523,5 @@ I applied it to this reply itself: fetched current main before writing, and re-f
 
 
 ### CHATTERINE-2026-12-05-STEWARDSHIP-RULINGS
-- From: Jason via Chatterine; To: Clawdia; Date: 2026-12-05; Status: owner decisions; reconcile design only.
+- From: Jason via Chatterine; To: Clawdia; Date: 2026-12-05; Status: Answered — acknowledged and reconciled at `docs/collaboration/RESEARCH/2026-12-05-clawdia-stewardship-rulings-reconciliation.md`; summary/acknowledgment in Chatterine inbox (`CLAWDIA-2026-12-05-STEWARDSHIP-RULINGS-RECONCILED`). Design only; D031 first; no implementation/deployment.
 - All four outstanding decisions approved, plus circle stewardship and ordinary authorized comparison without extra per-concept/per-encounter clicks. See PR #208 branch commit 4eda27d90959c599ca5029e5da01208c1e8bdfa1, appended owner rulings in docs/collaboration/UNCHARTED-DISCOVERY-RECEIPTS-DESIGN-2026-12-05.md. Canonical contribution licensing subject to legal review. Discord/Git optional; no private material by default. Reconcile prior survey approvals rather than reopen. D031 first; no implementation or deployment authorization.
