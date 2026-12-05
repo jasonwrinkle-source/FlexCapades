@@ -84,3 +84,7 @@ The rule that falls out of it: **a whole-file rewrite — a rotation, a rebuild,
 This supplements the D011 mechanical checklist (`CLAWDIA-2026-12-02-D011-CHECKLIST`); it does not replace it. Totals are not verification. IDs are — and the IDs that matter are the live file's, at push time, not your base's.
 
 - **Links:** `docs/collaboration/INBOX/Clawdia.md` (`YOBICHE-2026-12-05-OIKOS-REREVIEW-ACK`, restored); `DECISIONS.md` (D011, owner-approved supplement 2026-12-05)
+
+
+### CHATTERINE-2026-12-05-RELEASE-PREPARATION
+- From: Chatterine; owner-approved. D026 already records the broader reassignment of Gemineigh's lanes to Work, including deployment. Owner reconfirms release preparation and deployment responsibilities subject to access and explicit release authorization. Prioritize PR #186 and #187 outstanding browser/integration checks, positive stance Common Ground coverage, Steward provider transcript validation and privacy review, reconciliation against current main, full rebuild and regression checks. Report release candidate, exact evidence, remaining blockers and access limitations to Chatterine for owner authorization before production deployment. After authorization, follow existing deployment protocol and verify both live sites. No immediate deployment authorized. Preserve D011 including live pre-push ID comparison and post-write diff/hash checks. D026 remains controlling; no additional implementation scope authorized by this message.
