@@ -350,13 +350,13 @@
 <button class="action-btn primary" id="setterGenerateBtn" type="button">Pick your AI</button>
 <button class="action-btn" id="setterPlayBtn" type="button">▶ Play</button>
 </div>
-<details class="scribe-manual-path" id="setterManualPath">
-<summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">No AI key? Copy the prompt for another AI</summary>
-<div class="setter-output-actions" style="margin-top: 8px;">
+<div class="scribe-manual-path" id="setterManualPath" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+<span style="font-size: 13px; color: #a5f3fc; padding: 4px 0;">No AI key? Copy the prompt for another AI</span>
+<div class="setter-output-actions">
 <button class="action-btn" id="copyNegotiation" type="button">Copy play guide prompt</button>
 <button class="action-btn" id="downloadPlayGuide" type="button">Download play guide prompt (.txt)</button>
 </div>
-</details>
+</div>
 <span class="copy-status" id="negotiationCopyStatus" role="status"></span>
 
 <div class="scribe-ai-panel setter-ai-panel" id="setterAiPanel" style="margin-top: 16px; padding: 16px; background: rgba(15, 23, 42, 0.7); border: 1px solid #334155; border-radius: 8px;">
@@ -505,15 +505,17 @@
 </div>
 <p aria-live="polite" class="scene-availability" id="sceneAvailability"></p>
 <article aria-live="polite" class="scene-brief" hidden="" id="sceneBrief">
-<details class="scribe-manual-path" id="scribeManualPath">
+<div style="display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
+<details class="scribe-manual-path" id="scribeManualPath" style="flex: 1 1 260px;">
 <summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">No AI key? Copy the prompt for another AI</summary>
 <div class="scene-prompt">
 <p class="scribe-section-intro" id="scenePromptHelp">Copy the prompt below or download it as a text file, then give it to your chosen AI.</p>
 <p class="scribe-projection" id="scenePageProjection">Projected: ~5 paragraphs</p>
 <div class="scene-prompt-copy"><textarea aria-label="Generated Scribe prompt" id="scenePromptText" readonly="" rows="8"></textarea></div>
-<div class="action-row"><button class="action-btn primary" id="copyScenePrompt" type="button">Copy prompt</button><button class="action-btn" id="downloadScenePrompt" type="button">Download prompt .txt</button><span aria-live="polite" class="copy-status" id="sceneDownloadStatus" role="status"></span></div>
 </div>
 </details>
+<div class="action-row"><button class="action-btn primary" id="copyScenePrompt" type="button">Copy prompt</button><button class="action-btn" id="downloadScenePrompt" type="button">Download prompt .txt</button><span aria-live="polite" class="copy-status" id="sceneDownloadStatus" role="status"></span></div>
+</div>
 
 <div class="scribe-ai-panel" id="scribeAiPanel" style="margin-top: 20px; padding: 16px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(103, 232, 249, 0.25); border-radius: 8px;">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
