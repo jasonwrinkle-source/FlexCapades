@@ -147,7 +147,7 @@
             return t > 0 ? "+" + t : String(t);
         }
         function sxRatingSummaryText(e, t = sxActiveProfileId()) {
-            if (Rt) return "Rating value hidden in Blind match.";
+            if (Rt) return "Rating value hidden in Reveal view.";
             const n = sxComparisonActive() ? sxSharedCountColor(e) : null;
             if (n) return `Heat map value: ${n.count} of ${n.total} overlaid profiles are into this.`;
             if (isCatId(e)) {
@@ -547,14 +547,15 @@
             getScore: sxGetTopicScore,
             getVeilThreshold: sxMapVeilThreshold
         };
-        function sxIsBlindMutualTopic(e) {
-            if (!Rt || isCatId(e)) return !1;
-            const t = sxResolveMatchProfileIds();
-            if (t.length >= 2) {
-                for (let n = 0; n < t.length; n++) for (let i = n + 1; i < t.length; i++) if ("mutual" !== sxClassifyPairMatch(e, t[n], t[i])) return !1;
-                return !0;
-            }
-            return "mutual" === sxClassifyGroupMatch(e);
+        function sxIsBlindMutualTopic(topicId) {
+            if (!Rt || isCatId(topicId)) return false;
+            try {
+                const ids=sxResolveMatchProfileIds(), group=sxActiveGroupRecord();
+                const operation=sxRevealOperation(null,group?.operation || group?.pairOp || (typeof sxTabsReg === "function" && sxTabsReg().stageOn ? sxcv.mode : null));
+                const pairs=[];
+                for(let i=0;i<ids.length;i++) for(let j=i+1;j<ids.length;j++) pairs.push({a:ids[i],b:ids[j],pair:sxPairByIds(ids[i],ids[j])});
+                return sxRevealEligibleTopic(topicId,ids,operation,pairs);
+            } catch (_) { return false; }
         }
         function sxRenderBlindMatchList() {
             const t = e.byId("blindModeSummary"), i = e.byId("blindModeHeading"), a = e.byId("blindModeList");
@@ -568,8 +569,8 @@
                     branch: t.branch
                 } : null;
             }).filter(Boolean).sort((e, t) => e.branch.localeCompare(t.branch) || e.label.localeCompare(t.label)) : [];
-            i.textContent = `You match on ${r.length} ${1 === r.length ? "topic" : "topics"}`, 
-            n(a, r.length ? r.map(e => `<li><span>${sxEscapeHtmlText(e.label)}</span><small>${sxEscapeHtmlText(e.branch)}</small></li>`).join("") : "<li><span>No shared Want to do topics yet.</span></li>");
+            i.textContent = `Reveal: ${r.length} qualifying ${1 === r.length ? "topic" : "topics"}`, 
+            n(a, r.length ? r.map(e => `<li><span>${sxEscapeHtmlText(e.label)}</span><small>${sxEscapeHtmlText(e.branch)}</small></li>`).join("") : "<li><span>No qualifying topics for this operation.</span></li>");
         }
         function sxSyncBlindControls() {
             const t = sxCanRunComparison(), n = e.byId("blindModeToggle"), i = an && sxListLiveSelections().length >= 2 && !sxActiveGroupRecord();

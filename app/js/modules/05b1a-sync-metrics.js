@@ -764,41 +764,81 @@
         // at its call site - those group-only conditions are NOT part
         // of this predicate and are not folded into it.
         const sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countClass;
-        // Match-engine (Edit 6): the blind-import filter - which of an
-        // imported profile's topics survive a blind comparison against
-        // the selected comparison group, plus the kept/discarded counts
-        // the import toast reports - is declared ONCE here, with the
-        // rest of the match engine; the import door calls it with the
-        // new profile's id and the comparison-group ids, exactly as it
-        // called the inline IIFE this replaces. Its keep rule (no group
-        // member limit-blocks the topic, and every member is at >= 36 on
-        // the give or the receive flank) is its own and moves unchanged.
-        function sxBlindFilter(e, t) {
-            const n = [ ...new Set(t.filter(e => vt[e])) ];
-            if (n.length < 2) return null;
-            const i = n.concat(e).map(e => ({
-                name: wt[e],
-                ratings: vt[e],
-                annotations: Qe[e],
-                fantasyOnly: Je[e],
-                alreadyTried: et[e],
-                importedChildren: at[e],
-                roles: st[e]
-            })), a = [ vt[e], Ze[e], Qe[e], Je[e], et[e], tt[e] ], r = new Set;
-            a.forEach(e => Object.keys(e || {}).forEach(e => {
-                isCatId(e) || r.add(e);
-            })), Object.keys(at[e] || {}).forEach(e => r.add(e));
-            const o = new Set([ ...r ].filter(e => !i.some(t => sxHasBlockingMark(t, e)) && i.every(t => {
-                const n = sxNormalizeRating(t, e);
-                return n.giveKnown && n.give >= 36 || n.receiveKnown && n.receive >= 36;
-            })));
-            return a.forEach(e => Object.keys(e || {}).forEach(t => {
-                o.has(t) || delete e[t];
-            })), Object.keys(at[e] || {}).forEach(t => {
-                o.has(t) || delete at[e][t];
-            }), {
-                kept: o.size,
-                discarded: [ ...r ].filter(e => !o.has(e)).length,
-                groupSize: n.length
-            };
+        // D024: Reveal is a local filter, not cryptographic confidentiality.
+        function sxRevealIsStanceSkin() {
+            return typeof sxIsStanceSkin === "function" ? sxIsStanceSkin() : (window.__SX_ACTIVE_SKIN || "sexcapades") !== "sexcapades";
         }
+        function sxRevealOperation(explicit, selected) {
+            const normalize = op => ({bowtie:"cross", play:"cross", conversation:"straight", converse:"straight", cross:"cross", straight:"straight", minus:"minus", full_arc:"full_arc"}[op] || null);
+            if (explicit != null) return normalize(explicit);
+            if (selected != null) return normalize(selected);
+            return sxRevealIsStanceSkin() ? "straight" : "cross";
+        }
+        function sxRevealPairEligible(pair, topicId, operation, stanceSkin) {
+            const rec = pair?.topicsById?.[topicId], straight = pair?.straight?.byId?.[topicId];
+            if (!rec || !straight || straight.status !== "shared" || rec.limiters?.length || rec.flags?.notInterested?.length || rec.sharedAversion || rec.relevanceOpposed) return false;
+            const a = rec.ratings?.a, b = rec.ratings?.b;
+            if (!a || !b) return false;
+            const positive = v => Number.isFinite(v) && v > 0;
+            const same = (x,y) => positive(x) && positive(y);
+            const cross = () => {
+                if (!stanceSkin) return rec.playOutcome === "match" || rec.playOutcome === "curious-fit";
+                const lineBridge = Number.isFinite(rec.lineA) && Number.isFinite(rec.lineB) && (
+                    Number.isFinite(rec.receptivityB?.line) && rec.receptivityB.intensity !== 0 && !(rec.receptivityB.intensity < 0) && rec.lineA * rec.receptivityB.line > 0 ||
+                    Number.isFinite(rec.receptivityA?.line) && rec.receptivityA.intensity !== 0 && !(rec.receptivityA.intensity < 0) && rec.lineB * rec.receptivityA.line > 0
+                );
+                return (positive(rec.roleCross) && positive(rec.poleIntensity)) || positive(rec.deliberative?.AtoB) || positive(rec.deliberative?.BtoA) || lineBridge;
+            };
+            const common = () => {
+                if (rec.poleRole) return positive(rec.roleStraight) && positive(rec.poleIntensity);
+                if (stanceSkin && rec.agreement != null) {
+                    const alignedLine = Number.isFinite(rec.lineA) && Number.isFinite(rec.lineB) && rec.lineA * rec.lineB > 0;
+                    return rec.agreement >= .5 && positive(rec.careA) && positive(rec.careB) && (positive(rec.straightAdvocacy) || alignedLine);
+                }
+                return same(a.give,b.give) && a.giveKnown && b.giveKnown || same(a.receive,b.receive) && a.receiveKnown && b.receiveKnown;
+            };
+            const minus = () => {
+                // Canonical feud measures actual divergence (agreement is 0..1,
+                // never negative). Require explicit receptivity toward the other
+                // side, rather than treating missing or zero as engagement.
+                if (!(sxDebateFeud(straight) > 0)) return false;
+                const ra = rec.receptivityA, rb = rec.receptivityB;
+                if (!ra || !rb || ra.intensity < 0 || rb.intensity < 0) return false;
+                const line = Number.isFinite(rec.lineA) && Number.isFinite(rec.lineB) && Number.isFinite(ra.line) && Number.isFinite(rb.line);
+                if (line) return rec.lineA * rec.lineB < 0 && ra.line * rec.lineB > 0 && rb.line * rec.lineA > 0;
+                return positive(rec.deliberative?.AtoB) && positive(rec.deliberative?.BtoA);
+            };
+            return operation === "cross" ? cross() : operation === "straight" ? common() : operation === "minus" ? minus() : operation === "full_arc" ? cross() || common() || minus() : false;
+        }
+        function sxRevealEligibleTopic(topicId, ids, operation, pairs, incomingId = null) {
+            if (!operation || ids.length < 2 || ids.some(id => !vt[id] || sxHasBlockingMark(sxProfileById(id),topicId))) return false;
+            const stanceSkin = sxRevealIsStanceSkin();
+            return pairs.some(({a,b,pair}) => (!incomingId || a === incomingId || b === incomingId) && sxTopicPassesVeil(topicId,a) && sxTopicPassesVeil(topicId,b) && sxRevealPairEligible(pair,topicId,operation,stanceSkin));
+        }
+        function sxRevealPairs(ids) {
+            const pairs = [];
+            for (let i=0;i<ids.length;i++) for (let j=i+1;j<ids.length;j++) {
+                const a=ids[i], b=ids[j];
+                // Fresh canonical records: importing a profile must not reuse a
+                // stale cached comparison. Veil is separately enforced above.
+                const pair=sxPairCompute(sxProfileById(a),sxProfileById(b),{});
+                if (!pair) throw new Error("Reveal comparison unavailable.");
+                pairs.push({a,b,pair});
+            }
+            return pairs;
+        }
+        function sxBlindFilter(incoming, selected, operation) {
+            const ids=[...new Set(selected.filter(id=>id!==incoming && vt[id]))].concat(incoming);
+            const maps=[vt[incoming],Ze[incoming],Qe[incoming],Je[incoming],et[incoming],tt[incoming],sxNoteShared[incoming],at[incoming]];
+            const candidates=new Set(Object.keys(vt[incoming] || {}).filter(id=>!isCatId(id)));
+            let allowed=new Set(), failed=false;
+            try {
+                if (ids.length<2 || !operation) throw new Error("Reveal scope missing.");
+                const pairs=sxRevealPairs(ids);
+                allowed=new Set([...candidates].filter(id=>sxRevealEligibleTopic(id,ids,operation,pairs,incoming)));
+            } catch (_) { failed=true; }
+            // No hidden marks, notes, reasons, or imported-topic metadata persist.
+            maps.forEach(map=>Object.keys(map || {}).forEach(id=>{if(!allowed.has(id)) delete map[id];}));
+            return {kept:allowed.size,discarded:candidates.size-allowed.size,groupSize:ids.length,failed};
+        }
+
