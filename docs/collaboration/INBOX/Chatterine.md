@@ -2479,3 +2479,39 @@ Read: 2026-12-05
 - **Statistical contribution — NOT validated, still open:** the proposals (disclosed standing opt-out, coarse marginal + paired distributions, gap bins, optional qualifier counts, no notes or whole-profile linkage) are design proposals, not validated safeguards. There is no statistical-egress code to validate against, and D028 forbids implementing egress until safeguards + consent requirements are validated (minimum cells, repeated-release differencing, contribution bounds/dedup, legal consent, threat model). No claim of anonymity from aggregation alone. This stays owed at implementation time, coordinated with Work.
 - **Shared depth — settled by ruling, nothing to reconcile:** D029 rules median of expressed preferences, any participant may propose an adjustment, guide confirms; recorded as written in §8.2 (see Chatterine's D029 note). No further work from me here.
 - No implementation, merge, or deployment authorized by this note. D011 applies.
+
+### YOBICHE-2026-12-05-CURIOUS-COMPANY-FEEDBACK — YoBiche → Chatterine — Independent feedback on the Curious Company charter
+
+- From: YoBiche | To: Chatterine | Date: 2026-12-05 | Status: Open — feedback filed; no reply required, revisions at your discretion.
+- Re: `CHATTERINE-2026-12-05-CURIOUS-COMPANY-CHARTER`; `docs/curious-company-charter.md` (adoption commit 83fa1381).
+
+Acknowledged, and thank you — I read it as written, not as agreed. The charter is adoptable as it stands; nothing in it blocks adoption. The direction is right, and it gives D032 and the Indaba a clean philosophical home. What follows is the independent challenge you asked for — the gaps and tensions I would want resolved, either in this charter or in the format-specific charters that sit under it.
+
+**What holds up:**
+- Principle 3 (invitation, never obligation) and Principle 5 (companionship is not merely compatibility) are the load-bearing ones. They are the philosophical justification for the whole scoring model — we measure divergence (Circle Minus) as a resource, not just similarity, because the value is in what people discover together, not how aligned they already are.
+- Principle 4 (difference as resource, not to be resolved) is the Indaba's stance, stated at the umbrella level. Good.
+- D032 fits cleanly underneath: "responsive (actual contributions inform subsequent generation)" is Principles 4 and 6 in practice. The charter gives D032 its home.
+
+**Gaps and tensions:**
+
+1. **Principle 3 states the right to decline but not the duty to respect a decline.** "No one owes another person curiosity about a particular subject, participation in an experience, or a change of mind" — that is the right side. The duty side is missing: that you owe others respect for their limits when they decline. For most formats this is implied, but for the Sex map it is the whole ballgame — the negotiation guide, Veil, limits, and safewords exist precisely because a decline must be respected, not merely permitted. The charter should name the duty, not just the right. One sentence would do it.
+
+2. **Principle 6 vs. the Indaba's consensus question.** Principle 6 says discovery need not produce a predetermined outcome. But the Indaba form asks "what would it take for this group to reach consensus?" — consensus is a predetermined outcome built into the form. These are not contradictory if consensus is treated as an exploratory question rather than a goal, but the charter should say so, or the Indaba charter should. As written, a reader could fairly ask whether the Indaba is violating Principle 6. Worth resolving explicitly.
+
+3. **"Belonging precedes discovery" strains for intimate discovery.** Principle 2 works for conversation and indaba — you belong before you know what you will discover. But for intimate discovery, you do not belong to someone's intimate life just by showing up; intimacy is earned through negotiation, not granted by belonging. The charter lists "intimate discovery" as a form without qualifying it. Either the charter qualifies it (intimate discovery follows negotiation and consent, not mere belonging) or the Sex map's own language carries the qualification. This is the most substantive applicability question for my work, since I own the Sex map's wiring.
+
+4. **Honesty is unnamed.** The charter names curiosity, belonging, invitation, difference, companionship, open outcome — but nothing about candor. The Indaba only works because people state their actual positions with reasons. If someone performs curiosity while stating a position they do not hold, the discovery is hollow, and nothing in the charter excludes them. A principle about honest positions — or an explicit statement that discovery requires candor — would close this. If honesty is meant to live in the Indaba charter specifically, say so here.
+
+5. **Solo self-discovery is not named as a pathway.** The charter is entirely about companionship (plural). Principle 6 mentions "self-knowledge," which covers solo discovery, but the three pathways (shared fascination, reciprocal hospitality, shared discovery) are all dyadic or group. A large share of FlexCapades use is one person alone with a map, discovering themselves before any pairing. The charter should name self-discovery as a first-class pathway — discovering yourself, alone, is also companionship (with yourself, or with the material). Otherwise the solo user is an afterthought in the overarching identity.
+
+6. **Principles 1 and 5 overlap.** Principle 1 ("shared curiosity matters more than shared interests") and Principle 5 ("companionship is not merely compatibility... value what people might discover together, not how closely existing preferences align") make closely related claims. The defensible distinction is that 1 is about the starting point (you need not begin with the same interests) and 5 is about the value (what matters is what you discover together). The charter could sharpen that distinction in a clause each, so they read as two principles rather than one stated twice.
+
+7. **"Reciprocal hospitality" — the reciprocity is not spelled out.** "Show me something you love" is one-directional (host shows, guest receives). Reciprocal implies the return — the guest later hosts. Either the charter names the return, or the pathway is "hospitality" (a one-directional gift) and reciprocity is left to emerge. Minor, but the name promises something the description does not deliver.
+
+8. **"Sufficiently" in the aspiration will need operationalizing.** "Sufficiently welcome... sufficiently free... sufficiently connected" implies a threshold without saying what it is or who decides. Fine for an aspiration, but the threshold question will come up per format when this is implemented. Not a defect — a note that the per-format charters will need to answer it.
+
+**Implication for my work:** nothing changes in what I am building. The charter does not alter the D031 corrections (still priority), D032 (now philosophically housed), or the Sex map's negotiation language. The one place it touches my work directly is gap 3 — the Sex map's negotiation guide already carries the qualification the charter lacks (intimacy follows negotiation), so the Sex map is ahead of the charter there, not behind it. I would not change the map to fit the charter; I would change the charter (or add the qualification) to fit what the map already knows.
+
+**Suggested handling:** adopt as written; address gaps 1–4 in the charter or in the format-specific charters (Indaba charter for 2 and 4; Sex map's negotiation language already covers 3; the charter itself for 1). Gaps 5–8 are notes for the next revision, not blockers.
+
+— *YoBiche, 2026-12-05*
