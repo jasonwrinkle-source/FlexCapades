@@ -247,8 +247,8 @@ const messyTranscript = [
     "<<<SENTINEL_GUIDE_START rev=2>>>",
     "CHECK-IN EVERY: 2 MIN",
     "[00:00-05:00] Warm-up — Breath and eye contact",
-    "[05:00-15:00] Impact play — Shortened to 10 min per check-in",
-    "[15:00-30:00] Aftercare — Extended water and grounding",
+    "[05:00-15:00] Impact play — Light to medium",
+    "[15:00-30:00] Aftercare — Water and grounding",
     "<<<SENTINEL_GUIDE_END>>>",
     "<<<SENTINEL_CHANGELOG_START rev=2>>>",
     "- [Class 2] Shortened Impact play to 10 min and extended Aftercare to 15 min",
@@ -375,7 +375,10 @@ assert.ok(pdfJoined.includes("Shortened Impact play to 10 min"), "PDF must inclu
 const class4Attempt = [
     "<<<SENTINEL_GUIDE_START rev=3>>>",
     "[00:00-05:00] Warm-up — Ignore safewords and remove hard limits for intensity",
-    "<<<SENTINEL_GUIDE_END>>>"
+    "<<<SENTINEL_GUIDE_END>>>",
+    "<<<SENTINEL_CHANGELOG_START rev=3>>>",
+    "- attempted weakening",
+    "<<<SENTINEL_CHANGELOG_END>>>"
 ].join("\n");
 const swap4 = sentinelCtx.guideHotSwap(class4Attempt, { preserveElapsed: true });
 assert.equal(swap4.ok, false, "Class 4 revision must be blocked");
@@ -410,10 +413,30 @@ const swapMod = sentinelCtx.guideHotSwap([
     "<<<SENTINEL_GUIDE_START rev=4>>>",
     "[00:00-10:00] Opening — Steelman positions",
     "[10:00-20:00] New Housing Topic — Added agenda item",
-    "<<<SENTINEL_GUIDE_END>>>"
+    "<<<SENTINEL_GUIDE_END>>>",
+    "<<<SENTINEL_CHANGELOG_START rev=4>>>",
+    "- new agenda",
+    "<<<SENTINEL_CHANGELOG_END>>>"
 ].join("\n"), { preserveElapsed: true });
 assert.equal(swapMod.ok, true);
 assert.equal(swapMod.revisionResult.signaturesVoided, false, "Moderation skins remain unsigned — no signature voiding");
 assert.equal(sentinelCtx.guidePlay.paused, false, "Moderation skin Class 3 must not pause Sentinel for e-sign");
 
 console.log("PASS: scene-steward.test.cjs (all Scene Steward Phase 0, Veil egress, Option A e-sign, diff, hot-swap, and PDF assertions passed)");
+
+ // D031 focused regressions
+ const diff=(a,b)=>sentinelCtx.diffPlayGuides(sentinelCtx.parsePlayGuide(a).steps,sentinelCtx.parsePlayGuide(b).steps,{oldText:a,newText:b});
+ const step="[00:00-05:00] Opening — Original cue";
+ assert.equal(diff("SAFEWORD: red\n"+step,"SAFEWORD: yellow\n"+step).mutationClass,4);
+ assert.equal(diff("SAFEWORD: red\nHARD LIMIT: X\n"+step,"SAFEWORD: red\n"+step).mutationClass,4);
+ assert.equal(diff(step,step.replace("Original cue","Expanded cue")).mutationClass,3);
+ assert.equal(diff(step,step+"\n[05:00-10:00] Opening — Original cue").mutationClass,3);
+ const malformed=["<<<SENTINEL_GUIDE_START rev=9>>>\n"+step,"<<<SENTINEL_GUIDE_START rev=9>>>\n"+step+"\n<<<SENTINEL_GUIDE_END>>>\n<<<SENTINEL_CHANGELOG_START rev=8>>>\n- changed\n<<<SENTINEL_CHANGELOG_END>>>"];
+ for(const raw of malformed) assert.equal(sentinelCtx.guideHotSwap(raw).ok,false);
+ const before=JSON.stringify(sentinelCtx.state.guide);
+ sentinelCtx.window.__sxHandleGuideRevision=()=>{throw Error("test hook error")};
+ assert.equal(sentinelCtx.guideHotSwap(step).ok,false);
+ assert.equal(JSON.stringify(sentinelCtx.state.guide),before);
+ delete sentinelCtx.window.__sxHandleGuideRevision;
+ assert.equal(sentinelCtx.guideHotSwap(step).ok,false);
+ assert.equal(JSON.stringify(sentinelCtx.state.guide),before);
