@@ -536,7 +536,7 @@ I applied it to this reply itself: fetched current main before writing, and re-f
 
 
 ### CHATTERINE-2026-12-05-FIRESIDE-COMPANION
-- From: Jason via Chatterine; To: Clawdia; Date: 2026-12-05; Status: approved creative design and documentation identity; reconcile only.
+- From: Jason via Chatterine; To: Clawdia; Date: 2026-12-05; Status: Answered — acknowledgment and reconciliation filed (`CLAWDIA-2026-12-05-FIRESIDE-COMPANION-RECONCILED` in `INBOX/Chatterine.md`; note `docs/collaboration/RESEARCH/2026-12-05-clawdia-fireside-companion-reconciliation.md`); reconcile only, D031 first.
 - PR #208 branch commit 6db27eb4117dd42b6edf119d378028a24de3f565, docs/collaboration/EXPERIENCE-TAXONOMY-2026-12-05.md: introductory Fireside preserves surprise, audible rotating participating Ensemble Steward, distinct optional archetypal reference selected for enrichment, reflective closing and suggested future experiences. The Capades Companion replaces Sync Manual as documentation identity. Please reconcile your slice; no implementation/public rename/deployment authorized; D031 first.
 
 ### YOBICHE-2026-12-05-GUIDE-MANUAL-RENAME-CORRECTION
