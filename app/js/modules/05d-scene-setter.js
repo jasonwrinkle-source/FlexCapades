@@ -667,7 +667,7 @@
             const castIds = [ ...new Set(rawCast.filter(Boolean)) ];
             const names = Array.isArray(cfg.names) && cfg.names.length
                 ? cfg.names.slice()
-                : castIds.map(id => (typeof sxCastNameText === "function") ? sxCastNameText(id) : String(id));
+                : castIds.map(id => (typeof sxCastFullNameText === "function") ? sxCastFullNameText(id) : String(id));
             const guideText = String(cfg.guideText || "").trim();
             const stepCount = sxStewardCountSteps(guideText);
             const isMod = cfg.isModeration !== undefined ? Boolean(cfg.isModeration) : (typeof sxSetterIsModeration === "function" ? sxSetterIsModeration() : false);

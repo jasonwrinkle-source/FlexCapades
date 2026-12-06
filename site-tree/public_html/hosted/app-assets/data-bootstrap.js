@@ -34695,6 +34695,15 @@ var scribeLeadId = null, scribePartnerId = null, scribeCastIds = [];
             const t = wt[e] || "Participant";
             return sxFirstWordText(/^profile\s*1$/i.test(t) ? "Jason" : t) || "Participant";
         }
+        // Full-name twin of sxCastNameText for the Steward room only:
+        // same lookup and the same "profile 1" -> "Jason" special case,
+        // but WITHOUT the first-word truncation, so two participants whose
+        // names share a first word (e.g. two "The ..." archetypes) stay
+        // distinct and the room's distinct-names guard can pass.
+        function sxCastFullNameText(e) {
+            const t = wt[e] || "Participant";
+            return (/^profile\s*1$/i.test(t) ? "Jason" : t) || "Participant";
+        }
         // Read-only cast bridge for the narration module (10d): the display
         // names of the current Scribe cast, used for speaker attribution.
         window.__sxScribeCastNames = function() {
@@ -39489,7 +39498,7 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION STORY GUIDE FOR
             const castIds = [ ...new Set(rawCast.filter(Boolean)) ];
             const names = Array.isArray(cfg.names) && cfg.names.length
                 ? cfg.names.slice()
-                : castIds.map(id => (typeof sxCastNameText === "function") ? sxCastNameText(id) : String(id));
+                : castIds.map(id => (typeof sxCastFullNameText === "function") ? sxCastFullNameText(id) : String(id));
             const guideText = String(cfg.guideText || "").trim();
             const stepCount = sxStewardCountSteps(guideText);
             const isMod = cfg.isModeration !== undefined ? Boolean(cfg.isModeration) : (typeof sxSetterIsModeration === "function" ? sxSetterIsModeration() : false);

@@ -62,6 +62,15 @@
             const t = wt[e] || "Participant";
             return sxFirstWordText(/^profile\s*1$/i.test(t) ? "Jason" : t) || "Participant";
         }
+        // Full-name twin of sxCastNameText for the Steward room only:
+        // same lookup and the same "profile 1" -> "Jason" special case,
+        // but WITHOUT the first-word truncation, so two participants whose
+        // names share a first word (e.g. two "The ..." archetypes) stay
+        // distinct and the room's distinct-names guard can pass.
+        function sxCastFullNameText(e) {
+            const t = wt[e] || "Participant";
+            return (/^profile\s*1$/i.test(t) ? "Jason" : t) || "Participant";
+        }
         // Read-only cast bridge for the narration module (10d): the display
         // names of the current Scribe cast, used for speaker attribution.
         window.__sxScribeCastNames = function() {
