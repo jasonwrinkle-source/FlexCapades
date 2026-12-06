@@ -307,12 +307,16 @@ def package_all(build_num, out_tar_path, src_app_html):
                 shutil.rmtree(dest_qa)
             shutil.copytree(os.path.join(qs_work, "quickstart-assets"), dest_qa)
 
-        print("7. Optimizing Guide...")
-        guide_src = os.path.join(ROOT_DIR, "app", "guide.html")
-        guide_export = guide_src if os.path.isfile(guide_src) else os.path.join(ROOT_DIR, "site-tree", "public_html", "hosted", "guide.html")
+        print("7. Optimizing Companion...")
+        guide_src = os.path.join(ROOT_DIR, "app", "companion.html")
+        guide_export = guide_src if os.path.isfile(guide_src) else os.path.join(ROOT_DIR, "site-tree", "public_html", "hosted", "companion.html")
         guide_work = os.path.join(work_dir, "guide")
-        run_command([sys.executable, OPTIMIZER, guide_export, guide_work, "guide.html", "guide-assets", "guide"])
-        shutil.copy(os.path.join(guide_work, "guide.html"), os.path.join(hosted_dir, "guide.html"))
+        run_command([sys.executable, OPTIMIZER, guide_export, guide_work, "companion.html", "guide-assets", "guide"])
+        shutil.copy(os.path.join(guide_work, "companion.html"), os.path.join(hosted_dir, "companion.html"))
+        # Legacy route: guide.html is a redirect stub to companion.html.
+        stub_src = os.path.join(ROOT_DIR, "app", "guide.html")
+        if os.path.isfile(stub_src):
+            shutil.copy(stub_src, os.path.join(hosted_dir, "guide.html"))
         dest_guide_assets = os.path.join(hosted_dir, "guide-assets")
         os.makedirs(dest_guide_assets, exist_ok=True)
         for item in os.listdir(os.path.join(guide_work, "guide-assets")):
@@ -432,6 +436,7 @@ def verify_all_tarball(tar_path, build_num):
             "capades.io/public_html/hosted/quickstart.html",
             "capades.io/public_html/hosted/quickstart-assets/quickstart.css",
             "capades.io/public_html/hosted/quickstart-assets/quickstart.js",
+            "capades.io/public_html/hosted/companion.html",
             "capades.io/public_html/hosted/guide.html",
             "capades.io/public_html/hosted/guide-assets/guide.js",
             "capades.io/public_html/hosted/flyer.html",
@@ -500,7 +505,7 @@ def verify_all_tarball(tar_path, build_num):
                 if icon_path not in names:
                     raise AssertionError(f"Missing per-skin icon: {icon_path}")
 
-        # Check gate, guide, quickstart contents
+        # Check gate, Companion, quickstart contents
         gate_js = tar.extractfile("capades.io/public_html/hosted/gate-assets/gate.js").read().decode("utf-8")
         if "getReturnDestination" not in gate_js:
             raise AssertionError("gate.js lacks getReturnDestination")
@@ -513,9 +518,9 @@ def verify_all_tarball(tar_path, build_num):
         if "#app/scan" not in qs_html:
             raise AssertionError("quickstart.html lost #app/scan")
 
-        guide_html = tar.extractfile("capades.io/public_html/hosted/guide.html").read().decode("utf-8")
+        guide_html = tar.extractfile("capades.io/public_html/hosted/companion.html").read().decode("utf-8")
         if "sexcapades_age_verified" not in guide_html:
-            raise AssertionError("guide.html lost sexcapades_age_verified check")
+            raise AssertionError("companion.html lost sexcapades_age_verified check")
 
         # Check picker.html stamping
         if "capades.io/public_html/picker.html" not in names:

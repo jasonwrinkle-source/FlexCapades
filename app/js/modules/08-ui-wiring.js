@@ -624,7 +624,7 @@ __sxInit(function () {
 /* The "?" used to count taps (1 Guide, 2 About, 5 Easter egg). Removed
    2026-11-15 on Jason's word ("Remove Easter egg link and about link
    from the ? Tap behavior"): the "?" is now a plain guide link — the
-   native <a href="gate.html#guide" target="_blank"> opens the Guide on
+   native <a href="gate.html#companion" target="_blank"> opens the Guide on
    every tap, with no counting, no About, no Easter egg. */
 
 

@@ -34,8 +34,8 @@
      Charted (a coverage number, not a flavored word); "kink cloud"
      (one layout-editor tooltip, no obvious vanilla name); the map's
      "consenting adult interests" aria-label (description text, left
-     alone); the "Syncing Sexcapades Guide" name; Scribe / Scene Setter
-     / Scene Sentinel (feature names); "Play guide" (a document name).
+     alone); the "Capades Companion" name; Scribe / Scene Setter
+     / Scene Sentinel (feature names); "Story guide" (a document name).
      "kink card" needed no change — the UI already says "sync card". */
   var SX_TERM_TABLE = {
     krossmatch: { sex: "Cross Match", vanilla: "Cross Match" },

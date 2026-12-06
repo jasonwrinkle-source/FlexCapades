@@ -1,6 +1,6 @@
-  /* ---------------- Play guide Way B: paste-back, Dom playback, GibberLink check-in pulse (guide-1106-0847) ----------------
-     The Scene Setter play-guide prompt now requires ONE structured format
-     from every AI (see STRUCTURED PLAY GUIDE FORMAT in the Setter prompt):
+  /* ---------------- Story guide Way B: paste-back, Dom playback, GibberLink check-in pulse (guide-1106-0847) ----------------
+     The Scene Setter story-guide prompt now requires ONE structured format
+     from every AI (see STRUCTURED STORY GUIDE FORMAT in the Setter prompt):
        [MM:SS-MM:SS] Activity name — guidance for the Dom
      Time codes are elapsed time from scene start (MM:SS or H:MM:SS).
      Activity names come from the fixed set the Setter prompt lists, so
@@ -191,8 +191,8 @@
     }
     if (gwGuideStatus && !guidePlay.on) {
       gwGuideStatus.textContent = g.steps.length
-        ? "Play guide queued: " + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, check-in pulse every " + g.pulseMin + " min. Press Start playback in the Dom panel when the scene begins."
-        : "No play guide queued.";
+        ? "Story guide queued: " + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, check-in pulse every " + g.pulseMin + " min. Press Start playback in the Dom panel when the scene begins."
+        : "No story guide queued.";
     }
     if (gwDomPanel) gwDomPanel.hidden = !g.steps.length;
     renderGuidePlayback();
@@ -244,7 +244,7 @@
     var last = state.guide.steps[state.guide.steps.length - 1];
     if (last && elapsed >= last.end) {
       guidePlay.on = false; guidePlay.paused = false;
-      if (gwGuideStatus) gwGuideStatus.textContent = "Play guide finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " check-in pulses fired. The journal below carries the scheduled activity for every tap.";
+      if (gwGuideStatus) gwGuideStatus.textContent = "Story guide finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " check-in pulses fired. The journal below carries the scheduled activity for every tap.";
       vibrate([200, 80, 200]);
     }
     if (safetyDlg && safetyDlg.open) renderGuidePlayback();
@@ -640,7 +640,7 @@
         stewardSignNotice.textContent = diff.blockReason;
       } else if (isSex && diff.mutationClass === 3) {
         stewardSignNotice.hidden = false;
-        stewardSignNotice.textContent = "Sexcapades Option A rule: Scope expansion (Class 3) clears active Play Guide signatures, pauses Scene Sentinel if running, and requires fresh per-profile e-signing before resuming.";
+        stewardSignNotice.textContent = "Sexcapades Option A rule: Scope expansion (Class 3) clears active Story Guide signatures, pauses Scene Sentinel if running, and requires fresh per-profile e-signing before resuming.";
       } else if (isSex && diff.mutationClass === 2) {
         stewardSignNotice.hidden = false;
         stewardSignNotice.textContent = "Sexcapades Option A rule: Pacing/narrowing adjustment (Class 2) logs a timestamped Amendment alongside your immutable signed baseline without voiding signatures.";
@@ -750,7 +750,7 @@
   }
   window.__sxSentinelRenderAll = renderAll;
 
-  // Link Play Guide playback between Scene Setter and Scene Sentinel
+  // Link Story Guide playback between Scene Setter and Scene Sentinel
   window.__sxQueueAndPlayGuide = function (text, autoStart) {
     if (text) {
       var result = guideHotSwap(text, { preserveElapsed: false, syncSetter: false });

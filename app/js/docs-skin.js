@@ -948,11 +948,14 @@
 
 
   function skinGuide(s) {
-    if (!document.getElementById("sexcapades-title-tip")) return;
+    if (!document.getElementById("companion-edition")) return;
 
     // Page Title & Meta — the manual is one identity, "Capades Companion", not per-skin.
     // Do not rewrite the title or description per skin; the static tags carry the name.
+    // The edition line under the cover title still names the skin edition.
     document.title = "Capades Companion";
+    var editionEl = document.getElementById("companion-edition");
+    if (editionEl) editionEl.textContent = s.brand + " edition";
     var ogImg = document.querySelector('meta[property="og:image"]');
     if (ogImg) ogImg.setAttribute("content", "https://capades.io/hosted/capades-companion-og.png");
     var twImg = document.querySelector('meta[name="twitter:image"]');
@@ -1053,7 +1056,7 @@
     var step3CompareEls = document.querySelectorAll(".steps .step:nth-child(3) p[data-sx-sex-only], .steps .step:nth-child(3) p[data-sx-vanilla-only]");
     var compareHtml = "";
     if (s.isSex) {
-      compareHtml = "Import a partner’s hypermap (step 1) and the app combines both profiles into one: each cross-pairing is scored by fit — your give against their receive, and their give against your receive — and colored by the result. Solo? Scribe generates stories and play guides from just your profile.";
+      compareHtml = "Import a partner’s hypermap (step 1) and the app combines both profiles into one: each cross-pairing is scored by fit — your give against their receive, and their give against your receive — and colored by the result. Solo? Scribe generates stories and story guides from just your profile.";
     } else if (s.prefix === "dance") {
       compareHtml = "Import a dance partner’s hypermap (step 1) and the app combines both profiles into one: each dance is scored by fit — your lead against their follow, and their lead against your follow — and colored by the result. Solo? Scribe generates floor profiles and playlist suggestions.";
     } else if (s.prefix === "quest") {

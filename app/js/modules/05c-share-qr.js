@@ -781,7 +781,7 @@
             const E = await sxRenderSingleQr(su, 720);
             $.fillStyle = "#fff", $.fillRect(60, 100, 444, 444), $.imageSmoothingEnabled = !1, 
             $.drawImage(E, 72, 112, 420, 420), $.imageSmoothingEnabled = !0, $.fillStyle = g, 
-            $.font = `700 27px ${l}`, $.fillText("Syncing Sexcapades Guide", 72, 560), $.font = `500 19px ${l}`, 
+            $.font = `700 27px ${l}`, $.fillText("Capades Companion", 72, 560), $.font = `500 19px ${l}`, 
             $.fillStyle = m, $.fillText(su, 72, 602);
             const A = sxListContactLinks(r);
             $.fillStyle = g, $.font = `700 30px ${l}`, $.fillText("Contact", 550, 112), $.font = `600 23px ${l}`;

@@ -315,7 +315,7 @@
   var gwExportBtn = SexcapadesRuntime.DOM.byId("gwExportBtn"), gwClearBtn = SexcapadesRuntime.DOM.byId("gwClearBtn");
   if (gwExportBtn) gwExportBtn.addEventListener("click", function () {
     var lines = ["Scene Sentinel — scene journal (times in Central)", ""];
-    if (state.guide && state.guide.steps && state.guide.steps.length) { lines.push("PLAY GUIDE (Way B) — scheduled steps:"); state.guide.steps.forEach(function (st) { lines.push(guideFmtClock(st.start) + "-" + guideFmtClock(st.end) + " | " + st.activity + (st.note ? " — " + st.note : "")); }); lines.push(""); }
+    if (state.guide && state.guide.steps && state.guide.steps.length) { lines.push("STORY GUIDE (Way B) — scheduled steps:"); state.guide.steps.forEach(function (st) { lines.push(guideFmtClock(st.start) + "-" + guideFmtClock(st.end) + " | " + st.activity + (st.note ? " — " + st.note : "")); }); lines.push(""); }
     state.journal.slice().reverse().forEach(function (entry) {
       var align = gwAlignment(entry);
       lines.push(fmtCT(entry.t) + " | Sub: " + gwEntrySubText(entry) + " | Activity: " + (entry.activity || "(not named)") + (entry.sched ? " | Scheduled: " + entry.sched : "") + " | Dom: " + ((entry.domEnjoy === null || entry.domEnjoy === undefined) ? "not rated" : GW_DOM_LABELS[entry.domEnjoy]) + " | " + align.label);
@@ -473,7 +473,7 @@
        phone -> watch: "CFG:<key>:<timer>" (setup), "CHK:<key>:P" /
          "CHK:<key>:T" (targeted check-in), "CHK:ALL:P" / "CHK:ALL:T"
          (broadcast check-in, explicit ALL signifier), "HEAT:<key>:<value>"
-         (heat copied on sync), "CHK" for each play-guide check-in pulse.
+         (heat copied on sync), "CHK" for each story-guide check-in pulse.
          Incoming unkeyed messages are still accepted as broadcast.
      No pairing ceremony: plain Just Works / unencrypted GATT. The
      payloads are meaningless without the profile this phone holds.
