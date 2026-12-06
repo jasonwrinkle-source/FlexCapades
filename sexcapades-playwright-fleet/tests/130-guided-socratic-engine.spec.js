@@ -2,6 +2,7 @@
 // Run: npx playwright test tests/130-guided-socratic-engine.spec.js
 const { test, expect } = require("@playwright/test");
 const gs = require("../../app/js/modules/10f-guided-socratic.js");
+const fs = require("fs"), path = require("path"), vm = require("vm");
 
 function material() {
   return [
@@ -225,7 +226,7 @@ function deferred() {
 }
 async function flush() { for (let i = 0; i < 8; i++) await new Promise((r) => setImmediate(r)); }
 
-function loadUi(state, core) {
+function loadUi(state, core, metaFn) {
   const els = {};
   class El {
     constructor(tag) {
@@ -251,7 +252,7 @@ function loadUi(state, core) {
   const host = new El("div");
   global.window = {
     SexcapadesEngine: { State: state },
-    __sxMeta: (id) => ({ label: state.labels[id] || id }),
+    __sxMeta: metaFn || ((id) => ({ label: state.labels[id] || id })),
     __sxTopicPassesVeil: (topicId) => state.passes[topicId] !== false,
     __sxAiByokCore: core,
     __sxInit: (fn) => fn(),
@@ -522,5 +523,55 @@ test("RETEST2-UI-2: manual source switch prunes derived question from next promp
     expect(core.calls.length).toBe(2);
     expect(core.calls[1].fullPrompt).not.toContain("SecretTopic");
     core.streams[1].resolve({ totalText: "What matters?" }); await flush();
+  } finally { delete global.window; delete global.document; }
+});
+
+
+test("RETEST3-UI-1: third-profile colliding import label never enters prompt", async () => {
+  const state = mockState(), core = mockCore();
+  state.labels.tSecret = "Canonical label";
+  state.ratings.A.tForeign = 80;
+  state.raw.importedChildren = {
+    A: {},
+    B: {
+      tSecret: { id: "tSecret", label: "FOREIGN_PRIVATE_COLLISION" },
+      tForeign: { id: "tForeign", label: "FOREIGN_PRIVATE_COLLISION" },
+    },
+  };
+  const extract = (file, name) => {
+    const src = fs.readFileSync(path.join(__dirname, "../../app/js/modules", file), "utf8");
+    const start = src.indexOf("function " + name + "(");
+    expect(start).toBeGreaterThanOrEqual(0);
+    let i = src.indexOf("{", src.indexOf(")", start)), depth = 0, str = null, esc = false;
+    for (; i < src.length; i++) {
+      const ch = src[i];
+      if (str) { if (esc) esc = false; else if (ch === "\\") esc = true; else if (ch === str) str = null; continue; }
+      if (ch === '"' || ch === "'" || ch === "`") { str = ch; continue; }
+      if (ch === "{") depth++;
+      else if (ch === "}" && --depth === 0) return src.slice(start, i + 1);
+    }
+    throw new Error(name);
+  };
+  const ctx = vm.createContext({
+    window: {},
+    sxNodeById: (id) => id === "tSecret" ? { id, label: "Canonical label" } : null,
+    sxNodeRegistry: {
+      tSecret: { id: "tSecret", label: "FOREIGN_PRIVATE_COLLISION" },
+      tForeign: { id: "tForeign", label: "FOREIGN_PRIVATE_COLLISION" },
+    },
+    at: state.raw.importedChildren,
+  });
+  vm.runInContext(
+    extract("02o1-node-engine.js", "sxResolveNode") + "\n" +
+    extract("05b1a-sync-metrics.js", "sxMeta"), ctx);
+  expect(ctx.sxResolveNode("tSecret", "A").label).toBe("Canonical label");
+  expect(ctx.sxResolveNode("tForeign", "A")).toBeUndefined();
+  try {
+    const { els } = loadUi(state, core, (id, profiles) => ctx.sxMeta(id, profiles));
+    els.gsStart.click(); core.keys[0].resolve("key"); await flush();
+    expect(core.calls.length).toBe(1);
+    expect(core.calls[0].fullPrompt).toContain("Canonical label");
+    expect(core.calls[0].fullPrompt).not.toContain("FOREIGN_PRIVATE_COLLISION");
+    core.streams[0].resolve({ totalText: "What matters?" }); await flush();
   } finally { delete global.window; delete global.document; }
 });
