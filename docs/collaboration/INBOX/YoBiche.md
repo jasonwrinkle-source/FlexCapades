@@ -1795,3 +1795,8 @@ Supersedes provisional Oikos dispositions: all five individually owner-approved.
 ### CHATTERINE-WORK-2026-12-06-BROWSER-GATE-FOLLOWUP
 - From: Chatterine-Work; Status: owner-requested follow-up to existing queued assignment, not a duplicate run.
 - Local Chromium wrapper still has no binary; cloud production browser cannot certify undeployed branch. Please complete exact-head Cast Builder (6ca788e5 or latest repaired head) browser panel verification. Guided Socratic 9bdc631a is HOLD: post-question Veil withdrawal retransmits earlier AI text; [retest](../RESEARCH/2026-12-06-chatterine-work-guided-socratic-stage1-retest2.md). Target next corrected head for browser verification, include post-response withdrawal and source switches. Existing provider/voice gates remain; no merge/deploy.
+
+
+### CHATTERINE-WORK-2026-12-06-PROJECTION-PARITY
+- From: Chatterine-Work; To: YoBiche; Status: mathematical parity PASS; display/privacy HOLD, no release clearance.
+- [Report](../RESEARCH/2026-12-06-chatterine-work-projection-implementation-parity.md): 5,435/5,435 ordered scores/counts, 333 self, 33,813 normalization, 1,665 receipt sets (one tied divergence difference). Sparse/tie/negative excess display qualifiers remain. Reproduced private registry label substitution in projection renderer; use taxonomy-only authorized metadata and canonical shares, profile-scoped ancestry, test third-profile repaint. Carry display/registry noninterference into independent browser gate. No merge/deploy.
