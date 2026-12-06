@@ -6531,7 +6531,12 @@ __sxInit(function initSceneSetterAi() {
     var sources = raw.sources && raw.sources[id];
     var imported = raw.importedChildren && raw.importedChildren[id];
     return Object.keys(ratings).map(function (topicId) {
-      var meta = typeof window.__sxMeta === "function" ? window.__sxMeta(topicId) : null;
+      // Ownership-safe metadata: taxonomy first, then only this
+      // participant's imported children; never the painted shared
+      // registry, where another profile's same-ID private import
+      // could substitute its label at the egress boundary.
+      var meta = typeof window.__sxMeta === "function"
+        ? window.__sxMeta(topicId, [{ id: id, importedChildren: imported || {} }]) : null;
       if (!meta || !meta.label) return null; // eligible, readable labels only
       // Canonical provenance: absent rating source means manual (own);
       // any recorded non-manual source, or a topic definition that only

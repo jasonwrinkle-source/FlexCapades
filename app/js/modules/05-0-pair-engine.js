@@ -571,10 +571,10 @@
             list.forEach(rec => {
                 (rec.limiters || []).forEach(lm => {
                     if ("topic" === lm.scope) return void blocks.push(`<div class="sx-row"><div class="sx-row-top"><strong>${sxEscapeHtmlText(rec.label)}</strong><span class="sx-badge is-limit">limit, ${sxEscapeHtmlText(lm.name)}</span></div></div>`);
-                    const meta = (typeof sxNodeRecord === "function") ? sxNodeRecord(rec.id) : (sxNodeRegistry[rec.id] || sxNodeById(rec.id) || null);
+                    const meta = (typeof sxNodeById === "function") ? sxNodeById(rec.id) : null;
                     let gname = rec.branch;
                     if ("category" !== lm.scope && meta && meta.parentId) {
-                        const parentRec = (typeof sxNodeRecord === "function") ? sxNodeRecord(meta.parentId) : (sxNodeRegistry[meta.parentId] || null);
+                        const parentRec = (typeof sxNodeById === "function") ? sxNodeById(meta.parentId) : null;
                         if (parentRec && parentRec.label) gname = parentRec.label;
                     }
                     const key = `${lm.scope}|${lm.name}|${gname}`;

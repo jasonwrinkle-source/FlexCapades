@@ -384,7 +384,7 @@
         let sxShareCache = null;
         function sxTopicShares() {
             if (sxShareCache) return sxShareCache;
-            const ids = sxAllTopicIds(), metas = ids.map(id => sxMeta(id, null)), byBranch = new Map;
+            const ids = sxAllTopicIds(), metas = ids.map(id => sxMeta(id, [])), byBranch = new Map; // taxonomy-only shares: painted registry/imports never move weights
             ids.forEach((id, ix) => { const m = metas[ix]; if (!m) return; if (!byBranch.has(m.branch)) byBranch.set(m.branch, []); byBranch.get(m.branch).push([ id, m ]); });
             const shares = {}, nBranch = Math.max(1, byBranch.size);
             byBranch.forEach(list => {

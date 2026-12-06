@@ -7,7 +7,7 @@
             return structuredClone(e || {});
         }
         function sxNormalizeRating(e, t) {
-            const topicId = t;
+            const topicId = t, profileId = e && e.id, importedChildren = e && e.importedChildren;
             const n = (e.ratings || {})[topicId];
             if ("number" == typeof n) return {
                 give: n,
@@ -45,7 +45,7 @@
                     receptivity: null,
                     receptivityKnown: !1
                 };
-                const shape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(topicId) : null;
+                const shape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(topicId, profileId, importedChildren) : null;
                 const isLineWidget = Boolean(shape && shape.widget === "trilinear-line");
                 const isSingleWidget = Boolean(shape && shape.single);
                 if (hasAdv || hasRec) {
@@ -183,9 +183,9 @@
             const n = val => "limit" === val || "notinterested" === val;
             if (n(sxAnnotationFor(e, t))) return !0;
             const ancestors = (typeof sxNodeAncestorIds === "function")
-                ? sxNodeAncestorIds(t, e?.id)
+                ? sxNodeAncestorIds(t, e?.id, e?.importedChildren)
                 : (() => {
-                    const i = sxNodeRegistry[t] || sxNodeById(t) || (e.importedChildren || {})[t];
+                    const i = sxNodeById(t) || (e.importedChildren || {})[t];
                     return [ i?.parentId, i?.branch ? catId(i.branch) : null ].filter(Boolean);
                 })();
             return ancestors.some(ancId => n(sxAnnotationFor(e, ancId)));
@@ -213,11 +213,19 @@
             return Math.max(lo, Math.min(hi, v));
         }
         function sxMeta(id, profiles) {
-            let m = sxResolveNode(id) || null;
+            // Taxonomy first, then the given profiles' own imported
+            // children in order; with profiles supplied there is no
+            // registry fallback. The shared registry
+            // holds every profile's imports after painting, so it
+            // must never substitute another profile's private
+            // same-ID label/metadata for a canonical topic or for
+            // the first profile's own custom topic.
+            let m = (typeof sxNodeById === "function" ? sxNodeById(id) : null) || null;
             if (!m && profiles) for (let k = 0; k < profiles.length; k++) {
                 const c = (profiles[k].importedChildren || {})[id];
                 if (c) { m = c; break; }
             }
+            if (!m && !profiles) m = sxResolveNode(id) || null;
             if (m && !m.poleReading && typeof window !== "undefined" && window.__SX_POLE_READINGS && window.__SX_POLE_READINGS[id]) {
                 const row = window.__SX_POLE_READINGS[id];
                 m.poleReading = row.reading;
@@ -229,7 +237,7 @@
         function sxAnnoScope(profile, id, meta, value) {
             const a = profile.annotations || {};
             const ancestors = (typeof sxNodeAncestorIds === "function")
-                ? sxNodeAncestorIds(id, profile?.id)
+                ? sxNodeAncestorIds(id, profile?.id, profile?.importedChildren)
                 : [ meta?.parentId, meta?.branch ? catId(meta.branch) : null ].filter(Boolean);
             // Interim unification: Branch Limit beats topic Favorite.
             // If checking "favorite", any ancestor limit strictly overrides and cancels it.
@@ -240,21 +248,21 @@
             if (a[id] === value) return "topic";
             for (const ancId of ancestors) {
                 if (a[ancId] === value) {
-                    const ancRec = (typeof sxNodeRecord === "function") ? sxNodeRecord(ancId, profile?.id) : null;
+                    const ancRec = (typeof sxNodeRecord === "function") ? sxNodeRecord(ancId, profile?.id, profile?.importedChildren) : null;
                     return ancRec?.kind?.toLowerCase() || (isCatId(ancId) ? "category" : "subcategory");
                 }
             }
             return null;
         }
-        function sxFlagScope(store, id, meta) {
+        function sxFlagScope(store, id, meta, profileId, importedChildren) {
             if (!store) return null;
             if (store[id]) return "topic";
             const ancestors = (typeof sxNodeAncestorIds === "function")
-                ? sxNodeAncestorIds(id)
+                ? sxNodeAncestorIds(id, profileId, importedChildren)
                 : [ meta?.parentId, meta?.branch ? catId(meta.branch) : null ].filter(Boolean);
             for (const ancId of ancestors) {
                 if (store[ancId]) {
-                    const ancRec = (typeof sxNodeRecord === "function") ? sxNodeRecord(ancId) : null;
+                    const ancRec = (typeof sxNodeRecord === "function") ? sxNodeRecord(ancId, profileId, importedChildren) : null;
                     return ancRec?.kind?.toLowerCase() || (isCatId(ancId) ? "category" : "subcategory");
                 }
             }
@@ -315,8 +323,8 @@
                 limitScope: sxAnnoScope(profile, id, meta, "limit"),
                 notInterested: Boolean(sxAnnoScope(profile, id, meta, "notinterested")),
                 favorite: Boolean(sxAnnoScope(profile, id, meta, "favorite")),
-                fantasyScope: sxFlagScope(profile.fantasyOnly, id, meta),
-                triedScope: sxFlagScope(profile.alreadyTried, id, meta),
+                fantasyScope: sxFlagScope(profile.fantasyOnly, id, meta, profile?.id, profile?.importedChildren),
+                triedScope: sxFlagScope(profile.alreadyTried, id, meta, profile?.id, profile?.importedChildren),
                 // Owner ruling 2026-12-02: a note alone counts the topic
                 // as rated (Charted's attended gate). Notes live in the
                 // shared tt map, keyed by profile id then topic id.
