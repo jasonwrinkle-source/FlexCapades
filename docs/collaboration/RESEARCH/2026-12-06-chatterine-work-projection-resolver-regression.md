@@ -1,0 +1,16 @@
+# Projection shared resolver regression — 2026-12-06
+Exact code head 8cfe776c8ae120eaf0c483b864f1bdd28eefe944, branch clawdia/projection-display-privacy-2026-12-06, discovered on origin. No merge/deploy. Prior cb1dd46b integration hold is repaired for reported third-profile registry repaint fixture; residual stored snapshot isolation needs work.
+
+Ran supplied archetype-projection test: PASS all groups including actual resolver/ancestor/Veil predicate/renderer, 25 skins, 5,435 pairs, 333 exact self projections, 33,813 normalization records. Veil egress suite PASS. Bundle freshness PASS; app and hosted bootstrap SHA256 identical 80c668e54f7a2aa2e6cfeeaa7921290c76e2660c71ae7a6fa4a4a0c5d35194c4. Taxonomy revision qualifier now asserted by supplied test. No alteration of scoring. Browser remains pending.
+
+## Independent actual widget regression
+The supplied new test exercises real Veil but replaces widget config with a spy for normalization and a stub for rendering. Added [standalone fixture](2026-12-06-chatterine-work-projection-scoped-resolver-fixture.cjs) loading real sxWidgetConfig, sxNormalizeRating, sxResolveNode, sxNodeRecord, sxNodeAncestorIds, sxScoreTopicForVeil and sxTopicPassesVeil in VM. Run from repo root: node docs/collaboration/RESEARCH/2026-12-06-chatterine-work-projection-scoped-resolver-fixture.cjs (copy from main into exact candidate checkout). Synthetic legacy/fallback topic t without direct skin widget config; stored group constituent A has explicit empty importedChildren, fixed advocacy left 80 right 0, threshold 50. Active third profile imports are altered first (no change, PASS). Then a later live import for identity A supplies same-ID t with parent line-parent in skin widget config. Stored group, snapshot, ratings and threshold unchanged.
+
+| Observation | Before | After live A import |
+|--|--|--|
+| Real widget | xy-switchbox | trilinear-line |
+| Score for Veil | null | 80 |
+| Stored group topic passes Veil | false | true |
+| Normalizer polesKnown | true | false |
+
+The saved fixture intentionally asserts invariant behavior and fails on this head. This is a synthetic stored-group fail-open regression, not proof of an actual production private disclosure or a defect in mathematical kernel. Third-profile repaint repair remains confirmed, but release hold remains for snapshot isolation. The trigger is widget config's (importedChildren || {})[e] || (at[t] || {})[e]: explicit empty snapshot falls back to live profile. sxResolveNode similarly falls back entry-by-entry into live at[c] even when an explicit snapshot exists; null/undefined profile IDs can route into unscoped/active lookup when snapshot supplied. Require explicit snapshot (including empty object) to be authoritative for imported metadata; live lookup only when no snapshot supplied and valid profile identity; missing scope fail closed at egress, retain unscoped map UI. Canonical direct widget config still first where available. Add fixtures with missing IDs, stored/live same ID collision, explicit absent snapshot key, stored custom parent chain, canonical direct widget and legacy fallback, actual widget and stance derivation, both directions of predicate movement. Coordinate common helper and callers across Socratic/Cast Builder/projection; no competing repair branch created. Re-run corpus and browser at final corrected head.
