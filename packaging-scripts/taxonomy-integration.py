@@ -201,6 +201,7 @@ def sample_rating_ids(data):
 
 def validate(skins_root, base_ref, strict_source):
     mapping = load_json(MAPPING)
+    record = load_json(RECORD) if RECORD.exists() else {"poles": {}, "pending": {}}
     errors = []
     drift = {}
 
@@ -257,7 +258,7 @@ def validate(skins_root, base_ref, strict_source):
             continue
 
         seen_ids = set()
-        exact = prefix = divergent = 0
+        exact = prefix = divergent = reconciled = 0
         for topic_id, poles in mapping[skin].items():
             topic = topics.get(topic_id)
             if not topic:
@@ -279,12 +280,25 @@ def validate(skins_root, base_ref, strict_source):
                 # per-pole research during reasonList application.
                 if pole_keys and pole_key not in pole_keys and pole_key != "self":
                     errors.append(f"{skin} {topic_id} {pole_key} not a declared pole")
-                expected = expected_reason_list(skin, topic_id, pole_key, mapping)
+                record_key = f"{topic_id}|{pole_key}"
+                if skin == "poliscapades" and record_key in record.get("poles", {}):
+                    expected = record["poles"][record_key]
+                else:
+                    expected = expected_reason_list(skin, topic_id, pole_key, mapping)
                 if research.get("reasonList") != expected:
                     errors.append(f"{skin} {topic_id} {pole_key} reasonList mismatch")
                 for index, reason in enumerate(expected, 1):
                     expected_id = f"R:{topic_id}:{pole_key}#{index}"
-                    if reason.get("id") != expected_id:
+                    if skin == "poliscapades" and record_key in record.get("poles", {}):
+                        # Reconciled poles: preserved IDs keep their numbers,
+                        # added reasons continue the numbering; IDs need not
+                        # be positional, but must be well-formed and unique.
+                        rid = reason.get("id", "")
+                        if not re.fullmatch(
+                            rf"R:{re.escape(topic_id)}:{re.escape(pole_key)}#\d+", rid
+                        ):
+                            errors.append(f"{skin} bad reason id {rid}")
+                    elif reason.get("id") != expected_id:
                         errors.append(f"{skin} bad reason id {reason.get('id')} != {expected_id}")
                     if reason.get("source") != "research":
                         errors.append(f"{skin} {expected_id} source is not research")
@@ -300,18 +314,21 @@ def validate(skins_root, base_ref, strict_source):
                         errors.append(
                             f"{skin} {expected_id} carries non-canonical fields {sorted(reason)}"
                         )
-                    if expected_id in seen_ids:
-                        errors.append(f"duplicate reason id {expected_id}")
-                    seen_ids.add(expected_id)
+                    if reason.get("id") in seen_ids:
+                        errors.append(f"duplicate reason id {reason.get('id')}")
+                    seen_ids.add(reason.get("id"))
                 current = research.get("reasons", "")
                 texts = [reason["text"] for reason in expected]
-                if current == "; ".join(texts):
+                if skin == "poliscapades" and record_key in record.get("poles", {}):
+                    reconciled += 1
+                elif current == "; ".join(texts):
                     exact += 1
                 elif texts and current.startswith(texts[0]):
                     prefix += 1
                 else:
                     divergent += 1
-        drift[skin] = {"exact": exact, "enriched_prefix": prefix, "divergent": divergent}
+        drift[skin] = {"exact": exact, "enriched_prefix": prefix, "divergent": divergent,
+                        "reconciled": reconciled}
         if strict_source and (prefix or divergent):
             errors.append(f"{skin} strict source-text drift: {drift[skin]}")
 
@@ -328,9 +345,243 @@ def validate(skins_root, base_ref, strict_source):
     return 0
 
 
+SNAPSHOT = ROOT / "docs/collaboration/RESEARCH/2026-12-06-clawdia-reasonlist-freeze-snapshot.json"
+RECORD = ROOT / "docs/collaboration/RESEARCH/2026-12-06-clawdia-reasonlist-reconciliation-record.json"
+GLUE_WORDS = {"", "and", "because"}
+
+
+def pole_reasons_texts(data):
+    """Map (topic_id, pole_key) -> research reasons string."""
+    out = {}
+    for topic_id, topic in topic_index(data).items():
+        research = topic.get("research")
+        if isinstance(research, dict):
+            for pole_key, pole in research.items():
+                if isinstance(pole, dict) and "reasons" in pole:
+                    out[(topic_id, pole_key)] = pole["reasons"]
+    return out
+
+
+def freeze(skins_root):
+    snapshot = {"skins": {}}
+    for skin in REASON_SKINS:
+        paths = copy_paths(skin, skins_root)
+        per_pole = None
+        for path in paths:
+            texts = pole_reasons_texts(load_json(path))
+            if per_pole is None:
+                per_pole = texts
+            elif texts != per_pole:
+                raise SystemExit(f"{skin} production copies disagree on research text: {path}")
+        snapshot["skins"][skin] = {
+            "copies": [str(p) for p in paths],
+            "poles": {
+                f"{tid}|{pk}": hashlib.sha256(text.encode("utf-8")).hexdigest()
+                for (tid, pk), text in sorted(per_pole.items())
+            },
+        }
+        print(f"{skin}: froze {len(per_pole)} poles across {len(paths)} copies")
+    SNAPSHOT.write_text(json.dumps(snapshot, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {SNAPSHOT}")
+
+
+def _norm(text):
+    return text.strip().rstrip(".")
+
+
+def _gap_reasons(gap, is_final_gap):
+    """Segment an added-text gap into new reasons.
+
+    Gaps are the current-text material between preserved old reasons.
+    Pure conjunction glue (", and " between two preserved reasons) yields
+    nothing; semicolon-separated additions yield one reason each; a leading
+    conjunction on an added clause is join glue, not reason text.
+    """
+    pieces = []
+    for piece in gap.split("; "):
+        piece = piece.strip().strip(";, ").strip()
+        changed = True
+        while changed:
+            changed = False
+            for prefix in (", and ", "and ", ", because ", "because ", ", "):
+                if piece.startswith(prefix):
+                    piece = piece[len(prefix):]
+                    changed = True
+        piece = piece.strip().strip(";, ").strip()
+        if piece.lower().rstrip(".") in GLUE_WORDS:
+            continue
+        if piece:
+            pieces.append(piece)
+    return pieces
+
+
+def reconcile_pole(old_list, current):
+    """Return (new_list, added) or None if the pole needs adjudication.
+
+    Preserved reasons keep their exact Stage-1 objects (IDs included).
+    Added material gets fresh IDs continuing the pole's numbering; IDs are
+    never reused and preserved IDs never move to different text.
+    """
+    spans = []
+    pos = 0
+    for reason in old_list:
+        needle = _norm(reason["text"])
+        idx = current.find(needle, pos)
+        if idx < 0:
+            return None
+        spans.append((idx, idx + len(needle)))
+        pos = idx + len(needle)
+    items = []  # ("old", reason) or ("new", text)
+    prev = 0
+    for (start, end), reason in zip(spans, old_list):
+        for text in _gap_reasons(current[prev:start], False):
+            items.append(("new", text))
+        items.append(("old", reason))
+        prev = end
+    for text in _gap_reasons(current[prev:], True):
+        items.append(("new", text))
+    next_index = max(
+        int(r["id"].rsplit("#", 1)[1]) for r in old_list
+    ) + 1 if old_list else 1
+    topic_id = old_list[0]["id"].split(":")[1]
+    pole_key = old_list[0]["id"].split(":")[2].split("#")[0]
+    new_list = []
+    added = []
+    for kind, payload in items:
+        if kind == "old":
+            new_list.append(copy.deepcopy(payload))
+        else:
+            text = payload
+            reason = {
+                "id": f"R:{topic_id}:{pole_key}#{next_index}",
+                "text": text,
+                "source": "research",
+            }
+            next_index += 1
+            new_list.append(reason)
+            added.append(reason)
+    # Non-final reasons carry no trailing period in the Dec-3 convention;
+    # the final reason keeps the current text's exact ending.
+    for i, reason in enumerate(new_list):
+        if reason in added and i != len(new_list) - 1:
+            reason["text"] = reason["text"].rstrip(".")
+    return new_list, added
+
+
+def reconcile(skins_root):
+    if not SNAPSHOT.exists():
+        raise SystemExit("freeze snapshot missing; run freeze first")
+    record = {"poles": {}, "pending": {}, "added": {}}
+    for skin in REASON_SKINS:
+        paths = copy_paths(skin, skins_root)
+        datas = [load_json(p) for p in paths]
+        pending = []
+        added_total = 0
+        for data in datas:
+            topics = topic_index(data)
+            for topic_id, topic in topics.items():
+                research = topic.get("research")
+                if not isinstance(research, dict):
+                    continue
+                for pole_key, pole in research.items():
+                    if not isinstance(pole, dict) or "reasonList" not in pole:
+                        continue
+                    if skin == "sexcapades":
+                        continue  # Sex divergent poles are YoBiche's lane
+                    result = reconcile_pole(pole["reasonList"], pole.get("reasons", ""))
+                    if result is None:
+                        if (topic_id, pole_key) not in pending:
+                            pending.append((topic_id, pole_key))
+                        continue
+                    new_list, added = result
+                    pole["reasonList"] = new_list
+                    key = f"{topic_id}|{pole_key}"
+                    record["poles"][key] = new_list
+                    if added:
+                        record["added"][key] = added
+        if skin == "poliscapades":
+            for data, path in zip(datas, paths):
+                dump_json(path, data)
+            record["pending"][skin] = [f"{t}|{p}" for t, p in pending]
+            added_total = sum(len(v) for v in record["added"].values())
+            print(f"poliscapades: reconciled {len(record['poles'])} poles, "
+                  f"added {added_total} reasons, pending {len(pending)} poles")
+        else:
+            # Sex: the 21 substring-unresolvable poles stay as Stage 1 has
+            # them, flagged pending YoBiche's adjudication.
+            sex_pending = []
+            topics = topic_index(datas[0])
+            mapping = load_json(MAPPING)
+            for topic_id, poles in mapping[skin].items():
+                topic = topics.get(topic_id)
+                for pole_key in poles:
+                    pole = topic["research"][pole_key]
+                    if reconcile_pole(pole["reasonList"], pole.get("reasons", "")) is None:
+                        sex_pending.append(f"{topic_id}|{pole_key}")
+            record["pending"][skin] = sex_pending
+            print(f"sexcapades: untouched; {len(sex_pending)} poles pending YoBiche")
+    RECORD.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {RECORD}")
+
+
+def check_links(skins_root):
+    """Hash linkage: research text must match the freeze snapshot, and every
+    reconciled pole's reasonList must cover the frozen text exactly
+    (preserved + added reasons in order, gaps glue-only)."""
+    errors = []
+    snapshot = load_json(SNAPSHOT)
+    record = load_json(RECORD) if RECORD.exists() else {"poles": {}, "pending": {}}
+    for skin in REASON_SKINS:
+        paths = copy_paths(skin, skins_root)
+        data = load_json(paths[0])
+        texts = pole_reasons_texts(data)
+        frozen = snapshot["skins"][skin]["poles"]
+        for key, digest in frozen.items():
+            tid, pk = key.split("|")
+            current = texts.get((tid, pk))
+            if current is None:
+                errors.append(f"{skin} {key} missing")
+            elif hashlib.sha256(current.encode("utf-8")).hexdigest() != digest:
+                errors.append(f"{skin} {key} research text changed since freeze")
+        topics = topic_index(data)
+        for key, expected_list in record.get("poles", {}).items():
+            if skin != "poliscapades":
+                continue
+            tid, pk = key.split("|")
+            pole = topics[tid]["research"][pk]
+            if pole["reasonList"] != expected_list:
+                errors.append(f"{skin} {key} reasonList differs from reconciliation record")
+                continue
+            current = pole.get("reasons", "")
+            pos = 0
+            for reason in expected_list:
+                needle = _norm(reason["text"])
+                idx = current.find(needle, pos)
+                if idx < 0:
+                    errors.append(f"{skin} {key} reason {reason['id']} not in frozen text")
+                    break
+                gap = current[pos:idx]
+                if gap.strip(" ;,.") and gap.strip(" ;,.").lower() not in GLUE_WORDS \
+                        and not all(w in GLUE_WORDS or w.strip(",.;") in GLUE_WORDS
+                                    for w in gap.replace(",", " ").replace(";", " ").split()):
+                    errors.append(f"{skin} {key} uncovered text before {reason['id']}: {gap!r}")
+                    break
+                pos = idx + len(needle)
+            else:
+                tail = current[pos:]
+                if tail.strip(" ;,."):
+                    errors.append(f"{skin} {key} uncovered tail text: {tail!r}")
+    print(json.dumps({"errors": errors}, indent=2))
+    if errors:
+        print(f"FAIL: {len(errors)} hash-linkage errors", file=sys.stderr)
+        return 1
+    print("PASS: freeze hash linkage + reconciled coverage")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("apply", "validate", "rollback"))
+    parser.add_argument("command", choices=("apply", "validate", "rollback", "freeze", "reconcile", "check-links"))
     parser.add_argument("--skins-root", help="path to capades-skins checkout")
     parser.add_argument("--base-ref", default="origin/main")
     parser.add_argument("--strict-source", action="store_true")
@@ -341,7 +592,19 @@ def main():
     if args.command == "rollback":
         rollback(args.skins_root)
         return 0
-    return validate(args.skins_root, args.base_ref, args.strict_source)
+    if args.command == "freeze":
+        freeze(args.skins_root)
+        return 0
+    if args.command == "reconcile":
+        reconcile(args.skins_root)
+        return 0
+    if args.command == "check-links":
+        return check_links(args.skins_root)
+    return validate(
+        args.skins_root,
+        None if args.base_ref == "none" else args.base_ref,
+        args.strict_source,
+    )
 
 
 if __name__ == "__main__":

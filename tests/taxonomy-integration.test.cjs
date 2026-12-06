@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
@@ -24,10 +25,23 @@ for (const phrase of [
   assert.ok(plan.includes(phrase), `plan missing contract phrase: ${phrase}`);
 }
 
+// Reconcile-forward (owner ruling 2026-12-06): the freeze snapshot is the
+// source of truth for research text; the reconciliation record is the
+// source of truth for reconciled reasonLists and pending adjudications.
+const snapshot = JSON.parse(fs.readFileSync(
+  path.join(root, 'docs/collaboration/RESEARCH/2026-12-06-clawdia-reasonlist-freeze-snapshot.json'),
+  'utf8',
+));
+const record = JSON.parse(fs.readFileSync(
+  path.join(root, 'docs/collaboration/RESEARCH/2026-12-06-clawdia-reasonlist-reconciliation-record.json'),
+  'utf8',
+));
+const addedCount = Object.values(record.added).reduce((n, v) => n + v.length, 0);
+
 let totalPoles = 0;
 let totalReasons = 0;
 for (const [skin, poles, reasons] of [
-  ['poliscapades', 333, 708],
+  ['poliscapades', 333, 708 + addedCount],
   ['sexcapades', 730, 1460],
 ]) {
   const data = JSON.parse(fs.readFileSync(path.join(root, `app/data/skins/${skin}.json`), 'utf8'));
@@ -37,8 +51,20 @@ for (const [skin, poles, reasons] of [
   const walk = (node) => {
     if (!node || typeof node !== 'object') return;
     if (node.research && typeof node.research === 'object') {
-      for (const pole of Object.values(node.research)) {
-        if (!pole || !Array.isArray(pole.reasonList)) continue;
+      for (const [poleKey, pole] of Object.entries(node.research)) {
+        if (!pole || typeof pole !== 'object') continue;
+        // Hash linkage: any research-text change without a matching
+        // reasonList reconciliation fails here, because the frozen
+        // per-pole hash no longer matches the live text.
+        if (typeof pole.reasons === 'string' && node.id) {
+          const digest = crypto.createHash('sha256').update(pole.reasons, 'utf8').digest('hex');
+          assert.equal(
+            digest,
+            snapshot.skins[skin].poles[`${node.id}|${poleKey}`],
+            `${skin} ${node.id}|${poleKey} research text changed since freeze`,
+          );
+        }
+        if (!Array.isArray(pole.reasonList)) continue;
         skinPoles += 1;
         for (const reason of pole.reasonList) {
           skinReasons += 1;
@@ -61,14 +87,35 @@ for (const [skin, poles, reasons] of [
   totalReasons += skinReasons;
 }
 assert.equal(totalPoles, 1063);
-assert.equal(totalReasons, 2168);
+assert.equal(totalReasons, 2168 + addedCount);
 
-// Structural validator passes; strict-source remains the documented drift gate.
+// Every Stage-1 reason ID survives reconciliation (version, don't rewrite):
+// added reasons continue the pole's numbering beyond the Stage-1 count.
+for (const [key, list] of Object.entries(record.poles)) {
+  const ids = new Set(list.map((r) => r.id));
+  assert.equal(ids.size, list.length, `${key} duplicate ids after reconcile`);
+  const addedHere = (record.added[key] || []).length;
+  const oldCount = list.length - addedHere;
+  for (const reason of record.added[key] || []) {
+    const n = Number(reason.id.split('#')[1]);
+    assert.ok(n > oldCount, `${reason.id} does not continue Stage-1 numbering`);
+    assert.ok(ids.has(reason.id), `${reason.id} missing from skin reasonList`);
+  }
+}
+
+// Structural validator passes (base-ref invariance is checked in the
+// tooling run against the stage-1 base, not against a moved main).
 execFileSync('python3', [
   'packaging-scripts/taxonomy-integration.py',
   'validate',
   '--base-ref',
-  'origin/main',
+  'none',
+], { cwd: root, stdio: 'pipe' });
+
+// Hash linkage + reconciled coverage, enforced by the tooling.
+execFileSync('python3', [
+  'packaging-scripts/taxonomy-integration.py',
+  'check-links',
 ], { cwd: root, stdio: 'pipe' });
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');
