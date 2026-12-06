@@ -3701,7 +3701,7 @@ var Be = (window.__SX_TABLES||{})["topic-descriptions.Be"], je = (window.__SX_TA
            ids are absent). Rebuilding Ue from the JSON would change widgets. */
 var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108", "t0140", "topic-vampires-gothic", "topic-historical-fantasy", "t0377", "t0378", "t0379", "t0380", "t0382", "t0383", "t0384", "t0317", "t0318", "t0319", "t0320", "t0321", "t0322", "t0323", "t0278", "t0279", "t0280", "t0282", "t0258", "t0361", "t0366", "t0396", "t0397", "t0399", "t0401", "t0402", "t0403", "t0269", "t0048", "t0132", "t0143", "t0144", "t0147", "t0148", "t0195", "t0217", "t0219", "t0228", "t0229", "t0230", "t0232", "t0233", "t0259", "t0290", "t0303" ]);
         function sxWidgetConfig(e, t = sxActiveProfileId(), importedChildren) {
-            const n = (importedChildren || {})[e] || (at[t] || {})[e], i = n && n.parentId || e;
+            const n = void 0 !== importedChildren ? importedChildren && importedChildren[e] : (at[t] || {})[e], i = n && n.parentId || e;
             /* Flexcapades skin registry: the loaded skin's widget configs,
                including Sexcapades, which boots from sexcapades.json.
                Consulted first. */
@@ -4560,11 +4560,13 @@ var LEGACY_NODE_IDS = Object.freeze({
         // and never the registry: it is painted from every profile's
         // imports, so registry-first would let another profile's private
         // same-ID import substitute label/ancestry for this profile.
+        // An explicitly supplied importedChildren snapshot (even {})
+        // is authoritative: never fall back to live same-ID imports.
         // Unscoped calls keep registry-first (map UI). Every module resolves
         // nodes through here (or sxNodeRecord below) instead of copying it.
         function sxResolveNode(id, c, importedChildren) {
             if (!id) return void 0;
-            if (c != null) return sxNodeById(id) || (importedChildren ? importedChildren[id] : void 0) || (typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
+            if (c != null) return sxNodeById(id) || (void 0 !== importedChildren ? importedChildren && importedChildren[id] : typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
             return sxNodeRegistry[id] || sxNodeById(id);
         }
         function sxNodeRecord(id, profileId = sxActiveProfileId(), importedChildren) {
@@ -4587,7 +4589,7 @@ var LEGACY_NODE_IDS = Object.freeze({
         function sxNodeAncestorIds(id, profileId = sxActiveProfileId(), importedChildren) {
             const ancestors = [];
             const seen = new Set([id]);
-            const own = importedChildren || (profileId != null && typeof at !== "undefined" ? at[profileId] : null);
+            const own = void 0 !== importedChildren ? importedChildren : profileId != null && typeof at !== "undefined" ? at[profileId] : null;
             const addChain = startId => {
                 let curr = startId;
                 while (curr && !seen.has(curr)) {
@@ -6318,7 +6320,7 @@ var INTEREST_STOPS = {
                 if (liveIds.length) return liveIds.every(id => sxTopicPassesVeil(topicId, id, new Set(seen)));
                 const stored = Array.isArray(rec.sourceProfiles) ? rec.sourceProfiles.filter(p => p && (p.veilEnabled ?? p.netEnabled)) : [];
                 if (stored.length) return stored.every(p => {
-                    const score = sxScoreTopicForVeil(topicId, p.ratings, p.annotations, p.id, p.importedChildren);
+                    const score = sxScoreTopicForVeil(topicId, p.ratings, p.annotations, p.id, p.importedChildren || {});
                     return null !== score && score >= sxClampVeilThreshold(null != p.veil ? p.veil : p.net);
                 });
                 return !0;
@@ -6346,7 +6348,7 @@ var INTEREST_STOPS = {
                 const liveIds = Array.isArray(i.sourceIds) ? i.sourceIds.filter(id => vt[id]) : [];
                 if (liveIds.length) return liveIds.every(id => sxIsBranchVeilShown(e, id, new Set(seen)));
                 const r = Array.isArray(i.sourceProfiles) ? i.sourceProfiles.filter(p => p && (p.veilEnabled ?? p.netEnabled)) : [];
-                if (r.length) return r.every(p => checkProf(p.ratings, p.annotations, p.importedChildren, null != p.veil ? p.veil : p.net, p.id));
+                if (r.length) return r.every(p => checkProf(p.ratings, p.annotations, p.importedChildren || {}, null != p.veil ? p.veil : p.net, p.id));
                 return !0;
             }
             if (!vht[t]) return !0;
@@ -14832,7 +14834,7 @@ var branchOrderCacheMode = "", branchOrderCacheMap = null;
                     const rec = ft[Mt], ids = rec && "group" === rec.kind && Array.isArray(rec.sourceIds) ? rec.sourceIds.filter(id => vt[id]) : [];
                     if (ids.length) return ids.map(id => [ vt[id], Qe[id], id, at[id] ]);
                     const profs = rec && "group" === rec.kind && Array.isArray(rec.sourceProfiles) ? rec.sourceProfiles.filter(p => p) : [];
-                    return profs.length ? profs.map(p => [ p.ratings, p.annotations, p.id, p.importedChildren ]) : [ [ vt[Mt], Qe[Mt], Mt, at[Mt] ] ];
+                    return profs.length ? profs.map(p => [ p.ratings, p.annotations, p.id, p.importedChildren || {} ]) : [ [ vt[Mt], Qe[Mt], Mt, at[Mt] ] ];
                 })(), hbRated = id => hbSrc.some(([r, a, pid, kids]) => null !== sxScoreTopicForVeil(id, r, a, pid, kids)), hbCtx = hbSrc.some(([r, a, pid, kids]) => {
                     const ks = new Set([ ...Object.keys(r || {}), ...Object.keys(a || {}) ]);
                     for (const k of ks) if (null !== sxScoreTopicForVeil(k, r, a, pid, kids)) return !0;
@@ -32267,7 +32269,7 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
             return structuredClone(e || {});
         }
         function sxNormalizeRating(e, t) {
-            const topicId = t, profileId = e && e.id, importedChildren = e && e.importedChildren;
+            const topicId = t, profileId = e && e.id, importedChildren = e ? e.importedChildren || {} : void 0;
             const n = (e.ratings || {})[topicId];
             if ("number" == typeof n) return {
                 give: n,
@@ -32443,7 +32445,7 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
             const n = val => "limit" === val || "notinterested" === val;
             if (n(sxAnnotationFor(e, t))) return !0;
             const ancestors = (typeof sxNodeAncestorIds === "function")
-                ? sxNodeAncestorIds(t, e?.id, e?.importedChildren)
+                ? sxNodeAncestorIds(t, e?.id, e?.importedChildren || {})
                 : (() => {
                     const i = sxNodeById(t) || (e.importedChildren || {})[t];
                     return [ i?.parentId, i?.branch ? catId(i.branch) : null ].filter(Boolean);
@@ -32497,7 +32499,7 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
         function sxAnnoScope(profile, id, meta, value) {
             const a = profile.annotations || {};
             const ancestors = (typeof sxNodeAncestorIds === "function")
-                ? sxNodeAncestorIds(id, profile?.id, profile?.importedChildren)
+                ? sxNodeAncestorIds(id, profile?.id, profile?.importedChildren || {})
                 : [ meta?.parentId, meta?.branch ? catId(meta.branch) : null ].filter(Boolean);
             // Interim unification: Branch Limit beats topic Favorite.
             // If checking "favorite", any ancestor limit strictly overrides and cancels it.
@@ -32508,7 +32510,7 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
             if (a[id] === value) return "topic";
             for (const ancId of ancestors) {
                 if (a[ancId] === value) {
-                    const ancRec = (typeof sxNodeRecord === "function") ? sxNodeRecord(ancId, profile?.id, profile?.importedChildren) : null;
+                    const ancRec = (typeof sxNodeRecord === "function") ? sxNodeRecord(ancId, profile?.id, profile?.importedChildren || {}) : null;
                     return ancRec?.kind?.toLowerCase() || (isCatId(ancId) ? "category" : "subcategory");
                 }
             }
@@ -32583,8 +32585,8 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
                 limitScope: sxAnnoScope(profile, id, meta, "limit"),
                 notInterested: Boolean(sxAnnoScope(profile, id, meta, "notinterested")),
                 favorite: Boolean(sxAnnoScope(profile, id, meta, "favorite")),
-                fantasyScope: sxFlagScope(profile.fantasyOnly, id, meta, profile?.id, profile?.importedChildren),
-                triedScope: sxFlagScope(profile.alreadyTried, id, meta, profile?.id, profile?.importedChildren),
+                fantasyScope: sxFlagScope(profile.fantasyOnly, id, meta, profile?.id, profile?.importedChildren || {}),
+                triedScope: sxFlagScope(profile.alreadyTried, id, meta, profile?.id, profile?.importedChildren || {}),
                 // Owner ruling 2026-12-02: a note alone counts the topic
                 // as rated (Charted's attended gate). Notes live in the
                 // shared tt map, keyed by profile id then topic id.

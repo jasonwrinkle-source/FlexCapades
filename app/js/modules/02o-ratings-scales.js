@@ -440,7 +440,7 @@
                 if (liveIds.length) return liveIds.every(id => sxTopicPassesVeil(topicId, id, new Set(seen)));
                 const stored = Array.isArray(rec.sourceProfiles) ? rec.sourceProfiles.filter(p => p && (p.veilEnabled ?? p.netEnabled)) : [];
                 if (stored.length) return stored.every(p => {
-                    const score = sxScoreTopicForVeil(topicId, p.ratings, p.annotations, p.id, p.importedChildren);
+                    const score = sxScoreTopicForVeil(topicId, p.ratings, p.annotations, p.id, p.importedChildren || {});
                     return null !== score && score >= sxClampVeilThreshold(null != p.veil ? p.veil : p.net);
                 });
                 return !0;
@@ -468,7 +468,7 @@
                 const liveIds = Array.isArray(i.sourceIds) ? i.sourceIds.filter(id => vt[id]) : [];
                 if (liveIds.length) return liveIds.every(id => sxIsBranchVeilShown(e, id, new Set(seen)));
                 const r = Array.isArray(i.sourceProfiles) ? i.sourceProfiles.filter(p => p && (p.veilEnabled ?? p.netEnabled)) : [];
-                if (r.length) return r.every(p => checkProf(p.ratings, p.annotations, p.importedChildren, null != p.veil ? p.veil : p.net, p.id));
+                if (r.length) return r.every(p => checkProf(p.ratings, p.annotations, p.importedChildren || {}, null != p.veil ? p.veil : p.net, p.id));
                 return !0;
             }
             if (!vht[t]) return !0;
