@@ -1,5 +1,5 @@
         // DeKnotter run context (E1): module-scoped state behind the
-        // dedicated driver API at __SEXCAPADES_LAYOUT_API.deknotter. While
+        // dedicated driver API at window.SX.SEXCAPADES_LAYOUT_API.deknotter. While
         // a context is active, deknotter.applyPhase validates every
         // branch/subcategory/kink length override in a phase patch as a
         // ratio against the item's baked base (the same bases the layout
@@ -19,8 +19,8 @@
         // capture a full run receipt: (1) an inert
         // <script type="application/json" id="sx-anneal-report">
         // node holding {runId, pending, finishedAt, report,
-        // dkLog}; (2) window.__sxAnnealReport, the report
-        // snapshot; (3) window.__sxDkLog, the dkLog snapshot
+        // dkLog}; (2) window.SX.sxAnnealReport, the report
+        // snapshot; (3) window.SX.sxDkLog, the dkLog snapshot
         // capped at the last 200 entries; (4) a hidden
         // off-screen <div id="sx-anneal-report-text"> in
         // document.body holding the identical JSON snapshot
@@ -66,8 +66,8 @@
                 } catch (e) {
                     snap.dkLog = [];
                 }
-                window.__sxAnnealReport = snap.report;
-                window.__sxDkLog = snap.dkLog;
+                window.SX.sxAnnealReport = snap.report;
+                window.SX.sxDkLog = snap.dkLog;
                 const snapText = JSON.stringify(snap);
                 let node = document.getElementById("sx-anneal-report");
                 if (!node) {
@@ -97,7 +97,7 @@
                     (document.body || document.documentElement).appendChild(mirror);
                 }
                 mirror.textContent = snapText;
-            } catch (e) { __sxErrLog("02l1-deknotter-clouds:100", e); }
+            } catch (e) { window.SX.sxErrLog("02l1-deknotter-clouds:100", e); }
         }
         // Q1 run observability (Phase Q1): per-phase wall-clock
         // budget for a DeKnotter run context. A single phase may run
@@ -289,11 +289,11 @@
                 dkCtx.lastBeatAt = now;
                 try {
                     ctl.onHeartbeat({ phase: dkCtx.phase, phaseElapsedMs: dkCtx.phaseStartedAt ? now - dkCtx.phaseStartedAt : 0, iterations: dkCtx.iterCount });
-                } catch (e) { __sxErrLog("02l1-deknotter-clouds:292", e); }
+                } catch (e) { window.SX.sxErrLog("02l1-deknotter-clouds:292", e); }
             }
         }
         // Scoped-solve context (Stage 3, T2): module-scoped state behind
-        // __SEXCAPADES_LAYOUT_API.applyScoped, following the dkCtx
+        // window.SX.SEXCAPADES_LAYOUT_API.applyScoped, following the dkCtx
         // precedent above. While a context is active, it is consulted
         // in exactly three places: the post-solve subLen scale in fr()
         // (frozen branches are skipped, so the scale applies only
@@ -476,7 +476,7 @@
                             forceRepaint: !0
                         });
                     } catch (_) {
-                        __sxErrLog("layout-blit-timer", _);
+                        window.SX.sxErrLog("layout-blit-timer", _);
                     }
                     return;
                 }
@@ -485,8 +485,8 @@
                 }, e => {
                     sgInFlight = !1;
                     try {
-                        __sxErrLog("layout-settle-guard", e);
-                    } catch (_) { __sxErrLog("02l1-deknotter-clouds:489", _); }
+                        window.SX.sxErrLog("layout-settle-guard", e);
+                    } catch (_) { window.SX.sxErrLog("02l1-deknotter-clouds:489", _); }
                 });
             }, 2e4);
         }
@@ -518,7 +518,7 @@
                         forceRepaint: !0
                     });
                 } catch (_) {
-                    __sxErrLog("layout-blit-autofit-exit", _);
+                    window.SX.sxErrLog("layout-blit-autofit-exit", _);
                 }
                 return;
             }
@@ -527,14 +527,14 @@
             }, e => {
                 sgInFlight = !1;
                 try {
-                    __sxErrLog("layout-settle-guard", e);
-                } catch (_) { __sxErrLog("02l1-deknotter-clouds:531", _); }
+                    window.SX.sxErrLog("layout-settle-guard", e);
+                } catch (_) { window.SX.sxErrLog("02l1-deknotter-clouds:531", _); }
             });
         }
         function blitStripArtifacts() {
             try {
                 In.querySelectorAll(":scope > .sx-blit-vault, :scope > .sx-blit-raster").forEach(el => el.remove());
-            } catch (_) { __sxErrLog("02l1-deknotter-clouds:537", _); }
+            } catch (_) { window.SX.sxErrLog("02l1-deknotter-clouds:537", _); }
         }
         function blitEndSession() {
             const sess = blitSess;
@@ -596,7 +596,7 @@
         // receipt read post-guard geometry, never mid-guard
         // geometry. Fail-open throughout: any guard failure falls
         // back to the exact legacy settle and logs through
-        // __sxErrLog("layout-settle-guard", e); the settle is never
+        // window.SX.sxErrLog("layout-settle-guard", e); the settle is never
         // lost, delayed indefinitely, or left dangling.
         let sgInFlight = !1, sgHoldBlitStart = !1, sgCaptureSource = "rendered";
         // Every branch name the guard freezes and measures: the same
@@ -634,7 +634,7 @@
         // branch's value alone. The single backend is the shell
         // registry's crossingnumber clouds walk, whose implementation
         // is the native solved-geometry readout (sxCrossingMeasure,
-        // exposed as window.__sxCrossingMeasure; its per-cloud
+        // exposed as window.SX.sxCrossingMeasure; its per-cloud
         // attribution comments stay with that code - F10). errLabel
         // keeps each caller's historical error string verbatim.
         function sxCrossingCloudsReadout(branch, errLabel) {
@@ -763,7 +763,7 @@
                     });
                 }), distrusted ? (sgCaptureSource = "dataset-fallback", scCaptureDeliveredCenters(frozen)) : centers;
             } catch (e) {
-                return __sxErrLog("layout-settle-guard", e), sgCaptureSource = "dataset-fallback", scCaptureDeliveredCenters(frozen);
+                return window.SX.sxErrLog("layout-settle-guard", e), sgCaptureSource = "dataset-fallback", scCaptureDeliveredCenters(frozen);
             }
         }
         // The selective restore centers: the current delivered

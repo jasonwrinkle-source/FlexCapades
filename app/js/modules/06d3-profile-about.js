@@ -82,13 +82,13 @@
         }
         async function sxSendConsentedSurvey(e = "save", t = Go) {
             if ("save" !== e) return;
-            if (!/^(www\.)?sexcapades\.io$|^([^.]+\.)*capades\.io$/.test(location.hostname) && !window.__SX_ALLOW_LOCAL_SURVEY_POST) return;
+            if (!/^(www\.)?sexcapades\.io$|^([^.]+\.)*capades\.io$/.test(location.hostname) && !window.SX.SX_ALLOW_LOCAL_SURVEY_POST) return;
             const consent = window.SexcapadesRuntime.DOM.byId("surveyContributionConsent");
-            if (!consent) __sxErrLog("survey-consent", new Error("The list-view survey consent control (surveyContributionConsent) is absent from the page; the survey send decision comes from the shell consent state instead."));
-            if ("function" === typeof window.__sxSurveyOptedIn) {
-                if (!window.__sxSurveyOptedIn()) return;
+            if (!consent) window.SX.sxErrLog("survey-consent", new Error("The list-view survey consent control (surveyContributionConsent) is absent from the page; the survey send decision comes from the shell consent state instead."));
+            if ("function" === typeof window.SX.sxSurveyOptedIn) {
+                if (!window.SX.sxSurveyOptedIn()) return;
             } else {
-                __sxErrLog("survey-consent", new Error("window.__sxSurveyOptedIn is unavailable; falling back to the list-view consent control read."));
+                window.SX.sxErrLog("survey-consent", new Error("window.SX.sxSurveyOptedIn is unavailable; falling back to the list-view consent control read."));
                 if (!consent || !consent.checked) return;
             }
             const n = t;
@@ -123,7 +123,7 @@
             archEl && (archEl.innerHTML = "");
             gw = "about" === t ? "about" : "edit", Dg.dataset.profileMode = gw, _g.dataset.profileMode = gw,
             Rg.hidden = "about" !== gw, "about" === gw && Hy ? (function(t) {
-                const i = String(nt[t] || "").trim(), a = String(it[t] || "").trim(), r = sxClonePhotoRecords(dt[t])[0], o = sxGlanceBucketsFor(t), s = o.green.length + o.yellow.length + o.red.length, l = sxNormalizeContactRecord(ut[t]), c = sxListContactLinks(l), sxAboutYear = (typeof window !== "undefined" && "function" === typeof window.__SX_SAMPLE_YEAR_BADGE) ? window.__SX_SAMPLE_YEAR_BADGE(t) : "";
+                const i = String(nt[t] || "").trim(), a = String(it[t] || "").trim(), r = sxClonePhotoRecords(dt[t])[0], o = sxGlanceBucketsFor(t), s = o.green.length + o.yellow.length + o.red.length, l = sxNormalizeContactRecord(ut[t]), c = sxListContactLinks(l), sxAboutYear = (typeof window !== "undefined" && "function" === typeof window.SX.SX_SAMPLE_YEAR_BADGE) ? window.SX.SX_SAMPLE_YEAR_BADGE(t) : "";
                 l.phone && c.unshift({
                     label: "Phone",
                     user: l.phone,
@@ -219,7 +219,7 @@
         function sxArchetypeProjection() {
             const resultsEl = e.byId("profileArchetypeResults");
             if (!resultsEl) return;
-            const engine = window.__SEXCAPADES_SYNC_ENGINE;
+            const engine = window.SX.SEXCAPADES_SYNC_ENGINE;
             const samples = window.SEXCAPADES_SAMPLE_PROFILES;
             if (!engine || !engine.profileById) {
                 resultsEl.innerHTML = `<p class="profile-archetype-note">The match engine is not available right now — try again after the map finishes loading.</p>`;
@@ -350,11 +350,11 @@
         // sample loader's validity check (name + count + noFlash) passes
         // exactly like a built-in sample. A profile with no ratings
         // cannot be a sample - there is nothing to load back.
-        function sxLocalSampleSkin() { return window.__SX_ACTIVE_SKIN || "sexcapades"; }
+        function sxLocalSampleSkin() { return window.SX.SX_ACTIVE_SKIN || "sexcapades"; }
         function sxLocalSampleBtn() { return e.byId("addLocalSampleBtn"); }
         function sxLocalSampleExists(name) {
             try {
-                var api = window.__SX_LOCAL_SAMPLES;
+                var api = window.SX.SX_LOCAL_SAMPLES;
                 if (!api || typeof api.list !== "function") return false;
                 var list = api.list(sxLocalSampleSkin()) || {};
                 var want = String(name || "").trim().toLowerCase();
@@ -426,7 +426,7 @@
             }
             payload.photos = [];
             payload.noFlash = true;
-            var api = window.__SX_LOCAL_SAMPLES;
+            var api = window.SX.SX_LOCAL_SAMPLES;
             var existingAbout = "";
             try {
                 var list0 = (api && typeof api.list === "function") ? (api.list(sxLocalSampleSkin()) || {}) : {};
@@ -441,7 +441,7 @@
         function sxFinishLocalSampleSave(name, payload, aboutText) {
             var entry = { kind: "sample", name: name, count: Object.keys(payload.ratings).length, payload: payload };
             if (aboutText) entry.about = aboutText;
-            var api = window.__SX_LOCAL_SAMPLES;
+            var api = window.SX.SX_LOCAL_SAMPLES;
             if (!api || typeof api.save !== "function") {
                 sxShowStatusToast("Local samples are not available right now — reload and try again.", { tone: "error", persistent: true });
                 return;
@@ -473,12 +473,12 @@
            api.save (that gate only fires for a brand-new name). */
         function sxCreateRosterFromLoaded() {
             var skin = sxLocalSampleSkin();
-            var api = window.__SX_LOCAL_SAMPLES;
+            var api = window.SX.SX_LOCAL_SAMPLES;
             if (!api || typeof api.list !== "function" || typeof api.save !== "function") {
                 sxShowStatusToast("Local samples are not available right now — reload and try again.", { tone: "error", persistent: true });
                 return;
             }
-            var engine = window.__SEXCAPADES_SYNC_ENGINE;
+            var engine = window.SX.SEXCAPADES_SYNC_ENGINE;
             var loaded = Object.keys(vt).filter(function (id) {
                 var ratings = vt[id];
                 if (!ratings || !Object.keys(ratings).length) return false;
@@ -572,7 +572,7 @@
         }
         function sxFinishRosterFromLoaded(skin, api, loaded, rosterName, oneLiners) {
             var rosterKey = String(rosterName).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "roster";
-            var fr = window.__SX_ROSTER_FREEMIUM;
+            var fr = window.SX.SX_ROSTER_FREEMIUM;
             var currentCount = 0;
             try { currentCount = (fr && typeof fr.count === "function") ? (fr.count(skin, rosterKey) || 0) : 0; } catch (err) { currentCount = 0; }
             var rosterNames = {};
@@ -582,7 +582,7 @@
                     var e = list0[k] || {};
                     if (e.rosterKey === rosterKey) rosterNames[String(e.name || "").trim().toLowerCase()] = true;
                 });
-            } catch (err) { /* roster membership read failed: treat all as new */ __sxErrLog("06d3-profile-about:555", err); }
+            } catch (err) { /* roster membership read failed: treat all as new */ window.SX.sxErrLog("06d3-profile-about:555", err); }
             var savedN = 0, updatedN = 0, blocked = [], failed = [], skipped = [];
             var lastGate = null;
             loaded.forEach(function (p) {
@@ -629,7 +629,7 @@
                     document.body.appendChild(a);
                     a.click();
                     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
-                } catch (err) { /* the roster is saved even if the download fails */ __sxErrLog("06d3-profile-about:602", err); }
+                } catch (err) { /* the roster is saved even if the download fails */ window.SX.sxErrLog("06d3-profile-about:602", err); }
             }
             var parts = [];
             if (savedN) parts.push(savedN + " added");
@@ -641,18 +641,18 @@
             if (failed.length) msg += " " + failed.length + " could not be saved — browser storage may be full.";
             if (skipped.length) msg += " " + skipped.length + " skipped (no ratings).";
             sxShowStatusToast(msg, (blocked.length || failed.length || skipped.length) ? { tone: "error" } : {});
-            try { if (typeof api.refresh === "function") api.refresh(); } catch (err) { /* menu rebuild is best-effort */ __sxErrLog("06d3-profile-about:614", err); }
+            try { if (typeof api.refresh === "function") api.refresh(); } catch (err) { /* menu rebuild is best-effort */ window.SX.sxErrLog("06d3-profile-about:614", err); }
             sxSyncLocalSampleBtn();
             sxMarkLoadedSamples();
         }
         window.sxCreateRosterFromLoaded = sxCreateRosterFromLoaded;
         function sxRemoveLocalSample(key) {
-            var api = window.__SX_LOCAL_SAMPLES;
+            var api = window.SX.SX_LOCAL_SAMPLES;
             if (!api || typeof api.remove !== "function") return;
             /* (a) Removing a roster member is a membership change: if
                the roster is large / grandfathered, it needs an active
                registration window. Removing from a free roster is free. */
-            var frRem = window.__SX_ROSTER_FREEMIUM;
+            var frRem = window.SX.SX_ROSTER_FREEMIUM;
             if (frRem && typeof frRem.gateRemove === "function" && typeof frRem.individualsOf === "function") {
                 try {
                     var listR = (api.list && typeof api.list === "function") ? (api.list(sxLocalSampleSkin()) || {}) : {};
@@ -664,7 +664,7 @@
                             return;
                         }
                     }
-                } catch (err) { /* a gate failure must not block a remove */ __sxErrLog("06d3-profile-about:637", err); }
+                } catch (err) { /* a gate failure must not block a remove */ window.SX.sxErrLog("06d3-profile-about:637", err); }
             }
             var removedName;
             try { removedName = api.remove(sxLocalSampleSkin(), key); } catch (err) { removedName = false; }

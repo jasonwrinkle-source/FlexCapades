@@ -24,9 +24,9 @@
    which fills widgets, samples, scribe, and setter without a category swap.
    The loader is a plain top-level script: it can only see window.* —
    the bundle-side hooks it relies on are the Ge() skin registry
-   (window.__SX_SKIN_WIDGETS), the placard description registry
-   (window.__SX_SKIN_DESCRIPTIONS), and the outline total
-   (window.__SX_SKIN_TOPIC_COUNT). The map vault key does not include
+   (window.SX.SX_SKIN_WIDGETS), the placard description registry
+   (window.SX.SX_SKIN_DESCRIPTIONS), and the outline total
+   (window.SX.SX_SKIN_TOPIC_COUNT). The map vault key does not include
    the skin, so every switch invalidates the vault before re-rendering.
    Popularity/priors are Sexcapades-specific: a loaded skin has none,
    so its branches tie at 0 and fall back to name order. */
@@ -40,8 +40,8 @@
   var aboutOriginalHTML = null; // captured Sexcapades About copy, for restore
 
   /* ---- Skin Loading Lifecycle Gate & Guard (2026-11-21) ----
-     Provides a deterministic lifecycle gate: window.__SX_WHEN_SKIN_READY(cb).
-     - Resolves the boot race where window.__SX_BOOT_SKIN_READY was undefined
+     Provides a deterministic lifecycle gate: window.SX.SX_WHEN_SKIN_READY(cb).
+     - Resolves the boot race where window.SX.SX_BOOT_SKIN_READY was undefined
        for 1-3s before boot resolved; now initialized immediately as a Promise.
      - Callers can pass a callback cb(skinId) and/or await the returned Promise.
      - When a skin is loaded and idle, callbacks execute immediately.
@@ -58,7 +58,7 @@
     bootReadyResolve = resolve;
     bootReadyReject = reject;
   });
-  window.__SX_BOOT_SKIN_READY = bootReadyPromise;
+  window.SX.SX_BOOT_SKIN_READY = bootReadyPromise;
 
   var currentReadyPromise = null;
   var currentResolve = null;
@@ -75,7 +75,7 @@
     isSkinTransitioning = false;
     var resolvedSkin = skinId || activeSkin || "sexcapades";
     activeSkin = resolvedSkin;
-    window.__SX_ACTIVE_SKIN = resolvedSkin;
+    window.SX.SX_ACTIVE_SKIN = resolvedSkin;
     if (bootReadyResolve) {
       bootReadyResolve(resolvedSkin);
       bootReadyResolve = null;
@@ -86,7 +86,7 @@
       currentResolve = null;
     }
     currentReadyPromise = Promise.resolve(resolvedSkin);
-    window.__SX_BOOT_SKIN_READY = currentReadyPromise;
+    window.SX.SX_BOOT_SKIN_READY = currentReadyPromise;
 
     var cbs = skinReadyCallbacks.slice();
     skinReadyCallbacks = [];
@@ -94,7 +94,7 @@
       try {
         cb(resolvedSkin);
       } catch (e) {
-        if (typeof console !== "undefined" && console.error) console.error("[FlexcapadesSkins] error in __SX_WHEN_SKIN_READY callback:", e);
+        if (typeof console !== "undefined" && console.error) console.error("[FlexcapadesSkins] error in window.SX.SX_WHEN_SKIN_READY callback:", e);
       }
     });
   }
@@ -115,7 +115,7 @@
     return p;
   }
 
-  window.__SX_WHEN_SKIN_READY = whenSkinReady;
+  window.SX.SX_WHEN_SKIN_READY = whenSkinReady;
 
   /* Sample profiles live in the skin JSONs (2026-11-16): the loader owns
      window.SEXCAPADES_SAMPLE_PROFILES and mutates it IN PLACE — never

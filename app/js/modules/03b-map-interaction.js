@@ -1,7 +1,7 @@
 /* ---- module: map-interaction (folded from patches.js) ---- */
 
 /* ---- drag-vs-tap disambiguation ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 // A pointerup >10px from its pointerdown suppresses the subsequent click,
 // so panning across the center hub no longer pops the rating dialog.
 (function() {
@@ -24,7 +24,7 @@ __sxInit(function () {
 
 
 /* ---- map-touch-selection-guard ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 // Pixel touch lockup guard: refuse selection / drag / context-menu takeovers
 // that start on the SVG map and clear any selection that already exists.
 (function() {
@@ -36,7 +36,7 @@ __sxInit(function () {
     try {
       var s = window.getSelection && window.getSelection();
       if (s && !s.isCollapsed) s.removeAllRanges();
-    } catch (err) { if (typeof __sxErrLog === "function") __sxErrLog("map-selection-clear", err); }
+    } catch (err) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("map-selection-clear", err); }
   }
   document.addEventListener("selectstart", function(e) { if (inMap(e)) e.preventDefault(); }, true);
   document.addEventListener("dragstart", function(e) { if (inMap(e)) e.preventDefault(); }, true);
@@ -48,7 +48,7 @@ __sxInit(function () {
 
 
 /* ---- map-selection-dim ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 // Branch selection dimming: when a branch is selected (.selected-spoke),
 // dim everything else so the selection stands out.
 (function() {
@@ -93,7 +93,7 @@ __sxInit(function () {
 
 
 /* ---- map detail toggle ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function() {
   function init() {
     var control = document.querySelector(".detail-control");
@@ -107,8 +107,8 @@ __sxInit(function () {
             return;
           }
           buttons.forEach(function(b) { b.setAttribute("aria-pressed", String(b === btn)); });
-          if (typeof window.__SEXCAPADES_SET_MAP_DETAIL === "function") {
-            window.__SEXCAPADES_SET_MAP_DETAIL(btn.getAttribute("data-detail-level"));
+          if (typeof window.SX.SEXCAPADES_SET_MAP_DETAIL === "function") {
+            window.SX.SEXCAPADES_SET_MAP_DETAIL(btn.getAttribute("data-detail-level"));
           }
           close();
         });
@@ -123,7 +123,7 @@ __sxInit(function () {
 
 
 /* ---- relations overlay & routing ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function() {
   "use strict";
   var svg = document.getElementById("mapSvg");
@@ -137,7 +137,7 @@ __sxInit(function () {
   function anchorLinks() {
     var layer = svg.querySelector(".common-overlap-layer");
     if (!layer) return;
-    var scale = (typeof window.__sxLayoutCenterRingScale === "number" && window.__sxLayoutCenterRingScale > 0) ? window.__sxLayoutCenterRingScale : 1;
+    var scale = (typeof window.SX.sxLayoutCenterRingScale === "number" && window.SX.sxLayoutCenterRingScale > 0) ? window.SX.sxLayoutCenterRingScale : 1;
     var arcR = ARC_R_BASE * scale;
     var hits = layer.querySelectorAll(".relation-hit");
     for (var i = 0; i < hits.length; i++) {

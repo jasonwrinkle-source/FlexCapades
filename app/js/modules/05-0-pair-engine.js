@@ -309,7 +309,7 @@
                 try {
                     n.sxMode = sxcv.mode, n.sxHeat = heats.slice(), n.sxVeil = veils.slice();
                 } catch (err) {
-                    __sxErrLog("sx-stamp", err);
+                    window.SX.sxErrLog("sx-stamp", err);
                 }
             })(), (n.isPseudoProfile ? (delete yt[e], sxSyncUnsavedFlag(), sxMarkProfileTab(e)) : sxTouchProfile(e)),
             !0;
@@ -363,10 +363,10 @@
             try {
                 n.sxHeat = heats.slice(), n.sxVeil = veils.slice();
             } catch (err) {
-                __sxErrLog("sx-stamp-live", err);
+                window.SX.sxErrLog("sx-stamp-live", err);
             }
-            try { typeof sxKvHeat === "function" && sxKvHeat(gId); } catch (_) { __sxErrLog("05-0-pair-engine:368", _); }
-            try { window.SexcapadesEngine?.Map?.invalidateVault(gId); } catch (_) { __sxErrLog("05-0-pair-engine:369", _); }
+            try { typeof sxKvHeat === "function" && sxKvHeat(gId); } catch (_) { window.SX.sxErrLog("05-0-pair-engine:368", _); }
+            try { window.SexcapadesEngine?.Map?.invalidateVault(gId); } catch (_) { window.SX.sxErrLog("05-0-pair-engine:369", _); }
         }
         function sxGroupDependsOn(gId, targetId, seen) {
             if (!gId || !targetId) return !1;
@@ -453,9 +453,9 @@
                 p && p.heat && "object" == typeof p.heat && (sxcv.heat = p.heat);
                 p && p.groupHeat && "object" == typeof p.groupHeat && (sxcv.groupHeat = p.groupHeat);
             }
-        } catch (err) { __sxErrLog("sxcv-load", err); }
+        } catch (err) { window.SX.sxErrLog("sxcv-load", err); }
         function sxcvSave() {
-            try { sessionStorage.setItem(SXCV_KEY, JSON.stringify({ heat: sxcv.heat, groupHeat: sxcv.groupHeat })); } catch (err) { __sxErrLog("sxcv-save", err); }
+            try { sessionStorage.setItem(SXCV_KEY, JSON.stringify({ heat: sxcv.heat, groupHeat: sxcv.groupHeat })); } catch (err) { window.SX.sxErrLog("sxcv-save", err); }
         }
         function sxHeatFor(key) {
             const v = Number(sxcv.heat[key]);

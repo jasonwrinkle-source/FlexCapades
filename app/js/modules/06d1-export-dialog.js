@@ -395,7 +395,7 @@
                 return n.length >= 2 ? n : [];
             }();
             if (t.length < 2) return;
-            const i = sxSceneNegotiationData(t), a = e.byId("negotiationPanel"), r = sxSceneCastPrefs(t), isMod = sxSetterIsModeration(), mod = isMod ? sxSetterModerationData(t) : null, setterSpec = window.__SX_SETTER || null, skinKey = String((window.__SX_ACTIVE_SKIN || "sexcapades") + ":" + (isMod ? "mod" : "play")), partKey = t.join(",");
+            const i = sxSceneNegotiationData(t), a = e.byId("negotiationPanel"), r = sxSceneCastPrefs(t), isMod = sxSetterIsModeration(), mod = isMod ? sxSetterModerationData(t) : null, setterSpec = window.SX.SX_SETTER || null, skinKey = String((window.SX.SX_ACTIVE_SKIN || "sexcapades") + ":" + (isMod ? "mod" : "play")), partKey = t.join(",");
             e.byId("negotiationSubtitle").textContent = isMod ? `${i.names.join(" + ")} · ${(setterSpec && setterSpec.panel && setterSpec.panel.subtitleSuffix) || "the ground rules stay in every story guide."}` : `${i.names.join(" + ")} · limits stay out of every play suggestion.`, e.byId("negotiationProfiles").textContent = i.names.join(" + ");
             const reuseExistingPanel = Boolean(a && a.children.length > 0 && ty && ty.dataset.participants === partKey && ty.dataset.setterSkinKey === skinKey);
             if (!reuseExistingPanel) {
@@ -529,7 +529,7 @@
                 });
                 try {
                     Ym.setPointerCapture(e.pointerId);
-                } catch (e) { __sxErrLog("pointer-capture", e); }
+                } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
                 if (2 === Df.size) {
                     const e = [ ...Df.values() ];
                     _f = {
@@ -608,7 +608,7 @@
                 });
                 try {
                     hm.setPointerCapture(e.pointerId);
-                } catch (e) { __sxErrLog("pointer-capture", e); }
+                } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
                 if (2 === ly.size) {
                     const e = [ ...ly.values() ];
                     sy = {
@@ -717,7 +717,7 @@
                 Ey = e.pointerId, vy.classList.add("is-dragging");
                 try {
                     vy.setPointerCapture(e.pointerId);
-                } catch (e) { __sxErrLog("pointer-capture", e); }
+                } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
                 sxSetCropRotation(sxReadCropDialAngle(e), !1), e.preventDefault(), e.stopPropagation();
             }
         }), vy.addEventListener("pointermove", e => {
@@ -758,7 +758,7 @@
             }, my.classList.add("is-dragging");
             try {
                 my.setPointerCapture(e.pointerId);
-            } catch (e) { __sxErrLog("pointer-capture", e); }
+            } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
             e.preventDefault();
         }), my.addEventListener("pointermove", e => {
             $y && $y.pointerId === e.pointerId && Sy && (Sy.cropX = $y.cropX - (e.clientX - $y.startX) / $y.drawWidth,

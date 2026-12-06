@@ -35,7 +35,7 @@
             // with the auto-create select-existing path.
             sxTeardownMatchTabs();
             return vt[o] = {}, Ze[o] = {}, Qe[o] = {}, Je[o] = {}, et[o] = {}, tt[o] = {}, sxNoteShared[o] = {}, at[o] = {}, 
-            gt[o] = {}, mt[o] = {}, wt[o] = a, profileSkins[o] = window.__SX_ACTIVE_SKIN || "sexcapades", rt[o] = [ "couple" ], ot[o] = [ "mixed" ], st[o] = [], 
+            gt[o] = {}, mt[o] = {}, wt[o] = a, profileSkins[o] = window.SX.SX_ACTIVE_SKIN || "sexcapades", rt[o] = [ "couple" ], ot[o] = [ "mixed" ], st[o] = [], 
             lt[o] = "", ct[o] = "", dt[o] = [], ut[o] = {}, pz[o] = "", nt[o] = "", it[o] = "", vpt[o] = 50, 
             vht[o] = !1, ft[o] = {
                 kind: "group",
@@ -79,9 +79,9 @@
         }
         function sxOpenScribeChoice(t, handoff = null) {
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
-            if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
+            if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
             if (!handoff) { const field = e.byId("scribeGuideBrief"); if (field) { field.value = ""; delete field.dataset.origin; } const bd = e.byId("scribeBriefDetails"); if (bd) bd.open = false; }
-            if (typeof window.__sxSyncScribePresentation === "function") window.__sxSyncScribePresentation(!1);
+            if (typeof window.SX.sxSyncScribePresentation === "function") window.SX.sxSyncScribePresentation(!1);
             const i = t[0];
             if (!i || !vt[i]) return;
             scribeCastIds = t.slice(), scribeLeadId = i;
@@ -119,12 +119,12 @@
                 }
             }
             // The panel copy comes from the active skin's `scribe`
-            // section (window.__SX_SCRIBE, set by the loader). The
+            // section (window.SX.SX_SCRIBE, set by the loader). The
             // loader swaps the same strings at boot; this re-applies
             // them on open with the cast's real single/multi form. On a
             // vanilla skin there is no Scene Setter pointer and no
             // Literotica copy - the spec's discussion copy replaces it.
-            if (window.__SX_SET_SCRIBE_PANEL) window.__SX_SET_SCRIBE_PANEL(window.__SX_SCRIBE, a);
+            if (window.SX.SX_SET_SCRIBE_PANEL) window.SX.SX_SET_SCRIBE_PANEL(window.SX.SX_SCRIBE, a);
             else {
                 const o = e.byId("scribeModeDescription"), s = e.byId("scribeChoiceIntro"), d = e.byId("scribePageCountHelp");
                 o && (o.textContent = a ? "Scribe turns your selected profiles into a Literotica-style erotic story featuring all partners’ shared desires and dynamics. For a practical play checklist and negotiation guide, use Scene Setter." : "One profile creates a Literotica-style erotic story for fantasy and enjoyment—not a real-world plan. For a practical play checklist and negotiation guide, use Scene Setter."),
@@ -180,7 +180,7 @@
                 cb.type="checkbox"; cb.value=x.id; label.style.display="block"; label.append(cb,document.createTextNode(" "+x.label)); scope.append(label);
             });
         }
-        window.__sxSendGuideToScribe = function(ids, text, origin, operation, encounter) {
+        window.SX.sxSendGuideToScribe = function(ids, text, origin, operation, encounter) {
             const t = (Array.isArray(ids) ? ids : []).filter(e => vt[e]);
             if (!t.length || !String(text || "").trim()) return !1;
             const ta = e.byId("scribeGuideBrief");
@@ -278,7 +278,7 @@
                     let t = null;
                     try {
                         t = l.inverse();
-                    } catch (e) { __sxErrLog("matrix-inverse", e); }
+                    } catch (e) { window.SX.sxErrLog("matrix-inverse", e); }
                     t && In.querySelectorAll("path,text,circle,ellipse,rect,line,polyline,polygon,use").forEach(e => {
                         if (e.matches(i) || __sxClosestAction(e, "hiddenState") || __sxClosestAction(e, i)) return;
                         const n = getComputedStyle(e), l = Number(n.opacity);
@@ -290,7 +290,7 @@
                                 const n = new DOMPoint(e, t).matrixTransform(l);
                                 a = Math.min(a, n.x), r = Math.min(r, n.y), o = Math.max(o, n.x), s = Math.max(s, n.y);
                             });
-                        } catch (e) { __sxErrLog("app", e); }
+                        } catch (e) { window.SX.sxErrLog("app", e); }
                     });
                 }
                 if (!Number.isFinite(a) || !Number.isFinite(r) || !Number.isFinite(o) || !Number.isFinite(s) || o <= a || s <= r) try {
@@ -321,7 +321,7 @@
                     var t = I.getPropertyValue(e).trim();
                     t && (P += e + ":" + t + ";");
                 }), P += "}", M.textContent = P, A.insertBefore(M, A.firstChild);
-            } catch (e) { __sxErrLog("svg-style-inject", e); }
+            } catch (e) { window.SX.sxErrLog("svg-style-inject", e); }
             A.insertBefore(C, A.firstChild), A.setAttribute("xmlns", "http://www.w3.org/2000/svg"), 
             A.setAttribute("viewBox", $), A.setAttribute("preserveAspectRatio", "xMidYMid meet"), 
             A.setAttribute("width", String(k)), A.setAttribute("height", String(x)), A.style.background = "transparent" === i.background ? "transparent" : "white" === i.background ? "#ffffff" : "#151816";
@@ -536,7 +536,7 @@
                         var a = n.allowedIds instanceof Set ? n.allowedIds : new Set(n.allowedIds || []), r = sxSerializeExportPayload(n.profileId, a, Boolean(n.includeProfileInfo), "", Boolean(n.blind)), o = JSON.stringify(r), s = btoa(unescape(encodeURIComponent(o)));
                         i = i.replace(/<svg([^>]*)>/, "<svg$1>\x3c!--sexcapades-profile:" + s + "--\x3e");
                     }
-                } catch (e) { __sxErrLog("svg-embed", e); }
+                } catch (e) { window.SX.sxErrLog("svg-embed", e); }
                 n.svgMarkup = i, n.svgFilename = String(t || "Sexcapades-export").replace(/\.png$/i, "") + ".svg", 
                 n.pdfFilename = String(t || "Sexcapades-export").replace(/\.png$/i, "") + ".pdf", 
                 window.lastExportSvgMarkup = null;
@@ -548,7 +548,7 @@
         // edit it after generation, so every read goes through this
         // getter; scribePromptCache is only the fallback. The build
         // and the dialog prep keep the two in sync at write points.
-        window.__sxPrivateIndabaInput = function() {
+        window.SX.sxPrivateIndabaInput = function() {
             if (!scribePrivateScope || !sxScribeIsDiscussion() || scribeCastIds.length !== 1 || scribeCastIds[0] !== scribePrivateScope.profileId) return null;
             return {profileName:sxCastNameText(scribePrivateScope.profileId),
                 notes:sxPrivateEncounterNotes(scribePrivateScope.profileId, scribePrivateScope.topicIds)};
@@ -639,7 +639,7 @@
                 const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]), sxSharedData = sxSharedIds.length ? sxScribeMatchData(sxSharedIds, 1 === sxSharedIds.length) : null;
                 const o = "porn" === scribeMode, s = e.byId("scribeTitle"), l = e.byId("scribeModeSummary");
                 if (s) s.textContent = o ? (sxScribeIsDiscussion() ? "Scribe — Discussion" : "Scribe — Story") : "Scribe — Story Guide";
-                if (l) l.textContent = o ? (sxScribeIsDiscussion() && window.__SX_SCRIBE && window.__SX_SCRIBE.panel && window.__SX_SCRIBE.panel.summary ? window.__SX_SCRIBE.panel.summary : "Fictional storytelling for enjoyment and fantasy — not a real-world plan.") : "Practical coordination guidance for real-world use — not fiction; confirm every activity together.";
+                if (l) l.textContent = o ? (sxScribeIsDiscussion() && window.SX.SX_SCRIBE && window.SX.SX_SCRIBE.panel && window.SX.SX_SCRIBE.panel.summary ? window.SX.SX_SCRIBE.panel.summary : "Fictional storytelling for enjoyment and fantasy — not a real-world plan.") : "Practical coordination guidance for real-world use — not fiction; confirm every activity together.";
                 sxNovelAiFields = null;
                 sxPrepScribeDialog(sxSharedData, !0);
                 sxBuildScribePrompt(sxSharedData);
@@ -666,10 +666,10 @@
                 if (genBtn) genBtn.textContent = "Prompt";
                 const briefEl = e.byId("sceneBrief");
                 if (briefEl && !briefEl.hidden) {
-                    try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("05-compatibility:583", _); }
+                    try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { window.SX.sxErrLog("05-compatibility:583", _); }
                 }
             }("porn", sxScribeIsDiscussion() ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok"));
-        }), e.byId("scribeExplicitness") && e.byId("scribeExplicitness").addEventListener("input", t => { const n = Math.min(5, Math.max(1, Number(t.currentTarget.value) || 4)), i = e.byId("scribeExplicitnessLabel"), lv = window.__SX_SCRIBE && window.__SX_SCRIBE.explicitness && window.__SX_SCRIBE.explicitness.levels ? window.__SX_SCRIBE.explicitness.levels : [ "Tame", "Suggestive", "Explicit", "Uninhibited", "Extreme" ]; i && (i.textContent = `${n} · ${lv[n - 1] || ""}`); }), e.byId("scribePageCount") && e.byId("scribePageCount").addEventListener("input", e => e.currentTarget.setCustomValidity("")),
+        }), e.byId("scribeExplicitness") && e.byId("scribeExplicitness").addEventListener("input", t => { const n = Math.min(5, Math.max(1, Number(t.currentTarget.value) || 4)), i = e.byId("scribeExplicitnessLabel"), lv = window.SX.SX_SCRIBE && window.SX.SX_SCRIBE.explicitness && window.SX.SX_SCRIBE.explicitness.levels ? window.SX.SX_SCRIBE.explicitness.levels : [ "Tame", "Suggestive", "Explicit", "Uninhibited", "Extreme" ]; i && (i.textContent = `${n} · ${lv[n - 1] || ""}`); }), e.byId("scribePageCount") && e.byId("scribePageCount").addEventListener("input", e => e.currentTarget.setCustomValidity("")),
         document.querySelectorAll('input[name="scribeOperation"]').forEach(r => {
             r.addEventListener("change", () => {
                 if (r.checked) {
@@ -717,12 +717,12 @@
                     }
                 }
             }
-            window.__sxSyncScribePresentation = syncPresentation;
+            window.SX.sxSyncScribePresentation = syncPresentation;
             document.querySelectorAll('input[name="scribePresentation"]').forEach(r => {
                 r.addEventListener("change", () => {
                     if (!r.checked) return;
                     const isDramatized = "dramatized" === r.value;
-                    try { localStorage.setItem("sx_scribe_labelled_output", isDramatized ? "1" : "0"); } catch (_) { __sxErrLog("05-compatibility:presentation-save", _); }
+                    try { localStorage.setItem("sx_scribe_labelled_output", isDramatized ? "1" : "0"); } catch (_) { window.SX.sxErrLog("05-compatibility:presentation-save", _); }
                     syncPresentation(!0);
                 });
             });
@@ -748,7 +748,7 @@
         }), e.byId("downloadScenePrompt") && e.byId("downloadScenePrompt").addEventListener("click", function() {
             const n = e.byId("scenePromptText"), i = e.byId("sceneDownloadStatus"), a = currentScribePrompt();
             if (!a) return void (i.textContent = "Generate a prompt first.");
-            const r = sxFilenameSlug((scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]).map(e => wt[e]).join("-"), "profile"), o = sxScribeIsDiscussion() ? "discussion-prompt" : "porn" === scribeMode ? "story-prompt" : "story-guide-prompt", skinPrefix = window.__SX_ACTIVE_SKIN ? window.__SX_ACTIVE_SKIN.charAt(0).toUpperCase() + window.__SX_ACTIVE_SKIN.slice(1) : "Sexcapades", s = new Blob([ a + "\n" ], {
+            const r = sxFilenameSlug((scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]).map(e => wt[e]).join("-"), "profile"), o = sxScribeIsDiscussion() ? "discussion-prompt" : "porn" === scribeMode ? "story-prompt" : "story-guide-prompt", skinPrefix = window.SX.SX_ACTIVE_SKIN ? window.SX.SX_ACTIVE_SKIN.charAt(0).toUpperCase() + window.SX.SX_ACTIVE_SKIN.slice(1) : "Sexcapades", s = new Blob([ a + "\n" ], {
                 type: "text/plain;charset=utf-8"
             }), l = URL.createObjectURL(s), c = document.createElement("a");
             c.href = l, c.download = `${skinPrefix}-${r}-${o}.txt`, c.hidden = !0, document.body.appendChild(c), 
@@ -810,7 +810,7 @@
             try {
                 navigator.clipboard && navigator.clipboard.writeText && (await navigator.clipboard.writeText(e), 
                 n = !0);
-            } catch (e) { __sxErrLog("clipboard", e); }
+            } catch (e) { window.SX.sxErrLog("clipboard", e); }
             if (!n) {
                 const i = t || document.createElement("textarea"), a = !t;
                 a && (i.value = e, i.style.position = "fixed", i.style.opacity = "0", document.body.appendChild(i));
@@ -831,7 +831,7 @@
             e.all("[data-copy-novelai]").forEach(e => e.textContent = "Copy"), t.textContent = s ? "Copied" : "Retry";
         }));
         function sxOpenerUrl() {
-            const prefix = window.__SX_SKIN_PREFIX || (typeof window.__sxGetSkin === "function" ? window.__sxGetSkin() : null) || "sex";
+            const prefix = window.SX.SX_SKIN_PREFIX || (typeof window.SX.sxGetSkin === "function" ? window.SX.sxGetSkin() : null) || "sex";
             return "https://" + prefix + ".capades.io";
         }
         const Su = [ `Found this comparison tool. Want to compare hypermaps?`, `I mapped my stances on this thing. Dying to see how we overlap — compare hypermaps?`, `Ever wondered where our views line up with someone else’s? Compare hypermaps?`, `I put my whole map together. Compare hypermaps? Let’s see what happens:`, `This site maps stances and compares them with a partner’s. Compare hypermaps?`, `What if you could see exactly where your views overlap with someone? Compare hypermaps?`, `I wonder how compatible we really are… compare hypermaps? Let’s find out:`, `Map your views, compare with mine. Compare hypermaps?` ];

@@ -33,7 +33,7 @@
         function sxCaptureSvgPointer(e) {
             try {
                 Cn.setPointerCapture(e);
-            } catch (e) { __sxErrLog("pointer-capture", e); }
+            } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
         }
         function sxClearCenterHold() {
             _p && (t.clear(_p), _p = null);
@@ -110,7 +110,7 @@
             if (!(sxFitScaleCache > 0)) try {
                 const f = sxFitFrame();
                 if (f && f.scale > 0) sxFitScaleCache = f.scale;
-            } catch (e) { __sxErrLog("06-0-viewport-camera:113", e); }
+            } catch (e) { window.SX.sxErrLog("06-0-viewport-camera:113", e); }
             return sxFitScaleCache > 0 ? $p / sxFitScaleCache : 1;
         };
         window.sxMapZoomAllowsWidgets = function() {
@@ -209,7 +209,7 @@
             try {
                 blitCameraHook();
             } catch (_) {
-                __sxErrLog("layout-blit-camera", _);
+                window.SX.sxErrLog("layout-blit-camera", _);
             }
         }
         function sxStopViewportCamera() {
@@ -316,7 +316,7 @@
                         const b = e.getBBox();
                         if (!Number.isFinite(b.x) || !Number.isFinite(b.y) || b.width <= 0 || b.height <= 0) return;
                         n++, x = Math.min(x, b.x), y = Math.min(y, b.y), r = Math.max(r, b.x + b.width), o = Math.max(o, b.y + b.height);
-                    } catch (e) { __sxErrLog("06-0-viewport-camera:319", e); }
+                    } catch (e) { window.SX.sxErrLog("06-0-viewport-camera:319", e); }
                 });
                 return n ? n + ":" + Math.round(x) + "," + Math.round(y) + "," + Math.round(r) + "," + Math.round(o) : null;
             } catch (e) {
@@ -341,7 +341,7 @@
                 try {
                     sxApplyMapFit();
                 } catch (e) {
-                    __sxErrLog("app", e);
+                    window.SX.sxErrLog("app", e);
                 } finally {
                     fitSettleActive = !1;
                 }
@@ -367,7 +367,7 @@
             try {
                 sxApplyMapFit();
             } catch (e) {
-                __sxErrLog("app", e);
+                window.SX.sxErrLog("app", e);
             } finally {
                 fitSettleActive = !1;
             }
@@ -385,7 +385,7 @@
                     const t = e.getBBox();
                     if (!Number.isFinite(t.x) || !Number.isFinite(t.y) || t.width <= 0 || t.height <= 0) return;
                     i = Math.min(i, t.x), a = Math.min(a, t.y), r = Math.max(r, t.x + t.width), o = Math.max(o, t.y + t.height);
-                } catch (e) { __sxErrLog("app", e); }
+                } catch (e) { window.SX.sxErrLog("app", e); }
             }, l = sxComparisonActive() ? sxScoringProfileIds() : Mt && vt[Mt] ? [ Mt ] : [], c = l.length ? l.every(e => 0 === Object.keys(vt[e] || {}).length) : 0 === Object.keys(At).length;
             (In.querySelectorAll(".node-group:not(.is-hidden)").forEach(s), s(In.querySelector(".center-glance-rings")));
             /* Fit framing (Build 2026-10-17_2026): fit against the REAL visible region — the viewBox is square (3200x3200) but the map card usually is not, so the visible span in world units grows along the card's long axis; the old square assumption fitted wide maps as if the screen were only as wide as it is tall, leaving the map small with the center node dominating. Tighter padding/margin, and one shared scale cap for rated and unrated profiles (the unrated cap of 1 no longer holds the full map back). The Fit button and every opening/profile-change view call this same function, so both frame the full map the same way. Build 2026-10-18_0343: the rated-profile branch (category node groups only, looser padding, .12 scale floor) could open noticeably zoomed-in with outer topics off-screen, so framing now always accumulates every visible node group and uses the tighter padding and a 1e-9 floor for every profile. */
@@ -430,11 +430,11 @@
                     clearTimeout(fitSettleTimer);
                     fitSettleTimer = 0;
                 }
-            } catch (_) { __sxErrLog("06-0-viewport-camera:433", _); }
+            } catch (_) { window.SX.sxErrLog("06-0-viewport-camera:433", _); }
             const i = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
-                      Boolean(window.__sxNoCameraAnim) ||
-                      Boolean(window.__SEXCAPADES_LAYOUT_API && window.__SEXCAPADES_LAYOUT_API.deknotter && window.__SEXCAPADES_LAYOUT_API.deknotter.active && window.__SEXCAPADES_LAYOUT_API.deknotter.active()) ||
-                      Boolean(window.__sxAnnealRunning) ||
+                      Boolean(window.SX.sxNoCameraAnim) ||
+                      Boolean(window.SX.SEXCAPADES_LAYOUT_API && window.SX.SEXCAPADES_LAYOUT_API.deknotter && window.SX.SEXCAPADES_LAYOUT_API.deknotter.active && window.SX.SEXCAPADES_LAYOUT_API.deknotter.active()) ||
+                      Boolean(window.SX.sxAnnealRunning) ||
                       Boolean(typeof deknotterRunning !== "undefined" && deknotterRunning);
             if (!Bt || i) {
                 sxCancelZoomFrame(), sxCancelPoseTween(), $p = e, Ep = t, Ap = n, sxRestViewportCamera();
@@ -467,21 +467,21 @@
                     Ap = n;
                     noteFitUserCamera();
                     sxSettleViewportCamera();
-                    if (window.__sxZoomFromNavigation) {
-                        window.__sxZoomFromNavigation = false;
+                    if (window.SX.sxZoomFromNavigation) {
+                        window.SX.sxZoomFromNavigation = false;
                         if (typeof clearSpokeSelection === "function") clearSpokeSelection();
                     }
                 }
             };
             Xp = requestAnimationFrame(l);
         }
-        window.__sxStopFocusZoom = () => {
+        window.SX.sxStopFocusZoom = () => {
             if (Xp) cancelAnimationFrame(Xp), Xp = 0;
             Cn && Cn.classList.remove("is-camera-moving");
         };
-        window.__sxCancelNodeTap = () => {
+        window.SX.sxCancelNodeTap = () => {
             if (sxPendingNodeTapTimer) {
-                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-0-viewport-camera:484", _); }
+                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { window.SX.sxErrLog("06-0-viewport-camera:484", _); }
                 sxPendingNodeTapTimer = null;
             }
             sxLastDoubleTime = performance.now();
@@ -636,15 +636,15 @@
                     window.sxPaintPromise.then(() => requestAnimationFrame(() => sxFrameNodeInCamera(cat ? cat.id : sid, branchName)));
                     return;
                 }
-                if (!window.__thRetry || window.__thRetry < 8) {
-                    window.__thRetry = (window.__thRetry || 0) + 1;
+                if (!window.SX.thRetry || window.SX.thRetry < 8) {
+                    window.SX.thRetry = (window.SX.thRetry || 0) + 1;
                     requestAnimationFrame(() => requestAnimationFrame(() => {
                         sxFrameNodeInCamera(cat ? cat.id : sid, branchName);
                     }));
                     return;
                 }
             }
-            window.__thRetry = 0;
+            window.SX.thRetry = 0;
 
             // Anchor center coordinates (hub point where spokes originate)
             let anchorX = anchorEl ? Number(anchorEl.dataset.layoutX) : NaN;
@@ -656,7 +656,7 @@
                         const b = icon.getBBox();
                         anchorX = b.x + b.width / 2;
                         anchorY = b.y + b.height / 2;
-                    } catch (_) { __sxErrLog("06-0-viewport-camera:659", _); }
+                    } catch (_) { window.SX.sxErrLog("06-0-viewport-camera:659", _); }
                 }
             }
             if ((!Number.isFinite(anchorX) || !Number.isFinite(anchorY)) && cat) {
@@ -754,9 +754,9 @@
 
             if (branchName) return void sxFocusCategoryCamera(branchName);
         }
-        window.__sxFocusNode = sxFrameNodeInCamera;
-        window.__sxFocusBranch = sxFocusCategoryCamera;
-        window.__sxPanZoomCamera = sxEaseViewportCamera;
+        window.SX.sxFocusNode = sxFrameNodeInCamera;
+        window.SX.sxFocusBranch = sxFocusCategoryCamera;
+        window.SX.sxPanZoomCamera = sxEaseViewportCamera;
         let Fh = 0, Nh = 0, _h = 0, Dh = 0, Rh = 0, Oh = !1, Bh = null, jh = null;
         const sxWheelProb = { dir: 0, acc: 0, n: 0, t: 0 };
         function sxHideRatingFlyout() {

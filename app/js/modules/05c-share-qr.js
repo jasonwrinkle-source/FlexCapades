@@ -41,11 +41,14 @@
                 persistent: !0
             });
             try {
+                /* A2: share-link parsing lives in the importer pack;
+                   await it instead of assuming it is already here. */
+                await window.SX.sxLoadImporters();
                 sxMergeAsProfile(yx.parse("share-link", e[1]), {
                     source: "share-link"
                 });
             } catch (e) {
-                const sxMsg = yx.errorMessage(e, "That share link could not be opened.");
+                const sxMsg = (yx && yx.errorMessage ? yx.errorMessage(e, "That share link could not be opened.") : "That share link could not be opened.");
                 sxShowStatusToast(sxMsg + (/incomplete|not a readable/i.test(sxMsg) ? " Ask for the complete link, or use Export QR codes — the numbered QR sheet holds the complete profile." : ""), {
                     tone: "error",
                     persistent: !0
@@ -583,7 +586,7 @@
                 /* Skin tag (2026-11-17, 2026-11-21): always include the skin
                    name on exported profiles so re-imports and cross-skin
                    import checks know which map this profile is for. */
-                skin: profileSkins[e] || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades",
+                skin: profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades",
                 gender: sxNormalizeGenders(rt[e]),
                 pronouns: String(pz[e] || ""),
                 sexuality: sxNormalizeOrientations(ot[e]),
@@ -671,7 +674,7 @@
                 app: r.app,
                 version: r.version,
                 taxonomyVersion: r.taxonomyVersion,
-                skin: r.skin || profileSkins[e] || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades",
+                skin: r.skin || profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades",
                 topicNames: names,
                 profileName: "Shared profile",
                 ...a ? {
@@ -711,7 +714,7 @@
             h.strokeRect(f, 36, y, y), h.textBaseline = "top", h.fillStyle = "#d7bd55", h.font = `700 25px ${l}`, 
             h.fillText("SYNC CARD · FRONT", 72, 58), h.fillStyle = g, h.font = `700 56px ${l}`, 
             sxDrawWrappedLines(h, o, 72, 98, 760, 62, 2), await c(28, "Building card front", "Creating the scan-to-import code…");
-            const b = "https://" + (window.__SX_SKIN_PREFIX || "sex") + ".capades.io/#app/scan", v = await sxRenderSingleQr(b, 720);
+            const b = "https://" + (window.SX.SX_SKIN_PREFIX || "sex") + ".capades.io/#app/scan", v = await sxRenderSingleQr(b, 720);
             h.fillStyle = "#fff", h.fillRect(76, 236, 748, 748), h.imageSmoothingEnabled = !1, 
             h.drawImage(v, 100, 260, 700, 700), h.imageSmoothingEnabled = !0, h.textAlign = "center", 
             h.fillStyle = g, h.font = `700 32px ${l}`, h.fillText("Scan to import this card", 450, 996), 
@@ -877,8 +880,8 @@
                    The skin short name is the catalog prefix (quest/sex/
                    polis, …), capitalized — NOT sxSkinDownloadPrefix(),
                    which returns the full "Questcapades". */
-                var id = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades");
-                var prefix = (typeof window !== "undefined" && window.__SX_SKIN_SUBDOMAIN && window.__SX_SKIN_SUBDOMAIN[id]) || "";
+                var id = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades");
+                var prefix = (typeof window !== "undefined" && window.SX.SX_SKIN_SUBDOMAIN && window.SX.SX_SKIN_SUBDOMAIN[id]) || "";
                 if (!prefix) prefix = id.replace(/capades$/, "") || "sex";
                 return prefix.charAt(0).toUpperCase() + prefix.slice(1);
             })();

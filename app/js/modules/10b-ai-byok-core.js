@@ -3,7 +3,7 @@
 // Provides unified provider metadata, localStorage key helpers, model discovery,
 // stopwatch UI management, and streaming completions (OpenAI/Grok, Anthropic & Gemini SSE).
 // --------------------------------------------------------------------------
-var __sxAiByokCore = (function() {
+window.SX.sxAiByokCore = (function() {
   var PROVIDER_CONFIG = {
     gemini: {
       placeholder: "Paste Gemini API key (AIzaSy...)",
@@ -57,7 +57,7 @@ var __sxAiByokCore = (function() {
   function getStoredOrInputKey(keyInput, provider) {
     var key = (keyInput ? keyInput.value : "").trim();
     if (!key) {
-      try { key = localStorage.getItem(getStorageKey(provider)) || ""; } catch (_) { __sxErrLog("01b-ai-byok-core:50", _); }
+      try { key = localStorage.getItem(getStorageKey(provider)) || ""; } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:50", _); }
     }
     return key.trim();
   }
@@ -99,7 +99,7 @@ var __sxAiByokCore = (function() {
     if (d.type === "chunk") {
       if (entry && entry.kind === "stream") {
         entry.totalText += d.text || "";
-        if (entry.onChunk) { try { entry.onChunk(d.text); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-chunk", _); } }
+        if (entry.onChunk) { try { entry.onChunk(d.text); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:broker-chunk", _); } }
       }
       return;
     }
@@ -218,7 +218,7 @@ var __sxAiByokCore = (function() {
       else frame.addEventListener("load", send);
       if (opts.signal && typeof opts.signal.addEventListener === "function") {
         opts.signal.addEventListener("abort", function() {
-          try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-abort", _); }
+          try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:broker-abort", _); }
           if (__sxBrokerPending[id]) {
             delete __sxBrokerPending[id];
             var ae = new Error("Aborted.");
@@ -264,7 +264,7 @@ var __sxAiByokCore = (function() {
       else frame.addEventListener("load", send);
       if (opts.signal && typeof opts.signal.addEventListener === "function") {
         opts.signal.addEventListener("abort", function() {
-          try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-tts-abort", _); }
+          try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:broker-tts-abort", _); }
           if (__sxBrokerPending[id]) {
             delete __sxBrokerPending[id];
             clearTimeout(timer);
@@ -316,7 +316,7 @@ var __sxAiByokCore = (function() {
             return m.name.replace(/^models\//, "");
           });
         }
-      } catch (_) { __sxErrLog("01b-ai-byok-core:69", _); }
+      } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:69", _); }
     }
     return (PROVIDER_CONFIG[provider] && PROVIDER_CONFIG[provider].defaultModels) || [];
   }
@@ -376,12 +376,12 @@ var __sxAiByokCore = (function() {
       if (ctx.keyInput) ctx.keyInput.value = saved;
       updateKeyUI(ctx.keyStatus, prov, Boolean(saved), ctx.emptyNoun);
       populateModelOptions(ctx.modelSelect, saved, prov, ctx.modelOpts);
-    } catch (_) { __sxErrLog("01b-ai-byok-core:128", _); }
+    } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:128", _); }
     sxBrokerStatus().then(function(st) {
       if (!st) return;
       if (st.choice && st.choice.provider && !__sxChoiceApplied) {
         var localChoice = "";
-        try { localChoice = localStorage.getItem("sx_ai_provider") || ""; } catch (_) { __sxErrLog("01b-ai-byok-core:broker-choice", _); }
+        try { localChoice = localStorage.getItem("sx_ai_provider") || ""; } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:broker-choice", _); }
         if (!localChoice && ctx.providerSelect && ctx.providerSelect.value !== st.choice.provider) {
           __sxChoiceApplied = true;
           ctx.providerSelect.value = st.choice.provider;
@@ -405,9 +405,9 @@ var __sxAiByokCore = (function() {
       try {
         var savedProv = localStorage.getItem("sx_ai_provider");
         if (savedProv && ctx.providerSelect.querySelector('option[value="' + savedProv + '"]')) ctx.providerSelect.value = savedProv;
-      } catch (_) { __sxErrLog("01b-ai-byok-core:provider-restore", _); }
+      } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:provider-restore", _); }
       ctx.providerSelect.addEventListener("change", function() {
-        try { localStorage.setItem("sx_ai_provider", getActiveProvider(ctx.providerSelect)); } catch (_) { __sxErrLog("01b-ai-byok-core:provider-persist", _); }
+        try { localStorage.setItem("sx_ai_provider", getActiveProvider(ctx.providerSelect)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:provider-persist", _); }
         // Phase 3: the shared choice lives at the broker; per-origin stays fallback.
         sxBrokerSetSettings({ choice: { provider: getActiveProvider(ctx.providerSelect), model: ctx.modelSelect ? ctx.modelSelect.value : "" } });
         loadSavedKey(ctx);
@@ -455,7 +455,7 @@ var __sxAiByokCore = (function() {
     if (ctx.clearKeyBtn) {
       ctx.clearKeyBtn.addEventListener("click", function() {
         var prov = getActiveProvider(ctx.providerSelect);
-        try { localStorage.removeItem(getStorageKey(prov)); } catch (_) { __sxErrLog("01b-ai-byok-core:174", _); }
+        try { localStorage.removeItem(getStorageKey(prov)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:174", _); }
         if (ctx.keyInput) ctx.keyInput.value = "";
         updateKeyUI(ctx.keyStatus, prov, false, ctx.emptyNoun);
         populateModelOptions(ctx.modelSelect, "", prov, ctx.modelOpts);
@@ -596,7 +596,7 @@ var __sxAiByokCore = (function() {
 
       if (!aResponse.ok) {
         var aErrJson = null;
-        try { aErrJson = await aResponse.json(); } catch (_) { __sxErrLog("01b-ai-byok-core:anthropic-err", _); }
+        try { aErrJson = await aResponse.json(); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:anthropic-err", _); }
         var aErrMsg = aErrJson && aErrJson.error && aErrJson.error.message ? aErrJson.error.message : ("HTTP " + aResponse.status);
         throw new Error(aErrMsg);
       }
@@ -625,7 +625,7 @@ var __sxAiByokCore = (function() {
                   hitTokenLimit = true;
                   if (statusEl) statusEl.textContent = "Stopped at the token budget — the output was cut short at the length limit.";
                 }
-              } catch (_) { __sxErrLog("01b-ai-byok-core:anthropic-chunk", _); }
+              } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:anthropic-chunk", _); }
             }
           }
         }
@@ -668,7 +668,7 @@ var __sxAiByokCore = (function() {
 
       if (!response.ok) {
         var errJson = null;
-        try { errJson = await response.json(); } catch (_) { __sxErrLog("01b-ai-byok-core:290", _); }
+        try { errJson = await response.json(); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:290", _); }
         var errMsg = errJson && errJson.error && errJson.error.message ? errJson.error.message : ("HTTP " + response.status);
         throw new Error(errMsg);
       }
@@ -700,7 +700,7 @@ var __sxAiByokCore = (function() {
                   hitTokenLimit = true;
                   if (statusEl) statusEl.textContent = "Stopped at the token budget — the output was cut short at the length limit.";
                 }
-              } catch (_) { __sxErrLog("01b-ai-byok-core:322", _); }
+              } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:322", _); }
             }
           }
         }
@@ -767,7 +767,7 @@ var __sxAiByokCore = (function() {
           if (!gResp.ok) {
             var responseText = await gResp.text();
             var gParsed = null;
-            try { gParsed = JSON.parse(responseText); } catch (_) { __sxErrLog("01b-ai-byok-core:394", _); }
+            try { gParsed = JSON.parse(responseText); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:394", _); }
             var gErrMsg = gParsed && gParsed.error && gParsed.error.message ? gParsed.error.message : ("HTTP " + gResp.status);
             lastErrorMsg = gErrMsg;
 
@@ -811,7 +811,7 @@ var __sxAiByokCore = (function() {
                       hitTokenLimit = true;
                       if (statusEl) statusEl.textContent = "Stopped at the token budget — the output was cut short at the length limit.";
                     }
-                  } catch (_) { __sxErrLog("01b-ai-byok-core:438", _); }
+                  } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:438", _); }
                 }
               }
             }
@@ -859,13 +859,13 @@ var __sxAiByokCore = (function() {
         await navigator.clipboard.writeText(text);
         copied = true;
       }
-    } catch (_) { __sxErrLog("01b-ai-byok-core:486", _); }
+    } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:486", _); }
     if (!copied && fallbackInputEl && typeof fallbackInputEl.select === "function") {
       try {
         fallbackInputEl.select();
         document.execCommand("copy");
         copied = true;
-      } catch (_) { __sxErrLog("01b-ai-byok-core:492", _); }
+      } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:492", _); }
     }
     if (copied && buttonEl) {
       buttonEl.textContent = flashLabel;
@@ -900,7 +900,7 @@ var __sxAiByokCore = (function() {
     copyTextWithFeedback: copyTextWithFeedback
   };
 })();
-window.__sxAiByokCore = __sxAiByokCore;
+window.SX.sxAiByokCore = window.SX.sxAiByokCore;
 
 // App-wide AI key dialog (2026-11-29, Jason's ruling): the ONE key
 // form in the app. The tool panels keep only a status line and a
@@ -909,8 +909,8 @@ window.__sxAiByokCore = __sxAiByokCore;
 // consolidation with no storage change. Panels listen for
 // "sx-ai-key-changed" to refresh their status line and model list
 // after a save or clear here.
-__sxInit(function initAiKeyDialog() {
-  var core = window.__sxAiByokCore;
+window.SX.sxInit(function initAiKeyDialog() {
+  var core = window.SX.sxAiByokCore;
   var dialog = document.getElementById("aiKeyDialog");
   if (!core || !dialog) return;
   var ctx = {
@@ -923,7 +923,7 @@ __sxInit(function initAiKeyDialog() {
     modelSelect: null,
     emptyNoun: function() { return "AI"; },
     onStateChange: function() {
-      try { window.dispatchEvent(new CustomEvent("sx-ai-key-changed")); } catch (_) { __sxErrLog("10b-ai-key-dialog", _); }
+      try { window.dispatchEvent(new CustomEvent("sx-ai-key-changed")); } catch (_) { window.SX.sxErrLog("10b-ai-key-dialog", _); }
     }
   };
   core.bindKeyControls(ctx);
@@ -936,7 +936,7 @@ __sxInit(function initAiKeyDialog() {
       // the same exposure as saving it here today.
       var prov = core.getActiveProvider(ctx.providerSelect);
       var val = (ctx.keyInput ? ctx.keyInput.value : "").trim();
-      if (!val) { try { val = (localStorage.getItem(core.getStorageKey(prov)) || "").trim(); } catch (_) { __sxErrLog("10b-ai-key-dialog:move-read", _); } }
+      if (!val) { try { val = (localStorage.getItem(core.getStorageKey(prov)) || "").trim(); } catch (_) { window.SX.sxErrLog("10b-ai-key-dialog:move-read", _); } }
       if (!val) {
         if (ctx.keyStatus) { ctx.keyStatus.textContent = "No key on this device to move for " + core.getProviderDisplayName(prov) + "."; ctx.keyStatus.style.color = "#f87171"; }
         return;
@@ -944,7 +944,7 @@ __sxInit(function initAiKeyDialog() {
       if (ctx.keyStatus) { ctx.keyStatus.textContent = "Moving your key to the shared broker…"; ctx.keyStatus.style.color = "#94a3b8"; }
       var ok = await core.sxBrokerStoreKey(prov, val);
       if (ok) {
-        try { localStorage.removeItem(core.getStorageKey(prov)); } catch (_) { __sxErrLog("10b-ai-key-dialog:move-delete", _); }
+        try { localStorage.removeItem(core.getStorageKey(prov)); } catch (_) { window.SX.sxErrLog("10b-ai-key-dialog:move-delete", _); }
         if (ctx.keyInput) ctx.keyInput.value = "";
         if (ctx.keyStatus) { ctx.keyStatus.textContent = "Key moved to the shared broker (ai-keys.capades.io) and removed from this device."; ctx.keyStatus.style.color = "#4ade80"; }
         core.loadSavedKey(ctx);
@@ -955,17 +955,17 @@ __sxInit(function initAiKeyDialog() {
       }
     });
   }
-  window.__sxOpenAiKeyDialog = function() {
+  window.SX.sxOpenAiKeyDialog = function() {
     core.loadSavedKey(ctx);
     if (typeof dialog.showModal === "function") { if (!dialog.open) dialog.showModal(); }
-    else if (window.__sxDialog && typeof window.__sxDialog.open === "function") window.__sxDialog.open(dialog);
+    else if (window.SX.sxDialog && typeof window.SX.sxDialog.open === "function") window.SX.sxDialog.open(dialog);
   };
   document.querySelectorAll(".ai-key-manage-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() { window.__sxOpenAiKeyDialog(); });
+    btn.addEventListener("click", function() { window.SX.sxOpenAiKeyDialog(); });
   });
   var closeBtn = document.getElementById("aiKeyCloseBtn");
   if (closeBtn) closeBtn.addEventListener("click", function() {
     if (typeof dialog.close === "function" && dialog.open) dialog.close();
-    else if (window.__sxDialog && typeof window.__sxDialog.close === "function") window.__sxDialog.close(dialog);
+    else if (window.SX.sxDialog && typeof window.SX.sxDialog.close === "function") window.SX.sxDialog.close(dialog);
   });
 });

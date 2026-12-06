@@ -218,8 +218,8 @@
                 const c = (profiles[k].importedChildren || {})[id];
                 if (c) { m = c; break; }
             }
-            if (m && !m.poleReading && typeof window !== "undefined" && window.__SX_POLE_READINGS && window.__SX_POLE_READINGS[id]) {
-                const row = window.__SX_POLE_READINGS[id];
+            if (m && !m.poleReading && typeof window !== "undefined" && window.SX.SX_POLE_READINGS && window.SX.SX_POLE_READINGS[id]) {
+                const row = window.SX.SX_POLE_READINGS[id];
                 m.poleReading = row.reading;
                 m.poleEnemies = row.enemies || [];
             }
@@ -766,7 +766,7 @@
         const sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countClass;
         // D024: Reveal is a local filter, not cryptographic confidentiality.
         function sxRevealIsStanceSkin() {
-            return typeof sxIsStanceSkin === "function" ? sxIsStanceSkin() : (window.__SX_ACTIVE_SKIN || "sexcapades") !== "sexcapades";
+            return typeof sxIsStanceSkin === "function" ? sxIsStanceSkin() : (window.SX.SX_ACTIVE_SKIN || "sexcapades") !== "sexcapades";
         }
         function sxRevealOperation(explicit, selected) {
             const normalize = op => ({bowtie:"cross", play:"cross", conversation:"straight", converse:"straight", cross:"cross", straight:"straight", minus:"minus", full_arc:"full_arc"}[op] || null);

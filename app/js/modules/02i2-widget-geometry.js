@@ -8,7 +8,7 @@
             /* Flexcapades skin registry: the loaded skin's widget configs,
                including Sexcapades, which boots from sexcapades.json.
                Consulted first. */
-            const sw = window.__SX_SKIN_WIDGETS;
+            const sw = window.SX.SX_SKIN_WIDGETS;
             if (sw) { const w = sw[e] || sw[i]; if (w) return w; }
             // 4-Pole Tetrad Topics
             // Forescapades 4-Pole Placeholders
@@ -196,6 +196,6 @@
                 try {
                     const tid = sxResolveTopicId(name);
                     if (tid) Ue.add(tid);
-                } catch (_) { __sxErrLog("02i2-widget-geometry:199", _); }
+                } catch (_) { window.SX.sxErrLog("02i2-widget-geometry:199", _); }
             }
         }));

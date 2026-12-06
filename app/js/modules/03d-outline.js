@@ -3,7 +3,7 @@
                 e.input.classList.remove("is-dragging", "is-clear-preview", "is-arm-open"), e.thumb?.remove(), sxOutlineArmHide();
                 try {
                     e.input.hasPointerCapture?.(e.pointerId) && e.input.releasePointerCapture(e.pointerId);
-                } catch (e) { __sxErrLog("pointer-capture", e); }
+                } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
             }
         }
         function sxDragOutlineSlider(e) {
@@ -391,7 +391,7 @@
             }, t.classList.add("is-dragging");
             try {
                 t.setPointerCapture(e.pointerId);
-            } catch (e) { __sxErrLog("pointer-capture", e); }
+            } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
             sxDragOutlineSlider(e);
         }), window.addEventListener("pointermove", sxDragOutlineSlider, !0), window.addEventListener("pointerup", sxOutlineFinishDrag, !0), Ro.addEventListener("lostpointercapture", e => {
             // Engine quirk guard (same as 03f3): if capture is lost
@@ -421,16 +421,16 @@
             // Layer Vault (Step 1): If this profile was already rendered with
             // identical state, restore its DOM fragment instantly (< 5ms).
             if (sxVaultTryRestore(e)) {
-                try { sxRefreshSyncGlance(); } catch (_) { __sxErrLog("03d-outline:403", _); }
-                window.__sxLoad && window.__sxLoad(100);
-                try { sxApplyMapFit(); } catch (_) { __sxErrLog("03d-outline:405", _); }
+                try { sxRefreshSyncGlance(); } catch (_) { window.SX.sxErrLog("03d-outline:403", _); }
+                window.SX.sxLoad && window.SX.sxLoad(100);
+                try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("03d-outline:405", _); }
                 return;
             }
 
             const name = (wt && wt[e]) || e;
-            window.__sxRouteChunkPaint = 40;
-            if (typeof window.__sxLoadSessionStart === "function") {
-                window.__sxLoadSessionStart({
+            window.SX.sxRouteChunkPaint = 40;
+            if (typeof window.SX.sxLoadSessionStart === "function") {
+                window.SX.sxLoadSessionStart({
                     label: "Loading " + name + "…"
                 });
             }
@@ -450,9 +450,9 @@
             en.has(e) ? sxSel(e, "remove") : (!en.size && Mt && vt[Mt] && (sxSel(Mt), sxProfileColor(Mt)), sxSel(e), 
             sxProfileColor(e)), qd = [], Wd = null, sxRenderProfileTabs();
             if (t) {
-                window.__sxRouteChunkPaint = 40;
-                if (typeof window.__sxLoadSessionStart === "function") {
-                    window.__sxLoadSessionStart({
+                window.SX.sxRouteChunkPaint = 40;
+                if (typeof window.SX.sxLoadSessionStart === "function") {
+                    window.SX.sxLoadSessionStart({
                         label: "Comparing profiles…"
                     });
                 }
@@ -491,14 +491,14 @@
                     xs && t.clear(xs), requestAnimationFrame(() => {
                         try {
                             n.style.opacity = "1";
-                        } catch (e) { __sxErrLog("label-flash", e); }
+                        } catch (e) { window.SX.sxErrLog("label-flash", e); }
                     }), xs = t.setTimeout(() => {
                         try {
                             n.style.opacity = "0";
-                        } catch (e) { __sxErrLog("label-flash", e); }
+                        } catch (e) { window.SX.sxErrLog("label-flash", e); }
                         xs = 0;
                     }, 3e3);
-                } catch (e) { __sxErrLog("label-flash", e); }
+                } catch (e) { window.SX.sxErrLog("label-flash", e); }
             }(), Ro && Ro.querySelectorAll(".outline-branch").forEach(e => e._syncOutlineVisibility?.(Number(e.dataset.outlineVisible) || 3));
         }), e.byId("outlineQuickstartDismiss")?.addEventListener("click", () => {
             is = !0, e.byId("outlineQuickstartTip") && (e.byId("outlineQuickstartTip").hidden = !0);
@@ -547,10 +547,10 @@
             if (!btn) return;
             btn.addEventListener("click", () => {
                 const mode = btn.dataset.outlineMode === "category" ? "category" : "ladder";
-                if (window.__sxOutlineViewMode === mode && !window.__sxOnDeck) return;
-                window.__sxOutlineViewMode = mode;
-                if (window.__sxOnDeck && typeof window.__sxOnDeckClear === "function") window.__sxOnDeckClear();
-                if (typeof window.__sxSyncOutlineModeButtons === "function") window.__sxSyncOutlineModeButtons();
+                if (window.SX.sxOutlineViewMode === mode && !window.SX.sxOnDeck) return;
+                window.SX.sxOutlineViewMode = mode;
+                if (window.SX.sxOnDeck && typeof window.SX.sxOnDeckClear === "function") window.SX.sxOnDeckClear();
+                if (typeof window.SX.sxSyncOutlineModeButtons === "function") window.SX.sxSyncOutlineModeButtons();
                 sxRenderHotList();
             });
         });
@@ -665,7 +665,7 @@
             t && sxShowMapTooltip(t);
         }), document.addEventListener("focusout", e => {
             e.target.closest && __sxClosestAction(e.target, "uiTooltip") && (e.relatedTarget && e.relatedTarget.closest && __sxClosestAction(e.relatedTarget, "uiTooltip") || sxHideMapTooltip());
-        }), window.__sxOnPtr( e => {
+        }), window.SX.sxOnPtr( e => {
             if (nl && Fs.visibleFor(nl) && !nl.contains(e.target) && sxHideMapTooltip(), "mouse" === e.pointerType) return;
             const t = e.target.closest && __sxClosestAction(e.target, "uiTooltipHover");
             t && sxShowMapTooltip(t, !0, sxPointerPoint(e));
@@ -743,7 +743,7 @@
                     };
                     try {
                         n.setPointerCapture(e.pointerId);
-                    } catch (e) { __sxErrLog("pointer-capture", e); }
+                    } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
                     fl = t.setTimeout(() => {
                         if (!ml || ml.pointerId !== e.pointerId) return;
                         const t = ml.id;

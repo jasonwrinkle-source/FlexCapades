@@ -159,7 +159,7 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
             };
             return Ul.push(m), m;
         }
-        window.__sxOnPtr( e => {
+        window.SX.sxOnPtr( e => {
             Ul.forEach(t => {
                 t.root.contains(e.target) || t.close();
             });
@@ -244,7 +244,7 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
         let sxCommittedFocus = null, sxFocusFrame = 0;
         function sxStopFocusZoom() {
             if (sxFocusFrame) cancelAnimationFrame(sxFocusFrame), sxFocusFrame = 0;
-            if (typeof window.__sxStopFocusZoom === "function") window.__sxStopFocusZoom();
+            if (typeof window.SX.sxStopFocusZoom === "function") window.SX.sxStopFocusZoom();
         }
         function sxFocusPaintedTopic(e, t = 0) {
             if (!e || Dt !== e.id) return;
@@ -281,14 +281,14 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
                 Cn.querySelectorAll(".is-dim").forEach(el => el.classList.remove("is-dim"));
             }
         }
-        window.__sxOnKey( function(ev) {
+        window.SX.sxOnKey( function(ev) {
             if (ev.key !== "Escape" || document.querySelector("dialog[open]")) return;
             if (Dt) sxClearTopicPreview();
             else if (Tt || Cn && (Cn.classList.contains("has-selection") || Cn.classList.contains("relation-focused") || Cn.querySelector(".is-dim, .is-preview, .rel-active"))) clearSpokeSelection();
         }, true);
         rebuildTopicPickerData();
-        if (typeof window !== "undefined" && typeof window.__SX_WHEN_SKIN_READY === "function") {
-            window.__SX_WHEN_SKIN_READY(rebuildTopicPickerData);
+        if (typeof window !== "undefined" && typeof window.SX.SX_WHEN_SKIN_READY === "function") {
+            window.SX.SX_WHEN_SKIN_READY(rebuildTopicPickerData);
         }
         window.sxRebuildTopicPicker = rebuildTopicPickerData;
         const ec = sxCreateTopicPicker({

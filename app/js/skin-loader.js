@@ -9,8 +9,8 @@
    Guarded so loading both bundles never redefines it, and attaching is
    idempotent per object (the defineProperty is non-configurable, so a
    second attach would throw). */
-if (typeof window.__sxAttachTopicToString !== "function") {
-    window.__sxAttachTopicToString = function (t) {
+if (typeof window.SX.sxAttachTopicToString !== "function") {
+    window.SX.sxAttachTopicToString = function (t) {
         if (!t || typeof t !== "object") return;
         if (Object.prototype.hasOwnProperty.call(t, "toString")) return;
         Object.defineProperty(t, "toString", {
@@ -45,9 +45,9 @@ if (typeof window.__sxAttachTopicToString !== "function") {
    which fills widgets, samples, scribe, and setter without a category swap.
    The loader is a plain top-level script: it can only see window.* —
    the bundle-side hooks it relies on are the Ge() skin registry
-   (window.__SX_SKIN_WIDGETS), the placard description registry
-   (window.__SX_SKIN_DESCRIPTIONS), and the outline total
-   (window.__SX_SKIN_TOPIC_COUNT). The map vault key does not include
+   (window.SX.SX_SKIN_WIDGETS), the placard description registry
+   (window.SX.SX_SKIN_DESCRIPTIONS), and the outline total
+   (window.SX.SX_SKIN_TOPIC_COUNT). The map vault key does not include
    the skin, so every switch invalidates the vault before re-rendering.
    Popularity/priors are Sexcapades-specific: a loaded skin has none,
    so its branches tie at 0 and fall back to name order. */
@@ -61,8 +61,8 @@ if (typeof window.__sxAttachTopicToString !== "function") {
   var aboutOriginalHTML = null; // captured Sexcapades About copy, for restore
 
   /* ---- Skin Loading Lifecycle Gate & Guard (2026-11-21) ----
-     Provides a deterministic lifecycle gate: window.__SX_WHEN_SKIN_READY(cb).
-     - Resolves the boot race where window.__SX_BOOT_SKIN_READY was undefined
+     Provides a deterministic lifecycle gate: window.SX.SX_WHEN_SKIN_READY(cb).
+     - Resolves the boot race where window.SX.SX_BOOT_SKIN_READY was undefined
        for 1-3s before boot resolved; now initialized immediately as a Promise.
      - Callers can pass a callback cb(skinId) and/or await the returned Promise.
      - When a skin is loaded and idle, callbacks execute immediately.
@@ -79,7 +79,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     bootReadyResolve = resolve;
     bootReadyReject = reject;
   });
-  window.__SX_BOOT_SKIN_READY = bootReadyPromise;
+  window.SX.SX_BOOT_SKIN_READY = bootReadyPromise;
 
   var currentReadyPromise = null;
   var currentResolve = null;
@@ -96,7 +96,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     isSkinTransitioning = false;
     var resolvedSkin = skinId || activeSkin || "sexcapades";
     activeSkin = resolvedSkin;
-    window.__SX_ACTIVE_SKIN = resolvedSkin;
+    window.SX.SX_ACTIVE_SKIN = resolvedSkin;
     if (bootReadyResolve) {
       bootReadyResolve(resolvedSkin);
       bootReadyResolve = null;
@@ -107,7 +107,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       currentResolve = null;
     }
     currentReadyPromise = Promise.resolve(resolvedSkin);
-    window.__SX_BOOT_SKIN_READY = currentReadyPromise;
+    window.SX.SX_BOOT_SKIN_READY = currentReadyPromise;
 
     var cbs = skinReadyCallbacks.slice();
     skinReadyCallbacks = [];
@@ -115,7 +115,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       try {
         cb(resolvedSkin);
       } catch (e) {
-        if (typeof console !== "undefined" && console.error) console.error("[FlexcapadesSkins] error in __SX_WHEN_SKIN_READY callback:", e);
+        if (typeof console !== "undefined" && console.error) console.error("[FlexcapadesSkins] error in window.SX.SX_WHEN_SKIN_READY callback:", e);
       }
     });
   }
@@ -136,7 +136,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     return p;
   }
 
-  window.__SX_WHEN_SKIN_READY = whenSkinReady;
+  window.SX.SX_WHEN_SKIN_READY = whenSkinReady;
 
   /* Sample profiles live in the skin JSONs (2026-11-16): the loader owns
      window.SEXCAPADES_SAMPLE_PROFILES and mutates it IN PLACE — never
@@ -192,7 +192,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     return out;
   }
   function currentSkinId() {
-    return window.__SX_ACTIVE_SKIN || activeSkin || "sexcapades";
+    return window.SX.SX_ACTIVE_SKIN || activeSkin || "sexcapades";
   }
   function mergeLocalSamplesInto(target) {
     var locals = localSamplesFor(currentSkinId());
@@ -211,7 +211,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     mergeLocalSamplesInto(target);
     rebuildSampleMenu(target);
   }
-  window.__SX_LOCAL_SAMPLES = {
+  window.SX.SX_LOCAL_SAMPLES = {
     list: function (skinId) { return localSamplesFor(skinId || currentSkinId()); },
     save: function (skinId, entry) {
       if (!entry || !entry.name || !entry.payload || !entry.payload.ratings) return null;
@@ -243,7 +243,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
          gated — the cap is on roster membership, not on saving a
          profile. */
       if (!existingKey && saved.rosterKey) {
-        var frSave = window.__SX_ROSTER_FREEMIUM;
+        var frSave = window.SX.SX_ROSTER_FREEMIUM;
         if (frSave && typeof frSave.ensureGate === "function" && typeof frSave.individualsOf === "function" && typeof frSave.count === "function") {
           var addN = frSave.individualsOf(saved);
           var gSave = frSave.ensureGate(skin, String(saved.rosterKey), frSave.count(skin, String(saved.rosterKey)) + addN);
@@ -307,7 +307,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
            never auto-hides); harmless on a plain toast, which also
            still auto-hides after 7s. */
         el.addEventListener("click", function () {
-          try { clearTimeout(rosterToast._t); } catch (_) { __sxErrLog("02-samples-rosters:163", _); }
+          try { clearTimeout(rosterToast._t); } catch (_) { window.SX.sxErrLog("02-samples-rosters:163", _); }
           el.style.display = "none";
         });
         document.body.appendChild(el);
@@ -329,7 +329,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       if (!link || !link.href) {
         rosterToast._t = setTimeout(function () { el.style.display = "none"; }, 7000);
       }
-    } catch (e) { /* a toast must never break the app */ __sxErrLog("02-samples-rosters:185", e); }
+    } catch (e) { /* a toast must never break the app */ window.SX.sxErrLog("02-samples-rosters:185", e); }
   }
   function cleanRosterEntry(raw) {
     if (!raw || typeof raw !== "object") return null;
@@ -349,7 +349,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     return entry;
   }
   function importRosterPack(pack, sourceLabel, slug) {
-    var api = window.__SX_LOCAL_SAMPLES;
+    var api = window.SX.SX_LOCAL_SAMPLES;
     if (!api || typeof api.save !== "function") { rosterToast("Roster packs are not available right now — reload and try again."); return null; }
     if (!pack || pack.format !== ROSTER_FORMAT || !Array.isArray(pack.samples)) {
       rosterToast("That file is not a roster pack."); return null;
@@ -372,7 +372,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
        A pack over the free cap needs an active registration window
        for this roster; a large / grandfathered roster needs a window
        for any membership change. */
-    var frImp = window.__SX_ROSTER_FREEMIUM;
+    var frImp = window.SX.SX_ROSTER_FREEMIUM;
     if (frImp && typeof frImp.ensureGate === "function" && typeof frImp.individualsOf === "function") {
       var packN = 0;
       pack.samples.forEach(function (raw) {
@@ -409,7 +409,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     return { added: added, swept: swept, skipped: skipped };
   }
   function exportRosterPack() {
-    var api = window.__SX_LOCAL_SAMPLES;
+    var api = window.SX.SX_LOCAL_SAMPLES;
     var skin = currentSkinId();
     var locals = (api && typeof api.list === "function") ? (api.list(skin) || {}) : {};
     var samples = Object.keys(locals).map(function (k) {
@@ -432,7 +432,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
            name (illegal filename chars -> space, whitespace -> "-").
            The pack JSON's name field itself is untouched. */
         var skinShort = (function () {
-          var prefix = (window.__SX_SKIN_SUBDOMAIN && window.__SX_SKIN_SUBDOMAIN[skin]) || "";
+          var prefix = (window.SX.SX_SKIN_SUBDOMAIN && window.SX.SX_SKIN_SUBDOMAIN[skin]) || "";
           if (!prefix) prefix = String(skin || "sexcapades").replace(/capades$/, "") || "sex";
           return prefix.charAt(0).toUpperCase() + prefix.slice(1);
         })();
@@ -470,7 +470,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     }
     rosterFileInput.click();
   }
-  window.__SX_ROSTER = { export: exportRosterPack, importFile: pickRosterFile, importPack: importRosterPack };
+  window.SX.SX_ROSTER = { export: exportRosterPack, importFile: pickRosterFile, importPack: importRosterPack };
   var rosterHashChecked = false;
   function maybeLoadRosterFromHash() {
     if (rosterHashChecked) return;
@@ -493,7 +493,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
         var body = (window.location.hash || "").replace(/^#/, "");
         var kept = body.split("&").filter(function (t) { return t.indexOf("roster=") !== 0; });
         history.replaceState(null, "", window.location.pathname + window.location.search + (kept.length ? "#" + kept.join("&") : ""));
-      } catch (e) { /* the token staying is harmless: imports dedupe by name */ __sxErrLog("02-samples-rosters:349", e); }
+      } catch (e) { /* the token staying is harmless: imports dedupe by name */ window.SX.sxErrLog("02-samples-rosters:349", e); }
     }).catch(function () {
       rosterToast("That roster link could not be loaded — the pack may have moved.");
     });
@@ -507,7 +507,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
      generation moved (no throw, no pause screen) and the queued
      re-render paints the new skin. */
   function bumpPaintGen() {
-    window.__SX_PAINT_GEN = (window.__SX_PAINT_GEN || 0) + 1;
+    window.SX.SX_PAINT_GEN = (window.SX.SX_PAINT_GEN || 0) + 1;
   }
 
   /* ---- Hostname -> skin (flex.capades.io plan, 2026-11-16) ----
@@ -519,12 +519,12 @@ if (typeof window.__sxAttachTopicToString !== "function") {
      Sexcapades, as before. The ?skin= query param (see skinFromUrl)
      wins over the hostname: it carries a skin selection across the
      age-gate round-trip. */
-  var HOSTNAME_SKINS = (typeof window !== "undefined" && window.__SX_HOSTNAME_SKINS) || {};
-  var SKIN_IDS = (typeof window !== "undefined" && window.__SX_SKIN_IDS) || [];
+  var HOSTNAME_SKINS = (typeof window !== "undefined" && window.SX.SX_HOSTNAME_SKINS) || {};
+  var SKIN_IDS = (typeof window !== "undefined" && window.SX.SX_SKIN_IDS) || [];
 
   function skinForHostname(hostname) {
-    if (typeof window !== "undefined" && typeof window.__SX_SKIN_FOR_HOSTNAME === "function" && window.__SX_SKIN_FOR_HOSTNAME !== skinForHostname) {
-      return window.__SX_SKIN_FOR_HOSTNAME(hostname);
+    if (typeof window !== "undefined" && typeof window.SX.SX_SKIN_FOR_HOSTNAME === "function" && window.SX.SX_SKIN_FOR_HOSTNAME !== skinForHostname) {
+      return window.SX.SX_SKIN_FOR_HOSTNAME(hostname);
     }
     var host = (hostname || "").toLowerCase();
     if (host === "sexcapades.io" || host === "www.sexcapades.io") return "sexcapades";
@@ -534,8 +534,8 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     return "sexcapades";
   }
   function skinPrefixFor(skinId) {
-    if (typeof window !== "undefined" && typeof window.__SX_SKIN_PREFIX_FOR === "function" && window.__SX_SKIN_PREFIX_FOR !== skinPrefixFor) {
-      return window.__SX_SKIN_PREFIX_FOR(skinId);
+    if (typeof window !== "undefined" && typeof window.SX.SX_SKIN_PREFIX_FOR === "function" && window.SX.SX_SKIN_PREFIX_FOR !== skinPrefixFor) {
+      return window.SX.SX_SKIN_PREFIX_FOR(skinId);
     }
     var id = String(skinId || "");
     for (var p in HOSTNAME_SKINS) {
@@ -548,28 +548,28 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     try {
       var link = document.querySelector('link[rel="manifest"]');
       if (link) link.setAttribute("href", "/manifests/" + prefix + ".json");
-    } catch (e) { /* keep the shared manifest */ __sxErrLog("03-taxonomy-loader-layout:39", e); }
+    } catch (e) { /* keep the shared manifest */ window.SX.sxErrLog("03-taxonomy-loader-layout:39", e); }
     try {
       var touch = document.querySelector('link[rel="apple-touch-icon"]');
       if (touch) touch.setAttribute("href", "/icons/skins/" + prefix + "-apple-touch.png");
-    } catch (e) { /* keep the shared apple-touch-icon */ __sxErrLog("03-taxonomy-loader-layout:43", e); }
+    } catch (e) { /* keep the shared apple-touch-icon */ window.SX.sxErrLog("03-taxonomy-loader-layout:43", e); }
   }
   /* Owner ruling (2026-12-01): undo the auto-open of the skin picker on
      Flex — the menu must never auto-open on boot; it opens on demand
      only. bootShouldOpenMenu now always returns false; the function and
-     the window.__SX_BOOT_SHOULD_OPEN_MENU test hook stay intact. */
+     the window.SX.SX_BOOT_SHOULD_OPEN_MENU test hook stay intact. */
   function bootShouldOpenMenu(hostname) {
     return false;
   }
   function skinFromUrl() {
-    if (typeof window !== "undefined" && typeof window.__SX_SKIN_FROM_URL === "function" && window.__SX_SKIN_FROM_URL !== skinFromUrl) {
-      return window.__SX_SKIN_FROM_URL();
+    if (typeof window !== "undefined" && typeof window.SX.SX_SKIN_FROM_URL === "function" && window.SX.SX_SKIN_FROM_URL !== skinFromUrl) {
+      return window.SX.SX_SKIN_FROM_URL();
     }
     try {
       var q = new URLSearchParams(window.location.search || "");
       var s = q.get("skin");
       if (s && SKIN_IDS.indexOf(s) !== -1) return s;
-    } catch (e) { /* no skin param */ __sxErrLog("03-taxonomy-loader-layout:57", e); }
+    } catch (e) { /* no skin param */ window.SX.sxErrLog("03-taxonomy-loader-layout:57", e); }
     return null;
   }
 
@@ -582,12 +582,12 @@ if (typeof window.__sxAttachTopicToString !== "function") {
   function hasGatePass() {
     try {
       if (document.cookie.split(";").some(function (p) { return p.trim() === "sexcapades_age_verified=1"; })) return true;
-    } catch (e) { /* no cookie */ __sxErrLog("03-taxonomy-loader-layout:70", e); }
+    } catch (e) { /* no cookie */ window.SX.sxErrLog("03-taxonomy-loader-layout:70", e); }
     try {
       if (window.localStorage.getItem("sexcapades_age_verified") === "true") return true;
       if (window.localStorage.getItem("sexcapades_uuid")) return true;
-    } catch (e) { /* no storage */ __sxErrLog("03-taxonomy-loader-layout:74", e); }
-    if (window.__SEXCAPADES_MEMORY_ONLY) return true;
+    } catch (e) { /* no storage */ window.SX.sxErrLog("03-taxonomy-loader-layout:74", e); }
+    if (window.SX.SEXCAPADES_MEMORY_ONLY) return true;
     return false;
   }
 
@@ -599,12 +599,12 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     try {
       var q = new URLSearchParams(window.location.search || "");
       if (q.get("verified") !== "1") return;
-      try { window.localStorage.setItem("sexcapades_age_verified", "true"); } catch (e) { window.__SEXCAPADES_MEMORY_ONLY = true; }
+      try { window.localStorage.setItem("sexcapades_age_verified", "true"); } catch (e) { window.SX.SEXCAPADES_MEMORY_ONLY = true; }
       q.delete("verified");
       q.delete("gate_attempt");
       var clean = window.location.pathname + (q.toString() ? "?" + q.toString() : "") + (window.location.hash || "");
-      try { window.history.replaceState(null, "", clean); } catch (e) { /* keep URL */ __sxErrLog("03-taxonomy-loader-layout:91", e); }
-    } catch (e) { /* no verified param */ __sxErrLog("03-taxonomy-loader-layout:92", e); }
+      try { window.history.replaceState(null, "", clean); } catch (e) { /* keep URL */ window.SX.sxErrLog("03-taxonomy-loader-layout:91", e); }
+    } catch (e) { /* no verified param */ window.SX.sxErrLog("03-taxonomy-loader-layout:92", e); }
   }
 
   /* Gate URL next to the app page (app/gate.html, hosted/gate.html,
@@ -646,7 +646,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     if (t.note) topic.note = t.note;
     if (t.poleReading) topic.poleReading = t.poleReading;
     if (Array.isArray(t.poleEnemies)) topic.poleEnemies = t.poleEnemies;
-    window.__sxAttachTopicToString(topic);
+    window.SX.sxAttachTopicToString(topic);
     return topic;
   }
   function topicDetailRow(t) {
@@ -758,20 +758,20 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     cats.length = 0;
     merged.forEach(function (c) { cats.push(c); });
     var count = registerWidgets(data);
-    window.__SX_SKIN_TOPIC_COUNT = count;
-    window.__SX_ACTIVE_SKIN = data.skin;
-    window.__SX_SKIN_PREFIX = skinPrefixFor(data.skin);
+    window.SX.SX_SKIN_TOPIC_COUNT = count;
+    window.SX.SX_ACTIVE_SKIN = data.skin;
+    window.SX.SX_SKIN_PREFIX = skinPrefixFor(data.skin);
     setManifestForSkin(data.skin);
     activeSkin = data.skin;
     setAboutDescription(data.name, data.about);
     setSamples(data.samples, data.skin);
     setScribe(data.scribe);
     setSceneSetter(data.sceneSetter);
-    if (data.popularity) window.__SEXCAPADES_POPULARITY_DATA = data.popularity;
-    if (data.prevalence) window.__SEXCAPADES_PREVALENCE = data.prevalence;
+    if (data.popularity) window.SX.SEXCAPADES_POPULARITY_DATA = data.popularity;
+    if (data.prevalence) window.SX.SEXCAPADES_PREVALENCE = data.prevalence;
     /* Register the new category names in the solver's expanded-branch set,
        or frBuildTree skips every topic as collapsed (bare spokes). */
-    if (typeof window.__SX_SKIN_LAYOUT_SYNC === "function") window.__SX_SKIN_LAYOUT_SYNC();
+    if (typeof window.SX.SX_SKIN_LAYOUT_SYNC === "function") window.SX.SX_SKIN_LAYOUT_SYNC();
   }
 
   /* Build the Ge() widget registry + placard descriptions from one skin
@@ -800,7 +800,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
         /* Role labels (2026-12-02, FIX 2): give_receive topics carry
            their own give/receive labels (e.g. Flogging "flogs" /
            "is flogged") but widgetConfig returns null for them, so they
-           never reach __SX_SKIN_WIDGETS and sxWidgetConfig falls back
+           never reach window.SX.SX_SKIN_WIDGETS and sxWidgetConfig falls back
            to generic "give"/"receive". Publish them here so
            sxSyncRoleLabels can merge them into the We role-label map. */
         if (t.type === "give_receive" && t.give_label && t.receive_label && t.id) roleLabels[t.id] = [t.give_label, t.receive_label];
@@ -848,57 +848,57 @@ if (typeof window.__sxAttachTopicToString !== "function") {
         count += 1;
       });
     });
-    window.__SX_SKIN_WIDGETS = widgets;
-    window.__SX_ROLE_LABELS = roleLabels;
-    window.__SX_SKIN_DESCRIPTIONS = desc;
-    window.__SX_POLE_LINES = poleLines;
-    window.__SX_METER = { default: data.meter || null, topics: meterTopics };
-    window.__SX_SKIN_COMMUNITIES = communities;
-    window.__SX_SKIN_POPULARITY = popularity;
-    window.__SX_POLE_READINGS = readings;
-    window.__SX_TOPIC_RESEARCH = research;
-    window.__SX_SKIN_TOPIC_GLYPHS = topicGlyphs;
+    window.SX.SX_SKIN_WIDGETS = widgets;
+    window.SX.SX_ROLE_LABELS = roleLabels;
+    window.SX.SX_SKIN_DESCRIPTIONS = desc;
+    window.SX.SX_POLE_LINES = poleLines;
+    window.SX.SX_METER = { default: data.meter || null, topics: meterTopics };
+    window.SX.SX_SKIN_COMMUNITIES = communities;
+    window.SX.SX_SKIN_POPULARITY = popularity;
+    window.SX.SX_POLE_READINGS = readings;
+    window.SX.SX_TOPIC_RESEARCH = research;
+    window.SX.SX_SKIN_TOPIC_GLYPHS = topicGlyphs;
     return count;
   }
 
-  /* Widget approachability lookups. __SX_POLE_LINE_FOR returns one pole's
-     "Label — text" line, or null. __SX_METER_FOR_TOPIC returns the topic's
+  /* Widget approachability lookups. window.SX.SX_POLE_LINE_FOR returns one pole's
+     "Label — text" line, or null. window.SX.SX_METER_FOR_TOPIC returns the topic's
      meter word, else its skin's default word, else null. */
-  window.__SX_POLE_LINE_FOR = function (topicId, key) {
-    var reg = window.__SX_POLE_LINES;
+  window.SX.SX_POLE_LINE_FOR = function (topicId, key) {
+    var reg = window.SX.SX_POLE_LINES;
     if (reg && reg[topicId] && reg[topicId][key]) return reg[topicId][key];
     return null;
   };
-  window.__SX_METER_FOR_TOPIC = function (topicId) {
-    var m = window.__SX_METER;
+  window.SX.SX_METER_FOR_TOPIC = function (topicId) {
+    var m = window.SX.SX_METER;
     if (!m) return null;
     if (topicId && m.topics && m.topics[topicId]) return m.topics[topicId];
     return m.default || null;
   };
 
-  /* Community + popularity lookups. __SX_COMMUNITIES_FOR_TOPIC returns
-     the topic's community list, or null. __SX_POPULARITY_FOR_TOPIC
+  /* Community + popularity lookups. window.SX.SX_COMMUNITIES_FOR_TOPIC returns
+     the topic's community list, or null. window.SX.SX_POPULARITY_FOR_TOPIC
      returns the topic's popularity object, or null. Both read the
      registries registerWidgets builds from the active skin's topics. */
-  window.__SX_COMMUNITIES_FOR_TOPIC = function (topicId) {
-    var reg = window.__SX_SKIN_COMMUNITIES;
+  window.SX.SX_COMMUNITIES_FOR_TOPIC = function (topicId) {
+    var reg = window.SX.SX_SKIN_COMMUNITIES;
     if (reg && reg[topicId]) return reg[topicId];
     return null;
   };
-  window.__SX_POPULARITY_FOR_TOPIC = function (topicId) {
-    var reg = window.__SX_SKIN_POPULARITY;
+  window.SX.SX_POPULARITY_FOR_TOPIC = function (topicId) {
+    var reg = window.SX.SX_SKIN_POPULARITY;
     if (reg && reg[topicId]) return reg[topicId];
     return null;
   };
 
-  /* Research lookup. __SX_RESEARCH_FOR_TOPIC returns the topic's
+  /* Research lookup. window.SX.SX_RESEARCH_FOR_TOPIC returns the topic's
      research map ({poleKey: {reasons, statistic, move}}) from the
      skin JSON's topic `research` field, or null. The Scribe reads
      it to ground each stance's reasons and statistics in the
      prompt; a topic (or skin) without research returns null and
      the Scribe adds nothing. */
-  window.__SX_RESEARCH_FOR_TOPIC = function (topicId) {
-    var reg = window.__SX_TOPIC_RESEARCH;
+  window.SX.SX_RESEARCH_FOR_TOPIC = function (topicId) {
+    var reg = window.SX.SX_TOPIC_RESEARCH;
     if (reg && reg[topicId]) return reg[topicId];
     return null;
   };
@@ -956,7 +956,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       (list || []).forEach(function (t) {
         if (!t || typeof t !== "object" || sxRestoredTopics.has(t)) return;
         sxRestoredTopics.add(t);
-        window.__sxAttachTopicToString(t);
+        window.SX.sxAttachTopicToString(t);
       });
     }
     cats.forEach(function (c) {
@@ -964,11 +964,11 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       sxReattachTopicToString(c.parentTopics);
       (c.subcategories || []).forEach(function (sub) { sxReattachTopicToString(sub.topics); });
     });
-    window.__SX_SKIN_WIDGETS = {};
-    window.__SX_SKIN_DESCRIPTIONS = {};
-    window.__SX_SKIN_TOPIC_COUNT = SEXCAPADES_TOPIC_COUNT;
-    window.__SX_ACTIVE_SKIN = "sexcapades";
-    window.__SX_SKIN_PREFIX = "sex";
+    window.SX.SX_SKIN_WIDGETS = {};
+    window.SX.SX_SKIN_DESCRIPTIONS = {};
+    window.SX.SX_SKIN_TOPIC_COUNT = SEXCAPADES_TOPIC_COUNT;
+    window.SX.SX_ACTIVE_SKIN = "sexcapades";
+    window.SX.SX_SKIN_PREFIX = "sex";
     setManifestForSkin("sexcapades");
     activeSkin = "sexcapades";
     setAboutDescription("Sex.Capades.IO", null);
@@ -979,7 +979,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     else registerSexcapadesWidgets();
     /* Re-register the Sexcapades category names in the solver's
        expanded-branch set (same reason as in applySkin). */
-    if (typeof window.__SX_SKIN_LAYOUT_SYNC === "function") window.__SX_SKIN_LAYOUT_SYNC();
+    if (typeof window.SX.SX_SKIN_LAYOUT_SYNC === "function") window.SX.SX_SKIN_LAYOUT_SYNC();
   }
 
   function rerender() {
@@ -991,7 +991,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
          plain render keeps the old zoom, which would leave the smaller
          Chem map tiny (or the restored Sexcapades map cropped). */
       return Promise.resolve(p).then(function () {
-        if (typeof window.__SX_SKIN_REFIT === "function") window.__SX_SKIN_REFIT();
+        if (typeof window.SX.SX_SKIN_REFIT === "function") window.SX.SX_SKIN_REFIT();
       });
     }
     return null;
@@ -1002,18 +1002,18 @@ if (typeof window.__sxAttachTopicToString !== "function") {
      Hot List built at boot from the Sexcapades taxonomy — the
      #app/list boot route runs before this loader swaps the boot skin
      in — kept Sexcapades topics after the skin loaded. The bundle's
-     __SX_REBUILD_OUTLINE hook (03d-outline.js) rebuilds the open
+     window.SX.SX_REBUILD_OUTLINE hook (03d-outline.js) rebuilds the open
      dialog from the current taxonomy; a no-op when it is closed, and
      guarded here so an older bundle without the hook still loads
      skins fine. Called at the end of both loadSkin paths, after the
      layout apply, so the list rebuilds exactly once per swap. */
   function rebuildOutlineIfOpen() {
     try {
-      if (typeof window.__SX_REBUILD_OUTLINE === "function") window.__SX_REBUILD_OUTLINE();
+      if (typeof window.SX.SX_REBUILD_OUTLINE === "function") window.SX.SX_REBUILD_OUTLINE();
       /* The tick marks live in the header, not the topic rows, so they
          move even when the list itself is closed. */
-      if (typeof window.__SX_SYNC_OUTLINE_LADDER === "function") window.__SX_SYNC_OUTLINE_LADDER();
-    } catch (e) { /* the list keeps its pre-swap rows; the map is unaffected */ __sxErrLog("03-taxonomy-loader-layout:491", e); }
+      if (typeof window.SX.SX_SYNC_OUTLINE_LADDER === "function") window.SX.SX_SYNC_OUTLINE_LADDER();
+    } catch (e) { /* the list keeps its pre-swap rows; the map is unaffected */ window.SX.sxErrLog("03-taxonomy-loader-layout:491", e); }
   }
 
   function setAboutDescription(displayName, aboutText) {
@@ -1091,15 +1091,15 @@ if (typeof window.__sxAttachTopicToString !== "function") {
        every vanilla skin is a stance/belief map, so Scribe writes an
        informed discussion between the stances (genre "discussion"),
        with the Explicitness slider relabeled as depth/rigor. The spec
-       is exposed on window.__SX_SCRIBE for the prompt composer, the
+       is exposed on window.SX.SX_SCRIBE for the prompt composer, the
        panel setter, and the Generate handler. The loader also swaps
        the panel's static copy at boot (setScribePanel), so the dialog
        reads in the active skin's genre before it is ever opened; the
        open handler (05-compatibility) re-applies the same strings
        with the single/multi cast form. A skin with no `scribe`
        section leaves the Sexcapades copy in place — honest, not stale. */
-    window.__SX_SCRIBE = (scribe && typeof scribe === "object") ? scribe : null;
-    setScribePanel(window.__SX_SCRIBE);
+    window.SX.SX_SCRIBE = (scribe && typeof scribe === "object") ? scribe : null;
+    setScribePanel(window.SX.SX_SCRIBE);
   }
 
   var DEFAULT_DETAILS_CHIPS = {
@@ -1158,7 +1158,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     if (isDiscussionOrMod) {
       return surface === "setter" ? DEFAULT_DETAILS_CHIPS.moderationSetter : DEFAULT_DETAILS_CHIPS.discussionScribe;
     }
-    var active = String(window.__SX_ACTIVE_SKIN || "").toLowerCase();
+    var active = String(window.SX.SX_ACTIVE_SKIN || "").toLowerCase();
     if (active === "dancecapades") {
       return surface === "setter" ? DEFAULT_DETAILS_CHIPS.danceSetter : DEFAULT_DETAILS_CHIPS.danceScribe;
     }
@@ -1208,7 +1208,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
        cast's real form. The explicitness output label is re-rendered
        from the slider's current value, so a mid-value slider reads
        "4 · Rigorous" on a vanilla skin, not the stale Sexcapades
-       level name. Exposed as window.__SX_SET_SCRIBE_PANEL so the
+       level name. Exposed as window.SX.SX_SET_SCRIBE_PANEL so the
        open handler can re-apply the same swap. */
     var el = function (id) { return document.getElementById(id); };
     var mode = el("scribeModeDescription"), intro = el("scribeChoiceIntro"),
@@ -1314,7 +1314,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
   }
   // The open handler (05-compatibility Qd) re-applies this swap with
   // the cast's real single/multi form.
-  window.__SX_SET_SCRIBE_PANEL = setScribePanel;
+  window.SX.SX_SET_SCRIBE_PANEL = setScribePanel;
 
   var sceneSetterPanelOriginal = null;
   function setSceneSetter(sceneSetter) {
@@ -1325,7 +1325,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
        Scene Setter moderates a discussion between the stances (genre
        "moderation"), with the story guide becoming a story guide
        and the negotiation guide becoming a discussion agreement. The
-       spec is exposed on window.__SX_SETTER for the prompt composer,
+       spec is exposed on window.SX.SX_SETTER for the prompt composer,
        the panel setter, and the Generate handler. The loader also
        swaps the panel's static copy at boot (setSceneSetterPanel), so
        the dialog reads in the active skin's genre before it is ever
@@ -1336,8 +1336,8 @@ if (typeof window.__sxAttachTopicToString !== "function") {
        Play buttons and the Generate label are NOT swapped here either:
        patches.js rewrites them on a 500ms sync (syncSentinelPlayStatus
        / setterSyncGenerateLabel), so they branch on the spec there. */
-    window.__SX_SETTER = (sceneSetter && typeof sceneSetter === "object") ? sceneSetter : null;
-    setSceneSetterPanel(window.__SX_SETTER);
+    window.SX.SX_SETTER = (sceneSetter && typeof sceneSetter === "object") ? sceneSetter : null;
+    setSceneSetterPanel(window.SX.SX_SETTER);
   }
 
   function setSceneSetterPanel(spec) {
@@ -1348,7 +1348,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
        back byte-for-byte. The view-switch tooltip is NOT swapped here:
        setScribePanel owns it (it names both Scribe and Scene Setter)
        and already carries the moderated-discussion wording on vanilla
-       skins. Exposed as window.__SX_SET_SETTER_PANEL so the dialog's
+       skins. Exposed as window.SX.SX_SET_SETTER_PANEL so the dialog's
        open handler can re-apply the same swap. */
     var el = function (id) { return document.getElementById(id); };
     var detailsLabel = el("setterDetailsLabel"), details = el("setterDetails"),
@@ -1447,9 +1447,9 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     // reach it — re-sync it here on every skin switch. patches.js
     // loads before this file and exposes the sync on window; the
     // guard covers a boot where it has not run yet.
-    if (typeof window.__sxSetterSyncGenerateLabel === "function") window.__sxSetterSyncGenerateLabel();
+    if (typeof window.SX.sxSetterSyncGenerateLabel === "function") window.SX.sxSetterSyncGenerateLabel();
   }
-  window.__SX_SET_SETTER_PANEL = setSceneSetterPanel;
+  window.SX.SX_SET_SETTER_PANEL = setSceneSetterPanel;
 
   function rebuildSampleMenu(samples) {
     /* Rebuild the archetypes and samples menus from the active skin's
@@ -1612,7 +1612,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
        imported as a local pack; an imported member shadows a built-in
        of the same name in the same roster (the fresher copy wins).
        The menus are created here and wired through 06d's
-       __SX_WIRE_SAMPLE_SUBMENU hook, so they behave exactly like the
+       window.SX.SX_WIRE_SAMPLE_SUBMENU hook, so they behave exactly like the
        static submenus; without the hook (older bundle), rosters fall
        back to headed groups inside the Samples menu. */
     var plainSamples = [], rosterGroups = {}, rosterOrder = [], localRosterNames = {};
@@ -1669,7 +1669,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
         return va < vb ? -1 : va > vb ? 1 : 0;
       });
     });
-    var stackMenusOk = typeof window.__SX_WIRE_SAMPLE_SUBMENU === "function";
+    var stackMenusOk = typeof window.SX.SX_WIRE_SAMPLE_SUBMENU === "function";
     /* Render one kind's menu with a stack parent interleaved at the
        position of each stack's first layer within that kind's
        ordering. Only used when that kind has stacks and the submenu
@@ -1727,12 +1727,12 @@ if (typeof window.__sxAttachTopicToString !== "function") {
   var rosterMenuEls = {};
   function syncRosterMenus(rosterGroups, rosterOrder, addGroup, samplesMenu) {
     var addMenu = document.getElementById("profileAddMenu");
-    var wire = (typeof window.__SX_WIRE_SAMPLE_SUBMENU === "function") ? window.__SX_WIRE_SAMPLE_SUBMENU : null;
+    var wire = (typeof window.SX.SX_WIRE_SAMPLE_SUBMENU === "function") ? window.SX.SX_WIRE_SAMPLE_SUBMENU : null;
     Object.keys(rosterMenuEls).forEach(function (rk) {
       if (!rosterGroups[rk]) {
         rosterMenuEls[rk].entry.remove();
         rosterMenuEls[rk].menu.remove();
-        var reg = window.__SX_SAMPLE_SUBMENUS || [];
+        var reg = window.SX.SX_SAMPLE_SUBMENUS || [];
         var ix = reg.indexOf(rosterMenuEls[rk].menu);
         if (ix >= 0) reg.splice(ix, 1);
         delete rosterMenuEls[rk];
@@ -1768,10 +1768,10 @@ if (typeof window.__sxAttachTopicToString !== "function") {
         addMenu.insertBefore(entry, savedChoice || null);
         samplesMenu.parentElement.appendChild(rmenu);
         /* Register with 06d's close/refresh paths (Sw, Ew, Ow, Pw all
-           consult window.__SX_SAMPLE_SUBMENUS); __sxTrigger lets Sw
+           consult window.SX.SX_SAMPLE_SUBMENUS); __sxTrigger lets Sw
            reset this entry's aria-expanded when it closes the menu. */
         rmenu.__sxTrigger = entry;
-        (window.__SX_SAMPLE_SUBMENUS = window.__SX_SAMPLE_SUBMENUS || []).push(rmenu);
+        (window.SX.SX_SAMPLE_SUBMENUS = window.SX.SX_SAMPLE_SUBMENUS || []).push(rmenu);
         wire(entry, rmenu, back);
         els = rosterMenuEls[rk] = { entry: entry, menu: rmenu };
       }
@@ -1805,7 +1805,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     if (/^\d{4}$/.test(d)) return d.slice(2);
     return d.length <= 4 ? d : "";
   }
-  if (typeof window !== "undefined") window.__SX_EMBLEM_YEAR_TEXT = emblemYearBadgeText;
+  if (typeof window !== "undefined") window.SX.SX_EMBLEM_YEAR_TEXT = emblemYearBadgeText;
 
 
   /* Stack submenu elements, created by rebuildSampleMenu and kept
@@ -1814,8 +1814,8 @@ if (typeof window.__sxAttachTopicToString !== "function") {
      its parent row inside its kind's menu (Archetypes or Samples);
      stacks have no add-menu entry (Jason, 2026-11-22: they live
      only under Archetypes/Samples). The submenu is wired through
-     06d's __SX_WIRE_SAMPLE_SUBMENU hook and registered on
-     window.__SX_SAMPLE_SUBMENUS, so every close/refresh path in 06d
+     06d's window.SX.SX_WIRE_SAMPLE_SUBMENU hook and registered on
+     window.SX.SX_SAMPLE_SUBMENUS, so every close/refresh path in 06d
      (Sw, Ew, Ow, Pw) treats it exactly like the roster submenus —
      the 2026-11-22 roster dismiss fix applies to it by
      construction. */
@@ -1823,7 +1823,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
   function ensureStackEls(sk, samplesMenu) {
     var els = stackMenuEls[sk];
     if (els) return els;
-    var wire = (typeof window.__SX_WIRE_SAMPLE_SUBMENU === "function") ? window.__SX_WIRE_SAMPLE_SUBMENU : null;
+    var wire = (typeof window.SX.SX_WIRE_SAMPLE_SUBMENU === "function") ? window.SX.SX_WIRE_SAMPLE_SUBMENU : null;
     var item = document.createElement("div");
     item.className = "sample-profile-item";
     var subEntry = document.createElement("button");
@@ -1861,20 +1861,20 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     /* Register with 06d's close/refresh paths; __sxTrigger lets Sw
        reset the parent row's aria-expanded when it closes the menu. */
     subMenu.__sxTrigger = subEntry;
-    (window.__SX_SAMPLE_SUBMENUS = window.__SX_SAMPLE_SUBMENUS || []).push(subMenu);
+    (window.SX.SX_SAMPLE_SUBMENUS = window.SX.SX_SAMPLE_SUBMENUS || []).push(subMenu);
     if (wire) wire(subEntry, subMenu, back);
     els = stackMenuEls[sk] = { item: item, subEntry: subEntry, subStrong: subStrong, subSmall: subSmall, subMenu: subMenu };
     return els;
   }
 
   function syncStackMenus(stackGroups, stackOrder, addGroup, samplesMenu, archMenu) {
-    var wire = (typeof window.__SX_WIRE_SAMPLE_SUBMENU === "function") ? window.__SX_WIRE_SAMPLE_SUBMENU : null;
+    var wire = (typeof window.SX.SX_WIRE_SAMPLE_SUBMENU === "function") ? window.SX.SX_WIRE_SAMPLE_SUBMENU : null;
     Object.keys(stackMenuEls).forEach(function (sk) {
       if (!stackGroups[sk]) {
         var els = stackMenuEls[sk];
         els.item.remove();
         els.subMenu.remove();
-        var reg = window.__SX_SAMPLE_SUBMENUS || [];
+        var reg = window.SX.SX_SAMPLE_SUBMENUS || [];
         [els.subMenu].forEach(function (m) {
           var ix = reg.indexOf(m);
           if (ix >= 0) reg.splice(ix, 1);
@@ -1905,7 +1905,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
         addGroup(m, null, group.sorted);
         /* Load whole stack: every layer as its own profile tab, in
            date order, through the same sample-load path a layer
-           click uses (06d's __SX_LOAD_SAMPLES hook, which runs the
+           click uses (06d's window.SX.SX_LOAD_SAMPLES hook, which runs the
            menu-click loader once per layer, in order). */
         var item = document.createElement("div");
         item.className = "sample-profile-item";
@@ -1920,7 +1920,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
         btn.appendChild(strong);
         btn.appendChild(small);
         btn.addEventListener("click", function () {
-          if (typeof window.__SX_LOAD_SAMPLES === "function") window.__SX_LOAD_SAMPLES(m, group.sorted);
+          if (typeof window.SX.SX_LOAD_SAMPLES === "function") window.SX.SX_LOAD_SAMPLES(m, group.sorted);
           else group.sorted.forEach(function (k) {
             var b = m.querySelector('[data-sample-profile="' + k + '"]');
             if (b && !b.disabled) b.click();
@@ -1939,7 +1939,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     var addMenu = document.getElementById("profileAddMenu");
     /* Registration window (item 44): the buy/status button lives in
        the freemium module; ensure it here so it survives menu rebuilds. */
-    if (typeof window.__SX_ROSTER_FREEMIUM === "object" && typeof window.__SX_ROSTER_FREEMIUM.ensureBuyButton === "function") window.__SX_ROSTER_FREEMIUM.ensureBuyButton();
+    if (typeof window.SX.SX_ROSTER_FREEMIUM === "object" && typeof window.SX.SX_ROSTER_FREEMIUM.ensureBuyButton === "function") window.SX.SX_ROSTER_FREEMIUM.ensureBuyButton();
     if (!addMenu || document.getElementById("exportRosterChoice")) return;
     /* Create a roster from all loaded profiles (2026-11-27, Jason):
        one action instead of the per-profile About flow. The builder
@@ -2019,7 +2019,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
      object and may declare `importers: true` if it ever gains
      questionnaire importers (none do today — only Sexcapades has any).
      Two layers apply the terms:
-     (1) the bundle renders labels through window.__SX_TERMS (resolved
+     (1) the bundle renders labels through window.SX.SX_TERMS (resolved
      here on every skin load) — see sxTerm() in 05b1-sync-compute.js — so
      fresh paints come out right;
      (2) applyTerms() rewrites the live DOM on every switch, fixing
@@ -2161,17 +2161,17 @@ if (typeof window.__sxAttachTopicToString !== "function") {
 
   if (typeof document !== "undefined" && document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
-      if (typeof window.__SX_HAS_IMPORTERS === "boolean") {
-        applyImporterGating(window.__SX_HAS_IMPORTERS);
+      if (typeof window.SX.SX_HAS_IMPORTERS === "boolean") {
+        applyImporterGating(window.SX.SX_HAS_IMPORTERS);
       }
     });
   }
 
   function applyTerms(skinId, skinData) {
     var terms = resolveTerms(skinId, skinData);
-    window.__SX_TERMS = terms;
+    window.SX.SX_TERMS = terms;
     var hasImporters = skinId === "sexcapades" || !!(skinData && skinData.importers);
-    window.__SX_HAS_IMPORTERS = hasImporters;
+    window.SX.SX_HAS_IMPORTERS = hasImporters;
     document.querySelectorAll("[data-sx-term]").forEach(function (el) { applyTermsToElement(el, terms); });
     applyImporterGating(hasImporters);
   }
@@ -2179,12 +2179,12 @@ if (typeof window.__sxAttachTopicToString !== "function") {
   /* Apply a skin's embedded default layout (defaultLayout in the skin
      JSON), if present, through the layout editor's import path. The
      import validates the settings and repaints the map. On success the
-     shipped layout settings also become window.__SEXCAPADES_LAYOUT_DEFAULTS
+     shipped layout settings also become window.SX.SEXCAPADES_LAYOUT_DEFAULTS
      (the single source "Reset to defaults" and the editor's baked-base
      helpers read), so a skin's Reset restores that skin's shipped values.
      Missing, invalid, or unapplied layouts are silent no-ops — the skin
      loads with its current behavior. The import entry point is the layout
-     editor's __SEXCAPADES_LAYOUT_TEST.importText; if the editor has
+     editor's window.SX.SEXCAPADES_LAYOUT_TEST.importText; if the editor has
      not booted yet, this is a no-op. Returns true when a layout was applied. */
   /* One layout import. Sexcapades passes mergeSaved so the user's
      localStorage defaults overlay the shipped settings. The unmerged
@@ -2195,7 +2195,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     var layout = data && data.defaultLayout;
     if (!layout || typeof layout !== "object" || Array.isArray(layout)) return false;
     if (!layout.settings || typeof layout.settings !== "object") return false;
-    var hook = window.__SEXCAPADES_LAYOUT_TEST;
+    var hook = window.SX.SEXCAPADES_LAYOUT_TEST;
     if (!hook || typeof hook.importText !== "function") return false;
     try {
       /* Baked positions (2026-11-15): hand the skin's solved geometry to
@@ -2203,7 +2203,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
          instead of solving. The positions stay out of the import payload
          (the import validates settings only). */
       if (layout.positions && typeof layout.positions === "object" && Array.isArray(layout.positions.branches)) {
-        window.__SX_BAKED_POSITIONS = layout.positions;
+        window.SX.SX_BAKED_POSITIONS = layout.positions;
       }
       var settings = mergeSaved ? mergeSavedDefaults(layout.settings) : layout.settings;
       var payload = { app: layout.app, kind: layout.kind, version: layout.version,
@@ -2212,7 +2212,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       if (!mergeSaved) payload.hash = layout.hash;
       var r = hook.importText(JSON.stringify(payload));
       if (!r || !r.ok) return false;
-      window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings));
+      window.SX.SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings));
       return true;
     } catch (e) { /* keep current behavior on any failure */
       return false;
@@ -2239,7 +2239,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
           });
         }
       }
-    } catch (e) { /* keep the base settings */ __sxErrLog("04-domain-terms-skinning:208", e); }
+    } catch (e) { /* keep the base settings */ window.SX.sxErrLog("04-domain-terms-skinning:208", e); }
     return merged;
   }
 
@@ -2300,7 +2300,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     var layout = data && data.defaultLayout;
     if (!layout || typeof layout !== "object") return;
     if (layout.settings && typeof layout.settings === "object") {
-      try { window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings)); } catch (e) { /* keep fallback */ __sxErrLog("04-domain-terms-skinning:295", e); }
+      try { window.SX.SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings)); } catch (e) { /* keep fallback */ window.SX.sxErrLog("04-domain-terms-skinning:295", e); }
     }
     if (urlHasLayoutSettings()) return;
     applySexcapadesLayout(data);
@@ -2322,9 +2322,9 @@ if (typeof window.__sxAttachTopicToString !== "function") {
      backstop from clearing a newer switch's flag. */
   var sxSwitchFlagGen = 0;
   function sxArmSwitchPaint() {
-    window.__SX_FORCE_UNRATED_TREE = true;
+    window.SX.SX_FORCE_UNRATED_TREE = true;
     var g = ++sxSwitchFlagGen;
-    setTimeout(function () { if (sxSwitchFlagGen === g) window.__SX_FORCE_UNRATED_TREE = false; }, 10000);
+    setTimeout(function () { if (sxSwitchFlagGen === g) window.SX.SX_FORCE_UNRATED_TREE = false; }, 10000);
   }
 
   function loadSkin(skinId, displayName) {
@@ -2345,7 +2345,12 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       }
       /* Skin switch (2026-11-17): clear the old skin's profiles off the
          viewport (kept in memory — they restore on switch-back). */
-      if (typeof window.__SX_CLEAR_VIEWPORT_PROFILES === "function") window.__SX_CLEAR_VIEWPORT_PROFILES(activeSkin);
+      if (typeof window.SX.SX_CLEAR_VIEWPORT_PROFILES === "function") window.SX.SX_CLEAR_VIEWPORT_PROFILES(activeSkin);
+      /* Per-skin tables: Sexcapades alias/description tables load only
+         for a Sexcapades session (boot or switch), never for others. */
+      if (typeof window.SX !== "undefined" && window.SX && typeof window.SX.sxLoadSexTables === "function") {
+        window.SX.sxLoadSexTables().catch(function () {});
+      }
       var sexPromise = cache["sexcapades"]
         ? Promise.resolve(cache["sexcapades"])
         : fetch(SKIN_DIR + "sexcapades.json").then(function (r) {
@@ -2357,7 +2362,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
         applySkin(data);
         setBrand("sexcapades", data.name || "Sexcapades");
         /* Switch-back restores the remembered Sexcapades profile, if any. */
-        if (typeof window.__SX_RESTORE_VIEWPORT_PROFILES === "function") window.__SX_RESTORE_VIEWPORT_PROFILES("sexcapades");
+        if (typeof window.SX.SX_RESTORE_VIEWPORT_PROFILES === "function") window.SX.SX_RESTORE_VIEWPORT_PROFILES("sexcapades");
         sxArmSwitchPaint();
         var layoutApplied = applySexcapadesLayout(data);
         if (!layoutApplied) rerender();
@@ -2366,8 +2371,8 @@ if (typeof window.__sxAttachTopicToString !== "function") {
         markSkinTransitionEnd("sexcapades");
         return "sexcapades";
       }, function (err) {
-        window.__SX_FORCE_UNRATED_TREE = false;
-        try { rerender(); } catch (_) { __sxErrLog("04-domain-terms-skinning:362", _); }
+        window.SX.SX_FORCE_UNRATED_TREE = false;
+        try { rerender(); } catch (_) { window.SX.sxErrLog("04-domain-terms-skinning:362", _); }
         if (thisGen === currentSwitchGen) markSkinTransitionEnd(activeSkin || "sexcapades");
         throw err;
       });
@@ -2383,11 +2388,11 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       if (thisGen !== currentSwitchGen) return activeSkin;
       /* Skin switch (2026-11-17): clear the old skin's profiles off the
          viewport (kept in memory — they restore on switch-back). */
-      if (typeof window.__SX_CLEAR_VIEWPORT_PROFILES === "function") window.__SX_CLEAR_VIEWPORT_PROFILES(activeSkin);
+      if (typeof window.SX.SX_CLEAR_VIEWPORT_PROFILES === "function") window.SX.SX_CLEAR_VIEWPORT_PROFILES(activeSkin);
       applySkin(data);
       setBrand(skinId, displayName || data.name);
       /* Switch-back restores the remembered profile for this skin, if any. */
-      if (typeof window.__SX_RESTORE_VIEWPORT_PROFILES === "function") window.__SX_RESTORE_VIEWPORT_PROFILES(skinId);
+      if (typeof window.SX.SX_RESTORE_VIEWPORT_PROFILES === "function") window.SX.SX_RESTORE_VIEWPORT_PROFILES(skinId);
       sxArmSwitchPaint();
       var layoutApplied = applyDefaultLayout(data);
       if (!layoutApplied) rerender();
@@ -2411,18 +2416,18 @@ if (typeof window.__sxAttachTopicToString !== "function") {
   /* Boot: applySkin loads the boot skin's categories from its JSON
      once the editor and engine are ready (see bootSkin). The terms
      below are the Sexcapades identity set until that apply lands. */
-  /* The bundle renders through window.__SX_TERMS from the first paint:
+  /* The bundle renders through window.SX.SX_TERMS from the first paint:
      resolve the Sexcapades (identity) terms at loader init so the
      helper in 05b1-sync-compute.js never reads an empty map. */
-  window.__SX_TERMS = resolveTerms("sexcapades", null);
-  window.__SX_HAS_IMPORTERS = true;
+  window.SX.SX_TERMS = resolveTerms("sexcapades", null);
+  window.SX.SX_HAS_IMPORTERS = true;
   /* Test hooks: the hostname mapping and the boot-menu decision are
      pure functions of their input, so probes can call them with every
      hostname without DNS. */
-  if (!window.__SX_SKIN_FOR_HOSTNAME || window.__SX_SKIN_FOR_HOSTNAME === skinForHostname) window.__SX_SKIN_FOR_HOSTNAME = skinForHostname;
-  window.__SX_BOOT_SHOULD_OPEN_MENU = bootShouldOpenMenu;
-  if (!window.__SX_SKIN_FROM_URL) window.__SX_SKIN_FROM_URL = skinFromUrl;
-  window.__SX_HAS_GATE_PASS = hasGatePass;
+  if (!window.SX.SX_SKIN_FOR_HOSTNAME || window.SX.SX_SKIN_FOR_HOSTNAME === skinForHostname) window.SX.SX_SKIN_FOR_HOSTNAME = skinForHostname;
+  window.SX.SX_BOOT_SHOULD_OPEN_MENU = bootShouldOpenMenu;
+  if (!window.SX.SX_SKIN_FROM_URL) window.SX.SX_SKIN_FROM_URL = skinFromUrl;
+  window.SX.SX_HAS_GATE_PASS = hasGatePass;
   handleVerifiedParam();
   /* Boot skin: ?skin= (a gate round-trip) wins over the hostname, and
      the hostname wins over the default. A non-Sexcapades boot skin
@@ -2440,8 +2445,8 @@ if (typeof window.__sxAttachTopicToString !== "function") {
      manifest from the start; applySkin / restoreSexcapades re-assert
      it on every switch, and the failure paths below correct it if the
      boot skin fails to load. */
-  var bootSkinTarget = (typeof window.__SX_TARGET_SKIN === "function")
-    ? window.__SX_TARGET_SKIN(window.location.hostname)
+  var bootSkinTarget = (typeof window.SX.SX_TARGET_SKIN === "function")
+    ? window.SX.SX_TARGET_SKIN(window.location.hostname)
     : (skinFromUrl() || skinForHostname(window.location.hostname));
   setManifestForSkin(bootSkinTarget);
   (function bootSkin() {
@@ -2464,7 +2469,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     fetchPromise.then(function (data) { fetchedData = data; }, function (err) { fetchError = err; });
 
     function engineReady() {
-      var hook = window.__SEXCAPADES_LAYOUT_TEST;
+      var hook = window.SX.SEXCAPADES_LAYOUT_TEST;
       var engine = window.FlexcapadesEngine;
       var tl = window.TaxonomyLoader;
       var taxReady = tl && typeof tl.loadTaxonomy === "function" && tl.loadTaxonomy() && Array.isArray(tl.loadTaxonomy().categories);
@@ -2474,8 +2479,8 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       registerSexcapadesWidgets();
       setBrand("sexcapades");
       setManifestForSkin("sexcapades");
-      if (typeof window.__SX_REBUILD_OUTLINE === "function") window.__SX_REBUILD_OUTLINE();
-      try { rerender(); } catch (_) { __sxErrLog("04-domain-terms-skinning:461", _); }
+      if (typeof window.SX.SX_REBUILD_OUTLINE === "function") window.SX.SX_REBUILD_OUTLINE();
+      try { rerender(); } catch (_) { window.SX.sxErrLog("04-domain-terms-skinning:461", _); }
       markSkinTransitionEnd("sexcapades");
     }
     function applyBootSkin(data) {
@@ -2490,11 +2495,11 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       setBrand(boot, data.name);
       sxArmSwitchPaint();
       var layoutApplied = false;
-      if (window.__SX_WARM_BOOT_RESTORED) {
+      if (window.SX.SX_WARM_BOOT_RESTORED) {
         if (data && data.defaultLayout && data.defaultLayout.settings) {
           try {
-            window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(data.defaultLayout.settings));
-          } catch (_) { __sxErrLog("04-domain-terms-skinning:483", _); }
+            window.SX.SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(data.defaultLayout.settings));
+          } catch (_) { window.SX.sxErrLog("04-domain-terms-skinning:483", _); }
         }
       } else {
         try {
@@ -2569,12 +2574,12 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     var opened = false;
     var timer = setInterval(function () {
       if (opened) { clearInterval(timer); return; }
-      var open = window.__SX_OPEN_SKIN_MENU;
+      var open = window.SX.SX_OPEN_SKIN_MENU;
       var engine = window.FlexcapadesEngine;
       if (typeof open === "function" && engine && engine.Map) {
         opened = true;
         clearInterval(timer);
-        try { open(); } catch (e) { /* menu stays closed */ __sxErrLog("04-domain-terms-skinning:529", e); }
+        try { open(); } catch (e) { /* menu stays closed */ window.SX.sxErrLog("04-domain-terms-skinning:529", e); }
       }
     }, 200);
     setTimeout(function () { clearInterval(timer); }, 30000);
@@ -2648,7 +2653,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
            never auto-hides); harmless on a plain toast, which also
            still auto-hides after 7s. */
         el.addEventListener("click", function () {
-          try { clearTimeout(rosterToast._t); } catch (_) { __sxErrLog("05-roster-freemium:69", _); }
+          try { clearTimeout(rosterToast._t); } catch (_) { window.SX.sxErrLog("05-roster-freemium:69", _); }
           el.style.display = "none";
         });
         document.body.appendChild(el);
@@ -2670,7 +2675,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       if (!link || !link.href) {
         rosterToast._t = setTimeout(function () { el.style.display = "none"; }, 7000);
       }
-    } catch (e) { /* a toast must never break the app */ __sxErrLog("05-roster-freemium:91", e); }
+    } catch (e) { /* a toast must never break the app */ window.SX.sxErrLog("05-roster-freemium:91", e); }
   }
 
   /* ---- Config: ONE location. Change the cap and the Patreon IDs here. ---- */
@@ -2854,7 +2859,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
         rec.sourceIds.forEach(function (id) { total += sxRosterLeafCount(id, seen); });
         return total;
       }
-    } catch (e) { /* fall through: count as a single */ __sxErrLog("05-roster-freemium:275", e); }
+    } catch (e) { /* fall through: count as a single */ window.SX.sxErrLog("05-roster-freemium:275", e); }
     return 1;
   }
   function sxRosterEntryIndividuals(entry) {
@@ -2880,7 +2885,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     return 1;
   }
   function sxRosterIndividualCount(skinId, rosterKey) {
-    var api = window.__SX_LOCAL_SAMPLES;
+    var api = window.SX.SX_LOCAL_SAMPLES;
     if (!api || typeof api.list !== "function") return 0;
     var list = api.list(skinId || currentSkinId()) || {};
     var total = 0;
@@ -2988,7 +2993,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       (window.crypto || {}).getRandomValues ? window.crypto.getRandomValues(arr) : null;
       for (var i = 0; i < len; i++) out += chars.charAt(arr[i] % chars.length);
       if (out.length === len) return out;
-    } catch (e) { /* fall through to Math.random */ __sxErrLog("05-roster-freemium:409", e); }
+    } catch (e) { /* fall through to Math.random */ window.SX.sxErrLog("05-roster-freemium:409", e); }
     out = "";
     for (var j = 0; j < len; j++) out += chars.charAt(Math.floor(Math.random() * chars.length));
     return out;
@@ -3048,11 +3053,11 @@ if (typeof window.__sxAttachTopicToString !== "function") {
       return r.json();
     }).then(function (tok) {
       if (!tok || !tok.access_token) return null;
-      try { sessionStorage.setItem(SX_ROSTER_OAUTH_TOKEN_KEY, tok.access_token); } catch (e) { /* token kept in memory only */ __sxErrLog("05-roster-freemium:469", e); }
+      try { sessionStorage.setItem(SX_ROSTER_OAUTH_TOKEN_KEY, tok.access_token); } catch (e) { /* token kept in memory only */ window.SX.sxErrLog("05-roster-freemium:469", e); }
       try {
         sessionStorage.removeItem(SX_ROSTER_OAUTH_VERIFIER_KEY);
         sessionStorage.removeItem(SX_ROSTER_OAUTH_STATE_KEY);
-      } catch (e) { /* non-fatal */ __sxErrLog("05-roster-freemium:473", e); }
+      } catch (e) { /* non-fatal */ window.SX.sxErrLog("05-roster-freemium:473", e); }
       return tok.access_token;
     }).catch(function () { return null; });
   }
@@ -3095,7 +3100,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
         var userId = (json && json.data && json.data.id) ? String(json.data.id) : null;
         var bought = sxPatreonFindPurchase(json);
         if (!bought) {
-          try { console.log("[roster-freemium] Patreon purchase check: product not found in identity response.", json); } catch (e) { /* log only */ __sxErrLog("05-roster-freemium:516", e); }
+          try { console.log("[roster-freemium] Patreon purchase check: product not found in identity response.", json); } catch (e) { /* log only */ window.SX.sxErrLog("05-roster-freemium:516", e); }
         }
         return { bought: bought, userId: userId };
       })
@@ -3129,7 +3134,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
         u.searchParams.delete("code");
         u.searchParams.delete("state");
         history.replaceState(null, "", u.pathname + u.search + u.hash);
-      } catch (e) { /* the code staying in the URL is harmless: single-use */ __sxErrLog("05-roster-freemium:550", e); }
+      } catch (e) { /* the code staying in the URL is harmless: single-use */ window.SX.sxErrLog("05-roster-freemium:550", e); }
     };
     sxPatreonExchangeCode(code).then(function (token) {
       cleanUrl();
@@ -3155,7 +3160,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
      before the user had bought anything, which read backwards. The row
      is a grid item in #profileAddMenu; the submenu is a sibling of the
      add menu (like the roster submenus) and is registered in
-     window.__SX_SAMPLE_SUBMENUS so 06d's close/refresh paths treat it
+     window.SX.SX_SAMPLE_SUBMENUS so 06d's close/refresh paths treat it
      like the others. The row is destroyed by menu rebuilds, so ensure
      drops the orphaned submenu too and recreates the pair fresh — the
      wire hook then binds exactly once per element pair. */
@@ -3166,7 +3171,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
   function sxRosterRemoveRosterWindowMenu(menu) {
     menu = menu || sxRosterWindowMenuEl();
     if (!menu) return;
-    var reg = window.__SX_SAMPLE_SUBMENUS || [];
+    var reg = window.SX.SX_SAMPLE_SUBMENUS || [];
     var ix = reg.indexOf(menu);
     if (ix >= 0) reg.splice(ix, 1);
     if (menu.parentElement) menu.remove();
@@ -3176,7 +3181,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     var menu = sxRosterWindowMenuEl();
     var back = sxRosterWindowMenuBackEl();
     if (!toggle || !menu || menu.__sxRosterWired) return;
-    var wire = (typeof window.__SX_WIRE_SAMPLE_SUBMENU === "function") ? window.__SX_WIRE_SAMPLE_SUBMENU : null;
+    var wire = (typeof window.SX.SX_WIRE_SAMPLE_SUBMENU === "function") ? window.SX.SX_WIRE_SAMPLE_SUBMENU : null;
     if (!wire) return;
     menu.__sxTrigger = toggle;
     wire(toggle, menu, back);
@@ -3268,7 +3273,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
     if (addMenu.parentElement) addMenu.parentElement.appendChild(menu);
     else document.body.appendChild(menu);
     menu.__sxTrigger = toggle;
-    (window.__SX_SAMPLE_SUBMENUS = window.__SX_SAMPLE_SUBMENUS || []).push(menu);
+    (window.SX.SX_SAMPLE_SUBMENUS = window.SX.SX_SAMPLE_SUBMENUS || []).push(menu);
     sxRosterWireRosterWindowMenu();
     sxRosterRefreshBuyButton();
   }
@@ -3279,7 +3284,7 @@ if (typeof window.__sxAttachTopicToString !== "function") {
   }
 
   /* ---- Public API (called from 02-samples-rosters.js, 03-taxonomy-loader-layout.js, 06d3-profile-about.js) ---- */
-  window.__SX_ROSTER_FREEMIUM = {
+  window.SX.SX_ROSTER_FREEMIUM = {
     config: sxRosterFreemiumConfig,
     configured: sxRosterFreemiumConfigured,
     individualsOf: sxRosterEntryIndividuals,
@@ -3304,5 +3309,5 @@ if (typeof window.__sxAttachTopicToString !== "function") {
 
   /* Boot: handle a Patreon OAuth return (if this load came back from
      Patreon with ?code=...) and make sure the buy button exists. */
-  try { sxPatreonHandleOAuthReturn(); } catch (e) { try { console.error("[roster-freemium] OAuth return handler failed:", e); } catch (_) { /* best-effort: never break boot */ __sxErrLog("05-roster-freemium:725", _); } }
-  try { sxRosterEnsureBuyButton(); } catch (e) { /* the menu may not exist yet; refreshSampleMenu rebuilds it */ __sxErrLog("05-roster-freemium:726", e); }
+  try { sxPatreonHandleOAuthReturn(); } catch (e) { try { console.error("[roster-freemium] OAuth return handler failed:", e); } catch (_) { /* best-effort: never break boot */ window.SX.sxErrLog("05-roster-freemium:725", _); } }
+  try { sxRosterEnsureBuyButton(); } catch (e) { /* the menu may not exist yet; refreshSampleMenu rebuilds it */ window.SX.sxErrLog("05-roster-freemium:726", e); }

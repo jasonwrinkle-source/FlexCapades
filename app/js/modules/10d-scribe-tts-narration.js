@@ -1,10 +1,10 @@
 // --------------------------------------------------------------------------
 // Scribe Story Narration (Gemini TTS Streaming Audio + SpeechSynthesis fallback)
-// Exposes window.__sxScribeNarrate for live/post narration coordination with
+// Exposes window.SX.sxScribeNarrate for live/post narration coordination with
 // 02a-scribe-story-gen.js and diagnostic verification.
 // --------------------------------------------------------------------------
-__sxInit(function initScribeTtsNarration() {
-  var core = window.__sxAiByokCore;
+window.SX.sxInit(function initScribeTtsNarration() {
+  var core = window.SX.sxAiByokCore;
   var keyInput = document.getElementById("scribeGeminiKey");
   var storyText = document.getElementById("scribeStoryText");
   var narrateEngine = document.getElementById("scribeNarrateEngine");
@@ -46,7 +46,7 @@ __sxInit(function initScribeTtsNarration() {
             });
           }
         }
-      } catch (_) { __sxErrLog("02b-scribe-tts-narration:49", _); }
+      } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:49", _); }
     }
     models.sort(function(a, b) {
       var order = {
@@ -60,7 +60,7 @@ __sxInit(function initScribeTtsNarration() {
       return oa - ob;
     });
     var savedChoice = "";
-    try { savedChoice = localStorage.getItem("sx_scribe_narrate_model") || ""; } catch (_) { __sxErrLog("02b-scribe-tts-narration:63", _); }
+    try { savedChoice = localStorage.getItem("sx_scribe_narrate_model") || ""; } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:63", _); }
     select.innerHTML = "";
     models.forEach(function(m) {
       var opt = document.createElement("option");
@@ -97,7 +97,7 @@ __sxInit(function initScribeTtsNarration() {
       audioPlayer.webkitPreservesPitch = true;
       audioPlayer.defaultPlaybackRate = sp;
       audioPlayer.playbackRate = sp;
-    } catch (_) { __sxErrLog("10d-narration:audio-speed", _); }
+    } catch (_) { window.SX.sxErrLog("10d-narration:audio-speed", _); }
   }
 
   if (narrateSpeedSelect) {
@@ -106,10 +106,10 @@ __sxInit(function initScribeTtsNarration() {
       if (savedSpeed && narrateSpeedSelect.querySelector('option[value="' + savedSpeed + '"]')) {
         narrateSpeedSelect.value = savedSpeed;
       }
-    } catch (_) { __sxErrLog("02b-scribe-tts-narration:97", _); }
+    } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:97", _); }
     narrateSpeedSelect.addEventListener("change", function() {
       var sp = getNarrateSpeed();
-      try { localStorage.setItem("sx_scribe_narrate_speed", String(sp)); } catch (_) { __sxErrLog("02b-scribe-tts-narration:100", _); }
+      try { localStorage.setItem("sx_scribe_narrate_speed", String(sp)); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:100", _); }
       sxBrokerSyncOut();
       if (audioPlayer && !audioPlayer.hidden) {
         applyAudioPlayerSpeed();
@@ -128,15 +128,15 @@ __sxInit(function initScribeTtsNarration() {
   // deterministic instead of heuristic. When off, nothing changes.
   var labelledOutputToggle = document.getElementById("scribeLabelledOutput");
   function sxLabelledOutputOn() {
-    try { return "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (_) { __sxErrLog("10d-narration-labelled:read", _); }
+    try { return "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (_) { window.SX.sxErrLog("10d-narration-labelled:read", _); }
     return false;
   }
   if (labelledOutputToggle) {
-    try { labelledOutputToggle.checked = sxLabelledOutputOn(); } catch (_) { __sxErrLog("10d-narration-labelled:init", _); }
+    try { labelledOutputToggle.checked = sxLabelledOutputOn(); } catch (_) { window.SX.sxErrLog("10d-narration-labelled:init", _); }
     labelledOutputToggle.addEventListener("change", function() {
-      try { localStorage.setItem("sx_scribe_labelled_output", labelledOutputToggle.checked ? "1" : "0"); } catch (_) { __sxErrLog("10d-narration-labelled:save", _); }
-      if (typeof window.__sxSyncScribePresentation === "function") {
-        window.__sxSyncScribePresentation(true);
+      try { localStorage.setItem("sx_scribe_labelled_output", labelledOutputToggle.checked ? "1" : "0"); } catch (_) { window.SX.sxErrLog("10d-narration-labelled:save", _); }
+      if (typeof window.SX.sxSyncScribePresentation === "function") {
+        window.SX.sxSyncScribePresentation(true);
       } else {
         var status = document.getElementById("sceneDownloadStatus");
         if (status) status.textContent = "Presentation changed. Regenerate the prompt to apply it to new writing.";
@@ -422,13 +422,13 @@ __sxInit(function initScribeTtsNarration() {
 
     if (narratePaused) {
       if (narrateAudioCtx && narrateAudioCtx.state !== "closed") {
-        try { narrateAudioCtx.suspend(); } catch (_) { __sxErrLog("10d-narration:suspend", _); }
+        try { narrateAudioCtx.suspend(); } catch (_) { window.SX.sxErrLog("10d-narration:suspend", _); }
       }
       if (audioPlayer && !audioPlayer.paused) {
-        try { audioPlayer.pause(); } catch (_) { __sxErrLog("10d-narration:audio-pause", _); }
+        try { audioPlayer.pause(); } catch (_) { window.SX.sxErrLog("10d-narration:audio-pause", _); }
       }
       if (window.speechSynthesis && (narratePlaybackMode === "browser" || window.speechSynthesis.speaking)) {
-        try { window.speechSynthesis.pause(); } catch (_) { __sxErrLog("10d-narration:synth-pause", _); }
+        try { window.speechSynthesis.pause(); } catch (_) { window.SX.sxErrLog("10d-narration:synth-pause", _); }
       }
       if (narrateStatus) {
         narrateStatus.textContent = "Paused";
@@ -436,7 +436,7 @@ __sxInit(function initScribeTtsNarration() {
       }
     } else {
       if (narratePlaybackMode === "browser" && window.speechSynthesis) {
-        try { window.speechSynthesis.resume(); } catch (_) { __sxErrLog("10d-narration:synth-resume", _); }
+        try { window.speechSynthesis.resume(); } catch (_) { window.SX.sxErrLog("10d-narration:synth-resume", _); }
         if (narrateStatus) {
           narrateStatus.textContent = "Speaking…";
           narrateStatus.style.color = "#4ade80";
@@ -448,14 +448,14 @@ __sxInit(function initScribeTtsNarration() {
           try {
             var playRes = audioPlayer.play();
             if (playRes && typeof playRes.catch === "function") playRes.catch(function() {});
-          } catch (_) { __sxErrLog("10d-narration:audio-resume", _); }
+          } catch (_) { window.SX.sxErrLog("10d-narration:audio-resume", _); }
         }
         if (narrateStatus) {
           narrateStatus.textContent = "Playing Gemini voice…";
           narrateStatus.style.color = "#4ade80";
         }
       } else if (narratePlaybackMode === "webaudio" && narrateAudioCtx && narrateAudioCtx.state !== "closed") {
-        try { narrateAudioCtx.resume(); } catch (_) { __sxErrLog("10d-narration:resume", _); }
+        try { narrateAudioCtx.resume(); } catch (_) { window.SX.sxErrLog("10d-narration:resume", _); }
         narrateStartPump();
         narratePumpAudio();
         if (narrateStatus) {
@@ -694,7 +694,7 @@ __sxInit(function initScribeTtsNarration() {
     narrateStopPump();
     narrateStopScheduledNodes();
     if (narrateAudioCtx) {
-      try { narrateAudioCtx.close(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:120", _); }
+      try { narrateAudioCtx.close(); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:120", _); }
       narrateAudioCtx = null;
     }
     narrateNextStart = 0;
@@ -718,7 +718,7 @@ __sxInit(function initScribeTtsNarration() {
         src.buffer = unlock;
         src.connect(narrateAudioCtx.destination);
         src.start(0);
-      } catch (_) { __sxErrLog("02b-scribe-tts-narration:142", _); }
+      } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:142", _); }
       return narrateAudioCtx;
     } catch (_) {
       return null;
@@ -885,7 +885,7 @@ __sxInit(function initScribeTtsNarration() {
                   utt.onerror = function() { resolve(); };
                   window.speechSynthesis.speak(utt);
                 });
-              } catch (_) { __sxErrLog("10d-live-narrator:fallback", _); }
+              } catch (_) { window.SX.sxErrLog("10d-live-narrator:fallback", _); }
             }
           }
         }
@@ -998,7 +998,7 @@ __sxInit(function initScribeTtsNarration() {
       if (!core || typeof core.sxBrokerStatus !== "function") return false;
       var st = await core.sxBrokerStatus();
       return !!(st && st.hasKey && st.hasKey.gemini);
-    } catch (_) { __sxErrLog("10d-narration:broker-status", _); }
+    } catch (_) { window.SX.sxErrLog("10d-narration:broker-status", _); }
     return false;
   }
 
@@ -1023,7 +1023,7 @@ __sxInit(function initScribeTtsNarration() {
     });
     if (!resp.ok) {
       var errObj = null;
-      try { errObj = await resp.json(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:334", _); }
+      try { errObj = await resp.json(); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:334", _); }
       var msg = errObj && errObj.error && errObj.error.message ? errObj.error.message : ("HTTP " + resp.status);
       throw new Error(msg);
     }
@@ -1039,7 +1039,7 @@ __sxInit(function initScribeTtsNarration() {
     for (;;) {
       var step = await reader.read();
       if (step.done) break;
-      if (myToken !== narrateGenToken) { try { reader.cancel(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:350", _); } return played; }
+      if (myToken !== narrateGenToken) { try { reader.cancel(); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:350", _); } return played; }
       textBuf += decoder.decode(step.value, { stream: true });
       var found = false;
       pairRe.lastIndex = consumed;
@@ -1152,7 +1152,7 @@ __sxInit(function initScribeTtsNarration() {
     });
     if (!resp.ok) {
       var errObj = null;
-      try { errObj = await resp.json(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:409", _); }
+      try { errObj = await resp.json(); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:409", _); }
       var msg = errObj && errObj.error && errObj.error.message ? errObj.error.message : ("HTTP " + resp.status);
       throw new Error(msg);
     }
@@ -1196,13 +1196,13 @@ __sxInit(function initScribeTtsNarration() {
   var narrateModelSelect = document.getElementById("scribeNarrateModel");
   if (narrateModelSelect) {
     narrateModelSelect.addEventListener("change", function() {
-      try { localStorage.setItem("sx_scribe_narrate_model", narrateModelSelect.value); } catch (_) { __sxErrLog("02b-scribe-tts-narration:475", _); }
+      try { localStorage.setItem("sx_scribe_narrate_model", narrateModelSelect.value); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:475", _); }
       sxBrokerSyncOut();
     });
     try {
       var savedInit = localStorage.getItem("sx_scribe_narrate_model") || "";
       if (savedInit) narrateModelSelect.value = savedInit;
-    } catch (_) { __sxErrLog("02b-scribe-tts-narration:480", _); }
+    } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:480", _); }
   }
 
   function pcmToWavBlob(pcmData, sampleRate) {
@@ -1296,11 +1296,11 @@ __sxInit(function initScribeTtsNarration() {
       var raw = localStorage.getItem(SX_CAST_STORE_KEY);
       var parsed = raw ? JSON.parse(raw) : null;
       if (parsed && typeof parsed === "object" && parsed.voices && typeof parsed.voices === "object") return parsed;
-    } catch (_) { __sxErrLog("10d-narration-cast:store-load", _); }
+    } catch (_) { window.SX.sxErrLog("10d-narration-cast:store-load", _); }
     return { voices: {} };
   }
   function sxCastSaveStore(store) {
-    try { localStorage.setItem(SX_CAST_STORE_KEY, JSON.stringify(store)); } catch (_) { __sxErrLog("10d-narration-cast:store-save", _); }
+    try { localStorage.setItem(SX_CAST_STORE_KEY, JSON.stringify(store)); } catch (_) { window.SX.sxErrLog("10d-narration-cast:store-save", _); }
     sxBrokerSyncOut();
   }
 
@@ -1310,12 +1310,12 @@ __sxInit(function initScribeTtsNarration() {
   // only what local lacks, and local saves write through.
   function sxBrokerSettingsSnapshot() {
     var model = "", speed = "";
-    try { model = localStorage.getItem("sx_scribe_narrate_model") || ""; } catch (_) { __sxErrLog("10d-narration-cast:broker-snap", _); }
-    try { speed = localStorage.getItem("sx_scribe_narrate_speed") || ""; } catch (_) { __sxErrLog("10d-narration-cast:broker-snap", _); }
+    try { model = localStorage.getItem("sx_scribe_narrate_model") || ""; } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-snap", _); }
+    try { speed = localStorage.getItem("sx_scribe_narrate_speed") || ""; } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-snap", _); }
     return { ttsModel: model, ttsSpeed: speed, cast: sxCastLoadStore() };
   }
   function sxBrokerSyncOut() {
-    try { if (core && typeof core.sxBrokerSetSettings === "function") core.sxBrokerSetSettings(sxBrokerSettingsSnapshot()); } catch (_) { __sxErrLog("10d-narration-cast:broker-out", _); }
+    try { if (core && typeof core.sxBrokerSetSettings === "function") core.sxBrokerSetSettings(sxBrokerSettingsSnapshot()); } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-out", _); }
   }
   function sxBrokerSyncIn() {
     try {
@@ -1328,14 +1328,14 @@ __sxInit(function initScribeTtsNarration() {
             var merged = Object.assign({}, s.cast.voices, local.voices);
             if (JSON.stringify(merged) !== JSON.stringify(local.voices)) {
               local.voices = merged;
-              try { localStorage.setItem(SX_CAST_STORE_KEY, JSON.stringify(local)); } catch (_) { __sxErrLog("10d-narration-cast:broker-in", _); }
+              try { localStorage.setItem(SX_CAST_STORE_KEY, JSON.stringify(local)); } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-in", _); }
             }
           }
           if (s.ttsModel && !localStorage.getItem("sx_scribe_narrate_model")) localStorage.setItem("sx_scribe_narrate_model", s.ttsModel);
           if (s.ttsSpeed && !localStorage.getItem("sx_scribe_narrate_speed")) localStorage.setItem("sx_scribe_narrate_speed", s.ttsSpeed);
-        } catch (_) { __sxErrLog("10d-narration-cast:broker-in", _); }
+        } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-in", _); }
       });
-    } catch (_) { __sxErrLog("10d-narration-cast:broker-in", _); }
+    } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-in", _); }
   }
   sxBrokerSyncIn();
   function sxSpeakerKey(name) {
@@ -1354,11 +1354,11 @@ __sxInit(function initScribeTtsNarration() {
 
   function sxKnownCastNames() {
     try {
-      if (typeof window.__sxScribeCastNames === "function") {
-        var names = window.__sxScribeCastNames();
+      if (typeof window.SX.sxScribeCastNames === "function") {
+        var names = window.SX.sxScribeCastNames();
         if (Array.isArray(names)) return names.map(function(n) { return String(n || "").trim(); }).filter(Boolean);
       }
-    } catch (_) { __sxErrLog("10d-narration-cast:cast-names", _); }
+    } catch (_) { window.SX.sxErrLog("10d-narration-cast:cast-names", _); }
     return [];
   }
 
@@ -1737,7 +1737,7 @@ __sxInit(function initScribeTtsNarration() {
     if (narrateStatus) { narrateStatus.textContent = "Auditioning " + entry.name + " (" + entry.voice + ")…"; narrateStatus.style.color = "#38bdf8"; }
     if (engine === "gemini") {
       var apiKey = (keyInput ? keyInput.value : "").trim();
-      if (!apiKey) { try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { __sxErrLog("10d-narration-cast:audition-key", _); } }
+      if (!apiKey) { try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { window.SX.sxErrLog("10d-narration-cast:audition-key", _); } }
       narrateBrokerRoute = false;
       if (!apiKey && await sxBrokerNarrationAvailable()) narrateBrokerRoute = true;
       if (apiKey || narrateBrokerRoute) {
@@ -1771,7 +1771,7 @@ __sxInit(function initScribeTtsNarration() {
     });
     if (!resp.ok) {
       var errObj = null;
-      try { errObj = await resp.json(); } catch (_) { __sxErrLog("10d-narration-cast:unary-err", _); }
+      try { errObj = await resp.json(); } catch (_) { window.SX.sxErrLog("10d-narration-cast:unary-err", _); }
       throw new Error(errObj && errObj.error && errObj.error.message ? errObj.error.message : ("HTTP " + resp.status));
     }
     var resultData = await resp.json();
@@ -1944,7 +1944,7 @@ __sxInit(function initScribeTtsNarration() {
 
     livePendingStart = null;
     if (liveNarrator) {
-      try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:515", _); }
+      try { liveNarrator.finish(); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:515", _); }
       liveNarrator = null;
     }
     if (window.speechSynthesis) {
@@ -2046,7 +2046,7 @@ __sxInit(function initScribeTtsNarration() {
 
       var apiKey = (keyInput ? keyInput.value : "").trim();
       if (!apiKey) {
-        try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { __sxErrLog("02b-scribe-tts-narration:625", _); }
+        try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:625", _); }
       }
       narrateBrokerRoute = false;
       if (!apiKey) {
@@ -2310,7 +2310,7 @@ __sxInit(function initScribeTtsNarration() {
 
   function finishLiveSession() {
     if (liveNarrator) {
-      try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:825", _); }
+      try { liveNarrator.finish(); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:825", _); }
       liveNarrator = null;
     } else if (livePendingStart) {
       livePendingStart.finished = true;
@@ -2318,7 +2318,7 @@ __sxInit(function initScribeTtsNarration() {
   }
 
   // Diagnostic + cross-module narration coordination handle
-  window.__sxScribeNarrate = {
+  window.SX.sxScribeNarrate = {
     parseScript: function(text, knownNames) { return sxParseNarrationScript(text, knownNames || sxKnownCastNames()); },
     buildCast: function(script, narratorVoice) { return sxBuildCast(script, narratorVoice || sxNarratorVoiceChoice()); },
     buildCastingBrief: function(script, cast) { return sxBuildCastingBrief(script, cast); },
@@ -2386,5 +2386,5 @@ __sxInit(function initScribeTtsNarration() {
   try {
     var initGemKey = (keyInput ? keyInput.value : "").trim() || localStorage.getItem(getStorageKey("gemini")) || "";
     populateTtsModelOptions(initGemKey);
-  } catch (_) { __sxErrLog("02b-scribe-tts-narration:848", _); }
+  } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:848", _); }
 });

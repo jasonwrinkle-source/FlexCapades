@@ -45,7 +45,7 @@
     return out;
   }
   function currentSkinId() {
-    return window.__SX_ACTIVE_SKIN || activeSkin || "sexcapades";
+    return window.SX.SX_ACTIVE_SKIN || activeSkin || "sexcapades";
   }
   function mergeLocalSamplesInto(target) {
     var locals = localSamplesFor(currentSkinId());
@@ -64,7 +64,7 @@
     mergeLocalSamplesInto(target);
     rebuildSampleMenu(target);
   }
-  window.__SX_LOCAL_SAMPLES = {
+  window.SX.SX_LOCAL_SAMPLES = {
     list: function (skinId) { return localSamplesFor(skinId || currentSkinId()); },
     save: function (skinId, entry) {
       if (!entry || !entry.name || !entry.payload || !entry.payload.ratings) return null;
@@ -96,7 +96,7 @@
          gated — the cap is on roster membership, not on saving a
          profile. */
       if (!existingKey && saved.rosterKey) {
-        var frSave = window.__SX_ROSTER_FREEMIUM;
+        var frSave = window.SX.SX_ROSTER_FREEMIUM;
         if (frSave && typeof frSave.ensureGate === "function" && typeof frSave.individualsOf === "function" && typeof frSave.count === "function") {
           var addN = frSave.individualsOf(saved);
           var gSave = frSave.ensureGate(skin, String(saved.rosterKey), frSave.count(skin, String(saved.rosterKey)) + addN);
@@ -160,7 +160,7 @@
            never auto-hides); harmless on a plain toast, which also
            still auto-hides after 7s. */
         el.addEventListener("click", function () {
-          try { clearTimeout(rosterToast._t); } catch (_) { __sxErrLog("02-samples-rosters:163", _); }
+          try { clearTimeout(rosterToast._t); } catch (_) { window.SX.sxErrLog("02-samples-rosters:163", _); }
           el.style.display = "none";
         });
         document.body.appendChild(el);
@@ -182,7 +182,7 @@
       if (!link || !link.href) {
         rosterToast._t = setTimeout(function () { el.style.display = "none"; }, 7000);
       }
-    } catch (e) { /* a toast must never break the app */ __sxErrLog("02-samples-rosters:185", e); }
+    } catch (e) { /* a toast must never break the app */ window.SX.sxErrLog("02-samples-rosters:185", e); }
   }
   function cleanRosterEntry(raw) {
     if (!raw || typeof raw !== "object") return null;
@@ -202,7 +202,7 @@
     return entry;
   }
   function importRosterPack(pack, sourceLabel, slug) {
-    var api = window.__SX_LOCAL_SAMPLES;
+    var api = window.SX.SX_LOCAL_SAMPLES;
     if (!api || typeof api.save !== "function") { rosterToast("Roster packs are not available right now — reload and try again."); return null; }
     if (!pack || pack.format !== ROSTER_FORMAT || !Array.isArray(pack.samples)) {
       rosterToast("That file is not a roster pack."); return null;
@@ -225,7 +225,7 @@
        A pack over the free cap needs an active registration window
        for this roster; a large / grandfathered roster needs a window
        for any membership change. */
-    var frImp = window.__SX_ROSTER_FREEMIUM;
+    var frImp = window.SX.SX_ROSTER_FREEMIUM;
     if (frImp && typeof frImp.ensureGate === "function" && typeof frImp.individualsOf === "function") {
       var packN = 0;
       pack.samples.forEach(function (raw) {
@@ -262,7 +262,7 @@
     return { added: added, swept: swept, skipped: skipped };
   }
   function exportRosterPack() {
-    var api = window.__SX_LOCAL_SAMPLES;
+    var api = window.SX.SX_LOCAL_SAMPLES;
     var skin = currentSkinId();
     var locals = (api && typeof api.list === "function") ? (api.list(skin) || {}) : {};
     var samples = Object.keys(locals).map(function (k) {
@@ -285,7 +285,7 @@
            name (illegal filename chars -> space, whitespace -> "-").
            The pack JSON's name field itself is untouched. */
         var skinShort = (function () {
-          var prefix = (window.__SX_SKIN_SUBDOMAIN && window.__SX_SKIN_SUBDOMAIN[skin]) || "";
+          var prefix = (window.SX.SX_SKIN_SUBDOMAIN && window.SX.SX_SKIN_SUBDOMAIN[skin]) || "";
           if (!prefix) prefix = String(skin || "sexcapades").replace(/capades$/, "") || "sex";
           return prefix.charAt(0).toUpperCase() + prefix.slice(1);
         })();
@@ -323,7 +323,7 @@
     }
     rosterFileInput.click();
   }
-  window.__SX_ROSTER = { export: exportRosterPack, importFile: pickRosterFile, importPack: importRosterPack };
+  window.SX.SX_ROSTER = { export: exportRosterPack, importFile: pickRosterFile, importPack: importRosterPack };
   var rosterHashChecked = false;
   function maybeLoadRosterFromHash() {
     if (rosterHashChecked) return;
@@ -346,7 +346,7 @@
         var body = (window.location.hash || "").replace(/^#/, "");
         var kept = body.split("&").filter(function (t) { return t.indexOf("roster=") !== 0; });
         history.replaceState(null, "", window.location.pathname + window.location.search + (kept.length ? "#" + kept.join("&") : ""));
-      } catch (e) { /* the token staying is harmless: imports dedupe by name */ __sxErrLog("02-samples-rosters:349", e); }
+      } catch (e) { /* the token staying is harmless: imports dedupe by name */ window.SX.sxErrLog("02-samples-rosters:349", e); }
     }).catch(function () {
       rosterToast("That roster link could not be loaded — the pack may have moved.");
     });
@@ -360,6 +360,6 @@
      generation moved (no throw, no pause screen) and the queued
      re-render paints the new skin. */
   function bumpPaintGen() {
-    window.__SX_PAINT_GEN = (window.__SX_PAINT_GEN || 0) + 1;
+    window.SX.SX_PAINT_GEN = (window.SX.SX_PAINT_GEN || 0) + 1;
   }
 

@@ -12,9 +12,9 @@
             return !!(e && (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey);
         }
         function sxToggleAnnealFromMap(id) {
-            if (!id || !window.__SEXCAPADES_LAYOUT_UI || "function" != typeof window.__SEXCAPADES_LAYOUT_UI.toggleAnnealFromNode) return;
-            try { window.__SEXCAPADES_LAYOUT_UI.toggleAnnealFromNode(id); }
-            catch (err) { __sxErrLog("layout-anneal-ctrl", err); }
+            if (!id || !window.SX.SEXCAPADES_LAYOUT_UI || "function" != typeof window.SX.SEXCAPADES_LAYOUT_UI.toggleAnnealFromNode) return;
+            try { window.SX.SEXCAPADES_LAYOUT_UI.toggleAnnealFromNode(id); }
+            catch (err) { window.SX.sxErrLog("layout-anneal-ctrl", err); }
         }
         function sxOnSpokeClick(e) {
             if (mn.staticMap) return;
@@ -26,7 +26,7 @@
             const rec = sxNodeRegistry[n] || sxNodeById(n);
             const branch = rec ? rec.branch : (typeof sxLookupNodeBranch === "function" ? sxLookupNodeBranch(n) : "") || "";
             if (typeof sxFrameNodeInCamera === "function") sxFrameNodeInCamera(n, branch);
-            else if (typeof window.__sxFocusNode === "function") window.__sxFocusNode(n, branch);
+            else if (typeof window.SX.sxFocusNode === "function") window.SX.sxFocusNode(n, branch);
         }
         function clearSelectionMarking() {
             if (Cn) Cn.querySelectorAll(".selected-spoke").forEach(el => el.remove());
@@ -43,7 +43,7 @@
             // A search focus and a relation-line focus dim the map
             // without a selected spoke, so those are cleared here too.
             // Returns whether anything was selected.
-            if (typeof window.__sxStopFocusZoom === "function") window.__sxStopFocusZoom();
+            if (typeof window.SX.sxStopFocusZoom === "function") window.SX.sxStopFocusZoom();
             const search = e.byId("searchInput"), picker = e.byId("topicPicker");
             const searchDim = Boolean(Dt || Tt || (search && search.value) || (Cn && (Cn.classList.contains("relation-focused") || Cn.querySelector(".is-dim, .is-preview"))));
             const had = Boolean(Lt || Nt || searchDim || (picker && picker.value) || (Cn && (Cn.classList.contains("has-selection") || Cn.classList.contains("relation-focused") || Cn.querySelector(".selected-spoke, .rel-active"))));
@@ -128,7 +128,7 @@
             // The one selection path for a spoke's node (Build
             // 2026-10-18_1401): spoke taps (click and gesture paths),
             // spoke keyboard activation, and the Layout Editor's selects
-            // (via __SEXCAPADES_LAYOUT_API.selectNode) all land here, so
+            // (via window.SX.SEXCAPADES_LAYOUT_API.selectNode) all land here, so
             // selecting a branch means the same thing everywhere - set
             // the selected node, clear any pending rating target, apply
             // the .selected-spoke marking to the existing DOM, and
@@ -143,8 +143,8 @@
             applySelectionMarking(n, sxNodeRegistry[n] || sxNodeById(n) || (at[sxActiveProfileId()] || {})[n] || null);
             if (notify === !1) return;
             try {
-                window.__SEXCAPADES_LAYOUT_UI && window.__SEXCAPADES_LAYOUT_UI.selectNode && window.__SEXCAPADES_LAYOUT_UI.selectNode(n);
-            } catch (err) { __sxErrLog("layout-select-node", err); }
+                window.SX.SEXCAPADES_LAYOUT_UI && window.SX.SEXCAPADES_LAYOUT_UI.selectNode && window.SX.SEXCAPADES_LAYOUT_UI.selectNode(n);
+            } catch (err) { window.SX.sxErrLog("layout-select-node", err); }
         }
         function Qsel(e) {
             // Spoke tap = select and focus/fit viewport
@@ -157,7 +157,7 @@
             const rec = sxNodeRegistry[n] || sxNodeById(n);
             const branch = rec ? rec.branch : (typeof sxLookupNodeBranch === "function" ? sxLookupNodeBranch(n) : "") || "";
             if (typeof sxFrameNodeInCamera === "function") sxFrameNodeInCamera(n, branch);
-            else if (typeof window.__sxFocusNode === "function") window.__sxFocusNode(n, branch);
+            else if (typeof window.SX.sxFocusNode === "function") window.SX.sxFocusNode(n, branch);
         }
         function sxRefreshMapChrome() {
             // A rating-details pass can clear the expanded-branch set
@@ -225,7 +225,7 @@
             const link = __sxClosestAction(event.target, "relationHit");
             link && focusRelationLink(link, event);
         }, !0);
-        window.__sxOnKey( function(event) {
+        window.SX.sxOnKey( function(event) {
             const link = event.target.closest?.(".common-overlap-link.relation-hit");
             link && (event.key === "Enter" || event.key === " ") && focusRelationLink(link, event);
         }, !0);

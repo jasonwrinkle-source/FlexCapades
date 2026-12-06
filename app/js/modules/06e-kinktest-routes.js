@@ -51,10 +51,10 @@
         }
         let rS = !1, oS = !1, sS = !1, lS = !1;
         function sxDecodedRouteText() {
-            let e = String(window.__SEXCAPADES_START_ROUTE || (window.__SEXCAPADES_LAYOUT_ROUTE ? window.__SEXCAPADES_LAYOUT_ROUTE(location.hash) : location.hash) || "");
+            let e = String(window.SX.SEXCAPADES_START_ROUTE || (window.SX.SEXCAPADES_LAYOUT_ROUTE ? window.SX.SEXCAPADES_LAYOUT_ROUTE(location.hash) : location.hash) || "");
             try {
                 e = decodeURIComponent(e);
-            } catch (e) { __sxErrLog("hash-decode", e); }
+            } catch (e) { window.SX.sxErrLog("hash-decode", e); }
             // The layout editor upserts &-separated layout-* state tokens
             // into the hash (writeSolverModeHash, layout-solverMidline=...)
             // and can win the race against boot-route evaluation on slow
@@ -85,10 +85,10 @@
         // layout editor apply() deferral), so the armed state paints
         // before work begins:
         //   - the "Building your map…" overlay session
-        //     (__sxLoadSessionStart): the render's own __sxLoad
+        //     (window.SX.sxLoadSessionStart): the render's own window.SX.sxLoad
         //     checkpoints drive it, and its map-complete gate holds
         //     it through any settle/blit tail after the paint;
-        //   - the #9 paintbrush pill (__sxPillSessionStart/Finish),
+        //   - the #9 paintbrush pill (window.SX.sxPillSessionStart/Finish),
         //     button-marked on the PERSISTENT title-bar view button
         //     (#mapListViewButton) - never the view-menu item
         //     (closeMenu() removes it) and never the list dialog's
@@ -97,7 +97,7 @@
         //     completion signal apply() uses - so pill, overlay and
         //     tail share exactly one window.
         // The render runs chunked via the one-shot
-        // __sxRouteChunkPaint flag consumed in Mr (same 25-50 ms
+        // window.SX.sxRouteChunkPaint flag consumed in Mr (same 25-50 ms
         // clamp as the boot flag), set immediately before Mr so no
         // other render can take it. When either surface cannot arm
         // (a session is already active), or the map sits in its
@@ -113,19 +113,19 @@
                 const t = pillToken;
                 pillToken = null;
                 try {
-                    window.__sxPillSessionFinish(t);
-                } catch (e) { __sxErrLog("route-render-pill-finish", e); }
+                    window.SX.sxPillSessionFinish(t);
+                } catch (e) { window.SX.sxErrLog("route-render-pill-finish", e); }
             };
             if (!jn) try {
-                if ("function" == typeof window.__sxPillSessionStart) pillToken = window.__sxPillSessionStart({
+                if ("function" == typeof window.SX.sxPillSessionStart) pillToken = window.SX.sxPillSessionStart({
                     button: document.getElementById("mapListViewButton")
                 });
-                if ("function" == typeof window.__sxLoadSessionStart) armed = !!window.__sxLoadSessionStart({
+                if ("function" == typeof window.SX.sxLoadSessionStart) armed = !!window.SX.sxLoadSessionStart({
                     onDone: pillDone
                 });
-            } catch (e) { __sxErrLog("route-render-arm", e); }
+            } catch (e) { window.SX.sxErrLog("route-render-arm", e); }
             const render = () => {
-                if (armed) window.__sxRouteChunkPaint = 50;
+                if (armed) window.SX.sxRouteChunkPaint = 50;
                 sxRequestMapPaint({
                     animate: !1
                 }), sxApplyMapFit();
@@ -135,7 +135,7 @@
         }
         function sxFollowMapRoute() {
             const e = sxMapRouteHash();
-            return window.__SEXCAPADES_START_ROUTE = "", e ? !oS && (oS = !0, Do.open ? sxCloseHotList() : (In && In.children.length > 0 || sxRouteRender(), !0)) : (oS = !1, !1);
+            return window.SX.SEXCAPADES_START_ROUTE = "", e ? !oS && (oS = !0, Do.open ? sxCloseHotList() : (In && In.children.length > 0 || sxRouteRender(), !0)) : (oS = !1, !1);
         }
         function sxIsCompareRoute() {
             return /^#\/?(?:app\/)?compare\/?$/i.test(sxDecodedRouteText());
@@ -158,10 +158,10 @@
                 try {
                     sxRefreshSyncGlance();
                 } catch (err) {
-                    __sxErrLog("compare-route", err);
+                    window.SX.sxErrLog("compare-route", err);
                 }
             }
-            if (typeof window.__sxSyncViewButton === "function") window.__sxSyncViewButton();
+            if (typeof window.SX.sxSyncViewButton === "function") window.SX.sxSyncViewButton();
             return !0;
         }
         function sxFollowImportRoute() {
@@ -169,7 +169,7 @@
                 const e = sxDecodedRouteText();
                 return /^#\/?(?:app\/)?(?:scan|import\/scan)\/?$/i.test(e) ? e : "";
             }());
-            return window.__SEXCAPADES_START_ROUTE = "", e ? !sS && (sS = !0, sxOpenProfileImport(), t && ("function" == typeof sxOpenQrCamera ? sxOpenQrCamera() : window.__sxLoadImporters && window.__sxLoadImporters().then(function() {
+            return window.SX.SEXCAPADES_START_ROUTE = "", e ? !sS && (sS = !0, sxOpenProfileImport(), t && ("function" == typeof sxOpenQrCamera ? sxOpenQrCamera() : window.SX.sxLoadImporters && window.SX.sxLoadImporters().then(function() {
                 "function" == typeof sxOpenQrCamera && sxOpenQrCamera();
             }).catch(function() {})),
             !0) : (sS = !1, !1);
@@ -185,12 +185,12 @@
         // the import dialog keeps its own doors (the import route and
         // the add-profile menu), unchanged.
         window.addEventListener("hashchange", () => {
-            if (sxIsCompareRoute()) return window.__SEXCAPADES_START_ROUTE = "", sxShowCompareRoute(), void sxImportShareHash();
-            window.__SEXCAPADES_START_ROUTE = "", function() {
+            if (sxIsCompareRoute()) return window.SX.SEXCAPADES_START_ROUTE = "", sxShowCompareRoute(), void sxImportShareHash();
+            window.SX.SEXCAPADES_START_ROUTE = "", function() {
                 let e = String(location.hash || "");
                 try {
                     e = decodeURIComponent(e);
-                } catch (e) { __sxErrLog("hash-decode", e); }
+                } catch (e) { window.SX.sxErrLog("hash-decode", e); }
                 const t = /^#\/?(app\/)?(?:list|listview)\/?$/i.test(e);
                 return t ? (rS = !0, Do.open || sxOpenHotList(Mt && vt[Mt] ? Mt : Et)) : (rS = !1, Do.open && sxCloseHotList(!0, !t && !!sxMapRouteHash() && !oS)), 
                 t;
@@ -229,21 +229,21 @@
                         preventScroll: !0
                     });
                 }), a(e, !1);
-            }), window.__sxOnPtr( e => {
+            }), window.SX.sxOnPtr( e => {
                 t.contains(e.target) || i();
             }, !0), Jt = () => {
                 n.forEach(e => {
                     e.querySelector("input").value = "0", a(e, !1);
                 }), i();
             };
-        }(), window.__SEXCAPADES_LAYOUT_API = {
+        }(), window.SX.SEXCAPADES_LAYOUT_API = {
             apply(e) {
                 e = migrateLayoutKeys(e);
                 const t = Boolean(e && Object.prototype.hasOwnProperty.call(e, "expandAll"));
                 if (Object.assign(mn, e || {}), t) rn.clear(), on.clear(), h.forEach(e => {
                     rn.add(e.name), mn.expandAll && ((e.subcategories || []).forEach(t => on.add(sxResolveSubcategoryId(e.name, t.name))), e.topics.forEach(e => on.add(sxResolveTopicId(e))));
                 });
-                if (window.__SEXCAPADES_LAYOUT) Object.assign(window.__SEXCAPADES_LAYOUT, e || {});
+                if (window.SX.SEXCAPADES_LAYOUT) Object.assign(window.SX.SEXCAPADES_LAYOUT, e || {});
                 return Cn.classList.toggle("is-static", Boolean(mn.staticMap)), sxRequestMapPaint({
                     animate: !1,
                     forceRepaint: !0
@@ -498,7 +498,7 @@
             }),
             branches: () => h.map(e => e.name),
             topics: () => Object.keys(topicLabelById).map(id => ({ id: id, label: topicLabelById[id] })).sort((a, b) => a.label.localeCompare(b.label)),
-            subcategories: () => { const s = new Set(); try { h.forEach(b => (b.subcategories || []).forEach(sc => s.add(sc.name))); } catch (_) { __sxErrLog("taxonomy-scan", _); } return [...s].sort((a, b) => a.localeCompare(b)); },
+            subcategories: () => { const s = new Set(); try { h.forEach(b => (b.subcategories || []).forEach(sc => s.add(sc.name))); } catch (_) { window.SX.sxErrLog("taxonomy-scan", _); } return [...s].sort((a, b) => a.localeCompare(b)); },
             selectNode(e) {
                 // Layout Editor → map selection (Build 2026-10-18_1401),
                 // the reverse of the map → editor sync in Qsel: picking a
@@ -656,14 +656,14 @@
                         // outcome is declared in dkLog's
                         // "scoped-apply" entry (inside the phase's
                         // limiter-hit slice) and in this result.
-                        const i = window.__SEXCAPADES_LAYOUT_API.applyScoped(e, {
+                        const i = window.SX.SEXCAPADES_LAYOUT_API.applyScoped(e, {
                             target: dkCtx.branch ? [ dkCtx.branch ] : [],
                             ring: [],
                             policy: "contained",
                             opClass: "deknotter-" + dkCtx.phase,
                             solveCommit: !0
                         });
-                        return { ok: !0, phase: dkCtx.phase, state: window.__SEXCAPADES_LAYOUT_API.get(), scoped: i };
+                        return { ok: !0, phase: dkCtx.phase, state: window.SX.SEXCAPADES_LAYOUT_API.get(), scoped: i };
                     } catch (e) {
                         dkLog.push({
                             type: "exception",
@@ -813,7 +813,7 @@
                 // before/after lengths and delivered radii, plus
                 // the branch's crossing number before/after).
                 shrinkKinksToLabel(branch) {
-                    const name = null == branch ? "" : String(branch), api = window.__SEXCAPADES_LAYOUT_API;
+                    const name = null == branch ? "" : String(branch), api = window.SX.SEXCAPADES_LAYOUT_API;
                     return (async () => {
                         const out = { branch: name, ok: !1, applied: 0, items: [], cloudBefore: null, cloudAfter: null, crossingDelta: null };
                         if (dkCtx) return out.reason = "a DeKnotter context is active", out;
@@ -942,7 +942,7 @@
                 // gate() is the pure improve-or-hold comparison on the
                 // exact floats.
                 snapshot() {
-                    return dkDeepCloneLayout(window.__SEXCAPADES_LAYOUT_API.get());
+                    return dkDeepCloneLayout(window.SX.SEXCAPADES_LAYOUT_API.get());
                 },
                 restore(snap) {
                     if (!snap || "object" != typeof snap) throw new Error("deknotter.restore: snapshot must be a layout state object");
@@ -951,7 +951,7 @@
                         dkCtx.phaseStartedAt = 0;
                     }
                     try {
-                        return window.__SEXCAPADES_LAYOUT_API.apply(dkDeepCloneLayout(snap));
+                        return window.SX.SEXCAPADES_LAYOUT_API.apply(dkDeepCloneLayout(snap));
                     } finally {
                         if (dkCtx) dkCtx.isRestoring = false;
                     }
@@ -968,8 +968,8 @@
                         const stagedVal = sxCrossingStagedCloud(branch, useAdj);
                         if (null != stagedVal && Number.isFinite(stagedVal)) return Promise.resolve(stagedVal);
                     }
-                    if (adjacent && typeof window.__sxCrossingStagedCloud === "function") {
-                        const adjVal = window.__sxCrossingStagedCloud(branch, true);
+                    if (adjacent && typeof window.SX.sxCrossingStagedCloud === "function") {
+                        const adjVal = window.SX.sxCrossingStagedCloud(branch, true);
                         if (null != adjVal && Number.isFinite(adjVal)) return Promise.resolve(adjVal);
                     }
                     return sxCrossingCloudsReadout(branch, "deknotter.measureCloud: LayoutMetrics.defs.crossingnumber.clouds is unavailable");
@@ -997,7 +997,7 @@
                 // stays live in the shell; only this cascade
                 // observation of it was retired.)
                 canonical(state) {
-                    return dkStableStringify(void 0 === state ? window.__SEXCAPADES_LAYOUT_API.get() : state);
+                    return dkStableStringify(void 0 === state ? window.SX.SEXCAPADES_LAYOUT_API.get() : state);
                 },
                 gate(before, after) {
                     return after <= before;
@@ -1024,9 +1024,12 @@
                     return runPromise;
                 }
             }
-        }, window.__SEXCAPADES_LAYOUT_API.anneal=window.__SEXCAPADES_LAYOUT_API.deknotter, Cn.classList.toggle("is-static", Boolean(mn.staticMap)), sxRenderProfileTabs();
-        window.__sexcapades = {
-            ProfileIO: yx,
+        }, window.SX.SEXCAPADES_LAYOUT_API.anneal=window.SX.SEXCAPADES_LAYOUT_API.deknotter, Cn.classList.toggle("is-static", Boolean(mn.staticMap)), sxRenderProfileTabs();
+        window.SX.sexcapades = {
+            // yx arrives with the importer pack (A2); a getter keeps
+            // this published surface live instead of capturing the
+            // bridge sentinel.
+            get ProfileIO() { return yx === __sxPackUnset ? undefined : yx; },
             profilePayload: function(e) {
                 return yx.serialize("profile", {
                     person: e
@@ -1040,7 +1043,7 @@
             }
         };
 
-        if (window.__SX_HEADLESS) {
+        if (window.SX.SX_HEADLESS) {
             document.documentElement.classList.remove("route-listview-pending");
             console.log("[Sexcapades] Headless test mode active — skipping interactive map boot.");
             return;
@@ -1052,16 +1055,16 @@
         t.setTimeout(sxImportShareHash, 0)) : yS ? (function() {
             try {
                 const e = sxListRouteHash();
-                window.__SEXCAPADES_START_ROUTE = "", e ? !rS && (rS = !0, sxOpenHotList(Mt && vt[Mt] ? Mt : Et)) : rS = !1;
+                window.SX.SEXCAPADES_START_ROUTE = "", e ? !rS && (rS = !0, sxOpenHotList(Mt && vt[Mt] ? Mt : Et)) : rS = !1;
             } finally {
                 // A throw inside the list open used to skip this and leave
                 // the whole page visibility:hidden, including the list.
-                if (!window.__SX_PENDING_OUTLINE_BOOT) {
+                if (!window.SX.SX_PENDING_OUTLINE_BOOT) {
                     document.documentElement.classList.remove("route-listview-pending");
                 } else {
                     setTimeout(() => {
-                        if (window.__SX_PENDING_OUTLINE_BOOT) {
-                            window.__SX_REBUILD_OUTLINE && window.__SX_REBUILD_OUTLINE();
+                        if (window.SX.SX_PENDING_OUTLINE_BOOT) {
+                            window.SX.SX_REBUILD_OUTLINE && window.SX.SX_REBUILD_OUTLINE();
                             document.documentElement.classList.remove("route-listview-pending");
                         }
                     }, 3000);
@@ -1076,10 +1079,10 @@
                 let warmRestored = false;
                 try {
                     warmRestored = await window.SexcapadesEngine?.Map?.tryRestoreWarmBoot?.();
-                } catch (_) { __sxErrLog("06e-kinktest-routes:1071", _); }
+                } catch (_) { window.SX.sxErrLog("06e-kinktest-routes:1071", _); }
                 if (warmRestored) {
-                    window.__SX_WARM_BOOT_RESTORED = true;
-                    try { sxApplyMapFit(); } catch (_) { __sxErrLog("06e-kinktest-routes:1074", _); }
+                    window.SX.SX_WARM_BOOT_RESTORED = true;
+                    try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("06e-kinktest-routes:1074", _); }
                     sxFollowImportRoute();
                 } else {
                     // Delegated to bootSkin: bootSkin in skin-loader fetches the active/default
@@ -1087,7 +1090,7 @@
                     // single authoritative initial render with its baked layout.
                     sxFollowImportRoute();
                     t.setTimeout(() => {
-                        if (!window.__SX_ACTIVE_SKIN && (!In || In.childNodes.length === 0)) {
+                        if (!window.SX.SX_ACTIVE_SKIN && (!In || In.childNodes.length === 0)) {
                             sxRequestMapPaint({ animate: !1 });
                             sxApplyMapFit();
                         }
@@ -1103,7 +1106,7 @@
                     Object.keys(vt).forEach(t => {
                         vt[t] && (e[t] = this.exportFullProfile(t));
                     });
-                } catch (e) { __sxErrLog("profile-export", e); }
+                } catch (e) { window.SX.sxErrLog("profile-export", e); }
                 return e;
             },
             getIds: function() {
@@ -1127,7 +1130,7 @@
                     else if (typeof sxActivateProfile === "function") sxActivateProfile(e);
                     return !0;
                 } catch (err) {
-                    __sxErrLog("profile-activate", err);
+                    window.SX.sxErrLog("profile-activate", err);
                     return !1;
                 }
             },
@@ -1245,14 +1248,14 @@
                     // failure and return false, so the restore callers'
                     // catch blocks never fired. Log it here; the
                     // return contract (false on failure) is unchanged.
-                    __sxErrLog("profile-import", e);
+                    window.SX.sxErrLog("profile-import", e);
                     return !1;
                 }
             }
         };
 
         if (window.SexcapadesEngine && window.SexcapadesEngine.Profiles) {
-            window.SexcapadesEngine.Profiles.io = window.__sexcapades;
+            window.SexcapadesEngine.Profiles.io = window.SX.sexcapades;
             window.SexcapadesEngine.Profiles.manager = window.Sexcapades2xProfiles;
         }
     }();

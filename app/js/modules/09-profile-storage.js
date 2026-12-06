@@ -1,6 +1,6 @@
 /* ---- module: profile-storage (folded from patches.js) ---- */
 
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function () {
   var storageKey = "sexcapades_2x_remembered_profiles";
   // Profile storage schema version (2026-11-28): every payload written
@@ -429,7 +429,7 @@ __sxInit(function () {
       var stored = localStorage.getItem(storageKey);
       return migrateStoredProfilePayload((stored && JSON.parse(stored)) || null);
     } catch (error) {
-      if (typeof __sxErrLog === "function") __sxErrLog("profile-storage", error);
+      if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
       return null;
     }
   }
@@ -442,7 +442,7 @@ __sxInit(function () {
   function readRememberFlag() {
     try { return localStorage.getItem(rememberFlagKey) === "1"; }
     catch (error) {
-      if (typeof __sxErrLog === "function") __sxErrLog("profile-storage", error);
+      if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
       return false;
     }
   }
@@ -452,16 +452,16 @@ __sxInit(function () {
       if (on) localStorage.setItem(rememberFlagKey, "1");
       else localStorage.removeItem(rememberFlagKey);
     } catch (error) {
-      if (typeof __sxErrLog === "function") __sxErrLog("profile-storage", error);
+      if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
     }
   }
 
   function flushStoredProfiles() {
     if (saveTimer) {
-      try { SexcapadesRuntime.TimerManager.clear(saveTimer); } catch (error) { if (typeof __sxErrLog === "function") __sxErrLog("timer-clear", error); }
+      try { SexcapadesRuntime.TimerManager.clear(saveTimer); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("timer-clear", error); }
       saveTimer = null;
     }
-    try { localStorage.removeItem(storageKey); } catch (error) { if (typeof __sxErrLog === "function") __sxErrLog("profile-storage", error); }
+    try { localStorage.removeItem(storageKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
     writeRememberFlag(false);
   }
 
@@ -576,7 +576,7 @@ __sxInit(function () {
             storedProfiles[profileId] = { data: JSON.parse(serialized), savedAt: savedAt };
             changed = true;
           }
-        } catch (error) { if (typeof __sxErrLog === "function") __sxErrLog("profile-parse", error); }
+        } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-parse", error); }
       });
 
       return !changed || writeStoredProfiles(storedProfiles, duringUnload);
@@ -599,7 +599,7 @@ __sxInit(function () {
       syncSavedMenu();
       return true;
     } catch (error) {
-      if (typeof __sxErrLog === "function") __sxErrLog("profile-storage", error);
+      if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
       showSaveError();
       return false;
     }
@@ -618,7 +618,7 @@ __sxInit(function () {
   function loadStoredProfiles() {
     var api = profilesApi();
     if (!api || !api.importData) {
-      if (typeof __sxErrLog === "function") __sxErrLog("profile-import", new Error("Stored profiles could not be restored: the profile store is unavailable."));
+      if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Stored profiles could not be restored: the profile store is unavailable."));
       showRestoreError(1);
       return 0;
     }
@@ -635,7 +635,7 @@ __sxInit(function () {
         var rawStored = localStorage.getItem(storageKey);
         if (rawStored) JSON.parse(rawStored);
       } catch (error) {
-        if (typeof __sxErrLog === "function") __sxErrLog("profile-storage", error);
+        if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
         failed++;
       }
       Object.keys(storedProfiles).forEach(function (profileId) {
@@ -643,7 +643,7 @@ __sxInit(function () {
         var data = entry && typeof entry === "object" && "data" in entry ? entry.data : entry;
         if (!data) {
           failed++;
-          if (typeof __sxErrLog === "function") __sxErrLog("profile-import", new Error("Stored profile " + profileId + " has no data to restore."));
+          if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Stored profile " + profileId + " has no data to restore."));
           return;
         }
         try {
@@ -653,11 +653,11 @@ __sxInit(function () {
             restoredIds.push(typeof imported === "string" ? imported : profileId);
           } else {
             failed++;
-            if (typeof __sxErrLog === "function") __sxErrLog("profile-import", new Error("Stored profile " + profileId + " could not be restored (importData returned false)."));
+            if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Stored profile " + profileId + " could not be restored (importData returned false)."));
           }
         } catch (error) {
           failed++;
-          if (typeof __sxErrLog === "function") __sxErrLog("profile-import", error);
+          if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", error);
         }
       });
 
@@ -762,7 +762,7 @@ __sxInit(function () {
     var width = menu.offsetWidth;
     var height = menu.offsetHeight;
     var left, top;
-    if (window.innerWidth <= (window.__sxSmallScreenMax || 620)) {
+    if (window.innerWidth <= (window.SX.sxSmallScreenMax || 620)) {
       left = Math.max(8, Math.min(window.innerWidth - width - 8, rect.left));
       var below = rect.bottom + 6;
       var above = rect.top - height - 6;
@@ -788,14 +788,14 @@ __sxInit(function () {
     var result = null;
     try {
       result = api.importData(profileId, data, {autoSelect: !0});
-    } catch (error) { if (typeof __sxErrLog === "function") __sxErrLog("profile-import", error); }
+    } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", error); }
     closeSavedMenu();
     var addMenu = SexcapadesRuntime.DOM.byId("profileAddMenu");
     if (addMenu) addMenu.hidden = true;
     var addButton = document.querySelector("[data-add-profile]");
     if (addButton) addButton.setAttribute("aria-expanded", "false");
     if (!result) {
-      if (typeof __sxErrLog === "function") __sxErrLog("profile-import", new Error("Saved profile " + profileId + " could not be loaded (importData returned false)."));
+      if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Saved profile " + profileId + " could not be loaded (importData returned false)."));
       return;
     }
     var loadedId = typeof result === "string" ? result : profileId;
@@ -814,7 +814,7 @@ __sxInit(function () {
       } else {
         localStorage.removeItem(storageKey);
       }
-    } catch (error) { if (typeof __sxErrLog === "function") __sxErrLog("profile-storage", error); }
+    } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
     syncSavedMenu();
     if (!Object.keys(readStoredProfiles()).length) closeSavedMenu();
   }
@@ -826,7 +826,7 @@ __sxInit(function () {
     var hoverTimer = 0;
     function clearHover() {
       if (hoverTimer) {
-        try { SexcapadesRuntime.TimerManager.clear(hoverTimer); } catch (error) { if (typeof __sxErrLog === "function") __sxErrLog("timer-clear", error); }
+        try { SexcapadesRuntime.TimerManager.clear(hoverTimer); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("timer-clear", error); }
         hoverTimer = 0;
       }
     }
@@ -900,9 +900,9 @@ __sxInit(function () {
         loadStoredProfiles();
         saveNow();
       } else {
-        try { localStorage.removeItem(storageKey); } catch (error) { if (typeof __sxErrLog === "function") __sxErrLog("profile-storage", error); }
+        try { localStorage.removeItem(storageKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
         if (saveTimer) {
-          try { SexcapadesRuntime.TimerManager.clear(saveTimer); } catch (error) { if (typeof __sxErrLog === "function") __sxErrLog("timer-clear", error); }
+          try { SexcapadesRuntime.TimerManager.clear(saveTimer); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("timer-clear", error); }
           saveTimer = null;
         }
       }

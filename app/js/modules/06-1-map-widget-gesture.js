@@ -34,9 +34,9 @@
                 const t = Sq;
                 if (Sq = null, "pointerup" === e.type && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 10 && clearSpokeSelection()) (() => {
                     try {
-                        window.__SEXCAPADES_LAYOUT_UI && window.__SEXCAPADES_LAYOUT_UI.clearSelection && window.__SEXCAPADES_LAYOUT_UI.clearSelection();
+                        window.SX.SEXCAPADES_LAYOUT_UI && window.SX.SEXCAPADES_LAYOUT_UI.clearSelection && window.SX.SEXCAPADES_LAYOUT_UI.clearSelection();
                     } catch (err) {
-                        __sxErrLog("layout-deselect", err);
+                        window.SX.sxErrLog("layout-deselect", err);
                     }
                 })();
             }
@@ -63,7 +63,7 @@
                 eo = null;
                 to = !0;
                 if (sxSingleTapTimeout) {
-                    try { window.clearTimeout(sxSingleTapTimeout); } catch (_) { __sxErrLog("06-1-map-widget-gesture:66", _); }
+                    try { window.clearTimeout(sxSingleTapTimeout); } catch (_) { window.SX.sxErrLog("06-1-map-widget-gesture:66", _); }
                 }
                 sxSingleTapTimeout = window.setTimeout(() => {
                     to = !1;
@@ -83,7 +83,7 @@
                 // so the click that follows this pointerup is swallowed.
                 if (sxMapAnnealChord(e)) {
                     if (sxPendingNodeTapTimer) {
-                        try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:86", _); }
+                        try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { window.SX.sxErrLog("06-1-map-widget-gesture:86", _); }
                         sxPendingNodeTapTimer = null;
                     }
                     sxLastNodeTapTime = 0;
@@ -111,14 +111,14 @@
                 if ((isKnownNode || sid) && isDouble) {
                     // Double tap / click opens the sheet for ALL nodes (category, subcategory, kink/topic)
                     if (sxPendingNodeTapTimer) {
-                        try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:114", _); }
+                        try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { window.SX.sxErrLog("06-1-map-widget-gesture:114", _); }
                         sxPendingNodeTapTimer = null;
                     }
                     sxClearPlacardTimer();
                     sxLastNodeTapTime = 0;
                     sxLastNodeTapId = null;
                     sxLastDoubleTime = now;
-                    window.__sxStopFocusZoom && window.__sxStopFocusZoom();
+                    window.SX.sxStopFocusZoom && window.SX.sxStopFocusZoom();
 
                     const targetNodeId = cat ? cat.id : sid;
                     if (typeof sxOpenMarkPlacard === "function") {
@@ -133,7 +133,7 @@
                 sxLastNodeTapY = e.clientY;
 
                 if (sxPendingNodeTapTimer) {
-                    try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:136", _); }
+                    try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { window.SX.sxErrLog("06-1-map-widget-gesture:136", _); }
                     sxPendingNodeTapTimer = null;
                 }
                 // Single tap navigates / selects and animates camera focus
@@ -156,12 +156,12 @@
                         // aria-expanded (it is aria-hidden instead).
                         const sxLabelEl = document.querySelector(`.category-label[data-id="${CSS.escape(sid)}"][aria-expanded="true"], .subcategory-label[data-id="${CSS.escape(sid)}"][aria-expanded="true"]`);
                         n.spoke || sxLabelEl ? selectSpokeNode(n.id, !0) : sxImportPeerOrToggle(n.id);
-                        window.__sxZoomFromNavigation = true;
+                        window.SX.sxZoomFromNavigation = true;
                         if (typeof sxFrameNodeInCamera === "function") sxFrameNodeInCamera(sid, branch);
                         return;
                     }
                     selectSpokeNode(n.id, !0);
-                    window.__sxZoomFromNavigation = true;
+                    window.SX.sxZoomFromNavigation = true;
                     if (typeof sxFrameNodeInCamera === "function") sxFrameNodeInCamera(sid, branch);
                 // Wait out the double-tap window before zooming, so the
                 // second tap still lands on the topic it started on.
@@ -290,7 +290,7 @@
             if (!topicId) return;
             try {
                 if (Qr === topicId && Pr && !Pr.hidden && typeof sxSyncMarkRatings === "function") sxSyncMarkRatings(topicId);
-            } catch (err) { __sxErrLog("map-placard-sync", err); }
+            } catch (err) { window.SX.sxErrLog("map-placard-sync", err); }
         }
         function sxMapPatchTriLive(topicId, v0, v1, v2, bary, values, intensity) {
             // Live DOM patch for the on-map triangle: puck position/fill,
@@ -374,7 +374,7 @@
                 const pt = Cn.createSVGPoint();
                 pt.x = e.clientX; pt.y = e.clientY;
                 return pt.matrixTransform(ctm.inverse());
-            } catch (err) { __sxErrLog("client-to-local", err); return null; }
+            } catch (err) { window.SX.sxErrLog("client-to-local", err); return null; }
         }
         function sxMapRadarVertices(hitEl, type) {
             // Reference vertices (in key order: Ka emits vertex k for key
@@ -428,7 +428,7 @@
                 const ctm = poly.getScreenCTM();
                 const scale = ctm ? Math.hypot(ctm.a, ctm.b) : 0;
                 if (scale > 0) handleRadius = 22 / scale;
-            } catch (err) { __sxErrLog("radar-handle-scale", err); }
+            } catch (err) { window.SX.sxErrLog("radar-handle-scale", err); }
             const active = sxFindClosestAxis(mapPt.x, mapPt.y, cx, cy, vertices, isAllZero ? null : values, handleRadius);
             const angle = vertices[active].angle;
             const dot = (mapPt.x - cx) * Math.cos(angle) + (mapPt.y - cy) * Math.sin(angle);
@@ -503,7 +503,7 @@
             // previous-rated count is the burst's first (pre-write) count.
             if (sxWidgetWheelPending) {
                 sxWidgetWheelPending.topicId = topicId;
-                try { window.clearTimeout(sxWidgetWheelPending.timer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:506", _); }
+                try { window.clearTimeout(sxWidgetWheelPending.timer); } catch (_) { window.SX.sxErrLog("06-1-map-widget-gesture:506", _); }
             } else {
                 sxWidgetWheelPending = { topicId, prevRated, timer: 0 };
             }
@@ -656,19 +656,19 @@
         function sxOpenTopicNote(id, x, y, focusNote) {
             if (!id || "function" != typeof sxOpenMarkPlacard) return;
             if (sxPendingNodeTapTimer) {
-                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:659", _); }
+                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { window.SX.sxErrLog("06-1-map-widget-gesture:659", _); }
                 sxPendingNodeTapTimer = null;
             }
-            window.__sxStopFocusZoom && window.__sxStopFocusZoom();
+            window.SX.sxStopFocusZoom && window.SX.sxStopFocusZoom();
             "function" == typeof sxHideMapTooltip && sxHideMapTooltip();
             sxOpenMarkPlacard(id, x, y, focusNote ? { focusNote: !0 } : void 0);
         }
         function sxShowTopicTip(id, x, y, pointerType, fromEl) {
             if (sxPendingNodeTapTimer) {
-                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-1-map-widget-gesture:668", _); }
+                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { window.SX.sxErrLog("06-1-map-widget-gesture:668", _); }
                 sxPendingNodeTapTimer = null;
             }
-            window.__sxStopFocusZoom && window.__sxStopFocusZoom();
+            window.SX.sxStopFocusZoom && window.SX.sxStopFocusZoom();
             const touch = "touch" === pointerType || "pen" === pointerType;
             let el = fromEl && fromEl.closest && fromEl.closest("[data-ui-tooltip]");
             if (!el && id && In) {
@@ -679,7 +679,7 @@
             if (el && "function" == typeof sxShowMapTooltip) return void sxShowMapTooltip(el, touch, point);
             const rec = id && (sxNodeRegistry[id] || ("function" == typeof sxNodeById ? sxNodeById(id) : null));
             const text = rec && "function" == typeof sxPlacardAboutText ? sxPlacardAboutText(rec) : "";
-            window.__SX_TIP_SHOW && window.__SX_TIP_SHOW(el || In, rec && rec.label || "Topic", text, x, y);
+            window.SX.SX_TIP_SHOW && window.SX.SX_TIP_SHOW(el || In, rec && rec.label || "Topic", text, x, y);
         }
         function sxWidgetNoteOnDown(e, topicId) {
             if (!topicId) return !1;

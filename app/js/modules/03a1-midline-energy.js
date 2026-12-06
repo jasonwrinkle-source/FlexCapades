@@ -87,10 +87,10 @@
                 var baked = null;
                 try { baked = sxTryBaked(); } catch (e) { baked = null; }
                 if (baked) {
-                    try { window.__sxLastBuildMode = "baked"; } catch (e2) { __sxErrLog("03a1-midline-energy:90", e2); }
+                    try { window.SX.sxLastBuildMode = "baked"; } catch (e2) { window.SX.sxErrLog("03a1-midline-energy:90", e2); }
                     return baked;
                 }
-                try { window.__sxLastBuildMode = "solved"; } catch (e3) { __sxErrLog("03a1-midline-energy:93", e3); }
+                try { window.SX.sxLastBuildMode = "solved"; } catch (e3) { window.SX.sxErrLog("03a1-midline-energy:93", e3); }
                 return sxSolveSpokeGeometry();
             },
             tidy(geo) {
@@ -123,7 +123,7 @@
         // or taxonomy change fails the gate and the paint solves, as
         // before. The crossings readout needs no special case: the
         // reconstructed branches become dkLastBranches, so
-        // window.__sxCrossingMeasure computes from the baked geometry.
+        // window.SX.sxCrossingMeasure computes from the baked geometry.
         // The baked payload carries only solve-assigned numbers
         // (angles, sectors, cloud radii, spoke adjustments); the tree
         // itself (entries, topics, children) is rebuilt fresh every
@@ -235,11 +235,11 @@
             try { tree = frBuildTree(); } catch (e) { return null; }
             var sig = sxBakedTreeSignature(tree);
             var crossings = null;
-            try { var m = (typeof window.__sxCrossingMeasure === "function") ? window.__sxCrossingMeasure() : null; crossings = m ? m.crossing : null; } catch (e) { crossings = null; }
+            try { var m = (typeof window.SX.sxCrossingMeasure === "function") ? window.SX.sxCrossingMeasure() : null; crossings = m ? m.crossing : null; } catch (e) { crossings = null; }
             var settingsHash = null;
-            try { settingsHash = (window.__SEXCAPADES_LAYOUT_TEST && typeof window.__SEXCAPADES_LAYOUT_TEST.hash === "function") ? window.__SEXCAPADES_LAYOUT_TEST.hash() : null; } catch (e) { settingsHash = null; }
+            try { settingsHash = (window.SX.SEXCAPADES_LAYOUT_TEST && typeof window.SX.SEXCAPADES_LAYOUT_TEST.hash === "function") ? window.SX.SEXCAPADES_LAYOUT_TEST.hash() : null; } catch (e) { settingsHash = null; }
             var skin = "sexcapades";
-            try { skin = window.__SX_ACTIVE_SKIN || "sexcapades"; } catch (e) { __sxErrLog("03a1-midline-energy:242", e); }
+            try { skin = window.SX.SX_ACTIVE_SKIN || "sexcapades"; } catch (e) { window.SX.sxErrLog("03a1-midline-energy:242", e); }
             return {
                 skin: skin,
                 solverVersion: SX_SOLVER_VERSION,
@@ -346,10 +346,10 @@
         }
         function sxTryBaked() {
             var pos = null;
-            try { pos = window.__SX_BAKED_POSITIONS || null; } catch (e) { return null; }
+            try { pos = window.SX.SX_BAKED_POSITIONS || null; } catch (e) { return null; }
             if (!pos || !Array.isArray(pos.branches) || !pos.branches.length) return null;
             var skin = "sexcapades";
-            try { skin = window.__SX_ACTIVE_SKIN || "sexcapades"; } catch (e) { __sxErrLog("03a1-midline-energy:352", e); }
+            try { skin = window.SX.SX_ACTIVE_SKIN || "sexcapades"; } catch (e) { window.SX.sxErrLog("03a1-midline-energy:352", e); }
             if (pos.skin && pos.skin !== skin) return null;
             if (pos.solverVersion !== SX_SOLVER_VERSION) return null;
             if (scCtx) return null;
@@ -358,12 +358,12 @@
             try { fp = sxBakedFingerprint(); } catch (e) { return null; }
             var posFp = pos.fingerprint;
             if (fp && posFp && fp !== posFp) {
-                try { posFp = dkStableStringify(sxNormalizeFingerprintObj(JSON.parse(posFp))); } catch (e) { __sxErrLog("03a1-midline-energy:361", e); }
+                try { posFp = dkStableStringify(sxNormalizeFingerprintObj(JSON.parse(posFp))); } catch (e) { window.SX.sxErrLog("03a1-midline-energy:361", e); }
             }
             if (!fp || fp !== posFp) return null;
             return sxBuildBaked(pos);
         }
-        window.__sxCaptureBakedGeometry = sxSerializeBaked;
+        window.SX.sxCaptureBakedGeometry = sxSerializeBaked;
         let sxDemoteLogged = !1, sxSettleDone = !1;
         function sxSolverModeQuiet() {
             const v = mn && mn.solverMidline;
@@ -384,7 +384,7 @@
                         type: "solver-midline",
                         event: "full-demoted-to-settle"
                     });
-                } catch (_) { __sxErrLog("03a1-midline-energy:387", _); }
+                } catch (_) { window.SX.sxErrLog("03a1-midline-energy:387", _); }
             }
             return sxSolverModeQuiet();
         }
@@ -695,7 +695,7 @@
                     if (!(Number.isFinite(need) && need > r)) break;
                     r = need;
                 }
-            } catch (_) { __sxErrLog("03a1-midline-energy:698", _); }
+            } catch (_) { window.SX.sxErrLog("03a1-midline-energy:698", _); }
             return r;
         }
         function sxSccBuild(d) {

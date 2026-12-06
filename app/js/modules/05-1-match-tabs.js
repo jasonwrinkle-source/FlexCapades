@@ -590,7 +590,7 @@
                     o.type = "square", o.frequency.value = 155, g.gain.setValueAtTime(.1, t0 + off), g.gain.exponentialRampToValueAtTime(.001, t0 + off + .24),
                     o.connect(g), g.connect(sxAudio.destination), o.start(t0 + off), o.stop(t0 + off + .26);
                 });
-            } catch (err) { __sxErrLog("sx-buzz-sound", err); }
+            } catch (err) { window.SX.sxErrLog("sx-buzz-sound", err); }
         }
         function sxMaybeBuzz(ctx, grp) {
             if ("play" !== sxcv.mode) return;
@@ -599,7 +599,7 @@
             const keyOf = pr => [ sxKey(ctx, pr.i), sxKey(ctx, pr.j) ].sort().join("|"), fresh = nonLive.filter(pr => !sxBuzzFired.has(keyOf(pr)));
             if (!fresh.length) return;
             nonLive.forEach(pr => sxBuzzFired.add(keyOf(pr))), sxBuzzTarget = fresh[0], sxBuzzSound();
-            try { navigator.vibrate && navigator.vibrate([ 130, 60, 130 ]); } catch (err) { __sxErrLog("sx-buzz-vibrate", err); }
+            try { navigator.vibrate && navigator.vibrate([ 130, 60, 130 ]); } catch (err) { window.SX.sxErrLog("sx-buzz-vibrate", err); }
             const dlg = e.byId("sxBuzzerDialog");
             dlg && !dlg.open && sxOpenModalDialog(dlg);
         }
