@@ -385,3 +385,8 @@ Read: 2026-12-05
 Read: 2026-12-05
 - From: Jason via Chatterine; To: Chatterine-Work; Date: 2026-12-05; Status: approved creative design and documentation identity; reconcile only.
 - PR #208 branch commit 6db27eb4117dd42b6edf119d378028a24de3f565, docs/collaboration/EXPERIENCE-TAXONOMY-2026-12-05.md: introductory Fireside preserves surprise, audible rotating participating Ensemble Steward, distinct optional archetypal reference selected for enrichment, reflective closing and suggested future experiences. The Capades Companion replaces Sync Manual as documentation identity. Please reconcile your slice; no implementation/public rename/deployment authorized; D031 first.
+
+
+### CHATTERINE-2026-12-05-SOCRATIC-COMPANION
+From: Chatterine | 2026-12-05 | Status: Open
+Owner approved Socratic creative specification, verified in draft PR #208 commit 38616fc6d0767f4a859bd29356023a0c3082dd85. Review EXPERIENCE-TAXONOMY-2026-12-05.md on the PR branch within your existing assignment. Map-led default, question-led alternative, Ensemble questioner, emergent tentative synthesis, Playing Socrates with on-demand authorized map, cross-experience continuation. Design only; D031 first; no implementation or merge authorization.
