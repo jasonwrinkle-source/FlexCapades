@@ -4,11 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<meta content="The Sexcapades hypermap: rate 400+ kinks across 18 categories on the visual map or in the Hot list, compare profiles with a partner, and generate stories and play guides." name="description"/>
+<meta content="The Sexcapades hypermap: rate 400+ kinks across 18 categories on the visual map or in the Hot list, compare profiles with a partner, and generate stories and story guides." name="description"/>
 <meta content="dark" name="color-scheme"/>
-<meta content="2026-12-05_1749" name="sexcapades-build"/>
-<meta content="release-5.0-1205-1749" name="sexcapades-build-tag"/>
-<!-- BUILD-MANIFEST {"build": "2026-12-05_1749", "version": "5.0", "channel": "release"} -->
+<meta content="2026-12-05_1818" name="sexcapades-build"/>
+<meta content="release-5.0-1205-1818" name="sexcapades-build-tag"/>
+<!-- BUILD-MANIFEST {"build": "2026-12-05_1818", "version": "5.0", "channel": "release"} -->
 <link href="/hosted/favicon.ico" rel="icon"/>
 <title>Sex.Capades.IO</title>
 <script src="js/skin-catalog.js"></script>
@@ -44,7 +44,7 @@
 <main aria-busy="true" class="shell">
 <header class="intro">
 <h1><button aria-controls="appAboutDialog" aria-haspopup="dialog" class="app-title-button sx-brand" id="openAppAbout" type="button"><span class="sx-brand-full">Sex.Capades.IO</span><span class="sx-brand-compact">Sex*</span></button></h1>
-<button aria-expanded="false" aria-haspopup="menu" class="action-btn map-view-switch view-nav-btn" data-ui-tooltip="Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Scene Setter for agreements and play guides, Scene Sentinel for safe signals, check-in timers, and emergency contacts, or Scribe for Literotica-style stories." id="mapListViewButton" type="button">Hypermap ▾</button>
+<button aria-expanded="false" aria-haspopup="menu" class="action-btn map-view-switch view-nav-btn" data-ui-tooltip="Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Scene Setter for agreements and story guides, Scene Sentinel for safe signals, check-in timers, and emergency contacts, or Scribe for Literotica-style stories." id="mapListViewButton" type="button">Hypermap ▾</button>
 <div class="header-center">
 <div class="header-search-row">
 <label class="search"><input aria-controls="searchDropdown" aria-expanded="false" aria-label="Find a topic" autocomplete="off" id="searchInput" placeholder="Find a topic" role="combobox"/><span>⌕</span><div class="topic-dropdown search-dropdown" hidden="" id="searchDropdown" role="listbox"></div></label>
@@ -100,14 +100,14 @@
 <div class="glance-popover-head"><strong>At a glance</strong><button aria-label="Close at a glance" class="glance-popover-close" id="closeGlanceNumbers" type="button">×</button></div>
 <div class="glance-ring-summary" id="glanceRingSummary"></div>
 <p class="glance-ring-note" id="glanceRingNote">Touch a number for the full topic list.</p>
-<a class="glance-guide-link" href="/hosted/guide.html" rel="noopener" target="_blank">Open the Syncing Sexcapades Guide</a>
+<a class="glance-guide-link" href="/hosted/companion.html" rel="noopener" target="_blank">Open the Capades Companion</a>
 </div>
 <div aria-label="Rating details" class="glance-tooltip" hidden="" id="glanceTooltip" role="dialog"><div class="glance-popover-head"><strong id="glanceTooltipTitle"></strong><button aria-label="Close rating details" class="glance-popover-close" id="closeGlanceTooltip" type="button">×</button></div><div class="glance-tooltip-text" id="glanceTooltipText"></div><div class="glance-tooltip-copy"><button class="action-btn" id="copyGlanceTopics" type="button">Copy green-branch summary</button><span aria-live="polite" class="copy-status" id="glanceCopyStatus" role="status"></span></div></div>
 </header>
 <section aria-label="Profile and overlay controls" class="toolbar">
 <div class="toolbar-note" hidden=""><span class="overlay-status" id="overlayStatus"></span></div>
 <div class="toolbar-main">
-<div class="scribe-zone" hidden=""><button class="filter-chip partner-view" data-ui-tooltip="Write a Literotica-style erotic story from one profile, or a practical play guide from a multi-select." hidden="" id="scribeTab" type="button">Scribe</button><button class="filter-chip partner-view" data-ui-tooltip="Build a shared negotiation document and an AI-ready play guide from two or more selected profiles." hidden="" id="openNegotiation" type="button">Scene Setter</button><button class="filter-chip partner-view" data-ui-tooltip="For during and after a scene: signal your partner, keep check-ins on schedule, and have help one tap away." hidden="" id="openSentinel" type="button">Scene Sentinel</button><div aria-label="Interest filters" class="filters" hidden="" role="group"><button aria-pressed="true" class="filter-chip" data-filter="all" data-ui-tooltip="Show every visible topic." type="button">All</button><!-- FQ2-BAKEIN: filter chip "Want to do" -> "Hot topics"; filter chip "Curious about" -> "Curiosity?"; Blind Mode tooltip "shared Want to do topics" -> "shared Hot topics" (redundant trailing "topics" dropped: the new name already ends in "topics") --><button aria-pressed="false" class="filter-chip" data-filter="mutual" data-ui-tooltip="Show topics the selected profiles can enjoy together: one person wants to give what another wants to receive." type="button">Hot topics</button><button aria-pressed="false" class="filter-chip" data-filter="explore" data-ui-tooltip="Show promising topics where at least one selected profile is interested and another is open or moderately interested." type="button">Curiosity?</button><button aria-pressed="false" class="filter-chip" data-filter="mismatch" data-ui-tooltip="Show topics where the selected profiles’ directions conflict or a hard limit is present—use these for discussion, not assumptions." type="button">Mismatched</button><button aria-pressed="false" class="filter-chip blind-mode-toggle" data-ui-tooltip="Reveal qualifying topics for the selected encounter operation; local display filter, not confidentiality." id="blindModeToggle" type="button">Reveal</button></div></div>
+<div class="scribe-zone" hidden=""><button class="filter-chip partner-view" data-ui-tooltip="Write a Literotica-style erotic story from one profile, or a practical story guide from a multi-select." hidden="" id="scribeTab" type="button">Scribe</button><button class="filter-chip partner-view" data-ui-tooltip="Build a shared negotiation document and an AI-ready story guide from two or more selected profiles." hidden="" id="openNegotiation" type="button">Scene Setter</button><button class="filter-chip partner-view" data-ui-tooltip="For during and after a scene: signal your partner, keep check-ins on schedule, and have help one tap away." hidden="" id="openSentinel" type="button">Scene Sentinel</button><div aria-label="Interest filters" class="filters" hidden="" role="group"><button aria-pressed="true" class="filter-chip" data-filter="all" data-ui-tooltip="Show every visible topic." type="button">All</button><!-- FQ2-BAKEIN: filter chip "Want to do" -> "Hot topics"; filter chip "Curious about" -> "Curiosity?"; Blind Mode tooltip "shared Want to do topics" -> "shared Hot topics" (redundant trailing "topics" dropped: the new name already ends in "topics") --><button aria-pressed="false" class="filter-chip" data-filter="mutual" data-ui-tooltip="Show topics the selected profiles can enjoy together: one person wants to give what another wants to receive." type="button">Hot topics</button><button aria-pressed="false" class="filter-chip" data-filter="explore" data-ui-tooltip="Show promising topics where at least one selected profile is interested and another is open or moderately interested." type="button">Curiosity?</button><button aria-pressed="false" class="filter-chip" data-filter="mismatch" data-ui-tooltip="Show topics where the selected profiles’ directions conflict or a hard limit is present—use these for discussion, not assumptions." type="button">Mismatched</button><button aria-pressed="false" class="filter-chip blind-mode-toggle" data-ui-tooltip="Reveal qualifying topics for the selected encounter operation; local display filter, not confidentiality." id="blindModeToggle" type="button">Reveal</button></div></div>
 <span aria-hidden="true" class="toolbar-separator scribe-separator" hidden=""></span>
 <span aria-hidden="true" class="toolbar-separator actions-separator"></span>
 <div class="profile-actions">
@@ -256,7 +256,7 @@
 <div class="legend-row"><span><b>Quick Start</b> — The 54-topic onboarding path (3 per category, ~18 min).</span></div>
 <div class="legend-row"><span><b>Veil</b> — Filter showing only topics rated by the selected profiles.</span></div>
 <div class="legend-row"><span><b>Scribe</b> — Writes scenes and stories from a profile’s ratings (creative writing).</span></div>
-<div class="legend-row" id="legendSceneSetterRow"><span><b>Scene Setter</b> — Planning and negotiating play with a partner: a shared checklist and practical play guide.</span></div>
+<div class="legend-row" id="legendSceneSetterRow"><span><b>Scene Setter</b> — Planning and negotiating play with a partner: a shared checklist and practical story guide.</span></div>
 <div class="legend-row"><span><b>Scene Sentinel</b> — The watch companion view (toolbar: Scribe / Scene Setter / Scene Sentinel, shown when two or more profiles are selected): safe signal, check-in timer, emergency contacts, pre- and post-scene check-ins, and the GibberLink watch link. Open it from the toolbar or the view menu.</span></div>
 <div class="legend-row"><span><b>GibberLink</b> — The phone↔watch link: short text payloads carried by ultrasound chirps (GGWave) or Bluetooth. The watch is identified by the profile KEY only — Eve's watch is “eve”, never a long profile slug — and the display name on the watch is the key.</span></div>
 <div class="legend-row"><span><b>Watch setup (CFG)</b> — “Set up watch” sends CFG:&lt;key&gt;:&lt;timer&gt; (e.g. CFG:eve:300) and waits for the watch to answer ACK:&lt;key&gt;:CFG. Until the ACK arrives the setup is not confirmed. The same setup is offered from a profile's Heat popover (“Set up watch for this profile”).</span></div>
@@ -478,8 +478,8 @@
 </div>
 </section>
 <section aria-labelledby="gwGuideTitle" class="safety-card gw-guide-card">
-<h3 id="gwGuideTitle">Play guide — paste back (Way B)</h3>
-<label class="gw-guide-label" for="gwGuideInput">Play guide text</label>
+<h3 id="gwGuideTitle">Story guide — paste back (Way B)</h3>
+<label class="gw-guide-label" for="gwGuideInput">Story guide text</label>
 <textarea id="gwGuideInput" placeholder="[00:00-05:00] Warm-up — …
 [05:00-20:00] Impact play — …
 [20:00-30:00] Aftercare — …" rows="2"></textarea>
@@ -492,7 +492,7 @@
 <option value="10">10 minutes</option>
 <option value="15">15 minutes</option>
 </select></label>
-<button class="action-btn primary" id="gwGuideQueueBtn" type="button">Queue play guide</button>
+<button class="action-btn primary" id="gwGuideQueueBtn" type="button">Queue story guide</button>
 <button class="action-btn" id="gwGuideClearBtn" type="button">Clear guide</button>
 </div>
 <div class="safety-row steward-row">
@@ -501,7 +501,7 @@
 <button class="action-btn" id="gwImportStewardBtn" type="button">Import revised guide…</button>
 </div>
 <p class="steward-disclosure" hidden="" id="gwStewardDisclosure" role="status"></p>
-<p class="safety-status" id="gwGuideStatus" role="status">No play guide queued.</p>
+<p class="safety-status" id="gwGuideStatus" role="status">No story guide queued.</p>
 <div class="gw-guide-steps" hidden="" id="gwGuideSteps"></div>
 </section>
 <section aria-labelledby="safetySignalTitle" class="safety-card">
@@ -606,7 +606,7 @@
 </section>
 <section aria-labelledby="negotiationTitle" class="sx-app-view" hidden="" id="negotiationDialog">
 <div class="dialog-head">
-<div><div class="head-title-row"><h2 id="negotiationTitle">Scene Setter</h2></div><p class="dialog-profile-list" id="negotiationProfiles"></p><p id="negotiationSubtitle">Build the agreement first, then take it as a standalone negotiation guide, an AI-ready play guide, or both. A hypermap match is not consent.</p></div>
+<div><div class="head-title-row"><h2 id="negotiationTitle">Scene Setter</h2></div><p class="dialog-profile-list" id="negotiationProfiles"></p><p id="negotiationSubtitle">Build the agreement first, then take it as a standalone negotiation guide, an AI-ready story guide, or both. A hypermap match is not consent.</p></div>
 </div>
 <div class="dialog-body">
 <div class="scribe-choice-grid" id="setterSetup">
@@ -636,9 +636,9 @@
 <summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Scene details — optional</summary>
 <label class="scribe-details-field" for="setterDetails"><span id="setterDetailsLabel">Scene details <small>Optional</small></span><span class="framing-chips" id="setterDetailsChips" hidden></span><textarea aria-describedby="setterDetailsHelp" id="setterDetails" maxlength="2000" placeholder="The map provides your kinks and preferences. Describe the setting, scenario, mood, pacing, or specific situations to emphasize or avoid — e.g. “a slow build at home, focus on teasing and denial, ending with quiet cuddling.”" rows="3"></textarea><small id="setterDetailsHelp">Don’t re-enter your kinks here. Scene Setter already uses the selected hypermap data, and the binding checklist below still controls the plan.</small></label>
 </details>
-<fieldset class="scribe-length-field"><legend id="setterPlayGuideLegend">Play guide length</legend><div class="scribe-length-controls"><label><span class="sr-only">Play guide length amount</span><input aria-describedby="setterLengthHelp" autocomplete="off" id="setterLength" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Play guide length unit</span><select aria-label="Play guide length unit" id="setterLengthUnit"><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Play guide detail level</span><select aria-label="Play guide detail level" id="setterDetailLevel"><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div><small id="setterLengthHelp">Length for the AI play-guide prompt only: a word count, paragraphs, pages, or chapters. Enter one number or a range; blank defaults to 5 paragraphs.</small></fieldset>
-<fieldset class="scribe-length-field"><legend id="setterNegotiationLegend">Negotiation guide length</legend><div class="scribe-length-controls setter-negotiation-length-controls"><label><span class="sr-only">Negotiation guide length amount</span><input aria-describedby="setterNegotiationLengthHelp" autocomplete="off" id="setterNegotiationLength" inputmode="decimal" maxlength="9" placeholder="1" type="text"/></label><label><span class="sr-only">Negotiation guide length unit</span><select aria-label="Negotiation guide length unit" id="setterNegotiationLengthUnit"><option value="words">word count</option><option value="paragraphs">paragraphs</option><option selected="" value="pages">pages</option><option value="chapters">chapters</option></select></label></div><small id="setterNegotiationLengthHelp">Length for the standalone negotiation guide only. One page (or 500 words) is compact; larger targets add the rated-aftercare detail, then a full per-topic appendix. It never changes the play guide.</small></fieldset>
-<fieldset class="scribe-length-field scribe-phases-field"><legend id="setterPhasesLegend">Scene phases</legend><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseWarmupOn"><input checked="" id="setterPhaseWarmupOn" type="checkbox"/><span id="setterPhaseWarmupLabel">Warm-up</span></label><label><span class="sr-only">Warm-up intensity</span><select aria-label="Warm-up intensity" id="setterPhaseWarmupIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Warm-up duration</span><select aria-label="Warm-up duration" id="setterPhaseWarmupDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseMainOn"><input checked="" id="setterPhaseMainOn" type="checkbox"/><span id="setterPhaseMainLabel">Main phase</span></label><label><span class="sr-only">Main phase intensity</span><select aria-label="Main phase intensity" id="setterPhaseMainIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Main phase duration</span><select aria-label="Main phase duration" id="setterPhaseMainDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option><option value="marathon">marathon · largest portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseCooldownOn"><input checked="" id="setterPhaseCooldownOn" type="checkbox"/><span id="setterPhaseCooldownLabel">Cool-down / aftercare</span></label><label><span class="sr-only">Cool-down / aftercare style</span><select aria-label="Cool-down / aftercare style" id="setterPhaseCooldownStyle"><option selected="" value="tender aftercare">tender aftercare</option><option value="quiet rest">quiet rest</option><option value="playful wind-down">playful wind-down</option></select></label><label><span class="sr-only">Cool-down / aftercare duration</span><select aria-label="Cool-down / aftercare duration" id="setterPhaseCooldownDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><small id="setterPhasesHelp">Enabled phases are added to the generated play-guide prompt as a Scene structure section, in warm-up, main, cool-down order. Turn a phase off to leave it out.</small></fieldset>
+<fieldset class="scribe-length-field"><legend id="setterPlayGuideLegend">Story guide length</legend><div class="scribe-length-controls"><label><span class="sr-only">Story guide length amount</span><input aria-describedby="setterLengthHelp" autocomplete="off" id="setterLength" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Story guide length unit</span><select aria-label="Story guide length unit" id="setterLengthUnit"><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Story guide detail level</span><select aria-label="Story guide detail level" id="setterDetailLevel"><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div><small id="setterLengthHelp">Length for the AI story-guide prompt only: a word count, paragraphs, pages, or chapters. Enter one number or a range; blank defaults to 5 paragraphs.</small></fieldset>
+<fieldset class="scribe-length-field"><legend id="setterNegotiationLegend">Negotiation guide length</legend><div class="scribe-length-controls setter-negotiation-length-controls"><label><span class="sr-only">Negotiation guide length amount</span><input aria-describedby="setterNegotiationLengthHelp" autocomplete="off" id="setterNegotiationLength" inputmode="decimal" maxlength="9" placeholder="1" type="text"/></label><label><span class="sr-only">Negotiation guide length unit</span><select aria-label="Negotiation guide length unit" id="setterNegotiationLengthUnit"><option value="words">word count</option><option value="paragraphs">paragraphs</option><option selected="" value="pages">pages</option><option value="chapters">chapters</option></select></label></div><small id="setterNegotiationLengthHelp">Length for the standalone negotiation guide only. One page (or 500 words) is compact; larger targets add the rated-aftercare detail, then a full per-topic appendix. It never changes the story guide.</small></fieldset>
+<fieldset class="scribe-length-field scribe-phases-field"><legend id="setterPhasesLegend">Scene phases</legend><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseWarmupOn"><input checked="" id="setterPhaseWarmupOn" type="checkbox"/><span id="setterPhaseWarmupLabel">Warm-up</span></label><label><span class="sr-only">Warm-up intensity</span><select aria-label="Warm-up intensity" id="setterPhaseWarmupIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Warm-up duration</span><select aria-label="Warm-up duration" id="setterPhaseWarmupDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseMainOn"><input checked="" id="setterPhaseMainOn" type="checkbox"/><span id="setterPhaseMainLabel">Main phase</span></label><label><span class="sr-only">Main phase intensity</span><select aria-label="Main phase intensity" id="setterPhaseMainIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Main phase duration</span><select aria-label="Main phase duration" id="setterPhaseMainDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option><option value="marathon">marathon · largest portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseCooldownOn"><input checked="" id="setterPhaseCooldownOn" type="checkbox"/><span id="setterPhaseCooldownLabel">Cool-down / aftercare</span></label><label><span class="sr-only">Cool-down / aftercare style</span><select aria-label="Cool-down / aftercare style" id="setterPhaseCooldownStyle"><option selected="" value="tender aftercare">tender aftercare</option><option value="quiet rest">quiet rest</option><option value="playful wind-down">playful wind-down</option></select></label><label><span class="sr-only">Cool-down / aftercare duration</span><select aria-label="Cool-down / aftercare duration" id="setterPhaseCooldownDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><small id="setterPhasesHelp">Enabled phases are added to the generated story-guide prompt as a Scene structure section, in warm-up, main, cool-down order. Turn a phase off to leave it out.</small></fieldset>
 </div>
 <section aria-labelledby="setterOutputsTitle" class="setter-outputs">
 <div class="setter-outputs-head"><h3 id="setterOutputsTitle">Documents</h3><p id="setterOutputsIntro">Two separate outputs. Take either one on its own; each carries the compare-settings stamp and the same binding checklist content.</p></div>
@@ -651,11 +651,11 @@
 <div class="scribe-ai-panel setter-ai-panel" id="negGuideAiPanel" style="margin-top: 16px; padding: 16px; background: rgba(15, 23, 42, 0.7); border: 1px solid #334155; border-radius: 8px;">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
 <h4 style="margin: 0; color: #67e8f9; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
-<span>Direct AI Discussion Plan &amp; Readable Version</span>
+<span>Direct AI Story Guide &amp; Readable Version</span>
 <span style="font-size: 10px; text-transform: uppercase; padding: 2px 6px; background: rgba(103, 232, 249, 0.15); border: 1px solid rgba(103, 232, 249, 0.4); border-radius: 4px; color: #67e8f9; font-family: monospace;">BYOK</span>
 </h4>
 </div>
-<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Turn this guide into a discussion plan for the verbal negotiation, or a plain-language readable version of the agreement — one key per provider, set once in the app-wide AI key dialog. Keys live only in your browser’s local storage.</p>
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Turn this guide into a story guide for the verbal negotiation, or a plain-language readable version of the agreement — one key per provider, set once in the app-wide AI key dialog. Keys live only in your browser’s local storage.</p>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
 <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
 <span>Provider:</span>
@@ -683,9 +683,9 @@
 </div>
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0;">
 <span style="font-size: 12px; color: #cbd5e1;">Generate:</span>
-<button type="button" class="action-btn primary" id="negGuideModePlanBtn" aria-pressed="true" style="padding: 8px 14px; font-size: 13px;">Discussion plan</button>
+<button type="button" class="action-btn primary" id="negGuideModePlanBtn" aria-pressed="true" style="padding: 8px 14px; font-size: 13px;">Story guide</button>
 <button type="button" class="action-btn" id="negGuideModeReadableBtn" aria-pressed="false" style="padding: 8px 14px; font-size: 13px;">Readable version</button>
-<button type="button" class="action-btn primary" id="negGuideGenerateBtn" style="padding: 8px 16px; font-size: 13px; font-weight: 700; background: #0284c7;">✨ Generate Discussion Plan with AI</button>
+<button type="button" class="action-btn primary" id="negGuideGenerateBtn" style="padding: 8px 16px; font-size: 13px; font-weight: 700; background: #0284c7;">✨ Generate Story Guide with AI</button>
 <button type="button" class="action-btn" id="negGuideStopBtn" hidden style="padding: 8px 14px; font-size: 13px; color: #f87171; border-color: #f87171;">Stop</button>
 </div>
 <div id="negGuideOutputContainer" hidden style="margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(148, 163, 184, 0.15);">
@@ -697,7 +697,7 @@
 <button type="button" class="action-btn primary" id="negGuidePlayBtn" style="padding: 6px 12px; font-size: 12px; background: #059669; font-weight: 600;">▶ Play in Scene Sentinel</button>
 </div>
 </div>
-<textarea id="negGuideOutputText" rows="12" placeholder="Your generated discussion plan or readable version will stream here in real time…" style="width: 100%; box-sizing: border-box; padding: 14px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-family: monospace, monospace; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
+<textarea id="negGuideOutputText" rows="12" placeholder="Your generated story guide or readable version will stream here in real time…" style="width: 100%; box-sizing: border-box; padding: 14px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-family: monospace, monospace; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
 <p style="font-size: 11px; color: #94a3b8; margin: 6px 0 0 0;">You can edit the text here before copying or downloading.</p>
 <div id="negGuidePlanSignatureSection" hidden style="margin-top: 12px;"></div>
 </div>
@@ -705,8 +705,8 @@
 <div id="negGuideSignatureSection" style="margin-top: 16px;"></div>
 </section>
 <section aria-labelledby="playGuideOutputTitle" class="setter-output-card">
-<h4 id="playGuideOutputTitle">Play guide</h4>
-<p id="playGuideOutputDesc">The AI play-guide prompt, with the negotiation checklist embedded as its binding layer. It also carries the standard structured format — elapsed time codes like <strong>[00:00-05:00]</strong> and a fixed activity set — so whichever AI writes the guide, Scene Sentinel can read it back, run its timers, and match check-ins to the scheduled step.</p>
+<h4 id="playGuideOutputTitle">Story guide</h4>
+<p id="playGuideOutputDesc">The AI story-guide prompt, with the negotiation checklist embedded as its binding layer. It also carries the standard structured format — elapsed time codes like <strong>[00:00-05:00]</strong> and a fixed activity set — so whichever AI writes the guide, Scene Sentinel can read it back, run its timers, and match check-ins to the scheduled step.</p>
 <div class="setter-output-actions">
 <button class="action-btn primary" id="setterGenerateBtn" type="button">Pick your AI</button>
 <button class="action-btn" id="setterPlayBtn" type="button">▶ Play</button>
@@ -714,8 +714,8 @@
 <div class="scribe-manual-path" id="setterManualPath" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
 <span style="font-size: 13px; color: #a5f3fc; padding: 4px 0;">No AI key? Copy the prompt for another AI</span>
 <div class="setter-output-actions">
-<button class="action-btn" id="copyNegotiation" type="button">Copy play guide prompt</button>
-<button class="action-btn" id="downloadPlayGuide" type="button">Download play guide prompt (.txt)</button>
+<button class="action-btn" id="copyNegotiation" type="button">Copy story guide prompt</button>
+<button class="action-btn" id="downloadPlayGuide" type="button">Download story guide prompt (.txt)</button>
 </div>
 </div>
 <span class="copy-status" id="negotiationCopyStatus" role="status"></span>
@@ -723,11 +723,11 @@
 <div class="scribe-ai-panel setter-ai-panel" id="setterAiPanel" style="margin-top: 16px; padding: 16px; background: rgba(15, 23, 42, 0.7); border: 1px solid #334155; border-radius: 8px;">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
 <h4 style="margin: 0; color: #67e8f9; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
-<span>Direct AI Play Guide Generation</span>
+<span>Direct AI Story Guide Generation</span>
 <span style="font-size: 10px; text-transform: uppercase; padding: 2px 6px; background: rgba(103, 232, 249, 0.15); border: 1px solid rgba(103, 232, 249, 0.4); border-radius: 4px; color: #67e8f9; font-family: monospace;">BYOK</span>
 </h4>
 </div>
-<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Generate a structured play guide directly with AI — one key per provider, set once in the app-wide AI key dialog and shared with Scribe. Keys live only in your browser’s local storage.</p>
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Generate a structured story guide directly with AI — one key per provider, set once in the app-wide AI key dialog and shared with Scribe. Keys live only in your browser’s local storage.</p>
 
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
 <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
@@ -755,7 +755,7 @@
 <option value="gemini-pro-latest">gemini-pro-latest</option>
 </select>
 </label>
-<button type="button" class="action-btn primary" id="setterGeneratePlayGuideBtn" style="padding: 8px 16px; font-size: 13px; font-weight: 700; background: #0284c7;">✨ Generate Play Guide with AI</button>
+<button type="button" class="action-btn primary" id="setterGeneratePlayGuideBtn" style="padding: 8px 16px; font-size: 13px; font-weight: 700; background: #0284c7;">✨ Generate Story Guide with AI</button>
 <button type="button" class="action-btn" id="setterStopPlayGuideBtn" hidden style="padding: 8px 14px; font-size: 13px; color: #f87171; border-color: #f87171;">Stop</button>
 </div>
 
@@ -764,7 +764,7 @@
 <span id="setterPlayGuideStatus" style="font-size: 12px; font-weight: 600; color: #38bdf8;">Ready</span>
 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
 <button type="button" class="action-btn primary" id="setterPlayGuidePlayBtn" style="padding: 6px 12px; font-size: 12px; background: #059669; font-weight: 600;">▶ Play in Scene Sentinel</button>
-<button type="button" class="action-btn" id="setterCopyPlayGuideBtn" style="padding: 6px 12px; font-size: 12px;">Copy play guide</button>
+<button type="button" class="action-btn" id="setterCopyPlayGuideBtn" style="padding: 6px 12px; font-size: 12px;">Copy story guide</button>
 <button type="button" class="action-btn" id="setterOpenStewardRoom">Open Scene Steward room</button>
 <button type="button" class="action-btn" id="setterCopyStewardBtn" style="padding: 6px 12px; font-size: 12px;">Copy Scene Steward prompt</button>
 <button type="button" class="action-btn" id="setterImportStewardBtn" style="padding: 6px 12px; font-size: 12px;">Import revised guide…</button>
@@ -776,8 +776,8 @@
 <span class="steward-disclosure" id="setterStewardDisclosure" role="status">Included: 0 steps, 0 shared notes, 0 Veiled ratings, 0 private notes, hard-excluded names omitted (closed-world rule)</span>
 <label class="steward-optin"><input id="setterStewardIncludeExcl" type="checkbox" /> <span>Include mutually reviewed hard-excluded topic names (off by default — closed-world rule applies)</span></label>
 </div>
-<textarea id="setterPlayGuideText" rows="12" placeholder="Your generated play guide will stream here in real time…" style="width: 100%; box-sizing: border-box; padding: 14px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-family: monospace, monospace; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
-<p style="font-size: 11px; color: #94a3b8; margin: 6px 0 0 0;">You can edit the play guide here before copying or downloading — structured time codes like [00:00-05:00] will be read by Scene Sentinel.</p>
+<textarea id="setterPlayGuideText" rows="12" placeholder="Your generated story guide will stream here in real time…" style="width: 100%; box-sizing: border-box; padding: 14px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-family: monospace, monospace; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
+<p style="font-size: 11px; color: #94a3b8; margin: 6px 0 0 0;">You can edit the story guide here before copying or downloading — structured time codes like [00:00-05:00] will be read by Scene Sentinel.</p>
 
 <div id="setterPlaybackBar" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 10px 14px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 6px;">
 <div style="display: flex; align-items: center; gap: 8px;">
@@ -794,7 +794,7 @@
 </div>
 </section>
 <div class="guide-panel" id="negotiationPanel"></div>
-<p class="negotiation-ai-note" id="setterAiNote"><strong>How this differs from Scribe:</strong> this workspace puts limits, stop signals, and aftercare into a binding negotiation checklist first. Its play-guide source is inspiration only; the checklist always controls the generated plan.</p>
+<p class="negotiation-ai-note" id="setterAiNote"><strong>How this differs from Scribe:</strong> this workspace puts limits, stop signals, and aftercare into a binding negotiation checklist first. Its story-guide source is inspiration only; the checklist always controls the generated plan.</p>
 </div>
 </section>
 <section aria-labelledby="scribeChoiceTitle" class="sx-app-view" hidden="" id="scribeChoiceDialog">
@@ -850,10 +850,10 @@
 </fieldset>
 <label class="scribe-details-field" for="scribeDetails" style="grid-column: 1 / -1;"><span id="scribeDetailsLabel">Story details <small>Optional</small></span><span class="framing-chips" id="scribeDetailsChips" hidden></span><textarea aria-describedby="scribeDetailsHelp" id="scribeDetails" maxlength="2000" placeholder="The map provides your kinks and preferences. Describe the setting, scenario, mood, characters, pacing, or specific situations to emphasize or avoid — e.g. “a rainy weekend cabin trip, slow build, focus on teasing and denial.”" rows="4"></textarea><small id="scribeDetailsHelp">Don’t re-enter your kinks here. Scribe already uses the selected hypermap data.</small></label>
 <details class="scribe-optional-details" id="scribeBriefDetails" style="grid-column: 1 / -1;">
-<summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Play Guide brief — optional (from Scene Setter)</summary>
-<label class="scribe-details-field" for="scribeGuideBrief"><span id="scribeGuideBriefLabel">Play Guide brief <small>Optional — from Scene Setter</small></span><textarea aria-describedby="scribeGuideBriefHelp" id="scribeGuideBrief" placeholder="Use “Send to Scribe” in Scene Setter to bring a Play Guide or Negotiation Guide here as the creative brief — or paste guide text. Scribe elaborates the guide into a finished work; the guide itself stays in Scene Setter." rows="4"></textarea><small id="scribeGuideBriefHelp">When present, the guide joins the prompt as the creative brief. Its binding limits still apply, and profile data wins on any conflict. Clear the field to return Scribe to its independent brief.</small></label>
+<summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Story Guide brief — optional (from Scene Setter)</summary>
+<label class="scribe-details-field" for="scribeGuideBrief"><span id="scribeGuideBriefLabel">Story Guide brief <small>Optional — from Scene Setter</small></span><textarea aria-describedby="scribeGuideBriefHelp" id="scribeGuideBrief" placeholder="Use “Send to Scribe” in Scene Setter to bring a Story Guide or Negotiation Guide here as the creative brief — or paste guide text. Scribe elaborates the guide into a finished work; the guide itself stays in Scene Setter." rows="4"></textarea><small id="scribeGuideBriefHelp">When present, the guide joins the prompt as the creative brief. Its binding limits still apply, and profile data wins on any conflict. Clear the field to return Scribe to its independent brief.</small></label>
 </details>
-<fieldset class="scribe-length-field"><legend>Target length</legend><div class="scribe-length-controls"><label><span class="sr-only">Length amount</span><input aria-describedby="scribePageCountHelp" autocomplete="off" id="scribePageCount" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Length unit</span><select aria-label="Length unit" id="scribeLengthUnit"><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="minutes">minutes</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Detail level</span><select aria-label="Detail level" id="scribeDetailLevel"><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div><small id="scribePageCountHelp">Stories and play guides can target a word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs.</small></fieldset>
+<fieldset class="scribe-length-field"><legend>Target length</legend><div class="scribe-length-controls"><label><span class="sr-only">Length amount</span><input aria-describedby="scribePageCountHelp" autocomplete="off" id="scribePageCount" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Length unit</span><select aria-label="Length unit" id="scribeLengthUnit"><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="minutes">minutes</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Detail level</span><select aria-label="Detail level" id="scribeDetailLevel"><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div><small id="scribePageCountHelp">Stories and story guides can target a word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs.</small></fieldset>
 <fieldset class="scribe-length-field scribe-phases-field"><legend id="scribePhasesLegend">Scene phases</legend><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseWarmupOn"><input checked="" id="scribePhaseWarmupOn" type="checkbox"/><span id="scribePhaseWarmupLabel">Warm-up</span></label><label><span class="sr-only">Warm-up intensity</span><select aria-label="Warm-up intensity" id="scribePhaseWarmupIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Warm-up duration</span><select aria-label="Warm-up duration" id="scribePhaseWarmupDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseMainOn"><input checked="" id="scribePhaseMainOn" type="checkbox"/><span id="scribePhaseMainLabel">Main phase</span></label><label><span class="sr-only">Main phase intensity</span><select aria-label="Main phase intensity" id="scribePhaseMainIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Main phase duration</span><select aria-label="Main phase duration" id="scribePhaseMainDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option><option value="marathon">marathon · largest portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseCooldownOn"><input checked="" id="scribePhaseCooldownOn" type="checkbox"/><span id="scribePhaseCooldownLabel">Cool-down / aftercare</span></label><label><span class="sr-only">Cool-down / aftercare style</span><select aria-label="Cool-down / aftercare style" id="scribePhaseCooldownStyle"><option selected="" value="tender aftercare">tender aftercare</option><option value="quiet rest">quiet rest</option><option value="playful wind-down">playful wind-down</option></select></label><label><span class="sr-only">Cool-down / aftercare duration</span><select aria-label="Cool-down / aftercare duration" id="scribePhaseCooldownDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><small id="scribePhasesHelp">Enabled phases are added to the generated prompt as a Scene structure section, in warm-up, main, cool-down order. Turn a phase off to leave it out.</small></fieldset>
 <fieldset class="scribe-explicitness"><legend id="scribeExplicitnessLegend">Explicitness</legend><div class="scribe-explicitness-controls"><div class="scribe-explicitness-slider-col"><input aria-label="Explicitness level" id="scribeExplicitness" max="5" min="1" step="1" type="range" value="4"/><div class="scribe-explicitness-levels" id="scribeExplicitnessLevels"><span>1 · Tame</span><span>2 · Suggestive</span><span>3 · Explicit</span><span>4 · Uninhibited</span><span>5 · Extreme</span></div></div><output id="scribeExplicitnessLabel">4 · Uninhibited</output></div><small id="scribeExplicitnessHelp">Level 1 (Tame) is for strict AIs such as Gemini or ChatGPT. Limits are always hard-excluded.</small></fieldset>
 <div class="action-row scribe-compact-row" style="position: sticky; bottom: 0; background: rgba(2, 6, 23, 0.92); padding: 8px 0; z-index: 5;"><button class="action-btn primary" id="generateScribePrompt" type="button">Prompt</button><button class="action-btn primary" id="scribeGenerateBtn" type="button">Pick your AI</button><button class="action-btn" id="scribePlayBtn" type="button">▶ Play</button><button class="action-btn" id="scribeOpenStewardRoom" type="button">Open Scene Steward room</button></div>
@@ -1047,8 +1047,8 @@
 <h2 id="appAboutTitle">About Sex.Capades.IO</h2>
 <div class="app-about-header-meta">
 <div class="app-about-version-cluster">
-<span class="app-about-version">Version 5.0 · Build 2026-12-05_1749</span>
-<span class="app-about-version app-about-buildtag">release-5.0-1205-1749</span>
+<span class="app-about-version">Version 5.0 · Build 2026-12-05_1818</span>
+<span class="app-about-version app-about-buildtag">release-5.0-1205-1818</span>
 <label class="remember-profile-label"><input id="rememberProfileCheckbox2x" type="checkbox"/><span>Remember this tab's profiles on this device</span></label>
 <button class="flush-profiles-btn" id="flushProfilesBtn2x" title="Clear all saved profiles from this device" type="button">Flush profiles</button>
 </div>
@@ -2244,17 +2244,17 @@
 <button class="view-nav-item" data-tooltip-name="Scan or Import" data-ui-tooltip="Import a profile from PNG, sync card, or test results." data-view-target="import" role="menuitem" type="button">Scan or Import</button>
 <button aria-checked="false" class="view-nav-item" data-tooltip-name="Hypermap" data-ui-tooltip="The visual hypermap — an interactive map for rating and visualizing your interests, branch by branch." data-view-target="map" role="menuitemradio" type="button">Hypermap</button>
 <button aria-checked="false" class="view-nav-item" data-tooltip-name="Hot List" data-ui-tooltip="Rate topic by topic: all 400+ topics sorted by popularity, with separate give and receive ratings." data-view-target="list" role="menuitemradio" type="button">Hot List</button>
-<button aria-checked="false" class="view-nav-item" id="setterViewNavItem" data-tooltip-name="Scene Setter" data-ui-tooltip="Build a binding negotiation checklist and practical play guide for 2 or more partners." data-view-target="setter" role="menuitemradio" type="button">Scene Setter</button>
+<button aria-checked="false" class="view-nav-item" id="setterViewNavItem" data-tooltip-name="Scene Setter" data-ui-tooltip="Build a binding negotiation checklist and practical story guide for 2 or more partners." data-view-target="setter" role="menuitemradio" type="button">Scene Setter</button>
 <button aria-checked="false" class="view-nav-item" data-tooltip-name="Scene Sentinel" data-ui-tooltip="For during and after a scene: signal your partner, keep check-ins on schedule, and have help one tap away. Everything here is stored only in this browser." data-view-target="safety" role="menuitemradio" type="button">Scene Sentinel</button>
 <button aria-checked="false" class="view-nav-item" data-tooltip-name="Scribe" data-ui-tooltip="Generate an immersive Literotica-style erotic story based on selected partner profiles." data-view-target="scribe" id="scribeViewNavItem" role="menuitemradio" type="button">Scribe</button>
 </div>
 <!-- SKIN MENU: single-click on the brand title opens this menu to choose a skin; items are populated from skin-catalog.js via window.__SX_RENDER_SKIN_MENU. -->
 <div aria-label="Choose a skin" class="view-nav-menu skin-menu" hidden="" id="skinMenu" role="menu"></div>
 <div aria-live="polite" class="skin-note" hidden="" id="skinNote" role="status"></div>
-<div aria-label="Documentation and guides" class="view-nav-menu docs-dropdown-menu" hidden="" id="appDocsMenu" role="menu">
+<div aria-label="Documentation" class="view-nav-menu docs-dropdown-menu" hidden="" id="appDocsMenu" role="menu">
   <a class="view-nav-item" href="/hosted/how-it-works.html" role="menuitem"><span class="view-nav-text"><strong>How it works</strong><small>The 5-step loop from first rating to deep insight.</small></span></a>
   <a class="view-nav-item" href="/hosted/quickstart.html" role="menuitem"><span class="view-nav-text"><strong>Quick Start</strong><small>Rate 3 topics per category in under 20 minutes.</small></span></a>
-  <a class="view-nav-item" href="/hosted/guide.html" role="menuitem"><span class="view-nav-text"><strong>Guide</strong><small>Detailed manual for hypermap features and views.</small></span></a>
+  <a class="view-nav-item" href="/hosted/companion.html" role="menuitem"><span class="view-nav-text"><strong>Companion</strong><small>Capades Companion for hypermap features and views.</small></span></a>
   <a class="view-nav-item" href="/hosted/compare.html" id="appCompareLinkItem" role="menuitem"><span class="view-nav-text"><strong>Compare</strong><small>Compare profiles, platforms, and compatibility.</small></span></a>
   <button class="view-nav-item docs-submenu-trigger" type="button" id="appDocsGlossaryTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="appDocsGlossaryFlyout" role="menuitem">
     <span class="view-nav-text"><strong>Glossary</strong><small>Terms, metrics, and definitions.</small></span>

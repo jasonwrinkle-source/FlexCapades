@@ -10,7 +10,7 @@ const { test, expect } = require("./fixtures");
 // moderation skins. Fix: the discussion-plan builder now appends the
 // section (empty details => no section => byte-identical prompt), and
 // the section carries moderation copy ("DISCUSSION DETAILS ... into
-// the discussion plan ... binding agreement") on moderation skins.
+// the story guide ... binding agreement") on moderation skins.
 // The stored agreement and stored request text are untouched — this
 // is prompt-build time only.
 //
@@ -85,7 +85,7 @@ test.describe("Squad 10 — Setter details wiring + framing chips", () => {
       const withDetails = window.__sxNegotiationDiscussionPlanPromptText();
       area.value = "";
       const withoutDetails = window.__sxNegotiationDiscussionPlanPromptText();
-      const section = "DISCUSSION DETAILS — PROVIDED BY THE PARTICIPANTS\nFocus on the bus lane question; keep it civil.\nWeave these details into the discussion plan wherever they fit the binding agreement above. If any part conflicts with a binding limit, an excluded topic, or another binding requirement, omit the conflicting part.";
+      const section = "DISCUSSION DETAILS — PROVIDED BY THE PARTICIPANTS\nFocus on the bus lane question; keep it civil.\nWeave these details into the story guide wherever they fit the binding agreement above. If any part conflicts with a binding limit, an excluded topic, or another binding requirement, omit the conflicting part.";
       return { withDetails, withoutDetails, section };
     });
     expect(probe.withDetails).toContain("DISCUSSION DETAILS — PROVIDED BY THE PARTICIPANTS");
