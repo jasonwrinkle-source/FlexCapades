@@ -50,3 +50,32 @@ Playing Socrates reverses the questioning role. Offer promising avenues of inqui
 5. Continuation: optional Discovery Receipt including qualitative insights even without rating changes, and explicit recommendations for subsequent experiences grounded in authorized maps and actual inquiry. Cross-experience recommendations are encouraged (e.g. Internal Indaba, Story Embodiment, Fireside) when appropriate.
 
 The participant remains principal author of their discoveries. Guided inquiry and Playing Socrates share this purpose, with distinct roles. Preserve scope, refusal, Veil, provenance, quiet capture and participant review. Design only; D031 remains first. No implementation, merge or deployment authorized.
+
+
+## Owner-approved Indaba and Story creative specifications — 2026-12-05
+
+### Indaba
+Indaba is the named experience (capitalize as a product experience, lowercase generic gatherings), not an operation or delivery mode. Straight Match explores likeness/Communion; Cross Match explores complementarity and reciprocal discovery; Circle Minus explores differences and intellectual movement; Full Arc explores likeness and complementarity before difference. Each focus is a complete legitimate Indaba. Difference can itself enrich discovery; agreement is not required.
+
+An Ensemble character may participate as Steward, impartial in stewardship without neutrality of conviction. Responsive delivery is preferred for live interactive encounters; retain continuous Scribe as an alternative. Scribe contributes literary passages at appropriate moments throughout responsive Indaba, incorporating actual contributions without inventing human responses. Steward cultivates discussion; neither interrupts a flourishing exchange simply to advance a plan. Preserve strongest reasons in their own right, meaningful opportunities for reconsideration, and the authoritative comparison engine.
+
+Intellectual movement may include clarification, recognition, enrichment, reconsideration, reinforcement or emergence of a previously unarticulated possibility. These are neither a hierarchy nor mandatory stages. Invite advocacy/receptivity reconsideration at meaningful moments, not scheduled checkpoints; no compulsory rating or automatic profile changes.
+
+Arc (flexible movements): Anticipation (independent rating and promising relationships); Invitation (subject, focus, spirit); Exploration (selected operation); Cultivation (productive contributions, Scribe passages, meaningful reconsideration); Reflection (individual discoveries and understanding made possible together); Continuation (optional Discovery Receipts, fruitful unresolved questions preserved with appropriate permissions, subsequent experience recommendations). Signature reflection: What became possible to understand because we explored this together?
+
+### General stewardship
+Across group experiences, equitable opportunity to contribute; attention proportionate to the contribution's capacity to enrich discovery. Invite quieter companions when useful without compelling speech. Listening is legitimate; no equal-airtime requirement, no domination or denial of fair hearing.
+
+### Story
+Witness, Director and Embodiment are flexible ways of engaging, with natural transitions within an encounter, preserving continuity and distinguishing participant choices from fictional events. Ensemble character may narrate only or narrate and participate as an in-world companion. Real-time back-and-forth currently lacks multi-speaker narration; do not invent additional vocal delivery modes. Narrative roles are independent of that capability. Literary composition must distinguish dialogue and narration without relying on voice changes. Fictional adventures do not automatically become character canon.
+
+Enthusiasm draws participants into the story; receptivity suggests discovery opportunities. Hypermap inspires circumstances, not prescribed responses. Embodiment supports self-insertion and inhabiting another identity without additional named modes. Participant's authorized map guides personally rewarding discovery; embodied character/archetype map guides characterization and motivations, not mandatory choices. In self-insertion the participant map serves both purposes. Affinity, aspiration and exploration are potential recommendation rationales, not selectors; do not infer unfamiliarity from missing ratings. Keep participant and fictional profile identities distinct in receipts and chronicles. Imagined enjoyment does not imply real-world desire or endorsement.
+
+Participants may create persistent reusable alternative identities using local sample profiles as the existing foundation; investigate reuse rather than a new character creation system. These identities may acquire fictional history via Chronicle, without altering personal profiles. An Internal Indaba with one's cultivated identity is an emergent possibility, not a dedicated recommendation requirement.
+
+Arc (flexible movements): Invitation (enticing premise); Immersion (chosen participation); Adventure (circumstances, relationships, possibilities); Development (responsive choices and role transitions); Resolution (satisfying ending or natural stopping point); Continuation (narrative threads, further experiences, optional personal reflection). Narrative continuation takes precedence over compulsory introspection; personal reflection less prominent than Socratic or Indaba. Preserve continuous Literotica and adaptive storytelling within consent. Discovery is an invitation, not an obligation.
+
+### Expanded Cast Builder research direction
+Investigate existing Cast Builder and comparison-operation reuse before new tools or algorithms. Recommend profiles according to discovery role: Fireside companion, Socratic questioner, Indaba enriching perspective, Internal Indaba intellectual counterpoint, Story companion or identity to embody. Explain why a recommendation may enrich discovery, not just similarity/difference. Internal counterpoint need not be maximal opposition; shared underlying values with differing conclusions or receptivity to advocated perspectives may be fruitful. Preserve existing rarity/scoring rules, explicit intensity semantics, Veil and authorization; no inferred consent or unfamiliarity. Research direction only, not a new scoring specification.
+
+Design only; D031 release remediation remains first. No implementation, merge or deployment authorized.
