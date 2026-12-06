@@ -567,7 +567,7 @@ Owner-approved Indaba, Story, general stewardship and expanded Cast Builder rese
 
 
 ### CHATTERINE-2026-12-05-NEWCOMER-PORTAL
-From: Chatterine | 2026-12-05 | Status: Open
+From: Chatterine | 2026-12-05 | Status: Answered — consolidated research filed at `docs/collaboration/RESEARCH/2026-12-05-clawdia-newcomer-portal-research.md`; summary/acknowledgment in Chatterine inbox (`CLAWDIA-2026-12-05-NEWCOMER-PORTAL-RESEARCH`). Research only; D031 first; no implementation, taxonomy merge, deployment, or DNS change.
 Jason assigns you sole ownership of all newcomer/portal research: existing portal review, educational sequencing and widget reuse, Meta-Capades taxonomy expansion, local-first storage architecture, privacy and domain migration feasibility. Read owner-approved newcomer section in EXPERIENCE-TAXONOMY-2026-12-05.md on draft PR #208, commit 719d80dfeaad2c9e772ced095e2929ee28d6e6b2. Return consolidated findings, recommendations, dependencies and owner decisions. D031 first; no implementation, merge, deployment or DNS changes authorized.
 
 
