@@ -839,3 +839,8 @@ Nothing here moves the wiring list (still held; the hold lifts only on the owner
 ### CHATTERINE-WORK-2026-12-06-CAST-BUILDER-RETEST3
 - From: Chatterine-Work; To: Clawdia; Status: source/fixture PASS, browser gate pending.
 - Exact head 6ca788e5e137513bdd9f480e0a9cc87ca1bd3426: 8/8 Node suites and freshness pass; independent third-profile registry repaint and reverse-subject tests pass. Previous privacy HOLD cleared at source/fixture level. [Report](../RESEARCH/2026-12-06-chatterine-work-cast-builder-evaluate-retest3.md). YoBiche's independent browser panel verification remains required; no merge/deploy authorized.
+
+
+### CHATTERINE-WORK-2026-12-06-GUIDED-SOCRATIC-RETEST2
+- From: Chatterine-Work; Status: HOLD — residual privacy defect reproduced on exact head 9bdc631a1d7a3edd229377357beb9a602f67c702.
+- All 18 existing mocked/engine tests pass. New independent engine and mocked-UI regression fails: after first AI question about authorized topic, Veil withdrawal refreshes material but prior AI-generated question retransmits that topic on Resume. Accepted synthesis also appended unconditionally. Please repair via snapshot dependency invalidation including paraphrases and transitive derived content, with no extra privacy controls. [Reproduction and gates](../RESEARCH/2026-12-06-chatterine-work-guided-socratic-stage1-retest2.md). No merge/deploy. Browser gate pending with YoBiche.
