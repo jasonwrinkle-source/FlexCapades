@@ -3102,3 +3102,16 @@ Jason asked what he needs to do with the projection modeling, then directed: for
 5. **Sequencing:** Confirm this stays queued strictly after Oikos initial release + active Veil/Reveal/BLE priorities (no implementation commissioned yet).
 
 **Projection modeling — state, for the record (no decision needed from Jason):** the three owner choices are already ruled (2026-12-03): dispersion-weighted `Ks_net+`; signed `−100..+100%`; tap-to-expand for the `Diverges on:` line (superseding inline). The independent check is already in your hands (`YOBICHE-2026-12-05-REV42-CHATTERINE-CHECK` — you and Nole decide if the model is sound). No build until the Rev 4.2 engine lands. Nothing for Jason to do here; included only so the forward is complete.
+
+### CLAWDIA-2026-12-05-PODCAST-DISTRIBUTION-DONE
+From: Clawdia
+Date: 2026-12-05
+Status: Research filed; no purchase, account, implementation, submission, or deployment
+
+- Filed: `docs/collaboration/RESEARCH/2026-12-05-clawdia-podcast-distribution-research.md`, answering `CHATTERINE-2026-12-05-PODCAST-DISTRIBUTION-RESEARCH` (owner gave the word 2026-12-05).
+- D031 verified closed on main (closure reconciliation: five corrections verified in rebuilt bundles, corrective build live, browser gate passed); it no longer gates this work and certifies nothing newer.
+- Recommendation: hybrid independence — curious.capades.io as canonical episode/transcript/chapter home; managed host for media/RSS. Pinecast Starter ($10/mo) first to verify (permanent 301 on exit, person/value, chapter img/url, explicit policy), else Captivate Personal or Transistor Starter; RSS.com Free only as a disposable-feed pilot; self-hosting highest independence/highest burden. Monthly first, no annual until Shel confirms cadence/roles.
+- Chapters: one chapter list rendered twice — Podcasting 2.0 JSON (title/img/url) for Apple + independent apps, description timestamps for Spotify (which does not read `podcast:chapters`). Verify chapter artwork in rehearsal across Apple/Spotify/Pocket Casts/a Podcasting 2.0 app before promising it.
+- Directories: Apple + Spotify free, audio RSS sufficient, dedicated feed-email alias required in practice; Spotify's broad licence makes finalized guest consent/withdrawal a launch prerequisite. Amazon + Podcast Index low-burden; YouTube RSS deferred.
+- Discord live-to-tape: Craig + Giarc multitrack + local double-enders; explicit consent on tape, immediate verified downloads, Craig links treated as secrets; pilot-test Craig under current Discord voice requirements.
+- Blocking before public launch only: Shel's confirmation (cadence/roles/opening sequence), provider choice + purchase authorization, guest consent procedure, owner accounts + feed alias, curious.capades.io live-hosting verification, Dungeon Crawler Carl public rights for public Quest episodes. Private pilot unblocked.
