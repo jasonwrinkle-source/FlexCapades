@@ -305,11 +305,13 @@
         // and never the registry: it is painted from every profile's
         // imports, so registry-first would let another profile's private
         // same-ID import substitute label/ancestry for this profile.
+        // An explicitly supplied importedChildren snapshot (even {})
+        // is authoritative: never fall back to live same-ID imports.
         // Unscoped calls keep registry-first (map UI). Every module resolves
         // nodes through here (or sxNodeRecord below) instead of copying it.
         function sxResolveNode(id, c, importedChildren) {
             if (!id) return void 0;
-            if (c != null) return sxNodeById(id) || (importedChildren ? importedChildren[id] : void 0) || (typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
+            if (c != null) return sxNodeById(id) || (void 0 !== importedChildren ? importedChildren && importedChildren[id] : typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
             return sxNodeRegistry[id] || sxNodeById(id);
         }
         function sxNodeRecord(id, profileId = sxActiveProfileId(), importedChildren) {
@@ -332,7 +334,7 @@
         function sxNodeAncestorIds(id, profileId = sxActiveProfileId(), importedChildren) {
             const ancestors = [];
             const seen = new Set([id]);
-            const own = importedChildren || (profileId != null && typeof at !== "undefined" ? at[profileId] : null);
+            const own = void 0 !== importedChildren ? importedChildren : profileId != null && typeof at !== "undefined" ? at[profileId] : null;
             const addChain = startId => {
                 let curr = startId;
                 while (curr && !seen.has(curr)) {
