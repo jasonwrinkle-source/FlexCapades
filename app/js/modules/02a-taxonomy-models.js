@@ -219,7 +219,7 @@ var TAXONOMY_CATEGORIES = [];
             if (customOverrides && typeof customOverrides === "object") {
                 Object.assign(SX_DOMAIN_DICTIONARIES[currentSkin], customOverrides);
             }
-            window.__SEXCAPADES_CURRENT_SKIN = currentSkin;
+            window.SX.SEXCAPADES_CURRENT_SKIN = currentSkin;
             return SX_DOMAIN_DICTIONARIES[currentSkin];
         }
         function sxDomainTerm(key, fallback) {
@@ -340,7 +340,7 @@ var TAXONOMY_CATEGORIES = [];
             if (!el || "function" != typeof el.closest) return null;
             const sel = Object.prototype.hasOwnProperty.call(__sxActionSelectors, action) ? __sxActionSelectors[action] : action;
             const res = el.closest(sel);
-            if (!res && window.__SX_ALLOW_DOM_FALLBACK) return el;
+            if (!res && window.SX.SX_ALLOW_DOM_FALLBACK) return el;
             return res;
         }
         let s = "";
@@ -354,15 +354,15 @@ var TAXONOMY_CATEGORIES = [];
         function sxAnonUuid() {
             return s || (s = makeProfileUuid()), s;
         }
-        window.__sxAnonUuid = sxAnonUuid;
+        window.SX.sxAnonUuid = sxAnonUuid;
         const d = function() {
             let e = "";
             try {
                 e = new URLSearchParams(location.search).get("utm_source") || "";
-            } catch (e) { __sxErrLog("utm-source", e); }
+            } catch (e) { window.SX.sxErrLog("utm-source", e); }
             try {
                 e ? sessionStorage.setItem("sexcapades_utm_source", e) : e = sessionStorage.getItem("sexcapades_utm_source") || "";
-            } catch (e) { __sxErrLog("utm-source", e); }
+            } catch (e) { window.SX.sxErrLog("utm-source", e); }
             return e.slice(0, 120);
         }();
         /* Canonical collect endpoint for the bundle layer. The shell
@@ -413,7 +413,7 @@ var TAXONOMY_CATEGORIES = [];
            the current skin id so events can be told apart per skin. The
            skin is resolved at send time from the app's own skin identity,
            in priority order: the live skin the skin loader tracks
-           (window.__SX_ACTIVE_SKIN — set once the boot skin loads and on
+           (window.SX.SX_ACTIVE_SKIN — set once the boot skin loads and on
            every in-app skin switch), the ?skin= gate round-trip param /
            the hostname map the skin loader exposes, and finally the same
            hostname map inline as a fallback — the gate-passed event fires
@@ -423,20 +423,20 @@ var TAXONOMY_CATEGORIES = [];
            anywhere returns the default instead of losing the event. */
         function sxAnalyticsSkin() {
             try {
-                if (typeof window.__SX_RESOLVE_SKIN === "function") {
-                    var resolved = window.__SX_RESOLVE_SKIN(location.hostname);
+                if (typeof window.SX.SX_RESOLVE_SKIN === "function") {
+                    var resolved = window.SX.SX_RESOLVE_SKIN(location.hostname);
                     if (resolved) return String(resolved);
                 }
-                var s = window.__SX_ACTIVE_SKIN;
+                var s = window.SX.SX_ACTIVE_SKIN;
                 if (s) return String(s);
-                if (typeof window.__SX_SKIN_FROM_URL === "function") {
-                    var u = window.__SX_SKIN_FROM_URL();
+                if (typeof window.SX.SX_SKIN_FROM_URL === "function") {
+                    var u = window.SX.SX_SKIN_FROM_URL();
                     if (u) return u;
                 }
-                if (typeof window.__SX_SKIN_FOR_HOSTNAME === "function") {
-                    return window.__SX_SKIN_FOR_HOSTNAME(location.hostname);
+                if (typeof window.SX.SX_SKIN_FOR_HOSTNAME === "function") {
+                    return window.SX.SX_SKIN_FOR_HOSTNAME(location.hostname);
                 }
-            } catch (e) { /* default below */ __sxErrLog("02a-taxonomy-models:337", e); }
+            } catch (e) { /* default below */ window.SX.sxErrLog("02a-taxonomy-models:337", e); }
             return "sexcapades";
         }
         function sxSendAnalytics(e, t) {
@@ -446,15 +446,15 @@ var TAXONOMY_CATEGORIES = [];
                payload here, at the one shared send point, so gate_passed,
                session_stats, quickstart_* and scan_started all carry it
                without touching their call sites. */
-            try { if (e && typeof e === "object" && !e.skin) e.skin = sxAnalyticsSkin(); } catch (err) { __sxErrLog("analytics-skin", err); }
+            try { if (e && typeof e === "object" && !e.skin) e.skin = sxAnalyticsSkin(); } catch (err) { window.SX.sxErrLog("analytics-skin", err); }
             try {
                 if ("sent" === sessionStorage.getItem(t)) return;
-            } catch (e) { __sxErrLog("storage", e); }
+            } catch (e) { window.SX.sxErrLog("storage", e); }
             o.has(t) || (o.add(t), sxPostCollect(e).then(() => {
                 try {
                     sessionStorage.setItem(t, "sent");
-                } catch (e) { __sxErrLog("storage", e); }
-            }).catch((e) => { __sxErrLog("storage", e); }).finally(() => o.delete(t)));
+                } catch (e) { window.SX.sxErrLog("storage", e); }
+            }).catch((e) => { window.SX.sxErrLog("storage", e); }).finally(() => o.delete(t)));
         }
         function sxSendEvent(e) {
             var skin = sxAnalyticsSkin();
@@ -466,9 +466,9 @@ var TAXONOMY_CATEGORIES = [];
                 skin: skin
             }, `sexcapades_event_${e}_${skin}`);
         }
-        window.__sxSendAnalytics = sxSendAnalytics;
-        window.__sxAnalyticsSkin = sxAnalyticsSkin;
-        window.__sxSendEvent = sxSendEvent;
+        window.SX.sxSendAnalytics = sxSendAnalytics;
+        window.SX.sxAnalyticsSkin = sxAnalyticsSkin;
+        window.SX.sxSendEvent = sxSendEvent;
         // GATE-PASSED SIGNAL (marked by the shell-ui stage, 2026-10-27):
         // the app's gate-passed signal fires once, from the single sender
         // in 02h-inner-opener.js (its top-level call, at bundle load).
@@ -670,7 +670,7 @@ var TAXONOMY_CATEGORIES = [];
                 if (!(subs.length) && category.topicDetails && Object.keys(category.topicDetails).length) {
                     (category.topics || []).forEach(topic => {
                         if (!topic || "object" != typeof topic) return;
-                        window.__sxAttachTopicToString(topic);
+                        window.SX.sxAttachTopicToString(topic);
                     });
                     return;
                 }
@@ -688,7 +688,7 @@ var TAXONOMY_CATEGORIES = [];
                 category.topicDetails = details;
                 (category.topics || []).forEach(topic => {
                     if (!topic || "object" != typeof topic || topic.toString && topic.toString() === topic.name) return;
-                    window.__sxAttachTopicToString(topic);
+                    window.SX.sxAttachTopicToString(topic);
                 });
             }
             function loadTaxonomy() {
@@ -1269,7 +1269,7 @@ var TAXONOMY_CATEGORIES = [];
                 e.topicDetails[name] = Object.assign({}, e.topicDetails[name] || {}, n);
             });
         });
-        window.__SEXCAPADES_TOPIC_CATALOG = Object.freeze({
+        window.SX.SEXCAPADES_TOPIC_CATALOG = Object.freeze({
             count: Object.keys(topicRecords).length,
             maxId: "t0412",
             idForLabel: e => topicIdByLabel[String(e || "")] || null,

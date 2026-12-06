@@ -16,10 +16,12 @@ parts = [
     "01b-topic-tostring.js",
     "01c-feature-loader.js",
     "02a-taxonomy-models.js",
+    "02a1-pack-bridge.js",
     "02g1-alias-tables.js",
     "02q-mark-labels.js",
     "02g-definitions-ratings.js",
     "02h-inner-opener.js",
+    "02h1-pack-registrar.js",
     "02i-taxonomy-catalog.js",
     "02i1-topic-descriptions.js",
     "02i2-widget-geometry.js",
@@ -118,6 +120,8 @@ _fresh_targets = [
     target_app,
     os.path.join(base_dir, "sex-tables.js"),
     os.path.join(base_dir, "data-features.js"),
+    os.path.join(base_dir, "data-scribe.js"),
+    os.path.join(base_dir, "data-importers.js"),
     os.path.join(base_dir, "../js/layout-editor.js"),
     os.path.join(base_dir, "../js/skin-loader.js"),
     os.path.join(base_dir, "../js/view-nav.js"),
@@ -154,7 +158,7 @@ def _inject_data(code, module_name):
         if key not in _data_cache[fname]:
             raise SystemExit(f"[Bundle] DATA token {fname}.{key} in {module_name} has no entry in app/data/{fname}.json")
         _tables_out[f"{fname}.{key}"] = _data_cache[fname][key]
-        return f'(window.__SX_TABLES||{{}})["{fname}.{key}"]'
+        return f'window.__sxLazyTable("{fname}.{key}")'
     return re.sub(r'"@@DATA:([A-Za-z0-9_-]+)\.([A-Za-z0-9_$]+)@@"', repl, code)
 
 print("[Bundle] Processing ES modules and bundling into data-bootstrap.js...")
@@ -162,18 +166,16 @@ print("[Bundle] Processing ES modules and bundling into data-bootstrap.js...")
 # Feature pack (2026-11-28, refactor A): the AI modules ship as a separate
 # lazy-loaded bundle, data-features.js, injected at runtime by
 # 01c-feature-loader.js. They are window-mediated and register through
-# __sxInit (which runs late callbacks immediately), so post-boot load is
+# sxInit (which runs late callbacks immediately), so post-boot load is
 # safe. Order inside the pack matches their order in parts.
-# Refactor A2 (2026-11-29) — INVESTIGATED, NOT SHIPPED: moving the
-# Scribe panel (05b/05b2) and the importer pipeline (06b/06c*) into
-# lazy packs the way 10b-10e moved does not work. Those files are
-# fragments inside the app IIFE (02a destructures the runtime into
-# IIFE-local e/t; the fragments share ~200 bare IIFE locals), so as
-# separate scripts they cannot see the state they run on. 10b-10e
-# could move because they are standalone window-mediated IIFEs.
-# A2 needs a bridging rewrite (destructure bridge over the IIFE
-# internals) and is Jason's call. The disentangling relocations done
-# as A2 prep stay: sxAllTopicIds -> 02o1, status toasts -> 03d0.
+# Refactor A2 (2026-12-06, Jason: do all 3): the Scribe panel/prompts
+# (05b/05b2) and the importer pipeline (06b/06c*) ship as lazy packs
+# data-scribe.js / data-importers.js. Those files are fragments inside
+# the app IIFE sharing its locals, so a pack file hands its source to
+# the bridge registrar (02a1-pack-bridge.js), whose direct eval runs it
+# in that scope. Shared names core references are predeclared in the
+# bridge; _pack_transform rewrites their pack declarations into
+# assignments to those vars and fails the build if any is missing.
 FEATURE_PARTS = {
     "10b-ai-byok-core.js",
     "10c-scribe-story-gen.js",
@@ -181,9 +183,73 @@ FEATURE_PARTS = {
     "10e-setter-ai-byok.js",
 }
 
+SCRIBE_PARTS = ["05b-scribe.js", "05b2-scribe-prompts.js"]
+IMPORTER_PARTS = [
+    "06b-fetlife-importer.js",
+    "06c1-profile-ingest.js",
+    "06c2-profile-converter.js",
+    "06c0-sync-card.js",
+    "06c-converter-pipeline.js",
+]
+# Names predeclared in 02a1-pack-bridge.js (keep the two lists in sync).
+PACK_SHARED_FUNCTIONS = {
+    "scribe": [
+        "sxScribeIsDiscussion", "sxSetterIsModeration", "sxCastNameText",
+        "sxPronounText", "sxSingleProfileData", "sxCastMatchData",
+        "sxMultiMatchData", "sxHardLimitLines", "sxResolveScribeMode",
+        "sxOperationExpectationText", "sxSyncCounterpointField",
+        "sxScribeMatchData", "setterPhaseSection", "sxWirePhaseToggles",
+        "setterDetailsSection", "sxBuildScribePrompt", "sxPrepScribeDialog",
+        "sxRatingProseText", "sxGuideBriefText", "unitWord",
+        "sxEncounterMatchData", "sxEncounterPlan", "sxEncounterTopicText",
+        "sxMinusMatchData", "sxTopicResearchText", "sxPrivateEncounterNotes",
+        "sxPersonalNoteText", "sxIndabaOverlay",
+    ],
+    "importers": [
+        "sxSerializeExportPayload", "sxSerializeCardPayload",
+        "sxMergeAsProfile", "sxMergeAsShared", "sxChoiceButtonMarkup",
+        "sxWriteTestProgress", "sxOpenResultConverter", "sxInflatePngProfile",
+        "sxOpenQrCamera", "sxInstallHypermapLaunchConsumer",
+    ],
+}
+PACK_SHARED_STATE = {
+    "scribe": [
+        "Oc", "Bc", "jc", "scribeLeadId", "scribePartnerId", "scribeCastIds",
+        "sxNovelAiFields", "scribeMode", "scribeTarget", "scribePromptCache",
+        "scribeLengthValue", "scribeRequestText", "scribeOperation",
+        "scribeGuideBriefText", "scribeGuideBriefOrigin",
+        "scribeEncounterHandoff", "scribePrivateScope",
+    ],
+    "importers": ["Gk", "Xk", "ktPage"],
+}
+
+def _pack_transform(code, pack):
+    for name in PACK_SHARED_FUNCTIONS[pack]:
+        code, n = re.subn(
+            r"^        (async )?function " + name + r"\(",
+            name + r" = \1function " + name + "(",
+            code, flags=re.MULTILINE)
+        if n != 1:
+            raise SystemExit(f"[Bundle] pack {pack}: shared function {name} transformed {n} times, expected 1")
+    for name in PACK_SHARED_STATE[pack]:
+        code, n = re.subn(
+            r"^(?:        )?(?:const|let|var) " + name + r" = (.*);$",
+            name + r" = " + name + r" === __sxPackUnset ? (\1) : " + name + ";",
+            code, flags=re.MULTILINE)
+        if n != 1:
+            raise SystemExit(f"[Bundle] pack {pack}: shared state {name} transformed {n} times, expected 1")
+    if pack == "importers":
+        code, n = re.subn(r"^(?:        )?(?:const|var) yx = Object\.freeze\(\{",
+                          "yx = Object.freeze({", code, flags=re.MULTILINE)
+        if n != 1:
+            raise SystemExit(f"[Bundle] pack importers: yx transformed {n} times, expected 1")
+    return code
+
 
 combined_code = []
 feature_code = []
+scribe_code = []
+importer_code = []
 
 for p in parts:
     path = os.path.join(src_dir, p)
@@ -201,6 +267,10 @@ for p in parts:
 
         if p in FEATURE_PARTS:
             feature_code.append(f"/* --- Module: {p} --- */\n" + code)
+        elif p in SCRIBE_PARTS:
+            scribe_code.append(f"/* --- Module: {p} --- */\n" + code)
+        elif p in IMPORTER_PARTS:
+            importer_code.append(f"/* --- Module: {p} --- */\n" + code)
         else:
             combined_code.append(f"/* --- Module: {p} --- */\n" + code)
 
@@ -218,9 +288,14 @@ for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
         shutil.copyfile(target_app, th)
         print(f"[Bundle] Synced to {th}")
 
-# Sex tables (companion to the token change above): one generated script
-# carrying every @@DATA dataset, synced alongside data-bootstrap.js.
-tables_text = "window.__SX_TABLES = " + json.dumps(_tables_out, ensure_ascii=False) + ";\n"
+# Sex tables (per-skin bootstrap split, 2026-12-06): Sexcapades-only
+# alias/description datasets, loaded only for a Sexcapades session.
+# FetLife importer datasets ride in the importer pack instead, so no
+# session downloads them before importing. Merge (not overwrite) so
+# load order against the importer pack cannot drop either half.
+_sex_tables = {k: v for k, v in _tables_out.items() if not k.startswith("fetlife-import.")}
+_fetlife_tables = {k: v for k, v in _tables_out.items() if k.startswith("fetlife-import.")}
+tables_text = "window.__SX_TABLES = Object.assign(window.__SX_TABLES || {}, " + json.dumps(_sex_tables, ensure_ascii=False) + ");\n"
 tables_app = os.path.join(base_dir, "sex-tables.js")
 with open(tables_app, "w", encoding="utf-8") as tf:
     tf.write(tables_text)
@@ -240,6 +315,25 @@ for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
     if os.path.exists(os.path.dirname(features_th)):
         shutil.copyfile(features_app, features_th)
         print(f"[Bundle] Synced data-features.js to {features_th}")
+
+# A2 packs: source handed to the bridge registrar for eval in IIFE scope.
+def _emit_pack(name, filename, chunks, extra_tables=None):
+    code = _pack_transform("\n".join(chunks) + "\n", name)
+    text = f"/* --- TaxoPolemics / Flexcapades {name} pack (lazy, A2) --- */\n"
+    if extra_tables:
+        text += "window.__SX_TABLES = Object.assign(window.__SX_TABLES || {}, " + json.dumps(extra_tables, ensure_ascii=False) + ");\n"
+    text += f"window.SX.sxRegisterPack({json.dumps(name)}, " + json.dumps(code, ensure_ascii=False) + ");\n"
+    pack_app = os.path.join(base_dir, filename)
+    with open(pack_app, "w", encoding="utf-8") as pf:
+        pf.write(text)
+    for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
+        pack_th = os.path.join(os.path.dirname(th), filename)
+        if os.path.exists(os.path.dirname(pack_th)):
+            shutil.copyfile(pack_app, pack_th)
+            print(f"[Bundle] Synced {filename} to {pack_th}")
+
+_emit_pack("scribe", "data-scribe.js", scribe_code)
+_emit_pack("importers", "data-importers.js", importer_code, _fetlife_tables)
 
 template_app = os.path.join(base_dir, "unrated-map-template.js")
 template_app_assets = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/unrated-map-template.js")

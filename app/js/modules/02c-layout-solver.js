@@ -53,7 +53,7 @@
                 let i = t;
                 try {
                     i = Za.topicSpokeEstimate(n, t).spokeLength;
-                } catch (e) { __sxErrLog("layout-measure", e); }
+                } catch (e) { window.SX.sxErrLog("layout-measure", e); }
                 if (e.topic && e.topic.isSubcategory) {
                     const hubR1 = typeof sxIconRadius === "function" ? sxIconRadius(1) : pr.categoryIcon / 2;
                     const hubR2 = typeof sxIconRadius === "function" ? sxIconRadius(2) : pr.subcategoryIcon / 2;
@@ -61,7 +61,7 @@
                     try {
                         const est = Za.topicSpokeEstimate(n, t);
                         i = Za.hubSpokeLength(n, est.fontSize, i, hubR1, hubR2);
-                    } catch (e) { __sxErrLog("layout-measure", e); }
+                    } catch (e) { window.SX.sxErrLog("layout-measure", e); }
                 }
                 var subMul = 1, cloudMul = 1, kinkMul = 1;
                 if (e.topic && e.topic.isSubcategory) {
@@ -88,7 +88,7 @@
                 let i = 0;
                 try {
                     i = Za.measure(t.label || "", t.isSubcategory || !e.child ? sxFontCoef(2) : sxFontCoef(3));
-                } catch (e) { __sxErrLog("layout-measure", e); }
+                } catch (e) { window.SX.sxErrLog("layout-measure", e); }
                 return Math.max(n / 2 + rr.ELEMENT_CLEARANCE * mn.pad * mn.repulsion * (mn.repulsionEnabled === !1 ? 0 : 1), n / 2 + rr.CONTROL_STATION, Math.min(260, i / 2 + 34 * mn.pad * mn.repulsion * (mn.repulsionEnabled === !1 ? 0 : 1)));
             },
             _lineEndpoint(e, t) {
@@ -685,9 +685,9 @@
                     document.documentElement.style.setProperty("--map-font-d2", String(sxFontSize(2)) + "px");
                     document.documentElement.style.setProperty("--map-font-d3", String(sxFontSize(3)) + "px");
                 }
-            } catch (err) { __sxErrLog("map-font-base-sync", err); }
+            } catch (err) { window.SX.sxErrLog("map-font-base-sync", err); }
         }
-        try { window.__sxSyncMapFontBase = sxSyncMapFontBase; } catch (_) { __sxErrLog("02c-layout-solver:690", _); }
+        try { window.SX.sxSyncMapFontBase = sxSyncMapFontBase; } catch (_) { window.SX.sxErrLog("02c-layout-solver:690", _); }
         // SPOKE BASE FORMULA (ruled 2026-11-01, Jason): the base of a
         // subcategory segment is no longer the fixed 430 floor. Base =
         // drawn icon radius x (300deg / number of spokes): the usable
@@ -744,7 +744,7 @@
             try {
                 const rail = sxRailPx(mapFontScale());
                 Cn.style.setProperty("--sx-rail-px", rail.toFixed(1) + "px"), Cn.style.setProperty("--sx-rail-hit-px", Math.max(14, Math.min(44, rail * 1.6)).toFixed(1) + "px");
-            } catch (err) { __sxErrLog("rail-px-sync", err); }
+            } catch (err) { window.SX.sxErrLog("rail-px-sync", err); }
         }
         function sxDepthRadius(e) {
             return [ 128, 180, 1080, 3300 ][e] || 3300 + 1700 * (e - 3);

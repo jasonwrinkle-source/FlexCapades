@@ -7,7 +7,7 @@
         const b = h.map(e => ({
             name: e.name,
             topics: e.topics.slice()
-        })), v = window.__SEXCAPADES_PREVALENCE && "object" == typeof window.__SEXCAPADES_PREVALENCE ? window.__SEXCAPADES_PREVALENCE : {}, w = Object.keys(v).length ? v : sxJsonFromElement("prevalenceData"), k = window.__SEXCAPADES_POPULARITY_DATA && "object" == typeof window.__SEXCAPADES_POPULARITY_DATA ? window.__SEXCAPADES_POPULARITY_DATA : {}, x = Object.keys(k).length ? k : sxJsonFromElement("popularityData"), S = Object.freeze({
+        })), v = window.SX.SEXCAPADES_PREVALENCE && "object" == typeof window.SX.SEXCAPADES_PREVALENCE ? window.SX.SEXCAPADES_PREVALENCE : {}, w = Object.keys(v).length ? v : sxJsonFromElement("prevalenceData"), k = window.SX.SEXCAPADES_POPULARITY_DATA && "object" == typeof window.SX.SEXCAPADES_POPULARITY_DATA ? window.SX.SEXCAPADES_POPULARITY_DATA : {}, x = Object.keys(k).length ? k : sxJsonFromElement("popularityData"), S = Object.freeze({
             joyal: 1516,
             lehmiller: 4175
         }), $ = e => Math.max(0, Number(e) || 0), E = e => Math.log1p(Math.max(0, Number(e) || 0));
@@ -41,7 +41,7 @@
            A community snapshot is a frozen bundle of aggregated community
            rating counts per topic: the embedded survey block in
            popularityData (x.survey) and, when a host injects one, the
-           window.__SEXCAPADES_COMMUNITY_POPULARITY override read by
+           window.SX.SEXCAPADES_COMMUNITY_POPULARITY override read by
            sxCommunityVal below. Either presentation is ONE O6 source
            (the "community" entry in q). Before either is accepted into
            the aggregate, this gate verifies (a) provenance, using only
@@ -70,7 +70,7 @@
            the existing boot-restore/save-error pattern in the shell
            (role="alert" aside, dismiss button, detail in the message),
            and the check result is exposed on
-           window.__sxCommunitySnapshot for inspection. The gate runs
+           window.SX.sxCommunitySnapshot for inspection. The gate runs
            once per snapshot (once for the embedded block; once per
            distinct override object, and again whenever an override
            object's gate-relevant content changes in place, so a
@@ -119,7 +119,7 @@
         }
         function sxShowCommunitySnapshotWarning(title, message, kind) {
             try {
-                if (typeof __sxErrLog === "function") __sxErrLog("community-snapshot", new Error(title + ": " + message));
+                if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("community-snapshot", new Error(title + ": " + message));
                 if (!document || !document.body) return;
                 const prev = document.getElementById(sxSnapshotBannerId(kind));
                 if (prev) {
@@ -152,7 +152,7 @@
                 banner.appendChild(close);
                 document.body.appendChild(banner);
                 close.focus({ preventScroll: !0 });
-            } catch (err) { if (typeof __sxErrLog === "function") __sxErrLog("community-snapshot-warning", err); }
+            } catch (err) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("community-snapshot-warning", err); }
         }
         function sxReportCommunitySnapshot(result) {
             if (!result) return;
@@ -162,10 +162,10 @@
             // removed, so a stale refusal cannot outlive a re-gate.
             if ("refused" === result.status) sxShowCommunitySnapshotWarning("Community snapshot not accepted", "The community snapshot (" + result.kind + ") was not accepted into the community aggregate. " + result.reasons.join(" ") + " Community counts fall back to the other O6 sources and priors; nothing from this snapshot was used.", result.kind);
             else if ("accepted-excluded" === result.status) sxShowCommunitySnapshotWarning("Community snapshot accepted with exclusions", "The community snapshot (" + result.kind + ") was accepted with exclusions. " + result.reasons.join(" ") + " All other topics from the snapshot were used unchanged.", result.kind);
-            else try { const el = document && document.getElementById(sxSnapshotBannerId(result.kind)); if (el) el.remove(); } catch (err) { if (typeof __sxErrLog === "function") __sxErrLog("community-snapshot-warning", err); }
+            else try { const el = document && document.getElementById(sxSnapshotBannerId(result.kind)); if (el) el.remove(); } catch (err) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("community-snapshot-warning", err); }
         }
         const sxCommunitySnapshotStatus = { embedded: null, override: null };
-        window.__sxCommunitySnapshot = sxCommunitySnapshotStatus;
+        window.SX.sxCommunitySnapshot = sxCommunitySnapshotStatus;
         const sxEmbeddedSnapshot = sxGateCommunitySnapshot("embedded survey", T, { captured: (x.survey && x.survey.captured) || x.captured, sampleSize: x.survey && x.survey.sampleSize, source: x.survey && x.survey.source }, x.survey || {});
         sxCommunitySnapshotStatus.embedded = sxEmbeddedSnapshot;
         sxReportCommunitySnapshot(sxEmbeddedSnapshot);
@@ -277,7 +277,7 @@
             return n.sampleSize = Math.max(0, Number(n.sampleSize) || Number(x.reddit && x.reddit.sampleSize) || 0), n;
         }
         function sxCommunityVal(e) {
-            const g = window.__SEXCAPADES_COMMUNITY_POPULARITY;
+            const g = window.SX.SEXCAPADES_COMMUNITY_POPULARITY;
             if (g && "object" == typeof g) {
                 const checked = sxCheckedOverrideSnapshot(g);
                 if (checked && checked.accepted && checked.values) {
@@ -383,8 +383,8 @@
             /* Skin popularity (vanilla): a topic carrying a scored
                popularity object in its skin file returns its score
                (0-100) as a 0-1 value. */
-            if (typeof window !== "undefined" && window.__SX_POPULARITY_FOR_TOPIC) {
-                const sp = window.__SX_POPULARITY_FOR_TOPIC(key);
+            if (typeof window !== "undefined" && window.SX.SX_POPULARITY_FOR_TOPIC) {
+                const sp = window.SX.SX_POPULARITY_FOR_TOPIC(key);
                 if (sp && Number.isFinite(sp.score)) return sp.score / 100;
             }
             const lb = topicLabelById[key];
@@ -401,7 +401,7 @@
             const p = sxTopicPopularity(idOrLabel, labelFallback);
             return null == p ? null : 1 - p;
         }
-        window.__sxO6 = {
+        window.SX.sxO6 = {
             popularity: sxTopicPopularity,
             kinkiness: sxTopicKinkiness,
             popularityById: sxTopicPopularity,
@@ -442,7 +442,7 @@
         h.forEach(e => {
             e.topics = sxSortByScore(e.topics, e => sxTopicPopularity(topicIdByLabel[sxName(e)] || sxName(e)));
         }), h.splice(0, h.length, ...sxSortByScore(h, sxBranchMeanScore, e => e.name));
-        const Y = sxJsonFromElement("fetlifeGroupMappingData"), X = sxJsonFromElement("redditGroupMappingData"), Z = sxJsonFromElement("discordGroupMappingData"), Q = Object.keys(Y).length ? Y : window.__SEXCAPADES_FETLIFE_GROUPS && "object" == typeof window.__SEXCAPADES_FETLIFE_GROUPS ? window.__SEXCAPADES_FETLIFE_GROUPS : {}, J = Object.keys(X).length ? X : window.__SEXCAPADES_REDDIT_GROUPS && "object" == typeof window.__SEXCAPADES_REDDIT_GROUPS ? window.__SEXCAPADES_REDDIT_GROUPS : {}, ee = Object.keys(Z).length ? Z : window.__SEXCAPADES_DISCORD_GROUPS && "object" == typeof window.__SEXCAPADES_DISCORD_GROUPS ? window.__SEXCAPADES_DISCORD_GROUPS : {}, te = (() => {
+        const Y = sxJsonFromElement("fetlifeGroupMappingData"), X = sxJsonFromElement("redditGroupMappingData"), Z = sxJsonFromElement("discordGroupMappingData"), Q = Object.keys(Y).length ? Y : window.SX.SEXCAPADES_FETLIFE_GROUPS && "object" == typeof window.SX.SEXCAPADES_FETLIFE_GROUPS ? window.SX.SEXCAPADES_FETLIFE_GROUPS : {}, J = Object.keys(X).length ? X : window.SX.SEXCAPADES_REDDIT_GROUPS && "object" == typeof window.SX.SEXCAPADES_REDDIT_GROUPS ? window.SX.SEXCAPADES_REDDIT_GROUPS : {}, ee = Object.keys(Z).length ? Z : window.SX.SEXCAPADES_DISCORD_GROUPS && "object" == typeof window.SX.SEXCAPADES_DISCORD_GROUPS ? window.SX.SEXCAPADES_DISCORD_GROUPS : {}, te = (() => {
             try {
                 const t = JSON.parse(e.byId("communityCompletionTimeData")?.textContent || "{}"), n = e => Number.isFinite(Number(e)) && Number(e) > 0 ? Number(e) : null, i = e => Number.isFinite(Number(e)) && Number(e) >= 0 ? Number(e) : null;
                 return {
@@ -506,7 +506,7 @@
             }), n;
         }
         const ve = new Map;
-        b.forEach(e => e.topics.forEach((t, n) => ve.set(e.name + "\0" + t, (window.__SX_EXPORT_BE?.[e.name] || [])[n] || "star")));
+        b.forEach(e => e.topics.forEach((t, n) => ve.set(e.name + "\0" + t, (window.SX.SX_EXPORT_BE?.[e.name] || [])[n] || "star")));
         function sxLabelFromKey(e) {
             return ke[e] || e.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/\d+/g, "").trim();
         }
@@ -571,7 +571,7 @@
         for (const _subName of Object.keys(Ee)) {
             if (!(Ee[_subName] in ye)) throw new Error(`Sexcapades glyph check: subcategory "${_subName}" maps to glyph "${Ee[_subName]}", which is missing from the ye glyph dictionary`);
         }
-        const _beTable = window.__SX_EXPORT_BE || {};
+        const _beTable = window.SX.SX_EXPORT_BE || {};
         for (const _branchName of Object.keys(_beTable)) {
             for (const _glyphName of _beTable[_branchName]) {
                 if (!(_glyphName in ye)) throw new Error(`Sexcapades glyph check: branch "${_branchName}" lists glyph "${_glyphName}", which is missing from the ye glyph dictionary`);
@@ -672,7 +672,7 @@
         const _topicSubMap = new Map;
         function sxSyncTopicGlyphs() {
             ve.clear(), _topicSubMap.clear();
-            const beTable = window.__SX_EXPORT_BE || {};
+            const beTable = window.SX.SX_EXPORT_BE || {};
             h.forEach(cat => {
                 const list = beTable[cat.name] || [];
                 const flat = [];
@@ -697,7 +697,7 @@
         }
         function sxTopicIcon(e, t) {
             // Topic-icon inheritance & per-topic glyphs (owner ruling 2026-11-23):
-            // 1. Skin-authored per-topic glyph from window.__SX_SKIN_TOPIC_GLYPHS
+            // 1. Skin-authored per-topic glyph from window.SX.SX_SKIN_TOPIC_GLYPHS
             //    (24x24 SVG path d-string / markup or a ye key) replaces the inherited
             //    category glyph for that topic only; categories keep theirs.
             // 2. Sexcapades catalog glyph from ve -> ye (16x16 viewBox).
@@ -705,7 +705,7 @@
             // 4. Otherwise inherit the parent category's descriptor glyph from ge (24x24).
             // 5. Last resort fallback: ye.star (16x16).
             const _veKey = t + "\0" + e;
-            const _skinMap = typeof window !== "undefined" ? window.__SX_SKIN_TOPIC_GLYPHS : null;
+            const _skinMap = typeof window !== "undefined" ? window.SX.SX_SKIN_TOPIC_GLYPHS : null;
             const _tid = _skinMap && !_skinMap[_veKey] && typeof sxTopicStorageId === "function" ? sxTopicStorageId(e) : null;
             const _skinRaw = _skinMap ? (_skinMap[_veKey] || (_tid ? _skinMap[_tid] : null)) : null;
             let _skinGlyphMarkup = null, _skinKey = null, _skinVb = null;
