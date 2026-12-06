@@ -106,42 +106,77 @@ assert.equal(JSON.stringify(mk2(hidden)),JSON.stringify(mk2(Object.assign({},hid
   class El{
     constructor(tag){this.tagName=tag;this.children=[];this.options=[];this._innerHTML='';this.textContent='';this.listeners={};this._value=undefined;this.selected=false;}
     set innerHTML(v){this._innerHTML=v;this.children=[];this.options=[];this._byId={};
-      for(const m of String(v).matchAll(/id="([^"]+)"/g)){const e=new El('div');e.id=m[1];this._byId[m[1]]=e;this.children.push(e);}}
+      for(const m of String(v).matchAll(/id="([^"]+)"/g)){const e=new El('div');e.id=m[1];this._byId[m[1]]=e;this.children.push(e);}
+      if(this._byId.castBuilderTopics){this._byId.castBuilderTopics.hidden=true;
+        const wrap=new El('span');wrap.className='cast-builder-topics';
+        wrap.children=[this._byId.castBuilderTopicsBtn,this._byId.castBuilderTopics].filter(Boolean);
+        this.children.push(wrap);}}
     get innerHTML(){return this._innerHTML;}
     appendChild(c){this.children.push(c);if(c.tagName==='option')this.options.push(c);return c;}
-    querySelector(sel){return this._byId&&this._byId[sel.slice(1)];}
+    setAttribute(k,v){(this.attrs=this.attrs||{})[k]=v;}
+    contains(el){return el===this||this.children.some(c=>c===el||(c.contains&&c.contains(el)));}
+    querySelector(sel){
+      if(sel.startsWith('.')){ // class lookup over descendants (topics wrap)
+        const cls=sel.slice(1),find=el=>el.children.flatMap(c=>[c,...(c.children?find(c):[])]);
+        return find(this).find(e=>String(e.className||'').split(' ').includes(cls))||this._byId&&this._byId.castBuilderTopics;
+      }
+      return this._byId&&this._byId[sel.slice(1)];}
+    querySelectorAll(sel){
+      const find=el=>el.children.flatMap(c=>[c,...(c.children?find(c):[])]);
+      const all=find(this);
+      if(sel==='input[type=checkbox]:checked')return all.filter(e=>e.tagName==='input'&&e.type==='checkbox'&&e.checked);
+      if(sel==='input[type=checkbox]')return all.filter(e=>e.tagName==='input'&&e.type==='checkbox');
+      return [];}
     addEventListener(ev,fn){(this.listeners[ev]=this.listeners[ev]||[]).push(fn);}
     fire(ev){(this.listeners[ev]||[]).forEach(f=>f());}
     set value(v){this._value=v;} get value(){return this._value!==undefined?this._value:(this.options[0]&&this.options[0].value);}
     get selectedOptions(){return this.options.filter(o=>o.selected);}
   }
   const host=new El('section'); let panel=null;
+  const docListeners={};
   const doc={readyState:'complete',
+    addEventListener:(ev,fn)=>{(docListeners[ev]=docListeners[ev]||[]).push(fn);},
+    createTextNode:text=>({tagName:'#text',textContent:text,children:[]}),
     getElementById:id=>id==='scribeChoiceDialog'?host:(panel&&panel.id===id?panel:null),
     createElement:tag=>{const e=new El(tag);if(tag==='section')panel=e;return e;}};
+  let timerFn=null;
   let profiles=[], veilIds=['shared'], topicsSubject=null;
   const bridge={profiles:()=>profiles,topics:(subjectId)=>{topicsSubject=subjectId;return [{id:'shared',label:'Shared'}];},
     veilAllowedTopicIds:()=>veilIds,stanceSkin:()=>true,
     scopedPair:()=>pair([shared])};
-  const ctx2=vm.createContext({window:{__sxCastBuilderHost:bridge},document:doc,console});
+  const ctx2=vm.createContext({window:{__sxCastBuilderHost:bridge},document:doc,console,
+    setInterval:fn=>{timerFn=fn;return 1;}});
   vm.runInContext(fs.readFileSync('app/js/modules/10g-cast-builder-evaluate.js','utf8'),ctx2);
   const subj=panel.querySelector('#castBuilderSubject');
   assert.equal(subj.options.length,0,'mount with no profiles');
   profiles=[{id:'S',uuid:'u-s',name:'Subject',sourceClass:'loaded-profile'},
             {id:'C',uuid:'u-c',name:'Cand',sourceClass:'loaded-profile'},
             {id:'G',uuid:'u-g',name:'Group',sourceClass:'derived-group'}];
-  panel.querySelector('#castBuilderRun').fire('click');
-  assert.equal(subj.options.length,2,'refresh on Evaluate; derived excluded');
+  timerFn(); // roster timer: initial roster populates without interaction
+  assert.equal(subj.options.length,2,'timer refresh; derived excluded');
+  panel.querySelector('#castBuilderRun').fire('click'); // first click must evaluate, not be swallowed
   const results=panel.querySelector('#castBuilderResults');
   assert.ok(results.children.some(li=>String(li.textContent).includes('Cand')),'candidate evaluated after late load');
-  assert.ok(panel.querySelector('#castBuilderTopics').options.length===1,'explicit topic selector populated');
+  const topicBoxes=panel.querySelector('#castBuilderTopics').querySelectorAll('input[type=checkbox]');
+  assert.equal(topicBoxes.length,1,'explicit topics multi-select pull-down populated');
+  assert.equal(topicBoxes[0].value,'shared');
+  // Pull-down opens, selection feeds Evaluate scope, outside pointerdown closes.
+  const topicBtn=panel.querySelector('#castBuilderTopicsBtn'), topicMenu=panel.querySelector('#castBuilderTopics');
+  topicBtn.fire('click'); assert.equal(topicMenu.hidden,false,'pull-down opens');
+  topicBoxes[0].checked=true; topicMenu.fire('change');
+  assert.ok(topicBtn.textContent.includes('1 selected'),'button shows selection count');
+  (docListeners.pointerdown||[]).forEach(f=>f({target:new El('div')}));
+  assert.equal(topicMenu.hidden,true,'outside pointerdown closes pull-down');
+  panel.querySelector('#castBuilderRun').fire('click');
+  assert.ok(results.children.some(li=>String(li.textContent).includes('explicit coverage 1/1')),
+    'selected explicit topic bounds Evaluate scope');
   assert.equal(topicsSubject,'S','topic labels requested for subject scope only');
   // Stale results clear on Veil/scope change and on profile close.
-  veilIds=[]; subj.fire('focus');
+  veilIds=[]; timerFn();
   assert.equal(results.children.length,0,'scope change clears stale results');
   veilIds=['shared']; panel.querySelector('#castBuilderRun').fire('click');
   assert.ok(results.children.length>0,'results render again');
-  profiles=profiles.filter(p=>p.id==='S'); panel.fire('focusin');
+  profiles=profiles.filter(p=>p.id==='S'); timerFn();
   assert.equal(results.children.length,0,'profile close clears stale results');
   assert.equal(subj.options.length,1,'closed profile leaves roster');
 })();

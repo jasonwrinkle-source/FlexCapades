@@ -236,9 +236,7 @@
             // same step that lands the full paint.
             if (sxCapsuleKeep && !sxCapsuleKeep.isConnected) try { In.appendChild(sxCapsuleKeep); } catch (_) { __sxErrLog("03e4a-paint-preamble:237", _); }
             yield;
-            sxCollectAllImports().forEach(e => {
-                sxNodeRegistry[e.id] = e;
-            });
+            sxRegisterImportedNodes(sxNodeRegistry, sxCollectAllImports());
             const d = SX_SOLVER_FACADE.build(), u = "all" === Pt ? [] : sxCollectComparedImports();
             /* Skin switch (2026-11-17): the unrated-tree flag is one-shot
                per paint, like the boot-chunk arm — consumed here, right
