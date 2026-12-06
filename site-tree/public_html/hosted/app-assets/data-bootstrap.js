@@ -3562,7 +3562,13 @@ var _topicSubMap = new Map;
             // 5. Last resort fallback: ye.star (16x16).
             const _veKey = t + "\0" + e;
             const _skinMap = typeof window !== "undefined" ? window.__SX_SKIN_TOPIC_GLYPHS : null;
-            const _tid = _skinMap && !_skinMap[_veKey] && typeof sxTopicStorageId === "function" ? sxTopicStorageId(e) : null;
+            // Unknown/imported labels have no stored canonical ID; an
+            // icon lookup must degrade to the fallback glyph, never
+            // throw and pause the whole map paint.
+            let _tid = null;
+            if (_skinMap && !_skinMap[_veKey] && typeof sxTopicStorageId === "function") {
+                try { _tid = sxTopicStorageId(e); } catch (_) { _tid = null; }
+            }
             const _skinRaw = _skinMap ? (_skinMap[_veKey] || (_tid ? _skinMap[_tid] : null)) : null;
             let _skinGlyphMarkup = null, _skinKey = null, _skinVb = null;
             if (_skinRaw) {
@@ -4562,13 +4568,27 @@ var LEGACY_NODE_IDS = Object.freeze({
         // same-ID import substitute label/ancestry for this profile.
         // An explicitly supplied importedChildren snapshot (even {})
         // is authoritative: never fall back to live same-ID imports.
-        // Unscoped calls keep registry-first (map UI). Every module resolves
+        // Unscoped calls (map UI) resolve canonical taxonomy first too:
+        // a same-ID private import must never hijack a canonical node's
+        // label/ancestry in the shared registry. Noncanonical imports
+        // still resolve through the registry. Every module resolves
         // nodes through here (or sxNodeRecord below) instead of copying it.
         function sxResolveNode(id, c, importedChildren) {
             if (!id) return void 0;
             if (void 0 !== importedChildren) return sxNodeById(id) || importedChildren && importedChildren[id];
             if (c != null) return sxNodeById(id) || (typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
-            return sxNodeRegistry[id] || sxNodeById(id);
+            return sxNodeById(id) || sxNodeRegistry[id];
+        }
+        // Paint-time registry fill: canonical entries are registered
+        // first; imported children only fill IDs not already present,
+        // so a colliding private import cannot overwrite canonical
+        // taxonomy (which previously paused the unscoped map when the
+        // private label reached sxTopicIcon/sxTopicStorageId).
+        function sxRegisterImportedNodes(registry, imports) {
+            (imports || []).forEach(e => {
+                if (e && e.id && !registry[e.id]) registry[e.id] = e;
+            });
+            return registry;
         }
         function sxNodeRecord(id, profileId, importedChildren) {
             if (void 0 === profileId && void 0 === importedChildren) profileId = sxActiveProfileId();
@@ -14832,6 +14852,9 @@ var branchOrderCacheMode = "", branchOrderCacheMap = null;
 
 /* --- Module: 03a0-midline-tree.js --- */
         function frBuildTree() {
+                const sxCanonicalIds = new Set(h.flatMap(cat => [catId(cat.name),
+                    ...(cat.subcategories || []).map(s => sxResolveSubcategoryId(cat.name, s.name)),
+                    ...(cat.topics || []).map(t => sxResolveTopicId(t))]));
                 const e = sxIsVeilEnabled(), t = t => $n ? $n.has(t) : !e || sxTopicPassesVeil(t, Mt), n = Lt ? sxCollectComparedImports().find(e => e.id === Lt) : null, i = Lt && (sxNodeRegistry[Lt] || sxNodeById(Lt) || n), a = i && i.parentId;
                 const hbSrc = (() => {
                     const rec = ft[Mt], ids = rec && "group" === rec.kind && Array.isArray(rec.sourceIds) ? rec.sourceIds.filter(id => vt[id]) : [];
@@ -14896,7 +14919,10 @@ var branchOrderCacheMode = "", branchOrderCacheMap = null;
                             });
                         }
                         const l = i.id, c = i.label;
-                        let d = sxOrderByScore(sxCollectComparedImports().filter(e => e.parentId === l && t(e.id)), e => sxBlendedScore(e.label)).slice(0, r);
+                        // A same-ID import is not a distinct node: the
+                        // canonical topic already stands in the tree, so
+                        // never render a duplicate private-labelled child.
+                        let d = sxOrderByScore(sxCollectComparedImports().filter(e => e.parentId === l && !sxCanonicalIds.has(e.id) && t(e.id)), e => sxBlendedScore(e.label)).slice(0, r);
                         a === l && n && !d.some(e => e.id === n.id) && (d = [ n, ...d.slice(0, Math.max(0, r - 1)) ]);
                         const p = sxFilterVisibleNodes(l, d.map(e => e.id)), h = on.has(l) ? d.filter(e => p.visible.includes(e.id) || e.id === Lt).slice(0, r) : [];
                         r = Math.max(0, r - h.length);
@@ -23678,9 +23704,7 @@ var LabelRenderer = {
             // same step that lands the full paint.
             if (sxCapsuleKeep && !sxCapsuleKeep.isConnected) try { In.appendChild(sxCapsuleKeep); } catch (_) { __sxErrLog("03e4a-paint-preamble:237", _); }
             yield;
-            sxCollectAllImports().forEach(e => {
-                sxNodeRegistry[e.id] = e;
-            });
+            sxRegisterImportedNodes(sxNodeRegistry, sxCollectAllImports());
             const d = SX_SOLVER_FACADE.build(), u = "all" === Pt ? [] : sxCollectComparedImports();
             /* Skin switch (2026-11-17): the unrated-tree flag is one-shot
                per paint, like the boot-chunk arm — consumed here, right
