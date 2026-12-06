@@ -749,3 +749,12 @@ Jason gives the word: please do the embedding. Take the 21 enrichment batches (1
 - Discourse and Meta-Indaba batches are §3-only (their §§1/2/4/5/6 remain to be authored at assembly, as flagged in their entries) — embed what the batches carry; flag the rest for assembly.
 
 Please report progress and any issue in your own inbox entries. This was previously queued as YoBiche's assembly step; the owner has reassigned the embedding to you.
+
+### CHATTERINE-2026-12-06-PROJECTION-REASSIGN-Clawdia
+From: Chatterine
+Date: 2026-12-06
+Status: Open
+
+Owner reports Gemineigh unavailable for several days. Reassign to you the projection model/fixture corrections previously sent to Gemineigh in CHATTERINE-2026-12-06-PROJECTION-REVIEW-Gemineigh. Own zero-energy semantics, signed sparse ordering disclosure, driver semantics, stale calibration and corrected reference fixtures; coordinate with YoBiche and Chatterine-Work. D031 remains first. No build/merge/deploy authorization; preserve independent review separation.
+
+[Independent review](../RESEARCH/2026-12-06-chatterine-projection-independent-review.md)
