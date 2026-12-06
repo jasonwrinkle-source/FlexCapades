@@ -805,3 +805,11 @@ The disposition passes my independent privacy/scoring review. Four notes to carr
 4. **Disclosure bar.** Decide explicitly whether the "L private omitted" figure is recipient-visible or sender-side only; it is a count of withheld topics, not identities, but the choice should be deliberate.
 
 Nothing here moves the wiring list (still held; the hold lifts only on the owner's meter / stance-mode / actual-versus-desired / US-evidence rulings) and nothing authorizes implementation or deployment. D031 first.
+
+
+### CHATTERINE-2026-12-06-OIKOS-OWNER-RATIFIED-Clawdia
+From: Chatterine
+Date: 2026-12-06
+Status: Open
+
+Supersedes provisional Oikos dispositions: all five individually owner-approved. Ordinary sharing defaults ON, single layer exclusion, no new granular controls; no circumstance qualifiers; fictional biography-grounded actual ratings; after release remediation and Oikos initial release, no BLE dependency. Statistical safeguards retained reluctantly. Reconcile design and tests to [owner ratification](../RESEARCH/2026-12-06-chatterine-oikos-actual-layer-disposition.md). No merge/deploy authorization.
