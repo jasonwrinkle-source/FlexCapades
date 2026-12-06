@@ -103,8 +103,8 @@ function build(opts, overrides) {
     assert.match(block, /will not be reflected/);
     assert.match(block, /do not re-estimate/i);
     // Section order: how-to-use, system prompt, profiles, match, guide, wrap-up, snapshot.
-    // (The guide is labeled PLAY GUIDE / DISCUSSION PLAN, never bare "guide".)
-    const order = ["HOW TO USE", "SYSTEM PROMPT", "PARTICIPANTS AND THEIR RECORDED POSITIONS", "MATCH DATA", "PLAY GUIDE — the timed itinerary", "WRAP-UP — DISCOVERY RECEIPT", "SNAPSHOT NOTE"];
+    // (The guide is labeled STORY GUIDE / STORY GUIDE, never bare "guide".)
+    const order = ["HOW TO USE", "SYSTEM PROMPT", "PARTICIPANTS AND THEIR RECORDED POSITIONS", "MATCH DATA", "STORY GUIDE — the timed itinerary", "WRAP-UP — DISCOVERY RECEIPT", "SNAPSHOT NOTE"];
     let prev = -1;
     for (const h of order) {
         const at = block.indexOf(h);
@@ -120,7 +120,7 @@ function build(opts, overrides) {
     assert.match(scribe, /Topic One/);
     assert.doesNotMatch(scribe, /Topic Two/);
     assert.match(scribe, /on the room's scope/);
-    assert.match(scribe, /DISCUSSION PLAN — the conversational scope for this room \(not the user manual\)/);
+    assert.match(scribe, /STORY GUIDE — the conversational scope for this room \(not the Capades Companion\)/);
 
     // Scribe path WITH a matching cached Scribe output: the section appears.
     const scribeCache = "SCRIBE INDABA — CAST: Alex and Blake. Topic One: positions and reasons. Topic Three: meeting points, gaps and one open question.";
@@ -131,7 +131,7 @@ function build(opts, overrides) {
     assert.match(withScribe, /SCRIBE OUTPUT — the Scribe prompt the app composed for these participants and topics/);
     assert.ok(withScribe.includes(scribeCache), "the cached Scribe output is carried verbatim");
     // ... and it sits after the guide section, before wrap-up.
-    assert.ok(withScribe.indexOf("DISCUSSION PLAN") < withScribe.indexOf("SCRIBE OUTPUT"));
+    assert.ok(withScribe.indexOf("STORY GUIDE") < withScribe.indexOf("SCRIBE OUTPUT"));
     assert.ok(withScribe.indexOf("SCRIBE OUTPUT") < withScribe.indexOf("WRAP-UP — DISCOVERY RECEIPT"));
 
     // Scribe path with NO cached output: the section is omitted entirely, no stub.
