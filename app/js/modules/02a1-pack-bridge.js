@@ -4,9 +4,10 @@
            lazy packs (data-scribe.js / data-importers.js) instead of
            inside data-bootstrap.js. Their fragments share this IIFE's
            locals, so a pack cannot run as a standalone script: the
-           pack file hands its source to sxRegisterPack below, whose
-           direct eval runs it in this scope, exactly where the
-           fragments used to sit. Names core code references are
+           pack file hands sxRegisterPack a function whose body is
+           the fragments; the registrar (02h1) runs it with a scope
+           object whose accessors forward to these IIFE locals, so
+           no eval (and no CSP unsafe-eval) is involved. Names core code references are
            predeclared here; the pack's declarations are rewritten by
            build-bundle.py into assignments to these vars (state
            initializers are sentinel-guarded so a late pack load never
@@ -25,7 +26,21 @@
         var scribePromptCache = "", scribeLengthValue = "5", scribeRequestText = "";
         var scribeOperation = "cross", scribeGuideBriefText = "", scribeGuideBriefOrigin = "";
         var scribeEncounterHandoff = null, scribePrivateScope = null;
-        var Gk = null, Xk = {}, ktPage = 0, yx = __sxPackUnset;
+        var Gk = null, Xk = {}, ktPage = 0;
+        /* yx stub until the importer pack registers the real ProfileIO:
+           errorMessage works immediately (core failure paths call it
+           synchronously); serialize/parse/merge throw a named error
+           instead of failing on the sentinel, and every core caller
+           awaits sxLoadImporters() first (see 05c/06a/06d3/06e). */
+        var yx = {
+            __sxPackStub: true,
+            errorMessage: function(e, fallback) {
+                return (e && "string" == typeof e.message ? e.message.trim() : "") || fallback || "Profile import failed.";
+            },
+            serialize: function() { throw new Error("Profile serializer is still loading — try again in a moment."); },
+            parse: function() { throw new Error("Profile parser is still loading — try again in a moment."); },
+            merge: function() { throw new Error("Profile importer is still loading — try again in a moment."); }
+        };
         function sxPackStub(loadFn, getReal) {
             var stub = function() {
                 var args = arguments, self = this;
@@ -81,4 +96,4 @@
         /* The registrar itself lives in 02h1-pack-registrar.js, inside
            the inner IIFE where the pack fragments originally sat;
            this outer scope cannot see inner locals (migrateNodeKey
-           and friends), so an eval from here would not resolve them. */
+           and friends), so the scope object is built there. */

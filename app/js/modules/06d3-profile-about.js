@@ -410,8 +410,12 @@
             e.byId("sxLsDlgCancel").onclick = function () { dlg.close(); };
             ta.focus();
         }
-        function sxSaveLocalSample() {
+        async function sxSaveLocalSample() {
             if (!Hy || !vt[Hy]) return;
+            try { await window.SX.sxLoadImporters(); } catch (err) {
+                sxShowStatusToast("Could not read this profile to save it as a sample.", { tone: "error", persistent: true });
+                return;
+            }
             var name = String(wt[Hy] || "").trim() || "Profile";
             var payload;
             try {
@@ -570,7 +574,11 @@
             e.byId("sxRflCancel").onclick = function () { dlg.close(); };
             e.byId("sxRflName").focus();
         }
-        function sxFinishRosterFromLoaded(skin, api, loaded, rosterName, oneLiners) {
+        async function sxFinishRosterFromLoaded(skin, api, loaded, rosterName, oneLiners) {
+            try { await window.SX.sxLoadImporters(); } catch (err) {
+                sxShowStatusToast("Could not read the loaded profiles to save the roster — nothing was saved.", { tone: "error", persistent: true });
+                return;
+            }
             var rosterKey = String(rosterName).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "roster";
             var fr = window.SX.SX_ROSTER_FREEMIUM;
             var currentCount = 0;

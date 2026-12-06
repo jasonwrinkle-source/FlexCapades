@@ -566,30 +566,48 @@
         // Every value in the be branch-glyph lists and the Ee
         // subcategory-glyph map must exist in it, and Ee must cover
         // every subcategory in the taxonomy and no other name, so a
-        // typo in any table fails loudly at boot instead of silently
-        // falling back to the "star" glyph at render time.
-        for (const _subName of Object.keys(Ee)) {
-            if (!(Ee[_subName] in ye)) throw new Error(`Sexcapades glyph check: subcategory "${_subName}" maps to glyph "${Ee[_subName]}", which is missing from the ye glyph dictionary`);
+        // typo in any table fails loudly instead of silently falling
+        // back to the "star" glyph at render time.
+        // Ee rides in sex-tables.js (per-skin split), which may arrive
+        // after boot: an empty Ee means "not loaded yet", never a
+        // pass. The check defers (returns false) and reruns when the
+        // sex tables land and when a skin becomes ready, so coverage
+        // is verified against the loaded taxonomy too.
+        function sxGlyphIntegrityCheck() {
+            const _eeNames = Object.keys(Ee);
+            if (!_eeNames.length) return false;
+            for (const _subName of _eeNames) {
+                if (!(Ee[_subName] in ye)) throw new Error(`Sexcapades glyph check: subcategory "${_subName}" maps to glyph "${Ee[_subName]}", which is missing from the ye glyph dictionary`);
+            }
+            const _beTable = window.SX.SX_EXPORT_BE || {};
+            for (const _branchName of Object.keys(_beTable)) {
+                for (const _glyphName of _beTable[_branchName]) {
+                    if (!(_glyphName in ye)) throw new Error(`Sexcapades glyph check: branch "${_branchName}" lists glyph "${_glyphName}", which is missing from the ye glyph dictionary`);
+                }
+            }
+            const _glyphSubNames = new Set;
+            h.forEach(_cat => (_cat.subcategories || []).forEach(_sub => _glyphSubNames.add(_sub.name)));
+            if (_glyphSubNames.size > 0 && _glyphSubNames.has("Flexible ties")) {
+                for (const _subName of _glyphSubNames) {
+                    if (!(_subName in Ee)) throw new Error(`Sexcapades glyph check: subcategory "${_subName}" has no entry in the Ee subcategory-glyph map and would fall back to the star glyph`);
+                }
+                for (const _subName of _eeNames) {
+                    if (!_glyphSubNames.has(_subName)) throw new Error(`Sexcapades glyph check: Ee maps "${_subName}", which is not a subcategory in the taxonomy`);
+                }
+            }
+            return true;
         }
-        const _beTable = window.SX.SX_EXPORT_BE || {};
-        for (const _branchName of Object.keys(_beTable)) {
-            for (const _glyphName of _beTable[_branchName]) {
-                if (!(_glyphName in ye)) throw new Error(`Sexcapades glyph check: branch "${_branchName}" lists glyph "${_glyphName}", which is missing from the ye glyph dictionary`);
-            }
-        }
-        // Glyph-map integrity: when the Sexcapades subcategories exist in h
-        // (i.e. on Sexcapades domain or after Sexcapades skin loads), verify
-        // that Ee covers them. When running an engine boot before skin apply,
-        // or on vanilla skins, skip Sexcapades-specific subcategory checks.
-        const _glyphSubNames = new Set;
-        h.forEach(_cat => (_cat.subcategories || []).forEach(_sub => _glyphSubNames.add(_sub.name)));
-        if (_glyphSubNames.size > 0 && _glyphSubNames.has("Flexible ties")) {
-            for (const _subName of _glyphSubNames) {
-                if (!(_subName in Ee)) throw new Error(`Sexcapades glyph check: subcategory "${_subName}" has no entry in the Ee subcategory-glyph map and would fall back to the star glyph`);
-            }
-            for (const _subName of Object.keys(Ee)) {
-                if (!_glyphSubNames.has(_subName)) throw new Error(`Sexcapades glyph check: Ee maps "${_subName}", which is not a subcategory in the taxonomy`);
-            }
+        sxGlyphIntegrityCheck();
+        window.addEventListener("sx-pack-loaded", function(ev) {
+            if (!ev.detail || ev.detail.name !== "sexTables") return;
+            try {
+                if (!sxGlyphIntegrityCheck()) throw new Error("Sexcapades glyph check: sex tables loaded but the Ee subcategory-glyph map is empty");
+            } catch (e) { window.SX.sxErrLog("glyph-integrity", e); throw e; }
+        });
+        if (typeof window.SX.SX_WHEN_SKIN_READY === "function") {
+            window.SX.SX_WHEN_SKIN_READY(function() {
+                try { sxGlyphIntegrityCheck(); } catch (e) { window.SX.sxErrLog("glyph-integrity-skin-ready", e); throw e; }
+            });
         }
         function fpSub(topics, branch) {
             const t = new Map;
@@ -610,7 +628,11 @@
             if (!n) return {
                 ...Pe
             };
-            const i = Ce[n] || Ce.neutral;
+            /* Ce rides in sex-tables.js; on a non-Sexcapades skin it
+               never loads, and a topic/category name that happens to
+               match the hanky maps must fall back to the no-code
+               style instead of dereferencing an empty table. */
+            const i = Ce[n] || Ce.neutral || Pe;
             return {
                 key: n,
                 color: i.color,

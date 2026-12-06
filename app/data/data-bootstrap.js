@@ -35,7 +35,12 @@ window.__sxLazyTable = function(name) {
     function target() {
         var tables = window.SX.SX_TABLES;
         var t = tables && tables[name];
-        return (t && (typeof t === "object" || typeof t === "function")) ? t : {};
+        /* Empty-array fallback, not {}: several tables are arrays
+           (link-pair lists), and pre-load reads must answer like an
+           empty table of either shape - [].forEach exists, {}.forEach
+           does not, and property reads on [] answer undefined just
+           as they do on {}. */
+        return (t && (typeof t === "object" || typeof t === "function")) ? t : [];
     }
     return new Proxy({}, {
         get: function(_, prop) {
@@ -374,7 +379,12 @@ function __sxLoadPackFile(name, file) {
         try {
             var el = document.createElement("script");
             el.src = __sxPackBase + file;
-            el.onload = function() { __sxPackLoadedFlags[name] = true; resolve(true); };
+            el.onload = function() {
+                __sxPackLoadedFlags[name] = true;
+                try { window.dispatchEvent(new CustomEvent("sx-pack-loaded", { detail: { name: name } })); }
+                catch (e) { window.SX.sxErrLog("pack-loader-event", e); }
+                resolve(true);
+            };
             el.onerror = function(err) {
                 __sxPackPromises[name] = null;
                 window.SX.sxErrLog("pack-loader-load", err || new Error(file + " failed to load"));
@@ -386,6 +396,7 @@ function __sxLoadPackFile(name, file) {
     return __sxPackPromises[name];
 }
 window.SX.sxFeaturesLoaded = function() { return !!__sxPackLoadedFlags.features; };
+window.SX.sxPackLoaded = function(name) { return !!__sxPackLoadedFlags[name]; };
 window.SX.sxLoadFeatures = function() { return __sxLoadPackFile("features", "data-features.js"); };
 window.SX.sxLoadSexTables = function() { return __sxLoadPackFile("sexTables", "sex-tables.js"); };
 window.SX.sxLoadScribe = function() {
@@ -1732,9 +1743,10 @@ var TAXONOMY_VERSION = "2026-11-14";
            lazy packs (data-scribe.js / data-importers.js) instead of
            inside data-bootstrap.js. Their fragments share this IIFE's
            locals, so a pack cannot run as a standalone script: the
-           pack file hands its source to sxRegisterPack below, whose
-           direct eval runs it in this scope, exactly where the
-           fragments used to sit. Names core code references are
+           pack file hands sxRegisterPack a function whose body is
+           the fragments; the registrar (02h1) runs it with a scope
+           object whose accessors forward to these IIFE locals, so
+           no eval (and no CSP unsafe-eval) is involved. Names core code references are
            predeclared here; the pack's declarations are rewritten by
            build-bundle.py into assignments to these vars (state
            initializers are sentinel-guarded so a late pack load never
@@ -1753,7 +1765,21 @@ var TAXONOMY_VERSION = "2026-11-14";
         var scribePromptCache = "", scribeLengthValue = "5", scribeRequestText = "";
         var scribeOperation = "cross", scribeGuideBriefText = "", scribeGuideBriefOrigin = "";
         var scribeEncounterHandoff = null, scribePrivateScope = null;
-        var Gk = null, Xk = {}, ktPage = 0, yx = __sxPackUnset;
+        var Gk = null, Xk = {}, ktPage = 0;
+        /* yx stub until the importer pack registers the real ProfileIO:
+           errorMessage works immediately (core failure paths call it
+           synchronously); serialize/parse/merge throw a named error
+           instead of failing on the sentinel, and every core caller
+           awaits sxLoadImporters() first (see 05c/06a/06d3/06e). */
+        var yx = {
+            __sxPackStub: true,
+            errorMessage: function(e, fallback) {
+                return (e && "string" == typeof e.message ? e.message.trim() : "") || fallback || "Profile import failed.";
+            },
+            serialize: function() { throw new Error("Profile serializer is still loading — try again in a moment."); },
+            parse: function() { throw new Error("Profile parser is still loading — try again in a moment."); },
+            merge: function() { throw new Error("Profile importer is still loading — try again in a moment."); }
+        };
         function sxPackStub(loadFn, getReal) {
             var stub = function() {
                 var args = arguments, self = this;
@@ -1809,7 +1835,7 @@ var TAXONOMY_VERSION = "2026-11-14";
         /* The registrar itself lives in 02h1-pack-registrar.js, inside
            the inner IIFE where the pack fragments originally sat;
            this outer scope cannot see inner locals (migrateNodeKey
-           and friends), so an eval from here would not resolve them. */
+           and friends), so the scope object is built there. */
 
 /* --- Module: 02g1-alias-tables.js --- */
 // ---- Flexcapades Static Alias Tables & Dictionaries (02g1-alias-tables.js) ----
@@ -3585,30 +3611,48 @@ var ve = new Map;
         // Every value in the be branch-glyph lists and the Ee
         // subcategory-glyph map must exist in it, and Ee must cover
         // every subcategory in the taxonomy and no other name, so a
-        // typo in any table fails loudly at boot instead of silently
-        // falling back to the "star" glyph at render time.
-        for (const _subName of Object.keys(Ee)) {
-            if (!(Ee[_subName] in ye)) throw new Error(`Sexcapades glyph check: subcategory "${_subName}" maps to glyph "${Ee[_subName]}", which is missing from the ye glyph dictionary`);
+        // typo in any table fails loudly instead of silently falling
+        // back to the "star" glyph at render time.
+        // Ee rides in sex-tables.js (per-skin split), which may arrive
+        // after boot: an empty Ee means "not loaded yet", never a
+        // pass. The check defers (returns false) and reruns when the
+        // sex tables land and when a skin becomes ready, so coverage
+        // is verified against the loaded taxonomy too.
+        function sxGlyphIntegrityCheck() {
+            const _eeNames = Object.keys(Ee);
+            if (!_eeNames.length) return false;
+            for (const _subName of _eeNames) {
+                if (!(Ee[_subName] in ye)) throw new Error(`Sexcapades glyph check: subcategory "${_subName}" maps to glyph "${Ee[_subName]}", which is missing from the ye glyph dictionary`);
+            }
+            const _beTable = window.SX.SX_EXPORT_BE || {};
+            for (const _branchName of Object.keys(_beTable)) {
+                for (const _glyphName of _beTable[_branchName]) {
+                    if (!(_glyphName in ye)) throw new Error(`Sexcapades glyph check: branch "${_branchName}" lists glyph "${_glyphName}", which is missing from the ye glyph dictionary`);
+                }
+            }
+            const _glyphSubNames = new Set;
+            h.forEach(_cat => (_cat.subcategories || []).forEach(_sub => _glyphSubNames.add(_sub.name)));
+            if (_glyphSubNames.size > 0 && _glyphSubNames.has("Flexible ties")) {
+                for (const _subName of _glyphSubNames) {
+                    if (!(_subName in Ee)) throw new Error(`Sexcapades glyph check: subcategory "${_subName}" has no entry in the Ee subcategory-glyph map and would fall back to the star glyph`);
+                }
+                for (const _subName of _eeNames) {
+                    if (!_glyphSubNames.has(_subName)) throw new Error(`Sexcapades glyph check: Ee maps "${_subName}", which is not a subcategory in the taxonomy`);
+                }
+            }
+            return true;
         }
-var _beTable = window.SX.SX_EXPORT_BE || {};
-        for (const _branchName of Object.keys(_beTable)) {
-            for (const _glyphName of _beTable[_branchName]) {
-                if (!(_glyphName in ye)) throw new Error(`Sexcapades glyph check: branch "${_branchName}" lists glyph "${_glyphName}", which is missing from the ye glyph dictionary`);
-            }
-        }
-        // Glyph-map integrity: when the Sexcapades subcategories exist in h
-        // (i.e. on Sexcapades domain or after Sexcapades skin loads), verify
-        // that Ee covers them. When running an engine boot before skin apply,
-        // or on vanilla skins, skip Sexcapades-specific subcategory checks.
-var _glyphSubNames = new Set;
-        h.forEach(_cat => (_cat.subcategories || []).forEach(_sub => _glyphSubNames.add(_sub.name)));
-        if (_glyphSubNames.size > 0 && _glyphSubNames.has("Flexible ties")) {
-            for (const _subName of _glyphSubNames) {
-                if (!(_subName in Ee)) throw new Error(`Sexcapades glyph check: subcategory "${_subName}" has no entry in the Ee subcategory-glyph map and would fall back to the star glyph`);
-            }
-            for (const _subName of Object.keys(Ee)) {
-                if (!_glyphSubNames.has(_subName)) throw new Error(`Sexcapades glyph check: Ee maps "${_subName}", which is not a subcategory in the taxonomy`);
-            }
+        sxGlyphIntegrityCheck();
+        window.addEventListener("sx-pack-loaded", function(ev) {
+            if (!ev.detail || ev.detail.name !== "sexTables") return;
+            try {
+                if (!sxGlyphIntegrityCheck()) throw new Error("Sexcapades glyph check: sex tables loaded but the Ee subcategory-glyph map is empty");
+            } catch (e) { window.SX.sxErrLog("glyph-integrity", e); throw e; }
+        });
+        if (typeof window.SX.SX_WHEN_SKIN_READY === "function") {
+            window.SX.SX_WHEN_SKIN_READY(function() {
+                try { sxGlyphIntegrityCheck(); } catch (e) { window.SX.sxErrLog("glyph-integrity-skin-ready", e); throw e; }
+            });
         }
         function fpSub(topics, branch) {
             const t = new Map;
@@ -3629,7 +3673,11 @@ var _glyphSubNames = new Set;
             if (!n) return {
                 ...Pe
             };
-            const i = Ce[n] || Ce.neutral;
+            /* Ce rides in sex-tables.js; on a non-Sexcapades skin it
+               never loads, and a topic/category name that happens to
+               match the hanky maps must fall back to the no-code
+               style instead of dereferencing an empty table. */
+            const i = Ce[n] || Ce.neutral || Pe;
             return {
                 key: n,
                 color: i.color,
@@ -3805,11 +3853,365 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
 /* --- Module: 02h1-pack-registrar.js --- */
         /* A2 pack registrar (2026-12-06): defined inside the inner
            IIFE, the scope the Scribe/importer fragments occupied
-           before they moved to lazy packs. Direct eval runs pack
-           source here, so fragments read inner locals and assign the
-           outer bridge vars (02a1-pack-bridge.js) exactly as before. */
-        window.SX.sxRegisterPack = function(name, code) {
-            return eval(code);
+           before they moved to lazy packs. A pack file registers a
+           function whose body is the fragments wrapped in
+           with (__sxPackScope); the scope object's accessors forward
+           to the outer+inner IIFE locals (build-bundle.py generates
+           the accessor list from the core modules' top-level
+           declarations), so fragments read and assign those locals
+           exactly as before — with no eval, so a CSP without
+           unsafe-eval still loads the packs. */
+        window.SX.sxRegisterPack = function(name, register) {
+            return register(__sxPackScope);
+        };
+        var __sxPackScope = {
+            get e() { return e; }, set e(v) { e = v; },
+            get t() { return t; }, set t(v) { t = v; },
+            get n() { return n; }, set n(v) { n = v; },
+            get i() { return i; }, set i(v) { i = v; },
+            get a() { return a; }, set a(v) { a = v; },
+            get r() { return r; }, set r(v) { r = v; },
+            get o() { return o; }, set o(v) { o = v; },
+            get currentSkin() { return currentSkin; }, set currentSkin(v) { currentSkin = v; },
+            get __sxClosestAction() { return __sxClosestAction; }, set __sxClosestAction(v) { __sxClosestAction = v; },
+            get s() { return s; }, set s(v) { s = v; },
+            get makeProfileUuid() { return makeProfileUuid; }, set makeProfileUuid(v) { makeProfileUuid = v; },
+            get d() { return d; }, set d(v) { d = v; },
+            get sxSendEvent() { return sxSendEvent; }, set sxSendEvent(v) { sxSendEvent = v; },
+            get h() { return h; }, set h(v) { h = v; },
+            get g() { return g; }, set g(v) { g = v; },
+            get m() { return m; }, set m(v) { m = v; },
+            get legacyTopicIdByOpaque() { return legacyTopicIdByOpaque; }, set legacyTopicIdByOpaque(v) { legacyTopicIdByOpaque = v; },
+            get sxName() { return sxName; }, set sxName(v) { sxName = v; },
+            get __sxPackUnset() { return __sxPackUnset; }, set __sxPackUnset(v) { __sxPackUnset = v; },
+            get Oc() { return Oc; }, set Oc(v) { Oc = v; },
+            get Bc() { return Bc; }, set Bc(v) { Bc = v; },
+            get jc() { return jc; }, set jc(v) { jc = v; },
+            get scribeLeadId() { return scribeLeadId; }, set scribeLeadId(v) { scribeLeadId = v; },
+            get scribePartnerId() { return scribePartnerId; }, set scribePartnerId(v) { scribePartnerId = v; },
+            get scribeCastIds() { return scribeCastIds; }, set scribeCastIds(v) { scribeCastIds = v; },
+            get sxNovelAiFields() { return sxNovelAiFields; }, set sxNovelAiFields(v) { sxNovelAiFields = v; },
+            get scribeMode() { return scribeMode; }, set scribeMode(v) { scribeMode = v; },
+            get scribeTarget() { return scribeTarget; }, set scribeTarget(v) { scribeTarget = v; },
+            get scribePromptCache() { return scribePromptCache; }, set scribePromptCache(v) { scribePromptCache = v; },
+            get scribeLengthValue() { return scribeLengthValue; }, set scribeLengthValue(v) { scribeLengthValue = v; },
+            get scribeRequestText() { return scribeRequestText; }, set scribeRequestText(v) { scribeRequestText = v; },
+            get scribeOperation() { return scribeOperation; }, set scribeOperation(v) { scribeOperation = v; },
+            get scribeGuideBriefText() { return scribeGuideBriefText; }, set scribeGuideBriefText(v) { scribeGuideBriefText = v; },
+            get scribeGuideBriefOrigin() { return scribeGuideBriefOrigin; }, set scribeGuideBriefOrigin(v) { scribeGuideBriefOrigin = v; },
+            get scribeEncounterHandoff() { return scribeEncounterHandoff; }, set scribeEncounterHandoff(v) { scribeEncounterHandoff = v; },
+            get scribePrivateScope() { return scribePrivateScope; }, set scribePrivateScope(v) { scribePrivateScope = v; },
+            get Gk() { return Gk; }, set Gk(v) { Gk = v; },
+            get Xk() { return Xk; }, set Xk(v) { Xk = v; },
+            get ktPage() { return ktPage; }, set ktPage(v) { ktPage = v; },
+            get yx() { return yx; }, set yx(v) { yx = v; },
+            get sxScribeIsDiscussion() { return sxScribeIsDiscussion; }, set sxScribeIsDiscussion(v) { sxScribeIsDiscussion = v; },
+            get sxSetterIsModeration() { return sxSetterIsModeration; }, set sxSetterIsModeration(v) { sxSetterIsModeration = v; },
+            get sxCastNameText() { return sxCastNameText; }, set sxCastNameText(v) { sxCastNameText = v; },
+            get sxPronounText() { return sxPronounText; }, set sxPronounText(v) { sxPronounText = v; },
+            get sxSingleProfileData() { return sxSingleProfileData; }, set sxSingleProfileData(v) { sxSingleProfileData = v; },
+            get sxCastMatchData() { return sxCastMatchData; }, set sxCastMatchData(v) { sxCastMatchData = v; },
+            get sxMultiMatchData() { return sxMultiMatchData; }, set sxMultiMatchData(v) { sxMultiMatchData = v; },
+            get sxHardLimitLines() { return sxHardLimitLines; }, set sxHardLimitLines(v) { sxHardLimitLines = v; },
+            get sxResolveScribeMode() { return sxResolveScribeMode; }, set sxResolveScribeMode(v) { sxResolveScribeMode = v; },
+            get sxOperationExpectationText() { return sxOperationExpectationText; }, set sxOperationExpectationText(v) { sxOperationExpectationText = v; },
+            get sxSyncCounterpointField() { return sxSyncCounterpointField; }, set sxSyncCounterpointField(v) { sxSyncCounterpointField = v; },
+            get sxScribeMatchData() { return sxScribeMatchData; }, set sxScribeMatchData(v) { sxScribeMatchData = v; },
+            get setterPhaseSection() { return setterPhaseSection; }, set setterPhaseSection(v) { setterPhaseSection = v; },
+            get sxWirePhaseToggles() { return sxWirePhaseToggles; }, set sxWirePhaseToggles(v) { sxWirePhaseToggles = v; },
+            get setterDetailsSection() { return setterDetailsSection; }, set setterDetailsSection(v) { setterDetailsSection = v; },
+            get sxBuildScribePrompt() { return sxBuildScribePrompt; }, set sxBuildScribePrompt(v) { sxBuildScribePrompt = v; },
+            get sxPrepScribeDialog() { return sxPrepScribeDialog; }, set sxPrepScribeDialog(v) { sxPrepScribeDialog = v; },
+            get sxRatingProseText() { return sxRatingProseText; }, set sxRatingProseText(v) { sxRatingProseText = v; },
+            get sxGuideBriefText() { return sxGuideBriefText; }, set sxGuideBriefText(v) { sxGuideBriefText = v; },
+            get unitWord() { return unitWord; }, set unitWord(v) { unitWord = v; },
+            get sxEncounterMatchData() { return sxEncounterMatchData; }, set sxEncounterMatchData(v) { sxEncounterMatchData = v; },
+            get sxEncounterPlan() { return sxEncounterPlan; }, set sxEncounterPlan(v) { sxEncounterPlan = v; },
+            get sxEncounterTopicText() { return sxEncounterTopicText; }, set sxEncounterTopicText(v) { sxEncounterTopicText = v; },
+            get sxMinusMatchData() { return sxMinusMatchData; }, set sxMinusMatchData(v) { sxMinusMatchData = v; },
+            get sxTopicResearchText() { return sxTopicResearchText; }, set sxTopicResearchText(v) { sxTopicResearchText = v; },
+            get sxPrivateEncounterNotes() { return sxPrivateEncounterNotes; }, set sxPrivateEncounterNotes(v) { sxPrivateEncounterNotes = v; },
+            get sxPersonalNoteText() { return sxPersonalNoteText; }, set sxPersonalNoteText(v) { sxPersonalNoteText = v; },
+            get sxIndabaOverlay() { return sxIndabaOverlay; }, set sxIndabaOverlay(v) { sxIndabaOverlay = v; },
+            get sxSerializeExportPayload() { return sxSerializeExportPayload; }, set sxSerializeExportPayload(v) { sxSerializeExportPayload = v; },
+            get sxSerializeCardPayload() { return sxSerializeCardPayload; }, set sxSerializeCardPayload(v) { sxSerializeCardPayload = v; },
+            get sxMergeAsProfile() { return sxMergeAsProfile; }, set sxMergeAsProfile(v) { sxMergeAsProfile = v; },
+            get sxMergeAsShared() { return sxMergeAsShared; }, set sxMergeAsShared(v) { sxMergeAsShared = v; },
+            get sxChoiceButtonMarkup() { return sxChoiceButtonMarkup; }, set sxChoiceButtonMarkup(v) { sxChoiceButtonMarkup = v; },
+            get sxWriteTestProgress() { return sxWriteTestProgress; }, set sxWriteTestProgress(v) { sxWriteTestProgress = v; },
+            get sxOpenResultConverter() { return sxOpenResultConverter; }, set sxOpenResultConverter(v) { sxOpenResultConverter = v; },
+            get sxInflatePngProfile() { return sxInflatePngProfile; }, set sxInflatePngProfile(v) { sxInflatePngProfile = v; },
+            get sxOpenQrCamera() { return sxOpenQrCamera; }, set sxOpenQrCamera(v) { sxOpenQrCamera = v; },
+            get sxInstallHypermapLaunchConsumer() { return sxInstallHypermapLaunchConsumer; }, set sxInstallHypermapLaunchConsumer(v) { sxInstallHypermapLaunchConsumer = v; },
+            get he() { return he; }, set he(v) { he = v; },
+            get me() { return me; }, set me(v) { me = v; },
+            get We() { return We; }, set We(v) { We = v; },
+            get sxIsVanillaSkin() { return sxIsVanillaSkin; }, set sxIsVanillaSkin(v) { sxIsVanillaSkin = v; },
+            get sxMarkLabel() { return sxMarkLabel; }, set sxMarkLabel(v) { sxMarkLabel = v; },
+            get sxMarkLabelFor() { return sxMarkLabelFor; }, set sxMarkLabelFor(v) { sxMarkLabelFor = v; },
+            get f() { return f; }, set f(v) { f = v; },
+            get y() { return y; }, set y(v) { y = v; },
+            get b() { return b; }, set b(v) { b = v; },
+            get v() { return v; }, set v(v) { v = v; },
+            get w() { return w; }, set w(v) { w = v; },
+            get k() { return k; }, set k(v) { k = v; },
+            get x() { return x; }, set x(v) { x = v; },
+            get S() { return S; }, set S(v) { S = v; },
+            get $() { return $; }, set $(v) { $ = v; },
+            get E() { return E; }, set E(v) { E = v; },
+            get C() { return C; }, set C(v) { C = v; },
+            get M() { return M; }, set M(v) { M = v; },
+            get I() { return I; }, set I(v) { I = v; },
+            get P() { return P; }, set P(v) { P = v; },
+            get L() { return L; }, set L(v) { L = v; },
+            get T() { return T; }, set T(v) { T = v; },
+            get F() { return F; }, set F(v) { F = v; },
+            get _() { return _; }, set _(v) { _ = v; },
+            get D() { return D; }, set D(v) { D = v; },
+            get R() { return R; }, set R(v) { R = v; },
+            get q() { return q; }, set q(v) { q = v; },
+            get X() { return X; }, set X(v) { X = v; },
+            get Z() { return Z; }, set Z(v) { Z = v; },
+            get ee() { return ee; }, set ee(v) { ee = v; },
+            get be() { return be; }, set be(v) { be = v; },
+            get Be() { return Be; }, set Be(v) { Be = v; },
+            get sxWidgetConfig() { return sxWidgetConfig; }, set sxWidgetConfig(v) { sxWidgetConfig = v; },
+            get Ke() { return Ke; }, set Ke(v) { Ke = v; },
+            get Ze() { return Ze; }, set Ze(v) { Ze = v; },
+            get Qe() { return Qe; }, set Qe(v) { Qe = v; },
+            get Je() { return Je; }, set Je(v) { Je = v; },
+            get et() { return et; }, set et(v) { et = v; },
+            get tt() { return tt; }, set tt(v) { tt = v; },
+            get sxNoteShared() { return sxNoteShared; }, set sxNoteShared(v) { sxNoteShared = v; },
+            get nt() { return nt; }, set nt(v) { nt = v; },
+            get it() { return it; }, set it(v) { it = v; },
+            get at() { return at; }, set at(v) { at = v; },
+            get rt() { return rt; }, set rt(v) { rt = v; },
+            get pz() { return pz; }, set pz(v) { pz = v; },
+            get ot() { return ot; }, set ot(v) { ot = v; },
+            get st() { return st; }, set st(v) { st = v; },
+            get lt() { return lt; }, set lt(v) { lt = v; },
+            get ct() { return ct; }, set ct(v) { ct = v; },
+            get dt() { return dt; }, set dt(v) { dt = v; },
+            get ut() { return ut; }, set ut(v) { ut = v; },
+            get vpt() { return vpt; }, set vpt(v) { vpt = v; },
+            get vht() { return vht; }, set vht(v) { vht = v; },
+            get gt() { return gt; }, set gt(v) { gt = v; },
+            get mt() { return mt; }, set mt(v) { mt = v; },
+            get ft() { return ft; }, set ft(v) { ft = v; },
+            get profileUuids() { return profileUuids; }, set profileUuids(v) { profileUuids = v; },
+            get sampleProfileFlags() { return sampleProfileFlags; }, set sampleProfileFlags(v) { sampleProfileFlags = v; },
+            get profileSkins() { return profileSkins; }, set profileSkins(v) { profileSkins = v; },
+            get droppedKeyRecords() { return droppedKeyRecords; }, set droppedKeyRecords(v) { droppedKeyRecords = v; },
+            get bt() { return bt; }, set bt(v) { bt = v; },
+            get vt() { return vt; }, set vt(v) { vt = v; },
+            get wt() { return wt; }, set wt(v) { wt = v; },
+            get kt() { return kt; }, set kt(v) { kt = v; },
+            get sxClockText() { return sxClockText; }, set sxClockText(v) { sxClockText = v; },
+            get sxNormalizeTimers() { return sxNormalizeTimers; }, set sxNormalizeTimers(v) { sxNormalizeTimers = v; },
+            get sxRecordTimer() { return sxRecordTimer; }, set sxRecordTimer(v) { sxRecordTimer = v; },
+            get Mt() { return Mt; }, set Mt(v) { Mt = v; },
+            get It() { return It; }, set It(v) { It = v; },
+            get sxProfileNames() { return sxProfileNames; }, set sxProfileNames(v) { sxProfileNames = v; },
+            get sxProfileNotes() { return sxProfileNotes; }, set sxProfileNotes(v) { sxProfileNotes = v; },
+            get sxIsNoteShared() { return sxIsNoteShared; }, set sxIsNoteShared(v) { sxIsNoteShared = v; },
+            get sxTouchProfile() { return sxTouchProfile; }, set sxTouchProfile(v) { sxTouchProfile = v; },
+            get sxClearProfileDirty() { return sxClearProfileDirty; }, set sxClearProfileDirty(v) { sxClearProfileDirty = v; },
+            get sxWriterLeniency() { return sxWriterLeniency; }, set sxWriterLeniency(v) { sxWriterLeniency = v; },
+            get en() { return en; }, set en(v) { en = v; },
+            get tn() { return tn; }, set tn(v) { tn = v; },
+            get an() { return an; }, set an(v) { an = v; },
+            get SX_PROFILE_RECORD_LISTS() { return SX_PROFILE_RECORD_LISTS; }, set SX_PROFILE_RECORD_LISTS(v) { SX_PROFILE_RECORD_LISTS = v; },
+            get on() { return on; }, set on(v) { on = v; },
+            get fn() { return fn; }, set fn(v) { fn = v; },
+            get An() { return An; }, set An(v) { An = v; },
+            get In() { return In; }, set In(v) { In = v; },
+            get On() { return On; }, set On(v) { On = v; },
+            get sxNodeRegistry() { return sxNodeRegistry; }, set sxNodeRegistry(v) { sxNodeRegistry = v; },
+            get LEGACY_NODE_IDS() { return LEGACY_NODE_IDS; }, set LEGACY_NODE_IDS(v) { LEGACY_NODE_IDS = v; },
+            get migrateNodeKey() { return migrateNodeKey; }, set migrateNodeKey(v) { migrateNodeKey = v; },
+            get isCatId() { return isCatId; }, set isCatId(v) { isCatId = v; },
+            get isSubId() { return isSubId; }, set isSubId(v) { isSubId = v; },
+            get sxResolveTopicId() { return sxResolveTopicId; }, set sxResolveTopicId(v) { sxResolveTopicId = v; },
+            get catId() { return catId; }, set catId(v) { catId = v; },
+            get sxResolveSubcategoryId() { return sxResolveSubcategoryId; }, set sxResolveSubcategoryId(v) { sxResolveSubcategoryId = v; },
+            get sxFindSubcategoryNode() { return sxFindSubcategoryNode; }, set sxFindSubcategoryNode(v) { sxFindSubcategoryNode = v; },
+            get sxNodeById() { return sxNodeById; }, set sxNodeById(v) { sxNodeById = v; },
+            get sxResolveNode() { return sxResolveNode; }, set sxResolveNode(v) { sxResolveNode = v; },
+            get sxCleanImportLabelText() { return sxCleanImportLabelText; }, set sxCleanImportLabelText(v) { sxCleanImportLabelText = v; },
+            get sxCreateImportedTopic() { return sxCreateImportedTopic; }, set sxCreateImportedTopic(v) { sxCreateImportedTopic = v; },
+            get sxAllTopicIds() { return sxAllTopicIds; }, set sxAllTopicIds(v) { sxAllTopicIds = v; },
+            get sxBuildProfileSiteUrl() { return sxBuildProfileSiteUrl; }, set sxBuildProfileSiteUrl(v) { sxBuildProfileSiteUrl = v; },
+            get sxLandProfileOnMap() { return sxLandProfileOnMap; }, set sxLandProfileOnMap(v) { sxLandProfileOnMap = v; },
+            get sxEscapeHtmlText() { return sxEscapeHtmlText; }, set sxEscapeHtmlText(v) { sxEscapeHtmlText = v; },
+            get sxOpenModalDialog() { return sxOpenModalDialog; }, set sxOpenModalDialog(v) { sxOpenModalDialog = v; },
+            get sxCloseModalDialog() { return sxCloseModalDialog; }, set sxCloseModalDialog(v) { sxCloseModalDialog = v; },
+            get sxNormalizeTermText() { return sxNormalizeTermText; }, set sxNormalizeTermText(v) { sxNormalizeTermText = v; },
+            get sxStemFetishTokens() { return sxStemFetishTokens; }, set sxStemFetishTokens(v) { sxStemFetishTokens = v; },
+            get sxCatalogLabelText() { return sxCatalogLabelText; }, set sxCatalogLabelText(v) { sxCatalogLabelText = v; },
+            get sxActiveProfileId() { return sxActiveProfileId; }, set sxActiveProfileId(v) { sxActiveProfileId = v; },
+            get sxListLiveSelections() { return sxListLiveSelections; }, set sxListLiveSelections(v) { sxListLiveSelections = v; },
+            get sxSel() { return sxSel; }, set sxSel(v) { sxSel = v; },
+            get sxClearSelectionColor() { return sxClearSelectionColor; }, set sxClearSelectionColor(v) { sxClearSelectionColor = v; },
+            get sxAutoSelect() { return sxAutoSelect; }, set sxAutoSelect(v) { sxAutoSelect = v; },
+            get sxLoadLanding() { return sxLoadLanding; }, set sxLoadLanding(v) { sxLoadLanding = v; },
+            get sxFirstWordText() { return sxFirstWordText; }, set sxFirstWordText(v) { sxFirstWordText = v; },
+            get sxProfileColor() { return sxProfileColor; }, set sxProfileColor(v) { sxProfileColor = v; },
+            get sxDeriveTrilinearLine() { return sxDeriveTrilinearLine; }, set sxDeriveTrilinearLine(v) { sxDeriveTrilinearLine = v; },
+            get sxDecodeTopicStance() { return sxDecodeTopicStance; }, set sxDecodeTopicStance(v) { sxDecodeTopicStance = v; },
+            get sxVeilFilterAllowedIds() { return sxVeilFilterAllowedIds; }, set sxVeilFilterAllowedIds(v) { sxVeilFilterAllowedIds = v; },
+            get sxTopicPassesVeil() { return sxTopicPassesVeil; }, set sxTopicPassesVeil(v) { sxTopicPassesVeil = v; },
+            get sxIsVeilEnabled() { return sxIsVeilEnabled; }, set sxIsVeilEnabled(v) { sxIsVeilEnabled = v; },
+            get sxAnnotationState() { return sxAnnotationState; }, set sxAnnotationState(v) { sxAnnotationState = v; },
+            get sxHasAppliedMarker() { return sxHasAppliedMarker; }, set sxHasAppliedMarker(v) { sxHasAppliedMarker = v; },
+            get sxIsLimitOrUninterested() { return sxIsLimitOrUninterested; }, set sxIsLimitOrUninterested(v) { sxIsLimitOrUninterested = v; },
+            get sxIsFantasyOnly() { return sxIsFantasyOnly; }, set sxIsFantasyOnly(v) { sxIsFantasyOnly = v; },
+            get sxHasAlreadyTried() { return sxHasAlreadyTried; }, set sxHasAlreadyTried(v) { sxHasAlreadyTried = v; },
+            get Za() { return Za; }, set Za(v) { Za = v; },
+            get mark() { return mark; }, set mark(v) { mark = v; },
+            get snapshot() { return snapshot; }, set snapshot(v) { snapshot = v; },
+            get rr() { return rr; }, set rr(v) { rr = v; },
+            get or() { return or; }, set or(v) { or = v; },
+            get pr() { return pr; }, set pr(v) { pr = v; },
+            get vr() { return vr; }, set vr(v) { vr = v; },
+            get sxPersistAdvocacyReceptivity() { return sxPersistAdvocacyReceptivity; }, set sxPersistAdvocacyReceptivity(v) { sxPersistAdvocacyReceptivity = v; },
+            get sxRequestMapPaint() { return sxRequestMapPaint; }, set sxRequestMapPaint(v) { sxRequestMapPaint = v; },
+            get Or() { return Or; }, set Or(v) { Or = v; },
+            get qr() { return qr; }, set qr(v) { qr = v; },
+            get to() { return to; }, set to(v) { to = v; },
+            get no() { return no; }, set no(v) { no = v; },
+            get sxFlankSource() { return sxFlankSource; }, set sxFlankSource(v) { sxFlankSource = v; },
+            get sxSetFlankSource() { return sxSetFlankSource; }, set sxSetFlankSource(v) { sxSetFlankSource = v; },
+            get sxAdoptDraftRatings() { return sxAdoptDraftRatings; }, set sxAdoptDraftRatings(v) { sxAdoptDraftRatings = v; },
+            get Do() { return Do; }, set Do(v) { Do = v; },
+            get Go() { return Go; }, set Go(v) { Go = v; },
+            get es() { return es; }, set es(v) { es = v; },
+            get is() { return is; }, set is(v) { is = v; },
+            get as() { return as; }, set as(v) { as = v; },
+            get sxOutlineSortMode() { return sxOutlineSortMode; }, set sxOutlineSortMode(v) { sxOutlineSortMode = v; },
+            get sxClearStatusToast() { return sxClearStatusToast; }, set sxClearStatusToast(v) { sxClearStatusToast = v; },
+            get sxShowStatusToast() { return sxShowStatusToast; }, set sxShowStatusToast(v) { sxShowStatusToast = v; },
+            get xs() { return xs; }, set xs(v) { xs = v; },
+            get sxRenderHotList() { return sxRenderHotList; }, set sxRenderHotList(v) { sxRenderHotList = v; },
+            get sxOpenHotList() { return sxOpenHotList; }, set sxOpenHotList(v) { sxOpenHotList = v; },
+            get sxLoadProfileMap() { return sxLoadProfileMap; }, set sxLoadProfileMap(v) { sxLoadProfileMap = v; },
+            get ol() { return ol; }, set ol(v) { ol = v; },
+            get pl() { return pl; }, set pl(v) { pl = v; },
+            get fl() { return fl; }, set fl(v) { fl = v; },
+            get sxMissingDetailKeys() { return sxMissingDetailKeys; }, set sxMissingDetailKeys(v) { sxMissingDetailKeys = v; },
+            get sxAllUnorderedPairs() { return sxAllUnorderedPairs; }, set sxAllUnorderedPairs(v) { sxAllUnorderedPairs = v; },
+            get sxClamp() { return sxClamp; }, set sxClamp(v) { sxClamp = v; },
+            get sxStance() { return sxStance; }, set sxStance(v) { sxStance = v; },
+            get sxSides() { return sxSides; }, set sxSides(v) { sxSides = v; },
+            get sxRevealOperation() { return sxRevealOperation; }, set sxRevealOperation(v) { sxRevealOperation = v; },
+            get sxBlindFilter() { return sxBlindFilter; }, set sxBlindFilter(v) { sxBlindFilter = v; },
+            get sxGroupCompute() { return sxGroupCompute; }, set sxGroupCompute(v) { sxGroupCompute = v; },
+            get sxDebateFeud() { return sxDebateFeud; }, set sxDebateFeud(v) { sxDebateFeud = v; },
+            get sxProfileById() { return sxProfileById; }, set sxProfileById(v) { sxProfileById = v; },
+            get sxPairByIds() { return sxPairByIds; }, set sxPairByIds(v) { sxPairByIds = v; },
+            get sxRouteRecord() { return sxRouteRecord; }, set sxRouteRecord(v) { sxRouteRecord = v; },
+            get sxDirectedPairText() { return sxDirectedPairText; }, set sxDirectedPairText(v) { sxDirectedPairText = v; },
+            get sxNormalizePairOp() { return sxNormalizePairOp; }, set sxNormalizePairOp(v) { sxNormalizePairOp = v; },
+            get sxActiveGroupRecord() { return sxActiveGroupRecord; }, set sxActiveGroupRecord(v) { sxActiveGroupRecord = v; },
+            get sxcv() { return sxcv; }, set sxcv(v) { sxcv = v; },
+            get sxTabsReg() { return sxTabsReg; }, set sxTabsReg(v) { sxTabsReg = v; },
+            get sxRatedNodeSet() { return sxRatedNodeSet; }, set sxRatedNodeSet(v) { sxRatedNodeSet = v; },
+            get sxChecksumCrc32() { return sxChecksumCrc32; }, set sxChecksumCrc32(v) { sxChecksumCrc32 = v; },
+            get sxPngChunkCrc() { return sxPngChunkCrc; }, set sxPngChunkCrc(v) { sxPngChunkCrc = v; },
+            get cu() { return cu; }, set cu(v) { cu = v; },
+            get uu() { return uu; }, set uu(v) { uu = v; },
+            get pu() { return pu; }, set pu(v) { pu = v; },
+            get hu() { return hu; }, set hu(v) { hu = v; },
+            get sxDecodeBase64Url() { return sxDecodeBase64Url; }, set sxDecodeBase64Url(v) { sxDecodeBase64Url = v; },
+            get fu() { return fu; }, set fu(v) { fu = v; },
+            get yu() { return yu; }, set yu(v) { yu = v; },
+            get sxRatingFromSlot() { return sxRatingFromSlot; }, set sxRatingFromSlot(v) { sxRatingFromSlot = v; },
+            get sxSceneNodeLabel() { return sxSceneNodeLabel; }, set sxSceneNodeLabel(v) { sxSceneNodeLabel = v; },
+            get sxSceneNegotiationData() { return sxSceneNegotiationData; }, set sxSceneNegotiationData(v) { sxSceneNegotiationData = v; },
+            get sxTermsBlock() { return sxTermsBlock; }, set sxTermsBlock(v) { sxTermsBlock = v; },
+            get sxAboutBlock() { return sxAboutBlock; }, set sxAboutBlock(v) { sxAboutBlock = v; },
+            get sxAgeBlock() { return sxAgeBlock; }, set sxAgeBlock(v) { sxAgeBlock = v; },
+            get sxWriterStamp() { return sxWriterStamp; }, set sxWriterStamp(v) { sxWriterStamp = v; },
+            get sxNegotiationChecklistText() { return sxNegotiationChecklistText; }, set sxNegotiationChecklistText(v) { sxNegotiationChecklistText = v; },
+            get sxDecodeBase45() { return sxDecodeBase45; }, set sxDecodeBase45(v) { sxDecodeBase45 = v; },
+            get sxDecodeQrProfile() { return sxDecodeQrProfile; }, set sxDecodeQrProfile(v) { sxDecodeQrProfile = v; },
+            get sxShareEnvelope() { return sxShareEnvelope; }, set sxShareEnvelope(v) { sxShareEnvelope = v; },
+            get sxLoadImageSrc() { return sxLoadImageSrc; }, set sxLoadImageSrc(v) { sxLoadImageSrc = v; },
+            get sxBlobToDataUrl() { return sxBlobToDataUrl; }, set sxBlobToDataUrl(v) { sxBlobToDataUrl = v; },
+            get sxSerializeProfileOut() { return sxSerializeProfileOut; }, set sxSerializeProfileOut(v) { sxSerializeProfileOut = v; },
+            get sxShareProfileSubset() { return sxShareProfileSubset; }, set sxShareProfileSubset(v) { sxShareProfileSubset = v; },
+            get xp() { return xp; }, set xp(v) { xp = v; },
+            get th() { return th; }, set th(v) { th = v; },
+            get sxApplyMapFit() { return sxApplyMapFit; }, set sxApplyMapFit(v) { sxApplyMapFit = v; },
+            get og() { return og; }, set og(v) { og = v; },
+            get kg() { return kg; }, set kg(v) { kg = v; },
+            get xg() { return xg; }, set xg(v) { xg = v; },
+            get Sg() { return Sg; }, set Sg(v) { Sg = v; },
+            get sxSetImportStatus() { return sxSetImportStatus; }, set sxSetImportStatus(v) { sxSetImportStatus = v; },
+            get sxShowImportFailure() { return sxShowImportFailure; }, set sxShowImportFailure(v) { sxShowImportFailure = v; },
+            get Lg() { return Lg; }, set Lg(v) { Lg = v; },
+            get Tg() { return Tg; }, set Tg(v) { Tg = v; },
+            get Fg() { return Fg; }, set Fg(v) { Fg = v; },
+            get Ng() { return Ng; }, set Ng(v) { Ng = v; },
+            get _g() { return _g; }, set _g(v) { _g = v; },
+            get Ug() { return Ug; }, set Ug(v) { Ug = v; },
+            get Gg() { return Gg; }, set Gg(v) { Gg = v; },
+            get Kg() { return Kg; }, set Kg(v) { Kg = v; },
+            get Pz() { return Pz; }, set Pz(v) { Pz = v; },
+            get nm() { return nm; }, set nm(v) { nm = v; },
+            get im() { return im; }, set im(v) { im = v; },
+            get sm() { return sm; }, set sm(v) { sm = v; },
+            get of() { return of; }, set of(v) { of = v; },
+            get If() { return If; }, set If(v) { If = v; },
+            get Tf() { return Tf; }, set Tf(v) { Tf = v; },
+            get my() { return my; }, set my(v) { my = v; },
+            get by() { return by; }, set by(v) { by = v; },
+            get Xy() { return Xy; }, set Xy(v) { Xy = v; },
+            get sxPairLoadInto() { return sxPairLoadInto; }, set sxPairLoadInto(v) { sxPairLoadInto = v; },
+            get sxLoadOriginId() { return sxLoadOriginId; }, set sxLoadOriginId(v) { sxLoadOriginId = v; },
+            get sxConverterOrigin() { return sxConverterOrigin; }, set sxConverterOrigin(v) { sxConverterOrigin = v; },
+            get sxMergeSaveNow() { return sxMergeSaveNow; }, set sxMergeSaveNow(v) { sxMergeSaveNow = v; },
+            get sxCloseTestChooser() { return sxCloseTestChooser; }, set sxCloseTestChooser(v) { sxCloseTestChooser = v; },
+            get sxNormalizeGenders() { return sxNormalizeGenders; }, set sxNormalizeGenders(v) { sxNormalizeGenders = v; },
+            get sxGenderLabelsText() { return sxGenderLabelsText; }, set sxGenderLabelsText(v) { sxGenderLabelsText = v; },
+            get sxApplyGenderSelection() { return sxApplyGenderSelection; }, set sxApplyGenderSelection(v) { sxApplyGenderSelection = v; },
+            get sxRefreshGenderPicker() { return sxRefreshGenderPicker; }, set sxRefreshGenderPicker(v) { sxRefreshGenderPicker = v; },
+            get sxCloseGenderPicker() { return sxCloseGenderPicker; }, set sxCloseGenderPicker(v) { sxCloseGenderPicker = v; },
+            get sxApplyOrientationSelection() { return sxApplyOrientationSelection; }, set sxApplyOrientationSelection(v) { sxApplyOrientationSelection = v; },
+            get sxOrientationLabelsText() { return sxOrientationLabelsText; }, set sxOrientationLabelsText(v) { sxOrientationLabelsText = v; },
+            get sxCloseOrientationPicker() { return sxCloseOrientationPicker; }, set sxCloseOrientationPicker(v) { sxCloseOrientationPicker = v; },
+            get sxNormalizeRoles() { return sxNormalizeRoles; }, set sxNormalizeRoles(v) { sxNormalizeRoles = v; },
+            get sxRoleLabelsText() { return sxRoleLabelsText; }, set sxRoleLabelsText(v) { sxRoleLabelsText = v; },
+            get sxApplyRoleSelection() { return sxApplyRoleSelection; }, set sxApplyRoleSelection(v) { sxApplyRoleSelection = v; },
+            get sxRefreshRolePicker() { return sxRefreshRolePicker; }, set sxRefreshRolePicker(v) { sxRefreshRolePicker = v; },
+            get sxCloseRolePicker() { return sxCloseRolePicker; }, set sxCloseRolePicker(v) { sxCloseRolePicker = v; },
+            get sxNormalizeOrientations() { return sxNormalizeOrientations; }, set sxNormalizeOrientations(v) { sxNormalizeOrientations = v; },
+            get sxClampVeilLevel() { return sxClampVeilLevel; }, set sxClampVeilLevel(v) { sxClampVeilLevel = v; },
+            get pv() { return pv; }, set pv(v) { pv = v; },
+            get _v() { return _v; }, set _v(v) { _v = v; },
+            get sxNormalizeContactRecord() { return sxNormalizeContactRecord; }, set sxNormalizeContactRecord(v) { sxNormalizeContactRecord = v; },
+            get sxCountFilledContacts() { return sxCountFilledContacts; }, set sxCountFilledContacts(v) { sxCountFilledContacts = v; },
+            get stageContactUsername() { return stageContactUsername; }, set stageContactUsername(v) { stageContactUsername = v; },
+            get sxUnescapeVcardText() { return sxUnescapeVcardText; }, set sxUnescapeVcardText(v) { sxUnescapeVcardText = v; },
+            get Kv() { return Kv; }, set Kv(v) { Kv = v; },
+            get sxSanitizePhotoRecords() { return sxSanitizePhotoRecords; }, set sxSanitizePhotoRecords(v) { sxSanitizePhotoRecords = v; },
+            get sxNormalizeAgeText() { return sxNormalizeAgeText; }, set sxNormalizeAgeText(v) { sxNormalizeAgeText = v; },
+            get sxNormalizeLocationText() { return sxNormalizeLocationText; }, set sxNormalizeLocationText(v) { sxNormalizeLocationText = v; },
+            get sxRefreshAboutCounts() { return sxRefreshAboutCounts; }, set sxRefreshAboutCounts(v) { sxRefreshAboutCounts = v; },
+            get fw() { return fw; }, set fw(v) { fw = v; },
+            get sxOpenProfileDetails() { return sxOpenProfileDetails; }, set sxOpenProfileDetails(v) { sxOpenProfileDetails = v; },
+            get sxBuildProfileRecord() { return sxBuildProfileRecord; }, set sxBuildProfileRecord(v) { sxBuildProfileRecord = v; },
+            get sxIsProfilePayload() { return sxIsProfilePayload; }, set sxIsProfilePayload(v) { sxIsProfilePayload = v; },
+            get Vw() { return Vw; }, set Vw(v) { Vw = v; },
+            get BURIED_TOPIC_IDS() { return BURIED_TOPIC_IDS; }, set BURIED_TOPIC_IDS(v) { BURIED_TOPIC_IDS = v; },
+            get sxRewriteLegacySlugs() { return sxRewriteLegacySlugs; }, set sxRewriteLegacySlugs(v) { sxRewriteLegacySlugs = v; },
+            get sxRenderProfileTabs() { return sxRenderProfileTabs; }, set sxRenderProfileTabs(v) { sxRenderProfileTabs = v; },
+            get sxFindProfileByName() { return sxFindProfileByName; }, set sxFindProfileByName(v) { sxFindProfileByName = v; },
+            get sxAllocateProfileId() { return sxAllocateProfileId; }, set sxAllocateProfileId(v) { sxAllocateProfileId = v; },
+            get sxActivateProfile() { return sxActivateProfile; }, set sxActivateProfile(v) { sxActivateProfile = v; },
+            get ktRender() { return ktRender; }, set ktRender(v) { ktRender = v; },
+            get ktPagerState() { return ktPagerState; }, set ktPagerState(v) { ktPagerState = v; },
+            get ktNavGo() { return ktNavGo; }, set ktNavGo(v) { ktNavGo = v; }
         };
 
 /* --- Module: 02i-taxonomy-catalog.js --- */
@@ -38045,6 +38447,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             return new Uint8Array(n);
         }
         async function sxEncodeShareToken(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1) {
+            await window.SX.sxLoadImporters();
             return async function(e) {
                 const t = (new TextEncoder).encode(e);
                 if ("function" != typeof CompressionStream) return "SCP2J:" + sxBase64UrlText(t);
@@ -38483,6 +38886,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     e.restore();
                 }(h, e, g, m, i), await s(58, "Preparing clean map", "Keeping the visible-map image free of QR overlays…"), 
                 n && i && (dt[e] = d);
+                await window.SX.sxLoadImporters();
                 const f = yx.serialize("envelope", {
                     bundleKind: "profile",
                     profiles: [ sxSerializeExportPayload(e, u, i, "", a) ],
@@ -38694,6 +39098,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             h.drawImage(v, 100, 260, 700, 700), h.imageSmoothingEnabled = !0, h.textAlign = "center", 
             h.fillStyle = g, h.font = `700 32px ${l}`, h.fillText("Scan to import this card", 450, 996), 
             h.font = `600 24px ${l}`, h.fillStyle = m, h.fillText(b, 450, 1054);
+            await window.SX.sxLoadImporters();
             const w = yx.serialize("envelope", {
                 bundleKind: "profile",
                 profiles: [ sxSerializeCardPayload(e, u, o, i, a) ]
@@ -39153,6 +39558,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             }
         }
         async function sxDrawMapPdfBlob(svgMarkup, profileId, isSingle = !1, includeNotes = !1, allowedIds = null) {
+            await window.SX.sxLoadImporters();
             var prep = await apLoadAndPrep(svgMarkup),
                 svgEl = prep.svgEl,
                 pdfDoc = prep.pdfDoc,
@@ -39413,6 +39819,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                         URL.revokeObjectURL(r);
                     }
                     const s = sxTileCardSheet(o, !1, t.paperSize), l = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), c = n ? wt[e] || "Profile" : "Shared profile";
+                    await window.SX.sxLoadImporters();
                     return sxEmbedProfilePng(s, yx.serialize("envelope", {
                         bundleKind: "profile",
                         profiles: [ sxSerializeCardPayload(e, l, c, n, i) ]
@@ -39460,6 +39867,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                         URL.revokeObjectURL(r);
                     }
                     const s = sxTileCardSheet(o, !0, t.paperSize), l = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), c = n ? wt[e] || "Profile" : "Shared profile";
+                    await window.SX.sxLoadImporters();
                     return sxEmbedProfilePng(s, yx.serialize("envelope", {
                         bundleKind: "profile",
                         profiles: [ sxSerializeCardPayload(e, l, c, n, i) ]
@@ -39492,6 +39900,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             }
         }
         async function sxExportLiveMapSvg(t, n = {}) {
+            await window.SX.sxLoadImporters();
             if (!vt[t] || !sxCanRunProfileAction(t, "exporting this profile as SVG", () => sxExportLiveMapSvg(t, n))) return;
             const i = sxStartExportJob(`Export ${sxFirstWordText(wt[t])}`, "Capturing the live rendered map exactly as it appears…", {
                 profileId: t
@@ -39710,6 +40119,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             !0;
         }
         async function sxExportProfileHypermap(e, t = {}) {
+            await window.SX.sxLoadImporters();
             if (!sxProfileRatings[e] || !sxCanRunProfileAction(e, "exporting this profile", () => sxExportProfileHypermap(e, t))) return;
             const includeInfo = Boolean(t.includeProfileInfo), blind = Boolean(t.blind), allowedIds = t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds || []);
             const label = includeInfo ? (sxProfileNames[e] || "Profile") : "Shared profile";
@@ -44555,8 +44965,12 @@ var gw = "edit";
             e.byId("sxLsDlgCancel").onclick = function () { dlg.close(); };
             ta.focus();
         }
-        function sxSaveLocalSample() {
+        async function sxSaveLocalSample() {
             if (!Hy || !vt[Hy]) return;
+            try { await window.SX.sxLoadImporters(); } catch (err) {
+                sxShowStatusToast("Could not read this profile to save it as a sample.", { tone: "error", persistent: true });
+                return;
+            }
             var name = String(wt[Hy] || "").trim() || "Profile";
             var payload;
             try {
@@ -44715,7 +45129,11 @@ var gw = "edit";
             e.byId("sxRflCancel").onclick = function () { dlg.close(); };
             e.byId("sxRflName").focus();
         }
-        function sxFinishRosterFromLoaded(skin, api, loaded, rosterName, oneLiners) {
+        async function sxFinishRosterFromLoaded(skin, api, loaded, rosterName, oneLiners) {
+            try { await window.SX.sxLoadImporters(); } catch (err) {
+                sxShowStatusToast("Could not read the loaded profiles to save the roster — nothing was saved.", { tone: "error", persistent: true });
+                return;
+            }
             var rosterKey = String(rosterName).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "roster";
             var fr = window.SX.SX_ROSTER_FREEMIUM;
             var currentCount = 0;
@@ -45073,6 +45491,7 @@ var Cw = {};
                 } else if (photo) {
                     o.photos = [ photo ];
                 }
+                await window.SX.sxLoadImporters();
                 const s = sxMergeAsProfile(o, {
                     autoSelect: !0
                 });
@@ -46798,10 +47217,14 @@ var yS = Boolean(sxListRouteHash()), bS = Boolean(sxMapRouteHash()), vS = Boolea
             // yx arrives with the importer pack (A2); a getter keeps
             // this published surface live instead of capturing the
             // bridge sentinel.
-            get ProfileIO() { return yx === __sxPackUnset ? undefined : yx; },
+            get ProfileIO() { return yx && yx.__sxPackStub ? undefined : yx; },
             profilePayload: function(e) {
-                return yx.serialize("profile", {
-                    person: e
+                /* Sync once the importer pack is in; before that, queue
+                   behind the pack load and return a promise for the
+                   same payload instead of failing on the stub. */
+                if (yx && !yx.__sxPackStub) return yx.serialize("profile", { person: e });
+                return window.SX.sxLoadImporters().then(function() {
+                    return yx.serialize("profile", { person: e });
                 });
             },
             importPayload: sxMergeAsProfile,
@@ -46975,7 +47398,15 @@ var yS = Boolean(sxListRouteHash()), bS = Boolean(sxMapRouteHash()), vS = Boolea
                     return !1;
                 }
             },
-            importData: function(e, t, opts) {
+            importData: function sxImportData(e, t, opts) {
+                if (!window.SX.sxPackLoaded("importers")) {
+                    return window.SX.sxLoadImporters().then(function() {
+                        return sxImportData(e, t, opts);
+                    }).catch(function(err) {
+                        window.SX.sxErrLog("profile-import-pack-load", err);
+                        return false;
+                    });
+                }
                 try {
                     if (!t || "object" != typeof t || Array.isArray(t)) return !1;
                     let n = cloneProfileData(t);

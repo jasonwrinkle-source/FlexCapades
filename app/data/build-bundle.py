@@ -171,11 +171,15 @@ print("[Bundle] Processing ES modules and bundling into data-bootstrap.js...")
 # Refactor A2 (2026-12-06, Jason: do all 3): the Scribe panel/prompts
 # (05b/05b2) and the importer pipeline (06b/06c*) ship as lazy packs
 # data-scribe.js / data-importers.js. Those files are fragments inside
-# the app IIFE sharing its locals, so a pack file hands its source to
-# the bridge registrar (02a1-pack-bridge.js), whose direct eval runs it
-# in that scope. Shared names core references are predeclared in the
-# bridge; _pack_transform rewrites their pack declarations into
-# assignments to those vars and fails the build if any is missing.
+# the app IIFE sharing its locals, so a pack file registers a function
+# whose body is the fragments wrapped in with(scope); the registrar
+# (02h1-pack-registrar.js) supplies a scope object whose accessors
+# forward to the IIFE locals. The accessor list is generated below
+# from the core modules' top-level declarations — no eval, so the
+# packs load under a CSP without unsafe-eval. Shared names core
+# references are predeclared in the bridge (02a1); _pack_transform
+# rewrites their pack declarations into assignments to those vars
+# and fails the build if any is missing.
 FEATURE_PARTS = {
     "10b-ai-byok-core.js",
     "10c-scribe-story-gen.js",
@@ -223,12 +227,366 @@ PACK_SHARED_STATE = {
     "importers": ["Gk", "Xk", "ktPage"],
 }
 
-def _pack_transform(code, pack):
+
+# --- Pack scope generation -------------------------------------------
+# The registrar scope object needs one accessor per top-level local of
+# the outer IIFE (02a..02g, brace depth 2) and the inner IIFE
+# (02h..06e, brace depth 3); depth 1 is the boot .then wrapper
+# opened at the end of 01-dispatcher.js. Extract those declaration names with a
+# small lexer (strings, comments, template literals and regexes are
+# skipped as units so braces inside them never skew the depth count).
+_JS_KEYWORDS = {
+    "break", "case", "catch", "class", "const", "continue", "debugger",
+    "default", "delete", "do", "else", "export", "extends", "finally",
+    "for", "function", "if", "import", "in", "instanceof", "new",
+    "return", "super", "switch", "this", "throw", "try", "typeof",
+    "var", "void", "while", "with", "yield", "await",
+    "null", "true", "false", "undefined",
+}
+_REGEX_AFTER_KEYWORDS = {
+    "return", "typeof", "case", "delete", "void", "in", "of",
+    "instanceof", "new", "throw", "else", "do", "yield", "await",
+}
+
+def _js_tokens(code):
+    tokens = []
+    i, n = 0, len(code)
+    prev = None  # (kind, value) of previous significant token
+    def emit(kind, value):
+        nonlocal prev
+        tokens.append((kind, value))
+        prev = (kind, value)
+    while i < n:
+        c = code[i]
+        if c in " \t\r\n\v\f\u00a0\ufeff":
+            i += 1
+            continue
+        if c == "/" and i + 1 < n and code[i + 1] == "/":
+            j = code.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if c == "/" and i + 1 < n and code[i + 1] == "*":
+            j = code.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            continue
+        if c in "\"'":
+            j = i + 1
+            while j < n and code[j] != c and code[j] != "\n":
+                if code[j] == "\\":
+                    j += 1
+                j += 1
+            emit("str", code[i:j + 1])
+            i = j + 1
+            continue
+        if c == "`":
+            i = _skip_template(code, i)
+            emit("str", "`...`")
+            continue
+        if c == "/":
+            regex_ok = prev is None or prev[1] in _REGEX_AFTER_KEYWORDS or (
+                prev[0] == "punct" and prev[1] not in (")", "]", "}"))
+            if regex_ok:
+                j = i + 1
+                in_class = False
+                while j < n and code[j] != "\n":
+                    if code[j] == "\\":
+                        j += 1
+                    elif code[j] == "[":
+                        in_class = True
+                    elif code[j] == "]":
+                        in_class = False
+                    elif code[j] == "/" and not in_class:
+                        break
+                    j += 1
+                j += 1
+                while j < n and (code[j].isalnum() or code[j] in "_$"):
+                    j += 1
+                emit("str", code[i:j])
+                i = j
+                continue
+            # division falls through to punctuation
+        if c.isalpha() or c in "_$":
+            j = i + 1
+            while j < n and (code[j].isalnum() or code[j] in "_$"):
+                j += 1
+            emit("id", code[i:j])
+            i = j
+            continue
+        if c.isdigit() or (c == "." and i + 1 < n and code[i + 1].isdigit()):
+            j = i + 1
+            while j < n and (code[j].isalnum() or code[j] in "._"):
+                j += 1
+            emit("num", code[i:j])
+            i = j
+            continue
+        matched = None
+        for punct in (">>>=", "...", "===", "!==", "**=", "<<=", ">>=",
+                      "&&=", "||=", "??=", ">>>", "=>", "++", "--", "&&",
+                      "||", "??", "?.", "<=", ">=", "==", "!=", "+=",
+                      "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<",
+                      ">>", "**"):
+            if code.startswith(punct, i):
+                matched = punct
+                break
+        if matched:
+            emit("punct", matched)
+            i += len(matched)
+        else:
+            emit("punct", c)
+            i += 1
+    return tokens
+
+def _skip_template(code, i):
+    # i at opening backtick; return index just past closing backtick.
+    n = len(code)
+    i += 1
+    while i < n:
+        c = code[i]
+        if c == "\\":
+            i += 2
+        elif c == "`":
+            return i + 1
+        elif c == "$" and i + 1 < n and code[i + 1] == "{":
+            i = _skip_template_expr(code, i + 2)
+        else:
+            i += 1
+    return n
+
+def _skip_regex(code, i):
+    # i at the opening slash; return index just past the flags.
+    n = len(code)
+    j = i + 1
+    in_class = False
+    while j < n and code[j] != "\n":
+        if code[j] == "\\":
+            j += 1
+        elif code[j] == "[":
+            in_class = True
+        elif code[j] == "]":
+            in_class = False
+        elif code[j] == "/" and not in_class:
+            break
+        j += 1
+    j += 1
+    while j < n and (code[j].isalnum() or code[j] in "_$"):
+        j += 1
+    return j
+
+def _skip_template_expr(code, i):
+    # i just past "${"; return index just past the matching "}".
+    n = len(code)
+    depth = 1
+    prev = ""
+    while i < n and depth:
+        c = code[i]
+        if c == "/" and prev in ("", "(", ",", "=", ":", "[", "!", "&",
+                                 "|", "?", ";", "{", "}", "+", "-", "*",
+                                 "%", "<", ">", "^", "~"):
+            i = _skip_regex(code, i)
+            prev = "x"
+        elif c in "\"'":
+            j = i + 1
+            while j < n and code[j] != c and code[j] != "\n":
+                if code[j] == "\\":
+                    j += 1
+                j += 1
+            i = j + 1
+            prev = "x"
+        elif c == "`":
+            i = _skip_template(code, i)
+            prev = "x"
+        elif c == "/" and i + 1 < n and code[i + 1] == "/":
+            j = code.find("\n", i)
+            i = n if j < 0 else j
+        elif c == "/" and i + 1 < n and code[i + 1] == "*":
+            j = code.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+        elif c == "{":
+            depth += 1
+            i += 1
+            prev = c
+        elif c == "}":
+            depth -= 1
+            i += 1
+            prev = c
+        else:
+            if not c.isspace():
+                prev = c
+            i += 1
+    return i
+
+def _binding_names(tokens, i):
+    # Collect binding identifiers of the pattern starting at tokens[i];
+    # return (names, index just past the pattern).
+    kind, value = tokens[i]
+    if kind == "id":
+        return [value], i + 1
+    names = []
+    if value == "{":
+        i += 1
+        while i < len(tokens) and tokens[i][1] != "}":
+            if tokens[i][1] == ",":
+                i += 1
+            elif tokens[i][1] == "...":
+                sub, i = _binding_names(tokens, i + 1)
+                names += sub
+            elif tokens[i][1] == "[":
+                # computed key: skip to matching ], then : pattern
+                depth = 0
+                while i < len(tokens):
+                    if tokens[i][1] == "[":
+                        depth += 1
+                    elif tokens[i][1] == "]":
+                        depth -= 1
+                        if not depth:
+                            i += 1
+                            break
+                    i += 1
+                if i < len(tokens) and tokens[i][1] == ":":
+                    sub, i = _binding_names(tokens, i + 1)
+                    names += sub
+            elif tokens[i][0] in ("id", "str", "num"):
+                key = tokens[i][1]
+                i += 1
+                if i < len(tokens) and tokens[i][1] == ":":
+                    sub, i = _binding_names(tokens, i + 1)
+                    names += sub
+                elif tokens[i - 1][0] == "id":
+                    names.append(key)
+                if i < len(tokens) and tokens[i][1] == "=":
+                    i = _skip_initializer(tokens, i + 1)
+            else:
+                i += 1
+        return names, i + 1
+    if value == "[":
+        i += 1
+        while i < len(tokens) and tokens[i][1] != "]":
+            if tokens[i][1] == ",":
+                i += 1
+            elif tokens[i][1] == "...":
+                sub, i = _binding_names(tokens, i + 1)
+                names += sub
+            else:
+                sub, i = _binding_names(tokens, i)
+                names += sub
+                if i < len(tokens) and tokens[i][1] == "=":
+                    i = _skip_initializer(tokens, i + 1)
+        return names, i + 1
+    return names, i + 1
+
+def _skip_initializer(tokens, i):
+    # Skip an initializer expression; stop at a top-level comma,
+    # semicolon, or a closer that ends the enclosing construct.
+    depth = 0
+    while i < len(tokens):
+        value = tokens[i][1]
+        if value in ("{", "(", "["):
+            depth += 1
+        elif value in ("}", ")", "]"):
+            if depth == 0:
+                return i
+            depth -= 1
+        elif depth == 0 and value in (",", ";"):
+            return i
+        i += 1
+    return i
+
+def _declarator_names(tokens, i):
+    # Names declared by the var/let/const list starting at tokens[i]
+    # (i just past the keyword).
+    names = []
+    while i < len(tokens):
+        sub, i = _binding_names(tokens, i)
+        names += sub
+        if i < len(tokens) and tokens[i][1] == "=":
+            i = _skip_initializer(tokens, i + 1)
+        if i < len(tokens) and tokens[i][1] == ",":
+            i += 1
+            continue
+        break
+    return names
+
+def _pack_scope_names(core_modules):
+    # core_modules: [(part_name, code)] in bundle order, packs and
+    # feature parts excluded. Returns top-level local names of the
+    # outer (depth 2) and inner (depth 3) IIFEs, in first-seen order.
+    names = []
+    seen = set()
+    brace = paren = bracket = 0
+    prev = None
+    phase = None  # None | 2 (outer) | 3 (inner)
+    for part_name, code in core_modules:
+        if part_name == "02a-taxonomy-models.js":
+            phase = 2
+        elif part_name == "02h-inner-opener.js":
+            phase = 3
+        tokens = _js_tokens(code)
+        for idx, (kind, value) in enumerate(tokens):
+            # paren depth 1 is the boot .then( wrapper from
+            # 01-dispatcher.js, which encloses both IIFEs.
+            if (phase is not None and brace == phase and paren == 1
+                    and bracket == 0 and kind == "id"):
+                found = []
+                if value in ("var", "let", "const"):
+                    found = _declarator_names(tokens, idx + 1)
+                elif value == "function" and (
+                        prev is None or prev[1] in (";", "{", "}", "async")):
+                    j = idx + 1
+                    if j < len(tokens) and tokens[j][1] == "*":
+                        j += 1
+                    if j < len(tokens) and tokens[j][0] == "id":
+                        found = [tokens[j][1]]
+                elif value == "class" and (
+                        prev is None or prev[1] in (";", "{", "}")):
+                    if idx + 1 < len(tokens) and tokens[idx + 1][0] == "id":
+                        found = [tokens[idx + 1][1]]
+                for name in found:
+                    if name not in seen and name not in _JS_KEYWORDS:
+                        seen.add(name)
+                        names.append(name)
+            if value == "{":
+                brace += 1
+            elif value == "}":
+                brace -= 1
+            elif value == "(":
+                paren += 1
+            elif value == ")":
+                paren -= 1
+            elif value == "[":
+                bracket += 1
+            elif value == "]":
+                bracket -= 1
+            prev = (kind, value)
+        if part_name == "06e-kinktest-routes.js":
+            phase = None
+    if brace != 0 or paren != 0 or bracket != 0:
+        raise SystemExit(f"[Bundle] pack scope scan ended unbalanced: brace={brace} paren={paren} bracket={bracket}")
+    return names
+
+
+def _pack_referenced_names(code):
+    # Every identifier-shaped word a pack mentions, strings and
+    # comments included. Deliberately over-inclusive: the scope list
+    # is the intersection with core top-level locals, so a mentioned
+    # name that is not a core local never gets an accessor, and a
+    # core local mentioned anywhere in the pack always does.
+    return set(re.findall(r"[A-Za-z_$][\w$]*", code))
+
+def _pack_transform(code, pack, scope_names):
+    # A top-level pack function whose name is also a core local must
+    # assign through the scope object (a block-level function
+    # declaration inside with() would shadow it instead of replacing
+    # the core binding, as it did when the fragments sat in the IIFE).
+    def _fn_repl(m):
+        name = m.group(2)
+        if name in scope_names:
+            return f"{name} = {m.group(1) or ''}function {name}("
+        return m.group(0)
+    code = re.sub(r"^        (async )?function ([A-Za-z_$][\w$]*)\(",
+                  _fn_repl, code, flags=re.MULTILINE)
     for name in PACK_SHARED_FUNCTIONS[pack]:
-        code, n = re.subn(
-            r"^        (async )?function " + name + r"\(",
-            name + r" = \1function " + name + "(",
-            code, flags=re.MULTILINE)
+        n = len(re.findall(r"^" + name + r" = (?:async )?function " + name + r"\(",
+                           code, flags=re.MULTILINE))
         if n != 1:
             raise SystemExit(f"[Bundle] pack {pack}: shared function {name} transformed {n} times, expected 1")
     for name in PACK_SHARED_STATE[pack]:
@@ -247,6 +605,7 @@ def _pack_transform(code, pack):
 
 
 combined_code = []
+core_modules = []
 feature_code = []
 scribe_code = []
 importer_code = []
@@ -273,8 +632,36 @@ for p in parts:
             importer_code.append(f"/* --- Module: {p} --- */\n" + code)
         else:
             combined_code.append(f"/* --- Module: {p} --- */\n" + code)
+            core_modules.append((p, code))
 
+_core_scope_names = _pack_scope_names(core_modules)
+_pack_refs = (_pack_referenced_names("\n".join(scribe_code))
+              | _pack_referenced_names("\n".join(importer_code)))
+_scope_required = ({"e", "t", "n", "yx", "__sxPackUnset"}
+                   | set(PACK_SHARED_FUNCTIONS["scribe"])
+                   | set(PACK_SHARED_FUNCTIONS["importers"])
+                   | set(PACK_SHARED_STATE["scribe"])
+                   | set(PACK_SHARED_STATE["importers"]))
+# Only locals a pack actually mentions get accessors; forwarding all
+# ~2400 core locals would hand back the A2 boot-bundle saving.
+_scope_names = [name for name in _core_scope_names
+                if name in _pack_refs or name in _scope_required]
+_scope_set = set(_scope_names)
+for _required in (["e", "t", "n", "yx", "__sxPackUnset"]
+                  + PACK_SHARED_FUNCTIONS["scribe"]
+                  + PACK_SHARED_FUNCTIONS["importers"]
+                  + PACK_SHARED_STATE["scribe"]
+                  + PACK_SHARED_STATE["importers"]):
+    if _required not in _scope_set:
+        raise SystemExit(f"[Bundle] pack scope is missing core local {_required}")
+_scope_entries = ",\n            ".join(
+    f"get {name}() {{ return {name}; }}, set {name}(v) {{ {name} = v; }}"
+    for name in _scope_names)
 bundle_text = "/* --- TaxoPolemics / Flexcapades Bundled Bootstrap --- */\n" + "\n".join(combined_code) + "\n"
+if bundle_text.count("/*@@PACK_SCOPE@@*/") != 1:
+    raise SystemExit("[Bundle] pack scope placeholder not found exactly once")
+bundle_text = bundle_text.replace("/*@@PACK_SCOPE@@*/", _scope_entries)
+print(f"[Bundle] Pack scope: {len(_scope_names)} core locals forwarded to lazy packs")
 
 with open(target_app, "w", encoding="utf-8") as out:
     out.write(bundle_text)
@@ -316,13 +703,15 @@ for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
         shutil.copyfile(features_app, features_th)
         print(f"[Bundle] Synced data-features.js to {features_th}")
 
-# A2 packs: source handed to the bridge registrar for eval in IIFE scope.
+# A2 packs: fragments registered as a with(scope) function (no eval).
 def _emit_pack(name, filename, chunks, extra_tables=None):
-    code = _pack_transform("\n".join(chunks) + "\n", name)
+    code = _pack_transform("\n".join(chunks) + "\n", name, _scope_set)
     text = f"/* --- TaxoPolemics / Flexcapades {name} pack (lazy, A2) --- */\n"
     if extra_tables:
         text += "window.__SX_TABLES = Object.assign(window.__SX_TABLES || {}, " + json.dumps(extra_tables, ensure_ascii=False) + ");\n"
-    text += f"window.SX.sxRegisterPack({json.dumps(name)}, " + json.dumps(code, ensure_ascii=False) + ");\n"
+    text += (f"window.SX.sxRegisterPack({json.dumps(name)}, "
+             "function(__sxPackScope) { with (__sxPackScope) {\n"
+             + code + "} });\n")
     pack_app = os.path.join(base_dir, filename)
     with open(pack_app, "w", encoding="utf-8") as pf:
         pf.write(text)

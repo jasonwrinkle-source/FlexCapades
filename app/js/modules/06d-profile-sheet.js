@@ -162,6 +162,7 @@
                 } else if (photo) {
                     o.photos = [ photo ];
                 }
+                await window.SX.sxLoadImporters();
                 const s = sxMergeAsProfile(o, {
                     autoSelect: !0
                 });

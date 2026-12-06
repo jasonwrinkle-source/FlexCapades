@@ -47,7 +47,12 @@ function __sxLoadPackFile(name, file) {
         try {
             var el = document.createElement("script");
             el.src = __sxPackBase + file;
-            el.onload = function() { __sxPackLoadedFlags[name] = true; resolve(true); };
+            el.onload = function() {
+                __sxPackLoadedFlags[name] = true;
+                try { window.dispatchEvent(new CustomEvent("sx-pack-loaded", { detail: { name: name } })); }
+                catch (e) { window.SX.sxErrLog("pack-loader-event", e); }
+                resolve(true);
+            };
             el.onerror = function(err) {
                 __sxPackPromises[name] = null;
                 window.SX.sxErrLog("pack-loader-load", err || new Error(file + " failed to load"));
@@ -59,6 +64,7 @@ function __sxLoadPackFile(name, file) {
     return __sxPackPromises[name];
 }
 window.SX.sxFeaturesLoaded = function() { return !!__sxPackLoadedFlags.features; };
+window.SX.sxPackLoaded = function(name) { return !!__sxPackLoadedFlags[name]; };
 window.SX.sxLoadFeatures = function() { return __sxLoadPackFile("features", "data-features.js"); };
 window.SX.sxLoadSexTables = function() { return __sxLoadPackFile("sexTables", "sex-tables.js"); };
 window.SX.sxLoadScribe = function() {

@@ -33,7 +33,12 @@ window.__sxLazyTable = function(name) {
     function target() {
         var tables = window.SX.SX_TABLES;
         var t = tables && tables[name];
-        return (t && (typeof t === "object" || typeof t === "function")) ? t : {};
+        /* Empty-array fallback, not {}: several tables are arrays
+           (link-pair lists), and pre-load reads must answer like an
+           empty table of either shape - [].forEach exists, {}.forEach
+           does not, and property reads on [] answer undefined just
+           as they do on {}. */
+        return (t && (typeof t === "object" || typeof t === "function")) ? t : [];
     }
     return new Proxy({}, {
         get: function(_, prop) {

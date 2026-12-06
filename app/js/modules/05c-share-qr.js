@@ -70,6 +70,7 @@
             return new Uint8Array(n);
         }
         async function sxEncodeShareToken(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1) {
+            await window.SX.sxLoadImporters();
             return async function(e) {
                 const t = (new TextEncoder).encode(e);
                 if ("function" != typeof CompressionStream) return "SCP2J:" + sxBase64UrlText(t);
@@ -508,6 +509,7 @@
                     e.restore();
                 }(h, e, g, m, i), await s(58, "Preparing clean map", "Keeping the visible-map image free of QR overlays…"), 
                 n && i && (dt[e] = d);
+                await window.SX.sxLoadImporters();
                 const f = yx.serialize("envelope", {
                     bundleKind: "profile",
                     profiles: [ sxSerializeExportPayload(e, u, i, "", a) ],
@@ -719,6 +721,7 @@
             h.drawImage(v, 100, 260, 700, 700), h.imageSmoothingEnabled = !0, h.textAlign = "center", 
             h.fillStyle = g, h.font = `700 32px ${l}`, h.fillText("Scan to import this card", 450, 996), 
             h.font = `600 24px ${l}`, h.fillStyle = m, h.fillText(b, 450, 1054);
+            await window.SX.sxLoadImporters();
             const w = yx.serialize("envelope", {
                 bundleKind: "profile",
                 profiles: [ sxSerializeCardPayload(e, u, o, i, a) ]

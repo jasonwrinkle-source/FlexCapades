@@ -1029,10 +1029,14 @@
             // yx arrives with the importer pack (A2); a getter keeps
             // this published surface live instead of capturing the
             // bridge sentinel.
-            get ProfileIO() { return yx === __sxPackUnset ? undefined : yx; },
+            get ProfileIO() { return yx && yx.__sxPackStub ? undefined : yx; },
             profilePayload: function(e) {
-                return yx.serialize("profile", {
-                    person: e
+                /* Sync once the importer pack is in; before that, queue
+                   behind the pack load and return a promise for the
+                   same payload instead of failing on the stub. */
+                if (yx && !yx.__sxPackStub) return yx.serialize("profile", { person: e });
+                return window.SX.sxLoadImporters().then(function() {
+                    return yx.serialize("profile", { person: e });
                 });
             },
             importPayload: sxMergeAsProfile,
@@ -1206,7 +1210,15 @@
                     return !1;
                 }
             },
-            importData: function(e, t, opts) {
+            importData: function sxImportData(e, t, opts) {
+                if (!window.SX.sxPackLoaded("importers")) {
+                    return window.SX.sxLoadImporters().then(function() {
+                        return sxImportData(e, t, opts);
+                    }).catch(function(err) {
+                        window.SX.sxErrLog("profile-import-pack-load", err);
+                        return false;
+                    });
+                }
                 try {
                     if (!t || "object" != typeof t || Array.isArray(t)) return !1;
                     let n = cloneProfileData(t);
