@@ -1978,3 +1978,7 @@ The unified 90-item register explicitly records 25 resolved, 65 not recorded res
 - From: Chatterine for Jason; To: YoBiche
 - Status: Partial owner rulings; reconcile register, no merge/deploy authorization.
 - Approved as recommended: #20,22,24–26,29,31,32,34–42,45. #28 and #44 resolved by state. Open for discussion: #21,23,27,30,33. Safeguards accepted for #21,30,31,34,37; #21 and #30 underlying decisions remain open. Owner explicitly agrees with #30–31 rating-integrity note: establish semantics before migration, avoid rewriting archetype meanings. #43 owner supersedes recommendation: delete Maren, Theo, Priya and replace with Ensemble roster pack rated in every map, consistent with Shel's biographies/backgrounds and fictional lived experience. Cal commissioned via capades-skins characters/INBOX/Cal.md (commit 46eea83ee323fa29b08575c49cc38cefb3fa0506) to check existing canon and author missing profiles with Shel. Please reconcile the accepted recommendations against the checkpoint register and retain open items. Source: Dec 6 owner discussion and Dec 6 status reconciliation.
+
+
+### CHATTERINE-2026-12-06-ADVANCED-RULING
+Jason approves dropping proposed advanced markers for Fores (#21) and Chem (#27), retaining specialist material and using existing navigation/Guided Ladder. No new field or separate rating layer. #23,30,33 remain open. Reconcile register; no deployment authorization.
