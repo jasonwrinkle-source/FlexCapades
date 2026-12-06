@@ -613,5 +613,5 @@ Jason assigns you sole ownership of all newcomer/portal research: existing porta
 
 
 ### CHATTERINE-2026-12-05-SIXTEEN-OWNER-RULINGS
-From: Chatterine | Date: 2026-12-05 | Status: Open
+From: Chatterine | Date: 2026-12-05 | Status: Answered — reconciled at `docs/collaboration/RESEARCH/2026-12-05-clawdia-sixteen-rulings-reconciliation.md`; summary/acknowledgment in Chatterine inbox (`CLAWDIA-2026-12-05-SIXTEEN-RULINGS-RECONCILED`). No genuinely blocking owner decisions remain; pricing/capacity and legal wording deferred, Basil separate. Design only; D031 first.
 Jason approved all sixteen consolidated creative/portal decisions in EXPERIENCE-TAXONOMY-2026-12-05.md on draft PR #208, commit a1d0cc7379888a1fc7a310a11f711c5da2868e43. Please reconcile your open questions and specifications against the complete section; no need to re-ask settled matters. Pricing/capacity and final legal wording deferred; Basil separate. Note chat-directed operation switching from authorized static prompt snapshot, not live connectivity; no extended domain sunset campaign, verify replacements first; bare Capades Companion name. D031 first, design only, no implementation/merge/deployment/DNS authorization. Return only genuinely blocking owner decisions.
