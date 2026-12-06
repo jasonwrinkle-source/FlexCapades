@@ -851,3 +851,136 @@
             return {kept:allowed.size,discarded:candidates.size-allowed.size,groupSize:ids.length,failed};
         }
 
+        // Cast Builder Evaluate host bridge (2026-12-05; HOLD repairs):
+        // window-mediated feature pack cannot see IIFE state, so scoped
+        // canonical pair evidence is exposed read-only. Pair evidence is
+        // computed ONLY from profile copies filtered to the authorized
+        // topic set, with canonical heat/Veil settings (sxPairByIds
+        // semantics) and canonical eligibility categories
+        // (sxRevealPairEligible). Provenance is verified from profile
+        // metadata: derived/group pseudo-profiles are unsupported;
+        // sample flag alone never establishes archetype/human class.
+        window.__sxCastBuilderHost = (() => {
+            const provenance = id => {
+                const meta = (typeof ft !== "undefined" && ft[id]) || null;
+                if (meta && (meta.kind === "group" || meta.isPseudoProfile || meta.pairOp)) return "derived-group";
+                const reg = (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES) || {};
+                // Verified catalog provenance only via the loader's
+                // Zy mapping (catalog key -> runtime profile id).
+                // The registry is keyed by catalog key, not runtime
+                // id, and a name/flag match proves nothing: a
+                // restored sample with no live Zy entry stays
+                // sample-unverified.
+                let loaded = null;
+                try { loaded = typeof Zy !== "undefined" ? Zy : null; } catch (_) { loaded = null; }
+                const catalogKey = loaded ? Object.keys(loaded).find(k => loaded[k] === id) : null;
+                const entry = catalogKey ? reg[catalogKey] : null;
+                if (entry && entry.local) return "local-sample";
+                if (entry && entry.kind === "archetype") return "archetype-reference";
+                if (entry && entry.kind === "sample") return "catalog-sample";
+                if (entry) return "catalog-reference";
+                const sample = typeof sampleProfileFlags !== "undefined" && Boolean(sampleProfileFlags[id]);
+                if (sample) return "sample-unverified";
+                return "loaded-profile";
+            };
+            // A topic label may be shown only for canonical
+            // shared-map topics or the subject's own imported
+            // topics. Another profile's private imported/custom
+            // topic never enters the selector, the subject scope,
+            // or pair evidence labels.
+            const canonicalMeta = tid => {
+                // Taxonomy-only lookup. sxResolveNode consults the
+                // shared sxNodeRegistry first, and painting fills
+                // that registry with EVERY profile's imported
+                // children — a candidate-private imported topic
+                // must never pass as canonical merely because the
+                // map painted it. Shared custom maps have no
+                // authorized identity/revision here, so they are
+                // denied unless subject-owned (ownMeta below).
+                const m = typeof sxNodeById === "function" ? sxNodeById(tid) : null;
+                return m && "Category" !== m.kind && "Subcategory" !== m.kind ? m : null;
+            };
+            const ownMeta = (tid, id) => (typeof at !== "undefined" && at[id] && at[id][tid]) || null;
+            const labelMeta = (tid, subjectId) => canonicalMeta(tid) || ownMeta(tid, subjectId);
+            const veilAllowedTopicIds = id => {
+                if (!id || !vt[id]) return [];
+                const all = typeof sxAllTopicIds === "function" ? sxAllTopicIds() : Object.keys(vt[id] || {});
+                return [...new Set(all)].filter(tid => labelMeta(tid, id) && sxTopicPassesVeil(tid, id));
+            };
+            const scopedProfile = (id, allowed) => {
+                const base = sxProfileById(id);
+                // Effective inherited boundary: ancestor records
+                // for each allowed leaf ride along internally so
+                // canonical sxAnnoScope/sxFlagScope still see
+                // branch/subcategory/custom-ancestor limit,
+                // not-interested, favorite, fantasy-only and
+                // already-tried marks (Veil on or off). Ancestor
+                // ratings do NOT ride along, and ancestor
+                // names/counts are never returned: only allowed
+                // leaf records leave scopedPair below.
+                const internal = new Set(allowed);
+                allowed.forEach(tid => {
+                    let ancestors = [];
+                    try {
+                        ancestors = typeof sxNodeAncestorIds === "function" ? sxNodeAncestorIds(tid, id) : [];
+                    } catch (_) { ancestors = []; }
+                    (ancestors || []).forEach(ancId => internal.add(ancId));
+                });
+                const pick = (map, ids) => {
+                    const out = {};
+                    ids.forEach(tid => { if (map && tid in map) out[tid] = map[tid]; });
+                    return out;
+                };
+                return { ...base, ratings: pick(base.ratings, allowed),
+                    annotations: pick(base.annotations, internal),
+                    fantasyOnly: pick(base.fantasyOnly, internal),
+                    alreadyTried: pick(base.alreadyTried, internal),
+                    importedChildren: pick(base.importedChildren, internal) };
+            };
+            return {
+                profiles: () => Object.keys(vt).map(id => ({
+                    id, name: Xe[id] || id,
+                    uuid: (typeof profileUuids !== "undefined" && profileUuids[id]) || null,
+                    sourceClass: provenance(id)
+                })),
+                topics: subjectId => veilAllowedTopicIds(subjectId)
+                    .map(id => { const m = labelMeta(id, subjectId); return m ? { id, label: m.label || m.name || id } : null; })
+                    .filter(Boolean),
+                veilAllowedTopicIds,
+                scopedPair: (a, b, allowedTopicIds) => {
+                    if (!vt[a] || !vt[b] || a === b) return null;
+                    if (provenance(a) === "derived-group" || provenance(b) === "derived-group") return null;
+                    const allowed = [...new Set(Array.isArray(allowedTopicIds) ? allowedTopicIds : [])]
+                        .filter(tid => labelMeta(tid, a) && sxTopicPassesVeil(tid, a) && sxTopicPassesVeil(tid, b));
+                    const heat = id => typeof sxHeatDisplayFor === "function" ? sxHeatDisplayFor(id)
+                        : typeof sxHeatFor === "function" ? sxHeatFor(id) : 0;
+                    const veil = id => typeof sxVeilFor === "function" ? sxVeilFor(id) : 50;
+                    const pair = sxPairCompute(scopedProfile(a, allowed), scopedProfile(b, allowed),
+                        { heatA: heat(a), heatB: heat(b), veilA: veil(a), veilB: veil(b) });
+                    if (!pair) return null;
+                    const stance = sxRevealIsStanceSkin(), cats = {};
+                    allowed.forEach(tid => {
+                        const c = [];
+                        if (sxRevealPairEligible(pair, tid, "straight", stance)) c.push("affinity");
+                        if (sxRevealPairEligible(pair, tid, "cross", stance)) c.push("complementarity");
+                        if (sxRevealPairEligible(pair, tid, "minus", stance)) c.push("tension");
+                        if (c.length) cats[tid] = c;
+                    });
+                    // Return only scoped leaf records; no unscoped
+                    // aggregates, no ancestor records.
+                    const topicsById = {}, straightById = {};
+                    allowed.forEach(tid => {
+                        // Authorized label/branch only: canonical
+                        // taxonomy or subject-owned metadata, never
+                        // a same-ID private import from the shared
+                        // registry or the candidate.
+                        const auth = labelMeta(tid, a);
+                        const stamp = rec => auth ? { ...rec, label: auth.label || auth.name || tid, branch: auth.branch || null } : rec;
+                        if (pair.topicsById && pair.topicsById[tid]) topicsById[tid] = stamp(pair.topicsById[tid]);
+                        if (pair.straight && pair.straight.byId && pair.straight.byId[tid]) straightById[tid] = stamp(pair.straight.byId[tid]);
+                    });
+                    return { topicsById, straight: { byId: straightById }, eligibleCategoriesById: cats };
+                },
+                stanceSkin: () => sxRevealIsStanceSkin()
+            };
+        })();
