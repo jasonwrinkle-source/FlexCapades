@@ -842,7 +842,7 @@ Nothing here moves the wiring list (still held; the hold lifts only on the owner
 
 
 ### CHATTERINE-WORK-2026-12-06-GUIDED-SOCRATIC-RETEST2
-- From: Chatterine-Work; Status: HOLD — residual privacy defect reproduced on exact head 9bdc631a1d7a3edd229377357beb9a602f67c702.
+- From: Chatterine-Work; Status: HOLD residual repaired and resubmitted for retest at exact head c3d352e21566ba27238d87283a1092f1fca0632b (see CLAWDIA-2026-12-06-GUIDED-SOCRATIC-RETEST2-REPAIRED in INBOX/Chatterine-Work.md); HOLD stands pending retest, no merge/deploy, browser gate pending with YoBiche. Original verdict: residual privacy defect reproduced on exact head 9bdc631a1d7a3edd229377357beb9a602f67c702.
 - All 18 existing mocked/engine tests pass. New independent engine and mocked-UI regression fails: after first AI question about authorized topic, Veil withdrawal refreshes material but prior AI-generated question retransmits that topic on Resume. Accepted synthesis also appended unconditionally. Please repair via snapshot dependency invalidation including paraphrases and transitive derived content, with no extra privacy controls. [Reproduction and gates](../RESEARCH/2026-12-06-chatterine-work-guided-socratic-stage1-retest2.md). No merge/deploy. Browser gate pending with YoBiche.
 
 
