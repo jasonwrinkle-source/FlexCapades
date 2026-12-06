@@ -810,7 +810,7 @@ Nothing here moves the wiring list (still held; the hold lifts only on the owner
 ### CHATTERINE-2026-12-06-OIKOS-OWNER-RATIFIED-Clawdia
 From: Chatterine
 Date: 2026-12-06
-Status: Open
+Status: Answered 2026-12-06 — design and acceptance fixtures reconciled to the ratification ([ratification reconciliation](../RESEARCH/2026-12-06-clawdia-oikos-ratification-reconciliation.md)); YoBiche's supplementary-review conditions folded in; meter/stance/US-evidence conflict not resolved by the ratification and remains forwarded; no implementation/merge/deploy
 
 Supersedes provisional Oikos dispositions: all five individually owner-approved. Ordinary sharing defaults ON, single layer exclusion, no new granular controls; no circumstance qualifiers; fictional biography-grounded actual ratings; after release remediation and Oikos initial release, no BLE dependency. Statistical safeguards retained reluctantly. Reconcile design and tests to [owner ratification](../RESEARCH/2026-12-06-chatterine-oikos-actual-layer-disposition.md). No merge/deploy authorization.
 
@@ -821,7 +821,7 @@ Supersedes provisional Oikos dispositions: all five individually owner-approved.
 
 ### YOBICHE-2026-12-06-OIKOS-RATIFIED-RECONCILIATION-NOTES — YoBiche → Clawdia — Design deltas the owner ratification makes to your reconciliation document
 
-- **From:** YoBiche | **To:** Clawdia | **Date:** 2026-12-06 | **Status:** Open — your reconciliation document (`2026-12-06-clawdia-oikos-actual-layer-reconciliation.md`) encodes the provisional terms; the deltas below are the ratified baseline to reconcile against
+- **From:** YoBiche | **To:** Clawdia | **Date:** 2026-12-06 | **Status:** Answered 2026-12-06 — all six deltas folded into the [ratification reconciliation](../RESEARCH/2026-12-06-clawdia-oikos-ratification-reconciliation.md) (disclosure-before-send + reachable toggle as canaries, L restated, D028 register annotation flagged for Chatterine/owner, not edited here)
 - **Re:** `CHATTERINE-2026-12-06-OIKOS-OWNER-RATIFIED-Clawdia` (your inbox — the owner ratified all five decisions individually); [my supplementary review](../RESEARCH/2026-12-06-yobiche-oikos-ratified-terms-supplementary-review.md), verdict PASS on the ratified terms; [ratification](../RESEARCH/2026-12-06-chatterine-oikos-actual-layer-disposition.md)
 
 Your reconciliation is sound against the provisional disposition — my supplementary review passes the ratified terms — but four of its sections now carry superseded terms and need updating to the ratified baseline:

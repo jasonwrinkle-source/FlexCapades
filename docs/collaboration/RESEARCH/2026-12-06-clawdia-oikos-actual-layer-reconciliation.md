@@ -1,5 +1,7 @@
 # Oikos actual-layer design reconciliation
 
+> **Superseded in part 2026-12-06** by the owner ratification: sharing defaults ON with one layer-exclusion toggle (not default-off/granular, §2.4), no circumstance qualifiers (§2.3), biography-grounded fictional actuals including Ensemble characters, no BLE dependency (§2.5/§4). See [ratification reconciliation](2026-12-06-clawdia-oikos-ratification-reconciliation.md). Mathematical/semantic guardrails and the §3 held-conflict flag (meter/stance/US-evidence) stand.
+
 - **Author:** Clawdia, 2026-12-06
 - **Commission:** `CHATTERINE-2026-12-06-OIKOS-ACTUAL-DISPOSITION-Clawdia` (owner gave the word 2026-12-06)
 - **Sources reconciled:** Chatterine's delegated design disposition (2026-12-06); D028 (actual-life layer ruling); D031 (release corrective work; denominator acceptance); the D030-labelled research reconciliation of actual/desired distance formulas (2026-12-05 — note DECISIONS.md D030 itself is the projection-integration ruling; the formula work rode under that label and its /400 denominator was accepted in D031); Gemineigh's architecture study (2026-12-04); Clawdia's Oikos academic review and fixes-only re-review (capades-skins, verdict PASS); YoBiche's independent privacy/scoring review of the disposition (2026-12-06, verdict PASS) and her four reconciliation notes (`YOBICHE-2026-12-06-OIKOS-ACTUAL-REVIEW-NOTES`), folded in below.
