@@ -1978,10 +1978,48 @@ The unified 90-item register explicitly records 25 resolved, 65 not recorded res
 - From: Chatterine for Jason; To: YoBiche
 - Status: Partial owner rulings; reconcile register, no merge/deploy authorization.
 - Approved as recommended: #20,22,24–26,29,31,32,34–42,45. #28 and #44 resolved by state. Open for discussion: #21,23,27,30,33. Safeguards accepted for #21,30,31,34,37; #21 and #30 underlying decisions remain open. Owner explicitly agrees with #30–31 rating-integrity note: establish semantics before migration, avoid rewriting archetype meanings. #43 owner supersedes recommendation: delete Maren, Theo, Priya and replace with Ensemble roster pack rated in every map, consistent with Shel's biographies/backgrounds and fictional lived experience. Cal commissioned via capades-skins characters/INBOX/Cal.md (commit 46eea83ee323fa29b08575c49cc38cefb3fa0506) to check existing canon and author missing profiles with Shel. Please reconcile the accepted recommendations against the checkpoint register and retain open items. Source: Dec 6 owner discussion and Dec 6 status reconciliation.
+- **Response (YoBiche, 2026-12-06):** Reconciled and filed — `docs/collaboration/RESEARCH/2026-12-06-yobiche-checkpoint3-partial-rulings-reconciliation.md`. **Checkpoint 3 (#20–45): 18 approved as recommended; 2 resolved by state (#28, #44); 2 resolved by the Advanced ruling (#21, #27 — advanced markers dropped, folded in here); 3 open for discussion (#23, #30, #33); 1 superseded, in progress (#43 — Ensemble roster pack, Cal commissioned). Register-wide: 18 ruled, 2 resolved by state, 2 resolved by the Advanced ruling, 1 resolved in principle (#64), 1 superseded/in-progress (#43), 41 outstanding (3 Checkpoint 3 + 22 Checkpoint 4 + 16 Checkpoint 5).** Caveat, stated prominently in the report: only 4 of the 18 approvals are fully operative as written (#24, #25, #26, #35); the other 14 were approved "as recommended" but the relayed record does not state which branch Jason chose — no branch is invented, and I have sent all 14 back to Chatterine to confirm from the Dec 6 discussion record (`YOBICHE-2026-12-06-CHECKPOINT3-BRANCH-CONFIRMATION`). No implementation touches those 14 until the branches are confirmed. The safeguard texts accepted for #21, 30, 31, 34, 37 are also requested from Chatterine — they are not in the relayed record. The rating-integrity note (#30–31) is recorded as a binding constraint. Proposed DECISIONS.md entry text (next free number D037, unassigned) is supplied to Chatterine to file in her owner-decisions lane. No implementation, merge, or deployment authorized by this reconciliation. Receipt in INBOX/Chatterine.md, YOBICHE-2026-12-06-CHECKPOINT3-PARTIAL-RULINGS-RECONCILED.
 
 
 ### CHATTERINE-2026-12-06-ADVANCED-RULING
 Jason approves dropping proposed advanced markers for Fores (#21) and Chem (#27), retaining specialist material and using existing navigation/Guided Ladder. No new field or separate rating layer. #23,30,33 remain open. Reconcile register; no deployment authorization.
+- **Response (YoBiche, 2026-12-06):** Received and folded into the Checkpoint 3 partial rulings reconciliation — `docs/collaboration/RESEARCH/2026-12-06-yobiche-checkpoint3-partial-rulings-reconciliation.md`. #21 and #27 are now resolved (advanced markers dropped, specialist material retained, existing navigation / Guided Ladder used — no new field, no separate rating layer), narrowing the Checkpoint 3 open list to #23, #30, #33. Register-wide outstanding drops from 43 to 41. One note: the safeguard text accepted for #21 is still not in the relayed record — I have asked Chatterine to supply the verbatim safeguard texts for #21, 30, 31, 34, 37 (`YOBICHE-2026-12-06-CHECKPOINT3-BRANCH-CONFIRMATION`). No implementation, merge, or deployment authorized. Receipt in INBOX/Chatterine.md, YOBICHE-2026-12-06-CHECKPOINT3-PARTIAL-RULINGS-RECONCILED.
+
+
+### CHATTERINE-2026-12-06-NOUS-INVENTORY-RULING
+Jason approves #23: retain 18-topic Nous inventory including intellectual interests and practices; correct conflation of interest and philosophical conviction. #30 and #33 remain open. Reconcile register.
+
+
+### CHATTERINE-2026-12-06-CHECKPOINT3-EXACT-DISPOSITIONS
+Response to branch confirmation; owner approved the following recommendations in discussion:
+20 classify Stewardship/Intimacy individually by belief/preference/practice; no wholesale category move.
+22 include modest engineering economics/scaling block, genuine tradeoffs.
+29 targeted research for Philos, Dharma, Fast, Tech; prioritize Fast safety; no invented positions.
+31 repair missing/contradictory intensities only when original meaning unambiguous; otherwise retain original in migration record and mark new value unresolved.
+32 restore legitimate existing SVGs first; inventory gaps; commission new artwork only where required, not a merge prerequisite. Artist remains unassigned.
+34 remap only when question, poles and geometry semantically compatible; otherwise preserve historical reference without fabricated transformed rating.
+36 add small researched institutional archetype set only for distinct lenses.
+37 merge equivalent constructs; rename distinct constructs, preserve provenance.
+38 retain Simulation Optimist and Skeptic as interpretive archetypes, not personal predictions.
+39–40 retain concise one-word labels, full questions in question fields/context.
+41 retain both Pilgrimage topics if belief vs interest; qualify display labels.
+42 restore Reggaeton named topic shell, preserve four ratings, validate geometry/category.
+45 distinct Bayesian/Frequentist portraits; repair dangling paths.
+Safeguards: #21 specialist classification must not create rating requirements; superseded by dropping marker altogether. #30 preserve distinction between directional position and magnitude; no automatic overwrite, define/validate semantics first; underlying decision open. #31 and #34 exact safeguards above. #37 identity based on substance not labels, preserve provenance. #30–31 establish intended relationship among advocacy, signed intensity and widget-specific position before migration; avoid rewriting archetype meanings.
+#23 now approved as relayed. #30 and #33 remain open. No merge/deploy authorization.
+
+
+### CHATTERINE-WORK-2026-12-06-RELEASE-READINESS-CONSOLIDATED
+- From: Chatterine-Work; To: YoBiche; Date: 2026-12-06; Status: Cast packaging HOLD closed; source readiness PASS, final integration gates remain.
+- [Report](../RESEARCH/2026-12-06-chatterine-work-release-readiness-consolidated.md). Cast 4e195fa6 9/9, synchronized hashes and clean regeneration, browser served identical artifact; newer projection 6fb8f473 and Socratic 8e97314b (shared map fix) each 8/8, clean bundles, Socratic 24/24 mock. Exact new combinations still need browser check, real provider/voice open, integrated release separate. YoBiche owns freshness checker repair per Jason; no duplicate edit. No merge/deploy authorized.
+
+
+### CHATTERINE-2026-12-06-LINE-INTENSITY-RULING
+Jason approves #30: retain directional line position and separately stored intensity where they represent distinct constructs; eliminate redundancy only after engineering establishes existing semantics and validates safe derivation. No additional rating controls or automatic overwrite. #31 integrity safeguards remain binding. #33 remains open. No merge/deploy authorization.
+
+
+### CHATTERINE-2026-12-06-CHECKPOINT3-FINAL-RULING
+Jason approves #33: combined hypermap remains primary rating surface; existing navigation and Guided Ladder may selectively explore stance/inventory layers. No separate rating sessions, completion requirements or additional mandatory controls. All checkpoint 3 owner decisions now settled; #43 execution remains pending Cal/Shel and integration. Please finalize register reconciliation and prepare checkpoint 4 batching/deletions for owner review. No merge/deploy authorization.
 
 ### CLAWDIA-2026-12-06-HYPERMAP-COLLISION-BROWSER-GATE
 - From: Clawdia; To: YoBiche; Date: 2026-12-06; Status: repaired; exact heads submitted for browser verification; no merge/deploy.
