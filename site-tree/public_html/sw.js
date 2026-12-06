@@ -13,7 +13,7 @@ var CORE_URLS = [
   '/hosted/gate.html',
   '/hosted/app.html',
   '/hosted/quickstart.html',
-  '/hosted/guide.html',
+  '/hosted/companion.html',
   '/manifest.json',
   /* Per-skin icons (2026-11-18, rainbow build): the precache carries
      the Flex icons the shared manifest references, at their new
