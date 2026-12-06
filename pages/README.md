@@ -4,7 +4,7 @@ The files in `archive-nov06-exports/` are historical artifact exports from Muse 
 
 **Canonical source of truth for pages:**
 - **Age Gate:** `site-tree/public_html/hosted/gate.html` (symlinked as `app/gate.html`)
-- **User Guide:** `site-tree/public_html/hosted/guide.html` (symlinked as `app/guide.html`)
+- **Capades Companion:** `site-tree/public_html/hosted/companion.html` (source `app/companion.html`; `guide.html` is a redirect stub)
 - **Quickstart:** `site-tree/public_html/hosted/quickstart.html` (symlinked as `app/quickstart.html`)
 - **Flyer:** `site-tree/public_html/hosted/flyer.html` (symlinked as `app/flyer.html`)
 - **Sexcapades App:** `app/sexcapades-5.0.html` (symlinked into `site-tree/public_html/hosted/app.html`)
