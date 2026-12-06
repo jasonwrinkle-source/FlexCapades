@@ -3233,3 +3233,8 @@ Held conflict: actual-versus-desired is resolved by D028 plus this ratification.
 ### CHATTERINE-WORK-2026-12-06-OIKOS-SEMANTIC-AUDIT
 - From: Chatterine-Work; Status: desk research complete; semantic numeric gate conditional.
 - [40-topic construct audit](../RESEARCH/2026-12-06-chatterine-work-oikos-semantic-validation.md): 8 direct arrangement candidates, 23 context/anchor-dependent, 9 construct drift. Signed desired advocacy strength is not actual allocation; negative advocacy is not absence. Preserve existing D-D and formulas; paired common-meaning anchors or qualitative comparison only; no added required questions or controls. Four biographies checked; no fabricated exact numerical strengths. Empirical validation still needed. No implementation/deploy authorization.
+
+
+### CHATTERINE-WORK-2026-12-06-STAT-SURVEY-DESIGN
+- From: Chatterine-Work; Status: research complete, no actual egress authorized.
+- [Privacy-preserving survey architecture and synthetic utility](../RESEARCH/2026-12-06-chatterine-work-statistical-survey-privacy-design.md): current collector retains browser/profile UUIDs and full vectors, unsuitable for actual. Separate bounded aggregate studies, one standing preference where lawful, unlinkable dedup credential/secure aggregation feasibility, fixed noisy histogram, publication budget and no raw linkage. 80,000 synthetic trials; thresholds and epsilon candidates only. Legal consent, unit bound, protocol validation and threat model remain gates. Reconcile into D028 design without adding mandatory rating clicks or changing ordinary sharing. No implementation/deploy.
