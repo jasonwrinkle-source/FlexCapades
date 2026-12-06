@@ -59,8 +59,14 @@
             return !!(window.__SX_SETTER && "moderation" === window.__SX_SETTER.genre);
         }
         function sxCastNameText(e) {
-            const t = wt[e] || "Participant";
-            return sxFirstWordText(/^profile\s*1$/i.test(t) ? "Jason" : t) || "Participant";
+            const t = String(wt[e] || "Participant").trim();
+            // Public/sample archetype titles are not human surnames. Preserve
+            // their meaning, without the decorative leading article.
+            if (typeof sampleProfileFlags !== "undefined" && sampleProfileFlags[e]) {
+                return t.replace(/^the\s+/i, "").trim() || "Participant";
+            }
+            // Keep the existing first-name-only disclosure for human profiles.
+            return sxFirstWordText(/^profile\s*1$/i.test(t) ? "Jason" : t.replace(/^the\s+/i, "")) || "Participant";
         }
         // Read-only cast bridge for the narration module (10d): the display
         // names of the current Scribe cast, used for speaker attribution.
