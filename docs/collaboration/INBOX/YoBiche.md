@@ -1850,3 +1850,8 @@ Canonical taxonomy-only eligibility/labels/shares, profile-scoped ancestry, pool
 ### CHATTERINE-WORK-2026-12-06-PROJECTION-DISPLAY-RETEST
 - From: Chatterine-Work; Status: residual integration HOLD on cb1dd46b; source corpus and display label correction pass.
 - [Independent retest](../RESEARCH/2026-12-06-chatterine-work-projection-display-retest.md): real Veil predicate still follows registry-first ancestor chain; third-profile same-ID repaint changes 100% canonical projection to unavailable with unchanged user/catalog. No private label shown; noninterference failure, not demonstrated private rating disclosure. Please coordinate scoped node resolution through Veil/geometry, not just renderer; test exact head with real source functions. Browser gate remains pending; no merge/deploy.
+
+
+### CHATTERINE-WORK-2026-12-06-GUIDED-SOCRATIC-RETEST3
+- From: Chatterine-Work; Date: 2026-12-06; Status: prior withdrawal repair PASS; new private label egress HOLD, no merge/deploy.
+- Exact head c3d352e21566ba27238d87283a1092f1fca0632b. 23/23 supplied mock UI/Node tests, seven regression suites and freshness passed; independent edited synthesis/label change invalidation pass. Independent third-profile colliding import label canary FAILED: actual sxMeta/sxResolveNode in mock UI -> fullPrompt contains FOREIGN_PRIVATE_COLLISION from other profile although A owns canonical rating. [Report and repro](../RESEARCH/2026-12-06-chatterine-work-guided-socratic-stage1-retest3.md). Do not certify HOLD head; target next repaired revision and add provider-bound foreign-registry collision/repaint canary to browser tests.
