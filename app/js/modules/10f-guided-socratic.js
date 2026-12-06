@@ -76,6 +76,67 @@
     return filtered;
   }
 
+  // Snapshot-dependency identity for one authorized material row. The
+  // whole row is the fingerprint: a label/value/class/key change is a
+  // scope change for anything generated from the old row, because
+  // generated text may encode any of it (paraphrases included).
+  function materialKey(m) {
+    return [m.topicId || "", m.label || "", m.value == null ? "" : m.value,
+      m.materialClass || "", m.snapshotKey || ""].join("\u0001");
+  }
+  function materialKeys(material) {
+    return (material || []).map(materialKey);
+  }
+  // Derived text (generated questions, syntheses) is stamped at
+  // generation with every authorized material row in its snapshot and
+  // every prior derived item in its prompt context: influence cannot
+  // be narrowed after the fact, so dependency is snapshot-wide.
+  // Unknown stamps (derived text predating dependency tracking) are
+  // treated as dependent whenever scope is withdrawn — fresh context
+  // over uncertain provenance.
+  function derivedDependsOn(item, withdrawnKeys, invalidIds) {
+    if (!item) return false;
+    var materialDeps = item.dependsOnMaterialKeys;
+    if (materialDeps === undefined && withdrawnKeys.length) return true;
+    if ((materialDeps || []).some(function (k) { return withdrawnKeys.indexOf(k) >= 0; })) return true;
+    return (item.dependsOnDerivedIds || []).some(function (id) { return invalidIds[id]; });
+  }
+  // Remove/invalidate every derived item dependent on withdrawn scope,
+  // transitively: a question generated with a now-invalid question or
+  // accepted synthesis in context falls with it, however it is worded.
+  // Participant-expressed turns are preserved. Already-sent provider
+  // data cannot be unreceived; this stops retransmission in future
+  // prompts and receipts.
+  function invalidateDerived(enc, withdrawnKeys) {
+    if (!withdrawnKeys.length) return 0;
+    var invalidIds = {}, removed = 0, changed = true;
+    while (changed) {
+      changed = false;
+      enc.syntheses.forEach(function (s) {
+        if (s.state !== "tentative" && s.state !== "accepted" && s.state !== "edited") return;
+        if (derivedDependsOn(s, withdrawnKeys, invalidIds)) {
+          s.state = "invalidated"; invalidIds[s.id] = true; removed += 1; changed = true;
+        }
+      });
+      enc.turns = enc.turns.filter(function (t) {
+        if (t.kind !== "question") return true;
+        if (derivedDependsOn(t, withdrawnKeys, invalidIds)) {
+          invalidIds[t.id] = true; removed += 1; changed = true; return false;
+        }
+        return true;
+      });
+    }
+    return removed;
+  }
+  // Defence in depth for prompt/receipt construction: stamped derived
+  // text travels only while its whole snapshot is still authorized.
+  function derivedStillAuthorized(enc, item) {
+    var deps = item.dependsOnMaterialKeys;
+    if (deps === undefined) return true; // pruned at withdrawal time
+    var current = materialKeys(enc.inquirySource === "map-led" ? enc.material : []);
+    return deps.every(function (k) { return current.indexOf(k) >= 0; });
+  }
+
   // S1 non-disclosure test: generated questions/syntheses must not name
   // excluded material. Returns the leaked labels (empty = pass).
   function checkNonDisclosure(text, excludedLabels) {
@@ -102,8 +163,8 @@
       questioner: opts.questioner && opts.questioner.name
         ? { name: String(opts.questioner.name), fictional: true, chosenBy: "participant" }
         : null,
-      material: filtered.authorized,
-      materialDigest: snapshotDigest(filtered.authorized),
+      material: source === "question-led" ? [] : filtered.authorized,
+      materialDigest: snapshotDigest(source === "question-led" ? [] : filtered.authorized),
       excludedLabels: filtered.excludedLabels,
       reviewRequired: false,
       status: "idle", // idle | active | yielded | closed
@@ -140,19 +201,33 @@
     var candidate = material ? filterMaterial(material, enc.participantId)
       : { authorized: enc.material, excludedLabels: enc.excludedLabels };
     if (source === "map-led" && !candidate.authorized.length) return { ok: false, reason: "no-authorized-material" };
-    enc.material = candidate.authorized;
-    enc.materialDigest = snapshotDigest(candidate.authorized);
+    // Question-led authorizes no map material, whatever was retained.
+    var nextMaterial = source === "question-led" ? [] : candidate.authorized;
+    var nextKeys = materialKeys(nextMaterial);
+    var withdrawnKeys = materialKeys(enc.material).filter(function (k) {
+      return nextKeys.indexOf(k) < 0;
+    });
+    enc.material = nextMaterial;
+    enc.materialDigest = snapshotDigest(nextMaterial);
     enc.excludedLabels = candidate.excludedLabels;
     enc.inquirySource = source;
-    recordEvent(enc, "inquiry-source-switch", { inquirySource: source });
+    // Scope withdrawal invalidates derived dialogue from the old
+    // snapshot (questions, accepted syntheses, transitive dependents)
+    // so Resume/manual switch can never retransmit withdrawn topics.
+    var dependentRemoved = invalidateDerived(enc, withdrawnKeys);
+    if (dependentRemoved) enc.reviewRequired = true;
+    recordEvent(enc, "inquiry-source-switch",
+      { inquirySource: source, dependentRemoved: dependentRemoved });
     enc.pendingRequest = null; // any in-flight reply is now stale (S6)
-    return { ok: true };
+    return { ok: true, dependentRemoved: dependentRemoved };
   }
 
   function buildPrompt(enc) {
     var answers = enc.turns.filter(function (t) { return t.kind === "answer"; }).length;
     var synthesisDue = answers > 0 && answers % 3 === 0 &&
-      !enc.syntheses.some(function (s) { return s.afterAnswers === answers; });
+      !enc.syntheses.some(function (s) {
+        return s.afterAnswers === answers && s.state !== "invalidated";
+      });
     var system = [
       "You are facilitating Guided Socratic inquiry. Illumination is primary; challenge serves discovery, never a default adversarial posture.",
       "Ask one thoughtful question at a time about assumptions, values, origins, distinctions and tensions. Reinforced conviction and unresolved questions are valid outcomes.",
@@ -173,12 +248,15 @@
       lines.push("No map material is authorized for this encounter; inquire from the participant's own words only.");
     }
     enc.turns.forEach(function (t) {
-      if (t.kind === "question") lines.push("Question: " + t.text);
+      if (t.kind === "question") {
+        if (derivedStillAuthorized(enc, t)) lines.push("Question: " + t.text);
+      }
       else if (t.kind === "answer") lines.push("Participant: " + t.text);
       else if (t.kind === "pass" || t.kind === "decline") lines.push("Participant passed on that question; do not infer a position from the pass.");
     });
     enc.syntheses.forEach(function (s) {
-      if (s.state === "accepted" || s.state === "edited") lines.push("Participant-accepted synthesis: " + s.text);
+      if ((s.state === "accepted" || s.state === "edited") && derivedStillAuthorized(enc, s))
+        lines.push("Participant-accepted synthesis: " + s.text);
     });
     return { systemPrompt: system, fullPrompt: lines.join("\n"), synthesisDue: synthesisDue };
   }
@@ -277,12 +355,23 @@
     enc.pendingRequest = null;
     var dependsOn = enc.turns.filter(function (t) { return t.kind === "answer"; })
       .map(function (t) { return t.id; });
+    // Snapshot dependencies: the authorized material and prior derived
+    // dialogue in this request's prompt context. Withdrawal of any of
+    // that scope later invalidates this reply's derived text.
+    var materialDeps = enc.inquirySource === "map-led" ? materialKeys(enc.material) : [];
+    var derivedDeps = enc.turns.filter(function (t) { return t.kind === "question"; })
+      .map(function (t) { return t.id; })
+      .concat(enc.syntheses
+        .filter(function (s) { return s.state === "accepted" || s.state === "edited"; })
+        .map(function (s) { return s.id; }));
     var synthesis = null;
     var m = text.match(/SYNTHESIS \(tentative, inferred\):\s*([\s\S]*?)(?:\n\s*\n|$)/);
     if (m) {
       synthesis = {
         id: nextId("synth"), text: m[1].trim(), state: "tentative",
         provenance: "inferred", dependsOnAnswerIds: dependsOn.slice(),
+        dependsOnMaterialKeys: materialDeps.slice(),
+        dependsOnDerivedIds: derivedDeps.slice(),
         afterAnswers: dependsOn.length
       };
       enc.syntheses.push(synthesis);
@@ -293,7 +382,9 @@
       turn = {
         id: nextId("turn"), kind: "question", text: text,
         provenance: enc.questioner ? "fictional-questioner:" + enc.questioner.name : "facilitator",
-        dependsOnAnswerIds: dependsOn.slice()
+        dependsOnAnswerIds: dependsOn.slice(),
+        dependsOnMaterialKeys: materialDeps.slice(),
+        dependsOnDerivedIds: derivedDeps.concat(synthesis ? [synthesis.id] : [])
       };
       enc.turns.push(turn);
     }
@@ -401,7 +492,9 @@
       delivery: enc.delivery, questioner: enc.questioner,
       turns: enc.turns.filter(function (t) { return t.kind === "answer"; })
         .map(function (t) { return { text: t.text, provenance: "expressed" }; }),
-      syntheses: enc.syntheses.filter(function (s) { return s.state === "accepted" || s.state === "edited"; })
+      syntheses: enc.syntheses.filter(function (s) {
+        return (s.state === "accepted" || s.state === "edited") && derivedStillAuthorized(enc, s);
+      })
         .map(function (s) { return { text: s.text, provenance: s.provenance, state: s.state }; }),
       events: enc.events.map(function (e) { return e.type; })
     };
@@ -582,17 +675,20 @@
         return "Active profile changed; encounter closed." + sent;
       }
       if (live.authorizedDigest !== api.snapshotDigest(encounter.material)) {
-        var snap = live.snapshot;
+        var snap = live.snapshot, switched = null;
         if (encounter.inquirySource === "map-led" &&
             api.authorizedSnapshot(snap.material, encounter.participantId).authorized.length) {
-          api.switchInquirySource(encounter, "map-led", snap.material);
+          switched = api.switchInquirySource(encounter, "map-led", snap.material);
         } else if (encounter.inquirySource === "map-led") {
-          api.switchInquirySource(encounter, "question-led", []);
+          switched = api.switchInquirySource(encounter, "question-led", []);
           var radio = panel.querySelector('input[name="gsSource"][value="question-led"]');
           if (radio) radio.checked = true;
         }
         api.requireReview(encounter, "authorized-scope-changed");
-        return "Authorized scope changed; request invalidated." + sent + " Review, then Resume to retry.";
+        var pruned = switched && switched.dependentRemoved
+          ? " Dependent dialogue removed from future prompts." : "";
+        return "Authorized scope changed; request invalidated." + sent + pruned +
+          " Review, then Resume to retry.";
       }
       api.requireReview(encounter, "provider-model-or-visibility-changed");
       return "Provider, model or panel visibility changed; request invalidated." + sent + " Review, then Resume to retry.";
