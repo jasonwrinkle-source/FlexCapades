@@ -4,7 +4,7 @@
                     const rec = ft[Mt], ids = rec && "group" === rec.kind && Array.isArray(rec.sourceIds) ? rec.sourceIds.filter(id => vt[id]) : [];
                     if (ids.length) return ids.map(id => [ vt[id], Qe[id], id, at[id] ]);
                     const profs = rec && "group" === rec.kind && Array.isArray(rec.sourceProfiles) ? rec.sourceProfiles.filter(p => p) : [];
-                    return profs.length ? profs.map(p => [ p.ratings, p.annotations, p.id, p.importedChildren ]) : [ [ vt[Mt], Qe[Mt], Mt, at[Mt] ] ];
+                    return profs.length ? profs.map(p => [ p.ratings, p.annotations, p.id, p.importedChildren || {} ]) : [ [ vt[Mt], Qe[Mt], Mt, at[Mt] ] ];
                 })(), hbRated = id => hbSrc.some(([r, a, pid, kids]) => null !== sxScoreTopicForVeil(id, r, a, pid, kids)), hbCtx = hbSrc.some(([r, a, pid, kids]) => {
                     const ks = new Set([ ...Object.keys(r || {}), ...Object.keys(a || {}) ]);
                     for (const k of ks) if (null !== sxScoreTopicForVeil(k, r, a, pid, kids)) return !0;
