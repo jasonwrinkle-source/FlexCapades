@@ -30,3 +30,23 @@ Success is finding more worth discovering in one another, not subject coverage. 
 The Capades Companion is the approved documentation identity across the family, replacing the narrow Sync Manual title. Use The FlexCapades Companion for platform edition and corresponding skin-specific Capades Companion titles. Exact existing skin brand spelling should be preserved. Suggested subtitle (not separately approved): A guide to exploring yourself, others, and the possibilities between you.
 
 Design/naming decisions only; no implementation, public rename, merge or deployment authorized by this entry. D031 release remediation remains first.
+
+
+## Owner-approved Socratic creative specification — 2026-12-05
+
+Illumination is primary; challenge serves discovery when useful, not as a default adversarial posture. Inquiry makes thinking more visible to the participant, not necessarily less certain. Explore origins, values, circumstances, distinctions and relationships; reinforced conviction and unresolved questions are valid outcomes.
+
+Guided Socratic defaults to map-led inquiry: authorized ratings may suggest relationships, exceptions, competing values or intriguing patterns. Question-led inquiry remains an alternative, with lower initial investment. Do not announce a presumed diagnosis or relationship before inquiry; let the participant discover, revise or disconfirm it through questions. The map provides a reason to ask, not a reason to presume the answer.
+
+Rotating Ensemble characters act as participating questioners. Their canonical convictions and interests inform curiosity, not the required destination. They may share their own perspectives when useful to inquiry, without turning it into debate or compulsory reciprocity. Preserve fictional provenance and custodian review.
+
+Playing Socrates reverses the questioning role. Offer promising avenues of inquiry and make the character's authorized hypermap available on demand; neither requires a separate mode/configuration choice. Character answers remain grounded in established canon and acknowledge uncertainty. Human answers must never be invented. Offer possibilities when useful rather than requiring choices before their significance is understood.
+
+### Socratic arc (movements, not timed stages)
+1. Invitation: intriguing question, preferably map-informed.
+2. Inquiry: responsive exploration of the foundations of a perspective.
+3. Illumination: periodically offer tentative synthesis of emerging connections, distinctions or tensions; invite correction and elaboration, then adapt further inquiry. Do not interpret every answer or postpone all synthesis to the end.
+4. Reflection: bring together what became clearer, without requiring position change or surprise psychological assessment.
+5. Continuation: optional Discovery Receipt including qualitative insights even without rating changes, and explicit recommendations for subsequent experiences grounded in authorized maps and actual inquiry. Cross-experience recommendations are encouraged (e.g. Internal Indaba, Story Embodiment, Fireside) when appropriate.
+
+The participant remains principal author of their discoveries. Guided inquiry and Playing Socrates share this purpose, with distinct roles. Preserve scope, refusal, Veil, provenance, quiet capture and participant review. Design only; D031 remains first. No implementation, merge or deployment authorized.
