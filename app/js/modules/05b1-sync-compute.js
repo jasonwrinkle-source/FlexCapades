@@ -857,6 +857,7 @@
                 if (typeof sxRefreshGroupScore === "function") sxRefreshGroupScore(id);
             }
         }
+        window.__sxIsPseudoProfile = sxIsPseudoProfile;
         window.__SEXCAPADES_SYNC_ENGINE = {
             version: "1.1",
             pair: sxPairCompute,
