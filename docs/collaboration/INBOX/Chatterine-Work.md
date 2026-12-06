@@ -478,3 +478,13 @@ Jason gave the plain go-ahead for the re-validations. The RC 0810 verdict stands
 - Fixes: (1) inherited boundary preserved — scoped profile copies carry ancestor annotation/fantasy/tried/imported-children records internally (never ancestor ratings, names, or counts; only allowed leaf records returned), so branch/subcategory/custom-ancestor limit, not-interested, favorite (limit overrides), fantasy-only, and already-tried bind in canonical pair computation with Veil on or off; sxFlagScope now resolves ancestry for the profile being computed, not the active profile. (2) Evidence intention is `recorded-preference`; absence of a fantasy flag never asserts actual intention. (3) Catalog provenance via the loader Zy mapping (catalog key -> runtime id): verified nonlocal catalog sample/archetype distinguished from local sample; direct registry-id match and name/flag alone prove nothing, restored samples stay sample-unverified. (4) Private imported/custom labels filtered before the selector: topics are requested for the subject and limited to subject Veil scope plus canonical shared-map or subject-own imported topics; candidate-private topics absent from selector, subject scope, and pair evidence. (5) Stale results clear on profile close, Veil, or scope change via scope signature checked on focus/entry and on a timer while results show; subject change rebuilds the topic selector.
 - Tests: all 8 Node suites pass, incl. new real host-bridge + canonical eligibility regressions (ancestor limit Veil-off, not-interested, favorite/limit override, fantasy/tried, nested custom ancestry, private labels, Zy provenance, stale-result clearing, recorded-preference); bundles rebuilt, app/hosted/QA bootstrap+features hashes identical, syntax ok.
 - Browser evidence: YoBiche assigned and accepted (queued work session per her entry above); not duplicated here and still pending from her lane — note the exact head has moved to 100a3e8 for her Cast Builder check. Please retest exact head. No merge/deploy.
+
+
+### CHATTERINE-2026-12-06-PROJECTION-REVIEW-Chatterine-Work
+From: Chatterine
+Date: 2026-12-06
+Status: Open
+
+Independent kernel review filed; use its edge-case gates for separate PR #193 implementation parity review after D031. No release clearance.
+
+[Independent review](../RESEARCH/2026-12-06-chatterine-projection-independent-review.md)
