@@ -6015,7 +6015,11 @@ __sxInit(function initSceneSetterAi() {
     var authorized = [], excluded = [];
     (items || []).forEach(function (item) {
       if (!item) return;
-      var ok = item.authorized === true && ALLOWED_MATERIAL_CLASSES.indexOf(item.materialClass) >= 0 && !item.veilExcluded;
+      // Derived group/imported ratings are never the participant's own
+      // material, whatever class the caller claims for them.
+      var derived = item.derived === true || item.groupDerived === true || item.imported === true ||
+        (item.provenance && !/^(own|expressed|participant)/.test(String(item.provenance)));
+      var ok = !derived && item.authorized === true && ALLOWED_MATERIAL_CLASSES.indexOf(item.materialClass) >= 0 && !item.veilExcluded;
       if (ok) authorized.push({ topicId: item.topicId || null, label: String(item.label || item.topicId || ""), value: item.value == null ? null : item.value, materialClass: item.materialClass });
       else if (item.label) excluded.push(String(item.label));
     });
@@ -6078,12 +6082,14 @@ __sxInit(function initSceneSetterAi() {
   function switchInquirySource(enc, source, material) {
     if (enc.status === "closed") return { ok: false, reason: "closed" };
     if (source !== "map-led" && source !== "question-led") return { ok: false, reason: "bad-source" };
-    if (material) {
-      var filtered = filterMaterial(material);
-      enc.material = filtered.authorized;
-      enc.excludedLabels = filtered.excludedLabels;
-    }
-    if (source === "map-led" && !enc.material.length) return { ok: false, reason: "no-authorized-material" };
+    // Atomic: validate the proposed state before committing anything, so
+    // a failed switch leaves material, revision and any pending request
+    // exactly as they were (its reply stays bound to the real context).
+    var candidate = material ? filterMaterial(material)
+      : { authorized: enc.material, excludedLabels: enc.excludedLabels };
+    if (source === "map-led" && !candidate.authorized.length) return { ok: false, reason: "no-authorized-material" };
+    enc.material = candidate.authorized;
+    enc.excludedLabels = candidate.excludedLabels;
     enc.inquirySource = source;
     recordEvent(enc, "inquiry-source-switch", { inquirySource: source });
     enc.pendingRequest = null; // any in-flight reply is now stale (S6)
@@ -6127,8 +6133,20 @@ __sxInit(function initSceneSetterAi() {
   // S6 stale-reply binding: a provider reply is accepted only for the exact
   // pending request, at the current revision, with a matching prompt digest,
   // while the encounter is active.
+  // A request is current only while its encounter is active at the same
+  // revision with that exact request still pending. The UI rechecks this
+  // after key resolution and before sending, so Close/yield/retract
+  // during a pending key can never produce a provider call.
+  function isRequestCurrent(enc, request) {
+    return !!(enc && request && enc.status === "active" && enc.pendingRequest &&
+      enc.pendingRequest.id === request.id &&
+      enc.pendingRequest.revision === request.revision &&
+      enc.pendingRequest.digest === request.digest &&
+      enc.revision === request.revision);
+  }
+
   function beginRequest(enc) {
-    if (enc.status !== "active") return null;
+    if (enc.status !== "active" || enc.pendingRequest) return null;
     var prompt = buildPrompt(enc);
     enc.pendingRequest = {
       id: nextId("req"), revision: enc.revision,
@@ -6149,13 +6167,15 @@ __sxInit(function initSceneSetterAi() {
     var leaks = checkNonDisclosure(text, enc.excludedLabels);
     if (leaks.length) return { ok: false, reason: "non-disclosure", leaks: leaks };
     enc.pendingRequest = null;
+    var dependsOn = enc.turns.filter(function (t) { return t.kind === "answer"; })
+      .map(function (t) { return t.id; });
     var synthesis = null;
     var m = text.match(/SYNTHESIS \(tentative, inferred\):\s*([\s\S]*?)(?:\n\s*\n|$)/);
     if (m) {
       synthesis = {
         id: nextId("synth"), text: m[1].trim(), state: "tentative",
-        provenance: "inferred",
-        afterAnswers: enc.turns.filter(function (t) { return t.kind === "answer"; }).length
+        provenance: "inferred", dependsOnAnswerIds: dependsOn.slice(),
+        afterAnswers: dependsOn.length
       };
       enc.syntheses.push(synthesis);
       text = text.replace(m[0], "").trim();
@@ -6164,7 +6184,8 @@ __sxInit(function initSceneSetterAi() {
     if (text) {
       turn = {
         id: nextId("turn"), kind: "question", text: text,
-        provenance: enc.questioner ? "fictional-questioner:" + enc.questioner.name : "facilitator"
+        provenance: enc.questioner ? "fictional-questioner:" + enc.questioner.name : "facilitator",
+        dependsOnAnswerIds: dependsOn.slice()
       };
       enc.turns.push(turn);
     }
@@ -6177,6 +6198,7 @@ __sxInit(function initSceneSetterAi() {
     if (!clean) return { ok: false, reason: "empty" };
     var turn = { id: nextId("turn"), kind: "answer", text: clean, provenance: "expressed" };
     enc.turns.push(turn);
+    enc.pendingRequest = null;
     recordEvent(enc, "answer", { turnId: turn.id });
     return { ok: true, turn: turn };
   }
@@ -6186,6 +6208,7 @@ __sxInit(function initSceneSetterAi() {
     if (enc.status !== "active") return { ok: false, reason: "not-active" };
     var turn = { id: nextId("turn"), kind: kind === "decline" ? "decline" : "pass", text: "", provenance: "expressed" };
     enc.turns.push(turn);
+    enc.pendingRequest = null;
     recordEvent(enc, turn.kind, { turnId: turn.id });
     return { ok: true, turn: turn };
   }
@@ -6193,7 +6216,22 @@ __sxInit(function initSceneSetterAi() {
   function retract(enc, turnId) {
     var idx = enc.turns.findIndex(function (t) { return t.id === turnId && t.kind === "answer"; });
     if (idx < 0) return { ok: false, reason: "not-found" };
+    var removedText = String(enc.turns[idx].text || "").toLowerCase();
     enc.turns.splice(idx, 1);
+    // Derived material falls with its source: any synthesis built on the
+    // retracted answer is invalidated (never prompt/receipt again), and
+    // follow-up questions quoting it are dropped. Already-sent provider
+    // data cannot be unreceived; this stops retransmission.
+    enc.syntheses.forEach(function (s) {
+      var depends = (s.dependsOnAnswerIds || []).indexOf(turnId) >= 0 ||
+        (removedText && s.text.toLowerCase().indexOf(removedText) >= 0);
+      if (depends && s.state !== "rejected") s.state = "invalidated";
+    });
+    enc.turns = enc.turns.filter(function (t) {
+      if (t.kind !== "question") return true;
+      var depends = (t.dependsOnAnswerIds || []).indexOf(turnId) >= 0;
+      return !(depends && removedText && t.text.toLowerCase().indexOf(removedText) >= 0);
+    });
     enc.pendingRequest = null;
     recordEvent(enc, "retract", { turnId: turnId });
     return { ok: true };
@@ -6204,6 +6242,7 @@ __sxInit(function initSceneSetterAi() {
   function yieldEncounter(enc) {
     if (enc.status !== "active") return { ok: false, reason: "not-active" };
     enc.status = "yielded";
+    enc.pendingRequest = null;
     recordEvent(enc, "yield", null);
     return { ok: true };
   }
@@ -6233,6 +6272,7 @@ __sxInit(function initSceneSetterAi() {
       s.text = clean; s.state = "edited"; s.provenance = "participant-edited";
     } else if (action === "reject") s.state = "rejected";
     else return { ok: false, reason: "bad-action" };
+    enc.pendingRequest = null;
     recordEvent(enc, "synthesis-" + s.state, { synthesisId: s.id });
     return { ok: true, synthesis: s };
   }
@@ -6241,6 +6281,7 @@ __sxInit(function initSceneSetterAi() {
   // synthesis only; tentative and rejected synthesis never travel (S5/S8).
   function buildReceipt(enc) {
     return {
+      id: enc.id, revision: enc.revision,
       experience: enc.experience, role: enc.role, inquirySource: enc.inquirySource,
       delivery: enc.delivery, questioner: enc.questioner,
       turns: enc.turns.filter(function (t) { return t.kind === "answer"; })
@@ -6256,6 +6297,7 @@ __sxInit(function initSceneSetterAi() {
     filterMaterial: filterMaterial, checkNonDisclosure: checkNonDisclosure,
     createEncounter: createEncounter, start: start,
     switchInquirySource: switchInquirySource, buildPrompt: buildPrompt,
+    isRequestCurrent: isRequestCurrent,
     beginRequest: beginRequest, acceptProviderReply: acceptProviderReply,
     answer: answer, pass: pass, retract: retract,
     yieldEncounter: yieldEncounter, resume: resume, close: close,
@@ -6271,20 +6313,24 @@ __sxInit(function initSceneSetterAi() {
     if (!state || typeof state.getActiveProfileId !== "function") return [];
     var id = state.getActiveProfileId();
     if (!id) return [];
+    // A pair/group profile's ratings are derived from its sources; it is
+    // not a human subject and its ratings are never own material.
+    var comparisons = typeof state.getComparisons === "function" ? state.getComparisons(id) : null;
+    if (comparisons && comparisons.kind === "group") return [];
     var ratings = state.getRatings(id) || {};
     var veilEnabled = typeof state.getVeilEnabled === "function" ? !!state.getVeilEnabled(id) : false;
-    var veil = typeof state.getVeils === "function" ? Number(state.getVeils(id)) : NaN;
-    var threshold = Number.isFinite(veil) ? Math.max(0, Math.min(100, veil)) : 0;
     return Object.keys(ratings).map(function (topicId) {
-      var raw = ratings[topicId];
-      var value = typeof raw === "number" ? raw
-        : raw && typeof raw === "object" && Number.isFinite(Number(raw.intensity)) ? Number(raw.intensity) : null;
+      var meta = typeof window.__sxMeta === "function" ? window.__sxMeta(topicId) : null;
+      if (!meta || !meta.label) return null; // eligible, readable labels only
+      var passes = typeof window.__sxTopicPassesVeil === "function"
+        ? !!window.__sxTopicPassesVeil(topicId, id)
+        : !veilEnabled; // fail closed when canonical Veil is unavailable
       return {
-        topicId: topicId, label: topicId, value: value,
-        materialClass: "own-rating", authorized: true,
-        veilExcluded: veilEnabled && (value === null || value < threshold)
+        topicId: topicId, label: String(meta.label), value: null,
+        materialClass: "own-rating", authorized: true, provenance: "own",
+        veilExcluded: veilEnabled && !passes
       };
-    });
+    }).filter(Boolean);
   }
 
   function initUi() {
@@ -6301,6 +6347,8 @@ __sxInit(function initSceneSetterAi() {
       '<div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;">' +
       '<button type="button" class="action-btn" id="gsStart">Begin</button>' +
       '<button type="button" class="action-btn" id="gsPass">Pass</button>' +
+      '<button type="button" class="action-btn" id="gsDecline">Decline</button>' +
+      '<button type="button" class="action-btn" id="gsRetract">Retract last answer</button>' +
       '<button type="button" class="action-btn" id="gsYield">Yield</button>' +
       '<button type="button" class="action-btn" id="gsResume">Resume</button>' +
       '<button type="button" class="action-btn" id="gsClose">Close</button></div>' +
@@ -6316,7 +6364,7 @@ __sxInit(function initSceneSetterAi() {
     function render() {
       if (!enc) return;
       $("gsTranscript").textContent = enc.turns.map(function (t) {
-        return t.kind === "question" ? "Q: " + t.text
+        return t.kind === "question" ? (enc.questioner ? enc.questioner.name + " (fictional): " : "Q: ") + t.text
           : t.kind === "answer" ? "You: " + t.text : "(passed)";
       }).join("\n\n");
       var pending = enc.syntheses.find(function (s) { return s.state === "tentative"; });
@@ -6325,42 +6373,76 @@ __sxInit(function initSceneSetterAi() {
         var span = document.createElement("span");
         span.textContent = "Tentative synthesis (inferred, not yet yours): " + pending.text + " ";
         $("gsSynthesis").appendChild(span);
-        [["Accept", "accept"], ["Reject", "reject"]].forEach(function (pair) {
+        [["Accept", "accept"], ["Edit", "edit"], ["Reject", "reject"]].forEach(function (pair) {
           var btn = document.createElement("button");
           btn.type = "button"; btn.className = "action-btn"; btn.textContent = pair[0];
           btn.addEventListener("click", function () {
-            api.resolveSynthesis(enc, pending.id, pair[1]); render();
+            if (pair[1] === "edit") {
+              var edited = window.prompt("Edit the tentative synthesis in your own words:", pending.text);
+              if (edited != null) api.resolveSynthesis(enc, pending.id, "edit", edited);
+            } else api.resolveSynthesis(enc, pending.id, pair[1]);
+            render();
           });
           $("gsSynthesis").appendChild(btn);
         });
       }
       $("gsStatus").textContent = enc.status + " · " + enc.inquirySource + " · revision " + enc.revision;
     }
+    var abortController = null;
+    function abortPending() {
+      if (abortController) { abortController.abort(); abortController = null; }
+    }
     async function askNext() {
-      var begun = api.beginRequest(enc);
+      var encounter = enc; // capture, never the mutable panel global
+      if (!encounter) return;
+      var begun = api.beginRequest(encounter);
       if (!begun) { render(); return; }
       var core = window.__sxAiByokCore;
-      if (!core) { $("gsStatus").textContent = "AI provider core unavailable."; return; }
+      var notice = null;
+      if (!core) { encounter.pendingRequest = null; notice = "AI provider core unavailable."; render(); $("gsStatus").textContent = notice; return; }
       var provider = core.getActiveProvider(document.getElementById("scribeAiProvider"));
       var modelEl = document.getElementById("scribeGeminiModel");
+      abortController = typeof AbortController !== "undefined" ? new AbortController() : null;
       try {
         var apiKey = await core.resolveApiKey(null, provider);
+        // Egress gate: Close/yield/retract/switch during the pending key
+        // invalidates the request; nothing is sent for a stale encounter.
+        if (enc !== encounter || !api.isRequestCurrent(encounter, begun.request)) return;
+        if (!apiKey) { encounter.pendingRequest = null; notice = "No AI key available."; return; }
         var result = await core.streamTextGeneration({
           provider: provider, apiKey: apiKey, model: modelEl && modelEl.value,
           systemPrompt: begun.prompt.systemPrompt, fullPrompt: begun.prompt.fullPrompt,
-          temperature: 0.6, maxTokens: 800, logPrefix: "Guided Socratic"
+          temperature: 0.6, maxTokens: 800, logPrefix: "Guided Socratic",
+          signal: abortController && abortController.signal
         });
-        var accepted = api.acceptProviderReply(enc, {
+        if (enc !== encounter || !api.isRequestCurrent(encounter, begun.request)) return;
+        var accepted = api.acceptProviderReply(encounter, {
           requestId: begun.request.id, revision: begun.request.revision,
           digest: begun.request.digest, text: result && result.totalText
         });
-        if (!accepted.ok) $("gsStatus").textContent = "Reply not accepted (" + accepted.reason + ").";
+        if (!accepted.ok) notice = "Reply not accepted (" + accepted.reason + ").";
       } catch (err) {
-        $("gsStatus").textContent = "Generation failed: " + (err && err.message ? err.message : err);
+        if (!(abortController && abortController.signal.aborted))
+          notice = "Generation failed: " + (err && err.message ? err.message : err);
+      } finally {
+        abortController = null;
+        render();
+        if (notice) $("gsStatus").textContent = notice;
       }
-      render();
     }
+    panel.querySelectorAll('input[name="gsSource"]').forEach(function (radio) {
+      radio.addEventListener("change", function () {
+        if (!enc || enc.status === "closed" || enc.status === "idle") return;
+        var r = api.switchInquirySource(enc, radio.value,
+          radio.value === "map-led" ? collectMaterial() : undefined);
+        if (!r.ok) {
+          panel.querySelector('input[name="gsSource"][value="' + enc.inquirySource + '"]').checked = true;
+          render(); $("gsStatus").textContent = "Source switch refused (" + r.reason + "); nothing changed.";
+        } else { abortPending(); render(); askNext(); }
+      });
+    });
     $("gsStart").addEventListener("click", function () {
+      abortPending();
       var source = (panel.querySelector('input[name="gsSource"]:checked') || {}).value || "map-led";
       var name = $("gsQuestioner").value.trim();
       enc = api.createEncounter({
@@ -6373,12 +6455,18 @@ __sxInit(function initSceneSetterAi() {
     $("gsAnswerBtn").addEventListener("click", function () {
       if (!enc) return;
       var r = api.answer(enc, $("gsAnswer").value);
-      if (r.ok) { $("gsAnswer").value = ""; render(); askNext(); }
+      if (r.ok) { abortPending(); $("gsAnswer").value = ""; render(); askNext(); }
     });
-    $("gsPass").addEventListener("click", function () { if (enc && api.pass(enc).ok) { render(); askNext(); } });
-    $("gsYield").addEventListener("click", function () { if (enc) { api.yieldEncounter(enc); render(); } });
+    $("gsPass").addEventListener("click", function () { if (enc && api.pass(enc).ok) { abortPending(); render(); askNext(); } });
+    $("gsDecline").addEventListener("click", function () { if (enc && api.pass(enc, "decline").ok) { abortPending(); render(); askNext(); } });
+    $("gsRetract").addEventListener("click", function () {
+      if (!enc) return;
+      var last = enc.turns.filter(function (t) { return t.kind === "answer"; }).at(-1);
+      if (last && api.retract(enc, last.id).ok) { abortPending(); render(); }
+    });
+    $("gsYield").addEventListener("click", function () { if (enc) { abortPending(); api.yieldEncounter(enc); render(); } });
     $("gsResume").addEventListener("click", function () { if (enc && api.resume(enc).ok) { render(); askNext(); } });
-    $("gsClose").addEventListener("click", function () { if (enc) { api.close(enc); render(); } });
+    $("gsClose").addEventListener("click", function () { if (enc) { abortPending(); api.close(enc); render(); } });
   }
 
   if (typeof window.__sxInit === "function") window.__sxInit(initUi);

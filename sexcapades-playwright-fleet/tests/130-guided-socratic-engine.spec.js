@@ -94,3 +94,58 @@ test("S6: retraction removes answer and stales pending reply; close is terminal"
   gs.close(enc);
   expect(gs.answer(enc, "x").ok).toBe(false);
 });
+
+test("HOLD-1: Close during pending key invalidates request before any send", () => {
+  const enc = gs.createEncounter({ material: material() });
+  gs.start(enc);
+  const begun = gs.beginRequest(enc);
+  expect(gs.isRequestCurrent(enc, begun.request)).toBe(true);
+  gs.close(enc); // key resolves after this: UI egress gate must refuse
+  expect(gs.isRequestCurrent(enc, begun.request)).toBe(false);
+  expect(gs.beginRequest(enc)).toBeNull();
+});
+
+test("HOLD-2: derived group/imported ratings are never own material", () => {
+  const enc = gs.createEncounter({ material: [
+    { topicId: "g1", label: "GroupSecret", value: 90, materialClass: "own-rating", authorized: true, derived: true },
+    { topicId: "g2", label: "ImportedSecret", value: 90, materialClass: "own-rating", authorized: true, provenance: "group" },
+    { topicId: "g3", label: "Imported2", value: 90, materialClass: "explicit-topic", authorized: true, imported: true },
+  ]});
+  expect(enc.material).toEqual([]);
+  expect(enc.inquirySource).toBe("question-led");
+  expect(gs.buildPrompt(enc).fullPrompt).not.toContain("GroupSecret");
+});
+
+test("HOLD-3: retracted answer invalidates derived synthesis in prompt and receipt", () => {
+  const enc = gs.createEncounter({ material: [] });
+  gs.start(enc);
+  expect(reply(enc, "What matters?").ok).toBe(true);
+  const a = gs.answer(enc, "RETRACTED SECRET");
+  gs.answer(enc, "Second.");
+  gs.answer(enc, "Third.");
+  const r = reply(enc, "SYNTHESIS (tentative, inferred): RETRACTED SECRET shapes this.\n\nNext?");
+  expect(r.ok).toBe(true);
+  gs.resolveSynthesis(enc, r.synthesis.id, "accept");
+  expect(gs.buildReceipt(enc).syntheses.length).toBe(1);
+  expect(gs.retract(enc, a.turn.id).ok).toBe(true);
+  expect(r.synthesis.state).toBe("invalidated");
+  expect(gs.buildPrompt(enc).fullPrompt).not.toContain("RETRACTED SECRET");
+  expect(JSON.stringify(gs.buildReceipt(enc))).not.toContain("RETRACTED SECRET");
+});
+
+test("HOLD-4: failed map-led switch is atomic; pending reply stays bound", () => {
+  const enc = gs.createEncounter({ material: material() });
+  gs.start(enc);
+  const begun = gs.beginRequest(enc);
+  const rev = enc.revision, before = enc.material.map((m) => m.label);
+  const r = gs.switchInquirySource(enc, "map-led", []);
+  expect(r.ok).toBe(false);
+  expect(enc.material.map((m) => m.label)).toEqual(before);
+  expect(enc.revision).toBe(rev);
+  expect(gs.isRequestCurrent(enc, begun.request)).toBe(true);
+  const accepted = gs.acceptProviderReply(enc, {
+    requestId: begun.request.id, revision: begun.request.revision,
+    digest: begun.request.digest, text: "Still valid?",
+  });
+  expect(accepted.ok).toBe(true);
+});
