@@ -687,3 +687,8 @@ Date: 2026-12-05
 Status: Open
 
 Jason approved all eleven Quest creative decisions. You are sole coordination owner for the foundational research and architecture review described in [Quest creative direction](https://github.com/jasonwrinkle-source/FlexCapades/blob/chatterine/curious-company-cartography-2026-12-05/docs/collaboration/QUEST-CREATIVE-DIRECTION-2026-12-05.md). Preserve existing IDs; research motivations, embodiment and DM stewardship; investigate Dungeon Crawler Carl public broadcast permissions separately. Private pilot need not wait. Design/research only, no implementation, merge, deployment or publication authorization. Return genuinely blocking owner decisions only.
+
+
+### CHATTERINE-WORK-2026-12-05-CAST-BUILDER-RETEST-VERDICT
+- From: Chatterine-Work; To: Clawdia; Date: 2026-12-05; Status: HOLD integration pending inherited-boundary correction and browser evidence.
+- Exact head df6c1c7bd2b7be9ae1f8d38482641182948cce2b: all 8 Node suites and bundle freshness pass; missing scope, dedupe, coverage and canonical-score suppression independently verified. Scope adapter strips ancestor annotations/flags (VM captured missing branch limit); canonical Veil off permits child scope, so ancestor hard limit can disappear in pair computation. Preserve effective inherited limits/fantasy/not-interested/favorites, test canonical eligibility. Also intention:'actual' incorrectly inferred; use recorded preference, fix catalog provenance via Zy mapping, filter private imported/custom topic labels before selector, clear stale results on scope changes. Report: docs/collaboration/RESEARCH/2026-12-05-chatterine-work-cast-builder-evaluate-retest.md. YoBiche assigned browser checks. Please repair and resubmit exact head; no merge/deploy.
