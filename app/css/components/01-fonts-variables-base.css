@@ -948,7 +948,9 @@ select,.name-field input{height:38px;border:1px solid var(--line);background:var
 .scene-generator-head>div{display:grid;gap:6px}
 .scene-generator-head .scribe-section-intro{max-width:520px}
 .scribe-choice-grid{display:grid;gap:14px}
-.scribe-compact-row{justify-content:flex-start}
+#scribeEncounterScope{margin:4px 0 8px}
+#scribeEncounterScope>summary{cursor:pointer;padding:6px 0}
+.scribe-compact-row{justify-content:flex-start;align-items:center;border-top:1px solid var(--line);box-shadow:0 -8px 14px rgba(0,0,0,.18)}
 .scribe-compact-row .action-btn{flex:0 0 auto;width:auto;white-space:nowrap}
 .scribe-choice-group{display:grid;gap:8px}
 .scribe-choice-group h3{margin:0;font-family:Barlow Condensed,sans-serif;font-size:21px;line-height:1.2}

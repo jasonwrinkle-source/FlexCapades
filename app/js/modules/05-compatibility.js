@@ -139,10 +139,17 @@
             if (!scope && l) {
                 scope = document.createElement("details"); scope.id = "scribeEncounterScope";
                 const summary = document.createElement("summary"); summary.textContent = "Choose specific topics (optional)";
-                scope.append(summary); l.insertAdjacentElement("beforebegin", scope);
+                scope.append(summary);
+                // Keep the disclosure in normal flow above the sticky
+                // action row: inserted before the Prompt button it became
+                // a flex item inside that row and floated over the Scribe
+                // controls beneath it while scrolling (owner report
+                // 2026-12-06).
+                (l.closest(".action-row") || l).insertAdjacentElement("beforebegin", scope);
                 scope.addEventListener("toggle", () => { if (scope.open) sxRefreshScribeScope(); });
                 document.querySelectorAll('input[name="scribeOperation"]').forEach(r => r.addEventListener("change", () => { if (scope.open) sxRefreshScribeScope(); }));
             }
+            if (scope && l && scope.parentElement === l.closest(".action-row")) l.closest(".action-row").insertAdjacentElement("beforebegin", scope);
             if (scope) { scope.hidden = !sxScribeIsDiscussion() || Boolean(handoff); scope.open = false; scope.querySelectorAll("label,p").forEach(x=>x.remove()); }
             const opHelpEl = e.byId("scribeOperationHelp");
             opHelpEl && (opHelpEl.textContent = sxOperationExpectationText(scribeOperation, t.length));
