@@ -29,8 +29,9 @@ Parts, in document order:
                        stays after those scripts. Do not reorder 09-tail
                        ahead of them.
 
-Gate, guide, quickstart, and flyer are also mirrored between app/ and
-site-tree/public_html/hosted/, along with their asset folders
+Gate, companion (the Capades Companion manual; guide.html is its
+legacy redirect stub), quickstart, and flyer are also mirrored between
+app/ and site-tree/public_html/hosted/, along with their asset folders
 (gate-assets, guide-assets, quickstart-assets).
 """
 import os
@@ -114,7 +115,7 @@ def rewrite_one(root, src_rel, dst_rel, old, new, label):
 def sync_companion_pages(root):
     pages = [
         ("gate.html", "gate-assets"),
-        ("guide.html", "guide-assets"),
+        ("companion.html", "guide-assets"),
         ("quickstart.html", "quickstart-assets"),
         ("flyer.html", None),
     ]
@@ -164,11 +165,17 @@ def build():
     )
     rewrite_one(
         root,
-        os.path.join("app", "guide.html"),
-        os.path.join("site-tree", "public_html", "hosted", "guide.html"),
+        os.path.join("app", "companion.html"),
+        os.path.join("site-tree", "public_html", "hosted", "companion.html"),
         b'src="js/docs-skin.js"',
         b'src="/hosted/js/docs-skin.js"',
-        "guide",
+        "companion",
+    )
+    # Legacy route stub: guide.html redirects to companion.html.
+    with open(os.path.join(root, "app", "guide.html"), "rb") as fh:
+        stub = fh.read()
+    write_if_changed(
+        os.path.join(root, "site-tree", "public_html", "hosted", "guide.html"), stub
     )
     sync_companion_pages(root)
     return 0
