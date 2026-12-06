@@ -104,7 +104,8 @@ parts = [
     "10b-ai-byok-core.js",
     "10c-scribe-story-gen.js",
     "10d-scribe-tts-narration.js",
-    "10e-setter-ai-byok.js"
+    "10e-setter-ai-byok.js",
+    "10f-guided-socratic.js"
 ]
 
 import hashlib
@@ -179,6 +180,7 @@ FEATURE_PARTS = {
     "10c-scribe-story-gen.js",
     "10d-scribe-tts-narration.js",
     "10e-setter-ai-byok.js",
+    "10f-guided-socratic.js",
 }
 
 
