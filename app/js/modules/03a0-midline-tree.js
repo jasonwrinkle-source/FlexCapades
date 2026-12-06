@@ -2,12 +2,12 @@
                 const e = sxIsVeilEnabled(), t = t => $n ? $n.has(t) : !e || sxTopicPassesVeil(t, Mt), n = Lt ? sxCollectComparedImports().find(e => e.id === Lt) : null, i = Lt && (sxNodeRegistry[Lt] || sxNodeById(Lt) || n), a = i && i.parentId;
                 const hbSrc = (() => {
                     const rec = ft[Mt], ids = rec && "group" === rec.kind && Array.isArray(rec.sourceIds) ? rec.sourceIds.filter(id => vt[id]) : [];
-                    if (ids.length) return ids.map(id => [ vt[id], Qe[id] ]);
+                    if (ids.length) return ids.map(id => [ vt[id], Qe[id], id, at[id] ]);
                     const profs = rec && "group" === rec.kind && Array.isArray(rec.sourceProfiles) ? rec.sourceProfiles.filter(p => p) : [];
-                    return profs.length ? profs.map(p => [ p.ratings, p.annotations ]) : [ [ vt[Mt], Qe[Mt] ] ];
-                })(), hbRated = id => hbSrc.some(([r, a]) => null !== sxScoreTopicForVeil(id, r, a)), hbCtx = hbSrc.some(([r, a]) => {
+                    return profs.length ? profs.map(p => [ p.ratings, p.annotations, p.id, p.importedChildren ]) : [ [ vt[Mt], Qe[Mt], Mt, at[Mt] ] ];
+                })(), hbRated = id => hbSrc.some(([r, a, pid, kids]) => null !== sxScoreTopicForVeil(id, r, a, pid, kids)), hbCtx = hbSrc.some(([r, a, pid, kids]) => {
                     const ks = new Set([ ...Object.keys(r || {}), ...Object.keys(a || {}) ]);
-                    for (const k of ks) if (null !== sxScoreTopicForVeil(k, r, a)) return !0;
+                    for (const k of ks) if (null !== sxScoreTopicForVeil(k, r, a, pid, kids)) return !0;
                     return !1;
                 }); /* DIMFIX F1 (extends HUB-BACKBONE): rating-presence for the hub dim, computed from ACTUAL ratings over the active context (groups: rated-in-any source), never routed through the Net visibility filter t() — with Net off t() passes every topic, so an allImported-based stamp can never fire for ordinary profiles. The source resolution mirrors t()'s cascade minus its Net gates (no ht / netEnabled filtering) and minus its threshold. hbCtx is the Finding C guard (owner-ruled 2026-10-23): a context with no ratings anywhere flags nothing, so a zero-rating profile stands at full register. */
                 let r = Math.max(0, 560 - h.length);
