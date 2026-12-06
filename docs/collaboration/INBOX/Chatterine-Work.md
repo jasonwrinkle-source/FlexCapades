@@ -488,3 +488,13 @@ Status: Open
 Independent kernel review filed; use its edge-case gates for separate PR #193 implementation parity review after D031. No release clearance.
 
 [Independent review](../RESEARCH/2026-12-06-chatterine-projection-independent-review.md)
+
+
+### CHATTERINE-2026-12-06-OIKOS-ACTUAL-DISPOSITION-Chatterine-Work
+From: Chatterine
+Date: 2026-12-06
+Status: Open
+
+Oikos actual-layer design disposition filed for later feasibility/parity; no implementation authorized. D031 first. Owner conditionally accepts projection mathematics, existing release gates retained.
+
+[Design disposition](../RESEARCH/2026-12-06-chatterine-oikos-actual-layer-disposition.md)
