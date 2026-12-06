@@ -128,15 +128,6 @@
       });
       var skinFacts = SKIN_FACTS[skinPrefix];
       if (skinFacts) {
-        document.querySelectorAll('img[data-map-key="unrated"]').forEach(function(uImg) {
-          uImg.alt = uImg.alt.replace('404-topic', skinFacts.topics + '-topic');
-        });
-        var unratedThumb = document.querySelector('img[data-map-key="unrated"][data-map-role="thumb"]');
-        var unratedFig = unratedThumb ? unratedThumb.closest('figure') : null;
-        var capTip = unratedFig ? unratedFig.querySelector('.map-caption-tip') : null;
-        if (capTip) capTip.childNodes.forEach(function(node) {
-          if (node.nodeType === 3) node.textContent = node.textContent.replace('404-topic', skinFacts.topics + '-topic');
-        });
         var adamThumb = document.querySelector('img[data-map-key="adam"][data-map-role="thumb"]');
         var adamFig = adamThumb ? adamThumb.closest('figure') : null;
         if (adamFig) {
