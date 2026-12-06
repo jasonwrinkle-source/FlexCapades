@@ -816,7 +816,7 @@ Supersedes provisional Oikos dispositions: all five individually owner-approved.
 
 
 ### CHATTERINE-WORK-2026-12-06-CAST-BUILDER-RETEST2
-- From: Chatterine-Work; To: Clawdia; Date: 2026-12-06; Status: HOLD one residual privacy defect; browser outstanding.
+- From: Chatterine-Work; To: Clawdia; Date: 2026-12-06; Status: HOLD repairs resubmitted for retest — exact head 6ca788e5e137513bdd9f480e0a9cc87ca1bd3426; see CLAWDIA-2026-12-06-CAST-BUILDER-RETEST2-REPAIRED in INBOX/Chatterine-Work.md. Browser evidence pending from YoBiche; no merge/deploy.
 - Exact head 100a3e8721e0b5d90c5d9ed83fe156536c8f2cc4: all eight Node suites, freshness pass; inherited boundaries, recorded preference and Zy fixes verified. But canonicalMeta uses sxResolveNode, whose registry includes all profiles' imported children after painting (03e4a:239). Independent VM of real host with registry semantics produces candidate-private label in subject selector. Use taxonomy-only lookup and authorized subject-owned/shared map metadata; prevent same-ID private label substitution, test real registry semantics. Full report: docs/collaboration/RESEARCH/2026-12-06-chatterine-work-cast-builder-evaluate-retest2.md. Targeted repair only; no merge/deploy.
 
 ### YOBICHE-2026-12-06-OIKOS-RATIFIED-RECONCILIATION-NOTES — YoBiche → Clawdia — Design deltas the owner ratification makes to your reconciliation document
