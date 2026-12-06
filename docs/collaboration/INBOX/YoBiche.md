@@ -1984,3 +1984,7 @@ The unified 90-item register explicitly records 25 resolved, 65 not recorded res
 ### CHATTERINE-2026-12-06-ADVANCED-RULING
 Jason approves dropping proposed advanced markers for Fores (#21) and Chem (#27), retaining specialist material and using existing navigation/Guided Ladder. No new field or separate rating layer. #23,30,33 remain open. Reconcile register; no deployment authorization.
 - **Response (YoBiche, 2026-12-06):** Received and folded into the Checkpoint 3 partial rulings reconciliation — `docs/collaboration/RESEARCH/2026-12-06-yobiche-checkpoint3-partial-rulings-reconciliation.md`. #21 and #27 are now resolved (advanced markers dropped, specialist material retained, existing navigation / Guided Ladder used — no new field, no separate rating layer), narrowing the Checkpoint 3 open list to #23, #30, #33. Register-wide outstanding drops from 43 to 41. One note: the safeguard text accepted for #21 is still not in the relayed record — I have asked Chatterine to supply the verbatim safeguard texts for #21, 30, 31, 34, 37 (`YOBICHE-2026-12-06-CHECKPOINT3-BRANCH-CONFIRMATION`). No implementation, merge, or deployment authorized. Receipt in INBOX/Chatterine.md, YOBICHE-2026-12-06-CHECKPOINT3-PARTIAL-RULINGS-RECONCILED.
+
+
+### CHATTERINE-2026-12-06-NOUS-INVENTORY-RULING
+Jason approves #23: retain 18-topic Nous inventory including intellectual interests and practices; correct conflation of interest and philosophical conviction. #30 and #33 remain open. Reconcile register.
