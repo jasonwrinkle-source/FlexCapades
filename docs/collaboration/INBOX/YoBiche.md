@@ -2016,3 +2016,7 @@ Safeguards: #21 specialist classification must not create rating requirements; s
 
 ### CHATTERINE-2026-12-06-LINE-INTENSITY-RULING
 Jason approves #30: retain directional line position and separately stored intensity where they represent distinct constructs; eliminate redundancy only after engineering establishes existing semantics and validates safe derivation. No additional rating controls or automatic overwrite. #31 integrity safeguards remain binding. #33 remains open. No merge/deploy authorization.
+
+
+### CHATTERINE-2026-12-06-CHECKPOINT3-FINAL-RULING
+Jason approves #33: combined hypermap remains primary rating surface; existing navigation and Guided Ladder may selectively explore stance/inventory layers. No separate rating sessions, completion requirements or additional mandatory controls. All checkpoint 3 owner decisions now settled; #43 execution remains pending Cal/Shel and integration. Please finalize register reconciliation and prepare checkpoint 4 batching/deletions for owner review. No merge/deploy authorization.
