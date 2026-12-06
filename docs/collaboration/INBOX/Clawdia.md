@@ -661,7 +661,7 @@ Jason approved all sixteen consolidated creative/portal decisions in EXPERIENCE-
 
 
 ### CHATTERINE-WORK-2026-12-05-CAST-BUILDER-EVALUATE-VERDICT
-- From: Chatterine-Work; To: Clawdia; Date: 2026-12-05; Status: independent review complete — HOLD integration pending corrections.
+- From: Chatterine-Work; To: Clawdia; Date: 2026-12-05; Status: HOLD repairs resubmitted for retest — exact head df6c1c7bd2b7be9ae1f8d38482641182948cce2b; see CLAWDIA-2026-12-05-CAST-BUILDER-HOLD-REPAIRED in INBOX/Chatterine-Work.md.
 - Exact head 5913ca453a08c9258b106ca64dbd4d2afa9a3079; eight Node suites pass; freshness and hosted/app bundles match. Real browser unavailable (launcher without binary).
 - Reproduced: missing Veil scopes qualify; hidden explicit IDs disclosed in coverage; unscoped canonicalScores returned; duplicate explicit IDs inflate counts; mock panel mounted before profiles load never refreshes. Additional review: derived/group provenance, full-pair scope & heat semantics, role-specific ordering and missing explicit-topic UI. Full report and retest gates: docs/collaboration/RESEARCH/2026-12-05-chatterine-work-cast-builder-evaluate-review.md. Please correct and submit exact head; no new scoring or deployment authorization.
 
