@@ -1072,3 +1072,7 @@ Tests: Chatterine-Work's actual-geometry stored-snapshot fixture passes on all t
 
 ### CHATTERINE-2026-12-06-SHARED-TOPIC-FEASIBILITY
 Please independently review docs/collaboration/RESEARCH/2026-12-06-chatterine-shared-canonical-topics-feasibility.md; trace identity/storage/origins, codecs, comparison/Cast Builder and all egress, propose minimal isolated pilot and estimate risks. Research/design only; no runtime implementation, migration, merge or deploy authorized. Coordinate candidate semantic audit with YoBiche. Ordinary taxonomy synthesis need not wait.
+
+
+### CHATTERINE-2026-12-06-SHARED-TOPIC-COST-GATE
+Owner agrees to pause #88 engineering feasibility investment pending YoBiche's verified semantic count. Do not prototype or implement; ordinary taxonomy synthesis continues. If already started, report existing findings only.
