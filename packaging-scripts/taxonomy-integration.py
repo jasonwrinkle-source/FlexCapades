@@ -281,7 +281,7 @@ def validate(skins_root, base_ref, strict_source):
                 if pole_keys and pole_key not in pole_keys and pole_key != "self":
                     errors.append(f"{skin} {topic_id} {pole_key} not a declared pole")
                 record_key = f"{topic_id}|{pole_key}"
-                if skin == "poliscapades" and record_key in record.get("poles", {}):
+                if record_key in record.get("poles", {}):
                     expected = record["poles"][record_key]
                 else:
                     expected = expected_reason_list(skin, topic_id, pole_key, mapping)
@@ -289,7 +289,7 @@ def validate(skins_root, base_ref, strict_source):
                     errors.append(f"{skin} {topic_id} {pole_key} reasonList mismatch")
                 for index, reason in enumerate(expected, 1):
                     expected_id = f"R:{topic_id}:{pole_key}#{index}"
-                    if skin == "poliscapades" and record_key in record.get("poles", {}):
+                    if record_key in record.get("poles", {}):
                         # Reconciled poles: preserved IDs keep their numbers,
                         # added reasons continue the numbering; IDs need not
                         # be positional, but must be well-formed and unique.
@@ -319,7 +319,7 @@ def validate(skins_root, base_ref, strict_source):
                     seen_ids.add(reason.get("id"))
                 current = research.get("reasons", "")
                 texts = [reason["text"] for reason in expected]
-                if skin == "poliscapades" and record_key in record.get("poles", {}):
+                if record_key in record.get("poles", {}):
                     reconciled += 1
                 elif current == "; ".join(texts):
                     exact += 1
@@ -545,9 +545,9 @@ def check_links(skins_root):
                 errors.append(f"{skin} {key} research text changed since freeze")
         topics = topic_index(data)
         for key, expected_list in record.get("poles", {}).items():
-            if skin != "poliscapades":
-                continue
             tid, pk = key.split("|")
+            if tid not in topics:
+                continue
             pole = topics[tid]["research"][pk]
             if pole["reasonList"] != expected_list:
                 errors.append(f"{skin} {key} reasonList differs from reconciliation record")

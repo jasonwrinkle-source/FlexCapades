@@ -37,11 +37,21 @@ const record = JSON.parse(fs.readFileSync(
   'utf8',
 ));
 const addedCount = Object.values(record.added).reduce((n, v) => n + v.length, 0);
+// Added reasons are counted per skin: the Polis expectation uses only Polis
+// additions. Sex additions are offset by Sex retirements (tombstoned IDs),
+// so the Sex total is unchanged by adjudication; the tombstone list is the
+// record of retired IDs (never reused).
+const addedBySkin = { poliscapades: 0, sexcapades: 0 };
+for (const [key, list] of Object.entries(record.added)) {
+  const tid = key.split('|')[0];
+  addedBySkin[tid.startsWith('xpo') ? 'poliscapades' : 'sexcapades'] += list.length;
+}
+const retiredCount = (record.tombstoned || []).length;
 
 let totalPoles = 0;
 let totalReasons = 0;
 for (const [skin, poles, reasons] of [
-  ['poliscapades', 333, 708 + addedCount],
+  ['poliscapades', 333, 708 + addedBySkin.poliscapades],
   ['sexcapades', 730, 1460],
 ]) {
   const data = JSON.parse(fs.readFileSync(path.join(root, `app/data/skins/${skin}.json`), 'utf8'));
@@ -87,7 +97,7 @@ for (const [skin, poles, reasons] of [
   totalReasons += skinReasons;
 }
 assert.equal(totalPoles, 1063);
-assert.equal(totalReasons, 2168 + addedCount);
+assert.equal(totalReasons, 2168 + addedCount - retiredCount);
 
 // Every Stage-1 reason ID survives reconciliation (version, don't rewrite):
 // added reasons continue the pole's numbering beyond the Stage-1 count.
