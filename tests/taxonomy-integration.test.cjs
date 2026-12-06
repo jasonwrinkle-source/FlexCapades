@@ -47,12 +47,19 @@ for (const [key, list] of Object.entries(record.added)) {
   addedBySkin[tid.startsWith('xpo') ? 'poliscapades' : 'sexcapades'] += list.length;
 }
 const retiredCount = (record.tombstoned || []).length;
+// Retirements are counted per skin too: a tombstoned ID removes one reason
+// from that skin's total. (All tombstones so far are Sex; Polis had none.)
+const retiredBySkin = { poliscapades: 0, sexcapades: 0 };
+for (const t of record.tombstoned || []) {
+  const tid = (t.pole || t.id || '').split('|')[0];
+  retiredBySkin[tid.startsWith('xpo') ? 'poliscapades' : 'sexcapades'] += 1;
+}
 
 let totalPoles = 0;
 let totalReasons = 0;
 for (const [skin, poles, reasons] of [
-  ['poliscapades', 333, 708 + addedBySkin.poliscapades],
-  ['sexcapades', 730, 1460],
+  ['poliscapades', 333, 708 + addedBySkin.poliscapades - retiredBySkin.poliscapades],
+  ['sexcapades', 730, 1460 + addedBySkin.sexcapades - retiredBySkin.sexcapades],
 ]) {
   const data = JSON.parse(fs.readFileSync(path.join(root, `app/data/skins/${skin}.json`), 'utf8'));
   let skinPoles = 0;

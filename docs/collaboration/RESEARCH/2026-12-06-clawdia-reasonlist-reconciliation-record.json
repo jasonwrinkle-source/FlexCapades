@@ -6130,6 +6130,104 @@
     "text": "the reward they name is the deliberate choosing: putting sex on the calendar says it matters enough to protect, and the build-up makes the encounter itself richer than anything left to chance.",
     "source": "research"
    }
+  ],
+  "t0281|bull": [
+   {
+    "id": "R:t0281:bull#3",
+    "text": "holders say being the bull puts being wanted by both partners in their hands \u2014 a couple chooses him for his desirability and invites him into their sex life, and the charge is in being the object of their shared fantasy",
+    "source": "research"
+   },
+   {
+    "id": "R:t0281:bull#4",
+    "text": "he performs without the emotional labor of a relationship, and the watching partner's desire to see him with his wife makes his own desirability feel confirmed rather than assumed.",
+    "source": "research"
+   }
+  ],
+  "t0281|cuckold": [
+   {
+    "id": "R:t0281:cuckold#3",
+    "text": "holders say being the cuckold puts compersion in their hands \u2014 his partner's pleasure with another man becomes his own pleasure, and the jealousy that would poison an affair is transformed into erotic charge by his consent and his place in it",
+    "source": "research"
+   },
+   {
+    "id": "R:t0281:cuckold#4",
+    "text": "she comes back to him, and the watching (or knowing) makes him part of the sex rather than excluded from it.",
+    "source": "research"
+   }
+  ],
+  "t0281|hotwife": [
+   {
+    "id": "R:t0281:hotwife#3",
+    "text": "holders say being the hotwife puts being desired by two men at once in her hands \u2014 her partner's blessing turns what would be transgression into sanctioned freedom, and the charge is in being the center of attention: chosen by the bull, watched or known about by her partner, with the sex itself and the being-wanted both heightened by the arrangement.",
+    "source": "research"
+   }
+  ],
+  "t0406|cuckqueen": [
+   {
+    "id": "R:t0406:cuckqueen#3",
+    "text": "holders say being the cuckqueen puts compersion in her hands \u2014 her partner's pleasure with another woman becomes her own pleasure, and the jealousy that would poison an affair is transformed into erotic charge by her consent and her place in it",
+    "source": "research"
+   },
+   {
+    "id": "R:t0406:cuckqueen#4",
+    "text": "he comes back to her, and the watching (or knowing) makes her part of the sex rather than excluded from it.",
+    "source": "research"
+   }
+  ],
+  "t0406|stag": [
+   {
+    "id": "R:t0406:stag#3",
+    "text": "holders say being the stag puts being desired by two women at once in his hands \u2014 his partner's blessing turns what would be transgression into sanctioned freedom, and the charge is in being the center of attention: chosen by the vixen, watched or known about by his partner, with the sex itself and the being-wanted both heightened by the arrangement.",
+    "source": "research"
+   }
+  ],
+  "t0406|vixen": [
+   {
+    "id": "R:t0406:vixen#3",
+    "text": "holders say being the vixen puts being wanted by both partners in their hands \u2014 a couple chooses her for her desirability and invites her into their sex life, and the charge is in being the object of their shared fantasy",
+    "source": "research"
+   },
+   {
+    "id": "R:t0406:vixen#4",
+    "text": "she performs without the emotional labor of a relationship, and the watching partner's desire to see her with her husband makes her own desirability feel confirmed rather than assumed.",
+    "source": "research"
+   }
+  ],
+  "t0408|humiliation": [
+   {
+    "id": "R:t0408:humiliation#3",
+    "text": "holders say humiliation puts the sting in their hands \u2014 being put down, called names, made small, with the words landing as arousal rather than hurt because the limits and the safe word are agreed in advance",
+    "source": "research"
+   },
+   {
+    "id": "R:t0408:humiliation#4",
+    "text": "the charge is in the degradation itself, in feeling lowered and exposed, and in trusting a partner to wield that power carefully rather than cruelly.",
+    "source": "research"
+   }
+  ],
+  "t0408|primal": [
+   {
+    "id": "R:t0408:primal#3",
+    "text": "holders say primal puts the animal in sex in their hands \u2014 dropping the script and letting instinct drive: growling, biting, urgency, the body taking over from the mind",
+    "source": "research"
+   },
+   {
+    "id": "R:t0408:primal#4",
+    "text": "the charge is in the unpolished version, sex that feels raw and unperformed rather than choreographed, where the loss of control is the point rather than a failure of it.",
+    "source": "research"
+   }
+  ],
+  "t0408|sensual": [
+   {
+    "id": "R:t0408:sensual#3",
+    "text": "holders say sensual puts the senses themselves in their hands \u2014 slowness, touch, scent, unhurried attention, where the pace is the pleasure and nothing needs to escalate",
+    "source": "research"
+   },
+   {
+    "id": "R:t0408:sensual#4",
+    "text": "the charge is in lingering, in sex that savours each sensation rather than racing toward a finish, and in a partner who treats attention as the act rather than the prelude.",
+    "source": "research"
+   }
   ]
  },
  "pending": {
@@ -6153,17 +6251,7 @@
    "xpo0090|two-state-negotiated-settlement",
    "xpo0091|non-intervention"
   ],
-  "sexcapades": [
-   "t0281|bull",
-   "t0281|cuckold",
-   "t0281|hotwife",
-   "t0406|cuckqueen",
-   "t0406|stag",
-   "t0406|vixen",
-   "t0408|humiliation",
-   "t0408|primal",
-   "t0408|sensual"
-  ]
+  "sexcapades": []
  },
  "added": {
   "xpo0001|the-state-command-redistribution": [
@@ -8907,6 +8995,104 @@
     "text": "the reward they name is the deliberate choosing: putting sex on the calendar says it matters enough to protect, and the build-up makes the encounter itself richer than anything left to chance.",
     "source": "research"
    }
+  ],
+  "t0281|bull": [
+   {
+    "id": "R:t0281:bull#3",
+    "text": "holders say being the bull puts being wanted by both partners in their hands \u2014 a couple chooses him for his desirability and invites him into their sex life, and the charge is in being the object of their shared fantasy",
+    "source": "research"
+   },
+   {
+    "id": "R:t0281:bull#4",
+    "text": "he performs without the emotional labor of a relationship, and the watching partner's desire to see him with his wife makes his own desirability feel confirmed rather than assumed.",
+    "source": "research"
+   }
+  ],
+  "t0281|cuckold": [
+   {
+    "id": "R:t0281:cuckold#3",
+    "text": "holders say being the cuckold puts compersion in their hands \u2014 his partner's pleasure with another man becomes his own pleasure, and the jealousy that would poison an affair is transformed into erotic charge by his consent and his place in it",
+    "source": "research"
+   },
+   {
+    "id": "R:t0281:cuckold#4",
+    "text": "she comes back to him, and the watching (or knowing) makes him part of the sex rather than excluded from it.",
+    "source": "research"
+   }
+  ],
+  "t0281|hotwife": [
+   {
+    "id": "R:t0281:hotwife#3",
+    "text": "holders say being the hotwife puts being desired by two men at once in her hands \u2014 her partner's blessing turns what would be transgression into sanctioned freedom, and the charge is in being the center of attention: chosen by the bull, watched or known about by her partner, with the sex itself and the being-wanted both heightened by the arrangement.",
+    "source": "research"
+   }
+  ],
+  "t0406|cuckqueen": [
+   {
+    "id": "R:t0406:cuckqueen#3",
+    "text": "holders say being the cuckqueen puts compersion in her hands \u2014 her partner's pleasure with another woman becomes her own pleasure, and the jealousy that would poison an affair is transformed into erotic charge by her consent and her place in it",
+    "source": "research"
+   },
+   {
+    "id": "R:t0406:cuckqueen#4",
+    "text": "he comes back to her, and the watching (or knowing) makes her part of the sex rather than excluded from it.",
+    "source": "research"
+   }
+  ],
+  "t0406|stag": [
+   {
+    "id": "R:t0406:stag#3",
+    "text": "holders say being the stag puts being desired by two women at once in his hands \u2014 his partner's blessing turns what would be transgression into sanctioned freedom, and the charge is in being the center of attention: chosen by the vixen, watched or known about by his partner, with the sex itself and the being-wanted both heightened by the arrangement.",
+    "source": "research"
+   }
+  ],
+  "t0406|vixen": [
+   {
+    "id": "R:t0406:vixen#3",
+    "text": "holders say being the vixen puts being wanted by both partners in their hands \u2014 a couple chooses her for her desirability and invites her into their sex life, and the charge is in being the object of their shared fantasy",
+    "source": "research"
+   },
+   {
+    "id": "R:t0406:vixen#4",
+    "text": "she performs without the emotional labor of a relationship, and the watching partner's desire to see her with her husband makes her own desirability feel confirmed rather than assumed.",
+    "source": "research"
+   }
+  ],
+  "t0408|humiliation": [
+   {
+    "id": "R:t0408:humiliation#3",
+    "text": "holders say humiliation puts the sting in their hands \u2014 being put down, called names, made small, with the words landing as arousal rather than hurt because the limits and the safe word are agreed in advance",
+    "source": "research"
+   },
+   {
+    "id": "R:t0408:humiliation#4",
+    "text": "the charge is in the degradation itself, in feeling lowered and exposed, and in trusting a partner to wield that power carefully rather than cruelly.",
+    "source": "research"
+   }
+  ],
+  "t0408|primal": [
+   {
+    "id": "R:t0408:primal#3",
+    "text": "holders say primal puts the animal in sex in their hands \u2014 dropping the script and letting instinct drive: growling, biting, urgency, the body taking over from the mind",
+    "source": "research"
+   },
+   {
+    "id": "R:t0408:primal#4",
+    "text": "the charge is in the unpolished version, sex that feels raw and unperformed rather than choreographed, where the loss of control is the point rather than a failure of it.",
+    "source": "research"
+   }
+  ],
+  "t0408|sensual": [
+   {
+    "id": "R:t0408:sensual#3",
+    "text": "holders say sensual puts the senses themselves in their hands \u2014 slowness, touch, scent, unhurried attention, where the pace is the pleasure and nothing needs to escalate",
+    "source": "research"
+   },
+   {
+    "id": "R:t0408:sensual#4",
+    "text": "the charge is in lingering, in sex that savours each sensation rather than racing toward a finish, and in a partner who treats attention as the act rather than the prelude.",
+    "source": "research"
+   }
   ]
  },
  "tombstoned": [
@@ -9005,12 +9191,123 @@
    "verdict": "remap",
    "replaced_by": "R:t0432:self#4",
    "rationale": "The irreplaceability claim survives, reworded and specified: old 'nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it' -> new final clause 'the build-up makes the encounter itself richer than anything left to chance'. Same claim (this practice is unmatched by its neighbours), same referent (planned sex vs leaving it to chance), now naming the alternative. Remapped onto the post-semicolon segment, which carries the claim; the segment's lead ('the reward they name is the deliberate choosing') is part of the same reason's context, as in Clawdia's Group G expansions."
+  },
+  {
+   "id": "R:t0281:bull#1",
+   "pole": "t0281|bull",
+   "verdict": "retire",
+   "rationale": "Old #1 is a meta-claim about the pole ('this pole names what actually draws them'), not a claim about the role's appeal. The current text describes the appeal directly and specifically; it contains no statement about the pole naming anything. Remapping would move a user weight from a taxonomy claim onto an experience claim - materially different wording - and there is no clear positional correspondence (which of the new segments is 'the draw'?). The Dec 3 text is a generic template, identical across its sibling poles with only the topic name swapped; the current text is entirely new, role-specific prose. This is the Group J full-rewrite case: do not decide, hold for Jason."
+  },
+  {
+   "id": "R:t0281:bull#2",
+   "pole": "t0281|bull",
+   "verdict": "retire",
+   "rationale": "Old #2 claims a benefit of naming the pole separately ('lets partners match on it precisely instead of assuming everyone into [topic] wants the same thing from it'). The current text contains no discussion of naming, matching, or assuming - that claim was dropped entirely, no trace. Lean retire. Held rather than decided outright because the pole as a whole is a full rewrite and Jason rules the pole (Group J precedent: the whole pole's Stage 1 list stays untouched until he rules)."
+  },
+  {
+   "id": "R:t0281:cuckold#1",
+   "pole": "t0281|cuckold",
+   "verdict": "retire",
+   "rationale": "Old #1 is a meta-claim about the pole ('this pole names what actually draws them'), not a claim about the role's appeal. The current text describes the appeal directly and specifically; it contains no statement about the pole naming anything. Remapping would move a user weight from a taxonomy claim onto an experience claim - materially different wording - and there is no clear positional correspondence (which of the new segments is 'the draw'?). The Dec 3 text is a generic template, identical across its sibling poles with only the topic name swapped; the current text is entirely new, role-specific prose. This is the Group J full-rewrite case: do not decide, hold for Jason."
+  },
+  {
+   "id": "R:t0281:cuckold#2",
+   "pole": "t0281|cuckold",
+   "verdict": "retire",
+   "rationale": "Old #2 claims a benefit of naming the pole separately ('lets partners match on it precisely instead of assuming everyone into [topic] wants the same thing from it'). The current text contains no discussion of naming, matching, or assuming - that claim was dropped entirely, no trace. Lean retire. Held rather than decided outright because the pole as a whole is a full rewrite and Jason rules the pole (Group J precedent: the whole pole's Stage 1 list stays untouched until he rules)."
+  },
+  {
+   "id": "R:t0281:hotwife#1",
+   "pole": "t0281|hotwife",
+   "verdict": "retire",
+   "rationale": "Old #1 is a meta-claim about the pole ('this pole names what actually draws them'), not a claim about the role's appeal. The current text describes the appeal directly and specifically; it contains no statement about the pole naming anything. Remapping would move a user weight from a taxonomy claim onto an experience claim - materially different wording - and there is no clear positional correspondence (which of the new segments is 'the draw'?). The Dec 3 text is a generic template, identical across its sibling poles with only the topic name swapped; the current text is entirely new, role-specific prose. This is the Group J full-rewrite case: do not decide, hold for Jason."
+  },
+  {
+   "id": "R:t0281:hotwife#2",
+   "pole": "t0281|hotwife",
+   "verdict": "retire",
+   "rationale": "Old #2 claims a benefit of naming the pole separately ('lets partners match on it precisely instead of assuming everyone into [topic] wants the same thing from it'). The current text contains no discussion of naming, matching, or assuming - that claim was dropped entirely, no trace. Lean retire. Held rather than decided outright because the pole as a whole is a full rewrite and Jason rules the pole (Group J precedent: the whole pole's Stage 1 list stays untouched until he rules)."
+  },
+  {
+   "id": "R:t0406:cuckqueen#1",
+   "pole": "t0406|cuckqueen",
+   "verdict": "retire",
+   "rationale": "Old #1 is a meta-claim about the pole ('this pole names what actually draws them'), not a claim about the role's appeal. The current text describes the appeal directly and specifically; it contains no statement about the pole naming anything. Remapping would move a user weight from a taxonomy claim onto an experience claim - materially different wording - and there is no clear positional correspondence (which of the new segments is 'the draw'?). The Dec 3 text is a generic template, identical across its sibling poles with only the topic name swapped; the current text is entirely new, role-specific prose. This is the Group J full-rewrite case: do not decide, hold for Jason."
+  },
+  {
+   "id": "R:t0406:cuckqueen#2",
+   "pole": "t0406|cuckqueen",
+   "verdict": "retire",
+   "rationale": "Old #2 claims a benefit of naming the pole separately ('lets partners match on it precisely instead of assuming everyone into [topic] wants the same thing from it'). The current text contains no discussion of naming, matching, or assuming - that claim was dropped entirely, no trace. Lean retire. Held rather than decided outright because the pole as a whole is a full rewrite and Jason rules the pole (Group J precedent: the whole pole's Stage 1 list stays untouched until he rules)."
+  },
+  {
+   "id": "R:t0406:stag#1",
+   "pole": "t0406|stag",
+   "verdict": "retire",
+   "rationale": "Old #1 is a meta-claim about the pole ('this pole names what actually draws them'), not a claim about the role's appeal. The current text describes the appeal directly and specifically; it contains no statement about the pole naming anything. Remapping would move a user weight from a taxonomy claim onto an experience claim - materially different wording - and there is no clear positional correspondence (which of the new segments is 'the draw'?). The Dec 3 text is a generic template, identical across its sibling poles with only the topic name swapped; the current text is entirely new, role-specific prose. This is the Group J full-rewrite case: do not decide, hold for Jason."
+  },
+  {
+   "id": "R:t0406:stag#2",
+   "pole": "t0406|stag",
+   "verdict": "retire",
+   "rationale": "Old #2 claims a benefit of naming the pole separately ('lets partners match on it precisely instead of assuming everyone into [topic] wants the same thing from it'). The current text contains no discussion of naming, matching, or assuming - that claim was dropped entirely, no trace. Lean retire. Held rather than decided outright because the pole as a whole is a full rewrite and Jason rules the pole (Group J precedent: the whole pole's Stage 1 list stays untouched until he rules)."
+  },
+  {
+   "id": "R:t0406:vixen#1",
+   "pole": "t0406|vixen",
+   "verdict": "retire",
+   "rationale": "Old #1 is a meta-claim about the pole ('this pole names what actually draws them'), not a claim about the role's appeal. The current text describes the appeal directly and specifically; it contains no statement about the pole naming anything. Remapping would move a user weight from a taxonomy claim onto an experience claim - materially different wording - and there is no clear positional correspondence (which of the new segments is 'the draw'?). The Dec 3 text is a generic template, identical across its sibling poles with only the topic name swapped; the current text is entirely new, role-specific prose. This is the Group J full-rewrite case: do not decide, hold for Jason."
+  },
+  {
+   "id": "R:t0406:vixen#2",
+   "pole": "t0406|vixen",
+   "verdict": "retire",
+   "rationale": "Old #2 claims a benefit of naming the pole separately ('lets partners match on it precisely instead of assuming everyone into [topic] wants the same thing from it'). The current text contains no discussion of naming, matching, or assuming - that claim was dropped entirely, no trace. Lean retire. Held rather than decided outright because the pole as a whole is a full rewrite and Jason rules the pole (Group J precedent: the whole pole's Stage 1 list stays untouched until he rules)."
+  },
+  {
+   "id": "R:t0408:humiliation#1",
+   "pole": "t0408|humiliation",
+   "verdict": "retire",
+   "rationale": "Old #1 is a meta-claim about the pole ('this pole names what actually draws them'), not a claim about the role's appeal. The current text describes the appeal directly and specifically; it contains no statement about the pole naming anything. Remapping would move a user weight from a taxonomy claim onto an experience claim - materially different wording - and there is no clear positional correspondence (which of the new segments is 'the draw'?). The Dec 3 text is a generic template, identical across its sibling poles with only the topic name swapped; the current text is entirely new, role-specific prose. This is the Group J full-rewrite case: do not decide, hold for Jason."
+  },
+  {
+   "id": "R:t0408:humiliation#2",
+   "pole": "t0408|humiliation",
+   "verdict": "retire",
+   "rationale": "Old #2 claims a benefit of naming the pole separately ('lets partners match on it precisely instead of assuming everyone into [topic] wants the same thing from it'). The current text contains no discussion of naming, matching, or assuming - that claim was dropped entirely, no trace. Lean retire. Held rather than decided outright because the pole as a whole is a full rewrite and Jason rules the pole (Group J precedent: the whole pole's Stage 1 list stays untouched until he rules)."
+  },
+  {
+   "id": "R:t0408:primal#1",
+   "pole": "t0408|primal",
+   "verdict": "retire",
+   "rationale": "Old #1 is a meta-claim about the pole ('this pole names what actually draws them'), not a claim about the role's appeal. The current text describes the appeal directly and specifically; it contains no statement about the pole naming anything. Remapping would move a user weight from a taxonomy claim onto an experience claim - materially different wording - and there is no clear positional correspondence (which of the new segments is 'the draw'?). The Dec 3 text is a generic template, identical across its sibling poles with only the topic name swapped; the current text is entirely new, role-specific prose. This is the Group J full-rewrite case: do not decide, hold for Jason."
+  },
+  {
+   "id": "R:t0408:primal#2",
+   "pole": "t0408|primal",
+   "verdict": "retire",
+   "rationale": "Old #2 claims a benefit of naming the pole separately ('lets partners match on it precisely instead of assuming everyone into [topic] wants the same thing from it'). The current text contains no discussion of naming, matching, or assuming - that claim was dropped entirely, no trace. Lean retire. Held rather than decided outright because the pole as a whole is a full rewrite and Jason rules the pole (Group J precedent: the whole pole's Stage 1 list stays untouched until he rules)."
+  },
+  {
+   "id": "R:t0408:sensual#1",
+   "pole": "t0408|sensual",
+   "verdict": "retire",
+   "rationale": "Old #1 is a meta-claim about the pole ('this pole names what actually draws them'), not a claim about the role's appeal. The current text describes the appeal directly and specifically; it contains no statement about the pole naming anything. Remapping would move a user weight from a taxonomy claim onto an experience claim - materially different wording - and there is no clear positional correspondence (which of the new segments is 'the draw'?). The Dec 3 text is a generic template, identical across its sibling poles with only the topic name swapped; the current text is entirely new, role-specific prose. This is the Group J full-rewrite case: do not decide, hold for Jason."
+  },
+  {
+   "id": "R:t0408:sensual#2",
+   "pole": "t0408|sensual",
+   "verdict": "retire",
+   "rationale": "Old #2 claims a benefit of naming the pole separately ('lets partners match on it precisely instead of assuming everyone into [topic] wants the same thing from it'). The current text contains no discussion of naming, matching, or assuming - that claim was dropped entirely, no trace. Lean retire. Held rather than decided outright because the pole as a whole is a full rewrite and Jason rules the pole (Group J precedent: the whole pole's Stage 1 list stays untouched until he rules)."
   }
  ],
  "sex_adjudication": {
   "adjudicator": "YoBiche",
   "date": "2026-12-06",
   "decided": [
+   "t0281|bull",
+   "t0281|cuckold",
+   "t0281|hotwife",
    "t0326|receive",
    "t0327|receive",
    "t0328|receive",
@@ -9021,20 +9318,18 @@
    "t0335|receive",
    "t0336|receive",
    "t0337|receive",
-   "t0431|self",
-   "t0432|self"
-  ],
-  "held_for_jason": [
-   "t0281|bull",
-   "t0281|cuckold",
-   "t0281|hotwife",
    "t0406|cuckqueen",
    "t0406|stag",
    "t0406|vixen",
    "t0408|humiliation",
    "t0408|primal",
-   "t0408|sensual"
+   "t0408|sensual",
+   "t0431|self",
+   "t0432|self"
   ],
-  "note": "12 Sex poles adjudicated by YoBiche (reviewed draft, confirmed). 9 held for Jason (Group J full rewrites; lean retire-and-reissue #1, retire #2)."
+  "held_for_jason": [],
+  "note": "12 Sex poles adjudicated by YoBiche (reviewed draft, confirmed). 9 held for Jason (Group J full rewrites; lean retire-and-reissue #1, retire #2).",
+  "ruling": "Jason ruled retire-and-reissue for the 9 held poles (Chatterine concurring, entry CHATTERINE-2026-12-06-NINE-HELD-SEX-POLES-RULING); both old IDs tombstoned, fresh IDs for the new text, no weight transfer. YoBiche owns the nine adjudications (not Clawdia). Applied 2026-12-06.",
+  "pending_sex": 0
  }
 }
