@@ -19,6 +19,7 @@ let out=ev({role:'internal-counterpoint',subject,candidates:[
 assert.equal(out.recommendations[0].id,'C'); assert.equal(out.recommendations[0].qualified,true);
 assert.equal(out.recommendations.find(r=>r.id==='Z').qualified,false,'zero receptivity never qualifies');
 assert.equal(out.recommendations[0].canonicalScores,null,'unscoped canonical aggregate never passed through');
+assert.ok(out.recommendations[0].evidence.every(e=>e.intention==='recorded-preference'),'absence of fantasy flag never asserts actual intention');
 // Scope leakage: hidden topic changes cannot alter output.
 const hidden=rec({id:'hidden',label:'Hidden'});
 const mk=(h)=>ev({role:'indaba-enriching',subject,candidates:[{id:'C',uuid:'u-c',name:'C',pair:pair([shared,h])}],
@@ -118,9 +119,9 @@ assert.equal(JSON.stringify(mk2(hidden)),JSON.stringify(mk2(Object.assign({},hid
   const doc={readyState:'complete',
     getElementById:id=>id==='scribeChoiceDialog'?host:(panel&&panel.id===id?panel:null),
     createElement:tag=>{const e=new El(tag);if(tag==='section')panel=e;return e;}};
-  let profiles=[];
-  const bridge={profiles:()=>profiles,topics:()=>[{id:'shared',label:'Shared'}],
-    veilAllowedTopicIds:()=>['shared'],stanceSkin:()=>true,
+  let profiles=[], veilIds=['shared'], topicsSubject=null;
+  const bridge={profiles:()=>profiles,topics:(subjectId)=>{topicsSubject=subjectId;return [{id:'shared',label:'Shared'}];},
+    veilAllowedTopicIds:()=>veilIds,stanceSkin:()=>true,
     scopedPair:()=>pair([shared])};
   const ctx2=vm.createContext({window:{__sxCastBuilderHost:bridge},document:doc,console});
   vm.runInContext(fs.readFileSync('app/js/modules/10g-cast-builder-evaluate.js','utf8'),ctx2);
@@ -134,6 +135,124 @@ assert.equal(JSON.stringify(mk2(hidden)),JSON.stringify(mk2(Object.assign({},hid
   const results=panel.querySelector('#castBuilderResults');
   assert.ok(results.children.some(li=>String(li.textContent).includes('Cand')),'candidate evaluated after late load');
   assert.ok(panel.querySelector('#castBuilderTopics').options.length===1,'explicit topic selector populated');
+  assert.equal(topicsSubject,'S','topic labels requested for subject scope only');
+  // Stale results clear on Veil/scope change and on profile close.
+  veilIds=[]; subj.fire('focus');
+  assert.equal(results.children.length,0,'scope change clears stale results');
+  veilIds=['shared']; panel.querySelector('#castBuilderRun').fire('click');
+  assert.ok(results.children.length>0,'results render again');
+  profiles=profiles.filter(p=>p.id==='S'); panel.fire('focusin');
+  assert.equal(results.children.length,0,'profile close clears stale results');
+  assert.equal(subj.options.length,1,'closed profile leaves roster');
 })();
 
-console.log('Cast Builder Evaluate fixtures passed: counterpoint tier gate, zero receptivity, Veil scope leakage, explicit coverage/unknown, sparse selectable, same-name uuid identity, canonical invariance, determinism, HOLD scope/dedupe/disclosure/derived/role-order/fantasy/canonical-categories.');
+// Retest HOLD: inherited boundary through the REAL host bridge +
+// canonical pair eligibility (05b1a/05b1b), Zy provenance, and
+// private imported/custom label filtering.
+(function(){
+  const meta={leaf:{id:'leaf',label:'Leaf',branch:'Branch',parentId:'sub1'},
+    plain:{id:'plain',label:'Plain',branch:'Branch',parentId:'cat1'},
+    sub1:{id:'sub1',label:'Sub',branch:'Branch',kind:'Subcategory',parentId:'cat1'},
+    cat1:{id:'cat1',label:'Branch',branch:'Branch',kind:'Category',parentId:null}};
+  const allIds=['leaf','plain','customLeaf','candPrivate'];
+  const veilHidden=new Set();
+  const hctx=vm.createContext({console,
+    window:{__SX_ACTIVE_SKIN:'sexcapades',SEXCAPADES_SAMPLE_PROFILES:{
+      'catalog-key-1':{kind:'sample',name:'Catalog One'},
+      'local-key':{kind:'sample',name:'Local One',local:true},
+      'arch-key':{kind:'archetype',name:'Arch One'},
+      U:{kind:'archetype',name:'Direct Id Trap'}}},
+    vt:{},Qe:{},Je:{},et:{},tt:{},at:{},ft:{},Xe:{A:'A',B:'B',L:'L',R:'R',U:'U'},
+    profileUuids:{},sampleProfileFlags:{U:true},
+    Zy:{'catalog-key-1':'B','local-key':'L','arch-key':'R'},
+    Ue:new Set(),sxNodeRegistry:meta,
+    sxResolveNode:id=>meta[id],sxNodeById:id=>meta[id],
+    sxAllTopicIds:()=>allIds.slice(),
+    sxNodeRecord:(id,pid)=>meta[id]||(hctx.at[pid]||{})[id]||null,
+    sxNodeAncestorIds:(id,pid)=>{const out=[],seen=new Set();let cur=id;
+      while(cur&&!seen.has(cur)){seen.add(cur);const rec=meta[cur]||(hctx.at[pid]||{})[cur];
+        if(!rec||!rec.parentId)break;out.push(rec.parentId);cur=rec.parentId;}return out;},
+    catId:x=>'cat-'+x,isCatId:x=>x==='cat1',
+    sxWidgetConfig:()=>({keys:['give','receive']}),
+    sxTopicPassesVeil:(id,p)=>!veilHidden.has(p+':'+id),
+    sxProfileById:id=>({id,name:id,ratings:hctx.vt[id],annotations:hctx.Qe[id],
+      fantasyOnly:hctx.Je[id],alreadyTried:hctx.et[id],importedChildren:hctx.at[id]}),
+    sxLivePair:()=>null,sxHeatDisplayFor:()=>0,sxVeilFor:()=>50,sxClampVeilThreshold:x=>x});
+  for(const name of ['05b1a-sync-metrics.js','05b1b-pair-compute.js'])
+    vm.runInContext(fs.readFileSync('app/js/modules/'+name,'utf8'),hctx);
+  const feudSrc=fs.readFileSync('app/js/modules/05b1-sync-compute.js','utf8');
+  vm.runInContext(feudSrc.slice(feudSrc.indexOf('function sxSplitMagnitude'),
+    feudSrc.indexOf('// Receptivity signs on one shared straight-register record')),hctx);
+  hctx.sxTopicWeight=()=>1; hctx.sxCatalogCount=()=>allIds.length; hctx.sxLivePair=()=>null;
+  const put=(id,ratings)=>{hctx.vt[id]=ratings;hctx.Qe[id]={};hctx.Je[id]={};hctx.et[id]={};hctx.tt[id]={};hctx.at[id]={};};
+  const R={give:90,receive:90};
+  put('A',{leaf:R,plain:R,customLeaf:R,candPrivate:R});
+  put('B',{leaf:R,plain:R,customLeaf:R,candPrivate:R});
+  put('L',{}); put('R',{}); put('U',{});
+  hctx.at.A={customLeaf:{id:'customLeaf',label:'Mine',parentId:'customParent'},
+             customParent:{id:'customParent',label:'Mine Parent',parentId:'sub1'}};
+  hctx.at.B={customLeaf:{id:'customLeaf',label:'Mine',parentId:'customParentB'},
+             customParentB:{id:'customParentB',label:'B Parent',parentId:'sub1'},
+             candPrivate:{id:'candPrivate',label:'Secret Candidate Topic',parentId:'sub1'}};
+  const host=hctx.window.__sxCastBuilderHost;
+  const cats=(a,b,ids)=>host.scopedPair(a,b,ids).eligibleCategoriesById;
+  // Baseline eligible, then branch limit with Veil OFF still binds.
+  assert.ok((cats('A','B',['leaf']).leaf||[]).includes('affinity'),'baseline affinity');
+  hctx.Qe.B={sub1:'limit'};
+  let pair=host.scopedPair('A','B',['leaf']);
+  assert.equal(pair.eligibleCategoriesById.leaf,undefined,'ancestor limit binds with Veil off');
+  assert.equal(pair.topicsById.leaf.limiters.length,1);
+  assert.equal(pair.topicsById.leaf.outcome,'limit-blocked');
+  assert.ok(!JSON.stringify(pair).includes('Sub'),'ancestor name not disclosed');
+  // Ancestor not-interested binds.
+  hctx.Qe.B={cat1:'notinterested'};
+  pair=host.scopedPair('A','B',['leaf']);
+  assert.equal(pair.eligibleCategoriesById.leaf,undefined,'ancestor not-interested binds');
+  assert.ok(pair.topicsById.leaf.flags.notInterested.includes('B'));
+  // Ancestor favorite preserved; ancestor limit overrides it.
+  hctx.Qe.B={sub1:'favorite'};
+  pair=host.scopedPair('A','B',['leaf']);
+  assert.ok(pair.topicsById.leaf.flags.favoriteBy.includes('B'),'ancestor favorite preserved');
+  hctx.Qe.B={sub1:'favorite',cat1:'limit'};
+  pair=host.scopedPair('A','B',['leaf']);
+  assert.ok(!pair.topicsById.leaf.flags.favoriteBy.includes('B'),'ancestor limit cancels favorite');
+  assert.equal(pair.eligibleCategoriesById.leaf,undefined);
+  // Ancestor fantasy + tried preserved in canonical record;
+  // fantasy never qualifies through evaluate.
+  hctx.Qe.B={}; hctx.Je.B={sub1:true}; hctx.et.B={cat1:true};
+  pair=host.scopedPair('A','B',['leaf']);
+  assert.ok(pair.topicsById.leaf.flags.fantasyBy.includes('B'),'ancestor fantasy preserved');
+  assert.ok(pair.topicsById.leaf.flags.triedBy.includes('B'),'ancestor tried preserved');
+  out=ev({role:'fireside-companion',subject:{id:'A',uuid:'u-a',name:'A'},
+    candidates:[{id:'B',uuid:'u-b',name:'B',pair}],
+    veilAllowedById:{A:['leaf'],B:['leaf']}});
+  assert.equal(out.recommendations[0].qualified,false,'inherited fantasy does not qualify');
+  hctx.Je.B={}; hctx.et.B={};
+  // Nested custom ancestry: limit on candidate custom parent binds.
+  hctx.Qe.B={customParentB:'limit'};
+  pair=host.scopedPair('A','B',['customLeaf']);
+  assert.equal(pair.eligibleCategoriesById.customLeaf,undefined,'nested custom ancestor limit binds');
+  assert.equal(pair.topicsById.customLeaf.label,'Mine','subject label used');
+  assert.ok(!JSON.stringify(pair).includes('B Parent'),'custom ancestor label not disclosed');
+  hctx.Qe.B={};
+  // Private candidate custom topic: absent from subject selector,
+  // subject scope, and pair evidence; present for its owner.
+  assert.ok(!host.topics('A').some(t=>t.id==='candPrivate'||t.label.includes('Secret')));
+  assert.ok(host.topics('A').some(t=>t.id==='customLeaf'&&t.label==='Mine'),'subject own custom topic selectable');
+  assert.ok(!host.veilAllowedTopicIds('A').includes('candPrivate'));
+  assert.ok(host.topics('B').some(t=>t.id==='candPrivate'),'owner sees own custom topic');
+  assert.deepEqual(Object.keys(host.scopedPair('A','B',['candPrivate']).topicsById),[]);
+  // Subject Veil hides leaf from selector and scope.
+  veilHidden.add('A:leaf');
+  assert.ok(!host.topics('A').some(t=>t.id==='leaf'),'Veil-hidden topic label not in selector');
+  assert.ok(!host.veilAllowedTopicIds('A').includes('leaf'));
+  veilHidden.clear();
+  // Zy catalog provenance: key != runtime id still verified;
+  // local distinguished; direct-id registry match ignored.
+  const prov=Object.fromEntries(host.profiles().map(p=>[p.id,p.sourceClass]));
+  assert.equal(prov.B,'catalog-sample'); assert.equal(prov.L,'local-sample');
+  assert.equal(prov.R,'archetype-reference'); assert.equal(prov.U,'sample-unverified');
+  assert.equal(prov.A,'loaded-profile');
+})();
+
+console.log('Cast Builder Evaluate fixtures passed: counterpoint tier gate, zero receptivity, Veil scope leakage, explicit coverage/unknown, sparse selectable, same-name uuid identity, canonical invariance, determinism, HOLD scope/dedupe/disclosure/derived/role-order/fantasy/canonical-categories, inherited-boundary host bridge, Zy provenance, private labels, stale-result clearing, recorded-preference.');

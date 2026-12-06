@@ -30,6 +30,8 @@
      reported unavailable. Unscoped canonical pair aggregates are
      never passed through; canonical scores show unavailable here
      rather than leaking hidden-topic influence.
+   - Evidence intention is "recorded-preference" only: absence of
+     a fantasy flag never asserts actual-life intention (D028).
    - Missing evidence is unavailable/unknown, never zero or
      negative. Sparse evidence is labelled insufficient, not
      ranked as poor fit.
@@ -197,7 +199,7 @@
                     }
                     if (!cats.length) return;
                     cats.forEach(function (c) { counts[c]++; });
-                    evidence.push({ topicId: tid, label: rec.label || tid, categories: cats, intention: "actual" });
+                    evidence.push({ topicId: tid, label: rec.label || tid, categories: cats, intention: "recorded-preference" });
                 });
             }
             evidence.sort(function (x, y) { return x.label.localeCompare(y.label) || x.topicId.localeCompare(y.topicId); });
@@ -285,19 +287,40 @@
         });
         function bridge() { return window.__sxCastBuilderHost || null; }
         function clearResults() { list.innerHTML = ""; }
+        var lastScopeSig = null;
         function refresh() {
-            // Roster is re-read on entry/focus/evaluate so profiles
-            // loaded after mount appear and closed ones disappear.
+            // Roster/scope are re-read on entry/focus/evaluate and,
+            // while results are showing, on a timer: a profile
+            // close, Veil change, or scope change changes the
+            // signature and clears stale results instead of
+            // leaving them standing.
             var b = bridge();
             var prevSubject = subjSel.value;
             var prevTopics = Array.prototype.map.call(topicSel.selectedOptions || [], function (o) { return o.value; });
-            subjSel.innerHTML = ""; topicSel.innerHTML = "";
             var profiles = b && b.profiles ? b.profiles().filter(function (p) { return !isDerived(p); }) : [];
+            var subjectId = profiles.some(function (p) { return p.id === prevSubject; })
+                ? prevSubject : (profiles[0] && profiles[0].id);
+            // Topic labels are requested for the subject only, so
+            // private imported/custom labels stay inside the
+            // subject-authorized scope.
+            var topics = b && b.topics && subjectId ? b.topics(subjectId) : [];
+            var veilSig = profiles.map(function (p) {
+                var ids = b && b.veilAllowedTopicIds ? (b.veilAllowedTopicIds(p.id) || []) : null;
+                return p.id + ":" + (ids ? ids.slice().sort().join(",") : "unavailable");
+            }).join("|");
+            var sig = JSON.stringify([subjectId || null,
+                profiles.map(function (p) { return [p.id, p.name, p.sourceClass]; }),
+                topics.map(function (t) { return [t.id, t.label || t.id]; }), veilSig]);
+            if (sig === lastScopeSig && subjSel.options && subjSel.options.length === profiles.length) {
+                return { bridge: b, profiles: profiles };
+            }
+            if (lastScopeSig !== null) clearResults();
+            lastScopeSig = sig;
+            subjSel.innerHTML = ""; topicSel.innerHTML = "";
             profiles.forEach(function (p) {
                 var o = document.createElement("option"); o.value = p.id; o.textContent = p.name; subjSel.appendChild(o);
             });
-            if (profiles.some(function (p) { return p.id === prevSubject; })) subjSel.value = prevSubject;
-            var topics = b && b.topics ? b.topics() : [];
+            if (subjectId) subjSel.value = subjectId;
             topics.forEach(function (t) {
                 var o = document.createElement("option"); o.value = t.id; o.textContent = t.label || t.id;
                 if (prevTopics.indexOf(t.id) >= 0) o.selected = true;
@@ -307,11 +330,21 @@
                 " evidence in authorized Veil scope. Coverage and canonical scores: canonical pair scores unavailable (no scoped aggregate); group metrics unavailable.";
             return { bridge: b, profiles: profiles };
         }
-        [roleSel, subjSel, topicSel].forEach(function (el) {
+        [roleSel, topicSel].forEach(function (el) {
             el.addEventListener("change", clearResults);
             el.addEventListener("focus", function () { refresh(); });
         });
-        panel.addEventListener("click", function () { /* entry refresh handled on focus/evaluate */ });
+        subjSel.addEventListener("change", function () {
+            clearResults(); lastScopeSig = null; refresh();
+        });
+        subjSel.addEventListener("focus", function () { refresh(); });
+        panel.addEventListener("focusin", function () { refresh(); });
+        panel.addEventListener("pointerdown", function () { refresh(); });
+        if (typeof setInterval === "function") {
+            setInterval(function () {
+                if (list.children && list.children.length) refresh();
+            }, 1000);
+        }
         refresh();
         panel.querySelector("#castBuilderRun").addEventListener("click", function () {
             var state = refresh();

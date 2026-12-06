@@ -285,7 +285,7 @@
                 return [id, {
                     components: sxProjectionComponents(sxNormalizeRating(profile, id)),
                     blocked: Boolean(sxAnnoScope(profile,id,meta,"limit")),
-                    fantasy: Boolean(sxFlagScope(profile.fantasyOnly,id,meta)),
+                    fantasy: Boolean(sxFlagScope(profile.fantasyOnly,id,meta,profile&&profile.id)),
                     favorite: Boolean(sxAnnoScope(profile,id,meta,"favorite"))
                 }];
             }));
