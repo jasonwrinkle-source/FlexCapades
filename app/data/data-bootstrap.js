@@ -33080,22 +33080,78 @@ var sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countC
             return {kept:allowed.size,discarded:candidates.size-allowed.size,groupSize:ids.length,failed};
         }
 
-        // Cast Builder Evaluate host bridge (2026-12-05): the feature-pack
-        // module (10g) is window-mediated and cannot see IIFE state, so
-        // the canonical pair compute and Veil predicate are exposed here
-        // read-only. Source class is never derived from the sample flag
-        // alone beyond "sample/archetype" labelling; legacy local samples
-        // stay unclassified for fictional-identity purposes (PR #241).
-        window.__sxCastBuilderHost = {
-            profiles: () => Object.keys(vt).map(id => ({
-                id, name: Xe[id] || id,
-                uuid: (typeof profileUuids !== "undefined" && profileUuids[id]) || null,
-                sourceClass: (typeof sampleProfileFlags !== "undefined" && sampleProfileFlags[id]) ? "sample/archetype" : "loaded profile"
-            })),
-            pair: (a, b) => sxPairCompute(sxProfileById(a), sxProfileById(b), {}),
-            veilAllowedTopicIds: id => Object.keys(vt[id] || {}).filter(tid => sxTopicPassesVeil(tid, id)),
-            stanceSkin: () => sxRevealIsStanceSkin()
-        };
+        // Cast Builder Evaluate host bridge (2026-12-05; HOLD repairs):
+        // window-mediated feature pack cannot see IIFE state, so scoped
+        // canonical pair evidence is exposed read-only. Pair evidence is
+        // computed ONLY from profile copies filtered to the authorized
+        // topic set, with canonical heat/Veil settings (sxPairByIds
+        // semantics) and canonical eligibility categories
+        // (sxRevealPairEligible). Provenance is verified from profile
+        // metadata: derived/group pseudo-profiles are unsupported;
+        // sample flag alone never establishes archetype/human class.
+        window.__sxCastBuilderHost = (() => {
+            const provenance = id => {
+                const meta = (typeof ft !== "undefined" && ft[id]) || null;
+                if (meta && (meta.kind === "group" || meta.isPseudoProfile || meta.pairOp)) return "derived-group";
+                const reg = (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES) || {};
+                const entry = reg[id];
+                const sample = typeof sampleProfileFlags !== "undefined" && Boolean(sampleProfileFlags[id]);
+                if (entry && entry.kind === "archetype") return "archetype-reference";
+                if (entry && entry.kind === "sample") return "local-sample";
+                if (sample) return "sample-unverified";
+                return "loaded-profile";
+            };
+            const scopedProfile = (id, allowed) => {
+                const base = sxProfileById(id), pick = map => {
+                    const out = {};
+                    allowed.forEach(tid => { if (map && tid in map) out[tid] = map[tid]; });
+                    return out;
+                };
+                return { ...base, ratings: pick(base.ratings), annotations: pick(base.annotations),
+                    fantasyOnly: pick(base.fantasyOnly), alreadyTried: pick(base.alreadyTried),
+                    importedChildren: pick(base.importedChildren) };
+            };
+            return {
+                profiles: () => Object.keys(vt).map(id => ({
+                    id, name: Xe[id] || id,
+                    uuid: (typeof profileUuids !== "undefined" && profileUuids[id]) || null,
+                    sourceClass: provenance(id)
+                })),
+                topics: () => (typeof sxAllTopicIds === "function" ? sxAllTopicIds() : [])
+                    .map(id => { const m = sxMeta(id); return m ? { id, label: m.label || m.name || id } : null; })
+                    .filter(Boolean),
+                veilAllowedTopicIds: id => (typeof sxAllTopicIds === "function" ? sxAllTopicIds() : Object.keys(vt[id] || {}))
+                    .filter(tid => sxMeta(tid) && sxTopicPassesVeil(tid, id)),
+                scopedPair: (a, b, allowedTopicIds) => {
+                    if (!vt[a] || !vt[b] || a === b) return null;
+                    if (provenance(a) === "derived-group" || provenance(b) === "derived-group") return null;
+                    const allowed = [...new Set(Array.isArray(allowedTopicIds) ? allowedTopicIds : [])]
+                        .filter(tid => sxTopicPassesVeil(tid, a) && sxTopicPassesVeil(tid, b));
+                    const heat = id => typeof sxHeatDisplayFor === "function" ? sxHeatDisplayFor(id)
+                        : typeof sxHeatFor === "function" ? sxHeatFor(id) : 0;
+                    const veil = id => typeof sxVeilFor === "function" ? sxVeilFor(id) : 50;
+                    const pair = sxPairCompute(scopedProfile(a, allowed), scopedProfile(b, allowed),
+                        { heatA: heat(a), heatB: heat(b), veilA: veil(a), veilB: veil(b) });
+                    if (!pair) return null;
+                    const stance = sxRevealIsStanceSkin(), cats = {};
+                    allowed.forEach(tid => {
+                        const c = [];
+                        if (sxRevealPairEligible(pair, tid, "straight", stance)) c.push("affinity");
+                        if (sxRevealPairEligible(pair, tid, "cross", stance)) c.push("complementarity");
+                        if (sxRevealPairEligible(pair, tid, "minus", stance)) c.push("tension");
+                        if (c.length) cats[tid] = c;
+                    });
+                    // Return only scoped records; no unscoped aggregates.
+                    const topicsById = {}, straightById = {};
+                    allowed.forEach(tid => {
+                        if (pair.topicsById && pair.topicsById[tid]) topicsById[tid] = pair.topicsById[tid];
+                        if (pair.straight && pair.straight.byId && pair.straight.byId[tid]) straightById[tid] = pair.straight.byId[tid];
+                    });
+                    return { topicsById, straight: { byId: straightById }, eligibleCategoriesById: cats };
+                },
+                stanceSkin: () => sxRevealIsStanceSkin()
+            };
+        })();
 
 /* --- Module: 05b1b-pair-compute.js --- */
         function sxPairFromData(A, B, ids, metas, dataA, dataB, opts) {
