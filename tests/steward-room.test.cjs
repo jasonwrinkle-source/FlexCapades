@@ -10,7 +10,7 @@ function node(id) {
 }
 const requests=[];let paused=0;
 const data={nextRev:1,operation:'cross',names:['A','B'],disclosure:'0 private notes',guideText:'guide'};
-const ctx={document:{getElementById:node,createElement:()=>({children:[],listeners:{},appendChild(x){this.children.push(x);},addEventListener(k,v){this.listeners[k]=v;}}),createTextNode:s=>s},window:{__sxSceneStewardPromptData:()=>data,__sxBuildSceneStewardPrompt:()=> 'safe system prompt',__sxPauseGuideIfRunning:()=>paused++,__sxStewardEngine:{extractDelimitedGuideBlock:()=>null,getGuideState:()=>({text:'guide'})},confirm:()=>true,alert:()=>{}},guideText:{value:'guide'},negGuideParticipantIds:()=>['a','b'],getActiveProvider:()=> 'openai',modelSelect:{value:'model'},core:{resolveApiKey:async()=> 'test',streamTextGeneration:async p=>{requests.push(p);return {totalText:'A useful question',hitTokenLimit:false};}},AbortController,setTimeout,clearTimeout};
+const ctx={document:{getElementById:node,createElement:()=>({children:[],listeners:{},appendChild(x){this.children.push(x);},addEventListener(k,v){this.listeners[k]=v;}}),createTextNode:s=>s},window:{SX:{sxSceneStewardPromptData:()=>data,sxBuildSceneStewardPrompt:()=> 'safe system prompt',sxPauseGuideIfRunning:()=>paused++,sxStewardEngine:{extractDelimitedGuideBlock:()=>null,getGuideState:()=>({text:'guide'})}},confirm:()=>true,alert:()=>{}},guideText:{value:'guide'},negGuideParticipantIds:()=>['a','b'],getActiveProvider:()=> 'openai',modelSelect:{value:'model'},core:{resolveApiKey:async()=> 'test',streamTextGeneration:async p=>{requests.push(p);return {totalText:'A useful question',hitTokenLimit:false};}},AbortController,setTimeout,clearTimeout};
 vm.runInNewContext(roomCode,ctx);
 const e=k=>node('stewardRoom'+k);
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
@@ -35,7 +35,7 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  assert.match(requests.at(-1).messages[0].content,/not authorization/);
  assert.doesNotMatch(requests.at(-1).messages[0].content,/A: A question/);
  // A machine block is merely a proposal; every named checkbox is required.
- ctx.window.__sxStewardEngine.extractDelimitedGuideBlock=()=>({delimited:true,revision:1,parsed:{steps:[{}]}});
+ ctx.window.SX.sxStewardEngine.extractDelimitedGuideBlock=()=>({delimited:true,revision:1,parsed:{steps:[{}]}});
  ctx.core.streamTextGeneration=async()=>({totalText:'<<<SENTINEL_CHANGELOG_END>>>',hitTokenLimit:false});
  e('Ask').onclick();await new Promise(r=>setTimeout(r,10));
  assert.equal(e('Review').disabled,true);
@@ -48,7 +48,7 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  assert.equal(e('Consent').checked,false);assert.equal(e('Active').hidden,true);
  // The displayed disclosure is a snapshot, not a permanent authorization.
  let current=freshData(), sends=0;
- ctx.window.__sxSceneStewardPromptData=()=>current;
+ ctx.window.SX.sxSceneStewardPromptData=()=>current;
  ctx.core.streamTextGeneration=async()=>{sends++;return {totalText:'<<<SENTINEL_CHANGELOG_END>>>',hitTokenLimit:false};};
  startRoom();
  current={...freshData(),operation:'straight'};
@@ -81,15 +81,15 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  assert.equal(node('stewardImportInput').value,'');
 
  // Preparation exceptions must leave a visible, safe dialog without stale disclosure.
- ctx.window.__sxSceneStewardPromptData=()=>{throw Error('private implementation detail');};
+ ctx.window.SX.sxSceneStewardPromptData=()=>{throw Error('private implementation detail');};
  assert.doesNotThrow(()=>node('setterOpenStewardRoom').onclick());assert.equal(e('').open,true);
  assertCleared();assert.match(e('Status').textContent,/Could not prepare the room/);
  assert.doesNotMatch(e('Status').textContent,/private implementation detail/);
- current=freshData();ctx.window.__sxSceneStewardPromptData=()=>current;startRoom();
+ current=freshData();ctx.window.SX.sxSceneStewardPromptData=()=>current;startRoom();
  assert.equal(e('Start').disabled,true); // successful reopen is usable again after renewed consent
 
  // A failed re-computation is treated like an unavailable authorization, not an exception.
- ctx.window.__sxSceneStewardPromptData=()=>{throw Error('scope unavailable');};
+ ctx.window.SX.sxSceneStewardPromptData=()=>{throw Error('scope unavailable');};
  e('Ask').onclick();await settle();assertCleared();assert.match(e('Status').textContent,/could not be verified/);
  assert.equal(sends,1);
  const html=fs.readFileSync('app/html/03-views.html','utf8');

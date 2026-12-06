@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'), vm=require('node:vm'), fs=require('n
 const root='app/js/modules/';
 const topics=['same','cross','opposed','hidden','blocked','unilateral'];
 const meta=Object.fromEntries(topics.map(id=>[id,{id,label:id,branch:'branch'}]));
-const ctx=vm.createContext({window:{__SX_ACTIVE_SKIN:'sexcapades'},vt:{},Qe:{},Ze:{},Je:{},et:{},tt:{},sxNoteShared:{},at:{},Ue:new Set(),sxNodeRegistry:meta,sxResolveNode:id=>meta[id],sxNodeById:id=>meta[id],sxAllTopicIds:()=>topics,sxNodeAncestorIds:()=>[],catId:x=>'cat-'+x,isCatId:x=>x.startsWith('cat-'),sxWidgetConfig:()=>({keys:['give','receive']}),sxClamp:(v,a,b)=>Math.max(a,Math.min(b,v)),sxClampVeilThreshold:x=>x,sxTopicPassesVeil:(id,p)=>!(id==='hidden'&&p==='B'),sxProfileById:id=>({id,name:id,ratings:ctx.vt[id],annotations:ctx.Qe[id],fantasyOnly:ctx.Je[id],alreadyTried:ctx.et[id],importedChildren:ctx.at[id]}),sxLivePair:()=>null,sxPlayWeightedPct:()=>({pct:0,counted:0,considered:0})});
+const ctx=vm.createContext({window:{SX:{SX_ACTIVE_SKIN:'sexcapades'}},vt:{},Qe:{},Ze:{},Je:{},et:{},tt:{},sxNoteShared:{},at:{},Ue:new Set(),sxNodeRegistry:meta,sxResolveNode:id=>meta[id],sxNodeById:id=>meta[id],sxAllTopicIds:()=>topics,sxNodeAncestorIds:()=>[],catId:x=>'cat-'+x,isCatId:x=>x.startsWith('cat-'),sxWidgetConfig:()=>({keys:['give','receive']}),sxClamp:(v,a,b)=>Math.max(a,Math.min(b,v)),sxClampVeilThreshold:x=>x,sxTopicPassesVeil:(id,p)=>!(id==='hidden'&&p==='B'),sxProfileById:id=>({id,name:id,ratings:ctx.vt[id],annotations:ctx.Qe[id],fantasyOnly:ctx.Je[id],alreadyTried:ctx.et[id],importedChildren:ctx.at[id]}),sxLivePair:()=>null,sxPlayWeightedPct:()=>({pct:0,counted:0,considered:0})});
 for(const name of ['05b1a-sync-metrics.js','05b1b-pair-compute.js']) vm.runInContext(fs.readFileSync(root+name,'utf8'),ctx);
 const feudSrc=fs.readFileSync(root+'05b1-sync-compute.js','utf8');vm.runInContext(feudSrc.slice(feudSrc.indexOf('function sxSplitMagnitude'),feudSrc.indexOf('// Receptivity signs on one shared straight-register record')),ctx);
 ctx.sxTopicWeight=()=>1;ctx.sxLivePair=()=>null;ctx.sxCatalogCount=()=>topics.length;
@@ -21,7 +21,7 @@ pairs=ctx.sxRevealPairs(['A','B','C']);
 assert.equal(ctx.sxRevealEligibleTopic('blocked',['A','B','C'],'cross',pairs,'B'),false);
 ctx.tt.B.hidden=['HIDDEN_CANARY'];ctx.sxNoteShared.B.hidden=true;ctx.at.B.hidden={id:'hidden'};
 const result=ctx.sxBlindFilter('B',['A'],'cross');assert.equal(result.failed,false);assert.ok(ctx.vt.B.cross);assert.equal(ctx.vt.B.hidden,undefined);assert.equal(ctx.tt.B.hidden,undefined);assert.equal(ctx.sxNoteShared.B.hidden,undefined);assert.equal(ctx.at.B.hidden,undefined);
-ctx.window.__SX_ACTIVE_SKIN='polis';assert.equal(ctx.sxRevealOperation(null,null),'straight');assert.equal(ctx.sxRevealOperation('minus','cross'),'minus');assert.equal(ctx.sxRevealOperation('invalid',null),null);
+ctx.window.SX.SX_ACTIVE_SKIN='polis';assert.equal(ctx.sxRevealOperation(null,null),'straight');assert.equal(ctx.sxRevealOperation('minus','cross'),'minus');assert.equal(ctx.sxRevealOperation('invalid',null),null);
 put('A',{opposed:{advocacy:{left:90,right:-80,intensity:90},receptivity:{left:20,right:80,intensity:80}}});
 put('B',{opposed:{advocacy:{left:-80,right:90,intensity:90},receptivity:{left:80,right:20,intensity:80}}});
 ctx.sxWidgetConfig=()=>({keys:['left','right']});

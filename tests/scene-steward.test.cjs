@@ -40,7 +40,7 @@ const byokSrc = readFileSync("app/js/modules/10e-setter-ai-byok.js", "utf8");
 
 // 1. Test Scene Steward prompt builder + Veil egress strip + Option A closed-world default
 const setterCtx = {
-    window: {},
+    window: {SX:{sxErrLog:()=>{}}},
     sxProfileNotes: {
         alice: {
             tWarmup: ["Slow gentle start please"],
@@ -205,7 +205,7 @@ let renderedJournalCount = 0;
 let isSexSkin = true;
 
 const sentinelCtx = {
-    window: {},
+    window: {SX:{sxErrLog:()=>{}}},
     Date,
     Math,
     Number,
@@ -279,7 +279,7 @@ assert.equal(plainExt.parsed.steps.length, 3);
 
 // 2b. Wire real Option A e-sign revision handler from 10e-setter-ai-byok.js
 const byokCtx = {
-    window: {},
+    window: {SX:{sxErrLog:()=>{}}},
     Date,
     Number,
     String,
@@ -308,7 +308,7 @@ const byokCtx = {
     negGuideParticipantNames: () => ["Alice", "Bob"],
     negGuidePdfSafeText: s => String(s || "")
 };
-byokCtx.window.__sxPauseGuideIfRunning = () => {
+byokCtx.window.SX.sxPauseGuideIfRunning = () => {
     if (sentinelCtx.guidePlay.on && !sentinelCtx.guidePlay.paused) {
         sentinelCtx.guidePlay.paused = true;
         sentinelCtx.guidePlay.pausedAt = fakeNow;
@@ -328,7 +328,7 @@ vm.createContext(byokCtx);
 ].forEach(fn => vm.runInContext(extractFunction(byokSrc, fn), byokCtx));
 
 // Connect Sentinel's revision hook to Setter's Option A handler
-sentinelCtx.window.__sxHandleGuideRevision = info => byokCtx.negGuideHandleGuideRevision(info);
+sentinelCtx.window.SX.sxHandleGuideRevision = info => byokCtx.negGuideHandleGuideRevision(info);
 
 // Seed active running Sentinel playback (6 minutes elapsed)
 const baseParsed = sentinelCtx.parsePlayGuide(baselineGuide);
@@ -443,9 +443,9 @@ console.log("PASS: scene-steward.test.cjs (all Scene Steward Phase 0, Veil egres
  const malformed=["<<<SENTINEL_GUIDE_START rev=9>>>\n"+step,"<<<SENTINEL_GUIDE_START rev=9>>>\n"+step+"\n<<<SENTINEL_GUIDE_END>>>\n<<<SENTINEL_CHANGELOG_START rev=8>>>\n- changed\n<<<SENTINEL_CHANGELOG_END>>>"];
  for(const raw of malformed) assert.equal(sentinelCtx.guideHotSwap(raw).ok,false);
  const before=JSON.stringify(sentinelCtx.state.guide);
- sentinelCtx.window.__sxHandleGuideRevision=()=>{throw Error("test hook error")};
+ sentinelCtx.window.SX.sxHandleGuideRevision=()=>{throw Error("test hook error")};
  assert.equal(sentinelCtx.guideHotSwap(step).ok,false);
  assert.equal(JSON.stringify(sentinelCtx.state.guide),before);
- delete sentinelCtx.window.__sxHandleGuideRevision;
+ delete sentinelCtx.window.SX.sxHandleGuideRevision;
  assert.equal(sentinelCtx.guideHotSwap(step).ok,false);
  assert.equal(JSON.stringify(sentinelCtx.state.guide),before);
