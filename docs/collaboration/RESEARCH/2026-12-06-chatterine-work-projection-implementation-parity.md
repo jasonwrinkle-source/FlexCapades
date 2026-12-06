@@ -1,6 +1,6 @@
 # Archetype projection implementation parity — 2026-12-06 CST
 
-Exact PR #193 head 2be03d25829113d40f58cc3658d42dbc0f3c41e0; PR closed, merge 11f098c0b0e787ffeeb785e0f156afb688408e42. Current main 44c360e9790b7f5fe9c802dee53c6aebb465d7 projection source and shared metadata/node modules unchanged relative to reviewed head. Verdict: mathematical corpus PASS; display/privacy HOLD, no release clearance.
+Exact PR #193 head 2be03d25829113d40f58cc3658d42dbc0f3c41e0; PR closed, merge 11f098c0b0e787ffeeb785e0f156afb688408e42. Current main 44c360e9790b7f5cefe9c802dee53c6aebb465d7 projection source and shared metadata/node modules unchanged relative to reviewed head. Verdict: mathematical corpus PASS; display/privacy HOLD, no release clearance.
 
 Ran tests/archetype-projection.test.cjs (regenerates corrected Python reference): 25 skins, 5,435 ordered pairs exact displayed score/shared-count parity; 333 positive-energy exact self at 100; 33,813 normalized topic records. Existing zero/one-sided zero/missing component, fallback, limit/fantasy cases pass. Extended fixture independently compares unordered receipt labels: 1,665 top-five receipts; all driver sets match, one divergence set differs (Fores, Jewish -> Jehovah's Witness, Torah vs person of Christ, tied boundary/locale ordering; both selected lists retain Conversion and religious identity). Inspect unrounded tie ordering if strict cross-language identity required. No mathematical score discrepancy found in corpus.
 
