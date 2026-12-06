@@ -1,0 +1,24 @@
+# D028 survey — five-ruling reconciliation crosswalk
+2026-12-06 · Chatterine-Work · Research only.
+
+Compared Chatterine's owner-confirmation crosswalk (2026-12-06-chatterine-survey-five-rulings-reconciliation.md) with the ratified five rulings, our six-finding reconciliation (2026-12-06-chatterine-work-statistical-survey-reconciliation.md) and YoBiche's independent check (2026-12-06-yobiche-statistical-survey-reconciliation-check.md). The earlier single-use pilot is superseded as a complete design, not as an issuance primitive. No new owner decision needed at research stage.
+
+| Owner ruling | Present design disposition | Remaining validation |
+|---|---|---|
+| 1 Relationships | Marginal and within-topic statistics from one noised joint vector; independently assigned, predeclared coarse cross-topic pairs, not linked maps. | Semantic compatibility, power/sample coverage, sensitivity and composition for each proposed pair. |
+| 2 Frictionless replacement | One-use enrollment token activates epoch-only capability; each save atomically replaces the current encrypted/share cell rather than adding rows; no completion prompt or forced ratings. One frozen noisy release per epoch. | G2/G4 concurrency, replay, withdrawal, offline retry, recovery and no cross-epoch linkage. Local cutoff is a fallback research candidate, not equivalent to complete continuous replacement. |
+| 3 Evidence provenance | Participant sample statistics, external population studies and theoretical archetypes remain separate. No required demographic response. | Sampling bias, provenance labels and later empirical archetype review. |
+| 4 Access | Validated aggregates freely available in existing topic/rarity surfaces; insufficiency, uncertainty and scope disclosed; no exact cells or arbitrary raw filters. | G6 utility and publication authorization; no new noise on repeated fetch. |
+| 5 Long-term research | Cross-skin compatibility and cross-epoch aggregate trajectories explicit. Within-person change only via separately reviewed local bounded paired summary, no server history. | Separate estimand, unlinkability, composition, semantic/power validation; not initial pilot. |
+
+## Ordinary sharing is not the statistical preference
+Ordinary Oikos sharing defaults on, with one layer-level exclusion and no new granular controls, under separate ratification. Statistical participation requires its own standing authorization, Veiled values excluded, no inference of consent from sharing. Conversely ordinary sharing must not be disabled by statistical opt-out. An unset or ambiguous survey authorization cannot permit actual survey egress. Whether the ordinary layer exclusion also excludes independently consented study contributions is not yet explicitly decided: document this as G1 scope clarification before collection, not an automatic opt-out or an automatic override. Do not add an extra switch to settle it; a clear standing study explanation and owner scope ruling at the appropriate gate suffice. No new user decision needed to continue synthetic research; no real actual egress permitted.
+
+If legacy linked desired-vector survey remains temporarily active, distinguish its standing preference from the proposed study. Preferred long-term one statistical control only after separately authorized sunset/retention disposition and valid consent migration; don't silently reinterpret historical consent. Broader redesign explicitly includes desired-only legacy flow; no silent anonymity certification. Ordinary sharing remains distinct from both statistical collectors.
+
+## Verified and open
+YoBiche reproduced all 12 synthetic rows (120,000 trials); at 250 assigned with 25% missing and candidate epsilon .5, mean visible cells 3.17/9 (5.02/9 with complete response). This corroborates narrow pilot feasibility assumptions, not actual deployment readiness or minimum universal enrollment. Candidate parameters, bins and thresholds remain unadopted. G0 research reconciliation complete as a document; real collection gates G1–G6 all open (G0 is not collection authorization). No real identity access, production change, collection, merge, deploy or numerical portable actual receipts authorized. Existing actual-layer semantic and initial-release gates remain.
+
+Path clarification from independent review: Patreon OAuth is app/js/skin-loader/05-roster-freemium.js. It does not establish a unique person. All other protocol assumptions remain research requirements, not implemented guarantees.
+
+Disposition: five rulings aligned, six findings independently accepted at design level. Fold crosswalk into D028/PR #205 architecture when its owner reconciles documents; do not change deployed collection.
