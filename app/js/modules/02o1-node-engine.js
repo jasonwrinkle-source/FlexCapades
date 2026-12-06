@@ -300,55 +300,65 @@
         }
 
         // ===== Phase 4 Uniform Node Type: Universal Node Engine =====
-        // sxResolveNode (2026-11-28): THE single node lookup — registry, then
-        // taxonomy search, then the given profile's imported children. Every
-        // module resolves nodes through here (or through sxNodeRecord below,
-        // which adds an all-imports scan) instead of copying the chain.
-        function sxResolveNode(id, c) {
+        // sxResolveNode (2026-11-28): THE single node lookup. Profile-scoped
+        // resolution is taxonomy, then that profile's own imported children,
+        // and never the registry: it is painted from every profile's
+        // imports, so registry-first would let another profile's private
+        // same-ID import substitute label/ancestry for this profile.
+        // Unscoped calls keep registry-first (map UI). Every module resolves
+        // nodes through here (or sxNodeRecord below) instead of copying it.
+        function sxResolveNode(id, c, importedChildren) {
             if (!id) return void 0;
-            // Profile-scoped resolution: taxonomy, then that
-            // profile's own imported children, registry last. The
-            // registry is painted from every profile's imports, so
-            // registry-first would let another profile's private
-            // same-ID import substitute label/ancestry for this
-            // profile. Unscoped calls keep registry-first (map UI).
-            if (c != null) return sxNodeById(id) || (typeof at !== "undefined" && at[c] ? at[c][id] : void 0) || sxNodeRegistry[id];
+            if (c != null) return sxNodeById(id) || (importedChildren ? importedChildren[id] : void 0) || (typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
             return sxNodeRegistry[id] || sxNodeById(id);
         }
-        function sxNodeRecord(id, profileId = sxActiveProfileId()) {
+        function sxNodeRecord(id, profileId = sxActiveProfileId(), importedChildren) {
             if (!id) return null;
-            let rec = sxResolveNode(id, profileId) || null;
-            if (!rec && typeof sxCollectAllImports === "function") {
+            let rec = sxResolveNode(id, profileId, importedChildren) || null;
+            if (!rec && profileId == null && typeof sxCollectAllImports === "function") {
                 rec = sxCollectAllImports().find(x => x.id === id) || null;
             }
             if (rec && !rec.depth) {
-                if ("Category" === rec.kind) rec.depth = 1;
-                else if ("Subcategory" === rec.kind) rec.depth = 2;
-                else if (rec.parentId && (isSubId(rec.parentId) || (sxNodeRegistry[rec.parentId] || {}).kind === "Subcategory")) rec.depth = 3;
-                else if (rec.parentId) rec.depth = ((sxNodeRegistry[rec.parentId] || {}).depth || 2) + 1;
-                else rec.depth = 2;
+                const parentRec = rec.parentId ? sxResolveNode(rec.parentId, profileId, importedChildren) : null;
+                let depth = 2;
+                if ("Category" === rec.kind) depth = 1;
+                else if ("Subcategory" === rec.kind) depth = 2;
+                else if (rec.parentId && (isSubId(rec.parentId) || (parentRec || {}).kind === "Subcategory")) depth = 3;
+                else if (rec.parentId) depth = ((parentRec || {}).depth || 2) + 1;
+                rec = { ...rec, depth };
             }
             return rec;
         }
-        function sxNodeAncestorIds(id, profileId = sxActiveProfileId()) {
+        function sxNodeAncestorIds(id, profileId = sxActiveProfileId(), importedChildren) {
             const ancestors = [];
-            const seen = new Set();
-            let curr = id;
-            while (curr && !seen.has(curr)) {
-                seen.add(curr);
-                const rec = sxNodeRecord(curr, profileId);
-                if (!rec) break;
-                let parentId = rec.parentId || null;
-                if (!parentId && rec.branch && "Category" !== rec.kind) {
-                    try { parentId = catId(rec.branch); } catch (_) { __sxErrLog("02o1-node-engine:336", _); }
+            const seen = new Set([id]);
+            const own = importedChildren || (profileId != null && typeof at !== "undefined" ? at[profileId] : null);
+            const addChain = startId => {
+                let curr = startId;
+                while (curr && !seen.has(curr)) {
+                    seen.add(curr);
+                    ancestors.push(curr);
+                    const ownRec = own ? own[curr] : null;
+                    const rec = sxNodeRecord(curr, profileId, importedChildren);
+                    let parentId = ownRec && ownRec.parentId ? ownRec.parentId : rec && rec.parentId || null;
+                    if (!parentId && rec && rec.branch && "Category" !== rec.kind) {
+                        try { parentId = catId(rec.branch); } catch (_) { __sxErrLog("02o1-node-engine:336", _); }
+                    }
+                    curr = parentId && parentId !== curr ? parentId : null;
                 }
-                if (parentId && parentId !== curr && !seen.has(parentId)) {
-                    ancestors.push(parentId);
-                    curr = parentId;
-                } else {
-                    break;
-                }
+            };
+            const rec = sxNodeRecord(id, profileId, importedChildren);
+            let parentId = rec && rec.parentId || null;
+            if (!parentId && rec && rec.branch && "Category" !== rec.kind) {
+                try { parentId = catId(rec.branch); } catch (_) { __sxErrLog("02o1-node-engine:336", _); }
             }
+            addChain(parentId);
+            // The evaluated profile's own same-ID imported record may carry
+            // a custom ancestor above a canonical topic; that authorized
+            // chain binds its marks too. Another profile's registry/imported
+            // record is never consulted for a scoped call.
+            const ownRec = own ? own[id] : null;
+            if (ownRec && ownRec.parentId) addChain(ownRec.parentId);
             return ancestors;
         }
         function sxNodeChildrenIds(id, profileId = sxActiveProfileId()) {

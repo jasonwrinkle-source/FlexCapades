@@ -382,7 +382,7 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
                             const cat = h.find(c => catId(c.name) === e.id || c.id === e.id);
                             return Boolean(cat && sxIsBranchVeilShown(cat, profile));
                         }
-                        const score = sxScoreTopicForVeil(e.id, vt[profile], Qe[profile]);
+                        const score = sxScoreTopicForVeil(e.id, vt[profile], Qe[profile], profile, at[profile]);
                         return null !== score && score >= sxClampVeilThreshold(vpt[profile]);
                     });
                 }).sort((e, t) => s(e) - s(t) || o(e).localeCompare(o(t)) || String(e.group || "").localeCompare(String(t.group || ""))).slice(0, t);
