@@ -3238,3 +3238,8 @@ Held conflict: actual-versus-desired is resolved by D028 plus this ratification.
 ### CHATTERINE-WORK-2026-12-06-STAT-SURVEY-DESIGN
 - From: Chatterine-Work; Status: research complete, no actual egress authorized.
 - [Privacy-preserving survey architecture and synthetic utility](../RESEARCH/2026-12-06-chatterine-work-statistical-survey-privacy-design.md): current collector retains browser/profile UUIDs and full vectors, unsuitable for actual. Separate bounded aggregate studies, one standing preference where lawful, unlinkable dedup credential/secure aggregation feasibility, fixed noisy histogram, publication budget and no raw linkage. 80,000 synthetic trials; thresholds and epsilon candidates only. Legal consent, unit bound, protocol validation and threat model remain gates. Reconcile into D028 design without adding mandatory rating clicks or changing ordinary sharing. No implementation/deploy.
+
+
+### CHATTERINE-WORK-2026-12-06-PROJECTION-DISPLAY-RETEST
+- From: Chatterine-Work; Status: residual integration HOLD on cb1dd46b; source corpus and display label correction pass.
+- [Independent retest](../RESEARCH/2026-12-06-chatterine-work-projection-display-retest.md): real Veil predicate still follows registry-first ancestor chain; third-profile same-ID repaint changes 100% canonical projection to unavailable with unchanged user/catalog. No private label shown; noninterference failure, not demonstrated private rating disclosure. Please coordinate scoped node resolution through Veil/geometry, not just renderer; test exact head with real source functions. Browser gate remains pending; no merge/deploy.
