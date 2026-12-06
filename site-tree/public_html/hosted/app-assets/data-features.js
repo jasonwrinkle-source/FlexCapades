@@ -6011,19 +6011,47 @@ __sxInit(function initSceneSetterAi() {
   // material, D028 actual-layer material and Uncharted material are dropped
   // here, before any prompt is built, and remembered only as excluded
   // labels for the non-disclosure check.
-  function filterMaterial(items) {
+  function ownSource(value) {
+    return /^(manual|own|expressed|participant)/.test(String(value));
+  }
+  function filterMaterial(items, participantId) {
     var authorized = [], excluded = [];
     (items || []).forEach(function (item) {
       if (!item) return;
-      // Derived group/imported ratings are never the participant's own
-      // material, whatever class the caller claims for them.
+      // Derived group/pair/sample/imported ratings are never the
+      // participant's own material, whatever class the caller claims.
+      // Unknown ownership (non-manual rating source, another owner, a
+      // pseudo-profile record) is denied, not assumed to be the subject.
+      var owner = item.ownerId || item.profileId || null;
       var derived = item.derived === true || item.groupDerived === true || item.imported === true ||
-        (item.provenance && !/^(own|expressed|participant)/.test(String(item.provenance)));
+        item.isPseudoProfile === true || item.pairOp != null || item.sample === true ||
+        item.archetype === true ||
+        ["group", "pair", "sample", "reference", "archetype", "imported"].indexOf(item.kind) >= 0 ||
+        (Array.isArray(item.sourceIds) && item.sourceIds.length >= 2) ||
+        (Array.isArray(item.sourceProfiles) && item.sourceProfiles.length >= 2) ||
+        (item.provenance && !ownSource(item.provenance)) ||
+        (item.source && !ownSource(item.source)) ||
+        (item.ratingSource && !ownSource(item.ratingSource)) ||
+        (owner && participantId && owner !== participantId);
       var ok = !derived && item.authorized === true && ALLOWED_MATERIAL_CLASSES.indexOf(item.materialClass) >= 0 && !item.veilExcluded;
-      if (ok) authorized.push({ topicId: item.topicId || null, label: String(item.label || item.topicId || ""), value: item.value == null ? null : item.value, materialClass: item.materialClass });
+      if (ok) authorized.push({ topicId: item.topicId || null, label: String(item.label || item.topicId || ""), value: item.value == null ? null : item.value, materialClass: item.materialClass, snapshotKey: item.snapshotKey == null ? null : String(item.snapshotKey) });
       else if (item.label) excluded.push(String(item.label));
     });
     return { authorized: authorized, excludedLabels: excluded };
+  }
+
+  // Canonical digest of the authorized snapshot a request is bound to:
+  // order-independent, over exactly the material that may be sent.
+  function snapshotDigest(authorized) {
+    var rows = (authorized || []).map(function (m) {
+      return [m.topicId || "", m.label || "", m.value == null ? "" : m.value, m.materialClass || "", m.snapshotKey || ""].join("\u0001");
+    }).sort();
+    return digestOf(rows.join("\u0002"));
+  }
+  function authorizedSnapshot(items, participantId) {
+    var filtered = filterMaterial(items, participantId);
+    filtered.digest = snapshotDigest(filtered.authorized);
+    return filtered;
   }
 
   // S1 non-disclosure test: generated questions/syntheses must not name
@@ -6037,7 +6065,7 @@ __sxInit(function initSceneSetterAi() {
 
   function createEncounter(opts) {
     opts = opts || {};
-    var filtered = filterMaterial(opts.material);
+    var filtered = filterMaterial(opts.material, opts.participantId || null);
     // Map-led is the default only inside an authorized scope (S1); with no
     // authorized material, question-led is the only available form.
     var source = opts.inquirySource === "question-led" ? "question-led" : "map-led";
@@ -6053,7 +6081,9 @@ __sxInit(function initSceneSetterAi() {
         ? { name: String(opts.questioner.name), fictional: true, chosenBy: "participant" }
         : null,
       material: filtered.authorized,
+      materialDigest: snapshotDigest(filtered.authorized),
       excludedLabels: filtered.excludedLabels,
+      reviewRequired: false,
       status: "idle", // idle | active | yielded | closed
       revision: 0,
       turns: [], // {id, kind: question|answer|pass|decline, text, provenance}
@@ -6085,10 +6115,11 @@ __sxInit(function initSceneSetterAi() {
     // Atomic: validate the proposed state before committing anything, so
     // a failed switch leaves material, revision and any pending request
     // exactly as they were (its reply stays bound to the real context).
-    var candidate = material ? filterMaterial(material)
+    var candidate = material ? filterMaterial(material, enc.participantId)
       : { authorized: enc.material, excludedLabels: enc.excludedLabels };
     if (source === "map-led" && !candidate.authorized.length) return { ok: false, reason: "no-authorized-material" };
     enc.material = candidate.authorized;
+    enc.materialDigest = snapshotDigest(candidate.authorized);
     enc.excludedLabels = candidate.excludedLabels;
     enc.inquirySource = source;
     recordEvent(enc, "inquiry-source-switch", { inquirySource: source });
@@ -6137,35 +6168,90 @@ __sxInit(function initSceneSetterAi() {
   // revision with that exact request still pending. The UI rechecks this
   // after key resolution and before sending, so Close/yield/retract
   // during a pending key can never produce a provider call.
-  function isRequestCurrent(enc, request) {
-    return !!(enc && request && enc.status === "active" && enc.pendingRequest &&
+  // A request is bound to the participant, the canonical authorized
+  // snapshot, the inquiry source and the provider/model selection live
+  // when it began. `live`, when supplied, is the same binding recomputed
+  // from current app state immediately before sending and again on
+  // reply: a Veil/profile/source/provider/model/visibility change during
+  // key resolution or provider wait makes the request stale, so stale
+  // material is never sent and a stale reply is never accepted.
+  function isRequestCurrent(enc, request, live) {
+    if (!(enc && request && enc.status === "active" && !enc.reviewRequired && enc.pendingRequest &&
       enc.pendingRequest.id === request.id &&
       enc.pendingRequest.revision === request.revision &&
       enc.pendingRequest.digest === request.digest &&
-      enc.revision === request.revision);
+      enc.revision === request.revision)) return false;
+    if (request.participantId !== (enc.participantId || null)) return false;
+    if (request.authorizedDigest !== snapshotDigest(enc.material)) return false;
+    if (request.inquirySource !== enc.inquirySource) return false;
+    if (live) {
+      if ("participantId" in live && live.participantId !== request.participantId) return false;
+      var liveDigest = "authorizedDigest" in live ? live.authorizedDigest : live.materialDigest;
+      if (liveDigest !== undefined && liveDigest !== request.authorizedDigest) return false;
+      if ("provider" in live && live.provider !== request.provider) return false;
+      if ("model" in live && live.model !== request.model) return false;
+      if ("inquirySource" in live && live.inquirySource !== request.inquirySource) return false;
+      if ("visible" in live && live.visible !== request.visible) return false;
+    }
+    return true;
   }
 
-  function beginRequest(enc) {
-    if (enc.status !== "active" || enc.pendingRequest) return null;
+  function beginRequest(enc, binding) {
+    if (enc.status !== "active" || enc.pendingRequest || enc.reviewRequired) return null;
+    binding = binding || {};
+    if ("participantId" in binding && binding.participantId !== (enc.participantId || null)) return null;
+    var authorizedDigest = snapshotDigest(enc.material);
+    if ("authorizedDigest" in binding && binding.authorizedDigest !== authorizedDigest) return null;
     var prompt = buildPrompt(enc);
     enc.pendingRequest = {
       id: nextId("req"), revision: enc.revision,
       digest: digestOf(prompt.systemPrompt + "\n" + prompt.fullPrompt),
-      synthesisDue: prompt.synthesisDue
+      synthesisDue: prompt.synthesisDue,
+      participantId: enc.participantId || null,
+      authorizedDigest: authorizedDigest,
+      inquirySource: enc.inquirySource,
+      provider: binding.provider == null ? null : binding.provider,
+      model: binding.model == null ? null : binding.model,
+      visible: binding.visible == null ? null : binding.visible
     };
     return { request: enc.pendingRequest, prompt: prompt };
   }
 
-  function acceptProviderReply(enc, reply) {
+  // Provider failure / no key / local abort: clear only this request so
+  // the participant can retry; never clear a newer request's pending.
+  function failRequest(enc, requestId) {
+    if (!enc || !enc.pendingRequest || enc.pendingRequest.id !== requestId) return { ok: false, reason: "not-pending" };
+    enc.pendingRequest = null;
+    return { ok: true };
+  }
+  function requireReview(enc, reason) {
+    if (!enc || enc.status === "closed") return { ok: false, reason: "closed" };
+    enc.pendingRequest = null;
+    enc.reviewRequired = true;
+    recordEvent(enc, "review-required", { reason: reason || null });
+    return { ok: true };
+  }
+  function acknowledgeReview(enc) {
+    if (!enc || !enc.reviewRequired) return { ok: false, reason: "not-required" };
+    enc.reviewRequired = false;
+    recordEvent(enc, "review-acknowledged", null);
+    return { ok: true };
+  }
+
+  function acceptProviderReply(enc, reply, live) {
     var pending = enc.pendingRequest;
     if (!pending || !reply || reply.requestId !== pending.id) return { ok: false, reason: "stale-request" };
     if (reply.revision !== pending.revision || reply.revision !== enc.revision) return { ok: false, reason: "stale-revision" };
     if (reply.digest !== pending.digest) return { ok: false, reason: "stale-digest" };
     if (enc.status !== "active") return { ok: false, reason: "not-active" };
+    if (!isRequestCurrent(enc, pending, live)) {
+      enc.pendingRequest = null; // consumed: retry must rebind live scope
+      return { ok: false, reason: "stale-live-binding" };
+    }
     var text = String(reply.text || "").trim();
-    if (!text) return { ok: false, reason: "empty" };
+    if (!text) { enc.pendingRequest = null; return { ok: false, reason: "empty" }; }
     var leaks = checkNonDisclosure(text, enc.excludedLabels);
-    if (leaks.length) return { ok: false, reason: "non-disclosure", leaks: leaks };
+    if (leaks.length) { enc.pendingRequest = null; return { ok: false, reason: "non-disclosure", leaks: leaks }; }
     enc.pendingRequest = null;
     var dependsOn = enc.turns.filter(function (t) { return t.kind === "answer"; })
       .map(function (t) { return t.id; });
@@ -6218,23 +6304,30 @@ __sxInit(function initSceneSetterAi() {
     if (idx < 0) return { ok: false, reason: "not-found" };
     var removedText = String(enc.turns[idx].text || "").toLowerCase();
     enc.turns.splice(idx, 1);
-    // Derived material falls with its source: any synthesis built on the
-    // retracted answer is invalidated (never prompt/receipt again), and
-    // follow-up questions quoting it are dropped. Already-sent provider
-    // data cannot be unreceived; this stops retransmission.
+    // Derived material falls with its source, by dependency not by
+    // wording: every question generated with the retracted answer in
+    // context (paraphrases included) is removed, and every synthesis
+    // built on it is invalidated (never prompt/receipt again).
+    // Already-sent provider data cannot be unreceived; this stops
+    // retransmission. Continuing requires the participant to review
+    // the pruned transcript first (acknowledgeReview).
+    var dependentRemoved = 0;
     enc.syntheses.forEach(function (s) {
       var depends = (s.dependsOnAnswerIds || []).indexOf(turnId) >= 0 ||
         (removedText && s.text.toLowerCase().indexOf(removedText) >= 0);
-      if (depends && s.state !== "rejected") s.state = "invalidated";
+      if (depends && s.state !== "rejected") { s.state = "invalidated"; dependentRemoved += 1; }
     });
     enc.turns = enc.turns.filter(function (t) {
       if (t.kind !== "question") return true;
-      var depends = (t.dependsOnAnswerIds || []).indexOf(turnId) >= 0;
-      return !(depends && removedText && t.text.toLowerCase().indexOf(removedText) >= 0);
+      var depends = (t.dependsOnAnswerIds || []).indexOf(turnId) >= 0 ||
+        (removedText && t.text.toLowerCase().indexOf(removedText) >= 0);
+      if (depends) dependentRemoved += 1;
+      return !depends;
     });
     enc.pendingRequest = null;
-    recordEvent(enc, "retract", { turnId: turnId });
-    return { ok: true };
+    if (dependentRemoved) enc.reviewRequired = true;
+    recordEvent(enc, "retract", { turnId: turnId, dependentRemoved: dependentRemoved });
+    return { ok: true, dependentRemoved: dependentRemoved };
   }
 
   // Yield/resume is intentional and participant-owned (S4/S6). A reply that
@@ -6295,6 +6388,9 @@ __sxInit(function initSceneSetterAi() {
   var api = {
     ALLOWED_MATERIAL_CLASSES: ALLOWED_MATERIAL_CLASSES,
     filterMaterial: filterMaterial, checkNonDisclosure: checkNonDisclosure,
+    snapshotDigest: snapshotDigest, authorizedSnapshot: authorizedSnapshot,
+    failRequest: failRequest, requireReview: requireReview,
+    acknowledgeReview: acknowledgeReview,
     createEncounter: createEncounter, start: start,
     switchInquirySource: switchInquirySource, buildPrompt: buildPrompt,
     isRequestCurrent: isRequestCurrent,
@@ -6308,29 +6404,70 @@ __sxInit(function initSceneSetterAi() {
   window.__sxGuidedSocratic = api;
 
   // ---- UI: panel injected into the Scribe choice dialog ----
-  function collectMaterial() {
-    var state = window.SexcapadesEngine && window.SexcapadesEngine.State;
-    if (!state || typeof state.getActiveProfileId !== "function") return [];
-    var id = state.getActiveProfileId();
-    if (!id) return [];
-    // A pair/group profile's ratings are derived from its sources; it is
-    // not a human subject and its ratings are never own material.
-    var comparisons = typeof state.getComparisons === "function" ? state.getComparisons(id) : null;
-    if (comparisons && comparisons.kind === "group") return [];
+  function profileState() {
+    return window.SexcapadesEngine && window.SexcapadesEngine.State;
+  }
+  function activeProfileId() {
+    var state = profileState();
+    return state && typeof state.getActiveProfileId === "function" ? state.getActiveProfileId() : null;
+  }
+  // Canonical pseudo-profile check first (bridge, then sync engine),
+  // then the comparison record itself: group/pair/sample/reference
+  // records are derived or public material, never a human subject.
+  function isDerivedProfile(state, id) {
+    if (typeof window.__sxIsPseudoProfile === "function" && window.__sxIsPseudoProfile(id)) return true;
+    var engine = window.__SEXCAPADES_SYNC_ENGINE;
+    if (engine && typeof engine.isPseudoProfile === "function" && engine.isPseudoProfile(id)) return true;
+    var raw = state && state.raw;
+    if (raw && raw.sampleFlags && raw.sampleFlags[id]) return true;
+    if (window.SEXCAPADES_SAMPLE_PROFILES && window.SEXCAPADES_SAMPLE_PROFILES[id]) return true;
+    var rec = state && typeof state.getComparisons === "function" ? state.getComparisons(id) : null;
+    if (!rec) return false;
+    return !!(rec.pairOp != null || rec.isPseudoProfile || rec.sample || rec.archetype ||
+      ["group", "pair", "sample", "reference", "archetype"].indexOf(rec.kind) >= 0 ||
+      (Array.isArray(rec.sourceIds) && rec.sourceIds.length >= 2) ||
+      (Array.isArray(rec.sourceProfiles) && rec.sourceProfiles.length >= 2));
+  }
+  function collectMaterialFor(id) {
+    var state = profileState();
+    if (!state || !id || typeof state.getRatings !== "function") return [];
+    if (isDerivedProfile(state, id)) return [];
     var ratings = state.getRatings(id) || {};
     var veilEnabled = typeof state.getVeilEnabled === "function" ? !!state.getVeilEnabled(id) : false;
+    var raw = state.raw || {};
+    var sources = raw.sources && raw.sources[id];
+    var imported = raw.importedChildren && raw.importedChildren[id];
     return Object.keys(ratings).map(function (topicId) {
       var meta = typeof window.__sxMeta === "function" ? window.__sxMeta(topicId) : null;
       if (!meta || !meta.label) return null; // eligible, readable labels only
+      // Canonical provenance: absent rating source means manual (own);
+      // any recorded non-manual source, or a topic definition that only
+      // exists as an imported child, is unknown ownership — denied.
+      var topicSources = sources && sources[topicId];
+      var unknownOwnership = !!(imported && imported[topicId]) ||
+        (topicSources && Object.keys(topicSources).some(function (flank) {
+          return !/^(manual|own|expressed|participant)/.test(String(topicSources[flank]));
+        }));
       var passes = typeof window.__sxTopicPassesVeil === "function"
         ? !!window.__sxTopicPassesVeil(topicId, id)
         : !veilEnabled; // fail closed when canonical Veil is unavailable
       return {
         topicId: topicId, label: String(meta.label), value: null,
         materialClass: "own-rating", authorized: true, provenance: "own",
+        ownerId: id, derived: unknownOwnership,
         veilExcluded: veilEnabled && !passes
       };
     }).filter(Boolean);
+  }
+  // Live authorized snapshot for the active participant, recomputed at
+  // request begin, immediately before send, and on reply.
+  function collectSnapshot(source) {
+    var id = activeProfileId();
+    var material = source === "map-led" ? collectMaterialFor(id) : [];
+    return {
+      participantId: id || null, material: material,
+      authorizedDigest: api.authorizedSnapshot(material, id || null).digest
+    };
   }
 
   function initUi() {
@@ -6389,83 +6526,188 @@ __sxInit(function initSceneSetterAi() {
       $("gsStatus").textContent = enc.status + " · " + enc.inquirySource + " · revision " + enc.revision;
     }
     var abortController = null;
+    var askSeq = 0;
     function abortPending() {
       if (abortController) { abortController.abort(); abortController = null; }
+    }
+    function visibilityToken() {
+      var dialog = document.getElementById("scribeChoiceDialog");
+      return [dialog ? String(dialog.hidden) : "-", dialog ? String(dialog.open) : "-",
+        String(panel.isConnected)].join("|");
+    }
+    function liveBinding(encounter, core) {
+      var snapshot = collectSnapshot(encounter.inquirySource);
+      var modelEl = document.getElementById("scribeGeminiModel");
+      return {
+        participantId: snapshot.participantId,
+        authorizedDigest: snapshot.authorizedDigest,
+        provider: core.getActiveProvider(document.getElementById("scribeAiProvider")),
+        model: modelEl ? modelEl.value : null,
+        inquirySource: encounter.inquirySource,
+        visible: visibilityToken(),
+        snapshot: snapshot
+      };
+    }
+    // Live scope moved under a request: never send/accept on the old
+    // binding. Participant change closes the encounter (its subject is
+    // gone); authorized-scope change refreshes material to the live
+    // snapshot; provider/model/visibility change just drops the
+    // request. All paths require explicit review (Resume) to retry.
+    function invalidateForLiveChange(encounter, live, phase) {
+      var sent = phase === "reply" ? " Reply discarded." : " Nothing was sent.";
+      if (live.participantId !== encounter.participantId) {
+        api.close(encounter);
+        return "Active profile changed; encounter closed." + sent;
+      }
+      if (live.authorizedDigest !== api.snapshotDigest(encounter.material)) {
+        var snap = live.snapshot;
+        if (encounter.inquirySource === "map-led" &&
+            api.authorizedSnapshot(snap.material, encounter.participantId).authorized.length) {
+          api.switchInquirySource(encounter, "map-led", snap.material);
+        } else if (encounter.inquirySource === "map-led") {
+          api.switchInquirySource(encounter, "question-led", []);
+          var radio = panel.querySelector('input[name="gsSource"][value="question-led"]');
+          if (radio) radio.checked = true;
+        }
+        api.requireReview(encounter, "authorized-scope-changed");
+        return "Authorized scope changed; request invalidated." + sent + " Review, then Resume to retry.";
+      }
+      api.requireReview(encounter, "provider-model-or-visibility-changed");
+      return "Provider, model or panel visibility changed; request invalidated." + sent + " Review, then Resume to retry.";
     }
     async function askNext() {
       var encounter = enc; // capture, never the mutable panel global
       if (!encounter) return;
-      var begun = api.beginRequest(encounter);
-      if (!begun) { render(); return; }
       var core = window.__sxAiByokCore;
+      if (!core) { render(); $("gsStatus").textContent = "AI provider core unavailable."; return; }
+      // Rebind check before beginning: scope may have moved since the
+      // encounter's material was collected (e.g. Veil toggled between
+      // answers). Refresh/close instead of prompting from stale scope.
+      var preLive = liveBinding(encounter, core);
+      if (encounter.status === "active" && !encounter.pendingRequest && !encounter.reviewRequired &&
+          (preLive.participantId !== encounter.participantId ||
+           preLive.authorizedDigest !== api.snapshotDigest(encounter.material))) {
+        var preNotice = invalidateForLiveChange(encounter, preLive, "pre-send");
+        render(); $("gsStatus").textContent = preNotice;
+        return;
+      }
+      var begun = api.beginRequest(encounter, {
+        participantId: preLive.participantId, authorizedDigest: preLive.authorizedDigest,
+        provider: preLive.provider, model: preLive.model, visible: preLive.visible
+      });
+      if (!begun) { render(); return; }
+      var seq = ++askSeq;
+      // Per-request controller: an older request finishing must never
+      // clear, abort or render over a newer request's controller/state.
+      var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      abortController = controller;
       var notice = null;
-      if (!core) { encounter.pendingRequest = null; notice = "AI provider core unavailable."; render(); $("gsStatus").textContent = notice; return; }
-      var provider = core.getActiveProvider(document.getElementById("scribeAiProvider"));
-      var modelEl = document.getElementById("scribeGeminiModel");
-      abortController = typeof AbortController !== "undefined" ? new AbortController() : null;
       try {
-        var apiKey = await core.resolveApiKey(null, provider);
-        // Egress gate: Close/yield/retract/switch during the pending key
-        // invalidates the request; nothing is sent for a stale encounter.
-        if (enc !== encounter || !api.isRequestCurrent(encounter, begun.request)) return;
-        if (!apiKey) { encounter.pendingRequest = null; notice = "No AI key available."; return; }
+        var apiKey = await core.resolveApiKey(null, begun.request.provider);
+        // Egress gate: participant/Veil/source/provider/model/visibility
+        // or Close/yield/retract during the pending key invalidates the
+        // request; nothing is sent on a stale binding.
+        var live = liveBinding(encounter, core);
+        if (enc !== encounter) return;
+        if (!api.isRequestCurrent(encounter, begun.request, live)) {
+          if (encounter.pendingRequest && encounter.pendingRequest.id === begun.request.id)
+            notice = invalidateForLiveChange(encounter, live, "pre-send");
+          return;
+        }
+        if (!apiKey) {
+          api.failRequest(encounter, begun.request.id);
+          notice = "No AI key available. Resume to retry.";
+          return;
+        }
         var result = await core.streamTextGeneration({
-          provider: provider, apiKey: apiKey, model: modelEl && modelEl.value,
+          provider: begun.request.provider, apiKey: apiKey, model: begun.request.model,
           systemPrompt: begun.prompt.systemPrompt, fullPrompt: begun.prompt.fullPrompt,
           temperature: 0.6, maxTokens: 800, logPrefix: "Guided Socratic",
-          signal: abortController && abortController.signal
+          signal: controller && controller.signal
         });
-        if (enc !== encounter || !api.isRequestCurrent(encounter, begun.request)) return;
+        live = liveBinding(encounter, core);
+        if (enc !== encounter) return;
+        if (!api.isRequestCurrent(encounter, begun.request, live)) {
+          if (encounter.pendingRequest && encounter.pendingRequest.id === begun.request.id)
+            notice = invalidateForLiveChange(encounter, live, "reply");
+          return;
+        }
         var accepted = api.acceptProviderReply(encounter, {
           requestId: begun.request.id, revision: begun.request.revision,
           digest: begun.request.digest, text: result && result.totalText
-        });
-        if (!accepted.ok) notice = "Reply not accepted (" + accepted.reason + ").";
+        }, live);
+        if (!accepted.ok) notice = "Reply not accepted (" + accepted.reason + "). Resume to retry.";
       } catch (err) {
-        if (!(abortController && abortController.signal.aborted))
-          notice = "Generation failed: " + (err && err.message ? err.message : err);
+        // Clear only this request so retry is possible; a newer
+        // request's pending state is untouched.
+        api.failRequest(encounter, begun.request.id);
+        if (!(controller && controller.signal.aborted))
+          notice = "Generation failed: " + (err && err.message ? err.message : err) + " Resume to retry.";
       } finally {
-        abortController = null;
-        render();
-        if (notice) $("gsStatus").textContent = notice;
+        if (abortController === controller) abortController = null;
+        if (enc === encounter && seq === askSeq) {
+          render();
+          if (notice) $("gsStatus").textContent = notice;
+        }
       }
     }
     panel.querySelectorAll('input[name="gsSource"]').forEach(function (radio) {
       radio.addEventListener("change", function () {
         if (!enc || enc.status === "closed" || enc.status === "idle") return;
+        if (activeProfileId() !== enc.participantId) {
+          abortPending(); api.close(enc); render();
+          $("gsStatus").textContent = "Active profile changed; encounter closed. Nothing was sent.";
+          return;
+        }
+        var snapshot = collectSnapshot(radio.value);
         var r = api.switchInquirySource(enc, radio.value,
-          radio.value === "map-led" ? collectMaterial() : undefined);
+          radio.value === "map-led" ? snapshot.material : []);
         if (!r.ok) {
           panel.querySelector('input[name="gsSource"][value="' + enc.inquirySource + '"]').checked = true;
           render(); $("gsStatus").textContent = "Source switch refused (" + r.reason + "); nothing changed.";
-        } else { abortPending(); render(); askNext(); }
+        } else { abortPending(); api.acknowledgeReview(enc); render(); askNext(); }
       });
     });
     $("gsStart").addEventListener("click", function () {
       abortPending();
+      if (enc && enc.status !== "closed") api.close(enc);
       var source = (panel.querySelector('input[name="gsSource"]:checked') || {}).value || "map-led";
       var name = $("gsQuestioner").value.trim();
+      var snapshot = collectSnapshot(source);
       enc = api.createEncounter({
         inquirySource: source,
+        participantId: snapshot.participantId,
         questioner: name ? { name: name } : null,
-        material: source === "map-led" ? collectMaterial() : []
+        material: snapshot.material
       });
+      var radio = panel.querySelector('input[name="gsSource"][value="' + enc.inquirySource + '"]');
+      if (radio) radio.checked = true;
       api.start(enc); render(); askNext();
     });
+    function continueAfterReview() { if (enc) api.acknowledgeReview(enc); }
     $("gsAnswerBtn").addEventListener("click", function () {
       if (!enc) return;
+      continueAfterReview();
       var r = api.answer(enc, $("gsAnswer").value);
       if (r.ok) { abortPending(); $("gsAnswer").value = ""; render(); askNext(); }
     });
-    $("gsPass").addEventListener("click", function () { if (enc && api.pass(enc).ok) { abortPending(); render(); askNext(); } });
-    $("gsDecline").addEventListener("click", function () { if (enc && api.pass(enc, "decline").ok) { abortPending(); render(); askNext(); } });
+    $("gsPass").addEventListener("click", function () { if (enc) { continueAfterReview(); if (api.pass(enc).ok) { abortPending(); render(); askNext(); } } });
+    $("gsDecline").addEventListener("click", function () { if (enc) { continueAfterReview(); if (api.pass(enc, "decline").ok) { abortPending(); render(); askNext(); } } });
     $("gsRetract").addEventListener("click", function () {
       if (!enc) return;
       var last = enc.turns.filter(function (t) { return t.kind === "answer"; }).at(-1);
-      if (last && api.retract(enc, last.id).ok) { abortPending(); render(); }
+      if (last && api.retract(enc, last.id).ok) {
+        abortPending(); render();
+        $("gsStatus").textContent = "Answer retracted; dependent questions removed. Review the transcript, then Resume or Answer to continue. Already-sent provider data cannot be unreceived.";
+      }
     });
     $("gsYield").addEventListener("click", function () { if (enc) { abortPending(); api.yieldEncounter(enc); render(); } });
-    $("gsResume").addEventListener("click", function () { if (enc && api.resume(enc).ok) { render(); askNext(); } });
+    $("gsResume").addEventListener("click", function () {
+      if (!enc || enc.status === "closed") return;
+      if (enc.status === "yielded") api.resume(enc);
+      continueAfterReview();
+      render(); askNext(); // also the retry path after failure/invalidation
+    });
     $("gsClose").addEventListener("click", function () { if (enc) { abortPending(); api.close(enc); render(); } });
   }
 
