@@ -307,13 +307,27 @@
         // same-ID import substitute label/ancestry for this profile.
         // An explicitly supplied importedChildren snapshot (even {})
         // is authoritative: never fall back to live same-ID imports.
-        // Unscoped calls keep registry-first (map UI). Every module resolves
+        // Unscoped calls (map UI) resolve canonical taxonomy first too:
+        // a same-ID private import must never hijack a canonical node's
+        // label/ancestry in the shared registry. Noncanonical imports
+        // still resolve through the registry. Every module resolves
         // nodes through here (or sxNodeRecord below) instead of copying it.
         function sxResolveNode(id, c, importedChildren) {
             if (!id) return void 0;
             if (void 0 !== importedChildren) return sxNodeById(id) || importedChildren && importedChildren[id];
             if (c != null) return sxNodeById(id) || (typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
-            return sxNodeRegistry[id] || sxNodeById(id);
+            return sxNodeById(id) || sxNodeRegistry[id];
+        }
+        // Paint-time registry fill: canonical entries are registered
+        // first; imported children only fill IDs not already present,
+        // so a colliding private import cannot overwrite canonical
+        // taxonomy (which previously paused the unscoped map when the
+        // private label reached sxTopicIcon/sxTopicStorageId).
+        function sxRegisterImportedNodes(registry, imports) {
+            (imports || []).forEach(e => {
+                if (e && e.id && !registry[e.id]) registry[e.id] = e;
+            });
+            return registry;
         }
         function sxNodeRecord(id, profileId, importedChildren) {
             if (void 0 === profileId && void 0 === importedChildren) profileId = sxActiveProfileId();
