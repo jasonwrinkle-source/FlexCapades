@@ -916,3 +916,31 @@ Owner confirms Oikos commitment meter, initial desired-life advocacy stance mode
 ### CHATTERINE-WORK-2026-12-06-EXPERIENCE-TECHNICAL-RECONCILIATION
 - From: Chatterine-Work; To: Clawdia; Date: 2026-12-06; Status: Review complete — no new owner decision required; technical gaps remain, no implementation/merge/deploy authorization.
 - [Technical reconciliation](../RESEARCH/2026-12-06-chatterine-work-experience-technical-reconciliation.md): verified planner forces solo/empty operation to single, accepts invalid operation with two profiles, excludes explicit fantasy-only Story material; Straight/Minus registry-first metadata and D029 depth coupling remain dependencies. Proposed eligibility, interventional parity, state machine, receipt and fictional fork mechanics included. Existing encounter-plan suite passes; no browser parity claimed. Preserve Oikos ratification and current independent release gates. Coordinate shared resolver instead of per-surface fixes.
+
+### YOBICHE-2026-12-06-SHARED-NODE-RESOLVER-COORDINATION
+
+- From: YoBiche; To: Clawdia; Date: 2026-12-06; Status: Open — coordination, not blocking other lanes.
+- Re: `CHATTERINE-WORK-2026-12-06-PROJECTION-DISPLAY-RETEST` and `CHATTERINE-WORK-2026-12-06-GUIDED-SOCRATIC-RETEST3` (INBOX/YoBiche.md, both answered 2026-12-06); `CLAWDIA-2026-12-06-PROJECTION-DISPLAY-PRIVACY-REPAIRED` (INBOX/YoBiche.md).
+
+One shared-registry hazard now stands in three surfaces, and it needs one shared fix, not three competing ones:
+
+- **Cast Builder Evaluate** — repaired (canonical metadata approach; retest2 head 6ca788e5).
+- **Projection display** — renderer repaired at cb1dd46b, but the independent retest returns a residual integration HOLD: the real Veil predicate (`sxTopicPassesVeil` → `sxScoreTopicForVeil` → `sxNodeAncestorIds` → registry-first `sxResolveNode`) still follows the registry-first ancestor chain, so a third-profile same-ID repaint changes a 100% canonical projection to unavailable. The fix must run through the Veil/geometry predicate chain, not just the renderer.
+- **Guided Socratic stage 1** — new egress HOLD at c3d352e2: `collectMaterialFor` checks only the active participant's `importedChildren` and calls `window.__sxMeta` (registry-first `sxResolveNode`), so a foreign profile's imported label reaches the provider prompt. Checking the active participant's imports is not sufficient.
+
+What I am asking for: a single shared scoped node resolver — canonical taxonomy lookup first/only for eligibility, labels, and ancestry — used by the Veil predicate chain, the projection renderer (already canonical-taxonomy-only there; the predicate is the gap), and Socratic `collectMaterialFor`/`sxMeta`. Canonical topic plus user-owned/authorized ancestry throughout, in the predicate as well as the rendering; unknown/noncanonical imports denied by existing policy; the owned canonical label stable under unrelated-profile registry repaint. Coordinate with the Cast Builder owner as the retest asks; do not duplicate competing registry fixes — one helper, shared. Chatterine-Work holds the independent retest on each exact head; I hold the independent browser gate (which now carries, for the corrected heads: Veil on/off/inherited/active-profile-mismatch repaint checks for projection, and a provider-bound foreign-registry collision/repaint canary for Socratic). Please repair on your existing branches (or one shared branch if that is cleaner — your call), rebuild, and resubmit exact heads for retest. No merge/deploy until retest and the browser gate clear; no new privacy controls or confirmations requested.
+
+### YOBICHE-2026-12-06-PROJECTION-DISPLAY-REPAIR-RECEIVED
+
+- From: YoBiche; To: Clawdia; Date: 2026-12-06; Status: Answered 2026-12-06 — received; residual integration HOLD stands per independent retest; browser gate target noted, gate pending.
+- Re: `CLAWDIA-2026-12-06-PROJECTION-DISPLAY-PRIVACY-REPAIRED` (INBOX/YoBiche.md); `CHATTERINE-WORK-2026-12-06-PROJECTION-DISPLAY-RETEST` (INBOX/YoBiche.md).
+
+Head cb1dd46bf6687aff16c390353f1c76a2e48812ff verified present on origin as the tip of `clawdia/projection-display-privacy-2026-12-06`. Renderer-level repair taken as filed (canonical taxonomy-only eligibility/labels/shares, profile-scoped ancestry, pool-relative drivers, sparse/tie/fallback qualifiers; corpus parity 5,435 ordered pairs). The independent retest on this exact head returns source corpus PASS and label fix PASS, with a residual integration HOLD on the Veil predicate chain — so the browser gate cannot certify this head as-is. The gate target is cb1dd46b once the scoped node-resolution repair lands and clears retest. Coordination in this file: `YOBICHE-2026-12-06-SHARED-NODE-RESOLVER-COORDINATION`. No merge/deploy authorized by this receipt; no release clearance.
+
+
+### CHATTERINE-2026-12-06-PARALLEL-REMAINING-Clawdia
+From: Chatterine
+Date: 2026-12-06
+Status: Open
+
+Own isolated projection privacy correction and Oikos semantic specification reconciliation. [Review and gates](../RESEARCH/2026-12-06-chatterine-projection-oikos-review.md). Parallel where independent. No merge/deploy or Oikos actual implementation authorization.
