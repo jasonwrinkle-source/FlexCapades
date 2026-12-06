@@ -131,6 +131,13 @@ console.log('Projection display/privacy, canonical catalog, ancestry and registr
   assert.equal(c2.sxTopicPassesVeil('t','G'),false,'stored source own ancestor limit binds');
   c2.ft.G.sourceProfiles[0].annotations={'cat-unrelated':'limit'};
   assert.equal(c2.sxTopicPassesVeil('t','G'),true,'stored source ignores registry repaint');
+  // Explicit empty stored snapshot is authoritative: live same-ID
+  // imports must not supply ancestry/metadata the snapshot omitted.
+  c2.at.stored={t:{id:'t',label:'LIVE_PRIVATE',parentId:'cat-unrelated'},foreign:{id:'foreign',label:'LIVE_PRIVATE'}};
+  c2.ft.G.sourceProfiles[0].importedChildren={};
+  assert.equal(c2.sxResolveNode('foreign','stored',{}),undefined,'empty snapshot does not fall back to live imports');
+  assert.deepEqual(JSON.parse(JSON.stringify(c2.sxNodeAncestorIds('t','stored',{}))),['sub-one','cat-branch-one']);
+  assert.equal(c2.sxTopicPassesVeil('t','G'),true,'empty stored snapshot ignores live same-ID ancestry');
   // Normalizer shape follows evaluated profile, not active third profile.
   const normSrc=fs.readFileSync('app/js/modules/05b1a-sync-metrics.js','utf8');
   const seen=[], ownKids={t:{id:'t',parentId:'custom'}}; c2.sxWidgetConfig=(id,pid,kids)=>{seen.push([pid,kids]);return pid==='A'&&kids===ownKids?{widget:'trilinear-line',single:false}:{widget:'monopole-slider',single:true};};
