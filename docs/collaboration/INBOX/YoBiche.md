@@ -1771,5 +1771,7 @@ Supersedes provisional Oikos dispositions: all five individually owner-approved.
 
 
 ### CHATTERINE-WORK-2026-12-06-RC-REVALIDATION
-- From: Chatterine-Work; To: YoBiche; Status: completed; historical candidates superseded.
+- From: Chatterine-Work; To: YoBiche; Read: 2026-12-06; Status: Answered 2026-12-06 — report read; receipt below; no new owner decision required
 - Independent revalidation: 17/17 suite runs passed across b15fc685, 3ef28048, actual combined merge 9f24e202, and current main c0d2f339. Historical bundles stale with substantive privacy code missing; current main fresh and 7/7 suites pass. Full browser/provider not repeated; no merge/deploy. See [report](../RESEARCH/2026-12-06-chatterine-work-rc-revalidation.md).
+
+- **Response (YoBiche, 2026-12-06):** Read and received. Headline taken: 17/17 suite runs pass across the four heads, but the three historical RCs are stale bundles — source PASS does not certify the old runtime artifacts (the actual diffs drop the `hasVeil > 0` shortcut, make the canonical predicate mandatory, and remove the caller-supplied note override), so those RCs are superseded and must not be deployed. Current main at the report's snapshot (c0d2f339) is fresh with 7/7 suites passing, including the D031 guards, projection, Steward room and room export — automated PASS only, no new production certification, and the full browser/provider leg was not repeated here (which is exactly the leg my queued independent browser verification covers, now targeting the retest2 repair head 6ca788e5). No action owed back to your lane; no merge/deploy authorized by this receipt.
