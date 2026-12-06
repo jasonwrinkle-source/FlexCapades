@@ -165,19 +165,25 @@ assert.equal(JSON.stringify(mk2(hidden)),JSON.stringify(mk2(Object.assign({},hid
     vt:{},Qe:{},Je:{},et:{},tt:{},at:{},ft:{},Xe:{A:'A',B:'B',L:'L',R:'R',U:'U'},
     profileUuids:{},sampleProfileFlags:{U:true},
     Zy:{'catalog-key-1':'B','local-key':'L','arch-key':'R'},
-    Ue:new Set(),sxNodeRegistry:meta,
-    sxResolveNode:id=>meta[id],sxNodeById:id=>meta[id],
+    Ue:new Set(),sxNodeRegistry:{},
+    // Taxonomy-only lookup, as in production sxNodeById (searches
+    // the skin taxonomy h, never the painted registry/imports).
+    sxNodeById:id=>meta[id]||null,
     sxAllTopicIds:()=>allIds.slice(),
-    sxNodeRecord:(id,pid)=>meta[id]||(hctx.at[pid]||{})[id]||null,
-    sxNodeAncestorIds:(id,pid)=>{const out=[],seen=new Set();let cur=id;
-      while(cur&&!seen.has(cur)){seen.add(cur);const rec=meta[cur]||(hctx.at[pid]||{})[cur];
-        if(!rec||!rec.parentId)break;out.push(rec.parentId);cur=rec.parentId;}return out;},
+    sxActiveProfileId:()=>'A',isSubId:id=>id==='sub1',__sxErrLog:()=>{},
+    sxCollectAllImports:()=>Object.values(hctx.at).flatMap(m=>Object.values(m||{})),
     catId:x=>'cat-'+x,isCatId:x=>x==='cat1',
     sxWidgetConfig:()=>({keys:['give','receive']}),
     sxTopicPassesVeil:(id,p)=>!veilHidden.has(p+':'+id),
     sxProfileById:id=>({id,name:id,ratings:hctx.vt[id],annotations:hctx.Qe[id],
       fantasyOnly:hctx.Je[id],alreadyTried:hctx.et[id],importedChildren:hctx.at[id]}),
     sxLivePair:()=>null,sxHeatDisplayFor:()=>0,sxVeilFor:()=>50,sxClampVeilThreshold:x=>x});
+  // Real node resolution (02o1): sxResolveNode/sxNodeRecord/
+  // sxNodeAncestorIds verbatim, so registry semantics are the
+  // production ones, not a canonical-only stub.
+  const nodeSrc=fs.readFileSync('app/js/modules/02o1-node-engine.js','utf8');
+  vm.runInContext(nodeSrc.slice(nodeSrc.indexOf('function sxResolveNode'),
+    nodeSrc.indexOf('function sxNodeChildrenIds')),hctx);
   for(const name of ['05b1a-sync-metrics.js','05b1b-pair-compute.js'])
     vm.runInContext(fs.readFileSync('app/js/modules/'+name,'utf8'),hctx);
   const feudSrc=fs.readFileSync('app/js/modules/05b1-sync-compute.js','utf8');
@@ -191,9 +197,17 @@ assert.equal(JSON.stringify(mk2(hidden)),JSON.stringify(mk2(Object.assign({},hid
   put('L',{}); put('R',{}); put('U',{});
   hctx.at.A={customLeaf:{id:'customLeaf',label:'Mine',parentId:'customParent'},
              customParent:{id:'customParent',label:'Mine Parent',parentId:'sub1'}};
-  hctx.at.B={customLeaf:{id:'customLeaf',label:'Mine',parentId:'customParentB'},
+  hctx.at.B={customLeaf:{id:'customLeaf',label:'Secret Colliding Label',parentId:'customParentB'},
              customParentB:{id:'customParentB',label:'B Parent',parentId:'sub1'},
+             leaf:{id:'leaf',label:'Secret Leaf Label',parentId:'customParentB'},
              candPrivate:{id:'candPrivate',label:'Secret Candidate Topic',parentId:'sub1'}};
+  // Paint semantics (03e4a): registry = taxonomy, then EVERY
+  // profile's imported children overwriting by id. Candidate B's
+  // private imports therefore sit in the shared registry under
+  // candPrivate, customLeaf, and even canonical leaf.
+  hctx.sxNodeRegistry=Object.assign({},meta,hctx.at.A,hctx.at.B);
+  assert.equal(hctx.sxNodeRegistry.candPrivate.label,'Secret Candidate Topic','registry really holds candidate-private import');
+  assert.equal(hctx.sxNodeRegistry.leaf.label,'Secret Leaf Label','registry really holds same-ID private substitution');
   const host=hctx.window.__sxCastBuilderHost;
   const cats=(a,b,ids)=>host.scopedPair(a,b,ids).eligibleCategoriesById;
   // Baseline eligible, then branch limit with Veil OFF still binds.
@@ -242,6 +256,22 @@ assert.equal(JSON.stringify(mk2(hidden)),JSON.stringify(mk2(Object.assign({},hid
   assert.ok(!host.veilAllowedTopicIds('A').includes('candPrivate'));
   assert.ok(host.topics('B').some(t=>t.id==='candPrivate'),'owner sees own custom topic');
   assert.deepEqual(Object.keys(host.scopedPair('A','B',['candPrivate']).topicsById),[]);
+  // Retest2: painted-registry private imports never pass as
+  // canonical, and same-ID private labels never substitute for
+  // canonical or subject-owned labels in selector/scope/pair.
+  assert.ok(!JSON.stringify(host.topics('A')).includes('Secret'),'no private label in subject selector');
+  assert.equal(host.topics('A').find(t=>t.id==='leaf').label,'Leaf','canonical label, not registry substitution');
+  assert.equal(host.topics('A').find(t=>t.id==='customLeaf').label,'Mine','subject-owned label, not candidate collision');
+  pair=host.scopedPair('A','B',['leaf','customLeaf']);
+  assert.equal(pair.topicsById.leaf.label,'Leaf');
+  assert.equal(pair.topicsById.customLeaf.label,'Mine');
+  assert.ok(!JSON.stringify(pair).includes('Secret'),'no private label in pair evidence');
+  // Subject ancestry resolves through subject-owned parents
+  // despite the registry holding candidate's colliding version.
+  hctx.Qe.A={customParent:'limit'};
+  pair=host.scopedPair('A','B',['customLeaf']);
+  assert.equal(pair.eligibleCategoriesById.customLeaf,undefined,'subject custom ancestor limit binds');
+  hctx.Qe.A={};
   // Subject Veil hides leaf from selector and scope.
   veilHidden.add('A:leaf');
   assert.ok(!host.topics('A').some(t=>t.id==='leaf'),'Veil-hidden topic label not in selector');

@@ -213,11 +213,18 @@
             return Math.max(lo, Math.min(hi, v));
         }
         function sxMeta(id, profiles) {
-            let m = sxResolveNode(id) || null;
+            // Taxonomy first, then the given profiles' own imported
+            // children in order, registry last: the shared registry
+            // holds every profile's imports after painting, so it
+            // must never substitute another profile's private
+            // same-ID label/metadata for a canonical topic or for
+            // the first profile's own custom topic.
+            let m = (typeof sxNodeById === "function" ? sxNodeById(id) : null) || null;
             if (!m && profiles) for (let k = 0; k < profiles.length; k++) {
                 const c = (profiles[k].importedChildren || {})[id];
                 if (c) { m = c; break; }
             }
+            if (!m) m = sxResolveNode(id) || null;
             if (m && !m.poleReading && typeof window !== "undefined" && window.__SX_POLE_READINGS && window.__SX_POLE_READINGS[id]) {
                 const row = window.__SX_POLE_READINGS[id];
                 m.poleReading = row.reading;
@@ -880,7 +887,15 @@
             // topic never enters the selector, the subject scope,
             // or pair evidence labels.
             const canonicalMeta = tid => {
-                const m = typeof sxResolveNode === "function" ? sxResolveNode(tid) : null;
+                // Taxonomy-only lookup. sxResolveNode consults the
+                // shared sxNodeRegistry first, and painting fills
+                // that registry with EVERY profile's imported
+                // children — a candidate-private imported topic
+                // must never pass as canonical merely because the
+                // map painted it. Shared custom maps have no
+                // authorized identity/revision here, so they are
+                // denied unless subject-owned (ownMeta below).
+                const m = typeof sxNodeById === "function" ? sxNodeById(tid) : null;
                 return m && "Category" !== m.kind && "Subcategory" !== m.kind ? m : null;
             };
             const ownMeta = (tid, id) => (typeof at !== "undefined" && at[id] && at[id][tid]) || null;
@@ -953,8 +968,14 @@
                     // aggregates, no ancestor records.
                     const topicsById = {}, straightById = {};
                     allowed.forEach(tid => {
-                        if (pair.topicsById && pair.topicsById[tid]) topicsById[tid] = pair.topicsById[tid];
-                        if (pair.straight && pair.straight.byId && pair.straight.byId[tid]) straightById[tid] = pair.straight.byId[tid];
+                        // Authorized label/branch only: canonical
+                        // taxonomy or subject-owned metadata, never
+                        // a same-ID private import from the shared
+                        // registry or the candidate.
+                        const auth = labelMeta(tid, a);
+                        const stamp = rec => auth ? { ...rec, label: auth.label || auth.name || tid, branch: auth.branch || null } : rec;
+                        if (pair.topicsById && pair.topicsById[tid]) topicsById[tid] = stamp(pair.topicsById[tid]);
+                        if (pair.straight && pair.straight.byId && pair.straight.byId[tid]) straightById[tid] = stamp(pair.straight.byId[tid]);
                     });
                     return { topicsById, straight: { byId: straightById }, eligibleCategoriesById: cats };
                 },

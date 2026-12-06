@@ -306,7 +306,14 @@
         // which adds an all-imports scan) instead of copying the chain.
         function sxResolveNode(id, c) {
             if (!id) return void 0;
-            return sxNodeRegistry[id] || sxNodeById(id) || (c != null && typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
+            // Profile-scoped resolution: taxonomy, then that
+            // profile's own imported children, registry last. The
+            // registry is painted from every profile's imports, so
+            // registry-first would let another profile's private
+            // same-ID import substitute label/ancestry for this
+            // profile. Unscoped calls keep registry-first (map UI).
+            if (c != null) return sxNodeById(id) || (typeof at !== "undefined" && at[c] ? at[c][id] : void 0) || sxNodeRegistry[id];
+            return sxNodeRegistry[id] || sxNodeById(id);
         }
         function sxNodeRecord(id, profileId = sxActiveProfileId()) {
             if (!id) return null;
