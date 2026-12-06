@@ -177,6 +177,9 @@
             getVeils: (id) => (id ? vpt[id] : vpt),
             getVeilEnabled: (id) => (id ? vht[id] : vht),
             getComparisons: (id) => (id ? ft[id] : ft),
+            getRatingSources: (id) => (id ? Ze[id] : Ze),
+            getImportedChildren: (id) => (id ? at[id] : at),
+            getSampleFlags: (id) => (id ? sampleProfileFlags[id] : sampleProfileFlags),
             getDirty: (id) => (id ? yt[id] : yt),
             getNotes: (id) => (id ? tt[id] : tt),
             raw: {
@@ -189,6 +192,7 @@
                 alreadyTried: et,
                 notes: tt,
                 importedChildren: at,
+                sampleFlags: sampleProfileFlags,
                 veils: vpt,
                 veilEnabled: vht,
                 times: mt

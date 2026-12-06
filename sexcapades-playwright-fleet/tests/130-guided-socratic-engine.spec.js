@@ -149,3 +149,261 @@ test("HOLD-4: failed map-led switch is atomic; pending reply stays bound", () =>
   });
   expect(accepted.ok).toBe(true);
 });
+
+test("REPAIR-1: request bound to participant, authorized snapshot, provider/model, visibility", () => {
+  const enc = gs.createEncounter({ participantId: "A", material: material() });
+  gs.start(enc);
+  const binding = {
+    participantId: "A",
+    authorizedDigest: gs.snapshotDigest(enc.material),
+    provider: "gemini", model: "m1", visible: "v1",
+  };
+  const begun = gs.beginRequest(enc, binding);
+  expect(gs.isRequestCurrent(enc, begun.request, binding)).toBe(true);
+  // Veil now excludes the previously authorized topic: live snapshot differs.
+  const veiled = gs.authorizedSnapshot([], "A").digest;
+  expect(gs.isRequestCurrent(enc, begun.request, { ...binding, authorizedDigest: veiled })).toBe(false);
+  expect(gs.isRequestCurrent(enc, begun.request, { ...binding, participantId: "B" })).toBe(false);
+  expect(gs.isRequestCurrent(enc, begun.request, { ...binding, provider: "other" })).toBe(false);
+  expect(gs.isRequestCurrent(enc, begun.request, { ...binding, model: "m2" })).toBe(false);
+  expect(gs.isRequestCurrent(enc, begun.request, { ...binding, visible: "v2" })).toBe(false);
+  // Reply arriving after the scope moved is discarded and consumed.
+  const stale = gs.acceptProviderReply(enc, {
+    requestId: begun.request.id, revision: begun.request.revision,
+    digest: begun.request.digest, text: "Late?",
+  }, { ...binding, authorizedDigest: veiled });
+  expect(stale.ok).toBe(false);
+  expect(stale.reason).toBe("stale-live-binding");
+  expect(enc.pendingRequest).toBeNull();
+  expect(gs.beginRequest(enc, { ...binding, participantId: "B" })).toBeNull();
+});
+
+test("REPAIR-2: pair/sample/imported-source/other-owner material denied", () => {
+  const enc = gs.createEncounter({ participantId: "A", material: [
+    { topicId: "p1", label: "PairSecret", materialClass: "own-rating", authorized: true, pairOp: "straight" },
+    { topicId: "p2", label: "SampleSecret", materialClass: "own-rating", authorized: true, kind: "sample" },
+    { topicId: "p3", label: "PseudoSecret", materialClass: "own-rating", authorized: true, isPseudoProfile: true },
+    { topicId: "p4", label: "ImportedSourceSecret", materialClass: "own-rating", authorized: true, source: "test:kinktest" },
+    { topicId: "p5", label: "OtherOwnerSecret", materialClass: "own-rating", authorized: true, ownerId: "B" },
+    { topicId: "p6", label: "Mine", materialClass: "own-rating", authorized: true, ownerId: "A", source: "manual" },
+  ]});
+  expect(enc.material.map((m) => m.label)).toEqual(["Mine"]);
+  expect(gs.buildPrompt(enc).fullPrompt).not.toContain("PairSecret");
+});
+
+test("REPAIR-3: paraphrased dependent question removed on retract; review gate", () => {
+  const enc = gs.createEncounter({ material: [] });
+  gs.start(enc);
+  expect(reply(enc, "What matters?").ok).toBe(true);
+  const a = gs.answer(enc, "I recently moved to a cabin in the forest.");
+  expect(reply(enc, "Does your woodland dwelling feel isolated?").ok).toBe(true);
+  expect(gs.retract(enc, a.turn.id).ok).toBe(true);
+  const prompt = gs.buildPrompt(enc).fullPrompt;
+  expect(prompt).not.toContain("woodland dwelling");
+  expect(prompt).not.toContain("cabin");
+  expect(enc.reviewRequired).toBe(true);
+  expect(gs.beginRequest(enc)).toBeNull();
+  expect(gs.acknowledgeReview(enc).ok).toBe(true);
+  expect(reply(enc, "What else matters?").ok).toBe(true);
+});
+
+test("REPAIR-4: provider failure clears only its request; retry possible", () => {
+  const enc = gs.createEncounter({ material: material() });
+  gs.start(enc);
+  const begun = gs.beginRequest(enc);
+  expect(gs.failRequest(enc, "req-other").ok).toBe(false);
+  expect(enc.pendingRequest.id).toBe(begun.request.id);
+  expect(gs.failRequest(enc, begun.request.id).ok).toBe(true);
+  expect(reply(enc, "Retry question?").ok).toBe(true);
+});
+
+// ---- Mocked UI: live scope changes during key resolution / provider wait ----
+function deferred() {
+  let resolve, reject;
+  const promise = new Promise((res, rej) => { resolve = res; reject = rej; });
+  return { promise, resolve, reject };
+}
+async function flush() { for (let i = 0; i < 8; i++) await new Promise((r) => setImmediate(r)); }
+
+function loadUi(state, core) {
+  const els = {};
+  class El {
+    constructor(tag) {
+      this.tagName = tag; this.children = []; this.listeners = {};
+      this.style = {}; this.value = ""; this.textContent = ""; this.checked = false;
+      this.isConnected = true;
+    }
+    set innerHTML(v) { this._html = v; }
+    get innerHTML() { return this._html || ""; }
+    addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
+    click() { (this.listeners.click || []).forEach((fn) => fn()); }
+    appendChild(child) { this.children.push(child); if (child.id) els[child.id] = child; return child; }
+  }
+  ["gsStart", "gsPass", "gsDecline", "gsRetract", "gsYield", "gsResume", "gsClose",
+   "gsAnswerBtn", "gsQuestioner", "gsAnswer", "gsTranscript", "gsSynthesis", "gsStatus",
+   "scribeAiProvider", "scribeGeminiModel"].forEach((id) => { els[id] = new El("div"); els[id].id = id; });
+  els.scribeGeminiModel.value = "m1";
+  els.scribeChoiceDialog = new El("section"); els.scribeChoiceDialog.hidden = false;
+  const radios = [
+    Object.assign(new El("input"), { value: "map-led", checked: true }),
+    Object.assign(new El("input"), { value: "question-led", checked: false }),
+  ];
+  const host = new El("div");
+  global.window = {
+    SexcapadesEngine: { State: state },
+    __sxMeta: (id) => ({ label: state.labels[id] || id }),
+    __sxTopicPassesVeil: (topicId) => state.passes[topicId] !== false,
+    __sxAiByokCore: core,
+    __sxInit: (fn) => fn(),
+    prompt: () => null,
+  };
+  global.document = {
+    readyState: "complete",
+    querySelector: () => host,
+    getElementById: (id) => els[id] || null,
+    createElement: (tag) => {
+      const el = new El(tag);
+      el.querySelectorAll = () => radios;
+      el.querySelector = (sel) => {
+        if (sel.includes(":checked")) return radios.find((r) => r.checked) || null;
+        const m = sel.match(/value="([^"]+)"/);
+        return m ? radios.find((r) => r.value === m[1]) || null : null;
+      };
+      return el;
+    },
+    addEventListener: () => {},
+  };
+  const modulePath = require.resolve("../../app/js/modules/10f-guided-socratic.js");
+  delete require.cache[modulePath];
+  require(modulePath);
+  return { els, radios };
+}
+function mockCore() {
+  const core = { keys: [], streams: [], calls: [], provider: "gemini" };
+  core.getActiveProvider = () => core.provider;
+  core.resolveApiKey = () => { const d = deferred(); core.keys.push(d); return d.promise; };
+  core.streamTextGeneration = (params) => {
+    core.calls.push(params);
+    const d = deferred(); core.streams.push(d); return d.promise;
+  };
+  return core;
+}
+function mockState() {
+  return {
+    active: "A", labels: { tSecret: "SecretTopic", tCalm: "CalmTopic" },
+    ratings: { A: { tSecret: 90 }, B: { tCalm: 10 }, P: { tSecret: 90 } },
+    comparisons: {}, veil: {}, passes: {}, raw: { sources: {}, importedChildren: {}, sampleFlags: {} },
+    getActiveProfileId() { return this.active; },
+    getRatings(id) { return this.ratings[id] || {}; },
+    getComparisons(id) { return this.comparisons[id] || null; },
+    getVeilEnabled(id) { return !!this.veil[id]; },
+  };
+}
+
+test("REPAIR-UI-1: Veil exclusion during key resolution sends nothing; Resume retries clean", async () => {
+  const state = mockState(), core = mockCore();
+  try {
+    const { els } = loadUi(state, core);
+    els.gsStart.click();
+    state.veil.A = true; state.passes.tSecret = false; // Veil excludes SecretTopic mid-key
+    core.keys[0].resolve("key");
+    await flush();
+    expect(core.calls.length).toBe(0);
+    expect(els.gsStatus.textContent).toContain("Authorized scope changed");
+    els.gsResume.click();
+    core.keys[1].resolve("key");
+    await flush();
+    expect(core.calls.length).toBe(1);
+    expect(core.calls[0].fullPrompt).not.toContain("SecretTopic");
+    core.streams[0].resolve({ totalText: "What matters?" });
+    await flush();
+    expect(els.gsTranscript.textContent).toContain("What matters?");
+  } finally { delete global.window; delete global.document; }
+});
+
+test("REPAIR-UI-2: profile A to B during key resolution sends nothing", async () => {
+  const state = mockState(), core = mockCore();
+  try {
+    const { els } = loadUi(state, core);
+    els.gsStart.click();
+    state.active = "B";
+    core.keys[0].resolve("key");
+    await flush();
+    expect(core.calls.length).toBe(0);
+    expect(els.gsStatus.textContent).toContain("Active profile changed");
+  } finally { delete global.window; delete global.document; }
+});
+
+test("REPAIR-UI-3: derived pair profile material never sends", async () => {
+  const state = mockState(), core = mockCore();
+  state.active = "P";
+  state.comparisons.P = { pairOp: "straight" };
+  try {
+    const { els } = loadUi(state, core);
+    els.gsStart.click();
+    core.keys[0].resolve("key");
+    await flush();
+    expect(core.calls.length).toBe(1);
+    expect(core.calls[0].fullPrompt).not.toContain("SecretTopic");
+    core.streams[0].resolve({ totalText: "What matters?" });
+    await flush();
+  } finally { delete global.window; delete global.document; }
+});
+
+test("REPAIR-UI-4: paraphrased dependent question pruned; next prompt clean", async () => {
+  const state = mockState(), core = mockCore();
+  try {
+    const { els, radios } = loadUi(state, core);
+    radios[0].checked = false; radios[1].checked = true;
+    els.gsStart.click();
+    core.keys[0].resolve("key"); await flush();
+    core.streams[0].resolve({ totalText: "What matters?" }); await flush();
+    els.gsAnswer.value = "I recently moved to a cabin in the forest.";
+    els.gsAnswerBtn.click();
+    core.keys[1].resolve("key"); await flush();
+    core.streams[1].resolve({ totalText: "Does your woodland dwelling feel isolated?" }); await flush();
+    expect(els.gsTranscript.textContent).toContain("woodland dwelling");
+    els.gsRetract.click();
+    expect(els.gsTranscript.textContent).not.toContain("woodland dwelling");
+    expect(els.gsTranscript.textContent).not.toContain("cabin");
+    els.gsResume.click();
+    core.keys[2].resolve("key"); await flush();
+    expect(core.calls.length).toBe(3);
+    expect(core.calls[2].fullPrompt).not.toContain("woodland dwelling");
+    expect(core.calls[2].fullPrompt).not.toContain("cabin");
+    core.streams[2].resolve({ totalText: "What else?" }); await flush();
+  } finally { delete global.window; delete global.document; }
+});
+
+test("REPAIR-UI-5: overlapping controllers and provider-failure retry", async () => {
+  const state = mockState(), core = mockCore();
+  try {
+    const { els, radios } = loadUi(state, core);
+    radios[0].checked = false; radios[1].checked = true;
+    els.gsStart.click();
+    core.keys[0].resolve("key"); await flush();
+    expect(core.calls.length).toBe(1); // stream 0 in flight
+    els.gsAnswer.value = "An answer.";
+    els.gsAnswerBtn.click(); // aborts stream 0's controller, begins request 2
+    expect(core.calls[0].signal.aborted).toBe(true);
+    core.keys[1].resolve("key"); await flush();
+    expect(core.calls.length).toBe(2);
+    expect(core.calls[1].signal.aborted).toBe(false);
+    core.streams[1].resolve({ totalText: "Fresh question?" }); await flush();
+    expect(els.gsTranscript.textContent).toContain("Fresh question?");
+    core.streams[0].reject(new Error("aborted")); await flush(); // stale finally
+    expect(els.gsTranscript.textContent).toContain("Fresh question?");
+    expect(els.gsStatus.textContent).not.toContain("Generation failed");
+    // Provider failure: pending cleared, Resume retries.
+    els.gsAnswer.value = "More.";
+    els.gsAnswerBtn.click();
+    core.keys[2].resolve("key"); await flush();
+    core.streams[2].reject(new Error("boom")); await flush();
+    expect(els.gsStatus.textContent).toContain("Resume to retry");
+    els.gsResume.click();
+    core.keys[3].resolve("key"); await flush();
+    expect(core.calls.length).toBe(4);
+    core.streams[3].resolve({ totalText: "Recovered?" }); await flush();
+    expect(els.gsTranscript.textContent).toContain("Recovered?");
+  } finally { delete global.window; delete global.document; }
+});
