@@ -197,6 +197,13 @@ __sxInit(function () {
     closeSetter();
     closeListViaRoute();
     if (safetyDlg && safetyDlg.open) { syncBtn(); return; }
+    // The Sentinel view hosts the Steward room's open button, whose
+    // handler lives in the lazy AI feature pack. Load the pack as
+    // Sentinel opens so the first click on that button is never
+    // swallowed by an unloaded pack (the pack's own first-interaction
+    // autoload fires on pointerdown, but that click itself would
+    // already be lost).
+    if (window.__sxLoadFeatures) { try { window.__sxLoadFeatures().catch(function() {}); } catch (e) { __sxErrLog("sentinel-feature-load", e); } }
     openDialog(safetyDlg);
     if (window.__sxSentinelNotifInit) window.__sxSentinelNotifInit();
     if (window.__sxSentinelRenderAll) window.__sxSentinelRenderAll();

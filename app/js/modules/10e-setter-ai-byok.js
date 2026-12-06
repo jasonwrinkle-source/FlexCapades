@@ -1943,7 +1943,19 @@ __sxInit(function initSceneSetterAi() {
         text=opts.guideText;cast=opts.castIds;
         var data=window.__sxSceneStewardPromptData(opts), provider=fromScribe?core.getActiveProvider(document.getElementById("scribeAiProvider")):getActiveProvider(), model=fromScribe?document.getElementById("scribeGeminiModel")?.value:modelSelect&&modelSelect.value;
         if(!text.trim()||cast.length<2||!data.operation||data.names.length!==cast.length||new Set(data.names).size!==cast.length||!model){
-          el("Start").disabled=true; status("Prepare a guide, select two or more distinctly named participants, an operation and AI model first."); dlg.showModal(); return;
+          el("Start").disabled=true;
+          // Name what is actually missing instead of listing every
+          // precondition: the old one-size message left users guessing
+          // which of the four was absent (and a silent-looking room
+          // when the missing piece was not obvious).
+          var missing=[];
+          if(!text.trim())missing.push(fromSentinel?"a guide queued in Scene Sentinel (or drafted in the Scene Setter)":"a guide in the Scene Setter");
+          if(cast.length<2)missing.push("two or more selected participants");
+          else if(data.names.length!==cast.length||new Set(data.names).size!==cast.length)missing.push("a distinct name for every participant (two participants share a name — rename one in its profile, then reopen)");
+          if(!data.operation)missing.push("an operation");
+          if(!model)missing.push("an AI model");
+          status("Not ready yet — missing: "+missing.join("; ")+". Add what is missing, then reopen the room.");
+          dlg.showModal(); return;
         }
         room={opts:opts,data:data,provider:provider,model:model,turns:[],proposal:"",confirmed:new Set(),persistAgreed:new Set(),started:false,fromSentinel:fromSentinel,fromScribe:fromScribe};
         var saved=loadPersisted(room);

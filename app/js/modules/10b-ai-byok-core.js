@@ -202,7 +202,24 @@ var __sxAiByokCore = (function() {
     return new Promise(function(resolve, reject) {
       var frame = ensureBrokerFrame();
       var id = "g" + (++__sxBrokerSeq) + "-" + Date.now().toString(36);
-      __sxBrokerPending[id] = { kind: "stream", totalText: "", onChunk: opts.onChunk || null, resolve: resolve, reject: reject };
+      // Watchdog (mirrors the TTS path's 90s timer): a broker stream
+      // that never posts done/genError must not pend forever — before
+      // this, a stalled broker generation hung its caller silently
+      // with no error and no recovery. 150s stays above every caller's
+      // own deadline (60–120s), so caller policy fires first and this
+      // only backstops a caller with no timer of its own.
+      var timer = setTimeout(function() {
+        if (__sxBrokerPending[id]) {
+          delete __sxBrokerPending[id];
+          try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-watchdog", _); }
+          reject(new Error("AI key broker generation timed out."));
+        }
+      }, 150000);
+      __sxBrokerPending[id] = {
+        kind: "stream", totalText: "", onChunk: opts.onChunk || null,
+        resolve: function(v) { clearTimeout(timer); resolve(v); },
+        reject: function(e) { clearTimeout(timer); reject(e); }
+      };
       var send = function() {
         if (!__sxBrokerPending[id] || (opts.signal && opts.signal.aborted)) return;
         try {
@@ -221,6 +238,7 @@ var __sxAiByokCore = (function() {
           try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-abort", _); }
           if (__sxBrokerPending[id]) {
             delete __sxBrokerPending[id];
+            clearTimeout(timer);
             var ae = new Error("Aborted.");
             ae.name = "AbortError";
             reject(ae);

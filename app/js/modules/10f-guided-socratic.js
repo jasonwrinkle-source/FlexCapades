@@ -725,8 +725,41 @@
       var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
       abortController = controller;
       var notice = null;
+      // Request deadline (house standard: the 120s fetch timers in
+      // 10c/10e; the Steward room aborts at 60s). This panel used to
+      // have NO deadline and no in-flight indication at all, so a
+      // stalled stream left the request pending forever: no follow-up,
+      // no error, and Resume could not retry because beginRequest
+      // refuses while a request is pending. The timer aborts this
+      // request only; the catch below then clears just this request
+      // (failRequest) so Resume can rebind and retry. Tests may
+      // shorten the deadline via window.__SX_SOCRATIC_REQUEST_TIMEOUT_MS.
+      var timeoutMs = Number(typeof window !== "undefined" && window.__SX_SOCRATIC_REQUEST_TIMEOUT_MS) > 0
+        ? Number(window.__SX_SOCRATIC_REQUEST_TIMEOUT_MS) : 120000;
+      var timedOut = false;
+      // The deadline is a race, not just an abort: aborting only
+      // helps if the transport honours the signal, and a stalled
+      // stream may never settle at all. On timeout the request is
+      // failed locally (catch below) and any late reply is dropped
+      // unread — acceptProviderReply would refuse it anyway, since
+      // failRequest has cleared the pending request it answers.
+      var fireTimeout = null;
+      var timeoutPromise = new Promise(function (_, reject) {
+        fireTimeout = function () {
+          timedOut = true;
+          if (controller) controller.abort();
+          var te = new Error("Guided Socratic generation timed out.");
+          te.name = "TimeoutError";
+          reject(te);
+        };
+      });
+      timeoutPromise.catch(function () {});
+      var timer = setTimeout(function () { if (fireTimeout) fireTimeout(); }, timeoutMs);
+      $("gsStatus").textContent = "Waiting for the questioner…";
       try {
-        var apiKey = await core.resolveApiKey(null, begun.request.provider);
+        var keyPromise = Promise.resolve(core.resolveApiKey(null, begun.request.provider));
+        keyPromise.catch(function () {});
+        var apiKey = await Promise.race([keyPromise, timeoutPromise]);
         // Egress gate: participant/Veil/source/provider/model/visibility
         // or Close/yield/retract during the pending key invalidates the
         // request; nothing is sent on a stale binding.
@@ -742,12 +775,14 @@
           notice = "No AI key available. Resume to retry.";
           return;
         }
-        var result = await core.streamTextGeneration({
+        var streamPromise = Promise.resolve(core.streamTextGeneration({
           provider: begun.request.provider, apiKey: apiKey, model: begun.request.model,
           systemPrompt: begun.prompt.systemPrompt, fullPrompt: begun.prompt.fullPrompt,
           temperature: 0.6, maxTokens: 800, logPrefix: "Guided Socratic",
           signal: controller && controller.signal
-        });
+        }));
+        streamPromise.catch(function () {});
+        var result = await Promise.race([streamPromise, timeoutPromise]);
         live = liveBinding(encounter, core);
         if (enc !== encounter) return;
         if (!api.isRequestCurrent(encounter, begun.request, live)) {
@@ -764,9 +799,12 @@
         // Clear only this request so retry is possible; a newer
         // request's pending state is untouched.
         api.failRequest(encounter, begun.request.id);
-        if (!(controller && controller.signal.aborted))
+        if (timedOut)
+          notice = "Generation timed out after " + Math.round(timeoutMs / 1000) + "s; nothing was recorded. Resume to retry.";
+        else if (!(controller && controller.signal.aborted))
           notice = "Generation failed: " + (err && err.message ? err.message : err) + " Resume to retry.";
       } finally {
+        if (timer) clearTimeout(timer);
         if (abortController === controller) abortController = null;
         if (enc === encounter && seq === askSeq) {
           render();

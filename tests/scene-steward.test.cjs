@@ -332,6 +332,32 @@ sentinelCtx.window.__sxHandleGuideRevision = info => byokCtx.negGuideHandleGuide
 
 // Seed active running Sentinel playback (6 minutes elapsed)
 const baseParsed = sentinelCtx.parsePlayGuide(baselineGuide);
+
+// Step-count parity: the Steward disclosure counter must agree with
+// Sentinel's parser on every line grammar Sentinel accepts. The old
+// bracket-only counter read 0 for unbracketed / single-time / T+ /
+// H:MM:SS / colon-separated guides that Sentinel had queued with
+// steps (live gates 2026-12-06: Sentinel "0 steps" vs Setter "5
+// steps" for the same guide).
+const parityCorpus = [
+    baselineGuide,
+    "00:00-05:00 Warm-up — Breath\n05:00-20:00 Impact play — Light\n20:00-30:00 Aftercare — Water",
+    "00:00 Warm-up — Breath\n05:00 Impact play — Light\n20:00 Aftercare — Water",
+    "[00:00:00-00:05:00] Warm-up — Breath\n[00:05:00-00:20:00] Impact play — Light",
+    "T+00:00-05:00 Warm-up — Breath\nT+05:00-20:00 Impact play — Light",
+    "00:00: Warm-up — Breath\n05:00: Impact play — Light",
+    "[00:00–05:00] Warm-up — Breath\n[05:00–20:00] Impact play — Light",
+    "[00:00-05:00] Warm-up — Breath\n[05:00] Impact play — Light",
+    ""
+];
+for (const text of parityCorpus) {
+    assert.equal(
+        setterCtx.sxStewardCountSteps(text),
+        sentinelCtx.parsePlayGuide(text).steps.length,
+        "Steward step count must match Sentinel parser for: " + JSON.stringify(text.slice(0, 40))
+    );
+}
+
 sentinelCtx.state.guide.text = baselineGuide;
 sentinelCtx.state.guide.steps = baseParsed.steps;
 sentinelCtx.state.guide.pulseMin = 5;
