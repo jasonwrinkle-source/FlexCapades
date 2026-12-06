@@ -8,8 +8,6 @@ import sys
 base_dir = os.path.dirname(__file__)
 src_dir = os.path.join(base_dir, "../js/modules")
 target_app = os.path.join(base_dir, "data-bootstrap.js")
-target_hosted = os.path.join(base_dir, "../../site-tree/public_html/hosted/data/data-bootstrap.js")
-target_hosted_alt = os.path.join(base_dir, "../../hosted/data/data-bootstrap.js")
 
 parts = [
     "01-dispatcher.js",
@@ -213,7 +211,7 @@ target_app_assets = os.path.join(base_dir, "../../site-tree/public_html/hosted/a
 target_qa = os.path.join(base_dir, "../../site-tree/public_html/qa/data/data-bootstrap.js")
 target_qa_assets = os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets/data-bootstrap.js")
 
-for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
+for th in [target_app_assets, target_qa, target_qa_assets]:
     if os.path.exists(os.path.dirname(th)):
         shutil.copyfile(target_app, th)
         print(f"[Bundle] Synced to {th}")
@@ -224,7 +222,7 @@ tables_text = "window.__SX_TABLES = " + json.dumps(_tables_out, ensure_ascii=Fal
 tables_app = os.path.join(base_dir, "sex-tables.js")
 with open(tables_app, "w", encoding="utf-8") as tf:
     tf.write(tables_text)
-for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
+for th in [target_app_assets, target_qa, target_qa_assets]:
     tables_th = os.path.join(os.path.dirname(th), "sex-tables.js")
     if os.path.exists(os.path.dirname(tables_th)):
         shutil.copyfile(tables_app, tables_th)
@@ -235,7 +233,7 @@ features_text = "/* --- TaxoPolemics / Flexcapades Feature Pack (lazy) --- */\n"
 features_app = os.path.join(base_dir, "data-features.js")
 with open(features_app, "w", encoding="utf-8") as ff:
     ff.write(features_text)
-for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
+for th in [target_app_assets, target_qa, target_qa_assets]:
     features_th = os.path.join(os.path.dirname(th), "data-features.js")
     if os.path.exists(os.path.dirname(features_th)):
         shutil.copyfile(features_app, features_th)
