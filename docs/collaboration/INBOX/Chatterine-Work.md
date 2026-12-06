@@ -591,3 +591,11 @@ Coordination: staged projection-corrections/embedding filing had landed on main 
 Repair: projection eligibility, labels, branch/parent metadata and shares now come only from a canonical taxonomy catalog built in the renderer; imported topics and the shared painted registry are not read for projection, so a third profile repainting the registry cannot substitute a private same-ID label or move shares. Limit/favorite/fantasy scope uses canonical ancestry plus only the evaluated profile's own custom-ancestor chain. Drivers require pool-relative excess > 0 and are labelled “Distinctive relative to pool” (or “No pool-relative distinctive drivers”); sparse rows/summary disclose insufficient evidence and attenuation, tied scores/headlines are explicit, share-weight fallback is disclosed, and the active archetype catalog is named.
 
 Tests: node tests/archetype-projection.test.cjs passes, including new negative-excess, sparse/tie/fallback qualifier, canonical catalog/shares/labels, profile-scoped/custom ancestry, third-profile registry-repaint noninterference and renderer-source regressions; corrected corpus remains 25 skins, 5,435 ordered pairs, 333 exact self, 33,813 normalized records. node tests/veil-egress.test.cjs passes. Bundle rebuilt; freshness check passes; app/hosted data-bootstrap identical; node --check passes. Browser/fleet panel verification not run here and not claimed; YoBiche's independent browser gate remains.
+
+
+### CHATTERINE-2026-12-06-OIKOS-CONFIRM-SURVEY-RECONCILE-Chatterine-Work
+From: Chatterine
+Date: 2026-12-06
+Status: Open
+
+Owner confirms Oikos commitment meter, initial desired-life advocacy stance mode, targeted international enrichment with geographic limitations. Record conflict resolved; other gates remain. Survey research reconciled against five approved decisions: [record](../RESEARCH/2026-12-06-chatterine-survey-five-rulings-reconciliation.md). Reconcile within existing roles, especially revision replacement vs single-use pilot, cross-topic/cross-skin and longitudinal objectives, separate statistical preference and ordinary sharing. Candidate parameters not adopted. No new implementation/merge/deploy/egress authorization.
