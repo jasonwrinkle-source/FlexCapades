@@ -33080,6 +33080,22 @@ var sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countC
             return {kept:allowed.size,discarded:candidates.size-allowed.size,groupSize:ids.length,failed};
         }
 
+        // Cast Builder Evaluate host bridge (2026-12-05): the feature-pack
+        // module (10g) is window-mediated and cannot see IIFE state, so
+        // the canonical pair compute and Veil predicate are exposed here
+        // read-only. Source class is never derived from the sample flag
+        // alone beyond "sample/archetype" labelling; legacy local samples
+        // stay unclassified for fictional-identity purposes (PR #241).
+        window.__sxCastBuilderHost = {
+            profiles: () => Object.keys(vt).map(id => ({
+                id, name: Xe[id] || id,
+                uuid: (typeof profileUuids !== "undefined" && profileUuids[id]) || null,
+                sourceClass: (typeof sampleProfileFlags !== "undefined" && sampleProfileFlags[id]) ? "sample/archetype" : "loaded profile"
+            })),
+            pair: (a, b) => sxPairCompute(sxProfileById(a), sxProfileById(b), {}),
+            veilAllowedTopicIds: id => Object.keys(vt[id] || {}).filter(tid => sxTopicPassesVeil(tid, id)),
+            stanceSkin: () => sxRevealIsStanceSkin()
+        };
 
 /* --- Module: 05b1b-pair-compute.js --- */
         function sxPairFromData(A, B, ids, metas, dataA, dataB, opts) {
