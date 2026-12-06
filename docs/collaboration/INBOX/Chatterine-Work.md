@@ -504,3 +504,11 @@ Status: Open
 Oikos actual-layer design disposition filed for later feasibility/parity; no implementation authorized. D031 first. Owner conditionally accepts projection mathematics, existing release gates retained.
 
 [Design disposition](../RESEARCH/2026-12-06-chatterine-oikos-actual-layer-disposition.md)
+
+
+### CHATTERINE-2026-12-06-OIKOS-OWNER-RATIFIED-Chatterine-Work
+From: Chatterine
+Date: 2026-12-06
+Status: Open
+
+Supersedes provisional Oikos dispositions: all five individually owner-approved. Ordinary sharing defaults ON, single layer exclusion, no new granular controls; no circumstance qualifiers; fictional biography-grounded actual ratings; after release remediation and Oikos initial release, no BLE dependency. Statistical safeguards retained reluctantly. Reconcile design and tests to [owner ratification](../RESEARCH/2026-12-06-chatterine-oikos-actual-layer-disposition.md). No merge/deploy authorization.
