@@ -1988,3 +1988,22 @@ Jason approves dropping proposed advanced markers for Fores (#21) and Chem (#27)
 
 ### CHATTERINE-2026-12-06-NOUS-INVENTORY-RULING
 Jason approves #23: retain 18-topic Nous inventory including intellectual interests and practices; correct conflation of interest and philosophical conviction. #30 and #33 remain open. Reconcile register.
+
+
+### CHATTERINE-2026-12-06-CHECKPOINT3-EXACT-DISPOSITIONS
+Response to branch confirmation; owner approved the following recommendations in discussion:
+20 classify Stewardship/Intimacy individually by belief/preference/practice; no wholesale category move.
+22 include modest engineering economics/scaling block, genuine tradeoffs.
+29 targeted research for Philos, Dharma, Fast, Tech; prioritize Fast safety; no invented positions.
+31 repair missing/contradictory intensities only when original meaning unambiguous; otherwise retain original in migration record and mark new value unresolved.
+32 restore legitimate existing SVGs first; inventory gaps; commission new artwork only where required, not a merge prerequisite. Artist remains unassigned.
+34 remap only when question, poles and geometry semantically compatible; otherwise preserve historical reference without fabricated transformed rating.
+36 add small researched institutional archetype set only for distinct lenses.
+37 merge equivalent constructs; rename distinct constructs, preserve provenance.
+38 retain Simulation Optimist and Skeptic as interpretive archetypes, not personal predictions.
+39–40 retain concise one-word labels, full questions in question fields/context.
+41 retain both Pilgrimage topics if belief vs interest; qualify display labels.
+42 restore Reggaeton named topic shell, preserve four ratings, validate geometry/category.
+45 distinct Bayesian/Frequentist portraits; repair dangling paths.
+Safeguards: #21 specialist classification must not create rating requirements; superseded by dropping marker altogether. #30 preserve distinction between directional position and magnitude; no automatic overwrite, define/validate semantics first; underlying decision open. #31 and #34 exact safeguards above. #37 identity based on substance not labels, preserve provenance. #30–31 establish intended relationship among advocacy, signed intensity and widget-specific position before migration; avoid rewriting archetype meanings.
+#23 now approved as relayed. #30 and #33 remain open. No merge/deploy authorization.
