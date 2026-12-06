@@ -213,7 +213,8 @@
 
         var destinationUrls = {
           app: '/hosted/app.html',
-          guide: '/hosted/guide.html',
+          companion: '/hosted/companion.html',
+          guide: '/hosted/companion.html',
           flyer: '/hosted/flyer.html',
           faq: '/hosted/faq.html',
           quickstart: '/hosted/quickstart.html',
@@ -223,7 +224,7 @@
         // Guide sections: a guide deep link may name a section after the
         // page (guide/scene-sentinel), and a bare section hashtag
         // (scene-sentinel) is a guide section too. The section is a single
-        // safe anchor (letters, digits, hyphens); guide.html itself ignores
+        // safe anchor (letters, digits, hyphens); companion.html itself ignores
         // unknown anchors and shows the contents page, so this cannot
         // misdirect — the URL stays on one of our own hosts, and the gate still
         // runs first before any of these destinations are followed.
@@ -245,14 +246,14 @@
           if (!Object.prototype.hasOwnProperty.call(destinationUrls, page)) {
             if (segments.length) return '';
             if (!guideSectionPattern.test(page)) return '';
-            return destinationUrls.guide + '#' + page;
+            return destinationUrls.companion + '#' + page;
           }
           if (!segments.length) return destinationUrls[page];
 
-          if (page === 'guide') {
+          if (page === 'companion' || page === 'guide') {
             subroute = segments.join('/');
             if (!guideSectionPattern.test(subroute)) return '';
-            return destinationUrls.guide + '#' + subroute;
+            return destinationUrls.companion + '#' + subroute;
           }
 
           if (page !== 'app') return '';
