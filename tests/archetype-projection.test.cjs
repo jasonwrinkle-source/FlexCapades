@@ -136,6 +136,8 @@ console.log('Projection display/privacy, canonical catalog, ancestry and registr
   c2.at.stored={t:{id:'t',label:'LIVE_PRIVATE',parentId:'cat-unrelated'},foreign:{id:'foreign',label:'LIVE_PRIVATE'}};
   c2.ft.G.sourceProfiles[0].importedChildren={};
   assert.equal(c2.sxResolveNode('foreign','stored',{}),undefined,'empty snapshot does not fall back to live imports');
+  assert.equal(c2.sxResolveNode('foreign',null,{}),undefined,'snapshot scope does not route to unscoped registry');
+  assert.equal(c2.sxNodeRecord('foreign',undefined,{}),null,'snapshot scope does not route to active/all imports');
   assert.deepEqual(JSON.parse(JSON.stringify(c2.sxNodeAncestorIds('t','stored',{}))),['sub-one','cat-branch-one']);
   assert.equal(c2.sxTopicPassesVeil('t','G'),true,'empty stored snapshot ignores live same-ID ancestry');
   // Normalizer shape follows evaluated profile, not active third profile.

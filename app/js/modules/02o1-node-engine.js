@@ -311,13 +311,15 @@
         // nodes through here (or sxNodeRecord below) instead of copying it.
         function sxResolveNode(id, c, importedChildren) {
             if (!id) return void 0;
-            if (c != null) return sxNodeById(id) || (void 0 !== importedChildren ? importedChildren && importedChildren[id] : typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
+            if (void 0 !== importedChildren) return sxNodeById(id) || importedChildren && importedChildren[id];
+            if (c != null) return sxNodeById(id) || (typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
             return sxNodeRegistry[id] || sxNodeById(id);
         }
-        function sxNodeRecord(id, profileId = sxActiveProfileId(), importedChildren) {
+        function sxNodeRecord(id, profileId, importedChildren) {
+            if (void 0 === profileId && void 0 === importedChildren) profileId = sxActiveProfileId();
             if (!id) return null;
             let rec = sxResolveNode(id, profileId, importedChildren) || null;
-            if (!rec && profileId == null && typeof sxCollectAllImports === "function") {
+            if (!rec && profileId == null && void 0 === importedChildren && typeof sxCollectAllImports === "function") {
                 rec = sxCollectAllImports().find(x => x.id === id) || null;
             }
             if (rec && !rec.depth) {
@@ -331,7 +333,8 @@
             }
             return rec;
         }
-        function sxNodeAncestorIds(id, profileId = sxActiveProfileId(), importedChildren) {
+        function sxNodeAncestorIds(id, profileId, importedChildren) {
+            if (void 0 === profileId && void 0 === importedChildren) profileId = sxActiveProfileId();
             const ancestors = [];
             const seen = new Set([id]);
             const own = void 0 !== importedChildren ? importedChildren : profileId != null && typeof at !== "undefined" ? at[profileId] : null;
