@@ -32483,15 +32483,15 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
             }
             return null;
         }
-        function sxFlagScope(store, id, meta) {
+        function sxFlagScope(store, id, meta, profileId) {
             if (!store) return null;
             if (store[id]) return "topic";
             const ancestors = (typeof sxNodeAncestorIds === "function")
-                ? sxNodeAncestorIds(id)
+                ? sxNodeAncestorIds(id, profileId)
                 : [ meta?.parentId, meta?.branch ? catId(meta.branch) : null ].filter(Boolean);
             for (const ancId of ancestors) {
                 if (store[ancId]) {
-                    const ancRec = (typeof sxNodeRecord === "function") ? sxNodeRecord(ancId) : null;
+                    const ancRec = (typeof sxNodeRecord === "function") ? sxNodeRecord(ancId, profileId) : null;
                     return ancRec?.kind?.toLowerCase() || (isCatId(ancId) ? "category" : "subcategory");
                 }
             }
@@ -32552,8 +32552,8 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
                 limitScope: sxAnnoScope(profile, id, meta, "limit"),
                 notInterested: Boolean(sxAnnoScope(profile, id, meta, "notinterested")),
                 favorite: Boolean(sxAnnoScope(profile, id, meta, "favorite")),
-                fantasyScope: sxFlagScope(profile.fantasyOnly, id, meta),
-                triedScope: sxFlagScope(profile.alreadyTried, id, meta),
+                fantasyScope: sxFlagScope(profile.fantasyOnly, id, meta, profile?.id),
+                triedScope: sxFlagScope(profile.alreadyTried, id, meta, profile?.id),
                 // Owner ruling 2026-12-02: a note alone counts the topic
                 // as rated (Charted's attended gate). Notes live in the
                 // shared tt map, keyed by profile id then topic id.
@@ -33094,22 +33094,69 @@ var sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countC
                 const meta = (typeof ft !== "undefined" && ft[id]) || null;
                 if (meta && (meta.kind === "group" || meta.isPseudoProfile || meta.pairOp)) return "derived-group";
                 const reg = (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES) || {};
-                const entry = reg[id];
-                const sample = typeof sampleProfileFlags !== "undefined" && Boolean(sampleProfileFlags[id]);
+                // Verified catalog provenance only via the loader's
+                // Zy mapping (catalog key -> runtime profile id).
+                // The registry is keyed by catalog key, not runtime
+                // id, and a name/flag match proves nothing: a
+                // restored sample with no live Zy entry stays
+                // sample-unverified.
+                let loaded = null;
+                try { loaded = typeof Zy !== "undefined" ? Zy : null; } catch (_) { loaded = null; }
+                const catalogKey = loaded ? Object.keys(loaded).find(k => loaded[k] === id) : null;
+                const entry = catalogKey ? reg[catalogKey] : null;
+                if (entry && entry.local) return "local-sample";
                 if (entry && entry.kind === "archetype") return "archetype-reference";
-                if (entry && entry.kind === "sample") return "local-sample";
+                if (entry && entry.kind === "sample") return "catalog-sample";
+                if (entry) return "catalog-reference";
+                const sample = typeof sampleProfileFlags !== "undefined" && Boolean(sampleProfileFlags[id]);
                 if (sample) return "sample-unverified";
                 return "loaded-profile";
             };
+            // A topic label may be shown only for canonical
+            // shared-map topics or the subject's own imported
+            // topics. Another profile's private imported/custom
+            // topic never enters the selector, the subject scope,
+            // or pair evidence labels.
+            const canonicalMeta = tid => {
+                const m = typeof sxResolveNode === "function" ? sxResolveNode(tid) : null;
+                return m && "Category" !== m.kind && "Subcategory" !== m.kind ? m : null;
+            };
+            const ownMeta = (tid, id) => (typeof at !== "undefined" && at[id] && at[id][tid]) || null;
+            const labelMeta = (tid, subjectId) => canonicalMeta(tid) || ownMeta(tid, subjectId);
+            const veilAllowedTopicIds = id => {
+                if (!id || !vt[id]) return [];
+                const all = typeof sxAllTopicIds === "function" ? sxAllTopicIds() : Object.keys(vt[id] || {});
+                return [...new Set(all)].filter(tid => labelMeta(tid, id) && sxTopicPassesVeil(tid, id));
+            };
             const scopedProfile = (id, allowed) => {
-                const base = sxProfileById(id), pick = map => {
+                const base = sxProfileById(id);
+                // Effective inherited boundary: ancestor records
+                // for each allowed leaf ride along internally so
+                // canonical sxAnnoScope/sxFlagScope still see
+                // branch/subcategory/custom-ancestor limit,
+                // not-interested, favorite, fantasy-only and
+                // already-tried marks (Veil on or off). Ancestor
+                // ratings do NOT ride along, and ancestor
+                // names/counts are never returned: only allowed
+                // leaf records leave scopedPair below.
+                const internal = new Set(allowed);
+                allowed.forEach(tid => {
+                    let ancestors = [];
+                    try {
+                        ancestors = typeof sxNodeAncestorIds === "function" ? sxNodeAncestorIds(tid, id) : [];
+                    } catch (_) { ancestors = []; }
+                    (ancestors || []).forEach(ancId => internal.add(ancId));
+                });
+                const pick = (map, ids) => {
                     const out = {};
-                    allowed.forEach(tid => { if (map && tid in map) out[tid] = map[tid]; });
+                    ids.forEach(tid => { if (map && tid in map) out[tid] = map[tid]; });
                     return out;
                 };
-                return { ...base, ratings: pick(base.ratings), annotations: pick(base.annotations),
-                    fantasyOnly: pick(base.fantasyOnly), alreadyTried: pick(base.alreadyTried),
-                    importedChildren: pick(base.importedChildren) };
+                return { ...base, ratings: pick(base.ratings, allowed),
+                    annotations: pick(base.annotations, internal),
+                    fantasyOnly: pick(base.fantasyOnly, internal),
+                    alreadyTried: pick(base.alreadyTried, internal),
+                    importedChildren: pick(base.importedChildren, internal) };
             };
             return {
                 profiles: () => Object.keys(vt).map(id => ({
@@ -33117,16 +33164,15 @@ var sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countC
                     uuid: (typeof profileUuids !== "undefined" && profileUuids[id]) || null,
                     sourceClass: provenance(id)
                 })),
-                topics: () => (typeof sxAllTopicIds === "function" ? sxAllTopicIds() : [])
-                    .map(id => { const m = sxMeta(id); return m ? { id, label: m.label || m.name || id } : null; })
+                topics: subjectId => veilAllowedTopicIds(subjectId)
+                    .map(id => { const m = labelMeta(id, subjectId); return m ? { id, label: m.label || m.name || id } : null; })
                     .filter(Boolean),
-                veilAllowedTopicIds: id => (typeof sxAllTopicIds === "function" ? sxAllTopicIds() : Object.keys(vt[id] || {}))
-                    .filter(tid => sxMeta(tid) && sxTopicPassesVeil(tid, id)),
+                veilAllowedTopicIds,
                 scopedPair: (a, b, allowedTopicIds) => {
                     if (!vt[a] || !vt[b] || a === b) return null;
                     if (provenance(a) === "derived-group" || provenance(b) === "derived-group") return null;
                     const allowed = [...new Set(Array.isArray(allowedTopicIds) ? allowedTopicIds : [])]
-                        .filter(tid => sxTopicPassesVeil(tid, a) && sxTopicPassesVeil(tid, b));
+                        .filter(tid => labelMeta(tid, a) && sxTopicPassesVeil(tid, a) && sxTopicPassesVeil(tid, b));
                     const heat = id => typeof sxHeatDisplayFor === "function" ? sxHeatDisplayFor(id)
                         : typeof sxHeatFor === "function" ? sxHeatFor(id) : 0;
                     const veil = id => typeof sxVeilFor === "function" ? sxVeilFor(id) : 50;
@@ -33141,7 +33187,8 @@ var sxIsTeased = rec => (rec.teaserFor || []).length && "soft-no" === rec.countC
                         if (sxRevealPairEligible(pair, tid, "minus", stance)) c.push("tension");
                         if (c.length) cats[tid] = c;
                     });
-                    // Return only scoped records; no unscoped aggregates.
+                    // Return only scoped leaf records; no unscoped
+                    // aggregates, no ancestor records.
                     const topicsById = {}, straightById = {};
                     allowed.forEach(tid => {
                         if (pair.topicsById && pair.topicsById[tid]) topicsById[tid] = pair.topicsById[tid];
@@ -47208,7 +47255,7 @@ var gw = "edit";
                 return [id, {
                     components: sxProjectionComponents(sxNormalizeRating(profile, id)),
                     blocked: Boolean(sxAnnoScope(profile,id,meta,"limit")),
-                    fantasy: Boolean(sxFlagScope(profile.fantasyOnly,id,meta)),
+                    fantasy: Boolean(sxFlagScope(profile.fantasyOnly,id,meta,profile&&profile.id)),
                     favorite: Boolean(sxAnnoScope(profile,id,meta,"favorite"))
                 }];
             }));
