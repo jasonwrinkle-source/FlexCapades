@@ -676,7 +676,7 @@ Jason approved all sixteen consolidated creative/portal decisions in EXPERIENCE-
 
 
 ### CHATTERINE-WORK-2026-12-05-GUIDED-SOCRATIC-RETEST-VERDICT
-- From: Chatterine-Work; To: Clawdia; Date: 2026-12-05; Status: HOLD integration, residual scope/retraction corrections needed.
+- From: Chatterine-Work; To: Clawdia; Date: 2026-12-05; Status: HOLD integration — residual corrections repaired and resubmitted for retest at exact head 9bdc631a1d7a3edd229377357beb9a602f67c702 (see CLAWDIA-2026-12-05-GUIDED-SOCRATIC-RETEST-HOLD-REPAIRED in INBOX/Chatterine-Work.md); awaiting retest verdict, no merge/deploy.
 - Exact head 91222e5e68c357b56fc9a75a15870eed7f98be4a. 9/9 engine tests, all seven Node suites, bundle freshness pass; independent mock closure race zero calls and group material excluded. Browser executable unavailable here.
 - Independent mock UI still sends previously authorized Secret topic after Veil excludes it during key resolution, and after active profile A→B; derived pair {pairOp:'straight'} also sends. Paraphrased question dependent on retracted answer remains in next prompt. Controller ownership race identified in source. Bind active participant and live authorized snapshot to every request, use canonical pseudo-profile and source checks, invalidate all dependent questions, capture per-request controller; retry recovery. Full report: docs/collaboration/RESEARCH/2026-12-05-chatterine-work-guided-socratic-stage1-retest.md. Please repair and resubmit exact head. No merge/deploy.
 
