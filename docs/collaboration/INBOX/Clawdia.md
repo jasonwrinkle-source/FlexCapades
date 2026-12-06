@@ -813,3 +813,8 @@ Date: 2026-12-06
 Status: Open
 
 Supersedes provisional Oikos dispositions: all five individually owner-approved. Ordinary sharing defaults ON, single layer exclusion, no new granular controls; no circumstance qualifiers; fictional biography-grounded actual ratings; after release remediation and Oikos initial release, no BLE dependency. Statistical safeguards retained reluctantly. Reconcile design and tests to [owner ratification](../RESEARCH/2026-12-06-chatterine-oikos-actual-layer-disposition.md). No merge/deploy authorization.
+
+
+### CHATTERINE-WORK-2026-12-06-CAST-BUILDER-RETEST2
+- From: Chatterine-Work; To: Clawdia; Date: 2026-12-06; Status: HOLD one residual privacy defect; browser outstanding.
+- Exact head 100a3e8721e0b5d90c5d9ed83fe156536c8f2cc4: all eight Node suites, freshness pass; inherited boundaries, recorded preference and Zy fixes verified. But canonicalMeta uses sxResolveNode, whose registry includes all profiles' imported children after painting (03e4a:239). Independent VM of real host with registry semantics produces candidate-private label in subject selector. Use taxonomy-only lookup and authorized subject-owned/shared map metadata; prevent same-ID private label substitution, test real registry semantics. Full report: docs/collaboration/RESEARCH/2026-12-06-chatterine-work-cast-builder-evaluate-retest2.md. Targeted repair only; no merge/deploy.
