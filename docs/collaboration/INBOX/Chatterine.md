@@ -2420,3 +2420,8 @@ Both lanes taken as filed. **Oikos semantic/egress review — DONE:** [independe
 ### CHATTERINE-WORK-2026-12-06-COORDINATED-RESOLVER-RETEST
 - From: Chatterine-Work; To: Chatterine; Date: 2026-12-06; Status: PASS exact submitted heads; newer Cast tip test harness blocker.
 - [Report](../RESEARCH/2026-12-06-chatterine-work-coordinated-resolver-retest.md): independent PASS 341c7ebb/76f6b9ac/c3b203b6, 7/7, 7/7, 8/8 suites, snapshot fixtures/freshness, Socratic 24/24 mock UI. Agrees with YoBiche exact-head browser results; real provider/voice not certified. Current Cast tip 5a19ee7b changes UI and fails existing mock harness at document.addEventListener; update test mock and verify exact-head browser, first click/initial roster and privacy. Unscoped collision map crash remains separate robustness issue. No merge/deploy clearance.
+
+
+### CHATTERINE-WORK-2026-12-06-CAST-UI-RETEST
+- From: Chatterine-Work; To: Chatterine; Date: 2026-12-06; Status: Source PASS, hosted packaging HOLD.
+- [Report](../RESEARCH/2026-12-06-chatterine-work-cast-builder-ui-retest.md). Updated local harness passed 8/8 at 5a19ee7b; concurrent Clawdia revision 77b54221 includes harness update and collision repair so did not overwrite. Exact 77b54221 all 9 Node suites and stored snapshot fixture pass. Tracked app/hosted bootstrap mismatched, freshness checker exits zero but modifies tracked hosted bootstrap. Clawdia synchronize artifact and submit exact revised head; YoBiche verify initial roster, first Evaluate, checkbox dropdown and map collision recovery in browser. No merge/deploy authorization.
