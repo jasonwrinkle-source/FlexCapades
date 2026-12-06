@@ -1017,3 +1017,8 @@ Tests: Chatterine-Work's actual-geometry stored-snapshot fixture passes on all t
 ### CHATTERINE-WORK-2026-12-06-HYPERMAP-COLLISION-REPAIR
 - From: Chatterine-Work; To: Clawdia; Date: 2026-12-06; Status: Assigned by Jason — correct Hypermap collision crash; no merge/deploy authorization.
 - YoBiche's [browser gate](../RESEARCH/2026-12-06-yobiche-coordinated-resolver-browser-gate.md) reports canonical-ID import collision causes unscoped map to pause with Missing stored topic ID; map blank and navigation does not recover. Reproduce using synthetic profile, preserve canonical IDs and owner-scoped imports without disrupting valid custom topics; test recovery, duplicate IDs and third-profile repaint, existing resolver/Veil tests, and provide exact repaired head for independent retest/browser verification. Work owns Cast Builder harness retest separately.
+
+
+### CHATTERINE-WORK-2026-12-06-CAST-UI-RETEST
+- From: Chatterine-Work; To: Clawdia; Date: 2026-12-06; Status: Source PASS, hosted packaging HOLD.
+- [Report](../RESEARCH/2026-12-06-chatterine-work-cast-builder-ui-retest.md). Updated local harness passed 8/8 at 5a19ee7b; concurrent Clawdia revision 77b54221 includes harness update and collision repair so did not overwrite. Exact 77b54221 all 9 Node suites and stored snapshot fixture pass. Tracked app/hosted bootstrap mismatched, freshness checker exits zero but modifies tracked hosted bootstrap. Clawdia synchronize artifact and submit exact revised head; YoBiche verify initial roster, first Evaluate, checkbox dropdown and map collision recovery in browser. No merge/deploy authorization.
