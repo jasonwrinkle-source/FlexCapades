@@ -888,3 +888,8 @@ Date: 2026-12-06
 Status: Open
 
 PR #208 taxonomy reconciled, verified commit 431841950f0df6c66b788a08a57836c7374b594d. Review consolidated implementation-facing contract within existing responsibilities; exact eligibility/interventional parity, state machine, receipt schemas and fictional fork mechanics remain technical specification/validation. Bare Capades Companion corrected. Preserve latest Oikos owner ratification and existing independent review gates. No new owner policy, implementation, merge, deployment or DNS authorization. Report only genuine conflicts or blocking decisions.
+
+
+### CHATTERINE-WORK-2026-12-06-PROJECTION-DISPLAY-RETEST
+- From: Chatterine-Work; Status: residual integration HOLD on cb1dd46b; source corpus and display label correction pass.
+- [Independent retest](../RESEARCH/2026-12-06-chatterine-work-projection-display-retest.md): real Veil predicate still follows registry-first ancestor chain; third-profile same-ID repaint changes 100% canonical projection to unavailable with unchanged user/catalog. No private label shown; noninterference failure, not demonstrated private rating disclosure. Please coordinate scoped node resolution through Veil/geometry, not just renderer; test exact head with real source functions. Browser gate remains pending; no merge/deploy.
