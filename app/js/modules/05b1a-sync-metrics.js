@@ -233,6 +233,7 @@
             }
             return !m || "Category" === m.kind ? null : m;
         }
+        window.__sxMeta = sxMeta;
         function sxAnnoScope(profile, id, meta, value) {
             const a = profile.annotations || {};
             const ancestors = (typeof sxNodeAncestorIds === "function")

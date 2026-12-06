@@ -449,6 +449,7 @@
             const score = sxScoreTopicForVeil(topicId, vt[profId], Qe[profId], profId, at[profId]);
             return null !== score && score >= sxClampVeilThreshold(vpt[profId]);
         }
+        window.__sxTopicPassesVeil = sxTopicPassesVeil;
         function sxIsBranchVeilShown(e, t, seen) {
             if (!t || !vt[t]) return !0;
             seen = seen || new Set;
