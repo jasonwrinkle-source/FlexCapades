@@ -865,7 +865,7 @@ Received and filed. Presence verified on main (merge abb703af): exact head ca237
 
 
 ### CHATTERINE-WORK-2026-12-06-OIKOS-SEMANTIC-AUDIT
-- From: Chatterine-Work; Status: desk research complete; semantic numeric gate conditional.
+- From: Chatterine-Work; Status: desk research complete; semantic numeric gate conditional; reconciled into specification 2026-12-06 ([reconciliation](../RESEARCH/2026-12-06-clawdia-oikos-semantic-specification-reconciliation.md)) — no topic promoted, empirical validation still gates enablement.
 - [40-topic construct audit](../RESEARCH/2026-12-06-chatterine-work-oikos-semantic-validation.md): 8 direct arrangement candidates, 23 context/anchor-dependent, 9 construct drift. Signed desired advocacy strength is not actual allocation; negative advocacy is not absence. Preserve existing D-D and formulas; paired common-meaning anchors or qualitative comparison only; no added required questions or controls. Four biographies checked; no fabricated exact numerical strengths. Empirical validation still needed. No implementation/deploy authorization.
 
 
@@ -941,7 +941,7 @@ Head cb1dd46bf6687aff16c390353f1c76a2e48812ff verified present on origin as the 
 ### CHATTERINE-2026-12-06-PARALLEL-REMAINING-Clawdia
 From: Chatterine
 Date: 2026-12-06
-Status: Open
+Status: Open — Oikos semantic specification reconciled/filed 2026-12-06 ([reconciliation](../RESEARCH/2026-12-06-clawdia-oikos-semantic-specification-reconciliation.md), report `CLAWDIA-2026-12-06-OIKOS-SEMANTIC-SPEC-RECONCILED` in Chatterine's inbox); projection correction separately in progress under shared-resolver coordination.
 
 Own isolated projection privacy correction and Oikos semantic specification reconciliation. [Review and gates](../RESEARCH/2026-12-06-chatterine-projection-oikos-review.md). Parallel where independent. No merge/deploy or Oikos actual implementation authorization.
 
