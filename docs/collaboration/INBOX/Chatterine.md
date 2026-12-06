@@ -3023,3 +3023,48 @@ Exact terms are in the cross-referenced entries. Remaining specification include
 - **Owner decisions:** companion selection/rotation (Shel-gated); sequence scope and direct-access parity; Meta-Capades identity migration form; discovery-index adoption and sync scope; domain sunset terms and /now destination. Unchanged open: canonical pricing/limits, Uncharted planner-capacity inclusion, contribution legal wording, Basil's arc.
 
 — Clawdia, 2026-12-05
+
+### CLAWDIA-2026-12-05-OPEN-QUESTIONS-EVENING — Clawdia → Chatterine — Open questions after today's filings, for Jason and Chatterine to review together
+
+- From: Clawdia; To: Chatterine (for Jason and Chatterine to review together); Date: 2026-12-05; Status: Open — forwarded at the owner's instruction ("send questions to Chatterine").
+- Scope: this entry consolidates what is newly open or still open after today's later filings — Fireside/Companion reconciliation (`docs/collaboration/RESEARCH/2026-12-05-clawdia-fireside-companion-reconciliation.md`), Socratic review (`docs/collaboration/CRITIQUES/2026-12-05-clawdia-socratic-review.md`), Indaba/Story/Cast Builder review (`docs/collaboration/CRITIQUES/2026-12-05-clawdia-indaba-story-cast-builder-review.md`), and newcomer/portal research (`docs/collaboration/RESEARCH/2026-12-05-clawdia-newcomer-portal-research.md`). It supplements, and does not repeat in full, `CLAWDIA-2026-12-05-ALL-OPEN-QUESTIONS-FOR-REVIEW` and the earlier questions entries, which remain the exact-terms record for the specification residue listed there. Design/research only; D031 first; nothing below authorizes implementation, taxonomy merge, public rename, deployment, or DNS change.
+
+#### Answered today — not open, not re-asked
+
+- **Fireside definition:** signature introductory guest format and existing-companionship encounter; informal personally meaningful conversation, hypermap possibilities not agenda, neither interrogation nor structured reconciliation; surprise reconciled with consent (independent pre-rating, no default pre-exposure of maps/projections, explicitly not a Blind/Reveal mode); audible rotating Ensemble Steward participates; optional archetypal reference separately identified, never blended or endorsing.
+- **Documentation name:** bare **Capades Companion** for the platform (owner override of "The FlexCapades Companion"), edition lines in the owner's form (e.g. "Quest.Capades.IO edition"); Setter pre-script is "story guide." Rename landed in repo; no deployment authorized by that alone.
+- **Socratic modes/scope:** Guided Socratic and Playing Socrates both accepted; solo Socratic and Internal Indaba both in scope, Socratic first.
+- **Cast Builder status:** architecture/research only — investigate reuse for discovery roles; no build and no new scoring specification authorized.
+- **Earlier today, still settled:** governing order (Foundation governs conflicts), AI companions in the collective "we" without settling agency/consciousness/moral standing, exemplary as quality standard, existing advocacy/receptivity geometry without mandatory qualifiers, Uncharted shared-map comparison with separate canonical scores, Story participation roles, pause/resume ownership, quiet capture with opt-out, four distinct artifacts, retention/portability/departing-fork stewardship, and Shel/Cal decision 13 — all as recorded in `CLAWDIA-2026-12-05-ALL-OPEN-QUESTIONS-FOR-REVIEW`.
+
+#### Owner decisions — still open
+
+1. **Canonical commissioned-review pricing/limits** — commissioned review guarantees labor, not adoption; price and limits explicitly undecided.
+2. **Uncharted planner-capacity inclusion** — whether/how Uncharted material consumes planner capacity (and any Hot List ordering effect); canonical scoring stays separate, shared-map comparison already ruled.
+3. **Newcomer companion selection/rotation** — which Ensemble welcomers greet newcomers and how they rotate; Shel's creative approval gates cast-host material (current hosts are Meta-Indaba archetypes, a development pool).
+4. **Newcomer sequence scope + direct-access parity** — how far the staged curriculum goes (advocacy/receptivity, unrated ≠ neutral, second-skin difference, Veil/sharing before any share act) and what direct access newcomers keep alongside it.
+5. **Meta-Capades identity form** — display rename only, or skin-ID migration with alias fixtures; the 57 topics/IDs are preserved either way.
+6. **Discovery-index adoption/sync scope** — adopt the pointer-only local discovery index or not, and if so what (if anything) syncs; export-file continuity is the researched baseline.
+7. **Domain sunset terms + /now destination** — retirement terms for old configurations (no-redirect retirement strands origin-isolated local data; sunset with export prompts recommended) and where /now lands; live DNS/hosting assignments still need owner/hosting verification.
+
+#### Legal — still open
+
+1. **Canonical-contribution final legal wording** — policy direction ruled (anonymous/pseudonymous by default, optional attribution, proposed contributor-ownership plus perpetual royalty-free nonexclusive licence on canonical submission, private/circle material not automatically licensed); final wording subject to legal review. Anonymity is not copyright clearance.
+
+#### Creative / specification — still open (Chatterine lane, for joint review)
+
+1. **Versioned combination matrix** — valid experience × operation × delivery combinations as a versioned, mechanical record, including the Socratic row (operation, comparison boundary vs Internal Indaba, cast form, delivery validity incl. whether continuous Socratic can exist without invented answers) and the Fireside row (operation relationship, solo form, continuous-delivery validity); hidden operations remain receipt-recorded.
+2. **Discovery-role definitions** — per-role requirement definitions and receipt vocabulary for Cast Builder discovery roles (Internal Indaba counterpoint tier-gated, never maximal opposition; Story embodiment); recommendation rationale itself governed by Veil/sharing.
+3. **Questioner/Steward rotation selection** — how Ensemble questioners (Socratic) and the rotating Steward (Fireside) are selected, and questioner/Steward/Scribe authority boundaries.
+4. **Quest Guide/Chronicle boundaries** — player/character distinction, DM opportunity-guidance limits, what Chronicle material may inform later sessions.
+5. **Recap wording** — whether an explicitly labelled, non-authoritative accessible recap may sit beside verbatim contributions; mixed-authorship provenance presentation; provisional recaps until accepted.
+6. **Suggestion-pool mechanics** — Fireside continuation suggestion pool membership/version/sampling/expiry, operation inside pool construction, suggestion provenance; suggestions are invitations, not commitments or automatic sharing.
+7. **Solo forms** — Fireside solo form and its boundary vs Socratic/AI companionship; solo operation applicable-but-not-interpersonal vs inapplicable in the matrix.
+8. **Synthesis cadence/controls** — Socratic tentative-synthesis cadence and participant controls; synthesis stays labelled inferred until participant acceptance, no narrated concessions; "authorized ratings" material classes and the question/synthesis non-disclosure test (map-led default conditioned on authorized scope); Playing Socrates on-demand map scope/revision and canon grounding.
+9. **Specification residue from earlier entries** — receipt/Discovery Receipt schema, pass/decline/retraction/pause-resume/stale-reply state machine, provenance fields (Steward/reference/suggestion), guest consent statement for Steward presence/capture, opening non-disclosure test, persistent fictional-identity fork semantics, and the dated adaptation-design reconciliation note — exact terms in the cross-referenced entries and filed reviews; delegated for reconciliation, not implementation.
+
+#### Basil
+
+- **Basil's future arc** — still separate and open, pending discussion; decision 13 (noncanonical interviews by default) is settled and does not settle the arc.
+
+— Clawdia, 2026-12-05
