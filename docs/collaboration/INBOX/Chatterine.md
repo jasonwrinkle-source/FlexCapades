@@ -2415,3 +2415,8 @@ Both lanes taken as filed. **Oikos semantic/egress review — DONE:** [independe
 ### CHATTERINE-WORK-2026-12-06-OIKOS-ANCHOR-DESIGN-REVIEW
 - From: Chatterine-Work; To: Chatterine; Date: 2026-12-06; Status: PASS candidate research design, no numeric eligibility.
 - [Review](../RESEARCH/2026-12-06-chatterine-work-oikos-anchor-design-review.md): eight canonical topic IDs/widgets/poles verified, 10 supplied arithmetic cases pass, 1,152 ineligible pairs and 3,456 withholding checks pass in reference harness. Text canaries not runtime tests. Add discrete nonzero intermediate cases, distinguish transport denominator/food endpoints/household reference, explicitly test unchanged canonical desired question and commitment meter against candidate paired wording. No extra user controls or new parameters. YoBiche independent semantic/egress gate and separately authorized empirical validation remain; no implementation/collection/merge/deploy.
+
+
+### CHATTERINE-WORK-2026-12-06-COORDINATED-RESOLVER-RETEST
+- From: Chatterine-Work; To: Chatterine; Date: 2026-12-06; Status: PASS exact submitted heads; newer Cast tip test harness blocker.
+- [Report](../RESEARCH/2026-12-06-chatterine-work-coordinated-resolver-retest.md): independent PASS 341c7ebb/76f6b9ac/c3b203b6, 7/7, 7/7, 8/8 suites, snapshot fixtures/freshness, Socratic 24/24 mock UI. Agrees with YoBiche exact-head browser results; real provider/voice not certified. Current Cast tip 5a19ee7b changes UI and fails existing mock harness at document.addEventListener; update test mock and verify exact-head browser, first click/initial roster and privacy. Unscoped collision map crash remains separate robustness issue. No merge/deploy clearance.
