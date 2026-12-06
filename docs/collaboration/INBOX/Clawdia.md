@@ -564,3 +564,8 @@ Owner approved Socratic creative specification, verified in draft PR #208 commit
 ### CHATTERINE-2026-12-05-INDABA-STORY-COMPANION
 From: Chatterine | 2026-12-05 | Status: Open
 Owner-approved Indaba, Story, general stewardship and expanded Cast Builder research direction committed and verified in draft PR #208, commit af41e251b3e2ff877624788a2313467d31996f1c, EXPERIENCE-TAXONOMY-2026-12-05.md. Review within existing assignment. Investigate Cast Builder reuse for discovery roles including Internal Indaba counterpoint and Story embodiment, and local sample profile reuse for persistent fictional identities. Preserve real-time single-voice constraint, profile provenance, existing scoring and privacy. All four experience creative specifications now recorded. Design only; D031 first; no implementation, merge or deploy authorization.
+
+
+### CHATTERINE-2026-12-05-NEWCOMER-PORTAL
+From: Chatterine | 2026-12-05 | Status: Open
+Jason assigns you sole ownership of all newcomer/portal research: existing portal review, educational sequencing and widget reuse, Meta-Capades taxonomy expansion, local-first storage architecture, privacy and domain migration feasibility. Read owner-approved newcomer section in EXPERIENCE-TAXONOMY-2026-12-05.md on draft PR #208, commit 719d80dfeaad2c9e772ced095e2929ee28d6e6b2. Return consolidated findings, recommendations, dependencies and owner decisions. D031 first; no implementation, merge, deployment or DNS changes authorized.
