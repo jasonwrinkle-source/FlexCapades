@@ -124,12 +124,31 @@ _fresh_targets = [
     os.path.join(base_dir, "../js/scene-sentinel.js"),
     os.path.join(base_dir, "../js/docs-skin.js"),
 ]
+# Hosted mirrors (2026-12-06): the build copies each generated bundle to
+# hosted/qa mirrors. A stale mirror was invisible: the copy overwrote it
+# silently while the checker exited 0, because only app-side outputs were
+# watched (2026-12-06 Cast Builder head 77b54221: the tracked hosted
+# bootstrap differed from the app bootstrap, yet the checker reported
+# "all fresh"). Mirrors are watched the same way, so a mirror the build
+# had to fix is reported STALE and the wrapper exits non-zero. The mirror
+# paths below must match the sync destinations used later in this file.
+_mirror_dirs = [
+    os.path.join(base_dir, "../../hosted/data"),
+    os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets"),
+    os.path.join(base_dir, "../../site-tree/public_html/qa/data"),
+    os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets"),
+]
+_fresh_mirrors = [
+    os.path.join(d, name)
+    for name in ("data-bootstrap.js", "sex-tables.js", "data-features.js")
+    for d in _mirror_dirs
+]
 def _hash_file(fp):
     if not os.path.exists(fp):
         return None
     with open(fp, "rb") as fh:
         return hashlib.md5(fh.read()).hexdigest()
-_fresh_before = {fp: _hash_file(fp) for fp in _fresh_targets}
+_fresh_before = {fp: _hash_file(fp) for fp in _fresh_targets + _fresh_mirrors}
 
 # Data injection (2026-11-28): module sources reference large static data
 # through tokens of the form "@@DATA:<file>.<key>@@" (a quoted string in the
@@ -367,10 +386,12 @@ for data_name in ["alias-tables.json", "topic-descriptions.json", "fetlife-impor
                 print(f"[Bundle] Synced {data_name} to {data_dst}")
 
 _stale = [fp for fp in _fresh_targets if _hash_file(fp) != _fresh_before[fp]]
-if _stale:
-    for fp in _stale:
-        print(f"[Freshness] STALE -> FIXED: {os.path.relpath(fp, os.path.join(base_dir, '../..'))} was out of date and has been regenerated")
-else:
+_stale_mirrors = [fp for fp in _fresh_mirrors if _hash_file(fp) != _fresh_before[fp]]
+for fp in _stale:
+    print(f"[Freshness] STALE -> FIXED: {os.path.relpath(fp, os.path.join(base_dir, '../..'))} was out of date and has been regenerated")
+for fp in _stale_mirrors:
+    print(f"[Freshness] STALE -> FIXED: {os.path.relpath(fp, os.path.join(base_dir, '../..'))} was out of date and has been synced from the app bundle")
+if not _stale and not _stale_mirrors:
     print("[Freshness] OK: all generated outputs were already up to date")
 
 print(f"[Bundle] Complete! Generated {round(os.path.getsize(target_app)/1024, 1)} KB ES-bundled bundle.")
