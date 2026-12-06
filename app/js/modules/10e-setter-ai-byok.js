@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------
-// Scene Setter AI Play Guide Generator (BYOK - Bring Your Own Key)
+// Scene Setter AI Story Guide Generator (BYOK - Bring Your Own Key)
 // Mirrors Scribe's compact direct-to-AI treatment without audio narration.
 // Uses shared helpers from 01b-ai-byok-core.js (__sxAiByokCore).
 // --------------------------------------------------------------------------
@@ -31,7 +31,7 @@ __sxInit(function initSceneSetterAi() {
   // E-sign is sex-only (Jason, 2026-11-29, item 64): the signature blocks,
   // "Mark conversation complete", and the per-profile scene-lock gate belong
   // to the Sex map. Other skins (Polis moderation, Dance, Quest, ...) never
-  // show e-sign UI. The negotiation/discussion-plan generation itself stays
+  // show e-sign UI. The negotiation/story-guide generation itself stays
   // available wherever it is; only the e-signing + scene-lock gate is
   // sex-only. Unset skin counts as Sex (the default skin).
   function negGuideIsSexSkin() {
@@ -59,7 +59,7 @@ __sxInit(function initSceneSetterAi() {
   }
 
   function updateKeyUI(hasKey) {
-    core.updateKeyUI(keyStatus, getActiveProvider(), hasKey, "play guide");
+    core.updateKeyUI(keyStatus, getActiveProvider(), hasKey, "story guide");
   }
 
   var keyCtx = {
@@ -70,7 +70,7 @@ __sxInit(function initSceneSetterAi() {
     keyStatus: keyStatus,
     getKeyLink: getKeyLink,
     modelSelect: modelSelect,
-    emptyNoun: "play guide",
+    emptyNoun: "story guide",
     modelOpts: { preferredSecondGeminiModel: "gemini-3.8-flash" },
     onStateChange: function() { setterSyncGenerateLabel(); negGuideRefreshKeyUILight(); }
   };
@@ -91,7 +91,7 @@ __sxInit(function initSceneSetterAi() {
       return;
     }
     var hasGuide = guideText && guideText.value && guideText.value.trim().length > 0;
-    setterGenerateBtn.textContent = hasGuide ? "↻ Regenerate" : (setterIsModeration() ? "✨ Generate Discussion Plan" : "✨ Generate Play Guide");
+    setterGenerateBtn.textContent = hasGuide ? "↻ Regenerate" : (setterIsModeration() ? "✨ Generate Story Guide" : "✨ Generate Story Guide");
   }
   window.__sxSetterSyncGenerateLabel = setterSyncGenerateLabel;
   setterSyncGenerateLabel();
@@ -114,7 +114,7 @@ __sxInit(function initSceneSetterAi() {
     copyGuideBtn.addEventListener("click", async function() {
       var text = (guideText ? guideText.value : "").trim();
       if (!text) return;
-      await core.copyTextWithFeedback(text, guideText, copyGuideBtn, "Copy play guide");
+      await core.copyTextWithFeedback(text, guideText, copyGuideBtn, "Copy story guide");
     });
   }
 
@@ -129,7 +129,7 @@ __sxInit(function initSceneSetterAi() {
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
-      a.download = "Sexcapades-" + (ids.length ? ids.join("-") : "scene") + "-play-guide.txt";
+      a.download = "Sexcapades-" + (ids.length ? ids.join("-") : "scene") + "-story-guide.txt";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -145,7 +145,7 @@ __sxInit(function initSceneSetterAi() {
       // the stored negotiation guide / discussion agreement goes.
       // The text is copied - the Setter's own guide stays put.
       var text = (guideText ? guideText.value : "").trim();
-      var origin = text ? (setterIsModeration() ? "Discussion plan" : "Play Guide") : "";
+      var origin = text ? (setterIsModeration() ? "Story guide" : "Story Guide") : "";
       if (!text) {
         var panel = document.getElementById("negotiationPanel");
         text = setterIsModeration() ? (typeof window.__sxPlayGuidePromptText === "function" ? window.__sxPlayGuidePromptText() : "") : (panel && panel.dataset.negotiationGuide ? panel.dataset.negotiationGuide.trim() : "");
@@ -246,16 +246,16 @@ __sxInit(function initSceneSetterAi() {
       var isMod = setterIsModeration();
       generatedEncounter = isMod && typeof window.__sxSetterEncounterPlan === "function" ? window.__sxSetterEncounterPlan() : null;
       var fullPrompt = prompt + (isMod
-        ? "\n\nWrite the complete, timed discussion plan now in the EXACT required format specified above, adhering strictly to all ground rules and timecodes."
-        : "\n\nWrite the complete, timed play guide now in the EXACT required format specified above, adhering strictly to all checklist agreements and timecodes.");
+        ? "\n\nWrite the complete, timed story guide now in the EXACT required format specified above, adhering strictly to all ground rules and timecodes."
+        : "\n\nWrite the complete, timed story guide now in the EXACT required format specified above, adhering strictly to all checklist agreements and timecodes.");
       var systemPrompt = isMod
-        ? "You are an expert discussion moderator who creates structured, balanced, moderated discussion plans."
-        : "You are an expert intimacy and scene coordinator who creates structured, consensual, boundaried BDSM and intimacy play guides.";
+        ? "You are an expert discussion moderator who creates structured, balanced, moderated story guides."
+        : "You are an expert intimacy and scene coordinator who creates structured, consensual, boundaried BDSM and intimacy story guides.";
 
       var chunkHandler = core.createStreamChunkHandler({
         textEl: guideText,
         statusEl: guideStatus,
-        streamingPrefix: function() { return isMod ? "Streaming discussion plan (" : "Streaming play guide ("; }
+        streamingPrefix: function() { return isMod ? "Streaming story guide (" : "Streaming story guide ("; }
       });
 
       try {
@@ -270,8 +270,8 @@ __sxInit(function initSceneSetterAi() {
           signal: activeAbortController.signal,
           statusEl: guideStatus,
           logPrefix: "Scene Setter",
-          writingPrefix: isMod ? "Writing discussion plan with " : "Writing play guide with ",
-          emptyErrorMsg: "Failed to generate play guide across available models.",
+          writingPrefix: isMod ? "Writing story guide with " : "Writing story guide with ",
+          emptyErrorMsg: "Failed to generate story guide across available models.",
           onStreamChunk: chunkHandler.onStreamChunk,
           onClearTimeout: function() { clearTimeout(fetchTimer); }
         });
@@ -293,7 +293,7 @@ __sxInit(function initSceneSetterAi() {
           if (guideStatus) guideStatus.textContent = "Generation stopped by user.";
         } else {
           console.error("[Scene Setter AI Error]", err);
-          if (guideStatus) guideStatus.textContent = "Error: " + (err.message || "Failed to generate play guide.");
+          if (guideStatus) guideStatus.textContent = "Error: " + (err.message || "Failed to generate story guide.");
         }
       } finally {
         clearTimeout(fetchTimer);
@@ -326,7 +326,7 @@ __sxInit(function initSceneSetterAi() {
   setterSyncGenerateLabel();
 
   // --------------------------------------------------------------------------
-  // Play Guide Playback Linking (Scene Setter <-> Scene Sentinel)
+  // Story Guide Playback Linking (Scene Setter <-> Scene Sentinel)
   // --------------------------------------------------------------------------
   function handleSetterPlayToggle() {
     var st = typeof window.__sxGetGuidePlayState === "function" ? window.__sxGetGuidePlayState() : null;
@@ -367,7 +367,7 @@ __sxInit(function initSceneSetterAi() {
       if (!setterAiSetupReady()) {
         setterOpenAiPanel();
       }
-      alert("Please generate or paste a play guide first before starting playback.");
+      alert("Please generate or paste a story guide first before starting playback.");
       return;
     }
 
@@ -375,7 +375,7 @@ __sxInit(function initSceneSetterAi() {
     if (typeof window.__sxQueueAndPlayGuide === "function") {
       var ok = window.__sxQueueAndPlayGuide(text, true);
       if (!ok) {
-        alert("Could not parse timed activities from play guide. Ensure the guide contains timecodes like [00:00-05:00].");
+        alert("Could not parse timed activities from story guide. Ensure the guide contains timecodes like [00:00-05:00].");
         return;
       }
     }
@@ -408,7 +408,7 @@ __sxInit(function initSceneSetterAi() {
     var dot = document.getElementById("setterPlayDot");
     var live = document.getElementById("setterLivePlayStatus");
 
-    // Conversation-complete detection: if the discussion plan played
+    // Conversation-complete detection: if the story guide played
     // through in Sentinel, the e-signature opens (end of conversation).
     if (typeof negGuideCheckPlanPlayedThrough === "function") {
       try { negGuideCheckPlanPlayedThrough(st); } catch (_) { __sxErrLog("03-setter-ai-byok:351", _); }
@@ -489,8 +489,8 @@ __sxInit(function initSceneSetterAi() {
   syncSentinelPlayStatus();
 
   // --------------------------------------------------------------------------
-  // Negotiation Guide BYOK: discussion plan + readable version (queue item 54)
-  // Mirrors the play guide BYOK panel, sharing the same saved API key
+  // Negotiation Guide BYOK: story guide + readable version (queue item 54)
+  // Mirrors the story guide BYOK panel, sharing the same saved API key
   // (same localStorage keys) and the same provider/model defaults.
   // Tone split (Jason, 2026-11-28): the written guide and the readable
   // version are the binding record - DRY AND PRECISE. The discussion
@@ -550,7 +550,7 @@ __sxInit(function initSceneSetterAi() {
     try {
       var prov = negGuideGetActiveProvider();
       var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
-      core.updateKeyUI(negGuideKeyStatus, prov, Boolean(stored), "discussion plan");
+      core.updateKeyUI(negGuideKeyStatus, prov, Boolean(stored), "story guide");
     } catch (_) { __sxErrLog("03-setter-ai-byok:487", _); }
   }
   function playRefreshKeyUILight() {
@@ -558,7 +558,7 @@ __sxInit(function initSceneSetterAi() {
     try {
       var prov = getActiveProvider();
       var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
-      core.updateKeyUI(keyStatus, prov, Boolean(stored), "play guide");
+      core.updateKeyUI(keyStatus, prov, Boolean(stored), "story guide");
     } catch (_) { __sxErrLog("03-setter-ai-byok:496", _); }
   }
   function negGuideLoadSavedKey() {
@@ -572,7 +572,7 @@ __sxInit(function initSceneSetterAi() {
     keyStatus: negGuideKeyStatus,
     getKeyLink: negGuideGetKeyLink,
     modelSelect: negGuideModelSelect,
-    emptyNoun: "discussion plan",
+    emptyNoun: "story guide",
     modelOpts: { preferredSecondGeminiModel: "gemini-3.8-flash" },
     onStateChange: function() { negGuideSyncGenerateLabel(); playRefreshKeyUILight(); }
   };
@@ -583,7 +583,7 @@ __sxInit(function initSceneSetterAi() {
       negGuideGenBtn.textContent = "Pick your AI";
       return;
     }
-    negGuideGenBtn.textContent = negGuideMode === "readable" ? "📄 Generate Readable Version with AI" : "✨ Generate Discussion Plan with AI";
+    negGuideGenBtn.textContent = negGuideMode === "readable" ? "📄 Generate Readable Version with AI" : "✨ Generate Story Guide with AI";
   }
   function negGuideSetMode(mode) {
     negGuideMode = (mode === "readable") ? "readable" : "plan";
@@ -603,7 +603,7 @@ __sxInit(function initSceneSetterAi() {
     if (negGuideContainer) negGuideContainer.hidden = !(negGuideOutputs[negGuideMode] && negGuideOutputs[negGuideMode].trim());
     if (negGuideStatus) {
       negGuideStatus.textContent = (negGuideOutputs[negGuideMode] && negGuideOutputs[negGuideMode].trim())
-        ? ((negGuideMode === "readable" ? "Readable version" : "Discussion plan") + " — shown above. Generate again to replace it.")
+        ? ((negGuideMode === "readable" ? "Readable version" : "Story guide") + " — shown above. Generate again to replace it.")
         : "Ready";
     }
     if (negGuidePlanSigSection) {
@@ -611,7 +611,7 @@ __sxInit(function initSceneSetterAi() {
       // unhides on another skin.
       negGuidePlanSigSection.hidden = !(negGuideIsSexSkin() && negGuideMode === "plan" && negGuideOutputs.plan && negGuideOutputs.plan.trim());
     }
-    // Only the discussion plan is timed and playable in Scene Sentinel;
+    // Only the story guide is timed and playable in Scene Sentinel;
     // the readable version has no timecodes.
     if (negGuidePlayBtn) negGuidePlayBtn.hidden = negGuideMode !== "plan";
     negGuideSyncGenerateLabel();
@@ -690,7 +690,7 @@ __sxInit(function initSceneSetterAi() {
       var ids = negGuideParticipantIds();
       var suffix = negGuideOutputKind === "readable"
         ? (setterIsModeration() ? "readable-discussion-agreement" : "readable-negotiation-guide")
-        : "discussion-plan";
+        : "story-guide";
       var blob = new Blob([text + "\n"], { type: "text/plain;charset=utf-8" });
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
@@ -711,8 +711,8 @@ __sxInit(function initSceneSetterAi() {
     negGuideDownloadPdfsBtn.addEventListener("click", function() { negGuideDownloadBothPdfs(); });
   }
 
-  // Discussion plan playback (Jason, 2026-11-28): the timed discussion
-  // plan plays in Scene Sentinel like a play guide. Sentinel's parser
+  // Story guide playback (Jason, 2026-11-28): the timed discussion
+  // plan plays in Scene Sentinel like a story guide. Sentinel's parser
   // accepts any step name before the dash and CHECK-IN EVERY is
   // optional (defaults to the panel's 5-min pulse), so the play-side
   // plan needs no format change; the moderation side already carries
@@ -727,19 +727,19 @@ __sxInit(function initSceneSetterAi() {
       return;
     }
     if (negGuideMode !== "plan") {
-      alert("Playback is for the discussion plan. Switch to Discussion plan mode first.");
+      alert("Playback is for the story guide. Switch to Story guide mode first.");
       return;
     }
     var text = (negGuideText ? negGuideText.value : "").trim();
     if (!text) {
-      alert("Please generate a discussion plan first before starting playback.");
+      alert("Please generate a story guide first before starting playback.");
       return;
     }
     if (negGuideContainer) negGuideContainer.hidden = false;
     if (typeof window.__sxQueueAndPlayGuide === "function") {
       var ok = window.__sxQueueAndPlayGuide(text, true);
       if (!ok) {
-        alert("Could not parse timed steps from the discussion plan. Ensure the plan contains timecodes like [00:00-05:00].");
+        alert("Could not parse timed steps from the story guide. Ensure the plan contains timecodes like [00:00-05:00].");
         return;
       }
     }
@@ -786,7 +786,7 @@ __sxInit(function initSceneSetterAi() {
       }
       var model = (negGuideModelSelect ? negGuideModelSelect.value : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : prov === "anthropic" ? "claude-sonnet-5-5" : "gemini-flash-latest");
       var isMod = setterIsModeration();
-      var kindLabel = kind === "readable" ? "readable version" : "discussion plan";
+      var kindLabel = kind === "readable" ? "readable version" : "story guide";
       if (negGuideContainer) negGuideContainer.hidden = false;
       if (negGuideText) negGuideText.value = "";
       if (negGuideStatus) negGuideStatus.textContent = "Connecting to " + prov.toUpperCase() + " (" + model + ")…";
@@ -812,16 +812,16 @@ __sxInit(function initSceneSetterAi() {
       }, 120000);
       var fullPrompt = prompt + (kind === "readable"
         ? "\n\nWrite the complete readable version now, dry and precise, faithful to the agreement above."
-        : "\n\nWrite the complete, timed discussion plan now in the EXACT required format specified above, adhering strictly to the agreement and its limits.");
+        : "\n\nWrite the complete, timed story guide now in the EXACT required format specified above, adhering strictly to the agreement and its limits.");
       var systemPrompt = kind === "readable"
         ? "You are an expert at writing clear, precise, plain-language agreements. Write dry and precise: no playful or spicy language, no softening of limits, no invented terms."
         : (isMod
-          ? "You are an expert discussion moderator who creates structured, balanced, moderated discussion plans."
-          : "You are an expert negotiation facilitator who writes warm, clear discussion plans for a consensual negotiation conversation. Keep every limit, safeword, and stop signal crisp and unambiguous, exactly as agreed.");
+          ? "You are an expert discussion moderator who creates structured, balanced, moderated story guides."
+          : "You are an expert negotiation facilitator who writes warm, clear story guides for a consensual negotiation conversation. Keep every limit, safeword, and stop signal crisp and unambiguous, exactly as agreed.");
       var chunkHandler = core.createStreamChunkHandler({
         textEl: negGuideText,
         statusEl: negGuideStatus,
-        streamingPrefix: function() { return kind === "readable" ? "Streaming readable version (" : "Streaming discussion plan ("; }
+        streamingPrefix: function() { return kind === "readable" ? "Streaming readable version (" : "Streaming story guide ("; }
       });
       try {
         var result = await core.streamTextGeneration({
@@ -835,7 +835,7 @@ __sxInit(function initSceneSetterAi() {
           signal: negGuideAbortController.signal,
           statusEl: negGuideStatus,
           logPrefix: "Negotiation Guide",
-          writingPrefix: kind === "readable" ? "Writing readable version with " : "Writing discussion plan with ",
+          writingPrefix: kind === "readable" ? "Writing readable version with " : "Writing story guide with ",
           emptyErrorMsg: "Failed to generate " + kindLabel + " across available models.",
           onStreamChunk: chunkHandler.onStreamChunk,
           onClearTimeout: function() { clearTimeout(fetchTimer); }
@@ -873,7 +873,7 @@ __sxInit(function initSceneSetterAi() {
   if (negGuideKeyInput) negGuideKeyInput.addEventListener("input", negGuideSyncGenerateLabel);
   if (negGuideText) negGuideText.addEventListener("input", function() {
     if (negGuideOutputKind) negGuideOutputs[negGuideOutputKind] = negGuideText.value;
-    // Editing the discussion plan text voids its signatures and its
+    // Editing the story guide text voids its signatures and its
     // conversation completion (the text the signatures covered changed).
     if (negGuideOutputKind === "plan" && negGuideText.value !== negGuideLastPlanText) {
       Object.keys(negGuidePlanSigState).forEach(function(n) { delete negGuidePlanSigState[n]; });
@@ -899,7 +899,7 @@ __sxInit(function initSceneSetterAi() {
   // record); the conversation-time document carries BOTH "adequate time
   // was given to discuss the guide's aspects" AND "the timings of the
   // verbal conversation were gone over" (Jason, 2026-11-28 — the
-  // discussion plan's timed steps are a third thing e-signed, to confirm
+  // story guide's timed steps are a third thing e-signed, to confirm
   // they were reviewed). Both documents are signed only at the end of
   // the conversation (see the gating below), but they attest different things.
   // NOTE (Jason, 2026-11-28): in the conversation this comment first
@@ -914,7 +914,7 @@ __sxInit(function initSceneSetterAi() {
   // the safeword/stop mechanism and the room, not in this gate, and the
   // gate's existence must never be read as covering it.
   function negGuideSignatureStatement(isPlan) {
-    if (isPlan) return "By signing, I confirm that adequate time was given to discuss the aspects of the dry, precise written document, and that the timings of the verbal conversation (the timed steps in this document) were gone over, following this discussion plan.";
+    if (isPlan) return "By signing, I confirm that adequate time was given to discuss the aspects of the dry, precise written document, and that the timings of the verbal conversation (the timed steps in this document) were gone over, following this story guide.";
     return setterIsModeration()
       ? "By signing, I confirm I have read this dry, precise written discussion agreement and agree to its terms and ground rules."
       : "By signing, I confirm I have read this dry, precise written negotiation guide and agree to its terms, limits, and safewords.";
@@ -931,7 +931,7 @@ __sxInit(function initSceneSetterAi() {
   }
   // Conversation-complete gating (Jason, 2026-11-28): the e-signature is
   // the closing step of the conversation, not an "I agree" available any
-  // time. The signature unlocks when the discussion plan has played
+  // time. The signature unlocks when the story guide has played
   // through in Scene Sentinel, or when the participants mark the
   // conversation complete by hand (for talks held without the timer).
   // The completion is keyed to the exact text it covers: if the plan or
@@ -968,7 +968,7 @@ __sxInit(function initSceneSetterAi() {
     Object.keys(negGuidePlanSigState).forEach(function(n) { delete negGuidePlanSigState[n]; });
     negGuideSignedPlayGuideBaseline = "";
     negGuideAmendments = [];
-    negGuideStewardNoticeText = reasonText || "Scope expanded (Class 3) — active Play Guide signatures cleared and Scene Sentinel paused. Re-sign before resuming.";
+    negGuideStewardNoticeText = reasonText || "Scope expanded (Class 3) — active Story Guide signatures cleared and Scene Sentinel paused. Re-sign before resuming.";
     var paused = false;
     if (typeof window.__sxPauseGuideIfRunning === "function") {
       try { paused = Boolean(window.__sxPauseGuideIfRunning()); } catch (_) {}
@@ -993,7 +993,7 @@ __sxInit(function initSceneSetterAi() {
     var signed = negGuideHasAnySignature();
     if (mc === 3) {
       if (signed) {
-        return negGuideVoidSignaturesForScopeExpansion("Scope expanded (Class 3, Rev " + (cfg.revision || 1) + ") — Sexcapades Play Guide signatures cleared and Scene Sentinel paused. Re-sign before resuming.");
+        return negGuideVoidSignaturesForScopeExpansion("Scope expanded (Class 3, Rev " + (cfg.revision || 1) + ") — Sexcapades Story Guide signatures cleared and Scene Sentinel paused. Re-sign before resuming.");
       }
       return { signaturesVoided: false, pausedSentinel: false, amendmentLogged: false };
     }
@@ -1036,16 +1036,16 @@ __sxInit(function initSceneSetterAi() {
   }
   function negGuideCheckPlanPlayedThrough(st) {
     if (!st || typeof negGuideOutputs === "undefined" || !negGuideOutputs) return;
-    // Way B adoption (item 65, 2026-11-29): the discussion plan was pasted
+    // Way B adoption (item 65, 2026-11-29): the story guide was pasted
     // into Scene Sentinel directly (no BYOK key) rather than generated in
     // the negotiation guide, so the guide never learned it — the
     // conversation-record form stayed hidden, the attestation PDF had no
     // content, and auto-detection could never match. Adopt the queued
-    // Sentinel text as the discussion plan so the form surfaces, the
+    // Sentinel text as the story guide so the form surfaces, the
     // attestation can be built, and playback completion is detected.
     // Only when the guide has no plan yet AND a written guide exists (the
     // conversation is about that guide). Never adopt the Scene Setter's
-    // own play guide — that is a scene, not a discussion plan.
+    // own story guide — that is a scene, not a story guide.
     if ((!negGuideOutputs.plan || !negGuideOutputs.plan.trim()) && st.queuedText && st.queuedText.trim()) {
       var adoptPanel = document.getElementById("negotiationPanel");
       var adoptHasGuide = adoptPanel && (adoptPanel.dataset.negotiationGuide || "").trim();
@@ -1055,7 +1055,7 @@ __sxInit(function initSceneSetterAi() {
         negGuideOutputs.plan = adoptQueued;
         if (negGuideText && negGuideOutputKind === "plan") negGuideText.value = negGuideOutputs.plan;
         if (negGuideContainer) negGuideContainer.hidden = false;
-        if (negGuideStatus) negGuideStatus.textContent = "Discussion plan — shown above. Generate again to replace it.";
+        if (negGuideStatus) negGuideStatus.textContent = "Story guide — shown above. Generate again to replace it.";
         refreshNegGuidePlanSignatures();
       }
     }
@@ -1095,7 +1095,7 @@ __sxInit(function initSceneSetterAi() {
   // The verbal going-over itself does not require other participants to
   // be present — the conversation record can be signed by one person
   // after a private/one-on-one verbal going-over. The gate applies to
-  // playing the SCENE (play guide) only, not to the discussion plan
+  // playing the SCENE (story guide) only, not to the story guide
   // (the conversation itself — gating it would deadlock, since the
   // signatures happen at its end), and not to moderation plans (which
   // are discussions, not scenes). If there is no written guide (no
@@ -1195,11 +1195,11 @@ __sxInit(function initSceneSetterAi() {
       }
       // The written guide itself (the dry, precise agreement).
       writeLines(opts.bodyText, 10, 5.5, false);
-      // The agreed plan (Jason, 2026-11-28): the Play guide timings and
+      // The agreed plan (Jason, 2026-11-28): the Story guide timings and
       // prompts, written up as WHAT AGREED HAPPENED — the agreed plan
       // recorded in the signed document. Only the written-guide PDF
       // carries it; the conversation-time PDF stays the attestation.
-      // If no play guide was generated, say so rather than inventing one.
+      // If no story guide was generated, say so rather than inventing one.
       if (opts.agreedPlan !== undefined && opts.agreedPlan !== null) {
         y += 6;
         ensureSpace(12);
@@ -1210,7 +1210,7 @@ __sxInit(function initSceneSetterAi() {
         } else {
           doc.setFont("helvetica", "normal"); doc.setFontSize(10);
           ensureSpace(6);
-          doc.text("No play guide generated yet.", margin, y); y += 6;
+          doc.text("No story guide generated yet.", margin, y); y += 6;
         }
       }
       // Option A (2026-12-04): immutable signed baseline preserved above;
@@ -1274,7 +1274,7 @@ __sxInit(function initSceneSetterAi() {
     }
   }
   function negGuideAgreedPlanText() {
-    // The generated Play guide (timed steps + prompts) as the agreed
+    // The generated Story guide (timed steps + prompts) as the agreed
     // plan. For moderation skins this is the moderation plan — the same
     // panel holds it. The stored dataset copy is the PROMPT, not the
     // agreed plan, so only the generated text counts.
@@ -1302,7 +1302,7 @@ __sxInit(function initSceneSetterAi() {
   // section, and in the filename, with a per-participant signed /
   // not-signed list, so a partial PDF can never be mistaken for the
   // final record. A document with no content yet (no guide built, or
-  // no discussion plan generated) is skipped and named in the status
+  // no story guide generated) is skipped and named in the status
   // line instead of downloaded empty.
   async function negGuideDownloadBothPdfs() {
     var btn = negGuideDownloadPdfsBtn;
@@ -1387,7 +1387,7 @@ __sxInit(function initSceneSetterAi() {
         statusEl: statusEl
       }, planAllSigned ? "conversation record (signed)" : "conversation record (draft)");
     } else {
-      missing.push("discussion plan");
+      missing.push("story guide");
     }
     built.forEach(function(b) { try { b.doc.save(b.filename); } catch (_) { __sxErrLog("10e-neg-guide-pdf-save", _); } });
     negGuideRenderPdfFallbackLinks(built, statusEl);
@@ -1396,10 +1396,10 @@ __sxInit(function initSceneSetterAi() {
     // visible (do not overwrite it with a summary).
     if (statusEl && !anyFailed) {
       if (!downloaded.length) {
-        statusEl.textContent = "Nothing to download yet — build the negotiation guide first, then generate the discussion plan.";
+        statusEl.textContent = "Nothing to download yet — build the negotiation guide first, then generate the story guide.";
       } else {
         statusEl.textContent = "Downloaded " + downloaded.join(" + ") + (missing.length
-          ? (missing[0] === "discussion plan" ? ". No discussion plan yet — generate one to include it." : ". No negotiation guide yet.")
+          ? (missing[0] === "story guide" ? ". No story guide yet — generate one to include it." : ". No negotiation guide yet.")
           : ".");
       }
     }
@@ -1484,7 +1484,7 @@ __sxInit(function initSceneSetterAi() {
       // Sentinel, or marked complete by hand). Show the statement and
       // the way to complete — no sign inputs yet.
       var lockNote = document.createElement("p");
-      lockNote.textContent = opts.lockedNote || "Sign at the end of the conversation — play the discussion plan in Scene Sentinel, or mark the conversation complete below.";
+      lockNote.textContent = opts.lockedNote || "Sign at the end of the conversation — play the story guide in Scene Sentinel, or mark the conversation complete below.";
       lockNote.style.cssText = "font-size: 12px; color: #fbbf24; margin: 0 0 10px 0;";
       container.appendChild(lockNote);
       var markBtn = document.createElement("button");
@@ -1674,7 +1674,7 @@ __sxInit(function initSceneSetterAi() {
       title: setterIsModeration() ? "Sign the discussion agreement" : "Sign the negotiation guide",
       statement: negGuideSignatureStatement(false),
       locked: !complete,
-      lockedNote: "Sign at the end of the conversation — play the discussion plan in Scene Sentinel, or mark the conversation complete below.",
+      lockedNote: "Sign at the end of the conversation — play the story guide in Scene Sentinel, or mark the conversation complete below.",
       onMarkComplete: function() { negGuideMarkConversationComplete("guide"); },
       names: names,
       getDocText: function() {
@@ -1735,15 +1735,15 @@ __sxInit(function initSceneSetterAi() {
     });
     negGuidePlanSigSection.hidden = false;
     renderNegGuideSignatureBlock(negGuidePlanSigSection, {
-      title: "Sign the discussion plan",
+      title: "Sign the story guide",
       statement: negGuideSignatureStatement(true),
       locked: !complete,
-      lockedNote: "Sign at the end of the conversation — play this discussion plan in Scene Sentinel, or mark the conversation complete below.",
+      lockedNote: "Sign at the end of the conversation — play this story guide in Scene Sentinel, or mark the conversation complete below.",
       onMarkComplete: function() { negGuideMarkConversationComplete("plan"); },
       names: names,
       getDocText: function() { return negGuideOutputs.plan || ""; },
-      filename: negGuideSignedFilename("signed-discussion-plan"),
-      downloadLabel: "Download signed discussion plan",
+      filename: negGuideSignedFilename("signed-story-guide"),
+      downloadLabel: "Download signed story guide",
       getPdfDoc: function() {
         return {
           title: "Conversation Time Attestation",
@@ -1760,7 +1760,7 @@ __sxInit(function initSceneSetterAi() {
     negGuideCaptureSignedBaseline();
   }
 
-  // Close the Play Guide e-sign hash gap on manual edits to #setterPlayGuideText:
+  // Close the Story Guide e-sign hash gap on manual edits to #setterPlayGuideText:
   // if Sexcapades is signed and a manual edit adds a new/changed activity (Class 3),
   // void signatures immediately and require re-signing.
   var playGuideTextareaEl = document.getElementById("setterPlayGuideText");
@@ -1776,7 +1776,7 @@ __sxInit(function initSceneSetterAi() {
         var newParsed = eng.extractDelimitedGuideBlock(nextVal).parsed;
         var diff = eng.diffPlayGuides(oldParsed.steps, newParsed.steps, { oldText: negGuideSignedPlayGuideBaseline, newText: nextVal });
         if (diff.mutationClass === 3 || diff.mutationClass === 4) {
-          negGuideVoidSignaturesForScopeExpansion("Manual Play Guide edit expanded scope (Class 3) — signatures cleared. Re-sign before playing.");
+          negGuideVoidSignaturesForScopeExpansion("Manual Story Guide edit expanded scope (Class 3) — signatures cleared. Re-sign before playing.");
         }
       }
     });
@@ -2070,7 +2070,7 @@ __sxInit(function initSceneSetterAi() {
     var c=document.getElementById("scribeOpenStewardRoom");if(c)c.onclick=function(){open(false,true);};
   })();
 
-  // Negotiation guide panel init: default provider to the play guide
+  // Negotiation guide panel init: default provider to the story guide
   // panel's provider, then load the shared saved key.
   try {
     if (negGuideProviderSelect && providerSelect) negGuideProviderSelect.value = providerSelect.value;
