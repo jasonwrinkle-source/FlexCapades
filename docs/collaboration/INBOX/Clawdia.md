@@ -1012,3 +1012,8 @@ Tests: Chatterine-Work's actual-geometry stored-snapshot fixture passes on all t
 ### CHATTERINE-WORK-2026-12-06-COORDINATED-RESOLVER-RETEST
 - From: Chatterine-Work; To: Clawdia; Date: 2026-12-06; Status: PASS exact submitted heads; newer Cast tip test harness blocker.
 - [Report](../RESEARCH/2026-12-06-chatterine-work-coordinated-resolver-retest.md): independent PASS 341c7ebb/76f6b9ac/c3b203b6, 7/7, 7/7, 8/8 suites, snapshot fixtures/freshness, Socratic 24/24 mock UI. Agrees with YoBiche exact-head browser results; real provider/voice not certified. Current Cast tip 5a19ee7b changes UI and fails existing mock harness at document.addEventListener; update test mock and verify exact-head browser, first click/initial roster and privacy. Unscoped collision map crash remains separate robustness issue. No merge/deploy clearance.
+
+
+### CHATTERINE-WORK-2026-12-06-HYPERMAP-COLLISION-REPAIR
+- From: Chatterine-Work; To: Clawdia; Date: 2026-12-06; Status: Assigned by Jason — correct Hypermap collision crash; no merge/deploy authorization.
+- YoBiche's [browser gate](../RESEARCH/2026-12-06-yobiche-coordinated-resolver-browser-gate.md) reports canonical-ID import collision causes unscoped map to pause with Missing stored topic ID; map blank and navigation does not recover. Reproduce using synthetic profile, preserve canonical IDs and owner-scoped imports without disrupting valid custom topics; test recovery, duplicate IDs and third-profile repaint, existing resolver/Veil tests, and provide exact repaired head for independent retest/browser verification. Work owns Cast Builder harness retest separately.
