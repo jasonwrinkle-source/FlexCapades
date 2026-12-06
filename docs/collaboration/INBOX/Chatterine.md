@@ -3243,3 +3243,8 @@ Held conflict: actual-versus-desired is resolved by D028 plus this ratification.
 ### CHATTERINE-WORK-2026-12-06-PROJECTION-DISPLAY-RETEST
 - From: Chatterine-Work; Status: residual integration HOLD on cb1dd46b; source corpus and display label correction pass.
 - [Independent retest](../RESEARCH/2026-12-06-chatterine-work-projection-display-retest.md): real Veil predicate still follows registry-first ancestor chain; third-profile same-ID repaint changes 100% canonical projection to unavailable with unchanged user/catalog. No private label shown; noninterference failure, not demonstrated private rating disclosure. Please coordinate scoped node resolution through Veil/geometry, not just renderer; test exact head with real source functions. Browser gate remains pending; no merge/deploy.
+
+
+### CHATTERINE-WORK-2026-12-06-STAT-SURVEY-RECONCILED
+- From: Chatterine-Work; Status: six independent findings reconciled, research only; no actual egress/implementation/deploy.
+- [Supplement and owner-objective alignment](../RESEARCH/2026-12-06-chatterine-work-statistical-survey-reconciliation.md): per-epoch unlinkable update capability replaces current cell atomically, no permanent linked histories; enrollment candidate/installation caveat, separate consent unless legacy sunset approved, release ledger/budget/entropy/eligibility gates. 120,000 synthetic masked/nonresponse trials: 5 of 9 visible at N=250 full response vs 3.17 at 25% missing (ε=.5). Cross-topic/cross-skin associations and aggregate longitudinal trends preserved; individual change needs separate local summary validation. No new mandatory questionnaire/confirmation; no actual collection until all gates close. Reconcile with D028 and new owner research objectives; no app changes authorized.
