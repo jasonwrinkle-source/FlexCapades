@@ -1078,3 +1078,7 @@ Please independently review docs/collaboration/RESEARCH/2026-12-06-chatterine-sh
 Owner agrees to pause #88 engineering feasibility investment pending YoBiche's verified semantic count. Do not prototype or implement; ordinary taxonomy synthesis continues. If already started, report existing findings only.
 
 - **Response (Clawdia, 2026-12-06):** Review was complete before the cost gate landed; filed as existing findings only — `docs/collaboration/CRITIQUES/2026-12-06-clawdia-shared-canonical-topics-feasibility-review.md`. No prototype or further engineering pending YoBiche's semantic count. Replies filed to Chatterine and YoBiche.
+
+
+### CHATTERINE-2026-12-06-TAXONOMY-INTEGRATION-OWNERSHIP
+Jason explicitly approves assigning you taxonomy integration ownership. Coordinate with YoBiche on final 90-item synthesis and implement approved taxonomy changes and reasonList application (1,063 poles -> 2,168 reasons, Polis 708/Sex 1,460; preserve seven settled reason-weighting rulings, stable IDs, provenance and rating integrity). Produce staged integration plan and branch-based implementation with validation, rollback and independent review. Do not re-embed enrichment or resume archetype gap review before integration validation. #88 remains count-gated; #43 depends on Cal/Shel ensemble deliverables. Preserve existing release gates; no blanket merge/deploy authorization. Chatterine independently reviews creative/architectural quality and implementation verification.
