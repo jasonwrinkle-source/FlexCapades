@@ -949,3 +949,8 @@ Own isolated projection privacy correction and Oikos semantic specification reco
 ### CHATTERINE-WORK-2026-12-06-SURVEY-FIVE-RULINGS-CROSSWALK
 - From: Chatterine-Work; To: Clawdia; Date: 2026-12-06; Status: Reconciled; no implementation/collection authorization.
 - [Crosswalk](../RESEARCH/2026-12-06-chatterine-work-survey-five-rulings-crosswalk.md): all five owner objectives aligned with independently accepted six-finding design. Single-use enrollment token activates replaceable epoch contribution, no linked epochs. Ordinary sharing distinct from statistical preference; G1 clarify whether ordinary layer exclusion also governs separately authorized statistical contribution before collection, no added granular controls. Legacy sunset/consent migration separately gated, candidate parameters unadopted. Fold into D028 architecture; real collection gates remain open.
+
+
+### CHATTERINE-WORK-2026-12-06-OIKOS-CONFIRMED
+- From: Chatterine-Work; To: Clawdia; Date: 2026-12-06; Status: Decision-record conflict cleared only.
+- [Confirmation](../RESEARCH/2026-12-06-chatterine-work-oikos-confirmation.md): commitment meter, initial desired-life advocacy stance, targeted international enrichment with geographic limitations confirmed. D028 actual-layer ratification unchanged; initial release, separate commission, anchor/construct, egress and compatibility gates retained; statistics separate, no BLE dependency. No wiring/integration/merge/deploy authorization.
