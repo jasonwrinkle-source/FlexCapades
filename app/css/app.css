@@ -2952,7 +2952,7 @@ html.shrink-busy,html.shrink-busy *{cursor:progress!important}
    Scribe, Scene Setter, Scene Sentinel) opens with the SAME bar — the
    Sexcapades.IO branding (shrunk to fit, opens About) first at top-left,
    the view selector button immediately to its right, and the avatar +
-   Syncing Sexcapades Guide cluster at top-right. No close buttons on any of the
+   Capades Companion cluster at top-right. No close buttons on any of the
    five views: leave a view through the selector (Escape and backdrop clicks
    also still close the dialogs). All five views fill the whole viewport on
    the same page background. */
@@ -2983,10 +2983,10 @@ main.shell>header.intro h1{font-size:clamp(21px,2vw,29px)}
    The pill moves from the guide anchor to the cluster itself; the avatar is a
    music button, the Horizon ring keeps its overlay seat, the guide text keeps
    its own anchor door. */
-#guideCluster{border:1px solid var(--line);border-radius:999px;background:var(--panel);padding:3px 9px 3px 3px;gap:7px}
-#guideCluster .review-callout{border:0;background:transparent;padding:0}
-#guideCluster .review-callout .guide-qmark,.sx-guide-slot .review-callout .guide-qmark{display:grid;place-items:center;min-width:44px;min-height:44px;font-size:30px;line-height:1}
-#guideCluster .review-callout:hover,#guideCluster .review-callout:focus-visible{border-color:transparent;outline:2px solid color-mix(in srgb,var(--focus) 35%,transparent);outline-offset:2px}
+#companionCluster{border:1px solid var(--line);border-radius:999px;background:var(--panel);padding:3px 9px 3px 3px;gap:7px}
+#companionCluster .review-callout{border:0;background:transparent;padding:0}
+#companionCluster .review-callout .guide-qmark,.sx-guide-slot .review-callout .guide-qmark{display:grid;place-items:center;min-width:44px;min-height:44px;font-size:30px;line-height:1}
+#companionCluster .review-callout:hover,#companionCluster .review-callout:focus-visible{border-color:transparent;outline:2px solid color-mix(in srgb,var(--focus) 35%,transparent);outline-offset:2px}
 .guide-avatar-wrap{position:relative;display:grid;place-items:center;width:50px;height:50px;flex:0 0 50px}
 /* AVATAR-MUSIC: the ring overlay must not swallow the avatar button — the SVG
    root takes no pointer events; its hit paths keep their stroke targets, so
@@ -3008,14 +3008,14 @@ main.shell>header.intro h1{font-size:clamp(21px,2vw,29px)}
    tentative job), the ring radii (46 / 29 — geometry, not width), the
    caption text (.header-ring-numbers, 11px — at one-quarter it would be
    2.75px and unreadable), and the invisible tap band
-   (#guideCluster .horizon-ring-hit, 11 units — a touch target, not a
+   (#companionCluster .horizon-ring-hit, 11 units — a touch target, not a
    visible width; shrinking it would defeat the owner's tappability
    requirement). */
 .guide-avatar-wrap{width:6.75em;height:6.75em;flex:0 0 6.75em;margin-bottom:15px}
 #headerHorizonRing .horizon-ring-track{fill:none;stroke-width:4;stroke:var(--line-strong);opacity:.4}
 #headerHorizonRing .horizon-ring-value{fill:none;stroke-width:4;vector-effect:none}
 #headerHorizonRing .horizon-ring-value-inner{stroke:var(--green)}
-#guideCluster .horizon-ring-hit{fill:none;stroke:transparent;stroke-width:16}
+#companionCluster .horizon-ring-hit{fill:none;stroke:transparent;stroke-width:16}
 .header-ring-numbers{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font-size:11px;line-height:1.25;color:var(--muted);text-align:center;pointer-events:none}
 @media (max-width:640px){.guide-avatar-wrap{width:5.25em;height:5.25em;flex-basis:5.25em}}
 .sx-score-rings{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
@@ -3025,15 +3025,15 @@ main.shell>header.intro h1{font-size:clamp(21px,2vw,29px)}
 .sx-score-rings .sx-score-ring-inner{fill:none;stroke:var(--green);stroke-width:16}
 .sx-score-ring-nums{display:flex;flex-direction:column;gap:1px;font-size:11px;line-height:1.3;color:var(--muted)}
 .sx-score-ring-nums b{color:var(--ink);font-weight:700}
-#guideCluster #headerHorizonRing{pointer-events:none}
-#guideCluster .horizon-ring-hit{pointer-events:stroke}
+#companionCluster #headerHorizonRing{pointer-events:none}
+#companionCluster .horizon-ring-hit{pointer-events:stroke}
 /* Shell-ui (2026-10-27): widen the Horizon ring's tap band in the header
    cluster (8 -> 11 viewBox units, ~8.6px at the ring's 50px seat) so the
    band is a reliable finger target at phone width. The ring's center
    stays the avatar music button by design (see AVATAR-MUSIC note above):
    the band, not the disc, is the Horizon target, and the widened band's
    inner edge still clears the 40px avatar image. */
-#guideCluster .horizon-ring-hit{stroke-width:11}
+#companionCluster .horizon-ring-hit{stroke-width:11}
 .avatar-music-btn{position:relative;z-index:1;display:grid;place-items:center;width:50px;height:50px;padding:0;margin:0;border:0;background:transparent;border-radius:50%;cursor:pointer}
 .avatar-music-btn img{display:block;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center}
 .avatar-music-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -3284,7 +3284,7 @@ tr.is-edited td{background:color-mix(in srgb,var(--focus) 7%,transparent)}
    the progress bar. The list view's primary submit button ("Submit what
    you've got" — the action that creates the profile), the Privacy Policy
    link, and the Share anonymous ratings consent moved up into the title bar,
-   top-right, immediately left of the avatar + Syncing Sexcapades Guide
+   top-right, immediately left of the avatar + Capades Companion
    cluster, with the consent adjacent to the Privacy Policy link. The
    progress bar is shortened to one third of its former full-header width and
    now shares one line with "Show prior ratings", the rated count, and the
