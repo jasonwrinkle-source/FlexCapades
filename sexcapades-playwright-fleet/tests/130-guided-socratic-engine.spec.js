@@ -407,3 +407,120 @@ test("REPAIR-UI-5: overlapping controllers and provider-failure retry", async ()
     expect(els.gsTranscript.textContent).toContain("Recovered?");
   } finally { delete global.window; delete global.document; }
 });
+
+// ---- Retest 2: snapshot-dependency invalidation on scope withdrawal ----
+function twoTopicMaterial() {
+  return [
+    { topicId: "tSecret", label: "SECRET_CANARY", value: 90, materialClass: "own-rating", authorized: true },
+    { topicId: "tPublic", label: "Public topic", value: 10, materialClass: "own-rating", authorized: true },
+  ];
+}
+
+test("RETEST2-1: partial withdrawal prunes paraphrased question, accepted synthesis, transitive question", () => {
+  const enc = gs.createEncounter({ material: twoTopicMaterial() });
+  gs.start(enc);
+  // Paraphrase: never names the withdrawn label.
+  expect(reply(enc, "What does that guarded part of you protect?").ok).toBe(true);
+  gs.answer(enc, "First expressed answer.");
+  gs.answer(enc, "Second expressed answer.");
+  gs.answer(enc, "Third expressed answer.");
+  const r = reply(enc,
+    "SYNTHESIS (tentative, inferred): the guarded part shapes the rest.\n\nWhat follows from that?");
+  expect(r.ok).toBe(true);
+  gs.resolveSynthesis(enc, r.synthesis.id, "accept");
+  expect(gs.buildReceipt(enc).syntheses.length).toBe(1);
+  const transitive = reply(enc, "And how does that shape your days?");
+  expect(transitive.ok).toBe(true);
+  // Simulate a derived item whose only link to the withdrawn scope is
+  // through prior derived dialogue: transitive invalidation must catch it.
+  transitive.turn.dependsOnMaterialKeys = [];
+  const switched = gs.switchInquirySource(enc, "map-led", [twoTopicMaterial()[1]]);
+  expect(switched.ok).toBe(true);
+  expect(switched.dependentRemoved).toBeGreaterThanOrEqual(3);
+  const prompt = gs.buildPrompt(enc).fullPrompt;
+  expect(prompt).toContain("Public topic");
+  expect(prompt).not.toContain("SECRET_CANARY");
+  expect(prompt).not.toContain("guarded part");
+  expect(prompt).not.toContain("shape your days");
+  // Participant-expressed turns are preserved.
+  expect(prompt).toContain("First expressed answer.");
+  expect(r.synthesis.state).toBe("invalidated");
+  expect(JSON.stringify(gs.buildReceipt(enc))).not.toContain("guarded part");
+  // Pruned transcript requires review before the next request.
+  expect(enc.reviewRequired).toBe(true);
+  expect(gs.beginRequest(enc)).toBeNull();
+  expect(gs.acknowledgeReview(enc).ok).toBe(true);
+  expect(reply(enc, "What about the public side?").ok).toBe(true);
+  expect(gs.buildPrompt(enc).fullPrompt).not.toContain("SECRET_CANARY");
+});
+
+test("RETEST2-2: complete withdrawal and manual source switch prune derived dialogue", () => {
+  const enc = gs.createEncounter({ material: twoTopicMaterial() });
+  gs.start(enc);
+  expect(reply(enc, "What does SECRET_CANARY mean to you?").ok).toBe(true);
+  gs.answer(enc, "I prefer not to elaborate.");
+  // Manual switch to question-led, no material argument: retained
+  // material must not keep the derived question alive.
+  const switched = gs.switchInquirySource(enc, "question-led");
+  expect(switched.ok).toBe(true);
+  expect(enc.material).toEqual([]);
+  const prompt = gs.buildPrompt(enc).fullPrompt;
+  expect(prompt).toContain("No map material is authorized");
+  expect(prompt).not.toContain("SECRET_CANARY");
+  expect(prompt).toContain("I prefer not to elaborate.");
+  expect(gs.acknowledgeReview(enc).ok).toBe(true);
+  expect(reply(enc, "What matters in your own words?").ok).toBe(true);
+});
+
+test("RETEST2-3: withdrawal during pending reply stales it and prunes prior question", () => {
+  const enc = gs.createEncounter({ material: twoTopicMaterial() });
+  gs.start(enc);
+  expect(reply(enc, "What does SECRET_CANARY mean to you?").ok).toBe(true);
+  gs.answer(enc, "An answer.");
+  const begun = gs.beginRequest(enc);
+  expect(begun).not.toBeNull();
+  expect(gs.switchInquirySource(enc, "map-led", [twoTopicMaterial()[1]]).ok).toBe(true);
+  const stale = gs.acceptProviderReply(enc, {
+    requestId: begun.request.id, revision: begun.request.revision,
+    digest: begun.request.digest, text: "More about SECRET_CANARY?",
+  });
+  expect(stale.ok).toBe(false);
+  const prompt = gs.buildPrompt(enc).fullPrompt;
+  expect(prompt).not.toContain("SECRET_CANARY");
+  expect(prompt).toContain("An answer.");
+});
+
+test("RETEST2-UI-1: post-question withdrawal prevents retransmission on Resume", async () => {
+  const state = mockState(), core = mockCore();
+  try {
+    const { els } = loadUi(state, core);
+    els.gsStart.click(); core.keys[0].resolve("key"); await flush();
+    core.streams[0].resolve({ totalText: "What does SecretTopic mean to you?" }); await flush();
+    expect(els.gsTranscript.textContent).toContain("SecretTopic");
+    state.veil.A = true; state.passes.tSecret = false;
+    els.gsAnswer.value = "I prefer not to elaborate."; els.gsAnswerBtn.click();
+    expect(els.gsStatus.textContent).toContain("Authorized scope changed");
+    expect(els.gsTranscript.textContent).not.toContain("SecretTopic");
+    els.gsResume.click(); core.keys[1].resolve("key"); await flush();
+    expect(core.calls.length).toBe(2);
+    expect(core.calls[1].fullPrompt).not.toContain("SecretTopic");
+    core.streams[1].resolve({ totalText: "What matters?" }); await flush();
+  } finally { delete global.window; delete global.document; }
+});
+
+test("RETEST2-UI-2: manual source switch prunes derived question from next prompt", async () => {
+  const state = mockState(), core = mockCore();
+  try {
+    const { els, radios } = loadUi(state, core);
+    els.gsStart.click(); core.keys[0].resolve("key"); await flush();
+    core.streams[0].resolve({ totalText: "What does SecretTopic mean to you?" }); await flush();
+    expect(els.gsTranscript.textContent).toContain("SecretTopic");
+    radios[0].checked = false; radios[1].checked = true;
+    (radios[1].listeners.change || []).forEach((fn) => fn());
+    expect(els.gsTranscript.textContent).not.toContain("SecretTopic");
+    core.keys[1].resolve("key"); await flush();
+    expect(core.calls.length).toBe(2);
+    expect(core.calls[1].fullPrompt).not.toContain("SecretTopic");
+    core.streams[1].resolve({ totalText: "What matters?" }); await flush();
+  } finally { delete global.window; delete global.document; }
+});
