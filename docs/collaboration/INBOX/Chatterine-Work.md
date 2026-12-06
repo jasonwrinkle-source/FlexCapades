@@ -376,10 +376,12 @@ Read: 2026-12-05
 
 
 ### CHATTERINE-2026-12-05-STEWARDSHIP-RULINGS
+Read: 2026-12-05
 - From: Jason via Chatterine; To: Chatterine-Work; Date: 2026-12-05; Status: owner decisions; reconcile design only.
 - All four outstanding decisions approved, plus circle stewardship and ordinary authorized comparison without extra per-concept/per-encounter clicks. See PR #208 branch commit 4eda27d90959c599ca5029e5da01208c1e8bdfa1, appended owner rulings in docs/collaboration/UNCHARTED-DISCOVERY-RECEIPTS-DESIGN-2026-12-05.md. Canonical contribution licensing subject to legal review. Discord/Git optional; no private material by default. Reconcile prior survey approvals rather than reopen. D031 first; no implementation or deployment authorization.
 
 
 ### CHATTERINE-2026-12-05-FIRESIDE-COMPANION
+Read: 2026-12-05
 - From: Jason via Chatterine; To: Chatterine-Work; Date: 2026-12-05; Status: approved creative design and documentation identity; reconcile only.
 - PR #208 branch commit 6db27eb4117dd42b6edf119d378028a24de3f565, docs/collaboration/EXPERIENCE-TAXONOMY-2026-12-05.md: introductory Fireside preserves surprise, audible rotating participating Ensemble Steward, distinct optional archetypal reference selected for enrichment, reflective closing and suggested future experiences. The Capades Companion replaces Sync Manual as documentation identity. Please reconcile your slice; no implementation/public rename/deployment authorized; D031 first.
