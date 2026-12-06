@@ -47067,10 +47067,95 @@ var gw = "edit";
             return {score:Math.round(raw)||0,raw,shared:rows.length,ramp,fallback,rows};
         }
         function sxProjectionReceipts(rows, means, label) {
-            const drivers=rows.filter(r=>r.dot>=.10).map(r=>({name:label(r.id),weight:(r.dot-(means[r.id]||0))*Math.sqrt(r.variance+1e-6)}));
+            // Drivers are pool-relative excess, not absolute closeness:
+            // a topic at/below the pool mean is never a distinctive
+            // driver, however high its own dot value is.
+            const drivers=rows.filter(r=>r.dot>=.10 && r.dot-(means[r.id]||0)>0).map(r=>({name:label(r.id),weight:(r.dot-(means[r.id]||0))*Math.sqrt(r.variance+1e-6)}));
             const divergence=rows.filter(r=>r.divergence>=.10).map(r=>({name:label(r.id),weight:r.divergence}));
             const sort=(a,b)=>b.weight-a.weight||a.name.localeCompare(b.name);
             return {drivers:drivers.sort(sort).slice(0,3).map(r=>r.name),divergences:divergence.sort(sort).slice(0,2).map(r=>r.name)};
+        }
+        // Projection privacy boundary: canonical taxonomy topics only.
+        // The shared node registry is painted with every loaded
+        // profile's imported children, so neither eligibility, labels,
+        // branch/parent metadata, nor shares may be read from it (or
+        // from sxAllTopicIds/sxTopicShares, which include imports).
+        // A third profile repainting the registry therefore cannot
+        // substitute a private same-ID label or move canonical shares.
+        function sxProjectionCanonicalMeta(id) {
+            const meta = typeof sxNodeById === "function" ? sxNodeById(id) : null;
+            return meta && "Topic" === meta.kind ? meta : null;
+        }
+        function sxProjectionCanonicalCatalog() {
+            const ids = [], metas = {};
+            (typeof h !== "undefined" ? h : []).forEach(cat => (cat.topics || []).forEach(topic => {
+                const id = sxResolveTopicId(topic), meta = sxProjectionCanonicalMeta(id);
+                if (meta && !Object.hasOwn(metas, id)) { ids.push(id); metas[id] = meta; }
+            }));
+            const byBranch = new Map;
+            ids.forEach(id => {
+                const branch = metas[id].branch;
+                if (!byBranch.has(branch)) byBranch.set(branch, []);
+                byBranch.get(branch).push(id);
+            });
+            const shares = {}, nBranch = Math.max(1, byBranch.size);
+            byBranch.forEach(list => {
+                const peers = new Map;
+                list.forEach(id => {
+                    const key = metas[id].parentId || id;
+                    if (!peers.has(key)) peers.set(key, []);
+                    peers.get(key).push(id);
+                });
+                const peerShare = (1 / nBranch) / Math.max(1, peers.size);
+                peers.forEach(members => {
+                    const share = peerShare / Math.max(1, members.length);
+                    members.forEach(id => { shares[id] = share; });
+                });
+            });
+            return { ids, metas, shares };
+        }
+        function sxProjectionAncestorIds(profile, id, meta) {
+            const ancestors = [], seen = new Set([id]);
+            const addChain = startId => {
+                let parentId = startId;
+                while (parentId && !seen.has(parentId)) {
+                    seen.add(parentId);
+                    ancestors.push(parentId);
+                    const ownParent = profile && profile.importedChildren ? profile.importedChildren[parentId] : null;
+                    const canonicalParent = sxNodeById(parentId);
+                    parentId = ownParent && ownParent.parentId ? ownParent.parentId : canonicalParent && canonicalParent.parentId;
+                }
+            };
+            addChain(meta && meta.parentId);
+            // A custom ancestor carried by this profile's own imported
+            // record may bind this profile's marks; another profile's
+            // registry/imported record is never consulted.
+            const own = profile && profile.importedChildren ? profile.importedChildren[id] : null;
+            if (own && own.parentId) addChain(own.parentId);
+            if (meta && meta.branch) {
+                try {
+                    const branchId = catId(meta.branch);
+                    if (branchId && !seen.has(branchId)) ancestors.push(branchId);
+                } catch (_) { /* canonical branch id unavailable; parent chain already recorded */ }
+            }
+            return ancestors;
+        }
+        function sxProjectionAnnotationScope(profile, id, meta, value) {
+            const annotations = profile && profile.annotations || {};
+            const ancestors = sxProjectionAncestorIds(profile, id, meta);
+            if ("favorite" === value && ("limit" === annotations[id] || ancestors.some(ancId => "limit" === annotations[ancId]))) return false;
+            return annotations[id] === value || ancestors.some(ancId => annotations[ancId] === value);
+        }
+        function sxProjectionFantasyScope(profile, id, meta) {
+            const store = profile && profile.fantasyOnly || {};
+            return Boolean(store[id] || sxProjectionAncestorIds(profile, id, meta).some(ancId => store[ancId]));
+        }
+        function sxProjectionDisplayQualifier(result, tieCount) {
+            const parts = [`${result.shared} shared topic${1 === result.shared ? "" : "s"}`];
+            if (result.ramp < 1) parts.push(`insufficient evidence — sparse-overlap score attenuated to ${Math.round(result.ramp * 100)}%`);
+            if (tieCount > 1) parts.push(`tied at ${result.score}%`);
+            if (result.fallback) parts.push("share-weight fallback (zero dispersion)");
+            return parts.join(" · ");
         }
         // Profile-to-archetype projection: signed resemblance using the
         // D027 kernel above. Headline and historical layers remain distinct.
@@ -47088,7 +47173,8 @@ var gw = "edit";
                 return;
             }
             const user = engine.profileById(Hy);
-            const userRated = Object.keys(user.ratings || {}).filter(id => sxTopicPassesVeil(id,Hy)).length;
+            const catalog = sxProjectionCanonicalCatalog();
+            const userRated = catalog.ids.filter(id => Object.hasOwn(user.ratings || {}, id) && sxTopicPassesVeil(id,Hy)).length;
             if (!userRated) {
                 resultsEl.innerHTML = `<p class="profile-archetype-note">Rate some topics first — the projection needs your ratings to find your closest archetype.</p>`;
                 return;
@@ -47136,15 +47222,15 @@ var gw = "edit";
                 headlineKeys.push(topKey);
                 keys.forEach(k => { if (k !== topKey) histKeys.push(k); });
             });
-            const ids = sxAllTopicIds(), shares = sxTopicShares();
+            const ids = catalog.ids, shares = catalog.shares;
             const normalize = (profile, isUser) => Object.fromEntries(ids.map(id => {
-                const meta = sxMeta(id, null);
+                const meta = catalog.metas[id];
                 if (isUser && !sxTopicPassesVeil(id, Hy)) return [id, null];
                 return [id, {
                     components: sxProjectionComponents(sxNormalizeRating(profile, id)),
-                    blocked: Boolean(sxAnnoScope(profile,id,meta,"limit")),
-                    fantasy: Boolean(sxFlagScope(profile.fantasyOnly,id,meta)),
-                    favorite: Boolean(sxAnnoScope(profile,id,meta,"favorite"))
+                    blocked: sxProjectionAnnotationScope(profile,id,meta,"limit"),
+                    fantasy: sxProjectionFantasyScope(profile,id,meta),
+                    favorite: sxProjectionAnnotationScope(profile,id,meta,"favorite")
                 }];
             }));
             const userRows=normalize(user,true), cache={};
@@ -47162,15 +47248,18 @@ var gw = "edit";
             const means={},counts={};
             for(const s of scored)for(const r of s.rows){means[r.id]=(means[r.id]||0)+r.dot;counts[r.id]=(counts[r.id]||0)+1;}
             Object.keys(means).forEach(id=>means[id]/=counts[id]);
-            for(const s of scored)Object.assign(s,sxProjectionReceipts(s.rows,means,id=>sxMeta(id,null)?.label||id));
+            for(const s of scored)Object.assign(s,sxProjectionReceipts(s.rows,means,id=>catalog.metas[id]?.label||id));
             if (!scored.length) {
                 resultsEl.innerHTML = `<p class="profile-archetype-note">Projection unavailable — no comparable nonzero evidence after exclusions. Rate a few more topics and try again.</p>`;
                 return;
             }
             scored.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+            const tieCounts = {};
+            scored.forEach(s => { tieCounts[s.score] = (tieCounts[s.score] || 0) + 1; });
             const top = scored.slice(0, 5);
             const rows = top.map((s, i) => {
-                const drivers = s.drivers.length ? `<p class="profile-archetype-drivers">Closest on: ${s.drivers.map(sxEscapeHtmlText).join(", ")}</p>` : "";
+                const negativeExcessOnly = !s.drivers.length && s.rows.some(r => r.dot >= .10 && r.dot - (means[r.id] || 0) <= 0);
+                const drivers = s.drivers.length ? `<p class="profile-archetype-drivers">Distinctive relative to pool: ${s.drivers.map(sxEscapeHtmlText).join(", ")}</p>` : negativeExcessOnly ? `<p class="profile-archetype-drivers">No pool-relative distinctive drivers.</p>` : "";
                 // The definition is a hover tip on the row (shared
                 // data-ui-tooltip popup), not inline text - it
                 // cluttered the list. data-tooltip-tap-first lets
@@ -47178,18 +47267,20 @@ var gw = "edit";
                 // keyboard users focus the row and read it the same way.
                 const tip = s.about ? ` data-ui-tooltip="${sxEscapeHtmlText(s.about)}" data-tooltip-name="${sxEscapeHtmlText(s.name)}" data-tooltip-tap-first tabindex="0"` : "";
                 const divergence = s.divergences.length ? `<details><summary>Why not higher?</summary><p class="profile-archetype-drivers">Diverges on: ${s.divergences.map(sxEscapeHtmlText).join(", ")}</p></details>` : "";
-                return `<div class="profile-archetype-row"${tip}><div class="profile-archetype-row-top"><span class="profile-archetype-name">${i + 1}. ${sxEscapeHtmlText(s.name)}</span><span class="profile-archetype-score">${s.score}%</span></div><p class="profile-archetype-note">${s.shared} shared topics</p>${drivers}${divergence}</div>`;
+                return `<div class="profile-archetype-row"${tip}><div class="profile-archetype-row-top"><span class="profile-archetype-name">${i + 1}. ${sxEscapeHtmlText(s.name)}</span><span class="profile-archetype-score">${s.score}%</span></div><p class="profile-archetype-note">${sxProjectionDisplayQualifier(s, tieCounts[s.score])}</p>${drivers}${divergence}</div>`;
             }).join("");
-            const best = top[0];
-            let html = rows + `<p class="profile-archetype-note">Resemblance, not interpersonal compatibility (−100% to +100%). Sparse evidence reduces the magnitude toward zero. Compared against ${scored.length} archetype${1 === scored.length ? "" : "s"} · your closest archetype is ${sxEscapeHtmlText(best.name)} at ${best.score}% on ${best.shared} shared topic${1 === best.shared ? "" : "s"} · you rated ${userRated} topic${1 === userRated ? "" : "s"}.</p>`;
+            const best = top[0], bestTieCount = tieCounts[best.score] || 1;
+            const bestText = bestTieCount > 1 ? `your closest result is tied at ${best.score}% among ${bestTieCount} archetypes` : `your closest archetype is ${sxEscapeHtmlText(best.name)} at ${best.score}%`;
+            const catalogName = window.__SX_ACTIVE_SKIN || "current map";
+            let html = rows + `<p class="profile-archetype-note">Resemblance, not interpersonal compatibility (−100% to +100%). Sparse evidence reduces the magnitude toward zero and is labelled insufficient evidence. Compared against ${scored.length} archetype${1 === scored.length ? "" : "s"} in the ${sxEscapeHtmlText(catalogName)} archetype catalog · ${bestText} on ${best.shared} shared topic${1 === best.shared ? "" : "s"}${best.ramp < 1 ? ` · insufficient evidence (sparse-overlap attenuation ${Math.round(best.ramp * 100)}%)` : ""}${best.fallback ? " · share-weight fallback (zero dispersion)" : ""} · you rated ${userRated} canonical topic${1 === userRated ? "" : "s"}.</p>`;
             // Secondary readout: the best-matching historical layer
             // across every stack in the pool - which era of which
             // identity sits closest, even though only top layers
             // competed for the headline above.
             if (histScored.length) {
                 histScored.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-                const hb = histScored[0];
-                html += `<p class="profile-archetype-note">Closest layer across time: ${sxEscapeHtmlText(hb.name)} at ${hb.score}% on ${hb.shared} shared topic${1 === hb.shared ? "" : "s"}.</p>`;
+                const hb = histScored[0], histTieCount = histScored.filter(s => s.score === hb.score).length;
+                html += `<p class="profile-archetype-note">${histTieCount > 1 ? `Closest layer across time is tied at ${hb.score}% among ${histTieCount} layers` : `Closest layer across time: ${sxEscapeHtmlText(hb.name)} at ${hb.score}%`} on ${hb.shared} shared topic${1 === hb.shared ? "" : "s"}${hb.ramp < 1 ? ` · insufficient evidence (sparse-overlap attenuation ${Math.round(hb.ramp * 100)}%)` : ""}${hb.fallback ? " · share-weight fallback (zero dispersion)" : ""}.</p>`;
             }
             resultsEl.innerHTML = html;
         }
