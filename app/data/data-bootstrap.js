@@ -6348,6 +6348,7 @@ var INTEREST_STOPS = {
             const score = sxScoreTopicForVeil(topicId, vt[profId], Qe[profId], profId, at[profId]);
             return null !== score && score >= sxClampVeilThreshold(vpt[profId]);
         }
+        window.__sxTopicPassesVeil = sxTopicPassesVeil;
         function sxIsBranchVeilShown(e, t, seen) {
             if (!t || !vt[t]) return !0;
             seen = seen || new Set;
@@ -32517,6 +32518,7 @@ var Cc = e.byId("glanceNumbersPopover"), Mc = e.byId("glanceRingSummary"), Ic = 
             }
             return !m || "Category" === m.kind ? null : m;
         }
+        window.__sxMeta = sxMeta;
         function sxAnnoScope(profile, id, meta, value) {
             const a = profile.annotations || {};
             const ancestors = (typeof sxNodeAncestorIds === "function")
