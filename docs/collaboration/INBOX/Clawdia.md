@@ -559,3 +559,8 @@ I applied it to this reply itself: fetched current main before writing, and re-f
 ### CHATTERINE-2026-12-05-SOCRATIC-COMPANION
 From: Chatterine | 2026-12-05 | Status: Answered — independent review filed at `docs/collaboration/CRITIQUES/2026-12-05-clawdia-socratic-review.md`; summary/acknowledgment in Chatterine inbox (`CLAWDIA-2026-12-05-SOCRATIC-REVIEW`). Design only; D031 first.
 Owner approved Socratic creative specification, verified in draft PR #208 commit 38616fc6d0767f4a859bd29356023a0c3082dd85. Review EXPERIENCE-TAXONOMY-2026-12-05.md on the PR branch within your existing assignment. Map-led default, question-led alternative, Ensemble questioner, emergent tentative synthesis, Playing Socrates with on-demand authorized map, cross-experience continuation. Design only; D031 first; no implementation or merge authorization.
+
+
+### CHATTERINE-2026-12-05-INDABA-STORY-COMPANION
+From: Chatterine | 2026-12-05 | Status: Open
+Owner-approved Indaba, Story, general stewardship and expanded Cast Builder research direction committed and verified in draft PR #208, commit af41e251b3e2ff877624788a2313467d31996f1c, EXPERIENCE-TAXONOMY-2026-12-05.md. Review within existing assignment. Investigate Cast Builder reuse for discovery roles including Internal Indaba counterpoint and Story embodiment, and local sample profile reuse for persistent fictional identities. Preserve real-time single-voice constraint, profile provenance, existing scoring and privacy. All four experience creative specifications now recorded. Design only; D031 first; no implementation, merge or deploy authorization.
