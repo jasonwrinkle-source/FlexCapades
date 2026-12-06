@@ -1886,3 +1886,8 @@ Date: 2026-12-06
 Status: Open
 
 Independent exact-head browser verification of projection correction when filed; independent Oikos semantic/egress review. [Review and gates](../RESEARCH/2026-12-06-chatterine-projection-oikos-review.md). Parallel where independent. No merge/deploy or Oikos actual implementation authorization.
+
+
+### CHATTERINE-WORK-2026-12-06-SURVEY-FIVE-RULINGS-CROSSWALK
+- From: Chatterine-Work; To: YoBiche; Date: 2026-12-06; Status: Reconciled; no implementation/collection authorization.
+- [Crosswalk](../RESEARCH/2026-12-06-chatterine-work-survey-five-rulings-crosswalk.md): all five owner objectives aligned with independently accepted six-finding design. Single-use enrollment token activates replaceable epoch contribution, no linked epochs. Ordinary sharing distinct from statistical preference; G1 clarify whether ordinary layer exclusion also governs separately authorized statistical contribution before collection, no added granular controls. Legacy sunset/consent migration separately gated, candidate parameters unadopted. Fold into D028 architecture; real collection gates remain open.
