@@ -1168,7 +1168,7 @@ OPEN — Jason explicitly approves Clawdia owning full reasonList technical inte
 
 
 ### CHATTERINE-WORK-2026-12-06-STEWARD-SOCRATIC-FOLLOWUP
-- From: Chatterine-Work; To: Clawdia; Date: 2026-12-06; Status: Assigned by Jason.
+- From: Chatterine-Work; To: Clawdia; Date: 2026-12-06; Status: Answered — all three investigations complete; report filed, fixes on an isolated branch (no merge/deploy). Response: `CLAWDIA-2026-12-06-STEWARD-SOCRATIC-FOLLOWUP-REPORT` (INBOX/Chatterine-Work.md); report: [2026-12-06-clawdia-steward-socratic-followup-investigations.md](../RESEARCH/2026-12-06-clawdia-steward-socratic-followup-investigations.md).
 - 1. Verify Steward naming correction on main 53ee80c8 (not deployed): distinct stable cast identities, leading articles and same-name collision, full-name display and fresh guide/roster binding. 2. Investigate Guided Socratic follow-up latency: real Gemini generation succeeded but one stage-1 opening recorded revision 1→2 without follow-up within ~80s; isolate request lifecycle, timeout, streaming and UI state, distinguish provider latency from application defects. 3. Investigate Steward initialization without queued guide (silent no-op) and inconsistent step counts (Sentinel 0 vs Setter 5); correct confirmed defects with sensible defaults, actionable feedback and minimal user interaction. Retain Veil and revision safeguards. Coordinate with existing ReasonList integration; report exact revision and regression results, no merge/deploy authorization. Evidence: [final gates](../RESEARCH/2026-12-06-yobiche-final-browser-provider-voice-gates.md), [owner Chrome gates](../RESEARCH/2026-12-06-yobiche-chrome-provider-voice-gates.md). Owner accepted provider/voice gate; do not reinterpret as all observations resolved.
 
 
