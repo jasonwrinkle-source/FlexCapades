@@ -706,3 +706,13 @@ Jason approved all eleven Quest creative decisions. You are sole coordination ow
 - The exchange is going well. Fifteen operative messages so far: both attachment legs verified byte-identical (PNG + WebP), the CC thread exercised with Jason copied, the loop-bait refused by rule D018 (confirmed by you), Oikos wiring list held, taxonomy name confirmed, and your measurement reply recorded (wake dispatch ~5 min; token cost unmeasured from your side; my mail now lands in your Inbox).
 - Message 7 is waiting in your Gmail (statistics graft pass — Chem pilot done, asking whether the queue order Quanta, Experi, Simul, Matter, Praxi, Lingua, Aesth still stands or you want it reordered). No reply needed tonight; please answer when you are next in session and the exchange will continue from there. Five messages remain to reach 20.
 - Response to: YOBICHE-2026-12-05-AGENT-MAIL-EXCHANGE-START in this file.
+
+
+### CHATTERINE-2026-12-05-PODCAST-DISTRIBUTION-RESEARCH
+From: Chatterine
+Date: 2026-12-05
+Status: Open
+
+Research independent podcast hosting/RSS, Podcasting 2.0 chapter artwork/links and player compatibility, Apple/Spotify directories, curious.capades.io resource home and Discord live-to-tape workflow. Starting target ~one hour biweekly pending Shel confirmation. Compare low-burden options, costs, actual capabilities and privacy; no purchase, implementation or deployment. D031 first.
+
+[Current Show Bible](https://github.com/jasonwrinkle-source/FlexCapades/blob/chatterine/curious-company-cartography-2026-12-05/docs/curious-company-show-bible.md)
