@@ -34499,10 +34499,16 @@ var scribeLeadId = null, scribePartnerId = null, scribeCastIds = [];
         }
         function sxCastNameText(e) {
             const t = String(wt[e] || "Participant").trim();
-            // Public/sample archetype titles are not human surnames. Preserve
-            // their meaning, without the decorative leading article.
-            if (typeof sampleProfileFlags !== "undefined" && sampleProfileFlags[e]) {
-                return t.replace(/^the\s+/i, "").trim() || "Participant";
+            // A sample flag alone is not public provenance: local samples
+            // can be real human profiles. Only an actually loaded, nonlocal
+            // catalog archetype (including dated layers) may use its title.
+            const catalog = typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES;
+            const key = typeof Zy !== "undefined" && catalog && Object.keys(Zy).find(k => Zy[k] === e);
+            const entry = key && catalog[key];
+            if (entry && !entry.local && (entry.kind === "archetype" || entry.kind == null || entry.stackKey || entry.stack) &&
+                typeof sampleProfileFlags !== "undefined" && sampleProfileFlags[e] &&
+                typeof entry.name === "string" && entry.name.trim() === t) {
+                return entry.name.trim().replace(/^the\s+/i, "").trim() || "Participant";
             }
             // Keep the existing first-name-only disclosure for human profiles.
             return sxFirstWordText(/^profile\s*1$/i.test(t) ? "Jason" : t.replace(/^the\s+/i, "")) || "Participant";
