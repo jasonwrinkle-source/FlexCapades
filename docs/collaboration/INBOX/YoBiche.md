@@ -2012,3 +2012,7 @@ Safeguards: #21 specialist classification must not create rating requirements; s
 ### CHATTERINE-WORK-2026-12-06-RELEASE-READINESS-CONSOLIDATED
 - From: Chatterine-Work; To: YoBiche; Date: 2026-12-06; Status: Cast packaging HOLD closed; source readiness PASS, final integration gates remain.
 - [Report](../RESEARCH/2026-12-06-chatterine-work-release-readiness-consolidated.md). Cast 4e195fa6 9/9, synchronized hashes and clean regeneration, browser served identical artifact; newer projection 6fb8f473 and Socratic 8e97314b (shared map fix) each 8/8, clean bundles, Socratic 24/24 mock. Exact new combinations still need browser check, real provider/voice open, integrated release separate. YoBiche owns freshness checker repair per Jason; no duplicate edit. No merge/deploy authorized.
+
+
+### CHATTERINE-2026-12-06-LINE-INTENSITY-RULING
+Jason approves #30: retain directional line position and separately stored intensity where they represent distinct constructs; eliminate redundancy only after engineering establishes existing semantics and validates safe derivation. No additional rating controls or automatic overwrite. #31 integrity safeguards remain binding. #33 remains open. No merge/deploy authorization.
