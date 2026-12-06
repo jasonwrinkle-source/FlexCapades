@@ -6251,13 +6251,37 @@ __sxInit(function initSceneSetterAi() {
             "<p>Transient pair/reference recommendations for six roles over the approved objectives. Manual selection always possible; nothing is added automatically. Complete/Build are not ready.</p>" +
             "<label>Role <select id=\"castBuilderRole\"></select></label> " +
             "<label>Subject <select id=\"castBuilderSubject\"></select></label> " +
-            "<label>Explicit topics (optional) <select id=\"castBuilderTopics\" multiple size=\"4\"></select></label> " +
+            "<span class=\"cast-builder-topics\"><button type=\"button\" id=\"castBuilderTopicsBtn\" aria-haspopup=\"true\" aria-expanded=\"false\">Explicit topics (optional): none selected \u25be</button>" +
+            "<span id=\"castBuilderTopics\" class=\"cast-builder-topics-menu\" role=\"group\" aria-label=\"Explicit topics\" hidden></span></span> " +
             "<button type=\"button\" id=\"castBuilderRun\">Evaluate</button>" +
             "<p id=\"castBuilderCriteria\"></p><ul id=\"castBuilderResults\"></ul>";
         host.appendChild(panel);
         var roleSel = panel.querySelector("#castBuilderRole");
         var subjSel = panel.querySelector("#castBuilderSubject");
-        var topicSel = panel.querySelector("#castBuilderTopics");
+        var topicMenu = panel.querySelector("#castBuilderTopics");
+        var topicBtn = panel.querySelector("#castBuilderTopicsBtn");
+        function selectedTopicIds() {
+            return Array.prototype.map.call(
+                topicMenu.querySelectorAll("input[type=checkbox]:checked"),
+                function (c) { return c.value; });
+        }
+        function syncTopicBtn() {
+            var n = selectedTopicIds().length;
+            topicBtn.textContent = "Explicit topics (optional): " +
+                (n ? n + " selected" : "none selected") + " \u25be";
+        }
+        topicBtn.addEventListener("click", function () {
+            var open = topicMenu.hidden;
+            topicMenu.hidden = !open;
+            topicBtn.setAttribute("aria-expanded", String(open));
+        });
+        document.addEventListener("pointerdown", function (ev) {
+            if (!topicMenu.hidden && !panel.querySelector(".cast-builder-topics").contains(ev.target)) {
+                topicMenu.hidden = true;
+                topicBtn.setAttribute("aria-expanded", "false");
+            }
+        });
+        topicMenu.addEventListener("change", function () { clearResults(); syncTopicBtn(); });
         var list = panel.querySelector("#castBuilderResults");
         var criteria = panel.querySelector("#castBuilderCriteria");
         Object.keys(ROLES).forEach(function (r) {
@@ -6274,7 +6298,7 @@ __sxInit(function initSceneSetterAi() {
             // leaving them standing.
             var b = bridge();
             var prevSubject = subjSel.value;
-            var prevTopics = Array.prototype.map.call(topicSel.selectedOptions || [], function (o) { return o.value; });
+            var prevTopics = selectedTopicIds();
             var profiles = b && b.profiles ? b.profiles().filter(function (p) { return !isDerived(p); }) : [];
             var subjectId = profiles.some(function (p) { return p.id === prevSubject; })
                 ? prevSubject : (profiles[0] && profiles[0].id);
@@ -6294,34 +6318,45 @@ __sxInit(function initSceneSetterAi() {
             }
             if (lastScopeSig !== null) clearResults();
             lastScopeSig = sig;
-            subjSel.innerHTML = ""; topicSel.innerHTML = "";
+            subjSel.innerHTML = ""; topicMenu.innerHTML = "";
             profiles.forEach(function (p) {
                 var o = document.createElement("option"); o.value = p.id; o.textContent = p.name; subjSel.appendChild(o);
             });
             if (subjectId) subjSel.value = subjectId;
+            // Canonical, subject-authorized choices only: labels come
+            // from the host bridge topic list (Veil-scoped, taxonomy
+            // labels), never from another profile's private topics.
+            if (!topics.length) {
+                var empty = document.createElement("span");
+                empty.textContent = "No topics in authorized scope.";
+                topicMenu.appendChild(empty);
+            }
             topics.forEach(function (t) {
-                var o = document.createElement("option"); o.value = t.id; o.textContent = t.label || t.id;
-                if (prevTopics.indexOf(t.id) >= 0) o.selected = true;
-                topicSel.appendChild(o);
+                var lab = document.createElement("label");
+                var cb = document.createElement("input");
+                cb.type = "checkbox"; cb.value = t.id;
+                if (prevTopics.indexOf(t.id) >= 0) cb.checked = true;
+                lab.appendChild(cb);
+                lab.appendChild(document.createTextNode(" " + (t.label || t.id)));
+                topicMenu.appendChild(lab);
             });
+            syncTopicBtn();
             criteria.textContent = "Role criteria: " + ROLES[roleSel.value].categories.join(", ") +
                 " evidence in authorized Veil scope. Coverage and canonical scores: canonical pair scores unavailable (no scoped aggregate); group metrics unavailable.";
             return { bridge: b, profiles: profiles };
         }
-        [roleSel, topicSel].forEach(function (el) {
-            el.addEventListener("change", clearResults);
-            el.addEventListener("focus", function () { refresh(); });
-        });
+        roleSel.addEventListener("change", clearResults);
         subjSel.addEventListener("change", function () {
             clearResults(); lastScopeSig = null; refresh();
         });
-        subjSel.addEventListener("focus", function () { refresh(); });
-        panel.addEventListener("focusin", function () { refresh(); });
-        panel.addEventListener("pointerdown", function () { refresh(); });
+        // No refresh on pointerdown/focusin: rebuilding the selects
+        // between pointerdown and pointerup shifted the panel and
+        // swallowed the first Evaluate click. The timer keeps the
+        // roster populated as profiles load (it was empty until the
+        // user interacted) and clears stale results on scope change;
+        // refresh() is a no-op rebuild-wise when the signature holds.
         if (typeof setInterval === "function") {
-            setInterval(function () {
-                if (list.children && list.children.length) refresh();
-            }, 1000);
+            setInterval(function () { refresh(); }, 1000);
         }
         refresh();
         panel.querySelector("#castBuilderRun").addEventListener("click", function () {
@@ -6331,7 +6366,7 @@ __sxInit(function initSceneSetterAi() {
             if (!b) { list.innerHTML = "<li>Comparison host unavailable; manual selection remains possible.</li>"; return; }
             var subject = profiles.filter(function (p) { return p.id === subjSel.value; })[0];
             if (!subject) { list.innerHTML = "<li>No subject profile loaded; manual selection remains possible.</li>"; return; }
-            var explicit = Array.prototype.map.call(topicSel.selectedOptions || [], function (o) { return o.value; });
+            var explicit = selectedTopicIds();
             var veilAllowedById = {};
             veilAllowedById[subject.id] = b.veilAllowedTopicIds(subject.id);
             var subjectScope = new Set(veilAllowedById[subject.id] || []);
