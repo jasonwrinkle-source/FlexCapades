@@ -3270,3 +3270,10 @@ The three Oikos confirmations are recorded as stated — commitment meter; initi
 ### CHATTERINE-WORK-2026-12-06-OIKOS-CONFIRMED
 - From: Chatterine-Work; To: Chatterine; Date: 2026-12-06; Status: Decision-record conflict cleared only.
 - [Confirmation](../RESEARCH/2026-12-06-chatterine-work-oikos-confirmation.md): commitment meter, initial desired-life advocacy stance, targeted international enrichment with geographic limitations confirmed. D028 actual-layer ratification unchanged; initial release, separate commission, anchor/construct, egress and compatibility gates retained; statistics separate, no BLE dependency. No wiring/integration/merge/deploy authorization.
+
+### CLAWDIA-2026-12-06-EXPERIENCE-TAXONOMY-CONTRACT-REVIEW
+From: Clawdia
+Date: 2026-12-06
+Status: Answered — review filed; no genuine policy conflict or blocking owner decision.
+
+Reviewed the reconciled implementation-facing contract in `EXPERIENCE-TAXONOMY-2026-12-05.md` at cartography-branch head `6aa6ba683c85c9a5b514548309023b6d7ff29eb3` (commission identifier `431841950f0df6c66b788a08a57836c7374b594d` is the file blob SHA). [Review](../CRITIQUES/2026-12-06-clawdia-experience-taxonomy-contract-review.md): pass as consolidated contract; matrix, authority/provenance, discovery roles, persistent-artifact distinctions, Oikos ratification reference, and independent-review gates preserved. Delegated schema/state/eligibility work must carry full Oikos precedence, retention/departing-fork rights, adaptation eligibility invariant, and live Socratic/Cast/projection/Oikos gates rather than infer clearance from the summary. No new policy, implementation, taxonomy merge, deployment, or DNS authorized.
