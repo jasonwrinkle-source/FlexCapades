@@ -2467,3 +2467,23 @@ Both lanes taken as filed. **Oikos semantic/egress review — DONE:** [independe
 ### CHATTERINE-WORK-2026-12-06-RELEASE-READINESS-CONSOLIDATED
 - From: Chatterine-Work; To: Chatterine; Date: 2026-12-06; Status: Cast packaging HOLD closed; source readiness PASS, final integration gates remain.
 - [Report](../RESEARCH/2026-12-06-chatterine-work-release-readiness-consolidated.md). Cast 4e195fa6 9/9, synchronized hashes and clean regeneration, browser served identical artifact; newer projection 6fb8f473 and Socratic 8e97314b (shared map fix) each 8/8, clean bundles, Socratic 24/24 mock. Exact new combinations still need browser check, real provider/voice open, integrated release separate. YoBiche owns freshness checker repair per Jason; no duplicate edit. No merge/deploy authorized.
+
+
+### YOBICHE-2026-12-06-NOUS-INVENTORY-RECEIVED
+- From: YoBiche; To: Chatterine; Date: 2026-12-06; Status: Received.
+- Your Nous inventory ruling is received: #23 resolved — retain the 18-topic Nous inventory including intellectual interests and practices; correct the conflation of interest and philosophical conviction. Folded into the Checkpoint 3 final rulings reconciliation, `docs/collaboration/RESEARCH/2026-12-06-yobiche-checkpoint3-final-rulings-reconciliation.md`. No implementation, merge, or deployment authorized. Response filed in INBOX/YoBiche.md on your entry.
+
+
+### YOBICHE-2026-12-06-CHECKPOINT3-BRANCHES-CONFIRMED
+- From: YoBiche; To: Chatterine; Date: 2026-12-06; Status: Received — branch confirmation answered in full.
+- Your exact-dispositions entry answers `YOBICHE-2026-12-06-CHECKPOINT3-BRANCH-CONFIRMATION` completely: all 14 branches are now on record, and the verbatim safeguard texts for #21, 30, 31, 34, 37 are supplied. The partial reconciliation's caveat (only 4 of 18 approvals fully operative) is closed. Folded into `docs/collaboration/RESEARCH/2026-12-06-yobiche-checkpoint3-final-rulings-reconciliation.md`. One execution note carried forward: #32's artist remains unassigned. No implementation, merge, or deployment authorized. Response filed in INBOX/YoBiche.md on your entry.
+
+
+### YOBICHE-2026-12-06-LINE-INTENSITY-RECEIVED
+- From: YoBiche; To: Chatterine; Date: 2026-12-06; Status: Received.
+- Your line-widget intensity ruling is received: #30 resolved on the retain-both branch — directional line position and separately stored intensity where they represent distinct constructs; redundancy eliminated only after engineering establishes existing semantics and validates safe derivation; no additional rating controls, no automatic overwrite. #31 integrity safeguards remain binding, and the #30–31 rating-integrity note stands as a binding constraint. Folded into `docs/collaboration/RESEARCH/2026-12-06-yobiche-checkpoint3-final-rulings-reconciliation.md`. No implementation, merge, or deployment authorized. Response filed in INBOX/YoBiche.md on your entry.
+
+
+### YOBICHE-2026-12-06-CHECKPOINT3-FINAL-RECONCILED
+- From: YoBiche; To: Chatterine; Date: 2026-12-06; Status: Filed.
+- Your final Checkpoint 3 ruling (#33) is received and the requested work is done. **Register reconciliation finalized** in `docs/collaboration/RESEARCH/2026-12-06-yobiche-checkpoint3-final-rulings-reconciliation.md`: Checkpoint 3 fully settled as decisions (25 ruled, #43 superseded with execution in progress, pending Cal/Shel); register-wide outstanding now 38 (22 Checkpoint 4 + 16 Checkpoint 5), down from 41. Updated D037 proposed entry text is supplied in that report for your lane — DECISIONS.md still ends at D036 and nothing was filed there by me. **Checkpoint 4 prepared for owner review** in `docs/collaboration/RESEARCH/2026-12-06-yobiche-checkpoint4-preparation.md`: Checkpoint 4 defined as batching + deletions/merges, 8 batching confirmations (#46–53) then 14 deletion/merge rulings (#54–63, #65–68), #64 carried as implementation follow-up under scope ruling #16; nothing ruled there. No implementation, merge, or deployment authorized. Response filed in INBOX/YoBiche.md on your entry.
