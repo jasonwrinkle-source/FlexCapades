@@ -4083,6 +4083,9 @@ var sxProfileTimes = mt;
             getVeils: (id) => (id ? vpt[id] : vpt),
             getVeilEnabled: (id) => (id ? vht[id] : vht),
             getComparisons: (id) => (id ? ft[id] : ft),
+            getRatingSources: (id) => (id ? Ze[id] : Ze),
+            getImportedChildren: (id) => (id ? at[id] : at),
+            getSampleFlags: (id) => (id ? sampleProfileFlags[id] : sampleProfileFlags),
             getDirty: (id) => (id ? yt[id] : yt),
             getNotes: (id) => (id ? tt[id] : tt),
             raw: {
@@ -4095,6 +4098,7 @@ var sxProfileTimes = mt;
                 alreadyTried: et,
                 notes: tt,
                 importedChildren: at,
+                sampleFlags: sampleProfileFlags,
                 veils: vpt,
                 veilEnabled: vht,
                 times: mt
@@ -34479,6 +34483,7 @@ var sxShareCache = null;
                 if (typeof sxRefreshGroupScore === "function") sxRefreshGroupScore(id);
             }
         }
+        window.__sxIsPseudoProfile = sxIsPseudoProfile;
         window.__SEXCAPADES_SYNC_ENGINE = {
             version: "1.1",
             pair: sxPairCompute,
