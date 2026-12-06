@@ -1,4 +1,7 @@
         function frBuildTree() {
+                const sxCanonicalIds = new Set(h.flatMap(cat => [catId(cat.name),
+                    ...(cat.subcategories || []).map(s => sxResolveSubcategoryId(cat.name, s.name)),
+                    ...(cat.topics || []).map(t => sxResolveTopicId(t))]));
                 const e = sxIsVeilEnabled(), t = t => $n ? $n.has(t) : !e || sxTopicPassesVeil(t, Mt), n = Lt ? sxCollectComparedImports().find(e => e.id === Lt) : null, i = Lt && (sxNodeRegistry[Lt] || sxNodeById(Lt) || n), a = i && i.parentId;
                 const hbSrc = (() => {
                     const rec = ft[Mt], ids = rec && "group" === rec.kind && Array.isArray(rec.sourceIds) ? rec.sourceIds.filter(id => vt[id]) : [];
@@ -63,7 +66,10 @@
                             });
                         }
                         const l = i.id, c = i.label;
-                        let d = sxOrderByScore(sxCollectComparedImports().filter(e => e.parentId === l && t(e.id)), e => sxBlendedScore(e.label)).slice(0, r);
+                        // A same-ID import is not a distinct node: the
+                        // canonical topic already stands in the tree, so
+                        // never render a duplicate private-labelled child.
+                        let d = sxOrderByScore(sxCollectComparedImports().filter(e => e.parentId === l && !sxCanonicalIds.has(e.id) && t(e.id)), e => sxBlendedScore(e.label)).slice(0, r);
                         a === l && n && !d.some(e => e.id === n.id) && (d = [ n, ...d.slice(0, Math.max(0, r - 1)) ]);
                         const p = sxFilterVisibleNodes(l, d.map(e => e.id)), h = on.has(l) ? d.filter(e => p.visible.includes(e.id) || e.id === Lt).slice(0, r) : [];
                         r = Math.max(0, r - h.length);

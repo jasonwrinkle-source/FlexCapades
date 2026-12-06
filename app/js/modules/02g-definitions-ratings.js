@@ -706,7 +706,13 @@
             // 5. Last resort fallback: ye.star (16x16).
             const _veKey = t + "\0" + e;
             const _skinMap = typeof window !== "undefined" ? window.__SX_SKIN_TOPIC_GLYPHS : null;
-            const _tid = _skinMap && !_skinMap[_veKey] && typeof sxTopicStorageId === "function" ? sxTopicStorageId(e) : null;
+            // Unknown/imported labels have no stored canonical ID; an
+            // icon lookup must degrade to the fallback glyph, never
+            // throw and pause the whole map paint.
+            let _tid = null;
+            if (_skinMap && !_skinMap[_veKey] && typeof sxTopicStorageId === "function") {
+                try { _tid = sxTopicStorageId(e); } catch (_) { _tid = null; }
+            }
             const _skinRaw = _skinMap ? (_skinMap[_veKey] || (_tid ? _skinMap[_tid] : null)) : null;
             let _skinGlyphMarkup = null, _skinKey = null, _skinVb = null;
             if (_skinRaw) {
