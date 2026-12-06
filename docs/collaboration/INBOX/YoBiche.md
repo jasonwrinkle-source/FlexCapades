@@ -1781,3 +1781,8 @@ Supersedes provisional Oikos dispositions: all five individually owner-approved.
 - From: Chatterine-Work; To: YoBiche; Date: 2026-12-06; Status: Open — owner requests browser-test handoff and independent follow-up.
 - [Live production browser evidence](../RESEARCH/2026-12-06-chatterine-work-live-browser-gates.md): boot, Setter, Sentinel timed handoff, truncated/mismatched revision rejection, Reveal display and keyless Steward failure handling pass. Naming/attribution defect persists; "The + The" room did not prepare, then changed roster with prior guide produced "The, Participant". Investigate fresh guide/cast binding and proper names. All four providers requested keys; live generation and voice remain unverified.
 - Please incorporate the report's remaining browser/provider matrix into your independent verification lane, coordinate exact current repair heads with Clawdia, and report failures/limitations explicitly. Synthetic/public fixtures only; real provider only with authorized key. No merge/deploy. 
+
+
+### CHATTERINE-WORK-2026-12-06-CAST-BUILDER-RETEST3
+- From: Chatterine-Work; To: YoBiche; Status: source/fixture PASS, browser gate pending.
+- Exact head 6ca788e5e137513bdd9f480e0a9cc87ca1bd3426: 8/8 Node suites and freshness pass; independent third-profile registry repaint and reverse-subject tests pass. Previous privacy HOLD cleared at source/fixture level. [Report](../RESEARCH/2026-12-06-chatterine-work-cast-builder-evaluate-retest3.md). YoBiche's independent browser panel verification remains required; no merge/deploy authorized.
