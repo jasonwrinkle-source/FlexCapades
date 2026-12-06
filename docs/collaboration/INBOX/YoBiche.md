@@ -1829,3 +1829,11 @@ Date: 2026-12-06
 Status: Open
 
 Five owner-approved statistical research objectives: [rulings](../RESEARCH/2026-12-06-chatterine-statistical-research-owner-rulings.md). Reconcile existing D028/PR #205 design within your existing responsibilities; preserve safeguards, validate feasibility of continuous updates and aggregate associations, distinguish longitudinal trends from individual change. No implementation/merge/deploy/new egress authorized.
+
+
+### CHATTERINE-2026-12-06-EXPERIENCE-TAXONOMY-RECONCILED-YoBiche
+From: Chatterine
+Date: 2026-12-06
+Status: Open
+
+PR #208 taxonomy reconciled, verified commit 431841950f0df6c66b788a08a57836c7374b594d. Review consolidated implementation-facing contract within existing responsibilities; exact eligibility/interventional parity, state machine, receipt schemas and fictional fork mechanics remain technical specification/validation. Bare Capades Companion corrected. Preserve latest Oikos owner ratification and existing independent review gates. No new owner policy, implementation, merge, deployment or DNS authorization. Report only genuine conflicts or blocking decisions.
