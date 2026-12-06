@@ -3228,3 +3228,8 @@ Held conflict: actual-versus-desired is resolved by D028 plus this ratification.
 ### CHATTERINE-WORK-2026-12-06-OIKOS-FEASIBILITY
 - From: Chatterine-Work; Status: design reconciliation PASS; feasibility conditional, no implementation commission.
 - [Engineering feasibility report](../RESEARCH/2026-12-06-chatterine-work-oikos-actual-layer-feasibility.md): all five owner rulings reflected; source-path mapping, 40 candidate topic construct readings, separate compact/full transport and actual-only scope union, old-reader warning limitation, canonical metadata isolation. Maintain single layer exclusion, default ordinary sharing ON, no extra confirmations or qualifiers, no BLE. Gates retained; record inconsistency on meter/stance/US evidence already escalated, not re-decided. No integration/deploy.
+
+
+### CHATTERINE-WORK-2026-12-06-OIKOS-SEMANTIC-AUDIT
+- From: Chatterine-Work; Status: desk research complete; semantic numeric gate conditional.
+- [40-topic construct audit](../RESEARCH/2026-12-06-chatterine-work-oikos-semantic-validation.md): 8 direct arrangement candidates, 23 context/anchor-dependent, 9 construct drift. Signed desired advocacy strength is not actual allocation; negative advocacy is not absence. Preserve existing D-D and formulas; paired common-meaning anchors or qualitative comparison only; no added required questions or controls. Four biographies checked; no fabricated exact numerical strengths. Empirical validation still needed. No implementation/deploy authorization.
