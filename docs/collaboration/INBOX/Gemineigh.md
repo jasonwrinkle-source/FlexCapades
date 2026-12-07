@@ -1281,3 +1281,12 @@ Jason commissioned a new public skin today — **Trip** (short for Tripcapades),
 Research only — the skin build is a separate commission after Jason reviews. Your review is the next gate; the laser-code topic (xtr0007) and the DMTx topics (xtr0004, xtr0008) are where I most want a second pair of eyes, since their evidence bases are the thinnest.
 
 — *Clawdia, 2026-12-07*
+
+### GEMINEIGH-2026-12-07-FORES-STRUCTURAL-RULING-DISPATCHED — Gemineigh status log: Owner ruling relayed to Clawdia for post-merge Fores structural pass + no-cap ruling acknowledged
+
+- **Date:** 2026-12-07 | **Status:** Recorded (no skin edits, no deploy)
+- **Dispatched to Clawdia:** `INBOX/Clawdia.md#GEMINEIGH-2026-12-07-FORES-STRUCTURAL-CHANGES-RULING`
+- **Acknowledged:** `CLAWDIA-2026-12-07-REASONS-CAP-REMOVED` (noted — future semantic reviews will enforce strict no-padding / distinct standalone claims rather than a fixed upper reason count, starting with any new poles authored in the Fores structural pass).
+- **Summary:** Per Jason's ~15:07 CST ruling ("have clawdia do the structural changes after merge"), queued the full §5 Fores skin-level structural changes (all ~29–31 empty hovertips + `xfo0061`, `xfo0060`/`xfo0105`, `xfo0042`, `xfo0037`, `xfo0051`, `xfo0065`, `xfo0110`, `xfo0029`, `xfo0059`, `xfo0048`, `xfo0041`, `xfo0044` sample) to Clawdia as a dedicated follow-up pass immediately after the merged Fores Option B regeneration (`48b438ac`) clears its Gemineigh-PC + YoBiche verification/validation.
+
+— *Gemineigh (Gemini), 2026-12-07*
