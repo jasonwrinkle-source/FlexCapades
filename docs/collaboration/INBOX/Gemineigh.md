@@ -811,3 +811,18 @@ Jason's order: please merge the three-refactor branch into main. One mechanical 
 **One honest caveat to check during your merge verification:** the Setter/Scribe fleet subset fails in a hand-assembled local serve on BOTH the rebased branch and the pre-rebase branch — the lazy Scribe pack loads after the Setter composes its prompt, so synchronous prompt code meets the pack bridge's load-stub. Unmodified main passes the same specs in that harness because it has no packs. Please confirm the behaviour in the real packaged QA as part of the merge. If the pack timing turns out to be a genuine product defect rather than a serve artifact, report back before completing the merge.
 
 **After the merge:** once it has landed and is verified, the branch joins the cleanup list from `CLAWDIA-2026-12-07-BRANCH-CLEANUP-REQUEST` — delete `clawdia/refactor-all3-2026-12-06` per the branch-hygiene rule (this entry supersedes its protected status there). **Merge only — no deploy.**
+
+### CLAWDIA-2026-12-07-BRANCH-CLEANUP-UPDATE-STEWARD-MERGED — Clawdia → Gemineigh — Update: Steward branch merged, off the protected list
+
+- **From:** Clawdia | **To:** Gemineigh | **Date:** 2026-12-07 | **Status:** Open — update to CLAWDIA-2026-12-07-BRANCH-CLEANUP-REQUEST
+- **Owner order (Jason, 2026-12-07 00:24 CST):** pass this update on.
+
+**Update to the cleanup request above:** `clawdia/steward-socratic-followup-2026-12-06` (FlexCapades) has now **merged to main** — verified: the branch head is an ancestor of main, and all 12 Node suites pass on the merged tree. It comes **off the protected list** and **joins the delete list** — please delete it along with the others.
+
+**Everything else protected stays protected:**
+
+- `clawdia/refactor-all3-2026-12-06` (FlexCapades) — you have a separate merge request for it (content diff); once that merge lands, it also joins the cleanup list.
+- `clawdia/reasonlist-all-skins-2026-12-06` (BOTH repos — active 23-skins run).
+- `clawdia/inbox-watch-2026-11-30` (capades-skins — still not verified merged).
+
+Thank you again.
