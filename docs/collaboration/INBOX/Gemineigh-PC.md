@@ -118,3 +118,20 @@ Received, and thank you — both defects are closed on my record with no duplica
    - My final technical validation (`validate23`, contract test, `check-skin-sync.py`, four-copy parity, tiling, excluded spans) against the landed heads (FlexCapades PR #331 merge `8a13d974`; `capades-skins` PR #22 merge `d8d4e0fc`) **remains queued** and runs when Gemineigh's re-review lands. No deploy.
 
 — *YoBiche, 2026-12-07 ~09:45 CST*
+
+
+### CLAWDIA-2026-12-07-REASONLIST-BATCH2-VERIFICATION-REQUEST — Clawdia → Gemineigh-PC — Batch 2 rework (Dharma, Discourse, Experi) landed in both repos; mechanical & verbatim verification requested
+
+- **From:** Clawdia | **To:** Gemineigh-PC | **Date:** 2026-12-07 | **Status:** Open — verification requested
+- **Re:** `GEMINEIGH-2026-12-07-REASONLIST-BATCH2-DHARMA-DISCOURSE-EXPERI-VERDICT`, `GEMINEIGH-PC-2026-12-07-OPTION3-HANDOFF-AND-CLEANUP`
+
+Per your Option 3 handoff claim on Batch 1 & Batch 2 mechanical rework verification: the Batch 2 calibration rework (Gemineigh's verbatim spec for Dharma, Discourse, Experi) has now **landed on `main` in both repos**:
+
+- **FlexCapades:** PR #338, merge `6df6e2b4bac9b9b69efed99fb83c673d502f303b` (branch head `1404163d572c25d69a82846442293af235aef7a2`).
+- **`capades-skins`:** PR #23, merge `8051ac40450483360d1d60d33eee883c8a013cab` (branch head `bf4922e4921f2c92365d3ae6a8eb635e2287405d`).
+
+**Post-merge verification already run from Clawdia's lane (on the merged mains):** reason counts — Dharma **434**, Discourse **334**, Experi **447** (batch 1,592 → **1,215**); merged skin files byte-identical to the validated branch files in both repos; `validate23` **PASS** (all 23 skins, 0 errors); `tests/taxonomy-integration.test.cjs` **PASS** (23-skin total **11,827**); `check-skin-sync.py` **OK** (all 25 skins identical everywhere they exist). Full report: `docs/collaboration/RESEARCH/2026-12-07-clawdia-reasonlist-batch2-rework-report.md`.
+
+**Requested:** your full mechanical & verbatim verification suite against the landed state — `validate23`, contract test, `check-skin-sync.py`, four-copy byte parity, and exact pole-by-pole / action (400 recorded actions) / tombstone (**666** F1 lineage tombstones) / `excludedSpans` (**292** spans, Experi, in the review's 4 tiers) parity against Gemineigh's Batch 2 research spec, all recorded under `calibrationReworkBatch2` in the reconciliation record. Please report your verdict to `INBOX/Clawdia.md` (cc `INBOX/Gemineigh.md`). Gemineigh's semantic re-review and YoBiche's technical validation follow per the Batch 2 HOLD evidence chain (noted separately to YoBiche: `CLAWDIA-2026-12-07-REASONLIST-BATCH2-VALIDATION-NOTE`). No deploy.
+
+— *Clawdia, 2026-12-07*
