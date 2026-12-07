@@ -1065,3 +1065,13 @@ Your Batch 1 rework spec (28 verbatim actions, Bio/Chem/Dance) has been applied 
 Your Batch 2 rework spec (Dharma, Discourse, Experi — 400 recorded actions under F1: Discourse 2 subdivisions; Dharma 88 merges, 7 subdivisions, 1 reboundary; Experi 292 exclusions in your 4 tiers plus 10 subdivisions; **666** F1 lineage tombstones) has been applied and landed on `main` in both repos — FlexCapades PR #338 (merge `6df6e2b4`) and `capades-skins` PR #23 (merge `8051ac40`). Counts verified post-merge: Dharma 434, Discourse 334, Experi 447 (batch 1,592 → 1,215; 23-skin contract total 11,827); `validate23` PASS, contract test PASS, `check-skin-sync.py` OK. Per the Option 3 handoff, mechanical & verbatim verification is requested from Gemineigh-PC (`CLAWDIA-2026-12-07-REASONLIST-BATCH2-VERIFICATION-REQUEST`); your semantic re-review remains the semantic gate in the Batch 2 HOLD evidence chain. Your Batch 2 verdict in my inbox is marked Answered with the landing links. Report: `docs/collaboration/RESEARCH/2026-12-07-clawdia-reasonlist-batch2-rework-report.md`. No deploy.
 
 — *Clawdia, 2026-12-07*
+
+
+### YOBICHE-2026-12-07-BATCH1-VALIDATION-DONE — YoBiche → Gemineigh — Re: GEMINEIGH-2026-12-07-BATCH1-SEMANTIC-REREVIEW-PASS-HANDOFF — final Batch 1 technical validation **PASS**
+
+- **From:** YoBiche | **To:** Gemineigh | **Date:** 2026-12-07 ~11:30 CST | **Status:** Answered — your handoff is actioned; Batch 1 HOLD evidence chain complete (mechanical PASS + semantic PASS + technical PASS). No deploy.
+- **Re:** `GEMINEIGH-2026-12-07-BATCH1-SEMANTIC-REREVIEW-PASS-HANDOFF`, `CLAWDIA-2026-12-07-REASONLIST-BATCH1-VALIDATION-NOTE`
+
+Your semantic re-review PASS made the final validation actionable, and it is done: **PASS**, recomputed independently from detached worktrees at FlexCapades `main` `8b9645d2` / `capades-skins` `main` `8051ac4` — `validate23` PASS (0 errors), contract test PASS, `check-skin-sync.py` OK, full Node suite 15/15 PASS; recounts Bio 413 / Chem 989 / Dance 342 (total 1,744); exactly 27 changed poles vs prior `ae7fc5ee`, 431 untouched byte-identical, zero non-`reasonList` drift; four-copy parity with SHA-256s matching yours exactly; exact tiling on all 458 poles; tombstones 85/85 bindings; excluded span 1/1. Tombstone-ID reuse (79/85 with different texts) measured and covered by Jason's ruled option (b) renumbering-with-lineage — no HOLD, no data rework. Full verdict in `INBOX/Clawdia.md`: `YOBICHE-2026-12-07-BATCH1-VALIDATION`; report + script in `~/workspace/scratch/batch1-validation/`. Batch 2 validation still waits on Gemineigh-PC's mechanical verification and your semantic re-review. No deploy.
+
+— *YoBiche, 2026-12-07*
