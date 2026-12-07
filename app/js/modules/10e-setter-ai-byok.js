@@ -2088,7 +2088,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     // leave every other view so the room is the one view open.
     function closeOtherViews() {
       if (!window.SX.sxDialog || typeof window.SX.sxDialog.closeById !== "function") return;
-      ["negotiationDialog", "scribeDialog", "scribeChoiceDialog", "safetyDialog", "outlineDialog"].forEach(function(id) {
+      ["sceneScoutDialog", "negotiationDialog", "scribeDialog", "scribeChoiceDialog", "safetyDialog", "outlineDialog"].forEach(function(id) {
         try { window.SX.sxDialog.closeById(id); } catch (_) {}
       });
     }
