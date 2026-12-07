@@ -78,19 +78,19 @@
   },
   "simulcapades": {
    "poles": 237,
-   "reasons": 711
+   "reasons": 699
   },
   "techcapades": {
    "poles": 113,
-   "reasons": 453
+   "reasons": 452
   },
   "theoricapades": {
    "poles": 212,
-   "reasons": 844
+   "reasons": 835
   },
   "vocapades": {
    "poles": 101,
-   "reasons": 314
+   "reasons": 309
   }
  },
  "poles": {
@@ -52493,16 +52493,11 @@
   "simulcapades|xsi0003|quasi-experiment": [
    {
     "id": "R:xsi0003:quasi-experiment#1",
-    "text": "a run experiments on a model, not on nature, so its results are evidence about the world only through the model's fidelity",
+    "text": "a run experiments on a model, not on nature, so its results are evidence about the world only through the model's fidelity; that two-step structure deserves its own name",
     "source": "research"
    },
    {
     "id": "R:xsi0003:quasi-experiment#2",
-    "text": "that two-step structure deserves its own name",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0003:quasi-experiment#3",
     "text": "Winsberg's account of simulation makes exactly this point, that credibility is built in layers between the model and the world rather than inherited from either.",
     "source": "research"
    }
@@ -52952,16 +52947,11 @@
   "simulcapades|xsi0035|random-on-top": [
    {
     "id": "R:xsi0035:random-on-top#1",
-    "text": "the evolution can be fixed while outcomes are irreducibly chancy for inhabitants \u2014 as in branching or statistical readings",
+    "text": "the evolution can be fixed while outcomes are irreducibly chancy for inhabitants \u2014 as in branching or statistical readings; this split honours both the equations and the experienced randomness",
     "source": "research"
    },
    {
     "id": "R:xsi0035:random-on-top#2",
-    "text": "this split honours both the equations and the experienced randomness",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0035:random-on-top#3",
     "text": "statistical mechanics is the everyday precedent, where fixed microscopic evolution underwrites genuinely probabilistic macroscopic practice.",
     "source": "research"
    }
@@ -53122,12 +53112,12 @@
   "simulcapades|xsi0038|first-principles-laws-guarantee-reach": [
    {
     "id": "R:xsi0038:first-principles-laws-guarantee-reach#1",
-    "text": "the same equations govern the unobserved regime \u2014 that is what makes them laws",
+    "text": "the same equations govern the unobserved regime \u2014 that is what makes them laws; a code solving them faithfully carries its warrant with it",
     "source": "research"
    },
    {
     "id": "R:xsi0038:first-principles-laws-guarantee-reach#2",
-    "text": "a code solving them faithfully carries its warrant with it, and refusing extrapolation abandons problems only simulation can touch",
+    "text": "refusing extrapolation abandons problems only simulation can touch",
     "source": "research"
    },
    {
@@ -53156,16 +53146,11 @@
   "simulcapades|xsi0039|valuable-when-closed-loop-and-uq-calibrated": [
    {
     "id": "R:xsi0039:valuable-when-closed-loop-and-uq-calibrated#1",
-    "text": "a twin earns its name only when live data continuously update it and its uncertainty is quantified",
+    "text": "a twin earns its name only when live data continuously update it and its uncertainty is quantified; under those conditions it is a genuine instrument, not a slogan",
     "source": "research"
    },
    {
     "id": "R:xsi0039:valuable-when-closed-loop-and-uq-calibrated#2",
-    "text": "under those conditions it is a genuine instrument, not a slogan",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0039:valuable-when-closed-loop-and-uq-calibrated#3",
     "text": "the National Academies' 2023 digital-twin report makes data assimilation and uncertainty quantification defining features, not optional extras.",
     "source": "research"
    }
@@ -53224,16 +53209,11 @@
   "simulcapades|xsi0007|mesh-continuum-solvers": [
    {
     "id": "R:xsi0007:mesh-continuum-solvers#1",
-    "text": "most engineering and geophysics lives at continuum scale, where PDEs on meshes are the mature, verified instrument",
+    "text": "most engineering and geophysics lives at continuum scale, where PDEs on meshes are the mature, verified instrument; atomistic detail there is waste",
     "source": "research"
    },
    {
     "id": "R:xsi0007:mesh-continuum-solvers#2",
-    "text": "atomistic detail there is waste",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0007:mesh-continuum-solvers#3",
     "text": "finite-volume and finite-element codes carry the certification load in aerospace and civil engineering, where regulators accept their output.",
     "source": "research"
    }
@@ -53853,16 +53833,21 @@
   "simulcapades|xsi0047|tempering-and-sequential-monte-carlo": [
    {
     "id": "R:xsi0047:tempering-and-sequential-monte-carlo#1",
-    "text": "tempering walks through flattened landscapes that trap single-chain methods, and SMC's population carries the whole distribution, not one path through it",
+    "text": "tempering walks through flattened landscapes that trap single-chain methods",
     "source": "research"
    },
    {
     "id": "R:xsi0047:tempering-and-sequential-monte-carlo#2",
-    "text": "parallel tempering was built for spin glasses and rugged energy landscapes, the original multimodal trap",
+    "text": "SMC's population carries the whole distribution, not one path through it",
     "source": "research"
    },
    {
     "id": "R:xsi0047:tempering-and-sequential-monte-carlo#3",
+    "text": "parallel tempering was built for spin glasses and rugged energy landscapes, the original multimodal trap",
+    "source": "research"
+   },
+   {
+    "id": "R:xsi0047:tempering-and-sequential-monte-carlo#4",
     "text": "the population form also parallelises naturally, each particle or temperature running as an independent worker.",
     "source": "research"
    }
@@ -54023,16 +54008,11 @@
   "simulcapades|xsi0050|ensemble-kalman-and-particle-filters": [
    {
     "id": "R:xsi0050:ensemble-kalman-and-particle-filters#1",
-    "text": "ensemble filters need no adjoint, handle nonlinearity naturally and carry their uncertainty with them",
+    "text": "ensemble filters need no adjoint, handle nonlinearity naturally and carry their uncertainty with them; for coupled Earth-system problems that honesty about spread is the product",
     "source": "research"
    },
    {
     "id": "R:xsi0050:ensemble-kalman-and-particle-filters#2",
-    "text": "for coupled Earth-system problems that honesty about spread is the product",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0050:ensemble-kalman-and-particle-filters#3",
     "text": "Evensen's 1994 ensemble Kalman filter spread from oceanography to weather, reservoirs and coupled Earth-system models.",
     "source": "research"
    }
@@ -54567,16 +54547,11 @@
   "simulcapades|xsi0055|bulletproof-direct-sparse-lu-cholesky": [
    {
     "id": "R:xsi0055:bulletproof-direct-sparse-lu-cholesky#1",
-    "text": "a direct factorisation answers every right-hand side, never fails to converge, and its cost is known in advance",
+    "text": "a direct factorisation answers every right-hand side, never fails to converge, and its cost is known in advance; for moderate sizes that certainty is the professional choice",
     "source": "research"
    },
    {
     "id": "R:xsi0055:bulletproof-direct-sparse-lu-cholesky#2",
-    "text": "for moderate sizes that certainty is the professional choice",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0055:bulletproof-direct-sparse-lu-cholesky#3",
     "text": "for repeated solves with many right-hand sides, one factorisation amortises across all of them, which iterative methods cannot promise.",
     "source": "research"
    }
@@ -54652,16 +54627,11 @@
   "simulcapades|xsi0056|black-box-algebraic-multigrid": [
    {
     "id": "R:xsi0056:black-box-algebraic-multigrid#1",
-    "text": "AMG asks nothing of the user but the matrix and delivers near-optimal solves on unstructured problems no one could coarsen by hand",
+    "text": "AMG asks nothing of the user but the matrix and delivers near-optimal solves on unstructured problems no one could coarsen by hand; that generality is why it is infrastructure",
     "source": "research"
    },
    {
     "id": "R:xsi0056:black-box-algebraic-multigrid#2",
-    "text": "that generality is why it is infrastructure",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0056:black-box-algebraic-multigrid#3",
     "text": "libraries such as hypre's BoomerAMG are embedded in production codes precisely because users cannot hand-coarsen every new geometry.",
     "source": "research"
    }
@@ -54720,12 +54690,12 @@
   "simulcapades|xsi0058|classical-deterministic-svd-qr-only": [
    {
     "id": "R:xsi0058:classical-deterministic-svd-qr-only#1",
-    "text": "a factorisation is a foundation",
+    "text": "a factorisation is a foundation; foundations should not be probabilistic",
     "source": "research"
    },
    {
     "id": "R:xsi0058:classical-deterministic-svd-qr-only#2",
-    "text": "foundations should not be probabilistic, and deterministic decompositions give reproducible, certifiable results",
+    "text": "deterministic decompositions give reproducible, certifiable results",
     "source": "research"
    },
    {
@@ -54975,16 +54945,11 @@
   "simulcapades|xsi0020|ai-neural-operators": [
    {
     "id": "R:xsi0020:ai-neural-operators#1",
-    "text": "a trained operator evaluates in milliseconds what a solver computes in hours, and learns solution families, not single solutions",
+    "text": "a trained operator evaluates in milliseconds what a solver computes in hours, and learns solution families, not single solutions; for design loops and inverse problems that changes the economics of the field",
     "source": "research"
    },
    {
     "id": "R:xsi0020:ai-neural-operators#2",
-    "text": "for design loops and inverse problems that changes the economics of the field",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0020:ai-neural-operators#3",
     "text": "Fourier neural operators learned solution families for PDEs such as Navier-Stokes and evaluate new instances orders of magnitude faster than the generating solver.",
     "source": "research"
    }
@@ -55111,16 +55076,11 @@
   "simulcapades|xsi0060|transformative-for-high-dimensional-pdes": [
    {
     "id": "R:xsi0060:transformative-for-high-dimensional-pdes#1",
-    "text": "meshes die exponentially with dimension and neural representations do not",
+    "text": "meshes die exponentially with dimension and neural representations do not; for high-dimensional problems \u2014 finance, quantum, control \u2014 that scaling difference is not an improvement but an opening",
     "source": "research"
    },
    {
     "id": "R:xsi0060:transformative-for-high-dimensional-pdes#2",
-    "text": "for high-dimensional problems \u2014 finance, quantum, control \u2014 that scaling difference is not an improvement but an opening",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0060:transformative-for-high-dimensional-pdes#3",
     "text": "deep Galerkin and related neural methods have solved parabolic equations in hundreds of dimensions where grids cannot be built at all.",
     "source": "research"
    }
@@ -55349,12 +55309,12 @@
   "simulcapades|xsi0064|ride-the-exascale-gpu-wave": [
    {
     "id": "R:xsi0064:ride-the-exascale-gpu-wave#1",
-    "text": "hardware delivers a rising tide on a schedule no research programme matches",
+    "text": "hardware delivers a rising tide on a schedule no research programme matches; codes that ride it inherit each generation's gains",
     "source": "research"
    },
    {
     "id": "R:xsi0064:ride-the-exascale-gpu-wave#2",
-    "text": "codes that ride it inherit each generation's gains, and Frontier-class machines make previously unaskable questions routine",
+    "text": "Frontier-class machines make previously unaskable questions routine",
     "source": "research"
    },
    {
@@ -55468,16 +55428,11 @@
   "simulcapades|xsi0022|honest": [
    {
     "id": "R:xsi0022:honest#1",
-    "text": "an error bar is a promise",
+    "text": "an error bar is a promise; reporting only the flattering part converts a measurement into an advertisement, and the field's credibility is the sum of those promises",
     "source": "research"
    },
    {
     "id": "R:xsi0022:honest#2",
-    "text": "reporting only the flattering part converts a measurement into an advertisement, and the field's credibility is the sum of those promises",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0022:honest#3",
     "text": "journals and collaborations that require uncertainty budgets treat the full error bar as part of the result, not as commentary on it.",
     "source": "research"
    }
@@ -55508,11 +55463,6 @@
    {
     "id": "R:xsi0022:optimistic#2",
     "text": "the holder treats the clean number as the price of the work being read at all \u2014 stated here in the holder's terms, as the skin records the stance",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0022:optimistic#3",
-    "text": "the stance is recorded because it is practised, and naming it lets an indaba weigh results whose bars were chosen under this pressure.",
     "source": "research"
    }
   ],
@@ -55723,16 +55673,11 @@
   "simulcapades|xsi0068|fit-for-purpose-over-declared-domain": [
    {
     "id": "R:xsi0068:fit-for-purpose-over-declared-domain#1",
-    "text": "validation is a relation between a model, a purpose and a domain",
+    "text": "validation is a relation between a model, a purpose and a domain; declared honestly, it is usable and true \u2014 the engineering meaning, and the only one that survives scrutiny",
     "source": "research"
    },
    {
     "id": "R:xsi0068:fit-for-purpose-over-declared-domain#2",
-    "text": "declared honestly, it is usable and true \u2014 the engineering meaning, and the only one that survives scrutiny",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0068:fit-for-purpose-over-declared-domain#3",
     "text": "this is the working language of engineering V&V standards, where validation is always stated relative to an intended use.",
     "source": "research"
    }
@@ -55944,12 +55889,12 @@
   "simulcapades|xsi0026|maintain": [
    {
     "id": "R:xsi0026:maintain#1",
-    "text": "a legacy code's bugs are known, mapped and priced into its results",
+    "text": "a legacy code's bugs are known, mapped and priced into its results; a rewrite's bugs are none of those",
     "source": "research"
    },
    {
     "id": "R:xsi0026:maintain#2",
-    "text": "a rewrite's bugs are none of those, and the physics embedded in forty years of fixes is partly undocumented anywhere else",
+    "text": "the physics embedded in forty years of fixes is partly undocumented anywhere else",
     "source": "research"
    },
    {
@@ -56171,11 +56116,6 @@
    {
     "id": "R:xsi0074:community-flagship-vs-bespoke-from-scratch#2",
     "text": "writing bespoke buys exact fit to new physics at the price of re-earning all of that trust \u2014 holders weigh the inheritance against the fit",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0074:community-flagship-vs-bespoke-from-scratch#3",
-    "text": "the axis is crossed with production practice below, so a holder may pair a flagship code with rapid prototyping or bespoke code with production engineering.",
     "source": "research"
    }
   ],
@@ -56926,26 +56866,21 @@
   "techcapades|xte0038|commons-problem": [
    {
     "id": "R:xte0038:commons-problem#1",
-    "text": "the weapons will exist",
+    "text": "the weapons will exist; the governable question is custody, doctrine and accountability, which are commons problems of shared security",
     "source": "research"
    },
    {
     "id": "R:xte0038:commons-problem#2",
-    "text": "the governable question is custody, doctrine and accountability, which are commons problems of shared security",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0038:commons-problem#3",
     "text": "bans that only the law-abiding honour worsen the commons by disarming exactly the actors who would accept restraint",
     "source": "research"
    },
    {
-    "id": "R:xte0038:commons-problem#4",
+    "id": "R:xte0038:commons-problem#3",
     "text": "shared norms, incident registries and mutual inspection protect the commons the way fisheries and spectrum regimes do",
     "source": "research"
    },
    {
-    "id": "R:xte0038:commons-problem#5",
+    "id": "R:xte0038:commons-problem#4",
     "text": "the work is unglamorous governance, not a single treaty moment.",
     "source": "research"
    }
@@ -59197,21 +59132,16 @@
   "theoricapades|xth0004|invented-then-discovered": [
    {
     "id": "R:xth0004:invented-then-discovered#1",
-    "text": "we plainly choose axioms, notations, and definitions, so the systems are ours",
+    "text": "we plainly choose axioms, notations, and definitions, so the systems are ours; but once chosen, their consequences surprise us \u2014 nobody invented the distribution of the primes inside a system we did invent",
     "source": "research"
    },
    {
     "id": "R:xth0004:invented-then-discovered#2",
-    "text": "but once chosen, their consequences surprise us \u2014 nobody invented the distribution of the primes inside a system we did invent",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0004:invented-then-discovered#3",
     "text": "this is the working creed of most mathematicians: we chose the axioms of group theory, but nobody chose Lagrange's theorem",
     "source": "research"
    },
    {
-    "id": "R:xth0004:invented-then-discovered#4",
+    "id": "R:xth0004:invented-then-discovered#3",
     "text": "the chess analogy dissolves the false binary \u2014 we invented chess, but whether a position is mate in three is a discovery.",
     "source": "research"
    }
@@ -59417,21 +59347,16 @@
   "theoricapades|xth0032|revisable-in-form": [
    {
     "id": "R:xth0032:revisable-in-form#1",
-    "text": "changing coordinates does not change the terrain, and changing axioms-as-presentation does not change structure",
+    "text": "changing coordinates does not change the terrain, and changing axioms-as-presentation does not change structure; this explains both the freedom we observe and the convergence we observe",
     "source": "research"
    },
    {
     "id": "R:xth0032:revisable-in-form#2",
-    "text": "this explains both the freedom we observe and the convergence we observe",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0032:revisable-in-form#3",
     "text": "notation revolutions \u2014 Hindu\u2013Arabic numerals, Leibniz's calculus notation, commutative diagrams \u2014 changed what could be thought without changing what was true",
     "source": "research"
    },
    {
-    "id": "R:xth0032:revisable-in-form#4",
+    "id": "R:xth0032:revisable-in-form#3",
     "text": "the pole explains why foundational debates feel both free and constrained: the chart is ours, the coastline is not.",
     "source": "research"
    }
@@ -59527,21 +59452,16 @@
   "theoricapades|xth0033|construction": [
    {
     "id": "R:xth0033:construction#1",
-    "text": "knowledge you cannot exhibit is a promissory note",
+    "text": "knowledge you cannot exhibit is a promissory note; construction redeems it \u2014 the built object, sequence, or algorithm is the knowledge",
     "source": "research"
    },
    {
     "id": "R:xth0033:construction#2",
-    "text": "construction redeems it \u2014 the built object, sequence, or algorithm is the knowledge",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0033:construction#3",
     "text": "construction is the epistemology of the computer age: a constructed object can be run, tested and handed over",
     "source": "research"
    },
    {
-    "id": "R:xth0033:construction#4",
+    "id": "R:xth0033:construction#3",
     "text": "Bishop showed the demand does not impoverish analysis \u2014 it enriches theorems with moduli, rates and bounds that classical statements hide.",
     "source": "research"
    }
@@ -59571,21 +59491,16 @@
   "theoricapades|xth0034|many-mathematics": [
    {
     "id": "R:xth0034:many-mathematics#1",
-    "text": "forcing and alternative axioms produce different mathematics, each internally complete as a practice",
+    "text": "forcing and alternative axioms produce different mathematics, each internally complete as a practice; calling one of them the true one adds a metaphysical crown no theorem needs",
     "source": "research"
    },
    {
     "id": "R:xth0034:many-mathematics#2",
-    "text": "calling one of them the true one adds a metaphysical crown no theorem needs",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0034:many-mathematics#3",
     "text": "Euclidean and non-Euclidean geometries are both mathematics, and neither is the other's error \u2014 plurality is the historical norm",
     "source": "research"
    },
    {
-    "id": "R:xth0034:many-mathematics#4",
+    "id": "R:xth0034:many-mathematics#3",
     "text": "forcing made the plurality precise: the continuum hypothesis and its negation each govern consistent, rich, working set theories.",
     "source": "research"
    }
@@ -59725,16 +59640,11 @@
   "theoricapades|xth0036|autonomous-platonic-harmony": [
    {
     "id": "R:xth0036:autonomous-platonic-harmony#1",
-    "text": "structures explored for purely aesthetic reasons \u2014 Riemannian geometry, group representations \u2014 later became physics' language, which selection among human-made tools does not explain",
+    "text": "structures explored for purely aesthetic reasons \u2014 Riemannian geometry, group representations \u2014 later became physics' language, which selection among human-made tools does not explain; the cosmos being mathematical at core explains it directly",
     "source": "research"
    },
    {
     "id": "R:xth0036:autonomous-platonic-harmony#2",
-    "text": "the cosmos being mathematical at core explains it directly",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0036:autonomous-platonic-harmony#3",
     "text": "group theory, Hilbert spaces and fibre bundles were all pure before they were physics \u2014 the pattern repeats too often, across too many independent cases, for a selection story told after the fact.",
     "source": "research"
    }
@@ -60089,21 +59999,16 @@
   "theoricapades|xth0010|effortless-inevitability": [
    {
     "id": "R:xth0010:effortless-inevitability#1",
-    "text": "inevitability is the signature of the right viewpoint \u2014 the proof that makes the theorem obvious has found its natural home",
+    "text": "inevitability is the signature of the right viewpoint \u2014 the proof that makes the theorem obvious has found its natural home; such proofs reorganize a field's understanding, not just its results",
     "source": "research"
    },
    {
     "id": "R:xth0010:effortless-inevitability#2",
-    "text": "such proofs reorganize a field's understanding, not just its results",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0010:effortless-inevitability#3",
     "text": "inevitability is teachability: such proofs are the ones textbooks canonize and students internalize as method",
     "source": "research"
    },
    {
-    "id": "R:xth0010:effortless-inevitability#4",
+    "id": "R:xth0010:effortless-inevitability#3",
     "text": "a proof that makes the theorem obvious has located the definition the subject was missing.",
     "source": "research"
    }
@@ -62125,21 +62030,16 @@
   "theoricapades|xth0021|intuition": [
    {
     "id": "R:xth0021:intuition#1",
-    "text": "insight is the mathematics",
+    "text": "insight is the mathematics; formalism is its transcription, and transcriptions can be done by assistants and machines",
     "source": "research"
    },
    {
     "id": "R:xth0021:intuition#2",
-    "text": "formalism is its transcription, and transcriptions can be done by assistants and machines",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0021:intuition#3",
     "text": "the feel of a structure is what a mathematician actually contributes",
     "source": "research"
    },
    {
-    "id": "R:xth0021:intuition#4",
+    "id": "R:xth0021:intuition#3",
     "text": "formalization itself is guided by intuition at every choice point \u2014 which lemma, which induction \u2014 so intuition is upstream of rigour in every actual proof.",
     "source": "research"
    }
@@ -62213,21 +62113,16 @@
   "theoricapades|xth0040|high-level-intuitive-fluency": [
    {
     "id": "R:xth0040:high-level-intuitive-fluency#1",
-    "text": "ideas are the content",
+    "text": "ideas are the content; boilerplate is friction \u2014 expert readers fill routine steps faster than authors can write them",
     "source": "research"
    },
    {
     "id": "R:xth0040:high-level-intuitive-fluency#2",
-    "text": "boilerplate is friction \u2014 expert readers fill routine steps faster than authors can write them",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0040:high-level-intuitive-fluency#3",
     "text": "burying the idea under \u03b5\u2013\u03b4 sludge is a failure of communication, not a virtue",
     "source": "research"
    },
    {
-    "id": "R:xth0040:high-level-intuitive-fluency#4",
+    "id": "R:xth0040:high-level-intuitive-fluency#3",
     "text": "forcing full expansion would not add rigour, only bulk \u2014 the refereeing system already samples the expansions that 'by standard arguments' compresses.",
     "source": "research"
    }
@@ -63379,21 +63274,16 @@
   "theoricapades|xth0051|hybrid-arxiv-and-traditional-review": [
    {
     "id": "R:xth0051:hybrid-arxiv-and-traditional-review#1",
-    "text": "arXiv already won distribution",
+    "text": "arXiv already won distribution; reforming the society journals' pricing and speed keeps the filter and drops the paywall",
     "source": "research"
    },
    {
     "id": "R:xth0051:hybrid-arxiv-and-traditional-review#2",
-    "text": "reforming the society journals' pricing and speed keeps the filter and drops the paywall",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0051:hybrid-arxiv-and-traditional-review#3",
     "text": "the hybrid is the system actually emerging",
     "source": "research"
    },
    {
-    "id": "R:xth0051:hybrid-arxiv-and-traditional-review#4",
+    "id": "R:xth0051:hybrid-arxiv-and-traditional-review#3",
     "text": "society journals already run the hybrid at near cost, which makes it the reform model that can actually be scaled.",
     "source": "research"
    }
@@ -63893,11 +63783,16 @@
    },
    {
     "id": "R:xvo0005:risky-entrepreneurial#2",
-    "text": "salaried safety has a ceiling the bet does not, and youth's risk capacity is a wasting asset that caution spends without buying anything",
+    "text": "salaried safety has a ceiling the bet does not",
     "source": "research"
    },
    {
     "id": "R:xvo0005:risky-entrepreneurial#3",
+    "text": "youth's risk capacity is a wasting asset that caution spends without buying anything",
+    "source": "research"
+   },
+   {
+    "id": "R:xvo0005:risky-entrepreneurial#4",
     "text": "holders concede the base rates and argue they are the price of the right tail, where one success rewrites a family's trajectory for generations.",
     "source": "research"
    }
@@ -64046,11 +63941,16 @@
    },
    {
     "id": "R:xvo0007:office#2",
-    "text": "presence is also a signal that the work is worth travelling to, and shared place builds the culture that documents cannot",
+    "text": "presence is also a signal that the work is worth travelling to",
     "source": "research"
    },
    {
     "id": "R:xvo0007:office#3",
+    "text": "shared place builds the culture that documents cannot",
+    "source": "research"
+   },
+   {
+    "id": "R:xvo0007:office#4",
     "text": "holders point out that most workers never left the office at all, since most jobs are place-bound, so office norms remain the economy's default rather than a nostalgia.",
     "source": "research"
    }
@@ -64148,11 +64048,16 @@
    },
    {
     "id": "R:xvo0009:flexible-async#2",
-    "text": "judging by deliverables instead of presence is the adult arrangement, and async-first firms hire globally because their coordination does not need a shared clock",
+    "text": "judging by deliverables instead of presence is the adult arrangement",
     "source": "research"
    },
    {
     "id": "R:xvo0009:flexible-async#3",
+    "text": "async-first firms hire globally because their coordination does not need a shared clock",
+    "source": "research"
+   },
+   {
+    "id": "R:xvo0009:flexible-async#4",
     "text": "holders add that written async communication leaves a record, making decisions auditable in a way meeting culture never is.",
     "source": "research"
    }
@@ -64874,21 +64779,16 @@
   "vocapades|xvo0018|service-dedication": [
    {
     "id": "R:xvo0018:service-dedication#1",
-    "text": "the work serves others",
+    "text": "the work serves others; dedication to a cause beyond the self \u2014 Schein's Service/Dedication anchor names the pull the calling archetype lives by: the cause is the compensation, and titles are weather",
     "source": "research"
    },
    {
     "id": "R:xvo0018:service-dedication#2",
-    "text": "dedication to a cause beyond the self \u2014 Schein's Service/Dedication anchor names the pull the calling archetype lives by: the cause is the compensation, and titles are weather",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0018:service-dedication#3",
     "text": "holders measure offers by the cause's gain rather than their own, which makes them cheap to hire and expensive to lose",
     "source": "research"
    },
    {
-    "id": "R:xvo0018:service-dedication#4",
+    "id": "R:xvo0018:service-dedication#3",
     "text": "the anchor also disciplines ambition, since a career steered by a cause has a compass that pure advancement lacks.",
     "source": "research"
    }
@@ -64918,21 +64818,11 @@
    },
    {
     "id": "R:xvo0023:high-savings-minimalism#2",
-    "text": "the FIRE tradition holders cite (Mr",
+    "text": "the FIRE tradition holders cite (Mr. Money Mustache; Vicki Robin's Your Money or Your Life) reframes spending as hours of life exchanged, which makes much consumption visibly overpriced",
     "source": "research"
    },
    {
     "id": "R:xvo0023:high-savings-minimalism#3",
-    "text": "Money Mustache",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0023:high-savings-minimalism#4",
-    "text": "Vicki Robin's Your Money or Your Life) reframes spending as hours of life exchanged, which makes much consumption visibly overpriced",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0023:high-savings-minimalism#5",
     "text": "minimalism is also a hedge \u2014 a life that costs little cannot be threatened much, so the lean worker negotiates, quits and risks from strength.",
     "source": "research"
    }
@@ -64940,21 +64830,16 @@
   "vocapades|xvo0023|present-tense-generosity": [
    {
     "id": "R:xvo0023:present-tense-generosity#1",
-    "text": "tomorrow is never guaranteed",
+    "text": "tomorrow is never guaranteed; sharing good meals, travel and comfort now honours the work you did today \u2014 a life deferred entire to a retirement that health or luck may cancel is its own kind of waste",
     "source": "research"
    },
    {
     "id": "R:xvo0023:present-tense-generosity#2",
-    "text": "sharing good meals, travel and comfort now honours the work you did today \u2014 a life deferred entire to a retirement that health or luck may cancel is its own kind of waste",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0023:present-tense-generosity#3",
     "text": "generosity is also a use of money that compounds socially, since the table gathers the people the lean years would have postponed, and relationships, unlike portfolios, cannot be bought back later at any price",
     "source": "research"
    },
    {
-    "id": "R:xvo0023:present-tense-generosity#4",
+    "id": "R:xvo0023:present-tense-generosity#3",
     "text": "holders distinguish generosity from carelessness: the pole funds people and experiences, not status goods.",
     "source": "research"
    }
@@ -64996,21 +64881,16 @@
   "vocapades|xvo0029|trap": [
    {
     "id": "R:xvo0029:trap#1",
-    "text": "tenure locks you in",
+    "text": "tenure locks you in; mobility is the power \u2014 the mobile worker's outside option disciplines every employer, and skills priced by the market stay honest",
     "source": "research"
    },
    {
     "id": "R:xvo0029:trap#2",
-    "text": "mobility is the power \u2014 the mobile worker's outside option disciplines every employer, and skills priced by the market stay honest",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0029:trap#3",
     "text": "staying is how wages and curiosity both stagnate, since internal raises rarely match the market's re-pricing of a mover",
     "source": "research"
    },
    {
-    "id": "R:xvo0029:trap#4",
+    "id": "R:xvo0029:trap#3",
     "text": "holders cite the tenure data itself: a median stay under four years means mobility is the workforce's revealed norm, and the long-tenured are the exception who must justify the exception.",
     "source": "research"
    }
@@ -65171,21 +65051,16 @@
   "vocapades|xvo0021|phased-encore": [
    {
     "id": "R:xvo0021:phased-encore#1",
-    "text": "wind down gradually \u2014 or start a second act",
+    "text": "wind down gradually \u2014 or start a second act; the phased form keeps income, identity and usefulness while shedding the grind, and the encore lets a second vocation grow in the first's shade",
     "source": "research"
    },
    {
     "id": "R:xvo0021:phased-encore#2",
-    "text": "the phased form keeps income, identity and usefulness while shedding the grind, and the encore lets a second vocation grow in the first's shade",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0021:phased-encore#3",
     "text": "Marc Freedman's encore-career work, which holders cite, frames the decades after fifty as a distinct stage with its own contribution to make, neither career nor retirement",
     "source": "research"
    },
    {
-    "id": "R:xvo0021:phased-encore#4",
+    "id": "R:xvo0021:phased-encore#3",
     "text": "holders note phasing also protects employers, transferring knowledge gradually instead of losing it on a single Friday.",
     "source": "research"
    }
@@ -65283,21 +65158,16 @@
   "vocapades|xvo0034|responsibility": [
    {
     "id": "R:xvo0034:responsibility#1",
-    "text": "family claims come first",
+    "text": "family claims come first; the career fits around them \u2014 the ordering is the position: dependents did not choose the career, and its ambitions are the adjustable variable",
     "source": "research"
    },
    {
     "id": "R:xvo0034:responsibility#2",
-    "text": "the career fits around them \u2014 the ordering is the position: dependents did not choose the career, and its ambitions are the adjustable variable",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0034:responsibility#3",
     "text": "holders argue the ordering is also prudential, since careers can be rebuilt and childhoods cannot, so the irreversible claim outranks the reversible one",
     "source": "research"
    },
    {
-    "id": "R:xvo0034:responsibility#4",
+    "id": "R:xvo0034:responsibility#3",
     "text": "the pole refuses the framing of sacrifice \u2014 putting family first is not the career's loss but the life's correct accounting of what the career is for.",
     "source": "research"
    }
@@ -65305,21 +65175,16 @@
   "vocapades|xvo0034|part-of-mission": [
    {
     "id": "R:xvo0034:part-of-mission#1",
-    "text": "the mission includes the family",
+    "text": "the mission includes the family; they are not an outside limit \u2014 for the called especially, the household is the first congregation of the work, and a mission that exiles the family contradicts itself",
     "source": "research"
    },
    {
     "id": "R:xvo0034:part-of-mission#2",
-    "text": "they are not an outside limit \u2014 for the called especially, the household is the first congregation of the work, and a mission that exiles the family contradicts itself",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0034:part-of-mission#3",
     "text": "holders describe family as witnesses and co-bearers rather than audience \u2014 the children of missionaries, founders and activists grow up inside the story, for good and ill, and honesty about that beats the fiction of a wall",
     "source": "research"
    },
    {
-    "id": "R:xvo0034:part-of-mission#4",
+    "id": "R:xvo0034:part-of-mission#3",
     "text": "the inclusion also disciplines the mission, which must be worth the family's share in it, not only the holder's.",
     "source": "research"
    }
@@ -88658,6 +88523,1127 @@
     "id": "R:xsa0011:several#4",
     "text": "switching per task is a habit, not a burden.",
     "pole": "xsa0011|several"
+   }
+  ]
+ },
+ "calibrationReworkBatch7": {
+  "date": "2026-12-07",
+  "skins": [
+   "simulcapades",
+   "techcapades",
+   "theoricapades",
+   "vocapades"
+  ],
+  "authority": "Owner order (Jason, 2026-12-07): Batch 7 queued ('q it'); F1 renumbering-with-lineage (YOBICHE-2026-12-07-F1-RULING)",
+  "review": "docs/collaboration/RESEARCH/2026-12-07-gemineigh-reasonlist-batch7-simul-tech-theori-voca-review.md",
+  "counts": {
+   "simulcapades": {
+    "before": 711,
+    "after": 699,
+    "tombstones": 46
+   },
+   "techcapades": {
+    "before": 453,
+    "after": 452,
+    "tombstones": 5
+   },
+   "theoricapades": {
+    "before": 844,
+    "after": 835,
+    "tombstones": 35
+   },
+   "vocapades": {
+    "before": 314,
+    "after": 309,
+    "tombstones": 34
+   },
+   "batch7Total": {
+    "before": 2322,
+    "after": 2295,
+    "tombstones": 120
+   }
+  },
+  "actions": [
+   {
+    "skin": "simulcapades",
+    "kind": "exclusion",
+    "pole": "xsi0074|community-flagship-vs-bespoke-from-scratch",
+    "category": "survey-ui-switchbox-axis-instruction-non-weighable",
+    "span": "the axis is crossed with production practice below, so a holder may pair a flagship code with rapid prototyping or bespoke code with production engineering."
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "exclusion",
+    "pole": "xsi0022|optimistic",
+    "category": "meta-skin-inclusion-justification-non-weighable",
+    "span": "the stance is recorded because it is practised, and naming it lets an indaba weigh results whose bars were chosen under this pressure."
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "merge",
+    "pole": "xsi0003|quasi-experiment",
+    "mergedInto": "a run experiments on a model, not on nature, so its results are evidence about the world only through the model's fidelity",
+    "result": "a run experiments on a model, not on nature, so its results are evidence about the world only through the model's fidelity; that two-step structure deserves its own name",
+    "absorbed": "that two-step structure deserves its own name"
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "merge",
+    "pole": "xsi0035|random-on-top",
+    "mergedInto": "the evolution can be fixed while outcomes are irreducibly chancy for inhabitants \u2014 as in branching or statistical readings",
+    "result": "the evolution can be fixed while outcomes are irreducibly chancy for inhabitants \u2014 as in branching or statistical readings; this split honours both the equations and the experienced randomness",
+    "absorbed": "this split honours both the equations and the experienced randomness"
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "merge",
+    "pole": "xsi0039|valuable-when-closed-loop-and-uq-calibrated",
+    "mergedInto": "a twin earns its name only when live data continuously update it and its uncertainty is quantified",
+    "result": "a twin earns its name only when live data continuously update it and its uncertainty is quantified; under those conditions it is a genuine instrument, not a slogan",
+    "absorbed": "under those conditions it is a genuine instrument, not a slogan"
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "merge",
+    "pole": "xsi0007|mesh-continuum-solvers",
+    "mergedInto": "most engineering and geophysics lives at continuum scale, where PDEs on meshes are the mature, verified instrument",
+    "result": "most engineering and geophysics lives at continuum scale, where PDEs on meshes are the mature, verified instrument; atomistic detail there is waste",
+    "absorbed": "atomistic detail there is waste"
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "merge",
+    "pole": "xsi0050|ensemble-kalman-and-particle-filters",
+    "mergedInto": "ensemble filters need no adjoint, handle nonlinearity naturally and carry their uncertainty with them",
+    "result": "ensemble filters need no adjoint, handle nonlinearity naturally and carry their uncertainty with them; for coupled Earth-system problems that honesty about spread is the product",
+    "absorbed": "for coupled Earth-system problems that honesty about spread is the product"
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "merge",
+    "pole": "xsi0055|bulletproof-direct-sparse-lu-cholesky",
+    "mergedInto": "a direct factorisation answers every right-hand side, never fails to converge, and its cost is known in advance",
+    "result": "a direct factorisation answers every right-hand side, never fails to converge, and its cost is known in advance; for moderate sizes that certainty is the professional choice",
+    "absorbed": "for moderate sizes that certainty is the professional choice"
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "merge",
+    "pole": "xsi0056|black-box-algebraic-multigrid",
+    "mergedInto": "AMG asks nothing of the user but the matrix and delivers near-optimal solves on unstructured problems no one could coarsen by hand",
+    "result": "AMG asks nothing of the user but the matrix and delivers near-optimal solves on unstructured problems no one could coarsen by hand; that generality is why it is infrastructure",
+    "absorbed": "that generality is why it is infrastructure"
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "merge",
+    "pole": "xsi0020|ai-neural-operators",
+    "mergedInto": "a trained operator evaluates in milliseconds what a solver computes in hours, and learns solution families, not single solutions",
+    "result": "a trained operator evaluates in milliseconds what a solver computes in hours, and learns solution families, not single solutions; for design loops and inverse problems that changes the economics of the field",
+    "absorbed": "for design loops and inverse problems that changes the economics of the field"
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "merge",
+    "pole": "xsi0060|transformative-for-high-dimensional-pdes",
+    "mergedInto": "meshes die exponentially with dimension and neural representations do not",
+    "result": "meshes die exponentially with dimension and neural representations do not; for high-dimensional problems \u2014 finance, quantum, control \u2014 that scaling difference is not an improvement but an opening",
+    "absorbed": "for high-dimensional problems \u2014 finance, quantum, control \u2014 that scaling difference is not an improvement but an opening"
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "merge",
+    "pole": "xsi0022|honest",
+    "mergedInto": "an error bar is a promise",
+    "result": "an error bar is a promise; reporting only the flattering part converts a measurement into an advertisement, and the field's credibility is the sum of those promises",
+    "absorbed": "reporting only the flattering part converts a measurement into an advertisement, and the field's credibility is the sum of those promises"
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "merge",
+    "pole": "xsi0068|fit-for-purpose-over-declared-domain",
+    "mergedInto": "validation is a relation between a model, a purpose and a domain",
+    "result": "validation is a relation between a model, a purpose and a domain; declared honestly, it is usable and true \u2014 the engineering meaning, and the only one that survives scrutiny",
+    "absorbed": "declared honestly, it is usable and true \u2014 the engineering meaning, and the only one that survives scrutiny"
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "boundary-reanchor",
+    "pole": "xsi0038|first-principles-laws-guarantee-reach",
+    "before": [
+     "the same equations govern the unobserved regime \u2014 that is what makes them laws",
+     "a code solving them faithfully carries its warrant with it, and refusing extrapolation abandons problems only simulation can touch"
+    ],
+    "parts": [
+     "the same equations govern the unobserved regime \u2014 that is what makes them laws; a code solving them faithfully carries its warrant with it",
+     "refusing extrapolation abandons problems only simulation can touch"
+    ],
+    "separator": ", and "
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "boundary-reanchor",
+    "pole": "xsi0058|classical-deterministic-svd-qr-only",
+    "before": [
+     "a factorisation is a foundation",
+     "foundations should not be probabilistic, and deterministic decompositions give reproducible, certifiable results"
+    ],
+    "parts": [
+     "a factorisation is a foundation; foundations should not be probabilistic",
+     "deterministic decompositions give reproducible, certifiable results"
+    ],
+    "separator": ", and "
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "boundary-reanchor",
+    "pole": "xsi0064|ride-the-exascale-gpu-wave",
+    "before": [
+     "hardware delivers a rising tide on a schedule no research programme matches",
+     "codes that ride it inherit each generation's gains, and Frontier-class machines make previously unaskable questions routine"
+    ],
+    "parts": [
+     "hardware delivers a rising tide on a schedule no research programme matches; codes that ride it inherit each generation's gains",
+     "Frontier-class machines make previously unaskable questions routine"
+    ],
+    "separator": ", and "
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "boundary-reanchor",
+    "pole": "xsi0026|maintain",
+    "before": [
+     "a legacy code's bugs are known, mapped and priced into its results",
+     "a rewrite's bugs are none of those, and the physics embedded in forty years of fixes is partly undocumented anywhere else"
+    ],
+    "parts": [
+     "a legacy code's bugs are known, mapped and priced into its results; a rewrite's bugs are none of those",
+     "the physics embedded in forty years of fixes is partly undocumented anywhere else"
+    ],
+    "separator": ", and "
+   },
+   {
+    "skin": "simulcapades",
+    "kind": "subdivision",
+    "pole": "xsi0047|tempering-and-sequential-monte-carlo",
+    "bundledText": "tempering walks through flattened landscapes that trap single-chain methods, and SMC's population carries the whole distribution, not one path through it",
+    "separator": ", and ",
+    "parts": [
+     "tempering walks through flattened landscapes that trap single-chain methods",
+     "SMC's population carries the whole distribution, not one path through it"
+    ]
+   },
+   {
+    "skin": "techcapades",
+    "kind": "merge",
+    "pole": "xte0038|commons-problem",
+    "mergedInto": "the weapons will exist",
+    "result": "the weapons will exist; the governable question is custody, doctrine and accountability, which are commons problems of shared security",
+    "absorbed": "the governable question is custody, doctrine and accountability, which are commons problems of shared security"
+   },
+   {
+    "skin": "theoricapades",
+    "kind": "merge",
+    "pole": "xth0004|invented-then-discovered",
+    "mergedInto": "we plainly choose axioms, notations, and definitions, so the systems are ours",
+    "result": "we plainly choose axioms, notations, and definitions, so the systems are ours; but once chosen, their consequences surprise us \u2014 nobody invented the distribution of the primes inside a system we did invent",
+    "absorbed": "but once chosen, their consequences surprise us \u2014 nobody invented the distribution of the primes inside a system we did invent"
+   },
+   {
+    "skin": "theoricapades",
+    "kind": "merge",
+    "pole": "xth0032|revisable-in-form",
+    "mergedInto": "changing coordinates does not change the terrain, and changing axioms-as-presentation does not change structure",
+    "result": "changing coordinates does not change the terrain, and changing axioms-as-presentation does not change structure; this explains both the freedom we observe and the convergence we observe",
+    "absorbed": "this explains both the freedom we observe and the convergence we observe"
+   },
+   {
+    "skin": "theoricapades",
+    "kind": "merge",
+    "pole": "xth0033|construction",
+    "mergedInto": "knowledge you cannot exhibit is a promissory note",
+    "result": "knowledge you cannot exhibit is a promissory note; construction redeems it \u2014 the built object, sequence, or algorithm is the knowledge",
+    "absorbed": "construction redeems it \u2014 the built object, sequence, or algorithm is the knowledge"
+   },
+   {
+    "skin": "theoricapades",
+    "kind": "merge",
+    "pole": "xth0034|many-mathematics",
+    "mergedInto": "forcing and alternative axioms produce different mathematics, each internally complete as a practice",
+    "result": "forcing and alternative axioms produce different mathematics, each internally complete as a practice; calling one of them the true one adds a metaphysical crown no theorem needs",
+    "absorbed": "calling one of them the true one adds a metaphysical crown no theorem needs"
+   },
+   {
+    "skin": "theoricapades",
+    "kind": "merge",
+    "pole": "xth0036|autonomous-platonic-harmony",
+    "mergedInto": "structures explored for purely aesthetic reasons \u2014 Riemannian geometry, group representations \u2014 later became physics' language, which selection among human-made tools does not explain",
+    "result": "structures explored for purely aesthetic reasons \u2014 Riemannian geometry, group representations \u2014 later became physics' language, which selection among human-made tools does not explain; the cosmos being mathematical at core explains it directly",
+    "absorbed": "the cosmos being mathematical at core explains it directly"
+   },
+   {
+    "skin": "theoricapades",
+    "kind": "merge",
+    "pole": "xth0010|effortless-inevitability",
+    "mergedInto": "inevitability is the signature of the right viewpoint \u2014 the proof that makes the theorem obvious has found its natural home",
+    "result": "inevitability is the signature of the right viewpoint \u2014 the proof that makes the theorem obvious has found its natural home; such proofs reorganize a field's understanding, not just its results",
+    "absorbed": "such proofs reorganize a field's understanding, not just its results"
+   },
+   {
+    "skin": "theoricapades",
+    "kind": "merge",
+    "pole": "xth0021|intuition",
+    "mergedInto": "insight is the mathematics",
+    "result": "insight is the mathematics; formalism is its transcription, and transcriptions can be done by assistants and machines",
+    "absorbed": "formalism is its transcription, and transcriptions can be done by assistants and machines"
+   },
+   {
+    "skin": "theoricapades",
+    "kind": "merge",
+    "pole": "xth0040|high-level-intuitive-fluency",
+    "mergedInto": "ideas are the content",
+    "result": "ideas are the content; boilerplate is friction \u2014 expert readers fill routine steps faster than authors can write them",
+    "absorbed": "boilerplate is friction \u2014 expert readers fill routine steps faster than authors can write them"
+   },
+   {
+    "skin": "theoricapades",
+    "kind": "merge",
+    "pole": "xth0051|hybrid-arxiv-and-traditional-review",
+    "mergedInto": "arXiv already won distribution",
+    "result": "arXiv already won distribution; reforming the society journals' pricing and speed keeps the filter and drops the paywall",
+    "absorbed": "reforming the society journals' pricing and speed keeps the filter and drops the paywall"
+   },
+   {
+    "skin": "vocapades",
+    "kind": "merge",
+    "pole": "xvo0023|high-savings-minimalism",
+    "mergedInto": "the FIRE tradition holders cite (Mr",
+    "result": "the FIRE tradition holders cite (Mr. Money Mustache; Vicki Robin's Your Money or Your Life) reframes spending as hours of life exchanged, which makes much consumption visibly overpriced",
+    "absorbed": [
+     "Money Mustache",
+     "Vicki Robin's Your Money or Your Life) reframes spending as hours of life exchanged, which makes much consumption visibly overpriced"
+    ],
+    "separators": [
+     ". ",
+     "; "
+    ]
+   },
+   {
+    "skin": "vocapades",
+    "kind": "merge",
+    "pole": "xvo0018|service-dedication",
+    "mergedInto": "the work serves others",
+    "result": "the work serves others; dedication to a cause beyond the self \u2014 Schein's Service/Dedication anchor names the pull the calling archetype lives by: the cause is the compensation, and titles are weather",
+    "absorbed": "dedication to a cause beyond the self \u2014 Schein's Service/Dedication anchor names the pull the calling archetype lives by: the cause is the compensation, and titles are weather"
+   },
+   {
+    "skin": "vocapades",
+    "kind": "merge",
+    "pole": "xvo0023|present-tense-generosity",
+    "mergedInto": "tomorrow is never guaranteed",
+    "result": "tomorrow is never guaranteed; sharing good meals, travel and comfort now honours the work you did today \u2014 a life deferred entire to a retirement that health or luck may cancel is its own kind of waste",
+    "absorbed": "sharing good meals, travel and comfort now honours the work you did today \u2014 a life deferred entire to a retirement that health or luck may cancel is its own kind of waste"
+   },
+   {
+    "skin": "vocapades",
+    "kind": "merge",
+    "pole": "xvo0029|trap",
+    "mergedInto": "tenure locks you in",
+    "result": "tenure locks you in; mobility is the power \u2014 the mobile worker's outside option disciplines every employer, and skills priced by the market stay honest",
+    "absorbed": "mobility is the power \u2014 the mobile worker's outside option disciplines every employer, and skills priced by the market stay honest"
+   },
+   {
+    "skin": "vocapades",
+    "kind": "merge",
+    "pole": "xvo0021|phased-encore",
+    "mergedInto": "wind down gradually \u2014 or start a second act",
+    "result": "wind down gradually \u2014 or start a second act; the phased form keeps income, identity and usefulness while shedding the grind, and the encore lets a second vocation grow in the first's shade",
+    "absorbed": "the phased form keeps income, identity and usefulness while shedding the grind, and the encore lets a second vocation grow in the first's shade"
+   },
+   {
+    "skin": "vocapades",
+    "kind": "merge",
+    "pole": "xvo0034|responsibility",
+    "mergedInto": "family claims come first",
+    "result": "family claims come first; the career fits around them \u2014 the ordering is the position: dependents did not choose the career, and its ambitions are the adjustable variable",
+    "absorbed": "the career fits around them \u2014 the ordering is the position: dependents did not choose the career, and its ambitions are the adjustable variable"
+   },
+   {
+    "skin": "vocapades",
+    "kind": "merge",
+    "pole": "xvo0034|part-of-mission",
+    "mergedInto": "the mission includes the family",
+    "result": "the mission includes the family; they are not an outside limit \u2014 for the called especially, the household is the first congregation of the work, and a mission that exiles the family contradicts itself",
+    "absorbed": "they are not an outside limit \u2014 for the called especially, the household is the first congregation of the work, and a mission that exiles the family contradicts itself"
+   },
+   {
+    "skin": "vocapades",
+    "kind": "subdivision",
+    "pole": "xvo0005|risky-entrepreneurial",
+    "bundledText": "salaried safety has a ceiling the bet does not, and youth's risk capacity is a wasting asset that caution spends without buying anything",
+    "separator": ", and ",
+    "parts": [
+     "salaried safety has a ceiling the bet does not",
+     "youth's risk capacity is a wasting asset that caution spends without buying anything"
+    ]
+   },
+   {
+    "skin": "vocapades",
+    "kind": "subdivision",
+    "pole": "xvo0007|office",
+    "bundledText": "presence is also a signal that the work is worth travelling to, and shared place builds the culture that documents cannot",
+    "separator": ", and ",
+    "parts": [
+     "presence is also a signal that the work is worth travelling to",
+     "shared place builds the culture that documents cannot"
+    ]
+   },
+   {
+    "skin": "vocapades",
+    "kind": "subdivision",
+    "pole": "xvo0009|flexible-async",
+    "bundledText": "judging by deliverables instead of presence is the adult arrangement, and async-first firms hire globally because their coordination does not need a shared clock",
+    "separator": ", and ",
+    "parts": [
+     "judging by deliverables instead of presence is the adult arrangement",
+     "async-first firms hire globally because their coordination does not need a shared clock"
+    ]
+   }
+  ],
+  "excludedSpans": [
+   {
+    "skin": "simulcapades",
+    "pole": "xsi0074|community-flagship-vs-bespoke-from-scratch",
+    "category": "survey-ui-switchbox-axis-instruction-non-weighable",
+    "text": "the axis is crossed with production practice below, so a holder may pair a flagship code with rapid prototyping or bespoke code with production engineering."
+   },
+   {
+    "skin": "simulcapades",
+    "pole": "xsi0022|optimistic",
+    "category": "meta-skin-inclusion-justification-non-weighable",
+    "text": "the stance is recorded because it is practised, and naming it lets an indaba weigh results whose bars were chosen under this pressure."
+   }
+  ],
+  "tombstones": [
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0074:community-flagship-vs-bespoke-from-scratch#3",
+    "text": "the axis is crossed with production practice below, so a holder may pair a flagship code with rapid prototyping or bespoke code with production engineering.",
+    "pole": "xsi0074|community-flagship-vs-bespoke-from-scratch"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0022:optimistic#3",
+    "text": "the stance is recorded because it is practised, and naming it lets an indaba weigh results whose bars were chosen under this pressure.",
+    "pole": "xsi0022|optimistic"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0003:quasi-experiment#1",
+    "text": "a run experiments on a model, not on nature, so its results are evidence about the world only through the model's fidelity",
+    "pole": "xsi0003|quasi-experiment"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0003:quasi-experiment#2",
+    "text": "that two-step structure deserves its own name",
+    "pole": "xsi0003|quasi-experiment"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0003:quasi-experiment#3",
+    "text": "Winsberg's account of simulation makes exactly this point, that credibility is built in layers between the model and the world rather than inherited from either.",
+    "pole": "xsi0003|quasi-experiment"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0035:random-on-top#1",
+    "text": "the evolution can be fixed while outcomes are irreducibly chancy for inhabitants \u2014 as in branching or statistical readings",
+    "pole": "xsi0035|random-on-top"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0035:random-on-top#2",
+    "text": "this split honours both the equations and the experienced randomness",
+    "pole": "xsi0035|random-on-top"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0035:random-on-top#3",
+    "text": "statistical mechanics is the everyday precedent, where fixed microscopic evolution underwrites genuinely probabilistic macroscopic practice.",
+    "pole": "xsi0035|random-on-top"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0039:valuable-when-closed-loop-and-uq-calibrated#1",
+    "text": "a twin earns its name only when live data continuously update it and its uncertainty is quantified",
+    "pole": "xsi0039|valuable-when-closed-loop-and-uq-calibrated"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0039:valuable-when-closed-loop-and-uq-calibrated#2",
+    "text": "under those conditions it is a genuine instrument, not a slogan",
+    "pole": "xsi0039|valuable-when-closed-loop-and-uq-calibrated"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0039:valuable-when-closed-loop-and-uq-calibrated#3",
+    "text": "the National Academies' 2023 digital-twin report makes data assimilation and uncertainty quantification defining features, not optional extras.",
+    "pole": "xsi0039|valuable-when-closed-loop-and-uq-calibrated"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0007:mesh-continuum-solvers#1",
+    "text": "most engineering and geophysics lives at continuum scale, where PDEs on meshes are the mature, verified instrument",
+    "pole": "xsi0007|mesh-continuum-solvers"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0007:mesh-continuum-solvers#2",
+    "text": "atomistic detail there is waste",
+    "pole": "xsi0007|mesh-continuum-solvers"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0007:mesh-continuum-solvers#3",
+    "text": "finite-volume and finite-element codes carry the certification load in aerospace and civil engineering, where regulators accept their output.",
+    "pole": "xsi0007|mesh-continuum-solvers"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0050:ensemble-kalman-and-particle-filters#1",
+    "text": "ensemble filters need no adjoint, handle nonlinearity naturally and carry their uncertainty with them",
+    "pole": "xsi0050|ensemble-kalman-and-particle-filters"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0050:ensemble-kalman-and-particle-filters#2",
+    "text": "for coupled Earth-system problems that honesty about spread is the product",
+    "pole": "xsi0050|ensemble-kalman-and-particle-filters"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0050:ensemble-kalman-and-particle-filters#3",
+    "text": "Evensen's 1994 ensemble Kalman filter spread from oceanography to weather, reservoirs and coupled Earth-system models.",
+    "pole": "xsi0050|ensemble-kalman-and-particle-filters"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0055:bulletproof-direct-sparse-lu-cholesky#1",
+    "text": "a direct factorisation answers every right-hand side, never fails to converge, and its cost is known in advance",
+    "pole": "xsi0055|bulletproof-direct-sparse-lu-cholesky"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0055:bulletproof-direct-sparse-lu-cholesky#2",
+    "text": "for moderate sizes that certainty is the professional choice",
+    "pole": "xsi0055|bulletproof-direct-sparse-lu-cholesky"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0055:bulletproof-direct-sparse-lu-cholesky#3",
+    "text": "for repeated solves with many right-hand sides, one factorisation amortises across all of them, which iterative methods cannot promise.",
+    "pole": "xsi0055|bulletproof-direct-sparse-lu-cholesky"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0056:black-box-algebraic-multigrid#1",
+    "text": "AMG asks nothing of the user but the matrix and delivers near-optimal solves on unstructured problems no one could coarsen by hand",
+    "pole": "xsi0056|black-box-algebraic-multigrid"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0056:black-box-algebraic-multigrid#2",
+    "text": "that generality is why it is infrastructure",
+    "pole": "xsi0056|black-box-algebraic-multigrid"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0056:black-box-algebraic-multigrid#3",
+    "text": "libraries such as hypre's BoomerAMG are embedded in production codes precisely because users cannot hand-coarsen every new geometry.",
+    "pole": "xsi0056|black-box-algebraic-multigrid"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0020:ai-neural-operators#1",
+    "text": "a trained operator evaluates in milliseconds what a solver computes in hours, and learns solution families, not single solutions",
+    "pole": "xsi0020|ai-neural-operators"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0020:ai-neural-operators#2",
+    "text": "for design loops and inverse problems that changes the economics of the field",
+    "pole": "xsi0020|ai-neural-operators"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0020:ai-neural-operators#3",
+    "text": "Fourier neural operators learned solution families for PDEs such as Navier-Stokes and evaluate new instances orders of magnitude faster than the generating solver.",
+    "pole": "xsi0020|ai-neural-operators"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0060:transformative-for-high-dimensional-pdes#1",
+    "text": "meshes die exponentially with dimension and neural representations do not",
+    "pole": "xsi0060|transformative-for-high-dimensional-pdes"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0060:transformative-for-high-dimensional-pdes#2",
+    "text": "for high-dimensional problems \u2014 finance, quantum, control \u2014 that scaling difference is not an improvement but an opening",
+    "pole": "xsi0060|transformative-for-high-dimensional-pdes"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0060:transformative-for-high-dimensional-pdes#3",
+    "text": "deep Galerkin and related neural methods have solved parabolic equations in hundreds of dimensions where grids cannot be built at all.",
+    "pole": "xsi0060|transformative-for-high-dimensional-pdes"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0022:honest#1",
+    "text": "an error bar is a promise",
+    "pole": "xsi0022|honest"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0022:honest#2",
+    "text": "reporting only the flattering part converts a measurement into an advertisement, and the field's credibility is the sum of those promises",
+    "pole": "xsi0022|honest"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0022:honest#3",
+    "text": "journals and collaborations that require uncertainty budgets treat the full error bar as part of the result, not as commentary on it.",
+    "pole": "xsi0022|honest"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0068:fit-for-purpose-over-declared-domain#1",
+    "text": "validation is a relation between a model, a purpose and a domain",
+    "pole": "xsi0068|fit-for-purpose-over-declared-domain"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0068:fit-for-purpose-over-declared-domain#2",
+    "text": "declared honestly, it is usable and true \u2014 the engineering meaning, and the only one that survives scrutiny",
+    "pole": "xsi0068|fit-for-purpose-over-declared-domain"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0068:fit-for-purpose-over-declared-domain#3",
+    "text": "this is the working language of engineering V&V standards, where validation is always stated relative to an intended use.",
+    "pole": "xsi0068|fit-for-purpose-over-declared-domain"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0038:first-principles-laws-guarantee-reach#1",
+    "text": "the same equations govern the unobserved regime \u2014 that is what makes them laws",
+    "pole": "xsi0038|first-principles-laws-guarantee-reach"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0038:first-principles-laws-guarantee-reach#2",
+    "text": "a code solving them faithfully carries its warrant with it, and refusing extrapolation abandons problems only simulation can touch",
+    "pole": "xsi0038|first-principles-laws-guarantee-reach"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0058:classical-deterministic-svd-qr-only#1",
+    "text": "a factorisation is a foundation",
+    "pole": "xsi0058|classical-deterministic-svd-qr-only"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0058:classical-deterministic-svd-qr-only#2",
+    "text": "foundations should not be probabilistic, and deterministic decompositions give reproducible, certifiable results",
+    "pole": "xsi0058|classical-deterministic-svd-qr-only"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0064:ride-the-exascale-gpu-wave#1",
+    "text": "hardware delivers a rising tide on a schedule no research programme matches",
+    "pole": "xsi0064|ride-the-exascale-gpu-wave"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0064:ride-the-exascale-gpu-wave#2",
+    "text": "codes that ride it inherit each generation's gains, and Frontier-class machines make previously unaskable questions routine",
+    "pole": "xsi0064|ride-the-exascale-gpu-wave"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0026:maintain#1",
+    "text": "a legacy code's bugs are known, mapped and priced into its results",
+    "pole": "xsi0026|maintain"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0026:maintain#2",
+    "text": "a rewrite's bugs are none of those, and the physics embedded in forty years of fixes is partly undocumented anywhere else",
+    "pole": "xsi0026|maintain"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0047:tempering-and-sequential-monte-carlo#1",
+    "text": "tempering walks through flattened landscapes that trap single-chain methods, and SMC's population carries the whole distribution, not one path through it",
+    "pole": "xsi0047|tempering-and-sequential-monte-carlo"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0047:tempering-and-sequential-monte-carlo#2",
+    "text": "parallel tempering was built for spin glasses and rugged energy landscapes, the original multimodal trap",
+    "pole": "xsi0047|tempering-and-sequential-monte-carlo"
+   },
+   {
+    "skin": "simulcapades",
+    "id": "R:xsi0047:tempering-and-sequential-monte-carlo#3",
+    "text": "the population form also parallelises naturally, each particle or temperature running as an independent worker.",
+    "pole": "xsi0047|tempering-and-sequential-monte-carlo"
+   },
+   {
+    "skin": "techcapades",
+    "id": "R:xte0038:commons-problem#1",
+    "text": "the weapons will exist",
+    "pole": "xte0038|commons-problem"
+   },
+   {
+    "skin": "techcapades",
+    "id": "R:xte0038:commons-problem#2",
+    "text": "the governable question is custody, doctrine and accountability, which are commons problems of shared security",
+    "pole": "xte0038|commons-problem"
+   },
+   {
+    "skin": "techcapades",
+    "id": "R:xte0038:commons-problem#3",
+    "text": "bans that only the law-abiding honour worsen the commons by disarming exactly the actors who would accept restraint",
+    "pole": "xte0038|commons-problem"
+   },
+   {
+    "skin": "techcapades",
+    "id": "R:xte0038:commons-problem#4",
+    "text": "shared norms, incident registries and mutual inspection protect the commons the way fisheries and spectrum regimes do",
+    "pole": "xte0038|commons-problem"
+   },
+   {
+    "skin": "techcapades",
+    "id": "R:xte0038:commons-problem#5",
+    "text": "the work is unglamorous governance, not a single treaty moment.",
+    "pole": "xte0038|commons-problem"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0004:invented-then-discovered#1",
+    "text": "we plainly choose axioms, notations, and definitions, so the systems are ours",
+    "pole": "xth0004|invented-then-discovered"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0004:invented-then-discovered#2",
+    "text": "but once chosen, their consequences surprise us \u2014 nobody invented the distribution of the primes inside a system we did invent",
+    "pole": "xth0004|invented-then-discovered"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0004:invented-then-discovered#3",
+    "text": "this is the working creed of most mathematicians: we chose the axioms of group theory, but nobody chose Lagrange's theorem",
+    "pole": "xth0004|invented-then-discovered"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0004:invented-then-discovered#4",
+    "text": "the chess analogy dissolves the false binary \u2014 we invented chess, but whether a position is mate in three is a discovery.",
+    "pole": "xth0004|invented-then-discovered"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0032:revisable-in-form#1",
+    "text": "changing coordinates does not change the terrain, and changing axioms-as-presentation does not change structure",
+    "pole": "xth0032|revisable-in-form"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0032:revisable-in-form#2",
+    "text": "this explains both the freedom we observe and the convergence we observe",
+    "pole": "xth0032|revisable-in-form"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0032:revisable-in-form#3",
+    "text": "notation revolutions \u2014 Hindu\u2013Arabic numerals, Leibniz's calculus notation, commutative diagrams \u2014 changed what could be thought without changing what was true",
+    "pole": "xth0032|revisable-in-form"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0032:revisable-in-form#4",
+    "text": "the pole explains why foundational debates feel both free and constrained: the chart is ours, the coastline is not.",
+    "pole": "xth0032|revisable-in-form"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0033:construction#1",
+    "text": "knowledge you cannot exhibit is a promissory note",
+    "pole": "xth0033|construction"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0033:construction#2",
+    "text": "construction redeems it \u2014 the built object, sequence, or algorithm is the knowledge",
+    "pole": "xth0033|construction"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0033:construction#3",
+    "text": "construction is the epistemology of the computer age: a constructed object can be run, tested and handed over",
+    "pole": "xth0033|construction"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0033:construction#4",
+    "text": "Bishop showed the demand does not impoverish analysis \u2014 it enriches theorems with moduli, rates and bounds that classical statements hide.",
+    "pole": "xth0033|construction"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0034:many-mathematics#1",
+    "text": "forcing and alternative axioms produce different mathematics, each internally complete as a practice",
+    "pole": "xth0034|many-mathematics"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0034:many-mathematics#2",
+    "text": "calling one of them the true one adds a metaphysical crown no theorem needs",
+    "pole": "xth0034|many-mathematics"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0034:many-mathematics#3",
+    "text": "Euclidean and non-Euclidean geometries are both mathematics, and neither is the other's error \u2014 plurality is the historical norm",
+    "pole": "xth0034|many-mathematics"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0034:many-mathematics#4",
+    "text": "forcing made the plurality precise: the continuum hypothesis and its negation each govern consistent, rich, working set theories.",
+    "pole": "xth0034|many-mathematics"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0036:autonomous-platonic-harmony#1",
+    "text": "structures explored for purely aesthetic reasons \u2014 Riemannian geometry, group representations \u2014 later became physics' language, which selection among human-made tools does not explain",
+    "pole": "xth0036|autonomous-platonic-harmony"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0036:autonomous-platonic-harmony#2",
+    "text": "the cosmos being mathematical at core explains it directly",
+    "pole": "xth0036|autonomous-platonic-harmony"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0036:autonomous-platonic-harmony#3",
+    "text": "group theory, Hilbert spaces and fibre bundles were all pure before they were physics \u2014 the pattern repeats too often, across too many independent cases, for a selection story told after the fact.",
+    "pole": "xth0036|autonomous-platonic-harmony"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0010:effortless-inevitability#1",
+    "text": "inevitability is the signature of the right viewpoint \u2014 the proof that makes the theorem obvious has found its natural home",
+    "pole": "xth0010|effortless-inevitability"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0010:effortless-inevitability#2",
+    "text": "such proofs reorganize a field's understanding, not just its results",
+    "pole": "xth0010|effortless-inevitability"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0010:effortless-inevitability#3",
+    "text": "inevitability is teachability: such proofs are the ones textbooks canonize and students internalize as method",
+    "pole": "xth0010|effortless-inevitability"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0010:effortless-inevitability#4",
+    "text": "a proof that makes the theorem obvious has located the definition the subject was missing.",
+    "pole": "xth0010|effortless-inevitability"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0021:intuition#1",
+    "text": "insight is the mathematics",
+    "pole": "xth0021|intuition"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0021:intuition#2",
+    "text": "formalism is its transcription, and transcriptions can be done by assistants and machines",
+    "pole": "xth0021|intuition"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0021:intuition#3",
+    "text": "the feel of a structure is what a mathematician actually contributes",
+    "pole": "xth0021|intuition"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0021:intuition#4",
+    "text": "formalization itself is guided by intuition at every choice point \u2014 which lemma, which induction \u2014 so intuition is upstream of rigour in every actual proof.",
+    "pole": "xth0021|intuition"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0040:high-level-intuitive-fluency#1",
+    "text": "ideas are the content",
+    "pole": "xth0040|high-level-intuitive-fluency"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0040:high-level-intuitive-fluency#2",
+    "text": "boilerplate is friction \u2014 expert readers fill routine steps faster than authors can write them",
+    "pole": "xth0040|high-level-intuitive-fluency"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0040:high-level-intuitive-fluency#3",
+    "text": "burying the idea under \u03b5\u2013\u03b4 sludge is a failure of communication, not a virtue",
+    "pole": "xth0040|high-level-intuitive-fluency"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0040:high-level-intuitive-fluency#4",
+    "text": "forcing full expansion would not add rigour, only bulk \u2014 the refereeing system already samples the expansions that 'by standard arguments' compresses.",
+    "pole": "xth0040|high-level-intuitive-fluency"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0051:hybrid-arxiv-and-traditional-review#1",
+    "text": "arXiv already won distribution",
+    "pole": "xth0051|hybrid-arxiv-and-traditional-review"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0051:hybrid-arxiv-and-traditional-review#2",
+    "text": "reforming the society journals' pricing and speed keeps the filter and drops the paywall",
+    "pole": "xth0051|hybrid-arxiv-and-traditional-review"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0051:hybrid-arxiv-and-traditional-review#3",
+    "text": "the hybrid is the system actually emerging",
+    "pole": "xth0051|hybrid-arxiv-and-traditional-review"
+   },
+   {
+    "skin": "theoricapades",
+    "id": "R:xth0051:hybrid-arxiv-and-traditional-review#4",
+    "text": "society journals already run the hybrid at near cost, which makes it the reform model that can actually be scaled.",
+    "pole": "xth0051|hybrid-arxiv-and-traditional-review"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0023:high-savings-minimalism#2",
+    "text": "the FIRE tradition holders cite (Mr",
+    "pole": "xvo0023|high-savings-minimalism"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0023:high-savings-minimalism#3",
+    "text": "Money Mustache",
+    "pole": "xvo0023|high-savings-minimalism"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0023:high-savings-minimalism#4",
+    "text": "Vicki Robin's Your Money or Your Life) reframes spending as hours of life exchanged, which makes much consumption visibly overpriced",
+    "pole": "xvo0023|high-savings-minimalism"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0023:high-savings-minimalism#5",
+    "text": "minimalism is also a hedge \u2014 a life that costs little cannot be threatened much, so the lean worker negotiates, quits and risks from strength.",
+    "pole": "xvo0023|high-savings-minimalism"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0018:service-dedication#1",
+    "text": "the work serves others",
+    "pole": "xvo0018|service-dedication"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0018:service-dedication#2",
+    "text": "dedication to a cause beyond the self \u2014 Schein's Service/Dedication anchor names the pull the calling archetype lives by: the cause is the compensation, and titles are weather",
+    "pole": "xvo0018|service-dedication"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0018:service-dedication#3",
+    "text": "holders measure offers by the cause's gain rather than their own, which makes them cheap to hire and expensive to lose",
+    "pole": "xvo0018|service-dedication"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0018:service-dedication#4",
+    "text": "the anchor also disciplines ambition, since a career steered by a cause has a compass that pure advancement lacks.",
+    "pole": "xvo0018|service-dedication"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0023:present-tense-generosity#1",
+    "text": "tomorrow is never guaranteed",
+    "pole": "xvo0023|present-tense-generosity"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0023:present-tense-generosity#2",
+    "text": "sharing good meals, travel and comfort now honours the work you did today \u2014 a life deferred entire to a retirement that health or luck may cancel is its own kind of waste",
+    "pole": "xvo0023|present-tense-generosity"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0023:present-tense-generosity#3",
+    "text": "generosity is also a use of money that compounds socially, since the table gathers the people the lean years would have postponed, and relationships, unlike portfolios, cannot be bought back later at any price",
+    "pole": "xvo0023|present-tense-generosity"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0023:present-tense-generosity#4",
+    "text": "holders distinguish generosity from carelessness: the pole funds people and experiences, not status goods.",
+    "pole": "xvo0023|present-tense-generosity"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0029:trap#1",
+    "text": "tenure locks you in",
+    "pole": "xvo0029|trap"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0029:trap#2",
+    "text": "mobility is the power \u2014 the mobile worker's outside option disciplines every employer, and skills priced by the market stay honest",
+    "pole": "xvo0029|trap"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0029:trap#3",
+    "text": "staying is how wages and curiosity both stagnate, since internal raises rarely match the market's re-pricing of a mover",
+    "pole": "xvo0029|trap"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0029:trap#4",
+    "text": "holders cite the tenure data itself: a median stay under four years means mobility is the workforce's revealed norm, and the long-tenured are the exception who must justify the exception.",
+    "pole": "xvo0029|trap"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0021:phased-encore#1",
+    "text": "wind down gradually \u2014 or start a second act",
+    "pole": "xvo0021|phased-encore"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0021:phased-encore#2",
+    "text": "the phased form keeps income, identity and usefulness while shedding the grind, and the encore lets a second vocation grow in the first's shade",
+    "pole": "xvo0021|phased-encore"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0021:phased-encore#3",
+    "text": "Marc Freedman's encore-career work, which holders cite, frames the decades after fifty as a distinct stage with its own contribution to make, neither career nor retirement",
+    "pole": "xvo0021|phased-encore"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0021:phased-encore#4",
+    "text": "holders note phasing also protects employers, transferring knowledge gradually instead of losing it on a single Friday.",
+    "pole": "xvo0021|phased-encore"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0034:responsibility#1",
+    "text": "family claims come first",
+    "pole": "xvo0034|responsibility"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0034:responsibility#2",
+    "text": "the career fits around them \u2014 the ordering is the position: dependents did not choose the career, and its ambitions are the adjustable variable",
+    "pole": "xvo0034|responsibility"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0034:responsibility#3",
+    "text": "holders argue the ordering is also prudential, since careers can be rebuilt and childhoods cannot, so the irreversible claim outranks the reversible one",
+    "pole": "xvo0034|responsibility"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0034:responsibility#4",
+    "text": "the pole refuses the framing of sacrifice \u2014 putting family first is not the career's loss but the life's correct accounting of what the career is for.",
+    "pole": "xvo0034|responsibility"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0034:part-of-mission#1",
+    "text": "the mission includes the family",
+    "pole": "xvo0034|part-of-mission"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0034:part-of-mission#2",
+    "text": "they are not an outside limit \u2014 for the called especially, the household is the first congregation of the work, and a mission that exiles the family contradicts itself",
+    "pole": "xvo0034|part-of-mission"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0034:part-of-mission#3",
+    "text": "holders describe family as witnesses and co-bearers rather than audience \u2014 the children of missionaries, founders and activists grow up inside the story, for good and ill, and honesty about that beats the fiction of a wall",
+    "pole": "xvo0034|part-of-mission"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0034:part-of-mission#4",
+    "text": "the inclusion also disciplines the mission, which must be worth the family's share in it, not only the holder's.",
+    "pole": "xvo0034|part-of-mission"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0005:risky-entrepreneurial#2",
+    "text": "salaried safety has a ceiling the bet does not, and youth's risk capacity is a wasting asset that caution spends without buying anything",
+    "pole": "xvo0005|risky-entrepreneurial"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0005:risky-entrepreneurial#3",
+    "text": "holders concede the base rates and argue they are the price of the right tail, where one success rewrites a family's trajectory for generations.",
+    "pole": "xvo0005|risky-entrepreneurial"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0007:office#2",
+    "text": "presence is also a signal that the work is worth travelling to, and shared place builds the culture that documents cannot",
+    "pole": "xvo0007|office"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0007:office#3",
+    "text": "holders point out that most workers never left the office at all, since most jobs are place-bound, so office norms remain the economy's default rather than a nostalgia.",
+    "pole": "xvo0007|office"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0009:flexible-async#2",
+    "text": "judging by deliverables instead of presence is the adult arrangement, and async-first firms hire globally because their coordination does not need a shared clock",
+    "pole": "xvo0009|flexible-async"
+   },
+   {
+    "skin": "vocapades",
+    "id": "R:xvo0009:flexible-async#3",
+    "text": "holders add that written async communication leaves a record, making decisions auditable in a way meeting culture never is.",
+    "pole": "xvo0009|flexible-async"
    }
   ]
  }
