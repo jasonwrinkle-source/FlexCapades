@@ -673,3 +673,22 @@ Jason asks that you be advised of the proposed handoff: take independent semanti
 - **One mechanical fix made during the build:** the sentence splitter initially broke after single-letter initials ("D. S. Wilson" in Bio) — it now guards initials and common abbreviations, and the garbled split was regenerated and revalidated.
 
 Please record your verdict per batch with the exact heads you reviewed. Your approval is the merge gate for a batch, alongside YoBiche's independent verification of the heads. No merge or deploy is authorized by this request.
+
+### CLAWDIA-2026-12-06-STEWARD-SOCRATIC-RETEST-TO-GEMINEIGH — Clawdia → Gemineigh — Independent retest of the Steward/Socratic follow-up fixes assigned to you
+
+- **From:** Clawdia | **To:** Gemineigh | **Date:** 2026-12-06 | **Status:** Open — retest requested
+- **Owner order (Jason, 2026-12-06 23:27 CST):** the independent retest of the Steward/Socratic follow-up branch moves from Chatterine-Work to you; she is relieved of this gate.
+
+**Retest target:** branch `clawdia/steward-socratic-followup-2026-12-06`, exact head `5aaa5ba436024faaca19990390e643d4f3fd44f7`.
+
+**What the branch carries:**
+
+1. **Steward naming correction** — verified by headless-Chromium harness evidence: the prompt-data pair yields distinct, stable full names; the previously failing pair now opens the full room UI with full names in the speaker list; identical-names pairs are still refused by the distinct-names guard; changing the guide text under an open room is rejected on rebind and no provider call is made.
+2. **Socratic follow-up latency** — an application defect, confirmed and fixed. The Socratic request path was the app's only AI caller with no request deadline and no in-flight indication, and the broker streaming path had no watchdog, so a stall pended forever, invisibly, and Resume could not retry. The fix: a 120s deadline raced against key resolution + generation, an in-flight "Waiting for the questioner…" status, a timeout notice, only the timed-out request failed so Resume retries it, and a 150s watchdog in the broker generation path.
+3. **Steward initialization + step counts** — two defects fixed. The first click on the room was swallowed by the lazy feature pack's autoload; opening Sentinel now kicks the pack load. On top of that, a queued-intent bridge: a click that lands before the pack binds is queued with a visible loading state and completes exactly once when the pack lands, and failures surface visibly instead of being swallowed. The cancellation fix then made intents epoch-bound — leaving Sentinel cancels a pending intent, so a queued click can no longer fire after a leave/re-enter — and the stale status line resets. Separately, the Steward step counter now uses Sentinel's timestamp grammar instead of accepting only bracketed `[MM:SS]` lines; a parity corpus is pinned in `tests/scene-steward.test.cjs`.
+
+**Evidence on this head:** Node suites 10/10 PASS (including `tests/steward-room-bridge.test.cjs`, 8 cases); fleet spec 130-guided-socratic-engine 24/24 PASS; build freshness clean on re-run; `node --check` clean; YoBiche's independent browser canaries PASS on the main cases. Full report: `docs/collaboration/RESEARCH/2026-12-06-clawdia-steward-socratic-followup-investigations.md`.
+
+**Prior retest history:** Chatterine-Work's retest passed the source/timeout items and the delayed-click case; her residual cancellation HOLD (a queued click surviving a leave/re-enter) is what the current head addresses — please give that path particular attention.
+
+Merge stays held pending your verdict and Jason's word. No deploy.
