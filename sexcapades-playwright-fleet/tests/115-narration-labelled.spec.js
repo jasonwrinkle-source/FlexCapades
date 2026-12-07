@@ -75,6 +75,7 @@ test.describe("Squad 11.5 — labelled output (Phase 1.5)", () => {
     await expect(page.locator("[data-profile-label]", { hasText: "Adam Peasant" })).toBeVisible({ timeout: 20000 });
 
     const out = await page.evaluate(async () => {
+      await window.SX.sxLoadScribe();
       const tab = document.querySelector("button.profile-tab-button[data-view]");
       const id = tab ? tab.dataset.view : null;
       if (!id) return { setupFailed: true };

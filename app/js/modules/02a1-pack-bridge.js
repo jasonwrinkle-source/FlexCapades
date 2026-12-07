@@ -24,6 +24,7 @@
         var scribeLeadId = null, scribePartnerId = null, scribeCastIds = [];
         var sxNovelAiFields = null, scribeMode = "porn", scribeTarget = "grok";
         var scribePromptCache = "", scribeLengthValue = "5", scribeRequestText = "";
+        var scribeLengthDisplay = "~5", scribeLengthUnit = "paragraphs", scribeDetailLevel = "balanced", scribeRigor = 4;
         var scribeOperation = "cross", scribeGuideBriefText = "", scribeGuideBriefOrigin = "";
         var scribeEncounterHandoff = null, scribePrivateScope = null;
         var Gk = null, Xk = {}, ktPage = 0;
@@ -108,6 +109,7 @@
         var sxOpenResultConverter = sxPackStub(function() { return window.SX.sxLoadImporters(); }, function() { return sxOpenResultConverter; });
         var sxInflatePngProfile = sxPackStub(function() { return window.SX.sxLoadImporters(); }, function() { return sxInflatePngProfile; });
         var sxOpenQrCamera = sxPackStub(function() { return window.SX.sxLoadImporters(); }, function() { return sxOpenQrCamera; });
+        var sxImportSelectedFile = sxPackStub(function() { return window.SX.sxLoadImporters(); }, function() { return sxImportSelectedFile; });
         var sxInstallHypermapLaunchConsumer = function() {};
         /* The registrar itself lives in 02h1-pack-registrar.js, inside
            the inner IIFE where the pack fragments originally sat;

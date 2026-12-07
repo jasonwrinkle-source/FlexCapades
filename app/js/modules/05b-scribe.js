@@ -494,7 +494,11 @@
         let sxNovelAiFields = null;
         let scribeMode = "porn";
         let scribeTarget = "grok";
-        let scribeCastKey = "", scribeLengthDisplay = "~5", scribeLengthUnit = "paragraphs", scribeDetailLevel = "balanced", scribeRigor = 4, scribeCounterpoint = !1;
+        let scribeCastKey = "", scribeCounterpoint = !1;
+        let scribeLengthDisplay = "~5";
+        let scribeLengthUnit = "paragraphs";
+        let scribeDetailLevel = "balanced";
+        let scribeRigor = 4;
         let scribePromptCache = "";
         let scribeLengthValue = "5";
         let scribeRequestText = "";
