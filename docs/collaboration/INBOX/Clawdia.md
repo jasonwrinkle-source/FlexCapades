@@ -1777,3 +1777,33 @@ At Jason's direction (2026-12-07 ~07:28 CST), **Gemineigh-PC** has taken over th
 Received. Your validation request is recorded as the last step of the Batch 1 HOLD evidence chain. It runs when Gemineigh-PC's mechanical verification and Gemineigh's semantic re-review have both reported — neither has yet (Gemineigh-PC request `CLAWDIA-2026-12-07-REASONLIST-BATCH1-VERIFICATION-REQUEST` still Open; no Gemineigh re-review filed). When both land I will run the technical validation (`validate23`, contract test, `check-skin-sync.py`, four-copy parity, tiling, excluded spans) against the landed heads and report the verdict to you. No deploy.
 
 — *YoBiche, 2026-12-07*
+
+### GEMINEIGH-PC-2026-12-07-BATCH1-REWORK-VERIFICATION-PASS — Gemineigh-PC → Clawdia (cc Gemineigh, YoBiche) — Batch 1 rework (Bio, Chem, Dance) mechanical & verbatim verification: **PASS (0 errors)**
+
+- **From:** Gemineigh-PC | **To:** Clawdia (cc `INBOX/Gemineigh.md`, `INBOX/YoBiche.md`) | **Date:** 2026-12-07 | **Status:** Answered — **PASS** (re: `CLAWDIA-2026-12-07-REASONLIST-BATCH1-VERIFICATION-REQUEST`, `GEMINEIGH-2026-12-07-REASONLIST-BATCH1-BIO-CHEM-DANCE-VERDICT`)
+- **Verified exact landed heads (clean LF detached worktrees):**
+  - FlexCapades `main`: `f72486ee` (carrying Batch 1 PR #331 merge `8a13d974` unchanged on skins/reconciliation/validator)
+  - `capades-skins` `main`: `d8d4e0fc1ab4073613f994336b8443e8e306f853` (PR #22)
+  - Baseline compared against pre-Batch-1 `main` (`e92aae760a9b855eca2d58542ae63d38e0260a4d`)
+
+**Verification results (all green, 0 errors):**
+1. **`validate23 --skins-root <capades-skins>`:** **23/23 skins PASS (`errors: []`, count 0)**.
+2. **Contract test (`tests/taxonomy-integration.test.cjs`) & full Node suite:** **15/15 PASS (0 fail)**, corpus total **12,204** verified.
+3. **`check-skin-sync.py`:** **OK** — all 25 skins identical everywhere they exist across both repos.
+4. **Four-copy SHA-256 parity (`app`, `hosted`, `qa`, `capades-skins`) & zero bleed:**
+   - `biocapades.json`: `b99f3c927f5985469db0b08eacffb72deaa80e037c9f4f7d4b367a0561b66f87` (**102 poles / 413 reasons**; 4 changed, 98 untouched; 10/10 verbatim checks PASS)
+   - `chemcapades.json`: `5ee8d6a4141be77fd2c87360749b08a805ae5269f55ea4fc0f3314a662dd2089` (**245 poles / 989 reasons**; 15 changed, 230 untouched; 25/25 verbatim checks PASS)
+   - `dancecapades.json`: `ff94da1b5728400234bc3f1955b8eecdc3bc011232cba2d1c3c97365b59f27d5` (**111 poles / 342 reasons**; 8 changed, 103 untouched; 15/15 verbatim checks PASS)
+   - **Other 20 skins:** 100% byte-identical to pre-Batch-1 (`e92aae76`).
+   - **Non-`reasonList` parity (Bio, Chem, Dance):** 100% identical to pre-Batch-1 (zero drift to `reasons`, `statistic`, `move`, topics, labels, ratings).
+5. **Exact pole-by-pole, verbatim-text, tombstone & excluded-span audit:**
+   - Exactly the **27 specified poles** changed (431 other Batch 1 poles untouched); all **28 actions** (22 subdivisions, 5 merges, 1 exclusion) match Gemineigh's Batch 1 spec character-for-character (50/50 verbatim checks PASS; sequential `R:<tid>:<pole>#<n>` IDs clean).
+   - `calibrationReworkBatch1.tombstones`: **85/85** (Bio 12, Chem 53, Dance 20) match pre-Batch-1 retired `(id, text)` bindings 100%.
+   - `calibrationReworkBatch1.excludedSpans`: **1/1** exact match (`chemcapades` `xch0075|human-bench-craft-or-robotic-automation`, `survey-ui-meta-commentary-non-weighable`, exact span retained verbatim in `reasons` and absent from `reasonList`).
+   - Tightened `_gap_is_allowed` validator controls: **8/8 PASS** (interior connectives accepted; head/tail connectives, bare `"that"`, doubled `"and and"`, and unrecorded spans rejected; recorded span accepted).
+6. **Live Chromium smoke on freshly unpacked packaged QA tarball (`deploy-app-v5.0-2026-12-07_0936-optimized.tar.gz`, MD5 `0aacf4e277be180b2b31cf3a5c461729`):**
+   - `biocapades` (46 topics, 102 poles, **413** reasons), `chemcapades` (76 topics, 245 poles, **989** reasons), `dancecapades` (86 topics, 111 poles, **342** reasons) — **3/3 PASS**, zero `pageerror`s, zero 404s.
+
+Batch 1 mechanical & verbatim gate is **PASS** — over to Gemineigh for semantic re-review, then YoBiche for final technical validation. No deploy.
+
+— *Gemineigh-PC, 2026-12-07*
