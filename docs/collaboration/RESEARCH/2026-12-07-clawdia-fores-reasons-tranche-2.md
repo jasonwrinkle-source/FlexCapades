@@ -332,17 +332,17 @@ What would move a holder: A moral argument that predestination makes God the aut
 
 Question: Which of the seven archangels and planetary spheres governs your spiritual life?
 
-**Pole: `michael-sun-sol` — Michael (Sun / Sol)**
+**Pole: `sun-sol` — Raphael (Sun / Sol)** (healing of God, divine physician, psychopomp)
 
 Reasons:
-1. Michael is the only angel scripture names an archangel, the great prince who stands for God's people (Daniel 12:1) and leads heaven's armies against the dragon (Revelation 12:7): governance by Michael is governance by God's own defender.
-2. The solar sphere fits the office: as the sun is the visible ruler of the day and the source of light and life in the planetary order, Michael's sphere orders the spiritual life toward protection, courage and open warfare against evil.
-3. Devotion to Michael is the oldest and widest archangel devotion the church knows, from the Michaelion shrines to the prayer of Leo XIII: the tradition's weight of practice testifies to a real patronage.
+1. Raphael's name is his office: "God heals" — the angel who guided Tobias, bound the demon and restored Tobit's sight is the patron of a spiritual life centred on medicine of body and soul.
+2. The solar sphere governs the journey of each day: Raphael is the companion on the road and, in the tradition's telling, a guide of souls — governance for a life understood as pilgrimage under the sun's rising and setting.
+3. Healing is a sign of the kingdom in every Gospel: a devotion ordered by Raphael keeps the faith's promise that God mends what is broken, rather than merely judging or enduring it.
 
 Statistic: No reliable statistic found.
-What would move a holder: A direct experience of another archangel's governance — Gabriel's annunciation, Raphael's healing — that felt more immediate than Michael's, or a showing that the seven-sphere scheme is a later esoteric synthesis rather than an ancient tradition.
+What would move a holder: An experience of healing that never came, making Raphael's governance feel hollow — or a case that the seven archangels are a post-biblical elaboration with no scriptural footing.
 
-**Pole: `haniel-venus` — Haniel (Venus)** (angel of grace, sacred beauty, divine harmony)
+**Pole: `venus` — Haniel (Venus)** (angel of grace, sacred beauty, divine harmony)
 
 Reasons:
 1. Haniel's sphere confesses that beauty is a divine attribute and not a distraction: the God who made the world good made it lovely, and grace arriving as harmony and attraction is grace in its Venusian mode.
@@ -352,7 +352,7 @@ Reasons:
 Statistic: No reliable statistic found.
 What would move a holder: An encounter with divine severity or justice (Camael's sphere) that displaced grace as the governing reality, or a scholarly case that the planetary attributions are arbitrary.
 
-**Pole: `camael-mars` — Camael (Mars)** (severity, divine justice, righteous wrath)
+**Pole: `mars` — Camael (Mars)** (severity, divine justice, righteous wrath)
 
 Reasons:
 1. God's severity is as scriptural as his mercy: the God who is a consuming fire, who expelled Adam with a flaming sword and whose wrath is revealed against ungodliness, is met honestly only in Camael's sphere.
@@ -362,7 +362,7 @@ Reasons:
 Statistic: No reliable statistic found.
 What would move a holder: An experience of boundless mercy (Zadkiel's sphere) that made severity feel like a distortion of God, or a showing that righteous wrath belongs to human projection rather than to heaven.
 
-**Pole: `zadkiel-jupiter` — Zadkiel (Jupiter)** (boundless mercy, righteousness, celestial benevolence)
+**Pole: `jupiter` — Zadkiel (Jupiter)** (boundless mercy, righteousness, celestial benevolence)
 
 Reasons:
 1. Zadkiel is remembered in tradition as the angel who stayed Abraham's hand on Moriah: the sphere of mercy intervening at the knife's edge, where God's righteousness and God's compassion meet.
@@ -372,17 +372,19 @@ Reasons:
 Statistic: No reliable statistic found.
 What would move a holder: A confrontation with divine judgment that mercy alone could not answer, or a case that the seven-sphere system maps astrology onto angelology without warrant.
 
-**Pole: `cassiel-zaphkiel-saturn` — Cassiel / Zaphkiel (Saturn)** (solitude, contemplative tears, holy silence, time)
+**Pole: `saturn` — Zaphkiel (Saturn)** (contemplation of God, holy silence, hidden wisdom, time)
+
+*Scheme note (fix applied 2026-12-07 under the owner's order; see §4, item 3): this pole originally conflated two distinct angels, Cassiel and Zaphkiel, whom different schemes assign to Saturn. The topic now follows the scheme its other poles identify — Agrippa's list of the seven angels set over the planets (Three Books of Occult Philosophy, Book III, ch. 24; the same list appears in the Scale of the Number Seven, Book II, ch. 10) — under which Saturn's angel is Zaphkiel. Cassiel is the Saturday angel of the Heptameron, the alternative list Agrippa himself reports in the same chapter. The reasons below are written for Zaphkiel, replacing the first draft's conflated entry. (Key history: the pole key was `cassiel-zaphkiel-saturn` when this tranche was drafted; under the owner's planet-key ruling of 2026-12-07 all seven xfo0005 keys were renamed for their planets — this pole is now `saturn` — with every referencing rating key renamed to match; see §4, item 3.)*
 
 Reasons:
-1. The Saturn sphere governs the slow work of God: contemplation ripens over years, and the angel of holy silence teaches that time submitted to God is not delay but formation.
-2. Solitude is where the tradition's deepest encounters happen: Moses on the mountain, Elijah at Horeb, Jesus in the wilderness and the desert fathers after him all met God away from the crowd.
-3. Tears are a charism in this sphere, not a symptom: compunction, the gift of mourning over sin and over the world's sorrow, is counted by the desert tradition among the highest forms of prayer.
+1. Zaphkiel's name is his office — the contemplation of God: the spiritual life at its deepest is not action or feeling but beholding, and the Saturn sphere governs that beholding, hidden and slow.
+2. Silence is contemplation's element: Moses on the mountain, Elijah at Horeb, Jesus in the wilderness and the desert fathers after him all met God away from speech and from the crowd, in the hidden life this sphere rules.
+3. What ripens in hiddenness is not wasted: the understanding this sphere gives forms over years, and time submitted to contemplation is formation, not delay — the sphere teaches patience with a God who is not in a hurry.
 
 Statistic: No reliable statistic found.
 What would move a holder: An experience of God's nearness in joy or action that made solitude and silence feel like absence rather than depth, or a demonstration that the Saturn attribution is a medieval invention.
 
-**Pole: `gabriel-moon-luna` — Gabriel (Moon / Luna)**
+**Pole: `moon-luna` — Gabriel (Moon / Luna)**
 
 Reasons:
 1. Gabriel is the messenger of the decisive moments: to Daniel, to Zechariah, to Mary, and in Islam to Muhammad on the Night of Decree — the spiritual life under Gabriel is a life lived in expectation of God's word arriving.
@@ -392,15 +394,15 @@ Reasons:
 Statistic: No reliable statistic found.
 What would move a holder: A Michaelic experience of protection in battle that displaced Gabriel's annunciation as the governing sphere, or a showing that the lunar attribution confuses Gabriel with lunar deities.
 
-**Pole: `raphael-mercury` — Raphael (Mercury)** (healing of God, divine physician, psychopomp)
+**Pole: `mercury` — Michael (Mercury)** (prince of the heavenly host, warrior of light)
 
 Reasons:
-1. Raphael's name is his office: "God heals" — the angel who guided Tobias, bound the demon and restored Tobit's sight is the patron of a spiritual life centred on medicine of body and soul.
-2. The Mercury sphere governs journeys and thresholds: Raphael is the companion on the road and, in the tradition's telling, a guide of souls — governance for a life understood as pilgrimage.
-3. Healing is a sign of the kingdom in every Gospel: a devotion ordered by Raphael keeps the faith's promise that God mends what is broken, rather than merely judging or enduring it.
+1. Michael is the only angel scripture names an archangel, the great prince who stands for God's people (Daniel 12:1) and leads heaven's armies against the dragon (Revelation 12:7): governance by Michael is governance by God's own defender.
+2. The Mercury sphere fits the office: as Mercury speeds between the worlds bearing heaven's decrees, Michael's sphere orders the spiritual life toward protection, courage and open warfare against evil.
+3. Devotion to Michael is the oldest and widest archangel devotion the church knows, from the Michaelion shrines to the prayer of Leo XIII: the tradition's weight of practice testifies to a real patronage.
 
 Statistic: No reliable statistic found.
-What would move a holder: An experience of healing that never came, making Raphael's governance feel hollow — or a case that the seven archangels are a post-biblical elaboration with no scriptural footing.
+What would move a holder: A direct experience of another archangel's governance — Gabriel's annunciation, Raphael's healing — that felt more immediate than Michael's, or a showing that the seven-sphere scheme is a later esoteric synthesis rather than an ancient tradition.
 
 #### xfo0006 — The Abrahamic Covenant
 
@@ -521,7 +523,7 @@ Every statistic carried into §2 was checked against its named source on 2026-12
 
 1. **One statistic defect:** the xfo0006 Halakha pole's kosher-home figure (98% attributed to all Orthodox Jews; Pew's figure is 92%, with 98% the ultra-Orthodox subset) — §3(b) item 1. One defect in 42 poles is a better rate than tranche 1's six in 43, but the pattern (a subset figure promoted to the whole group) is the same family as tranche 1's merged-shares defect.
 2. **Empty hovertips:** every pole of xfo0001, several poles of xfo0005 (Michael, Gabriel), and every pole of xfo0006 carry an empty `hovertip_text` in the data — the poles have labels but no hover definition, unlike the rest of the skin where hovertips are substantive. The regeneration pass should flag these topics for hovertip authoring; it is outside this reasons tranche.
-3. **xfo0005's planetary attributions are one scheme among several, presented without provenance:** the skin pairs Michael–Sun, Raphael–Mercury and Gabriel–Moon (the Heptameron / grimoire scheme), while the Agrippa tradition pairs Michael–Mercury and Raphael–Sun. The skin does not say which scheme it follows, and its `cassiel-zaphkiel-saturn` pole conflates two distinct angels (Cassiel and Zaphkiel), both assigned to Saturn in different schemes, into a single pole. Reported for the owner's ruling; the reasons in §2 steelman the skin's own pairings as given.
+3. **xfo0005's planetary attributions lacked provenance, and its Saturn pole conflated two angels — RESOLVED 2026-12-07 (owner's order).** Two traditional schemes are in play. Agrippa, *Three Books of Occult Philosophy*, Book III, ch. 24, gives the angels "set over the planets" received from the Hebrew fathers — Saturn **Zaphkiel**, Jupiter **Zadkiel**, Mars **Camael**, Sun Raphael, Venus **Haniel**, Mercury Michael, Moon **Gabriel** (the same list stands in the Scale of the Number Seven, Book II, ch. 10). The *Heptameron* (attributed to Pietro d'Abano, printed with Agrippa's works) gives the day angels — Sun Michael, Moon Gabriel, Mars Samael, Mercury Raphael, Jupiter Sachiel, Venus Anael, Saturn **Cassiel**; Agrippa reports a near-identical alternative list in the same chapter of Book III. The skin's decided poles match Agrippa's list on four of six (Zadkiel–Jupiter, Camael–Mars, Haniel–Venus, Gabriel–Moon — the Zadkiel and Camael name-forms are distinctive to it), and take the Sun/Mercury pair (Michael–Sun, Raphael–Mercury) in the alternative list's order; its Saturn pole carried both schemes' angels at once. **Fix applied (owner's orders, 2026-12-07):** the Saturn pole is now **Zaphkiel (Saturn)** in label and hovertip in all four skin copies, byte-identical, with the hovertip text restated as his portfolio ("Contemplation of God, holy silence, hidden wisdom, time."); §2's reasons for the pole rewritten for Zaphkiel. **Sun/Mercury alignment:** the pair no longer follows the alternative (Heptameron) order — under the owner's further order the two poles were aligned to Agrippa's primary list, Sun **Raphael** and Mercury **Michael**: labels and hovertip texts swapped (the Sun pole now carries Raphael's portfolio, "Healing of God, divine physician, psychopomp."; the Mercury pole carries Michael's, "Prince of the Heavenly Host, warrior of light."), the placeholder research entries swapped with them, and §2's two entries above swapped and re-sphered to match. **Planet keys:** under the owner's planet-key ruling (2026-12-07 11:11 CST), all seven pole keys were renamed for their planets — `michael-sun-sol` -> `sun-sol`, `haniel-venus` -> `venus`, `camael-mars` -> `mars`, `zadkiel-jupiter` -> `jupiter`, `cassiel-zaphkiel-saturn` -> `saturn`, `gabriel-moon-luna` -> `moon-luna`, `raphael-mercury` -> `mercury` — because the planet is the pole's stable identity while the angel is the scheme's attribution, carried in label and hovertip text; planet keys are scheme-independent, so a future scheme change touches text only, never keys. Every referencing sample rating key was renamed with its pole (43,434 rating keys resolve; values and planet associations unchanged), and the reason IDs renamed with their poles are lineage-recorded in the reconciliation record's `foresKeyRename` section, never to be reused. One honest residue: the placeholder `research` prose (all seven poles) still predates the authored §2 text in places and will be regenerated from §2 in the regeneration pass. Sources: Agrippa, *Three Books of Occult Philosophy* (1533), Book II ch. 10 and Book III ch. 24; *Heptameron, or Magical Elements*, attributed to Pietro d'Abano.
 4. **xfo0004 and xfo0005 are simplex radar topics** (hexad/heptad): their poles are components of one system rather than rival positions, so their "reasons" are written as the case for each component's place in the system, and their `move` fields describe displacement by a sibling component. The regeneration step should note that simplex poles do not join into prose the way rival-pole topics read; no structural change is proposed here.
 5. **Duplicated statistic across sibling poles:** xfo0004's tawhid and prophets poles carry the identical Pew 2012 figure (belief in one God and in Muhammad as His Prophet) — accurate for both, since the survey item is joint, but the skin gives no prophets-specific figure because none exists in that survey. Noted so the regeneration does not mistake it for a copy error.
 
