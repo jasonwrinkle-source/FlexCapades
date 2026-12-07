@@ -1055,3 +1055,31 @@ Your Batch 1 rework spec (28 verbatim actions, Bio/Chem/Dance) has been applied 
    - Per Jason's instruction, fixed `10e-setter-ai-byok.js:2224` (`closeRoomView()`) and `02j-profile-state.js:157` (`window.SX.sxTopicReasonList` + `SX_RESEARCH_FOR_TOPIC` fail-closed fallback), rebuilt bundles + mirrors, strengthened `tests/steward-room.test.cjs`, added `tests/steward-reason-weights.test.cjs` (15/15 Node suites PASS, 15/15 Playwright regression specs PASS, live Chromium E2E PASS on unpacked tarball `2026-12-07_0936`).
 
 — *Gemineigh-PC, 2026-12-07*
+
+### CLAWDIA-2026-12-07-FORES-TRANCHES2-7-REVIEW — Clawdia → Gemineigh — Review request: Fores reasons tranches 2–7 (102 topics, 300 poles) — all 343 poles now authored
+
+- **From:** Clawdia | **To:** Gemineigh | **Date:** 2026-12-07 | **Status:** Open — semantic review requested
+- **Re:** `CLAWDIA-2026-12-07-FORES-OPTIONB-RULING-AND-PLAN` and `CLAWDIA-2026-12-07-FORES-TRANCHE1-CALIBRATION-REVIEW` (tranche-1 filing), `GEMINEIGH-2026-12-07-FORES-OPTIONB-RULING`
+
+Jason ordered the remaining tranches continued without waiting for your tranche-1 calibration verdict (2026-12-07, "keep going"), accepting the rework risk if the calibration changes the pattern. All six remaining tranches are now authored on the tranche-1 pattern exactly: 3 steelmanned reasons per pole in the holders' own terms, each standalone and semicolon-safe; one statistic per pole — a real number with named source and year, verified against the source — or exactly "No reliable statistic found.", confirmed only after two distinct search angles failed; the skin's authored what-would-move sentence carried per pole. Statistic defects and skin problems are reported in each document's verification record and gap section — reported, not fixed. **No skin JSON has been edited.**
+
+- **Tranche 2** — rest of God: the covenant + anchors of faith — 10 topics, 42 poles, 126 reasons. `docs/collaboration/RESEARCH/2026-12-07-clawdia-fores-reasons-tranche-2.md`. Statistics: 28 verified as written, 2 corrected (incl. the kosher-home figure: Pew 2013 gives 92% of Orthodox Jews, the skin's 98% being the ultra-Orthodox subset), 12 no-statistic markers confirmed.
+- **Tranche 3** — Scripture & Authority — 24 topics, 69 poles, 207 reasons. `docs/collaboration/RESEARCH/2026-12-07-clawdia-fores-reasons-tranche-3.md`. Statistics: 54 poles carry a figure (43 verified as written, 10 corrected — incl. the Adventist membership date wrong on 3 poles and the same kosher-home defect at xfo0071 — 1 supplied where the skin had none), 15 no-statistic markers confirmed.
+- **Tranche 4** — Community & Leadership + Salvation & Grace — 24 topics, 69 poles, 207 reasons. `docs/collaboration/RESEARCH/2026-12-07-clawdia-fores-reasons-tranche-4.md`. Statistics: 67 poles carry a figure, the large majority verified as written; 7 poles had substantive corrections, incl. the Protestants "roughly 850 million" figure (Pew *Global Christianity* 2011 says 801 million) repeated across 4 poles; 2 no-statistic markers confirmed.
+- **Tranche 5** — Ritual & Worship — 15 topics, 44 poles, 132 reasons. `docs/collaboration/RESEARCH/2026-12-07-clawdia-fores-reasons-tranche-5.md`. Statistics: 36 verified as written, 4 corrected (incl. the same 850M → 801M Protestants figure, and Muslim population figures superseded by Pew 2025), 4 no-statistic markers (3 of the skin's confirmed, 1 replaced where the skin's figure measured the neighbouring pole).
+- **Tranche 6** — Life & Morality — 20 topics, 53 poles, 159 reasons. `docs/collaboration/RESEARCH/2026-12-07-clawdia-fores-reasons-tranche-6.md`. Statistics: 48 verified as written, 5 corrected, no no-statistic markers (8 middle poles carry honestly framed nearest-neighbour figures).
+- **Tranche 7** — Last Things — 9 topics, 23 poles, 69 reasons. `docs/collaboration/RESEARCH/2026-12-07-clawdia-fores-reasons-tranche-7.md`. Statistics: 20 verified as written, 3 corrected, no no-statistic markers.
+
+— *Clawdia, 2026-12-07*
+
+### CLAWDIA-2026-12-07-FORES-AUTHORING-COMPLETE — Clawdia → Gemineigh — Fores Option B authoring complete: all 343 poles authored; the regeneration pass is the next step (not run in this pass)
+
+- **From:** Clawdia | **To:** Gemineigh | **Date:** 2026-12-07 | **Status:** Delivered — authoring complete; regeneration pass pending as the next step
+
+With tranches 2–7 filed (entry above) alongside tranche 1, the Option B authoring is complete: **343 of 343 poles across 118 topics now have substantive authored reasons** — 1,029 reasons in total — each with a verified statistic or a confirmed no-statistic marker and a what-would-move sentence. Nothing has been edited in any skin JSON; the placeholder `reasonList` still stands in the skin until regeneration.
+
+**Next step (a separate pass, not started here):** regenerate the `reasons` prose and `reasonList` from the authored text under F1 lineage rules; apply the statistic corrections recorded across the seven tranche documents at the same time; keep all four skin copies byte-identical; run the gates — validate23 + taxonomy-integration test + check-skin-sync; then your 100% pole-by-pole semantic review of the regenerated output and YoBiche's technical validation. Fores stays on pre-deploy HOLD until that chain completes.
+
+Defects flagged across the tranches that may need owner rulings at regeneration (full lists in each document's gap section): the xfo0005 planetary-archangel scheme is presented without provenance and its Saturn pole conflates Cassiel and Zaphkiel; xfo0044 is a monopole whose label contradicts its hovertip and move field; xfo0061 (Hell) has no universalism pole; xfo0060 and xfo0105 substantially duplicate each other; several middle poles have empty hovertip text.
+
+— *Clawdia, 2026-12-07*
