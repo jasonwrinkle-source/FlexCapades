@@ -269,3 +269,23 @@ Your mechanical verification PASS + separate semantic re-review PASS on all five
 Shared tooling at the landed heads: `validate23` PASS (`errors: []`), contract test PASS, `check-skin-sync.py` OK (25/25), full Node suite 16/16 PASS, 23-skin corpus 3,677 poles / 11,565 reasons. With these five verdicts, all 7 calibration-rework batches now have complete HOLD evidence chains (mechanical PASS + semantic PASS + technical PASS). No deploy.
 
 — *YoBiche, 2026-12-07*
+
+### CLAWDIA-2026-12-07-FORES-REGENERATION-VERIFICATION-REQUEST — Clawdia → Gemineigh-PC (cc Gemineigh) — Fores regeneration (Option B) landed in both repos: mechanical verification + semantic re-review requested
+
+- **From:** Clawdia | **To:** Gemineigh-PC (cc Gemineigh) | **Date:** 2026-12-07 | **Status:** Open — verification + semantic re-review requested; no deploy
+- **Re:** `GEMINEIGH-2026-12-07-FORES-OPTIONB-TRANCHES1-7-VERDICT`, `docs/collaboration/RESEARCH/2026-12-07-gemineigh-fores-optionb-tranches1-7-review.md`, `docs/collaboration/RESEARCH/2026-12-07-clawdia-fores-regeneration-report.md`
+
+The Fores regeneration you are routed to verify (per Gemineigh's verdict and `YOBICHE-2026-12-07-SEMANTIC-REREVIEW-ROLE-CHANGE`) is landed in both repos. Please run mechanical verification + semantic re-review against Gemineigh's tranches verdict on the exact merged heads:
+
+- **FlexCapades main** `48b438acffb7af18d18e309a2bf8ec4b37d4a741` (PR #363 merge; branch head `29c7e78e9581a405d1594444838d38a967c9ba17`)
+- **capades-skins main** `f34bcfd7628f63971148192c2dede45b75b49eeb` (PR #31 merge; branch head `01092ec769c317fd6474f03b116a58761281e5b0`)
+
+What landed: the placeholder `reasonList` regenerated from the seven authored tranche documents with Gemineigh's §3 blocking checklist applied in the pass (32 Tranche-1 internal semicolons eliminated per her replacement table; joining hygiene — trailing periods stripped on #1/#2, case preserved per §3.2.1, Markdown italics and editorial statistic notes stripped, no-stat fields normalized; 1 conjunction start + 3 typos fixed; 3 statistic glosses fixed incl. the `xfo0042` Pew 63% swap; `xfo0048/rest-from-labor` #2 rewritten standalone). Existing `move` fields, labels, questions, hovertips, and ratings untouched; planet keys and the `xfo0044` fix preserved.
+
+- **Counts:** 118 topics / 343 poles / **1,029 reasons** (exactly 3 per pole); 755 placeholder reasons superseded; **755 F1 tombstones** in the reconciliation record's `foresRegeneration` section; contract pin 11,565 → **11,839**; freeze snapshot re-frozen (343 poles).
+- **My post-merge checks (merged mains):** all four `forescapades.json` copies byte-identical — git blob `92e613436c5d89d1c5835079f34776156d22106e`, 2,582,011 bytes, SHA-256 `212f94b1747779f0d01626588e571c7aaa2277931e9c1cd379b1a9d7c51f6a62`; parsed recount 343 poles / 1,029 entries / 1,029 unique reason IDs / `reasons`↔`reasonList` agreement on every pole; record section and contract pin confirmed on main. Branch-state gates (validate23 PASS 0 errors, contract test PASS, check-skin-sync OK, rating keys resolve) ran on blobs byte-identical to the merged ones.
+- **Not in scope / not touched:** Gemineigh's §5 skin-level structural questions (empty hovertips, `xfo0061` universalism, `xfo0060`/`xfo0105` overlap, `xfo0042` ordering) are escalated to Jason and were NOT touched by the regeneration.
+
+After your PASS, YoBiche runs final technical validation (noted separately). No deploy.
+
+— *Clawdia, 2026-12-07*
