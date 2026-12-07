@@ -1,0 +1,3813 @@
+{
+  "sourceBlob": "4851529d307ad854cdffc075dbb141812053193b",
+  "scope": "Independent calibration draft; semicolon baseline with targeted semantic subdivisions; not production approved or exhaustive semantic review. No Gemineigh split consulted.",
+  "poles": 140,
+  "reasons": 565,
+  "rows": [
+    {
+      "topic": "xae0001",
+      "pole": "representational",
+      "source": "likeness is a discipline that tests the painter against the hardest standard there is, the thing itself; it is a courtesy to the viewer, offering a world they can enter without a key; it preserves recognition as a shared language across centuries and cultures; when Vermeer or Lucian Freud gets the light right, fidelity itself becomes the drama.",
+      "reasonList": [
+        {
+          "id": "R:xae0001:representational#1",
+          "text": "likeness is a discipline that tests the painter against the hardest standard there is, the thing itself",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0001:representational#2",
+          "text": "it is a courtesy to the viewer, offering a world they can enter without a key",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0001:representational#3",
+          "text": "it preserves recognition as a shared language across centuries and cultures",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0001:representational#4",
+          "text": "when Vermeer or Lucian Freud gets the light right, fidelity itself becomes the drama.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0001",
+      "pole": "stylized",
+      "source": "style is the artist's signature on perception, saying how the world felt and not only how it looked; a deliberate departure is more honest than a failed attempt at neutrality, since every seeing is already an interpretation; stylisation, from Byzantine icons to Hokusai to Art Deco, creates a coherent visual world with its own laws; it lets a maker compress, exaggerate and omit until the essential gesture stands clear.",
+      "reasonList": [
+        {
+          "id": "R:xae0001:stylized#1",
+          "text": "style is the artist's signature on perception, saying how the world felt and not only how it looked",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0001:stylized#2",
+          "text": "a deliberate departure is more honest than a failed attempt at neutrality, since every seeing is already an interpretation",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0001:stylized#3",
+          "text": "stylisation, from Byzantine icons to Hokusai to Art Deco, creates a coherent visual world with its own laws",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0001:stylized#4",
+          "text": "it lets a maker compress, exaggerate and omit until the essential gesture stands clear.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0001",
+      "pole": "abstract",
+      "source": "form, colour and rhythm are subjects enough, as Kandinsky and Mondrian wagered; abstraction refuses to let recognition do the viewer's feeling for them, so the response is to the work itself; it frees painting from illustration and lets it work like music, directly on perception; its best works have a necessity in their forms that no depicted object could supply.",
+      "reasonList": [
+        {
+          "id": "R:xae0001:abstract#1",
+          "text": "form, colour and rhythm are subjects enough, as Kandinsky and Mondrian wagered",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0001:abstract#2",
+          "text": "abstraction refuses to let recognition do the viewer's feeling for them, so the response is to the work itself",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0001:abstract#3",
+          "text": "it frees painting from illustration and lets it work like music, directly on perception",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0001:abstract#4",
+          "text": "its best works have a necessity in their forms that no depicted object could supply.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0002",
+      "pole": "classical",
+      "source": "the old masters survived the only peer review that cannot be gamed, centuries of viewers choosing to keep looking; their solutions to composition, light and form are a standing education no generation should have to re-derive; working inside a tested tradition gives a maker a language rich enough to say new things in; reverence here is not nostalgia but apprenticeship to proven excellence.",
+      "reasonList": [
+        {
+          "id": "R:xae0002:classical#1",
+          "text": "the old masters survived the only peer review that cannot be gamed, centuries of viewers choosing to keep looking",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0002:classical#2",
+          "text": "their solutions to composition, light and form are a standing education no generation should have to re-derive",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0002:classical#3",
+          "text": "working inside a tested tradition gives a maker a language rich enough to say new things in",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0002:classical#4",
+          "text": "reverence here is not nostalgia but apprenticeship to proven excellence.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0002",
+      "pole": "contemporary",
+      "source": "art that speaks to the present must risk the present's forms, materials and anxieties; every master was once the new edge, so reverence for the past logically requires openness to its equivalent now; contemporary work can address photography, screens, climate and identity in vocabularies the old masters never had; refusing it is often a refusal to look at one's own time.",
+      "reasonList": [
+        {
+          "id": "R:xae0002:contemporary#1",
+          "text": "art that speaks to the present must risk the present's forms, materials and anxieties",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0002:contemporary#2",
+          "text": "every master was once the new edge, so reverence for the past logically requires openness to its equivalent now",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0002:contemporary#3",
+          "text": "contemporary work can address photography, screens, climate and identity in vocabularies the old masters never had",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0002:contemporary#4",
+          "text": "refusing it is often a refusal to look at one's own time.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0003",
+      "pole": "documentary",
+      "source": "the camera as witness gives a photograph an evidentiary force no painting can claim — this happened, to these people, in this light; documentary work, from Dorothea Lange to war photography, has changed laws and consciences; holders prize the discipline of pointing rather than inventing; its restraint is its rhetoric.",
+      "reasonList": [
+        {
+          "id": "R:xae0003:documentary#1",
+          "text": "the camera as witness gives a photograph an evidentiary force no painting can claim — this happened, to these people, in this light",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0003:documentary#2",
+          "text": "documentary work, from Dorothea Lange to war photography, has changed laws and consciences",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0003:documentary#3",
+          "text": "holders prize the discipline of pointing rather than inventing",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0003:documentary#4",
+          "text": "its restraint is its rhetoric.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0003",
+      "pole": "fine-art",
+      "source": "a photograph is made, not taken — composition, printing and vision turn the world's material into an authored object; fine-art photography claims the same seriousness as a canvas, and its best practitioners earn it frame by frame; the print as crafted object, its scale, paper and tone, is part of the meaning; holders defend intention over accident as the mark of art.",
+      "reasonList": [
+        {
+          "id": "R:xae0003:fine-art#1",
+          "text": "a photograph is made, not taken — composition, printing and vision turn the world's material into an authored object",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0003:fine-art#2",
+          "text": "fine-art photography claims the same seriousness as a canvas, and its best practitioners earn it frame by frame",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0003:fine-art#3",
+          "text": "the print as crafted object, its scale, paper and tone, is part of the meaning",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0003:fine-art#4",
+          "text": "holders defend intention over accident as the mark of art.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0003",
+      "pole": "vernacular",
+      "source": "the snapshot is photography's folk art — birthdays, streets, lovers — unposed evidence of how life actually looked; its artlessness is its truth, free of the gallery's self-consciousness; vernacular archives have become indispensable social history precisely because nobody was performing for posterity; holders find in it a democratic beauty the professional frame often misses.",
+      "reasonList": [
+        {
+          "id": "R:xae0003:vernacular#1",
+          "text": "the snapshot is photography's folk art — birthdays, streets, lovers — unposed evidence of how life actually looked",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0003:vernacular#2",
+          "text": "its artlessness is its truth, free of the gallery's self-consciousness",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0003:vernacular#3",
+          "text": "vernacular archives have become indispensable social history precisely because nobody was performing for posterity",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0003:vernacular#4",
+          "text": "holders find in it a democratic beauty the professional frame often misses.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0004",
+      "pole": "tactile",
+      "source": "impasto and visible brushwork keep the making inside the made, so the painting records its own gestures; the body answers the body across the canvas, and surface becomes a kind of handwriting; tactile work resists the screen's smoothness by insisting the image is also a thing; holders prize the labour made visible as a form of honesty.",
+      "reasonList": [
+        {
+          "id": "R:xae0004:tactile#1",
+          "text": "impasto and visible brushwork keep the making inside the made, so the painting records its own gestures",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0004:tactile#2",
+          "text": "the body answers the body across the canvas, and surface becomes a kind of handwriting",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0004:tactile#3",
+          "text": "tactile work resists the screen's smoothness by insisting the image is also a thing",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0004:tactile#4",
+          "text": "holders prize the labour made visible as a form of honesty.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0004",
+      "pole": "subtle-texture",
+      "source": "some surface, kept quiet, reminds the eye the work is a thing and not a window; it rewards close looking without letting facture become the subject; holders value the restraint — texture as seasoning rather than the meal; it suits work whose image should lead and whose making should whisper.",
+      "reasonList": [
+        {
+          "id": "R:xae0004:subtle-texture#1",
+          "text": "some surface, kept quiet, reminds the eye the work is a thing and not a window",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0004:subtle-texture#2",
+          "text": "it rewards close looking without letting facture become the subject",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0004:subtle-texture#3",
+          "text": "holders value the restraint — texture as seasoning rather than the meal",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0004:subtle-texture#4",
+          "text": "it suits work whose image should lead and whose making should whisper.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0004",
+      "pole": "flat",
+      "source": "vector smoothness and the airbrushed finish pursue an image freed from the accidents of matter; flatness is the screen age's native look, and holders prize its control and clarity; a flat surface can carry colour and shape with a precision no brush can match; it refuses nostalgia for the hand as a condition of seriousness.",
+      "reasonList": [
+        {
+          "id": "R:xae0004:flat#1",
+          "text": "vector smoothness and the airbrushed finish pursue an image freed from the accidents of matter",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0004:flat#2",
+          "text": "flatness is the screen age's native look, and holders prize its control and clarity",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0004:flat#3",
+          "text": "a flat surface can carry colour and shape with a precision no brush can match",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0004:flat#4",
+          "text": "it refuses nostalgia for the hand as a condition of seriousness.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0038",
+      "pole": "honest-materiality",
+      "source": "letting wood look like wood and a synthesiser sound like itself respects the audience's intelligence; the modernist doctrine of truth to materials holds that faking a surface is the one unforgivable lie; honest materiality ages well, because it never depended on an illusion wearing thin; it teaches makers to find beauty inside a medium's limits rather than despite them.",
+      "reasonList": [
+        {
+          "id": "R:xae0038:honest-materiality#1",
+          "text": "letting wood look like wood and a synthesiser sound like itself respects the audience's intelligence",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0038:honest-materiality#2",
+          "text": "the modernist doctrine of truth to materials holds that faking a surface is the one unforgivable lie",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0038:honest-materiality#3",
+          "text": "honest materiality ages well, because it never depended on an illusion wearing thin",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0038:honest-materiality#4",
+          "text": "it teaches makers to find beauty inside a medium's limits rather than despite them.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0038",
+      "pole": "illusionistic-magic",
+      "source": "seamless world-building is art's oldest gift, from the cave wall to the trompe-l'oeil to the film set; audiences come for transportation, not disclosure, and illusion honours that contract; a perfect fake surface can be a virtuoso achievement in its own right; holders hold that wonder, not candour about construction, is what the work owes.",
+      "reasonList": [
+        {
+          "id": "R:xae0038:illusionistic-magic#1",
+          "text": "seamless world-building is art's oldest gift, from the cave wall to the trompe-l'oeil to the film set",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0038:illusionistic-magic#2",
+          "text": "audiences come for transportation, not disclosure, and illusion honours that contract",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0038:illusionistic-magic#3",
+          "text": "a perfect fake surface can be a virtuoso achievement in its own right",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0038:illusionistic-magic#4",
+          "text": "holders hold that wonder, not candour about construction, is what the work owes.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0039",
+      "pole": "singular-physical-aura",
+      "source": "Benjamin's aura names something real — the unique artifact, touched by a mortal hand, present in one place and one history; standing before it is an encounter, and no copy, however perfect, is the same event; scarcity and provenance concentrate attention in a way infinite copies dilute; holders feel the difference in their bodies before they can argue it.",
+      "reasonList": [
+        {
+          "id": "R:xae0039:singular-physical-aura#1",
+          "text": "Benjamin's aura names something real — the unique artifact, touched by a mortal hand, present in one place and one history",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0039:singular-physical-aura#2",
+          "text": "standing before it is an encounter, and no copy, however perfect, is the same event",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0039:singular-physical-aura#3",
+          "text": "scarcity and provenance concentrate attention in a way infinite copies dilute",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0039:singular-physical-aura#4",
+          "text": "holders feel the difference in their bodies before they can argue it.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0039",
+      "pole": "open-remix-collage",
+      "source": "culture has always grown by quotation — folk tunes, jazz standards, Shakespeare's borrowed plots; remix is not the copy age's fall but its folk process, and originality was always recombination with nerve; sampling and collage let marginal voices answer canonical works in their own material; holders prize transformation over mere priority as the test of making.",
+      "reasonList": [
+        {
+          "id": "R:xae0039:open-remix-collage#1",
+          "text": "culture has always grown by quotation — folk tunes, jazz standards, Shakespeare's borrowed plots",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0039:open-remix-collage#2",
+          "text": "remix is not the copy age's fall but its folk process, and originality was always recombination with nerve",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0039:open-remix-collage#3",
+          "text": "sampling and collage let marginal voices answer canonical works in their own material",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0039:open-remix-collage#4",
+          "text": "holders prize transformation over mere priority as the test of making.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0039",
+      "pole": "generative-co-creation",
+      "source": "procedural and AI tools let a maker explore spaces of form no solo hand could reach in a lifetime; the artist's judgment — selection, direction, refusal — remains the authorship, as it was for the photographer and the printmaker's studio; holders treat the machine as instrument and collaborator, not as author or as thief by definition; refusing the tool outright repeats every earlier panic over a new medium.",
+      "reasonList": [
+        {
+          "id": "R:xae0039:generative-co-creation#1",
+          "text": "procedural and AI tools let a maker explore spaces of form no solo hand could reach in a lifetime",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0039:generative-co-creation#2",
+          "text": "the artist's judgment — selection, direction, refusal — remains the authorship, as it was for the photographer and the printmaker's studio",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0039:generative-co-creation#3",
+          "text": "holders treat the machine as instrument and collaborator, not as author or as thief by definition",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0039:generative-co-creation#4",
+          "text": "refusing the tool outright repeats every earlier panic over a new medium.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0005",
+      "pole": "words",
+      "source": "the lyric is the song's argument and its memory — the line that stays when the melody is forgotten; Dylan's Nobel Prize was the establishment conceding that song words can be literature; holders listen for language that could not be swapped for a hum without loss; in folk, rap and the singer-songwriter tradition, the words are plainly the cargo.",
+      "reasonList": [
+        {
+          "id": "R:xae0005:words#1",
+          "text": "the lyric is the song's argument and its memory — the line that stays when the melody is forgotten",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0005:words#2",
+          "text": "Dylan's Nobel Prize was the establishment conceding that song words can be literature",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0005:words#3",
+          "text": "holders listen for language that could not be swapped for a hum without loss",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0005:words#4",
+          "text": "in folk, rap and the singer-songwriter tradition, the words are plainly the cargo.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0005",
+      "pole": "both-carry-it",
+      "source": "the great songs are marriages — the words give the sound a subject and the sound gives the words a body; separating the elements grades a duet as two solos and misdescribes the experience; prosody, the fit of syllable to melody, is itself a craft neither element owns alone; holders resist hierarchies that the listening itself does not observe.",
+      "reasonList": [
+        {
+          "id": "R:xae0005:both-carry-it#1",
+          "text": "the great songs are marriages — the words give the sound a subject and the sound gives the words a body",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0005:both-carry-it#2",
+          "text": "separating the elements grades a duet as two solos and misdescribes the experience",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0005:both-carry-it#3",
+          "text": "prosody, the fit of syllable to melody, is itself a craft neither element owns alone",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0005:both-carry-it#4",
+          "text": "holders resist hierarchies that the listening itself does not observe.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0005",
+      "pole": "music",
+      "source": "melody, harmony, groove and timbre speak before language and beneath it; most listeners cannot quote the second verse of songs that have moved them for decades; sound reaches listeners across every language barrier, which is why instrumental and foreign-language music travels; holders trust the body's verdict — the moved foot, the lifted hair — over the lyric sheet.",
+      "reasonList": [
+        {
+          "id": "R:xae0005:music#1",
+          "text": "melody, harmony, groove and timbre speak before language and beneath it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0005:music#2",
+          "text": "most listeners cannot quote the second verse of songs that have moved them for decades",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0005:music#3",
+          "text": "sound reaches listeners across every language barrier, which is why instrumental and foreign-language music travels",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0005:music#4",
+          "text": "holders trust the body's verdict — the moved foot, the lifted hair — over the lyric sheet.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0006",
+      "pole": "live",
+      "source": "performance in the room is unrepeatable and communal — risk, air and other bodies are part of the work; the record is a photograph of the event, and holders go for the thing photographs cannot hold; a live musician can fail, stretch or catch fire in ways that make attention itself electric; the economics testify that audiences still pay a premium for presence.",
+      "reasonList": [
+        {
+          "id": "R:xae0006:live#1",
+          "text": "performance in the room is unrepeatable and communal — risk, air and other bodies are part of the work",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0006:live#2",
+          "text": "the record is a photograph of the event, and holders go for the thing photographs cannot hold",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0006:live#3",
+          "text": "a live musician can fail, stretch or catch fire in ways that make attention itself electric",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0006:live#4",
+          "text": "the economics testify that audiences still pay a premium for presence.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0006",
+      "pole": "recorded",
+      "source": "the studio album is its own art form — constructed, layered and perfectible, from the Beatles after 1966 to modern production as composition; the recording is the version that accompanies a life, replayable at will and woven into memory; holders prize the control that lets a work be exactly itself every time; the vinyl revival shows listeners voting for the crafted object as well as the sound.",
+      "reasonList": [
+        {
+          "id": "R:xae0006:recorded#1",
+          "text": "the studio album is its own art form — constructed, layered and perfectible, from the Beatles after 1966 to modern production as composition",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0006:recorded#2",
+          "text": "the recording is the version that accompanies a life, replayable at will and woven into memory",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0006:recorded#3",
+          "text": "holders prize the control that lets a work be exactly itself every time",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0006:recorded#4",
+          "text": "the vinyl revival shows listeners voting for the crafted object as well as the sound.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0007",
+      "pole": "popular",
+      "source": "melody and immediacy are not failures of sophistication — a chorus millions can carry is a technical achievement; the charts are a real, if rough, instrument for measuring what music does at scale; popular song is the folk music of the present, and dismissing it wholesale dismisses most people's actual musical lives; holders judge hits one by one rather than by category.",
+      "reasonList": [
+        {
+          "id": "R:xae0007:popular#1",
+          "text": "melody and immediacy are not failures of sophistication — a chorus millions can carry is a technical achievement",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0007:popular#2",
+          "text": "the charts are a real, if rough, instrument for measuring what music does at scale",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0007:popular#3",
+          "text": "popular song is the folk music of the present, and dismissing it wholesale dismisses most people's actual musical lives",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0007:popular#4",
+          "text": "holders judge hits one by one rather than by category.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0007",
+      "pole": "art",
+      "source": "innovation and difficulty are where music renews itself, and the edge is uncomfortable by definition; holders accept a high failure rate as the cost of the successes that later become everyone's vocabulary; art music — from free jazz to experimental electronics — treats listening as an active, stretching act; today's provocation is regularly tomorrow's mainstream technique.",
+      "reasonList": [
+        {
+          "id": "R:xae0007:art#1",
+          "text": "innovation and difficulty are where music renews itself, and the edge is uncomfortable by definition",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0007:art#2",
+          "text": "holders accept a high failure rate as the cost of the successes that later become everyone's vocabulary",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0007:art#3",
+          "text": "art music — from free jazz to experimental electronics — treats listening as an active, stretching act",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0007:art#4",
+          "text": "today's provocation is regularly tomorrow's mainstream technique.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0007",
+      "pole": "classical",
+      "source": "the canon offers the deepest formal architecture music has built, performed at a standard no other genre attempts; it is a library that rewards a lifetime, where a single symphony can sustain decades of rehearing; holders value the discipline of interpretation — new performances of old scores as a living practice; its instruments and halls preserve kinds of sound no other tradition maintains.",
+      "reasonList": [
+        {
+          "id": "R:xae0007:classical#1",
+          "text": "the canon offers the deepest formal architecture music has built, performed at a standard no other genre attempts",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0007:classical#2",
+          "text": "it is a library that rewards a lifetime, where a single symphony can sustain decades of rehearing",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0007:classical#3",
+          "text": "holders value the discipline of interpretation — new performances of old scores as a living practice",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0007:classical#4",
+          "text": "its instruments and halls preserve kinds of sound no other tradition maintains.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0037",
+      "pole": "disciplined-mastery",
+      "source": "years of technique are what let a performer say exactly what they mean, so the virtuoso's freedom is earned rather than lucky; amateur immediacy is usually a smaller vocabulary mistaken for honesty; mastery makes difficulty invisible and puts all the attention on expression; holders hear in great technique a moral quality — respect for the music and the listener.",
+      "reasonList": [
+        {
+          "id": "R:xae0037:disciplined-mastery#1",
+          "text": "years of technique are what let a performer say exactly what they mean, so the virtuoso's freedom is earned rather than lucky",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0037:disciplined-mastery#2",
+          "text": "amateur immediacy is usually a smaller vocabulary mistaken for honesty",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0037:disciplined-mastery#3",
+          "text": "mastery makes difficulty invisible and puts all the attention on expression",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0037:disciplined-mastery#4",
+          "text": "holders hear in great technique a moral quality — respect for the music and the listener.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0037",
+      "pole": "outsider-raw-authenticity",
+      "source": "the trembling, untrained take can carry a feeling that polish sands away, as punk and outsider art discovered; having no technique to hide behind forces a performer into directness; rawness records urgency — the sound of someone who needed to make this now; holders prize the crack in the voice as evidence a person, not a process, is present.",
+      "reasonList": [
+        {
+          "id": "R:xae0037:outsider-raw-authenticity#1",
+          "text": "the trembling, untrained take can carry a feeling that polish sands away, as punk and outsider art discovered",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0037:outsider-raw-authenticity#2",
+          "text": "having no technique to hide behind forces a performer into directness",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0037:outsider-raw-authenticity#3",
+          "text": "rawness records urgency — the sound of someone who needed to make this now",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0037:outsider-raw-authenticity#4",
+          "text": "holders prize the crack in the voice as evidence a person, not a process, is present.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0008",
+      "pole": "genre",
+      "source": "plot-driven fiction honours the reader's oldest contract — something happens, stakes rise, pages turn; momentum is not a low ambition but the engine that carried storytelling from the epic to the thriller; genre's conventions are instruments, and masters from Christie to le Carré played them superbly; holders resist a hierarchy that mistakes slowness for depth.",
+      "reasonList": [
+        {
+          "id": "R:xae0008:genre#1",
+          "text": "plot-driven fiction honours the reader's oldest contract — something happens, stakes rise, pages turn",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0008:genre#2",
+          "text": "momentum is not a low ambition but the engine that carried storytelling from the epic to the thriller",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0008:genre#3",
+          "text": "genre's conventions are instruments, and masters from Christie to le Carré played them superbly",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0008:genre#4",
+          "text": "holders resist a hierarchy that mistakes slowness for depth.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0008",
+      "pole": "literary-genre",
+      "source": "genre's engines with literary craft — Le Guin, Chandler, the best of crime and science fiction; the hybrid refutes the shelf it is filed on by succeeding at both contracts at once; holders value the proof that a propulsive plot and a serious sentence are not enemies; it is where much of the most alive contemporary writing actually happens.",
+      "reasonList": [
+        {
+          "id": "R:xae0008:literary-genre#1",
+          "text": "genre's engines with literary craft — Le Guin, Chandler, the best of crime and science fiction",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0008:literary-genre#2",
+          "text": "the hybrid refutes the shelf it is filed on by succeeding at both contracts at once",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0008:literary-genre#3",
+          "text": "holders value the proof that a propulsive plot and a serious sentence are not enemies",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0008:literary-genre#4",
+          "text": "it is where much of the most alive contemporary writing actually happens.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0008",
+      "pole": "literary",
+      "source": "character-driven, sentence-first fiction treats consciousness itself as the event; holders prize the paragraph that changes how a room, a marriage or a grief is seen; literary fiction's instruments — voice, free indirect style, structural daring — do things no plot summary survives; its slowness is attention, and attention is its ethic.",
+      "reasonList": [
+        {
+          "id": "R:xae0008:literary#1",
+          "text": "character-driven, sentence-first fiction treats consciousness itself as the event",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0008:literary#2",
+          "text": "holders prize the paragraph that changes how a room, a marriage or a grief is seen",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0008:literary#3",
+          "text": "literary fiction's instruments — voice, free indirect style, structural daring — do things no plot summary survives",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0008:literary#4",
+          "text": "its slowness is attention, and attention is its ethic.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0009",
+      "pole": "plot",
+      "source": "what happens is the story — character is revealed by action under pressure, not by description; a plot that grips is the author's first duty to the reader's hours; Aristotle put plot first among tragedy's elements, and the ranking still organises most loved stories; holders reread plotted works for the pleasure of the machine working.",
+      "reasonList": [
+        {
+          "id": "R:xae0009:plot#1",
+          "text": "what happens is the story — character is revealed by action under pressure, not by description",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0009:plot#2",
+          "text": "a plot that grips is the author's first duty to the reader's hours",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0009:plot#3",
+          "text": "Aristotle put plot first among tragedy's elements, and the ranking still organises most loved stories",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0009:plot#4",
+          "text": "holders reread plotted works for the pleasure of the machine working.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0009",
+      "pole": "plot-through-character",
+      "source": "events matter because of who they strike, and character is proven by what events force; the holder wants the causal chain and the face it changes, each deepening the other; this is the settlement most durable stories actually reach, whatever their manifestos say; it refuses the false choice between caring what happens and caring to whom.",
+      "reasonList": [
+        {
+          "id": "R:xae0009:plot-through-character#1",
+          "text": "events matter because of who they strike, and character is proven by what events force",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0009:plot-through-character#2",
+          "text": "the holder wants the causal chain and the face it changes, each deepening the other",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0009:plot-through-character#3",
+          "text": "this is the settlement most durable stories actually reach, whatever their manifestos say",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0009:plot-through-character#4",
+          "text": "it refuses the false choice between caring what happens and caring to whom.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0009",
+      "pole": "character",
+      "source": "who it happens to is the story — plot is the pretext that lets a consciousness be watched closely; holders reread for company, not for outcomes, and fictional people become real presences in a life; a great character outlives their plot in quotation, imitation and argument; interiority is fiction's unique gift among the arts.",
+      "reasonList": [
+        {
+          "id": "R:xae0009:character#1",
+          "text": "who it happens to is the story — plot is the pretext that lets a consciousness be watched closely",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0009:character#2",
+          "text": "holders reread for company, not for outcomes",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0009:character#3",
+          "text": "fictional people become real presences in a life",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0009:character#4",
+          "text": "a great character outlives their plot in quotation, imitation and argument",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0009:character#5",
+          "text": "interiority is fiction's unique gift among the arts.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0010",
+      "pole": "film",
+      "source": "the screen shows — faces, places, simultaneity — in a grammar of cut and close-up refined over a century; some stories exist fully only when seen and heard, carried by an actor's timing no prose can notate; film is the communal story-form of the age, watched together and argued about at scale; its industrial reach is itself evidence of the form's power.",
+      "reasonList": [
+        {
+          "id": "R:xae0010:film#1",
+          "text": "the screen shows — faces, places, simultaneity — in a grammar of cut and close-up refined over a century",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0010:film#2",
+          "text": "some stories exist fully only when seen and heard, carried by an actor's timing no prose can notate",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0010:film#3",
+          "text": "film is the communal story-form of the age, watched together and argued about at scale",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0010:film#4",
+          "text": "its industrial reach is itself evidence of the form's power.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0010",
+      "pole": "literature",
+      "source": "the page alone enters a mind from inside, in the character's own unspoken voice; prose's instruments — free indirect style, the unreliable narrator — have no screen equivalents; the reader's imagination casts and lights every scene, making each reading a co-production; holders value the privacy and pace of reading, an encounter no schedule interrupts.",
+      "reasonList": [
+        {
+          "id": "R:xae0010:literature#1",
+          "text": "the page alone enters a mind from inside, in the character's own unspoken voice",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0010:literature#2",
+          "text": "prose's instruments — free indirect style, the unreliable narrator — have no screen equivalents",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0010:literature#3",
+          "text": "the reader's imagination casts and lights every scene, making each reading a co-production",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0010:literature#4",
+          "text": "holders value the privacy and pace of reading, an encounter no schedule interrupts.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0040",
+      "pole": "tight-narrative-engine",
+      "source": "causality, setup and payoff respect the audience's time and create the momentum that makes an ending land; looseness is usually not freedom but unfinished work wearing freedom's clothes; a tight engine generates suspense, surprise and the deep satisfaction of a pattern completing; holders feel cheated, rightly, when a story spends attention it never repays.",
+      "reasonList": [
+        {
+          "id": "R:xae0040:tight-narrative-engine#1",
+          "text": "causality, setup and payoff respect the audience's time and create the momentum that makes an ending land",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0040:tight-narrative-engine#2",
+          "text": "looseness is usually not freedom but unfinished work wearing freedom's clothes",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0040:tight-narrative-engine#3",
+          "text": "a tight engine generates suspense, surprise and the deep satisfaction of a pattern completing",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0040:tight-narrative-engine#4",
+          "text": "holders feel cheated, rightly, when a story spends attention it never repays.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0040",
+      "pole": "lingering-mood-drift",
+      "source": "life rarely resolves into three acts, and the drifting work — Tarkovsky, slow cinema, the plotless novel — is truer to memory's texture; atmosphere is not decoration but information about how a place and a mind feel from inside; holders stay for the weather of a work and resent being hurried through it; some experiences can only be inhabited, not summarised.",
+      "reasonList": [
+        {
+          "id": "R:xae0040:lingering-mood-drift#1",
+          "text": "life rarely resolves into three acts, and the drifting work — Tarkovsky, slow cinema, the plotless novel — is truer to memory's texture",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0040:lingering-mood-drift#2",
+          "text": "atmosphere is not decoration but information about how a place and a mind feel from inside",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0040:lingering-mood-drift#3",
+          "text": "holders stay for the weather of a work and resent being hurried through it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0040:lingering-mood-drift#4",
+          "text": "some experiences can only be inhabited, not summarised.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0041",
+      "pole": "haunting-open-ending",
+      "source": "an unanswered ending keeps working in the audience for years, recruiting their imagination as a collaborator; the refusal to settle can be a fidelity to material whose real difficulty has no tidy resolution; open endings trust the audience, where closed ones can patronise it; holders carry such endings like unfinished conversations with the dead — deliberately.",
+      "reasonList": [
+        {
+          "id": "R:xae0041:haunting-open-ending#1",
+          "text": "an unanswered ending keeps working in the audience for years, recruiting their imagination as a collaborator",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0041:haunting-open-ending#2",
+          "text": "the refusal to settle can be a fidelity to material whose real difficulty has no tidy resolution",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0041:haunting-open-ending#3",
+          "text": "open endings trust the audience, where closed ones can patronise it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0041:haunting-open-ending#4",
+          "text": "holders carry such endings like unfinished conversations with the dead — deliberately.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0041",
+      "pole": "earned-cathartic-closure",
+      "source": "completing the arc gives everything before it weight — Aristotle's catharsis is an engineering specification as much as a feeling; closure is not comfort but justice to the setup, the kept promise of the first act; a true ending retrospectively organises the whole work in memory; holders distrust openness that is merely the author leaving early.",
+      "reasonList": [
+        {
+          "id": "R:xae0041:earned-cathartic-closure#1",
+          "text": "completing the arc gives everything before it weight — Aristotle's catharsis is an engineering specification as much as a feeling",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0041:earned-cathartic-closure#2",
+          "text": "closure is not comfort but justice to the setup, the kept promise of the first act",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0041:earned-cathartic-closure#3",
+          "text": "a true ending retrospectively organises the whole work in memory",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0041:earned-cathartic-closure#4",
+          "text": "holders distrust openness that is merely the author leaving early.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0042",
+      "pole": "psychological-realism",
+      "source": "minute fidelity to ordinary rooms and marriages reveals drama enough for any lifetime; the realist holds that inventing worlds is often an escape from looking at this one; realism's discipline — getting the known world exactly right — is the hardest to fake; its revelations are usable, changing how holders see their own kitchens and kin.",
+      "reasonList": [
+        {
+          "id": "R:xae0042:psychological-realism#1",
+          "text": "minute fidelity to ordinary rooms and marriages reveals drama enough for any lifetime",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0042:psychological-realism#2",
+          "text": "the realist holds that inventing worlds is often an escape from looking at this one",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0042:psychological-realism#3",
+          "text": "realism's discipline — getting the known world exactly right — is the hardest to fake",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0042:psychological-realism#4",
+          "text": "its revelations are usable, changing how holders see their own kitchens and kin.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0042",
+      "pole": "mythic-speculative-worlds",
+      "source": "estrangement is a lens — remove the familiar and human nature can be tested at extremes the drawing room never reaches; myth and speculative fiction carry the oldest stories and the newest questions in the same form; invented worlds let a culture argue about itself at a safe and clarifying distance; holders prize the wonder itself as a serious aesthetic good.",
+      "reasonList": [
+        {
+          "id": "R:xae0042:mythic-speculative-worlds#1",
+          "text": "estrangement is a lens — remove the familiar and human nature can be tested at extremes the drawing room never reaches",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0042:mythic-speculative-worlds#2",
+          "text": "myth and speculative fiction carry the oldest stories and the newest questions in the same form",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0042:mythic-speculative-worlds#3",
+          "text": "invented worlds let a culture argue about itself at a safe and clarifying distance",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0042:mythic-speculative-worlds#4",
+          "text": "holders prize the wonder itself as a serious aesthetic good.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0049",
+      "pole": "catharsis",
+      "source": "Aristotle's account still organises the experience — pity and fear, raised and purged by another's fall, leave the audience clarified rather than merely upset; the purge is communal, a city practising its emotions together; holders value tragedy's usefulness, its claim to leave people better able to bear their own losses; the model explains why painful art is sought, not endured.",
+      "reasonList": [
+        {
+          "id": "R:xae0049:catharsis#1",
+          "text": "Aristotle's account still organises the experience — pity and fear, raised and purged by another's fall, leave the audience clarified rather than merely upset",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0049:catharsis#2",
+          "text": "the purge is communal, a city practising its emotions together",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0049:catharsis#3",
+          "text": "holders value tragedy's usefulness, its claim to leave people better able to bear their own losses",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0049:catharsis#4",
+          "text": "the model explains why painful art is sought, not endured.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0049",
+      "pole": "affirmation",
+      "source": "the Nietzschean answer holds that tragedy does not wash terror away but affirms life with the terror in it; the Dionysian yes is sterner and, for holders, truer than purgation; affirmation explains tragedy's joy — the strange exhilaration audiences feel at the worst material; it refuses consolation while refusing despair.",
+      "reasonList": [
+        {
+          "id": "R:xae0049:affirmation#1",
+          "text": "the Nietzschean answer holds that tragedy does not wash terror away but affirms life with the terror in it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0049:affirmation#2",
+          "text": "the Dionysian yes is sterner and, for holders, truer than purgation",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0049:affirmation#3",
+          "text": "affirmation explains tragedy's joy — the strange exhilaration audiences feel at the worst material",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0049:affirmation#4",
+          "text": "it refuses consolation while refusing despair.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0049",
+      "pole": "impossible-now",
+      "source": "tragedy needs a shared order and a figure who can fall from it, and a fragmented age supplies neither, as Arthur Miller's problem shows from the other side; what remains is pathos, which the holder refuses to promote to tragedy's rank; the death of the form is itself a diagnosis of the culture's lost common world; holders would rather mourn tragedy honestly than counterfeit it.",
+      "reasonList": [
+        {
+          "id": "R:xae0049:impossible-now#1",
+          "text": "tragedy needs a shared order and a figure who can fall from it, and a fragmented age supplies neither, as Arthur Miller's problem shows from the other side",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0049:impossible-now#2",
+          "text": "what remains is pathos, which the holder refuses to promote to tragedy's rank",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0049:impossible-now#3",
+          "text": "the death of the form is itself a diagnosis of the culture's lost common world",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0049:impossible-now#4",
+          "text": "holders would rather mourn tragedy honestly than counterfeit it.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0050",
+      "pole": "superiority",
+      "source": "Hobbes's sudden glory names something real — laughter at the butt's expense is most of comedy's actual fuel; the roast, the pratfall and the satire are not gentler things in disguise; superiority laughter polices norms, punctures pretension and bonds the in-group; holders refuse the embarrassment that edits this out of the theory.",
+      "reasonList": [
+        {
+          "id": "R:xae0050:superiority#1",
+          "text": "Hobbes's sudden glory names something real — laughter at the butt's expense is most of comedy's actual fuel",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0050:superiority#2",
+          "text": "the roast, the pratfall and the satire are not gentler things in disguise",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0050:superiority#3",
+          "text": "superiority laughter polices norms, punctures pretension and bonds the in-group",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0050:superiority#4",
+          "text": "holders refuse the embarrassment that edits this out of the theory.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0050",
+      "pole": "incongruity",
+      "source": "Kant's strained expectation dissolving into nothing — the laugh is the pattern breaking; incongruity explains wordplay, absurdity and the non sequitur, which superiority cannot reach; it treats comedy as a cognitive pleasure, the mind enjoying its own surprise; holders prize its neutrality — it works for jokes with no victim at all.",
+      "reasonList": [
+        {
+          "id": "R:xae0050:incongruity#1",
+          "text": "Kant's strained expectation dissolving into nothing — the laugh is the pattern breaking",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0050:incongruity#2",
+          "text": "incongruity explains wordplay, absurdity and the non sequitur, which superiority cannot reach",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0050:incongruity#3",
+          "text": "it treats comedy as a cognitive pleasure, the mind enjoying its own surprise",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0050:incongruity#4",
+          "text": "holders prize its neutrality — it works for jokes with no victim at all.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0050",
+      "pole": "relief",
+      "source": "Freud's economy holds that laughter discharges tension civilisation made us store — the forbidden, the anxious, the grieving all exit by this door; the theory explains comedy's unmistakable bodily release and its clustering around taboos; gallows humour is its standing evidence, found wherever people are under real pressure; holders value relief for taking laughter's physiology seriously.",
+      "reasonList": [
+        {
+          "id": "R:xae0050:relief#1",
+          "text": "Freud's economy holds that laughter discharges tension civilisation made us store — the forbidden, the anxious, the grieving all exit by this door",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0050:relief#2",
+          "text": "the theory explains comedy's unmistakable bodily release and its clustering around taboos",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0050:relief#3",
+          "text": "gallows humour is its standing evidence, found wherever people are under real pressure",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0050:relief#4",
+          "text": "holders value relief for taking laughter's physiology seriously.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0011",
+      "pole": "natural",
+      "source": "unaugmented, as you are, prizes the face's own history over a corrected version of it; holders distrust an industry whose profits grow with dissatisfaction, and read the natural standard as resistance; there is a discipline and self-acceptance in refusing the escalating baseline; the natural look also ages honestly, never expiring into last decade's procedure.",
+      "reasonList": [
+        {
+          "id": "R:xae0011:natural#1",
+          "text": "unaugmented, as you are, prizes the face's own history over a corrected version of it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0011:natural#2",
+          "text": "holders distrust an industry whose profits grow with dissatisfaction, and read the natural standard as resistance",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0011:natural#3",
+          "text": "there is a discipline and self-acceptance in refusing the escalating baseline",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0011:natural#4",
+          "text": "the natural look also ages honestly, never expiring into last decade's procedure.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0011",
+      "pole": "subtly-enhanced",
+      "source": "a light touch — enhancement noticed only up close — is grooming as courtesy to the eye; it is continuous with dress and cleanliness rather than with surgery, a matter of degree the holder can defend; subtlety respects both the wish to present well and the wish not to be defined by presenting; holders value the skill of knowing where the line of enough runs.",
+      "reasonList": [
+        {
+          "id": "R:xae0011:subtly-enhanced#1",
+          "text": "a light touch — enhancement noticed only up close — is grooming as courtesy to the eye",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0011:subtly-enhanced#2",
+          "text": "it is continuous with dress and cleanliness rather than with surgery, a matter of degree the holder can defend",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0011:subtly-enhanced#3",
+          "text": "subtlety respects both the wish to present well and the wish not to be defined by presenting",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0011:subtly-enhanced#4",
+          "text": "holders value the skill of knowing where the line of enough runs.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0011",
+      "pole": "enhanced",
+      "source": "makeup, grooming and procedures are arts of self-presentation with honourable histories in every culture; the holder claims the face as a canvas and a choice, not a confession of insecurity; enhancement can be play, craft, theatre and self-invention at once; the scale of the beauty economy shows how widely the wish to adorn is shared.",
+      "reasonList": [
+        {
+          "id": "R:xae0011:enhanced#1",
+          "text": "makeup, grooming and procedures are arts of self-presentation with honourable histories in every culture",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0011:enhanced#2",
+          "text": "the holder claims the face as a canvas and a choice, not a confession of insecurity",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0011:enhanced#3",
+          "text": "enhancement can be play, craft, theatre and self-invention at once",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0011:enhanced#4",
+          "text": "the scale of the beauty economy shows how widely the wish to adorn is shared.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0012",
+      "pole": "minimal",
+      "source": "understated dress trusts proportion, fabric and fit over display; a single perfect garment can be louder than a rack of statements; minimal style is portable across decades, rarely dating the way statements date; holders enjoy the discipline of a wardrobe where everything earns its place.",
+      "reasonList": [
+        {
+          "id": "R:xae0012:minimal#1",
+          "text": "understated dress trusts proportion, fabric and fit over display",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0012:minimal#2",
+          "text": "a single perfect garment can be louder than a rack of statements",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0012:minimal#3",
+          "text": "minimal style is portable across decades, rarely dating the way statements date",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0012:minimal#4",
+          "text": "holders enjoy the discipline of a wardrobe where everything earns its place.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0012",
+      "pole": "edited-boldness",
+      "source": "bold choices, few of them — one statement piece carried by quiet surroundings; editing, not timidity, is the skill, and it is harder than either restraint or abundance; the single accent gains force from everything withheld around it; holders prize the judgment that knows which one thing the outfit is about.",
+      "reasonList": [
+        {
+          "id": "R:xae0012:edited-boldness#1",
+          "text": "bold choices, few of them — one statement piece carried by quiet surroundings",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0012:edited-boldness#2",
+          "text": "editing, not timidity, is the skill, and it is harder than either restraint or abundance",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0012:edited-boldness#3",
+          "text": "the single accent gains force from everything withheld around it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0012:edited-boldness#4",
+          "text": "holders prize the judgment that knows which one thing the outfit is about.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0012",
+      "pole": "maximal",
+      "source": "more, worn with nerve — pattern on pattern, ornament as joy; maximalist holders hold that restraint is one taste, not a commandment; abundance dressed well is generosity to the eye, a refusal to apologise for appetite; it carries folk, festive and queer traditions of dress that minimalism cannot speak for.",
+      "reasonList": [
+        {
+          "id": "R:xae0012:maximal#1",
+          "text": "more, worn with nerve — pattern on pattern, ornament as joy",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0012:maximal#2",
+          "text": "maximalist holders hold that restraint is one taste, not a commandment",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0012:maximal#3",
+          "text": "abundance dressed well is generosity to the eye, a refusal to apologise for appetite",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0012:maximal#4",
+          "text": "it carries folk, festive and queer traditions of dress that minimalism cannot speak for.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0013",
+      "pole": "self-expression",
+      "source": "clothing is the most public text a person publishes daily, and the holder writes theirs deliberately; dress can say what introductions cannot — allegiance, irony, desire, refusal; self-expression through dress is available at almost any budget, which makes it a democratic art; holders accept misreading as the price of saying anything at all.",
+      "reasonList": [
+        {
+          "id": "R:xae0013:self-expression#1",
+          "text": "clothing is the most public text a person publishes daily, and the holder writes theirs deliberately",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0013:self-expression#2",
+          "text": "dress can say what introductions cannot — allegiance, irony, desire, refusal",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0013:self-expression#3",
+          "text": "self-expression through dress is available at almost any budget, which makes it a democratic art",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0013:self-expression#4",
+          "text": "holders accept misreading as the price of saying anything at all.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0013",
+      "pole": "coded-expression",
+      "source": "expression inside a group's code — the subculture uniform, the professional's signals — values fluency over originality; saying oneself in a language others actually read is a social art, not a compromise; codes let strangers recognise kin at a glance, a function pure self-expression cannot perform; holders enjoy the double register — invisible to outsiders, exact to initiates.",
+      "reasonList": [
+        {
+          "id": "R:xae0013:coded-expression#1",
+          "text": "expression inside a group's code — the subculture uniform, the professional's signals — values fluency over originality",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0013:coded-expression#2",
+          "text": "saying oneself in a language others actually read is a social art, not a compromise",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0013:coded-expression#3",
+          "text": "codes let strangers recognise kin at a glance, a function pure self-expression cannot perform",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0013:coded-expression#4",
+          "text": "holders enjoy the double register — invisible to outsiders, exact to initiates.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0013",
+      "pole": "conformity",
+      "source": "dress to belong is not cowardice — uniforms and norms spare everyone a daily negotiation; fitting in is a social kindness as well as a shelter, easing the wearer's and the viewer's day alike; conformity can be a deliberate gift to an occasion, a workplace or a family photograph; holders distrust the romance of standing out as itself a fashion.",
+      "reasonList": [
+        {
+          "id": "R:xae0013:conformity#1",
+          "text": "dress to belong is not cowardice — uniforms and norms spare everyone a daily negotiation",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0013:conformity#2",
+          "text": "fitting in is a social kindness as well as a shelter, easing the wearer's and the viewer's day alike",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0013:conformity#3",
+          "text": "conformity can be a deliberate gift to an occasion, a workplace or a family photograph",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0013:conformity#4",
+          "text": "holders distrust the romance of standing out as itself a fashion.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0014",
+      "pole": "modern",
+      "source": "glass, steel and open plan answer honestly to modern materials and modern life; ornament applied to a frame it does not express is, for the modernist holder, a lie in stone; modern buildings admit light, air and flexible use in ways traditional plans cannot; holders value the courage of building for one's own century.",
+      "reasonList": [
+        {
+          "id": "R:xae0014:modern#1",
+          "text": "glass, steel and open plan answer honestly to modern materials and modern life",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0014:modern#2",
+          "text": "ornament applied to a frame it does not express is, for the modernist holder, a lie in stone",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0014:modern#3",
+          "text": "modern buildings admit light, air and flexible use in ways traditional plans cannot",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0014:modern#4",
+          "text": "holders value the courage of building for one's own century.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0014",
+      "pole": "transitional",
+      "source": "traditional forms in modern materials and lines seek the old proportions' human scale without the pastiche; the holder judges buildings one by one rather than by camp; most successful vernacular building in every age was transitional in exactly this sense; it refuses the idea that honesty requires amnesia.",
+      "reasonList": [
+        {
+          "id": "R:xae0014:transitional#1",
+          "text": "traditional forms in modern materials and lines seek the old proportions' human scale without the pastiche",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0014:transitional#2",
+          "text": "the holder judges buildings one by one rather than by camp",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0014:transitional#3",
+          "text": "most successful vernacular building in every age was transitional in exactly this sense",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0014:transitional#4",
+          "text": "it refuses the idea that honesty requires amnesia.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0014",
+      "pole": "traditional",
+      "source": "stone, arch and ornament carry meanings modernism discarded at real cost — craft, memory, civic dignity; the traditionalist reads a classical facade as a sentence in a language the city once spoke fluently; traditional forms have been tested by centuries of weather and use; holders value buildings that join a conversation older than their architect.",
+      "reasonList": [
+        {
+          "id": "R:xae0014:traditional#1",
+          "text": "stone, arch and ornament carry meanings modernism discarded at real cost — craft, memory, civic dignity",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0014:traditional#2",
+          "text": "the traditionalist reads a classical facade as a sentence in a language the city once spoke fluently",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0014:traditional#3",
+          "text": "traditional forms have been tested by centuries of weather and use",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0014:traditional#4",
+          "text": "holders value buildings that join a conversation older than their architect.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0015",
+      "pole": "minimal",
+      "source": "sparse rooms rest the eye and expose proportion and light, the room's real architecture; the holder keeps few things so that each is chosen and each can be seen; minimal interiors are easier to keep, to move and to think in; holders experience the empty surface as calm, not lack.",
+      "reasonList": [
+        {
+          "id": "R:xae0015:minimal#1",
+          "text": "sparse rooms rest the eye and expose proportion and light, the room's real architecture",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0015:minimal#2",
+          "text": "the holder keeps few things so that each is chosen and each can be seen",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0015:minimal#3",
+          "text": "minimal interiors are easier to keep, to move and to think in",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0015:minimal#4",
+          "text": "holders experience the empty surface as calm, not lack.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0015",
+      "pole": "warm-minimal",
+      "source": "few things, warmly chosen — wood, wool, one painting, books enough; the holder wants minimalism's air with a pulse in it; warmth here is material and colour, not quantity, so the discipline survives intact; it is the settlement most minimalists actually live in once winter comes.",
+      "reasonList": [
+        {
+          "id": "R:xae0015:warm-minimal#1",
+          "text": "few things, warmly chosen — wood, wool, one painting, books enough",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0015:warm-minimal#2",
+          "text": "the holder wants minimalism's air with a pulse in it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0015:warm-minimal#3",
+          "text": "warmth here is material and colour, not quantity, so the discipline survives intact",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0015:warm-minimal#4",
+          "text": "it is the settlement most minimalists actually live in once winter comes.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0015",
+      "pole": "cozy",
+      "source": "layered rooms hold a life visibly — textiles, shelves, inherited objects with their stories attached; the cozy holder finds minimal rooms not calm but withholding; a cozy room invites staying, touching and gathering in a way a gallery room forbids; its abundance is hospitality made visible.",
+      "reasonList": [
+        {
+          "id": "R:xae0015:cozy#1",
+          "text": "layered rooms hold a life visibly — textiles, shelves, inherited objects with their stories attached",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0015:cozy#2",
+          "text": "the cozy holder finds minimal rooms not calm but withholding",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0015:cozy#3",
+          "text": "a cozy room invites staying, touching and gathering in a way a gallery room forbids",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0015:cozy#4",
+          "text": "its abundance is hospitality made visible.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0016",
+      "pole": "urban",
+      "source": "the skyline is humanity's collective artwork — density, light and ambition stacked into a single view; urban holders find in great streets the sublime the romantics found in Alps; the city concentrates encounter, culture and chance as no wilderness can; its beauty is the beauty of cooperation made visible.",
+      "reasonList": [
+        {
+          "id": "R:xae0016:urban#1",
+          "text": "the skyline is humanity's collective artwork — density, light and ambition stacked into a single view",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0016:urban#2",
+          "text": "urban holders find in great streets the sublime the romantics found in Alps",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0016:urban#3",
+          "text": "the city concentrates encounter, culture and chance as no wilderness can",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0016:urban#4",
+          "text": "its beauty is the beauty of cooperation made visible.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0016",
+      "pole": "natural",
+      "source": "wilderness answers something no artefact reaches — scale without intention, beauty without an author; holders return from it recalibrated about what matters and how small most worries are; natural landscape is the original aesthetic experience, older than every gallery; its indifference is part of its dignity — it was not made for us.",
+      "reasonList": [
+        {
+          "id": "R:xae0016:natural#1",
+          "text": "wilderness answers something no artefact reaches — scale without intention, beauty without an author",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0016:natural#2",
+          "text": "holders return from it recalibrated about what matters and how small most worries are",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0016:natural#3",
+          "text": "natural landscape is the original aesthetic experience, older than every gallery",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0016:natural#4",
+          "text": "its indifference is part of its dignity — it was not made for us.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0017",
+      "pole": "high",
+      "source": "the canon and the curriculum are not conspiracies but accumulations — works that kept being chosen by generation after generation; the holder's pilgrimage to the great collections is a real form of devotion, rewarded in kind; high culture preserves difficulties and depths that markets alone would let lapse; the great museums' crowds testify that the consecrated still consecrates.",
+      "reasonList": [
+        {
+          "id": "R:xae0017:high#1",
+          "text": "the canon and the curriculum are not conspiracies but accumulations — works that kept being chosen by generation after generation",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0017:high#2",
+          "text": "the holder's pilgrimage to the great collections is a real form of devotion, rewarded in kind",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0017:high#3",
+          "text": "high culture preserves difficulties and depths that markets alone would let lapse",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0017:high#4",
+          "text": "the great museums' crowds testify that the consecrated still consecrates.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0017",
+      "pole": "popular",
+      "source": "the widely loved is data about what art does for people at scale, and no theory of taste may ignore its own largest dataset; holders distrust any taste that cannot explain why millions are moved, only that they should not be; popular culture is where most people's aesthetic education actually happens; its best work — a perfect pop song, a great blockbuster — is excellent by any standard that is not rigged in advance.",
+      "reasonList": [
+        {
+          "id": "R:xae0017:popular#1",
+          "text": "the widely loved is data about what art does for people at scale, and no theory of taste may ignore its own largest dataset",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0017:popular#2",
+          "text": "holders distrust any taste that cannot explain why millions are moved, only that they should not be",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0017:popular#3",
+          "text": "popular culture is where most people's aesthetic education actually happens",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0017:popular#4",
+          "text": "its best work — a perfect pop song, a great blockbuster — is excellent by any standard that is not rigged in advance.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0017",
+      "pole": "low",
+      "source": "the gutter has its own classics — pulp, exploitation, the guilty pleasure that is only guilty at dinner parties; low culture keeps an energy, honesty and freedom from improvement that consecrated work often loses; it speaks for appetites the canon pretends people do not have; holders prize its speed and shamelessness as real aesthetic values.",
+      "reasonList": [
+        {
+          "id": "R:xae0017:low#1",
+          "text": "the gutter has its own classics — pulp, exploitation, the guilty pleasure that is only guilty at dinner parties",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0017:low#2",
+          "text": "low culture keeps an energy, honesty and freedom from improvement that consecrated work often loses",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0017:low#3",
+          "text": "it speaks for appetites the canon pretends people do not have",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0017:low#4",
+          "text": "holders prize its speed and shamelessness as real aesthetic values.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0018",
+      "pole": "trust-the-canon",
+      "source": "the canon is the distilled judgment of better-trained eyes across centuries; a beginner's gut disagreeing with it is information about the beginner, and the holder defers accordingly; deference is how every other discipline is learned, and taste should not pretend to be the exception; the canon's survival through hostile centuries is evidence no single lifetime can replicate.",
+      "reasonList": [
+        {
+          "id": "R:xae0018:trust-the-canon#1",
+          "text": "the canon is the distilled judgment of better-trained eyes across centuries",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0018:trust-the-canon#2",
+          "text": "a beginner's gut disagreeing with it is information about the beginner, and the holder defers accordingly",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0018:trust-the-canon#3",
+          "text": "deference is how every other discipline is learned, and taste should not pretend to be the exception",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0018:trust-the-canon#4",
+          "text": "the canon's survival through hostile centuries is evidence no single lifetime can replicate.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0018",
+      "pole": "canon-as-counsel",
+      "source": "the canon advises and the gut decides, each correcting the other — deference without obedience, independence without arrogance; this is where the mainstream of serious taste actually lives, whatever its slogans; counsel can be weighed, which obedience and dismissal both refuse to do; holders value the discipline of stating why they depart from counsel when they do.",
+      "reasonList": [
+        {
+          "id": "R:xae0018:canon-as-counsel#1",
+          "text": "the canon advises and the gut decides, each correcting the other — deference without obedience, independence without arrogance",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0018:canon-as-counsel#2",
+          "text": "this is where the mainstream of serious taste actually lives, whatever its slogans",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0018:canon-as-counsel#3",
+          "text": "counsel can be weighed, which obedience and dismissal both refuse to do",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0018:canon-as-counsel#4",
+          "text": "holders value the discipline of stating why they depart from counsel when they do.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0018",
+      "pole": "trust-your-own-taste",
+      "source": "no one else has your nervous system or your history, so no one else can have your responses; a taste that is not finally one's own is a uniform, however distinguished the regiment; the holder accepts being wrong in their own way over being right in someone else's; every canon was built by people who once trusted a gut against the counsel of their day.",
+      "reasonList": [
+        {
+          "id": "R:xae0018:trust-your-own-taste#1",
+          "text": "no one else has your nervous system or your history, so no one else can have your responses",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0018:trust-your-own-taste#2",
+          "text": "a taste that is not finally one's own is a uniform, however distinguished the regiment",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0018:trust-your-own-taste#3",
+          "text": "the holder accepts being wrong in their own way over being right in someone else's",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0018:trust-your-own-taste#4",
+          "text": "every canon was built by people who once trusted a gut against the counsel of their day.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0019",
+      "pole": "minimalism",
+      "source": "less is more — subtraction reveals structure, in rooms, sentences, plates and playlists alike; the holder applies one dial everywhere and trusts its consistency; minimalism is an ethic as well as a look, refusing waste and distraction together; what remains after honest subtraction has earned its place.",
+      "reasonList": [
+        {
+          "id": "R:xae0019:minimalism#1",
+          "text": "less is more — subtraction reveals structure, in rooms, sentences, plates and playlists alike",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0019:minimalism#2",
+          "text": "the holder applies one dial everywhere and trusts its consistency",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0019:minimalism#3",
+          "text": "minimalism is an ethic as well as a look, refusing waste and distraction together",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0019:minimalism#4",
+          "text": "what remains after honest subtraction has earned its place.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0019",
+      "pole": "curated-plenty",
+      "source": "plenty with every piece chosen — abundance under editorship; the holder rejects the idea that virtue lies at either end of the dial rather than in the choosing; curation is the skill both purisms skip, and it scales from a shelf to a life; holders enjoy richness without surrendering judgment to it.",
+      "reasonList": [
+        {
+          "id": "R:xae0019:curated-plenty#1",
+          "text": "plenty with every piece chosen — abundance under editorship",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0019:curated-plenty#2",
+          "text": "the holder rejects the idea that virtue lies at either end of the dial rather than in the choosing",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0019:curated-plenty#3",
+          "text": "curation is the skill both purisms skip, and it scales from a shelf to a life",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0019:curated-plenty#4",
+          "text": "holders enjoy richness without surrendering judgment to it.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0019",
+      "pole": "maximalism",
+      "source": "more is more — density, layering and excess are aesthetics of generosity and appetite, from baroque altars to maximalist pop; restraint is a taste, not a truth, and its prestige is historical, not logical; maximal works reward the eye that likes to wander and be surprised; holders find minimalism's calm, at its worst, a fear of life dressed as principle.",
+      "reasonList": [
+        {
+          "id": "R:xae0019:maximalism#1",
+          "text": "more is more — density, layering and excess are aesthetics of generosity and appetite, from baroque altars to maximalist pop",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0019:maximalism#2",
+          "text": "restraint is a taste, not a truth, and its prestige is historical, not logical",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0019:maximalism#3",
+          "text": "maximal works reward the eye that likes to wander and be surprised",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0019:maximalism#4",
+          "text": "holders find minimalism's calm, at its worst, a fear of life dressed as principle.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0020",
+      "pole": "sincere-enjoyment",
+      "source": "the holder loves the sentimental figurine, the power ballad and the velvet painting straight, without protective irony; sincerity about low pleasures is itself a kind of taste-courage, risking the room's contempt; kitsch speaks directly to feeling, and feeling is not an embarrassment to be laundered; holders suspect the sneer at kitsch is often a class reflex, not a judgment.",
+      "reasonList": [
+        {
+          "id": "R:xae0020:sincere-enjoyment#1",
+          "text": "the holder loves the sentimental figurine, the power ballad and the velvet painting straight, without protective irony",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0020:sincere-enjoyment#2",
+          "text": "sincerity about low pleasures is itself a kind of taste-courage, risking the room's contempt",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0020:sincere-enjoyment#3",
+          "text": "kitsch speaks directly to feeling, and feeling is not an embarrassment to be laundered",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0020:sincere-enjoyment#4",
+          "text": "holders suspect the sneer at kitsch is often a class reflex, not a judgment.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0020",
+      "pole": "ironic-appreciation",
+      "source": "Sontag's camp names a real pleasure — loving the failed seriousness, the too-much, with affection and quotation marks at once; the doubled response is not dishonesty but sophistication, holding love and judgment simultaneously; camp rescues works that sincerity and severity would both discard; holders prize it as a way of keeping faith with pleasures they have outgrown.",
+      "reasonList": [
+        {
+          "id": "R:xae0020:ironic-appreciation#1",
+          "text": "Sontag's camp names a real pleasure — loving the failed seriousness, the too-much, with affection and quotation marks at once",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0020:ironic-appreciation#2",
+          "text": "the doubled response is not dishonesty but sophistication, holding love and judgment simultaneously",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0020:ironic-appreciation#3",
+          "text": "camp rescues works that sincerity and severity would both discard",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0020:ironic-appreciation#4",
+          "text": "holders prize it as a way of keeping faith with pleasures they have outgrown.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0020",
+      "pole": "rejection",
+      "source": "kitsch is emotion without cost and camp is evasion of judgment, and the holder refuses both; some pleasures are simply the taste buds being flattered, and naming them so keeps standards possible; rejection protects the real thing — genuine sentiment is devalued by its counterfeit; holders accept being called severe as the price of meaning it.",
+      "reasonList": [
+        {
+          "id": "R:xae0020:rejection#1",
+          "text": "kitsch is emotion without cost",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0020:rejection#2",
+          "text": "camp is evasion of judgment, and the holder refuses both",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0020:rejection#3",
+          "text": "some pleasures are simply the taste buds being flattered, and naming them so keeps standards possible",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0020:rejection#4",
+          "text": "rejection protects the real thing — genuine sentiment is devalued by its counterfeit",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0020:rejection#5",
+          "text": "holders accept being called severe as the price of meaning it.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0021",
+      "pole": "classical-harmony",
+      "source": "symmetry, order and proportion please across cultures and centuries, suggesting they answer something built into perception; harmony is beauty's home key, the state other beauties are heard against; it is teachable and testable in a way private thrills are not, so criticism can be built on it; holders trust the calm of a resolved form as a real and durable good.",
+      "reasonList": [
+        {
+          "id": "R:xae0021:classical-harmony#1",
+          "text": "symmetry, order and proportion please across cultures and centuries, suggesting they answer something built into perception",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0021:classical-harmony#2",
+          "text": "harmony is beauty's home key, the state other beauties are heard against",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0021:classical-harmony#3",
+          "text": "it is teachable and testable in a way private thrills are not, so criticism can be built on it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0021:classical-harmony#4",
+          "text": "holders trust the calm of a resolved form as a real and durable good.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0021",
+      "pole": "sublime",
+      "source": "awe at vastness and terror — mountains, storms, infinities — dwarfs the merely pretty, as Burke and Kant both argued; the sublime enlarges the holder by first exceeding them, and the enlargement is remembered for years; it connects aesthetics to mortality and scale, the largest subjects there are; holders chase the feeling of being exceeded as beauty's highest register.",
+      "reasonList": [
+        {
+          "id": "R:xae0021:sublime#1",
+          "text": "awe at vastness and terror — mountains, storms, infinities — dwarfs the merely pretty, as Burke and Kant both argued",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0021:sublime#2",
+          "text": "the sublime enlarges the holder by first exceeding them, and the enlargement is remembered for years",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0021:sublime#3",
+          "text": "it connects aesthetics to mortality and scale, the largest subjects there are",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0021:sublime#4",
+          "text": "holders chase the feeling of being exceeded as beauty's highest register.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0021",
+      "pole": "picturesque",
+      "source": "roughness, variety and irregularity — the composed wildness between beauty and sublimity; the picturesque taught the eye to love what is not smooth, a lesson every later taste inherited; it values the found scene, the ruin and the winding path over the designed vista; holders prize its tolerance — it makes room for accident inside composition.",
+      "reasonList": [
+        {
+          "id": "R:xae0021:picturesque#1",
+          "text": "roughness, variety and irregularity — the composed wildness between beauty and sublimity",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0021:picturesque#2",
+          "text": "the picturesque taught the eye to love what is not smooth, a lesson every later taste inherited",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0021:picturesque#3",
+          "text": "it values the found scene, the ruin and the winding path over the designed vista",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0021:picturesque#4",
+          "text": "holders prize its tolerance — it makes room for accident inside composition.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0021",
+      "pole": "grotesque",
+      "source": "the ugly as aesthetic value — gargoyles, Goya, the carnivalesque body; an art that cannot metabolise the grotesque is lying about the world by omission; the grotesque mixes horror and laughter in a register no other beauty reaches; holders value its honesty about bodies, decay and appetite.",
+      "reasonList": [
+        {
+          "id": "R:xae0021:grotesque#1",
+          "text": "the ugly as aesthetic value — gargoyles, Goya, the carnivalesque body",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0021:grotesque#2",
+          "text": "an art that cannot metabolise the grotesque is lying about the world by omission",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0021:grotesque#3",
+          "text": "the grotesque mixes horror and laughter in a register no other beauty reaches",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0021:grotesque#4",
+          "text": "holders value its honesty about bodies, decay and appetite.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0045",
+      "pole": "institutional",
+      "source": "Danto and Dickie argue the artworld's conferral is what distinguishes Duchamp's urinal from plumbing; the theory is the only one that fits the last century's facts without special pleading; institutions are how a culture keeps score — fallible, but a score is needed; holders value the definition's honesty about how status actually works.",
+      "reasonList": [
+        {
+          "id": "R:xae0045:institutional#1",
+          "text": "Danto and Dickie argue the artworld's conferral is what distinguishes Duchamp's urinal from plumbing",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0045:institutional#2",
+          "text": "the theory is the only one that fits the last century's facts without special pleading",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0045:institutional#3",
+          "text": "institutions are how a culture keeps score — fallible, but a score is needed",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0045:institutional#4",
+          "text": "holders value the definition's honesty about how status actually works.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0045",
+      "pole": "aesthetic",
+      "source": "a thing is art as it affords aesthetic experience — attention rewarded for its own sake; the holder keeps the definition where the encounter is, not where the committee sits; this account explains why found objects, folk work and outsider art can be art without anyone's permission; it makes the definition answerable to looking, which is where art lives.",
+      "reasonList": [
+        {
+          "id": "R:xae0045:aesthetic#1",
+          "text": "a thing is art as it affords aesthetic experience — attention rewarded for its own sake",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0045:aesthetic#2",
+          "text": "the holder keeps the definition where the encounter is, not where the committee sits",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0045:aesthetic#3",
+          "text": "this account explains why found objects, folk work and outsider art can be art without anyone's permission",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0045:aesthetic#4",
+          "text": "it makes the definition answerable to looking, which is where art lives.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0045",
+      "pole": "intentional",
+      "source": "the maker's intention is the thread — art is what was meant as art; intention explains why the same object is an artwork in one pair of hands and a tool in another; it honours makers by taking their aims seriously rather than treating works as accidents; holders find it the most humane of the definitions, centred on a person trying to make something.",
+      "reasonList": [
+        {
+          "id": "R:xae0045:intentional#1",
+          "text": "the maker's intention is the thread — art is what was meant as art",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0045:intentional#2",
+          "text": "intention explains why the same object is an artwork in one pair of hands and a tool in another",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0045:intentional#3",
+          "text": "it honours makers by taking their aims seriously rather than treating works as accidents",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0045:intentional#4",
+          "text": "holders find it the most humane of the definitions, centred on a person trying to make something.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0045",
+      "pole": "functional",
+      "source": "art is what does art's job — defamiliarising, commemorating, imagining otherwise; the functional holder judges borderline cases by their work in the world, not their paperwork; the definition travels across cultures whose artworlds and intentions are organised differently from ours; it explains why ritual objects and design can claim the name without apology.",
+      "reasonList": [
+        {
+          "id": "R:xae0045:functional#1",
+          "text": "art is what does art's job — defamiliarising, commemorating, imagining otherwise",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0045:functional#2",
+          "text": "the functional holder judges borderline cases by their work in the world, not their paperwork",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0045:functional#3",
+          "text": "the definition travels across cultures whose artworlds and intentions are organised differently from ours",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0045:functional#4",
+          "text": "it explains why ritual objects and design can claim the name without apology.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0048",
+      "pole": "innate",
+      "source": "some ears and eyes are simply finer — training polishes a gift it does not create, as with perfect pitch; holders point to the prodigy and the untutored natural as standing evidence; recognising innateness is not elitism but honesty about the distribution of every other human gift; it explains why equal exposure produces unequal judges.",
+      "reasonList": [
+        {
+          "id": "R:xae0048:innate#1",
+          "text": "some ears and eyes are simply finer — training polishes a gift it does not create, as with perfect pitch",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0048:innate#2",
+          "text": "holders point to the prodigy and the untutored natural as standing evidence",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0048:innate#3",
+          "text": "recognising innateness is not elitism but honesty about the distribution of every other human gift",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0048:innate#4",
+          "text": "it explains why equal exposure produces unequal judges.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0048",
+      "pole": "learned",
+      "source": "taste is exposure plus attention — no one is born loving Bartók or bitter greens, and both are learnable delights; the holder treats taste as a curriculum anyone can enter, which makes it democratic in principle; acquired tastes are the proof, and every adult palate is full of them; learning taste is itself one of the pleasures, a lifetime's project with visible progress.",
+      "reasonList": [
+        {
+          "id": "R:xae0048:learned#1",
+          "text": "taste is exposure plus attention — no one is born loving Bartók or bitter greens, and both are learnable delights",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0048:learned#2",
+          "text": "the holder treats taste as a curriculum anyone can enter, which makes it democratic in principle",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0048:learned#3",
+          "text": "acquired tastes are the proof, and every adult palate is full of them",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0048:learned#4",
+          "text": "learning taste is itself one of the pleasures, a lifetime's project with visible progress.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0048",
+      "pole": "constructed",
+      "source": "Bourdieu's demonstration holds that taste classifies the classifier — what a class calls refinement is its own habits consecrated; holders hear 'good taste' as a social fact before an aesthetic one; the theory explains taste's suspicious correlation with schooling, income and postcode; it does not deny pleasure, only the innocence of its distribution.",
+      "reasonList": [
+        {
+          "id": "R:xae0048:constructed#1",
+          "text": "Bourdieu's demonstration holds that taste classifies the classifier — what a class calls refinement is its own habits consecrated",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0048:constructed#2",
+          "text": "holders hear 'good taste' as a social fact before an aesthetic one",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0048:constructed#3",
+          "text": "the theory explains taste's suspicious correlation with schooling, income and postcode",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0048:constructed#4",
+          "text": "it does not deny pleasure, only the innocence of its distribution.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0022",
+      "pole": "wabi-sabi",
+      "source": "imperfection, transience and weathering are not flaws in the thing but its biography made visible; the cracked bowl mended with gold, kintsugi, is the doctrine in one object — repair honoured rather than hidden; wabi-sabi teaches acceptance of mortality through the objects that share it; holders find its quiet melancholy more truthful than any shine.",
+      "reasonList": [
+        {
+          "id": "R:xae0022:wabi-sabi#1",
+          "text": "imperfection, transience and weathering are not flaws in the thing but its biography made visible",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0022:wabi-sabi#2",
+          "text": "the cracked bowl mended with gold, kintsugi, is the doctrine in one object — repair honoured rather than hidden",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0022:wabi-sabi#3",
+          "text": "wabi-sabi teaches acceptance of mortality through the objects that share it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0022:wabi-sabi#4",
+          "text": "holders find its quiet melancholy more truthful than any shine.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0022",
+      "pole": "lived-in-polish",
+      "source": "polish that lets the wear show wants care and history at once; surfaces are maintained by use rather than embalmed against it, like a good leather or a family table; the holder rejects both neglect and the museum rope as ways of treating beloved things; it is the domestic form of a general ethic — tend, don't freeze.",
+      "reasonList": [
+        {
+          "id": "R:xae0022:lived-in-polish#1",
+          "text": "polish that lets the wear show wants care and history at once",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0022:lived-in-polish#2",
+          "text": "surfaces are maintained by use rather than embalmed against it, like a good leather or a family table",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0022:lived-in-polish#3",
+          "text": "the holder rejects both neglect and the museum rope as ways of treating beloved things",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0022:lived-in-polish#4",
+          "text": "it is the domestic form of a general ethic — tend, don't freeze.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0022",
+      "pole": "pristine",
+      "source": "flawless surfaces and exact symmetry honour the maker's control and the object's idea; perfection is a real and difficult beauty that patina-talk too easily excuses failing to reach; holders value the serenity of the unmarked, the new and the exactly made; some things — an instrument, a lens, a proof — are their idea only when pristine.",
+      "reasonList": [
+        {
+          "id": "R:xae0022:pristine#1",
+          "text": "flawless surfaces and exact symmetry honour the maker's control and the object's idea",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0022:pristine#2",
+          "text": "perfection is a real and difficult beauty that patina-talk too easily excuses failing to reach",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0022:pristine#3",
+          "text": "holders value the serenity of the unmarked, the new and the exactly made",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0022:pristine#4",
+          "text": "some things — an instrument, a lens, a proof — are their idea only when pristine.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0032",
+      "pole": "realist-standards",
+      "source": "harmony, depth and formal mastery are real qualities of works, not projections onto them; some disagreements are errors, and criticism exists because they can be corrected; without real standards, teaching, editing and choosing collapse into mere preference-reporting; holders point to works whose excellence survived every change of fashion as the standing evidence.",
+      "reasonList": [
+        {
+          "id": "R:xae0032:realist-standards#1",
+          "text": "harmony, depth and formal mastery are real qualities of works, not projections onto them",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0032:realist-standards#2",
+          "text": "some disagreements are errors, and criticism exists because they can be corrected",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0032:realist-standards#3",
+          "text": "without real standards, teaching, editing and choosing collapse into mere preference-reporting",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0032:realist-standards#4",
+          "text": "holders point to works whose excellence survived every change of fashion as the standing evidence.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0032",
+      "pole": "intersubjective-sensus",
+      "source": "Hume's standard and Kant's sensus communis locate objectivity between physics and whim — cultivated judges converge across centuries on the same peaks; that convergence is the objectivity taste actually has, and it is enough to argue with; the position honours both the reality of disagreement and the reality of agreement; holders treat consensus among the qualified as evidence, not as proof.",
+      "reasonList": [
+        {
+          "id": "R:xae0032:intersubjective-sensus#1",
+          "text": "Hume's standard and Kant's sensus communis locate objectivity between physics and whim — cultivated judges converge across centuries on the same peaks",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0032:intersubjective-sensus#2",
+          "text": "that convergence is the objectivity taste actually has, and it is enough to argue with",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0032:intersubjective-sensus#3",
+          "text": "the position honours both the reality of disagreement and the reality of agreement",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0032:intersubjective-sensus#4",
+          "text": "holders treat consensus among the qualified as evidence, not as proof.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0032",
+      "pole": "pure-subjective-preference",
+      "source": "beauty is in the beholder's nervous system, full stop, and declarations of superiority are status signals wearing philosophy; the holder's honesty about this is a relief, not a loss — it ends a rigged argument; subjectivism protects minority and unfashionable loves from correction by their betters; it alone fully explains taste's stubborn diversity under identical exposure.",
+      "reasonList": [
+        {
+          "id": "R:xae0032:pure-subjective-preference#1",
+          "text": "beauty is in the beholder's nervous system, full stop",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0032:pure-subjective-preference#2",
+          "text": "declarations of superiority are status signals wearing philosophy",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0032:pure-subjective-preference#3",
+          "text": "the holder's honesty about this is a relief, not a loss — it ends a rigged argument",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0032:pure-subjective-preference#4",
+          "text": "subjectivism protects minority and unfashionable loves from correction by their betters",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0032:pure-subjective-preference#5",
+          "text": "it alone fully explains taste's stubborn diversity under identical exposure.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0036",
+      "pole": "visceral-sensory-surface",
+      "source": "colour, groove, texture and light hit the body before the intellect speaks, and that first hit is not a lesser kind of knowing; a work that fails the senses has no later in which to be deep; holders trust goosebumps and the moved foot as evidence no analysis should overrule; surface is where art keeps its honesty — it cannot fake being felt.",
+      "reasonList": [
+        {
+          "id": "R:xae0036:visceral-sensory-surface#1",
+          "text": "colour, groove, texture and light hit the body before the intellect speaks, and that first hit is not a lesser kind of knowing",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0036:visceral-sensory-surface#2",
+          "text": "a work that fails the senses has no later in which to be deep",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0036:visceral-sensory-surface#3",
+          "text": "holders trust goosebumps and the moved foot as evidence no analysis should overrule",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0036:visceral-sensory-surface#4",
+          "text": "surface is where art keeps its honesty — it cannot fake being felt.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0036",
+      "pole": "conceptual-symbolic-depth",
+      "source": "works that reward return are built in depth — every detail interlocking in a design the first visit only sketches; holders reread, relisten and revisit for what the surface was carrying; depth is what separates a work from its own first impression, and long love from infatuation; it respects the audience's intelligence by giving it somewhere to go.",
+      "reasonList": [
+        {
+          "id": "R:xae0036:conceptual-symbolic-depth#1",
+          "text": "works that reward return are built in depth — every detail interlocking in a design the first visit only sketches",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0036:conceptual-symbolic-depth#2",
+          "text": "holders reread, relisten and revisit for what the surface was carrying",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0036:conceptual-symbolic-depth#3",
+          "text": "depth is what separates a work from its own first impression, and long love from infatuation",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0036:conceptual-symbolic-depth#4",
+          "text": "it respects the audience's intelligence by giving it somewhere to go.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0043",
+      "pole": "demanding-slow-burn",
+      "source": "wrestling with a hard work expands the perceiver — late Beethoven and Finnegans Wake pay compound interest that easy pleasures cannot; the effort is not the toll on the reward, it is part of it; difficulty protects works from being consumed and discarded at the speed of the feed; holders value the self that only difficult art could have built in them.",
+      "reasonList": [
+        {
+          "id": "R:xae0043:demanding-slow-burn#1",
+          "text": "wrestling with a hard work expands the perceiver — late Beethoven and Finnegans Wake pay compound interest that easy pleasures cannot",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0043:demanding-slow-burn#2",
+          "text": "the effort is not the toll on the reward, it is part of it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0043:demanding-slow-burn#3",
+          "text": "difficulty protects works from being consumed and discarded at the speed of the feed",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0043:demanding-slow-burn#4",
+          "text": "holders value the self that only difficult art could have built in them.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0043",
+      "pole": "immediate-generous-delight",
+      "source": "accessibility is a virtue — a melody, a joke or a face can strike the heart on first contact with a completeness no apprenticeship improves; holders distrust difficulty used as a gate, and the prestige that gathers around gates; immediate delight is democratic, available to the child and the newcomer without translation; some of the greatest works ever made were popular on arrival.",
+      "reasonList": [
+        {
+          "id": "R:xae0043:immediate-generous-delight#1",
+          "text": "accessibility is a virtue — a melody, a joke or a face can strike the heart on first contact with a completeness no apprenticeship improves",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0043:immediate-generous-delight#2",
+          "text": "holders distrust difficulty used as a gate, and the prestige that gathers around gates",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0043:immediate-generous-delight#3",
+          "text": "immediate delight is democratic, available to the child and the newcomer without translation",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0043:immediate-generous-delight#4",
+          "text": "some of the greatest works ever made were popular on arrival.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0046",
+      "pole": "gives-knowledge",
+      "source": "art teaches what nothing else teaches — how a siege, a marriage or a shame actually proceeds from inside; the holder counts novels and films among their real educations and can say what they learned; fiction is a laboratory for counterfactual lives, run at no one's expense; its knowledge is concrete where philosophy's is abstract, and concreteness is a kind of truth.",
+      "reasonList": [
+        {
+          "id": "R:xae0046:gives-knowledge#1",
+          "text": "art teaches what nothing else teaches — how a siege, a marriage or a shame actually proceeds from inside",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0046:gives-knowledge#2",
+          "text": "the holder counts novels and films among their real educations and can say what they learned",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0046:gives-knowledge#3",
+          "text": "fiction is a laboratory for counterfactual lives, run at no one's expense",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0046:gives-knowledge#4",
+          "text": "its knowledge is concrete where philosophy's is abstract, and concreteness is a kind of truth.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0046",
+      "pole": "emotional-knowledge",
+      "source": "what art knows is feeling — what grief, ecstasy or humiliation are like from inside; that is real knowledge, of the kind no summary transmits, and it changes what holders can recognise in others; emotional knowledge is the precondition of empathy, which is a moral capacity, not a mood; holders locate art's epistemic dignity exactly there.",
+      "reasonList": [
+        {
+          "id": "R:xae0046:emotional-knowledge#1",
+          "text": "what art knows is feeling — what grief, ecstasy or humiliation are like from inside",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0046:emotional-knowledge#2",
+          "text": "that is real knowledge, of the kind no summary transmits",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0046:emotional-knowledge#3",
+          "text": "it changes what holders can recognise in others",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0046:emotional-knowledge#4",
+          "text": "emotional knowledge is the precondition of empathy, which is a moral capacity, not a mood",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0046:emotional-knowledge#5",
+          "text": "holders locate art's epistemic dignity exactly there.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0046",
+      "pole": "no-knowledge",
+      "source": "art gives experience, not propositions — nothing in a novel is asserted, so nothing in it can be known in the strict sense; the holder prizes art precisely for its exemption from the truth-game; confusing art's vividness with evidence is how propaganda borrows art's authority; keeping the boundary protects both art and knowledge from a category error.",
+      "reasonList": [
+        {
+          "id": "R:xae0046:no-knowledge#1",
+          "text": "art gives experience, not propositions — nothing in a novel is asserted, so nothing in it can be known in the strict sense",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0046:no-knowledge#2",
+          "text": "the holder prizes art precisely for its exemption from the truth-game",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0046:no-knowledge#3",
+          "text": "confusing art's vividness with evidence is how propaganda borrows art's authority",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0046:no-knowledge#4",
+          "text": "keeping the boundary protects both art and knowledge from a category error.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0033",
+      "pole": "art-for-arts-sake",
+      "source": "subordinating art to messaging turns imagination into propaganda with better lighting; the aesthetic movement's slogan remains the defence of the useless, useless being the point; art answerable to a programme ages with the programme, while free art outlives its century; holders fear the censorious mood in every camp, including their own.",
+      "reasonList": [
+        {
+          "id": "R:xae0033:art-for-arts-sake#1",
+          "text": "subordinating art to messaging turns imagination into propaganda with better lighting",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0033:art-for-arts-sake#2",
+          "text": "the aesthetic movement's slogan remains the defence of the useless, useless being the point",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0033:art-for-arts-sake#3",
+          "text": "art answerable to a programme ages with the programme, while free art outlives its century",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0033:art-for-arts-sake#4",
+          "text": "holders fear the censorious mood in every camp, including their own.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0033",
+      "pole": "moral-political-duty",
+      "source": "every artwork trains empathy and distributes power, so pretending art floats above ethics is bad faith; makers are answerable for what their work teaches audiences to feel and excuse; the duty claim honours art's real influence instead of flattering it as harmless; holders point to works that changed laws and consciences as proof the responsibility is real.",
+      "reasonList": [
+        {
+          "id": "R:xae0033:moral-political-duty#1",
+          "text": "every artwork trains empathy and distributes power, so pretending art floats above ethics is bad faith",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0033:moral-political-duty#2",
+          "text": "makers are answerable for what their work teaches audiences to feel and excuse",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0033:moral-political-duty#3",
+          "text": "the duty claim honours art's real influence instead of flattering it as harmless",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0033:moral-political-duty#4",
+          "text": "holders point to works that changed laws and consciences as proof the responsibility is real.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0034",
+      "pole": "authorial-intent",
+      "source": "knowing what the maker was trying to solve unlocks layers a careless reading misses; intention is evidence, and discarding evidence is not sophistication; the maker's context — period, predecessors, stated problem — disciplines interpretation against anachronism; holders treat intention as the first reading, even when not the last.",
+      "reasonList": [
+        {
+          "id": "R:xae0034:authorial-intent#1",
+          "text": "knowing what the maker was trying to solve unlocks layers a careless reading misses",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0034:authorial-intent#2",
+          "text": "intention is evidence, and discarding evidence is not sophistication",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0034:authorial-intent#3",
+          "text": "the maker's context — period, predecessors, stated problem — disciplines interpretation against anachronism",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0034:authorial-intent#4",
+          "text": "holders treat intention as the first reading, even when not the last.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0034",
+      "pole": "death-of-the-author",
+      "source": "Barthes's claim frees the work — once released, it belongs to its readers and often knows more than its maker did; the author's commentary is just one more reading, with no veto; this is how works survive their centuries, gathering meanings their makers could not have housed; holders value the reader's liberty as the condition of a living culture.",
+      "reasonList": [
+        {
+          "id": "R:xae0034:death-of-the-author#1",
+          "text": "Barthes's claim frees the work — once released, it belongs to its readers and often knows more than its maker did",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0034:death-of-the-author#2",
+          "text": "the author's commentary is just one more reading, with no veto",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0034:death-of-the-author#3",
+          "text": "this is how works survive their centuries, gathering meanings their makers could not have housed",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0034:death-of-the-author#4",
+          "text": "holders value the reader's liberty as the condition of a living culture.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0035",
+      "pole": "autonomous-work",
+      "source": "the work is not the maker — disowning great art for its maker's sins deprives everyone of beauty no saint produced; the dead cannot be punished by our abstention, and the work's other collaborators and audiences are innocent; holders separate judgment of the object from judgment of the biography as a basic fairness; art's survival across its makers' flaws is part of what art is for.",
+      "reasonList": [
+        {
+          "id": "R:xae0035:autonomous-work#1",
+          "text": "the work is not the maker — disowning great art for its maker's sins deprives everyone of beauty no saint produced",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0035:autonomous-work#2",
+          "text": "the dead cannot be punished by our abstention",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0035:autonomous-work#3",
+          "text": "the work's other collaborators and audiences are innocent",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0035:autonomous-work#4",
+          "text": "holders separate judgment of the object from judgment of the biography as a basic fairness",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0035:autonomous-work#5",
+          "text": "art's survival across its makers' flaws is part of what art is for.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0035",
+      "pole": "moral-taint",
+      "source": "celebration is a social act with beneficiaries — it rebuilds the wrongdoer's standing and tells victims their harm is a footnote; holders count that cost as part of the work's present meaning, not an irrelevance beside it; consumption is never only private when it funds, honours and platforms; the position asks audiences to spend their admiration knowingly.",
+      "reasonList": [
+        {
+          "id": "R:xae0035:moral-taint#1",
+          "text": "celebration is a social act with beneficiaries — it rebuilds the wrongdoer's standing and tells victims their harm is a footnote",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0035:moral-taint#2",
+          "text": "holders count that cost as part of the work's present meaning, not an irrelevance beside it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0035:moral-taint#3",
+          "text": "consumption is never only private when it funds, honours and platforms",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0035:moral-taint#4",
+          "text": "the position asks audiences to spend their admiration knowingly.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0044",
+      "pole": "private-contemplation",
+      "source": "solitude removes performance — no one to be seen feeling, so the feeling can be honest; a book, a painting or an album can address one person with an intimacy no crowd survives; private contemplation allows the pace of true attention — pause, return, dwell; holders guard solitary hours with art as among the most restorative they own.",
+      "reasonList": [
+        {
+          "id": "R:xae0044:private-contemplation#1",
+          "text": "solitude removes performance — no one to be seen feeling, so the feeling can be honest",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0044:private-contemplation#2",
+          "text": "a book, a painting or an album can address one person with an intimacy no crowd survives",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0044:private-contemplation#3",
+          "text": "private contemplation allows the pace of true attention — pause, return, dwell",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0044:private-contemplation#4",
+          "text": "holders guard solitary hours with art as among the most restorative they own.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0044",
+      "pole": "live-collective-effervescence",
+      "source": "Durkheim's term names the concert, the theatre and the festival — individual feeling amplified into shared electricity; some works exist fully only when a room breathes together, and their makers composed for exactly that; collective experience binds strangers into a temporary people, a social good beyond the art itself; the touring economy's scale shows how many still seek it in person.",
+      "reasonList": [
+        {
+          "id": "R:xae0044:live-collective-effervescence#1",
+          "text": "Durkheim's term names the concert, the theatre and the festival — individual feeling amplified into shared electricity",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0044:live-collective-effervescence#2",
+          "text": "some works exist fully only when a room breathes together, and their makers composed for exactly that",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0044:live-collective-effervescence#3",
+          "text": "collective experience binds strangers into a temporary people, a social good beyond the art itself",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0044:live-collective-effervescence#4",
+          "text": "the touring economy's scale shows how many still seek it in person.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0047",
+      "pole": "separate",
+      "source": "art is for its own sake and craft is for use — the chair serves a body, the painting serves nothing; the holder keeps the boundary because it protects art's freedom from function; the distinction lets each practice be judged by its own excellence rather than a borrowed one; craft loses nothing by the separation — its dignities are its own.",
+      "reasonList": [
+        {
+          "id": "R:xae0047:separate#1",
+          "text": "art is for its own sake and craft is for use — the chair serves a body, the painting serves nothing",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0047:separate#2",
+          "text": "the holder keeps the boundary because it protects art's freedom from function",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0047:separate#3",
+          "text": "the distinction lets each practice be judged by its own excellence rather than a borrowed one",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0047:separate#4",
+          "text": "craft loses nothing by the separation — its dignities are its own.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0047",
+      "pole": "art-is-craft",
+      "source": "art is making something well, and use does not disqualify it; the split insults every potter, luthier and joiner whose work outlasts most paintings; the holder judges by the making, not the category, and finds art wherever skill and vision meet matter; this position restores the workshop as art's original home.",
+      "reasonList": [
+        {
+          "id": "R:xae0047:art-is-craft#1",
+          "text": "art is making something well, and use does not disqualify it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0047:art-is-craft#2",
+          "text": "the split insults every potter, luthier and joiner whose work outlasts most paintings",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0047:art-is-craft#3",
+          "text": "the holder judges by the making, not the category, and finds art wherever skill and vision meet matter",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0047:art-is-craft#4",
+          "text": "this position restores the workshop as art's original home.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0047",
+      "pole": "historical",
+      "source": "the art/craft line is an accident of Renaissance status politics and industrial manufacture, not a fact about objects; other cultures organised making differently and produced wonders the line cannot classify; holders redraw the boundary per case and decline to defend an inheritance; knowing a distinction's history is the first step to using it consciously.",
+      "reasonList": [
+        {
+          "id": "R:xae0047:historical#1",
+          "text": "the art/craft line is an accident of Renaissance status politics and industrial manufacture, not a fact about objects",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0047:historical#2",
+          "text": "other cultures organised making differently and produced wonders the line cannot classify",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0047:historical#3",
+          "text": "holders redraw the boundary per case and decline to defend an inheritance",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0047:historical#4",
+          "text": "knowing a distinction's history is the first step to using it consciously.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0023",
+      "pole": "adventurous",
+      "source": "try anything once is the eater's version of empiricism — you cannot know a cuisine from outside it; the adventurous holder treats an unknown menu as the cheapest travel there is; appetite for the unfamiliar table is also a social gift, making the holder welcome anywhere; most beloved dishes were once a stranger's experiment.",
+      "reasonList": [
+        {
+          "id": "R:xae0023:adventurous#1",
+          "text": "try anything once is the eater's version of empiricism — you cannot know a cuisine from outside it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0023:adventurous#2",
+          "text": "the adventurous holder treats an unknown menu as the cheapest travel there is",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0023:adventurous#3",
+          "text": "appetite for the unfamiliar table is also a social gift, making the holder welcome anywhere",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0023:adventurous#4",
+          "text": "most beloved dishes were once a stranger's experiment.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0023",
+      "pole": "cautiously-adventurous",
+      "source": "new dishes one at a time, inside a basically trusted kitchen — exploration with a base camp; most honest eaters live here and the holder says so without shame; caution lets each new thing actually be tasted rather than survived; it is a sustainable rate of adventure, kept up for decades rather than a season.",
+      "reasonList": [
+        {
+          "id": "R:xae0023:cautiously-adventurous#1",
+          "text": "new dishes one at a time, inside a basically trusted kitchen — exploration with a base camp",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0023:cautiously-adventurous#2",
+          "text": "most honest eaters live here and the holder says so without shame",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0023:cautiously-adventurous#3",
+          "text": "caution lets each new thing actually be tasted rather than survived",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0023:cautiously-adventurous#4",
+          "text": "it is a sustainable rate of adventure, kept up for decades rather than a season.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0023",
+      "pole": "cautious",
+      "source": "the familiar, done well, is not a failure of curiosity — depth in a known cuisine is its own expertise; the cautious eater never gambles an evening, a budget or a stomach on a chef's experiment; reliability is a pleasure, and so is being known by a kitchen that knows you; holders resent the foodie pressure that treats comfort as a character flaw.",
+      "reasonList": [
+        {
+          "id": "R:xae0023:cautious#1",
+          "text": "the familiar, done well, is not a failure of curiosity — depth in a known cuisine is its own expertise",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0023:cautious#2",
+          "text": "the cautious eater never gambles an evening, a budget or a stomach on a chef's experiment",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0023:cautious#3",
+          "text": "reliability is a pleasure, and so is being known by a kitchen that knows you",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0023:cautious#4",
+          "text": "holders resent the foodie pressure that treats comfort as a character flaw.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0024",
+      "pole": "mild",
+      "source": "little or no spice lets the ingredients speak in their own voices, unshouted-over; the mild holder hears heat, past a point, as volume drowning the music; many great cuisines — Japanese, French, Scandinavian — build their art at low heat; sensitivity to subtle flavour is a palate, not an absence of one.",
+      "reasonList": [
+        {
+          "id": "R:xae0024:mild#1",
+          "text": "little or no spice lets the ingredients speak in their own voices, unshouted-over",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0024:mild#2",
+          "text": "the mild holder hears heat, past a point, as volume drowning the music",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0024:mild#3",
+          "text": "many great cuisines — Japanese, French, Scandinavian — build their art at low heat",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0024:mild#4",
+          "text": "sensitivity to subtle flavour is a palate, not an absence of one.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0024",
+      "pole": "warm",
+      "source": "heat you feel without a fire alarm — warmth as emphasis, the dish's bass note rather than its solo; warm heat opens flavours and aids appetite without taxing the table; it is the register most shared meals need, since heat cannot be removed at the table, only added; holders value the cook who seasons for the room, not for a record.",
+      "reasonList": [
+        {
+          "id": "R:xae0024:warm#1",
+          "text": "heat you feel without a fire alarm — warmth as emphasis, the dish's bass note rather than its solo",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0024:warm#2",
+          "text": "warm heat opens flavours and aids appetite without taxing the table",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0024:warm#3",
+          "text": "it is the register most shared meals need, since heat cannot be removed at the table, only added",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0024:warm#4",
+          "text": "holders value the cook who seasons for the room, not for a record.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0024",
+      "pole": "fiery",
+      "source": "as hot as it gets — the fiery holder prizes capsaicin's endorphin weather, the sweat and lift of a real burn; whole cuisines — Sichuan, Thai, Mexican — build sophisticated architectures on heat, with chillies chosen like instruments; enduring heat together is a bonding ritual at the table; holders find mildness, at its worst, a refusal of one of flavour's dimensions.",
+      "reasonList": [
+        {
+          "id": "R:xae0024:fiery#1",
+          "text": "as hot as it gets — the fiery holder prizes capsaicin's endorphin weather, the sweat and lift of a real burn",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0024:fiery#2",
+          "text": "whole cuisines — Sichuan, Thai, Mexican — build sophisticated architectures on heat, with chillies chosen like instruments",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0024:fiery#3",
+          "text": "enduring heat together is a bonding ritual at the table",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0024:fiery#4",
+          "text": "holders find mildness, at its worst, a refusal of one of flavour's dimensions.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0025",
+      "pole": "comfort",
+      "source": "hearty, familiar, home — food as shelter before it is anything else; the comfort holder holds that a cuisine's first job is to make people feel held, and judges restaurants accordingly; comfort dishes carry memory — a grandmother, a place, a survived winter — in a way inventions cannot; their apparent simplicity conceals the hardest standard, which is love remembered exactly.",
+      "reasonList": [
+        {
+          "id": "R:xae0025:comfort#1",
+          "text": "hearty, familiar, home — food as shelter before it is anything else",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0025:comfort#2",
+          "text": "the comfort holder holds that a cuisine's first job is to make people feel held, and judges restaurants accordingly",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0025:comfort#3",
+          "text": "comfort dishes carry memory — a grandmother, a place, a survived winter — in a way inventions cannot",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0025:comfort#4",
+          "text": "their apparent simplicity conceals the hardest standard, which is love remembered exactly.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0025",
+      "pole": "casual",
+      "source": "the neighbourhood spot, everyday and accessible — most real eating lives here; the casual holder values the places a life is actually fed by over the places it celebrates in; casual dining is democratic, unbooked and unceremonious, and its regulars form a kind of parish; quality without theatre is its quiet boast.",
+      "reasonList": [
+        {
+          "id": "R:xae0025:casual#1",
+          "text": "the neighbourhood spot, everyday and accessible — most real eating lives here",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0025:casual#2",
+          "text": "the casual holder values the places a life is actually fed by over the places it celebrates in",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0025:casual#3",
+          "text": "casual dining is democratic, unbooked and unceremonious, and its regulars form a kind of parish",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0025:casual#4",
+          "text": "quality without theatre is its quiet boast.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0025",
+      "pole": "fine",
+      "source": "the tasting menu as theatre and research — refined, experimental, exact; the fine-dining holder accepts the price as tuition in what food can be; at its best it is edible art with a laboratory attached, pushing techniques that later reach every kitchen; its rituals — pacing, service, sequence — are part of the composition.",
+      "reasonList": [
+        {
+          "id": "R:xae0025:fine#1",
+          "text": "the tasting menu as theatre and research — refined, experimental, exact",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0025:fine#2",
+          "text": "the fine-dining holder accepts the price as tuition in what food can be",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0025:fine#3",
+          "text": "at its best it is edible art with a laboratory attached, pushing techniques that later reach every kitchen",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0025:fine#4",
+          "text": "its rituals — pacing, service, sequence — are part of the composition.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0026",
+      "pole": "sweet",
+      "source": "sweetness is the first taste every human loves, the signal of ripe energy written into the species; its devotees defend dessert as a course, not a weakness; sweetness balances and completes — a sauce, a glaze, a finish — far beyond the dessert trolley; holders prize its generosity, the taste most associated with celebration and childhood.",
+      "reasonList": [
+        {
+          "id": "R:xae0026:sweet#1",
+          "text": "sweetness is the first taste every human loves, the signal of ripe energy written into the species",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:sweet#2",
+          "text": "its devotees defend dessert as a course, not a weakness",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:sweet#3",
+          "text": "sweetness balances and completes — a sauce, a glaze, a finish — far beyond the dessert trolley",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:sweet#4",
+          "text": "holders prize its generosity, the taste most associated with celebration and childhood.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0026",
+      "pole": "salty",
+      "source": "salt is flavour's amplifier and its own pleasure — cured, brined, aged; devotees hold that undersalting is the commonest failure of timid cooking; salinity preserves, transforms and concentrates, the foundation of charcuterie and cheese; a dish correctly salted tastes more like itself, which is salt's paradox and gift.",
+      "reasonList": [
+        {
+          "id": "R:xae0026:salty#1",
+          "text": "salt is flavour's amplifier and its own pleasure — cured, brined, aged",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:salty#2",
+          "text": "devotees hold that undersalting is the commonest failure of timid cooking",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:salty#3",
+          "text": "salinity preserves, transforms and concentrates, the foundation of charcuterie and cheese",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:salty#4",
+          "text": "a dish correctly salted tastes more like itself, which is salt's paradox and gift.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0026",
+      "pole": "sour",
+      "source": "acid is brightness — citrus, vinegar, fermentation cutting through fat and waking the palate; sour's devotees prize the lift it gives a rich dish and the appetite it renews between bites; fermented sourness is also the flavour of preservation traditions worldwide, from kimchi to sourdough; it is the taste of alertness.",
+      "reasonList": [
+        {
+          "id": "R:xae0026:sour#1",
+          "text": "acid is brightness — citrus, vinegar, fermentation cutting through fat and waking the palate",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:sour#2",
+          "text": "sour's devotees prize the lift it gives a rich dish and the appetite it renews between bites",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:sour#3",
+          "text": "fermented sourness is also the flavour of preservation traditions worldwide, from kimchi to sourdough",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:sour#4",
+          "text": "it is the taste of alertness.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0026",
+      "pole": "bitter",
+      "source": "bitter is the acquired adult taste — coffee, greens, aperitivi, dark chocolate; its devotees read the learning curve itself as the pleasure, the palate growing up; bitterness signals complexity and medicinal depth in many traditions; a cuisine without it is missing its bass register of seriousness.",
+      "reasonList": [
+        {
+          "id": "R:xae0026:bitter#1",
+          "text": "bitter is the acquired adult taste — coffee, greens, aperitivi, dark chocolate",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:bitter#2",
+          "text": "its devotees read the learning curve itself as the pleasure, the palate growing up",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:bitter#3",
+          "text": "bitterness signals complexity and medicinal depth in many traditions",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:bitter#4",
+          "text": "a cuisine without it is missing its bass register of seriousness.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0026",
+      "pole": "umami",
+      "source": "the savoury depth of broth, mushroom, aged cheese and cured ham — the last taste to be named and the one cooks had used for millennia; devotees prize it as flavour's foundation, the sense that a dish is complete; umami is the taste of protein and patience, of stocks and ageing; its scientific recognition vindicated whole cuisines built on it.",
+      "reasonList": [
+        {
+          "id": "R:xae0026:umami#1",
+          "text": "the savoury depth of broth, mushroom, aged cheese and cured ham — the last taste to be named and the one cooks had used for millennia",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:umami#2",
+          "text": "devotees prize it as flavour's foundation, the sense that a dish is complete",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:umami#3",
+          "text": "umami is the taste of protein and patience, of stocks and ageing",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0026:umami#4",
+          "text": "its scientific recognition vindicated whole cuisines built on it.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0027",
+      "pole": "carnivore",
+      "source": "meat only — the holder's case ranges from ancestral-diet claims to a simple, settled preference for the foods they thrive on; they accept the position's starkness rather than apologising for it; a bright-line rule ends daily negotiation, which holders experience as relief; satiety and simplicity are its daily evidence, as they report it.",
+      "reasonList": [
+        {
+          "id": "R:xae0027:carnivore#1",
+          "text": "meat only — the holder's case ranges from ancestral-diet claims to a simple, settled preference for the foods they thrive on",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:carnivore#2",
+          "text": "they accept the position's starkness rather than apologising for it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:carnivore#3",
+          "text": "a bright-line rule ends daily negotiation, which holders experience as relief",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:carnivore#4",
+          "text": "satiety and simplicity are its daily evidence, as they report it.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0027",
+      "pole": "omnivore",
+      "source": "everything, in the omnivore's cheerful settlement — the widest table, the fewest rules, curiosity as the only doctrine; the omnivore can eat anywhere on earth and honour any host's table; breadth is itself a knowledge, of cuisines no restriction would have admitted; holders accept the position's risks as the price of the whole world.",
+      "reasonList": [
+        {
+          "id": "R:xae0027:omnivore#1",
+          "text": "everything, in the omnivore's cheerful settlement — the widest table, the fewest rules, curiosity as the only doctrine",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:omnivore#2",
+          "text": "the omnivore can eat anywhere on earth and honour any host's table",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:omnivore#3",
+          "text": "breadth is itself a knowledge, of cuisines no restriction would have admitted",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:omnivore#4",
+          "text": "holders accept the position's risks as the price of the whole world.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0027",
+      "pole": "pescatarian",
+      "source": "fish yes, land meat no — a line drawn at the water's edge, held for reasons of health, environment or the felt difference between the animals; the line is old, practical and widely understood at any table; holders value a rule they can actually keep for decades; seafood traditions give the position a cuisine, not just a refusal.",
+      "reasonList": [
+        {
+          "id": "R:xae0027:pescatarian#1",
+          "text": "fish yes, land meat no — a line drawn at the water's edge, held for reasons of health, environment or the felt difference between the animals",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:pescatarian#2",
+          "text": "the line is old, practical and widely understood at any table",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:pescatarian#3",
+          "text": "holders value a rule they can actually keep for decades",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:pescatarian#4",
+          "text": "seafood traditions give the position a cuisine, not just a refusal.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0027",
+      "pole": "ovo-vegetarian",
+      "source": "eggs yes, dairy and meat no — a rarer, more deliberate line, often drawn where dairy's ethics trouble the holder more than eggs'; its rarity is evidence of thought — nobody drifts into it by default; holders value precision in matching the rule to the actual objection; it keeps baking and much of the world's cooking within reach.",
+      "reasonList": [
+        {
+          "id": "R:xae0027:ovo-vegetarian#1",
+          "text": "eggs yes, dairy and meat no — a rarer, more deliberate line, often drawn where dairy's ethics trouble the holder more than eggs'",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:ovo-vegetarian#2",
+          "text": "its rarity is evidence of thought — nobody drifts into it by default",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:ovo-vegetarian#3",
+          "text": "holders value precision in matching the rule to the actual objection",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:ovo-vegetarian#4",
+          "text": "it keeps baking and much of the world's cooking within reach.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0027",
+      "pole": "lacto-ovo-vegetarian",
+      "source": "eggs and dairy yes, meat no — the most widely kept vegetarian settlement in the West, balancing conviction against a workable table; its antiquity in several religious traditions gives it depth and cuisine; holders can eat almost anywhere, which makes the position sustainable for a lifetime; survey evidence shows vegetarian identification remains a small but durable minority practice.",
+      "reasonList": [
+        {
+          "id": "R:xae0027:lacto-ovo-vegetarian#1",
+          "text": "eggs and dairy yes, meat no — the most widely kept vegetarian settlement in the West, balancing conviction against a workable table",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:lacto-ovo-vegetarian#2",
+          "text": "its antiquity in several religious traditions gives it depth and cuisine",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:lacto-ovo-vegetarian#3",
+          "text": "holders can eat almost anywhere, which makes the position sustainable for a lifetime",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:lacto-ovo-vegetarian#4",
+          "text": "survey evidence shows vegetarian identification remains a small but durable minority practice.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0027",
+      "pole": "vegan",
+      "source": "no animal products — the vegan holder's case is the consistency of the refusal, since if animal use is the wrong, the menu is where the wrong is most daily; substitutes and cuisines built without animals have made the position a cuisine, not only a restriction; holders accept social friction as evidence the position means something; its small measured share of the population underscores that it is held as conviction, not fashion.",
+      "reasonList": [
+        {
+          "id": "R:xae0027:vegan#1",
+          "text": "no animal products — the vegan holder's case is the consistency of the refusal, since if animal use is the wrong, the menu is where the wrong is most daily",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:vegan#2",
+          "text": "substitutes and cuisines built without animals have made the position a cuisine, not only a restriction",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:vegan#3",
+          "text": "holders accept social friction as evidence the position means something",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:vegan#4",
+          "text": "its small measured share of the population underscores that it is held as conviction, not fashion.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0027",
+      "pole": "fruitarian",
+      "source": "fruit only — the most restrictive pole on the map, held on grounds from ahimsa toward the plant itself to raw-food convictions; holders accept its difficulty as the position's honesty about its own logic, following the refusal to kill to its end; sweetness and ripeness become a whole cuisine's palette; its extremity clarifies, by contrast, what every other line is compromising.",
+      "reasonList": [
+        {
+          "id": "R:xae0027:fruitarian#1",
+          "text": "fruit only — the most restrictive pole on the map, held on grounds from ahimsa toward the plant itself to raw-food convictions",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:fruitarian#2",
+          "text": "holders accept its difficulty as the position's honesty about its own logic, following the refusal to kill to its end",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:fruitarian#3",
+          "text": "sweetness and ripeness become a whole cuisine's palette",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0027:fruitarian#4",
+          "text": "its extremity clarifies, by contrast, what every other line is compromising.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0028",
+      "pole": "keto",
+      "source": "high fat, very low carbohydrate, kept strictly enough to stay in ketosis; holders cite appetite control and the metabolic steadiness they experience on it; the diet's origin is clinical, in epilepsy treatment, which gives its mechanism a medical pedigree few diets have; the clarity of a bright-line rule is itself a benefit — no daily negotiation with the bread basket.",
+      "reasonList": [
+        {
+          "id": "R:xae0028:keto#1",
+          "text": "high fat, very low carbohydrate, kept strictly enough to stay in ketosis",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0028:keto#2",
+          "text": "holders cite appetite control and the metabolic steadiness they experience on it",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0028:keto#3",
+          "text": "the diet's origin is clinical, in epilepsy treatment, which gives its mechanism a medical pedigree few diets have",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0028:keto#4",
+          "text": "the clarity of a bright-line rule is itself a benefit — no daily negotiation with the bread basket.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0029",
+      "pole": "cook",
+      "source": "making it yourself is control, craft and care in one act; the cook learns cuisines from inside, in the hands, in a way no menu teaches; feeding people is a form of speech, and home cooking is how most love at the table is actually said; it is also thrift and health governed by one's own standards.",
+      "reasonList": [
+        {
+          "id": "R:xae0029:cook#1",
+          "text": "making it yourself is control, craft and care in one act",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0029:cook#2",
+          "text": "the cook learns cuisines from inside, in the hands, in a way no menu teaches",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0029:cook#3",
+          "text": "feeding people is a form of speech, and home cooking is how most love at the table is actually said",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0029:cook#4",
+          "text": "it is also thrift and health governed by one's own standards.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0029",
+      "pole": "eat-out",
+      "source": "to be cooked for is to be served the world's kitchens without owning any of them; the holder values the restaurant as theatre, research and rest from one's own repertoire; eating out sustains the cooks, rooms and neighbourhoods a food culture is made of; the national spending pattern shows the preference is now the majority habit, not an indulgence.",
+      "reasonList": [
+        {
+          "id": "R:xae0029:eat-out#1",
+          "text": "to be cooked for is to be served the world's kitchens without owning any of them",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0029:eat-out#2",
+          "text": "the holder values the restaurant as theatre, research and rest from one's own repertoire",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0029:eat-out#3",
+          "text": "eating out sustains the cooks, rooms and neighbourhoods a food culture is made of",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0029:eat-out#4",
+          "text": "the national spending pattern shows the preference is now the majority habit, not an indulgence.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0030",
+      "pole": "fuel",
+      "source": "functional sustenance — efficiency, nutrition, minimal fuss on the ordinary day; the fuel holder refuses to spend daily attention where it buys so little; a reliable fuel routine frees appetite and budget for the occasions that deserve them; holders include athletes and builders for whom food's job is frankly instrumental.",
+      "reasonList": [
+        {
+          "id": "R:xae0030:fuel#1",
+          "text": "functional sustenance — efficiency, nutrition, minimal fuss on the ordinary day",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0030:fuel#2",
+          "text": "the fuel holder refuses to spend daily attention where it buys so little",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0030:fuel#3",
+          "text": "a reliable fuel routine frees appetite and budget for the occasions that deserve them",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0030:fuel#4",
+          "text": "holders include athletes and builders for whom food's job is frankly instrumental.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0030",
+      "pole": "weekday-fuel-weekend-feast",
+      "source": "the rhythm most holders actually live — weekdays fed efficiently, occasions feasted properly; the split protects both values from each other, neither shaming the other; it matches appetite to the calendar's real shape of work and rest; holders value its honesty over purisms they would not keep.",
+      "reasonList": [
+        {
+          "id": "R:xae0030:weekday-fuel-weekend-feast#1",
+          "text": "the rhythm most holders actually live — weekdays fed efficiently, occasions feasted properly",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0030:weekday-fuel-weekend-feast#2",
+          "text": "the split protects both values from each other, neither shaming the other",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0030:weekday-fuel-weekend-feast#3",
+          "text": "it matches appetite to the calendar's real shape of work and rest",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0030:weekday-fuel-weekend-feast#4",
+          "text": "holders value its honesty over purisms they would not keep.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0030",
+      "pole": "feast",
+      "source": "food as sensory theatre and ritual — multi-hour shared dining is among the oldest human ceremonies; the feast holder treats the table as a place a life is celebrated, not merely refuelled; feasting binds — families, alliances and festivals are all made at tables; its abundance is a deliberate, periodic defiance of scarcity and routine.",
+      "reasonList": [
+        {
+          "id": "R:xae0030:feast#1",
+          "text": "food as sensory theatre and ritual — multi-hour shared dining is among the oldest human ceremonies",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0030:feast#2",
+          "text": "the feast holder treats the table as a place a life is celebrated, not merely refuelled",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0030:feast#3",
+          "text": "feasting binds — families, alliances and festivals are all made at tables",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0030:feast#4",
+          "text": "its abundance is a deliberate, periodic defiance of scarcity and routine.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0031",
+      "pole": "authentic-purism",
+      "source": "heritage recipes and regional terroir are knowledge compressed by generations of anonymous cooks; the purist holds that a dish's identity is a real thing, and that fusion too often means two cuisines' clichés at once; authenticity protects small traditions against the global blender; getting a classic exactly right is a discipline as demanding as any invention.",
+      "reasonList": [
+        {
+          "id": "R:xae0031:authentic-purism#1",
+          "text": "heritage recipes and regional terroir are knowledge compressed by generations of anonymous cooks",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0031:authentic-purism#2",
+          "text": "the purist holds that a dish's identity is a real thing, and that fusion too often means two cuisines' clichés at once",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0031:authentic-purism#3",
+          "text": "authenticity protects small traditions against the global blender",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0031:authentic-purism#4",
+          "text": "getting a classic exactly right is a discipline as demanding as any invention.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0031",
+      "pole": "rooted-fusion",
+      "source": "fusion grounded in the traditions it borrows from — the borrowings studied, the roots honoured; most living cuisines were born exactly this way, at ports and borders, from ramen to curry's travels; holders value the double literacy the position demands; it treats tradition as a living root system, not a museum case.",
+      "reasonList": [
+        {
+          "id": "R:xae0031:rooted-fusion#1",
+          "text": "fusion grounded in the traditions it borrows from — the borrowings studied, the roots honoured",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0031:rooted-fusion#2",
+          "text": "most living cuisines were born exactly this way, at ports and borders, from ramen to curry's travels",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0031:rooted-fusion#3",
+          "text": "holders value the double literacy the position demands",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0031:rooted-fusion#4",
+          "text": "it treats tradition as a living root system, not a museum case.",
+          "source": "research"
+        }
+      ]
+    },
+    {
+      "topic": "xae0031",
+      "pole": "experimental-fusion",
+      "source": "molecular gastronomy and boundary-crossing as research — the kitchen as a laboratory; the experimental holder treats failures as tuition and successes as redrawing the map; every now-canonical technique, from fermentation revivals to spherification, began as someone's heresy; holders prize surprise itself as a flavour worth cultivating.",
+      "reasonList": [
+        {
+          "id": "R:xae0031:experimental-fusion#1",
+          "text": "molecular gastronomy and boundary-crossing as research — the kitchen as a laboratory",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0031:experimental-fusion#2",
+          "text": "the experimental holder treats failures as tuition and successes as redrawing the map",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0031:experimental-fusion#3",
+          "text": "every now-canonical technique, from fermentation revivals to spherification, began as someone's heresy",
+          "source": "research"
+        },
+        {
+          "id": "R:xae0031:experimental-fusion#4",
+          "text": "holders prize surprise itself as a flavour worth cultivating.",
+          "source": "research"
+        }
+      ]
+    }
+  ]
+}
