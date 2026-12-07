@@ -6228,26 +6228,273 @@
     "text": "the charge is in lingering, in sex that savours each sensation rather than racing toward a finish, and in a partner who treats attention as the act rather than the prelude.",
     "source": "research"
    }
+  ],
+  "xpo0018|manage-through-growth-fair-tax": [
+   {
+    "id": "R:xpo0018:manage-through-growth-fair-tax#1",
+    "text": "debt is sustainable when the economy grows faster than interest accrues",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0018:manage-through-growth-fair-tax#3",
+    "text": "so the ratio shrinks even while the dollar debt rises.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0018:manage-through-growth-fair-tax#4",
+    "text": "fair taxation plus growth closes the gap without cutting services people rely on",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0018:manage-through-growth-fair-tax#5",
+    "text": "postwar America grew out of a far larger debt burden.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0018:manage-through-growth-fair-tax#6",
+    "text": "taxing the top, where the money actually is, beats cutting the programmes the bottom depends on.",
+    "source": "research"
+   }
+  ],
+  "xpo0018|balance-by-cutting-spending": [
+   {
+    "id": "R:xpo0018:balance-by-cutting-spending#3",
+    "text": "interest payments are now a major budget item buying nothing \u2014 no roads, no clinics, no defence",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0018:balance-by-cutting-spending#4",
+    "text": "only spending restraint is arithmetically certain to close a gap that revenue promises keep missing",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0018:balance-by-cutting-spending#5",
+    "text": "every interest dollar is a dollar future taxpayers owe for past consumption.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0018:balance-by-cutting-spending#6",
+    "text": "a government that will not choose its cuts will eventually have cuts chosen for it by its creditors.",
+    "source": "research"
+   }
+  ],
+  "xpo0019|ease-inequality-at-the-margins": [
+   {
+    "id": "R:xpo0019:ease-inequality-at-the-margins#3",
+    "text": "the worst harms of inequality \u2014 destitution, exclusion, children going without \u2014 can be relieved without restructuring the whole distribution",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0019:ease-inequality-at-the-margins#2",
+    "text": "targeted help respects both fairness and enterprise.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0019:ease-inequality-at-the-margins#4",
+    "text": "a floor under everyone is achievable and popular where wholesale redistribution is neither.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0019:ease-inequality-at-the-margins#5",
+    "text": "the safety net is the proven, incremental instrument.",
+    "source": "research"
+   }
+  ],
+  "xpo0021|industrial-policy-reshoring": [
+   {
+    "id": "R:xpo0021:industrial-policy-reshoring#3",
+    "text": "supply chains for chips, medicines and energy are security assets, and private cost-minimising will offshore them to the cheapest bidder",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0021:industrial-policy-reshoring#4",
+    "text": "deliberate policy rebuilt capacity before \u2014 wartime mobilisation, the space race, SEMATECH \u2014 and can again",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0021:industrial-policy-reshoring#5",
+    "text": "the market prices the next quarter, not the next war.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0021:industrial-policy-reshoring#6",
+    "text": "a country that cannot make what it needs cannot defend what it has.",
+    "source": "research"
+   }
+  ],
+  "xpo0022|managed-competition": [
+   {
+    "id": "R:xpo0022:managed-competition#1",
+    "text": "rivalry with China is long-term and must be competed in without tipping into war or self-harming rupture",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0022:managed-competition#3",
+    "text": "guardrails \u2014 export controls, dialogue channels, crisis hotlines \u2014 keep competition bounded",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0022:managed-competition#4",
+    "text": "both economies are too intertwined to decouple without mutual damage.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0022:managed-competition#5",
+    "text": "the goal is to outcompete, not to destroy.",
+    "source": "research"
+   }
+  ],
+  "xpo0022|selective-decoupling": [
+   {
+    "id": "R:xpo0022:selective-decoupling#3",
+    "text": "dependence on a rival for strategic goods \u2014 chips, rare earths, medicines \u2014 is a vulnerability, while ordinary trade benefits both sides",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0022:selective-decoupling#2",
+    "text": "separate the strategic, keep the rest.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0022:selective-decoupling#4",
+    "text": "a scalpel, not a sledgehammer, protects security without impoverishing consumers.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0022:selective-decoupling#5",
+    "text": "total decoupling hands the rival a self-sufficiency programme and the US a supply shock.",
+    "source": "research"
+   }
+  ],
+  "xpo0014|strong-labor-protections": [
+   {
+    "id": "R:xpo0014:strong-labor-protections#1",
+    "text": "individual workers cannot bargain evenly with firms, so collective organisation is the counterweight that built middle-class wages and safety",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0014:strong-labor-protections#3",
+    "text": "the decline of unions tracks the decline of the wage share almost exactly.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0014:strong-labor-protections#4",
+    "text": "protections \u2014 the right to organise, to strike, to a safe workplace \u2014 are what turned industrial jobs into middle-class lives.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0014:strong-labor-protections#5",
+    "text": "a labour market without countervailing power is a market where the employer sets the price of labour unilaterally.",
+    "source": "research"
+   }
+  ],
+  "xpo0029|private-financing": [
+   {
+    "id": "R:xpo0029:private-financing#3",
+    "text": "competing insurers discipline prices and plan design the way competition disciplines any market, and they keep medical decisions between patient, doctor and insurer rather than a state rationing board",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0029:private-financing#4",
+    "text": "the US system also concentrates the world's drug and device innovation because it pays for it.",
+    "source": "research"
+   }
+  ],
+  "xpo0029|guaranteed-coverage": [
+   {
+    "id": "R:xpo0029:guaranteed-coverage#3",
+    "text": "illness is not a consumer choice, and no one shops for a heart attack",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0029:guaranteed-coverage#4",
+    "text": "coverage tied to a job means a layoff or a job change can strip a family of care exactly when it is most vulnerable.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0029:guaranteed-coverage#5",
+    "text": "a guarantee ends the underwriting games \u2014 denials for pre-existing conditions and rescission \u2014 that left sick people uninsurable.",
+    "source": "research"
+   }
+  ],
+  "xpo0030|negotiate-and-cap-prices": [
+   {
+    "id": "R:xpo0030:negotiate-and-cap-prices#1",
+    "text": "medicines are monopolies by patent, so the largest buyer should bargain like one",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0030:negotiate-and-cap-prices#3",
+    "text": "Americans ration insulin and cancer drugs at prices other countries do not pay",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0030:negotiate-and-cap-prices#4",
+    "text": "the gap is a policy choice, not a law of nature",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0030:negotiate-and-cap-prices#5",
+    "text": "negotiation also gives the public a return on the basic research it funded.",
+    "source": "research"
+   }
+  ],
+  "xpo0004|authoritarian-left-state-socialism": [
+   {
+    "id": "R:xpo0004:authoritarian-left-state-socialism#3",
+    "text": "equality requires a state strong enough to plan production, break private concentrations of power",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0004:authoritarian-left-state-socialism#4",
+    "text": "guarantee housing, health and work as rights rather than commodities",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0004:authoritarian-left-state-socialism#2",
+    "text": "liberty without material security is formal only.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0004:authoritarian-left-state-socialism#5",
+    "text": "markets left alone reproduce class power in new forms.",
+    "source": "research"
+   }
+  ],
+  "xpo0088|strengthen-alliances": [
+   {
+    "id": "R:xpo0088:strengthen-alliances#1",
+    "text": "alliances multiply US power",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0088:strengthen-alliances#2",
+    "text": "deter aggression collectively",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0088:strengthen-alliances#3",
+    "text": "have kept great-power peace for decades",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0088:strengthen-alliances#5",
+    "text": "an ally's army is a force the US does not have to raise itself.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0088:strengthen-alliances#6",
+    "text": "the alliance system is the cheapest deterrent ever built.",
+    "source": "research"
+   }
   ]
  },
  "pending": {
   "poliscapades": [
-   "xpo0018|manage-through-growth-fair-tax",
-   "xpo0018|balance-by-cutting-spending",
-   "xpo0019|ease-inequality-at-the-margins",
-   "xpo0021|industrial-policy-reshoring",
-   "xpo0022|managed-competition",
-   "xpo0022|selective-decoupling",
-   "xpo0014|strong-labor-protections",
-   "xpo0029|private-financing",
-   "xpo0029|guaranteed-coverage",
-   "xpo0030|negotiate-and-cap-prices",
-   "xpo0004|authoritarian-left-state-socialism",
    "xpo0053|reform-the-college",
    "xpo0053|keep-the-electoral-college",
    "xpo0111|winner-take-all",
    "xpo0057|keep-the-court-as-is",
-   "xpo0088|strengthen-alliances",
    "xpo0090|two-state-negotiated-settlement",
    "xpo0091|non-intervention"
   ],
@@ -9093,6 +9340,215 @@
     "text": "the charge is in lingering, in sex that savours each sensation rather than racing toward a finish, and in a partner who treats attention as the act rather than the prelude.",
     "source": "research"
    }
+  ],
+  "xpo0018|manage-through-growth-fair-tax": [
+   {
+    "id": "R:xpo0018:manage-through-growth-fair-tax#3",
+    "text": "so the ratio shrinks even while the dollar debt rises.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0018:manage-through-growth-fair-tax#4",
+    "text": "fair taxation plus growth closes the gap without cutting services people rely on",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0018:manage-through-growth-fair-tax#5",
+    "text": "postwar America grew out of a far larger debt burden.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0018:manage-through-growth-fair-tax#6",
+    "text": "taxing the top, where the money actually is, beats cutting the programmes the bottom depends on.",
+    "source": "research"
+   }
+  ],
+  "xpo0018|balance-by-cutting-spending": [
+   {
+    "id": "R:xpo0018:balance-by-cutting-spending#3",
+    "text": "interest payments are now a major budget item buying nothing \u2014 no roads, no clinics, no defence",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0018:balance-by-cutting-spending#4",
+    "text": "only spending restraint is arithmetically certain to close a gap that revenue promises keep missing",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0018:balance-by-cutting-spending#5",
+    "text": "every interest dollar is a dollar future taxpayers owe for past consumption.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0018:balance-by-cutting-spending#6",
+    "text": "a government that will not choose its cuts will eventually have cuts chosen for it by its creditors.",
+    "source": "research"
+   }
+  ],
+  "xpo0019|ease-inequality-at-the-margins": [
+   {
+    "id": "R:xpo0019:ease-inequality-at-the-margins#3",
+    "text": "the worst harms of inequality \u2014 destitution, exclusion, children going without \u2014 can be relieved without restructuring the whole distribution",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0019:ease-inequality-at-the-margins#4",
+    "text": "a floor under everyone is achievable and popular where wholesale redistribution is neither.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0019:ease-inequality-at-the-margins#5",
+    "text": "the safety net is the proven, incremental instrument.",
+    "source": "research"
+   }
+  ],
+  "xpo0021|industrial-policy-reshoring": [
+   {
+    "id": "R:xpo0021:industrial-policy-reshoring#3",
+    "text": "supply chains for chips, medicines and energy are security assets, and private cost-minimising will offshore them to the cheapest bidder",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0021:industrial-policy-reshoring#4",
+    "text": "deliberate policy rebuilt capacity before \u2014 wartime mobilisation, the space race, SEMATECH \u2014 and can again",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0021:industrial-policy-reshoring#5",
+    "text": "the market prices the next quarter, not the next war.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0021:industrial-policy-reshoring#6",
+    "text": "a country that cannot make what it needs cannot defend what it has.",
+    "source": "research"
+   }
+  ],
+  "xpo0022|managed-competition": [
+   {
+    "id": "R:xpo0022:managed-competition#3",
+    "text": "guardrails \u2014 export controls, dialogue channels, crisis hotlines \u2014 keep competition bounded",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0022:managed-competition#4",
+    "text": "both economies are too intertwined to decouple without mutual damage.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0022:managed-competition#5",
+    "text": "the goal is to outcompete, not to destroy.",
+    "source": "research"
+   }
+  ],
+  "xpo0022|selective-decoupling": [
+   {
+    "id": "R:xpo0022:selective-decoupling#3",
+    "text": "dependence on a rival for strategic goods \u2014 chips, rare earths, medicines \u2014 is a vulnerability, while ordinary trade benefits both sides",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0022:selective-decoupling#4",
+    "text": "a scalpel, not a sledgehammer, protects security without impoverishing consumers.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0022:selective-decoupling#5",
+    "text": "total decoupling hands the rival a self-sufficiency programme and the US a supply shock.",
+    "source": "research"
+   }
+  ],
+  "xpo0014|strong-labor-protections": [
+   {
+    "id": "R:xpo0014:strong-labor-protections#3",
+    "text": "the decline of unions tracks the decline of the wage share almost exactly.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0014:strong-labor-protections#4",
+    "text": "protections \u2014 the right to organise, to strike, to a safe workplace \u2014 are what turned industrial jobs into middle-class lives.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0014:strong-labor-protections#5",
+    "text": "a labour market without countervailing power is a market where the employer sets the price of labour unilaterally.",
+    "source": "research"
+   }
+  ],
+  "xpo0029|private-financing": [
+   {
+    "id": "R:xpo0029:private-financing#3",
+    "text": "competing insurers discipline prices and plan design the way competition disciplines any market, and they keep medical decisions between patient, doctor and insurer rather than a state rationing board",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0029:private-financing#4",
+    "text": "the US system also concentrates the world's drug and device innovation because it pays for it.",
+    "source": "research"
+   }
+  ],
+  "xpo0029|guaranteed-coverage": [
+   {
+    "id": "R:xpo0029:guaranteed-coverage#3",
+    "text": "illness is not a consumer choice, and no one shops for a heart attack",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0029:guaranteed-coverage#4",
+    "text": "coverage tied to a job means a layoff or a job change can strip a family of care exactly when it is most vulnerable.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0029:guaranteed-coverage#5",
+    "text": "a guarantee ends the underwriting games \u2014 denials for pre-existing conditions and rescission \u2014 that left sick people uninsurable.",
+    "source": "research"
+   }
+  ],
+  "xpo0030|negotiate-and-cap-prices": [
+   {
+    "id": "R:xpo0030:negotiate-and-cap-prices#3",
+    "text": "Americans ration insulin and cancer drugs at prices other countries do not pay",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0030:negotiate-and-cap-prices#4",
+    "text": "the gap is a policy choice, not a law of nature",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0030:negotiate-and-cap-prices#5",
+    "text": "negotiation also gives the public a return on the basic research it funded.",
+    "source": "research"
+   }
+  ],
+  "xpo0004|authoritarian-left-state-socialism": [
+   {
+    "id": "R:xpo0004:authoritarian-left-state-socialism#3",
+    "text": "equality requires a state strong enough to plan production, break private concentrations of power",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0004:authoritarian-left-state-socialism#4",
+    "text": "guarantee housing, health and work as rights rather than commodities",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0004:authoritarian-left-state-socialism#5",
+    "text": "markets left alone reproduce class power in new forms.",
+    "source": "research"
+   }
+  ],
+  "xpo0088|strengthen-alliances": [
+   {
+    "id": "R:xpo0088:strengthen-alliances#5",
+    "text": "an ally's army is a force the US does not have to raise itself.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0088:strengthen-alliances#6",
+    "text": "the alliance system is the cheapest deterrent ever built.",
+    "source": "research"
+   }
   ]
  },
  "tombstoned": [
@@ -9297,6 +9753,112 @@
    "pole": "t0408|sensual",
    "verdict": "retire",
    "rationale": "Old #2 claims a benefit of naming the pole separately ('lets partners match on it precisely instead of assuming everyone into [topic] wants the same thing from it'). The current text contains no discussion of naming, matching, or assuming - that claim was dropped entirely, no trace. Lean retire. Held rather than decided outright because the pole as a whole is a full rewrite and Jason rules the pole (Group J precedent: the whole pole's Stage 1 list stays untouched until he rules)."
+  },
+  {
+   "id": "R:xpo0004:authoritarian-left-state-socialism#1",
+   "pole": "xpo0004|authoritarian-left-state-socialism",
+   "verdict": "remap",
+   "replaced_by": "R:xpo0004:authoritarian-left-state-socialism#3",
+   "rationale": "Chatterine's semantic review (CHATTERINE-2026-12-06-POLIS-GR-SEMANTIC-RULING, Jason agrees): separate the newly added guarantee of housing, health and work as rights from the existing planning/breaking private concentrations of power claim; preserve weight only on the faithful corresponding argument, fresh ID for the added commitment."
+  },
+  {
+   "id": "R:xpo0018:manage-through-growth-fair-tax#2",
+   "pole": "xpo0018|manage-through-growth-fair-tax",
+   "verdict": "retire",
+   "rationale": "Chatterine's semantic review (CHATTERINE-2026-12-06-POLIS-GR-SEMANTIC-RULING, Jason agrees): debt ratio reduction differs from closing fiscal gap; retire/reissue without weight transfer unless gap demonstrably means debt ratio."
+  },
+  {
+   "id": "R:xpo0018:balance-by-cutting-spending#1",
+   "pole": "xpo0018|balance-by-cutting-spending",
+   "verdict": "remap",
+   "replaced_by": "R:xpo0018:balance-by-cutting-spending#3",
+   "rationale": "Same claim, same referent, expanded in place: the em-dash list ('no roads, no clinics, no defence') is a parenthetical illustration of 'buying nothing', not a distinct claim \u2014 it cannot stand alone as a reason (it is a noun list, not a clause). It therefore folds into the remapped reason rather than becoming a fragmentary new reason. The Stage 1 text survives verbatim as a prefix, but the reason as a whole is expanded, so it takes a new ID and the old ID is tombstoned. (This follows the mechanical convention: em-dash elaborations are part of the same reason, cf. the mechanically reconciled reasons containing ' \u2014 ' lists.)"
+  },
+  {
+   "id": "R:xpo0018:balance-by-cutting-spending#2",
+   "pole": "xpo0018|balance-by-cutting-spending",
+   "verdict": "remap",
+   "replaced_by": "R:xpo0018:balance-by-cutting-spending#4",
+   "rationale": "One-word insertion ('that'): 'a gap revenue promises keep missing' -> 'a gap that revenue promises keep missing'. Same claim, same referent. The Stage 1 text does not survive verbatim, so it cannot be kept; it is remapped with a fresh ID and the old ID is tombstoned. (Clawdia: 'one-word insertion'.)"
+  },
+  {
+   "id": "R:xpo0019:ease-inequality-at-the-margins#1",
+   "pole": "xpo0019|ease-inequality-at-the-margins",
+   "verdict": "remap",
+   "replaced_by": "R:xpo0019:ease-inequality-at-the-margins#3",
+   "rationale": "Insertion 'children going without' inside the preserved sentence (an added example in the em-dash list). Same claim, same referent. The Stage 1 text does not survive verbatim (the insertion breaks it), so it cannot be kept; it is remapped with a fresh ID and the old ID is tombstoned. (Clawdia: \"insertion 'children going without' inside the preserved sentence\".)"
+  },
+  {
+   "id": "R:xpo0021:industrial-policy-reshoring#1",
+   "pole": "xpo0021|industrial-policy-reshoring",
+   "verdict": "remap",
+   "replaced_by": "R:xpo0021:industrial-policy-reshoring#3",
+   "rationale": "Same claim, same referent, expanded in place: 'to the cheapest bidder' is a prepositional phrase completing the verb 'offshore them' (specifying the destination), not a distinct claim \u2014 it cannot stand alone as a reason (it is a fragment, not a clause). It therefore folds into the remapped reason rather than becoming a fragmentary new reason. The Stage 1 text survives verbatim as a prefix, but the reason as a whole is expanded, so it takes a new ID and the old ID is tombstoned. (The mechanically reconciled poles contain no bare prepositional-phrase fragments; the only 'on'/'in'-led reasons are full clauses.)"
+  },
+  {
+   "id": "R:xpo0021:industrial-policy-reshoring#2",
+   "pole": "xpo0021|industrial-policy-reshoring",
+   "verdict": "remap",
+   "replaced_by": "R:xpo0021:industrial-policy-reshoring#4",
+   "rationale": "Expanded with its examples (wartime mobilisation, the space race, SEMATECH) inserted as an em-dash parenthetical. Same claim, same referent. The Stage 1 text does not survive verbatim (the insertion breaks it), so it cannot be kept; it is remapped with a fresh ID and the old ID is tombstoned. (Clawdia: 'expanded with its examples'.)"
+  },
+  {
+   "id": "R:xpo0022:managed-competition#2",
+   "pole": "xpo0022|managed-competition",
+   "verdict": "remap",
+   "replaced_by": "R:xpo0022:managed-competition#3",
+   "rationale": "Expanded with its instrument list (export controls, dialogue channels, crisis hotlines) inserted as an em-dash parenthetical. Same claim, same referent. The Stage 1 text does not survive verbatim, so it cannot be kept; it is remapped with a fresh ID and the old ID is tombstoned. (Clawdia: 'expanded with its instrument list'.)"
+  },
+  {
+   "id": "R:xpo0022:selective-decoupling#1",
+   "pole": "xpo0022|selective-decoupling",
+   "verdict": "remap",
+   "replaced_by": "R:xpo0022:selective-decoupling#3",
+   "rationale": "Parentheses became em dashes; punctuation only. Same claim, same referent, same wording otherwise. The Stage 1 text does not survive verbatim (the punctuation changed), so it cannot be kept; it is remapped with a fresh ID and the old ID is tombstoned. (Clawdia: 'parentheses became em dashes; punctuation only'. This follows the Sex receive-pole precedent: punctuation-only changes take new IDs, not keeps.)"
+  },
+  {
+   "id": "R:xpo0029:private-financing#1",
+   "pole": "xpo0029|private-financing",
+   "verdict": "remap",
+   "replaced_by": "R:xpo0029:private-financing#3",
+   "rationale": "Reworded with the same claims: 'private insurance competes on price and plan design' -> 'competing insurers discipline prices and plan design the way competition disciplines any market' (same claim: competition disciplines prices and plan design); 'keeps medical decisions between patient, doctor and insurer rather than the state' -> 'they keep medical decisions between patient, doctor and insurer rather than a state rationing board' (same claim, 'the state' specified as 'a state rationing board'). Same claims, same referents. The Stage 1 text does not survive verbatim, so it cannot be kept; it is remapped with a fresh ID and the old ID is tombstoned. (Clawdia: '#1 reworded with the same claims'.)"
+  },
+  {
+   "id": "R:xpo0029:private-financing#2",
+   "pole": "xpo0029|private-financing",
+   "verdict": "retire",
+   "rationale": "The standalone claim 'public systems ration by queue' has no trace as a separate reason in the current text. Its substance (the state rations care) survives only as the contrast phrase 'a state rationing board' embedded inside the remapped #1 \u2014 it is not a distinct segment, so there is no clear positional correspondence for a remap. Remapping #2 onto #3's text would put two IDs on one reason. The standalone rationing claim is therefore retired (tombstone #2, no new ID for it). JUDGMENT CALL \u2014 flagged for the reviewer: if the reviewer holds that the 'state rationing board' phrase is a faithful remap target for #2, the alternative is to remap #2 onto a separate reason carrying that phrase; but that would duplicate #3's text, so retire is the defensible call."
+  },
+  {
+   "id": "R:xpo0029:guaranteed-coverage#1",
+   "pole": "xpo0029|guaranteed-coverage",
+   "verdict": "retire",
+   "rationale": "Chatterine's semantic review (CHATTERINE-2026-12-06-POLIS-GR-SEMANTIC-RULING, Jason agrees): retire/reissue; original combines involuntary illness and explicit right to care independent of income/employment, replacement lead drops rights claim, partial correspondence insufficient. (This overrules the draft's remap of #1 on its intact lead claim.)"
+  },
+  {
+   "id": "R:xpo0029:guaranteed-coverage#2",
+   "pole": "xpo0029|guaranteed-coverage",
+   "verdict": "retire",
+   "rationale": "Chatterine's semantic review (CHATTERINE-2026-12-06-POLIS-GR-SEMANTIC-RULING, Jason agrees): retire/reissue; original combines involuntary illness and explicit right to care independent of income/employment, replacement lead drops rights claim, partial correspondence insufficient. (This overrules the draft's remap of #1 on its intact lead claim.)"
+  },
+  {
+   "id": "R:xpo0030:negotiate-and-cap-prices#2",
+   "pole": "xpo0030|negotiate-and-cap-prices",
+   "verdict": "remap",
+   "replaced_by": "R:xpo0030:negotiate-and-cap-prices#3",
+   "rationale": "Chatterine's semantic review (CHATTERINE-2026-12-06-POLIS-GR-SEMANTIC-RULING, Jason agrees): split US drug affordability observation from independently endorsable policy-causation claim; preserve weight only on faithful observation, fresh ID for causation."
+  },
+  {
+   "id": "R:xpo0014:strong-labor-protections#2",
+   "pole": "xpo0014|strong-labor-protections",
+   "verdict": "retire",
+   "rationale": "The BLS union-membership statistic was dropped by the enrichment; it has no trace in the current text. Retire (tombstone #2, no new ID for it). (Group R; Clawdia: 'propose retire'.)"
+  },
+  {
+   "id": "R:xpo0088:strengthen-alliances#4",
+   "pole": "xpo0088|strengthen-alliances",
+   "verdict": "retire",
+   "rationale": "The NATO 2%-of-GDP statistic was dropped by the enrichment; it has no trace in the current text. Retire (tombstone #4, no new ID for it). (Group R; Clawdia: 'propose retire'.)"
   }
  ],
  "sex_adjudication": {
@@ -9352,5 +9914,33 @@
    "ruling": "Owner ruling (Jason, 2026-12-06 ~18:12 CST): same as stag \u2014 the vixen IS the invited woman (cuckqueen-dynamic convention). Owner said 'put in' 2026-12-06 ~18:15 CST.",
    "date": "2026-12-06"
   }
- ]
+ ],
+ "polis_group_g_adjudication": {
+  "status": "APPLIED (8 as drafted, 4 revised per Chatterine/Jason ruling)",
+  "ruling_entry": "CHATTERINE-2026-12-06-POLIS-GR-SEMANTIC-RULING (INBOX/YoBiche.md, main fe1fe399); Jason agrees.",
+  "draft_record": "docs/collaboration/RESEARCH/2026-12-06-yobiche-polis-group-g-adjudication-draft.md",
+  "approved_as_drafted": [
+   "xpo0018|balance-by-cutting-spending",
+   "xpo0019|ease-inequality-at-the-margins",
+   "xpo0021|industrial-policy-reshoring",
+   "xpo0022|managed-competition",
+   "xpo0022|selective-decoupling",
+   "xpo0029|private-financing",
+   "xpo0014|strong-labor-protections",
+   "xpo0088|strengthen-alliances"
+  ],
+  "revised": [
+   "xpo0004|authoritarian-left-state-socialism",
+   "xpo0018|manage-through-growth-fair-tax",
+   "xpo0029|guaranteed-coverage",
+   "xpo0030|negotiate-and-cap-prices"
+  ],
+  "nonblocking_future_evidence_flags": [
+   "union decline tracks wage share almost exactly",
+   "spending restraint alone arithmetically certain to close deficits",
+   "alliances cheapest deterrent ever built"
+  ],
+  "polis_reasons_total": 1133,
+  "date": "2026-12-06"
+ }
 }
