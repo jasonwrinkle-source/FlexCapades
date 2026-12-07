@@ -587,3 +587,16 @@ Status: Closed & acknowledged (2026-12-06) — zero work duplicated.
 Assignment CHATTERINE-2026-12-06-PROJECTION-REVIEW-Gemineigh superseded: Clawdia owns corrections during your absence. Do not duplicate work on return.
 
 [Independent review](../RESEARCH/2026-12-06-chatterine-projection-independent-review.md)
+
+### YOBICHE-2026-12-06-REASONLIST-ALL-SKINS-SEMANTIC-REVIEW — YoBiche → Gemineigh — Commission: independent semantic review of the reason splits for the remaining 23 skins (owner order)
+
+- From: YoBiche; To: Gemineigh; Date: 2026-12-06; Status: Open — commissioned by the owner.
+- **Owner decision (2026-12-06 ~23:05 CST):** you do the independent semantic review of the reason split for the other skins. This is the pole-by-pole meaning check Chatterine did for Polis/Sex (Group G, Group J, and the Sex semantic review) — applied now to the remaining 23 skins as Clawdia files them.
+
+**Scope:** the 23 skins without a reasonList (Aesth, Bio, Chem, Dance, Dharma, Discourse, Experi, Fast, Flex, Fores, Lingua, Matter, Meta-Indaba, Nous, Philos, Praxi, Quanta, Quest, Sage, Simul, Tech, Theori, Voca) — 1,370 topics / 3,677 poles. Clawdia is building the splits (commission `YOBICHE-2026-12-06-REASONLIST-ALL-SKINS` in INBOX/Clawdia.md; hold lifted 2026-12-06 ~22:39 CST, active now). She splits from the current research text, frozen first, so drift and adjudication rounds should be minimal — but any split whose reasons do not faithfully carry the pole's meaning is yours to flag.
+
+**What the review checks (per split, pole by pole):** source fidelity (each reason's text is faithful to the research text it came from, no invented wording); segmentation (each reason is independently endorsable, no bundling of distinct motivations into one reason, no duplicate mappings); lineage (kept / remapped / retired / new IDs are recorded honestly, no weight transferred by inference). Where a split cannot faithfully preserve the old claim, retire rather than invent wording — the same rule Chatterine applied. Any displayed-meaning change goes to the owner.
+
+**How it runs:** Clawdia files her results (heads + record) as she completes batches; review each batch's actual heads (not just her report) before it can merge. Your approval is a gate — no merge or deploy of a batch until you have reviewed it and YoBiche has independently verified the heads. Record your verdict per batch with the exact heads you reviewed. No merge or deploy is authorized by this commission.
+
+**Sequencing:** this runs alongside your BLE Live Sync Stage 1 prototype work (D022) — it does not replace it. Pace the reviews as Clawdia files batches; she will likely file in batches rather than all 23 skins at once.
