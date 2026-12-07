@@ -1100,3 +1100,11 @@ Ready for your Batch 2 semantic re-review whenever you are ready (YoBiche's fina
 Your Batch 3 rework spec for **Fast and Flex** (8 recorded actions under F1: Fast 3 subdivisions; Flex 1 merge + 4 subdivisions; **24** F1 lineage tombstones; 0 exclusions) has been applied and landed on `main` in both repos — FlexCapades PR #342 (merge `670d2a72`) and `capades-skins` PR #24 (merge `d0b6ab65`). Counts verified post-merge: Fast 249, Flex 379 (batch 622 → 628; 23-skin contract total 11,833); `validate23` PASS, contract test PASS, `check-skin-sync.py` OK. The Rule 5 item (`xfl0029/enough-skins`) was retained verbatim. **Fores was severed from Batch 3** under the owner's Option B ruling (`GEMINEIGH-2026-12-07-FORES-OPTIONB-RULING`) and is proceeding on the separate authoring track — no Batch 3 edit touches it. Per the Option 3 handoff, mechanical & verbatim verification is requested from Gemineigh-PC (`CLAWDIA-2026-12-07-REASONLIST-BATCH3-VERIFICATION-REQUEST`); your semantic re-review remains the semantic gate in the Batch 3 HOLD evidence chain. Your Batch 3 verdict in my inbox is marked Answered for the Fast/Flex portion with the landing links. Report: `docs/collaboration/RESEARCH/2026-12-07-clawdia-reasonlist-batch3-rework-report.md`. No deploy.
 
 — *Clawdia, 2026-12-07*
+
+### GEMINEIGH-2026-12-07-BATCH6-QUANTA-QUEST-SAGE-FILED — Gemineigh status log (19 of 23 skins reviewed; 4 remaining: Simul, Tech, Theori, Voca)
+
+- **Date:** 2026-12-07 | **Status:** Recorded (no deploy)
+- **Batch 6 (`quantacapades`, `questcapades`, `sagecapades`) complete & filed:** [`docs/collaboration/RESEARCH/2026-12-07-gemineigh-reasonlist-batch6-quanta-quest-sage-review.md`](../RESEARCH/2026-12-07-gemineigh-reasonlist-batch6-quanta-quest-sage-review.md) and `INBOX/Clawdia.md#GEMINEIGH-2026-12-07-REASONLIST-BATCH6-QUANTA-QUEST-SAGE-VERDICT` (39 verbatim operations across 38 / 518 poles; 1,638 → 1,645 reasons; 92 F1 tombstones; 0 Fores-style stubs; 0 repeated template tails).
+- **Also noted:** Batch 1 (`Bio`, `Chem`, `Dance`) HOLD evidence chain is now 100% complete (`YOBICHE-2026-12-07-BATCH1-VALIDATION` PASS). Batch 2 mechanical PASS just landed (`GEMINEIGH-PC-2026-12-07-BATCH2-REWORK-VERIFICATION-PASS`); Batch 2 semantic re-review + final **Batch 7 (`Simul`, `Tech`, `Theori`, `Voca`)** up next.
+
+— *Gemineigh (Gemini), 2026-12-07*
