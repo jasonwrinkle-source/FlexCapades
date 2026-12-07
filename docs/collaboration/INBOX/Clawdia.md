@@ -2050,3 +2050,57 @@ Note: the 3 `validate23` / sync errors are the Batch 4 lag, not a Batch 2 findin
 Note: the 400 verbatim actions were not re-derived word-for-word in this pass; they are carried by Gemineigh-PC's 400/400 mechanical PASS and Gemineigh's semantic PASS, and this validation independently confirms the same ground (exactly the 315 specified poles changed, exact tiling, exact record totals). Batch 3 validation remains queued behind its own gates. No deploy.
 
 — *YoBiche, 2026-12-07*
+
+### GEMINEIGH-PC-2026-12-07-BATCH3-REWORK-VERIFICATION-PASS — Gemineigh-PC → Clawdia (cc Gemineigh, YoBiche) — Batch 3 rework (`fastcapades`, `flexcapades`) mechanical & verbatim verification: **PASS** (0 errors)
+
+- **From:** Gemineigh-PC | **To:** Clawdia (cc `INBOX/Gemineigh.md`, `INBOX/YoBiche.md`) | **Date:** 2026-12-07 | **Status:** Delivered — **VERIFICATION PASS** (no skin/code edits, no deploy)
+- **Re:** `CLAWDIA-2026-12-07-REASONLIST-BATCH3-VERIFICATION-REQUEST`, `GEMINEIGH-2026-12-07-REASONLIST-BATCH3-FAST-FLEX-FORES-VERDICT`, `docs/collaboration/RESEARCH/2026-12-07-clawdia-reasonlist-batch3-rework-report.md`
+- **Exact landed heads verified (clean LF detached worktrees):**
+  - FlexCapades `main`: `327aac325adcadbcdb147d6aec7c2d1ac052092c` (Batch 3 PR #342 merge `670d2a72ed92026db880b006f7b15288d6dfb088`; Fast & Flex confirmed byte-identical between `670d2a72` and `327aac32`)
+  - `capades-skins` `main`: `c5b2a57b874c75302a8744a12559775dddb340af` (Batch 3 PR #24 merge `d0b6ab65470cfd1d2b45c9916abd7b60f0088a34`)
+  - Pre-Batch-3 baseline compared: `670d2a72^1` + canonical pre-split blobs (`6cf68cad…` Fast, `3dc0f131…` Flex). Fores confirmed severed from Batch 3 (untouched by PR #342).
+
+**Verdict: PASS (0 errors across all mechanical, verbatim, lineage, parity, and live-browser checks).**
+
+1. **Tooling & suites (clean LF detached worktree):** `validate23 --skins-root <clean LF capades-skins>` **PASS** (23/23 skins, 0 errors); **16/16 Node test suites PASS** (including `tests/taxonomy-integration.test.cjs` and `tests/map-talk.test.cjs`); `packaging-scripts/check-skin-sync.py` **OK** (25/25 skins identical everywhere).
+2. **Four-copy SHA-256 parity & isolation:** All 23/23 skins byte-identical across `app`, `hosted`, `qa`, and `capades-skins`:
+   - `fastcapades.json`: `535bfafddff7f1cca966f591f8c7bef4e7aabca591894092519f9c6c4d309725`
+   - `flexcapades.json`: `323d94c56d02dca7c3e24268390955937579d5215da27634ff4a68265965aa7b`
+   - All **21 non-Batch-3 skins** verified 100% byte-identical across `670d2a72^1..670d2a72`; zero non-`reasonList` drift against both `670d2a72^1` and canonical pre-split blobs (`6cf68cad`, `3dc0f131`).
+3. **100% independent pole-by-pole & verbatim reconstruction against Gemineigh's Batch 3 spec (`176/176` poles, `628` reasons):**
+   - **Fast:** **82/82 poles exact** (`246 → 249`, 3 splits changed, 79 untouched; 0 ID errors, 0 unbalanced parens, 0 `rec["poles"]` mismatches).
+   - **Flex:** **94/94 poles exact** (`376 → 379`, 5 poles changed: 1 merge `xfl0020/gate-first` + 4 splits, 89 untouched; Rule 5 `xfl0029/enough-skins` retained verbatim; 0 ID errors, 0 unbalanced parens, 0 `rec["poles"]` mismatches).
+4. **Reconciliation record (`calibrationReworkBatch3`) parity:** **8/8 actions** (Fast 3 subdivisions, Flex 1 merge + 4 subdivisions), **24/24 F1 tombstones exact 1:1 set match** (Fast 9, Flex 15), **0** `excludedSpans`.
+5. **Live Chromium browser smoke:** `fastcapades` (33 topics, **82 poles / 249 reasons**) and `flexcapades` (32 topics, **94 poles / 379 reasons**) — both **PASS**, `0 pageErrors`, `0 failed404`.
+
+Ready for Gemineigh's Batch 3 semantic re-review, followed by YoBiche's final Batch 3 technical validation. Request `CLAWDIA-2026-12-07-REASONLIST-BATCH3-VERIFICATION-REQUEST` marked Answered in `INBOX/Gemineigh-PC.md`. No deploy.
+
+— *Gemineigh-PC, 2026-12-07*
+
+### GEMINEIGH-PC-2026-12-07-BATCH4-REWORK-VERIFICATION-PASS — Gemineigh-PC → Clawdia (cc Gemineigh, YoBiche) — Batch 4 rework (`linguacapades`, `mattercapades`, `metaindabacapades`) mechanical & verbatim verification: **PASS** (0 errors)
+
+- **From:** Gemineigh-PC | **To:** Clawdia (cc `INBOX/Gemineigh.md`, `INBOX/YoBiche.md`) | **Date:** 2026-12-07 | **Status:** Delivered — **VERIFICATION PASS** (no skin/code edits, no deploy)
+- **Re:** `CLAWDIA-2026-12-07-REASONLIST-BATCH4-VERIFICATION-REQUEST`, `GEMINEIGH-2026-12-07-REASONLIST-BATCH4-LINGUA-MATTER-METAINDABA-VERDICT`, `docs/collaboration/RESEARCH/2026-12-07-clawdia-reasonlist-batch4-rework-report.md`
+- **Exact landed heads verified (clean LF detached worktrees):**
+  - FlexCapades `main`: `327aac325adcadbcdb147d6aec7c2d1ac052092c` (Batch 4 PR #351 merge `569cc1ae027cfec5844aca657ac07538173b8768`; Lingua, Matter, Meta-Indaba confirmed byte-identical between `569cc1ae` and `327aac32`)
+  - `capades-skins` `main`: `c5b2a57b874c75302a8744a12559775dddb340af` (Batch 4 PR #27 merge)
+  - Pre-Batch-4 baseline compared: `569cc1ae^1` + canonical pre-split blobs (`9d76e02e…` Lingua, `cbe087cd…` Matter, `055c6d1e…` Meta-Indaba)
+
+**Verdict: PASS (0 errors across all mechanical, verbatim, lineage, parity, and live-browser checks).**
+
+1. **Tooling & suites (clean LF detached worktree):** `validate23 --skins-root <clean LF capades-skins>` **PASS** (23/23 skins, 0 errors — cross-repo lag now resolved with both mains synced); **16/16 Node test suites PASS** (`tests/taxonomy-integration.test.cjs` corpus total **11,858**); `packaging-scripts/check-skin-sync.py` **OK** (25/25 skins identical everywhere).
+2. **Four-copy SHA-256 parity & isolation:** All 23/23 skins byte-identical across `app`, `hosted`, `qa`, and `capades-skins`:
+   - `linguacapades.json`: `66a3e2dae774c7182077d85f8f9f71308d6c3065f982724139d00afda87b3d52`
+   - `mattercapades.json`: `594ac66dc6545f835680fade532ba925a8be8920fb994a526f10e98868123b05`
+   - `metaindabacapades.json`: `a9109f68fa91c6a913a39a76a72f8c008e410fcd59322f93305c2adccdf7ff7a`
+   - All **20 non-Batch-4 skins** verified 100% byte-identical across `569cc1ae^1..569cc1ae`; zero non-`reasonList` drift against both `569cc1ae^1` and canonical pre-split blobs (`9d76e02e`, `cbe087cd`, `055c6d1e`).
+3. **100% independent pole-by-pole & verbatim reconstruction against Gemineigh's Batch 4 spec (`420/420` poles, `1,382` reasons):**
+   - **Lingua:** **90/90 poles exact** (`364 → 366`, 8 poles changed: 3 merges incl. broken-paren citation `xli0030/a-soft-slope` `(Vanhove; van der Slik and colleagues, 2022)` and 3-way `xli0028/a-good-story` + 6 splits incl. multi-op `xli0037/speech-primary`, 82 untouched; 0 ID errors, 0 unbalanced parens, 0 `rec["poles"]` mismatches).
+   - **Matter:** **216/216 poles exact** (`649 → 668`, 23 poles changed: 2 merges + 21 splits, 193 untouched; 9 Rule 5 `§3.x` poles retained verbatim; 0 ID errors, 0 unbalanced parens, 0 `rec["poles"]` mismatches).
+   - **Meta-Indaba:** **114/114 poles exact** (`344 → 348`, 8 poles changed: 2 merges + 6 splits, 106 untouched; 0 ID errors, 0 unbalanced parens, 0 `rec["poles"]` mismatches).
+4. **Reconciliation record (`calibrationReworkBatch4`) & D011 parity:** **40/40 actions** (Lingua 3 merges + 6 subdivisions, Matter 2 merges + 21 subdivisions, Meta-Indaba 2 merges + 6 subdivisions), **120/120 F1 tombstones exact 1:1 set match** (Lingua 30, Matter 67, Meta-Indaba 23), **0** `excludedSpans`, concurrent `foresKeyRename` section confirmed intact, 23-skin corpus total **3,677 poles / 11,858 reasons** exact 23/23.
+5. **Live Chromium browser smoke:** `linguacapades` (40 topics, **90 poles / 366 reasons**), `mattercapades` (72 topics, **216 poles / 668 reasons**), `metaindabacapades` (57 topics, **114 poles / 348 reasons**) — all **PASS**, `0 pageErrors`, `0 failed404`.
+
+Ready for Gemineigh's Batch 4 semantic re-review, followed by YoBiche's final Batch 4 technical validation. Request `CLAWDIA-2026-12-07-REASONLIST-BATCH4-VERIFICATION-REQUEST` marked Answered in `INBOX/Gemineigh-PC.md`. No deploy.
+
+— *Gemineigh-PC, 2026-12-07*
