@@ -94,7 +94,7 @@
         o.connect(g); g.connect(ctx.destination);
         o.start(t0 + i * 0.16); o.stop(t0 + i * 0.16 + 0.16);
       });
-    } catch (e) { __sxErrLog("gw-beep", e); }
+    } catch (e) { window.SX.sxErrLog("gw-beep", e); }
   }
   function gwOnChirp(code, source, profileId) {
     if (!GW_SUB[code]) return;
@@ -138,7 +138,7 @@
         var pendingHeat = gwPendingHeatValue;
         gwPendingCfgKey = "";
         gwPendingHeatValue = null;
-        if (gwPendingCfgTimer) { try { SexcapadesRuntime.TimerManager.clear(gwPendingCfgTimer); } catch (e) { __sxErrLog("02-watch-link:138", e); } gwPendingCfgTimer = null; }
+        if (gwPendingCfgTimer) { try { SexcapadesRuntime.TimerManager.clear(gwPendingCfgTimer); } catch (e) { window.SX.sxErrLog("02-watch-link:138", e); } gwPendingCfgTimer = null; }
         if (typeof pendingHeat === "number" && isFinite(pendingHeat)) {
           gwCfgSetStatus("Setup confirmed by " + confirmedKey + ". Syncing heat in 1.5s…");
           var delayTimer = (window.SexcapadesRuntime && SexcapadesRuntime.TimerManager && SexcapadesRuntime.TimerManager.setTimeout) ? SexcapadesRuntime.TimerManager.setTimeout : setTimeout;
@@ -298,7 +298,7 @@
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { if (gwSpeechStatus) gwSpeechStatus.textContent = "Speech recognition is not available in this browser — type the activity instead. Nothing is recorded either way."; if (gwActivityInput) gwActivityInput.focus(); return; }
     try {
-      if (gwRecognition) { try { gwRecognition.stop(); } catch (e) { __sxErrLog("02-watch-link:298", e); } }
+      if (gwRecognition) { try { gwRecognition.stop(); } catch (e) { window.SX.sxErrLog("02-watch-link:298", e); } }
       gwRecognition = new SR();
       gwRecognition.lang = "en-US"; gwRecognition.interimResults = false; gwRecognition.maxAlternatives = 1;
       gwRecognition.onresult = function (ev) {
@@ -310,7 +310,7 @@
       gwRecognition.onend = function () { gwRecognition = null; };
       gwRecognition.start();
       if (gwSpeechStatus) gwSpeechStatus.textContent = "Listening — Dom, say the activity now. (Audio goes to Google for transcription; it is not stored.)";
-    } catch (e) { __sxErrLog("gw-speech", e); if (gwSpeechStatus) gwSpeechStatus.textContent = "Speech could not start — type the activity instead."; }
+    } catch (e) { window.SX.sxErrLog("gw-speech", e); if (gwSpeechStatus) gwSpeechStatus.textContent = "Speech could not start — type the activity instead."; }
   });
   var gwExportBtn = SexcapadesRuntime.DOM.byId("gwExportBtn"), gwClearBtn = SexcapadesRuntime.DOM.byId("gwClearBtn");
   if (gwExportBtn) gwExportBtn.addEventListener("click", function () {
@@ -327,7 +327,7 @@
       var a = document.createElement("a"); a.href = url; a.download = "scene-journal.txt";
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-    } catch (e) { __sxErrLog("gw-export", e); }
+    } catch (e) { window.SX.sxErrLog("gw-export", e); }
   });
   if (gwClearBtn) gwClearBtn.addEventListener("click", function () {
     state.journal = []; gwPromptEntryId = null; save(); renderJournal();
@@ -344,26 +344,26 @@
     if (gwInstance && gwLib) return Promise.resolve(true);
     if (!gwLibPromise) {
       gwLibPromise = new Promise(function (resolve) {
-        if (typeof window.ggwave_factory !== "function") { try { gwTxDiag = "ggwave factory missing"; } catch (e) { __sxErrLog("02-watch-link:344", e); } resolve(false); return; }
+        if (typeof window.ggwave_factory !== "function") { try { gwTxDiag = "ggwave factory missing"; } catch (e) { window.SX.sxErrLog("02-watch-link:344", e); } resolve(false); return; }
         window.ggwave_factory().then(function (lib) {
           try {
             if (lib.disableLog) lib.disableLog();
             gwLib = lib;
             resolve(true);
-          } catch (e) { __sxErrLog("gw-init", e); resolve(false); }
-        }).catch(function (e) { __sxErrLog("gw-init", e); resolve(false); });
+          } catch (e) { window.SX.sxErrLog("gw-init", e); resolve(false); }
+        }).catch(function (e) { window.SX.sxErrLog("gw-init", e); resolve(false); });
       });
     }
     return gwLibPromise.then(function (ok) {
       if (!ok || !gwLib) return false;
       try {
-        if (gwInstance) { try { gwLib.free(gwInstance); } catch (e) { __sxErrLog("02-watch-link:357", e); } gwInstance = null; }
+        if (gwInstance) { try { gwLib.free(gwInstance); } catch (e) { window.SX.sxErrLog("02-watch-link:357", e); } gwInstance = null; }
         var params = gwLib.getDefaultParameters();
         params.sampleRateInp = sampleRate;
         params.sampleRateOut = sampleRate;
         gwInstance = gwLib.init(params);
         return !!gwInstance || gwInstance === 0;
-      } catch (e) { __sxErrLog("gw-init", e); return false; }
+      } catch (e) { window.SX.sxErrLog("gw-init", e); return false; }
     });
   }
   var gwTransientListen = false;
@@ -371,10 +371,10 @@
     if (!force && gwTransientListen === false && guidePlay.on) return;
     gwTransientListen = false;
     gwAudio.on = false;
-    if (gwAudio.processor) { try { gwAudio.processor.disconnect(); } catch (e) { __sxErrLog("02-watch-link:371", e); } gwAudio.processor.onaudioprocess = null; gwAudio.processor = null; }
-    if (gwAudio.stream) { try { gwAudio.stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) { __sxErrLog("02-watch-link:372", e); } }); } catch (e) { __sxErrLog("02-watch-link:372", e); } gwAudio.stream = null; }
-    if (gwAudio.ctx) { try { gwAudio.ctx.close(); } catch (e) { __sxErrLog("02-watch-link:373", e); } gwAudio.ctx = null; }
-    if (gwLib && gwInstance !== null && gwInstance !== undefined) { try { gwLib.free(gwInstance); } catch (e) { __sxErrLog("02-watch-link:374", e); } gwInstance = null; }
+    if (gwAudio.processor) { try { gwAudio.processor.disconnect(); } catch (e) { window.SX.sxErrLog("02-watch-link:371", e); } gwAudio.processor.onaudioprocess = null; gwAudio.processor = null; }
+    if (gwAudio.stream) { try { gwAudio.stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) { window.SX.sxErrLog("02-watch-link:372", e); } }); } catch (e) { window.SX.sxErrLog("02-watch-link:372", e); } gwAudio.stream = null; }
+    if (gwAudio.ctx) { try { gwAudio.ctx.close(); } catch (e) { window.SX.sxErrLog("02-watch-link:373", e); } gwAudio.ctx = null; }
+    if (gwLib && gwInstance !== null && gwInstance !== undefined) { try { gwLib.free(gwInstance); } catch (e) { window.SX.sxErrLog("02-watch-link:374", e); } gwInstance = null; }
     if (gwListenBtn) gwListenBtn.textContent = "Start listening";
     if (reason) gwSetStatus(reason);
   }
@@ -391,8 +391,8 @@
       var ctx = new AC();
       return gwEnsureDecoder(ctx.sampleRate).then(function (ok) {
         if (!ok) {
-          try { stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) { __sxErrLog("02-watch-link:391", e); } }); } catch (e) { __sxErrLog("02-watch-link:391", e); }
-          try { ctx.close(); } catch (e) { __sxErrLog("02-watch-link:392", e); }
+          try { stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) { window.SX.sxErrLog("02-watch-link:391", e); } }); } catch (e) { window.SX.sxErrLog("02-watch-link:391", e); }
+          try { ctx.close(); } catch (e) { window.SX.sxErrLog("02-watch-link:392", e); }
           gwSetStatus("The ggwave decoder could not load on this device, so the listener cannot run.");
           return false;
         }
@@ -413,7 +413,7 @@
                 txt = txt.trim();
                 gwHandlePayload(txt, "watch");
               }
-            } catch (e) { __sxErrLog("gw-decode", e); }
+            } catch (e) { window.SX.sxErrLog("gw-decode", e); }
           };
           src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
           gwAudio.stream = stream; gwAudio.ctx = ctx; gwAudio.processor = proc; gwAudio.on = true;
@@ -422,13 +422,13 @@
           if (gwDecodeStatus) gwDecodeStatus.textContent = "Decoder live: ggwave-wasm, protocol p=4 (ultrasound fast) — only decoded TAP / DBL / HLD and metric (E / H / N, -100 to +100, shown as-is) payloads are logged. Mic audio is decoded on-device and never stored or sent anywhere; speech transcription leaves the device to Google only if you opt in for it in the Dom prompt.";
           return true;
         } catch (e) {
-          __sxErrLog("gw-listen", e);
+          window.SX.sxErrLog("gw-listen", e);
           gwStopListening("Microphone opened but the decoder could not start in this browser.", true);
           return false;
         }
       });
     }).catch(function (e) {
-      __sxErrLog("gw-mic", e);
+      window.SX.sxErrLog("gw-mic", e);
       gwSetStatus("Microphone permission was not granted, so the listener cannot hear the watch. Allow microphone access and try again.");
       return false;
     });
@@ -508,7 +508,7 @@
       for (var i = 0; i < v.byteLength; i++) txt += String.fromCharCode(v.getUint8(i));
       txt = txt.trim();
       if (txt) gwHandlePayload(txt, "ble");
-    } catch (e) { __sxErrLog("ble-notify", e); }
+    } catch (e) { window.SX.sxErrLog("ble-notify", e); }
   }
   function bleAttach(device) {
     ble.busy = true; bleUpdateBtn();
@@ -535,7 +535,7 @@
         return true;
       });
     }).catch(function (e) {
-      __sxErrLog("ble-connect", e);
+      window.SX.sxErrLog("ble-connect", e);
       ble.busy = false; ble.on = false; ble.txChar = null; ble.rxChar = null;
       bleUpdateBtn();
       return false;
@@ -564,7 +564,7 @@
   }
   function bleForgetWiring() {
     if (ble.timer) { clearTimeout(ble.timer); ble.timer = null; }
-    if (ble.device) { try { ble.device.removeEventListener("gattserverdisconnected", bleOnDisconnect); } catch (e) { __sxErrLog("02-watch-link:564", e); } }
+    if (ble.device) { try { ble.device.removeEventListener("gattserverdisconnected", bleOnDisconnect); } catch (e) { window.SX.sxErrLog("02-watch-link:564", e); } }
   }
   /* Outbound pulse path: resolves true only when the write actually
      completed, null when BLE is not connected (nothing claimed), false
@@ -576,8 +576,8 @@
       var write = typeof ble.txChar.writeValueWithResponse === "function"
         ? ble.txChar.writeValueWithResponse(bytes)
         : ble.txChar.writeValue(bytes);
-      return Promise.resolve(write).then(function () { return true; }).catch(function (e) { __sxErrLog("ble-write", e); return false; });
-    } catch (e) { __sxErrLog("ble-write", e); return Promise.resolve(false); }
+      return Promise.resolve(write).then(function () { return true; }).catch(function (e) { window.SX.sxErrLog("ble-write", e); return false; });
+    } catch (e) { window.SX.sxErrLog("ble-write", e); return Promise.resolve(false); }
   }
   function bleMaybeReconnect() {
     /* Silent re-entry while a scene is active: if Chrome still holds a
@@ -593,8 +593,8 @@
         var dev = ble.device || devices[0];
         if (!ble.device) bleWireDevice(dev);
         bleAttach(dev).then(function (ok) { if (!ok) bleScheduleReconnect(); });
-      }).catch(function (e) { __sxErrLog("ble-getdevices", e); });
-    } catch (e) { __sxErrLog("ble-getdevices", e); }
+      }).catch(function (e) { window.SX.sxErrLog("ble-getdevices", e); });
+    } catch (e) { window.SX.sxErrLog("ble-getdevices", e); }
   }
   if (gwBleBtn) gwBleBtn.addEventListener("click", function () {
     if (!bleSupported()) {
@@ -603,7 +603,7 @@
     }
     if (ble.on) {
       ble.want = false; bleForgetWiring();
-      try { if (ble.device && ble.device.gatt && ble.device.gatt.connected) ble.device.gatt.disconnect(); } catch (e) { __sxErrLog("ble-disconnect", e); }
+      try { if (ble.device && ble.device.gatt && ble.device.gatt.connected) ble.device.gatt.disconnect(); } catch (e) { window.SX.sxErrLog("ble-disconnect", e); }
       ble.on = false; ble.txChar = null; ble.rxChar = null; ble.device = null;
       bleSetStatus("Watch link: Bluetooth disconnected — GGWave chirps are the active transport.");
       bleUpdateBtn();
@@ -623,7 +623,7 @@
       /* NotFoundError = chooser closed / no device picked; anything else
          (SecurityError, permission) lands here too. Either way the
          fallback is automatic: GGWave carries the scene, nothing to fix. */
-      __sxErrLog("ble-request", e);
+      window.SX.sxErrLog("ble-request", e);
       ble.want = false;
       bleSetStatus("Watch link: no Bluetooth watch connected (" + (e && e.name ? e.name : "unavailable") + ") — GGWave chirps are the transport, no action needed.");
       bleUpdateBtn();
@@ -689,7 +689,7 @@
     gwChkTargetEl.appendChild(opt);
   }
   function gwPopulateChkTargets() {
-    try { var api = window.Sexcapades2xProfiles; if (api && typeof api.getIds === "function") api.getIds().forEach(function (id) { gwEnsureChkOption(id); }); } catch (e) { __sxErrLog("gw-targets", e); }
+    try { var api = window.Sexcapades2xProfiles; if (api && typeof api.getIds === "function") api.getIds().forEach(function (id) { gwEnsureChkOption(id); }); } catch (e) { window.SX.sxErrLog("gw-targets", e); }
     if (gwCfgKeyEl) gwEnsureChkOption(gwCfgKeyEl.value.trim());
   }
   function gwSendBoth(payload) {
@@ -703,7 +703,7 @@
     gwHeatStatusEl = heatStatusEl || null;
     gwPendingCfgKey = key;
     gwPendingHeatValue = (typeof heatValue === "number" && isFinite(heatValue)) ? heatValue : null;
-    if (gwPendingCfgTimer) { try { SexcapadesRuntime.TimerManager.clear(gwPendingCfgTimer); } catch (e) { __sxErrLog("02-watch-link:703", e); } gwPendingCfgTimer = null; }
+    if (gwPendingCfgTimer) { try { SexcapadesRuntime.TimerManager.clear(gwPendingCfgTimer); } catch (e) { window.SX.sxErrLog("02-watch-link:703", e); } gwPendingCfgTimer = null; }
 
     /* Transmit outgoing CFG first; do NOT arm mic until outgoing sound finishes to avoid acoustic collision */
     gwSendBoth(payload).then(function (res) {
@@ -769,9 +769,9 @@
       var saved = false;
       if (typeof api.isSample === "function" && api.isSample(k)) saved = true;
       if (!saved && typeof api.isDirty === "function" && !api.isDirty(k)) saved = true;
-      if (!saved) { try { var stored = JSON.parse(window.localStorage.getItem("sexcapades_2x_remembered_profiles") || "{}"); if (stored && stored.profiles && stored.profiles[k]) saved = true; } catch (e) { __sxErrLog("02-watch-link:769", e); } }
+      if (!saved) { try { var stored = JSON.parse(window.localStorage.getItem("sexcapades_2x_remembered_profiles") || "{}"); if (stored && stored.profiles && stored.profiles[k]) saved = true; } catch (e) { window.SX.sxErrLog("02-watch-link:769", e); } }
       return saved ? gwKeyFromId(rawId) : "";
-    } catch (e) { __sxErrLog("heat-watch-guard", e); return ""; }
+    } catch (e) { window.SX.sxErrLog("heat-watch-guard", e); return ""; }
   }
   function gwHeatSyncOffer() {
     var offer = SexcapadesRuntime.DOM.byId("heatWatchOffer"); if (!offer) return;
@@ -783,10 +783,10 @@
   }
   document.addEventListener("click", function (ev) {
     var t = ev.target && ev.target.closest ? ev.target.closest("[data-profile-heat]") : null;
-    if (t) { gwHeatLastKey = t.getAttribute("data-profile-heat") || ""; try { SexcapadesRuntime.TimerManager.setTimeout(gwHeatSyncOffer, 80); } catch (e) { __sxErrLog("02-watch-link:783", e); } }
+    if (t) { gwHeatLastKey = t.getAttribute("data-profile-heat") || ""; try { SexcapadesRuntime.TimerManager.setTimeout(gwHeatSyncOffer, 80); } catch (e) { window.SX.sxErrLog("02-watch-link:783", e); } }
   }, true);
   var gwHeatPopEl = SexcapadesRuntime.DOM.byId("heatPopover");
-  if (gwHeatPopEl && typeof window.MutationObserver === "function") { try { new MutationObserver(function () { gwHeatSyncOffer(); }).observe(gwHeatPopEl, { attributes: true, attributeFilter: ["hidden"] }); } catch (e) { __sxErrLog("heat-watch-observe", e); } }
+  if (gwHeatPopEl && typeof window.MutationObserver === "function") { try { new MutationObserver(function () { gwHeatSyncOffer(); }).observe(gwHeatPopEl, { attributes: true, attributeFilter: ["hidden"] }); } catch (e) { window.SX.sxErrLog("heat-watch-observe", e); } }
   var gwHeatSetupBtn = SexcapadesRuntime.DOM.byId("heatWatchSetupBtn");
   if (gwHeatSetupBtn) gwHeatSetupBtn.addEventListener("click", function () {
     var offer = SexcapadesRuntime.DOM.byId("heatWatchOffer");

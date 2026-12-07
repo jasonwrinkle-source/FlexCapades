@@ -92,7 +92,7 @@
                 }
                 return Object.keys(out).length ? out : null;
             } catch (err) {
-                return __sxErrLog("fetlife-autopopulate-scrape", err), null;
+                return window.SX.sxErrLog("fetlife-autopopulate-scrape", err), null;
             }
         }
         function sxStageFetLifeProfile(target, fields) {
@@ -113,7 +113,7 @@
                     try {
                         sxStageFetLifeProfile(target, fields);
                     } catch (err) {
-                        __sxErrLog("fetlife-autopopulate-stage", err);
+                        window.SX.sxErrLog("fetlife-autopopulate-stage", err);
                     }
                     return;
                 }
@@ -170,9 +170,10 @@
                     const c = Xk[l] || {}, cc = axCat[e] || "Yes / No / Maybe",
                         ha = c.answer && void 0 !== v[c.answer], nt = c.note && c.note.trim();
                     if (!ha && !nt) return;
-                    const d = sxMatchHtmlFetish(e);
+                    const sxMR = sxImportMatchResolve(e, i, sxMatchHtmlFetish);
+                    const d = sxMR.match;
                     if (!d) return void (ha && r.push(`${cc} / “${e}” has no matching topic and was skipped.`));
-                    const u = sxResolveAliasTarget(d, e, i);
+                    const u = sxMR.resolved;
                     if (u) {
                         ha && (s(u.id, "give", v[c.answer]), s(u.id, "receive", v[c.answer]), a.push({
                             text: `${cc} / ${e} → ${sxNodePath(u.id)} · give + receive · ${v[c.answer]}`,
@@ -474,7 +475,7 @@
             };
         }
         async function sxScanProfileQrImage(e, t = !1) {
-            if ("function" != typeof window.jsQR && (window.__loadQrScanner && await window.__loadQrScanner(), 
+            if ("function" != typeof window.jsQR && (window.SX.loadQrScanner && await window.SX.loadQrScanner(), 
             "function" != typeof window.jsQR)) throw new Error("The QR reader did not load.");
             const n = e instanceof HTMLVideoElement, i = n ? e : "function" == typeof createImageBitmap && e instanceof Blob ? await createImageBitmap(e) : await sxLoadImageSrc(await sxBlobToDataUrl(e)), a = n ? e.videoWidth : i.naturalWidth || i.width, r = n ? e.videoHeight : i.naturalHeight || i.height, o = [], s = new Set, l = performance.now() + (n ? 900 : 8500), c = e => !(!e || s.has(e) || (s.add(e), 
             o.push(e), 0));
@@ -485,7 +486,7 @@
                 }), n = await e.detect(i);
                 for (const e of n || []) c(e.rawValue);
                 if (o.length && !t) return o[0];
-            } catch (e) { __sxErrLog("app", e); }
+            } catch (e) { window.SX.sxErrLog("app", e); }
             const d = n ? [ [ 0, 0, a, r, 1100 ] ] : [ [ .755 * a, .69 * r, .235 * a, .235 * r, 1320 ], [ .72 * a, .62 * r, .28 * a, .38 * r, 1120 ], [ 0, .62 * r, .32 * a, .38 * r, 1120 ], [ 0, 0, .34 * a, .38 * r, 1120 ], [ .66 * a, 0, .34 * a, .38 * r, 1120 ], [ 0, 0, a, r, 1200 ], [ .5 * a, .5 * r, .5 * a, .5 * r, 1120 ], [ 0, .5 * r, .5 * a, .5 * r, 1120 ], [ .5 * a, 0, .5 * a, .5 * r, 1120 ], [ 0, 0, .5 * a, .5 * r, 1120 ] ], u = new Set, p = e => {
                 const n = sxParseScp4Chunk(e);
                 if (!t || !n || u.has(n.total)) return;
@@ -657,9 +658,9 @@
         let sxLaunchQueueInstalled = !1;
         function sxWaitForActiveSkinReady(maxWaitMs = 4000) {
             return new Promise(resolve => {
-                if (window.__SX_ACTIVE_SKIN) return void resolve();
+                if (window.SX.SX_ACTIVE_SKIN) return void resolve();
                 const started = Date.now(), timer = setInterval(() => {
-                    if (window.__SX_ACTIVE_SKIN || Date.now() - started >= maxWaitMs) {
+                    if (window.SX.SX_ACTIVE_SKIN || Date.now() - started >= maxWaitMs) {
                         clearInterval(timer), resolve();
                     }
                 }, 60);
@@ -680,7 +681,7 @@
                 } catch (e) { items = []; }
                 items.push({ name: name, text: text });
                 if (window.sessionStorage) window.sessionStorage.setItem(key, JSON.stringify(items));
-            } catch (e) { /* stash is best-effort; the load still redirects */ __sxErrLog("06c-converter-pipeline:683", e); }
+            } catch (e) { /* stash is best-effort; the load still redirects */ window.SX.sxErrLog("06c-converter-pipeline:683", e); }
         }
         async function sxImportHypermapText(name, text) {
             await sxWaitForActiveSkinReady();
@@ -699,12 +700,12 @@
                 const targetSkin = parsed && typeof parsed.skin === "string" ? parsed.skin : null;
                 const currentSkin = (window.FlexcapadesSkins && typeof window.FlexcapadesSkins.active === "function")
                     ? window.FlexcapadesSkins.active()
-                    : (window.__SX_ACTIVE_SKIN || null);
-                const catalog = window.__SX_SKINS || null;
+                    : (window.SX.SX_ACTIVE_SKIN || null);
+                const catalog = window.SX.SX_SKINS || null;
                 const canSwitch = targetSkin && targetSkin !== currentSkin && catalog && catalog[targetSkin]
                     && window.FlexcapadesSkins && typeof window.FlexcapadesSkins.load === "function";
                 if (canSwitch) {
-                    if (targetSkin === "sexcapades" && window.__SX_HAS_GATE_PASS && !window.__SX_HAS_GATE_PASS()) {
+                    if (targetSkin === "sexcapades" && window.SX.SX_HAS_GATE_PASS && !window.SX.SX_HAS_GATE_PASS()) {
                         /* Gate edge case: switching to Sexcapades without
                            a pass redirects to the gate, which would drop
                            this in-memory file. Stash it first, then load.
@@ -715,13 +716,13 @@
                            run the merge below into the wrong skin before
                            navigation. */
                         sxStashLaunchFile(name, text);
-                        try { window.FlexcapadesSkins.load(targetSkin); } catch (e) { /* stash covers the file */ __sxErrLog("06c-converter-pipeline:718", e); }
+                        try { window.FlexcapadesSkins.load(targetSkin); } catch (e) { /* stash covers the file */ window.SX.sxErrLog("06c-converter-pipeline:718", e); }
                         return;
                     }
                     try {
                         await window.FlexcapadesSkins.load(targetSkin);
                     } catch (err) {
-                        __sxErrLog("launch-queue-skin-switch", err);
+                        window.SX.sxErrLog("launch-queue-skin-switch", err);
                         sxShowStatusToast("Could not switch to the file's skin — importing into the current skin.", {
                             tone: "error",
                             persistent: !0
@@ -761,8 +762,8 @@
             if (!sxIsRosterParsed(parsed)) {
                 /* Not a roster pack — importPack says so itself (its own
                    "That file is not a roster pack." toast). */
-                if (window.__SX_ROSTER && typeof window.__SX_ROSTER.importPack === "function") {
-                    window.__SX_ROSTER.importPack(parsed, "file");
+                if (window.SX.SX_ROSTER && typeof window.SX.SX_ROSTER.importPack === "function") {
+                    window.SX.SX_ROSTER.importPack(parsed, "file");
                 } else {
                     sxShowStatusToast("That file is not a roster pack.", {
                         tone: "error",
@@ -777,32 +778,32 @@
             const targetSkin = typeof parsed.skin === "string" ? parsed.skin : null;
             const currentSkin = (window.FlexcapadesSkins && typeof window.FlexcapadesSkins.active === "function")
                 ? window.FlexcapadesSkins.active()
-                : (window.__SX_ACTIVE_SKIN || null);
-            const catalog = window.__SX_SKINS || null;
+                : (window.SX.SX_ACTIVE_SKIN || null);
+            const catalog = window.SX.SX_SKINS || null;
             const canSwitch = targetSkin && targetSkin !== currentSkin && catalog && catalog[targetSkin]
                 && window.FlexcapadesSkins && typeof window.FlexcapadesSkins.load === "function";
             if (canSwitch) {
-                if (targetSkin === "sexcapades" && window.__SX_HAS_GATE_PASS && !window.__SX_HAS_GATE_PASS()) {
+                if (targetSkin === "sexcapades" && window.SX.SX_HAS_GATE_PASS && !window.SX.SX_HAS_GATE_PASS()) {
                     /* Gate edge case: same as the profile path — stash
                        first, load WITHOUT awaiting (it redirects to the
                        gate), and return. The stash reader imports the
                        roster on return. */
                     sxStashLaunchFile(name, text);
-                    try { window.FlexcapadesSkins.load(targetSkin); } catch (e) { /* stash covers the file */ __sxErrLog("06c-converter-pipeline:791", e); }
+                    try { window.FlexcapadesSkins.load(targetSkin); } catch (e) { /* stash covers the file */ window.SX.sxErrLog("06c-converter-pipeline:791", e); }
                     return;
                 }
                 try {
                     await window.FlexcapadesSkins.load(targetSkin);
                 } catch (err) {
-                    __sxErrLog("launch-queue-roster-skin-switch", err);
+                    window.SX.sxErrLog("launch-queue-roster-skin-switch", err);
                     sxShowStatusToast("Could not switch to the roster's skin — importing into the current skin.", {
                         tone: "error",
                         persistent: !0
                     });
                 }
             }
-            if (window.__SX_ROSTER && typeof window.__SX_ROSTER.importPack === "function") {
-                window.__SX_ROSTER.importPack(parsed, "file");
+            if (window.SX.SX_ROSTER && typeof window.SX.SX_ROSTER.importPack === "function") {
+                window.SX.SX_ROSTER.importPack(parsed, "file");
             } else {
                 sxShowStatusToast("Roster packs are not available right now — reload and try again.", {
                     tone: "error",
@@ -843,7 +844,7 @@
                     });
                 }
             } catch (err) {
-                __sxErrLog("launch-queue-stash", err);
+                window.SX.sxErrLog("launch-queue-stash", err);
             }
             if ("launchQueue" in window && window.launchQueue && "function" == typeof window.launchQueue.setConsumer) {
                 window.launchQueue.setConsumer(async launchParams => {
@@ -859,7 +860,7 @@
                                 sxImportProfileFile(file);
                             }
                         } catch (err) {
-                            __sxErrLog("launch-queue-file", err);
+                            window.SX.sxErrLog("launch-queue-file", err);
                             sxShowStatusToast(`Could not open ${handle && handle.name ? handle.name : ".CapadesIO file"}.`, {
                                 tone: "error",
                                 persistent: !0

@@ -38,7 +38,7 @@
                 if (shouldSave && "function" == typeof rp.saveNow) {
                     if (rp.saveNow()) sxClearProfileDirty(id);
                 }
-            } catch (err) { __sxErrLog("sx-merge-save", err); }
+            } catch (err) { window.SX.sxErrLog("sx-merge-save", err); }
         }
         const Zy = {};
         function sxOpenTestChooser(t = Mt) {
@@ -708,7 +708,7 @@
             t.addEventListener("blur", () => {
                 "true" !== t.getAttribute("aria-expanded") && sxSetProfileInfoOpen(t, !1);
             });
-        }), window.__sxOnPtr( e => {
+        }), window.SX.sxOnPtr( e => {
             mb.hidden || pb.contains(e.target) || sxCloseGenderPicker(), Pb.hidden || Cb.contains(e.target) || sxCloseOrientationPicker(),
             Wb.hidden || jb.contains(e.target) || sxCloseRolePicker(), __sxClosestAction(e.target, "profileInfo") || ev.forEach(e => sxSetProfileInfoOpen(e, !1));
         }, !0), window.addEventListener("resize", () => {

@@ -1,10 +1,10 @@
 // --------------------------------------------------------------------------
 // Scene Setter AI Story Guide Generator (BYOK - Bring Your Own Key)
 // Mirrors Scribe's compact direct-to-AI treatment without audio narration.
-// Uses shared helpers from 01b-ai-byok-core.js (__sxAiByokCore).
+// Uses shared helpers from 01b-ai-byok-core.js (window.SX.sxAiByokCore).
 // --------------------------------------------------------------------------
-__sxInit(function initSceneSetterAi() {
-  var core = window.__sxAiByokCore;
+window.SX.sxInit(function initSceneSetterAi() {
+  var core = window.SX.sxAiByokCore;
   var keyInput = document.getElementById("setterGeminiKey");
   var saveKeyBtn = document.getElementById("setterSaveKeyBtn");
   var clearKeyBtn = document.getElementById("setterClearKeyBtn");
@@ -25,7 +25,7 @@ __sxInit(function initSceneSetterAi() {
   var setterAiPanel = document.getElementById("setterAiPanel");
 
   function setterIsModeration() {
-    return !!(window.__SX_SETTER && window.__SX_SETTER.genre === "moderation");
+    return !!(window.SX.SX_SETTER && window.SX.SX_SETTER.genre === "moderation");
   }
 
   // E-sign is sex-only (Jason, 2026-11-29, item 64): the signature blocks,
@@ -35,7 +35,7 @@ __sxInit(function initSceneSetterAi() {
   // available wherever it is; only the e-signing + scene-lock gate is
   // sex-only. Unset skin counts as Sex (the default skin).
   function negGuideIsSexSkin() {
-    return !window.__SX_ACTIVE_SKIN || window.__SX_ACTIVE_SKIN === "sexcapades";
+    return !window.SX.SX_ACTIVE_SKIN || window.SX.SX_ACTIVE_SKIN === "sexcapades";
   }
 
   var activeAbortController = null;
@@ -93,12 +93,12 @@ __sxInit(function initSceneSetterAi() {
     var hasGuide = guideText && guideText.value && guideText.value.trim().length > 0;
     setterGenerateBtn.textContent = hasGuide ? "↻ Regenerate" : (setterIsModeration() ? "✨ Generate Story Guide" : "✨ Generate Story Guide");
   }
-  window.__sxSetterSyncGenerateLabel = setterSyncGenerateLabel;
+  window.SX.sxSetterSyncGenerateLabel = setterSyncGenerateLabel;
   setterSyncGenerateLabel();
 
   function setterOpenAiPanel() {
     if (setterAiPanel) {
-      try { setterAiPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("03-setter-ai-byok:88", _); }
+      try { setterAiPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:88", _); }
     }
     if (keyInput) keyInput.focus();
     setterSyncGenerateLabel();
@@ -138,24 +138,30 @@ __sxInit(function initSceneSetterAi() {
   }
 
   if (sendToScribeBtn) {
-    sendToScribeBtn.addEventListener("click", function() {
+    sendToScribeBtn.addEventListener("click", async function() {
       // Scene Setter -> Scribe: hand the guide to Scribe as an
-      // optional creative brief (window.__sxSendGuideToScribe, core
+      // optional creative brief (window.SX.sxSendGuideToScribe, core
       // bundle). The generated guide wins when present; otherwise
       // the stored negotiation guide / discussion agreement goes.
       // The text is copied - the Setter's own guide stays put.
+      // Option B gate (2026-12-07): the Setter prompt builders ride
+      // in the lazy Scribe pack. Only the moderation fallback below
+      // needs one (sxPlayGuidePromptText); the generated-guide and
+      // no-guide paths stay synchronous, and the bridge itself
+      // queues behind the pack load when it has not landed yet.
       var text = (guideText ? guideText.value : "").trim();
       var origin = text ? (setterIsModeration() ? "Story guide" : "Story Guide") : "";
       if (!text) {
         var panel = document.getElementById("negotiationPanel");
-        text = setterIsModeration() ? (typeof window.__sxPlayGuidePromptText === "function" ? window.__sxPlayGuidePromptText() : "") : (panel && panel.dataset.negotiationGuide ? panel.dataset.negotiationGuide.trim() : "");
+        if (setterIsModeration()) await window.SX.sxLoadScribe().catch(function() {});
+        text = setterIsModeration() ? (typeof window.SX.sxPlayGuidePromptText === "function" ? window.SX.sxPlayGuidePromptText() : "") : (panel && panel.dataset.negotiationGuide ? panel.dataset.negotiationGuide.trim() : "");
         origin = setterIsModeration() ? "Discussion agreement" : "Negotiation Guide";
       }
       if (!text) {
         if (guideStatus) guideStatus.textContent = "No guide to send yet — generate a guide first, then send it to Scribe.";
         return;
       }
-      var ids = typeof window.__sxSetterParticipantIds === "function" ? window.__sxSetterParticipantIds() : [];
+      var ids = typeof window.SX.sxSetterParticipantIds === "function" ? window.SX.sxSetterParticipantIds() : [];
       if (!ids || !ids.length) {
         var diag = document.getElementById("negotiationDialog");
         var pStr = diag ? diag.dataset.participants || "" : "";
@@ -165,15 +171,15 @@ __sxInit(function initSceneSetterAi() {
       // bridge pre-selects the same operation in Scribe (Jason's
       // ruling, 2026-11-29): Setter designs under a lens, Scribe
       // authors under it by default.
-      var encounter = setterIsModeration() ? ((guideText?.value.trim() && generatedEncounter) || (typeof window.__sxSetterEncounterPlan === "function" ? window.__sxSetterEncounterPlan() : null)) : null;
+      var encounter = setterIsModeration() ? ((guideText?.value.trim() && generatedEncounter) || (typeof window.SX.sxSetterEncounterPlan === "function" ? window.SX.sxSetterEncounterPlan() : null)) : null;
       if (encounter && (encounter.ids.length !== ids.length || encounter.ids.some(id => !ids.includes(id)))) {
         alert("This guide belongs to another cast. Generate a new guide before sending it."); return;
       }
-      var setterOp = typeof window.__sxSetterOperation === "function" ? window.__sxSetterOperation() : "";
+      var setterOp = typeof window.SX.sxSetterOperation === "function" ? window.SX.sxSetterOperation() : "";
       if (encounter) setterOp = encounter.operation;
       var setterOpName = { cross: "Communion", straight: "Common ground", minus: "Circle Minus", full_arc: "Full arc" }[setterOp] || "";
       if (setterOpName) origin = origin + " · " + setterOpName;
-      if (typeof window.__sxSendGuideToScribe !== "function" || !window.__sxSendGuideToScribe(ids, text, origin, setterOp, encounter)) {
+      if (typeof window.SX.sxSendGuideToScribe !== "function" || !window.SX.sxSendGuideToScribe(ids, text, origin, setterOp, encounter)) {
         if (guideStatus) guideStatus.textContent = "Could not open Scribe with this guide.";
         return;
       }
@@ -195,14 +201,15 @@ __sxInit(function initSceneSetterAi() {
 
   if (genGuideBtn) {
     genGuideBtn.addEventListener("click", async function() {
-      var ids = typeof window.__sxSetterParticipantIds === "function" ? window.__sxSetterParticipantIds() : [];
+      await window.SX.sxLoadScribe().catch(function() {});
+      var ids = typeof window.SX.sxSetterParticipantIds === "function" ? window.SX.sxSetterParticipantIds() : [];
       if (!ids || ids.length < 2) {
         var diag = document.getElementById("negotiationDialog");
         var pStr = diag ? diag.dataset.participants || "" : "";
         ids = pStr.split(",").filter(Boolean);
       }
 
-      var prompt = typeof window.__sxPlayGuidePromptText === "function" ? window.__sxPlayGuidePromptText() : "";
+      var prompt = typeof window.SX.sxPlayGuidePromptText === "function" ? window.SX.sxPlayGuidePromptText() : "";
       if (!prompt) {
         var panel = document.getElementById("negotiationPanel");
         if (panel && panel.dataset.playGuide) prompt = panel.dataset.playGuide;
@@ -231,7 +238,7 @@ __sxInit(function initSceneSetterAi() {
 
       try {
         guideContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } catch (_) { __sxErrLog("03-setter-ai-byok:173", _); }
+      } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:173", _); }
 
       var stopwatch = core.startStopwatch(guideStatus, "setterStopwatch", "setterStopwatchTime");
       activeAbortController = new AbortController();
@@ -244,7 +251,7 @@ __sxInit(function initSceneSetterAi() {
       }, 120000);
 
       var isMod = setterIsModeration();
-      generatedEncounter = isMod && typeof window.__sxSetterEncounterPlan === "function" ? window.__sxSetterEncounterPlan() : null;
+      generatedEncounter = isMod && typeof window.SX.sxSetterEncounterPlan === "function" ? window.SX.sxSetterEncounterPlan() : null;
       var fullPrompt = prompt + (isMod
         ? "\n\nWrite the complete, timed story guide now in the EXACT required format specified above, adhering strictly to all ground rules and timecodes."
         : "\n\nWrite the complete, timed story guide now in the EXACT required format specified above, adhering strictly to all checklist agreements and timecodes.");
@@ -329,10 +336,10 @@ __sxInit(function initSceneSetterAi() {
   // Story Guide Playback Linking (Scene Setter <-> Scene Sentinel)
   // --------------------------------------------------------------------------
   function handleSetterPlayToggle() {
-    var st = typeof window.__sxGetGuidePlayState === "function" ? window.__sxGetGuidePlayState() : null;
+    var st = typeof window.SX.sxGetGuidePlayState === "function" ? window.SX.sxGetGuidePlayState() : null;
     if (st && st.on) {
-      if (typeof window.__sxToggleGuidePlay === "function") {
-        window.__sxToggleGuidePlay();
+      if (typeof window.SX.sxToggleGuidePlay === "function") {
+        window.SX.sxToggleGuidePlay();
       }
       return;
     }
@@ -372,8 +379,8 @@ __sxInit(function initSceneSetterAi() {
     }
 
     if (guideContainer) guideContainer.hidden = false;
-    if (typeof window.__sxQueueAndPlayGuide === "function") {
-      var ok = window.__sxQueueAndPlayGuide(text, true);
+    if (typeof window.SX.sxQueueAndPlayGuide === "function") {
+      var ok = window.SX.sxQueueAndPlayGuide(text, true);
       if (!ok) {
         alert("Could not parse timed activities from story guide. Ensure the guide contains timecodes like [00:00-05:00].");
         return;
@@ -392,17 +399,17 @@ __sxInit(function initSceneSetterAi() {
     openSentinelBtn.addEventListener("click", function() {
       var diag = document.getElementById("negotiationDialog");
       if (diag && typeof diag.close === "function") {
-        try { diag.close(); } catch (_) { __sxErrLog("03-setter-ai-byok:332", _); }
+        try { diag.close(); } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:332", _); }
       }
-      if (typeof window.__sxOpenSentinel === "function") {
-        window.__sxOpenSentinel();
+      if (typeof window.SX.sxOpenSentinel === "function") {
+        window.SX.sxOpenSentinel();
       }
     });
   }
 
   function syncSentinelPlayStatus() {
-    if (typeof window.__sxGetGuidePlayState !== "function") return;
-    var st = window.__sxGetGuidePlayState();
+    if (typeof window.SX.sxGetGuidePlayState !== "function") return;
+    var st = window.SX.sxGetGuidePlayState();
     var sPlayBtn = document.getElementById("setterPlayBtn");
     var pgPlayBtn = document.getElementById("setterPlayGuidePlayBtn");
     var dot = document.getElementById("setterPlayDot");
@@ -411,7 +418,7 @@ __sxInit(function initSceneSetterAi() {
     // Conversation-complete detection: if the story guide played
     // through in Sentinel, the e-signature opens (end of conversation).
     if (typeof negGuideCheckPlanPlayedThrough === "function") {
-      try { negGuideCheckPlanPlayedThrough(st); } catch (_) { __sxErrLog("03-setter-ai-byok:351", _); }
+      try { negGuideCheckPlanPlayedThrough(st); } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:351", _); }
     }
 
     var mm = String(Math.floor(st.elapsedSec / 60)).padStart(2, "0");
@@ -482,7 +489,7 @@ __sxInit(function initSceneSetterAi() {
           if (pgPlayBtn) pgPlayBtn.title = hint;
         }
       }
-    } catch (_) { __sxErrLog("03-setter-ai-byok:421", _); }
+    } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:421", _); }
   }
 
   setInterval(syncSentinelPlayStatus, 500);
@@ -551,7 +558,7 @@ __sxInit(function initSceneSetterAi() {
       var prov = negGuideGetActiveProvider();
       var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
       core.updateKeyUI(negGuideKeyStatus, prov, Boolean(stored), "story guide");
-    } catch (_) { __sxErrLog("03-setter-ai-byok:487", _); }
+    } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:487", _); }
   }
   function playRefreshKeyUILight() {
     if (!keyStatus) return;
@@ -559,7 +566,7 @@ __sxInit(function initSceneSetterAi() {
       var prov = getActiveProvider();
       var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
       core.updateKeyUI(keyStatus, prov, Boolean(stored), "story guide");
-    } catch (_) { __sxErrLog("03-setter-ai-byok:496", _); }
+    } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:496", _); }
   }
   function negGuideLoadSavedKey() {
     core.loadSavedKey(negGuideKeyCtx);
@@ -618,7 +625,7 @@ __sxInit(function initSceneSetterAi() {
   }
 
   function negGuideParticipantIds() {
-    var ids = typeof window.__sxSetterParticipantIds === "function" ? window.__sxSetterParticipantIds() : [];
+    var ids = typeof window.SX.sxSetterParticipantIds === "function" ? window.SX.sxSetterParticipantIds() : [];
     if (!ids || ids.length < 2) {
       var diag = document.getElementById("negotiationDialog");
       var pStr = diag ? diag.dataset.participants || "" : "";
@@ -667,7 +674,7 @@ __sxInit(function initSceneSetterAi() {
     return [];
   }
   function negGuideSkinPrefix() {
-    var key = String(window.__SX_ACTIVE_SKIN || "sexcapades");
+    var key = String(window.SX.SX_ACTIVE_SKIN || "sexcapades");
     var base = key.replace(/capades$/, "");
     return base.charAt(0).toUpperCase() + base.slice(1) + "capades";
   }
@@ -719,10 +726,10 @@ __sxInit(function initSceneSetterAi() {
   // CHECK-IN EVERY. Only the plan mode is playable — the readable
   // version has no timecodes.
   function handleNegGuidePlayToggle() {
-    var st = typeof window.__sxGetGuidePlayState === "function" ? window.__sxGetGuidePlayState() : null;
+    var st = typeof window.SX.sxGetGuidePlayState === "function" ? window.SX.sxGetGuidePlayState() : null;
     if (st && st.on) {
-      if (typeof window.__sxToggleGuidePlay === "function") {
-        window.__sxToggleGuidePlay();
+      if (typeof window.SX.sxToggleGuidePlay === "function") {
+        window.SX.sxToggleGuidePlay();
       }
       return;
     }
@@ -736,8 +743,8 @@ __sxInit(function initSceneSetterAi() {
       return;
     }
     if (negGuideContainer) negGuideContainer.hidden = false;
-    if (typeof window.__sxQueueAndPlayGuide === "function") {
-      var ok = window.__sxQueueAndPlayGuide(text, true);
+    if (typeof window.SX.sxQueueAndPlayGuide === "function") {
+      var ok = window.SX.sxQueueAndPlayGuide(text, true);
       if (!ok) {
         alert("Could not parse timed steps from the story guide. Ensure the plan contains timecodes like [00:00-05:00].");
         return;
@@ -760,13 +767,14 @@ __sxInit(function initSceneSetterAi() {
 
   if (negGuideGenBtn) {
     negGuideGenBtn.addEventListener("click", async function() {
+      await window.SX.sxLoadScribe().catch(function() {});
       var ids = negGuideParticipantIds();
       var kind = negGuideMode;
       var prompt = "";
       if (kind === "readable") {
-        prompt = typeof window.__sxNegotiationReadablePromptText === "function" ? window.__sxNegotiationReadablePromptText() : "";
+        prompt = typeof window.SX.sxNegotiationReadablePromptText === "function" ? window.SX.sxNegotiationReadablePromptText() : "";
       } else {
-        prompt = typeof window.__sxNegotiationDiscussionPlanPromptText === "function" ? window.__sxNegotiationDiscussionPlanPromptText() : "";
+        prompt = typeof window.SX.sxNegotiationDiscussionPlanPromptText === "function" ? window.SX.sxNegotiationDiscussionPlanPromptText() : "";
       }
       if (!prompt) {
         var panel = document.getElementById("negotiationPanel");
@@ -801,7 +809,7 @@ __sxInit(function initSceneSetterAi() {
         negGuidePlanSigNames = "";
         negGuidePlanSigState = {};
       }
-      try { negGuideContainer.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("03-setter-ai-byok:705", _); }
+      try { negGuideContainer.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:705", _); }
       var stopwatch = core.startStopwatch(negGuideStatus, "negGuideStopwatch", "negGuideStopwatchTime");
       negGuideAbortController = new AbortController();
       var fetchTimer = setTimeout(function() {
@@ -970,8 +978,8 @@ __sxInit(function initSceneSetterAi() {
     negGuideAmendments = [];
     negGuideStewardNoticeText = reasonText || "Scope expanded (Class 3) — active Story Guide signatures cleared and Scene Sentinel paused. Re-sign before resuming.";
     var paused = false;
-    if (typeof window.__sxPauseGuideIfRunning === "function") {
-      try { paused = Boolean(window.__sxPauseGuideIfRunning()); } catch (_) {}
+    if (typeof window.SX.sxPauseGuideIfRunning === "function") {
+      try { paused = Boolean(window.SX.sxPauseGuideIfRunning()); } catch (_) {}
     }
     var stEl = document.getElementById("setterPlayGuideStatus");
     if (stEl) stEl.textContent = negGuideStewardNoticeText;
@@ -1014,9 +1022,9 @@ __sxInit(function initSceneSetterAi() {
     }
     return { signaturesVoided: false, pausedSentinel: false, amendmentLogged: false };
   }
-  window.__sxHandleGuideRevision = negGuideHandleGuideRevision;
-  window.__sxActiveSkinIsSex = function() { return negGuideIsSexSkin(); };
-  window.__sxGetSignedPlayGuideState = function() {
+  window.SX.sxHandleGuideRevision = negGuideHandleGuideRevision;
+  window.SX.sxActiveSkinIsSex = function() { return negGuideIsSexSkin(); };
+  window.SX.sxGetSignedPlayGuideState = function() {
     return {
       playGuideKey: negGuidePlayGuideKey(),
       signedBaseline: negGuideSignedPlayGuideBaseline,
@@ -1260,8 +1268,8 @@ __sxInit(function initSceneSetterAi() {
   async function negGuideBuildSignedPdf(opts) {
     try {
       if (!window.jspdf || !window.jspdf.jsPDF) {
-        if (typeof window.__loadPdfLibs !== "function") throw new Error("PDF library is not available in this app.");
-        await window.__loadPdfLibs();
+        if (typeof window.SX.loadPdfLibs !== "function") throw new Error("PDF library is not available in this app.");
+        await window.SX.loadPdfLibs();
       }
       if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("PDF library did not load.");
       var doc = negGuideBuildPdfDoc(opts);
@@ -1330,8 +1338,8 @@ __sxInit(function initSceneSetterAi() {
     var built = [];
     try {
       if (!window.jspdf || !window.jspdf.jsPDF) {
-        if (typeof window.__loadPdfLibs !== "function") throw new Error("PDF library is not available in this app.");
-        await window.__loadPdfLibs();
+        if (typeof window.SX.loadPdfLibs !== "function") throw new Error("PDF library is not available in this app.");
+        await window.SX.loadPdfLibs();
       }
       if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("PDF library did not load.");
     } catch (libErr) {
@@ -1389,7 +1397,7 @@ __sxInit(function initSceneSetterAi() {
     } else {
       missing.push("story guide");
     }
-    built.forEach(function(b) { try { b.doc.save(b.filename); } catch (_) { __sxErrLog("10e-neg-guide-pdf-save", _); } });
+    built.forEach(function(b) { try { b.doc.save(b.filename); } catch (_) { window.SX.sxErrLog("10e-neg-guide-pdf-save", _); } });
     negGuideRenderPdfFallbackLinks(built, statusEl);
     if (btn) btn.disabled = false;
     // On a generation failure the builder's specific error stays
@@ -1418,7 +1426,7 @@ __sxInit(function initSceneSetterAi() {
       host.style.cssText = "margin-top:6px;font-size:12px;display:none;gap:10px;flex-wrap:wrap;";
       statusEl.parentNode.insertBefore(host, statusEl.nextSibling);
     }
-    negGuidePdfFallbackUrls.forEach(function(u) { try { URL.revokeObjectURL(u); } catch (_) { __sxErrLog("10e-neg-guide-pdf-revoke", _); } });
+    negGuidePdfFallbackUrls.forEach(function(u) { try { URL.revokeObjectURL(u); } catch (_) { window.SX.sxErrLog("10e-neg-guide-pdf-revoke", _); } });
     negGuidePdfFallbackUrls = [];
     host.innerHTML = "";
     if (!built.length) { host.style.display = "none"; return; }
@@ -1770,7 +1778,7 @@ __sxInit(function initSceneSetterAi() {
       if (!negGuideSignedPlayGuideBaseline) { negGuideCaptureSignedBaseline(); return; }
       var nextVal = String(playGuideTextareaEl.value || "").trim();
       if (nextVal === negGuideSignedPlayGuideBaseline) return;
-      var eng = window.__sxStewardEngine;
+      var eng = window.SX.sxStewardEngine;
       if (eng && typeof eng.extractDelimitedGuideBlock === "function" && typeof eng.diffPlayGuides === "function") {
         var oldParsed = eng.extractDelimitedGuideBlock(negGuideSignedPlayGuideBaseline).parsed;
         var newParsed = eng.extractDelimitedGuideBlock(nextVal).parsed;
@@ -1789,11 +1797,11 @@ __sxInit(function initSceneSetterAi() {
   var setterStewardDisclosureEl = document.getElementById("setterStewardDisclosure");
 
   function refreshSetterStewardDisclosure() {
-    if (!setterStewardDisclosureEl || typeof window.__sxSceneStewardDisclosure !== "function") return;
+    if (!setterStewardDisclosureEl || typeof window.SX.sxSceneStewardDisclosure !== "function") return;
     var gt = document.getElementById("setterPlayGuideText");
     var castIds = (typeof negGuideParticipantIds === "function") ? negGuideParticipantIds() : [];
     var names = (typeof negGuideParticipantNames === "function") ? negGuideParticipantNames() : [];
-    setterStewardDisclosureEl.textContent = window.__sxSceneStewardDisclosure({
+    setterStewardDisclosureEl.textContent = window.SX.sxSceneStewardDisclosure({
       guideText: gt ? gt.value : "",
       castIds: castIds,
       names: names,
@@ -1803,12 +1811,13 @@ __sxInit(function initSceneSetterAi() {
   if (setterStewardIncludeExcl) setterStewardIncludeExcl.addEventListener("change", refreshSetterStewardDisclosure);
   if (playGuideTextareaEl) playGuideTextareaEl.addEventListener("input", refreshSetterStewardDisclosure);
   if (setterCopyStewardBtn) {
-    setterCopyStewardBtn.addEventListener("click", function() {
-      if (typeof window.__sxBuildSceneStewardPrompt !== "function") return;
+    setterCopyStewardBtn.addEventListener("click", async function() {
+      await window.SX.sxLoadScribe().catch(function() {});
+      if (typeof window.SX.sxBuildSceneStewardPrompt !== "function") return;
       var gt = document.getElementById("setterPlayGuideText");
       var castIds = (typeof negGuideParticipantIds === "function") ? negGuideParticipantIds() : [];
       var names = (typeof negGuideParticipantNames === "function") ? negGuideParticipantNames() : [];
-      var curRev = (typeof window.__sxGetGuidePlayState === "function" && window.__sxGetGuidePlayState().revision) || 0;
+      var curRev = (typeof window.SX.sxGetGuidePlayState === "function" && window.SX.sxGetGuidePlayState().revision) || 0;
       var opts = {
         guideText: gt ? gt.value : "",
         castIds: castIds,
@@ -1816,7 +1825,7 @@ __sxInit(function initSceneSetterAi() {
         includeHardExcluded: Boolean(setterStewardIncludeExcl && setterStewardIncludeExcl.checked),
         rev: curRev + 1
       };
-      var promptText = window.__sxBuildSceneStewardPrompt(opts);
+      var promptText = window.SX.sxBuildSceneStewardPrompt(opts);
       refreshSetterStewardDisclosure();
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         navigator.clipboard.writeText(promptText).then(function() {
@@ -1831,8 +1840,8 @@ __sxInit(function initSceneSetterAi() {
   }
   if (setterImportStewardBtn) {
     setterImportStewardBtn.addEventListener("click", function() {
-      if (window.__sxStewardEngine && typeof window.__sxStewardEngine.openImportDialog === "function") {
-        window.__sxStewardEngine.openImportDialog();
+      if (window.SX.sxStewardEngine && typeof window.SX.sxStewardEngine.openImportDialog === "function") {
+        window.SX.sxStewardEngine.openImportDialog();
       }
     });
   }
@@ -1925,25 +1934,37 @@ __sxInit(function initSceneSetterAi() {
       el("Active").hidden=true; el("Start").disabled=false; render();
     }
     function stop() {
-      if(typeof window.__sxPauseGuideIfRunning==="function") window.__sxPauseGuideIfRunning();
+      if(typeof window.SX.sxPauseGuideIfRunning==="function") window.SX.sxPauseGuideIfRunning();
       clearStored(); clear(); dlg.close();
     }
     function closeKeep() {
-      if(typeof window.__sxPauseGuideIfRunning==="function") window.__sxPauseGuideIfRunning();
+      if(typeof window.SX.sxPauseGuideIfRunning==="function") window.SX.sxPauseGuideIfRunning();
       clear(); dlg.close();
     }
     function open(fromSentinel, fromScribe) {
       clear();
       el("Disclosure").textContent=""; el("Provider").textContent="";
       try{
-        var engine=window.__sxStewardEngine, guide=fromSentinel&&engine?engine.getGuideState():null;
+        var engine=window.SX.sxStewardEngine, guide=fromSentinel&&engine?engine.getGuideState():null;
         var text=guide&&guide.text||(guideText&&guideText.value)||"", cast=negGuideParticipantIds();
-        var opts=fromScribe ? window.__sxScribeStewardContext() : {guideText:text,castIds:cast,rev:((guide&&guide.revision)||0)+1,includeHardExcluded:false};
+        var opts=fromScribe ? window.SX.sxScribeStewardContext() : {guideText:text,castIds:cast,rev:((guide&&guide.revision)||0)+1,includeHardExcluded:false};
         if(!opts){el("Start").disabled=true;status("No eligible shared Scribe topics. Select two or more participants and review the scope.");dlg.showModal();return;}
         text=opts.guideText;cast=opts.castIds;
-        var data=window.__sxSceneStewardPromptData(opts), provider=fromScribe?core.getActiveProvider(document.getElementById("scribeAiProvider")):getActiveProvider(), model=fromScribe?document.getElementById("scribeGeminiModel")?.value:modelSelect&&modelSelect.value;
+        var data=window.SX.sxSceneStewardPromptData(opts), provider=fromScribe?core.getActiveProvider(document.getElementById("scribeAiProvider")):getActiveProvider(), model=fromScribe?document.getElementById("scribeGeminiModel")?.value:modelSelect&&modelSelect.value;
         if(!text.trim()||cast.length<2||!data.operation||data.names.length!==cast.length||new Set(data.names).size!==cast.length||!model){
-          el("Start").disabled=true; status("Prepare a guide, select two or more distinctly named participants, an operation and AI model first."); dlg.showModal(); return;
+          el("Start").disabled=true;
+          // Name what is actually missing instead of listing every
+          // precondition: the old one-size message left users guessing
+          // which of the four was absent (and a silent-looking room
+          // when the missing piece was not obvious).
+          var missing=[];
+          if(!text.trim())missing.push(fromSentinel?"a guide queued in Scene Sentinel (or drafted in the Scene Setter)":"a guide in the Scene Setter");
+          if(cast.length<2)missing.push("two or more selected participants");
+          else if(data.names.length!==cast.length||new Set(data.names).size!==cast.length)missing.push("a distinct name for every participant (two participants share a name — rename one in its profile, then reopen)");
+          if(!data.operation)missing.push("an operation");
+          if(!model)missing.push("an AI model");
+          status("Not ready yet — missing: "+missing.join("; ")+". Add what is missing, then reopen the room.");
+          dlg.showModal(); return;
         }
         room={opts:opts,data:data,provider:provider,model:model,turns:[],proposal:"",confirmed:new Set(),persistAgreed:new Set(),started:false,fromSentinel:fromSentinel,fromScribe:fromScribe};
         var saved=loadPersisted(room);
@@ -1977,10 +1998,10 @@ __sxInit(function initSceneSetterAi() {
     el("Send").onclick=function(){add(false);};el("Pass").onclick=function(){add(true);};
     function currentContext(here){
 
-      var engineNow=window.__sxStewardEngine, active=here.fromSentinel&&engineNow?engineNow.getGuideState():null;
+      var engineNow=window.SX.sxStewardEngine, active=here.fromSentinel&&engineNow?engineNow.getGuideState():null;
       var currentText=active&&active.text||(guideText&&guideText.value)||"";
-      var currentOpts=here.fromScribe?window.__sxScribeStewardContext():Object.assign({},here.opts,{castIds:negGuideParticipantIds(),guideText:currentText,rev:((active&&active.revision)||0)+1});
-      return currentOpts && window.__sxSceneStewardPromptData(currentOpts);
+      var currentOpts=here.fromScribe?window.SX.sxScribeStewardContext():Object.assign({},here.opts,{castIds:negGuideParticipantIds(),guideText:currentText,rev:((active&&active.revision)||0)+1});
+      return currentOpts && window.SX.sxSceneStewardPromptData(currentOpts);
     }
     function contextMatches(here){
       try{return JSON.stringify(currentContext(here))===JSON.stringify(here.data);}catch(_){return false;}
@@ -2009,12 +2030,12 @@ __sxInit(function initSceneSetterAi() {
         var key=await core.resolveApiKey(null,here.provider);
         if(signal.aborted||serial!==ticket)return;
         if(!contextMatches(here))return rejectContext("Disclosure changed or could not be verified before sending. Reopen and renew agreement.");
-        var result=await core.streamTextGeneration({provider:here.provider,model:here.model,apiKey:key,systemPrompt:window.__sxBuildSceneStewardPrompt(here.opts),messages:messages,fullPrompt:messages.map(function(m){return m.role+": "+m.content;}).join("\n\n"),useGeminiSystemInstruction:true,signal:signal,maxTokens:1600,temperature:0.5,logPrefix:"Scene Steward"});
+        var result=await core.streamTextGeneration({provider:here.provider,model:here.model,apiKey:key,systemPrompt:window.SX.sxBuildSceneStewardPrompt(here.opts),messages:messages,fullPrompt:messages.map(function(m){return m.role+": "+m.content;}).join("\n\n"),useGeminiSystemInstruction:true,signal:signal,maxTokens:1600,temperature:0.5,logPrefix:"Scene Steward"});
         if(serial!==ticket||signal.aborted)return;
         if(!contextMatches(here))return rejectContext("Disclosure changed or could not be verified while awaiting reply. Reopen and renew agreement.");
         var reply=String(result.totalText||"").trim();if(!reply)throw Error("Empty reply");
         here.turns.push({role:"assistant",content:reply}); savePersisted();
-        var engine=window.__sxStewardEngine,parsed=engine&&engine.extractDelimitedGuideBlock(reply);
+        var engine=window.SX.sxStewardEngine,parsed=engine&&engine.extractDelimitedGuideBlock(reply);
         here.proposal=!here.fromScribe&&!result.hitTokenLimit&&parsed&&parsed.delimited&&parsed.revision===here.data.nextRev&&parsed.parsed.steps.length&&reply.includes("<<<SENTINEL_CHANGELOG_END>>>")?reply:"";
         resetConfirmations();
         status(result.hitTokenLimit?"Reply truncated; no revision available.":"Steward replied. No guide change applied.");
@@ -2028,12 +2049,12 @@ __sxInit(function initSceneSetterAi() {
       if(!contextMatches(room))return rejectContext("Disclosure changed or could not be verified; reopen and renew agreement.");
       var proposal=room.proposal;
       clear();dlg.close();var input=document.getElementById("stewardImportInput");
-      if(input&&window.__sxStewardEngine){input.value=proposal;window.__sxStewardEngine.openImportDialog();}
+      if(input&&window.SX.sxStewardEngine){input.value=proposal;window.SX.sxStewardEngine.openImportDialog();}
     };
     el("CopyRoomPrompt").onclick=function(){
       if(!room)return status("Open the room first.");
       var text="";
-      try{ text=(typeof window.__sxBuildSceneStewardRoomExport==="function")?window.__sxBuildSceneStewardRoomExport(room.opts):""; }catch(_){ text=""; }
+      try{ text=(typeof window.SX.sxBuildSceneStewardRoomExport==="function")?window.SX.sxBuildSceneStewardRoomExport(room.opts):""; }catch(_){ text=""; }
       if(!text)return status("Could not build the room prompt. Check the guide and participants, then try again.");
       var box=el("CopyFallback"); box.value=text; box.hidden=false; if(typeof box.select==="function")box.select();
       var nav=(typeof navigator!=="undefined")?navigator:null;
@@ -2074,7 +2095,7 @@ __sxInit(function initSceneSetterAi() {
   // panel's provider, then load the shared saved key.
   try {
     if (negGuideProviderSelect && providerSelect) negGuideProviderSelect.value = providerSelect.value;
-  } catch (_) { __sxErrLog("03-setter-ai-byok:1446", _); }
+  } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:1446", _); }
   core.bindKeyControls(negGuideKeyCtx);
   negGuideLoadSavedKey();
   window.addEventListener("sx-ai-key-changed", function() { negGuideLoadSavedKey(); negGuideSyncGenerateLabel(); });
@@ -2084,7 +2105,7 @@ __sxInit(function initSceneSetterAi() {
         if (negGuideModelSelect.options[nmi].value === modelSelect.value) { negGuideModelSelect.value = modelSelect.value; break; }
       }
     }
-  } catch (_) { __sxErrLog("03-setter-ai-byok:1455", _); }
+  } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:1455", _); }
   negGuideSetMode("plan");
   refreshNegGuideSignatures();
   refreshSetterStewardDisclosure();

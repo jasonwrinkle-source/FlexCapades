@@ -252,21 +252,17 @@ def validate(skins_root, base_ref, strict_source):
 
         if base_ref:
             base = git_show(ROOT, base_ref, FLEX_COPIES[0].format(skin=skin))
-            base_topics = topic_index(base)
-            for topic_id in RENAMES.get(skin, {}):
-                if topic_id in base_topics:
-                    base_topics[topic_id]["name"] = "__stage1_name__"
-            if strip_stage1(data, skin, record) != base:
+            # Strip the base side too: the base ref now carries the merged
+            # stage-1 reasonList, so comparing stripped-live against raw base
+            # can never match (false positive). strip_stage1 normalizes
+            # renames and restores pre-correction values on both sides.
+            if strip_stage1(data, skin, record) != strip_stage1(base, skin, record):
                 errors.append(
                     f"{skin} differs from {base_ref} beyond reasonList/display renames"
                 )
             if skins_root:
                 skins_base = git_show(pathlib.Path(skins_root), base_ref, f"{skin}.json")
-                skins_topics = topic_index(skins_base)
-                for topic_id in RENAMES.get(skin, {}):
-                    if topic_id in skins_topics:
-                        skins_topics[topic_id]["name"] = "__stage1_name__"
-                if strip_stage1(data, skin, record) != skins_base:
+                if strip_stage1(data, skin, record) != strip_stage1(skins_base, skin, record):
                     errors.append(
                         f"{skin} capades-skins copy differs from {base_ref} beyond stage-1 edits"
                     )
@@ -759,7 +755,22 @@ def split23(skins_root, only):
     print(f"wrote {RECORD23}")
 
 
-def _tiling_errors(skin, topic_id, pole_key, text, lst):
+def _gap_is_allowed(gap, excluded_spans):
+    """A tiling gap is allowed when it contains only separators, documented
+    connective-only glue (", and " / ", and that " between two subdivided
+    reasons, per the 2026-12-07 Aesth calibration adjudication), and/or
+    source spans explicitly recorded as excluded non-weighable metadata in
+    the reconciliation record."""
+    rest = gap
+    for span in excluded_spans:
+        needle = _norm(span)
+        if needle in rest:
+            rest = rest.replace(needle, " ", 1)
+    tokens = [t.strip(" ;,.") for t in rest.split()]
+    return all(t in ("", "and", "that") for t in tokens)
+
+
+def _tiling_errors(skin, topic_id, pole_key, text, lst, excluded_spans=()):
     errors = []
     pos = 0
     for reason in lst:
@@ -769,14 +780,32 @@ def _tiling_errors(skin, topic_id, pole_key, text, lst):
             errors.append(f"{skin} {topic_id}|{pole_key} reason {reason['id']} not in frozen text")
             return errors
         gap = text[pos:idx]
-        if gap.strip(" ;,."):
+        if not _gap_is_allowed(gap, excluded_spans):
             errors.append(f"{skin} {topic_id}|{pole_key} uncovered text before {reason['id']}: {gap!r}")
             return errors
         pos = idx + len(needle)
     tail = text[pos:]
-    if tail.strip(" ;,."):
+    if not _gap_is_allowed(tail, excluded_spans):
         errors.append(f"{skin} {topic_id}|{pole_key} uncovered tail text: {tail!r}")
     return errors
+
+
+def _excluded_spans_by_pole():
+    """Recorded non-weighable excluded spans, keyed (skin, topicId, poleKey).
+
+    Source of truth is the reconciliation record's calibrationRework
+    section; validate23 consults it so an exclusion is only honoured when
+    it is explicitly recorded there (representation proposed to YoBiche,
+    2026-12-07; data-side metadata only, no runtime/schema change)."""
+    spans = {}
+    if not RECORD23.exists():
+        return spans
+    record = load_json(RECORD23)
+    rework = record.get("calibrationRework") or {}
+    for entry in rework.get("excludedSpans", []):
+        tid, pk = entry["pole"].split("|")
+        spans.setdefault((entry["skin"], tid, pk), []).append(entry["text"])
+    return spans
 
 
 def _strip_reasonlists(data):
@@ -799,6 +828,7 @@ def _strip_reasonlists(data):
 def validate23(skins_root, base_ref, only):
     errors = []
     snapshot = load_json(SNAPSHOT23)
+    excluded_by_pole = _excluded_spans_by_pole()
     for skin in SKINS23:
         if only and skin not in only:
             continue
@@ -837,7 +867,10 @@ def validate23(skins_root, base_ref, only):
                     if reason["id"] in seen_ids:
                         errors.append(f"{skin} duplicate id {reason['id']}")
                     seen_ids.add(reason["id"])
-                errors.extend(_tiling_errors(skin, topic_id, pole_key, pole["reasons"], lst))
+                errors.extend(_tiling_errors(
+                    skin, topic_id, pole_key, pole["reasons"], lst,
+                    excluded_by_pole.get((skin, topic_id, pole_key), ()),
+                ))
         if n_poles != len(frozen):
             errors.append(f"{skin} pole count {n_poles} != frozen {len(frozen)}")
         unresolved = sorted(set(sample_rating_ids(data)) - set(topics))

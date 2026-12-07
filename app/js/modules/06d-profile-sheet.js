@@ -20,10 +20,10 @@
         function sxCloseSampleSubmenus() {
             // Closes BOTH submenus: Samples (jy) and Archetypes (jyA) -
             // plus any roster submenus the skin loader registered on
-            // window.__SX_SAMPLE_SUBMENUS (2026-11-22 fix: roster menus
+            // window.SX.SX_SAMPLE_SUBMENUS (2026-11-22 fix: roster menus
             // opened through Iw but no close path knew about them, so
             // they would not dismiss).
-            [ jy, jyA ].concat(window.__SX_SAMPLE_SUBMENUS || []).forEach(menu => menu && (menu.hidden = !0, menu.classList.remove("is-submenu"), menu.__sxTrigger && menu.__sxTrigger.setAttribute("aria-expanded", "false")));
+            [ jy, jyA ].concat(window.SX.SX_SAMPLE_SUBMENUS || []).forEach(menu => menu && (menu.hidden = !0, menu.classList.remove("is-submenu"), menu.__sxTrigger && menu.__sxTrigger.setAttribute("aria-expanded", "false")));
             const t = tl.querySelector("[data-add-profile]"), n = e.byId("loadSampleProfileChoice"), a = e.byId("loadArchetypeChoice");
             t && t.setAttribute("aria-expanded", String(!By.hidden)), n && n.setAttribute("aria-expanded", "false"), a && a.setAttribute("aria-expanded", "false");
         }
@@ -38,7 +38,7 @@
             // triggers live in the add menu, which Sw does not close.
             // Sibling submenus (and their flyouts) still close, and
             // every other caller keeps Sw's full close.
-            [ jy, jyA ].concat(window.__SX_SAMPLE_SUBMENUS || []).forEach(menu => {
+            [ jy, jyA ].concat(window.SX.SX_SAMPLE_SUBMENUS || []).forEach(menu => {
                 if (!menu || menu === openMenu || trigger && menu.contains && menu.contains(trigger)) return;
                 menu.hidden = !0, menu.classList.remove("is-submenu"), menu.__sxTrigger && menu.__sxTrigger.setAttribute("aria-expanded", "false");
             });
@@ -52,7 +52,7 @@
             e.style.top = Math.max(8, Math.min(innerHeight - i.height - 8, n.bottom + 7)) + "px";
         }
         function sxMarkLoadedSamples() {
-            [ jy, jyA ].concat(window.__SX_SAMPLE_SUBMENUS || []).forEach(menu => menu && menu.querySelectorAll("[data-sample-profile]").forEach(e => {
+            [ jy, jyA ].concat(window.SX.SX_SAMPLE_SUBMENUS || []).forEach(menu => menu && menu.querySelectorAll("[data-sample-profile]").forEach(e => {
                 const t = e.dataset.sampleProfile, n = e.dataset.sampleName, i = Zy[t];
                 i && !vt[i] && delete Zy[t];
                 const a = Boolean(Zy[t] && vt[Zy[t]] || sxFindProfileByName(n) || sxFindProfileByName(`${n} (sample)`));
@@ -124,7 +124,7 @@
             }
         }
         function sxToggleAddProfileMenu(e) {
-            sxCloseLoadMenu(), jy.hidden && (!jyA || jyA.hidden) && (window.__SX_SAMPLE_SUBMENUS || []).every(m => !m || m.hidden) ? By.hidden ? (By.hidden = !1, e.setAttribute("aria-expanded", "true"), 
+            sxCloseLoadMenu(), jy.hidden && (!jyA || jyA.hidden) && (window.SX.SX_SAMPLE_SUBMENUS || []).every(m => !m || m.hidden) ? By.hidden ? (By.hidden = !1, e.setAttribute("aria-expanded", "true"), 
             sxPlaceMenuAtTrigger(By, e), By.querySelector("button").focus({
                 preventScroll: !0
             })) : sxCloseAddMenu() : sxCloseSampleSubmenus();
@@ -147,7 +147,7 @@
                 const [samplesMap, photo] = await Promise.all([ sxLoadBundledSamples(), sxFetchSamplePhoto(n) ]), r = samplesMap && samplesMap[n];
                 if (!r || r.name !== i || r.count !== a || !r.payload || !0 !== r.payload.noFlash) throw new Error("The bundled sample is invalid.");
                 const o = JSON.parse(JSON.stringify(r.payload));
-                o.profileName = i, o.sampleProfile = !0, o.skin = o.skin || r.skin || sampleBtn.dataset.sampleSkin || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades";
+                o.profileName = i, o.sampleProfile = !0, o.skin = o.skin || r.skin || sampleBtn.dataset.sampleSkin || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades";
                 if (r.emblem && photo) {
                     // Emblem avatars (2026-11-23): the entry's emblem -
                     // fetched through its menu <img> by Mw, exactly like
@@ -162,6 +162,7 @@
                 } else if (photo) {
                     o.photos = [ photo ];
                 }
+                await window.SX.sxLoadImporters();
                 const s = sxMergeAsProfile(o, {
                     autoSelect: !0
                 });
@@ -186,7 +187,7 @@
         // tabs land in date order and each load's auto-select
         // settles before the next begins. Already-loaded layers are
         // skipped (Ew keeps their buttons disabled).
-        window.__SX_LOAD_SAMPLES = async (menu, keys) => {
+        window.SX.SX_LOAD_SAMPLES = async (menu, keys) => {
             if (!menu || !keys) return;
             for (const k of keys) {
                 const btn = menu.querySelector(`[data-sample-profile="${CSS.escape(k)}"]`);
@@ -223,7 +224,7 @@
             Dw && (t.clear(Dw), Dw = 0);
         }, Ow = () => {
             Rw(), Dw = t.setTimeout(() => {
-                By.matches(":hover") || jy.matches(":hover") || jyA && jyA.matches(":hover") || (window.__SX_SAMPLE_SUBMENUS || []).some(m => m && m.matches(":hover")) || sxCloseSampleSubmenus();
+                By.matches(":hover") || jy.matches(":hover") || jyA && jyA.matches(":hover") || (window.SX.SX_SAMPLE_SUBMENUS || []).some(m => m && m.matches(":hover")) || sxCloseSampleSubmenus();
             }, 180);
         };
         // Hover-open delay (2026-11-28): the stack/roster flyouts
@@ -273,7 +274,7 @@
         // it wires them through this hook - the same open/close, hover,
         // delegation, and local-remove treatment the two static
         // submenus get, from the same in-scope helpers.
-        window.__SX_WIRE_SAMPLE_SUBMENU = (entry, menu, back) => {
+        window.SX.SX_WIRE_SAMPLE_SUBMENU = (entry, menu, back) => {
             if (!entry || !menu) return;
             entry.addEventListener("pointerenter", () => {
                 Rw(), Pw(() => sxOpenSampleFlyout({}, menu, entry));
@@ -315,15 +316,15 @@
         }, ym.addEventListener("click", e => {
             e.target === ym && sxDismissClosePrompt();
         }), ym.addEventListener("cancel", sxDismissClosePrompt), /* Pointer dismissal: a pointerdown inside any OPEN registered submenu
-            (roster + palimpsest stack flyouts, window.__SX_SAMPLE_SUBMENUS) counts as INSIDE.
+            (roster + palimpsest stack flyouts, window.SX.SX_SAMPLE_SUBMENUS) counts as INSIDE.
             Those flyouts are siblings of the static menus, not children, so the jy/jyA/By
             containment tests alone read a layer-button press as an outside click and closed
             every menu on pointerdown — before mouseup, so the entry's click never fired and
-            stack layers could not be loaded by mouse at all (2026-11-23). */ window.__sxOnPtr( e => {
+            stack layers could not be loaded by mouse at all (2026-11-23). */ window.SX.sxOnPtr( e => {
             Oy.hidden || Oy.contains(e.target) || __sxClosestAction(e.target, "profileLoad") || sxCloseLoadMenu(), 
-            By.hidden || By.contains(e.target) || (window.__SX_SAMPLE_SUBMENUS || []).some(m => m && !m.hidden && m.contains(e.target)) || __sxClosestAction(e.target, "addProfile") || sxCloseAddMenu(), 
-            (jy.hidden || jy.contains(e.target)) && (!jyA || jyA.hidden || jyA.contains(e.target)) || (window.__SX_SAMPLE_SUBMENUS || []).some(m => m && !m.hidden && m.contains(e.target)) || __sxClosestAction(e.target, "addProfile") || sxCloseSampleSubmenus();
-        }, !0), window.__sxOnKey( e => {
+            By.hidden || By.contains(e.target) || (window.SX.SX_SAMPLE_SUBMENUS || []).some(m => m && !m.hidden && m.contains(e.target)) || __sxClosestAction(e.target, "addProfile") || sxCloseAddMenu(), 
+            (jy.hidden || jy.contains(e.target)) && (!jyA || jyA.hidden || jyA.contains(e.target)) || (window.SX.SX_SAMPLE_SUBMENUS || []).some(m => m && !m.hidden && m.contains(e.target)) || __sxClosestAction(e.target, "addProfile") || sxCloseSampleSubmenus();
+        }, !0), window.SX.sxOnKey( e => {
             "Escape" === e.key && (Oy.hidden || sxCloseLoadMenu(), By.hidden || sxCloseAddMenu(), jy.hidden || sxCloseSampleSubmenus(), !jyA || jyA.hidden || sxCloseSampleSubmenus());
         }), e.byId("closeTestResultLoader").onclick = () => sxCloseModalDialog(kg), kg.addEventListener("click", e => {
             e.target === kg && performance.now() - 0 > 500 && sxCloseModalDialog(kg);
@@ -623,7 +624,7 @@
                 // xqu0047 -> xqu0046 is Quest-only (Jason's ruling, 2026-11-28):
                 // while Quanta is active, xqu0047 names a live Quanta topic in
                 // pre-rename profiles and must not resolve to the Quest survivor.
-                if (k === "xqu0047" && typeof window !== "undefined" && window.__SX_ACTIVE_SKIN === "quantacapades") return;
+                if (k === "xqu0047" && typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN === "quantacapades") return;
                 Object.prototype.hasOwnProperty.call(t, k) || (t[k] = v);
             });
             if (e.importedChildren && "object" == typeof e.importedChildren) {
@@ -724,7 +725,7 @@
                in memory (no data deleted) — their tabs reappear on
                switch-back, when the restore seam re-activates the
                remembered one. */
-            const sxCurSkin = window.__SX_ACTIVE_SKIN || null;
+            const sxCurSkin = window.SX.SX_ACTIVE_SKIN || null;
             const t = Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !sxCurSkin || profileSkins[e] === sxCurSkin));
             Mt && !vt[Mt] && (Mt = null), It && !vt[It] && (It = null), document.documentElement.style.setProperty("--active-profile-color", Mt && vt[Mt] ? sxProfileColor(Mt) : "var(--focus)");
             const i = sxListLiveSelections(), r = Boolean(sxActiveGroupRecord()), o = i.length > 1, s = an && o, l = o || r, c = s || r, d = t.map(e => {
@@ -813,7 +814,7 @@
            still lists every profile in memory, just not active; that is
            the mechanism by which profiles "reappear". */
         let sxSkinActiveProfile = Object.create(null);
-        window.__SX_CLEAR_VIEWPORT_PROFILES = function (outgoingSkinId) {
+        window.SX.SX_CLEAR_VIEWPORT_PROFILES = function (outgoingSkinId) {
             try {
                 sxSkinActiveProfile[outgoingSkinId] = { activeId: Mt, comparisonIds: Array.from(en) };
                 sxSel(null, "clear");
@@ -826,9 +827,9 @@
                         un.set(sxResolveTopicId(e), "all"), on.add(sxResolveTopicId(e));
                     });
                 }), Ct = !1, sxRenderProfileTabs(), sxRequestMapPaint(), sxApplyMapFit();
-            } catch (_) { __sxErrLog("06d-profile-sheet:824", _); }
+            } catch (_) { window.SX.sxErrLog("06d-profile-sheet:824", _); }
         };
-        window.__SX_RESTORE_VIEWPORT_PROFILES = function (incomingSkinId) {
+        window.SX.SX_RESTORE_VIEWPORT_PROFILES = function (incomingSkinId) {
             try {
                 const remembered = sxSkinActiveProfile[incomingSkinId];
                 if (remembered && remembered.activeId && vt[remembered.activeId]) {
@@ -843,7 +844,7 @@
                    — Js's own Jw runs before the set is re-applied, so
                    without this the bowtie/circle-dot buttons stay gone. */
                 sxRenderProfileTabs();
-            } catch (_) { __sxErrLog("06d-profile-sheet:841", _); }
+            } catch (_) { window.SX.sxErrLog("06d-profile-sheet:841", _); }
         };
         function sxAllocateProfileId(e) {
             const t = "profile-" + (sxSlugifyLabel(e) || "untitled");

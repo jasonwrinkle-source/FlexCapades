@@ -210,7 +210,7 @@
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
             var skin = String((e.skin || "")).toLowerCase();
             if (!skin) {
-                try { skin = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
             }
             if (skin !== "quantacapades") return;
             Object.keys(e.ratings).forEach(function(k) {
@@ -250,7 +250,7 @@
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
             var skin = String((e.skin || "")).toLowerCase();
             if (!skin) {
-                try { skin = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
             }
             if (skin && skin !== "questcapades") return;
             var lineTopics = {
@@ -376,7 +376,7 @@
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
             var skin = String((e.skin || "")).toLowerCase();
             if (!skin) {
-                try { skin = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
             }
             if (!skin) return;
             var lineToWeights = function (val, keys) {
@@ -511,7 +511,7 @@
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
             var skin = String((e.skin || "")).toLowerCase();
             if (!skin) {
-                try { skin = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
             }
             if (skin && skin !== "mattercapades") return;
             var renames = {
@@ -563,7 +563,7 @@
             // ruling, 2026-11-28): Quanta topics now use the xqa prefix, and a
             // pre-rename Quanta profile's xqu0047 is a live Quanta topic, never
             // the retired Quest one. ("quantacapades" does not contain "quest".)
-            const sxProfileSkin = String(("undefined" != typeof profileSkins && profileSkins && profileSkins[c]) || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase();
+            const sxProfileSkin = String(("undefined" != typeof profileSkins && profileSkins && profileSkins[c]) || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase();
             const isQuestProfile = sxProfileSkin.includes("quest");
             const existingFlankValue = (id, flank) => {
                 const cur = vt[c][id];
@@ -596,11 +596,11 @@
                     var xqaId = "xqa" + id.slice(3);
                     if (Ke.has(xqaId)) id = xqaId;
                 }
-                if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) {
-                    if (typeof window.__SX_SKIN_LAYOUT_SYNC === "function") {
-                        try { window.__SX_SKIN_LAYOUT_SYNC(); } catch (_) { __sxErrLog("06c1-profile-ingest:245", _); }
+                if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.SX.SEXCAPADES_TOPIC_CATALOG && window.SX.SEXCAPADES_TOPIC_CATALOG.labelForId(id))) {
+                    if (typeof window.SX.SX_SKIN_LAYOUT_SYNC === "function") {
+                        try { window.SX.SX_SKIN_LAYOUT_SYNC(); } catch (_) { window.SX.sxErrLog("06c1-profile-ingest:245", _); }
                     }
-                    if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) return;
+                    if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.SX.SEXCAPADES_TOPIC_CATALOG && window.SX.SEXCAPADES_TOPIC_CATALOG.labelForId(id))) return;
                 }
                 const topicName = getTopicName(id);
                 const incoming = {};
@@ -1051,13 +1051,6 @@
         // importer (06b FetLife, 06c1 ingest, 06c2 converter, 06e KinkTest).
         // Term normalization and label probing live here, in the ingest
         // module all importers feed, instead of inside one importer.
-        function sxNormalizeTermText(e) {
-            return String(e || "").toLowerCase().replace(/&/g, " and ").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
-        }
-        function sxStemFetishTokens(e) {
-            const t = new Set([ "a", "an", "and", "the", "play", "roleplay", "kink", "fetish", "fantasy", "bondage", "sex", "sexual", "role", "roles" ]);
-            return sxNormalizeTermText(e).split(" ").filter(e => e && !t.has(e)).map(e => e.replace(/(?:ing|ed|es|s)$/, "")).filter(Boolean);
-        }
         // Probe a normalized-label map with a raw import label: exact
         // normalized hit first, then the parenthetical-stripped variant.
         // Returns { t, n, i, hit } so callers can run their own fallbacks
@@ -1070,7 +1063,7 @@
         }
         function sxCheckSkinCompatibility(e) {
             if (!e || typeof e !== "object") return;
-            const curSkin = (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades";
+            const curSkin = (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades";
             const fileSkin = (typeof e.skin === "string" && e.skin.trim()) ? e.skin.trim().toLowerCase() : null;
             const skinTitle = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "Sexcapades";
             if (curSkin === "sexcapades") {
@@ -1192,7 +1185,7 @@
                restore or a re-imported export), else the skin on screen
                right now. Jw() shows a tab only for the current skin
                (untagged = legacy, shows everywhere). */
-            profileSkins[c] = "string" == typeof e.skin && e.skin ? e.skin : window.__SX_ACTIVE_SKIN || "sexcapades",
+            profileSkins[c] = "string" == typeof e.skin && e.skin ? e.skin : window.SX.SX_ACTIVE_SKIN || "sexcapades",
             sxProfileColor(c);
             importProfileRatings(c, e), ingestProfileSections(c, e, noteDropped, !1), e.ratingSources && "object" == typeof e.ratingSources && Object.keys(e.ratingSources).forEach(k => {
                 r.has(k) || noteDropped(k, "ratingSources", e.ratingSources[k]);

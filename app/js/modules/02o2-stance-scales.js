@@ -89,7 +89,7 @@
             location.reload();
         }), Gi.addEventListener("cancel", e => {
             e.preventDefault(), sxCloseModalDialog(Gi);
-        }), window.__sxOnKey( e => {
+        }), window.SX.sxOnKey( e => {
             sxDirtyProfileId() && !Gi.open && ("F5" === e.key || (e.ctrlKey || e.metaKey) && "r" === e.key.toLowerCase()) && (e.preventDefault(),
             e.stopImmediatePropagation(), sxPromptUnsavedReload());
         }, !0), document.addEventListener("touchstart", e => {
@@ -514,7 +514,7 @@
                             res.advocacyKnown = !0;
                             res.receptivity = null;
                             res.receptivityKnown = !1;
-                            if (!window.__SX_ACTIVE_SKIN || window.__SX_ACTIVE_SKIN === "sexcapades") {
+                            if (!window.SX.SX_ACTIVE_SKIN || window.SX.SX_ACTIVE_SKIN === "sexcapades") {
                                 res.givePlacement = Object.assign({}, n);
                                 res.givePlacementKnown = !0;
                                 const gi = sxPlacementIntensity(res.givePlacement);

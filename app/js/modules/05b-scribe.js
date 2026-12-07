@@ -1,5 +1,9 @@
-        const Oc = e.byId("scribeDialog"), Bc = e.byId("scribeChoiceDialog"), jc = e.byId("novelAiDialog");
-        let scribeLeadId = null, scribePartnerId = null, scribeCastIds = [];
+        const Oc = e.byId("scribeDialog");
+        const Bc = e.byId("scribeChoiceDialog");
+        const jc = e.byId("novelAiDialog");
+        let scribeLeadId = null;
+        let scribePartnerId = null;
+        let scribeCastIds = [];
         function sxKnownRatingText(e, t) {
             return t ? String(Math.round(e)) : "unrated";
         }
@@ -46,17 +50,17 @@
         }
         // The active skin's Scribe genre: "discussion" on the vanilla
         // stance/belief maps, "story" on Sexcapades. The loader sets
-        // window.__SX_SCRIBE from the skin JSON's `scribe` section.
+        // window.SX.SX_SCRIBE from the skin JSON's `scribe` section.
         function sxScribeIsDiscussion() {
-            return !!(window.__SX_SCRIBE && "discussion" === window.__SX_SCRIBE.genre);
+            return !!(window.SX.SX_SCRIBE && "discussion" === window.SX.SX_SCRIBE.genre);
         }
         // The active skin's Scene Setter genre: "moderation" on the
         // vanilla stance/belief maps, "play" on Sexcapades. The loader
-        // sets window.__SX_SETTER from the skin JSON's `sceneSetter`
+        // sets window.SX.SX_SETTER from the skin JSON's `sceneSetter`
         // section. A missing section reads as play (Sexcapades copy
         // stays in place) - honest, not stale.
         function sxSetterIsModeration() {
-            return !!(window.__SX_SETTER && "moderation" === window.__SX_SETTER.genre);
+            return !!(window.SX.SX_SETTER && "moderation" === window.SX.SX_SETTER.genre);
         }
         function sxCastNameText(e) {
             const t = wt[e] || "Participant";
@@ -73,7 +77,7 @@
         }
         // Read-only cast bridge for the narration module (10d): the display
         // names of the current Scribe cast, used for speaker attribution.
-        window.__sxScribeCastNames = function() {
+        window.SX.sxScribeCastNames = function() {
             try {
                 const ids = (scribeCastIds && scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]);
                 return ids.map(e => sxCastNameText(e)).filter(Boolean);
@@ -95,120 +99,6 @@
         // set maps to the neutral anonymous avatar too until one is made. The sample
         // profiles' menu portraits are those profiles' own icons, not generic
         // avatars - never substitute them here.
-        function sxMakeArchetypePhoto(name, skinId) {
-            name = String(name || "Archetype").trim();
-            skinId = String(skinId || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades").toLowerCase();
-            var bg1 = "#1e293b", bg2 = "#0f172a", fg = "#f8fafc", accent = "#38bdf8";
-            if (skinId.includes("fores")) { bg1 = "#1e293b"; bg2 = "#0c1524"; accent = "#eab308"; fg = "#fef08a"; }
-            else if (skinId.includes("sex")) { bg1 = "#2e1065"; bg2 = "#0f051d"; accent = "#ec4899"; fg = "#fbcfe8"; }
-            else if (skinId.includes("dharma")) { bg1 = "#451a03"; bg2 = "#1c0a00"; accent = "#f59e0b"; fg = "#fde68a"; }
-            else if (skinId.includes("philo")) { bg1 = "#14532d"; bg2 = "#052e16"; accent = "#84cc16"; fg = "#d9f99d"; }
-            else if (skinId.includes("chem") || skinId.includes("matter")) { bg1 = "#164e63"; bg2 = "#082f49"; accent = "#06b6d4"; fg = "#a5f3fc"; }
-            else if (skinId.includes("quanta") || skinId.includes("theori")) { bg1 = "#312e81"; bg2 = "#1e1b4b"; accent = "#a855f7"; fg = "#e9d5ff"; }
-            else if (skinId.includes("polis")) { bg1 = "#1e3a8a"; bg2 = "#0f172a"; accent = "#3b82f6"; fg = "#bfdbfe"; }
-            else if (skinId.includes("aesth")) { bg1 = "#701a75"; bg2 = "#2e0854"; accent = "#f43f5e"; fg = "#fecdd3"; }
-
-            var parts = name.split(/\s+/).filter(Boolean);
-            var initials = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
-            var lower = name.toLowerCase();
-            var symbolSvg = "";
-
-            if (lower.includes("creed") || lower.includes("baptist") || lower.includes("catholic") || lower.includes("orthodox") || lower.includes("lutheran") || lower.includes("methodist") || lower.includes("christian") || lower.includes("faith")) {
-                symbolSvg = '<path d="M256 120 V392 M180 200 H332" stroke="' + accent + '" stroke-width="24" stroke-linecap="round"/>' +
-                            '<circle cx="256" cy="200" r="44" fill="none" stroke="' + fg + '" stroke-width="8" stroke-dasharray="6 8" opacity="0.8"/>';
-            } else if (lower.includes("buddhism") || lower.includes("zen") || lower.includes("dharma")) {
-                symbolSvg = '<circle cx="256" cy="240" r="72" fill="none" stroke="' + accent + '" stroke-width="16"/>' +
-                            '<circle cx="256" cy="240" r="24" fill="' + fg + '"/>' +
-                            '<path d="M256 168 V312 M184 240 H328 M205 189 L307 291 M205 291 L307 189" stroke="' + accent + '" stroke-width="10"/>';
-            } else if (lower.includes("sadist") || lower.includes("degrader") || lower.includes("edge")) {
-                symbolSvg = '<path d="M256 130 C270 200 320 230 320 280 C320 330 290 370 256 370 C222 370 192 330 192 280 C192 230 242 200 256 130 Z" fill="' + accent + '" opacity="0.85"/>' +
-                            '<path d="M256 220 C265 250 285 270 285 300 C285 325 270 345 256 345 C242 345 227 325 227 300 C227 270 247 250 256 220 Z" fill="' + fg + '"/>';
-            } else if (lower.includes("dominant") || lower.includes("brat tamer") || lower.includes("rigger")) {
-                symbolSvg = '<path d="M176 340 L160 210 L216 270 L256 160 L296 270 L352 210 L336 340 Z" fill="' + accent + '" stroke="' + fg + '" stroke-width="12" stroke-linejoin="round"/>' +
-                            '<circle cx="160" cy="195" r="10" fill="' + fg + '"/><circle cx="256" cy="145" r="12" fill="' + fg + '"/><circle cx="352" cy="195" r="10" fill="' + fg + '"/>';
-            } else if (lower.includes("submissive") || lower.includes("masochist") || lower.includes("prey") || lower.includes("bunny")) {
-                symbolSvg = '<path d="M256 140 C320 140 340 180 340 250 C340 330 256 370 256 370 C256 370 172 330 172 250 C172 180 192 140 256 140 Z" fill="none" stroke="' + accent + '" stroke-width="16"/>' +
-                            '<circle cx="256" cy="245" r="32" fill="' + fg + '" opacity="0.9"/>';
-            } else if (lower.includes("switch")) {
-                symbolSvg = '<path d="M256 150 A90 90 0 0 1 256 330 A45 45 0 0 1 256 240 A45 45 0 0 0 256 150 Z" fill="' + accent + '"/>' +
-                            '<path d="M256 150 A90 90 0 0 0 256 330 A45 45 0 0 0 256 240 A45 45 0 0 1 256 150 Z" fill="' + fg + '"/>' +
-                            '<circle cx="256" cy="195" r="12" fill="' + bg2 + '"/><circle cx="256" cy="285" r="12" fill="' + bg1 + '"/>';
-            } else if (lower.includes("chemist") || lower.includes("physic") || lower.includes("science")) {
-                symbolSvg = '<ellipse cx="256" cy="240" rx="90" ry="36" fill="none" stroke="' + accent + '" stroke-width="12" transform="rotate(30 256 240)"/>' +
-                            '<ellipse cx="256" cy="240" rx="90" ry="36" fill="none" stroke="' + accent + '" stroke-width="12" transform="rotate(-30 256 240)"/>' +
-                            '<circle cx="256" cy="240" r="18" fill="' + fg + '"/>';
-            } else {
-                symbolSvg = '<circle cx="256" cy="240" r="85" fill="none" stroke="' + accent + '" stroke-width="8" stroke-dasharray="14 10"/>' +
-                            '<text x="256" y="260" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="700" fill="' + fg + '" text-anchor="middle" dominant-baseline="middle">' + initials + '</text>';
-            }
-
-            var labelText = name.length > 20 ? name.slice(0, 18) + '…' : name;
-            var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">' +
-                      '<defs>' +
-                      '<radialGradient id="arcBg" cx="50%" cy="40%" r="65%">' +
-                      '<stop offset="0%" stop-color="' + bg1 + '"/>' +
-                      '<stop offset="100%" stop-color="' + bg2 + '"/>' +
-                      '</radialGradient>' +
-                      '<linearGradient id="arcRim" x1="0%" y1="0%" x2="100%" y2="100%">' +
-                      '<stop offset="0%" stop-color="' + accent + '" stop-opacity="0.9"/>' +
-                      '<stop offset="100%" stop-color="' + accent + '" stop-opacity="0.3"/>' +
-                      '</linearGradient>' +
-                      '</defs>' +
-                      '<rect width="512" height="512" fill="url(#arcBg)"/>' +
-                      '<circle cx="256" cy="256" r="236" fill="none" stroke="url(#arcRim)" stroke-width="14"/>' +
-                      '<circle cx="256" cy="256" r="218" fill="none" stroke="' + fg + '" stroke-width="2" opacity="0.3"/>' +
-                      symbolSvg +
-                      '<text x="256" y="440" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600" fill="' + fg + '" text-anchor="middle" letter-spacing="1" opacity="0.92">' +
-                      labelText +
-                      '</text>' +
-                      '</svg>';
-
-            return {
-                data: "data:image/svg+xml;utf8," + encodeURIComponent(svg),
-                width: 512,
-                height: 512,
-                cropX: .5,
-                cropY: .5,
-                cropZoom: 1,
-                cropReady: !0
-            };
-        }
-        if (typeof window !== "undefined") window.__sxMakeArchetypePhoto = sxMakeArchetypePhoto;
-
-        // Anonymous center avatar for a profile with no stored photo:
-        // For archetype and sample profiles with no stored human portrait,
-        // render an archetype symbol/picture rather than a generic human face.
-        function sxAnonAvatarPhoto(e) {
-            if ((sampleProfileFlags && sampleProfileFlags[e]) || (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES && window.SEXCAPADES_SAMPLE_PROFILES[e] && window.SEXCAPADES_SAMPLE_PROFILES[e].kind !== "sample")) {
-                const name = (Xe && Xe[e]) || (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES && window.SEXCAPADES_SAMPLE_PROFILES[e] && window.SEXCAPADES_SAMPLE_PROFILES[e].name) || e;
-                const skin = (profileSkins && profileSkins[e]) || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades";
-                return sxMakeArchetypePhoto(name, skin);
-            }
-            const n = sxNormalizeGenders(rt[e]), a = "assets/avatar-anon.webp";
-            const src = n.length && n.every(e => [ "man", "trans-man", "intersex-man" ].includes(e)) ? a : n.length && n.every(e => [ "woman", "trans-woman", "intersex-woman" ].includes(e)) ? a : a;
-            return {
-                data: src,
-                width: 1600,
-                height: 1600,
-                cropX: .5,
-                cropY: .5,
-                cropZoom: 1,
-                cropReady: !0
-            };
-        }
-        function sxMissingDetailKeys(e) {
-            // Gender/orientation NO LONGER REQUIRED (owner ruling,
-            // 2026-11-16): the profile-details demand is relaxed -
-            // Scribe and Scene Setter pick pronouns from context
-            // (hp() already falls back to they/them when no gender is
-            // stored), so a profile without gender/sexuality is
-            // complete as-is. od() stays as the "missing required
-            // details" hook for any future required field; today the
-            // set is empty. This stops the details dialog auto-opening
-            // after archetype/sample loads (rk) and stops the export
-            // gate (Jv) demanding them.
-            return [];
-        }
         function sxMissingDetailsText(e) {
             return e.filter(e => sxMissingDetailKeys(e).length).map(e => `${sxMissingDetailKeys(e).join(" and ")} for ${sxCastNameText(e)}`).join("; ");
         }
@@ -601,7 +491,18 @@
                 return [ `${sxCastNameText(e)} — INDIVIDUAL PROFILE`, `- Within shared ground: ${o.map(l).join("; ") || "none recorded"}.`, `- Individual desires and differences: ${s.map(l).join("; ") || "none recorded"}.`, isDisc ? "- Use individual-only details for character texture, reactions, and dialogue—not as permission to add a position outside the authoritative shared ground." : "- Use individual-only details for character texture, reactions, dialogue, and negotiation—not as permission to add an activity outside the authoritative shared ground." ].join(" ");
             }).join("  ");
         }
-        let sxNovelAiFields = null, scribeMode = "porn", scribeTarget = "grok", scribeCastKey = "", scribePromptCache = "", scribeLengthValue = "5", scribeLengthDisplay = "~5", scribeRequestText = "", scribeLengthUnit = "paragraphs", scribeDetailLevel = "balanced", scribeRigor = 4, scribeOperation = "cross", scribeGuideBriefText = "", scribeGuideBriefOrigin = "", scribeCounterpoint = !1, scribeEncounterHandoff = null, scribePrivateScope = null;
+        let sxNovelAiFields = null;
+        let scribeMode = "porn";
+        let scribeTarget = "grok";
+        let scribeCastKey = "", scribeLengthDisplay = "~5", scribeLengthUnit = "paragraphs", scribeDetailLevel = "balanced", scribeRigor = 4, scribeCounterpoint = !1;
+        let scribePromptCache = "";
+        let scribeLengthValue = "5";
+        let scribeRequestText = "";
+        let scribeOperation = "cross";
+        let scribeGuideBriefText = "";
+        let scribeGuideBriefOrigin = "";
+        let scribeEncounterHandoff = null;
+        let scribePrivateScope = null;
         // Mode resolution (refactor F5), stated plainly: the target list
         // mixes outside-AI targets (novelai, yobitch, strictai) with
         // tones (suggestive, explicit); anything unrecognized falls back
@@ -796,7 +697,7 @@
             // / Closing from the skin JSON's `sceneSetter.phases`
             // section; on Sexcapades it keeps the scene phases.
             const isDisc = ("scribe" === prefix && sxScribeIsDiscussion()) || ("setter" === prefix && sxSetterIsModeration()),
-                spec = "setter" === prefix ? window.__SX_SETTER : window.__SX_SCRIBE,
+                spec = "setter" === prefix ? window.SX.SX_SETTER : window.SX.SX_SCRIBE,
                 ph = isDisc && spec && spec.phases ? spec.phases : null,
                 wLabel = ph && ph.warmup ? ph.warmup : "Warm-up",
                 mLabel = ph && ph.main ? ph.main : "Main phase",
@@ -826,6 +727,9 @@
                 i && (i.addEventListener("change", a), a());
             });
         }
+        /* Self-wire on pack load (A2): core's boot-time call reaches
+           the bridge no-op before this pack exists. */
+        sxWirePhaseToggles("scribe"), sxWirePhaseToggles("setter");
         function setterDetailsSection() {
             const t = String(e.byId("setterDetails")?.value || "").trim();
             if (!t) return "";
@@ -872,7 +776,7 @@
 
         // A Scribe-only Steward room starts from canonical eligible topics,
         // never from generated fiction or imagined participant speech.
-        window.__sxScribeStewardContext = function() {
+        window.SX.sxScribeStewardContext = function() {
             const ids = (scribeCastIds || []).filter(id => vt[id]);
             if (ids.length < 2) return null;
             const raw = sxScribeMatchData(ids, false);
@@ -892,7 +796,7 @@
         };
         function sxBuildScribePrompt(precomputed) {
             scribePrivateScope = null;
-            if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
+            if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
             if (!vt[scribeLeadId]) return;
             const requestedCastIds = scribeCastIds.filter(e => vt[e]), castIds = requestedCastIds.length ? requestedCastIds : [ scribeLeadId ], isSingle = 1 === castIds.length;
             // Missing gender/orientation is handled neutrally downstream
@@ -910,17 +814,17 @@
             if (promptMatchData.unavailableSelected?.length) {
                 e.byId("sceneAvailability").textContent = scribeEncounterHandoff ? "The customized encounter contains topics no longer eligible. Return to Scene Setter and revise the plan before generating." : "One or more selected topics are no longer eligible. Refresh your topic selection before generating.";
                 e.byId("scenePromptText").value = ""; scribePromptCache = ""; scribePrivateScope = null;
-                if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
+                if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
                 e.byId("sceneBrief").hidden = true; return;
             }
             const allowedPromptIds = new Set([ ...promptMatchData.established.map(e => e.id), ...promptMatchData.curious.map(e => e.id) ]);
             const fantasyTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.fantasyOnly && allowedPromptIds.has(e.id)), triedTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.alreadyTried && (isStory || !e.fantasyOnly) && allowedPromptIds.has(e.id));
             if (!(promptMatchData.established.length + promptMatchData.curious.length)) return e.byId("sceneAvailability").textContent = sxScribeIsDiscussion() ? "No strong or mild stances are recorded yet." : !isStory && fantasyTopics.length ? "Only fantasy-only topics are available. Add a real-world interest before creating a practical story guide." : "No favorites, positive interests, or curious ratings are available yet.",
             e.byId("scenePromptText").value = "", scribePromptCache = "", scribePrivateScope = null,
-            (typeof window.__sxSyncPrivateIndabaButton === "function" && window.__sxSyncPrivateIndabaButton()),
+            (typeof window.SX.sxSyncPrivateIndabaButton === "function" && window.SX.sxSyncPrivateIndabaButton()),
             void (e.byId("sceneBrief").hidden = !0);
             scribePrivateScope = isSingle && isStory && sxScribeIsDiscussion() ? {profileId:castIds[0], topicIds:promptMatchData.established.concat(promptMatchData.curious).map(x=>x.id)} : null;
-            if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
+            if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
             const establishedKindLabel = isSingle ? "favorite / interest" : "compatible interest", castSummary = castIds.map(e => `${sxCastNameText(e)} · ${sxGenderLabelsText(rt[e]) || "gender unspecified"} · ${sxOrientationLabelsText(ot[e]) || "orientation unspecified"}`).join(" + "), castNames = castIds.map(e => sxCastNameText(e) + sxCounterpointSuffix(e)), castNameList = castNames.length < 2 ? castNames[0] : 2 === castNames.length ? castNames.join(" and ") : `${castNames.slice(0, -1).join(", ")}, and ${castNames[castNames.length - 1]}`, targetInfo = sxScribeTargetInfo(scribeTarget), targetDisplayName = targetInfo.displayName;
             const promptCtx = { castIds, isSingle, isStory, leadName, castNames, castNameList, castSummary, establishedKindLabel, targetInfo, targetDisplayName, roleDynamics, roleDynamicText, fantasyTopics, triedTopics, promptMatchData, sections: null };
             sxRenderScribeBrief(promptCtx);
@@ -997,7 +901,7 @@
             // two-profile discussion cast; no reset here (the refresh
             // path must not wipe a choice the user already made).
             if (typeof sxSyncCounterpointField === "function") sxSyncCounterpointField(!1);
-            if (typeof window.__sxSyncScribePresentation === "function") window.__sxSyncScribePresentation(!1);
+            if (typeof window.SX.sxSyncScribePresentation === "function") window.SX.sxSyncScribePresentation(!1);
             if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = counts.availability;
             if (e.byId("sceneBrief")) e.byId("sceneBrief").hidden = !0;
             // Draft ownership (writers refactor): the generated prompt

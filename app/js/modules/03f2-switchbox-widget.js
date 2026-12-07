@@ -215,7 +215,7 @@
 
             canvas.addEventListener("pointerdown", (evt) => {
                 sxSwitchboxState.isDragging = !0;
-                try { canvas.setPointerCapture(evt.pointerId); } catch (e) { __sxErrLog("03f2-switchbox-widget:218", e); }
+                try { canvas.setPointerCapture(evt.pointerId); } catch (e) { window.SX.sxErrLog("03f2-switchbox-widget:218", e); }
                 updateFromPointer(evt);
             });
             canvas.addEventListener("pointermove", (evt) => {
@@ -225,7 +225,7 @@
             const stopDrag = (evt) => {
                 if (sxSwitchboxState.isDragging) {
                     sxSwitchboxState.isDragging = !1;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (e) { __sxErrLog("03f2-switchbox-widget:228", e); }
+                    try { canvas.releasePointerCapture(evt.pointerId); } catch (e) { window.SX.sxErrLog("03f2-switchbox-widget:228", e); }
                     if (Qr) {
                         sxRequestMapPaint();
                     }

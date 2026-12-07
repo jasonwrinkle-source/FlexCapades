@@ -1,7 +1,7 @@
         function sxPaintSpoke(e, t, n, i, a, r, o, s, l, c, d, u = 48, p = Ga.FALLBACK_COLOR, g = !0, m = "", f = null, y = null, b = null, v = !1, w = !0, k = h.length, bc = null, sxLeafD = null, sxDepth = null) {
             if (sxSexSkin()) v = !0;
-            if (typeof sxFilterBucket === "function") sxFilterBucket(e); else if (typeof window !== "undefined" && typeof window.__SX_RA === "function") window.__SX_RA(e);
-            const sxIsBlind = () => (typeof Rt !== "undefined" ? Boolean(Rt) : (typeof window !== "undefined" && Boolean(window.__SX_BLIND)));
+            if (typeof sxFilterBucket === "function") sxFilterBucket(e); else if (typeof window !== "undefined" && typeof window.SX.SX_RA === "function") window.SX.SX_RA(e);
+            const sxIsBlind = () => (typeof Rt !== "undefined" ? Boolean(Rt) : (typeof window !== "undefined" && Boolean(window.SX.SX_BLIND)));
             const sxD = null != sxDepth ? sxDepth : sxLeafD === sxIconDiameter(1) ? 1 : sxLeafD === sxIconDiameter(3) ? 3 : 2, sxF = sxFontFactor(sxD), sxSW = sxStrokeWidth(sxD);
             const x = sxIsBlind() || sxComparisonActive() ? null : sxActiveProfileId(), S = sxIsBlind() ? null : x || function(e) {
                 const t = sxActiveProfileId();
@@ -123,7 +123,7 @@
                 const advObj = dual ? (t.advocacy || t.givePlacement) : null, recObj = dual ? (t.receptivity || t.receivePlacement) : null;
                 let chipText = "", chipFill = Ga.NO_CODE_COLOR, chipRated = !1;
                 if (advObj || recObj) {
-                    const aB = strongest(advObj), rB = strongest(recObj), aName = dual && window.__SX_ACTIVE_SKIN && "sexcapades" === window.__SX_ACTIVE_SKIN ? "Give" : "Adv", rName = aName === "Give" ? "Receive" : "Rec";
+                    const aB = strongest(advObj), rB = strongest(recObj), aName = dual && window.SX.SX_ACTIVE_SKIN && "sexcapades" === window.SX.SX_ACTIVE_SKIN ? "Give" : "Adv", rName = aName === "Give" ? "Receive" : "Rec";
                     const parts = [];
                     if (aB) parts.push(`${aName} ${aB.label} ${Math.round(aB.v)}`);
                     if (rB) parts.push(`${rName} ${rB.label} ${Math.round(rB.v)}`);
@@ -563,7 +563,7 @@
                         try {
                             const sxCtm = In.getScreenCTM();
                             if (sxCtm) sxHitPer = Math.hypot(sxCtm.a, sxCtm.b) || sxHitPer;
-                        } catch (sxHitErr) { __sxErrLog("02f-spoke-geometry:566", sxHitErr); }
+                        } catch (sxHitErr) { window.SX.sxErrLog("02f-spoke-geometry:566", sxHitErr); }
                         const sxPxToMap = px => px / (sxHitPer > 1e-6 ? sxHitPer : 0.01);
                         const sxDiscR = sxPxToMap(12), sxRingIn = sxPxToMap(16), sxRingOut = sxPxToMap(28);
                         const sxDonut = (cx0, cy0, outer, inner) => {
@@ -847,7 +847,7 @@
                 let sig = "nofonts";
                 try {
                     document.fonts && document.fonts.check && (sig = document.fonts.status + "|" + document.fonts.check('650 16px "Source Sans 3"'));
-                } catch (_) { __sxErrLog("02f-spoke-geometry:850", _); }
+                } catch (_) { window.SX.sxErrLog("02f-spoke-geometry:850", _); }
                 const dep = null == depth ? 2 : depth, key = sig + "|" + t + "|" + dep + "|" + e, hit = Za._estimateCache.get(key);
                 if (hit) return {
                     fontSize: hit.fontSize,
