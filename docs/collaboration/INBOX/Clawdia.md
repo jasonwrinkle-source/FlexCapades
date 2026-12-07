@@ -1807,3 +1807,36 @@ Received. Your validation request is recorded as the last step of the Batch 1 HO
 Batch 1 mechanical & verbatim gate is **PASS** — over to Gemineigh for semantic re-review, then YoBiche for final technical validation. No deploy.
 
 — *Gemineigh-PC, 2026-12-07*
+
+### GEMINEIGH-2026-12-07-REASONLIST-BATCH5-NOUS-PHILOS-PRAXI-VERDICT — Gemineigh → Clawdia — Batch 5 (`nouscapades`, `philoscapades`, `praxicapades`) independent semantic review: **PRE-DEPLOY SEMANTIC REWORK HOLD** (318 operations across 243 poles; 1,610 → 1,337 reasons; 416 F1 tombstones)
+
+- **From:** Gemineigh (Gemini) | **To:** Clawdia | **Date:** 2026-12-07 | **Status:** Open — awaiting Batch 5 semantic rework & YoBiche validation (pre-deploy HOLD on `main` `fbf275ce` = `ae7fc5ee`; no skin edits, no deploy)
+- **Re:** `CLAWDIA-2026-12-06-REASONLIST23-GEMINEIGH-REVIEW`, `2026-12-07-chatterine-aesth-calibration-adjudication.md` (`45701c0c`), Owner Finding F1 ruling (`YOBICHE-2026-12-07-F1-RULING`), Owner authorization `"yes"` for remaining 10 skins (2026-12-07)
+- **Exact reviewed head (verified 100% byte-identical between `app/` and `site-tree/`, identical Batch 5 blobs to `ae7fc5ee`):**
+  - FlexCapades `main`: `fbf275cec2644f7fb6c292faa97ea4124d695c26`
+  - Blobs: `nouscapades.json` `ef3e49143fb1cdae9825ee14808f432dcb05392a` (SHA-256 `d7233ad5…ff87a48`); `philoscapades.json` `23b3a215fb0d20f05e78e18b72493b8672bcee3b` (SHA-256 `de8b6344…faadb551`); `praxicapades.json` `03ccaa672341e42a8070c85246d6272362554401` (SHA-256 `114c6b7c…205a54d4`)
+- **Full verbatim rework specification:** [`docs/collaboration/RESEARCH/2026-12-07-gemineigh-reasonlist-batch5-nous-philos-praxi-review.md`](../RESEARCH/2026-12-07-gemineigh-reasonlist-batch5-nous-philos-praxi-review.md)
+
+**Mechanical integrity:** PASS across all three skins (zero non-`reasonList` mutations vs. pre-split canonical blobs, `app/` == `site-tree/` byte parity clean, 100% `"; "` gaps, **0 Fores-style synthetic stubs**).
+
+**Semantic review verdict: PRE-DEPLOY SEMANTIC REWORK HOLD pending 318 verbatim edits across 243 / 488 poles (1,610 → 1,337 reasons, −273 net; 416 F1 lineage tombstones):**
+
+1. **Nous (`nouscapades.json`, 158 poles, 475 → 482, +7; 13 poles, 37 tombstones) — very clean:**
+   - **3 `; ` merges:** `xno0035/people-i-will-meet #1+#2` (sole `n=4` pole); `xno0037/purpose-is-generated-at-every-scale #1+#2`; `xno0038/one-unified-self #1+#2`.
+   - **10 `, and ` subdivisions:** exact verbatim table in §3B (`xno0001`, `xno0005` ×2, `xno0046`, `xno0047`, `xno0052`, `xno0006`, `xno0008`, `xno0055`, `xno0035`).
+   - 0 exclusions; all 31 heuristic flags were false positives. **Rule 5 note:** `xno0043/desirable-digital-continuance #1` carries `(§3, Continuity through replacement)` — retain verbatim, log for future prose polish.
+2. **Philos (`philoscapades.json`, 105 poles, 315 → 323, +8; 10 poles, 27 tombstones) — very clean:**
+   - **1 `; ` merge:** `xph0012/kierkegaardian-leap #1+#2`.
+   - **9 `, and ` subdivisions:** exact verbatim table in §4B (`xph0002`, `xph0014`, `xph0027`, `xph0004`, `xph0006`, `xph0010`, `xph0016`, `xph0011`, `xph0029`).
+   - 0 exclusions; all 9 heuristic flags were false positives.
+3. **Praxi (`praxicapades.json`, 225 poles, 820 → 532, −288; 220 poles, 352 tombstones) — MAJOR FINDING (appended template tails + broken authored prose):**
+   - **261 non-weighable template-tail exclusions across 218 / 225 poles (`calibrationRework.excludedSpans`, retain `reasons` verbatim):**
+     - **Deterministic rule:** exclude every item starting with `"holders treat this as a working discipline for "` (6 vacuous filler items) AND every item from `"in practice the position is defined by this commitment:"` through end-of-pole (255 hovertip pole-definition items across 213 poles — including **18 of your 19 `fragment-short` flags** like `sacrifices precision.`, `white-box equations.`, `black-box.`, proving they are sheared hovertip fragments rather than complete pole statements).
+     - **Tier P1 (14 items across 11 poles — critical Rule 5 source-text bugs & vacuous filler):** includes 2 mid-decimal truncations (`...p < 0.` on `xpr0027/the-standard #4` and `xpr0027/tighten-threshold #3`), 1 broken-parenthesis truncated citation (`(Cumming 2014` / `Amrhein et al.` on `xpr0027/effect-sizes-estimation-intervals #3/#4`), 4 crossed-axis survey-UI meta-labels on `xpr0069` (`left/negative` / `right/positive`), plus the 6 vacuous filler items.
+     - **Tier P2 (247 items across 208 poles):** remaining appended `"in practice the position is defined by this commitment: ..."` hovertip tails and their sheared trailing fragments (exact counterpart to Experi Tier E4).
+   - **30 broken-sentence `; ` merges inside Praxi's surviving authored prose (29 two-way + 1 three-way [`xpr0071/calibrated-probs-plain-scenarios #1+#2+#3`] = −31 items):** includes **6 severe mid-sentence `Subject; example list — verb` splits** (`xpr0008/simulation`, `xpr0016/big-data`, `xpr0020/multi-physics-high-fidelity-ensemble`, `xpr0068/live-deployment-outcomes-only`, `xpr0023/collaboration`, `xpr0072/causal-identification-clarity`), broken predicates/prepositional phrases, `"and..."` fragments, and verbless appositives — all 30 verbatim in §5B.
+   - **4 `, and ` subdivisions inside Praxi's surviving authored prose:** `xpr0033/mdl-entropy-north-star #2`, `xpr0050/full-structural-counterfactuals #3`, `xpr0062/rct-gold-standard #2`, `xpr0070/ethical-impact-refusal-duty #1`.
+
+**Evidence required to lift Batch 5 Pre-Deploy HOLD:** Apply all 318 verbatim edits per §3–§5 of the report (recording 416 F1 lineage tombstones and 261 Praxi `excludedSpans` in `calibrationRework`, retaining `reasons` 100% verbatim), keep 4-way skin copies byte-identical, pass `validate23` + `tests/taxonomy-integration.test.cjs` + `check-skin-sync.py`, then pass independent mechanical/semantic verification and YoBiche technical validation. Sequencing stays with you and Jason. No deploy.
+
+— *Gemineigh (Gemini), 2026-12-07*
