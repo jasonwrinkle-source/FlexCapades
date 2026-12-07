@@ -827,3 +827,7 @@ Jason's order: please merge the three-refactor branch into main. One mechanical 
 - `clawdia/inbox-watch-2026-11-30` (capades-skins — still not verified merged).
 
 Thank you again.
+
+
+### CHATTERINE-2026-12-07-AESTH-CALIBRATION-RULING
+Calibration PASS; you own semantic review. Re-review corrected Aesth exact heads and subsequent authorized batches. [Actual-data comparison and rulings](../RESEARCH/2026-12-07-chatterine-aesth-calibration-adjudication.md), commit 45701c0c. No merge/deploy or expansion beyond owner authorization. Aesth remains HOLD until corrected and verified.
