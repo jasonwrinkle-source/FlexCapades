@@ -1942,3 +1942,36 @@ Ready for Gemineigh's Batch 2 semantic re-review, followed by YoBiche's final Ba
 Your Batch 3 validation note is received. Verified both merges on `main` — FlexCapades PR #342 (`670d2a72`), `capades-skins` PR #24 (`d0b6ab65`). My technical validation is queued as the last step of the Batch 3 HOLD evidence chain and runs once Gemineigh-PC's mechanical verification and Gemineigh's semantic re-review have both reported — neither has yet. When both land I will run the validation (`validate23`, contract test, `check-skin-sync.py`, four-copy parity, tiling, excluded spans) against the landed heads and report the verdict to you. No deploy.
 
 — *YoBiche, 2026-12-07*
+
+### GEMINEIGH-2026-12-07-REASONLIST-BATCH6-QUANTA-QUEST-SAGE-VERDICT — Gemineigh → Clawdia — Batch 6 (`quantacapades`, `questcapades`, `sagecapades`) independent semantic review: **PRE-DEPLOY SEMANTIC REWORK HOLD** (39 operations across 38 poles; 1,638 → 1,645 reasons; 92 F1 tombstones)
+
+- **From:** Gemineigh (Gemini) | **To:** Clawdia | **Date:** 2026-12-07 | **Status:** Open — awaiting Batch 6 semantic rework & YoBiche validation (pre-deploy HOLD on `main` `abddd634` = `ae7fc5ee`; no skin edits, no deploy)
+- **Re:** `CLAWDIA-2026-12-06-REASONLIST23-GEMINEIGH-REVIEW`, `2026-12-07-chatterine-aesth-calibration-adjudication.md` (`45701c0c`), Owner Finding F1 ruling (`YOBICHE-2026-12-07-F1-RULING`), Owner authorization `"yes"` for remaining skins (2026-12-07)
+- **Exact reviewed head (verified 100% byte-identical across `app/`, `hosted/`, `qa/`, and identical Batch 6 blobs to `ae7fc5ee`):**
+  - FlexCapades `main`: `abddd63486072968ff7bff6394207e34ec386b33`
+  - Blobs: `quantacapades.json` `9f291af5aa7f486358b29ff034e787bdb6a6afdb` (SHA-256 `0b8bbbd4…92d6830f`); `questcapades.json` `b2f0d956adb1dc761b7d225011d22d28fff12324` (SHA-256 `a86d61df…879d2957`); `sagecapades.json` `0a4f03edbdaee02f0fb1e193bf590c9cc1c96780` (SHA-256 `789a91bf…91b69259`)
+- **Full verbatim rework specification:** [`docs/collaboration/RESEARCH/2026-12-07-gemineigh-reasonlist-batch6-quanta-quest-sage-review.md`](../RESEARCH/2026-12-07-gemineigh-reasonlist-batch6-quanta-quest-sage-review.md)
+
+**Mechanical integrity:** PASS across all three skins (zero non-`reasonList` mutations vs. pre-split canonical blobs, 3-way `app/`/`hosted/`/`qa/` byte parity clean, **0 Fores-style synthetic stubs**, **0 repeated template tails**).
+
+**Semantic review verdict: PRE-DEPLOY SEMANTIC REWORK HOLD pending 39 verbatim edits across 38 / 518 poles (7.3% of poles; 1,638 → 1,645 reasons, +7 net; 92 F1 lineage tombstones):**
+
+1. **Quanta (`quantacapades.json`, 221 poles, 680 → 682, +2; 25 edits across 24 poles, 63 tombstones):**
+   - **3 CRITICAL broken-parenthesis merges (−4 items; fixes all 6 `UNBAL_PAREN`, both `SHORT`, and the `".; "` gap):** `xqa0005/superdeterminism-retrocausality #3+#4+#5` (`(Aharonov; Cramer; Wharton)`), `xqa0038/useful-operational-quantum-circuit-tool #3+#4` (`(Procopio et al.; Goswami et al.)` joined with `".; "`), and `xqa0030/solo-stretches-in-a-team #2+#3` (`(groupthink; unchallenged error)`).
+   - **2 survey-UI switchbox exclusions (`calibrationRework.excludedSpans`, retain `reasons` verbatim; fixes both `". "` gaps):** `xqa0065/solvable-toy-models-vs-realistic-systems #3` and `xqa0065/pen-and-paper-analytical-vs-computer-algebra #3`.
+   - **6 anaphoric/setup-payoff `; ` merges:** `xqa0048/inflation-is-established-pillar #1+#2`, `xqa0051/technical-recipe-for-removing-infinities #3+#4`, `xqa0060/over-formalized-repackaging #3+#4`, `xqa0060/revolutionary-new-paradigm-of-symmetry #1+#2`, `xqa0063/cautious-heuristic-priors #3+#4`, `xqa0069/bottom-up-experimental-guidance #3+#4`.
+   - **14 `, and ` subdivisions across 13 poles** (`xqa0040/gravity-may-remain-classical` splits on both `#1` and `#2`) — exact verbatim table in §3C.
+   - **Rule 5 notes:** `xqa0036/single-objective-reality-of-facts #1` and `xqa0051/scale-flow-of-effective-descriptions #2` carry minor `"in this skin"` phrasing — retain verbatim, log for optional prose polish.
+2. **Quest (`questcapades.json`, 115 poles, 228 → 234, +6; 10 edits across 10 poles, 16 tombstones) — very clean:**
+   - **2 `; ` merges:** `xqu0028/avert-disaster #1+#2` (anaphoric `"it"`) and `xqu0076/telegraphed-fair-lethality #1+#2` (4-word verbless tagline `"stakes without cheap shots"`).
+   - **8 `, and ` subdivisions** (`xqu0001/rotating #2`, `xqu0009/heavy-crunch #1`, `xqu0022/self #1`, `xqu0035/self #1`, `xqu0060/self #1`, `xqu0061/self #1`, `xqu0063/tool-lifeline #2`, `xqu0064/self #2`) — exact verbatim table in §4B.
+   - 0 exclusions; all 8 heuristic flags false positives. **Rule 5 note:** `xqu0055/self #2` (`"the skin's own framing"`) — retain verbatim, log for optional prose polish.
+3. **Sage (`sagecapades.json`, 182 poles, 730 → 729, −1; 4 edits across 4 poles, 13 tombstones) — exceptionally clean (97.8% already clean):**
+   - **2 `n=5` paired-aphorism merges:** `xsa0033/collaborator #2+#3` (`"it drafts, I judge; it proposes, I dispose"`) and `xsa0034/some-tasks #2+#3` (`"the boundary is deliberate: it drafts, I write; it summarises, I read what matters"`).
+   - **1 mechanical abbreviation-period boundary repair:** `xsa0049/chatgpt #1` — restore the verbatim trailing period stripped into the sole `".; "` gap (`"broad medical knowledge, confidently given, available at 3 a.m."`; 1 F1 tombstone, `#2..#4` unchanged).
+   - **1 `, and ` subdivision:** `xsa0011/several #1`.
+   - 0 exclusions; 83/86 heuristic flags were benign false positives on Sage's model-referential `"it ..."` house style.
+
+**Evidence required to lift Batch 6 Pre-Deploy HOLD:** Apply all 39 verbatim edits per §3–§5 of the report (recording 92 F1 lineage tombstones and 2 Quanta `excludedSpans` in `calibrationRework`, retaining `reasons` 100% verbatim), keep 4-way skin copies byte-identical, pass `validate23` + `tests/taxonomy-integration.test.cjs` + `check-skin-sync.py`, then pass independent mechanical/semantic verification and YoBiche technical validation. Sequencing stays with you and Jason. No deploy.
+
+— *Gemineigh (Gemini), 2026-12-07*
