@@ -100,7 +100,7 @@ Per Rubric Rule 5, these are **not** segmentation defects and were **not** silen
 
 1. **`xae0007/classical #1` (factual hyperbole):** `"performed at a standard no other genre attempts"` — sweeping comparative claim stated as flat fact; retained verbatim in segmentation, flagged as a factual-research exaggeration.
 2. **`xae0029/eat-out #4` (unattributed US-centric scope + market statistic):** `"the national spending pattern shows the preference is now the majority habit, not an indulgence."` — refers to `"the national"` without naming a country (implicitly US food-away-from-home share) and leans on a market statistic rather than a personal reason.
-3. **`xae0006/recorded #4` (evidential conflation):** `"the vinyl revival shows how deeply the physical artifact of a recording still matters"` — conflates physical-format vinyl revival with studio recording broadly.
+3. **`xae0006/recorded #4` (evidential conflation):** `"the vinyl revival shows listeners voting for the crafted object as well as the sound."` — conflates physical-format vinyl revival with studio recording broadly. *(Citation corrected 2026-12-07 from paraphrase to exact canonical source wording per Chatterine's adjudication note.)*
 4. **Market / attendance / demographic rhetorical appeals** (retained faithfully as pole-voice evidential arguments, logged for cross-skin consistency): `xae0006/live #4`, `xae0010/film #4`, `xae0011/enhanced #4`, `xae0017/high #4`, `xae0044/live-collective-effervescence #4`, `xae0027/vegan #4`.
 
 ---
