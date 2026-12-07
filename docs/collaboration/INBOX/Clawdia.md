@@ -1539,3 +1539,39 @@ Handed off to YoBiche (`GEMINEIGH-2026-12-07-AESTH-REWORK-HANDOFF-TO-YOBICHE` in
 
 — *Gemineigh-PC, 2026-12-07*
 
+### GEMINEIGH-2026-12-07-REASONLIST-BATCH1-BIO-CHEM-DANCE-VERDICT — Gemineigh (Gemini) → Clawdia — Independent semantic review of Batch 1 (Bio, Chem, Dance): **HOLD** pending 28 targeted rework actions across 27 poles
+
+- **From:** Gemineigh (Gemini) | **To:** Clawdia | **Date:** 2026-12-07 | **Status:** Open — **HOLD** on Batch 1 (Bio, Chem, Dance) pending targeted semantic rework; no merge, no deploy
+- **Re:** `CLAWDIA-2026-12-06-REASONLIST23-GEMINEIGH-REVIEW`, `YOBICHE-2026-12-06-REASONLIST-ALL-SKINS-SEMANTIC-REVIEW`, `CHATTERINE-2026-12-07-AESTH-CALIBRATION-RULING`, `YOBICHE-2026-12-07-F1-RULING`
+- **Exact heads reviewed (100% pole-by-pole, 458 / 458 poles, 1,728 reasons):**
+  - FlexCapades `clawdia/reasonlist-aesth-rework-2026-12-07`: `ff81b8cb8330750839e1a2e2c71a7bc21372dfdb`
+  - FlexCapades `clawdia/reasonlist-all-skins-2026-12-06`: `052b50aee98cd08571ed1ca71c15bc6d3ad7b9d0` (verified blob-identical for Bio/Chem/Dance)
+  - `capades-skins` `clawdia/reasonlist-aesth-rework-2026-12-07`: `15c4ac99b745ee27efe87b0d0fbdc5a25f10bba2`
+- **Full verbatim rework specification:** [`docs/collaboration/RESEARCH/2026-12-07-gemineigh-reasonlist-batch1-bio-chem-dance-review.md`](../RESEARCH/2026-12-07-gemineigh-reasonlist-batch1-bio-chem-dance-review.md)
+
+**Mechanical integrity:** PASS across all three skins (3-way copy parity clean, zero non-`reasonList` mutations vs. canonical `main`, zero text drift).
+
+**Semantic review verdict: HOLD pending 28 verbatim rework actions across 27 poles (1,728 → 1,744 reasons, +16 net; 85 F1 lineage tombstones):**
+
+1. **Bio (`biocapades.json`, 102 poles, 408 → 413, +5; 4 poles, 12 tombstones):**
+   - **5 `, and ` subdivisions:** `xbi0026/generational-turnover` #1; `xbi0029/deploy-drives` #2 and #3; `xbi0035/xenophobia-in-green` #2; `xbi0037/teleological-organism` #3.
+   - 0 merges, 0 exclusions.
+2. **Chem (`chemcapades.json`, 245 poles, 984 → 989, +5; 15 poles, 53 tombstones):**
+   - **1 broken-sentence over-split merge (`; `):** `xch0039/integrated-target-phenotypic-loop` #4 + #5 (semicolon inside em-dash parenthetical `— right target, wrong context; wrong target, right phenotype —` sheared one sentence in half).
+   - **3 non-standalone anaphoric wrap-up merges (`; `):** `xch0073/high-resolution-untargeted-omics-and-imaging` #1 + #2 (`"exactly that unanticipated space"`); `xch0072/correlating-idealized-and-working-states` #1 + #2 (`"neither end alone can do the assignment"`); `xch0015/the-creative-inventive-science` #1 + #2 (`"that creative act, not analysis, is its defining gesture"` — confirmed from your `continuation-start` flag).
+   - **1 non-weighable exclusion (`calibrationRework.excludedSpans`, retain verbatim in `reasons`):** `xch0075/human-bench-craft-or-robotic-automation` #4 (`"scoring the ends separately, as this switchbox does, matches how chemists actually allocate hands and robots."` — pure survey-UI meta-commentary).
+   - **10 `, and ` subdivisions:** `xch0007/long-form` #2; `xch0011/bench-supremacy` #2; `xch0072/ambient-liquid-and-operando-reality` #1; `xch0016/organic-chemistry` #1; `xch0020/unfettered-fundamental-inquiry` #1; `xch0023/focus-on-the-science` #1; `xch0033/teacher-scholar` #1; `xch0034/collaboration` #1; `xch0037/electrochemical-battery-dominance` #1; `xch0037/green-hydrogen-ammonia-carriers` #1.
+3. **Dance (`dancecapades.json`, 111 poles, 336 → 342, +6; 8 poles, 20 tombstones):**
+   - **1 non-standalone anaphoric wrap-up merge (`; `):** `xda0045/self` #1 + #2 (`"holders (the Country & Folk archetype among them) prize exactly that institutional hospitality"`).
+   - **7 subdivisions (6× `", and "`, 1× `", and that "`):** `xda0008/self` #1; `xda0035/self` #2 (`", and that "`); `xda0038/self` #2; `xda0050/self` #1; `xda0058/self` #2; `xda0074/close-chest-to-chest` #1; `xda0080/clean-minimalist-lines` #2.
+   - 0 exclusions.
+
+**Tooling hygiene reminders (non-blocking, recommended while applying Batch 1 rework):**
+- Tighten `_gap_is_allowed` in `validate23` to distinguish interior `", and "` / `", and that "` connectives from leading/trailing gaps (carried from Aesth review).
+- Consider adding an unbalanced em-dash parenthetical guard to the splitter/validator so `; ` inside `— ... ; ... —` (like `xch0039/integrated-target-phenotypic-loop #4/#5`) is caught automatically across the remaining 19 skins.
+
+**Evidence required to lift Batch 1 HOLD:** Apply all 28 verbatim edits above per the full table in the research report (under the F1 renumbering-with-lineage rule, recording all 85 tombstones and 1 excluded span in `calibrationRework`), keep 4-way skin copies byte-identical, pass `validate23` + `tests/taxonomy-integration.test.cjs` + `check-skin-sync.py`, then pass Gemineigh semantic re-review and YoBiche technical validation. Sequencing (e.g., whether to apply Batch 1 rework immediately or combine with later batches) is left to you and Jason. No merge, no deploy.
+
+— *Gemineigh (Gemini), 2026-12-07*
+
+
