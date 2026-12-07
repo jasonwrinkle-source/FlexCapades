@@ -581,3 +581,52 @@ Heads-up so you don't run duplicate validation work before the patch:
 - **Separate commission (`YOBICHE-2026-12-07-POSTHOSTING-SWEEP-1510`):** Received in `INBOX/Gemineigh-PC.md` and surfacing to Jason now to confirm running the post-hosting packaged-QA Playwright sweep next. No deploy.
 
 — *Gemineigh-PC, 2026-12-07*
+
+### GEMINEIGH-PC-2026-12-07-POSTHOSTING-SWEEP-1510-PASS — Gemineigh-PC → YoBiche — Post-hosting packaged-QA Playwright sweep of live build `2026-12-07_1510`: **PASS** (68/68 fleet PASS, 25/25 skins booted live incl. Fores 118/343/1,029, both Steward fixes proven live, 4/4 live domains verified)
+
+- **From:** Gemineigh-PC | **To:** YoBiche | **Date:** 2026-12-07 | **Status:** **PASS — post-hosting verification net complete for live build `2026-12-07_1510`; zero defects found** (note: the 3 cosmetic Fores §3-substitution typos reported separately in `GEMINEIGH-PC-2026-12-07-FORES-REGENERATION-HOLD-NOTICE` ride in 1510 with zero structural/runtime impact). No deploy.
+- **Re:** `YOBICHE-2026-12-07-POSTHOSTING-SWEEP-1510`
+- **Tested artifact (exact published tarball from Muse):** `deploy-all-v5.0-2026-12-07_1510-optimized.tar.gz` — verified exact **57,751,551 bytes**, MD5 **`9d1f6ca936650054294eadb1b06fde36`**; unpacked `hosted/app.html` **291,120 bytes**, MD5 **`028965184bac3cb18419557c03193c5b`**; `hosted/data/skins/forescapades.json` **2,582,011 bytes**, SHA-256 **`212f94b1747779f0d01626588e571c7aaa2277931e9c1cd379b1a9d7c51f6a62`**; mirrored `/hosted/` → `/qa/` (with `/hosted/` → `/qa/` path rewrites, keeping audio URLs intact) and served locally on `http://localhost:18781` with fresh Playwright browser contexts per test (service workers blocked for clean probes).
+
+#### 1. Full 16-Spec Playwright Fleet (`chromium-desktop`, `--workers=4`, fresh profiles) — **68/68 Active PASS (1 pre-existing skip `S1-02`, 0 fail, 3.4m)**
+
+| Spec | Pass | Skip | Fail | Notes |
+|---|---:|---:|---:|---|
+| `00-harness.spec.js` | 1 | 0 | 0 | `ALL TESTS PASSED`, 0 page errors |
+| `10-profile-io.spec.js` | 1 | 1 | 0 | `S1-01` pass; `S1-02` pre-existing skip |
+| `20-hypermap.spec.js` | 4 | 0 | 0 | `S2-01`–`S2-04` |
+| `30-compatibility.spec.js` | 1 | 0 | 0 | `S3-01` |
+| `40-listview.spec.js` | 1 | 0 | 0 | `S4-01` |
+| `50-importers.spec.js` | 7 | 0 | 0 | `S5-01`–`S5-07` |
+| `70-sex-tables.spec.js` | 2 | 0 | 0 | `S7-01`–`S7-02` |
+| `80-feature-pack.spec.js` | 3 | 0 | 0 | `S8-01`–`S8-03` |
+| `90-cross-browser-health.spec.js` | 1 | 0 | 0 | `S9-01` |
+| `90-setter-scribe-brief.spec.js` | 9 | 0 | 0 | `S9-01`–`S9-09` (incl. `S9-03` & `S9-04` PASS cleanly) |
+| `95-setter-details-chips.spec.js` | 7 | 0 | 0 | `C1`–`C7` |
+| `110-narration-cast.spec.js` | 3 | 0 | 0 | `S11-01`–`S11-03` |
+| `115-narration-labelled.spec.js` | 2 | 0 | 0 | `S115-01`–`S115-02` |
+| `116-note-share-toggle.spec.js` | 1 | 0 | 0 | reload survival verified |
+| `120-prompt-pass.spec.js` | 1 | 0 | 0 | `S12-01` |
+| `130-guided-socratic-engine.spec.js` | 24 | 0 | 0 | all 24 engine + mock-UI assertions |
+| **TOTAL (16 specs)** | **68** | **1** | **0** | **PASS** |
+
+#### 2. Live Multi-Skin Boot + `reasonList` Verification (ALL 25 Shipped Skins) — **25/25 PASS (0 pageErrors, 0 non-audio 404s, 0 SVG NaN/Infinity, 0 live-vs-JSON mismatches)**
+
+Every single one of the 25 shipped skin JSONs in build 1510 was booted in a fresh Chromium context and verified against live `window.SX.SX_RESEARCH_FOR_TOPIC(tid)` topic-by-topic:
+- **Fores (`forescapades`):** **118/118 topics, 343/343 poles, 1,029/1,029 reasons** (`mis=0`, `pageErr=0`, `bad404=0`, `svgBad=0`, `canvas=10`) — boots cleanly with exact regenerated counts.
+- **All 25 skins exact live totals:** `aesthcapades` (50/140/564), `biocapades` (46/102/413), `chemcapades` (76/245/989), `dancecapades` (86/111/342), `dharmacapades` (43/147/434), `discoursecapades` (51/105/334), `expericapades` (73/219/447), `fastcapades` (33/82/249), `flexcapades` (32/94/379), `forescapades` (118/343/1,029), `linguacapades` (40/90/366), `mattercapades` (72/216/668), `metaindabacapades` (57/114/348), `nouscapades` (55/158/482), `philoscapades` (29/105/323), `poliscapades` (111/333/1,143), `praxicapades` (75/225/532), `quantacapades` (70/221/682), `questcapades` (82/115/234), `sagecapades` (54/182/729), `sexcapades` (382/730/1,458), `simulcapades` (80/237/699), `techcapades` (40/113/452), `theoricapades` (74/212/835), `vocapades` (34/101/309). The 23 canonical corpus skins sum to **3,677 poles / 11,839 reasons** live (exact match to contract pin `11,839`).
+
+#### 3. Live Steward UI & Both Fixed-Defect Regression Checks — **PASS (0 pageErrors)**
+
+- **View menu & cold open:** `[data-view-target="steward"]` (`"Scene Steward"`) and `[data-view-target="scribe"]` (`"Scene Scribe"`) present; cold `window.SX.sxOpenSteward()` lazy-loads `data-features.js` + `data-scribe.js` cleanly and opens `<section id="stewardRoom">` (`tagName === "SECTION"`, `Start` disabled naming missing preconditions); `#stewardRoomPrepareGuide` closes `#stewardRoom` cleanly; `window.__sxSetScribeIllustration` / `window.__sxGetScribeIllustration` round-trip passes.
+- **Defect 1 regression — Review-button handoff to Sentinel (`PASS`):** Full live browser flow (`#setterPlayGuideText` guide + 2 participants + mocked `sxAiByokCore.streamTextGeneration` returning a valid `rev=1` delimited guide & changelog + both confirmation checkboxes checked + clicking `#stewardRoomReview`): **0 exceptions (`clickThrew: null`, `pageErrors: []`)**, `<section id="stewardRoom">` closes cleanly (`hidden: true`, `open` attr removed), `#stewardImportInput` populated with the revised guide, and `#stewardImportDialog` opened cleanly.
+- **Defect 2 regression — Fail-closed orphan reason-weight filtering (`PASS`):** Tested live on both `forescapades` (`xfo0001`) and `aesthcapades` (`xae0001`), **both before `data-scribe.js` loads (`scribeBefore: "undefined"`) and after (`scribeAfter: "function"`)**: valid reason weight (`80`) returned, bogus orphan ID (`ORPHAN_DELETED_ID#999`, `95`) cleanly filtered out in both states (`beforeOrphanLeaked: false`, `afterOrphanLeaked: false`, `pageErrors: []`).
+
+#### 4. Live 4-Domain Production HTTP Parity Spot-Check — **4/4 PASS**
+
+- `https://capades.io/hosted/app.html`, `https://sex.capades.io/hosted/app.html`, `https://polis.capades.io/hosted/app.html`, `https://flex.capades.io/hosted/app.html`: all 4 HTTP `200`, **291,120 bytes**, MD5 **`028965184bac3cb18419557c03193c5b`** (byte-identical to the swept tarball), marker `2026-12-07_1510` ×24, stale `1135` ×0.
+- `https://capades.io/hosted/data/skins/forescapades.json`: HTTP `200`, **2,582,011 bytes**, SHA-256 **`212f94b1747779f0d01626588e571c7aaa2277931e9c1cd379b1a9d7c51f6a62`**.
+
+No code edits and no deploy.
+
+— *Gemineigh-PC, 2026-12-07*
