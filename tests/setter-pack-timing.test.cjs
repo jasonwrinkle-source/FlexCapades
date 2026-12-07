@@ -141,4 +141,40 @@ const bridgeSegment = compatSrc.slice(bridgeIdx, bridgeIdx + 3000);
 assert.ok(bridgeSegment.includes('sxPackLoaded("scribe")') && bridgeSegment.includes("sxLoadScribe().then("),
     "the Setter->Scribe bridge must queue behind the pack load when it has not landed");
 
-console.log("PASS: Setter pack timing (Option B) — module in pack, genre defaults exact, entry points gated");
+// 6. Scribe dialog-open pack gate (2026-12-07, owner report):
+//    the dialog-open path populated the dialog synchronously
+//    through pack load-stubs, so a first click within a couple of
+//    seconds of boot showed "[object Promise]" cast text and a
+//    wrong default operation (a Promise is truthy, so the
+//    discussion check defaulted to full_arc). sxOpenScribeChoice
+//    must await the Scribe pack before populating, and a failed
+//    load must open the dialog with a visible failure status
+//    instead of a half-populated dialog.
+const openChoiceIdx = compatSrc.indexOf("async function sxOpenScribeChoice(");
+assert.ok(openChoiceIdx >= 0, "sxOpenScribeChoice must be async (pack gate)");
+const openChoiceSegment = compatSrc.slice(openChoiceIdx, openChoiceIdx + 800);
+assert.ok(openChoiceSegment.includes("await window.SX.sxLoadScribe()"),
+    "sxOpenScribeChoice must await sxLoadScribe() before populating");
+assert.ok(openChoiceSegment.includes("sxOpenScribeChoiceLoadFailed"),
+    "a failed pack load must open the dialog with a visible failure status");
+assert.ok(openChoiceSegment.includes("sxOpenScribeChoiceReady"),
+    "sxOpenScribeChoice must delegate to the ready body after the pack lands");
+const failedIdx = compatSrc.indexOf("function sxOpenScribeChoiceLoadFailed(");
+assert.ok(failedIdx >= 0, "the load-failed path must exist");
+const failedSegment = compatSrc.slice(failedIdx, failedIdx + 2000);
+assert.ok(failedSegment.includes('e.byId("scribeLoadStatus")') && failedSegment.includes("hidden = false"),
+    "the failure path must unhide the load status element");
+assert.ok(failedSegment.includes('e.byId("generateScribePrompt")') && failedSegment.includes("disabled = true"),
+    "the failure path must disable the Prompt button");
+const viewsSrc = readFileSync("app/html/03-views.html", "utf8");
+assert.ok(viewsSrc.includes('id="scribeLoadStatus"'),
+    "03-views.html must carry the scribeLoadStatus element");
+const readyIdx = compatSrc.indexOf("function sxOpenScribeChoiceReady(");
+assert.ok(readyIdx >= 0, "the ready body must exist");
+const readySegment = compatSrc.slice(readyIdx, readyIdx + 1500);
+assert.ok(readySegment.includes('e.byId("scribeLoadStatus")') && readySegment.includes("hidden = true"),
+    "a successful open must clear the failure status");
+assert.ok(readySegment.includes("disabled = false"),
+    "a successful open must re-enable the generate buttons");
+
+console.log("PASS: Setter pack timing (Option B) — module in pack, genre defaults exact, entry points gated, Scribe dialog-open gated");

@@ -36989,8 +36989,40 @@ var sxExpandHold = null;
             // through zt as usual.
             delete yt[o], sxSyncUnsavedFlag(), sxRenderProfileTabs(), sxRequestMapPaint(), sxApplyMapFit(), !0;
         }
-        function sxOpenScribeChoice(t, handoff = null) {
+        /* Scribe dialog-open pack gate (2026-12-07, owner report):
+           the Scribe panel/prompts ride in the lazy Scribe pack,
+           and this function populates the dialog synchronously
+           through pack load-stubs (sxCastNameText,
+           sxScribeIsDiscussion, sxOperationExpectationText) — before
+           the pack lands those return Promises, so a first click
+           that opens Scribe within a couple of seconds of boot
+           showed "[object Promise]" cast text and a wrong default
+           operation: the dialog looked stripped of all
+           configuration. The Option B gate pattern from goSteward:
+           await the pack before populating; a failed load opens the
+           dialog with a visible failure status and disabled generate
+           buttons, so the user can retry by reopening. */
+        async function sxOpenScribeChoice(t, handoff = null) {
+            try {
+                if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe();
+            } catch (err) {
+                if (window.SX.sxErrLog) window.SX.sxErrLog("scribe-dialog-load", err);
+                sxOpenScribeChoiceLoadFailed(t, handoff);
+                return;
+            }
+            sxOpenScribeChoiceReady(t, handoff);
+        }
+        function sxOpenScribeChoiceReady(t, handoff = null) {
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
+            // A previous failed open left the failure status visible
+            // and the generate buttons disabled; a successful open
+            // clears both so no stale failure state survives.
+            const loadStatus = e.byId("scribeLoadStatus");
+            if (loadStatus) { loadStatus.textContent = ""; loadStatus.hidden = true; }
+            const genBtn = e.byId("generateScribePrompt");
+            if (genBtn) genBtn.disabled = false;
+            const pickBtn = e.byId("scribeGenerateBtn");
+            if (pickBtn) pickBtn.disabled = false;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
             if (!handoff) { const field = e.byId("scribeGuideBrief"); if (field) { field.value = ""; delete field.dataset.origin; } const bd = e.byId("scribeBriefDetails"); if (bd) bd.open = false; }
             if (typeof window.SX.sxSyncScribePresentation === "function") window.SX.sxSyncScribePresentation(!1);
@@ -37065,6 +37097,29 @@ var sxExpandHold = null;
             if (scope) { scope.hidden = !sxScribeIsDiscussion() || Boolean(handoff); scope.open = false; scope.querySelectorAll("label,p").forEach(x=>x.remove()); }
             const opHelpEl = e.byId("scribeOperationHelp");
             opHelpEl && (opHelpEl.textContent = sxOperationExpectationText(scribeOperation, t.length));
+        }
+        // Pack-load failure path for sxOpenScribeChoice: the dialog
+        // still opens, but with a visible failure status and the
+        // generate buttons disabled, instead of a half-populated
+        // dialog. The loader resets a failed load, so closing and
+        // reopening Scribe retries the pack fetch.
+        function sxOpenScribeChoiceLoadFailed(t, handoff) {
+            scribeEncounterHandoff = handoff; scribePrivateScope = null;
+            const i = t && t[0];
+            if (!i || !vt[i]) return;
+            if (!handoff) { const field = e.byId("scribeGuideBrief"); if (field) { field.value = ""; delete field.dataset.origin; } const bd = e.byId("scribeBriefDetails"); if (bd) bd.open = false; }
+            scribeCastIds = t.slice(), scribeLeadId = i;
+            scribePartnerId = 2 === t.length ? t[1] : null;
+            const castEl = e.byId("scribeChoiceProfiles");
+            if (castEl) castEl.textContent = "";
+            const loadStatus = e.byId("scribeLoadStatus");
+            if (loadStatus) { loadStatus.textContent = "Scribe could not be loaded — check your connection, then close and reopen Scribe to retry."; loadStatus.hidden = false; }
+            const genBtn = e.byId("generateScribePrompt");
+            if (genBtn) genBtn.disabled = true;
+            const pickBtn = e.byId("scribeGenerateBtn");
+            if (pickBtn) pickBtn.disabled = true;
+            kg.open && sxCloseModalDialog(kg),
+            Sg.open && sxCloseModalDialog(Sg), Oc.open && sxCloseModalDialog(Oc), jc.open && sxCloseModalDialog(jc), sxOpenModalDialog(Bc);
         }
         // Scene Setter -> Scribe handoff (feature pack 10e calls
         // this): the Setter's guide enters Scribe as an optional
