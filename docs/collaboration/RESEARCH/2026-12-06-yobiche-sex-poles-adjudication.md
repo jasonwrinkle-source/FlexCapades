@@ -6,7 +6,7 @@
 
 ## Outcome
 
-- **12 poles DECIDED and APPLIED** (10 `receive` poles + Spontaneous / planned sex): 10 kept, 12 remapped, 2 retired. 14 IDs tombstoned (recorded in the reconciliation record's `tombstoned` list). Sex total reasons unchanged (1,460): every remap is 1-for-1, every retire is offset by a new reason.
+- **12 poles DECIDED and APPLIED** (10 `receive` poles + Spontaneous / planned sex): 10 kept, 10 remapped, 4 retired. 14 IDs tombstoned (recorded in the reconciliation record's `tombstoned` list). Sex total reasons unchanged (1,460): every remap is 1-for-1, every retire is offset by a new reason. (Correction, 2026-12-06, after Chatterine's semantic review: t0431/t0432 #2 changed from remap to retire — the old generic irreplaceability claim has no faithful counterpart in the new specific motivation. The #4 reasons are unchanged as text; only their lineage changed.)
 - **9 poles DECIDED by Jason's ruling and APPLIED** (Bull / Hotwife / Cuckold × 3, Cuckqueen / stag / vixen × 3, Sensual / primal / humiliation × 3): full rewrites of a generic template into role-specific prose. Jason ruled retire-and-reissue (Chatterine concurring on the semantic distinction): both old IDs tombstoned, fresh IDs (#3, #4; #3 only for hotwife and stag, single-sentence poles) for the new text, no transfer of weights from taxonomy/meta claims to specific motivations. 18 more IDs tombstoned (32 total). Pending Sex is now 0 — all 21 Sex poles adjudicated.
 - **Validation:** tooling `validate` PASS (Sex: 709 exact, 0 enriched-prefix, 9 divergent, 12 reconciled); `check-links` PASS (freeze hashes match; reconciled coverage complete, including the 12 Sex poles); Node suites 10/10 PASS. Tooling + contract test updated so reconciled Sex poles are validated the same way as Polis (record consulted for both skins; per-skin added counts; retirements offset additions in the total). `--strict-source` still fails (27 pending: 18 Polis + 9 Sex) — the merge gate holds, as intended.
 - **What changed in the tooling/test:** `packaging-scripts/taxonomy-integration.py` — `validate` now consults the reconciliation record for Sex as well as Polis (3 sites); `check-links` now verifies reconciled poles for both skins, skipping record keys whose topic is not in the current skin (was Polis-only, and crashed on Sex keys). `tests/taxonomy-integration.test.cjs` — per-skin added counts (Polis expectation uses Polis additions only); total expectation subtracts tombstoned IDs.
@@ -14,7 +14,7 @@
 ## The three groups (summary)
 
 1. **The ten `receive` poles (t0326–t0337) — decided and applied.** Small edit, not an enrichment: the Dec 3 → current change is one word, "arrives" → "arrive" (subject-verb agreement on plural "themes"). #1 remapped to the corrected text (new ID #3, tombstone #1); #2 kept verbatim.
-2. **Spontaneous / planned sex (t0431, t0432) — decided and applied.** Full rewrites of a generic template into specific content, but decidable: #1 retired (its substance — care, closeness, coming down after play, negotiable form — has no trace); #2 remapped onto the post-semicolon segment (the irreplaceability claim survives reworded and specified: "nothing scheduled can match" / "richer than anything left to chance"). New ID #3 for the lead segment, #4 as the remap target for #2.
+2. **Spontaneous / planned sex (t0431, t0432) — decided and applied.** Full rewrites of a generic template into specific content, but decidable: #1 retired (its substance — care, closeness, coming down after play, negotiable form — has no trace); #2 RETIRED (corrected after Chatterine's semantic review, 2026-12-06: the old generic irreplaceability claim — "nothing adjacent substitutes for it: the appeal is this practice itself" — has no faithful counterpart in the new specific motivation; a remap would transfer endorsement from a generic claim to a specific one). New IDs #3 (lead segment) and #4 (post-semicolon segment), both fresh.
 3. **Cuckold family (t0281 × 3, t0406 × 3) + Sensual / primal / humiliation (t0408 × 3) — DECIDED by Jason's ruling and APPLIED (9 poles).** Full rewrites: the Dec 3 text is a generic template identical across sibling poles (topic name swapped); the current text is entirely new, role-specific prose. #1 is a meta-claim about the pole with no substantive counterpart; remapping it would move weights from a taxonomy claim onto experience claims, with no clear positional correspondence. #2 (the matching benefit) has no trace. Jason ruled retire-and-reissue for both (Chatterine concurring); the provisional segmentation below is now the applied reasonList, no longer provisional.
 
 ---
@@ -704,7 +704,7 @@
 
 ## t0431|self — Spontaneous sex (self)
 
-**Change type:** Enrichment/expansion - full rewrite of a generic template into specific content. DECIDABLE (not held): #1's old substance is gone (retire, no trace), and #2's irreplaceability claim has a clear, direct reworded counterpart in the final clause (remap).
+**Change type:** Enrichment/expansion - full rewrite of a generic template into specific content. DECIDABLE (not held): #1's old substance is gone (retire, no trace), and #2 is retired (corrected after Chatterine's semantic review, 2026-12-06 — the old generic irreplaceability claim has no faithful counterpart in the new specific motivation; see the #2 decision below).
 
 **Dec 3 text:**
 
@@ -723,24 +723,26 @@
   - Tombstone `R:t0431:self#1`; no new ID for it.
   - Rationale: The old substance - 'care, closeness and coming down after play' in a form 'specific enough to negotiate, request or rule out' - has no trace in the current text. The current lead names a different draw entirely (the spark in suddenness; desire arriving unplanned). This is not a rewording of the old claim; the old claim was replaced. Tombstone #1.
 
-- `R:t0431:self#2` — **REMAP**
+- `R:t0431:self#2` — **RETIRE** (corrected after Chatterine's semantic review, 2026-12-06)
   - Stage 1 text: "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it."
-  - New ID: `R:t0431:self#4` — tombstone `R:t0431:self#2`.
-  - New text: "the reward they name is being wanted right now, without a plan: a partner's desire catching them off guard, and their own desire answering in kind, makes the encounter feel alive in a way nothing scheduled can match."
-  - Rationale: The irreplaceability claim survives, reworded and specified: old 'nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it' -> new final clause 'makes the encounter feel alive in a way nothing scheduled can match'. Same claim (this practice is unmatched by its neighbours), same referent (spontaneous sex vs scheduled sex), now naming the alternative. Remapped onto the post-semicolon segment, which carries the claim; the segment's lead ('the reward they name is being wanted right now') is part of the same reason's context, as in Clawdia's Group G expansions.
+  - Tombstone `R:t0431:self#2`; no weight transfer. The new post-semicolon segment is issued as fresh ID `R:t0431:self#4` (see proposed new reasons).
+  - Rationale: The old #2 is a generic irreplaceability claim — the appeal is this practice itself, nothing adjacent substitutes. The new post-semicolon segment is a specific motivation (the reward of being wanted right now, without a plan) that ends with a comparative clause ("nothing scheduled can match"). A remap would transfer endorsement from a generic claim about the practice to a specific motivation; the two are not the same claim. Retire-and-reissue is the honest call (Chatterine's finding (3), conceded). The #4 reason is unchanged as text; only its lineage changes (fresh, not a remap target).
 
 **Proposed new reasons** (fresh IDs continuing the pole's numbering):
 
 - `R:t0431:self#3`: "holders say spontaneous sex puts the spark in the suddenness itself — desire that arrives unplanned, in the moment, with no build-up or arrangement beforehand"
   - Rationale: Entirely new material: the current lead clause (the spark in suddenness; desire arriving unplanned, in the moment, with no build-up) has no Stage 1 counterpart. Fresh ID continuing the numbering.
 
-**Coverage:** 2/2 current-text segments covered by a kept reason, remap target, or proposed new reason
+- `R:t0431:self#4`: "the reward they name is being wanted right now, without a plan: a partner's desire catching them off guard, and their own desire answering in kind, makes the encounter feel alive in a way nothing scheduled can match."
+  - Rationale: Fresh reason for the post-semicolon segment (the specific motivation of being wanted right now). Issued fresh, not as a remap target for #2 (corrected after Chatterine's semantic review — see the #2 decision above).
+
+**Coverage:** 2/2 current-text segments covered by proposed new reasons
 
 ---
 
 ## t0432|self — Planned & scheduled sex (self)
 
-**Change type:** Enrichment/expansion - full rewrite of a generic template into specific content. DECIDABLE (not held): #1's old substance is gone (retire, no trace), and #2's irreplaceability claim has a clear, direct reworded counterpart in the final clause (remap).
+**Change type:** Enrichment/expansion - full rewrite of a generic template into specific content. DECIDABLE (not held): #1's old substance is gone (retire, no trace), and #2 is retired (corrected after Chatterine's semantic review, 2026-12-06 — the old generic irreplaceability claim has no faithful counterpart in the new specific motivation; see the #2 decision below).
 
 **Dec 3 text:**
 
@@ -759,18 +761,20 @@
   - Tombstone `R:t0432:self#1`; no new ID for it.
   - Rationale: The old substance - 'care, closeness and coming down after play' in a form 'specific enough to negotiate, request or rule out' - has no trace in the current text. The current lead names a different draw entirely (the charge in anticipation; knowing it is coming, looking forward to it all day). This is not a rewording of the old claim; the old claim was replaced. Tombstone #1.
 
-- `R:t0432:self#2` — **REMAP**
+- `R:t0432:self#2` — **RETIRE** (corrected after Chatterine's semantic review, 2026-12-06)
   - Stage 1 text: "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it."
-  - New ID: `R:t0432:self#4` — tombstone `R:t0432:self#2`.
-  - New text: "the reward they name is the deliberate choosing: putting sex on the calendar says it matters enough to protect, and the build-up makes the encounter itself richer than anything left to chance."
-  - Rationale: The irreplaceability claim survives, reworded and specified: old 'nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it' -> new final clause 'the build-up makes the encounter itself richer than anything left to chance'. Same claim (this practice is unmatched by its neighbours), same referent (planned sex vs leaving it to chance), now naming the alternative. Remapped onto the post-semicolon segment, which carries the claim; the segment's lead ('the reward they name is the deliberate choosing') is part of the same reason's context, as in Clawdia's Group G expansions.
+  - Tombstone `R:t0432:self#2`; no weight transfer. The new post-semicolon segment is issued as fresh ID `R:t0432:self#4` (see proposed new reasons).
+  - Rationale: The old #2 is a generic irreplaceability claim — the appeal is this practice itself, nothing adjacent substitutes. The new post-semicolon segment is a specific motivation (the reward of the deliberate choosing: putting sex on the calendar says it matters enough to protect) that ends with a comparative clause ("richer than anything left to chance"). A remap would transfer endorsement from a generic claim about the practice to a specific motivation; the two are not the same claim. Retire-and-reissue is the honest call (Chatterine's finding (3), conceded). The #4 reason is unchanged as text; only its lineage changes (fresh, not a remap target).
 
 **Proposed new reasons** (fresh IDs continuing the pole's numbering):
 
 - `R:t0432:self#3`: "holders say planned & scheduled sex puts the charge in the anticipation itself — knowing it is coming, looking forward to it all day, and clearing time so nothing gets in the way"
   - Rationale: Entirely new material: the current lead clause (the charge in anticipation; knowing it is coming, looking forward to it all day, clearing time) has no Stage 1 counterpart. Fresh ID continuing the numbering.
 
-**Coverage:** 2/2 current-text segments covered by a kept reason, remap target, or proposed new reason
+- `R:t0432:self#4`: "the reward they name is the deliberate choosing: putting sex on the calendar says it matters enough to protect, and the build-up makes the encounter itself richer than anything left to chance."
+  - Rationale: Fresh reason for the post-semicolon segment (the specific motivation of the deliberate choosing). Issued fresh, not as a remap target for #2 (corrected after Chatterine's semantic review — see the #2 decision above).
+
+**Coverage:** 2/2 current-text segments covered by proposed new reasons
 
 ---
 

@@ -9175,9 +9175,8 @@
   {
    "id": "R:t0431:self#2",
    "pole": "t0431|self",
-   "verdict": "remap",
-   "replaced_by": "R:t0431:self#4",
-   "rationale": "The irreplaceability claim survives, reworded and specified: old 'nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it' -> new final clause 'makes the encounter feel alive in a way nothing scheduled can match'. Same claim (this practice is unmatched by its neighbours), same referent (spontaneous sex vs scheduled sex), now naming the alternative. Remapped onto the post-semicolon segment, which carries the claim; the segment's lead ('the reward they name is being wanted right now') is part of the same reason's context, as in Clawdia's Group G expansions."
+   "verdict": "retire",
+   "rationale": "Chatterine semantic review (CHATTERINE-2026-12-06-SEX-SEMANTIC-REVIEW): the old #2 is a generic irreplaceability claim (\"nothing adjacent substitutes for it: the appeal is this practice itself\"), while the new #4 is a specific motivation (being wanted right now / the deliberate choosing) with only a comparative clause. A remap would transfer endorsement from a generic claim to a specific motivation. Retire-and-reissue: no weight transfer. The new #4 stands as a fresh reason."
   },
   {
    "id": "R:t0432:self#1",
@@ -9188,9 +9187,8 @@
   {
    "id": "R:t0432:self#2",
    "pole": "t0432|self",
-   "verdict": "remap",
-   "replaced_by": "R:t0432:self#4",
-   "rationale": "The irreplaceability claim survives, reworded and specified: old 'nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it' -> new final clause 'the build-up makes the encounter itself richer than anything left to chance'. Same claim (this practice is unmatched by its neighbours), same referent (planned sex vs leaving it to chance), now naming the alternative. Remapped onto the post-semicolon segment, which carries the claim; the segment's lead ('the reward they name is the deliberate choosing') is part of the same reason's context, as in Clawdia's Group G expansions."
+   "verdict": "retire",
+   "rationale": "Chatterine semantic review (CHATTERINE-2026-12-06-SEX-SEMANTIC-REVIEW): the old #2 is a generic irreplaceability claim (\"nothing adjacent substitutes for it: the appeal is this practice itself\"), while the new #4 is a specific motivation (being wanted right now / the deliberate choosing) with only a comparative clause. A remap would transfer endorsement from a generic claim to a specific motivation. Retire-and-reissue: no weight transfer. The new #4 stands as a fresh reason."
   },
   {
    "id": "R:t0281:bull#1",
@@ -9330,6 +9328,7 @@
   "held_for_jason": [],
   "note": "12 Sex poles adjudicated by YoBiche (reviewed draft, confirmed). 9 held for Jason (Group J full rewrites; lean retire-and-reissue #1, retire #2).",
   "ruling": "Jason ruled retire-and-reissue for the 9 held poles (Chatterine concurring, entry CHATTERINE-2026-12-06-NINE-HELD-SEX-POLES-RULING); both old IDs tombstoned, fresh IDs for the new text, no weight transfer. YoBiche owns the nine adjudications (not Clawdia). Applied 2026-12-06.",
-  "pending_sex": 0
+  "pending_sex": 0,
+  "semantic_review_correction": "Chatterine semantic review (CHATTERINE-2026-12-06-SEX-SEMANTIC-REVIEW), 2026-12-06: t0431/t0432 #2 changed from remap to retire \u2014 the old generic irreplaceability claim has no faithful counterpart in the new specific motivation (a remap would transfer endorsement from a generic claim to a specific one). The #4 reasons are unchanged as text; only their lineage changed (fresh, not remap targets). Tombstoned total still 32. Finding (4) (t0406 stag/vixen role misassignment, confirmed) is a research-text correction proposal, not applied \u2014 it needs the owner's ruling (it changes displayed text + the freeze)."
  }
 }
