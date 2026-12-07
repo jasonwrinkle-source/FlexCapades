@@ -66,7 +66,7 @@
            never auto-hides); harmless on a plain toast, which also
            still auto-hides after 7s. */
         el.addEventListener("click", function () {
-          try { clearTimeout(rosterToast._t); } catch (_) { __sxErrLog("05-roster-freemium:69", _); }
+          try { clearTimeout(rosterToast._t); } catch (_) { window.SX.sxErrLog("05-roster-freemium:69", _); }
           el.style.display = "none";
         });
         document.body.appendChild(el);
@@ -88,7 +88,7 @@
       if (!link || !link.href) {
         rosterToast._t = setTimeout(function () { el.style.display = "none"; }, 7000);
       }
-    } catch (e) { /* a toast must never break the app */ __sxErrLog("05-roster-freemium:91", e); }
+    } catch (e) { /* a toast must never break the app */ window.SX.sxErrLog("05-roster-freemium:91", e); }
   }
 
   /* ---- Config: ONE location. Change the cap and the Patreon IDs here. ---- */
@@ -272,7 +272,7 @@
         rec.sourceIds.forEach(function (id) { total += sxRosterLeafCount(id, seen); });
         return total;
       }
-    } catch (e) { /* fall through: count as a single */ __sxErrLog("05-roster-freemium:275", e); }
+    } catch (e) { /* fall through: count as a single */ window.SX.sxErrLog("05-roster-freemium:275", e); }
     return 1;
   }
   function sxRosterEntryIndividuals(entry) {
@@ -298,7 +298,7 @@
     return 1;
   }
   function sxRosterIndividualCount(skinId, rosterKey) {
-    var api = window.__SX_LOCAL_SAMPLES;
+    var api = window.SX.SX_LOCAL_SAMPLES;
     if (!api || typeof api.list !== "function") return 0;
     var list = api.list(skinId || currentSkinId()) || {};
     var total = 0;
@@ -406,7 +406,7 @@
       (window.crypto || {}).getRandomValues ? window.crypto.getRandomValues(arr) : null;
       for (var i = 0; i < len; i++) out += chars.charAt(arr[i] % chars.length);
       if (out.length === len) return out;
-    } catch (e) { /* fall through to Math.random */ __sxErrLog("05-roster-freemium:409", e); }
+    } catch (e) { /* fall through to Math.random */ window.SX.sxErrLog("05-roster-freemium:409", e); }
     out = "";
     for (var j = 0; j < len; j++) out += chars.charAt(Math.floor(Math.random() * chars.length));
     return out;
@@ -466,11 +466,11 @@
       return r.json();
     }).then(function (tok) {
       if (!tok || !tok.access_token) return null;
-      try { sessionStorage.setItem(SX_ROSTER_OAUTH_TOKEN_KEY, tok.access_token); } catch (e) { /* token kept in memory only */ __sxErrLog("05-roster-freemium:469", e); }
+      try { sessionStorage.setItem(SX_ROSTER_OAUTH_TOKEN_KEY, tok.access_token); } catch (e) { /* token kept in memory only */ window.SX.sxErrLog("05-roster-freemium:469", e); }
       try {
         sessionStorage.removeItem(SX_ROSTER_OAUTH_VERIFIER_KEY);
         sessionStorage.removeItem(SX_ROSTER_OAUTH_STATE_KEY);
-      } catch (e) { /* non-fatal */ __sxErrLog("05-roster-freemium:473", e); }
+      } catch (e) { /* non-fatal */ window.SX.sxErrLog("05-roster-freemium:473", e); }
       return tok.access_token;
     }).catch(function () { return null; });
   }
@@ -513,7 +513,7 @@
         var userId = (json && json.data && json.data.id) ? String(json.data.id) : null;
         var bought = sxPatreonFindPurchase(json);
         if (!bought) {
-          try { console.log("[roster-freemium] Patreon purchase check: product not found in identity response.", json); } catch (e) { /* log only */ __sxErrLog("05-roster-freemium:516", e); }
+          try { console.log("[roster-freemium] Patreon purchase check: product not found in identity response.", json); } catch (e) { /* log only */ window.SX.sxErrLog("05-roster-freemium:516", e); }
         }
         return { bought: bought, userId: userId };
       })
@@ -547,7 +547,7 @@
         u.searchParams.delete("code");
         u.searchParams.delete("state");
         history.replaceState(null, "", u.pathname + u.search + u.hash);
-      } catch (e) { /* the code staying in the URL is harmless: single-use */ __sxErrLog("05-roster-freemium:550", e); }
+      } catch (e) { /* the code staying in the URL is harmless: single-use */ window.SX.sxErrLog("05-roster-freemium:550", e); }
     };
     sxPatreonExchangeCode(code).then(function (token) {
       cleanUrl();
@@ -573,7 +573,7 @@
      before the user had bought anything, which read backwards. The row
      is a grid item in #profileAddMenu; the submenu is a sibling of the
      add menu (like the roster submenus) and is registered in
-     window.__SX_SAMPLE_SUBMENUS so 06d's close/refresh paths treat it
+     window.SX.SX_SAMPLE_SUBMENUS so 06d's close/refresh paths treat it
      like the others. The row is destroyed by menu rebuilds, so ensure
      drops the orphaned submenu too and recreates the pair fresh — the
      wire hook then binds exactly once per element pair. */
@@ -584,7 +584,7 @@
   function sxRosterRemoveRosterWindowMenu(menu) {
     menu = menu || sxRosterWindowMenuEl();
     if (!menu) return;
-    var reg = window.__SX_SAMPLE_SUBMENUS || [];
+    var reg = window.SX.SX_SAMPLE_SUBMENUS || [];
     var ix = reg.indexOf(menu);
     if (ix >= 0) reg.splice(ix, 1);
     if (menu.parentElement) menu.remove();
@@ -594,7 +594,7 @@
     var menu = sxRosterWindowMenuEl();
     var back = sxRosterWindowMenuBackEl();
     if (!toggle || !menu || menu.__sxRosterWired) return;
-    var wire = (typeof window.__SX_WIRE_SAMPLE_SUBMENU === "function") ? window.__SX_WIRE_SAMPLE_SUBMENU : null;
+    var wire = (typeof window.SX.SX_WIRE_SAMPLE_SUBMENU === "function") ? window.SX.SX_WIRE_SAMPLE_SUBMENU : null;
     if (!wire) return;
     menu.__sxTrigger = toggle;
     wire(toggle, menu, back);
@@ -686,7 +686,7 @@
     if (addMenu.parentElement) addMenu.parentElement.appendChild(menu);
     else document.body.appendChild(menu);
     menu.__sxTrigger = toggle;
-    (window.__SX_SAMPLE_SUBMENUS = window.__SX_SAMPLE_SUBMENUS || []).push(menu);
+    (window.SX.SX_SAMPLE_SUBMENUS = window.SX.SX_SAMPLE_SUBMENUS || []).push(menu);
     sxRosterWireRosterWindowMenu();
     sxRosterRefreshBuyButton();
   }
@@ -697,7 +697,7 @@
   }
 
   /* ---- Public API (called from 02-samples-rosters.js, 03-taxonomy-loader-layout.js, 06d3-profile-about.js) ---- */
-  window.__SX_ROSTER_FREEMIUM = {
+  window.SX.SX_ROSTER_FREEMIUM = {
     config: sxRosterFreemiumConfig,
     configured: sxRosterFreemiumConfigured,
     individualsOf: sxRosterEntryIndividuals,
@@ -722,5 +722,5 @@
 
   /* Boot: handle a Patreon OAuth return (if this load came back from
      Patreon with ?code=...) and make sure the buy button exists. */
-  try { sxPatreonHandleOAuthReturn(); } catch (e) { try { console.error("[roster-freemium] OAuth return handler failed:", e); } catch (_) { /* best-effort: never break boot */ __sxErrLog("05-roster-freemium:725", _); } }
-  try { sxRosterEnsureBuyButton(); } catch (e) { /* the menu may not exist yet; refreshSampleMenu rebuilds it */ __sxErrLog("05-roster-freemium:726", e); }
+  try { sxPatreonHandleOAuthReturn(); } catch (e) { try { console.error("[roster-freemium] OAuth return handler failed:", e); } catch (_) { /* best-effort: never break boot */ window.SX.sxErrLog("05-roster-freemium:725", _); } }
+  try { sxRosterEnsureBuyButton(); } catch (e) { /* the menu may not exist yet; refreshSampleMenu rebuilds it */ window.SX.sxErrLog("05-roster-freemium:726", e); }

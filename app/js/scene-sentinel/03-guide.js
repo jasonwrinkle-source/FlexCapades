@@ -54,7 +54,7 @@
     for (var i = 0; i < steps.length; i++) { if (steps[i].end === null) steps[i].end = (i + 1 < steps.length) ? steps[i + 1].start : steps[i].start + 300; }
     return { steps: steps, skipped: skipped, pulseMin: pulseMin };
   }
-  window.__sxParsePlayGuide = parsePlayGuide;
+  window.SX.sxParsePlayGuide = parsePlayGuide;
   var gwGuideInput = SexcapadesRuntime.DOM.byId("gwGuideInput"), gwGuideStatus = SexcapadesRuntime.DOM.byId("gwGuideStatus"),
       gwGuideSteps = SexcapadesRuntime.DOM.byId("gwGuideSteps"), gwGuidePulseSel = SexcapadesRuntime.DOM.byId("gwGuidePulseMin"),
       gwDomPanel = SexcapadesRuntime.DOM.byId("gwDomPanel"),
@@ -103,7 +103,7 @@
           ownInst = gwLib.init(params); inst = ownInst;
         }
         var samples = gwLib.encode(inst, String(payload), 4, 20);
-        if (ownInst !== null && ownInst !== undefined) { try { gwLib.free(ownInst); } catch (e) { __sxErrLog("03-guide:106", e); } }
+        if (ownInst !== null && ownInst !== undefined) { try { gwLib.free(ownInst); } catch (e) { window.SX.sxErrLog("03-guide:106", e); } }
         if (!samples || !samples.length) { gwTxDiag = "encode returned no samples"; return resolve(false); }
         /* This ggwave build returns the waveform as an Int8Array of raw
            float32 bytes (a view into the WASM heap), not a Float32Array —
@@ -130,7 +130,7 @@
         setTimeout(finish, Math.ceil(durationSec * 1000) + 150);
         srcNode.start();
       } catch (e) {
-        __sxErrLog("guide-tx", e);
+        window.SX.sxErrLog("guide-tx", e);
         gwTxDiag = "error: " + (e && e.message ? e.message : String(e));
         resolve(false);
       }
@@ -144,7 +144,7 @@
        only when samples were actually played. */
     if (gwLib) return Promise.resolve(gwTxText(payload));
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return Promise.resolve(false);
-    try { if (!gwTxText.ctx) gwTxText.ctx = new AC(); } catch (e) { __sxErrLog("gw-tx-ctx", e); }
+    try { if (!gwTxText.ctx) gwTxText.ctx = new AC(); } catch (e) { window.SX.sxErrLog("gw-tx-ctx", e); }
     var rate = gwTxText.ctx ? gwTxText.ctx.sampleRate : 48000;
     return gwEnsureDecoder(rate).then(function (ok) { return ok ? gwTxText(payload) : false; });
   }
@@ -429,10 +429,10 @@
       ? extracted.changelog.join("; ")
       : (diff.changes.length ? diff.changes.map(function (c) { return c.label; }).join("; ") : "Guide updated");
     var revisionResult = { signaturesVoided: false, pausedSentinel: false, amendmentLogged: false };
-    if (typeof window.__sxHandleGuideRevision !== "function") return { ok: false, reason: "revision_hook_missing", extracted: extracted, diff: diff };
+    if (typeof window.SX.sxHandleGuideRevision !== "function") return { ok: false, reason: "revision_hook_missing", extracted: extracted, diff: diff };
     {
       try {
-        revisionResult = window.__sxHandleGuideRevision({
+        revisionResult = window.SX.sxHandleGuideRevision({
           revision: nextRev,
           mutationClass: diff.mutationClass,
           newGuideText: extracted.guideText,
@@ -441,7 +441,7 @@
           diff: diff
         });
         if (!revisionResult || revisionResult.blocked) return { ok: false, reason: "revision_hook_rejected", extracted: extracted, diff: diff };
-      } catch (e) { __sxErrLog("steward-rev-hook", e); return { ok: false, reason: "revision_hook_failed", extracted: extracted, diff: diff }; }
+      } catch (e) { window.SX.sxErrLog("steward-rev-hook", e); return { ok: false, reason: "revision_hook_failed", extracted: extracted, diff: diff }; }
     }
 
     var preserveElapsed = !!cfg.preserveElapsed && guidePlay.on;
@@ -633,7 +633,7 @@
         stewardChangelogBox.textContent = "";
       }
     }
-    var isSex = (typeof window.__sxActiveSkinIsSex === "function") ? window.__sxActiveSkinIsSex() : (String(window.__SX_ACTIVE_SKIN || "sexcapades") === "sexcapades");
+    var isSex = (typeof window.SX.sxActiveSkinIsSex === "function") ? window.SX.sxActiveSkinIsSex() : (String(window.SX.SX_ACTIVE_SKIN || "sexcapades") === "sexcapades");
     if (stewardSignNotice) {
       if (diff.blocked) {
         stewardSignNotice.hidden = false;
@@ -698,7 +698,7 @@
       gwImportStewardBtn = SexcapadesRuntime.DOM.byId("gwImportStewardBtn"),
       gwStewardDisclosure = SexcapadesRuntime.DOM.byId("gwStewardDisclosure");
   if (gwCopyStewardBtn) gwCopyStewardBtn.addEventListener("click", function () {
-    if (typeof window.__sxBuildSceneStewardPrompt !== "function") return;
+    if (typeof window.SX.sxBuildSceneStewardPrompt !== "function") return;
     var setterTa = SexcapadesRuntime.DOM.byId("setterPlayGuideText");
     var includeExclEl = SexcapadesRuntime.DOM.byId("setterStewardIncludeExcl");
     var opts = {
@@ -706,8 +706,8 @@
       includeHardExcluded: !!(includeExclEl && includeExclEl.checked),
       rev: (+state.guide.revision || 0) + 1
     };
-    var prompt = window.__sxBuildSceneStewardPrompt(opts);
-    var disc = typeof window.__sxSceneStewardDisclosure === "function" ? window.__sxSceneStewardDisclosure(opts) : "";
+    var prompt = window.SX.sxBuildSceneStewardPrompt(opts);
+    var disc = typeof window.SX.sxSceneStewardDisclosure === "function" ? window.SX.sxSceneStewardDisclosure(opts) : "";
     if (gwStewardDisclosure) { gwStewardDisclosure.hidden = false; gwStewardDisclosure.textContent = disc; }
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
       navigator.clipboard.writeText(prompt).then(function () {
@@ -748,10 +748,10 @@
     gwPopulateChkTargets();
     bleMaybeReconnect();
   }
-  window.__sxSentinelRenderAll = renderAll;
+  window.SX.sxSentinelRenderAll = renderAll;
 
   // Link Story Guide playback between Scene Setter and Scene Sentinel
-  window.__sxQueueAndPlayGuide = function (text, autoStart) {
+  window.SX.sxQueueAndPlayGuide = function (text, autoStart) {
     if (text) {
       var result = guideHotSwap(text, { preserveElapsed: false, syncSetter: false });
       if (!result.ok || result.revisionResult.signaturesVoided) return false;
@@ -771,7 +771,7 @@
     return true;
   };
 
-  window.__sxPauseGuideIfRunning = function () {
+  window.SX.sxPauseGuideIfRunning = function () {
     if (guidePlay.on && !guidePlay.paused) {
       guidePlay.paused = true;
       guidePlay.pausedAt = nowMs();
@@ -781,7 +781,7 @@
     return false;
   };
 
-  window.__sxGetGuidePlayState = function () {
+  window.SX.sxGetGuidePlayState = function () {
     var curActivity = guideCurrentSched();
     return {
       on: guidePlay.on,
@@ -796,7 +796,7 @@
     };
   };
 
-  window.__sxToggleGuidePlay = function () {
+  window.SX.sxToggleGuidePlay = function () {
     if (guidePlay.on && !guidePlay.paused) {
       if (gwPauseBtn) gwPauseBtn.click();
     } else {
@@ -805,7 +805,7 @@
     return guidePlay.on && !guidePlay.paused;
   };
 
-  window.__sxStewardEngine = {
+  window.SX.sxStewardEngine = {
     extractDelimitedGuideBlock: extractDelimitedGuideBlock,
     diffPlayGuides: diffPlayGuides,
     guideHotSwap: guideHotSwap,

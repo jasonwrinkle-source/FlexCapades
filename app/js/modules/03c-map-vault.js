@@ -57,7 +57,7 @@
         function sxWireMapListeners() {
             if (!In) return;
             In.querySelectorAll(".branch-icon,.topic-icon,.category-label,.map-label").forEach(sxBindMapTooltip);
-            try { sxSyncEmptyDirectionHits(); sxUnhideLegendEntries(); sxRenderBlindMatchList(); } catch (_) { __sxErrLog("03c-map-vault:60", _); }
+            try { sxSyncEmptyDirectionHits(); sxUnhideLegendEntries(); sxRenderBlindMatchList(); } catch (_) { window.SX.sxErrLog("03c-map-vault:60", _); }
             In.querySelectorAll(".center-glance-ring-hit").forEach(e => {
                 e.addEventListener("mouseenter", () => sxShowColorGlance(e.dataset.centerGlanceIndex, e));
                 e.addEventListener("mouseleave", sxDeferGlanceHide);
@@ -80,7 +80,7 @@
             if (!In.dataset.dblclickBound) {
                 In.dataset.dblclickBound = "true";
                 In.addEventListener("dblclick", t => {
-                    if (typeof window.__sxCancelNodeTap === "function") window.__sxCancelNodeTap();
+                    if (typeof window.SX.sxCancelNodeTap === "function") window.SX.sxCancelNodeTap();
                     const hit = t.target.closest && t.target.closest(".category-toggle-hit,.category-icon-hit,.category-label,.map-label,.concept-hit,.concept-path,.topic-stem,.tapered-stem,.hanky-midline,.spoke-underlay-item,.branch-icon,.topic-icon,.subcategory-node,.node-group");
                     if (!hit) return;
                     t.preventDefault();
@@ -95,7 +95,7 @@
                         if (mm) mm.hidden = true;
                         const dlgs = document.querySelectorAll("dialog[open]");
                         dlgs.forEach(d => { try { d.close(); } catch (_) { d.removeAttribute("open"); } });
-                    } catch (_) { __sxErrLog("03c-map-vault:98", _); }
+                    } catch (_) { window.SX.sxErrLog("03c-map-vault:98", _); }
                     const cat = h.find(c => c.name === sid || c.id === sid || catId(c.name) === sid || sxName(c.name) === sxName(sid));
                     const nodeKey = cat ? cat.id : sid;
                     const box = hit.getBoundingClientRect ? hit.getBoundingClientRect() : { left: innerWidth / 2, width: 0, bottom: innerHeight / 2 };
@@ -183,7 +183,7 @@
             }), x.addEventListener("contextmenu", e => {
                 e.preventDefault();
             }));
-            try { sxRefreshMapChrome(); } catch (_) { __sxErrLog("03c-map-vault:186", _); }
+            try { sxRefreshMapChrome(); } catch (_) { window.SX.sxErrLog("03c-map-vault:186", _); }
         }
 
         const SX_WARM_BOOT_VER = "4.0.0-w3";
@@ -194,8 +194,8 @@
         // to "sexcapades" - consistently on save AND restore, or the
         // Sexcapades cache would never match.
         function sxWarmBootSkin() {
-            if (typeof window !== "undefined" && typeof window.__SX_RESOLVE_SKIN === "function") {
-                var resolved = window.__SX_RESOLVE_SKIN(location.hostname);
+            if (typeof window !== "undefined" && typeof window.SX.SX_RESOLVE_SKIN === "function") {
+                var resolved = window.SX.SX_RESOLVE_SKIN(location.hostname);
                 if (resolved) return String(resolved);
             }
             if (typeof sxAnalyticsSkin === "function") return sxAnalyticsSkin();
@@ -264,7 +264,7 @@
                     const stream = blob.stream().pipeThrough(cs);
                     const buf = await new Response(stream).arrayBuffer();
                     return { raw: false, data: buf };
-                } catch (_) { __sxErrLog("03c-map-vault:267", _); }
+                } catch (_) { window.SX.sxErrLog("03c-map-vault:267", _); }
             }
             return { raw: true, data: str };
         }
@@ -278,7 +278,7 @@
                     const ds = new DecompressionStream("gzip");
                     const stream = blob.stream().pipeThrough(ds);
                     return await new Response(stream).text();
-                } catch (_) { __sxErrLog("03c-map-vault:281", _); }
+                } catch (_) { window.SX.sxErrLog("03c-map-vault:281", _); }
             }
             return typeof entry.data === "string" ? entry.data : "";
         }
@@ -291,21 +291,21 @@
                 try {
                     localStorage.removeItem("sx_hypermap_warm_boot_v1");
                     sessionStorage.removeItem("sx_hypermap_warm_boot_v1");
-                } catch (_) { __sxErrLog("03c-map-vault:294", _); }
+                } catch (_) { window.SX.sxErrLog("03c-map-vault:294", _); }
                 sxWarmBootPromise = sxIdbGet(sxWarmBootStorageKey()).then(res => {
                     sxWarmBootCachedObj = res;
                     return res;
                 }).catch(() => null);
                 // One-time cleanup: the pre-fix record lived under the bare
                 // key with no skin in it - never read again, safe to drop.
-                sxIdbDelete(SX_WARM_BOOT_STORAGE_KEY).catch((e) => { __sxErrLog("03c-map-vault:301", e); });
-            } catch (_) { __sxErrLog("03c-map-vault:302", _); }
+                sxIdbDelete(SX_WARM_BOOT_STORAGE_KEY).catch((e) => { window.SX.sxErrLog("03c-map-vault:301", e); });
+            } catch (_) { window.SX.sxErrLog("03c-map-vault:302", _); }
         }
         sxWarmBootInit();
 
         let sxWarmBootSaveTimer = null;
         function sxSaveWarmBootCache(profileId) {
-            if ((typeof dkCtx !== "undefined" && dkCtx) || window.__sxAnnealActive || window.__sxAnnealRunning || (typeof deknotterRunning !== "undefined" && deknotterRunning)) return;
+            if ((typeof dkCtx !== "undefined" && dkCtx) || window.SX.sxAnnealActive || window.SX.sxAnnealRunning || (typeof deknotterRunning !== "undefined" && deknotterRunning)) return;
             if (sxWarmBootSaveTimer) clearTimeout(sxWarmBootSaveTimer);
             sxWarmBootSaveTimer = setTimeout(() => {
                 sxWarmBootSaveTimer = null;
@@ -315,7 +315,7 @@
 
         async function sxExecuteSaveWarmBootCache(profileId) {
             if (!In || In.childNodes.length === 0) return;
-            if ((typeof dkCtx !== "undefined" && dkCtx) || window.__sxAnnealActive || window.__sxAnnealRunning || (typeof deknotterRunning !== "undefined" && deknotterRunning)) return;
+            if ((typeof dkCtx !== "undefined" && dkCtx) || window.SX.sxAnnealActive || window.SX.sxAnnealRunning || (typeof deknotterRunning !== "undefined" && deknotterRunning)) return;
             const profId = profileId || "__default__";
             const skin = sxWarmBootSkin();
             try {
@@ -386,14 +386,14 @@
                             try {
                                 if (typeof branchOrderRankMap === "function") branchOrderRankMap();
                                 if (typeof sxBranchSpokeLength === "function" && typeof h !== "undefined" && h && h.length) sxBranchSpokeLength(h[0]);
-                            } catch (_) { __sxErrLog("03c-map-vault:389", _); }
-                            window.__sxBootChunkPaint = 0;
-                            window.__SX_WARM_BOOT_RESTORED = true;
-                            if (typeof window.__sxBootProgress === "function") window.__sxBootProgress(100);
-                            if (typeof window.__sxBootFinish === "function") window.__sxBootFinish(false);
-                            if (typeof window.__sxLoad === "function") window.__sxLoad(100);
-                            try { sxRefreshSyncGlance(); } catch (_) { __sxErrLog("03c-map-vault:395", _); }
-                            try { sxApplyMapFit(); } catch (_) { __sxErrLog("03c-map-vault:396", _); }
+                            } catch (_) { window.SX.sxErrLog("03c-map-vault:389", _); }
+                            window.SX.sxBootChunkPaint = 0;
+                            window.SX.SX_WARM_BOOT_RESTORED = true;
+                            if (typeof window.SX.sxBootProgress === "function") window.SX.sxBootProgress(100);
+                            if (typeof window.SX.sxBootFinish === "function") window.SX.sxBootFinish(false);
+                            if (typeof window.SX.sxLoad === "function") window.SX.sxLoad(100);
+                            try { sxRefreshSyncGlance(); } catch (_) { window.SX.sxErrLog("03c-map-vault:395", _); }
+                            try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("03c-map-vault:396", _); }
                             console.log("[Sexcapades WarmBoot] Restored warm boot cache for [" + currentTargetId + "] skin [" + currentSkin + "] in < 15ms!");
                             return true;
                         }
@@ -402,7 +402,7 @@
 
                 return false;
             } catch (err) {
-                if (typeof __sxErrLog === "function") __sxErrLog("warm-boot-restore", err);
+                if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("warm-boot-restore", err);
                 console.warn("[Sexcapades WarmBoot] Warm boot restore error:", err);
                 return false;
             }
@@ -411,8 +411,8 @@
         function sxInvalidateWarmBootCache(id) {
             try {
                 sxWarmBootCachedObj = null;
-                sxIdbDelete(sxWarmBootStorageKey()).catch((e) => { __sxErrLog("03c-map-vault:414", e); });
-            } catch (_) { __sxErrLog("03c-map-vault:415", _); }
+                sxIdbDelete(sxWarmBootStorageKey()).catch((e) => { window.SX.sxErrLog("03c-map-vault:414", e); });
+            } catch (_) { window.SX.sxErrLog("03c-map-vault:415", _); }
         }
 
         function sxTopicKnownInOpenGroup(id) {

@@ -398,7 +398,7 @@
         function sxTopicWeight(id, meta) {
             const sh = sxTopicShares()[id] || 0;
             let kink = null;
-            try { kink = window.__sxO6 ? window.__sxO6.kinkinessById(id) : null; } catch (err) { __sxErrLog("sx-o6-kinkiness", err); }
+            try { kink = window.SX.sxO6 ? window.SX.sxO6.kinkinessById(id) : null; } catch (err) { window.SX.sxErrLog("sx-o6-kinkiness", err); }
             return sh * (null == kink ? 1 : kink);
         }
         function sxFlagSum(td) {
@@ -781,7 +781,7 @@
            in the profile tab strip or below it for individual, group,
            or match tabs — ring numbers live only in the header Avatar
            rings. The ring value providers stay for the header paint. */
-            window.__sxRings = { personalCharted: sxPersonalCharted, groupCharted: sxGroupCharted, straightInterim: sxStraightInterim, debateInterim: sxDebateInterim, ringValuesForProfile: sxRingValuesForProfile, ringValuesForCast: sxRingValuesForCast, topicShares: sxTopicShares };
+            window.SX.sxRings = { personalCharted: sxPersonalCharted, groupCharted: sxGroupCharted, straightInterim: sxStraightInterim, debateInterim: sxDebateInterim, ringValuesForProfile: sxRingValuesForProfile, ringValuesForCast: sxRingValuesForCast, topicShares: sxTopicShares };
         function sxProfileById(id) {
             return {
                 id: id, name: wt[id] || "Profile",
@@ -858,7 +858,7 @@
             }
         }
         window.__sxIsPseudoProfile = sxIsPseudoProfile;
-        window.__SEXCAPADES_SYNC_ENGINE = {
+        window.SX.SEXCAPADES_SYNC_ENGINE = {
             version: "1.1",
             pair: sxPairCompute,
             group: sxGroupCompute,
@@ -870,3 +870,4 @@
             isPseudoProfile: sxIsPseudoProfile,
             ensurePseudoProfileCurrent: sxEnsurePseudoProfileCurrent
         };
+        window.__SEXCAPADES_SYNC_ENGINE = window.SX.SEXCAPADES_SYNC_ENGINE;

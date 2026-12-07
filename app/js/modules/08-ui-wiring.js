@@ -6,7 +6,7 @@ function sxShellOnLiveHost() {
 }
 
 /* ---- visitor-counter ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function() {
   function counterElements() {
     return document.querySelectorAll('#appAboutDialog .about-visitor-count');
@@ -43,15 +43,15 @@ __sxInit(function () {
 
   function resolveCurrentSkin() {
     try {
-      if (typeof window.__SX_RESOLVE_SKIN === 'function') {
-        var r = window.__SX_RESOLVE_SKIN(location.hostname);
+      if (typeof window.SX.SX_RESOLVE_SKIN === 'function') {
+        var r = window.SX.SX_RESOLVE_SKIN(location.hostname);
         if (r) return String(r).toLowerCase();
       }
-      if (typeof window.__sxAnalyticsSkin === 'function') {
-        var s = window.__sxAnalyticsSkin();
+      if (typeof window.SX.sxAnalyticsSkin === 'function') {
+        var s = window.SX.sxAnalyticsSkin();
         if (s) return String(s).toLowerCase();
       }
-    } catch (e) { __sxErrLog("08-ui-wiring:54", e); }
+    } catch (e) { window.SX.sxErrLog("08-ui-wiring:54", e); }
     return 'sexcapades';
   }
 
@@ -109,10 +109,10 @@ __sxInit(function () {
 
 
 /* ---- survey-consent ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function() {
   var surveyOptedIn = true;
-  window.__sxSurveyOptedIn = function(){ return surveyOptedIn; };
+  window.SX.sxSurveyOptedIn = function(){ return surveyOptedIn; };
   function applySurveyConsent(){
     document.querySelectorAll('[data-survey-consent]').forEach(function(control){ control.checked = surveyOptedIn; });
   }
@@ -143,7 +143,7 @@ __sxInit(function () {
 
 
 /* ---- unmapped-fetish-share ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function() {
   var row = SexcapadesRuntime.DOM.byId('unmappedShareRow');
   var box = SexcapadesRuntime.DOM.byId('shareUnmappedFetishes');
@@ -153,7 +153,7 @@ __sxInit(function () {
   if (!row || !box || !preview || !apply) return;
   function syncVisibility(){
     var fetlifeMode = !!(guide && !guide.hidden);
-    var hasUnmapped = !!(window.__sxUnmappedShare && window.__sxUnmappedShare.length);
+    var hasUnmapped = !!(window.SX.sxUnmappedShare && window.SX.sxUnmappedShare.length);
     row.hidden = !(fetlifeMode && !preview.hidden && hasUnmapped);
     var labelSpan = row.querySelector('span');
     var dlgTitle = SexcapadesRuntime.DOM.byId('converterTitle');
@@ -180,7 +180,7 @@ __sxInit(function () {
   apply.addEventListener('click', function(){
     if (!box.checked || row.hidden) return;
     if (!sxShellOnLiveHost()) return;
-    var items = window.__sxUnmappedShare;
+    var items = window.SX.sxUnmappedShare;
     if (!items || !items.length || sentFor === items) return;
     sentFor = items;
     var seen = {}, payload = [];
@@ -194,22 +194,22 @@ __sxInit(function () {
     });
     if (!payload.length) return;
     var uuid = '';
-    try { uuid = typeof window.__sxAnonUuid === 'function' ? String(window.__sxAnonUuid() || '') : ''; } catch (e) { if (typeof __sxErrLog === "function") __sxErrLog("anon-uuid", e); }
+    try { uuid = typeof window.SX.sxAnonUuid === 'function' ? String(window.SX.sxAnonUuid() || '') : ''; } catch (e) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("anon-uuid", e); }
     try {
       fetch(SX_SHELL_COLLECT_URL + '?action=unmapped', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({action: 'unmapped', uuid: uuid, fetishes: payload}),
         keepalive: true
-      }).catch(function (e) { if (typeof __sxErrLog === "function") __sxErrLog("analytics-beacon", e); });
-    } catch (e) { if (typeof __sxErrLog === "function") __sxErrLog("analytics-beacon", e); }
+      }).catch(function (e) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("analytics-beacon", e); });
+    } catch (e) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("analytics-beacon", e); }
   });
 })();
 });
 
 
 /* ---- scribe-gate ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function() {
   function ratingCount(){
     var counter = SexcapadesRuntime.DOM.byId('ratedCount');
@@ -238,7 +238,7 @@ __sxInit(function () {
 
 
 /* ---- sentinel-toolbar-gate ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function() {
   var sentinelBtn = document.getElementById('openSentinel');
   var setterBtn = document.getElementById('openNegotiation');
@@ -247,7 +247,7 @@ __sxInit(function () {
     if(setterBtn) sentinelBtn.hidden = !!setterBtn.hidden;
   }
   sentinelBtn.addEventListener('click', function() {
-    if(window.__sxOpenSentinel) window.__sxOpenSentinel();
+    if(window.SX.sxOpenSentinel) window.SX.sxOpenSentinel();
   });
   syncSentinelGate();
   if(setterBtn && typeof MutationObserver === "function"){
@@ -262,7 +262,7 @@ __sxInit(function () {
 
 
 /* ---- take-test & source tooltip wiring ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function () {
   var tip = SexcapadesRuntime.DOM.byId("sourceTip");
   var tipName = SexcapadesRuntime.DOM.byId("sourceTipName");
@@ -365,11 +365,11 @@ __sxInit(function () {
 
 
 /* ---- references dialog wiring ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function () {
   var dlg = SexcapadesRuntime.DOM.byId("referencesDialog");
-  function openRefs() { window.__sxDialog.open(dlg); }
-  function closeRefs() { window.__sxDialog.close(dlg); }
+  function openRefs() { window.SX.sxDialog.open(dlg); }
+  function closeRefs() { window.SX.sxDialog.close(dlg); }
   var closeBtn = SexcapadesRuntime.DOM.byId("closeReferences");
   if (closeBtn) closeBtn.addEventListener("click", closeRefs);
   document.addEventListener("click", function (ev) {
@@ -392,7 +392,7 @@ __sxInit(function () {
 
 
 /* ---- fetlife mapping editor ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function () {
   var dlg = SexcapadesRuntime.DOM.byId("fetlifeMapDialog");
   if (!dlg) return;
@@ -403,8 +403,8 @@ __sxInit(function () {
   var countEl = SexcapadesRuntime.DOM.byId("fetlifeMapCount");
   var tableBody = SexcapadesRuntime.DOM.byId("fetlifeMapRows");
 
-  function openEditor() { window.__sxDialog.open(dlg); renderTable(); }
-  function closeEditor() { window.__sxDialog.close(dlg); }
+  function openEditor() { window.SX.sxDialog.open(dlg); renderTable(); }
+  function closeEditor() { window.SX.sxDialog.close(dlg); }
 
   var openBtn = SexcapadesRuntime.DOM.byId("openFetlifeMap");
   if (openBtn) openBtn.addEventListener("click", openEditor);
@@ -422,8 +422,8 @@ __sxInit(function () {
   function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
 
   function renderTable() {
-    if (!window.__fetlifeMap || !tableBody) return;
-    var rows = window.__fetlifeMap.rows();
+    if (!window.SX.fetlifeMap || !tableBody) return;
+    var rows = window.SX.fetlifeMap.rows();
     var q = (searchEl ? searchEl.value : "").trim().toLowerCase();
     var qn = norm(q);
     var rowsHtml = [];
@@ -476,7 +476,7 @@ __sxInit(function () {
   // importer's own resolution and show where it lands, then filter the
   // table to the matching row(s).
   function runChooser() {
-    if (!window.__fetlifeMap) return;
+    if (!window.SX.fetlifeMap) return;
     var term = (chooseEl ? chooseEl.value : "").trim();
     if (!term) {
       if (resultEl) resultEl.hidden = true;
@@ -487,13 +487,13 @@ __sxInit(function () {
       return;
     }
     var hit = null;
-    try { hit = window.__fetlifeMap.lookup(term); } catch (e) { hit = null; }
+    try { hit = window.SX.fetlifeMap.lookup(term); } catch (e) { hit = null; }
     if (!hit) {
       // Fallback: the importer's exact resolution is space-sensitive, so
       // a spaceless typed name ("bootlicking") does not match the key
       // "boot licking" even though the row is in the table. Match the
       // table row by normalized name/key so it still lands.
-      var rows = window.__fetlifeMap.rows();
+      var rows = window.SX.fetlifeMap.rows();
       var tn = norm(term);
       for (var i = 0; i < rows.length; i++) {
         if (norm(rows[i].name) === tn || norm(rows[i].key) === tn) {
@@ -539,7 +539,7 @@ __sxInit(function () {
 
 
 /* ---- consolidated observers (a11y, titles, timer auto-pause) ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function() {
   function syncTabTitles() {
     document.querySelectorAll('.profile-tab-button').forEach(function(btn) {
@@ -585,7 +585,7 @@ __sxInit(function () {
 
 
 /* ---- unified title bar & branding links ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function () {
   function boot() {
     var btn = SexcapadesRuntime.DOM.byId("mapListViewButton");
@@ -629,7 +629,7 @@ __sxInit(function () {
 
 
 /* ---- list view glow ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function() {
   function init() {
     var btn = SexcapadesRuntime.DOM.byId("mapListViewButton"), tabs = SexcapadesRuntime.DOM.byId("profileTabs");
@@ -650,7 +650,7 @@ __sxInit(function () {
 
 
 /* ---- crash diagnostics display ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function () {
   function showErr(err, source) {
     try {
@@ -666,7 +666,7 @@ __sxInit(function () {
         var text = (err && (err.stack || err.message)) || String(err);
         pre.textContent = "[" + source + "] " + text;
       }
-    } catch (_) { __sxErrLog("08-ui-wiring:669", _); }
+    } catch (_) { window.SX.sxErrLog("08-ui-wiring:669", _); }
   }
   var origErr = console.error;
   console.error = function () {
@@ -682,7 +682,7 @@ __sxInit(function () {
 });
 
 /* ---- profile tab strip travel: wheel scroll + keep the active tab in view ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
   var tabs = document.getElementById('profileTabs');
   if (!tabs) return;
   tabs.addEventListener('wheel', function (ev) {
@@ -699,7 +699,7 @@ __sxInit(function () {
     if (tabs.scrollWidth <= tabs.clientWidth) return;
     var active = tabs.querySelector('.profile-tab-button[aria-selected="true"], .profile-tab-button.is-active, .sx-match-tab.is-active');
     if (active && active.scrollIntoView) {
-      try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { __sxErrLog("08-ui-wiring:702", e); }
+      try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { window.SX.sxErrLog("08-ui-wiring:702", e); }
     }
   }
   var pending = 0;

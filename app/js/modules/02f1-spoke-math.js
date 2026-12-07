@@ -508,7 +508,7 @@
         // the spoke midline wears the same neutral seam the vanilla skins
         // use; a topic's hanky code colors its placard instead (03e1).
         // True whenever the active skin is not a vanilla skin.
-        const sxSexSkin = () => !(typeof window !== "undefined" && window.__SX_SKIN_PREFIX && "sex" !== window.__SX_SKIN_PREFIX);
+        const sxSexSkin = () => !(typeof window !== "undefined" && window.SX.SX_SKIN_PREFIX && "sex" !== window.SX.SX_SKIN_PREFIX);
         const Ga = Object.freeze({
             WIDTH: 18,
             TIP_FRACTION: 0,

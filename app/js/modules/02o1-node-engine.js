@@ -35,9 +35,9 @@
             const n = sxRatingRecord(e, t);
             return Boolean(n && (n.giveKnown || n.receiveKnown));
         }
-        window.__SEXCAPADES_SET_MAP_DETAIL = function(level) {
+        window.SX.SEXCAPADES_SET_MAP_DETAIL = function(level) {
             if (!Object.prototype.hasOwnProperty.call(DETAIL_CAPS, level) || level === mapDetailLevel) return;
-            try { window.SexcapadesEngine?.Map?.invalidateVault(); } catch (_) { __sxErrLog("02o1-node-engine:40", _); }
+            try { window.SexcapadesEngine?.Map?.invalidateVault(); } catch (_) { window.SX.sxErrLog("02o1-node-engine:40", _); }
             mapDetailLevel = level, document.querySelectorAll("[data-detail-level]").forEach(e => e.setAttribute("aria-pressed", String(e.dataset.detailLevel === level))),
             sxRequestMapPaint({
                 animate: !1,
@@ -149,7 +149,7 @@
             // topics moved to the xqa prefix (Jason's ruling, 2026-11-28), but a
             // pre-rename Quanta profile still carries xqu0047 for a live Quanta
             // topic, so the remap must not fire while Quanta is the active skin.
-            if (s === "xqu0047" && typeof window !== "undefined" && window.__SX_ACTIVE_SKIN === "quantacapades") return s;
+            if (s === "xqu0047" && typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN === "quantacapades") return s;
             return Object.prototype.hasOwnProperty.call(LEGACY_NODE_IDS, s) ? LEGACY_NODE_IDS[s] : s;
         }
         function isCatId(id) {
@@ -361,7 +361,7 @@
                     const rec = sxNodeRecord(curr, profileId, importedChildren);
                     let parentId = ownRec && ownRec.parentId ? ownRec.parentId : rec && rec.parentId || null;
                     if (!parentId && rec && rec.branch && "Category" !== rec.kind) {
-                        try { parentId = catId(rec.branch); } catch (_) { __sxErrLog("02o1-node-engine:336", _); }
+                        try { parentId = catId(rec.branch); } catch (_) { window.SX.sxErrLog("02o1-node-engine:336", _); }
                     }
                     curr = parentId && parentId !== curr ? parentId : null;
                 }
@@ -456,11 +456,11 @@
         }
         function sxIsStanceSkin() {
             if (typeof window === "undefined") return false;
-            const skin = window.__SX_ACTIVE_SKIN || (typeof window.__SX_SKIN_FROM_URL === "function" ? window.__SX_SKIN_FROM_URL() : null) || (window.__SX_SKIN_PREFIX && window.__SX_HOSTNAME_SKINS ? window.__SX_HOSTNAME_SKINS[window.__SX_SKIN_PREFIX] : null);
-            if (skin && window.__SX_SKINS && window.__SX_SKINS[skin]) {
-                return window.__SX_SKINS[skin].kind === "stance";
+            const skin = window.SX.SX_ACTIVE_SKIN || (typeof window.SX.SX_SKIN_FROM_URL === "function" ? window.SX.SX_SKIN_FROM_URL() : null) || (window.SX.SX_SKIN_PREFIX && window.SX.SX_HOSTNAME_SKINS ? window.SX.SX_HOSTNAME_SKINS[window.SX.SX_SKIN_PREFIX] : null);
+            if (skin && window.SX.SX_SKINS && window.SX.SX_SKINS[skin]) {
+                return window.SX.SX_SKINS[skin].kind === "stance";
             }
-            const pfx = window.__SX_SKIN_PREFIX;
+            const pfx = window.SX.SX_SKIN_PREFIX;
             if (pfx) return "sex" !== pfx && "dance" !== pfx && "quest" !== pfx;
             return false;
         }
@@ -825,7 +825,7 @@
             }[e]));
         }
         function sxOpenModalDialog(e) {
-            var h = window.__sxDialog;
+            var h = window.SX.sxDialog;
             if (h && h.open) return void h.open(e);
             if (e && !e.open) try {
                 "function" == typeof e.showModal ? e.showModal() : (e.setAttribute("open", ""),
@@ -835,7 +835,7 @@
             }
         }
         function sxCloseModalDialog(e) {
-            var h = window.__sxDialog;
+            var h = window.SX.sxDialog;
             if (h && h.close) return void h.close(e);
             if (e) {
                 try {
@@ -857,11 +857,11 @@
             sxHideCenterProfile(), sxToggleAllBranches();
         }), e.byId("editCenterProfile") && e.byId("editCenterProfile").addEventListener("click", () => {
             sxHideCenterProfile(), sxOpenProfileDetails(Mt);
-        }), window.__sxOnPtr( e => {
+        }), window.SX.sxOnPtr( e => {
             Mi.hidden || Mi.contains(e.target) || __sxClosestAction(e.target, "centerHit") || sxHideCenterProfile();
         }, !0), (() => {
             let sxTapX = 0, sxTapY = 0, sxTapDown = !1, sxTapOnMap = !1;
-            window.__sxOnPtr( e => {
+            window.SX.sxOnPtr( e => {
                 sxTapX = e.clientX, sxTapY = e.clientY, sxTapDown = !0,
                 // Remember whether the press started on the map. The
                 // pointerup below must not stop the event: the map
@@ -900,3 +900,25 @@
         // properties (shell :root: #bd4f51 / #d7bd55 / #3da874 - the
         // same values in hex). Change a stop here and in the shell
         // :root together.
+
+        /* A2 disentangling relocation (2026-12-06): term normalization and
+           catalog labels are needed synchronously by core node/outline
+           code, so they live in core rather than the lazy importer pack.
+           Moved verbatim from 06c1-profile-ingest.js / 06b-fetlife-importer.js. */
+        function sxNormalizeTermText(e) {
+            return String(e || "").toLowerCase().replace(/&/g, " and ").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+        }
+        function sxStemFetishTokens(e) {
+            const t = new Set([ "a", "an", "and", "the", "play", "roleplay", "kink", "fetish", "fantasy", "bondage", "sex", "sexual", "role", "roles" ]);
+            return sxNormalizeTermText(e).split(" ").filter(e => e && !t.has(e)).map(e => e.replace(/(?:ing|ed|es|s)$/, "")).filter(Boolean);
+        }
+        function sxCatalogLabelText(e) {
+            const t = sxNodeRegistry[e];
+            if (t && t.label) return t.label;
+            for (const t of h) {
+                if (catId(t.name) === e) return t.name;
+                const n = t.topics.find(t => sxResolveTopicId(t) === e);
+                if (n) return n;
+            }
+            return e;
+        }

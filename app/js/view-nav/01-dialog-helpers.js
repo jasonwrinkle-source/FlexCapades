@@ -7,14 +7,14 @@
    The bundle's own 620/700 thresholds (map framing, popovers) are
    bundle-owned and deliberately not routed through this shell
    constant. */
-window.__sxSmallScreenMax = 620;
+window.SX.sxSmallScreenMax = 620;
 
 
 /* ---- module: dialog-helpers ---- */
 /* Shared dialog helpers: openDialog/closeDialog were defined once inside
    the old view-nav + Scene Sentinel block and used by both halves. They
    are pure functions of the dialog element passed in — no element lookups
-   at definition time — so they are published on window.__sxDialog at parse
+   at definition time — so they are published on window.SX.sxDialog at parse
    time, before either consumer module boots on DOMContentLoaded. The
    bundle's Wi/Ui helpers delegate to this module (falling back to their
    own identical bodies if it is absent), so every dialog open/close in
@@ -25,7 +25,7 @@ window.__sxSmallScreenMax = 620;
    are the id-based entry points. Call ids() only after the DOM exists.
    Dialogs created dynamically without an id (e.g. the converter target
    prompt) are opened/closed element-wise through open/close. */
-window.__sxDialog = (function () {
+window.SX.sxDialog = (function () {
   var VIEW_IDS = {
     outlineDialog: "list",
     safetyDialog: "safety",
@@ -47,7 +47,7 @@ window.__sxDialog = (function () {
         get: function () { return d.hasAttribute("open") && !d.hidden; },
         set: function (v) { if (v) openDialog(d); else closeDialog(d); }
       });
-    } catch (e) { __sxErrLog("01-dialog-helpers:50", e); }
+    } catch (e) { window.SX.sxErrLog("01-dialog-helpers:50", e); }
   }
   function syncActiveViewAttr() {
     var active = "map";
@@ -79,7 +79,7 @@ window.__sxDialog = (function () {
       d.setAttribute("open", "");
       d.classList.add("fallback-open");
       syncActiveViewAttr();
-      if (typeof window.__sxSyncViewButton === "function") window.__sxSyncViewButton();
+      if (typeof window.SX.sxSyncViewButton === "function") window.SX.sxSyncViewButton();
       return;
     }
     if (d.open) return;
@@ -94,7 +94,7 @@ window.__sxDialog = (function () {
       d.hidden = true;
       d.classList.remove("fallback-open");
       syncActiveViewAttr();
-      if (typeof window.__sxSyncViewButton === "function") window.__sxSyncViewButton();
+      if (typeof window.SX.sxSyncViewButton === "function") window.SX.sxSyncViewButton();
       return;
     }
     try { if (typeof d.close === "function" && d.open) d.close(); else d.removeAttribute("open"); }

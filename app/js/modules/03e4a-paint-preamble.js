@@ -9,7 +9,7 @@
             if (typeof window === "undefined" || !window.SEXCAPADES_SAMPLE_PROFILES) return "";
             const name = (typeof Xe !== "undefined" && Xe && Xe[pid]) || "";
             if (!name) return "";
-            const badgeText = (typeof window.__SX_EMBLEM_YEAR_TEXT === "function") ? window.__SX_EMBLEM_YEAR_TEXT : entry => {
+            const badgeText = (typeof window.SX.SX_EMBLEM_YEAR_TEXT === "function") ? window.SX.SX_EMBLEM_YEAR_TEXT : entry => {
                 const d = entry && entry.date != null ? String(entry.date).trim() : "";
                 if (!d || "present" === d.toLowerCase()) return "";
                 return /^\d{4}$/.test(d) ? d.slice(2) : (d.length <= 4 ? d : "");
@@ -21,7 +21,7 @@
             }
             return "";
         }
-        if (typeof window !== "undefined") window.__SX_SAMPLE_YEAR_BADGE = sxSampleYearBadgeForProfile;
+        if (typeof window !== "undefined") window.SX.SX_SAMPLE_YEAR_BADGE = sxSampleYearBadgeForProfile;
         function* sxGenerateMapPaint(i = {}) {
             // JOB B GLIDE FIX - previous-positions capture: read the live
             // node positions BEFORE sxVaultCaptureCurrent() runs. The vault
@@ -36,17 +36,17 @@
                     r.set(e.dataset.layoutKey, { x: Number(e.dataset.layoutX), y: Number(e.dataset.layoutY) });
                     sxPrevGroups.push(e);
                 });
-            } catch (_) { __sxErrLog("03e4a-paint-preamble:39", _); }
-            try { sxVaultCaptureCurrent(); } catch (_) { __sxErrLog("03e4a-paint-preamble:40", _); }
+            } catch (_) { window.SX.sxErrLog("03e4a-paint-preamble:39", _); }
+            try { sxVaultCaptureCurrent(); } catch (_) { window.SX.sxErrLog("03e4a-paint-preamble:40", _); }
             // Icons follow interest (2026-11-22): line topics and the
             // category/subcategory rollups read the (n+1) intensity,
             // which is seeded from the derivation once per profile.
             // Run the seeder before painting so a freshly loaded
             // profile's discs are colored on first paint, not only
             // after a sheet has been opened.
-            try { "function" == typeof sxSeedProfileIntensities && sxSeedProfileIntensities(sxActiveProfileId()); } catch (_) { __sxErrLog("03e4a-paint-preamble:47", _); }
+            try { "function" == typeof sxSeedProfileIntensities && sxSeedProfileIntensities(sxActiveProfileId()); } catch (_) { window.SX.sxErrLog("03e4a-paint-preamble:47", _); }
             const scT0 = performance.now();
-            ki && (t.clear(ki), ki = 0), sxCancelPoseTween(), sxCancelZoomFrame(), sxClearLayoutMotion(), window.__sxLoad && window.__sxLoad(5 /* F5 checkpoint contract (at __sxProgressWidget in index.html): displayed band value — render start */);
+            ki && (t.clear(ki), ki = 0), sxCancelPoseTween(), sxCancelZoomFrame(), sxClearLayoutMotion(), window.SX.sxLoad && window.SX.sxLoad(5 /* F5 checkpoint contract (at __sxProgressWidget in index.html): displayed band value — render start */);
             // Blit session (P3) paint-top gate: end the session
             // before a non-scoped paint or a scoped paint whose
             // frozen set differs from the session's, so this paint
@@ -55,7 +55,7 @@
             try {
                 blitPaintGate();
             } catch (_) {
-                __sxErrLog("layout-blit-gate", _);
+                window.SX.sxErrLog("layout-blit-gate", _);
             }
             // Scoped paint (T3): while a scope is active, capture
             // frozen branches' live .node-group elements (branch
@@ -73,7 +73,7 @@
                     const info = sxNodeRegistry[el.dataset.layoutKey];
                     info && info.branch && scCtx.frozenBranches.has(info.branch) && scKeep.set(el.dataset.layoutKey, el);
                 });
-            } catch (_) { __sxErrLog("layout-scoped-paint-capture", _); }
+            } catch (_) { window.SX.sxErrLog("layout-scoped-paint-capture", _); }
             // Segment paint (P1): alongside the T3 element capture
             // above, capture each frozen group's extracted pieces from
             // the pre-clear DOM, so a scoped paint can skip building
@@ -138,7 +138,7 @@
                     if (found) seg.badge = found; else if (scOverlay && (found = scIdxBadge.get(key))) seg.badge = found, seg.badgeStack = !0;
                     scSeg.set(key, seg);
                 });
-            } catch (_) { __sxErrLog("layout-scoped-paint-segcapture", _), scSeg = null, scSegOrder = null; } scTCap = performance.now() - scTCap0; }
+            } catch (_) { window.SX.sxErrLog("layout-scoped-paint-segcapture", _), scSeg = null, scSegOrder = null; } scTCap = performance.now() - scTCap0; }
             // LAYOUT GLIDE (tweening Jobs A+B, 2026-11-13): the end glide
             // is COUPLED to the global animations toggle - the toggle
             // is the master switch and governs all map animation
@@ -225,26 +225,26 @@
                         poleEnemies: t && Array.isArray(t.poleEnemies) ? t.poleEnemies : null
                     };
                 });
-            }), window.__sxLoad && window.__sxLoad(12 /* F5 checkpoint contract (at __sxProgressWidget in index.html): displayed band value — topic index */), (!(c || Mt && vt[Mt]) && !sxBootPaint && !window.__SX_FORCE_UNRATED_TREE)) return n(In, `<g>${sxGlanceRingsMarkup()}${function(e) {
+            }), window.SX.sxLoad && window.SX.sxLoad(12 /* F5 checkpoint contract (at __sxProgressWidget in index.html): displayed band value — topic index */), (!(c || Mt && vt[Mt]) && !sxBootPaint && !window.SX.SX_FORCE_UNRATED_TREE)) return n(In, `<g>${sxGlanceRingsMarkup()}${function(e) {
                 const t = 1.75 * ea.photoRadius, n = Za.fitWithin(e, 22 * mapFontScale(), 15, t, "center"), i = Za.fitAttr(e, n, "center", t);
                 return `<text x="900" y="600" text-anchor="middle" class="center-label" pointer-events="none" style="font-size:${n.toFixed(2)}px"${i}>${sxEscapeHtmlText(e)}</text>`;
             }("Select a profile")}<text x="900" y="640" text-anchor="middle" class="center-sub" pointer-events="none">tap a profile tab to begin</text></g>`),
-            window.__sxLoad && window.__sxLoad(100), void sxRefreshSyncGlance();
+            window.SX.sxLoad && window.SX.sxLoad(100), void sxRefreshSyncGlance();
             // Fix 2 (see sxCapsuleKeep above): re-append the
             // preserved interim capsule layer over the cleared map
             // layer; the markup install below removes it in the
             // same step that lands the full paint.
-            if (sxCapsuleKeep && !sxCapsuleKeep.isConnected) try { In.appendChild(sxCapsuleKeep); } catch (_) { __sxErrLog("03e4a-paint-preamble:237", _); }
+            if (sxCapsuleKeep && !sxCapsuleKeep.isConnected) try { In.appendChild(sxCapsuleKeep); } catch (_) { window.SX.sxErrLog("03e4a-paint-preamble:237", _); }
             yield;
             sxRegisterImportedNodes(sxNodeRegistry, sxCollectAllImports());
             const d = SX_SOLVER_FACADE.build(), u = "all" === Pt ? [] : sxCollectComparedImports();
             /* Skin switch (2026-11-17): the unrated-tree flag is one-shot
                per paint, like the boot-chunk arm — consumed here, right
                after the solve that used it, so no later paint sees it. */
-            window.__SX_FORCE_UNRATED_TREE = false;
+            window.SX.SX_FORCE_UNRATED_TREE = false;
             SX_SOLVER_FACADE.tidy(d);
             yield;
-            window.__sxNodesStart && window.__sxNodesStart(d.branches.reduce((s, e) => s + 1 + (e.topics || []).reduce((s2, t) => s2 + 1 + ((t.children || []).length), 0), 0)), window.__sxLoad && window.__sxLoad(12 /* F5 checkpoint contract (at __sxProgressWidget in index.html): displayed band value — node band start */);
+            window.SX.sxNodesStart && window.SX.sxNodesStart(d.branches.reduce((s, e) => s + 1 + (e.topics || []).reduce((s2, t) => s2 + 1 + ((t.children || []).length), 0), 0)), window.SX.sxLoad && window.SX.sxLoad(12 /* F5 checkpoint contract (at __sxProgressWidget in index.html): displayed band value — node band start */);
             sn.clear(), d.branches.forEach(e => sn.set(e.entry.branch.name, e.angle));
             yield;
             const p = Math.max(1, d.branches.filter(e => {
@@ -288,7 +288,7 @@
                             const sxTabCtx = sxTabContext(sxTab);
                             if (sxTabCtx && sxTabCtx.profiles && sxTabCtx.profiles.length >= 2) return sxRingValuesForCast(sxTabCtx.profiles, "circledot" === sxTab.kind ? "straight" : "circleminus" === sxTab.kind ? "minus" : undefined);
                         }
-                    } catch (err) { __sxErrLog("sx-header-match-rings", err); }
+                    } catch (err) { window.SX.sxErrLog("sx-header-match-rings", err); }
                     const rec = Mt && ft[Mt] ? ft[Mt] : null;
                     if (rec && "group" === rec.kind && Array.isArray(rec.sourceProfiles) && rec.sourceProfiles.length >= 2) return sxRingValuesForCast(rec.sourceProfiles, rec.pairOp);
                     if (Mt && vt[Mt]) return sxRingValuesForProfile(sxProfileById(Mt));
@@ -363,8 +363,8 @@
                             }
                         }
                     }
-                } catch (err) { __sxErrLog("sx-header-hug", err); }
-            } catch (err) { __sxErrLog("sx-header-rings", err); }
+                } catch (err) { window.SX.sxErrLog("sx-header-hug", err); }
+            } catch (err) { window.SX.sxErrLog("sx-header-rings", err); }
             const y = "Tap to open the About dialog for this profile";
             let v = function(e) {
                 const t = !(sxComparisonActive() ? sxScoringProfileIds() : [ sxActiveProfileId() ]).some(e => {

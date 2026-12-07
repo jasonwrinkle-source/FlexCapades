@@ -10,8 +10,8 @@
         function sxPaintOutlineLadder(phaseProgress = null) {
             const track = qo && qo.parentElement;
             if (!track) return;
-            const guided = "function" == typeof window.__SX_GUIDED_LADDER ? window.__SX_GUIDED_LADDER() : null;
-            const total = (guided && guided.totalTopics) || window.__SX_SKIN_TOPIC_COUNT || 382;
+            const guided = "function" == typeof window.SX.SX_GUIDED_LADDER ? window.SX.SX_GUIDED_LADDER() : null;
+            const total = (guided && guided.totalTopics) || window.SX.SX_SKIN_TOPIC_COUNT || 382;
             const phases = (guided && guided.phases) || [];
             const key = total + ":" + phases.map(p => p.key + "=" + p.cumEnd + "@" + p.cumMinutes).join("|");
             if (key !== sxLadderKey) {
@@ -41,7 +41,7 @@
                 });
             }
         }
-        window.__SX_SYNC_OUTLINE_LADDER = function () {
+        window.SX.SX_SYNC_OUTLINE_LADDER = function () {
             sxLadderKey = "";
-            sxPaintOutlineLadder(Go && "function" == typeof window.__SX_PHASE_PROGRESS ? window.__SX_PHASE_PROGRESS(Go) : null);
+            sxPaintOutlineLadder(Go && "function" == typeof window.SX.SX_PHASE_PROGRESS ? window.SX.SX_PHASE_PROGRESS(Go) : null);
         };

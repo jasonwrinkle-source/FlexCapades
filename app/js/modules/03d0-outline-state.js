@@ -1,5 +1,5 @@
         const Do = e.byId("outlineDialog"), Ro = e.byId("outlineSections"), Oo = e.byId("outlineProfileName"), Bo = e.byId("outlineHeaderCount"), jo = e.byId("outlineProgressText"), qo = e.byId("outlineProgressBar"), qoRaw = e.byId("outlineProgressRaw"), Ho = e.byId("outlineTimerToggle"), Wo = e.byId("outlineTimerReset"), Uo = e.byId("outlineShowRated");
-        window.__sxOutlineViewMode = window.__sxOutlineViewMode || "ladder";
+        window.SX.sxOutlineViewMode = window.SX.sxOutlineViewMode || "ladder";
         // P1 refactor (Build 2026-10-18_2227): outline-row DOM helpers.
         // getOutlineRow(el) returns the .outline-row containing an element;
         // getOutlineRow(id) returns the row for a topic id within the
@@ -111,7 +111,7 @@
                 return { faultMap: new Map(), ladder: { ids: [], rankMap: new Map(), count: 0, estMinutes: 0 } };
             }
             const keys = Object.keys(samples);
-            const sig = String(window.__SX_ACTIVE_SKIN || "") + "|" + keys.length + "|" + (keys[0] || "") + "|" + (keys[keys.length - 1] || "");
+            const sig = String(window.SX.SX_ACTIVE_SKIN || "") + "|" + keys.length + "|" + (keys[0] || "") + "|" + (keys[keys.length - 1] || "");
             if (__sxHotListCacheVal && __sxHotListCacheRef === samples && __sxHotListCacheSig === sig) return __sxHotListCacheVal;
 
             // Tier 2: Fault-line map across all non-local built-in samples
@@ -274,8 +274,8 @@
         function sxComputeFirstLadder() {
             return sxGetHotListCache().ladder;
         }
-        window.__SX_FAULT_LINE_SCORES = sxComputeFaultLineScores;
-        window.__SX_FIRST_LADDER = sxComputeFirstLadder;
+        window.SX.SX_FAULT_LINE_SCORES = sxComputeFaultLineScores;
+        window.SX.SX_FIRST_LADDER = sxComputeFirstLadder;
         function sxCompareHotListIds(idA, labelA, idB, labelB, faultMap, ladderMap) {
             const lm = ladderMap || (sxGetHotListCache().ladder.rankMap);
             const la = lm && lm.has(idA) ? lm.get(idA) : -1;
@@ -314,7 +314,7 @@
             return cnt ? sum / cnt : null;
         }
         let sxOutlineSortMode = "popularity";
-        window.__sxSetOutlineSortMode = function(e) {
+        window.SX.sxSetOutlineSortMode = function(e) {
             sxOutlineSortMode = "interest" === e ? "interest" : "popularity";
         };
         function sxSignalSortedTree() {
@@ -373,7 +373,7 @@
         function sxComputeGuidedLadder() {
             const cache = sxGetHotListCache(), faultMap = cache.faultMap, ladderMap = cache.ladder.rankMap;
             const catNames = (h || []).map(b => b.name + ":" + (b.topics ? b.topics.length : 0)).join(",");
-            const sig = String(window.__SX_ACTIVE_SKIN || "") + "|" + cache.ladder.count + "|" + (cache.ladder.ids[0] || "") + "|" + catNames;
+            const sig = String(window.SX.SX_ACTIVE_SKIN || "") + "|" + cache.ladder.count + "|" + (cache.ladder.ids[0] || "") + "|" + catNames;
             if (__sxGuidedCacheVal && __sxGuidedCacheSig === sig) return __sxGuidedCacheVal;
 
             const tree = sxSignalSortedTree();
@@ -561,8 +561,8 @@
                 rawPct: total > 0 ? Math.min(100, (100 * totalRated) / total) : 0
             };
         }
-        window.__SX_GUIDED_LADDER = sxComputeGuidedLadder;
-        window.__SX_PHASE_PROGRESS = sxComputePhaseProgress;
+        window.SX.SX_GUIDED_LADDER = sxComputeGuidedLadder;
+        window.SX.SX_PHASE_PROGRESS = sxComputePhaseProgress;
         function sxOutlineTimerSeconds() {
             return Math.max(0, Math.floor((Yo + (Vo ? Date.now() - Vo : 0)) / 1e3));
         }
@@ -574,7 +574,7 @@
             if (!es) try {
                 const e = window.AudioContext || window.webkitAudioContext;
                 if (!e) return;
-                es = new e, "suspended" === es.state && es.resume().catch((e) => { __sxErrLog("audio-context", e); });
+                es = new e, "suspended" === es.state && es.resume().catch((e) => { window.SX.sxErrLog("audio-context", e); });
             } catch (e) {
                 es = null;
             }
@@ -705,13 +705,13 @@
                             s.gain.exponentialRampToValueAtTime(3 === r ? .72 : .52, l + .025), s.gain.exponentialRampToValueAtTime(1e-4, c), 
                             o.connect(s), s.connect(n), o.start(l), o.stop(c + .03);
                         });
-                    } catch (e) { __sxErrLog("audio-blip", e); }
+                    } catch (e) { window.SX.sxErrLog("audio-blip", e); }
                 }(), requestAnimationFrame(() => e.byId("dismissCompletionCelebration").focus({
                     preventScroll: !0
                 }));
                 try {
                     sxSendSessionStats();
-                } catch (e) { __sxErrLog("audio-blip", e); }
+                } catch (e) { window.SX.sxErrLog("audio-blip", e); }
             }
         }
         function sxSendSessionStats() {
@@ -721,16 +721,16 @@
                 var n = 0;
                 try {
                     n = sxOutlineRatedCounts(t).rated || 0;
-                } catch (e) { __sxErrLog("storage", e); }
+                } catch (e) { window.SX.sxErrLog("storage", e); }
                 var i = 0;
                 try {
                     i = sxOutlineTimerSeconds();
-                } catch (e) { __sxErrLog("storage", e); }
+                } catch (e) { window.SX.sxErrLog("storage", e); }
                 if (n <= 0 && i < 10) return;
                 var a = "";
                 try {
                     a = sxAnonUuid();
-                } catch (e) { __sxErrLog("storage", e); }
+                } catch (e) { window.SX.sxErrLog("storage", e); }
                 if (!a) return;
                 /* Send gate above unchanged (something rated, or 10+
                    seconds elapsed). The POST goes through the shared
@@ -746,7 +746,7 @@
                     elapsed_seconds: i,
                     topic_count: n
                 }, "sexcapades_session_stats");
-            } catch (e) { __sxErrLog("analytics-beacon", e); }
+            } catch (e) { window.SX.sxErrLog("analytics-beacon", e); }
         }
         function sxQueueCompletionCheck() {
             t.clear(ns), ns = t.setTimeout(() => {

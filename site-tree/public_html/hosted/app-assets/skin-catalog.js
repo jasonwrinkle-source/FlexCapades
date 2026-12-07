@@ -8,6 +8,13 @@
 */
 (function () {
   "use strict";
+  // SX registry stub (2026-12-06 call-site migration): view-nav and the
+  // skin loader can execute before the streamed bootstrap installs the
+  // forwarding accessors (01-dispatcher). A plain object here lets their
+  // window.SX.<name> assignments land; the dispatcher later upgrades
+  // this same object with accessors and seeds window.__<name> from any
+  // values already set.
+  window.SX = window.SX || {};
 
   var SKINS = {
     // Activity Maps (alphabetical)

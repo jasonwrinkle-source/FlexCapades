@@ -1,33 +1,36 @@
 /* ================================================================
-   01c-feature-loader.js — lazy feature pack (2026-11-28, refactor A)
+   01c-feature-loader.js — lazy packs (2026-11-28 refactor A;
+   2026-12-06 refactor A2 + per-skin tables)
 
-   The AI feature modules (10b BYOK core, 10c Scribe story generation,
-   10d Scribe TTS narration, 10e Scene Setter AI) ship as a separate
-   bundle, app/data/data-features.js, instead of inside
-   data-bootstrap.js. They are window-mediated by design (they read
-   window.__sxAiByokCore inside their __sxInit callbacks, and __sxInit
-   runs late callbacks immediately once the queue has flushed), so
-   loading them after boot is safe.
+   Packs ship beside data-bootstrap.js instead of inside it:
+   - data-features.js: AI modules (10b-10e), window-mediated.
+   - data-scribe.js: Scribe panel/prompts (05b/05b2) and the Scene
+     Setter (05d, Option B 2026-12-07), registered through the pack
+     bridge (02a1) into the app IIFE scope. Setter entry points gate
+     on sxLoadScribe() so no synchronous Setter path can run against
+     a pack load-stub.
+   - data-importers.js: importer pipeline (06b/06c*), same bridge.
+   - sex-tables.js: Sexcapades-only alias/description tables; a
+     session on another skin never downloads them (core reads go
+     through the lazy-table proxy in 01-dispatcher).
 
-   window.__sxLoadFeatures() injects the pack once and returns a
-   promise for it. The pack also loads automatically on the first
-   pointer or key interaction (panels are never a session's first
-   interaction, so the pack is in place before any AI button can be
-   reached) and immediately when the URL targets a scribe/setter view.
+   Each loader injects its pack once and returns a promise for it;
+   a failed load resets so a later call can retry. Features load
+   on first interaction as before. Scribe/importer packs load when
+   the URL or a view target names their surface, and bridge stubs
+   cover any earlier call. Sex tables load for a Sexcapades boot
+   skin, on switch to Sexcapades (skin-loader), and before the
+   importer pack (its alias seeding reads them).
    ================================================================ */
-var __sxFeaturesPromise = null;
-var __sxFeaturesLoadedFlag = false;
-var __sxFeaturesBase = (function() {
+var __sxPackBase = (function() {
     try {
         var s = document.currentScript;
         if (s && s.src) return s.src.replace(/[^/]*$/, "");
-    } catch (e) { __sxErrLog("feature-loader-base", e); }
+    } catch (e) { window.SX.sxErrLog("pack-loader-base", e); }
     // The boot stream loader (shell-boot.js) injects data-bootstrap.js as
     // inline text, so document.currentScript has no src here. Fall back to
-    // any script tag already on the page that lives beside the pack:
-    // the packaged shell scripts sit in /hosted/app-assets/ next to
-    // data-features.js. (Fix 2026-11-29: without this the pack 404s at
-    // <page>/data/data-features.js and BYOK/Scribe/Setter AI never load.)
+    // any script tag already on the page that lives beside the packs:
+    // the packaged shell scripts sit in /hosted/app-assets/ next to them.
     try {
         var all = document.scripts || document.getElementsByTagName("script");
         for (var i = 0; i < all.length; i++) {
@@ -36,39 +39,106 @@ var __sxFeaturesBase = (function() {
                 return src.replace(/[^/]*$/, "");
             }
         }
-    } catch (e2) { __sxErrLog("feature-loader-base-scan", e2); }
+    } catch (e2) { window.SX.sxErrLog("pack-loader-base-scan", e2); }
     return "data/";
 })();
-window.__sxFeaturesLoaded = function() { return __sxFeaturesLoadedFlag; };
-window.__sxLoadFeatures = function() {
-    if (__sxFeaturesPromise) return __sxFeaturesPromise;
-    __sxFeaturesPromise = new Promise(function(resolve, reject) {
+var __sxPackPromises = {};
+var __sxPackLoadedFlags = {};
+function __sxLoadPackFile(name, file) {
+    if (__sxPackPromises[name]) return __sxPackPromises[name];
+    __sxPackPromises[name] = new Promise(function(resolve, reject) {
         try {
             var el = document.createElement("script");
-            el.src = __sxFeaturesBase + "data-features.js";
-            el.onload = function() { __sxFeaturesLoadedFlag = true; resolve(true); };
+            el.src = __sxPackBase + file;
+            el.onload = function() {
+                __sxPackLoadedFlags[name] = true;
+                try { window.dispatchEvent(new CustomEvent("sx-pack-loaded", { detail: { name: name } })); }
+                catch (e) { window.SX.sxErrLog("pack-loader-event", e); }
+                resolve(true);
+            };
             el.onerror = function(err) {
-                // Reset so a later explicit call can retry after a
-                // transient failure instead of reusing a dead promise.
-                __sxFeaturesPromise = null;
-                __sxErrLog("feature-loader-load", err || new Error("data-features.js failed to load"));
-                reject(err || new Error("data-features.js failed to load"));
+                __sxPackPromises[name] = null;
+                window.SX.sxErrLog("pack-loader-load", err || new Error(file + " failed to load"));
+                reject(err || new Error(file + " failed to load"));
             };
             (document.head || document.documentElement).appendChild(el);
-        } catch (e) { __sxErrLog("feature-loader-inject", e); reject(e); }
+        } catch (e) { window.SX.sxErrLog("pack-loader-inject", e); reject(e); }
     });
-    return __sxFeaturesPromise;
+    return __sxPackPromises[name];
+}
+window.SX.sxFeaturesLoaded = function() { return !!__sxPackLoadedFlags.features; };
+window.SX.sxPackLoaded = function(name) { return !!__sxPackLoadedFlags[name]; };
+window.SX.sxLoadFeatures = function() { return __sxLoadPackFile("features", "data-features.js"); };
+window.SX.sxLoadSexTables = function() { return __sxLoadPackFile("sexTables", "sex-tables.js"); };
+window.SX.sxLoadScribe = function() {
+    return __sxLoadPackFile("scribe", "data-scribe.js");
+};
+/* Option B core-safe operation bridge (2026-12-07): the zero-arg
+   window.SX.sxSetterOperation lives in the Scribe pack (05d), but
+   programmatic callers may ask for the operation before the pack
+   arrives. Until the pack registers the real one, answer with the
+   genre default read straight from the skin's Setter spec — the
+   same source sxSetterIsModeration uses — so a play-genre session
+   can never silently flip into moderation mode against a load-stub.
+   No cast preference can exist before the pack loads (the Setter
+   panel is gated on the pack), so the default is exact, not a
+   guess. The pack's assignment replaces this bridge on load. */
+if (typeof window.SX.sxSetterOperation !== "function") {
+    window.SX.sxSetterOperation = function() {
+        return (window.SX.SX_SETTER && "moderation" === window.SX.SX_SETTER.genre) ? "minus" : "cross";
+    };
+}
+window.SX.sxLoadImporters = function() {
+    return window.SX.sxLoadSexTables().catch(function() {}).then(function() {
+        return __sxLoadPackFile("importers", "data-importers.js");
+    });
 };
 (function() {
-    var kick = function() {
-        // The failure is already logged by the loader; swallow the
-        // rejection here so an unreachable pack never surfaces as an
-        // unhandled promise rejection on an unrelated user click.
-        window.__sxLoadFeatures().catch(function() {});
+    var kickFeatures = function() {
+        window.SX.sxLoadFeatures().catch(function() {});
+        /* A2 packs follow the feature pack's first-interaction pattern:
+           out of the boot bundle, in place before any panel surface
+           can be reached by a second interaction. Bridge stubs cover
+           a first click that reaches a pack function sooner. */
+        window.SX.sxLoadScribe().catch(function() {});
+        window.SX.sxLoadImporters().catch(function() {});
     };
     try {
-        if (/(scribe|setter)/i.test(String(location.hash || ""))) { kick(); return; }
-        window.addEventListener("pointerdown", kick, { once: true });
-        window.addEventListener("keydown", kick, { once: true });
-    } catch (e) { __sxErrLog("feature-loader-autoload", e); }
+        var hash = String(location.hash || "");
+        if (/(scribe|setter)/i.test(hash)) {
+            kickFeatures();
+            window.SX.sxLoadScribe().catch(function() {});
+        } else {
+            window.addEventListener("pointerdown", kickFeatures, { once: true });
+            window.addEventListener("keydown", kickFeatures, { once: true });
+        }
+        if (/#(share=|import|kinktest)/i.test(hash)) {
+            window.SX.sxLoadImporters().catch(function() {});
+        }
+        /* Sexcapades tables only for a Sexcapades session; other skins'
+           data arrives in their own skin JSON and nothing else. */
+        var bootSkin = null;
+        try {
+            bootSkin = typeof window.SX.SX_TARGET_SKIN === "function"
+                ? window.SX.SX_TARGET_SKIN(location.hostname)
+                : null;
+        } catch (e3) { window.SX.sxErrLog("pack-loader-boot-skin", e3); }
+        if (bootSkin === "sexcapades") window.SX.sxLoadSexTables().catch(function() {});
+        /* View targets naming a pack surface preload it in capture
+           phase, ahead of the click handler that opens the surface. */
+        window.addEventListener("pointerdown", function(ev) {
+            try {
+                var t = ev.target && ev.target.closest
+                    ? ev.target.closest("[data-view-target]")
+                    : null;
+                var view = t && t.getAttribute("data-view-target");
+                if (view === "scribe" || view === "setter") {
+                    window.SX.sxLoadScribe().catch(function() {});
+                    kickFeatures();
+                } else if (view === "import") {
+                    window.SX.sxLoadImporters().catch(function() {});
+                }
+            } catch (e4) { window.SX.sxErrLog("pack-loader-view-preload", e4); }
+        }, true);
+    } catch (e) { window.SX.sxErrLog("pack-loader-autoload", e); }
 })();

@@ -327,7 +327,7 @@
                 // whole gesture, so moves keep arriving and the release
                 // ALWAYS reaches end() no matter what element the browser
                 // retargets events to, at either end of the line.
-                try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) { __sxErrLog("03f3-cross-slider:330", err); }
+                try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) { window.SX.sxErrLog("03f3-cross-slider:330", err); }
                 window.addEventListener("pointermove", move, true);
                 window.addEventListener("pointerup", end, true);
                 window.addEventListener("pointercancel", end, true);

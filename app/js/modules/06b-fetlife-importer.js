@@ -25,7 +25,7 @@
         // gk by the mk() calls below. ----
         const gk = {};
         // Build 2026-10-18_1624 - display-name registry for the FetLife
-        // mapping viewer (window.__fetlifeMap, exposed after cx below):
+        // mapping viewer (window.SX.fetlifeMap, exposed after cx below):
         // fk/gk keys are ck()-normalized, so mk()/yk()/the guarded batch
         // table also record each term's original spelling here (first
         // spelling wins), letting the viewer show real FetLife names.
@@ -182,7 +182,10 @@ sxSeedPasteAliasMap([ "Spitting", "Spit play", "Being spit on", "Spitting on som
             pattern: /\b(?:chasing|pursuit play)\b/,
             id: "t0352"
         } ], vk = e.byId("converterDialog"), wk = e.byId("converterTitle"), kk = e.byId("converterSubtitle"), xk = e.byId("converterInstructions"), Sk = e.byId("converterInputLabel"), $k = e.byId("converterInput"), Ek = e.byId("converterPasteTools"), Ak = e.byId("converterActions"), Ck = e.byId("converterPreview"), Mk = e.byId("converterPreviewSummary"), Ik = e.byId("converterWarnings"), Pk = e.byId("converterStatus"), Lk = e.byId("applyConverter"), Tk = e.byId("chooseConverterFile"), Fk = e.byId("converterFileInput"), Nk = e.byId("converterMode"), _k = e.byId("takeConverterTest"), Dk = e.byId("pasteConverterResults"), Rk = e.byId("interactiveTest"), Ok = e.byId("testQuestions"), Bk = e.byId("testProgress"), jk = e.byId("testHeading"), qk = e.byId("testSourceNote"), Hk = e.byId("submitChecklistRow"), Wk = e.byId("submitChecklistResults"), Uk = e.byId("previewConverter");
-        let Gk = null, Kk = null, zk = null, Vk = null, Yk = null, Xk = {}, Zk = 0, Qk = 0, ktPage = 0;
+        let Gk = null;
+        let Xk = {};
+        let ktPage = 0;
+        let Kk = null, zk = null, Vk = null, Yk = null, Zk = 0, Qk = 0;
         let sxFlFields = null;
         function sxElapsedTestSeconds() {
             return Zk ? Math.max(0, Math.floor((Date.now() - Zk) / 1e3)) : 0;
@@ -316,14 +319,15 @@ sxSeedPasteAliasMap([ "Spitting", "Spit play", "Being spit on", "Spitting on som
                 return flm.rowsCache = out, out;
             },
             lookup: function(term) {
-                const M = sxMatchPasteFetish(term);
+                const sxMR = sxImportMatchResolve(term, {}, sxMatchPasteFetish);
+                const M = sxMR.match;
                 if (!M) return null;
                 let key = null;
                 for (const k of Object.keys(fk)) if (fk[k] === M) {
                     key = k;
                     break;
                 }
-                const I = sxResolveAliasTarget(M, term, {});
+                const I = sxMR.resolved;
                 if (!I) {
                     const info = flm.nodeInfo(M.id);
                     return {
@@ -387,7 +391,7 @@ sxSeedPasteAliasMap([ "Spitting", "Spit play", "Being spit on", "Spitting on som
                         out.push({ id: tid, label: info.label || tn, path: info.path || (cat.name + " › " + tn), kind: "Topic" });
                     });
                 });
-            } catch (e) { __sxErrLog("app", e); }
+            } catch (e) { window.SX.sxErrLog("app", e); }
             const order = { Category: 0, Subcategory: 1, Topic: 2 };
             out.sort((a, b) => (order[a.kind] - order[b.kind]) || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
             return flm.targetsCache = out, out;
@@ -449,7 +453,7 @@ sxSeedPasteAliasMap([ "Spitting", "Spit play", "Being spit on", "Spitting on som
             Object.keys(flm.origFln).forEach(k => { fln[k] = flm.origFln[k]; });
             flm.rowsCache = null;
         };
-        window.__fetlifeMap = flm;
+        window.SX.fetlifeMap = flm;
         function sxDecodeTransferText(e, t) {
             if (/base64/i.test(t || "")) try {
                 const t = atob(e.replace(/\s+/g, "")), n = Uint8Array.from(t, e => e.charCodeAt(0));
@@ -559,16 +563,6 @@ sxSeedPasteAliasMap([ "Spitting", "Spit play", "Being spit on", "Spitting on som
                 if (a.length < 2) return void t.push(n);
                 a.filter(e => sxMatchPasteFetish(e.replace(/^(?:the|a|an)\s+/i, ""))).length >= 2 ? a.forEach(e => t.push(e)) : t.push(n);
             }), t;
-        }
-        function sxCatalogLabelText(e) {
-            const t = sxNodeRegistry[e];
-            if (t && t.label) return t.label;
-            for (const t of h) {
-                if (catId(t.name) === e) return t.name;
-                const n = t.topics.find(t => sxResolveTopicId(t) === e);
-                if (n) return n;
-            }
-            return e;
         }
         // ============================================================
         // FetLife importer - FetLifeImporter pipeline module
@@ -850,13 +844,10 @@ sxSeedPasteAliasMap([ "Spitting", "Spit play", "Being spit on", "Spitting on som
                 };
             }
             function match(baseTerm, ctx) {
-                const M = sxMatchPasteFetish(baseTerm);
-                if (!M) return {
-                    status: "unmapped",
-                    match: null,
-                    resolved: null
-                };
-                const I = sxResolveAliasTarget(M, baseTerm, ctx.children);
+                const sxMR = sxImportMatchResolve(baseTerm, ctx.children, sxMatchPasteFetish);
+                const M = sxMR.match;
+                if (!M) return sxMR;
+                const I = sxMR.resolved;
                 if (!I) {
                     // Build 2026-10-18_1015: broadTerms is presentation-only
                     // tracking for the post-import summary dialog - the set
@@ -1108,10 +1099,10 @@ sxSeedPasteAliasMap([ "Spitting", "Spit play", "Being spit on", "Spitting on som
             }), tree.append(list), totalEl && (totalEl.textContent = `${total} FetLife term${1 === total ? "" : "s"} matched a broad area instead of a specific kink, so the rating was applied to that category or subcategory itself. Press “Rate the categories your kinks map to” and the list will show just ${1 === total ? "that area" : "those areas"}, most popular first and collapsed — expand one to rate its top topics. Each “N terms” pill lists the exact FetLife terms behind the count — hover it, or select it to expand the list — and shows where each term mapped.`);
             const closeBtn = e.byId("closeFetlifeBroad"), dismissBtn = e.byId("dismissFetlifeBroad");
             closeBtn && (closeBtn.onclick = () => sxCloseModalDialog(dlg)), dismissBtn && (dismissBtn.onclick = () => {
-                sxCloseModalDialog(dlg), window.__sxFetLifeReview = new Set(hits), sxOutlineSortMode = "popularity";
+                sxCloseModalDialog(dlg), window.SX.sxFetLifeReview = new Set(hits), sxOutlineSortMode = "popularity";
                 try {
                     Do.open ? sxRenderHotList() : location.hash = "#app/listview";
-                } catch (e) { __sxErrLog("listview-open", e); }
+                } catch (e) { window.SX.sxErrLog("listview-open", e); }
             }), sxOpenModalDialog(dlg), 
             dismissBtn && requestAnimationFrame(() => dismissBtn.focus({ preventScroll: !0 }));
         }

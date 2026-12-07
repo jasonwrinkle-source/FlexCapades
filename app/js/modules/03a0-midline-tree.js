@@ -15,7 +15,7 @@
                 }); /* DIMFIX F1 (extends HUB-BACKBONE): rating-presence for the hub dim, computed from ACTUAL ratings over the active context (groups: rated-in-any source), never routed through the Net visibility filter t() — with Net off t() passes every topic, so an allImported-based stamp can never fire for ordinary profiles. The source resolution mirrors t()'s cascade minus its Net gates (no ht / netEnabled filtering) and minus its threshold. hbCtx is the Finding C guard (owner-ruled 2026-10-23): a context with no ratings anywhere flags nothing, so a zero-rating profile stands at full register. */
                 let r = Math.max(0, 560 - h.length);
                 return h.slice().filter(e => function(e, t = Mt) {
-                    return !Object.keys(vt).length || window.__SX_FORCE_UNRATED_TREE || !(!t || !vt[t]) && (!(!$n || !$n.has(catId(e.name))) || !sxIsVeilEnabled(t) || sxIsBranchVeilShown(e, t));
+                    return !Object.keys(vt).length || window.SX.SX_FORCE_UNRATED_TREE || !(!t || !vt[t]) && (!(!$n || !$n.has(catId(e.name))) || !sxIsVeilEnabled(t) || sxIsBranchVeilShown(e, t));
                 }(e)).map(e => {
                     const i = catId(e.name), o = rn.has(e.name), s = DETAIL_CAPS[mapDetailLevel], l = !En && !$n && Number.isFinite(s), c = sxOrderByScore(e.subcategories?.length ? (e.parentTopics || []).map(e => ({
                         id: sxResolveTopicId(e),
@@ -177,13 +177,13 @@
                             if (_kao && typeof _kao.angle === "number") _ao = _kao.angle;
                         }
                         if (_ao) e.cloudAngle = sxWrapAngle(e.cloudAngle + _ao * Math.PI / 180);
-                    } catch (_) { __sxErrLog("layout-override", _); }
+                    } catch (_) { window.SX.sxErrLog("layout-override", _); }
                 }), t.filter(e => e.topic.isSubcategory).forEach(e => {
                     const t = e.children.length, n = rr.cloudRadiusFor(t);
                     e.childCloudRadius = n;
                     const i = rr.stepForRadius(n), a = rr.childFanAngles(e.cloudAngle, t, i);
                     var cloudMul = 1;
-                    try { var so = mn.subcatOverrides && mn.subcatOverrides[e.topic && e.topic.label]; if (so) { if (typeof so.cloud === "number" && so.cloud > 0) cloudMul = so.cloud; } } catch (_) { __sxErrLog("layout-override", _); }
+                    try { var so = mn.subcatOverrides && mn.subcatOverrides[e.topic && e.topic.label]; if (so) { if (typeof so.cloud === "number" && so.cloud > 0) cloudMul = so.cloud; } } catch (_) { window.SX.sxErrLog("layout-override", _); }
                     e.children.forEach((e, i) => {
                         // Fit start (E4): a fit child's radius starts at
                         // its target; unarmed children keep the legacy
@@ -193,7 +193,7 @@
                         try {
                             var _kao3 = mn.kinkAngleOffsets && e.child && e.child.id ? mn.kinkAngleOffsets[e.child.id] : null;
                             if (_kao3 && typeof _kao3.angle === "number" && _kao3.angle) e.cloudAngle = sxWrapAngle(e.cloudAngle + _kao3.angle * Math.PI / 180);
-                        } catch (_) { __sxErrLog("layout-override", _); }
+                        } catch (_) { window.SX.sxErrLog("layout-override", _); }
                     });
                 });
             });

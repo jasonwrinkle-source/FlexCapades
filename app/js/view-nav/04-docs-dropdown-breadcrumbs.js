@@ -2,7 +2,7 @@
    App banner "?" review callout toggles a skin-aware documentation menu.
    Includes submenu flyouts for Glossary and FAQ, skin-aware link routing,
    and hiding Compare on skins that don't support it. */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function () {
   function boot() {
     var trigger = document.getElementById("reviewLink");
@@ -18,13 +18,13 @@ __sxInit(function () {
     var openFlyoutTrigger = null;
 
     function detectActiveSkin() {
-      if (typeof window.__SX_RESOLVE_SKIN === "function") {
-        return window.__SX_RESOLVE_SKIN(window.location.hostname);
+      if (typeof window.SX.SX_RESOLVE_SKIN === "function") {
+        return window.SX.SX_RESOLVE_SKIN(window.location.hostname);
       }
-      if (typeof window.__sxAnalyticsSkin === "function") {
-        return window.__sxAnalyticsSkin();
+      if (typeof window.SX.sxAnalyticsSkin === "function") {
+        return window.SX.sxAnalyticsSkin();
       }
-      return window.__SX_ACTIVE_SKIN || "sexcapades";
+      return window.SX.SX_ACTIVE_SKIN || "sexcapades";
     }
 
     function updateSkinLinks(skinId) {
@@ -76,11 +76,11 @@ __sxInit(function () {
             });
           }
         }
-      } catch (e) { __sxErrLog("04-docs-dropdown-breadcrumbs:79", e); }
+      } catch (e) { window.SX.sxErrLog("04-docs-dropdown-breadcrumbs:79", e); }
     }
 
-    if (window.__SX_WHEN_SKIN_READY) {
-      window.__SX_WHEN_SKIN_READY(updateSkinLinks);
+    if (window.SX.SX_WHEN_SKIN_READY) {
+      window.SX.SX_WHEN_SKIN_READY(updateSkinLinks);
     } else {
       updateSkinLinks();
     }
@@ -174,7 +174,7 @@ __sxInit(function () {
       closeFlyout(false);
       docsMenu.hidden = true;
       trigger.setAttribute("aria-expanded", "false");
-      if (refocus) { try { trigger.focus(); } catch (e) { __sxErrLog("04-docs-dropdown-breadcrumbs:177", e); } }
+      if (refocus) { try { trigger.focus(); } catch (e) { window.SX.sxErrLog("04-docs-dropdown-breadcrumbs:177", e); } }
     }
 
     function openDocsMenu() {
@@ -226,7 +226,7 @@ __sxInit(function () {
 })();
 });
 
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function () {
   var CODES = { "Power exchange": "POWEREX", "Bondage & restriction": "BONDAGE", "Impact, pain & body modification": "IMPACT", "Sensation & atmosphere": "SENSATN", "Roleplay & identity": "ROLEPLY", "Clothing, materials & objects": "CLOTHNG", "Body focus & appearance": "BODYFOCS", "Psychological dynamics": "PSYCHOL", "Watching, exposure & settings": "WATCHNG", "Partner configurations": "PARTNER", "Sex acts": "SEXACTS", "Positions": "POSITION", "Orgasm & reproductive play": "ORGASM", "Fluids & messy play": "FLUIDS", "Primal & pursuit": "PRIMAL", "Service & ritual": "SERVICE", "Fantasy & transformation": "FANTASY", "Connection & aftercare": "CONNECT" };
   var style = document.createElement("style");
@@ -287,7 +287,7 @@ __sxInit(function () {
     if (pending) return;
     pending = setTimeout(function () { pending = null; scan(dlg); }, 80);
   }
-  try { new MutationObserver(schedule).observe(dlg, { childList: true, subtree: true }); } catch (e) { __sxErrLog("list-path-observe", e); }
+  try { new MutationObserver(schedule).observe(dlg, { childList: true, subtree: true }); } catch (e) { window.SX.sxErrLog("list-path-observe", e); }
   dlg.addEventListener("toggle", schedule, true);
   scan(dlg);
 })();
