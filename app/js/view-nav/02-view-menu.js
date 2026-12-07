@@ -38,13 +38,6 @@ window.SX.sxInit(function () {
   var menuBtn = null;
 
   function currentView() {
-    // Map Talk (2026-12-07): when a map-talk view is the active
-    // view, the menu checkmark and the header label read "Map Talk"
-    // — not the individual view (Setter/Scribe/Steward/Sentinel) the
-    // talk happens to be in. The uniform rule: every scene view is
-    // available at every profile count, and a map talk is a mode, not
-    // a profile count.
-    if (typeof window.SX.sxMapTalkIsActive === "function" && window.SX.sxMapTalkIsActive()) return "maptalk";
     if (scoutDlg && scoutDlg.open) return "scout";
     if (setterDlg && setterDlg.open) return "setter";
     if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) return "scribe";
@@ -124,15 +117,6 @@ window.SX.sxInit(function () {
     // lazy Scribe pack (05d moved there), so a Sentinel visit kicks
     // that load too — the room must never open against their absence.
     if (window.__sxLoadScribe) { try { window.__sxLoadScribe().catch(function(err) { stewardRoomLoadFailed(err, stewardVisitEpoch); }); } catch (e) { __sxErrLog("sentinel-scribe-load", e); } }
-    // Map Talk (2026-12-07, uniform rule): when a map-talk context
-    // exists, the Sentinel IS the map-talk monitor — it reads the
-    // outline the Setter generated. The active view reads "safety"
-    // so the header reads "Map Talk" and the Steward room (entered
-    // from here) opens in map-talk mode. The Sentinel's own close
-    // clears the active view (the observer below).
-    if ((typeof window.SX.sxMapTalkHasContext === "function") ? window.SX.sxMapTalkHasContext() : false) {
-      if (typeof window.SX.sxMapTalkSetActiveView === "function") window.SX.sxMapTalkSetActiveView("safety");
-    }
     openDialog(safetyDlg);
     if (window.SX.sxSentinelNotifInit) window.SX.sxSentinelNotifInit();
     if (window.SX.sxSentinelRenderAll) window.SX.sxSentinelRenderAll();
@@ -284,27 +268,6 @@ window.SX.sxInit(function () {
     }
   })();
 
-  // Map Talk (2026-12-07): leaving the Sentinel pauses the map talk
-  // — the context persists for resume, the active view clears (the
-  // header stops reading "Map Talk" until the talk is re-entered).
-  // Same observer pattern as the Steward-room departure watch above.
-  (function bindMapTalkSentinelClose() {
-    if (!safetyDlg || !window.MutationObserver) return;
-    try {
-      new window.MutationObserver(function (records) {
-        for (var i = 0; i < records.length; i++) {
-          if (records[i].attributeName !== "open") continue;
-          if (!safetyDlg.hasAttribute("open")) {
-            if (typeof window.SX.sxMapTalkGetActiveView === "function" && window.SX.sxMapTalkGetActiveView() === "safety") {
-              if (typeof window.SX.sxMapTalkClearActiveView === "function") window.SX.sxMapTalkClearActiveView();
-            }
-            break;
-          }
-        }
-      }).observe(safetyDlg, { attributes: true, attributeFilter: ["open"] });
-    } catch (e) { __sxErrLog("map-talk-sentinel-close-watch", e); }
-  })();
-
   /* Scene Scout (owner ruling, 2026-12-07): dedicated cast-builder view
      (Evaluate stage today; Complete/Build room ahead). Lives in the lazy
      features pack (10g-cast-builder-evaluate.js), so opening the view
@@ -347,23 +310,6 @@ window.SX.sxInit(function () {
 
   function goSetter() {
     closeMenu();
-    // Map Talk (2026-12-07, uniform rule): when a map-talk context
-    // exists, the Setter IS the map-talk Setter — the picker is not
-    // the only way in. The Scribe pack carries the open function, so
-    // it is awaited first (the Option B gate).
-    if ((typeof window.SX.sxMapTalkHasContext === "function") ? window.SX.sxMapTalkHasContext() : false) {
-      if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
-      closeScout();
-      closeScribe();
-      closeSteward();
-      closeListViaRoute();
-      (async function () {
-        try { if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe(); } catch (e) { if (window.SX.sxErrLog) window.SX.sxErrLog("map-talk-setter-load", e); }
-        if (typeof window.SX.sxOpenMapTalkSetter === "function") window.SX.sxOpenMapTalkSetter();
-        syncBtn();
-      })();
-      return;
-    }
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
     closeScout();
     closeScribe();
@@ -378,21 +324,6 @@ window.SX.sxInit(function () {
 
   function goScribe() {
     closeMenu();
-    // Map Talk (2026-12-07, uniform rule): when a map-talk context
-    // exists, the Scribe IS the map-talk Scribe.
-    if ((typeof window.SX.sxMapTalkHasContext === "function") ? window.SX.sxMapTalkHasContext() : false) {
-      if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
-      closeScout();
-      closeSetter();
-      closeSteward();
-      closeListViaRoute();
-      (async function () {
-        try { if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe(); } catch (e) { if (window.SX.sxErrLog) window.SX.sxErrLog("map-talk-scribe-load", e); }
-        if (typeof window.SX.sxOpenMapTalkScribe === "function") window.SX.sxOpenMapTalkScribe();
-        syncBtn();
-      })();
-      return;
-    }
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
     closeScout();
     closeSetter();
@@ -436,32 +367,24 @@ window.SX.sxInit(function () {
       syncBtn();
       return;
     }
-    // Map Talk (2026-12-07, uniform rule): when a map-talk context
-    // exists, the room opens in map-talk mode. The room's own
-    // readiness branch reads the active view, so it is set to
-    // "steward" here, before the room opens.
-    if ((typeof window.SX.sxMapTalkHasContext === "function") ? window.SX.sxMapTalkHasContext() : false) {
-      if (typeof window.SX.sxMapTalkSetActiveView === "function") window.SX.sxMapTalkSetActiveView("steward");
-    }
     if (typeof window.SX.sxOpenStewardRoom === "function") window.SX.sxOpenStewardRoom();
     else if (stewardDlg) openDialog(stewardDlg);
     syncBtn();
   }
   window.SX.sxOpenSteward = goSteward;
 
-  /* -------- Map Talk picker (2026-12-07) --------
-     The Map Talk entry point (owner ruling Q1): a talk about the map
-     itself, with no profile anywhere in it. The picker is a dialog
-     (not a view): it chooses the topics, the archetype voices, the
-     operation, and the Setter-outline format, then lands the talk in
-     the Setter (structured outline) or the Scribe (straight to the
-     talk). It never closes the underlying view — the picker sits
-     above it, and the destination open function takes over from
-     there. A paused map talk (context exists, no view open) shows
-     Resume / Change / End instead of the pickers. */
-  var mapTalkPickerDlg = null;
-  var mapTalkResumeView = null;
-  function mapTalkSkinLine() {
+  /* -------- Zero-profile picker (2026-12-07, reworked) --------
+     The topic + voice picker for a talk about the map itself, with no
+     profile loaded. It is a dialog (not a view and not an entry
+     point): a standard scene view opens it when it needs a selection
+     — Scribe or Setter at zero profiles with nothing picked yet, or
+     when the user asks to change the topics and voices. It chooses
+     the topics, the archetype voices, the operation, and the
+     Setter-outline format, stores the selection, and hands it back
+     to the calling view through onConfirm. It never routes anywhere
+     itself and never closes the underlying view. */
+  var zeroProfilePickerDlg = null;
+  function zeroProfileSkinLine() {
     var skin = null;
     try { skin = (typeof window.SX.sxMapTalkSkin === "function") ? window.SX.sxMapTalkSkin() : null; } catch (e) { skin = null; }
     var topics = [], voices = [];
@@ -470,21 +393,21 @@ window.SX.sxInit(function () {
     var name = (skin && skin.name) || "This map";
     return { skin: skin, name: name, topicCount: topics.length, voiceCount: voices.length, topics: topics, voices: voices };
   }
-  function mapTalkBuildPicker() {
-    if (!mapTalkPickerDlg) {
+  function zeroProfileBuildPicker(onConfirm) {
+    if (!zeroProfilePickerDlg) {
       var dlg = document.createElement("dialog");
-      dlg.id = "mapTalkPickerDialog";
+      dlg.id = "zeroProfilePickerDialog";
       dlg.className = "map-talk-picker";
       document.body.appendChild(dlg);
-      mapTalkPickerDlg = dlg;
+      zeroProfilePickerDlg = dlg;
     }
-    var info = mapTalkSkinLine();
+    var info = zeroProfileSkinLine();
     var ctx = window.SX.sxMapTalkContext || null;
     var isActivity = !!(info.skin && info.skin.type === "activity");
-    var dlg = mapTalkPickerDlg;
+    var dlg = zeroProfilePickerDlg;
     dlg.innerHTML = "";
     var h = document.createElement("h2");
-    h.textContent = "Map Talk";
+    h.textContent = "Talk about this map";
     dlg.appendChild(h);
     var skinLine = document.createElement("p");
     skinLine.className = "map-talk-skin-line";
@@ -494,39 +417,9 @@ window.SX.sxInit(function () {
     intro.className = "map-talk-intro";
     intro.textContent = "A talk about this map itself — the map's recorded voices, carried by a narrator. No profile needed; the archetypes' recorded positions are the material.";
     dlg.appendChild(intro);
-    // Paused state: a context exists (a talk was started and left).
-    if (ctx) {
-      var paused = document.createElement("div");
-      paused.className = "map-talk-paused";
-      var pausedLine = document.createElement("p");
-      pausedLine.textContent = "Paused map talk — " + (ctx.skinName || info.name) + ", " + (ctx.topicIds || []).length + " topics, " + (ctx.archetypeIds || []).length + " voices.";
-      paused.appendChild(pausedLine);
-      var resumeBtn = document.createElement("button");
-      resumeBtn.type = "button";
-      resumeBtn.className = "action-btn primary";
-      resumeBtn.textContent = "Resume";
-      resumeBtn.addEventListener("click", function () { mapTalkResume(); });
-      paused.appendChild(resumeBtn);
-      var changeBtn = document.createElement("button");
-      changeBtn.type = "button";
-      changeBtn.className = "action-btn";
-      changeBtn.textContent = "Change topics & voices";
-      changeBtn.addEventListener("click", function () { mapTalkShowPickers(true); });
-      paused.appendChild(changeBtn);
-      var endBtn = document.createElement("button");
-      endBtn.type = "button";
-      endBtn.className = "action-btn";
-      endBtn.textContent = "End Map Talk";
-      endBtn.addEventListener("click", function () { mapTalkEnd(); });
-      paused.appendChild(endBtn);
-      dlg.appendChild(paused);
-    }
-    // Pickers: shown when there is no context, or when the user
-    // asked to Change the selection of a paused talk.
     var pickers = document.createElement("div");
     pickers.className = "map-talk-pickers";
-    if (ctx) pickers.hidden = true;
-    pickers.id = "mapTalkPickers";
+    pickers.id = "zeroProfilePickers";
     // Operation radios (Q8: cross is the default).
     var opField = document.createElement("fieldset");
     var opLegend = document.createElement("legend");
@@ -537,7 +430,7 @@ window.SX.sxInit(function () {
     ops.forEach(function (op) {
       var label = document.createElement("label");
       var radio = document.createElement("input");
-      radio.type = "radio"; radio.name = "mapTalkOp"; radio.value = op[0];
+      radio.type = "radio"; radio.name = "zeroProfileOp"; radio.value = op[0];
       if (op[0] === curOp) radio.checked = true;
       label.appendChild(radio);
       label.appendChild(document.createTextNode(" " + op[1]));
@@ -545,7 +438,7 @@ window.SX.sxInit(function () {
     });
     pickers.appendChild(opField);
     // Topic checklist, grouped by branch, in map order. Pre-select
-    // the first 5 (or the paused talk's topics when changing).
+    // the first 5 (or the current selection's topics when changing).
     var topicField = document.createElement("fieldset");
     var topicLegend = document.createElement("legend");
     topicLegend.textContent = "Topics";
@@ -574,8 +467,8 @@ window.SX.sxInit(function () {
       });
     });
     pickers.appendChild(topicField);
-    // Voice checklist. Pre-select the first 2 (or the paused talk's
-    // voices when changing).
+    // Voice checklist. Pre-select the first 2 (or the current
+    // selection's voices when changing).
     var voiceField = document.createElement("fieldset");
     var voiceLegend = document.createElement("legend");
     voiceLegend.textContent = "Voices";
@@ -600,7 +493,7 @@ window.SX.sxInit(function () {
     var curKind = (ctx && ctx.kind) || "discussion";
     var kindDisc = document.createElement("label");
     var kindDiscRadio = document.createElement("input");
-    kindDiscRadio.type = "radio"; kindDiscRadio.name = "mapTalkKind"; kindDiscRadio.value = "discussion";
+    kindDiscRadio.type = "radio"; kindDiscRadio.name = "zeroProfileKind"; kindDiscRadio.value = "discussion";
     if (curKind !== "play") kindDiscRadio.checked = true;
     kindDisc.appendChild(kindDiscRadio);
     kindDisc.appendChild(document.createTextNode(" Discussion plan"));
@@ -608,65 +501,43 @@ window.SX.sxInit(function () {
     if (isActivity) {
       var kindPlay = document.createElement("label");
       var kindPlayRadio = document.createElement("input");
-      kindPlayRadio.type = "radio"; kindPlayRadio.name = "mapTalkKind"; kindPlayRadio.value = "play";
+      kindPlayRadio.type = "radio"; kindPlayRadio.name = "zeroProfileKind"; kindPlayRadio.value = "play";
       if (curKind === "play") kindPlayRadio.checked = true;
       kindPlay.appendChild(kindPlayRadio);
       kindPlay.appendChild(document.createTextNode(" Play guide"));
       kindField.appendChild(kindPlay);
     }
     pickers.appendChild(kindField);
-    // Destination buttons (Q1: where it lands depends on how much
-    // written structure the talk wants).
     var actions = document.createElement("div");
     actions.className = "map-talk-actions";
-    var setterBtn = document.createElement("button");
-    setterBtn.type = "button";
-    setterBtn.className = "action-btn primary";
-    setterBtn.textContent = "Outline in Setter";
-    setterBtn.addEventListener("click", function () { mapTalkConfirm("setter"); });
-    actions.appendChild(setterBtn);
-    var scribeBtn = document.createElement("button");
-    scribeBtn.type = "button";
-    scribeBtn.className = "action-btn primary";
-    scribeBtn.textContent = "Prepare in Scribe";
-    scribeBtn.addEventListener("click", function () { mapTalkConfirm("scribe"); });
-    actions.appendChild(scribeBtn);
-    if (ctx) {
-      var endBtn2 = document.createElement("button");
-      endBtn2.type = "button";
-      endBtn2.className = "action-btn";
-      endBtn2.textContent = "End Map Talk";
-      endBtn2.addEventListener("click", function () { mapTalkEnd(); });
-      actions.appendChild(endBtn2);
-    }
+    var confirmBtn = document.createElement("button");
+    confirmBtn.type = "button";
+    confirmBtn.className = "action-btn primary";
+    confirmBtn.textContent = "Use these topics & voices";
+    confirmBtn.addEventListener("click", function () { zeroProfileConfirm(onConfirm); });
+    actions.appendChild(confirmBtn);
     pickers.appendChild(actions);
     var status = document.createElement("p");
     status.className = "map-talk-status";
-    status.id = "mapTalkPickerStatus";
+    status.id = "zeroProfilePickerStatus";
     pickers.appendChild(status);
     dlg.appendChild(pickers);
     var closeBtn = document.createElement("button");
     closeBtn.type = "button";
     closeBtn.className = "action-btn";
     closeBtn.textContent = "Close";
-    closeBtn.addEventListener("click", function () { mapTalkClosePicker(); });
+    closeBtn.addEventListener("click", function () { zeroProfileClosePicker(); });
     dlg.appendChild(closeBtn);
   }
-  function mapTalkShowPickers(show) {
-    var pickers = mapTalkPickerDlg ? mapTalkPickerDlg.querySelector("#mapTalkPickers") : null;
-    if (pickers) pickers.hidden = !show;
-    var paused = mapTalkPickerDlg ? mapTalkPickerDlg.querySelector(".map-talk-paused") : null;
-    if (paused) paused.hidden = !!show;
-  }
-  function mapTalkReadSelection() {
-    if (!mapTalkPickerDlg) return null;
+  function zeroProfileReadSelection() {
+    if (!zeroProfilePickerDlg) return null;
     var topicIds = [];
-    mapTalkPickerDlg.querySelectorAll("[data-topic-id]:checked").forEach(function (cb) { topicIds.push(cb.getAttribute("data-topic-id")); });
+    zeroProfilePickerDlg.querySelectorAll("[data-topic-id]:checked").forEach(function (cb) { topicIds.push(cb.getAttribute("data-topic-id")); });
     var archetypeIds = [];
-    mapTalkPickerDlg.querySelectorAll("[data-voice-id]:checked").forEach(function (cb) { archetypeIds.push(cb.getAttribute("data-voice-id")); });
-    var opEl = mapTalkPickerDlg.querySelector('input[name="mapTalkOp"]:checked');
-    var kindEl = mapTalkPickerDlg.querySelector('input[name="mapTalkKind"]:checked');
-    var info = mapTalkSkinLine();
+    zeroProfilePickerDlg.querySelectorAll("[data-voice-id]:checked").forEach(function (cb) { archetypeIds.push(cb.getAttribute("data-voice-id")); });
+    var opEl = zeroProfilePickerDlg.querySelector('input[name="zeroProfileOp"]:checked');
+    var kindEl = zeroProfilePickerDlg.querySelector('input[name="zeroProfileKind"]:checked');
+    var info = zeroProfileSkinLine();
     return {
       skinId: (info.skin && info.skin.id) || "",
       skinName: info.name,
@@ -676,10 +547,10 @@ window.SX.sxInit(function () {
       kind: kindEl ? kindEl.value : "discussion"
     };
   }
-  async function mapTalkConfirm(dest) {
-    var sel = mapTalkReadSelection();
+  function zeroProfileConfirm(onConfirm) {
+    var sel = zeroProfileReadSelection();
     if (!sel) return;
-    var status = mapTalkPickerDlg ? mapTalkPickerDlg.querySelector("#mapTalkPickerStatus") : null;
+    var status = zeroProfilePickerDlg ? zeroProfilePickerDlg.querySelector("#zeroProfilePickerStatus") : null;
     if (!sel.topicIds.length || !sel.archetypeIds.length) {
       if (status) status.textContent = "Pick at least one topic and at least one voice.";
       return;
@@ -687,71 +558,34 @@ window.SX.sxInit(function () {
     var started = null;
     try { started = (typeof window.SX.sxMapTalkStart === "function") ? window.SX.sxMapTalkStart(sel) : null; } catch (e) { started = null; }
     if (!started) {
-      if (status) status.textContent = "Could not start the map talk — check the selection and try again.";
+      if (status) status.textContent = "Could not start the talk — check the selection and try again.";
       return;
     }
-    // The talk is started; the destination takes over. The Scribe
-    // pack carries both open functions, so it is awaited first (the
-    // Option B gate) — a first click must never meet a pack stub.
-    mapTalkClosePicker();
-    closeScout();
-    try { if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe(); } catch (e) { if (window.SX.sxErrLog) window.SX.sxErrLog("map-talk-scribe-load", e); }
-    if (dest === "setter") {
-      if (typeof window.SX.sxOpenMapTalkSetter === "function") window.SX.sxOpenMapTalkSetter();
-    } else {
-      if (typeof window.SX.sxOpenMapTalkScribe === "function") window.SX.sxOpenMapTalkScribe();
+    zeroProfileClosePicker();
+    if (typeof onConfirm === "function") {
+      try { onConfirm(started); } catch (e) { if (window.SX.sxErrLog) window.SX.sxErrLog("zero-profile-picker-confirm", e); }
     }
     syncBtn();
   }
-  async function mapTalkResume() {
-    // Resume the paused talk in the view it was last in. The
-    // underlying view may still be open underneath the picker (menu
-    // entry while a map-talk view was open) — closing the picker is
-    // enough then. Otherwise re-open the last view.
-    mapTalkClosePicker();
-    closeScout();
-    var view = mapTalkResumeView || (window.SX.sxMapTalkContext && window.SX.sxMapTalkContext.lastView) || "scribe";
-    if (view === "setter") {
-      try { if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe(); } catch (e) {}
-      if (typeof window.SX.sxOpenMapTalkSetter === "function") window.SX.sxOpenMapTalkSetter();
-    } else if (view === "steward") {
-      if (typeof window.SX.sxMapTalkSetActiveView === "function") window.SX.sxMapTalkSetActiveView("steward");
-      goSteward();
-    } else if (view === "safety") {
-      goSafety();
-    } else {
-      try { if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe(); } catch (e) {}
-      if (typeof window.SX.sxOpenMapTalkScribe === "function") window.SX.sxOpenMapTalkScribe();
-    }
-    syncBtn();
-  }
-  function mapTalkEnd() {
-    try { if (typeof window.SX.sxMapTalkEnd === "function") window.SX.sxMapTalkEnd(); } catch (e) {}
-    mapTalkResumeView = null;
-    mapTalkClosePicker();
-    syncBtn();
-  }
-  function mapTalkClosePicker() {
-    if (!mapTalkPickerDlg) return;
+  function zeroProfileClosePicker() {
+    if (!zeroProfilePickerDlg) return;
     try {
-      if (window.SX.sxDialog && typeof window.SX.sxDialog.close === "function") window.SX.sxDialog.close(mapTalkPickerDlg);
-      else if (typeof mapTalkPickerDlg.close === "function" && mapTalkPickerDlg.open) mapTalkPickerDlg.close();
+      if (window.SX.sxDialog && typeof window.SX.sxDialog.close === "function") window.SX.sxDialog.close(zeroProfilePickerDlg);
+      else if (typeof zeroProfilePickerDlg.close === "function" && zeroProfilePickerDlg.open) zeroProfilePickerDlg.close();
     } catch (e) {}
   }
-  function goMapTalk() {
+  // Open the zero-profile picker. The calling view passes the
+  // continuation: onConfirm(selection) runs after the selection is
+  // stored, and the view carries on from there. The picker never
+  // opens a view itself.
+  function sxOpenZeroProfilePicker(onConfirm) {
     closeMenu();
-    // Capture the view the talk was last in before the picker opens,
-    // so Resume can return to it. The picker never closes the
-    // underlying view — it sits above it, and the destination open
-    // function takes over from there.
-    try { mapTalkResumeView = (typeof window.SX.sxMapTalkGetActiveView === "function") ? window.SX.sxMapTalkGetActiveView() : null; } catch (e) { mapTalkResumeView = null; }
-    if (!mapTalkResumeView && window.SX.sxMapTalkContext) mapTalkResumeView = window.SX.sxMapTalkContext.lastView || null;
-    mapTalkBuildPicker();
-    if (window.SX.sxDialog && typeof window.SX.sxDialog.open === "function") window.SX.sxDialog.open(mapTalkPickerDlg);
-    else if (mapTalkPickerDlg && typeof mapTalkPickerDlg.showModal === "function") { try { mapTalkPickerDlg.showModal(); } catch (e) { mapTalkPickerDlg.setAttribute("open", ""); } }
+    zeroProfileBuildPicker(onConfirm);
+    if (window.SX.sxDialog && typeof window.SX.sxDialog.open === "function") window.SX.sxDialog.open(zeroProfilePickerDlg);
+    else if (zeroProfilePickerDlg && typeof zeroProfilePickerDlg.showModal === "function") { try { zeroProfilePickerDlg.showModal(); } catch (e) { zeroProfilePickerDlg.setAttribute("open", ""); } }
     syncBtn();
   }
-  window.SX.sxOpenMapTalk = goMapTalk;
+  window.SX.sxOpenZeroProfilePicker = sxOpenZeroProfilePicker;
 
   /* Scan or Import is an ACTION, not a view: it opens the import flow
      through the same entry point the Add menu's Scan or Import button
@@ -773,25 +607,6 @@ window.SX.sxInit(function () {
     syncBtn();
   }
 
-  function getMultiSelectCount() {
-    try {
-      if (window.SexcapadesEngine && window.SexcapadesEngine.State) {
-        if (typeof window.SexcapadesEngine.State.getMultiSelectCount === "function") {
-          return window.SexcapadesEngine.State.getMultiSelectCount();
-        }
-        if (typeof window.SexcapadesEngine.State.getMultiSelectIds === "function") {
-          var ids = window.SexcapadesEngine.State.getMultiSelectIds();
-          if (Array.isArray(ids)) return ids.length;
-        }
-      }
-    } catch (e) { window.SX.sxErrLog("02-view-menu:147", e); }
-    var selected = document.querySelectorAll("#profileTabs .profile-tab-button.is-selected, #profileTabs .profile-tab-button.is-multiselected");
-    if (selected.length > 0) return selected.length;
-    var allTabs = document.querySelectorAll("#profileTabs .profile-tab-button");
-    if (allTabs.length === 1) return 1;
-    return 0;
-  }
-
   /* -------- View navigation dropdown (pull-down menu, not a modal) -------- */
   function menuItems() {
     return menu ? Array.prototype.slice.call(menu.querySelectorAll("[data-view-target]")) : [];
@@ -799,37 +614,21 @@ window.SX.sxInit(function () {
   function itemEnabled(it) { return !it.classList.contains("is-disabled"); }
   function refreshMenu() {
     var cur = currentView();
-    var count = getMultiSelectCount();
     menuItems().forEach(function (it) {
       var v = it.getAttribute("data-view-target");
       /* "import" is an action, not a view: it never carries a checkmark
          (the ✓ comes from aria-checked="true"), and aria-checked is
          invalid on role="menuitem", so leave the attribute off it. */
       if (v !== "import") it.setAttribute("aria-checked", v === cur ? "true" : "false");
-      var disabled = false;
-      var reason = "";
-      // Uniform rule (2026-12-07): the multi-select count gating
-      // does not apply inside map-talk mode. When a map-talk context
-      // exists (active or paused), the scene views are the map-talk
-      // views — available at zero profiles — and the go* functions
-      // route to them. The personal gating below runs only when
-      // there is no map talk at all.
-      var inMapTalk = (typeof window.SX.sxMapTalkHasContext === "function") ? window.SX.sxMapTalkHasContext() : false;
-      if (!inMapTalk && (v === "scribe" || v === "steward" || v === "setter" || v === "safety")) {
-        if (count < 1) {
-          disabled = true;
-          reason = "Requires at least 1 profile in multi-select";
-        }
-      }
-      if (disabled) {
-        it.classList.add("is-disabled");
-        it.setAttribute("aria-disabled", "true");
-        it.setAttribute("title", reason);
-      } else {
-        it.classList.remove("is-disabled");
-        it.removeAttribute("aria-disabled");
-        it.removeAttribute("title");
-      }
+      // Uniform rule (owner ruling, 2026-12-07; reworked 2026-12-07):
+      // every scene view is available at every profile count (0 / 1 /
+      // 2+), with no per-view profile-count gates. The views differ in
+      // what they do, not in whether they are available — a view that
+      // needs an input it does not have shows its not-ready state and
+      // names what is missing. Nothing here disables a scene view.
+      it.classList.remove("is-disabled");
+      it.removeAttribute("aria-disabled");
+      it.removeAttribute("title");
     });
   }
   function positionMenu(btn) {
@@ -883,7 +682,6 @@ window.SX.sxInit(function () {
     else if (v === "safety") goSafety();
     else if (v === "scribe") goScribe();
     else if (v === "steward") goSteward();
-    else if (v === "maptalk") goMapTalk();
     else if (v === "import") goImport();
     if (btn && document.contains(btn)) {
       try { btn.focus({ preventScroll: true }); } catch (e) { window.SX.sxErrLog("focus", e); }
@@ -967,9 +765,6 @@ window.SX.sxInit(function () {
     return "Hot List";
   }
   function currentLabel() {
-    // Map Talk (2026-12-07): the header reads "Map Talk" throughout
-    // a map talk, whatever view the talk is in.
-    if (typeof window.SX.sxMapTalkIsActive === "function" && window.SX.sxMapTalkIsActive()) return "Map Talk";
     if (scoutDlg && scoutDlg.open) return "Scene Scout";
     if (setterDlg && setterDlg.open) return "Scene Setter";
     if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) return "Scene Scribe";

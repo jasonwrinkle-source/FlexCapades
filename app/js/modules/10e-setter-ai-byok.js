@@ -250,13 +250,14 @@ window.SX.sxInit(function initSceneSetterAi() {
         }
       }, 120000);
 
-      // Map Talk (2026-12-07): a map talk has ground rules and never a
-      // negotiation checklist, so the ground-rules wording applies — a
-      // discussion plan on any skin, and a play guide too (its
-      // "checklist" is the ground rules). A play guide on an activity
-      // skin keeps the intimacy-coordinator system prompt (it is a
-      // play guide); a discussion plan takes the moderator prompt.
-      var isMapTalkGen = typeof window.SX.sxMapTalkIsActive === "function" && window.SX.sxMapTalkIsActive();
+      // Zero-profile (2026-12-07, reworked): a talk about the map
+      // has ground rules and never a negotiation checklist, so the
+      // ground-rules wording applies — a discussion plan on any skin,
+      // and a play guide too (its "checklist" is the ground rules).
+      // A play guide on an activity skin keeps the
+      // intimacy-coordinator system prompt (it is a play guide); a
+      // discussion plan takes the moderator prompt.
+      var isMapTalkGen = typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive();
       var mapTalkGenKind = isMapTalkGen && window.SX.sxMapTalkContext ? window.SX.sxMapTalkContext.kind : "";
       var isMod = setterIsModeration() || (isMapTalkGen && mapTalkGenKind !== "play");
       generatedEncounter = isMod && typeof window.SX.sxSetterEncounterPlan === "function" ? window.SX.sxSetterEncounterPlan() : null;
@@ -292,11 +293,12 @@ window.SX.sxInit(function initSceneSetterAi() {
         });
 
         var totalText = chunkHandler.state.totalText || result.totalText || "";
-        // Map Talk (2026-12-07): the generated outline is the map
-        // talk's outline — record it on the map-talk context so the
-        // Steward and the Sentinel read this session's outline, never
-        // a stale personal guide left in the textarea.
-        if (totalText && typeof window.SX.sxMapTalkIsActive === "function" && window.SX.sxMapTalkIsActive() && window.SX.sxMapTalkContext) {
+        // Zero-profile (2026-12-07, reworked): the generated
+        // outline is the talk's outline — record it on the selection
+        // so the Steward and the Sentinel read this session's
+        // outline, never a stale personal guide left in the
+        // textarea.
+        if (totalText && isMapTalkGen && window.SX.sxMapTalkContext) {
           window.SX.sxMapTalkContext.outline = totalText;
         }
         if (guideText && !guideText.value) {
@@ -1869,7 +1871,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     function status(s) { el("Status").textContent = s; }
     // Names the room's UI attributes turns and agreements to. A
     // personal room attributes them to the participants
-    // (data.names). A map-talk room attributes them to the one human
+    // (data.names). A zero-profile room attributes them to the one human
     // ("You" — data.humanNames): the archetype voices are recorded
     // positions, not people who can speak or agree. The prompt keeps
     // data.names = voices; only the UI uses this helper.
@@ -2123,19 +2125,27 @@ window.SX.sxInit(function initSceneSetterAi() {
       try{
         var engine=window.SX.sxStewardEngine, guide=fromSentinel&&engine?engine.getGuideState():null;
         var text=guide&&guide.text||(guideText&&guideText.value)||"", cast=negGuideParticipantIds();
-        // Map Talk (2026-12-07, Gap 3): the room is entered from a
-        // map-talk view — the Scribe's Send to Steward / Open room
-        // (fromScribe), or the header menu while a map-talk view is
-        // open. Baseline is the Scribe illustration (required); the
-        // Setter outline is an enhancement when present. Readiness:
-        // illustration + 1 human (the user) + operation + model.
-        // Archetype voices are NOT a readiness requirement — they are
-        // the material, not participants. A paused map talk (no view
-        // open) does not enter here: the room opens as a personal
-        // room, and the user re-enters the talk via the Map Talk menu.
+        // Zero profiles, no selection yet (2026-12-07, reworked):
+        // the room needs topics and voices to talk about — open the
+        // picker first, then re-open the room on confirm. The room
+        // view itself stays closed until the selection exists.
+        if (typeof window.SX.sxZeroProfileSelected === "function" && window.SX.sxZeroProfileSelected()
+            && !(typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive())
+            && typeof window.SX.sxOpenZeroProfilePicker === "function") {
+          window.SX.sxOpenZeroProfilePicker(function () { open(fromSentinel, fromScribe); });
+          return;
+        }
+        // Zero-profile (2026-12-07, reworked; Gap 3): the room is
+        // entered from a standard scene view with no profile loaded
+        // — the Scribe's Send to Steward / Open room (fromScribe),
+        // or the header menu while the zero-profile selection is in
+        // effect. Baseline is the Scribe illustration (required);
+        // the Setter outline is an enhancement when present.
+        // Readiness: illustration + 1 human (the user) + operation
+        // + model. Archetype voices are NOT a readiness requirement
+        // — they are the material, not participants.
         var mtCtx = window.SX && window.SX.sxMapTalkContext;
-        var mtView = (typeof window.SX.sxMapTalkGetActiveView === "function") ? window.SX.sxMapTalkGetActiveView() : null;
-        var isMapTalkRoom = !!(mtCtx && mtCtx.archetypeIds && mtCtx.archetypeIds.length && (fromScribe || mtView === "scribe" || mtView === "setter" || mtView === "safety" || mtView === "steward"));
+        var isMapTalkRoom = !!(mtCtx && mtCtx.archetypeIds && mtCtx.archetypeIds.length && (fromScribe || (typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive())));
         if (isMapTalkRoom) {
           // The outline is the context's outline (recorded when the
           // Setter generated it) — never the textarea's possibly
@@ -2156,7 +2166,6 @@ window.SX.sxInit(function initSceneSetterAi() {
             status("Not ready yet — missing: " + mtMissing.join("; ") + ". Add what is missing, then reopen the room.");
             openRoomView(); return;
           }
-          if (typeof window.SX.sxMapTalkSetActiveView === "function") window.SX.sxMapTalkSetActiveView("steward");
           room = { opts: mtOpts, data: mtData, provider: mtProvider, model: mtModel, turns: [], proposal: "", reasonReadback: null, confirmed: new Set(), persistAgreed: new Set(), started: false, fromSentinel: fromSentinel, fromScribe: fromScribe, mapTalk: true };
           var mtSaved = loadPersisted(room);
           if (mtSaved) {
@@ -2234,14 +2243,14 @@ window.SX.sxInit(function initSceneSetterAi() {
 
       var engineNow=window.SX.sxStewardEngine, active=here.fromSentinel&&engineNow?engineNow.getGuideState():null;
       var currentText=active&&active.text||(guideText&&guideText.value)||"";
-      // Map Talk (2026-12-07): the room's context is the map-talk
-      // context (voices + outline), never the personal participants
-      // or the Scribe's 2+ profile context. The illustration is the
-      // session store's — the Start handler syncs it into the opts,
-      // so the context check reads the same store. A changed outline
-      // or illustration correctly fails the match (the room's context
-      // is fixed at open) and the room rejects with "Disclosure
-      // changed", as a personal room does.
+      // Zero-profile (2026-12-07, reworked): the room's context
+      // is the selection (voices + outline), never the personal
+      // participants or the Scribe's 2+ profile context. The
+      // illustration is the session store's — the Start handler
+      // syncs it into the opts, so the context check reads the same
+      // store. A changed outline or illustration correctly fails the
+      // match (the room's context is fixed at open) and the room
+      // rejects with "Disclosure changed", as a personal room does.
       if (here.mapTalk) {
         var mt = window.SX && window.SX.sxMapTalkContext;
         if (!mt || !mt.archetypeIds || !mt.archetypeIds.length) return null;
@@ -2383,11 +2392,6 @@ window.SX.sxInit(function initSceneSetterAi() {
           for (var i = 0; i < records.length; i++) {
             if (records[i].attributeName !== "open") continue;
             if (!dlg.hasAttribute("open")) {
-              // Map Talk (2026-12-07): closing the room pauses the
-              // map talk — the context persists for resume, the
-              // active view clears (the header stops reading
-              // "Map Talk" until the talk is re-entered).
-              if (typeof window.SX.sxMapTalkClearActiveView === "function") window.SX.sxMapTalkClearActiveView();
               clear(); break;
             }
           }

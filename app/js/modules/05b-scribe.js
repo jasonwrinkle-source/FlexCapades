@@ -955,17 +955,18 @@
             e.byId("sceneDownloadStatus").textContent = "";
         }
 
-        // ---- Map Talk (zero-profile) — Scribe side (2026-12-07) ----
-        // A map talk's Scribe is a discussion (indaba) carried by a
-        // generic narrator/moderator; the archetype voices' RECORDED
+        // ---- Zero-profile — Scribe side (2026-12-07, reworked) ----
+        // Scribe with no profile loaded is a discussion (indaba)
+        // about the map itself, carried by a generic
+        // narrator/moderator; the archetype voices' RECORDED
         // positions are the material. The composer
         // sxComposeScribeDiscussion is reused unchanged; only the
-        // match data and the dialog prep are map-talk-specific.
+        // match data and the dialog prep are zero-profile-specific.
         // The Generate path here AWAITS the lazy Scribe pack load
         // before composing — it never inherits the personal Generate
-        // handler's race (that handler, in 05-compatibility.js, is
-        // untouched; the map talk has its own Generate button,
-        // #generateMapTalkPrompt, wired below).
+        // handler's race. (That handler, in 05-compatibility.js,
+        // branches on zero profiles and calls the builder here, so
+        // the dialog's single Generate button serves both paths.)
         function sxMapTalkMatchData(skinId, topicIds, archetypeIds, operation) {
             var ref = window.SX && window.SX.sxMapTalkReference;
             var empty = { established: [], curious: [], warmup: [], escalation: [], peak: [], aftercare: [], movements: {}, budgeted: false, recommendLonger: false };
@@ -1017,16 +1018,16 @@
         function sxMapTalkOpName(op) {
             return op === "minus" ? "Circle Minus (⊖)" : op === "straight" ? "Common ground (⊙)" : op === "full_arc" ? "Full arc (⋈⊙⊖)" : "Communion (⋈)";
         }
-        // The map-talk Generate path: awaits the lazy Scribe pack
-        // load, builds the discussion prompt from the map-talk match
+        // The zero-profile Generate path: awaits the lazy Scribe pack
+        // load, builds the discussion prompt from the zero-profile match
         // data, and writes it into the Scribe dialog exactly the way
         // the personal builder does (same elements, same cache).
-        async function sxBuildMapTalkScribePrompt() {
+        async function sxBuildZeroProfileScribePrompt() {
             if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function () {});
             var ctx = window.SX && window.SX.sxMapTalkContext;
             var avail = e.byId("sceneAvailability");
             if (!ctx || !ctx.archetypeIds || !ctx.archetypeIds.length) {
-                if (avail) avail.textContent = "No map talk is set up yet — pick topics and voices from the Map Talk menu first.";
+                if (avail) avail.textContent = "No topics and voices picked yet — use the picker to choose them.";
                 return false;
             }
             var matchData = sxMapTalkMatchData(ctx.skinId, ctx.topicIds, ctx.archetypeIds, ctx.operation);
@@ -1044,7 +1045,7 @@
             var promptCtx = {
                 castIds: ids,
                 isSingle: false,
-                leadName: "Map Talk",
+                leadName: "About this map",
                 castNames: castNames,
                 castNameList: castNameList,
                 castSummary: castNames.join(" + "),
@@ -1052,11 +1053,11 @@
                 sections: {
                     M: matchData.established,
                     I: matchData.curious,
-                    _: "None — no topics are excluded from this map talk.",
+                    _: "None — no topics are excluded from this talk about the map.",
                     j: (typeof scribeLengthUnit !== "undefined" && scribeLengthUnit) || "paragraphs"
                 }
             };
-            // The operation comes from the map-talk picker, not the
+            // The operation comes from the zero-profile picker, not the
             // dialog's radios: hold it for the compose, then restore
             // the dialog's own operation so a later personal Scribe
             // is unaffected.
@@ -1069,7 +1070,7 @@
                 scribeOperation = prevOp;
             }
             var header = [
-                "MAP TALK — no profiles selected.",
+                "ABOUT THIS MAP — no profiles selected.",
                 "This is a talk about the " + (ctx.skinName || "current") + " map itself. A generic narrator/moderator carries the talk; the archetype voices below are the material — their RECORDED positions, with reasons. Stay inside the selected topics. Do not invent positions, and do not treat an archetype as a person in the room."
             ].join("\n");
             var parts = [header, composed];
@@ -1096,25 +1097,28 @@
             e.byId("sceneBrief") && (e.byId("sceneBrief").hidden = false);
             return true;
         }
-        // Map-talk dialog prep: the heading, the availability line
-        // and the Generate button all say this is a map talk, not a
-        // personal Scribe. The operation and counterpoint controls
-        // belong to the personal dialog — the picker owns the
-        // operation, and a map talk has no counter-profile — so they
-        // are hidden here and restored when the dialog closes.
-        function sxPrepMapTalkScribeDialog() {
+        // Zero-profile dialog prep: the heading and the availability
+        // line say this is a talk about the map, not a personal
+        // Scribe. The operation and counterpoint controls belong to
+        // the personal dialog — the picker owns the operation, and a
+        // zero-profile talk has no counter-profile — so they are
+        // hidden here and restored when the dialog closes. The
+        // dialog's single Generate button serves both paths (its
+        // handler branches on zero profiles). A Change button opens
+        // the picker in place; confirming re-preps the dialog.
+        function sxPrepZeroProfileScribeDialog() {
             var ctx = window.SX && window.SX.sxMapTalkContext;
             if (!ctx) return false;
             var headP = e.one("#scribeChoiceDialog .dialog-head p, #scribeDialog .dialog-head p");
-            if (headP) headP.textContent = "Map Talk — " + (ctx.skinName || "this map") + ": an informed discussion between the map's recorded voices, carried by a narrator.";
-            if (e.byId("sceneBriefTitle")) e.byId("sceneBriefTitle").textContent = "Map Talk prompt";
+            if (headP) headP.textContent = "About this map — " + (ctx.skinName || "this map") + ": an informed discussion between the map's recorded voices, carried by a narrator.";
+            if (e.byId("sceneBriefTitle")) e.byId("sceneBriefTitle").textContent = "Map prompt";
             if (e.byId("sceneBriefIntro")) e.byId("sceneBriefIntro").textContent = "Generated from the map's archetypes on the selected topics — no profiles, no personal positions.";
             if (e.byId("scenePromptHelp")) e.byId("scenePromptHelp").textContent = "Copy the prompt below or download it as a text file, then give it to your chosen AI — or send the illustration to the Steward room.";
             var matchData = sxMapTalkMatchData(ctx.skinId, ctx.topicIds, ctx.archetypeIds, ctx.operation);
             var count = matchData.established.length + matchData.curious.length;
             if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = count
-                ? matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "cross").toLowerCase() + ", chosen in the Map Talk picker), from " + ctx.archetypeIds.length + " voice" + (ctx.archetypeIds.length === 1 ? "" : "s") + " on " + ctx.topicIds.length + " selected topic" + (ctx.topicIds.length === 1 ? "" : "s") + "."
-                : "No strong or mild stances are recorded for these voices on the selected topics. Pick different topics or voices from the Map Talk menu.";
+                ? matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "cross").toLowerCase() + ", chosen in the picker), from " + ctx.archetypeIds.length + " voice" + (ctx.archetypeIds.length === 1 ? "" : "s") + " on " + ctx.topicIds.length + " selected topic" + (ctx.topicIds.length === 1 ? "" : "s") + "."
+                : "No strong or mild stances are recorded for these voices on the selected topics. Pick different topics or voices from the picker.";
             if (e.byId("sceneBrief")) e.byId("sceneBrief").hidden = true;
             if (e.byId("scenePromptText")) e.byId("scenePromptText").value = "";
             scribePromptCache = "";
@@ -1122,63 +1126,63 @@
             if (opField) opField.hidden = true;
             var cpField = e.byId("scribeCounterpointField");
             if (cpField) cpField.hidden = true;
-            var genBtn = e.byId("generateScribePrompt");
-            if (genBtn) genBtn.hidden = true;
-            var mtBtn = e.byId("generateMapTalkPrompt");
-            if (mtBtn) mtBtn.hidden = false;
+            var availEl = e.byId("sceneAvailability");
+            if (availEl && availEl.parentNode) {
+                var changeBtn = e.byId("zeroProfileChangeBtn");
+                if (!changeBtn) {
+                    changeBtn = document.createElement("button");
+                    changeBtn.type = "button";
+                    changeBtn.id = "zeroProfileChangeBtn";
+                    changeBtn.className = "action-btn";
+                    changeBtn.onclick = function () {
+                        if (typeof window.SX.sxOpenZeroProfilePicker === "function") {
+                            window.SX.sxOpenZeroProfilePicker(function () { sxPrepZeroProfileScribeDialog(); });
+                        }
+                    };
+                    availEl.parentNode.insertBefore(changeBtn, availEl.nextSibling);
+                }
+                changeBtn.textContent = "Change topics & voices";
+            }
             e.byId("sceneDownloadStatus") && (e.byId("sceneDownloadStatus").textContent = "");
             return true;
         }
-        // Restore the personal Scribe chrome when a map-talk Scribe
-        // closes, by any path (the dialog's close event fires for
-        // Escape, backdrop and programmatic closes alike). This is
-        // the only place the personal button/fields are touched, and
-        // only to restore them — the personal prep itself is never
+        // Restore the Scribe dialog chrome when a zero-profile
+        // Scribe closes, by any path (the dialog's close event fires
+        // for Escape, backdrop and programmatic closes alike). This
+        // is the only place the personal fields are touched, and only
+        // to restore them — the personal prep itself is never
         // modified.
-        function sxRestorePersonalScribeChrome() {
-            var genBtn = e.byId("generateScribePrompt");
-            if (genBtn) genBtn.hidden = false;
-            var mtBtn = e.byId("generateMapTalkPrompt");
-            if (mtBtn) mtBtn.hidden = true;
+        function sxRestoreScribeChrome() {
             var opField = e.byId("scribeOperationField");
             if (opField) opField.hidden = false;
             var cpField = e.byId("scribeCounterpointField");
             if (cpField) cpField.hidden = false;
         }
-        // Open the Scribe dialog in map-talk mode. Awaits the pack
-        // (the Option B gate pattern) so the prep and the Generate
-        // button are never met half-loaded. The personal dialog-open
-        // path is untouched — this is a separate entry point.
-        async function sxOpenMapTalkScribe() {
+        // Open the standard Scribe dialog with no profile loaded.
+        // Awaits the pack (the Option B gate pattern) so the prep is
+        // never met half-loaded. The personal dialog-open path is
+        // untouched — this is the same dialog, prepped for the
+        // zero-profile case. Returns false when no selection is in
+        // effect (the caller opens the picker first).
+        async function sxOpenZeroProfileScribe() {
             if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function () {});
-            var ctx = window.SX && window.SX.sxMapTalkContext;
-            if (!ctx) return false;
-            if (typeof window.SX.sxMapTalkSetActiveView === "function") window.SX.sxMapTalkSetActiveView("scribe");
+            if (typeof window.SX.sxZeroProfileActive !== "function" || !window.SX.sxZeroProfileActive()) return false;
             var dlg = e.byId("scribeChoiceDialog") || e.byId("scribeDialog");
             if (!dlg) return false;
-            if (!dlg.__sxMapTalkCloseWired) {
-                dlg.__sxMapTalkCloseWired = true;
+            if (!dlg.__sxZeroProfileCloseWired) {
+                dlg.__sxZeroProfileCloseWired = true;
                 dlg.addEventListener("close", function () {
-                    sxRestorePersonalScribeChrome();
-                    if (typeof window.SX.sxMapTalkClearActiveView === "function" && window.SX.sxMapTalkGetActiveView && window.SX.sxMapTalkGetActiveView() === "scribe") window.SX.sxMapTalkClearActiveView();
+                    sxRestoreScribeChrome();
                 });
-            }
-            // The map-talk Generate button lives in the dialog; wire
-            // it once (property assignment, so re-wiring is
-            // idempotent and never stacks handlers).
-            var mtBtn = e.byId("generateMapTalkPrompt");
-            if (mtBtn && !mtBtn.__sxMapTalkWired) {
-                mtBtn.__sxMapTalkWired = true;
-                mtBtn.onclick = function () { sxBuildMapTalkScribePrompt(); };
             }
             if (typeof window.SX.sxDialog !== "undefined" && window.SX.sxDialog.open) window.SX.sxDialog.open(dlg);
             else if (typeof dlg.showModal === "function") dlg.showModal();
-            sxPrepMapTalkScribeDialog();
+            sxPrepZeroProfileScribeDialog();
             return true;
         }
         window.SX.sxMapTalkMatchData = sxMapTalkMatchData;
-        window.SX.sxBuildMapTalkScribePrompt = sxBuildMapTalkScribePrompt;
-        window.SX.sxPrepMapTalkScribeDialog = sxPrepMapTalkScribeDialog;
-        window.SX.sxOpenMapTalkScribe = sxOpenMapTalkScribe;
+        window.SX.sxBuildZeroProfileScribePrompt = sxBuildZeroProfileScribePrompt;
+        window.SX.sxPrepZeroProfileScribeDialog = sxPrepZeroProfileScribeDialog;
+        window.SX.sxOpenZeroProfileScribe = sxOpenZeroProfileScribe;
         window.SX.sxMapTalkOpName = sxMapTalkOpName;
 

@@ -220,6 +220,27 @@
             return sxOpenScribeChoice(t, encounter || {operation:operation, topicIds:null, legacy:true}), !0;
         };
         function sxEnterScribeCast(e) {
+            // Zero profiles (2026-12-07, reworked): Scribe talks
+            // about the map itself. With a selection in effect, open
+            // the standard dialog prepped for it; otherwise open the
+            // picker first, then open the dialog on confirm. The
+            // opener lives in the lazy Scribe pack, so it is awaited
+            // behind the pack gate (Option B) — the same queued-intent
+            // shape as the guide handoff. This branch replaces the
+            // old "Scribe needs at least 1 profile" toast: at zero
+            // profiles Scribe is available, it just works from the
+            // map instead of from a profile.
+            if (typeof window.SX.sxZeroProfileSelected === "function" && window.SX.sxZeroProfileSelected()) {
+                var openZeroProfileScribe = function () {
+                    (async function () {
+                        try { if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe(); } catch (err) {}
+                        if (typeof window.SX.sxOpenZeroProfileScribe === "function") window.SX.sxOpenZeroProfileScribe();
+                    })();
+                };
+                if (typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive()) openZeroProfileScribe();
+                else if (typeof window.SX.sxOpenZeroProfilePicker === "function") window.SX.sxOpenZeroProfilePicker(function () { openZeroProfileScribe(); });
+                return;
+            }
             const t = sxScoringProfileIds(), n = t[0] || Mt;
             if (!n || !vt[n]) return;
             const i = 1 === t.length && "group" === ft[n]?.kind ? ft[n] : null, a = i && Array.isArray(i.sourceIds) ? i.sourceIds.filter(e => vt[e]) : [], r = a.length >= 2 ? a : t.length ? t.slice() : [ n ];
@@ -601,6 +622,25 @@
             return ownTa && ta.remove(), statusEl && (statusEl.textContent = ok ? okText : failText), ok;
         }
         e.byId("generateScribePrompt") && e.byId("generateScribePrompt").addEventListener("click", function() {
+            // Zero profiles (2026-12-07, reworked): the dialog's
+            // single Generate button builds the talk-about-the-map
+            // prompt. The builder lives in the lazy Scribe pack, so
+            // it is awaited behind the pack gate (Option B). The
+            // personal path below is untouched — and unreachable at
+            // zero profiles, so a stale cast from an earlier personal
+            // Scribe can never generate here. With no selection yet,
+            // the picker opens first and Generate runs on confirm.
+            if (typeof window.SX.sxZeroProfileSelected === "function" && window.SX.sxZeroProfileSelected()) {
+                var buildZeroProfile = function () {
+                    (async function () {
+                        try { if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe(); } catch (err) {}
+                        if (typeof window.SX.sxBuildZeroProfileScribePrompt === "function") window.SX.sxBuildZeroProfileScribePrompt();
+                    })();
+                };
+                if (typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive()) buildZeroProfile();
+                else if (typeof window.SX.sxOpenZeroProfilePicker === "function") window.SX.sxOpenZeroProfilePicker(function () { buildZeroProfile(); });
+                return;
+            }
             const t = function() {
                 const t = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]);
                 return {

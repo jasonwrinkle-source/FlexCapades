@@ -216,9 +216,13 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  assert.match(viewNavMenu, /sxOpenSteward = goSteward/);
  assert.match(viewNavMenu, /async function goSteward/);
  // One profile is enough for all four scene views — Steward, Setter,
- // Scribe, and Scene Sentinel — with no special case by count. The
+ // Scribe, and Scene Sentinel — with no special case by count; zero
+ // profiles is enough too (reworked 2026-12-07: the views talk about
+ // the map itself, with no per-view profile-count gate at all). The
  // current-view label for Scribe is "Scene Scribe".
- assert.match(viewNavMenu, /v === "scribe" \|\| v === "steward" \|\| v === "setter" \|\| v === "safety"/);
+ assert.doesNotMatch(viewNavMenu, /Requires at least 1 profile/);
+ assert.doesNotMatch(viewNavMenu, /getMultiSelectCount/);
+ assert.match(viewNavMenu, /no per-view profile-count gates/);
  assert.doesNotMatch(viewNavMenu, /Requires 2 or more profiles/);
  assert.match(viewNavMenu, /return "Scene Scribe"/);
  // The Setter stores a scene guide and builds negotiation data for a

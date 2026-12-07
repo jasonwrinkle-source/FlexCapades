@@ -1387,12 +1387,13 @@ window.SX.sxInit(function () {
   function guideTxPulse() {
     return gwTxText("CHK");
   }
-  // Map Talk (2026-12-07, Q7): when the queued guide is a map-talk
-  // outline, the guide pulse is a PROGRESS/SCOPE check, not a welfare
-  // check-in. The pulse mechanism, interval, and watch are unchanged —
-  // only the wording. The flag is set when the guide is queued (a map
-  // talk active at queue time) and rides with the queued guide in
-  // localStorage, so it survives a reload and a paused talk.
+  // Zero-profile (2026-12-07, reworked; Q7): when the queued guide
+  // is a talk-about-the-map outline, the guide pulse is a
+  // PROGRESS/SCOPE check, not a welfare check-in. The pulse
+  // mechanism, interval, and watch are unchanged — only the wording.
+  // The flag is set when the guide is queued (a zero-profile talk in
+  // effect at queue time) and rides with the queued guide in
+  // localStorage, so it survives a reload.
   function guideIsMapTalk() { return !!(state.guide && state.guide.mapTalk); }
   function guideFirePulse(reason) {
     guidePlay.pulses++;
@@ -1418,14 +1419,14 @@ window.SX.sxInit(function () {
   }
   function renderGuide() {
     var g = state.guide;
-    // Map Talk (2026-12-07, Gap 5): when no guide is queued but a
-    // map-talk outline exists, pre-fill the input with the outline so
-    // the user queues it with one click. The Sentinel reads the
-    // outline exactly as it reads a personal guide (guide text) —
-    // the outline is stored the same way. No auto-queue: the user
-    // still queues explicitly, and the not-ready state shows until
-    // then.
-    var mtOutline = (!g.text && window.SX && window.SX.sxMapTalkContext && window.SX.sxMapTalkContext.outline) ? String(window.SX.sxMapTalkContext.outline) : "";
+    // Zero-profile (2026-12-07, reworked; Gap 5): when no guide is
+    // queued but a talk outline exists, pre-fill the input with the
+    // outline so the user queues it with one click. The Sentinel
+    // reads the outline exactly as it reads a personal guide (guide
+    // text) — the outline is stored the same way. No auto-queue:
+    // the user still queues explicitly, and the not-ready state
+    // shows until then.
+    var mtOutline = (!g.text && (typeof window.SX.sxZeroProfileActive === "function") && window.SX.sxZeroProfileActive() && window.SX.sxMapTalkContext && window.SX.sxMapTalkContext.outline) ? String(window.SX.sxMapTalkContext.outline) : "";
     if (gwGuideInput && document.activeElement !== gwGuideInput && (!gwGuideInput.value || gwGuideInput.value === (g.text || "") || (mtOutline && gwGuideInput.value === mtOutline))) gwGuideInput.value = g.text || mtOutline || "";
     if (gwGuidePulseSel && document.activeElement !== gwGuidePulseSel) gwGuidePulseSel.value = String(g.pulseMin || 5);
     if (gwGuideSteps) {
@@ -1441,15 +1442,16 @@ window.SX.sxInit(function () {
       gwGuideSteps.hidden = !g.steps.length;
     }
     if (gwGuideStatus && !guidePlay.on) {
-      // Not-ready state (2026-12-07): when no outline is queued but a
-      // map-talk context exists, name the outline and where it comes
-      // from — the Sentinel needs an outline to monitor. The live
-      // context check (not the guide flag) is used here because there
-      // is no queued guide to carry a flag yet.
-      var mtCtxLive = (typeof window.SX.sxMapTalkHasContext === "function") ? window.SX.sxMapTalkHasContext() : false;
+      // Not-ready state (2026-12-07, reworked): when no outline is
+      // queued but a zero-profile selection is in effect, name the
+      // outline and where it comes from — the Sentinel needs an
+      // outline to monitor. The live selection check (not the guide
+      // flag) is used here because there is no queued guide to carry
+      // a flag yet.
+      var mtCtxLive = (typeof window.SX.sxZeroProfileActive === "function") ? window.SX.sxZeroProfileActive() : false;
       gwGuideStatus.textContent = g.steps.length
-        ? (guideIsMapTalk() ? "Map-talk outline queued: " : "Story guide queued: ") + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, " + (guideIsMapTalk() ? "progress check" : "check-in pulse") + " every " + g.pulseMin + " min. Press Start playback " + (guideIsMapTalk() ? "when the talk begins." : "in the Dom panel when the scene begins.")
-        : (mtCtxLive ? "No map-talk outline queued — generate one in the Scene Setter first." : "No story guide queued.");
+        ? (guideIsMapTalk() ? "Talk outline queued: " : "Story guide queued: ") + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, " + (guideIsMapTalk() ? "progress check" : "check-in pulse") + " every " + g.pulseMin + " min. Press Start playback " + (guideIsMapTalk() ? "when the talk begins." : "in the Dom panel when the scene begins.")
+        : (mtCtxLive ? "No talk outline queued — generate one in the Scene Setter first." : "No story guide queued.");
     }
     if (gwDomPanel) gwDomPanel.hidden = !g.steps.length;
     renderGuidePlayback();
@@ -1501,7 +1503,7 @@ window.SX.sxInit(function () {
     var last = state.guide.steps[state.guide.steps.length - 1];
     if (last && elapsed >= last.end) {
       guidePlay.on = false; guidePlay.paused = false;
-      if (gwGuideStatus) gwGuideStatus.textContent = guideIsMapTalk() ? "Map-talk outline finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " progress checks fired. The journal below carries the scheduled activity for every tap." : "Story guide finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " check-in pulses fired. The journal below carries the scheduled activity for every tap.";
+      if (gwGuideStatus) gwGuideStatus.textContent = guideIsMapTalk() ? "Talk outline finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " progress checks fired. The journal below carries the scheduled activity for every tap." : "Story guide finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " check-in pulses fired. The journal below carries the scheduled activity for every tap.";
       vibrate([200, 80, 200]);
     }
     if (safetyDlg && safetyDlg.open) renderGuidePlayback();
@@ -1629,8 +1631,9 @@ window.SX.sxInit(function () {
     var oldPulse = cfg.oldPulseMin ? +cfg.oldPulseMin : null;
     var newPulse = cfg.newPulseMin ? +cfg.newPulseMin : null;
     if (oldPulse && newPulse && oldPulse !== newPulse) {
-      // Map Talk (2026-12-07, Q7): the pulse label follows the
-      // guide being compared — cfg.mapTalk is set by the callers
+      // Zero-profile (2026-12-07, reworked; Q7): the pulse label
+      // follows the guide being compared — cfg.mapTalk is set by the
+      // callers
       // (guideHotSwap, refreshStewardImportPreview) from the queued
       // guide's flag, so this stays a pure function of its arguments.
       changes.push({ kind: "pulse", label: "⏱ " + (cfg.mapTalk ? "Progress check" : "Check-in pulse") + ": every " + oldPulse + " min → every " + newPulse + " min" });
@@ -1710,11 +1713,12 @@ window.SX.sxInit(function () {
     state.guide.text = extracted.guideText;
     state.guide.steps = extracted.parsed.steps;
     state.guide.revision = nextRev;
-    // Map Talk (2026-12-07, Q7): the queued guide is a map-talk
-    // outline when a map talk is active at queue time. The flag rides
-    // with the guide (saved in localStorage) and drives the
-    // progress-check wording until the guide is cleared or replaced.
-    state.guide.mapTalk = (typeof window.SX.sxMapTalkIsActive === "function") ? window.SX.sxMapTalkIsActive() : false;
+    // Zero-profile (2026-12-07, reworked; Q7): the queued guide
+    // is a talk-about-the-map outline when a zero-profile talk is in
+    // effect at queue time. The flag rides with the guide (saved in
+    // localStorage) and drives the progress-check wording until the
+    // guide is cleared or replaced.
+    state.guide.mapTalk = (typeof window.SX.sxZeroProfileActive === "function") ? window.SX.sxZeroProfileActive() : false;
     if (extracted.parsed.pulseMin) {
       state.guide.pulseMin = stewardSnapPulse(extracted.parsed.pulseMin, state.guide.pulseMin || 5);
       if (gwGuidePulseSel) gwGuidePulseSel.value = String(state.guide.pulseMin);
@@ -1767,12 +1771,13 @@ window.SX.sxInit(function () {
     renderGuide();
     renderJournal();
     if (gwGuideStatus) {
-      // Map Talk (2026-12-07, Q7): the revision line names the
-      // outline, not a story guide. (The signatures branch cannot
-      // fire for a map talk — there are no signatures to void.) The
-      // flag is read inline from state so guideHotSwap stays
-      // extractable by the Node suites without its helper.
-      var mtPrefix = (state.guide && state.guide.mapTalk) ? "Map-talk outline " : "";
+      // Zero-profile (2026-12-07, reworked; Q7): the revision line
+      // names the outline, not a story guide. (The signatures branch
+      // cannot fire for a talk about the map — there are no
+      // signatures to void.) The flag is read inline from state so
+      // guideHotSwap stays extractable by the Node suites without its
+      // helper.
+      var mtPrefix = (state.guide && state.guide.mapTalk) ? "Talk outline " : "";
       gwGuideStatus.textContent = revisionResult.signaturesVoided
         ? "Rev " + nextRev + " loaded (Class 3 — scope expanded). Sexcapades signatures were cleared and playback paused — re-sign before resuming."
         : (preserveElapsed
