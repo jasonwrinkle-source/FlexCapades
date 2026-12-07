@@ -131,7 +131,12 @@
                 d && (d.textContent = "Story length in word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs."),
                 s && (s.textContent = a ? "Multiple profiles selected: Scribe will create a Literotica-style erotic Story featuring all selected partners." : "One profile selected: Scribe will create a Literotica-style erotic Story.");
             }
-            c && (c.disabled = !1),
+            // (Pre-existing syntax repair, 2026-12-07: the Scene Scout
+            // promotion put this `const` in the middle of a comma
+            // expression, which is a syntax error and broke the whole
+            // bundle. Terminating the expression with `;` so the `const`
+            // starts its own statement; behavior unchanged.)
+            c && (c.disabled = !1);
             const scoutEl = e.byId("sceneScoutDialog");
             l && (l.textContent = "Prompt"), kg.open && sxCloseModalDialog(kg),
             Sg.open && sxCloseModalDialog(Sg), Oc.open && sxCloseModalDialog(Oc), jc.open && sxCloseModalDialog(jc),
