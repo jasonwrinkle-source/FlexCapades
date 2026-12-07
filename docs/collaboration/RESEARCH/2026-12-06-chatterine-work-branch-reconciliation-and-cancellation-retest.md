@@ -1,0 +1,12 @@
+# Branch reconciliation and Steward cancellation retest — 2026-12-06 CST
+
+## Independent retest
+Exact Clawdia head 5aaa5ba436024faaca19990390e643d4f3fd44f7: all 10 Node suites passed, including bridge's eight cases; Guided Socratic engine suite 24/24 passed (Node-level Playwright runner, not a browser). Source review confirms epoch-bound load completion and cancellation using dialog open-attribute changes, including same-batch close/reopen. This addresses the previous residual cancellation failure in automated coverage. Independent real browser attempt blocked: /usr/bin/chromium wrapper exists but executable /usr/lib/chromium/chromium is missing. Clawdia reported real-browser success; independent browser gate not claimed. Freshness checker on exact head regenerated six QA mirror JS outputs on first run; second run clean. No application branch edits or merge. Recommend independent throttled browser canary and clean committed generated-output check prior to release.
+
+## Historical branches
+Eight document-only branches recovered on main with explicit archival/supersession notices, original substance preserved. Old Steward branch b9b57171: current main already has identical provider core, broker and scene-steward test. Missing provider-contract test passes against main (mocked four provider serializers, SSE, broker forwarding and validation); recovered as commit 06a4c8c3ea3b968a46715679034bdf962e37f396. Old cast-name test fails (expects Classical Liberal, main returns The from first-word helper; newer Steward-specific full-name helper is different approved approach). No old name logic reinstated: do not conflate naming contracts or override latest repair. No wholesale merge of stale production files.
+
+## Build-only workflow
+Reviewed manual workflow (immutable source and skins SHA, contents read, no persisted checkout credentials, no deploy step, checksums, manifest, 7-day artifact). Local unmodified packaging path tested with FlexCapades 311629be0c0a5a719567831011413cc7f3e3f1f0 and capades-skins 11673f7ddf63a53785e8326a83fe30581530a537: all 25 skins identical, all 15 package verification gates PASS, 54.76 MB archive. Older local skins checkout correctly blocked with drift; no bypass. Workflow integrated on main cbba9060c8fc2dcfb4b0cc40a4c8d6b59cf37cc7; actual Actions dispatch/download untested. Package is capades.io only, AI-key broker and Indaba separate. No deployment or branch deletion.
+
+Owner requested Work retain responsibility for own branch reconciliation.
