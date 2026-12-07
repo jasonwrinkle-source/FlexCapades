@@ -418,7 +418,11 @@
             return gt[e] && Object.keys(gt[e]).length && (t.loaderState = gt[e]), t;
         }
         function sxIsProfilePayload(e) {
-            return e && "sexcapades" === e.app && (16 === e.version || 17 === e.version) && e.ratings && "object" == typeof e.ratings;
+            // App-identifier migration (2026-12-07, owner-ordered): the
+            // profile payload `app` moved from "sexcapades" to "capades".
+            // Accept both so old profiles keep loading; new exports write
+            // "capades". Version stays 16 or 17, ratings object required.
+            return e && ("sexcapades" === e.app || "capades" === e.app) && (16 === e.version || 17 === e.version) && e.ratings && "object" == typeof e.ratings;
         }
         e.byId("outlinePayoffStory") && e.byId("outlinePayoffStory").addEventListener("click", () => {
             const e = as;

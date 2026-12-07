@@ -2911,13 +2911,13 @@ yx = Object.freeze({
                 }(String(t || "")); else if ("json" === n) try {
                     i = JSON.parse(String(t || ""));
                 } catch (e) {
-                    throw new Error("This JSON file does not contain readable Sexcapades profile data.");
+                    throw new Error("This JSON file does not contain readable Capades profile data.");
                 } else if ("pdf" === n) try {
                     i = JSON.parse(function(e) {
                         const t = new TextDecoder("latin1").decode(e), i = t.indexOf("sexcapades-profile:");
-                        if (i < 0) throw new Error("This PDF does not contain Sexcapades profile data.");
+                        if (i < 0) throw new Error("This PDF does not contain Capades profile data.");
                         const a = t.slice(i + 19).match(/^([A-Za-z0-9+/=]+)/);
-                        if (!a) throw new Error("This PDF does not contain Sexcapades profile data.");
+                        if (!a) throw new Error("This PDF does not contain Capades profile data.");
                         return decodeURIComponent(escape(atob(a[1])));
                     }(t));
                 } catch (e) {
@@ -2925,7 +2925,7 @@ yx = Object.freeze({
                     throw new Error("The embedded PDF profile data is not readable.");
                 } else {
                     if ("png" === n) return async function(e) {
-                        if (![ 137, 80, 78, 71, 13, 10, 26, 10 ].every((t, n) => e[n] === t)) throw new Error("This PNG does not contain Sexcapades profile data.");
+                        if (![ 137, 80, 78, 71, 13, 10, 26, 10 ].every((t, n) => e[n] === t)) throw new Error("This PNG does not contain Capades profile data.");
                         let t = 8, n = null, i = "", sxSawIend = !1, sxSexSeen = !1;
                         for (;t + 12 <= e.length; ) {
                             const a = new DataView(e.buffer, e.byteOffset + t, 4).getUint32(0), r = t + 12 + a;
@@ -2970,7 +2970,7 @@ yx = Object.freeze({
                         // before IEND is truncated, not restored: the
                         // old loop returned the payload in that case.
                         if (!sxSawIend) throw new Error("The PNG profile data is incomplete.");
-                        if (!n) throw new Error("This PNG does not contain Sexcapades profile data.");
+                        if (!n) throw new Error("This PNG does not contain Capades profile data.");
                         return {
                             payload: n,
                             vcard: i
@@ -2992,17 +2992,17 @@ yx = Object.freeze({
                                 throw new Error("Unsupported profile-data QR format.");
                             }(String(e || "")));
                         } catch (e) {
-                            throw new Error("That QR code does not contain readable Sexcapades profile data.");
+                            throw new Error("That QR code does not contain readable Capades profile data.");
                         }
-                        if (t && "sexcapades" === t.a && 7 === t.v) return sxDecodeQrProfile(t, cu);
-                        if (t && "sexcapades" === t.a && 6 === t.v) return sxDecodeQrProfile(t, uu);
-                        if (t && "sexcapades" === t.a && (5 === t.v || 4 === t.v)) return sxRewriteLegacySlugs(sxDecodeQrProfile(t, pu));
+                        if (t && ("sexcapades" === t.a || "capades" === t.a) && 7 === t.v) return sxDecodeQrProfile(t, cu);
+                        if (t && ("sexcapades" === t.a || "capades" === t.a) && 6 === t.v) return sxDecodeQrProfile(t, uu);
+                        if (t && ("sexcapades" === t.a || "capades" === t.a) && (5 === t.v || 4 === t.v)) return sxRewriteLegacySlugs(sxDecodeQrProfile(t, pu));
                         if (sxIsProfilePayload(t)) return t;
-                        throw new Error("That QR code does not contain current Sexcapades profile data.");
+                        throw new Error("That QR code does not contain current Capades profile data.");
                     }(String(t || "")).then(e => this.validate("profile", e));
                     if ("share-link" === n) i = function(e) {
                         const t = sxDecodeBase64Url(e), n = new DataView(t.buffer, t.byteOffset, t.byteLength);
-                        if (t.length < 9 || 83 !== t[0] || 88 !== t[1] || 1 !== t[2]) throw new Error("This is not a readable Sexcapades share link.");
+                        if (t.length < 9 || 83 !== t[0] || 88 !== t[1] || 1 !== t[2]) throw new Error("This is not a readable Capades share link.");
                         if (n.getUint32(3) !== yu) throw new Error("This share link uses a different topic-map version.");
                         const i = t[7], a = t[8], r = 9 + i;
                         if (r + 3 * a !== t.length) throw new Error("This share link is incomplete.");
@@ -3016,7 +3016,7 @@ yx = Object.freeze({
                             4 & d && (l[u] = !0), 8 & d && (c[u] = !0);
                         }
                         return {
-                            app: "sexcapades",
+                            app: "capades",
                             version: 16,
                             profileName: (new TextDecoder).decode(t.slice(9, r)).trim() || "Shared hypermap",
                             ratings: o,
@@ -3051,14 +3051,14 @@ yx = Object.freeze({
                     }), t;
                 }
                 if ("compact" === e) {
-                    if (!t || "sexcapades" !== t.a || 7 !== t.v || !Array.isArray(t.r)) throw new Error("The compact profile data is not valid.");
+                    if (!t || ("sexcapades" !== t.a && "capades" !== t.a) || 7 !== t.v || !Array.isArray(t.r)) throw new Error("The compact profile data is not valid.");
                     return t;
                 }
-                if ("shared" === e && t && "sexcapades-share" === t.app) {
-                    if (1 !== t.version || !Array.isArray(t.profiles) || !t.profiles.length) throw new Error("This Sexcapades share bundle is incomplete.");
+                if ("shared" === e && t && ("sexcapades-share" === t.app || "capades-share" === t.app)) {
+                    if (1 !== t.version || !Array.isArray(t.profiles) || !t.profiles.length) throw new Error("This Capades share bundle is incomplete.");
                     return t.profiles = t.profiles.map(e => this.validate("profile", e)), t;
                 }
-                if (sxRewriteLegacySlugs(t), !sxIsProfilePayload(t)) throw new Error("This is not a valid current Sexcapades profile.");
+                if (sxRewriteLegacySlugs(t), !sxIsProfilePayload(t)) throw new Error("This is not a valid current Capades profile.");
                 if (!("string" == typeof t.profileName ? t.profileName : "").trim()) throw new Error("This profile file does not include a profile name.");
                 sxCheckSkinCompatibility(t);
                 return t;
@@ -3190,7 +3190,7 @@ yx = Object.freeze({
                     return n;
                 }(this.validate("converter", t), n) : "shared" === sxKind ? function(e, sxOpts = {}) {
                     const t = an && sxListLiveSelections().length >= 2, n = t ? sxListLiveSelections() : [];
-                    if (e && "sexcapades-share" === e.app && 1 === e.version && Array.isArray(e.profiles) && e.profiles.length) {
+                    if (e && ("sexcapades-share" === e.app || "capades-share" === e.app) && 1 === e.version && Array.isArray(e.profiles) && e.profiles.length) {
                         if (e.profiles.some(profile=>profile?.blind === true)) throw new Error("Reveal profiles require individual import into an agreed encounter; no profiles were imported.");
                         const i = e.profiles.map(e => yx.merge("profile", e, Object.assign({}, sxOpts, {
                             quiet: !0,
@@ -3229,7 +3229,7 @@ yx = Object.freeze({
                         const idk = k => ("undefined" != typeof Vw && Vw[k]) ? Vw[k] : k;
                         const veilAllowed = "function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(pid, t) : t;
                         const a = id => !veilAllowed || veilAllowed.has(idk(id)), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => hu.has(e) ? hu.get(e) : cu.length + s.get(e), c = e => Number.isFinite(Number(e)) ? Math.round(Number(e)) : null, d = Object.entries(vt[e] || {}).filter(([e, t]) => !isCatId(e) && a(e) && t && Number.isInteger(l(e)) && (Number.isFinite(Number(t.give)) || Number.isFinite(Number(t.receive)))).map(([e, t]) => [ l(e), c(t.give), c(t.receive) ]), u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.entries(tt[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e)) && sxIsNoteShared(pid, e)).map(([e, t]) => [ l(e), Array.isArray(t) ? t.join(" ") : String(t || "") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
-                            a: "sexcapades",
+                            a: "capades",
                             v: 7,
                             n: n ? wt[e] || "Profile" : "Shared profile",
                             r: d

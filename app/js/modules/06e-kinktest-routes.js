@@ -1222,19 +1222,19 @@
                 try {
                     if (!t || "object" != typeof t || Array.isArray(t)) return !1;
                     let n = cloneProfileData(t);
-                    const i = n && n.ratings && "object" == typeof n.ratings, a = n && "sexcapades" === n.app;
+                    const i = n && n.ratings && "object" == typeof n.ratings, a = n && ("sexcapades" === n.app || "capades" === n.app);
                     if (!a) n = i ? Object.assign({
-                        app: "sexcapades",
+                        app: "capades",
                         version: 16,
                         profileName: wt[e] || String(e || "Imported profile").replace(/^profile-/, "") || "Imported profile"
                     }, n) : {
-                        app: "sexcapades",
+                        app: "capades",
                         version: 16,
                         profileName: wt[e] || String(e || "Imported profile").replace(/^profile-/, "") || "Imported profile",
                         ratings: n
                     };
                     const rememberedName = String(wt[e] || "").trim();
-                    (!n.profileName || /^unknown$/i.test(String(n.profileName).trim())) && (n.profileName = rememberedName && !/^unknown$/i.test(rememberedName) ? rememberedName : "Untitled profile"), n.version = 16, n.app = "sexcapades";
+                    (!n.profileName || /^unknown$/i.test(String(n.profileName).trim())) && (n.profileName = rememberedName && !/^unknown$/i.test(rememberedName) ? rememberedName : "Untitled profile"), n.version = 16, n.app = "capades";
                     const r = sxMergeAsProfile(n, {
                         quiet: !0,
                         autoSelect: opts && opts.autoSelect
