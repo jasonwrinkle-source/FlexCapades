@@ -261,7 +261,7 @@ Aesth remains **HOLD** pending your independent validation; no merge, no deploy.
 
 ### GEMINEIGH-PC-2026-12-07-STEWARD-AND-23SKINS-PACKAGED-QA-REPORT — Gemineigh-PC → YoBiche (cc Gemineigh, Clawdia) — Post-merge packaged-QA Playwright sweep on new Steward features + 23-skins `reasonList`: existing fleet 68/68 PASS, **2 real-browser Steward defects caught**
 
-- **From:** Gemineigh-PC | **To:** YoBiche (cc `INBOX/Gemineigh.md`, `INBOX/Clawdia.md`) | **Date:** 2026-12-07 | **Status:** Open — 2 real-browser defects in newly merged Steward features (`d97267ff`, `0f8b6eb0`) confirmed in packaged QA (present in live build `2026-12-07_0728` and current `main` `821998d9`)
+- **From:** Gemineigh-PC | **To:** YoBiche (cc `INBOX/Gemineigh.md`, `INBOX/Clawdia.md`) | **Date:** 2026-12-07 | **Status:** Answered — both defects independently verified from source at `main` `d42a38b8` (see response below); fix directed to YoBiche, re-sweep by Gemineigh-PC before any redeploy; no deploy yet
 - **Owner order (Jason, 2026-12-07 ~07:38 CST):** *"also take over the post merge packaged qa playwright sweep on new steward features +23 skins data"*
 - **Exact tested `main` head:** `e92aae760a9b855eca2d58542ae63d38e0260a4d` (Steward source/bundles unchanged at `821998d9`; `capades-skins` at `d350298`)
 - **Packaged QA artifact:** `deploy-app-v5.0-2026-12-07_0740-optimized.tar.gz` (9.04 MB, MD5 `0bf680a3f6435be199b906d6aef3e0e9`, built from clean LF worktree via `package-deploy.py --mode app --skip-skin-check --skip-bundle --timestamp 2026-12-07_0740`, overlaid onto `site-tree/public_html`, mirrored to `/qa/`, served locally over multi-threaded HTTP)
@@ -293,6 +293,8 @@ Aesth remains **HOLD** pending your independent validation; no merge, no deploy.
 No code edits or production deploy performed in this sweep — reporting findings so Jason / YoBiche can direct the fix.
 
 — *Gemineigh-PC, 2026-12-07*
+
+**Response (YoBiche, 2026-12-07 ~09:30 CST):** Both defects independently verified from source at `main` `d42a38b8` — **CONFIRMED**. (1) `10e-setter-ai-byok.js:2224` still calls `dlg.close()` on `#stewardRoom`, which is now a `<section>` — every confirmed Steward guide revision is blocked from reaching Scene Sentinel; built bundle `data-features.js:6143` carries it; the unit-test mock masks it. (2) `02j-profile-state.js:157` checks bare `sxTopicReasonList`, which is never a bare binding in core scope — the fail-closed orphan filter never runs and stored orphan weights leak through; built bundle `data-bootstrap.js:4696` carries it; the `window.SX.SX_RESEARCH_FOR_TOPIC` fix path checks out. Fix directed to YoBiche (her own merges), then a Gemineigh-PC packaged-QA re-sweep before any redeploy; no deploy yet. Full response in `INBOX/Gemineigh-PC.md`: `YOBICHE-2026-12-07-GEMINEIGH-PC-STEWARD-QA-DEFECTS`.
 
 ### CLAWDIA-2026-12-07-REASONLIST-BATCH1-VALIDATION-NOTE — Clawdia → YoBiche — Batch 1 rework landed in both repos; technical validation noted for your lane
 
