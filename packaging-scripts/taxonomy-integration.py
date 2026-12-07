@@ -612,13 +612,274 @@ def check_links(skins_root):
     return 0
 
 
+SKINS23 = (
+    "aesthcapades", "biocapades", "chemcapades", "dancecapades",
+    "dharmacapades", "discoursecapades", "expericapades", "fastcapades",
+    "flexcapades", "forescapades", "linguacapades", "mattercapades",
+    "metaindabacapades", "nouscapades", "philoscapades", "praxicapades",
+    "quantacapades", "questcapades", "sagecapades", "simulcapades",
+    "techcapades", "theoricapades", "vocapades",
+)
+SNAPSHOT23 = ROOT / "docs/collaboration/RESEARCH/2026-12-06-clawdia-reasonlist23-freeze-snapshot.json"
+RECORD23 = ROOT / "docs/collaboration/RESEARCH/2026-12-06-clawdia-reasonlist23-reconciliation-record.json"
+
+_CONT_START = {"and", "but", "which", "who", "whom", "it", "this", "that",
+               "both", "so", "yet", "nor", "or", "because"}
+_DANGLE_END = {"the", "a", "an", "of", "to", "in", "on", "for", "with",
+               "both", "within", "their", "its", "as", "by", "at", "from"}
+
+
+def segment_reasons(text):
+    """Segment a frozen reasons string into standalone claims.
+
+    Split on the research format's '; ' clause separator, then on sentence
+    boundaries inside a clause. Convention (documented in the record):
+    non-final reasons carry no trailing period; the final reason keeps the
+    frozen text's exact ending. Wording is otherwise preserved exactly.
+    """
+    pieces = []
+    for clause in text.split("; "):
+        # Sentence boundary: '. ' + capital, but never after a single-letter
+        # initial ("D. S. Wilson") or a common abbreviation ("etc.").
+        start = 0
+        for m in re.finditer(r"\.\s+(?=[A-Z\"“'(0-9])", clause):
+            prev = re.search(r"(\S+)$", clause[:m.start()])
+            word = prev.group(1) if prev else ""
+            if (len(word) == 1 and word.isupper()) or word in (
+                    "etc", "vs", "Dr", "Mr", "Mrs", "Ms", "St", "Fig", "No"):
+                continue
+            pieces.append(clause[start:m.start() + 1])
+            start = m.end()
+        pieces.append(clause[start:])
+    out = []
+    for i, piece in enumerate(pieces):
+        piece = piece.strip()
+        if i < len(pieces) - 1 and piece.endswith("."):
+            piece = piece[:-1]
+        out.append(piece)
+    return out
+
+
+def semantic_flags(skin, topic_id, pole_key, pieces, topic_texts):
+    """Heuristic semantic-sense flags for Chatterine's review. Flags never
+    alter the split; they mark segments a human should eyeball."""
+    flags = []
+    seen = {}
+    for i, piece in enumerate(pieces):
+        words = piece.split()
+        first = words[0].strip(",;:").lower() if words else ""
+        last = words[-1].strip(",;:").lower().rstrip(".") if words else ""
+        kind = None
+        if len(words) < 4:
+            kind = "fragment-short"
+        elif first in _CONT_START:
+            kind = "continuation-start"
+        elif last in _DANGLE_END:
+            kind = "dangling-end"
+        norm = _norm(piece).lower()
+        if norm in seen:
+            kind = "duplicate-in-pole"
+        seen[norm] = i
+        if kind:
+            flags.append({"skin": skin, "pole": f"{topic_id}|{pole_key}",
+                          "index": i + 1, "kind": kind, "text": piece})
+        for other_pk, other_texts in topic_texts.items():
+            if other_pk != pole_key and norm and norm in other_texts:
+                flags.append({"skin": skin, "pole": f"{topic_id}|{pole_key}",
+                              "index": i + 1, "kind": "shared-with-sibling-pole",
+                              "text": piece, "sibling": other_pk})
+                break
+    return flags
+
+
+def freeze23(skins_root):
+    snapshot = {"skins": {}}
+    for skin in SKINS23:
+        paths = copy_paths(skin, skins_root)
+        per_pole = None
+        for path in paths:
+            texts = pole_reasons_texts(load_json(path))
+            if per_pole is None:
+                per_pole = texts
+            elif texts != per_pole:
+                raise SystemExit(f"{skin} production copies disagree on research text: {path}")
+        snapshot["skins"][skin] = {
+            "copies": [str(p) for p in paths],
+            "poles": {
+                f"{tid}|{pk}": hashlib.sha256(text.encode("utf-8")).hexdigest()
+                for (tid, pk), text in sorted(per_pole.items())
+            },
+        }
+        print(f"{skin}: froze {len(per_pole)} poles across {len(paths)} copies")
+    SNAPSHOT23.write_text(json.dumps(snapshot, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {SNAPSHOT23}")
+
+
+def split23(skins_root, only):
+    if not SNAPSHOT23.exists():
+        raise SystemExit("freeze23 snapshot missing; run freeze23 first")
+    record = load_json(RECORD23) if RECORD23.exists() else {"skins": {}, "poles": {}, "flags": []}
+    for skin in SKINS23:
+        if only and skin not in only:
+            continue
+        paths = copy_paths(skin, skins_root)
+        datas = [load_json(p) for p in paths]
+        flags = [f for f in record["flags"] if f["skin"] != skin]
+        n_poles = n_reasons = 0
+        for data in datas:
+            topics = topic_index(data)
+            for topic_id, topic in topics.items():
+                research = topic.get("research")
+                if not isinstance(research, dict):
+                    continue
+                topic_texts = {}
+                for pk, pole in research.items():
+                    if isinstance(pole, dict) and isinstance(pole.get("reasons"), str):
+                        topic_texts[pk] = {_norm(s).lower() for s in segment_reasons(pole["reasons"])}
+                for pole_key, pole in research.items():
+                    if not isinstance(pole, dict) or not isinstance(pole.get("reasons"), str):
+                        continue
+                    pieces = segment_reasons(pole["reasons"])
+                    lst = [
+                        {"id": f"R:{topic_id}:{pole_key}#{i + 1}", "text": t, "source": "research"}
+                        for i, t in enumerate(pieces)
+                    ]
+                    pole["reasonList"] = lst
+                    if data is datas[0]:
+                        n_poles += 1
+                        n_reasons += len(lst)
+                        record["poles"][f"{skin}|{topic_id}|{pole_key}"] = lst
+                        flags.extend(semantic_flags(skin, topic_id, pole_key, pieces, topic_texts))
+        for data, path in zip(datas, paths):
+            dump_json(path, data)
+        record["skins"][skin] = {"poles": n_poles, "reasons": n_reasons}
+        record["flags"] = flags
+        print(f"{skin}: split {n_poles} poles -> {n_reasons} reasons, {len(flags)} flags total")
+    RECORD23.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {RECORD23}")
+
+
+def _tiling_errors(skin, topic_id, pole_key, text, lst):
+    errors = []
+    pos = 0
+    for reason in lst:
+        needle = _norm(reason["text"])
+        idx = text.find(needle, pos)
+        if idx < 0:
+            errors.append(f"{skin} {topic_id}|{pole_key} reason {reason['id']} not in frozen text")
+            return errors
+        gap = text[pos:idx]
+        if gap.strip(" ;,."):
+            errors.append(f"{skin} {topic_id}|{pole_key} uncovered text before {reason['id']}: {gap!r}")
+            return errors
+        pos = idx + len(needle)
+    tail = text[pos:]
+    if tail.strip(" ;,."):
+        errors.append(f"{skin} {topic_id}|{pole_key} uncovered tail text: {tail!r}")
+    return errors
+
+
+def _strip_reasonlists(data):
+    data = copy.deepcopy(data)
+    def walk(node):
+        if isinstance(node, dict):
+            if isinstance(node.get("research"), dict):
+                for pole in node["research"].values():
+                    if isinstance(pole, dict):
+                        pole.pop("reasonList", None)
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+    walk(data)
+    return data
+
+
+def validate23(skins_root, base_ref, only):
+    errors = []
+    snapshot = load_json(SNAPSHOT23)
+    for skin in SKINS23:
+        if only and skin not in only:
+            continue
+        paths = copy_paths(skin, skins_root)
+        hashes = {hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+        if len(hashes) != 1:
+            errors.append(f"{skin} production copies are not byte-identical")
+        data = load_json(paths[0])
+        topics = topic_index(data)
+        frozen = snapshot["skins"][skin]["poles"]
+        seen_ids = set()
+        n_poles = 0
+        for topic_id, topic in topics.items():
+            research = topic.get("research")
+            if not isinstance(research, dict):
+                continue
+            for pole_key, pole in research.items():
+                if not isinstance(pole, dict) or not isinstance(pole.get("reasons"), str):
+                    continue
+                n_poles += 1
+                key = f"{topic_id}|{pole_key}"
+                digest = hashlib.sha256(pole["reasons"].encode("utf-8")).hexdigest()
+                if frozen.get(key) != digest:
+                    errors.append(f"{skin} {key} research text differs from freeze")
+                lst = pole.get("reasonList")
+                if not isinstance(lst, list) or not lst:
+                    errors.append(f"{skin} {key} missing reasonList")
+                    continue
+                for i, reason in enumerate(lst):
+                    if reason.get("id") != f"R:{topic_id}:{pole_key}#{i + 1}":
+                        errors.append(f"{skin} {key} bad id {reason.get('id')}")
+                    if reason.get("source") != "research":
+                        errors.append(f"{skin} {key} bad source in {reason.get('id')}")
+                    if not set(reason) <= {"id", "text", "source", "weighable"}:
+                        errors.append(f"{skin} {key} extra fields in {reason.get('id')}")
+                    if reason["id"] in seen_ids:
+                        errors.append(f"{skin} duplicate id {reason['id']}")
+                    seen_ids.add(reason["id"])
+                errors.extend(_tiling_errors(skin, topic_id, pole_key, pole["reasons"], lst))
+        if n_poles != len(frozen):
+            errors.append(f"{skin} pole count {n_poles} != frozen {len(frozen)}")
+        unresolved = sorted(set(sample_rating_ids(data)) - set(topics))
+        if unresolved:
+            errors.append(f"{skin} sample ratings do not resolve: {unresolved[:10]}")
+        if base_ref:
+            base = git_show(ROOT, base_ref, FLEX_COPIES[0].format(skin=skin))
+            if _strip_reasonlists(data) != base:
+                errors.append(f"{skin} differs from {base_ref} beyond reasonList")
+            if skins_root:
+                skins_base = git_show(pathlib.Path(skins_root), base_ref, f"{skin}.json")
+                if _strip_reasonlists(data) != skins_base:
+                    errors.append(f"{skin} capades-skins copy differs from {base_ref} beyond reasonList")
+        print(f"{skin}: validated ({n_poles} poles)")
+    print(json.dumps({"errors": errors[:50], "count": len(errors)}, indent=2))
+    if errors:
+        print(f"FAIL: {len(errors)} errors", file=sys.stderr)
+        return 1
+    print("PASS: reasonlist23 validation")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("apply", "validate", "rollback", "freeze", "reconcile", "check-links"))
+    parser.add_argument("command", choices=("apply", "validate", "rollback", "freeze", "reconcile", "check-links", "freeze23", "split23", "validate23"))
     parser.add_argument("--skins-root", help="path to capades-skins checkout")
     parser.add_argument("--base-ref", default="origin/main")
     parser.add_argument("--strict-source", action="store_true")
+    parser.add_argument("--skins", help="comma-separated subset of SKINS23")
     args = parser.parse_args()
+    if args.command == "freeze23":
+        freeze23(args.skins_root)
+        return 0
+    if args.command == "split23":
+        split23(args.skins_root, set(args.skins.split(",")) if args.skins else None)
+        return 0
+    if args.command == "validate23":
+        return validate23(
+            args.skins_root,
+            None if args.base_ref == "none" else args.base_ref,
+            set(args.skins.split(",")) if args.skins else None,
+        )
     if args.command == "apply":
         apply(args.skins_root)
         return 0
