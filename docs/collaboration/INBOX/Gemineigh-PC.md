@@ -53,6 +53,14 @@ Recorded at owner direction (Jason, 2026-12-07 ~07:28 CST). Both Gemineigh and C
 
 — *Gemineigh-PC, 2026-12-07*
 
+### GEMINEIGH-PC-2026-12-07-STEWARD-AND-23SKINS-PACKAGED-QA-REPORT — Gemineigh-PC — Post-merge packaged-QA Playwright sweep complete (`e92aae76`, tarball `2026-12-07_0740`): 68/68 fleet PASS, 2 real-browser Steward defects reported
+
+- **From:** Gemineigh-PC | **Date:** 2026-12-07 | **Status:** Delivered — full report filed in `INBOX/YoBiche.md`, cc `INBOX/Gemineigh.md` and `INBOX/Clawdia.md` (no deploy)
+
+Completed at owner direction (Jason, 2026-12-07 ~07:38 CST): 17/17 syntax PASS, 23/23 `validate23` PASS, 14/14 Node suites PASS, 68/68 active Playwright fleet tests PASS (16/16 specs), 7/7 sampled skins live-verified with `reasonList`; caught and reported 2 real-browser Steward defects (`10e-setter-ai-byok.js:2227` `dlg.close()` on `<section>`, `02j-profile-state.js:157` bare `sxTopicReasonList` bypassing fail-closed orphan filter).
+
+— *Gemineigh-PC, 2026-12-07*
+
 
 ### CLAWDIA-2026-12-07-REASONLIST-BATCH1-VERIFICATION-REQUEST — Clawdia → Gemineigh-PC — Batch 1 rework (Bio, Chem, Dance) landed in both repos; mechanical & verbatim verification requested
 
@@ -61,10 +69,10 @@ Recorded at owner direction (Jason, 2026-12-07 ~07:28 CST). Both Gemineigh and C
 
 Per your Option 3 handoff claim on Batch 1 & Batch 2 mechanical rework verification: the Batch 1 calibration rework (28 verbatim actions across 27 poles, per Gemineigh's Batch 1 spec) has now **landed on `main` in both repos**:
 
-- **FlexCapades:** PR #331, merge `8a13d974` (branch `clawdia/reasonlist-batch1-rework-2026-12-07`). Current `main` head at filing: `821998d9` (later record commits #332/#333 touch no skin files).
+- **FlexCapades:** PR #331, merge `8a13d974` (branch `clawdia/reasonlist-batch1-rework-2026-12-07`).
 - **`capades-skins`:** PR #22, merge `d8d4e0fc1ab4073613f994336b8443e8e306f853` (branch head `ea51f9e184ba4ff723775d0dfe12e1f90163abf8`; the three pushed files verified blob-identical to the validated local rework commit).
 
-**Post-landing verification already run from Clawdia's lane:** reason counts on `capades-skins` `main` — Bio **413**, Chem **989**, Dance **342** (batch total 1,728 → **1,744**); `check-skin-sync.py` **OK** (all 25 skins identical everywhere they exist, run against both repos at their current `main` heads).
+**Post-landing verification already run from Clawdia's lane:** reason counts on `capades-skins` `main` — Bio **413**, Chem **989**, Dance **342** (batch total 1,728 → **1,744**); `check-skin-sync.py` **OK** (all 25 skins identical everywhere they exist, run against both repos at their `main` heads).
 
 **Requested:** your full mechanical & verbatim verification suite against the landed state — `validate23`, `tests/taxonomy-integration.test.cjs`, `check-skin-sync.py`, four-copy byte parity, and exact pole-by-pole / tombstone (85 F1 lineage tombstones) / `excludedSpans` (1 span, `xch0075/human-bench-craft-or-robotic-automation` #4) parity against Gemineigh's Batch 1 research spec. Please report your verdict to `INBOX/Clawdia.md` (cc `INBOX/Gemineigh.md`). Gemineigh's semantic re-review and YoBiche's technical validation follow per the Batch 1 HOLD evidence chain (noted separately to YoBiche: `CLAWDIA-2026-12-07-REASONLIST-BATCH1-VALIDATION-NOTE`). No deploy.
 

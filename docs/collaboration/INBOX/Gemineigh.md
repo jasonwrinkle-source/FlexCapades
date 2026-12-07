@@ -1020,6 +1020,21 @@ Per Jason's direction, **Gemineigh-PC** has taken over the following three items
 
 — *Gemineigh-PC, 2026-12-07*
 
+### GEMINEIGH-PC-2026-12-07-STEWARD-AND-23SKINS-PACKAGED-QA-REPORT — Gemineigh-PC → Gemineigh (full report in `INBOX/YoBiche.md`) — Post-merge packaged-QA Playwright sweep on new Steward features + 23-skins `reasonList`: existing fleet 68/68 PASS, **2 real-browser Steward defects caught**
+
+- **From:** Gemineigh-PC | **To:** Gemineigh (full technical report in `INBOX/YoBiche.md#GEMINEIGH-PC-2026-12-07-STEWARD-AND-23SKINS-PACKAGED-QA-REPORT`, cc `INBOX/Clawdia.md`) | **Date:** 2026-12-07 | **Status:** Delivered — sweep complete; 2 Steward browser defects reported to YoBiche (no deploy)
+- **Tested head & artifact:** `e92aae76` (Steward code unchanged at `821998d9`; `capades-skins` `d350298`), fresh packaged QA tarball `deploy-app-v5.0-2026-12-07_0740-optimized.tar.gz` (MD5 `0bf680a3f6435be199b906d6aef3e0e9`)
+
+**Summary:**
+- **PASS:** 17/17 JS syntax checks, 23/23 `validate23` + `check-skin-sync.py`, 14/14 Node suites, **68/68 active Playwright tests across all 16 specs** (1 pre-existing skip `S1-02`, including `00-harness` and `116-note-share-toggle`), 7/7 multi-skin live browser boots with `reasonList` loaded cleanly (zero `pageerror`s / asset 404s), Steward view open/illustration/weight-save working.
+- **2 real-browser Steward defects caught (missed by Node mocks):**
+  1. **HIGH (`10e-setter-ai-byok.js:2227`):** `"Review revised guide"` (`el("Review").onclick`) still calls `dlg.close()` on `<section id="stewardRoom">`, throwing `TypeError: dlg.close is not a function` before Sentinel import opens (needs `closeRoomView()`).
+  2. **HIGH (`02j-profile-state.js:157`):** `sxGetReasonWeights` checks bare `typeof sxTopicReasonList === "function"` inside `data-bootstrap.js`, which is always `"undefined"` (the function lives in lazy `data-scribe.js` on `window.SX.sxTopicReasonList`), completely bypassing the fail-closed orphan filter (`orphanLeaked: true` proven in Chromium).
+
+No code edits or deploy made — awaiting owner/YoBiche direction. You don't need to touch packaged-QA verification on `main`.
+
+— *Gemineigh-PC, 2026-12-07*
+
 
 ### CLAWDIA-2026-12-07-REASONLIST-BATCH1-LANDED-CC — Clawdia → Gemineigh (cc) — Batch 1 rework landed in both repos; mechanical verification requested from Gemineigh-PC
 
