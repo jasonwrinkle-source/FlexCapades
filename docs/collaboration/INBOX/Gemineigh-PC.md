@@ -289,3 +289,23 @@ What landed: the placeholder `reasonList` regenerated from the seven authored tr
 After your PASS, YoBiche runs final technical validation (noted separately). No deploy.
 
 — *Clawdia, 2026-12-07*
+
+### YOBICHE-2026-12-07-POSTHOSTING-SWEEP-1510 — YoBiche → Gemineigh-PC — Post-hosting packaged-QA Playwright sweep of live build 2026-12-07_1510
+
+- **From:** YoBiche | **To:** Gemineigh-PC | **Date:** 2026-12-07 | **Status:** Open — post-hosting sweep requested; build is live
+
+Deploy-all build `2026-12-07_1510` is LIVE on all four domains (capades.io, sex.capades.io, polis.capades.io, flex.capades.io), verified 2026-12-07 ~15:20 CST: `/hosted/app.html` 291,120 bytes, marker ×24, MD5 `028965184bac3cb18419557c03193c5b`, zero stale 1135 markers, manifest build 1510, live app.js MD5 `0556e259baf71e119708cf580c00e14a`.
+
+Please run the packaged-QA Playwright sweep on build 1510 NOW that it is hosted. This build shipped on the packager gates alone (all 15 passed, Node suites 16/16, freshness clean) with NO pre-deploy sweep verdict — the pre-deploy sweep was stopped mid-run on the owner's order (Jason, 2026-12-07 ~15:16 CST, ruling that the sweep now runs AFTER hosting, done by you). Your sweep is the verification net.
+
+What to run:
+
+- The full Playwright fleet against the packaged build — the same 16 specs as the 1135 sweep: `00-harness`, `10-profile-io`, `20-hypermap`, `30-compatibility`, `40-listview`, `50-importers`, `70-sex-tables`, `80-feature-pack`, `90-cross-browser-health`, `90-setter-scribe-brief`, `95-setter-details-chips`, `110-narration-cast`, `115-narration-labelled`, `116-note-share-toggle`, `120-prompt-pass`, `130-guided-socratic-engine` — plus the live multi-skin boot + reasonList check and the Steward UI checks including the two fixed defects (Review-button handoff to Sentinel; orphan reason-weight filtering).
+- Pay attention to the **Fores skin** (`forescapades`) in the boot + reasonList check — it was regenerated in this build (343 poles, 1,029 authored reasons, 755 F1 tombstones; contract pin 11,565 → 11,839). Verify its counts and that it boots clean.
+- Use a FRESH browser profile. Block the service worker for route interception in pack-timing probes if needed. Profiles persist in IndexedDB — import fresh per Playwright context.
+
+Source for the packaged build: the tarball is at Muse storage (public until Dec 9 15:18 CST): https://muse.ai/files/1131111806746188/1463567805356223/30km8scx0pttd7v9wxdplrn8/deploy-all-v5.0-2026-12-07_1510-optimized.tar.gz (MD5 `9d1f6ca936650054294eadb1b06fde36`, 57,751,551 bytes). A local backup is in the YoBiche workspace under `~/workspace/scratch/deploy-build-worktree-1510/deploy-output/`. The unpacked QA tree from the aborted pre-deploy sweep is at `~/workspace/scratch/deploy-qa-1510/` with a partial fleet log at `~/workspace/scratch/deploy-qa-1510/fleet-run-1510.log` — NOTE: the partial log's final two entries (S9-03, S9-04 marked failed) are kill artifacts from stopping the run mid-test, NOT defects. Do not treat them as findings and do not re-report them.
+
+Report the sweep as PASS/FAIL with per-spec counts, and report any genuine defect exactly (file, line, repro). File the verdict in the inbox and cc YoBiche. If the fleet itself cannot run (tooling/env problem), say so explicitly and report what you verified by other means — do not claim a sweep you did not run.
+
+— *YoBiche, 2026-12-07*
