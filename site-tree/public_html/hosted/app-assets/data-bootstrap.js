@@ -38357,7 +38357,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                 const t = r(e[0]);
                 t && (d[t] = [ String(e[1] || "") ], dShared[t] = !0);
             }), {
-                app: "sexcapades",
+                app: "capades",
                 version: 17,
                 profileName: e.n || "QR profile",
                 blind: 1 === e.k,
@@ -38428,8 +38428,11 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             }), e.restore();
         }
         function sxShareEnvelope(e, t, n = {}) {
+            // App-identifier migration (2026-12-07): share bundles now
+            // write "capades-share"; readers accept both "capades-share"
+            // and the legacy "sexcapades-share" so old bundles keep loading.
             return Object.assign({
-                app: "sexcapades-share",
+                app: "capades-share",
                 appUrl: lu,
                 version: 1,
                 kind: e,
@@ -38629,7 +38632,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                 "favorite" === i && h.push(t), "limit" === i && g.push(t), s[t] && m.push(t), l[t] && f.push(t), 
                 (typeof sxAverageKnownPoles === "function" ? sxAverageKnownPoles(t, e) : null) !== null ? (sxAverageKnownPoles(t, e) > 35 ? u.push(t) : sxAverageKnownPoles(t, e) >= 0 && p.push(t)) : (n.giveKnown && n.give > 35 || n.receiveKnown && n.receive > 35 ? u.push(t) : (n.giveKnown && n.give >= 0 || n.receiveKnown && n.receive >= 0) && p.push(t));
             }), {
-                app: "sexcapades",
+                app: "capades",
                 version: 17,
                 profileName: n || wt[e] || "Profile",
                 profileUuid: profileUuids[e] || (profileUuids[e] = makeProfileUuid()),
@@ -45530,7 +45533,11 @@ var jw = e.byId("outlinePayoffDialog");
             return gt[e] && Object.keys(gt[e]).length && (t.loaderState = gt[e]), t;
         }
         function sxIsProfilePayload(e) {
-            return e && "sexcapades" === e.app && (16 === e.version || 17 === e.version) && e.ratings && "object" == typeof e.ratings;
+            // App-identifier migration (2026-12-07, owner-ordered): the
+            // profile payload `app` moved from "sexcapades" to "capades".
+            // Accept both so old profiles keep loading; new exports write
+            // "capades". Version stays 16 or 17, ratings object required.
+            return e && ("sexcapades" === e.app || "capades" === e.app) && (16 === e.version || 17 === e.version) && e.ratings && "object" == typeof e.ratings;
         }
         e.byId("outlinePayoffStory") && e.byId("outlinePayoffStory").addEventListener("click", () => {
             const e = as;
@@ -47221,19 +47228,19 @@ var yS = Boolean(sxListRouteHash()), bS = Boolean(sxMapRouteHash()), vS = Boolea
                 try {
                     if (!t || "object" != typeof t || Array.isArray(t)) return !1;
                     let n = cloneProfileData(t);
-                    const i = n && n.ratings && "object" == typeof n.ratings, a = n && "sexcapades" === n.app;
+                    const i = n && n.ratings && "object" == typeof n.ratings, a = n && ("sexcapades" === n.app || "capades" === n.app);
                     if (!a) n = i ? Object.assign({
-                        app: "sexcapades",
+                        app: "capades",
                         version: 16,
                         profileName: wt[e] || String(e || "Imported profile").replace(/^profile-/, "") || "Imported profile"
                     }, n) : {
-                        app: "sexcapades",
+                        app: "capades",
                         version: 16,
                         profileName: wt[e] || String(e || "Imported profile").replace(/^profile-/, "") || "Imported profile",
                         ratings: n
                     };
                     const rememberedName = String(wt[e] || "").trim();
-                    (!n.profileName || /^unknown$/i.test(String(n.profileName).trim())) && (n.profileName = rememberedName && !/^unknown$/i.test(rememberedName) ? rememberedName : "Untitled profile"), n.version = 16, n.app = "sexcapades";
+                    (!n.profileName || /^unknown$/i.test(String(n.profileName).trim())) && (n.profileName = rememberedName && !/^unknown$/i.test(rememberedName) ? rememberedName : "Untitled profile"), n.version = 16, n.app = "capades";
                     const r = sxMergeAsProfile(n, {
                         quiet: !0,
                         autoSelect: opts && opts.autoSelect

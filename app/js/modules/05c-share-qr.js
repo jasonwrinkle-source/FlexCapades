@@ -308,7 +308,7 @@
                 const t = r(e[0]);
                 t && (d[t] = [ String(e[1] || "") ], dShared[t] = !0);
             }), {
-                app: "sexcapades",
+                app: "capades",
                 version: 17,
                 profileName: e.n || "QR profile",
                 blind: 1 === e.k,
@@ -379,8 +379,11 @@
             }), e.restore();
         }
         function sxShareEnvelope(e, t, n = {}) {
+            // App-identifier migration (2026-12-07): share bundles now
+            // write "capades-share"; readers accept both "capades-share"
+            // and the legacy "sexcapades-share" so old bundles keep loading.
             return Object.assign({
-                app: "sexcapades-share",
+                app: "capades-share",
                 appUrl: lu,
                 version: 1,
                 kind: e,
@@ -580,7 +583,7 @@
                 "favorite" === i && h.push(t), "limit" === i && g.push(t), s[t] && m.push(t), l[t] && f.push(t), 
                 (typeof sxAverageKnownPoles === "function" ? sxAverageKnownPoles(t, e) : null) !== null ? (sxAverageKnownPoles(t, e) > 35 ? u.push(t) : sxAverageKnownPoles(t, e) >= 0 && p.push(t)) : (n.giveKnown && n.give > 35 || n.receiveKnown && n.receive > 35 ? u.push(t) : (n.giveKnown && n.give >= 0 || n.receiveKnown && n.receive >= 0) && p.push(t));
             }), {
-                app: "sexcapades",
+                app: "capades",
                 version: 17,
                 profileName: n || wt[e] || "Profile",
                 profileUuid: profileUuids[e] || (profileUuids[e] = makeProfileUuid()),
