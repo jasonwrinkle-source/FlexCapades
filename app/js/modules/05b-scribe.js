@@ -500,6 +500,8 @@
         let scribeDetailLevel = "balanced";
         let scribeRigor = 4;
         let scribePromptCache = "";
+        let scribeIllustrationText = "";
+        let scribeIllustrationBoundPrompt = null;
         let scribeLengthValue = "5";
         let scribeRequestText = "";
         let scribeOperation = "cross";
@@ -778,6 +780,28 @@
             renderPhaseList("sceneAftercare", u ? [] : f.aftercare, u ? (isDisc ? "Close by drawing the threads together." : "End with a satisfying erotic denouement after the climax.") : "No aftercare preference is recorded. Agree on aftercare before beginning.");
         }
 
+        // Scribe illustration store (2026-12-07, owner-ordered): the talk
+        // the Scribe prepared — either generated in-app via BYOK (sent with
+        // the "Send to Steward" button) or pasted back from an external AI.
+        // It rides to the Steward room as discussion material alongside the
+        // original guide. Binding rule (fail-closed): a bound illustration
+        // is carried only while it still illustrates the current Scribe
+        // prompt; once the prompt changes, the illustration stops riding
+        // instead of going stale. An unbound illustration (direct paste
+        // into the Steward room, no Scribe prompt to bind to) is always
+        // carried while set. The stored text is never destroyed by the
+        // binding check — only the getter withholds it.
+        function sxGetScribeIllustration() {
+            var t = String(scribeIllustrationText || "").trim();
+            if (!t) return "";
+            if (scribeIllustrationBoundPrompt !== null && scribeIllustrationBoundPrompt !== scribePromptCache) return "";
+            return t;
+        }
+        window.__sxSetScribeIllustration = function(text, bindToCurrentPrompt) {
+            scribeIllustrationText = String(text || "").trim();
+            scribeIllustrationBoundPrompt = bindToCurrentPrompt ? scribePromptCache : null;
+        };
+        window.__sxGetScribeIllustration = sxGetScribeIllustration;
         // A Scribe-only Steward room starts from canonical eligible topics,
         // never from generated fiction or imagined participant speech.
         window.SX.sxScribeStewardContext = function() {
@@ -796,6 +820,7 @@
             const lines = topics.map(x => "- " + sxSceneNodeLabel(x.id, ids) + (x.primaryOp ? " (" + x.primaryOp + ")" : ""));
             return {castIds: ids, operation: plan.operation, topicIds: topics.map(x => x.id),
                 guideText: "UNTIMED CONVERSATIONAL SCOPE — not a story guide, not consent to activities.\n" + lines.join("\n"),
+                illustration: sxGetScribeIllustration(),
                 isModeration: sxScribeIsDiscussion(), rev: 1, includeHardExcluded: false, discussionOnly: true};
         };
         function sxBuildScribePrompt(precomputed) {

@@ -97,6 +97,35 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
     });
   }
 
+  // Send to Steward (2026-12-07, owner-ordered): sends the BYOK-generated
+  // illustration straight to the Steward's context, then opens the room.
+  // The illustration is bound to the current Scribe prompt — if the prompt
+  // changes afterwards, it stops riding instead of going stale.
+  var sendToStewardBtn = document.getElementById("scribeSendToStewardBtn");
+  var illustrationPasteEl = document.getElementById("scribeIllustrationPaste");
+  if (illustrationPasteEl) {
+    illustrationPasteEl.addEventListener("input", function() {
+      if (typeof window.__sxSetScribeIllustration === "function") {
+        window.__sxSetScribeIllustration(illustrationPasteEl.value, true);
+      }
+    });
+  }
+  if (sendToStewardBtn) {
+    sendToStewardBtn.addEventListener("click", function() {
+      var text = (storyText ? storyText.value : "").trim();
+      if (!text) {
+        if (storyStatus) storyStatus.textContent = "Generate an illustration first — nothing to send yet.";
+        return;
+      }
+      if (typeof window.__sxSetScribeIllustration === "function") {
+        window.__sxSetScribeIllustration(text, true);
+      }
+      var roomBtn = document.getElementById("scribeOpenStewardRoom");
+      if (roomBtn) roomBtn.click();
+      else if (storyStatus) storyStatus.textContent = "Illustration staged for the Steward room.";
+    });
+  }
+
   if (stopStoryBtn) {
     stopStoryBtn.addEventListener("click", function() {
       if (activeAbortController) {
@@ -104,6 +133,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
         activeAbortController = null;
         if (storyStatus) storyStatus.textContent = "Generation cancelled.";
         if (genStoryBtn) genStoryBtn.disabled = false;
+        if (sendToStewardBtn) sendToStewardBtn.disabled = false;
         stopStoryBtn.hidden = true;
       }
     });
@@ -218,6 +248,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
       if (storyText) storyText.value = "";
       if (storyStatus) storyStatus.textContent = "Connecting to " + prov.toUpperCase() + " (" + model + ")…";
       if (genStoryBtn) genStoryBtn.disabled = true;
+      if (sendToStewardBtn) sendToStewardBtn.disabled = true;
       if (stopStoryBtn) stopStoryBtn.hidden = false;
 
       try {
@@ -328,6 +359,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
       } finally {
         stopwatch.stop();
         if (genStoryBtn) genStoryBtn.disabled = false;
+        if (sendToStewardBtn) sendToStewardBtn.disabled = false;
         if (stopStoryBtn) stopStoryBtn.hidden = true;
         activeAbortController = null;
         scribeSyncGenerateLabel();
