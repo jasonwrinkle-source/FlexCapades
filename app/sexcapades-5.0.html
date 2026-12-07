@@ -606,6 +606,18 @@
 </div>
 </div>
 </section>
+<section aria-labelledby="sceneScoutTitle" class="sx-app-view" hidden="" id="sceneScoutDialog">
+<div class="dialog-head">
+<div><div class="head-title-row"><h2 id="sceneScoutTitle">Scene Scout</h2></div><p class="dialog-profile-list" id="sceneScoutProfiles"></p><p id="sceneScoutSubtitle">Cast builder — evaluate compatible profiles across six roles. Manual selection always possible; nothing is added automatically.</p></div>
+</div>
+<div class="dialog-body">
+<div class="action-row scene-scout-handoff" id="sceneScoutHandoffRow">
+<button class="action-btn" id="sceneScoutToSetter" type="button">Continue to Scene Setter</button>
+<button class="action-btn" id="sceneScoutToScribe" type="button">Continue to Scene Scribe</button>
+<span aria-live="polite" class="copy-status" id="sceneScoutStatus" role="status"></span>
+</div>
+</div>
+</section>
 <section aria-labelledby="negotiationTitle" class="sx-app-view" hidden="" id="negotiationDialog">
 <div class="dialog-head">
 <div><div class="head-title-row"><h2 id="negotiationTitle">Scene Setter</h2></div><p class="dialog-profile-list" id="negotiationProfiles"></p><p id="negotiationSubtitle">Build the agreement first, then take it as a standalone negotiation guide, an AI-ready story guide, or both. A hypermap match is not consent.</p></div>
@@ -2258,6 +2270,7 @@
 <button class="view-nav-item" data-tooltip-name="Scan or Import" data-ui-tooltip="Import a profile from PNG, sync card, or test results." data-view-target="import" role="menuitem" type="button">Scan or Import</button>
 <button aria-checked="false" class="view-nav-item" data-tooltip-name="Hypermap" data-ui-tooltip="The visual hypermap — an interactive map for rating and visualizing your interests, branch by branch." data-view-target="map" role="menuitemradio" type="button">Hypermap</button>
 <button aria-checked="false" class="view-nav-item" data-tooltip-name="Hot List" data-ui-tooltip="Rate topic by topic: all 400+ topics sorted by popularity, with separate give and receive ratings." data-view-target="list" role="menuitemradio" type="button">Hot List</button>
+<button aria-checked="false" class="view-nav-item" id="scoutViewNavItem" data-tooltip-name="Scene Scout" data-ui-tooltip="Cast builder: evaluate compatible profiles across six encounter roles in your authorized Veil scope. Manual selection is always possible." data-view-target="scout" role="menuitemradio" type="button">Scene Scout</button>
 <button aria-checked="false" class="view-nav-item" id="setterViewNavItem" data-tooltip-name="Scene Setter" data-ui-tooltip="Build a binding negotiation checklist and practical story guide for 1 or more partners." data-view-target="setter" role="menuitemradio" type="button">Scene Setter</button>
 <button aria-checked="false" class="view-nav-item" data-tooltip-name="Scene Sentinel" data-ui-tooltip="For during and after a scene: signal your partner, keep check-ins on schedule, and have help one tap away. Everything here is stored only in this browser." data-view-target="safety" role="menuitemradio" type="button">Scene Sentinel</button>
 <button aria-checked="false" class="view-nav-item" data-tooltip-name="Scene Scribe" data-ui-tooltip="Generate an immersive Literotica-style erotic story based on selected partner profiles." data-view-target="scribe" id="scribeViewNavItem" role="menuitemradio" type="button">Scene Scribe</button>

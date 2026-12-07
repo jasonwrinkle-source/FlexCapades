@@ -450,6 +450,8 @@
                 e.byId("setterNegotiationLength") && (e.byId("setterNegotiationLength").value = r.negotiationLength || "1");
                 e.byId("setterNegotiationLengthUnit") && (e.byId("setterNegotiationLengthUnit").value = r.negotiationLengthUnit || "pages");
             }
+            const scoutEl = e.byId("sceneScoutDialog");
+            scoutEl && scoutEl.open && sxCloseModalDialog(scoutEl);
             sxStoreSceneGuide(t, i, mod), e.byId("negotiationDialog").dataset.participants = partKey, e.byId("negotiationDialog").dataset.setterSkinKey = skinKey, sxOpenModalDialog(e.byId("negotiationDialog"));
         }), e.byId("closeOpener").onclick = () => sxCloseModalDialog(ey), e.byId("closeNegotiation") && (e.byId("closeNegotiation").onclick = () => sxCloseModalDialog(ty)),
         ey.addEventListener("click", e => {

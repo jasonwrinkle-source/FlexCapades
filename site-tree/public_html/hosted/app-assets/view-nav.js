@@ -29,6 +29,7 @@ window.SX.sxDialog = (function () {
   var VIEW_IDS = {
     outlineDialog: "list",
     safetyDialog: "safety",
+    sceneScoutDialog: "scout",
     negotiationDialog: "setter",
     scribeChoiceDialog: "scribe",
     scribeDialog: "scribe",
@@ -52,7 +53,7 @@ window.SX.sxDialog = (function () {
   }
   function syncActiveViewAttr() {
     var active = "map";
-    var order = ["negotiationDialog", "scribeChoiceDialog", "scribeDialog", "safetyDialog", "outlineDialog", "stewardRoom"];
+    var order = ["sceneScoutDialog", "negotiationDialog", "scribeChoiceDialog", "scribeDialog", "safetyDialog", "outlineDialog", "stewardRoom"];
     for (var i = 0; i < order.length; i++) {
       var el = document.getElementById(order[i]);
       if (el) {
@@ -146,6 +147,7 @@ window.SX.sxInit(function () {
   var safetyDlg = window.SX.sxDialog.get("safetyDialog");
   var scribeDlg = window.SX.sxDialog.get("scribeDialog");
   var scribeChoiceDlg = window.SX.sxDialog.get("scribeChoiceDialog");
+  var scoutDlg = window.SX.sxDialog.get("sceneScoutDialog");
   var setterDlg = window.SX.sxDialog.get("negotiationDialog");
   var stewardDlg = window.SX.sxDialog.get("stewardRoom");
   var menuBtn = null;
@@ -158,6 +160,7 @@ window.SX.sxInit(function () {
     // available at every profile count, and a map talk is a mode, not
     // a profile count.
     if (typeof window.SX.sxMapTalkIsActive === "function" && window.SX.sxMapTalkIsActive()) return "maptalk";
+    if (scoutDlg && scoutDlg.open) return "scout";
     if (setterDlg && setterDlg.open) return "setter";
     if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) return "scribe";
     if (safetyDlg && safetyDlg.open) return "safety";
@@ -175,6 +178,9 @@ window.SX.sxInit(function () {
     if (scribeDlg && scribeDlg.open) closeDialog(scribeDlg);
     if (scribeChoiceDlg && scribeChoiceDlg.open) closeDialog(scribeChoiceDlg);
   }
+  function closeScout() {
+    if (scoutDlg && scoutDlg.open) closeDialog(scoutDlg);
+  }
   function closeSetter() {
     if (setterDlg && setterDlg.open) closeDialog(setterDlg);
   }
@@ -184,6 +190,7 @@ window.SX.sxInit(function () {
   function goMap() {
     closeMenu();
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
+    closeScout();
     closeScribe();
     closeSetter();
     closeSteward();
@@ -193,6 +200,7 @@ window.SX.sxInit(function () {
   function goList() {
     closeMenu();
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
+    closeScout();
     closeScribe();
     closeSetter();
     closeSteward();
@@ -208,6 +216,7 @@ window.SX.sxInit(function () {
   }
   function goSafety() {
     closeMenu();
+    closeScout();
     closeScribe();
     closeSetter();
     closeSteward();
@@ -411,6 +420,46 @@ window.SX.sxInit(function () {
     } catch (e) { __sxErrLog("map-talk-sentinel-close-watch", e); }
   })();
 
+  /* Scene Scout (owner ruling, 2026-12-07): dedicated cast-builder view
+     (Evaluate stage today; Complete/Build room ahead). Lives in the lazy
+     features pack (10g-cast-builder-evaluate.js), so opening the view
+     awaits __sxLoadFeatures() and mounts the panel inside #sceneScoutDialog
+     with explicit handoffs to Scene Setter and Scene Scribe. */
+  async function goScout() {
+    closeMenu();
+    if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
+    closeScribe();
+    closeSetter();
+    closeSteward();
+    closeListViaRoute();
+    if (scoutDlg) openDialog(scoutDlg);
+    var st = SexcapadesRuntime.DOM.byId("sceneScoutStatus");
+    if (window.__sxLoadFeatures && !document.getElementById("castBuilderEvaluatePanel")) {
+      if (st) st.textContent = "Loading Scene Scout…";
+      try {
+        await window.__sxLoadFeatures();
+        if (window.__sxCastBuilder && typeof window.__sxCastBuilder.mountPanel === "function") {
+          window.__sxCastBuilder.mountPanel();
+        }
+        if (st) st.textContent = "";
+      } catch (err) {
+        if (window.SX.sxErrLog) window.SX.sxErrLog("scout-view-load", err);
+        if (st) st.textContent = "Scene Scout could not be loaded — check your connection, then reopen this view to retry.";
+      }
+    } else if (window.__sxCastBuilder && typeof window.__sxCastBuilder.mountPanel === "function") {
+      window.__sxCastBuilder.mountPanel();
+      if (st) st.textContent = "";
+    }
+    syncBtn();
+  }
+  window.SX.sxOpenScout = goScout;
+  (function bindSceneScoutHandoffs() {
+    var toSetter = SexcapadesRuntime.DOM.byId("sceneScoutToSetter");
+    if (toSetter) toSetter.addEventListener("click", function () { goSetter(); });
+    var toScribe = SexcapadesRuntime.DOM.byId("sceneScoutToScribe");
+    if (toScribe) toScribe.addEventListener("click", function () { goScribe(); });
+  })();
+
   function goSetter() {
     closeMenu();
     // Map Talk (2026-12-07, uniform rule): when a map-talk context
@@ -419,6 +468,7 @@ window.SX.sxInit(function () {
     // it is awaited first (the Option B gate).
     if ((typeof window.SX.sxMapTalkHasContext === "function") ? window.SX.sxMapTalkHasContext() : false) {
       if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
+      closeScout();
       closeScribe();
       closeSteward();
       closeListViaRoute();
@@ -430,6 +480,7 @@ window.SX.sxInit(function () {
       return;
     }
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
+    closeScout();
     closeScribe();
     closeSteward();
     closeListViaRoute();
@@ -446,6 +497,7 @@ window.SX.sxInit(function () {
     // exists, the Scribe IS the map-talk Scribe.
     if ((typeof window.SX.sxMapTalkHasContext === "function") ? window.SX.sxMapTalkHasContext() : false) {
       if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
+      closeScout();
       closeSetter();
       closeSteward();
       closeListViaRoute();
@@ -457,6 +509,7 @@ window.SX.sxInit(function () {
       return;
     }
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
+    closeScout();
     closeSetter();
     closeSteward();
     closeListViaRoute();
@@ -756,6 +809,7 @@ window.SX.sxInit(function () {
     // pack carries both open functions, so it is awaited first (the
     // Option B gate) — a first click must never meet a pack stub.
     mapTalkClosePicker();
+    closeScout();
     try { if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe(); } catch (e) { if (window.SX.sxErrLog) window.SX.sxErrLog("map-talk-scribe-load", e); }
     if (dest === "setter") {
       if (typeof window.SX.sxOpenMapTalkSetter === "function") window.SX.sxOpenMapTalkSetter();
@@ -770,6 +824,7 @@ window.SX.sxInit(function () {
     // entry while a map-talk view was open) — closing the picker is
     // enough then. Otherwise re-open the last view.
     mapTalkClosePicker();
+    closeScout();
     var view = mapTalkResumeView || (window.SX.sxMapTalkContext && window.SX.sxMapTalkContext.lastView) || "scribe";
     if (view === "setter") {
       try { if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe(); } catch (e) {}
@@ -823,6 +878,7 @@ window.SX.sxInit(function () {
   function goImport() {
     closeMenu();
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
+    closeScout();
     closeScribe();
     closeSetter();
     closeSteward();
@@ -937,6 +993,7 @@ window.SX.sxInit(function () {
     var v = it.getAttribute("data-view-target");
     if (v === "map") goMap();
     else if (v === "list") goList();
+    else if (v === "scout") goScout();
     else if (v === "setter") goSetter();
     else if (v === "safety") goSafety();
     else if (v === "scribe") goScribe();
@@ -1011,6 +1068,7 @@ window.SX.sxInit(function () {
   var safetyDlg = SexcapadesRuntime.DOM.byId("safetyDialog");
   var scribeDlg = SexcapadesRuntime.DOM.byId("scribeDialog");
   var scribeChoiceDlg = SexcapadesRuntime.DOM.byId("scribeChoiceDialog");
+  var scoutDlg = SexcapadesRuntime.DOM.byId("sceneScoutDialog");
   var setterDlg = SexcapadesRuntime.DOM.byId("negotiationDialog");
   var stewardDlg = SexcapadesRuntime.DOM.byId("stewardRoom");
   function listLabel() {
@@ -1027,6 +1085,7 @@ window.SX.sxInit(function () {
     // Map Talk (2026-12-07): the header reads "Map Talk" throughout
     // a map talk, whatever view the talk is in.
     if (typeof window.SX.sxMapTalkIsActive === "function" && window.SX.sxMapTalkIsActive()) return "Map Talk";
+    if (scoutDlg && scoutDlg.open) return "Scene Scout";
     if (setterDlg && setterDlg.open) return "Scene Setter";
     if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) return "Scene Scribe";
     if (safetyDlg && safetyDlg.open) return "Scene Sentinel";
@@ -1062,7 +1121,7 @@ window.SX.sxInit(function () {
     } catch (e) { window.SX.sxErrLog("sentinel-message", e); }
   });
   if (window.MutationObserver) {
-    var dlgs = [listDlg, safetyDlg, scribeDlg, scribeChoiceDlg, setterDlg, stewardDlg];
+    var dlgs = [listDlg, safetyDlg, scribeDlg, scribeChoiceDlg, scoutDlg, setterDlg, stewardDlg];
     for (var j = 0; j < dlgs.length; j++) {
       if (dlgs[j]) new MutationObserver(sync).observe(dlgs[j], { attributes: true, attributeFilter: ["open"] });
     }

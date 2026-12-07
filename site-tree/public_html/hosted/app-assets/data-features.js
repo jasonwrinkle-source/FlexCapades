@@ -6007,7 +6007,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     // leave every other view so the room is the one view open.
     function closeOtherViews() {
       if (!window.SX.sxDialog || typeof window.SX.sxDialog.closeById !== "function") return;
-      ["negotiationDialog", "scribeDialog", "scribeChoiceDialog", "safetyDialog", "outlineDialog"].forEach(function(id) {
+      ["sceneScoutDialog", "negotiationDialog", "scribeDialog", "scribeChoiceDialog", "safetyDialog", "outlineDialog"].forEach(function(id) {
         try { window.SX.sxDialog.closeById(id); } catch (_) {}
       });
     }
@@ -7513,22 +7513,25 @@ window.SX.sxInit(function initSceneSetterAi() {
         };
     }
 
-    // --- Panel (mounts inside Scribe's scrollable dialog-body when present) ---
+    // --- Panel (mounts in Scene Scout view when present; falls back to
+    // Scribe dialog for legacy/unit-test harnesses without #sceneScoutDialog) ---
     function mountPanel() {
-        var dlg = document.getElementById("scribeChoiceDialog");
-        var host = (dlg && dlg.querySelector && dlg.querySelector(".dialog-body")) || dlg;
+        var view = document.getElementById("sceneScoutDialog") || document.getElementById("scribeChoiceDialog");
+        var host = (view && view.querySelector && view.querySelector(".dialog-body")) || view;
         if (!host || document.getElementById("castBuilderEvaluatePanel")) return;
         var panel = document.createElement("section");
         panel.id = "castBuilderEvaluatePanel";
-        panel.innerHTML = "<h3>Cast Builder — Evaluate</h3>" +
+        panel.innerHTML = "<h3>Evaluate — Pair &amp; Role Fit</h3>" +
             "<p>Transient pair/reference recommendations for six roles over the approved objectives. Manual selection always possible; nothing is added automatically. Complete/Build are not ready.</p>" +
             "<label>Role <select id=\"castBuilderRole\"></select></label> " +
             "<label>Subject <select id=\"castBuilderSubject\"></select></label> " +
-            "<span class=\"cast-builder-topics\"><button type=\"button\" id=\"castBuilderTopicsBtn\" aria-haspopup=\"true\" aria-expanded=\"false\">Explicit topics (optional): none selected \u25be</button>" +
+            "<span class=\"cast-builder-topics\"><button type=\"button\" class=\"action-btn\" id=\"castBuilderTopicsBtn\" aria-haspopup=\"true\" aria-expanded=\"false\">Explicit topics (optional): none selected \u25be</button>" +
             "<span id=\"castBuilderTopics\" class=\"cast-builder-topics-menu\" role=\"group\" aria-label=\"Explicit topics\" hidden></span></span> " +
-            "<button type=\"button\" id=\"castBuilderRun\">Evaluate</button>" +
+            "<button type=\"button\" class=\"action-btn primary\" id=\"castBuilderRun\">Evaluate</button>" +
             "<p id=\"castBuilderCriteria\"></p><ul id=\"castBuilderResults\"></ul>";
-        host.appendChild(panel);
+        var handoff = document.getElementById("sceneScoutHandoffRow");
+        if (handoff && handoff.parentNode === host && typeof host.insertBefore === "function") host.insertBefore(panel, handoff);
+        else host.appendChild(panel);
         var roleSel = panel.querySelector("#castBuilderRole");
         var subjSel = panel.querySelector("#castBuilderSubject");
         var topicMenu = panel.querySelector("#castBuilderTopics");
@@ -7596,6 +7599,12 @@ window.SX.sxInit(function initSceneSetterAi() {
                 var o = document.createElement("option"); o.value = p.id; o.textContent = p.name; subjSel.appendChild(o);
             });
             if (subjectId) subjSel.value = subjectId;
+            var scoutProfilesEl = document.getElementById("sceneScoutProfiles");
+            if (scoutProfilesEl) {
+                scoutProfilesEl.textContent = profiles.length
+                    ? (profiles.length <= 4 ? profiles.map(function (p) { return p.name; }).join(" + ") : profiles.length + " profiles loaded")
+                    : "";
+            }
             // Canonical, subject-authorized choices only: labels come
             // from the host bridge topic list (Veil-scoped, taxonomy
             // labels), never from another profile's private topics.

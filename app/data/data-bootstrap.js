@@ -37310,8 +37310,10 @@ var sxExpandHold = null;
                 s && (s.textContent = a ? "Multiple profiles selected: Scribe will create a Literotica-style erotic Story featuring all selected partners." : "One profile selected: Scribe will create a Literotica-style erotic Story.");
             }
             c && (c.disabled = !1),
+            const scoutEl = e.byId("sceneScoutDialog");
             l && (l.textContent = "Prompt"), kg.open && sxCloseModalDialog(kg),
-            Sg.open && sxCloseModalDialog(Sg), Oc.open && sxCloseModalDialog(Oc), jc.open && sxCloseModalDialog(jc), sxOpenModalDialog(Bc);
+            Sg.open && sxCloseModalDialog(Sg), Oc.open && sxCloseModalDialog(Oc), jc.open && sxCloseModalDialog(jc),
+            scoutEl && scoutEl.open && sxCloseModalDialog(scoutEl), sxOpenModalDialog(Bc);
             // Optional explicit scope: automatic ranking remains the default.
             let scope = e.byId("scribeEncounterScope");
             if (!scope && l) {
@@ -42475,6 +42477,8 @@ var ey = e.byId("openerDialog"), ty = e.byId("negotiationDialog");
                 e.byId("setterNegotiationLength") && (e.byId("setterNegotiationLength").value = r.negotiationLength || "1");
                 e.byId("setterNegotiationLengthUnit") && (e.byId("setterNegotiationLengthUnit").value = r.negotiationLengthUnit || "pages");
             }
+            const scoutEl = e.byId("sceneScoutDialog");
+            scoutEl && scoutEl.open && sxCloseModalDialog(scoutEl);
             sxStoreSceneGuide(t, i, mod), e.byId("negotiationDialog").dataset.participants = partKey, e.byId("negotiationDialog").dataset.setterSkinKey = skinKey, sxOpenModalDialog(e.byId("negotiationDialog"));
         }), e.byId("closeOpener").onclick = () => sxCloseModalDialog(ey), e.byId("closeNegotiation") && (e.byId("closeNegotiation").onclick = () => sxCloseModalDialog(ty)),
         ey.addEventListener("click", e => {
