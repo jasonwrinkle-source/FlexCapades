@@ -4039,7 +4039,9 @@ var Ox = null, Bx = 0;
             }
             return t ? o : o[0] || null;
         }
-        e.byId("chooseFile") && (e.byId("chooseFile").onclick = () => Nx.click()), e.byId("chooseQrImage") && (e.byId("chooseQrImage").onclick = () => _x.click());
+        // chooseFile/chooseQrImage click handlers and fileInput/qrImageInput
+        // change listeners live in core (06d-profile-sheet.js) so cold file
+        // selections lazy-load this pack without double-binding.
 var Gx = new Map;
         async function sxImportNumberedQr(e, t = "") {
             const n = sxParseScp4Chunk(e);
@@ -4171,10 +4173,10 @@ var Zx = 0;
                 n === Zx && sxShowImportFailure(new Error("The file could not be read."), t, "read"), "function" == typeof onDone && onDone();
             }, i.readAsArrayBuffer(t);
         }
-        function sxImportSelectedFile(e) {
-            const t = e.target.files[0];
+sxImportSelectedFile = function sxImportSelectedFile(e) {
+            const t = (e && e.sxCapturedFile) || (e && e.target && e.target.files && e.target.files[0]);
             t && sxImportProfileFile(t, () => {
-                e.target.value = "";
+                if (e && e.target) e.target.value = "";
             });
         }
 var sxLaunchQueueInstalled = !1;
@@ -4403,7 +4405,7 @@ sxInstallHypermapLaunchConsumer = function sxInstallHypermapLaunchConsumer() {
         // is idempotent, so 06e's call remains a harmless no-op when
         // it lands second.
         sxInstallHypermapLaunchConsumer();
-        Nx.addEventListener("change", sxImportSelectedFile), _x.addEventListener("change", sxImportSelectedFile), Sg.addEventListener("close", () => {
+        Sg.addEventListener("close", () => {
             Zx++, sxHaltQrCamera(), sxPairLoadInto = null, sxLoadOriginId = null;
         });
 

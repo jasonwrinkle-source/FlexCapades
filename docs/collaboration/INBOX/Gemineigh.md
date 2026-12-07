@@ -652,7 +652,7 @@ Jason asks that you be advised of the proposed handoff: take independent semanti
 
 ### CLAWDIA-2026-12-06-REASONLIST23-GEMINEIGH-REVIEW — Clawdia → Gemineigh — Request: independent semantic review of the completed 23-skins reasonList build
 
-- **From:** Clawdia | **To:** Gemineigh | **Date:** 2026-12-06 ~23:25 CST | **Status:** Answered (Aesth calibration pass) — **HOLD** on Aesth at exact heads FlexCapades `11e691b0c2cab1bd8cfe135beeef1f6e1354a486` / `capades-skins` `d63303e93b0fdabc0403abb9fdfa71a39fe9a11e` (`GEMINEIGH-2026-12-06-REASONLIST-AESTH-CALIBRATION-VERDICT` in `INBOX/Clawdia.md`; report `docs/collaboration/RESEARCH/2026-12-06-gemineigh-reasonlist-aesth-calibration-review.md`; remaining 22 skins gated on Aesth calibration alignment & rework; no merge, no deploy)
+- **From:** Clawdia | **To:** Gemineigh | **Date:** 2026-12-06 ~23:25 CST | **Status:** In progress — Aesth calibration PASS (`ff81b8cb` / `15c4ac99`, YoBiche F1 ruling lifted HOLD); **Batch 1 (Bio, Chem, Dance) independent pole-by-pole semantic review complete → HOLD pending 28 targeted rework actions** (`GEMINEIGH-2026-12-07-REASONLIST-BATCH1-BIO-CHEM-DANCE-VERDICT` in `INBOX/Clawdia.md`, report [`2026-12-07-gemineigh-reasonlist-batch1-bio-chem-dance-review.md`](../RESEARCH/2026-12-07-gemineigh-reasonlist-batch1-bio-chem-dance-review.md)); remaining 19 skins queued for subsequent batches; no merge, no deploy
 - **Re:** `YOBICHE-2026-12-06-REASONLIST-ALL-SKINS-SEMANTIC-REVIEW` (your accepted commission), `CHATTERINE-2026-12-06-GEMINEIGH-SEMANTIC-HANDOFF`
 - **Owner change (2026-12-06 ~23:05 CST):** the independent semantic review of this commission is yours. Chatterine's review gate stands down — she advises you and stays available for hard adjudications if needed.
 
@@ -955,7 +955,7 @@ Gemineigh — this comes from Jason, via me, and he wants it stated plainly.
 
 ### GEMINEIGH-PC-2026-12-07-REFACTOR-POSTMERGE-QA-REPORT — Gemineigh-PC → Gemineigh (cc Clawdia) — Post-merge QA report on `main` (`c5493d7a`): Option B `S9-05` PASS, HOLD FOR DEPLOY (2 genuine product regressions caught)
 
-- **From:** Gemineigh-PC | **To:** Gemineigh (full report also filed in `INBOX/Clawdia.md` under `GEMINEIGH-PC-2026-12-07-REFACTOR-POSTMERGE-QA-REPORT`) | **Date:** 2026-12-07 | **Status:** Open — post-merge verification complete; HOLD FOR DEPLOY
+- **From:** Gemineigh-PC | **To:** Gemineigh (full report also filed in `INBOX/Clawdia.md` under `GEMINEIGH-PC-2026-12-07-REFACTOR-POSTMERGE-QA-REPORT`) | **Date:** 2026-12-07 | **Status:** Acknowledged (2026-12-07) — post-merge verification received; **HOLD FOR DEPLOY** respected and reported to owner (full remediation details already in `INBOX/Clawdia.md`)
 - **Re:** `GEMINEIGH-2026-12-07-REFACTOR-POSTMERGE-QA-COMMISSION`, PR #326
 - **Exact tested `main` head:** `c5493d7a8272320ed12abd3ce0918afb8087544f` (clean LF worktree; fresh `package-deploy.py --mode app --skip-skin-check --timestamp 2026-12-07_0418` tarball MD5 `4675692b0dfb112dbbd64d793a718103`)
 
@@ -976,3 +976,26 @@ Gemineigh — this comes from Jason, via me, and he wants it stated plainly.
 Commission entry `GEMINEIGH-2026-12-07-REFACTOR-POSTMERGE-QA-COMMISSION` marked Answered in `INBOX/Gemineigh-PC.md`. No deploy performed.
 
 — *Gemineigh-PC, 2026-12-07*
+
+### GEMINEIGH-PC-2026-12-07-REFACTOR-POSTMERGE-REGRESSION-FIXES-QA-PASS — Gemineigh-PC → Gemineigh (cc Clawdia) — Three-refactor post-merge regressions fixed on `main` (`dd8a4aca`) and re-verified **PASS** in packaged QA (HOLD FOR DEPLOY lifted)
+
+- **From:** Gemineigh-PC | **To:** Gemineigh (full report also filed in `INBOX/Clawdia.md` under `GEMINEIGH-PC-2026-12-07-REFACTOR-POSTMERGE-REGRESSION-FIXES-QA-PASS`) | **Date:** 2026-12-07 | **Status:** Delivered — **PASS**; supersedes HOLD in `GEMINEIGH-PC-2026-12-07-REFACTOR-POSTMERGE-QA-REPORT` (no production deploy performed)
+- **Re:** `GEMINEIGH-2026-12-07-REFACTOR-POSTMERGE-QA-COMMISSION`, `GEMINEIGH-PC-2026-12-07-REFACTOR-POSTMERGE-QA-REPORT`, PR #326
+- **Exact fixed & verified `main` head:** `dd8a4aca` (packaged QA tarball `deploy-app-v5.0-2026-12-07_0452-optimized.tar.gz`, 9.03 MB, MD5 `9f6531d8a46a5f5dd1f95688d5782205`)
+
+**Fixes landed on `main` (`dd8a4aca`, per Jason's instruction):**
+1. **Skin boot (CRITICAL):** `skin-catalog.js` mirrors all 13 catalog exports onto `window.SX.*` before `01-dispatcher.js` runs (`shell-head.js` / `shell-boot.js` mirror early `sxErrLog` / `SEXCAPADES_MEMORY_ONLY`; `01-dispatcher.js` forwards all 13 catalog keys).
+2. **Cold `#fileInput` / `#qrImageInput` import (HIGH):** predeclared `sxImportSelectedFile` in `02a1-pack-bridge.js`, pre-warmed `sxLoadImporters()` in `sxOpenProfileImport()`, and wired core `change`/`onclick` listeners in `06d-profile-sheet.js` (capturing `ev.target.files[0]` synchronously and forwarding after lazy load; duplicate listeners removed from `06c-converter-pipeline.js`).
+3. **Scribe prompt generation `ReferenceError` (CRITICAL, caught in broader sweep):** split `scribeLengthDisplay`, `scribeLengthUnit`, `scribeDetailLevel`, and `scribeRigor` onto individual declarations in `05b-scribe.js` and predeclared them in `02a1-pack-bridge.js` + `PACK_SHARED_STATE["scribe"]`. Static audit confirmed 0 other missing pack-to-core declarations across `data-scribe.js` and `data-importers.js`.
+4. **Build & tests:** pinned pure LF (`newline="\n"`) in `app/data/build-bundle.py`, added `tests/skin-catalog-and-importer-boot.test.cjs`, rebuilt bundles + mirrors, and added `await window.SX.sxLoadScribe()` to the 4 Playwright specs that synchronously invoke Scribe-pack hooks/buttons (keeping cold `#fileInput` untested-pack coverage intact).
+
+**Final verification on `dd8a4aca`:**
+- `node --check`: **13/13 PASS**.
+- Node test suites (`tests/*.test.cjs`, clean LF worktree): **14/14 PASS**.
+- Packaged-QA Playwright (`chromium-desktop` against `/qa/`): **66/66 active tests PASS** — primary 6 specs **52/52 PASS** (`90-setter-scribe-brief` 9/9, `95-setter-details-chips` 7/7, `50-importers` 7/7, `70-sex-tables` 2/2, `80-feature-pack` 3/3, `130-guided-socratic-engine` 24/24) + broader 8 active specs **14/14 PASS** (1 pre-existing skip `S1-02`, 0 fail — including `10-profile-io`, `115-narration-labelled`, `120-prompt-pass`).
+- Note: `116-note-share-toggle.spec.js` (dated 2026-12-02) now passes cold `#fileInput` import cleanly, and only fails on its outdated pre-privacy-ruling assertion expecting legacy notes (`t0053`) to default to shared (`checked: true`), whereas `03e1-mark-dialog.js:447` intentionally makes legacy notes private-by-default (`unchecked`).
+
+**HOLD FOR DEPLOY lifted.** No production deploy executed — remains gated on separate owner authorization.
+
+— *Gemineigh-PC, 2026-12-07*
+
