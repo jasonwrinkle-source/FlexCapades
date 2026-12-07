@@ -37685,7 +37685,7 @@ var sxExpandHold = null;
                 try { await window.SX.sxLoadScribe(); } catch (_) { return; }
             }
             const ids = String(e.byId("negotiationDialog")?.dataset.participants || "").split(",").filter(Boolean);
-            if (ids.length < 2) return;
+            if (ids.length < 1) return;
             const st = sxSceneCastPrefs(ids), tg = ev.target, isNegotiationLength = "setterNegotiationLength" === tg.id || "setterNegotiationLengthUnit" === tg.id;
             if ("setterLength" === tg.id) st.length = String(tg.value || "5").trim() || "5"; else if ("setterLengthUnit" === tg.id) st.lengthUnit = String(tg.value || "paragraphs"); else if ("setterDetailLevel" === tg.id) st.detail = String(tg.value || "balanced"); else if ("setterNegotiationLength" === tg.id) st.negotiationLength = String(tg.value || "1").trim() || "1"; else if ("setterNegotiationLengthUnit" === tg.id) st.negotiationLengthUnit = String(tg.value || "pages"); else if ("setterOperation" === tg.name) st.operation = String(tg.value || ""); else return;
             sxStoreSceneGuide(ids), isNegotiationLength ? e.byId("negotiationGuideStatus") && (e.byId("negotiationGuideStatus").textContent = sxSetterIsModeration() ? "Discussion agreement length saved." : "Negotiation guide length saved.") : e.byId("negotiationCopyStatus") && (e.byId("negotiationCopyStatus").textContent = sxSetterIsModeration() ? "Story guide settings saved." : "Story guide settings saved.");
@@ -42185,11 +42185,11 @@ var ey = e.byId("openerDialog"), ty = e.byId("negotiationDialog");
             }
             const t = function() {
                 const e = sxListLiveSelections().filter(e => vt[e]);
-                if (e.length >= 2) return e;
+                if (e.length >= 1) return e;
                 const t = sxActiveGroupRecord(), n = (t?.sourceIds || []).filter(e => vt[e]);
-                return n.length >= 2 ? n : [];
+                return n.length >= 1 ? n : [];
             }();
-            if (t.length < 2) return;
+            if (t.length < 1) return;
             const i = sxSceneNegotiationData(t), a = e.byId("negotiationPanel"), r = sxSceneCastPrefs(t), isMod = sxSetterIsModeration(), mod = isMod ? sxSetterModerationData(t) : null, setterSpec = window.SX.SX_SETTER || null, skinKey = String((window.SX.SX_ACTIVE_SKIN || "sexcapades") + ":" + (isMod ? "mod" : "play")), partKey = t.join(",");
             e.byId("negotiationSubtitle").textContent = isMod ? `${i.names.join(" + ")} · ${(setterSpec && setterSpec.panel && setterSpec.panel.subtitleSuffix) || "the ground rules stay in every story guide."}` : `${i.names.join(" + ")} · limits stay out of every play suggestion.`, e.byId("negotiationProfiles").textContent = i.names.join(" + ");
             const reuseExistingPanel = Boolean(a && a.children.length > 0 && ty && ty.dataset.participants === partKey && ty.dataset.setterSkinKey === skinKey);
@@ -42203,7 +42203,7 @@ var ey = e.byId("openerDialog"), ty = e.byId("negotiationDialog");
                     a.__sxNegotiationInputWired = true;
                     a.addEventListener("input", () => {
                         const curIds = String(e.byId("negotiationDialog")?.dataset.participants || "").split(",").filter(Boolean);
-                        if (curIds.length < 2) return;
+                        if (curIds.length < 1) return;
                         const curState = sxSceneCastPrefs(curIds), swEl = a.querySelector("[data-negotiation-safewords]");
                         if (swEl) curState.safewords = swEl.value;
                         a.querySelectorAll("[data-negotiation-aftercare]").forEach(el => {
@@ -45633,7 +45633,7 @@ var sxTabLabelSeen = {};
             const f = e.byId("scribeTab"), activeActions = e.byId("activeProfileActions");
             activeActions && (activeActions.hidden = !Mt || !vt[Mt]), f.hidden = !(t.length || document.querySelector(".profile-tab-button")), f.textContent = "Scribe";
             const y = e.byId("openOpener"), b = e.byId("openNegotiation");
-            y.hidden = _g && _g.open ? !(Hy && vt[Hy] && !ft[Hy]) : !Mt || !vt[Mt] || Boolean(ft[Mt]), b.hidden = !(i.length >= 2 || r && (ft[Mt]?.sourceIds || []).length >= 2);
+            y.hidden = _g && _g.open ? !(Hy && vt[Hy] && !ft[Hy]) : !Mt || !vt[Mt] || Boolean(ft[Mt]), b.hidden = !(i.length >= 1 || r && (ft[Mt]?.sourceIds || []).length >= 1);
             const k = e.byId("overlayTab");
             k.hidden = !o, k.textContent = an ? "Hide group overlay" : "Show group overlay", k.title = an ? "Hide the selected profiles’ comparison overlay" : "Show the selected profiles’ comparison overlay", 
             k.setAttribute("aria-pressed", String(an));

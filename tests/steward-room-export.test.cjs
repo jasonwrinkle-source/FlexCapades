@@ -153,11 +153,20 @@ function build(opts, overrides) {
     assert.doesNotMatch(stale, /SCRIBE OUTPUT/);
     assert.doesNotMatch(stale, /SCRIBE INDABA/);
 
-    // Fewer than two participants: nothing to export.
+    // One participant is enough to export: a solo room builds a block
+    // with the single voice's positions, operation, guide and wrap-up.
     const solo = build({ guideText: "x", castIds: ["a"], rev: 1 }, {
         sxSceneStewardPromptData: () => ({ castIds: ["a"], names: ["Alex"], operation: "cross", guideText: "x", nextRev: 1, sharedNotes: [], disclosure: "" })
     });
-    assert.equal(solo, "");
+    assert.ok(typeof solo === "string" && solo.length > 200, "solo export builds a block");
+    assert.match(solo, /Participants: Alex/);
+    assert.match(solo, /Operation: Cross \(Communion\)/);
+    assert.match(solo, /STORY GUIDE/);
+    // Zero participants: nothing to export.
+    const none = build({ guideText: "x", castIds: [], rev: 1 }, {
+        sxSceneStewardPromptData: () => ({ castIds: [], names: [], operation: "cross", guideText: "x", nextRev: 1, sharedNotes: [], disclosure: "" })
+    });
+    assert.equal(none, "");
 
     // Uncomputable match numbers are stated honestly, not invented.
     const nocount = build({ guideText: "GUIDE TEXT HERE", castIds: ["a", "b"], rev: 2 }, {

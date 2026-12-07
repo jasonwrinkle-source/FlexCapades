@@ -203,7 +203,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     genGuideBtn.addEventListener("click", async function() {
       await window.SX.sxLoadScribe().catch(function() {});
       var ids = typeof window.SX.sxSetterParticipantIds === "function" ? window.SX.sxSetterParticipantIds() : [];
-      if (!ids || ids.length < 2) {
+      if (!ids || ids.length < 1) {
         var diag = document.getElementById("negotiationDialog");
         var pStr = diag ? diag.dataset.participants || "" : "";
         ids = pStr.split(",").filter(Boolean);
@@ -214,8 +214,8 @@ window.SX.sxInit(function initSceneSetterAi() {
         var panel = document.getElementById("negotiationPanel");
         if (panel && panel.dataset.playGuide) prompt = panel.dataset.playGuide;
       }
-      if (!prompt || (!ids || ids.length < 2)) {
-        alert("Please select at least two profiles in Scene Setter first.");
+      if (!prompt || (!ids || ids.length < 1)) {
+        alert("Please select at least one profile in Scene Setter first.");
         return;
       }
 
@@ -626,7 +626,7 @@ window.SX.sxInit(function initSceneSetterAi() {
 
   function negGuideParticipantIds() {
     var ids = typeof window.SX.sxSetterParticipantIds === "function" ? window.SX.sxSetterParticipantIds() : [];
-    if (!ids || ids.length < 2) {
+    if (!ids || ids.length < 1) {
       var diag = document.getElementById("negotiationDialog");
       var pStr = diag ? diag.dataset.participants || "" : "";
       ids = pStr.split(",").filter(Boolean);
@@ -780,8 +780,8 @@ window.SX.sxInit(function initSceneSetterAi() {
         var panel = document.getElementById("negotiationPanel");
         if (panel && panel.dataset.negotiationGuide) prompt = panel.dataset.negotiationGuide;
       }
-      if (!prompt || !ids || ids.length < 2) {
-        alert("Please select at least two profiles in Scene Setter first.");
+      if (!prompt || !ids || ids.length < 1) {
+        alert("Please select at least one profile in Scene Setter first.");
         return;
       }
       var prov = negGuideGetActiveProvider();
@@ -2101,7 +2101,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         if(!opts){el("Start").disabled=true;status("No eligible shared Scribe topics. Select two or more participants and review the scope.");openRoomView();return;}
         text=opts.guideText;cast=opts.castIds;
         var data=window.SX.sxSceneStewardPromptData(opts), provider=fromScribe?core.getActiveProvider(document.getElementById("scribeAiProvider")):getActiveProvider(), model=fromScribe?document.getElementById("scribeGeminiModel")?.value:modelSelect&&modelSelect.value;
-        if(!text.trim()||cast.length<2||!data.operation||data.names.length!==cast.length||new Set(data.names).size!==cast.length||!model){
+        if(!text.trim()||cast.length<1||!data.operation||data.names.length!==cast.length||new Set(data.names).size!==cast.length||!model){
           el("Start").disabled=true;
           // Name what is actually missing instead of listing every
           // precondition: the old one-size message left users guessing
@@ -2109,7 +2109,7 @@ window.SX.sxInit(function initSceneSetterAi() {
           // when the missing piece was not obvious).
           var missing=[];
           if(!text.trim())missing.push(fromSentinel?"a guide queued in Scene Sentinel (or drafted in the Scene Setter)":"a guide in the Scene Setter");
-          if(cast.length<2)missing.push("two or more selected participants");
+          if(cast.length<1)missing.push("at least one selected participant");
           else if(data.names.length!==cast.length||new Set(data.names).size!==cast.length)missing.push("a distinct name for every participant (two participants share a name — rename one in its profile, then reopen)");
           if(!data.operation)missing.push("an operation");
           if(!model)missing.push("an AI model");

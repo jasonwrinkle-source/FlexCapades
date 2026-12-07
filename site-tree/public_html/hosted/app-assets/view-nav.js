@@ -491,12 +491,7 @@ window.SX.sxInit(function () {
       if (v !== "import") it.setAttribute("aria-checked", v === cur ? "true" : "false");
       var disabled = false;
       var reason = "";
-      if (v === "setter" || v === "safety" || v === "steward") {
-        if (count < 2) {
-          disabled = true;
-          reason = "Requires 2 or more profiles in multi-select";
-        }
-      } else if (v === "scribe") {
+      if (v === "scribe" || v === "steward" || v === "setter" || v === "safety") {
         if (count < 1) {
           disabled = true;
           reason = "Requires at least 1 profile in multi-select";
@@ -646,7 +641,7 @@ window.SX.sxInit(function () {
   }
   function currentLabel() {
     if (setterDlg && setterDlg.open) return "Scene Setter";
-    if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) return "Scribe";
+    if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) return "Scene Scribe";
     if (safetyDlg && safetyDlg.open) return "Scene Sentinel";
     if (stewardDlg && stewardDlg.open) return "Scene Steward";
     if (listDlg && listDlg.open) return listLabel();
