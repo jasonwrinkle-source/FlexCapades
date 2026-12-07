@@ -1,0 +1,15 @@
+{
+  "appId": "io.capades.blesync.prototype",
+  "appName": "FlexCapades BLE Prototype",
+  "webDir": "../src",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "BleLiveSync": {
+      "serviceUuid": "fc510001-7e3a-4b9c-a1d0-000000000001",
+      "maxMtu": 517
+    }
+  }
+}
