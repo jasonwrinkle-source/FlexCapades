@@ -408,6 +408,21 @@
                 const t = sxActiveGroupRecord(), n = (t?.sourceIds || []).filter(e => vt[e]);
                 return n.length >= 1 ? n : [];
             }();
+            // Zero profiles (2026-12-07, reworked): the Setter
+            // outlines a talk about the map itself. With a selection
+            // in effect, open the standard Setter dialog prepped for
+            // it; otherwise open the picker first, then open the
+            // dialog on confirm. The pack is already loaded by the
+            // gate above, so the opener is defined. This replaces the
+            // old silent return at zero profiles.
+            if (typeof window.SX.sxZeroProfileSelected === "function" && window.SX.sxZeroProfileSelected()) {
+                var openZeroProfileSetter = function () {
+                    if (typeof window.SX.sxOpenZeroProfileSetter === "function") window.SX.sxOpenZeroProfileSetter();
+                };
+                if (typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive()) openZeroProfileSetter();
+                else if (typeof window.SX.sxOpenZeroProfilePicker === "function") window.SX.sxOpenZeroProfilePicker(function () { openZeroProfileSetter(); });
+                return;
+            }
             if (t.length < 1) return;
             const i = sxSceneNegotiationData(t), a = e.byId("negotiationPanel"), r = sxSceneCastPrefs(t), isMod = sxSetterIsModeration(), mod = isMod ? sxSetterModerationData(t) : null, setterSpec = window.SX.SX_SETTER || null, skinKey = String((window.SX.SX_ACTIVE_SKIN || "sexcapades") + ":" + (isMod ? "mod" : "play")), partKey = t.join(",");
             e.byId("negotiationSubtitle").textContent = isMod ? `${(setterSpec && setterSpec.panel && setterSpec.panel.subtitleSuffix) || "the ground rules stay in every story guide."}` : "Limits stay out of every play suggestion.", e.byId("negotiationProfiles").textContent = i.names.join(" + ");

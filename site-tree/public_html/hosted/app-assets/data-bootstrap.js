@@ -35537,13 +35537,17 @@ var sxShareCache = null;
         window.__SEXCAPADES_SYNC_ENGINE = window.SX.SEXCAPADES_SYNC_ENGINE;
 
 /* --- Module: 05b3-map-talk.js --- */
-// Map Talk (zero-profile) — core state and adapter registry
-// (2026-12-07, owner order, Jason 2026-12-07).
+// Zero-profile talk — the shared selection + adapter registry
+// (2026-12-07, owner order, Jason 2026-12-07; reworked 2026-12-07
+// per the owner's correction: this is NOT a separate view or mode.
 //
-// A map talk is a talk about a skin's topics, staged as an encounter
-// between the map's own voices, with no user-selected profile anywhere
-// in it. Content comes from the map: topics' research text and
-// reasonLists, and the skin's archetypes' recorded ratings.
+// A zero-profile talk is what the four standard scene views do when
+// no profile is loaded: they talk about the map itself. Content comes
+// from the map: topics' research text and reasonLists, and the skin's
+// archetypes' recorded ratings. There is no "Map Talk" entry, no
+// separate context to enter or leave, and no header label — the views
+// are the same views, and they read the selection below when no
+// profile is in play.
 //
 // Uniform rule (owner ruling): every scene view is available at every
 // profile count (0 / 1 / 2+), with no per-view profile-count gates.
@@ -35553,18 +35557,16 @@ var sxShareCache = null;
 // lazy Scribe pack, the feature pack, view-nav, the Sentinel — can read
 // the state through window.SX without a pack gate. It holds:
 //
-//   window.SX.sxMapTalkContext   — the active map-talk selection, or
+//   window.SX.sxMapTalkContext   — the zero-profile selection, or
 //     null. { skinId, skinName, topicIds, archetypeIds, operation,
-//     kind, outline, illustration }. It PERSISTS while the talk is
-//     paused (the user is on a personal view); it is cleared only by
-//     sxMapTalkEnd or by starting a new map talk.
-//   window.SX.sxMapTalkActiveView — the map-talk view currently open
-//     ("setter" | "scribe" | "steward" | "safety"), or null. The
-//     header reads "Map Talk" only while this is set.
+//     kind, outline, illustration }. It is the working selection the
+//     four views share while no profile is loaded; it is NOT a mode
+//     and carries no active-view state. It is cleared only by
+//     sxMapTalkEnd or by starting a new selection.
 //   window.SX.sxMapTalkReference — the adapter registry (Gap 1):
 //     { ratings: { archId: { topicId: ratingObject } },
 //       names: { archId: displayName } }. Populated from the skin's
-//     bundled samples when a map talk starts; cleared when it ends.
+//     bundled samples when a selection is made; cleared when it ends.
 //     The match functions do NOT accept archetype IDs (they read the
 //     profile registry vt), so the registry plus the guarded,
 //     fail-closed carve-outs in sxDecodeTopicStance, sxProfileById,
@@ -35574,7 +35576,15 @@ var sxShareCache = null;
 //     map paint, pair engine, metrics and the user's personal state).
 //     The carve-outs are no-ops while the registry is empty, and a
 //     mixed pair (one archetype, one personal profile) fails closed:
-//     a profile is never merged into a map talk's voices.
+//     a profile is never merged into a zero-profile talk's voices.
+//
+//   sxZeroProfileSelected() — no profile is in play for the scene
+//     views (the scoring set and the live multi-select are both
+//     empty). The views branch on this, never on a mode flag.
+//   sxZeroProfileActive() — a zero-profile talk is in effect: no
+//     profiles in play AND a selection exists for the current skin.
+//     This is the only condition the views' zero-profile paths key
+//     on; a selection for another skin is stale and does not count.
 
 (function () {
     var SX = window.SX || (window.SX = {});
@@ -35662,35 +35672,51 @@ var sxShareCache = null;
         return !!SX.sxMapTalkContext;
     }
 
-    function sxMapTalkIsActive() {
-        return !!(SX.sxMapTalkContext && SX.sxMapTalkActiveView);
+    // No profile is in play for the scene views: the scoring set is
+    // empty AND the live multi-select is empty. Either one holding a
+    // profile means a personal talk. Fail-closed: when the selectors
+    // are unavailable (a bare vm context), this reads as "profiles
+    // present" so no view ever takes the zero-profile path on a
+    // guess. The active-profile placeholder
+    // ("__empty-profile-preview__") carries no ratings, so the
+    // scoring set reads empty at boot — exactly the zero-profile
+    // case.
+    function sxZeroProfileSelected() {
+        try {
+            if (typeof sxScoringProfileIds === "function") {
+                var scoring = sxScoringProfileIds();
+                if (scoring && scoring.length) return false;
+            } else if (typeof sxListLiveSelections !== "function") {
+                return false;
+            }
+            if (typeof sxListLiveSelections === "function" && sxListLiveSelections().length) return false;
+            return true;
+        } catch (e) { return false; }
     }
 
-    function sxMapTalkGetActiveView() {
-        return SX.sxMapTalkActiveView || null;
+    // A zero-profile talk is in effect: no profiles in play AND a
+    // selection exists for the current skin. A selection for another
+    // skin is stale and does not count — the views show the picker
+    // instead of working from the wrong map.
+    function sxZeroProfileActive() {
+        if (!sxZeroProfileSelected()) return false;
+        var ctx = SX.sxMapTalkContext;
+        if (!ctx || !ctx.archetypeIds || !ctx.archetypeIds.length) return false;
+        if (!ctx.topicIds || !ctx.topicIds.length) return false;
+        var skin = sxMapTalkSkin();
+        if (ctx.skinId && skin && skin.id && ctx.skinId !== skin.id) return false;
+        return true;
     }
 
-    function sxMapTalkSetActiveView(view) {
-        SX.sxMapTalkActiveView = view || null;
-        // Remember the last view for the picker's Resume button: the
-        // active view clears when a view closes (the talk pauses),
-        // but the resume target survives on the context.
-        if (view && SX.sxMapTalkContext) SX.sxMapTalkContext.lastView = view;
-    }
-
-    function sxMapTalkClearActiveView() {
-        SX.sxMapTalkActiveView = null;
-    }
-
-    // Start (or restart) a map talk: validate the selection, record
-    // the context, populate the adapter registry from the skin's
-    // samples. Returns the context, or null when the selection is
-    // unusable (no topics, no voices, or no voice with ratings).
-    // Re-confirming the same selection (the picker's Change flow)
-    // keeps the generated outline and illustration — they belong to
-    // this talk. A changed selection (different topics, voices,
-    // operation or kind) starts fresh: the old outline was generated
-    // for the old selection and is stale.
+    // Start (or restart) a zero-profile selection: validate the
+    // selection, record the context, populate the adapter registry
+    // from the skin's samples. Returns the context, or null when the
+    // selection is unusable (no topics, no voices, or no voice with
+    // ratings). Re-confirming the same selection keeps the generated
+    // outline and illustration — they belong to this selection. A
+    // changed selection (different topics, voices, operation or kind)
+    // starts fresh: the old outline was generated for the old
+    // selection and is stale.
     function sxMapTalkStart(ctx) {
         ctx = ctx || {};
         var skin = sxMapTalkSkin();
@@ -35720,28 +35746,24 @@ var sxShareCache = null;
         return context;
     }
 
-    // End the map talk: the context, the registry and the active view
-    // all go. A paused talk (context kept, no view open) is ended
-    // only here, never by navigating away from a view.
+    // End the zero-profile selection: the context and the registry
+    // both go. There is no mode to leave — this just clears the
+    // selection (used when the user clears it, and by the tests).
     function sxMapTalkEnd() {
         SX.sxMapTalkContext = null;
-        SX.sxMapTalkActiveView = null;
         sxMapTalkClearReference();
     }
 
     SX.sxMapTalkReference = null;
     SX.sxMapTalkContext = null;
-    SX.sxMapTalkActiveView = null;
     SX.sxMapTalkSkin = sxMapTalkSkin;
     SX.sxMapTalkTopics = sxMapTalkTopics;
     SX.sxMapTalkArchetypes = sxMapTalkArchetypes;
     SX.sxMapTalkSetReference = sxMapTalkSetReference;
     SX.sxMapTalkClearReference = sxMapTalkClearReference;
     SX.sxMapTalkHasContext = sxMapTalkHasContext;
-    SX.sxMapTalkIsActive = sxMapTalkIsActive;
-    SX.sxMapTalkGetActiveView = sxMapTalkGetActiveView;
-    SX.sxMapTalkSetActiveView = sxMapTalkSetActiveView;
-    SX.sxMapTalkClearActiveView = sxMapTalkClearActiveView;
+    SX.sxZeroProfileSelected = sxZeroProfileSelected;
+    SX.sxZeroProfileActive = sxZeroProfileActive;
     SX.sxMapTalkStart = sxMapTalkStart;
     SX.sxMapTalkEnd = sxMapTalkEnd;
 })();
@@ -37398,6 +37420,27 @@ var sxExpandHold = null;
             return sxOpenScribeChoice(t, encounter || {operation:operation, topicIds:null, legacy:true}), !0;
         };
         function sxEnterScribeCast(e) {
+            // Zero profiles (2026-12-07, reworked): Scribe talks
+            // about the map itself. With a selection in effect, open
+            // the standard dialog prepped for it; otherwise open the
+            // picker first, then open the dialog on confirm. The
+            // opener lives in the lazy Scribe pack, so it is awaited
+            // behind the pack gate (Option B) — the same queued-intent
+            // shape as the guide handoff. This branch replaces the
+            // old "Scribe needs at least 1 profile" toast: at zero
+            // profiles Scribe is available, it just works from the
+            // map instead of from a profile.
+            if (typeof window.SX.sxZeroProfileSelected === "function" && window.SX.sxZeroProfileSelected()) {
+                var openZeroProfileScribe = function () {
+                    (async function () {
+                        try { if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe(); } catch (err) {}
+                        if (typeof window.SX.sxOpenZeroProfileScribe === "function") window.SX.sxOpenZeroProfileScribe();
+                    })();
+                };
+                if (typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive()) openZeroProfileScribe();
+                else if (typeof window.SX.sxOpenZeroProfilePicker === "function") window.SX.sxOpenZeroProfilePicker(function () { openZeroProfileScribe(); });
+                return;
+            }
             const t = sxScoringProfileIds(), n = t[0] || Mt;
             if (!n || !vt[n]) return;
             const i = 1 === t.length && "group" === ft[n]?.kind ? ft[n] : null, a = i && Array.isArray(i.sourceIds) ? i.sourceIds.filter(e => vt[e]) : [], r = a.length >= 2 ? a : t.length ? t.slice() : [ n ];
@@ -37779,6 +37822,25 @@ var sxExpandHold = null;
             return ownTa && ta.remove(), statusEl && (statusEl.textContent = ok ? okText : failText), ok;
         }
         e.byId("generateScribePrompt") && e.byId("generateScribePrompt").addEventListener("click", function() {
+            // Zero profiles (2026-12-07, reworked): the dialog's
+            // single Generate button builds the talk-about-the-map
+            // prompt. The builder lives in the lazy Scribe pack, so
+            // it is awaited behind the pack gate (Option B). The
+            // personal path below is untouched — and unreachable at
+            // zero profiles, so a stale cast from an earlier personal
+            // Scribe can never generate here. With no selection yet,
+            // the picker opens first and Generate runs on confirm.
+            if (typeof window.SX.sxZeroProfileSelected === "function" && window.SX.sxZeroProfileSelected()) {
+                var buildZeroProfile = function () {
+                    (async function () {
+                        try { if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe(); } catch (err) {}
+                        if (typeof window.SX.sxBuildZeroProfileScribePrompt === "function") window.SX.sxBuildZeroProfileScribePrompt();
+                    })();
+                };
+                if (typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive()) buildZeroProfile();
+                else if (typeof window.SX.sxOpenZeroProfilePicker === "function") window.SX.sxOpenZeroProfilePicker(function () { buildZeroProfile(); });
+                return;
+            }
             const t = function() {
                 const t = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]);
                 return {
@@ -42443,6 +42505,21 @@ var ey = e.byId("openerDialog"), ty = e.byId("negotiationDialog");
                 const t = sxActiveGroupRecord(), n = (t?.sourceIds || []).filter(e => vt[e]);
                 return n.length >= 1 ? n : [];
             }();
+            // Zero profiles (2026-12-07, reworked): the Setter
+            // outlines a talk about the map itself. With a selection
+            // in effect, open the standard Setter dialog prepped for
+            // it; otherwise open the picker first, then open the
+            // dialog on confirm. The pack is already loaded by the
+            // gate above, so the opener is defined. This replaces the
+            // old silent return at zero profiles.
+            if (typeof window.SX.sxZeroProfileSelected === "function" && window.SX.sxZeroProfileSelected()) {
+                var openZeroProfileSetter = function () {
+                    if (typeof window.SX.sxOpenZeroProfileSetter === "function") window.SX.sxOpenZeroProfileSetter();
+                };
+                if (typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive()) openZeroProfileSetter();
+                else if (typeof window.SX.sxOpenZeroProfilePicker === "function") window.SX.sxOpenZeroProfilePicker(function () { openZeroProfileSetter(); });
+                return;
+            }
             if (t.length < 1) return;
             const i = sxSceneNegotiationData(t), a = e.byId("negotiationPanel"), r = sxSceneCastPrefs(t), isMod = sxSetterIsModeration(), mod = isMod ? sxSetterModerationData(t) : null, setterSpec = window.SX.SX_SETTER || null, skinKey = String((window.SX.SX_ACTIVE_SKIN || "sexcapades") + ":" + (isMod ? "mod" : "play")), partKey = t.join(",");
             e.byId("negotiationSubtitle").textContent = isMod ? `${(setterSpec && setterSpec.panel && setterSpec.panel.subtitleSuffix) || "the ground rules stay in every story guide."}` : "Limits stay out of every play suggestion.", e.byId("negotiationProfiles").textContent = i.names.join(" + ");

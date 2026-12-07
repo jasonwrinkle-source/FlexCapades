@@ -1,6 +1,9 @@
-// Map Talk (zero-profile) — core state, adapter carve-outs, Steward
+// Zero-profile talk — core state, adapter carve-outs, Steward
 // prompt-data branch, and Sentinel outline parsing.
-// (2026-12-07, owner order.) Node, vm-based like the other suites:
+// (2026-12-07, owner order; reworked 2026-12-07: no separate Map Talk
+// mode — the four standard scene views key on "no profiles in play AND
+// a selection for the current skin".) Node, vm-based like the other
+// suites:
 // the live functions are extracted from the source files and run in a
 // vm context with stubbed dependencies.
 const { readFileSync } = require("node:fs");
@@ -143,17 +146,37 @@ assert.ok(SX.sxMapTalkReference && SX.sxMapTalkReference.ratings["pol-democrat"]
 assert.equal(SX.sxMapTalkReference.ratings["pol-democrat"]["xpo0001"].advocacy.intensity, 80, "registry carries the recorded ratings");
 assert.equal(SX.sxMapTalkReference.names["pol-republican"], "Republican Party platform");
 assert.equal(SX.sxMapTalkHasContext(), true, "context exists after start");
-assert.equal(SX.sxMapTalkIsActive(), false, "not active until a view opens");
 
-// 5. Active view + lastView (the picker's Resume target).
-SX.sxMapTalkSetActiveView("scribe");
-assert.equal(SX.sxMapTalkIsActive(), true);
-assert.equal(SX.sxMapTalkGetActiveView(), "scribe");
-assert.equal(SX.sxMapTalkContext.lastView, "scribe", "the context remembers the last view");
-SX.sxMapTalkClearActiveView();
-assert.equal(SX.sxMapTalkIsActive(), false, "clearing the view pauses the talk");
-assert.equal(SX.sxMapTalkHasContext(), true, "the context persists while paused");
-assert.equal(SX.sxMapTalkContext.lastView, "scribe", "the resume target survives the pause");
+// 5. Zero-profile detection (reworked 2026-12-07): no active-view
+// machinery remains — the views key on "no profiles in play AND a
+// selection for the current skin". The removed functions are gone.
+assert.equal(typeof SX.sxMapTalkIsActive, "undefined", "no mode flag");
+assert.equal(typeof SX.sxMapTalkSetActiveView, "undefined", "no active-view setter");
+assert.equal(typeof SX.sxMapTalkGetActiveView, "undefined", "no active-view getter");
+assert.equal(typeof SX.sxMapTalkClearActiveView, "undefined", "no active-view clearer");
+assert.equal(SX.sxMapTalkActiveView, undefined, "no active-view state");
+assert.equal(SX.sxMapTalkContext.lastView, undefined, "no last-view resume target");
+// Fail-closed in a bare context: with no profile selectors
+// available, this reads as "profiles present".
+assert.equal(SX.sxZeroProfileSelected(), false, "bare context fails closed");
+assert.equal(SX.sxZeroProfileActive(), false, "bare context -> no zero-profile talk");
+// With stubbed selectors: empty scoring set + empty multi-select.
+coreCtx.sxScoringProfileIds = () => [];
+coreCtx.sxListLiveSelections = () => [];
+assert.equal(SX.sxZeroProfileSelected(), true, "empty scoring set + empty multi-select");
+assert.equal(SX.sxZeroProfileActive(), true, "selection in effect for the current skin");
+coreCtx.sxScoringProfileIds = () => ["profile-1"];
+assert.equal(SX.sxZeroProfileSelected(), false, "a profile in play -> personal");
+assert.equal(SX.sxZeroProfileActive(), false, "a profile in play -> no zero-profile talk");
+coreCtx.sxScoringProfileIds = () => [];
+coreCtx.sxListLiveSelections = () => ["profile-1"];
+assert.equal(SX.sxZeroProfileSelected(), false, "a live multi-select counts as profiles in play");
+coreCtx.sxListLiveSelections = () => [];
+// A selection for another skin is stale and does not count.
+SX.sxMapTalkStart({ topicIds: ["xpo0001"], archetypeIds: ["pol-democrat"], operation: "cross", kind: "discussion", skinId: "sexcapades", skinName: "Sex" });
+assert.equal(SX.sxZeroProfileActive(), false, "selection for another skin does not count");
+SX.sxMapTalkStart({ topicIds: ["xpo0001", "xpo0002"], archetypeIds: ["pol-democrat", "pol-republican"], operation: "cross", kind: "discussion" });
+assert.equal(SX.sxZeroProfileActive(), true, "selection restored for the current skin");
 
 // 6b. Re-confirming the same selection keeps the generated outline
 // and illustration; changing the selection starts fresh.
@@ -167,12 +190,13 @@ const changed = SX.sxMapTalkStart({ topicIds: ["xpo0001"], archetypeIds: ["pol-d
 assert.equal(changed.outline, "", "a changed selection drops the stale outline");
 assert.equal(changed.illustration, "", "a changed selection drops the stale illustration");
 
-// 6. End: context, registry and view all go.
+// 6. End: context and registry go (there is no view state to clear).
 SX.sxMapTalkEnd();
 assert.equal(SX.sxMapTalkContext, null);
 assert.equal(SX.sxMapTalkReference, null);
-assert.equal(SX.sxMapTalkActiveView, null);
+assert.equal(SX.sxMapTalkActiveView, undefined);
 assert.equal(SX.sxMapTalkHasContext(), false);
+assert.equal(SX.sxZeroProfileActive(), false, "ending the selection ends the talk");
 
 // ------------------------------------------------------- carve-outs (Gap 1)
 // The registry is empty here, so every carve-out must be a no-op.
