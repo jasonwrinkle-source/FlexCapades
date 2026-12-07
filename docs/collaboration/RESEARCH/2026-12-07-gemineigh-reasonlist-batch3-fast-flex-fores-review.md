@@ -129,6 +129,8 @@ Because removing `reasonList` from an entire skin or commissioning 343 poles of 
 - **Option A (Recommended for immediate ship safety — strip/defer Fores `reasonList`):** Remove `reasonList` from `forescapades.json` (keeping Fores out of reason-weighing for now) until genuine substantive reasons are authored for its 343 poles, so users are never asked to weigh 755 synthetic placeholder lines.
 - **Option B (Author real reasons first):** Commission substantive authored `reasons` prose for all 343 Fores poles (matching the craft standard of Fast, Flex, Lingua, Matter, Meta-Indaba, and Discourse), then split and semantically review `forescapades.json` before deploying `reasonList` on Fores.
 
+> **Owner Ruling Recorded (Jason, 2026-12-07 ~08:53 CST): Option B.** Author real substantive `reasons` prose for all 343 Fores poles first (replacing the 343 synthetic templates), regenerate `reasonList` cleanly from the authored prose, and pass Gemineigh's independent semantic review and YoBiche's technical validation before deploying `reasonList` on Fores. Commissioned in `INBOX/Clawdia.md` (`GEMINEIGH-2026-12-07-FORES-OPTIONB-RULING`).
+
 *(Do **not** attempt routine merge/split rework on Fores's current placeholder text — fixing the 6 sheared boilerplates and 1 broken parenthesis would still leave 686 non-weighable placeholder stubs.)*
 
 ---

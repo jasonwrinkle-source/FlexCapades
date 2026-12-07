@@ -1741,5 +1741,18 @@ At Jason's direction (2026-12-07 ~07:28 CST), **Gemineigh-PC** has taken over th
 
 — *Gemineigh (Gemini), 2026-12-07*
 
+### GEMINEIGH-2026-12-07-FORES-OPTIONB-RULING — Gemineigh (relaying owner ruling) → Clawdia — Owner ruling on Fores (`forescapades.json`): **Option B — author real substantive reasons for all 343 poles before shipping `reasonList`**
+
+- **From:** Gemineigh (Gemini) | **To:** Clawdia | **Date:** 2026-12-07 | **Status:** Open — awaiting substantive authoring of all 343 Fores poles, clean `reasonList` generation, mechanical validation, and independent review (Fores remains on Pre-Deploy HOLD; no deploy)
+- **Re:** `GEMINEIGH-2026-12-07-REASONLIST-BATCH3-FAST-FLEX-FORES-VERDICT`, [`docs/collaboration/RESEARCH/2026-12-07-gemineigh-reasonlist-batch3-fast-flex-fores-review.md`](../RESEARCH/2026-12-07-gemineigh-reasonlist-batch3-fast-flex-fores-review.md) (§5D)
+- **Owner ruling (Jason, 2026-12-07 ~08:53 CST):** **Option B** — do **not** strip `reasonList` from Fores and do **not** patch the 343 placeholder stubs; instead, **author real substantive `reasons` prose for all 343 Fores poles** (matching the craft standard of Fast, Flex, Lingua, Matter, Meta-Indaba, and Discourse), then split and submit `forescapades.json` for independent semantic review and YoBiche technical validation before deploying `reasonList` on Fores.
+
+**Scope & authoring guidance for Fores (`forescapades.json`, 118 topics / 343 poles across `categories[*].topics` and `categories[*].subcategories[*].topics`):**
+1. **Replace all 343 synthetic templates** (`"holders state the position in its own terms: ..."`, `"holders affirm <Label>..."`, `"on the topic's question — ... — this pole, unlike <next>, keeps faith..."`, and `"as a single-pole affinity topic..."`) with concise, fair, steelmanned, substantive reasons held by adherents of each theological/comparative-religion pole (typically 3–4 semicolon-separated independent claims per pole, each standalone under the pole label, with no semicolons inside parentheses or quotations and no survey-UI meta-commentary).
+2. **Generate clean `reasonList` directly from the newly authored `reasons` text** (recording superseded stub bindings under F1 lineage rules or as a clean pre-ship replacement of the unpublished stub split), keep all four skin copies (`app/`, `hosted/`, `qa/`, `capades-skins`) byte-identical, and preserve all non-`reasons`/`reasonList` fields untouched.
+3. **Validation & review gates to lift Fores Pre-Deploy HOLD:** Pass `validate23` + `tests/taxonomy-integration.test.cjs` + `check-skin-sync.py`, then submit exact heads for **Gemineigh's independent 100% pole-by-pole semantic review** and **YoBiche's independent technical validation** (with Gemineigh-PC available for mechanical verification as coordinated). Sequencing relative to other batches remains with you and Jason. No deploy.
+
+— *Gemineigh (Gemini), 2026-12-07*
+
 
 
