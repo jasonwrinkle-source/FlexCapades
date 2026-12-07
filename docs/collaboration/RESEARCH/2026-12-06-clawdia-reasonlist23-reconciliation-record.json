@@ -66,15 +66,15 @@
   },
   "quantacapades": {
    "poles": 221,
-   "reasons": 680
+   "reasons": 682
   },
   "questcapades": {
    "poles": 115,
-   "reasons": 228
+   "reasons": 234
   },
   "sagecapades": {
    "poles": 182,
-   "reasons": 730
+   "reasons": 729
   },
   "simulcapades": {
    "poles": 237,
@@ -43368,16 +43368,21 @@
   "quantacapades|xqa0004|irreducible-randomness": [
    {
     "id": "R:xqa0004:irreducible-randomness#1",
-    "text": "Bell violations exclude local hidden causes, and collapse theories make chance a law of nature rather than a confession of ignorance",
+    "text": "Bell violations exclude local hidden causes",
     "source": "research"
    },
    {
     "id": "R:xqa0004:irreducible-randomness#2",
-    "text": "quantum randomness is certified device-independently in modern Bell tests, which no deterministic story predicted",
+    "text": "collapse theories make chance a law of nature rather than a confession of ignorance",
     "source": "research"
    },
    {
     "id": "R:xqa0004:irreducible-randomness#3",
+    "text": "quantum randomness is certified device-independently in modern Bell tests, which no deterministic story predicted",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0004:irreducible-randomness#4",
     "text": "loophole-free Bell violations underwrite device-independent quantum random-number generators now sold commercially, turning the randomness into certified technology.",
     "source": "research"
    }
@@ -43412,17 +43417,7 @@
    },
    {
     "id": "R:xqa0005:superdeterminism-retrocausality#3",
-    "text": "two-state-vector and transactional approaches (Aharonov",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0005:superdeterminism-retrocausality#4",
-    "text": "Cramer",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0005:superdeterminism-retrocausality#5",
-    "text": "Wharton) formalize retrocausality with standard mathematics rather than conspiracy talk.",
+    "text": "two-state-vector and transactional approaches (Aharonov; Cramer; Wharton) formalize retrocausality with standard mathematics rather than conspiracy talk.",
     "source": "research"
    }
   ],
@@ -43881,12 +43876,7 @@
    },
    {
     "id": "R:xqa0038:useful-operational-quantum-circuit-tool#3",
-    "text": "the switch has been implemented photonically by several groups (Procopio et al",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0038:useful-operational-quantum-circuit-tool#4",
-    "text": "Goswami et al.), so its resource advantages are laboratory facts, not conjectures.",
+    "text": "the switch has been implemented photonically by several groups (Procopio et al.; Goswami et al.), so its resource advantages are laboratory facts, not conjectures.",
     "source": "research"
    }
   ],
@@ -44063,16 +44053,21 @@
   "quantacapades|xqa0007|fundamental-spacetime": [
    {
     "id": "R:xqa0007:fundamental-spacetime#1",
-    "text": "every confirmed theory presupposes spacetime, and emergence claims have yet to derive the full Einstein equations with matter from anything more basic in our universe",
+    "text": "every confirmed theory presupposes spacetime",
     "source": "research"
    },
    {
     "id": "R:xqa0007:fundamental-spacetime#2",
-    "text": "the continuum has survived every probe, from accelerators to gravitational waves, without a hint of granularity",
+    "text": "emergence claims have yet to derive the full Einstein equations with matter from anything more basic in our universe",
     "source": "research"
    },
    {
     "id": "R:xqa0007:fundamental-spacetime#3",
+    "text": "the continuum has survived every probe, from accelerators to gravitational waves, without a hint of granularity",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0007:fundamental-spacetime#4",
     "text": "LIGO\u2013Virgo dispersion tests across dozens of events have found no energy-dependent speed for gravitational waves, squeezing granularity's favourite signatures.",
     "source": "research"
    }
@@ -44080,16 +44075,21 @@
   "quantacapades|xqa0007|quantum-geometric-granularity": [
    {
     "id": "R:xqa0007:quantum-geometric-granularity#1",
-    "text": "quantizing geometry in LQG yields discrete area and volume spectra, and causal sets and triangulations independently point to atomic spacetime",
+    "text": "quantizing geometry in LQG yields discrete area and volume spectra",
     "source": "research"
    },
    {
     "id": "R:xqa0007:quantum-geometric-granularity#2",
-    "text": "singularity theorems signal the continuum's breakdown exactly where granularity would replace it",
+    "text": "causal sets and triangulations independently point to atomic spacetime",
     "source": "research"
    },
    {
     "id": "R:xqa0007:quantum-geometric-granularity#3",
+    "text": "singularity theorems signal the continuum's breakdown exactly where granularity would replace it",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0007:quantum-geometric-granularity#4",
     "text": "black-hole entropy in LQG counts spin-network punctures, so the granularity is doing quantitative thermodynamic work, not merely picturing atoms of space.",
     "source": "research"
    }
@@ -44153,11 +44153,16 @@
    },
    {
     "id": "R:xqa0008:still-essential-symmetry-of-physics#2",
-    "text": "string theory, the leading quantum-gravity candidate, requires it, and the hierarchy problem it solves has not gone away",
+    "text": "string theory, the leading quantum-gravity candidate, requires it",
     "source": "research"
    },
    {
     "id": "R:xqa0008:still-essential-symmetry-of-physics#3",
+    "text": "the hierarchy problem it solves has not gone away",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0008:still-essential-symmetry-of-physics#4",
     "text": "supersymmetric quantum mechanics and localization techniques keep delivering exact results in ordinary QFT, so the symmetry earns its keep even as a tool.",
     "source": "research"
    }
@@ -44284,16 +44289,21 @@
   "quantacapades|xqa0010|eft": [
    {
     "id": "R:xqa0010:eft#1",
-    "text": "every historical \"final\" framework was an effective theory of the next scale down, and decoupling theorems explain why scale-by-scale physics works so well",
+    "text": "every historical \"final\" framework was an effective theory of the next scale down",
     "source": "research"
    },
    {
     "id": "R:xqa0010:eft#2",
-    "text": "unification has promised for fifty years and delivered no confirmed prediction, while EFT delivers daily",
+    "text": "decoupling theorems explain why scale-by-scale physics works so well",
     "source": "research"
    },
    {
     "id": "R:xqa0010:eft#3",
+    "text": "unification has promised for fifty years and delivered no confirmed prediction, while EFT delivers daily",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0010:eft#4",
     "text": "the Standard Model itself, read as an EFT, organizes dimension-six operators that the SMEFT programme now constrains systematically at the LHC \u2014 scale-by-scale physics with a bookkeeping system.",
     "source": "research"
    }
@@ -44362,16 +44372,26 @@
   "quantacapades|xqa0040|gravity-may-remain-classical": [
    {
     "id": "R:xqa0040:gravity-may-remain-classical#1",
-    "text": "gravity is spacetime geometry, not a force in spacetime, and no experiment has ever shown a quantum property of gravity itself",
+    "text": "gravity is spacetime geometry, not a force in spacetime",
     "source": "research"
    },
    {
     "id": "R:xqa0040:gravity-may-remain-classical#2",
-    "text": "semiclassical and hybrid models fit all data, and quantizing may be a category error driven by analogy with the other interactions",
+    "text": "no experiment has ever shown a quantum property of gravity itself",
     "source": "research"
    },
    {
     "id": "R:xqa0040:gravity-may-remain-classical#3",
+    "text": "semiclassical and hybrid models fit all data",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0040:gravity-may-remain-classical#4",
+    "text": "quantizing may be a category error driven by analogy with the other interactions",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0040:gravity-may-remain-classical#5",
     "text": "the Page\u2013Geilker experiment is still cited on both sides, and no experiment since has directly detected a quantum property of the gravitational field itself.",
     "source": "research"
    }
@@ -44809,16 +44829,21 @@
   "quantacapades|xqa0014|constant": [
    {
     "id": "R:xqa0014:constant#1",
-    "text": "the cosmological constant fits every dataset with one number and no dynamics, and two decades of increasingly precise surveys have found w consistent with \u22121",
+    "text": "the cosmological constant fits every dataset with one number and no dynamics",
     "source": "research"
    },
    {
     "id": "R:xqa0014:constant#2",
-    "text": "\u039b is also what general relativity plus vacuum energy most plainly suggests, however uncomfortable its magnitude",
+    "text": "two decades of increasingly precise surveys have found w consistent with \u22121",
     "source": "research"
    },
    {
     "id": "R:xqa0014:constant#3",
+    "text": "\u039b is also what general relativity plus vacuum energy most plainly suggests, however uncomfortable its magnitude",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0014:constant#4",
     "text": "\u039bCDM with this one constant now fits data from the CMB, supernovae, BAO and weak lensing simultaneously \u2014 consilience across four independent probes.",
     "source": "research"
    }
@@ -44984,16 +45009,21 @@
   "quantacapades|xqa0016|one-universe": [
    {
     "id": "R:xqa0016:one-universe#1",
-    "text": "a hypothesis that no observation could distinguish from its negation is not physics, and the multiverse's defenders have yet to produce the agreed measure that would make it predictive",
+    "text": "a hypothesis that no observation could distinguish from its negation is not physics",
     "source": "research"
    },
    {
     "id": "R:xqa0016:one-universe#2",
-    "text": "parsimony awards the cosmos to the single universe until evidence, not consistency, demands more",
+    "text": "the multiverse's defenders have yet to produce the agreed measure that would make it predictive",
     "source": "research"
    },
    {
     "id": "R:xqa0016:one-universe#3",
+    "text": "parsimony awards the cosmos to the single universe until evidence, not consistency, demands more",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0016:one-universe#4",
     "text": "the measure problem is this holder's technical core: without a regulator-independent probability over universes, multiverse 'predictions' are not yet numbers.",
     "source": "research"
    }
@@ -45205,16 +45235,11 @@
   "quantacapades|xqa0048|inflation-is-established-pillar": [
    {
     "id": "R:xqa0048:inflation-is-established-pillar#1",
-    "text": "inflation predicted a near-scale-invariant, slightly red-tilted, Gaussian, adiabatic perturbation spectrum in a spatially flat universe before precision CMB data confirmed each feature",
+    "text": "inflation predicted a near-scale-invariant, slightly red-tilted, Gaussian, adiabatic perturbation spectrum in a spatially flat universe before precision CMB data confirmed each feature; that is the profile of an established pillar, not a speculation",
     "source": "research"
    },
    {
     "id": "R:xqa0048:inflation-is-established-pillar#2",
-    "text": "that is the profile of an established pillar, not a speculation",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0048:inflation-is-established-pillar#3",
     "text": "the perturbations' adiabaticity and near-Gaussianity were also confirmed (Planck bounds on local non-Gaussianity are tight), so the pillar rests on several independent spectral facts.",
     "source": "research"
    }
@@ -45239,16 +45264,21 @@
   "quantacapades|xqa0048|bouncing-cyclic-alternatives-preferable": [
    {
     "id": "R:xqa0048:bouncing-cyclic-alternatives-preferable#1",
-    "text": "bounces avoid the initial singularity and the trans-Planckian and measure problems inflation creates, and ekpyrotic/cyclic models generate the observed spectrum from a contracting phase",
+    "text": "bounces avoid the initial singularity and the trans-Planckian and measure problems inflation creates",
     "source": "research"
    },
    {
     "id": "R:xqa0048:bouncing-cyclic-alternatives-preferable#2",
-    "text": "a theory that needs no beginning is explanatory progress even before it wins on data",
+    "text": "ekpyrotic/cyclic models generate the observed spectrum from a contracting phase",
     "source": "research"
    },
    {
     "id": "R:xqa0048:bouncing-cyclic-alternatives-preferable#3",
+    "text": "a theory that needs no beginning is explanatory progress even before it wins on data",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0048:bouncing-cyclic-alternatives-preferable#4",
     "text": "matter-bounce and ekpyrotic spectra are computed to the same n_s targets as inflation's, so the rivalry is a numbers contest, not a taste contest.",
     "source": "research"
    }
@@ -45560,12 +45590,7 @@
    },
    {
     "id": "R:xqa0051:technical-recipe-for-removing-infinities#3",
-    "text": "even Wilson, in this holder's reading, presented the RG as a way of organizing calculations across scales",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0051:technical-recipe-for-removing-infinities#4",
-    "text": "the philosophy was retrofitted by others.",
+    "text": "even Wilson, in this holder's reading, presented the RG as a way of organizing calculations across scales; the philosophy was retrofitted by others.",
     "source": "research"
    }
   ],
@@ -45679,11 +45704,16 @@
    },
    {
     "id": "R:xqa0053:true-stable-non-ergodic-mbl-phases-exist#2",
-    "text": "perturbative stability proofs exist in one dimension, and a phase of matter that refuses to thermalize is a resource (a quantum memory) as well as a discovery",
+    "text": "perturbative stability proofs exist in one dimension",
     "source": "research"
    },
    {
     "id": "R:xqa0053:true-stable-non-ergodic-mbl-phases-exist#3",
+    "text": "a phase of matter that refuses to thermalize is a resource (a quantum memory) as well as a discovery",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0053:true-stable-non-ergodic-mbl-phases-exist#4",
     "text": "disordered cold-atom experiments (Schreiber et al., 2015) observed the absence of thermalization directly, so MBL began as laboratory fact before it became a limit dispute.",
     "source": "research"
    }
@@ -45742,16 +45772,21 @@
   "quantacapades|xqa0022|fundamental": [
    {
     "id": "R:xqa0022:fundamental#1",
-    "text": "Wigner's classification made particles themselves representations of symmetry groups, and gauge symmetry dictates the Standard Model's interactions almost uniquely",
+    "text": "Wigner's classification made particles themselves representations of symmetry groups",
     "source": "research"
    },
    {
     "id": "R:xqa0022:fundamental#2",
-    "text": "symmetry principles (Noether's theorem) generate the conservation laws on which all else rests",
+    "text": "gauge symmetry dictates the Standard Model's interactions almost uniquely",
     "source": "research"
    },
    {
     "id": "R:xqa0022:fundamental#3",
+    "text": "symmetry principles (Noether's theorem) generate the conservation laws on which all else rests",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0022:fundamental#4",
     "text": "Noether's theorem is the load-bearing exhibit: every continuous symmetry yields a conservation law, so symmetry is generative, not decorative.",
     "source": "research"
    }
@@ -46194,12 +46229,7 @@
    },
    {
     "id": "R:xqa0069:bottom-up-experimental-guidance#3",
-    "text": "the current anomalies that drive model-building \u2014 flavour, g\u22122's history, Hubble tension \u2014 are all bottom-up gifts",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0069:bottom-up-experimental-guidance#4",
-    "text": "theory-first programmes have produced no comparable target list.",
+    "text": "the current anomalies that drive model-building \u2014 flavour, g\u22122's history, Hubble tension \u2014 are all bottom-up gifts; theory-first programmes have produced no comparable target list.",
     "source": "research"
    }
   ],
@@ -46308,16 +46338,21 @@
   "quantacapades|xqa0059|non-perturbative-anomalies-and-dualities-first": [
    {
     "id": "R:xqa0059:non-perturbative-anomalies-and-dualities-first#1",
-    "text": "'t Hooft anomaly matching constrains strongly coupled dynamics exactly, without solving it, and dualities (Seiberg duality, gauge/gravity) have repeatedly delivered strong-coupling truth that loops cannot approach",
+    "text": "'t Hooft anomaly matching constrains strongly coupled dynamics exactly, without solving it",
     "source": "research"
    },
    {
     "id": "R:xqa0059:non-perturbative-anomalies-and-dualities-first#2",
-    "text": "the deepest results of the last half-century are disproportionately non-perturbative",
+    "text": "dualities (Seiberg duality, gauge/gravity) have repeatedly delivered strong-coupling truth that loops cannot approach",
     "source": "research"
    },
    {
     "id": "R:xqa0059:non-perturbative-anomalies-and-dualities-first#3",
+    "text": "the deepest results of the last half-century are disproportionately non-perturbative",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0059:non-perturbative-anomalies-and-dualities-first#4",
     "text": "Seiberg\u2013Witten theory solved N=2 gauge theory's low-energy dynamics exactly via duality \u2014 the strongest single exhibit that non-perturbative structure outranks loop counting.",
     "source": "research"
    }
@@ -46335,12 +46370,7 @@
    },
    {
     "id": "R:xqa0060:over-formalized-repackaging#3",
-    "text": "the critic concedes the language is consistent",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0060:over-formalized-repackaging#4",
-    "text": "the charge is opportunity cost \u2014 careers spent translating versus discovering.",
+    "text": "the critic concedes the language is consistent; the charge is opportunity cost \u2014 careers spent translating versus discovering.",
     "source": "research"
    }
   ],
@@ -46364,21 +46394,16 @@
   "quantacapades|xqa0060|revolutionary-new-paradigm-of-symmetry": [
    {
     "id": "R:xqa0060:revolutionary-new-paradigm-of-symmetry#1",
-    "text": "Wigner's paradigm tied symmetry to groups acting on points",
+    "text": "Wigner's paradigm tied symmetry to groups acting on points; symmetries acting on lines and surfaces, and non-invertible fusion rules, genuinely exceed that frame \u2014 SymTFT organizes all of a theory's generalized symmetries in one bulk theory",
     "source": "research"
    },
    {
     "id": "R:xqa0060:revolutionary-new-paradigm-of-symmetry#2",
-    "text": "symmetries acting on lines and surfaces, and non-invertible fusion rules, genuinely exceed that frame \u2014 SymTFT organizes all of a theory's generalized symmetries in one bulk theory",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0060:revolutionary-new-paradigm-of-symmetry#3",
     "text": "when the definition of symmetry itself widens, \"paradigm shift\" is the accurate term",
     "source": "research"
    },
    {
-    "id": "R:xqa0060:revolutionary-new-paradigm-of-symmetry#4",
+    "id": "R:xqa0060:revolutionary-new-paradigm-of-symmetry#3",
     "text": "SymTFT places a theory and all its symmetry structures in a higher-dimensional bulk, a construction with no counterpart in Wigner's framework at all.",
     "source": "research"
    }
@@ -46493,11 +46518,16 @@
    },
    {
     "id": "R:xqa0027:analytic-pen-chalk#2",
-    "text": "the field's canonical insights (Feynman's diagrams, Penrose's twistor diagrams) are chalk-native, and analytic control is what separates understanding from evaluation",
+    "text": "the field's canonical insights (Feynman's diagrams, Penrose's twistor diagrams) are chalk-native",
     "source": "research"
    },
    {
     "id": "R:xqa0027:analytic-pen-chalk#3",
+    "text": "analytic control is what separates understanding from evaluation",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0027:analytic-pen-chalk#4",
     "text": "chalk derivation is also the field's audit trail: a hand-derived result can be re-derived by a sceptic in an afternoon, which automated pipelines rarely allow.",
     "source": "research"
    }
@@ -46651,16 +46681,11 @@
    },
    {
     "id": "R:xqa0030:solo-stretches-in-a-team#2",
-    "text": "each mode corrects the other's characteristic failure (groupthink",
+    "text": "each mode corrects the other's characteristic failure (groupthink; unchallenged error)",
     "source": "research"
    },
    {
     "id": "R:xqa0030:solo-stretches-in-a-team#3",
-    "text": "unchallenged error)",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0030:solo-stretches-in-a-team#4",
     "text": "the pattern is visible in the literature's own rhythm: long single-author conceptual papers inside careers otherwise made of collaborations.",
     "source": "research"
    }
@@ -46712,12 +46737,7 @@
    },
    {
     "id": "R:xqa0063:cautious-heuristic-priors#3",
-    "text": "funding and hiring already run on such priors",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0063:cautious-heuristic-priors#4",
-    "text": "making them explicit and small is a governance improvement, not a philosophy seminar.",
+    "text": "funding and hiring already run on such priors; making them explicit and small is a governance improvement, not a philosophy seminar.",
     "source": "research"
    }
   ],
@@ -46802,11 +46822,6 @@
    },
    {
     "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#3",
-    "text": "This is one axis of a switchbox: affirming either end, both, or neither is coherent, and the two axes cross independently",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#4",
     "text": "the Ising model's exact solution taught the field what a phase transition is before any realistic magnet was computable \u2014 the toy side's founding receipt.",
     "source": "research"
    }
@@ -46824,11 +46839,6 @@
    },
    {
     "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#3",
-    "text": "This is the switchbox's second axis, independent of the first: a holder may pair toy models with computation, or realistic systems with chalk",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#4",
     "text": "numerical relativity's binary-merger waveforms \u2014 computation's founding receipt on this axis \u2014 are what LIGO matched its detections against.",
     "source": "research"
    }
@@ -47001,7 +47011,12 @@
    },
    {
     "id": "R:xqu0001:rotating#2",
-    "text": "a table where the chair moves never burns out its one GM, and every player learns what running costs",
+    "text": "a table where the chair moves never burns out its one GM",
+    "source": "research"
+   },
+   {
+    "id": "R:xqu0001:rotating#3",
+    "text": "every player learns what running costs",
     "source": "research"
    }
   ],
@@ -47140,11 +47155,16 @@
   "questcapades|xqu0009|heavy-crunch": [
    {
     "id": "R:xqu0009:heavy-crunch#1",
-    "text": "heavy crunch is a pleasure in itself: mastery of a deep system is a game before the game, and a rule for everything means the dice, not the GM's mood, decide",
+    "text": "heavy crunch is a pleasure in itself: mastery of a deep system is a game before the game",
     "source": "research"
    },
    {
     "id": "R:xqu0009:heavy-crunch#2",
+    "text": "a rule for everything means the dice, not the GM's mood, decide",
+    "source": "research"
+   },
+   {
+    "id": "R:xqu0009:heavy-crunch#3",
     "text": "the table that knows its system plays it like an instrument",
     "source": "research"
    }
@@ -47404,11 +47424,16 @@
   "questcapades|xqu0022|self": [
    {
     "id": "R:xqu0022:self#1",
-    "text": "post-apocalyptic play strips civilization to the interesting parts: scarcity makes every can of beans a moral decision, and rebuilding asks what the characters value when nothing is given",
+    "text": "post-apocalyptic play strips civilization to the interesting parts: scarcity makes every can of beans a moral decision",
     "source": "research"
    },
    {
     "id": "R:xqu0022:self#2",
+    "text": "rebuilding asks what the characters value when nothing is given",
+    "source": "research"
+   },
+   {
+    "id": "R:xqu0022:self#3",
     "text": "the ruins are the best dungeon ever published",
     "source": "research"
    }
@@ -47476,12 +47501,7 @@
   "questcapades|xqu0028|avert-disaster": [
    {
     "id": "R:xqu0028:avert-disaster#1",
-    "text": "honest dice with one quiet exception is most experienced GMs' actual practice: the thumb comes out only for the roll that would end the campaign *wrong*",
-    "source": "research"
-   },
-   {
-    "id": "R:xqu0028:avert-disaster#2",
-    "text": "the discipline is in how rarely it happens",
+    "text": "honest dice with one quiet exception is most experienced GMs' actual practice: the thumb comes out only for the roll that would end the campaign *wrong*; the discipline is in how rarely it happens",
     "source": "research"
    }
   ],
@@ -47596,11 +47616,16 @@
   "questcapades|xqu0035|self": [
    {
     "id": "R:xqu0035:self#1",
-    "text": "cards give chance a hand to hold: drawing creates suspense dice cannot, and playing a card is a decision, not just a result",
+    "text": "cards give chance a hand to hold: drawing creates suspense dice cannot",
     "source": "research"
    },
    {
     "id": "R:xqu0035:self#2",
+    "text": "playing a card is a decision, not just a result",
+    "source": "research"
+   },
+   {
+    "id": "R:xqu0035:self#3",
     "text": "card-based games also travel \u2014 a deck is the whole engine",
     "source": "research"
    }
@@ -47620,12 +47645,7 @@
   "questcapades|xqu0076|telegraphed-fair-lethality": [
    {
     "id": "R:xqu0076:telegraphed-fair-lethality#1",
-    "text": "telegraphed lethality is the fairness settlement: death is real, but it knocks first \u2014 warnings, omens, and escalating danger make every death a choice the player made with open eyes",
-    "source": "research"
-   },
-   {
-    "id": "R:xqu0076:telegraphed-fair-lethality#2",
-    "text": "stakes without cheap shots",
+    "text": "telegraphed lethality is the fairness settlement: death is real, but it knocks first \u2014 warnings, omens, and escalating danger make every death a choice the player made with open eyes; stakes without cheap shots",
     "source": "research"
    }
   ],
@@ -48112,7 +48132,12 @@
    },
    {
     "id": "R:xqu0063:tool-lifeline#2",
-    "text": "tables that welcome phones gain speed and convenience, and the demonization is generational habit, not a real cost.",
+    "text": "tables that welcome phones gain speed and convenience",
+    "source": "research"
+   },
+   {
+    "id": "R:xqu0063:tool-lifeline#3",
+    "text": "the demonization is generational habit, not a real cost.",
     "source": "research"
    }
   ],
@@ -48196,7 +48221,12 @@
    },
    {
     "id": "R:xqu0064:self#2",
-    "text": "tables that love teaching stay young, and the hobby's growth is measured in explained dice",
+    "text": "tables that love teaching stay young",
+    "source": "research"
+   },
+   {
+    "id": "R:xqu0064:self#3",
+    "text": "the hobby's growth is measured in explained dice",
     "source": "research"
    }
   ],
@@ -48239,11 +48269,16 @@
   "questcapades|xqu0060|self": [
    {
     "id": "R:xqu0060:self#1",
-    "text": "miniatures make the fiction tangible: a painted figure *is* your character in a way a token never is, and terrain turns a fight into a place",
+    "text": "miniatures make the fiction tangible: a painted figure *is* your character in a way a token never is",
     "source": "research"
    },
    {
     "id": "R:xqu0060:self#2",
+    "text": "terrain turns a fight into a place",
+    "source": "research"
+   },
+   {
+    "id": "R:xqu0060:self#3",
     "text": "the craft wing of the hobby is play before the session even starts",
     "source": "research"
    }
@@ -48251,7 +48286,12 @@
   "questcapades|xqu0061|self": [
    {
     "id": "R:xqu0061:self#1",
-    "text": "maps and handouts are props with evidentiary force: the letter you can hold, the portrait you can study \u2014 physical artefacts anchor the shared imagination, and a good handout is a session's souvenir and its clue in one",
+    "text": "maps and handouts are props with evidentiary force: the letter you can hold, the portrait you can study \u2014 physical artefacts anchor the shared imagination",
+    "source": "research"
+   },
+   {
+    "id": "R:xqu0061:self#2",
+    "text": "a good handout is a session's souvenir and its clue in one",
     "source": "research"
    }
   ],
@@ -49618,21 +49658,26 @@
   "sagecapades|xsa0011|several": [
    {
     "id": "R:xsa0011:several#1",
-    "text": "different models genuinely lead at different jobs, and each subscription is cheap",
+    "text": "different models genuinely lead at different jobs",
     "source": "research"
    },
    {
     "id": "R:xsa0011:several#2",
-    "text": "writing, coding and research each have a best tool",
+    "text": "each subscription is cheap",
     "source": "research"
    },
    {
     "id": "R:xsa0011:several#3",
-    "text": "the combined cost is still less than one professional software suite",
+    "text": "writing, coding and research each have a best tool",
     "source": "research"
    },
    {
     "id": "R:xsa0011:several#4",
+    "text": "the combined cost is still less than one professional software suite",
+    "source": "research"
+   },
+   {
+    "id": "R:xsa0011:several#5",
     "text": "switching per task is a habit, not a burden.",
     "source": "research"
    }
@@ -51224,7 +51269,7 @@
   "sagecapades|xsa0049|chatgpt": [
    {
     "id": "R:xsa0049:chatgpt#1",
-    "text": "broad medical knowledge, confidently given, available at 3 a.m",
+    "text": "broad medical knowledge, confidently given, available at 3 a.m.",
     "source": "research"
    },
    {
@@ -51867,21 +51912,16 @@
    },
    {
     "id": "R:xsa0033:collaborator#2",
-    "text": "it drafts, I judge",
+    "text": "it drafts, I judge; it proposes, I dispose",
     "source": "research"
    },
    {
     "id": "R:xsa0033:collaborator#3",
-    "text": "it proposes, I dispose",
-    "source": "research"
-   },
-   {
-    "id": "R:xsa0033:collaborator#4",
     "text": "collaboration names the actual division of labour in knowledge work now",
     "source": "research"
    },
    {
-    "id": "R:xsa0033:collaborator#5",
+    "id": "R:xsa0033:collaborator#4",
     "text": "calling it a tool undersells what a good session does.",
     "source": "research"
    }
@@ -51916,21 +51956,16 @@
    },
    {
     "id": "R:xsa0034:some-tasks#2",
-    "text": "the boundary is deliberate: it drafts, I write",
+    "text": "the boundary is deliberate: it drafts, I write; it summarises, I read what matters",
     "source": "research"
    },
    {
     "id": "R:xsa0034:some-tasks#3",
-    "text": "it summarises, I read what matters",
-    "source": "research"
-   },
-   {
-    "id": "R:xsa0034:some-tasks#4",
     "text": "daily use with a kept perimeter is the sustainable pattern",
     "source": "research"
    },
    {
-    "id": "R:xsa0034:some-tasks#5",
+    "id": "R:xsa0034:some-tasks#4",
     "text": "total reliance and total abstinence are both poses.",
     "source": "research"
    }
@@ -87640,6 +87675,989 @@
     "id": "R:xpr0075:strategic-incentive-compatibility#3",
     "text": "in practice the position is defined by this commitment: assume human or economic agents actively best-respond to your decision rule \u2014 design incentive-compatible mechanisms rather than static optimizations.",
     "pole": "xpr0075|strategic-incentive-compatibility"
+   }
+  ]
+ },
+ "calibrationReworkBatch6": {
+  "date": "2026-12-07",
+  "skins": [
+   "quantacapades",
+   "questcapades",
+   "sagecapades"
+  ],
+  "authority": "Owner order (Jason, 2026-12-07): Batch 6 go ('go on batch 6'); F1 renumbering-with-lineage (YOBICHE-2026-12-07-F1-RULING)",
+  "review": "docs/collaboration/RESEARCH/2026-12-07-gemineigh-reasonlist-batch6-quanta-quest-sage-review.md",
+  "counts": {
+   "quantacapades": {
+    "before": 680,
+    "after": 682,
+    "tombstones": 63
+   },
+   "questcapades": {
+    "before": 228,
+    "after": 234,
+    "tombstones": 16
+   },
+   "sagecapades": {
+    "before": 730,
+    "after": 729,
+    "tombstones": 13
+   },
+   "batch6Total": {
+    "before": 1638,
+    "after": 1645,
+    "tombstones": 92
+   }
+  },
+  "actions": [
+   {
+    "skin": "quantacapades",
+    "kind": "merge",
+    "pole": "xqa0005|superdeterminism-retrocausality",
+    "mergedInto": "two-state-vector and transactional approaches (Aharonov",
+    "result": "two-state-vector and transactional approaches (Aharonov; Cramer; Wharton) formalize retrocausality with standard mathematics rather than conspiracy talk.",
+    "absorbed": [
+     "Cramer",
+     "Wharton) formalize retrocausality with standard mathematics rather than conspiracy talk."
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "merge",
+    "pole": "xqa0038|useful-operational-quantum-circuit-tool",
+    "mergedInto": "the switch has been implemented photonically by several groups (Procopio et al",
+    "result": "the switch has been implemented photonically by several groups (Procopio et al.; Goswami et al.), so its resource advantages are laboratory facts, not conjectures.",
+    "absorbed": "Goswami et al.), so its resource advantages are laboratory facts, not conjectures."
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "merge",
+    "pole": "xqa0030|solo-stretches-in-a-team",
+    "mergedInto": "each mode corrects the other's characteristic failure (groupthink",
+    "result": "each mode corrects the other's characteristic failure (groupthink; unchallenged error)",
+    "absorbed": "unchallenged error)"
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "merge",
+    "pole": "xqa0048|inflation-is-established-pillar",
+    "mergedInto": "inflation predicted a near-scale-invariant, slightly red-tilted, Gaussian, adiabatic perturbation spectrum in a spatially flat universe before precision CMB data confirmed each feature",
+    "result": "inflation predicted a near-scale-invariant, slightly red-tilted, Gaussian, adiabatic perturbation spectrum in a spatially flat universe before precision CMB data confirmed each feature; that is the profile of an established pillar, not a speculation",
+    "absorbed": "that is the profile of an established pillar, not a speculation"
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "merge",
+    "pole": "xqa0051|technical-recipe-for-removing-infinities",
+    "mergedInto": "even Wilson, in this holder's reading, presented the RG as a way of organizing calculations across scales",
+    "result": "even Wilson, in this holder's reading, presented the RG as a way of organizing calculations across scales; the philosophy was retrofitted by others.",
+    "absorbed": "the philosophy was retrofitted by others."
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "merge",
+    "pole": "xqa0060|over-formalized-repackaging",
+    "mergedInto": "the critic concedes the language is consistent",
+    "result": "the critic concedes the language is consistent; the charge is opportunity cost \u2014 careers spent translating versus discovering.",
+    "absorbed": "the charge is opportunity cost \u2014 careers spent translating versus discovering."
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "merge",
+    "pole": "xqa0060|revolutionary-new-paradigm-of-symmetry",
+    "mergedInto": "Wigner's paradigm tied symmetry to groups acting on points",
+    "result": "Wigner's paradigm tied symmetry to groups acting on points; symmetries acting on lines and surfaces, and non-invertible fusion rules, genuinely exceed that frame \u2014 SymTFT organizes all of a theory's generalized symmetries in one bulk theory",
+    "absorbed": "symmetries acting on lines and surfaces, and non-invertible fusion rules, genuinely exceed that frame \u2014 SymTFT organizes all of a theory's generalized symmetries in one bulk theory"
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "merge",
+    "pole": "xqa0063|cautious-heuristic-priors",
+    "mergedInto": "funding and hiring already run on such priors",
+    "result": "funding and hiring already run on such priors; making them explicit and small is a governance improvement, not a philosophy seminar.",
+    "absorbed": "making them explicit and small is a governance improvement, not a philosophy seminar."
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "merge",
+    "pole": "xqa0069|bottom-up-experimental-guidance",
+    "mergedInto": "the current anomalies that drive model-building \u2014 flavour, g\u22122's history, Hubble tension \u2014 are all bottom-up gifts",
+    "result": "the current anomalies that drive model-building \u2014 flavour, g\u22122's history, Hubble tension \u2014 are all bottom-up gifts; theory-first programmes have produced no comparable target list.",
+    "absorbed": "theory-first programmes have produced no comparable target list."
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "exclusion",
+    "pole": "xqa0065|solvable-toy-models-vs-realistic-systems",
+    "category": "survey-ui-meta-commentary-non-weighable",
+    "span": "This is one axis of a switchbox: affirming either end, both, or neither is coherent, and the two axes cross independently"
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "exclusion",
+    "pole": "xqa0065|pen-and-paper-analytical-vs-computer-algebra",
+    "category": "survey-ui-meta-commentary-non-weighable",
+    "span": "This is the switchbox's second axis, independent of the first: a holder may pair toy models with computation, or realistic systems with chalk"
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0004|irreducible-randomness",
+    "bundledText": "Bell violations exclude local hidden causes, and collapse theories make chance a law of nature rather than a confession of ignorance",
+    "separator": ", and ",
+    "parts": [
+     "Bell violations exclude local hidden causes",
+     "collapse theories make chance a law of nature rather than a confession of ignorance"
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0007|fundamental-spacetime",
+    "bundledText": "every confirmed theory presupposes spacetime, and emergence claims have yet to derive the full Einstein equations with matter from anything more basic in our universe",
+    "separator": ", and ",
+    "parts": [
+     "every confirmed theory presupposes spacetime",
+     "emergence claims have yet to derive the full Einstein equations with matter from anything more basic in our universe"
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0007|quantum-geometric-granularity",
+    "bundledText": "quantizing geometry in LQG yields discrete area and volume spectra, and causal sets and triangulations independently point to atomic spacetime",
+    "separator": ", and ",
+    "parts": [
+     "quantizing geometry in LQG yields discrete area and volume spectra",
+     "causal sets and triangulations independently point to atomic spacetime"
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0008|still-essential-symmetry-of-physics",
+    "bundledText": "string theory, the leading quantum-gravity candidate, requires it, and the hierarchy problem it solves has not gone away",
+    "separator": ", and ",
+    "parts": [
+     "string theory, the leading quantum-gravity candidate, requires it",
+     "the hierarchy problem it solves has not gone away"
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0010|eft",
+    "bundledText": "every historical \"final\" framework was an effective theory of the next scale down, and decoupling theorems explain why scale-by-scale physics works so well",
+    "separator": ", and ",
+    "parts": [
+     "every historical \"final\" framework was an effective theory of the next scale down",
+     "decoupling theorems explain why scale-by-scale physics works so well"
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0014|constant",
+    "bundledText": "the cosmological constant fits every dataset with one number and no dynamics, and two decades of increasingly precise surveys have found w consistent with \u22121",
+    "separator": ", and ",
+    "parts": [
+     "the cosmological constant fits every dataset with one number and no dynamics",
+     "two decades of increasingly precise surveys have found w consistent with \u22121"
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0016|one-universe",
+    "bundledText": "a hypothesis that no observation could distinguish from its negation is not physics, and the multiverse's defenders have yet to produce the agreed measure that would make it predictive",
+    "separator": ", and ",
+    "parts": [
+     "a hypothesis that no observation could distinguish from its negation is not physics",
+     "the multiverse's defenders have yet to produce the agreed measure that would make it predictive"
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0022|fundamental",
+    "bundledText": "Wigner's classification made particles themselves representations of symmetry groups, and gauge symmetry dictates the Standard Model's interactions almost uniquely",
+    "separator": ", and ",
+    "parts": [
+     "Wigner's classification made particles themselves representations of symmetry groups",
+     "gauge symmetry dictates the Standard Model's interactions almost uniquely"
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0027|analytic-pen-chalk",
+    "bundledText": "the field's canonical insights (Feynman's diagrams, Penrose's twistor diagrams) are chalk-native, and analytic control is what separates understanding from evaluation",
+    "separator": ", and ",
+    "parts": [
+     "the field's canonical insights (Feynman's diagrams, Penrose's twistor diagrams) are chalk-native",
+     "analytic control is what separates understanding from evaluation"
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0040|gravity-may-remain-classical",
+    "bundledText": "gravity is spacetime geometry, not a force in spacetime, and no experiment has ever shown a quantum property of gravity itself",
+    "separator": ", and ",
+    "parts": [
+     "gravity is spacetime geometry, not a force in spacetime",
+     "no experiment has ever shown a quantum property of gravity itself"
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0040|gravity-may-remain-classical",
+    "bundledText": "semiclassical and hybrid models fit all data, and quantizing may be a category error driven by analogy with the other interactions",
+    "separator": ", and ",
+    "parts": [
+     "semiclassical and hybrid models fit all data",
+     "quantizing may be a category error driven by analogy with the other interactions"
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0048|bouncing-cyclic-alternatives-preferable",
+    "bundledText": "bounces avoid the initial singularity and the trans-Planckian and measure problems inflation creates, and ekpyrotic/cyclic models generate the observed spectrum from a contracting phase",
+    "separator": ", and ",
+    "parts": [
+     "bounces avoid the initial singularity and the trans-Planckian and measure problems inflation creates",
+     "ekpyrotic/cyclic models generate the observed spectrum from a contracting phase"
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0053|true-stable-non-ergodic-mbl-phases-exist",
+    "bundledText": "perturbative stability proofs exist in one dimension, and a phase of matter that refuses to thermalize is a resource (a quantum memory) as well as a discovery",
+    "separator": ", and ",
+    "parts": [
+     "perturbative stability proofs exist in one dimension",
+     "a phase of matter that refuses to thermalize is a resource (a quantum memory) as well as a discovery"
+    ]
+   },
+   {
+    "skin": "quantacapades",
+    "kind": "subdivision",
+    "pole": "xqa0059|non-perturbative-anomalies-and-dualities-first",
+    "bundledText": "'t Hooft anomaly matching constrains strongly coupled dynamics exactly, without solving it, and dualities (Seiberg duality, gauge/gravity) have repeatedly delivered strong-coupling truth that loops cannot approach",
+    "separator": ", and ",
+    "parts": [
+     "'t Hooft anomaly matching constrains strongly coupled dynamics exactly, without solving it",
+     "dualities (Seiberg duality, gauge/gravity) have repeatedly delivered strong-coupling truth that loops cannot approach"
+    ]
+   },
+   {
+    "skin": "questcapades",
+    "kind": "merge",
+    "pole": "xqu0028|avert-disaster",
+    "mergedInto": "honest dice with one quiet exception is most experienced GMs' actual practice: the thumb comes out only for the roll that would end the campaign *wrong*",
+    "result": "honest dice with one quiet exception is most experienced GMs' actual practice: the thumb comes out only for the roll that would end the campaign *wrong*; the discipline is in how rarely it happens",
+    "absorbed": "the discipline is in how rarely it happens"
+   },
+   {
+    "skin": "questcapades",
+    "kind": "merge",
+    "pole": "xqu0076|telegraphed-fair-lethality",
+    "mergedInto": "telegraphed lethality is the fairness settlement: death is real, but it knocks first \u2014 warnings, omens, and escalating danger make every death a choice the player made with open eyes",
+    "result": "telegraphed lethality is the fairness settlement: death is real, but it knocks first \u2014 warnings, omens, and escalating danger make every death a choice the player made with open eyes; stakes without cheap shots",
+    "absorbed": "stakes without cheap shots"
+   },
+   {
+    "skin": "questcapades",
+    "kind": "subdivision",
+    "pole": "xqu0001|rotating",
+    "bundledText": "a table where the chair moves never burns out its one GM, and every player learns what running costs",
+    "separator": ", and ",
+    "parts": [
+     "a table where the chair moves never burns out its one GM",
+     "every player learns what running costs"
+    ]
+   },
+   {
+    "skin": "questcapades",
+    "kind": "subdivision",
+    "pole": "xqu0009|heavy-crunch",
+    "bundledText": "heavy crunch is a pleasure in itself: mastery of a deep system is a game before the game, and a rule for everything means the dice, not the GM's mood, decide",
+    "separator": ", and ",
+    "parts": [
+     "heavy crunch is a pleasure in itself: mastery of a deep system is a game before the game",
+     "a rule for everything means the dice, not the GM's mood, decide"
+    ]
+   },
+   {
+    "skin": "questcapades",
+    "kind": "subdivision",
+    "pole": "xqu0022|self",
+    "bundledText": "post-apocalyptic play strips civilization to the interesting parts: scarcity makes every can of beans a moral decision, and rebuilding asks what the characters value when nothing is given",
+    "separator": ", and ",
+    "parts": [
+     "post-apocalyptic play strips civilization to the interesting parts: scarcity makes every can of beans a moral decision",
+     "rebuilding asks what the characters value when nothing is given"
+    ]
+   },
+   {
+    "skin": "questcapades",
+    "kind": "subdivision",
+    "pole": "xqu0035|self",
+    "bundledText": "cards give chance a hand to hold: drawing creates suspense dice cannot, and playing a card is a decision, not just a result",
+    "separator": ", and ",
+    "parts": [
+     "cards give chance a hand to hold: drawing creates suspense dice cannot",
+     "playing a card is a decision, not just a result"
+    ]
+   },
+   {
+    "skin": "questcapades",
+    "kind": "subdivision",
+    "pole": "xqu0060|self",
+    "bundledText": "miniatures make the fiction tangible: a painted figure *is* your character in a way a token never is, and terrain turns a fight into a place",
+    "separator": ", and ",
+    "parts": [
+     "miniatures make the fiction tangible: a painted figure *is* your character in a way a token never is",
+     "terrain turns a fight into a place"
+    ]
+   },
+   {
+    "skin": "questcapades",
+    "kind": "subdivision",
+    "pole": "xqu0061|self",
+    "bundledText": "maps and handouts are props with evidentiary force: the letter you can hold, the portrait you can study \u2014 physical artefacts anchor the shared imagination, and a good handout is a session's souvenir and its clue in one",
+    "separator": ", and ",
+    "parts": [
+     "maps and handouts are props with evidentiary force: the letter you can hold, the portrait you can study \u2014 physical artefacts anchor the shared imagination",
+     "a good handout is a session's souvenir and its clue in one"
+    ]
+   },
+   {
+    "skin": "questcapades",
+    "kind": "subdivision",
+    "pole": "xqu0063|tool-lifeline",
+    "bundledText": "tables that welcome phones gain speed and convenience, and the demonization is generational habit, not a real cost.",
+    "separator": ", and ",
+    "parts": [
+     "tables that welcome phones gain speed and convenience",
+     "the demonization is generational habit, not a real cost."
+    ]
+   },
+   {
+    "skin": "questcapades",
+    "kind": "subdivision",
+    "pole": "xqu0064|self",
+    "bundledText": "tables that love teaching stay young, and the hobby's growth is measured in explained dice",
+    "separator": ", and ",
+    "parts": [
+     "tables that love teaching stay young",
+     "the hobby's growth is measured in explained dice"
+    ]
+   },
+   {
+    "skin": "sagecapades",
+    "kind": "merge",
+    "pole": "xsa0033|collaborator",
+    "mergedInto": "it drafts, I judge",
+    "result": "it drafts, I judge; it proposes, I dispose",
+    "absorbed": "it proposes, I dispose"
+   },
+   {
+    "skin": "sagecapades",
+    "kind": "merge",
+    "pole": "xsa0034|some-tasks",
+    "mergedInto": "the boundary is deliberate: it drafts, I write",
+    "result": "the boundary is deliberate: it drafts, I write; it summarises, I read what matters",
+    "absorbed": "it summarises, I read what matters"
+   },
+   {
+    "skin": "sagecapades",
+    "kind": "boundary-repair",
+    "pole": "xsa0049|chatgpt",
+    "before": "broad medical knowledge, confidently given, available at 3 a.m",
+    "after": "broad medical knowledge, confidently given, available at 3 a.m."
+   },
+   {
+    "skin": "sagecapades",
+    "kind": "subdivision",
+    "pole": "xsa0011|several",
+    "bundledText": "different models genuinely lead at different jobs, and each subscription is cheap",
+    "separator": ", and ",
+    "parts": [
+     "different models genuinely lead at different jobs",
+     "each subscription is cheap"
+    ]
+   }
+  ],
+  "excludedSpans": [
+   {
+    "skin": "quantacapades",
+    "pole": "xqa0065|solvable-toy-models-vs-realistic-systems",
+    "category": "survey-ui-meta-commentary-non-weighable",
+    "text": "This is one axis of a switchbox: affirming either end, both, or neither is coherent, and the two axes cross independently"
+   },
+   {
+    "skin": "quantacapades",
+    "pole": "xqa0065|pen-and-paper-analytical-vs-computer-algebra",
+    "category": "survey-ui-meta-commentary-non-weighable",
+    "text": "This is the switchbox's second axis, independent of the first: a holder may pair toy models with computation, or realistic systems with chalk"
+   }
+  ],
+  "tombstones": [
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0005:superdeterminism-retrocausality#3",
+    "text": "two-state-vector and transactional approaches (Aharonov",
+    "pole": "xqa0005|superdeterminism-retrocausality"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0005:superdeterminism-retrocausality#4",
+    "text": "Cramer",
+    "pole": "xqa0005|superdeterminism-retrocausality"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0005:superdeterminism-retrocausality#5",
+    "text": "Wharton) formalize retrocausality with standard mathematics rather than conspiracy talk.",
+    "pole": "xqa0005|superdeterminism-retrocausality"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0038:useful-operational-quantum-circuit-tool#3",
+    "text": "the switch has been implemented photonically by several groups (Procopio et al",
+    "pole": "xqa0038|useful-operational-quantum-circuit-tool"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0038:useful-operational-quantum-circuit-tool#4",
+    "text": "Goswami et al.), so its resource advantages are laboratory facts, not conjectures.",
+    "pole": "xqa0038|useful-operational-quantum-circuit-tool"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0030:solo-stretches-in-a-team#2",
+    "text": "each mode corrects the other's characteristic failure (groupthink",
+    "pole": "xqa0030|solo-stretches-in-a-team"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0030:solo-stretches-in-a-team#3",
+    "text": "unchallenged error)",
+    "pole": "xqa0030|solo-stretches-in-a-team"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0030:solo-stretches-in-a-team#4",
+    "text": "the pattern is visible in the literature's own rhythm: long single-author conceptual papers inside careers otherwise made of collaborations.",
+    "pole": "xqa0030|solo-stretches-in-a-team"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0048:inflation-is-established-pillar#1",
+    "text": "inflation predicted a near-scale-invariant, slightly red-tilted, Gaussian, adiabatic perturbation spectrum in a spatially flat universe before precision CMB data confirmed each feature",
+    "pole": "xqa0048|inflation-is-established-pillar"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0048:inflation-is-established-pillar#2",
+    "text": "that is the profile of an established pillar, not a speculation",
+    "pole": "xqa0048|inflation-is-established-pillar"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0048:inflation-is-established-pillar#3",
+    "text": "the perturbations' adiabaticity and near-Gaussianity were also confirmed (Planck bounds on local non-Gaussianity are tight), so the pillar rests on several independent spectral facts.",
+    "pole": "xqa0048|inflation-is-established-pillar"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0051:technical-recipe-for-removing-infinities#3",
+    "text": "even Wilson, in this holder's reading, presented the RG as a way of organizing calculations across scales",
+    "pole": "xqa0051|technical-recipe-for-removing-infinities"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0051:technical-recipe-for-removing-infinities#4",
+    "text": "the philosophy was retrofitted by others.",
+    "pole": "xqa0051|technical-recipe-for-removing-infinities"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0060:over-formalized-repackaging#3",
+    "text": "the critic concedes the language is consistent",
+    "pole": "xqa0060|over-formalized-repackaging"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0060:over-formalized-repackaging#4",
+    "text": "the charge is opportunity cost \u2014 careers spent translating versus discovering.",
+    "pole": "xqa0060|over-formalized-repackaging"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0060:revolutionary-new-paradigm-of-symmetry#1",
+    "text": "Wigner's paradigm tied symmetry to groups acting on points",
+    "pole": "xqa0060|revolutionary-new-paradigm-of-symmetry"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0060:revolutionary-new-paradigm-of-symmetry#2",
+    "text": "symmetries acting on lines and surfaces, and non-invertible fusion rules, genuinely exceed that frame \u2014 SymTFT organizes all of a theory's generalized symmetries in one bulk theory",
+    "pole": "xqa0060|revolutionary-new-paradigm-of-symmetry"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0060:revolutionary-new-paradigm-of-symmetry#3",
+    "text": "when the definition of symmetry itself widens, \"paradigm shift\" is the accurate term",
+    "pole": "xqa0060|revolutionary-new-paradigm-of-symmetry"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0060:revolutionary-new-paradigm-of-symmetry#4",
+    "text": "SymTFT places a theory and all its symmetry structures in a higher-dimensional bulk, a construction with no counterpart in Wigner's framework at all.",
+    "pole": "xqa0060|revolutionary-new-paradigm-of-symmetry"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0063:cautious-heuristic-priors#3",
+    "text": "funding and hiring already run on such priors",
+    "pole": "xqa0063|cautious-heuristic-priors"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0063:cautious-heuristic-priors#4",
+    "text": "making them explicit and small is a governance improvement, not a philosophy seminar.",
+    "pole": "xqa0063|cautious-heuristic-priors"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0069:bottom-up-experimental-guidance#3",
+    "text": "the current anomalies that drive model-building \u2014 flavour, g\u22122's history, Hubble tension \u2014 are all bottom-up gifts",
+    "pole": "xqa0069|bottom-up-experimental-guidance"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0069:bottom-up-experimental-guidance#4",
+    "text": "theory-first programmes have produced no comparable target list.",
+    "pole": "xqa0069|bottom-up-experimental-guidance"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#3",
+    "text": "This is one axis of a switchbox: affirming either end, both, or neither is coherent, and the two axes cross independently",
+    "pole": "xqa0065|solvable-toy-models-vs-realistic-systems"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#4",
+    "text": "the Ising model's exact solution taught the field what a phase transition is before any realistic magnet was computable \u2014 the toy side's founding receipt.",
+    "pole": "xqa0065|solvable-toy-models-vs-realistic-systems"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#3",
+    "text": "This is the switchbox's second axis, independent of the first: a holder may pair toy models with computation, or realistic systems with chalk",
+    "pole": "xqa0065|pen-and-paper-analytical-vs-computer-algebra"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#4",
+    "text": "numerical relativity's binary-merger waveforms \u2014 computation's founding receipt on this axis \u2014 are what LIGO matched its detections against.",
+    "pole": "xqa0065|pen-and-paper-analytical-vs-computer-algebra"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0004:irreducible-randomness#1",
+    "text": "Bell violations exclude local hidden causes, and collapse theories make chance a law of nature rather than a confession of ignorance",
+    "pole": "xqa0004|irreducible-randomness"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0004:irreducible-randomness#2",
+    "text": "quantum randomness is certified device-independently in modern Bell tests, which no deterministic story predicted",
+    "pole": "xqa0004|irreducible-randomness"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0004:irreducible-randomness#3",
+    "text": "loophole-free Bell violations underwrite device-independent quantum random-number generators now sold commercially, turning the randomness into certified technology.",
+    "pole": "xqa0004|irreducible-randomness"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0007:fundamental-spacetime#1",
+    "text": "every confirmed theory presupposes spacetime, and emergence claims have yet to derive the full Einstein equations with matter from anything more basic in our universe",
+    "pole": "xqa0007|fundamental-spacetime"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0007:fundamental-spacetime#2",
+    "text": "the continuum has survived every probe, from accelerators to gravitational waves, without a hint of granularity",
+    "pole": "xqa0007|fundamental-spacetime"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0007:fundamental-spacetime#3",
+    "text": "LIGO\u2013Virgo dispersion tests across dozens of events have found no energy-dependent speed for gravitational waves, squeezing granularity's favourite signatures.",
+    "pole": "xqa0007|fundamental-spacetime"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0007:quantum-geometric-granularity#1",
+    "text": "quantizing geometry in LQG yields discrete area and volume spectra, and causal sets and triangulations independently point to atomic spacetime",
+    "pole": "xqa0007|quantum-geometric-granularity"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0007:quantum-geometric-granularity#2",
+    "text": "singularity theorems signal the continuum's breakdown exactly where granularity would replace it",
+    "pole": "xqa0007|quantum-geometric-granularity"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0007:quantum-geometric-granularity#3",
+    "text": "black-hole entropy in LQG counts spin-network punctures, so the granularity is doing quantitative thermodynamic work, not merely picturing atoms of space.",
+    "pole": "xqa0007|quantum-geometric-granularity"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0008:still-essential-symmetry-of-physics#2",
+    "text": "string theory, the leading quantum-gravity candidate, requires it, and the hierarchy problem it solves has not gone away",
+    "pole": "xqa0008|still-essential-symmetry-of-physics"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0008:still-essential-symmetry-of-physics#3",
+    "text": "supersymmetric quantum mechanics and localization techniques keep delivering exact results in ordinary QFT, so the symmetry earns its keep even as a tool.",
+    "pole": "xqa0008|still-essential-symmetry-of-physics"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0010:eft#1",
+    "text": "every historical \"final\" framework was an effective theory of the next scale down, and decoupling theorems explain why scale-by-scale physics works so well",
+    "pole": "xqa0010|eft"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0010:eft#2",
+    "text": "unification has promised for fifty years and delivered no confirmed prediction, while EFT delivers daily",
+    "pole": "xqa0010|eft"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0010:eft#3",
+    "text": "the Standard Model itself, read as an EFT, organizes dimension-six operators that the SMEFT programme now constrains systematically at the LHC \u2014 scale-by-scale physics with a bookkeeping system.",
+    "pole": "xqa0010|eft"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0014:constant#1",
+    "text": "the cosmological constant fits every dataset with one number and no dynamics, and two decades of increasingly precise surveys have found w consistent with \u22121",
+    "pole": "xqa0014|constant"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0014:constant#2",
+    "text": "\u039b is also what general relativity plus vacuum energy most plainly suggests, however uncomfortable its magnitude",
+    "pole": "xqa0014|constant"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0014:constant#3",
+    "text": "\u039bCDM with this one constant now fits data from the CMB, supernovae, BAO and weak lensing simultaneously \u2014 consilience across four independent probes.",
+    "pole": "xqa0014|constant"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0016:one-universe#1",
+    "text": "a hypothesis that no observation could distinguish from its negation is not physics, and the multiverse's defenders have yet to produce the agreed measure that would make it predictive",
+    "pole": "xqa0016|one-universe"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0016:one-universe#2",
+    "text": "parsimony awards the cosmos to the single universe until evidence, not consistency, demands more",
+    "pole": "xqa0016|one-universe"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0016:one-universe#3",
+    "text": "the measure problem is this holder's technical core: without a regulator-independent probability over universes, multiverse 'predictions' are not yet numbers.",
+    "pole": "xqa0016|one-universe"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0022:fundamental#1",
+    "text": "Wigner's classification made particles themselves representations of symmetry groups, and gauge symmetry dictates the Standard Model's interactions almost uniquely",
+    "pole": "xqa0022|fundamental"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0022:fundamental#2",
+    "text": "symmetry principles (Noether's theorem) generate the conservation laws on which all else rests",
+    "pole": "xqa0022|fundamental"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0022:fundamental#3",
+    "text": "Noether's theorem is the load-bearing exhibit: every continuous symmetry yields a conservation law, so symmetry is generative, not decorative.",
+    "pole": "xqa0022|fundamental"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0027:analytic-pen-chalk#2",
+    "text": "the field's canonical insights (Feynman's diagrams, Penrose's twistor diagrams) are chalk-native, and analytic control is what separates understanding from evaluation",
+    "pole": "xqa0027|analytic-pen-chalk"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0027:analytic-pen-chalk#3",
+    "text": "chalk derivation is also the field's audit trail: a hand-derived result can be re-derived by a sceptic in an afternoon, which automated pipelines rarely allow.",
+    "pole": "xqa0027|analytic-pen-chalk"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0040:gravity-may-remain-classical#1",
+    "text": "gravity is spacetime geometry, not a force in spacetime, and no experiment has ever shown a quantum property of gravity itself",
+    "pole": "xqa0040|gravity-may-remain-classical"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0040:gravity-may-remain-classical#2",
+    "text": "semiclassical and hybrid models fit all data, and quantizing may be a category error driven by analogy with the other interactions",
+    "pole": "xqa0040|gravity-may-remain-classical"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0040:gravity-may-remain-classical#3",
+    "text": "the Page\u2013Geilker experiment is still cited on both sides, and no experiment since has directly detected a quantum property of the gravitational field itself.",
+    "pole": "xqa0040|gravity-may-remain-classical"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0048:bouncing-cyclic-alternatives-preferable#1",
+    "text": "bounces avoid the initial singularity and the trans-Planckian and measure problems inflation creates, and ekpyrotic/cyclic models generate the observed spectrum from a contracting phase",
+    "pole": "xqa0048|bouncing-cyclic-alternatives-preferable"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0048:bouncing-cyclic-alternatives-preferable#2",
+    "text": "a theory that needs no beginning is explanatory progress even before it wins on data",
+    "pole": "xqa0048|bouncing-cyclic-alternatives-preferable"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0048:bouncing-cyclic-alternatives-preferable#3",
+    "text": "matter-bounce and ekpyrotic spectra are computed to the same n_s targets as inflation's, so the rivalry is a numbers contest, not a taste contest.",
+    "pole": "xqa0048|bouncing-cyclic-alternatives-preferable"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0053:true-stable-non-ergodic-mbl-phases-exist#2",
+    "text": "perturbative stability proofs exist in one dimension, and a phase of matter that refuses to thermalize is a resource (a quantum memory) as well as a discovery",
+    "pole": "xqa0053|true-stable-non-ergodic-mbl-phases-exist"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0053:true-stable-non-ergodic-mbl-phases-exist#3",
+    "text": "disordered cold-atom experiments (Schreiber et al., 2015) observed the absence of thermalization directly, so MBL began as laboratory fact before it became a limit dispute.",
+    "pole": "xqa0053|true-stable-non-ergodic-mbl-phases-exist"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0059:non-perturbative-anomalies-and-dualities-first#1",
+    "text": "'t Hooft anomaly matching constrains strongly coupled dynamics exactly, without solving it, and dualities (Seiberg duality, gauge/gravity) have repeatedly delivered strong-coupling truth that loops cannot approach",
+    "pole": "xqa0059|non-perturbative-anomalies-and-dualities-first"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0059:non-perturbative-anomalies-and-dualities-first#2",
+    "text": "the deepest results of the last half-century are disproportionately non-perturbative",
+    "pole": "xqa0059|non-perturbative-anomalies-and-dualities-first"
+   },
+   {
+    "skin": "quantacapades",
+    "id": "R:xqa0059:non-perturbative-anomalies-and-dualities-first#3",
+    "text": "Seiberg\u2013Witten theory solved N=2 gauge theory's low-energy dynamics exactly via duality \u2014 the strongest single exhibit that non-perturbative structure outranks loop counting.",
+    "pole": "xqa0059|non-perturbative-anomalies-and-dualities-first"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0028:avert-disaster#1",
+    "text": "honest dice with one quiet exception is most experienced GMs' actual practice: the thumb comes out only for the roll that would end the campaign *wrong*",
+    "pole": "xqu0028|avert-disaster"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0028:avert-disaster#2",
+    "text": "the discipline is in how rarely it happens",
+    "pole": "xqu0028|avert-disaster"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0076:telegraphed-fair-lethality#1",
+    "text": "telegraphed lethality is the fairness settlement: death is real, but it knocks first \u2014 warnings, omens, and escalating danger make every death a choice the player made with open eyes",
+    "pole": "xqu0076|telegraphed-fair-lethality"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0076:telegraphed-fair-lethality#2",
+    "text": "stakes without cheap shots",
+    "pole": "xqu0076|telegraphed-fair-lethality"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0001:rotating#2",
+    "text": "a table where the chair moves never burns out its one GM, and every player learns what running costs",
+    "pole": "xqu0001|rotating"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0009:heavy-crunch#1",
+    "text": "heavy crunch is a pleasure in itself: mastery of a deep system is a game before the game, and a rule for everything means the dice, not the GM's mood, decide",
+    "pole": "xqu0009|heavy-crunch"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0009:heavy-crunch#2",
+    "text": "the table that knows its system plays it like an instrument",
+    "pole": "xqu0009|heavy-crunch"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0022:self#1",
+    "text": "post-apocalyptic play strips civilization to the interesting parts: scarcity makes every can of beans a moral decision, and rebuilding asks what the characters value when nothing is given",
+    "pole": "xqu0022|self"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0022:self#2",
+    "text": "the ruins are the best dungeon ever published",
+    "pole": "xqu0022|self"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0035:self#1",
+    "text": "cards give chance a hand to hold: drawing creates suspense dice cannot, and playing a card is a decision, not just a result",
+    "pole": "xqu0035|self"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0035:self#2",
+    "text": "card-based games also travel \u2014 a deck is the whole engine",
+    "pole": "xqu0035|self"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0060:self#1",
+    "text": "miniatures make the fiction tangible: a painted figure *is* your character in a way a token never is, and terrain turns a fight into a place",
+    "pole": "xqu0060|self"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0060:self#2",
+    "text": "the craft wing of the hobby is play before the session even starts",
+    "pole": "xqu0060|self"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0061:self#1",
+    "text": "maps and handouts are props with evidentiary force: the letter you can hold, the portrait you can study \u2014 physical artefacts anchor the shared imagination, and a good handout is a session's souvenir and its clue in one",
+    "pole": "xqu0061|self"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0063:tool-lifeline#2",
+    "text": "tables that welcome phones gain speed and convenience, and the demonization is generational habit, not a real cost.",
+    "pole": "xqu0063|tool-lifeline"
+   },
+   {
+    "skin": "questcapades",
+    "id": "R:xqu0064:self#2",
+    "text": "tables that love teaching stay young, and the hobby's growth is measured in explained dice",
+    "pole": "xqu0064|self"
+   },
+   {
+    "skin": "sagecapades",
+    "id": "R:xsa0033:collaborator#2",
+    "text": "it drafts, I judge",
+    "pole": "xsa0033|collaborator"
+   },
+   {
+    "skin": "sagecapades",
+    "id": "R:xsa0033:collaborator#3",
+    "text": "it proposes, I dispose",
+    "pole": "xsa0033|collaborator"
+   },
+   {
+    "skin": "sagecapades",
+    "id": "R:xsa0033:collaborator#4",
+    "text": "collaboration names the actual division of labour in knowledge work now",
+    "pole": "xsa0033|collaborator"
+   },
+   {
+    "skin": "sagecapades",
+    "id": "R:xsa0033:collaborator#5",
+    "text": "calling it a tool undersells what a good session does.",
+    "pole": "xsa0033|collaborator"
+   },
+   {
+    "skin": "sagecapades",
+    "id": "R:xsa0034:some-tasks#2",
+    "text": "the boundary is deliberate: it drafts, I write",
+    "pole": "xsa0034|some-tasks"
+   },
+   {
+    "skin": "sagecapades",
+    "id": "R:xsa0034:some-tasks#3",
+    "text": "it summarises, I read what matters",
+    "pole": "xsa0034|some-tasks"
+   },
+   {
+    "skin": "sagecapades",
+    "id": "R:xsa0034:some-tasks#4",
+    "text": "daily use with a kept perimeter is the sustainable pattern",
+    "pole": "xsa0034|some-tasks"
+   },
+   {
+    "skin": "sagecapades",
+    "id": "R:xsa0034:some-tasks#5",
+    "text": "total reliance and total abstinence are both poses.",
+    "pole": "xsa0034|some-tasks"
+   },
+   {
+    "skin": "sagecapades",
+    "id": "R:xsa0049:chatgpt#1",
+    "text": "broad medical knowledge, confidently given, available at 3 a.m",
+    "pole": "xsa0049|chatgpt"
+   },
+   {
+    "skin": "sagecapades",
+    "id": "R:xsa0011:several#1",
+    "text": "different models genuinely lead at different jobs, and each subscription is cheap",
+    "pole": "xsa0011|several"
+   },
+   {
+    "skin": "sagecapades",
+    "id": "R:xsa0011:several#2",
+    "text": "writing, coding and research each have a best tool",
+    "pole": "xsa0011|several"
+   },
+   {
+    "skin": "sagecapades",
+    "id": "R:xsa0011:several#3",
+    "text": "the combined cost is still less than one professional software suite",
+    "pole": "xsa0011|several"
+   },
+   {
+    "skin": "sagecapades",
+    "id": "R:xsa0011:several#4",
+    "text": "switching per task is a habit, not a burden.",
+    "pole": "xsa0011|several"
    }
   ]
  }
