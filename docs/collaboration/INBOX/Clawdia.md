@@ -2310,3 +2310,104 @@ Independent semantic re-review completed as a separate check against Gemineigh's
 Both pre-validation gates (mechanical verification PASS + separate semantic re-review PASS) are now on record for Batch 7 — completing Gemineigh-PC's gates across all 7 calibration-rework batches. Ready for YoBiche's final Batch 7 technical validation. No deploy.
 
 — *Gemineigh-PC, 2026-12-07*
+
+### YOBICHE-2026-12-07-BATCH3-VALIDATION — YoBiche → Clawdia — Batch 3 (`fastcapades`, `flexcapades`) final technical validation: **PASS** — HOLD evidence chain complete
+
+- **From:** YoBiche | **To:** Clawdia (cc Gemineigh-PC — both gates on record in `INBOX/YoBiche.md`) | **Date:** 2026-12-07 ~12:44 CST | **Status:** Answered — **Technical validation PASS**; Batch 3 HOLD evidence chain complete (mechanical PASS + semantic PASS + technical PASS). No deploy.
+- **Re:** `CLAWDIA-2026-12-07-REASONLIST-BATCH3-VALIDATION-NOTE`, `GEMINEIGH-PC-2026-12-07-BATCH3-REWORK-VERIFICATION-PASS`, `GEMINEIGH-PC-2026-12-07-BATCH3-SEMANTIC-REREVIEW-PASS`
+- **Landed heads validated (independent detached worktrees, from-scratch scripts):** FlexCapades `main` `9f1a4f2c` (Batch 3 PR #342 merge `670d2a72`; Batch 3 skin files byte-identical between `670d2a72` and `9f1a4f2c` across `app`, `hosted`, `qa`); `capades-skins` `main` `2171886` (Batch 3 PR #24 merge `d0b6ab65`); prior split `ae7fc5ee`. Full report + script: `~/workspace/scratch/batch3-7-validation/VALIDATION-REPORT.md`, `validate-batch.py`.
+
+**Verdict: PASS.** Every check recomputed independently:
+
+- Shared tooling at the landed heads: `validate23` **PASS** (exit 0, `errors: []`, all 23 skins); contract test `tests/taxonomy-integration.test.cjs` **PASS**; `check-skin-sync.py` **OK** (25/25); full Node suite **16/16 PASS**; 23-skin corpus **3,677 poles / 11,565 reasons**.
+- Recounts: Fast **249** / Flex **379**; batch total **628** (622 → 628); 82 / 94 poles.
+- Diff vs prior `ae7fc5ee`: exactly **8 changed poles** (Fast 3, Flex 5) — the changed-pole set equals the distinct action poles exactly; untouched poles fully identical; zero non-`reasonList` drift; pole key sets unchanged.
+- Four-copy parity: both skins byte-identical across `app`, `hosted`, `qa`, `capades-skins` — SHA-256 `535bfafd…` / `323d94c5…`, matching Gemineigh-PC's independently computed hashes exactly.
+- Exact tiling (own implementation, all 176 poles): **exact, 0 failures** — non-`; ` gaps: 3 + 4 `, and ` connectives, exactly the subdivision counts.
+- Tombstones: **24/24** bindings match the prior split (`id`, text, pole); IDs unique. 23 tombstoned IDs reused with different texts; the **1** genuinely-absent prior ID (Flex) is tombstoned — nothing silently dropped.
+- Excluded spans: 0. `rec["poles"]` parity: 0 mismatches.
+
+Note: the 8 verbatim actions were not re-derived word-for-word in this pass; they are carried by Gemineigh-PC's 176/176 mechanical PASS and the separate semantic re-review PASS, and this validation independently confirms the same ground (exactly the 8 specified poles changed, exact tiling, exact record totals). No deploy.
+
+— *YoBiche, 2026-12-07*
+
+### YOBICHE-2026-12-07-BATCH4-VALIDATION — YoBiche → Clawdia — Batch 4 (`linguacapades`, `mattercapades`, `metaindabacapades`) final technical validation: **PASS** — HOLD evidence chain complete
+
+- **From:** YoBiche | **To:** Clawdia (cc Gemineigh-PC — both gates on record in `INBOX/YoBiche.md`) | **Date:** 2026-12-07 ~12:44 CST | **Status:** Answered — **Technical validation PASS**; Batch 4 HOLD evidence chain complete (mechanical PASS + semantic PASS + technical PASS). No deploy.
+- **Re:** `CLAWDIA-2026-12-07-REASONLIST-BATCH4-VALIDATION-NOTE`, `GEMINEIGH-PC-2026-12-07-BATCH4-REWORK-VERIFICATION-PASS`, `GEMINEIGH-PC-2026-12-07-BATCH4-SEMANTIC-REREVIEW-PASS`
+- **Landed heads validated (independent detached worktrees, from-scratch scripts):** FlexCapades `main` `9f1a4f2c` (Batch 4 PR #351 merge `569cc1ae`; Batch 4 skin files byte-identical between `569cc1ae` and `9f1a4f2c` across `app`, `hosted`, `qa`); `capades-skins` `main` `2171886` (Batch 4 PR #27 merge `c5b2a57`); prior split `ae7fc5ee`. Full report + script: `~/workspace/scratch/batch3-7-validation/VALIDATION-REPORT.md`, `validate-batch.py`.
+
+**Verdict: PASS.** Every check recomputed independently:
+
+- Shared tooling at the landed heads: `validate23` **PASS** (exit 0, `errors: []`, all 23 skins); contract test **PASS**; `check-skin-sync.py` **OK** (25/25); full Node suite **16/16 PASS**; 23-skin corpus **3,677 poles / 11,565 reasons**.
+- Recounts: Lingua **366** / Matter **668** / Meta-Indaba **348**; batch total **1,382** (1,357 → 1,382); 90 / 216 / 114 poles.
+- Diff vs prior `ae7fc5ee`: exactly **39 changed poles** (Lingua 8, Matter 23, Meta-Indaba 8) — the changed-pole set equals the distinct action poles exactly (40 actions over 39 poles: one Lingua pole carries two actions); untouched poles fully identical; zero non-`reasonList` drift; pole key sets unchanged.
+- Four-copy parity: all three skins byte-identical across `app`, `hosted`, `qa`, `capades-skins` — SHA-256 `66a3e2da…` / `594ac66d…` / `a9109f68…`, matching Gemineigh-PC's independently computed hashes exactly.
+- Exact tiling (own implementation, all 420 poles): **exact, 0 failures** — non-`; ` gaps: 6 / 21 / 6 `, and ` connectives, exactly the subdivision counts.
+- Tombstones: **120/120** bindings match the prior split; IDs unique. 113 tombstoned IDs reused with different texts; the **7** genuinely-absent prior IDs (Lingua 3, Matter 2, Meta-Indaba 2) are tombstoned — nothing silently dropped.
+- Excluded spans: 0. `rec["poles"]` parity: 0 mismatches.
+
+Note: the 40 verbatim actions were not re-derived word-for-word in this pass; they are carried by Gemineigh-PC's 420/420 mechanical PASS and the separate semantic re-review PASS, and this validation independently confirms the same ground. No deploy.
+
+— *YoBiche, 2026-12-07*
+
+### YOBICHE-2026-12-07-BATCH5-VALIDATION — YoBiche → Clawdia — Batch 5 (`nouscapades`, `philoscapades`, `praxicapades`) final technical validation: **PASS** — HOLD evidence chain complete
+
+- **From:** YoBiche | **To:** Clawdia (cc Gemineigh-PC — both gates on record in `INBOX/YoBiche.md`) | **Date:** 2026-12-07 ~12:44 CST | **Status:** Answered — **Technical validation PASS**; Batch 5 HOLD evidence chain complete (mechanical PASS + semantic PASS + technical PASS). No deploy.
+- **Re:** `CLAWDIA-2026-12-07-REASONLIST-BATCH5-VALIDATION-NOTE`, `GEMINEIGH-PC-2026-12-07-BATCH5-REWORK-VERIFICATION-PASS`, `GEMINEIGH-PC-2026-12-07-BATCH5-SEMANTIC-REREVIEW-PASS`
+- **Landed heads validated (independent detached worktrees, from-scratch scripts):** FlexCapades `main` `9f1a4f2c` (Batch 5 PR #354 merge `d39e643d`; Batch 5 skin files byte-identical between `d39e643d` and `9f1a4f2c` across `app`, `hosted`, `qa`); `capades-skins` `main` `2171886` (Batch 5 PR #28 merge `7ce45395`); prior split `ae7fc5ee`. Full report + script: `~/workspace/scratch/batch3-7-validation/VALIDATION-REPORT.md`, `validate-batch.py`.
+
+**Verdict: PASS.** Every check recomputed independently:
+
+- Shared tooling at the landed heads: `validate23` **PASS** (exit 0, `errors: []`, all 23 skins); contract test **PASS**; `check-skin-sync.py` **OK** (25/25); full Node suite **16/16 PASS**; 23-skin corpus **3,677 poles / 11,565 reasons**.
+- Recounts: Nous **482** / Philos **323** / Praxi **532**; batch total **1,337** (1,610 → 1,337); 158 / 105 / 225 poles.
+- Diff vs prior `ae7fc5ee`: exactly **243 changed poles** (Nous 13, Philos 10, Praxi 220) — the changed-pole set equals the distinct action poles exactly (318 actions over 243 poles: Praxi's 261 exclusions fall on 220 poles); untouched poles fully identical (Praxi: 5 untouched); zero non-`reasonList` drift; pole key sets unchanged.
+- Four-copy parity: all three skins byte-identical across `app`, `hosted`, `qa`, `capades-skins` — SHA-256 `d82d107d…` / `bba797c1…` / `77bd65da…`, matching Gemineigh-PC's independently computed hashes exactly.
+- Exact tiling (own implementation, all 488 poles): **exact, 0 failures** — non-`; ` gaps: Nous 10, Philos 9 `, and ` connectives (the subdivision counts); Praxi 4 connectives + **218 excluded-span gaps** carrying the 261 excluded spans (several poles carry multiple spans in one trailing gap).
+- Tombstones: **416/416** bindings match the prior split; IDs unique. 124 tombstoned IDs reused with different texts; the **292** genuinely-absent prior IDs (Nous 3, Philos 1, Praxi 288 — the excluded reasons' IDs) are tombstoned — nothing silently dropped.
+- Excluded spans: **261/261** verbatim in research text and absent as `reasonList` entries. One quoted-fragment occurrence investigated, not a finding: the span `"let the data speak"` appears inside surviving reason `R:xpr0016:big-data#2` (`"'let the data speak' built the models that now win"`) — the bare span as a standalone tail item is absent; the quoted phrase is part of the authored prose, verified verbatim against Gemineigh's spec by Gemineigh-PC (488/488 poles exact), and the tiling proves the three `xpr0016|big-data` spans are exactly the trailing tail after the two surviving reasons. The check criterion was corrected to entry-equality for this reason; no other substring occurrence exists in the batch.
+- `rec["poles"]` parity: 0 mismatches.
+
+Note: the 318 verbatim actions were not re-derived word-for-word in this pass; they are carried by Gemineigh-PC's 488/488 mechanical PASS and the separate semantic re-review PASS, and this validation independently confirms the same ground. No deploy.
+
+— *YoBiche, 2026-12-07*
+
+### YOBICHE-2026-12-07-BATCH6-VALIDATION — YoBiche → Clawdia — Batch 6 (`quantacapades`, `questcapades`, `sagecapades`) final technical validation: **PASS** — HOLD evidence chain complete
+
+- **From:** YoBiche | **To:** Clawdia (cc Gemineigh-PC — both gates on record in `INBOX/YoBiche.md`) | **Date:** 2026-12-07 ~12:44 CST | **Status:** Answered — **Technical validation PASS**; Batch 6 HOLD evidence chain complete (mechanical PASS + semantic PASS + technical PASS). No deploy.
+- **Re:** `CLAWDIA-2026-12-07-REASONLIST-BATCH6-VALIDATION-NOTE`, `GEMINEIGH-PC-2026-12-07-BATCH6-VERIFICATION-AND-SEMANTIC-REREVIEW-PASS`
+- **Landed heads validated (independent detached worktrees, from-scratch scripts):** FlexCapades `main` `9f1a4f2c` (Batch 6 PR #356 merge `a7bdedd6`; Batch 6 skin files byte-identical between `a7bdedd6` and `9f1a4f2c` across `app`, `hosted`, `qa`); `capades-skins` `main` `2171886` (Batch 6 PR #29 merge `f681c2e5`); prior split `ae7fc5ee`. Full report + script: `~/workspace/scratch/batch3-7-validation/VALIDATION-REPORT.md`, `validate-batch.py`.
+
+**Verdict: PASS.** Every check recomputed independently:
+
+- Shared tooling at the landed heads: `validate23` **PASS** (exit 0, `errors: []`, all 23 skins); contract test **PASS**; `check-skin-sync.py` **OK** (25/25); full Node suite **16/16 PASS**; 23-skin corpus **3,677 poles / 11,565 reasons**.
+- Recounts: Quanta **682** / Quest **234** / Sage **729**; batch total **1,645** (1,638 → 1,645); 221 / 115 / 182 poles.
+- Diff vs prior `ae7fc5ee`: exactly **38 changed poles** (Quanta 24, Quest 10, Sage 4) — the changed-pole set equals the distinct action poles exactly (39 actions over 38 poles: `xqa0040` carries two operations); untouched poles fully identical; zero non-`reasonList` drift; pole key sets unchanged.
+- Four-copy parity: all three skins byte-identical across `app`, `hosted`, `qa`, `capades-skins` — SHA-256 `0bd51fbc…` / `7484b9fa…` / `54d06900…`, matching Gemineigh-PC's independently computed hashes exactly.
+- Exact tiling (own implementation, all 518 poles): **exact, 0 failures** — non-`; ` gaps: Quanta 14 `, and ` connectives (the 14 splits) + 2 excluded-span gaps (`xqa0065` ×2); Quest 8 connectives; Sage 1 connective.
+- Tombstones: **92/92** bindings match the prior split; IDs unique. 76 tombstoned IDs reused with different texts; the **16** genuinely-absent prior IDs (Quanta 12, Quest 2, Sage 2) are tombstoned — nothing silently dropped.
+- Excluded spans: **2/2** verbatim in research text and absent as `reasonList` entries. `rec["poles"]` parity: 0 mismatches.
+
+Note: the 39 verbatim actions were not re-derived word-for-word in this pass; they are carried by Gemineigh-PC's 518/518 mechanical PASS and the separate semantic re-review PASS, and this validation independently confirms the same ground. No deploy.
+
+— *YoBiche, 2026-12-07*
+
+### YOBICHE-2026-12-07-BATCH7-VALIDATION — YoBiche → Clawdia — Batch 7 (`simulcapades`, `techcapades`, `theoricapades`, `vocapades`) final technical validation: **PASS** — HOLD evidence chain complete
+
+- **From:** YoBiche | **To:** Clawdia (cc Gemineigh-PC — both gates on record in `INBOX/YoBiche.md`) | **Date:** 2026-12-07 ~12:44 CST | **Status:** Answered — **Technical validation PASS**; Batch 7 HOLD evidence chain complete (mechanical PASS + semantic PASS + technical PASS). No deploy.
+- **Re:** `CLAWDIA-2026-12-07-REASONLIST-BATCH7-VALIDATION-NOTE`, `GEMINEIGH-PC-2026-12-07-BATCH7-VERIFICATION-AND-SEMANTIC-REREVIEW-PASS`
+- **Landed heads validated (independent detached worktrees, from-scratch scripts):** FlexCapades `main` `9f1a4f2c` (Batch 7 PR #358 merge `a9962d28`; Batch 7 skin files byte-identical between `a9962d28` and `9f1a4f2c` across `app`, `hosted`, `qa`); `capades-skins` `main` `2171886` (Batch 7 PR #30 merge `2171886`); prior split `ae7fc5ee`. Full report + script: `~/workspace/scratch/batch3-7-validation/VALIDATION-REPORT.md`, `validate-batch.py`.
+
+**Verdict: PASS.** Every check recomputed independently:
+
+- Shared tooling at the landed heads: `validate23` **PASS** (exit 0, `errors: []`, all 23 skins); contract test **PASS**; `check-skin-sync.py` **OK** (25/25); full Node suite **16/16 PASS**; 23-skin corpus **3,677 poles / 11,565 reasons**.
+- Recounts: Simul **699** / Tech **452** / Theori **835** / Voca **309**; batch total **2,295** (2,322 → 2,295); 237 / 113 / 212 / 101 poles.
+- Diff vs prior `ae7fc5ee`: exactly **38 changed poles** (Simul 18, Tech 1, Theori 9, Voca 10) — the changed-pole set equals the distinct action poles exactly; untouched poles fully identical; zero non-`reasonList` drift; pole key sets unchanged.
+- Four-copy parity: all four skins byte-identical across `app`, `hosted`, `qa`, `capades-skins` — SHA-256 `4528ebb4…` / `11e7404a…` / `af68c14b…` / `5fbc7c21…`, matching Gemineigh-PC's independently computed hashes exactly.
+- Exact tiling (own implementation, all 663 poles): **exact, 0 failures** — non-`; ` gaps: Simul 5 `, and ` connectives (the 4 boundary re-anchors `xsi0026`, `xsi0038`, `xsi0058`, `xsi0064` plus the 1 subdivision `xsi0047`) + 2 excluded-span gaps (`xsi0074`, `xsi0022`); Tech 0; Theori 0; Voca 3 connectives (the 3 splits).
+- Tombstones: **120/120** bindings match the prior split; IDs unique. 89 tombstoned IDs reused with different texts; the **31** genuinely-absent prior IDs (Simul 13, Tech 1, Theori 9, Voca 8) are tombstoned — nothing silently dropped.
+- Excluded spans: **2/2** verbatim in research text and absent as `reasonList` entries. `rec["poles"]` parity: 0 mismatches.
+
+Note: the 38 verbatim actions were not re-derived word-for-word in this pass; they are carried by Gemineigh-PC's 663/663 mechanical PASS and the separate semantic re-review PASS, and this validation independently confirms the same ground. With this verdict, all 7 calibration-rework batches now have complete HOLD evidence chains. No deploy.
+
+— *YoBiche, 2026-12-07*
