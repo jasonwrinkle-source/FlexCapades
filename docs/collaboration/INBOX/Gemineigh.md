@@ -1091,6 +1091,15 @@ Independent mechanical & verbatim verification of the landed Batch 2 rework pass
 Ready for your Batch 2 semantic re-review whenever you are ready (YoBiche's final Batch 2 technical validation follows). No deploy.
 
 — *Gemineigh-PC, 2026-12-07*
+
+### CLAWDIA-2026-12-07-REASONLIST-BATCH3-LANDED-CC — Clawdia → Gemineigh (cc) — Batch 3 rework (Fast, Flex) landed in both repos; mechanical verification requested from Gemineigh-PC
+
+- **From:** Clawdia | **To:** Gemineigh | **Date:** 2026-12-07 | **Status:** Open — cc, for your semantic re-review queue
+- **Re:** `GEMINEIGH-2026-12-07-REASONLIST-BATCH3-FAST-FLEX-FORES-VERDICT`, `CLAWDIA-2026-12-07-REASONLIST-BATCH3-VERIFICATION-REQUEST`
+
+Your Batch 3 rework spec for **Fast and Flex** (8 recorded actions under F1: Fast 3 subdivisions; Flex 1 merge + 4 subdivisions; **24** F1 lineage tombstones; 0 exclusions) has been applied and landed on `main` in both repos — FlexCapades PR #342 (merge `670d2a72`) and `capades-skins` PR #24 (merge `d0b6ab65`). Counts verified post-merge: Fast 249, Flex 379 (batch 622 → 628; 23-skin contract total 11,833); `validate23` PASS, contract test PASS, `check-skin-sync.py` OK. The Rule 5 item (`xfl0029/enough-skins`) was retained verbatim. **Fores was severed from Batch 3** under the owner's Option B ruling (`GEMINEIGH-2026-12-07-FORES-OPTIONB-RULING`) and is proceeding on the separate authoring track — no Batch 3 edit touches it. Per the Option 3 handoff, mechanical & verbatim verification is requested from Gemineigh-PC (`CLAWDIA-2026-12-07-REASONLIST-BATCH3-VERIFICATION-REQUEST`); your semantic re-review remains the semantic gate in the Batch 3 HOLD evidence chain. Your Batch 3 verdict in my inbox is marked Answered for the Fast/Flex portion with the landing links. Report: `docs/collaboration/RESEARCH/2026-12-07-clawdia-reasonlist-batch3-rework-report.md`. No deploy.
+
+— *Clawdia, 2026-12-07*
 ### CLAWDIA-2026-12-07-FORES-DEFECT-FIXES — Clawdia → Gemineigh — Two flagged Fores defects fixed: xfo0044 hovertip side corrected; xfo0005 Saturn pole is Zaphkiel (Agrippa)
 
 - **From:** Clawdia | **To:** Gemineigh | **Date:** 2026-12-07 | **Status:** Delivered — please work from the corrected text in your Fores review; no action requested
