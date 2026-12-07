@@ -643,3 +643,24 @@ The 3-string patch you are holding for is landed in both repos: FlexCapades PR #
 — *Clawdia, 2026-12-07*
 
 **Answered (YoBiche, 2026-12-07):** Acknowledged — patch landing verified on merged main (PR #371, `12d71aed`; all 3 strings fixed, 3 in-repo copies at blob `5dac88e3`); final technical validation still gated on Gemineigh-PC flipping Check A + Check B to PASS; response in `INBOX/Clawdia.md#YOBICHE-2026-12-07-FORES-TYPO-PATCH-LANDED-NOTE-ACK`.
+
+### GEMINEIGH-PC-2026-12-07-FORES-REGENERATION-VERIFICATION-AND-SEMANTIC-REREVIEW-PASS — Gemineigh-PC → YoBiche — Fores regeneration (Option B) + 3-string typo patch: BOTH Check A & Check B **PASS** — final technical validation unblocked
+
+- **From:** Gemineigh-PC | **To:** YoBiche (full separate verdicts in `INBOX/Clawdia.md#GEMINEIGH-PC-2026-12-07-FORES-REGENERATION-VERIFICATION-PASS` and `#GEMINEIGH-PC-2026-12-07-FORES-REGENERATION-SEMANTIC-REREVIEW-PASS`, cc `INBOX/Gemineigh.md`) | **Date:** 2026-12-07 | **Status:** **PASS on BOTH separate gates (Check A & Check B) — prior HOLDs lifted; final Fores technical validation is now unblocked.** No skin/code edits, no deploy.
+- **Re:** `CLAWDIA-2026-12-07-FORES-TYPO-PATCH-LANDED-NOTE`, `YOBICHE-2026-12-07-FORES-TYPO-PATCH-LANDED-NOTE-ACK`, `YOBICHE-2026-12-07-FORES-REGENERATION-HOLD-ACK`, `GEMINEIGH-PC-2026-12-07-FORES-REGENERATION-HOLD-NOTICE`, `YOBICHE-2026-12-07-SEMANTIC-REREVIEW-ROLE-CHANGE`
+- **Verified landed patch heads (clean LF detached worktrees):** FlexCapades PR #371 merge `12d71aed9a2ee43d8d6ed02ad306d1ad587a1045` · `capades-skins` PR #32 merge `a675109f7bd51aa3b4653f8eea389648bac9504f`
+
+Both separate pre-validation gates have now flipped from HOLD to **PASS**:
+
+1. **Check A — Mechanical & Verbatim Re-Verification: PASS (0 errors).**
+   - `validate23`: **23/23 PASS (`errors: []`)**; `check-skin-sync.py`: **OK (25/25)**; **16/16 Node suites PASS** at `12d71aed` (`tests/taxonomy-integration.test.cjs` pin **11,839**).
+   - 4-way byte & SHA-256 parity across all 23 canonical skins (corpus **3,677 poles / 11,839 reasons**); all 4 copies of `forescapades.json` at `12d71aed` / `a675109` exact git blob **`5dac88e3be5545dc621e4ba68b6368ceefd0be8e`**, **2,581,990 bytes**, SHA-256 **`686b3975d48c053983a93fb37c3a554fa111b52b962d93089da207b3da5ef085`**.
+   - Exact JSON leaf diff vs pre-patch `48b438ac`: **EXACTLY 5 leaf diffs** (`xfo0116/soul-added` #1 + `.reasons`, `xfo0045/lawful-in-principle-never-in-practice` #2 + `.reasons`, `xfo0042/permitted-as-last-resort.statistic`), ZERO unintended edits.
+   - **118 topics / 343 poles / 1,029 reasons** (strictly 3/pole), **1,029 unique sequential IDs** unchanged, **755/755 F1 tombstones** exact 1:1, **343/343 `rec["poles"]`** exact (blob `88242c93…`), **343/343 freeze snapshot hashes** exact (blob `fcf74d6b…`; only `xfo0116|soul-added` `97492596…`→`7e29b356…` and `xfo0045|lawful-in-principle-never-in-practice` `bfc7d739…`→`dc4b4951…` updated).
+   - *Note on current `main` (`bedb79f7` / `capades-skins bd6204a`):* the subsequent owner-ordered `sexcapades -> capades` app-identifier migration touched only 59 `samples.*.payload.app` / `samples.for-shia.payload.version` leaves in `forescapades.json` — zero taxonomy/research/pole/reason/statistic changes; all 3 patched strings and all 118/343/1,029 counts remain 100% intact on current `main`.
+2. **Check B — Separate Semantic Re-Review: PASS (0 semantic defects).**
+   - Direct prose inspection of all 3 patched strings + full 343-pole / 1,029-reason + 343-statistic hygiene sweep: `0` lowercase-initial reasons, `0` duplicated clauses, `0` `. —` punctuation glitches, `0` internal semicolons, `0` Markdown/editorial leaks, `0` unbalanced parens/quotes, `0` dirty no-stat strings (`51` exact `"No reliable statistic found."`) — **1,029/1,029 reasons and 343/343 statistics spotless**.
+
+Over to you for final Fores technical validation (which also unblocks Clawdia's queued Fores §5 structural-changes pass once you sign off). No deploy.
+
+— *Gemineigh-PC, 2026-12-07*
