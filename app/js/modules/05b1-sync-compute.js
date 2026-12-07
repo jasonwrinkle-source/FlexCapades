@@ -783,6 +783,22 @@
            rings. The ring value providers stay for the header paint. */
             window.SX.sxRings = { personalCharted: sxPersonalCharted, groupCharted: sxGroupCharted, straightInterim: sxStraightInterim, debateInterim: sxDebateInterim, ringValuesForProfile: sxRingValuesForProfile, ringValuesForCast: sxRingValuesForCast, topicShares: sxTopicShares };
         function sxProfileById(id) {
+            // Map Talk adapter (Gap 1, 2026-12-07): an archetype voice
+            // reads as a profile-like object from the map-talk
+            // reference registry — its recorded ratings, no
+            // annotations, no gender/orientation (the map-talk prompt
+            // carries positions, not identities). The archetype is
+            // never registered in vt/wt, so it cannot leak into map
+            // paint, pair engine or metrics.
+            var ref = window.SX && window.SX.sxMapTalkReference;
+            if (ref && ref.ratings && ref.ratings[id]) {
+                return {
+                    id: id, name: ref.names[id] || "Archetype",
+                    ratings: ref.ratings[id] || {}, annotations: {}, fantasyOnly: {},
+                    alreadyTried: {}, importedChildren: {},
+                    genders: [], orientations: []
+                };
+            }
             return {
                 id: id, name: wt[id] || "Profile",
                 ratings: vt[id] || {}, annotations: Qe[id] || {}, fantasyOnly: Je[id] || {},
@@ -797,7 +813,17 @@
             }
         }
         function sxPairByIds(idA, idB, sxSettings) {
-            if (!vt[idA] || !vt[idB] || idA === idB) return null;
+            // Map Talk adapter (Gap 1, 2026-12-07): a pair is present
+            // when both ids are profiles (vt) or both are map-talk
+            // voices (registry). A mixed pair — one archetype voice,
+            // one personal profile — fails closed: a profile is never
+            // merged into a map talk's voices. Heat/Veil lookups are
+            // safe for registry ids (0 / 50 defaults).
+            var ref = window.SX && window.SX.sxMapTalkReference;
+            var aRef = !!(ref && ref.ratings && ref.ratings[idA]);
+            var bRef = !!(ref && ref.ratings && ref.ratings[idB]);
+            if (aRef !== bRef) return null;
+            if ((!vt[idA] && !aRef) || (!vt[idB] && !bRef) || idA === idB) return null;
             const [ x, y ] = [ idA, idB ].sort();
             if (sxSettings) return sxPairCompute(sxProfileById(x), sxProfileById(y), {
                 heatA: sxSettings[x] ? sxSettings[x].heat : 0, heatB: sxSettings[y] ? sxSettings[y].heat : 0,

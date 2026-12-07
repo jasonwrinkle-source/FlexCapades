@@ -74,6 +74,7 @@ parts = [
     "05b1a-sync-metrics.js",
     "05b1b-pair-compute.js",
     "05b1-sync-compute.js",
+    "05b3-map-talk.js",
     "05b-scribe.js",
     "05b2-scribe-prompts.js",
     "05-0-pair-engine.js",
