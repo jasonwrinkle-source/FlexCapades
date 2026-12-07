@@ -6487,17 +6487,147 @@
     "text": "the alliance system is the cheapest deterrent ever built.",
     "source": "research"
    }
+  ],
+  "xpo0053|reform-the-college": [
+   {
+    "id": "R:xpo0053:reform-the-college#2",
+    "text": "the College's defects are real but a constitutional amendment to abolish it will never pass, so reform through state law is the path that can actually work",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0053:reform-the-college#3",
+    "text": "proportional allocation and the National Popular Vote Interstate Compact keep the federal structure while making every vote count",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0053:reform-the-college#4",
+    "text": "reform fixes the winner-take-all distortion without the upheaval of abolition.",
+    "source": "research"
+   }
+  ],
+  "xpo0053|keep-the-electoral-college": [
+   {
+    "id": "R:xpo0053:keep-the-electoral-college#4",
+    "text": "the College protects small states and rural voters from being swamped by a few large cities",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0053:keep-the-electoral-college#5",
+    "text": "preserves the federal character of a union of states",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0053:keep-the-electoral-college#6",
+    "text": "a national popular vote would concentrate campaigning in population centres",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0053:keep-the-electoral-college#7",
+    "text": "invite endless national recounts",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0053:keep-the-electoral-college#8",
+    "text": "the system has produced stable, accepted transfers of power for over two centuries.",
+    "source": "research"
+   }
+  ],
+  "xpo0111|winner-take-all": [
+   {
+    "id": "R:xpo0111:winner-take-all#4",
+    "text": "winner-take-all produces a clear, decisive result in each state",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0111:winner-take-all#5",
+    "text": "giving the winner a mandate",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0111:winner-take-all#6",
+    "text": "avoiding fractured delegations",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0111:winner-take-all#7",
+    "text": "it preserves the two-party system by rewarding breadth of support",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0111:winner-take-all#8",
+    "text": "every state but two has chosen it freely for generations",
+    "source": "research"
+   }
+  ],
+  "xpo0057|keep-the-court-as-is": [
+   {
+    "id": "R:xpo0057:keep-the-court-as-is#3",
+    "text": "nine justices has been the settled number since 1869, and changing it for political advantage would destroy the Court's legitimacy as a neutral arbiter",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0057:keep-the-court-as-is#4",
+    "text": "a Court whose size swings with each election is a legislature in robes, not a court",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0057:keep-the-court-as-is#5",
+    "text": "the remedy for bad rulings is better jurisprudence, not more seats.",
+    "source": "research"
+   }
+  ],
+  "xpo0090|two-state-negotiated-settlement": [
+   {
+    "id": "R:xpo0090:two-state-negotiated-settlement#4",
+    "text": "both peoples have legitimate claims to the same land",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0090:two-state-negotiated-settlement#5",
+    "text": "only a negotiated settlement giving each a state can end the cycle of war",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0090:two-state-negotiated-settlement#6",
+    "text": "a two-state solution is the position of the international consensus and of every US administration for decades",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0090:two-state-negotiated-settlement#7",
+    "text": "the alternatives \u2014 permanent occupation or one state \u2014 are either unjust or unworkable",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0090:two-state-negotiated-settlement#8",
+    "text": "unlike unconditional support for one side, a negotiated settlement asks both sides to concede something for a durable peace.",
+    "source": "research"
+   }
+  ],
+  "xpo0091|non-intervention": [
+   {
+    "id": "R:xpo0091:non-intervention#4",
+    "text": "the US should fix its own problems before policing the world's",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0091:non-intervention#5",
+    "text": "entanglements abroad have cost trillions and thousands of lives without making Americans safer",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0091:non-intervention#6",
+    "text": "neither aid nor arms buys gratitude or stability",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0091:non-intervention#7",
+    "text": "staying out avoids the blowback that intervention reliably creates",
+    "source": "research"
+   }
   ]
  },
  "pending": {
-  "poliscapades": [
-   "xpo0053|reform-the-college",
-   "xpo0053|keep-the-electoral-college",
-   "xpo0111|winner-take-all",
-   "xpo0057|keep-the-court-as-is",
-   "xpo0090|two-state-negotiated-settlement",
-   "xpo0091|non-intervention"
-  ],
+  "poliscapades": [],
   "sexcapades": []
  },
  "added": {
@@ -9549,6 +9679,143 @@
     "text": "the alliance system is the cheapest deterrent ever built.",
     "source": "research"
    }
+  ],
+  "xpo0053|reform-the-college": [
+   {
+    "id": "R:xpo0053:reform-the-college#2",
+    "text": "the College's defects are real but a constitutional amendment to abolish it will never pass, so reform through state law is the path that can actually work",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0053:reform-the-college#3",
+    "text": "proportional allocation and the National Popular Vote Interstate Compact keep the federal structure while making every vote count",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0053:reform-the-college#4",
+    "text": "reform fixes the winner-take-all distortion without the upheaval of abolition.",
+    "source": "research"
+   }
+  ],
+  "xpo0053|keep-the-electoral-college": [
+   {
+    "id": "R:xpo0053:keep-the-electoral-college#4",
+    "text": "the College protects small states and rural voters from being swamped by a few large cities",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0053:keep-the-electoral-college#5",
+    "text": "preserves the federal character of a union of states",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0053:keep-the-electoral-college#6",
+    "text": "a national popular vote would concentrate campaigning in population centres",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0053:keep-the-electoral-college#7",
+    "text": "invite endless national recounts",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0053:keep-the-electoral-college#8",
+    "text": "the system has produced stable, accepted transfers of power for over two centuries.",
+    "source": "research"
+   }
+  ],
+  "xpo0111|winner-take-all": [
+   {
+    "id": "R:xpo0111:winner-take-all#4",
+    "text": "winner-take-all produces a clear, decisive result in each state",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0111:winner-take-all#5",
+    "text": "giving the winner a mandate",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0111:winner-take-all#6",
+    "text": "avoiding fractured delegations",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0111:winner-take-all#7",
+    "text": "it preserves the two-party system by rewarding breadth of support",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0111:winner-take-all#8",
+    "text": "every state but two has chosen it freely for generations",
+    "source": "research"
+   }
+  ],
+  "xpo0057|keep-the-court-as-is": [
+   {
+    "id": "R:xpo0057:keep-the-court-as-is#3",
+    "text": "nine justices has been the settled number since 1869, and changing it for political advantage would destroy the Court's legitimacy as a neutral arbiter",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0057:keep-the-court-as-is#4",
+    "text": "a Court whose size swings with each election is a legislature in robes, not a court",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0057:keep-the-court-as-is#5",
+    "text": "the remedy for bad rulings is better jurisprudence, not more seats.",
+    "source": "research"
+   }
+  ],
+  "xpo0090|two-state-negotiated-settlement": [
+   {
+    "id": "R:xpo0090:two-state-negotiated-settlement#4",
+    "text": "both peoples have legitimate claims to the same land",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0090:two-state-negotiated-settlement#5",
+    "text": "only a negotiated settlement giving each a state can end the cycle of war",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0090:two-state-negotiated-settlement#6",
+    "text": "a two-state solution is the position of the international consensus and of every US administration for decades",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0090:two-state-negotiated-settlement#7",
+    "text": "the alternatives \u2014 permanent occupation or one state \u2014 are either unjust or unworkable",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0090:two-state-negotiated-settlement#8",
+    "text": "unlike unconditional support for one side, a negotiated settlement asks both sides to concede something for a durable peace.",
+    "source": "research"
+   }
+  ],
+  "xpo0091|non-intervention": [
+   {
+    "id": "R:xpo0091:non-intervention#4",
+    "text": "the US should fix its own problems before policing the world's",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0091:non-intervention#5",
+    "text": "entanglements abroad have cost trillions and thousands of lives without making Americans safer",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0091:non-intervention#6",
+    "text": "neither aid nor arms buys gratitude or stability",
+    "source": "research"
+   },
+   {
+    "id": "R:xpo0091:non-intervention#7",
+    "text": "staying out avoids the blowback that intervention reliably creates",
+    "source": "research"
+   }
   ]
  },
  "tombstoned": [
@@ -9839,7 +10106,7 @@
    "id": "R:xpo0029:guaranteed-coverage#2",
    "pole": "xpo0029|guaranteed-coverage",
    "verdict": "retire",
-   "rationale": "Chatterine's semantic review (CHATTERINE-2026-12-06-POLIS-GR-SEMANTIC-RULING, Jason agrees): retire/reissue; original combines involuntary illness and explicit right to care independent of income/employment, replacement lead drops rights claim, partial correspondence insufficient. (This overrules the draft's remap of #1 on its intact lead claim.)"
+   "rationale": "Group R dropped statistic (Census uninsured figure): the statistic no longer appears in the current research text, so the reason is retired. (Cleanup per CHATTERINE-2026-12-06-POLIS-J-SEMANTIC-RULING \u2014 the previous rationale incorrectly repeated #1's rationale.)"
   },
   {
    "id": "R:xpo0030:negotiate-and-cap-prices#2",
@@ -9859,6 +10126,97 @@
    "pole": "xpo0088|strengthen-alliances",
    "verdict": "retire",
    "rationale": "The NATO 2%-of-GDP statistic was dropped by the enrichment; it has no trace in the current text. Retire (tombstone #4, no new ID for it). (Group R; Clawdia: 'propose retire'.)"
+  },
+  {
+   "id": "R:xpo0053:keep-the-electoral-college#1",
+   "pole": "xpo0053|keep-the-electoral-college",
+   "verdict": "remap",
+   "rationale": "Same claim, same referent, reworded: the College protecting small states. Approved as drafted.",
+   "replaced_by": "R:xpo0053:keep-the-electoral-college#4"
+  },
+  {
+   "id": "R:xpo0053:keep-the-electoral-college#2",
+   "pole": "xpo0053|keep-the-electoral-college",
+   "verdict": "retire",
+   "rationale": "The positive claim that the College forces candidates to build broad geographic coalitions has no trace in the current text. Approved as drafted."
+  },
+  {
+   "id": "R:xpo0053:keep-the-electoral-college#3",
+   "pole": "xpo0053|keep-the-electoral-college",
+   "verdict": "retire",
+   "rationale": "Old #3 is a mechanism claim (stability by state-by-state results); the new stability segment argues from the track record. Remapping would transfer weight from a mechanism claim onto a track-record claim. Approved as drafted (draft departed from Clawdia's lean, which said remap)."
+  },
+  {
+   "id": "R:xpo0053:reform-the-college#1",
+   "pole": "xpo0053|reform-the-college",
+   "verdict": "retire",
+   "rationale": "The lead is a new feasibility argument (an amendment will never pass), not the old mechanisms claim; the old content is scattered across the second and third segments with no single faithful counterpart. Approved as drafted (draft departed from Clawdia's lean, which said remap onto the lead)."
+  },
+  {
+   "id": "R:xpo0057:keep-the-court-as-is#1",
+   "pole": "xpo0057|keep-the-court-as-is",
+   "verdict": "retire",
+   "rationale": "Chatterine's semantic review (CHATTERINE-2026-12-06-POLIS-J-SEMANTIC-RULING, Jason agrees): retire/reissue \u2014 independence vs legitimacy differ. This overrules the draft's remap of #1."
+  },
+  {
+   "id": "R:xpo0057:keep-the-court-as-is#2",
+   "pole": "xpo0057|keep-the-court-as-is",
+   "verdict": "retire",
+   "rationale": "Chatterine's semantic review (CHATTERINE-2026-12-06-POLIS-J-SEMANTIC-RULING, Jason agrees): retire/reissue \u2014 old #2 includes terms as well as size whereas the replacement only covers size. This overrules the draft's remap of #2."
+  },
+  {
+   "id": "R:xpo0090:two-state-negotiated-settlement#1",
+   "pole": "xpo0090|two-state-negotiated-settlement",
+   "verdict": "retire",
+   "rationale": "Chatterine's semantic review (CHATTERINE-2026-12-06-POLIS-J-SEMANTIC-RULING, Jason agrees): retire/reissue \u2014 claiming self-determination vs affirming legitimate territorial claims. This overrules the draft's remap of #1."
+  },
+  {
+   "id": "R:xpo0090:two-state-negotiated-settlement#2",
+   "pole": "xpo0090|two-state-negotiated-settlement",
+   "verdict": "retire",
+   "rationale": "Chatterine's semantic review (CHATTERINE-2026-12-06-POLIS-J-SEMANTIC-RULING, Jason agrees): retire/reissue \u2014 statehood vs ending war. This overrules the draft's remap of #2."
+  },
+  {
+   "id": "R:xpo0090:two-state-negotiated-settlement#3",
+   "pole": "xpo0090|two-state-negotiated-settlement",
+   "verdict": "retire",
+   "rationale": "Chatterine's semantic review (CHATTERINE-2026-12-06-POLIS-J-SEMANTIC-RULING, Jason agrees): the preferred split (remap #3 onto the international endorsement only, fresh ID for the US-administration endorsement) is not faithfully supportable \u2014 the US-administration part is a fragment ('of every US administration for decades') that cannot stand alone as a reason without inventing wording \u2014 so the ruling's fallback applies: retire/reissue. The whole segment is re-issued as one new reason (#6). This overrules the draft's remap of #3."
+  },
+  {
+   "id": "R:xpo0091:non-intervention#1",
+   "pole": "xpo0091|non-intervention",
+   "verdict": "retire",
+   "rationale": "The old reason's content is scattered with no single faithful counterpart. Approved as drafted."
+  },
+  {
+   "id": "R:xpo0091:non-intervention#2",
+   "pole": "xpo0091|non-intervention",
+   "verdict": "retire",
+   "rationale": "The blowback claim survives only embedded inside the staying-out claim, merged with #3's substance. Approved as drafted."
+  },
+  {
+   "id": "R:xpo0091:non-intervention#3",
+   "pole": "xpo0091|non-intervention",
+   "verdict": "retire",
+   "rationale": "The old reason's distinctive content (avoids the cost and the moral hazard of choosing winners abroad) has no counterpart. Approved as drafted."
+  },
+  {
+   "id": "R:xpo0111:winner-take-all#1",
+   "pole": "xpo0111|winner-take-all",
+   "verdict": "retire",
+   "rationale": "Correspondence is partial \u2014 the fact is shared but the new clause adds a voluntariness gloss and a duration claim that cannot be cleanly split off. Retire and re-issue as a new reason (#8). Approved as drafted."
+  },
+  {
+   "id": "R:xpo0111:winner-take-all#2",
+   "pole": "xpo0111|winner-take-all",
+   "verdict": "retire",
+   "rationale": "Chatterine's semantic review (CHATTERINE-2026-12-06-POLIS-J-SEMANTIC-RULING, Jason agrees): retire, no transfer \u2014 magnifying a mandate vs giving a mandate. This overrules the draft's remap of #2 onto the whole lead segment."
+  },
+  {
+   "id": "R:xpo0111:winner-take-all#3",
+   "pole": "xpo0111|winner-take-all",
+   "verdict": "retire",
+   "rationale": "The arithmetic-simplicity claim has no trace in the current text. Approved as drafted."
   }
  ],
  "sex_adjudication": {
@@ -9941,6 +10299,25 @@
    "alliances cheapest deterrent ever built"
   ],
   "polis_reasons_total": 1133,
+  "date": "2026-12-06"
+ },
+ "polis_group_j_adjudication": {
+  "status": "APPLIED (3 as drafted, 3 revised per Chatterine/Jason ruling)",
+  "ruling_entry": "CHATTERINE-2026-12-06-POLIS-J-SEMANTIC-RULING (INBOX/YoBiche.md, main 870c2b58); Jason agrees.",
+  "draft_record": "docs/collaboration/RESEARCH/2026-12-06-yobiche-polis-group-j-adjudication-draft.md",
+  "approved_as_drafted": [
+   "xpo0053|keep-the-electoral-college",
+   "xpo0053|reform-the-college",
+   "xpo0091|non-intervention"
+  ],
+  "revised": [
+   "xpo0057|keep-the-court-as-is",
+   "xpo0090|two-state-negotiated-settlement",
+   "xpo0111|winner-take-all"
+  ],
+  "arithmetic_correction": "Every state but two means 48/50, not 49/50 (the draft record said 49/50 in the winner-take-all #1 rationale; corrected in the adjudication record).",
+  "nonblocking_future_evidence_flag": "Historical voluntariness/duration claim (\"chosen it freely for generations\", winner-take-all #8) flagged for evidence review.",
+  "polis_reasons_total": 1143,
   "date": "2026-12-06"
  }
 }

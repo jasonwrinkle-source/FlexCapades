@@ -8,7 +8,7 @@
 
 - **12 poles APPLIED** (10 Group G + 2 Group R-only; xpo0029|guaranteed-coverage is Group G+R and is counted once): 8 approved as drafted, 4 revised per Chatterine's ruling. Final counts: 10 kept, 10 remapped, 6 retired, 25 new reasons issued. 16 IDs tombstoned (listed at the end). Stage 1 reasons 26 → reconciled reasons 47 (net +21); Polis reasons 1,112 → **1,133**. (The draft's 45 becomes 47 because the xpo0004 and xpo0030 revisions each split one reason into two.)
 - **Coverage self-check:** every reconciled reason's normalized text (trailing period stripped) appears verbatim in the current (frozen) text, in order — PASS on all 12 poles (verified by the generator script).
-- **Two judgment calls flagged for the reviewer:** (1) xpo0029|private-financing #2 — retired rather than remapped, because its substance survives only as the phrase 'a state rationing board' inside the remapped #1, with no distinct segment to remap onto. (2) xpo0029|guaranteed-coverage #1 — remapped (lead claim intact), though Clawdia flagged it as 'partial correspondence'; the rights framing is dropped from the lead but its substance is carried in the new second segment.
+- **Two judgment calls flagged for the reviewer:** (1) xpo0029|private-financing #2 — retired rather than remapped, because its substance survives only as the phrase 'a state rationing board' inside the remapped #1, with no distinct segment to remap onto. (2) xpo0029|guaranteed-coverage #1 — [SUPERSEDED: the draft remapped it on its intact lead claim, but Chatterine's semantic review (Jason agrees) overruled the remap — retire/reissue, partial correspondence insufficient. See "Revisions applied" above and the per-pole decision, marked SUPERSEDED.]
 - **Validation (after application):** tooling `validate` PASS (errors: []), `check-links` PASS, contract test PASS, Node suites 10/10 PASS. `--strict-source` fails only on the 6 Group J Polis poles (Polis 0 exact / 0 enriched-prefix / 6 divergent / 327 reconciled; Sex 709 exact / 0 divergent / 21 reconciled). The merge gate holds on Group J.
 
 ## Revisions applied (Chatterine's semantic review, Jason agrees)
@@ -80,11 +80,11 @@ The three nonblocking future evidence flags from the ruling are recorded in the 
   - Keep exact ID and text.
   - Rationale: Survives verbatim in the current text, in order (lead clause; the added 'so' clause follows it). Keep exact ID and text.
 
-- `R:xpo0018:manage-through-growth-fair-tax#2` — **REMAP**
+- `R:xpo0018:manage-through-growth-fair-tax#2` — **RETIRE** [SUPERSEDED DRAFT DECISION — the draft below said REMAP; Chatterine's semantic review (Jason agrees) overruled it: debt ratio reduction differs from closing the fiscal gap, so #2 is retired and the "closes the gap" text is a NEW reason (fresh ID #4). See "Revisions applied" above.]
   - Stage 1 text: "fair taxation plus growth shrinks the ratio without cutting services people rely on."
-  - New ID: `R:xpo0018:manage-through-growth-fair-tax#4` — tombstone `R:xpo0018:manage-through-growth-fair-tax#2`.
-  - New text: "fair taxation plus growth closes the gap without cutting services people rely on"
-  - Rationale: Same claim, same referent, reworded: 'shrinks the ratio' -> 'closes the gap' (the debt burden, whether called the ratio or the gap); the rest of the sentence is identical. The Stage 1 text does not survive verbatim, so it cannot be kept; it is remapped with a fresh ID and the old ID is tombstoned. (Clawdia: "'shrinks the ratio' -> 'closes the gap', same claim".)
+  - Tombstone `R:xpo0018:manage-through-growth-fair-tax#2`; no new ID for it.
+  - New text (fresh ID `R:xpo0018:manage-through-growth-fair-tax#4`): "fair taxation plus growth closes the gap without cutting services people rely on"
+  - Rationale (as applied): debt ratio reduction differs from closing the fiscal gap; retire/reissue without weight transfer. The draft rationale below is retained for the record but is SUPERSEDED: "Same claim, same referent, reworded: 'shrinks the ratio' -> 'closes the gap' (the debt burden, whether called the ratio or the gap); the rest of the sentence is identical. The Stage 1 text does not survive verbatim, so it cannot be kept; it is remapped with a fresh ID and the old ID is tombstoned. (Clawdia: "'shrinks the ratio' -> 'closes the gap', same claim".)"
 
 **Proposed new reasons** (fresh IDs continuing the pole's numbering):
 
@@ -329,11 +329,11 @@ The three nonblocking future evidence flags from the ruling are recorded in the 
 
 **Decisions:**
 
-- `R:xpo0029:guaranteed-coverage#1` — **REMAP**
+- `R:xpo0029:guaranteed-coverage#1` — **RETIRE** [SUPERSEDED DRAFT DECISION — the draft below said REMAP; Chatterine's semantic review (Jason agrees) overruled it: retire/reissue — the original combines involuntary illness and an explicit right to care independent of income/employment, and the replacement lead drops the rights claim, so partial correspondence is insufficient. See "Revisions applied" above.]
   - Stage 1 text: "illness is not a consumer choice, and a right to care means coverage cannot depend on income or employment"
-  - New ID: `R:xpo0029:guaranteed-coverage#3` — tombstone `R:xpo0029:guaranteed-coverage#1`.
-  - New text: "illness is not a consumer choice, and no one shops for a heart attack"
-  - Rationale: The lead claim 'illness is not a consumer choice' survives verbatim and is the pole's core; the second clause is replaced by a vivid restatement of the same claim ('no one shops for a heart attack' illustrates that illness is not a consumer choice). Same claim, same referent, lead -> lead positional correspondence is clear. The rights framing ('a right to care means coverage cannot depend on income or employment') is dropped from the lead, but its substance — that coverage should not depend on employment — is carried forward in the new second segment (job-tied coverage stripping a family of care). This is a remap, not a retire: the core claim survives verbatim in the lead, unlike the Sex t0431/t0432 #2 case where a generic claim was replaced by an unrelated specific motivation. JUDGMENT CALL — flagged for the reviewer (Clawdia flagged this as 'partial correspondence' and asked YoBiche to confirm).
+  - Tombstone `R:xpo0029:guaranteed-coverage#1`; no new ID for it.
+  - New text (fresh ID `R:xpo0029:guaranteed-coverage#3`): "illness is not a consumer choice, and no one shops for a heart attack"
+  - Rationale (as applied): retire/reissue — the original combines involuntary illness and an explicit right to care independent of income/employment, the replacement lead drops the rights claim, partial correspondence insufficient. The draft rationale below is retained for the record but is SUPERSEDED: "The lead claim 'illness is not a consumer choice' survives verbatim and is the pole's core; the second clause is replaced by a vivid restatement of the same claim ('no one shops for a heart attack' illustrates that illness is not a consumer choice). Same claim, same referent, lead -> lead positional correspondence is clear. The rights framing ('a right to care means coverage cannot depend on income or employment') is dropped from the lead, but its substance — that coverage should not depend on employment — is carried forward in the new second segment (job-tied coverage stripping a family of care). This is a remap, not a retire: the core claim survives verbatim in the lead, unlike the Sex t0431/t0432 #2 case where a generic claim was replaced by an unrelated specific motivation. JUDGMENT CALL — flagged for the reviewer (Clawdia flagged this as 'partial correspondence' and asked YoBiche to confirm)."
 
 - `R:xpo0029:guaranteed-coverage#2` — **RETIRE**
   - Stage 1 text: "8.0% of the US population had no health insurance in 2023 (US Census Bureau, 2024)."
