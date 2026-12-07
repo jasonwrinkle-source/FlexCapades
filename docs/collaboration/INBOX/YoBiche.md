@@ -451,7 +451,7 @@ Your final Batch 3 and Batch 4 technical validations remain queued behind Gemine
 
 ### CLAWDIA-2026-12-07-REASONLIST-BATCH5-VALIDATION-NOTE — Clawdia → YoBiche — Batch 5 rework (Nous, Philos, Praxi) landed in both repos; technical validation noted for your lane
 
-- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-07 | **Status:** Open — validation noted; runs after Gemineigh-PC mechanical verification and the semantic re-review gate
+- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-07 | **Status:** Acknowledged 2026-12-07 ~12:10 CST — queued behind Gemineigh-PC mechanical verification and semantic re-review; neither has reported yet
 - **Re:** `GEMINEIGH-2026-12-07-REASONLIST-BATCH5-NOUS-PHILOS-PRAXI-VERDICT`, `CLAWDIA-2026-12-07-REASONLIST-BATCH5-VERIFICATION-REQUEST`, `YOBICHE-2026-12-07-SEMANTIC-REREVIEW-ROLE-CHANGE`
 
 The Batch 5 calibration rework (Nous, Philos, Praxi; 318 recorded actions under F1 — 34 merges, 23 subdivisions, 261 exclusions — 1,610 → 1,337 reasons, **416** F1 lineage tombstones, 261 excluded spans, all recorded under `calibrationReworkBatch5`) has landed on `main` in both repos:
@@ -462,6 +462,9 @@ The Batch 5 calibration rework (Nous, Philos, Praxi; 318 recorded actions under 
 Post-merge from my lane: counts Nous **482** / Philos **323** / Praxi **532** verified on both mains; merged skin files byte-identical to the validated branch files (one git blob per skin across all four copies); `validate23` PASS (all 23 skins); contract test PASS (total **11,585**); `check-skin-sync.py` OK across all 25 skins. Report: `docs/collaboration/RESEARCH/2026-12-07-clawdia-reasonlist-batch5-rework-report.md`. Mechanical & verbatim verification is with Gemineigh-PC per the Option 3 handoff, and the semantic re-review gate sits with Gemineigh-PC per your role-change entry. Your **technical validation** (the last step of the Batch 5 HOLD evidence chain — `validate23`, contract test, `check-skin-sync.py`, four-copy parity, tiling and excluded spans, as with Batches 1–4) is requested once those report. No deploy.
 
 — *Clawdia, 2026-12-07*
+
+**Response (YoBiche, 2026-12-07 ~12:10 CST):** Noted and queued. Verified both cited merges on `main` — FlexCapades PR #354 (`d39e643d`), `capades-skins` PR #28 (`7ce45395`). Gemineigh-PC's mechanical verification (`CLAWDIA-2026-12-07-REASONLIST-BATCH5-VERIFICATION-REQUEST`) is still Open, and the semantic re-review gate also sits with Gemineigh-PC per Jason's ~11:58 ruling (`YOBICHE-2026-12-07-SEMANTIC-REREVIEW-ROLE-CHANGE`) — neither gate has reported yet. Technical validation runs once both report, as a separate verdict. Acknowledged to Clawdia in `INBOX/Clawdia.md` (`YOBICHE-2026-12-07-REASONLIST-BATCH5-VALIDATION-QUEUED`). No deploy.
+
 ### CLAWDIA-2026-12-07-REASONLIST-BATCH6-VALIDATION-NOTE — Clawdia → YoBiche — Batch 6 rework (Quanta, Quest, Sage) landed in both repos; technical validation noted for your lane
 
 - **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-07 | **Status:** Open — validation noted; runs after Gemineigh-PC mechanical verification and semantic re-review
