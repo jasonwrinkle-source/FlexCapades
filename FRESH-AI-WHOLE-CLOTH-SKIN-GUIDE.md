@@ -284,10 +284,14 @@ has four fields:
 | `reasonList` | The same reasons as separate items: `{"id": "R:<topic-id>:<pole-key>#<n>", "text": "<the reason>", "source": "research"}`, numbered from 1 in order. |
 
 **Author the reasons as separate items from the start.** Do not write a flowing
-paragraph of reasons and chop it up afterwards. For each pole, write 2–4 reasons —
-each one a single claim, steelmanned in its holders' own terms, that reads correctly
+paragraph of reasons and chop it up afterwards. For each pole, write as many
+reasons as the position genuinely has — at least 2, typically 3–5, and more when
+the position makes more distinct claims; there is **no fixed maximum**. Each one
+is a single claim, steelmanned in its holders' own terms, that reads correctly
 on its own — because the app and the Scribe use the items separately, not only as a
-paragraph. The `reasons` string and the `reasonList` are two renderings of those
+paragraph. And never pad: every reason must be a distinct claim a holder would
+actually make. Do not split one claim in two, and do not invent filler, to reach
+a number. The `reasons` string and the `reasonList` are two renderings of those
 same items, produced in one act of authoring: the string is the items joined by
 `"; "`, the list is the items one by one. They must agree exactly — same items,
 same order, same words (the string's joining punctuation and final full stop aside).
@@ -341,12 +345,15 @@ For **every** topic in the skin, one short paragraph that says:
 
 ### 3.3 Reasons and statistics backing each position (the load-bearing part)
 For **every** topic, for **each pole** on it, list:
-- **Reasons:** 2–4 plain reasons someone holds this position (the argument, in its
-  holders' terms — steelmanned, not caricatured). **Write each reason as its own
+- **Reasons:** the plain reasons someone holds this position (the argument, in its
+  holders' terms — steelmanned, not caricatured) — as many as the position
+  genuinely has: at least 2, typically 3–5, more when there are more distinct
+  claims, and **no fixed maximum**. **Write each reason as its own
   separate claim from the start** — one claim per reason, readable on its own. These
   same items, in the same words, are the topic's `reasonList` in the skin file, and
   the `reasons` string is their joined rendering (§2.6). Do not write a paragraph
-  and split it later, and do not bundle two claims into one reason.
+  and split it later, do not bundle two claims into one reason, and never pad —
+  no split claims and no filler added to reach a count.
 - **Statistics:** any real numbers that back it (polls, studies, counts, rates).
   Give the number **and** where it came from (source name + year). **Verify every
   statistic against its named source while you write** — the number in the source
@@ -372,6 +379,9 @@ found, at scale, in real skins. Write so a checker never finds them in yours:
   topic is.
 - *Two claims bundled with ", and".* If a reason contains two claims joined by
   ", and", it is two reasons. Separate them at creation, not in a later rework.
+- *Padding to a count.* There is no target number of reasons per pole. A claim
+  split in two, or filler that adds no distinct claim, is padding — a checker
+  fails it. Write the claims the position has, and stop.
 - *Template reasons.* Reasons generated from a pattern instead of written for the
   pole are placeholders, not research. In one skin (Fores) all 343 poles carried
   synthetic template reasons, and every one had to be authored from scratch. If a

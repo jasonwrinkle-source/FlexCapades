@@ -46,15 +46,18 @@ found.") — do not delete the section.
 - Grouped by the skin's categories, in the skin's category order.
 
 ### 1.3 §3 Reasons and statistics backing each position (the load-bearing section)
-- For **every** topic, for **each pole**: 2–4 plain reasons (steelmanned, in the
-  holders' terms), plus any real statistics (number + source name + year), plus
-  one sentence on what would move a holder.
+- For **every** topic, for **each pole**: plain reasons (steelmanned, in the
+  holders' terms) — as many as the position genuinely has: at least 2, typically
+  3–5, more when there are more distinct claims, and **no fixed maximum** — plus
+  any real statistics (number + source name + year), plus one sentence on what
+  would move a holder. Never pad: no split claims and no filler to reach a count.
 - If no reliable statistic exists for a pole, write `No reliable statistic found.`
   Do **not** invent a number.
-- The reasons are **individual items, authored separately from the start**: 2–4 per
-  pole, each a single claim in the holders' terms that reads correctly on its own —
-  never a flowing paragraph to be chopped up later, and never two claims bundled
-  into one item. The skin file carries the same items in its per-topic `research`
+- The reasons are **individual items, authored separately from the start**: at
+  least 2 per pole, typically 3–5, and as many more as the position genuinely
+  has — there is **no fixed maximum** — each a single claim in the holders' terms
+  that reads correctly on its own — never a flowing paragraph to be chopped up
+  later, and never two claims bundled into one item. The skin file carries the same items in its per-topic `research`
   object — the `reasons` string (the items joined by `"; "`) and the itemised
   `reasonList` — and §3 and the embedded object must agree item for item (see the
   whole-cloth guide §2.6).
@@ -116,8 +119,11 @@ verdict without evidence.
 - [ ] §5 exists and names gaps (or explicitly says "No gaps found.").
 
 ### 2.3 Reasons and statistics check (§3 — the load-bearing section)
-- [ ] Every pole has 2–4 reasons, written in the holders' terms (steelmanned, not
-  caricatured). Flag any reason that is a straw man or a dismissal.
+- [ ] Every pole has at least 2 reasons, written in the holders' terms
+  (steelmanned, not caricatured). There is **no maximum count** — do not fail a
+  pole for having more than 4 reasons. Fail on padding instead: a claim split in
+  two, filler that adds no distinct claim, or a near-duplicate of another reason
+  on the same pole. Flag any reason that is a straw man or a dismissal.
 - [ ] Each reason is a single standalone claim. Flag any reason that bundles two
   claims into one item (watch for two claims joined by ", and"), any reason that
   is really a statistic, a definition, or the topic's own description or hovertip
@@ -191,9 +197,10 @@ the structure in §1. Write the research document for that skin.
 - **§2 next.** One short paragraph per topic, in the skin's category order. Keep each
   paragraph to 3–5 sentences. Do not write §2 as a list of definitions; say why the
   topic is on the map.
-- **§3 next (the bulk).** For each topic, for each pole: the reasons (2–4, in the
-  holders' terms), the statistics (real numbers with sources, or an explicit "No
-  reliable statistic found."), and what would move a holder. Work topic by topic,
+- **§3 next (the bulk).** For each topic, for each pole: the reasons (at least 2,
+  typically 3–5, more when the position has more distinct claims — **no fixed
+  maximum**, and never padded), the statistics (real numbers with sources, or an
+  explicit "No reliable statistic found."), and what would move a holder. Work topic by topic,
   pole by pole. Do not skip a pole because it is unpopular. Write each reason as
   its own standalone claim — one claim, readable alone; never bundle two claims
   into one reason, and never pad a reason with the topic's own description or
@@ -273,7 +280,9 @@ Keep filenames exactly as shown — no dates, no version suffixes.
 - [ ] The document has all six sections, in order (§1).
 - [ ] §2 covers every topic; §3 covers every topic and every pole; §4 covers every
   archetype.
-- [ ] Every pole has 2–4 steelmanned reasons and a "what would move a holder" sentence.
+- [ ] Every pole has at least 2 steelmanned reasons (typically 3–5; more is right
+  when the position has more distinct claims — no maximum, and no padding) and a
+  "what would move a holder" sentence.
 - [ ] Every statistic has a number and a source; no statistic is invented; poles with
   no statistic say so explicitly.
 - [ ] Every pole's reasons are separate standalone items (one claim each), matching
