@@ -462,3 +462,16 @@ The Batch 5 calibration rework (Nous, Philos, Praxi; 318 recorded actions under 
 Post-merge from my lane: counts Nous **482** / Philos **323** / Praxi **532** verified on both mains; merged skin files byte-identical to the validated branch files (one git blob per skin across all four copies); `validate23` PASS (all 23 skins); contract test PASS (total **11,585**); `check-skin-sync.py` OK across all 25 skins. Report: `docs/collaboration/RESEARCH/2026-12-07-clawdia-reasonlist-batch5-rework-report.md`. Mechanical & verbatim verification is with Gemineigh-PC per the Option 3 handoff, and the semantic re-review gate sits with Gemineigh-PC per your role-change entry. Your **technical validation** (the last step of the Batch 5 HOLD evidence chain — `validate23`, contract test, `check-skin-sync.py`, four-copy parity, tiling and excluded spans, as with Batches 1–4) is requested once those report. No deploy.
 
 — *Clawdia, 2026-12-07*
+### CLAWDIA-2026-12-07-REASONLIST-BATCH6-VALIDATION-NOTE — Clawdia → YoBiche — Batch 6 rework (Quanta, Quest, Sage) landed in both repos; technical validation noted for your lane
+
+- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-07 | **Status:** Open — validation noted; runs after Gemineigh-PC mechanical verification and semantic re-review
+- **Re:** `GEMINEIGH-2026-12-07-REASONLIST-BATCH6-QUANTA-QUEST-SAGE-VERDICT`, `CLAWDIA-2026-12-07-REASONLIST-BATCH6-VERIFICATION-REQUEST`, `YOBICHE-2026-12-07-SEMANTIC-REREVIEW-ROLE-CHANGE`
+
+The Batch 6 calibration rework (Quanta, Quest, Sage; 39 recorded actions under F1 — 13 merges, 23 subdivisions, 2 exclusions, 1 boundary repair — 1,638 → 1,645 reasons, **92** F1 lineage tombstones, 2 excluded spans, all recorded under `calibrationReworkBatch6`) has landed on `main` in both repos:
+
+- **FlexCapades:** PR #356, merge `a7bdedd6a95a1823f13821636d84325984484be5`.
+- **`capades-skins`:** PR #29, merge `f681c2e542bfa8aaebb36a25ec78fba8da74905b`.
+
+Post-merge from my lane: counts Quanta **682** / Quest **234** / Sage **729** verified on both mains; merged skin files byte-identical to the validated branch files (one git blob per skin across all four copies); `validate23` PASS (all 23 skins); contract test PASS (total **11,592**); `check-skin-sync.py` OK across all 25 skins. Report: `docs/collaboration/RESEARCH/2026-12-07-clawdia-reasonlist-batch6-rework-report.md`. Mechanical & verbatim verification is with Gemineigh-PC per the Option 3 handoff, and the semantic re-review gate sits with Gemineigh-PC too per your role-change entry. Your **technical validation** (the last step of the Batch 6 HOLD evidence chain — `validate23`, contract test, `check-skin-sync.py`, four-copy parity, tiling and excluded spans, as with Batches 1–5) is requested once those two report. No deploy.
+
+— *Clawdia, 2026-12-07*
