@@ -3065,15 +3065,16 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
         }
         function sxSceneStewardPromptData(opts) {
             const cfg = opts && "object" === typeof opts ? opts : {};
-            // Map Talk (2026-12-07, Gap 3): when the caller passes the
-            // map-talk context, the Steward's data comes from the map,
-            // not from profiles. The archetype voices are the cast; the
-            // outline is the guide when present; the Scribe
-            // illustration is the baseline (required — the room's
-            // readiness branch enforces it). No safewords, no shared
-            // notes, no hard-excluded collection: a map talk has no
-            // negotiators and no private profile data. A map talk is
-            // always a discussion (isModeration true) whatever the skin.
+            // Zero-profile (2026-12-07, reworked; Gap 3): when the
+            // caller passes the selection, the Steward's data comes
+            // from the map, not from profiles. The archetype voices
+            // are the cast; the outline is the guide when present;
+            // the Scribe illustration is the baseline (required —
+            // the room's readiness branch enforces it). No safewords,
+            // no shared notes, no hard-excluded collection: a talk
+            // about the map has no negotiators and no private profile
+            // data. A zero-profile talk is always a discussion
+            // (isModeration true) whatever the skin.
             if (cfg.mapTalk && cfg.mapTalk.archetypeIds && cfg.mapTalk.archetypeIds.length) {
                 var mt = cfg.mapTalk;
                 var mtIds = mt.archetypeIds.slice();
@@ -3083,7 +3084,7 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                 var mtSteps = sxStewardCountSteps(mtGuide);
                 var mtReasonTopics = (typeof sxStewardReasonTopics === "function") ? sxStewardReasonTopics(mtIds, { topicIds: mt.topicIds }) : [];
                 var mtIllWords = mtIll ? mtIll.split(/\s+/).filter(Boolean).length : 0;
-                var mtDisclosure = "Map talk — no profile: " + mtSteps + " step" + (mtSteps === 1 ? "" : "s") + (mtGuide ? "" : " (no outline yet — Scribe illustration only)") + ", 0 Veiled ratings, 0 private notes" + (mtIll ? ", Scribe illustration included (" + mtIllWords + " word" + (mtIllWords === 1 ? "" : "s") + ")" : "") + (mtReasonTopics.length ? ", " + mtReasonTopics.length + " reason-weighted topic" + (mtReasonTopics.length === 1 ? "" : "s") : "");
+                var mtDisclosure = "Talk about this map — no profile: " + mtSteps + " step" + (mtSteps === 1 ? "" : "s") + (mtGuide ? "" : " (no outline yet — Scribe illustration only)") + ", 0 Veiled ratings, 0 private notes" + (mtIll ? ", Scribe illustration included (" + mtIllWords + " word" + (mtIllWords === 1 ? "" : "s") + ")" : "") + (mtReasonTopics.length ? ", " + mtReasonTopics.length + " reason-weighted topic" + (mtReasonTopics.length === 1 ? "" : "s") : "");
                 return {
                     castIds: mtIds,
                     names: mtNames,
@@ -3202,18 +3203,19 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                 "5. PRIVACY: Never ask participants to paste raw Veiled ratings or private notes into this chat. Work only from what is below and what participants choose to voice aloud.",
                 ""
             ];
-            // MAP TALK section (2026-12-07): frames the whole room as
-            // a talk about the map itself. The archetype voices are
-            // recorded positions, not people; the one human is the
-            // user, who has no profile in the talk. The wait rule
-            // below overrides the "invite a starting contribution"
-            // line above for the user — invite the voices' recorded
-            // positions through the narrator instead. Appended here,
-            // after the safety rules and before the exclusion-privacy,
-            // illustration, and contract sections it frames.
+            // ABOUT THIS MAP section (2026-12-07, reworked): frames
+            // the whole room as a talk about the map itself. The
+            // archetype voices are recorded positions, not people;
+            // the one human is the user, who has no profile in the
+            // talk. The wait rule below overrides the "invite a
+            // starting contribution" line above for the user — invite
+            // the voices' recorded positions through the narrator
+            // instead. Appended here, after the safety rules and
+            // before the exclusion-privacy, illustration, and
+            // contract sections it frames.
             if (d.mapTalk) {
                 lines.push(
-                    "MAP TALK — NO PROFILE (this room is a talk about the map itself)",
+                    "ABOUT THIS MAP — NO PROFILE (this room is a talk about the map itself)",
                     "There is no user profile in this talk. The voices above are the map's archetype voices — their RECORDED positions are the material, not people in the room. The one human here is the user, who has no profile in the talk and holds no recorded position in it.",
                     "A generic narrator/moderator carries the talk. Present each voice's recorded position in its strongest form, with its reasons. The archetype voices do not speak for themselves and do not change their minds: their positions are recorded in the map. Never invent a position for a voice, and never treat an archetype as a person who can be persuaded.",
                     "WAIT FOR THE USER TO VOLUNTEER A POSITION: do not invite the user to state a position, and do not ask what they think. If the user volunteers a position, receive it and work with it. Reason-weighting applies to the user only, never to the archetype voices — and the user holds no profile in this talk, so do NOT emit a reason-weights block: there is nothing to attach weights to. The reasons listed below are discussion material, the why behind each recorded position.",
@@ -3250,13 +3252,14 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                 // reason directly. Weights are provisional until the
                 // owning participant confirms them in the room's read-back;
                 // the app records nothing from the AI's word alone.
-                // MAP TALK (2026-12-07): the reasons below are the why
-                // behind the voices' RECORDED positions — discussion
-                // material, not weights to record. The archetype voices
-                // do not speak and hold no weights; the user holds no
-                // profile in a map talk, so there is no profile to attach
+                // Zero-profile (2026-12-07, reworked): the reasons
+                // below are the why behind the voices' RECORDED
+                // positions — discussion material, not weights to
+                // record. The archetype voices do not speak and hold
+                // no weights; the user holds no profile in a talk
+                // about the map, so there is no profile to attach
                 // weights to. Do NOT emit a reason-weights block in a
-                // map talk — present reasons in prose only.
+                // zero-profile talk — present reasons in prose only.
                 if (d.mapTalk) {
                     lines.push(
                         "REASONS BEHIND THE RECORDED POSITIONS (DISCUSSION MATERIAL — NEVER WEIGHTS)",

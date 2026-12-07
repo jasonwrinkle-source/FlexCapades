@@ -328,10 +328,10 @@ assert.equal(mtData.stepCount, 3);
 assert.equal(mtData.safewords, "", "no safewords in a map talk");
 assert.deepEqual(h(mtData.sharedNotes), [], "no shared notes in a map talk");
 assert.deepEqual(h(mtData.humanNames), ["You"], "the one human is the user");
-assert.ok(mtData.disclosure.startsWith("Map talk — no profile"), "disclosure names the map talk");
+assert.ok(mtData.disclosure.startsWith("Talk about this map — no profile"), "disclosure names the talk about the map");
 assert.equal(mtData.mapTalk, true);
 
-// 12. The prompt: MAP TALK section present, wait rule present, no
+// 12. The prompt: ABOUT THIS MAP section present, wait rule present, no
 // reason-weights contract (there is no profile to attach weights to).
 const mtPrompt = stewardCtx.sxBuildSceneStewardPrompt({
     mapTalk: mtCtx,
@@ -339,7 +339,7 @@ const mtPrompt = stewardCtx.sxBuildSceneStewardPrompt({
     illustration: "A narrator opens the talk about the map.",
     rev: 1
 });
-assert.ok(mtPrompt.includes("MAP TALK — NO PROFILE"), "prompt carries the MAP TALK section");
+assert.ok(mtPrompt.includes("ABOUT THIS MAP — NO PROFILE"), "prompt carries the ABOUT THIS MAP section");
 assert.ok(mtPrompt.includes("Voices (2): Democratic Party platform, Republican Party platform"), "prompt names the voices, not participants");
 assert.ok(mtPrompt.includes("WAIT FOR THE USER TO VOLUNTEER A POSITION"), "prompt carries the wait rule");
 assert.ok(!mtPrompt.includes("REASON-WEIGHTS OUTPUT CONTRACT"), "no weights contract in a map talk");
