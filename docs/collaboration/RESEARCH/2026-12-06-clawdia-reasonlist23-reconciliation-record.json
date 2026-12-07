@@ -24209,90 +24209,6 @@
     "source": "research"
    }
   ],
-  "forescapades|xfo0005|michael-sun-sol": [
-   {
-    "id": "R:xfo0005:michael-sun-sol#1",
-    "text": "holders affirm Michael (Sun / Sol) as the right answer to the topic's question",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0005:michael-sun-sol#2",
-    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Haniel (Venus), keeps faith with the evidence and lived practice its holders trust most.",
-    "source": "research"
-   }
-  ],
-  "forescapades|xfo0005|haniel-venus": [
-   {
-    "id": "R:xfo0005:haniel-venus#1",
-    "text": "holders state the position in its own terms: Angel of grace, sacred beauty, divine harmony",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0005:haniel-venus#2",
-    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Camael (Mars), keeps faith with the evidence and lived practice its holders trust most.",
-    "source": "research"
-   }
-  ],
-  "forescapades|xfo0005|camael-mars": [
-   {
-    "id": "R:xfo0005:camael-mars#1",
-    "text": "holders state the position in its own terms: Severity, divine justice, righteous wrath",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0005:camael-mars#2",
-    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Zadkiel (Jupiter), keeps faith with the evidence and lived practice its holders trust most.",
-    "source": "research"
-   }
-  ],
-  "forescapades|xfo0005|zadkiel-jupiter": [
-   {
-    "id": "R:xfo0005:zadkiel-jupiter#1",
-    "text": "holders state the position in its own terms: Boundless mercy, righteousness, celestial benevolence",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0005:zadkiel-jupiter#2",
-    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Cassiel / Zaphkiel (Saturn), keeps faith with the evidence and lived practice its holders trust most.",
-    "source": "research"
-   }
-  ],
-  "forescapades|xfo0005|cassiel-zaphkiel-saturn": [
-   {
-    "id": "R:xfo0005:cassiel-zaphkiel-saturn#1",
-    "text": "holders state the position in its own terms: Solitude, contemplative tears, holy silence, time",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0005:cassiel-zaphkiel-saturn#2",
-    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Gabriel (Moon / Luna), keeps faith with the evidence and lived practice its holders trust most.",
-    "source": "research"
-   }
-  ],
-  "forescapades|xfo0005|gabriel-moon-luna": [
-   {
-    "id": "R:xfo0005:gabriel-moon-luna#1",
-    "text": "holders affirm Gabriel (Moon / Luna) as the right answer to the topic's question",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0005:gabriel-moon-luna#2",
-    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Raphael (Mercury), keeps faith with the evidence and lived practice its holders trust most.",
-    "source": "research"
-   }
-  ],
-  "forescapades|xfo0005|raphael-mercury": [
-   {
-    "id": "R:xfo0005:raphael-mercury#1",
-    "text": "holders state the position in its own terms: Healing of God, divine physician, psychopomp",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0005:raphael-mercury#2",
-    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Michael (Sun / Sol), keeps faith with the evidence and lived practice its holders trust most.",
-    "source": "research"
-   }
-  ],
   "forescapades|xfo0006|brit-milah-the-flesh-covenant-foreskin": [
    {
     "id": "R:xfo0006:brit-milah-the-flesh-covenant-foreskin#1",
@@ -66582,6 +66498,90 @@
     "text": "the inclusion also disciplines the mission, which must be worth the family's share in it, not only the holder's.",
     "source": "research"
    }
+  ],
+  "forescapades|xfo0005|sun-sol": [
+   {
+    "id": "R:xfo0005:sun-sol#1",
+    "text": "holders state the position in its own terms: Healing of God, divine physician, psychopomp",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0005:sun-sol#2",
+    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Michael (Mercury), keeps faith with the evidence and lived practice its holders trust most.",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0005|venus": [
+   {
+    "id": "R:xfo0005:venus#1",
+    "text": "holders state the position in its own terms: Angel of grace, sacred beauty, divine harmony",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0005:venus#2",
+    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Camael (Mars), keeps faith with the evidence and lived practice its holders trust most.",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0005|mars": [
+   {
+    "id": "R:xfo0005:mars#1",
+    "text": "holders state the position in its own terms: Severity, divine justice, righteous wrath",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0005:mars#2",
+    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Zadkiel (Jupiter), keeps faith with the evidence and lived practice its holders trust most.",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0005|jupiter": [
+   {
+    "id": "R:xfo0005:jupiter#1",
+    "text": "holders state the position in its own terms: Boundless mercy, righteousness, celestial benevolence",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0005:jupiter#2",
+    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Cassiel / Zaphkiel (Saturn), keeps faith with the evidence and lived practice its holders trust most.",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0005|saturn": [
+   {
+    "id": "R:xfo0005:saturn#1",
+    "text": "holders state the position in its own terms: Solitude, contemplative tears, holy silence, time",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0005:saturn#2",
+    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Gabriel (Moon / Luna), keeps faith with the evidence and lived practice its holders trust most.",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0005|moon-luna": [
+   {
+    "id": "R:xfo0005:moon-luna#1",
+    "text": "holders affirm Gabriel (Moon / Luna) as the right answer to the topic's question",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0005:moon-luna#2",
+    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Michael (Mercury), keeps faith with the evidence and lived practice its holders trust most.",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0005|mercury": [
+   {
+    "id": "R:xfo0005:mercury#1",
+    "text": "holders affirm Michael (Mercury) as the right answer to the topic's question",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0005:mercury#2",
+    "text": "on the topic's question \u2014 Which of the seven archangels and planetary spheres governs your spiritual life? \u2014 this pole, unlike Haniel (Venus), keeps faith with the evidence and lived practice its holders trust most.",
+    "source": "research"
+   }
   ]
  },
  "flags": [
@@ -80921,5 +80921,40 @@
     "pole": "xex0054|dedicated-subsystem-master"
    }
   ]
+ },
+ "foresKeyRename": {
+  "date": "2026-12-07",
+  "skin": "forescapades",
+  "topic": "xfo0005",
+  "authority": "Owner order 2026-12-07 (defect-fix push approved; key renames ordered same message, planet-key approach per owner correction 11:11 CST)",
+  "actions": [
+   "All seven xfo0005 pole keys renamed from angel-based to planet-based keys: the planet is the pole's stable identity; the angel is the scheme's attribution and lives in label/hovertip text. Planet keys are scheme-independent, so a future scheme change touches text only, never keys.",
+   "Key map: michael-sun-sol -> sun-sol; haniel-venus -> venus; camael-mars -> mars; zadkiel-jupiter -> jupiter; cassiel-zaphkiel-saturn -> saturn; gabriel-moon-luna -> moon-luna; raphael-mercury -> mercury.",
+   "Sun/Mercury angel assignments aligned to Agrippa (Three Books of Occult Philosophy, Book III ch. 24): Sun = Raphael, Mercury = Michael; labels, hovertip texts and research entries swapped accordingly. Saturn = Zaphkiel (defect fix, same run).",
+   "Gabriel's research text updated only in its cross-reference (unlike Raphael (Mercury) -> unlike Michael (Mercury)).",
+   "Every referencing sample rating key renamed with its pole; rating values and planet associations unchanged (43,434 rating keys resolve). Reason IDs renamed with their poles; superseded IDs recorded in idLineage, never reused."
+  ],
+  "idLineage": {
+   "R:xfo0005:michael-sun-sol#1": "R:xfo0005:sun-sol#1",
+   "R:xfo0005:michael-sun-sol#2": "R:xfo0005:sun-sol#2",
+   "R:xfo0005:haniel-venus#1": "R:xfo0005:venus#1",
+   "R:xfo0005:haniel-venus#2": "R:xfo0005:venus#2",
+   "R:xfo0005:camael-mars#1": "R:xfo0005:mars#1",
+   "R:xfo0005:camael-mars#2": "R:xfo0005:mars#2",
+   "R:xfo0005:zadkiel-jupiter#1": "R:xfo0005:jupiter#1",
+   "R:xfo0005:zadkiel-jupiter#2": "R:xfo0005:jupiter#2",
+   "R:xfo0005:cassiel-zaphkiel-saturn#1": "R:xfo0005:saturn#1",
+   "R:xfo0005:cassiel-zaphkiel-saturn#2": "R:xfo0005:saturn#2",
+   "R:xfo0005:gabriel-moon-luna#1": "R:xfo0005:moon-luna#1",
+   "R:xfo0005:gabriel-moon-luna#2": "R:xfo0005:moon-luna#2",
+   "R:xfo0005:raphael-mercury#1": "R:xfo0005:mercury#1",
+   "R:xfo0005:raphael-mercury#2": "R:xfo0005:mercury#2"
+  },
+  "counts": {
+   "poles": 7,
+   "reasonsRenamed": 14,
+   "reasonsTotal": "unchanged"
+  },
+  "note": "Freeze snapshot hashes updated for xfo0005|sun-sol, xfo0005|mercury (swapped texts) and xfo0005|moon-luna (cross-reference); the other four poles' texts are unchanged and their hashes carry over under the new keys."
  }
 }
