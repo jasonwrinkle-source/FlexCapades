@@ -140,9 +140,9 @@
 
   <!-- Load App Data & Bundled Code -->
   <script src="app-assets/shell-runtime.js"></script>
-  <script defer src="data/unrated-map-template.js"></script>
-  <script defer src="data/sex-tables.js?v=4.3.38"></script>
-  <script defer src="data/data-bootstrap.js?v=4.3.38"></script>
+  <script defer src="app-assets/unrated-map-template.js"></script>
+  <script defer src="app-assets/sex-tables.js?v=4.3.38"></script>
+  <script defer src="app-assets/data-bootstrap.js?v=4.3.38"></script>
 </head>
 <body>
 
@@ -303,9 +303,13 @@
         }
       }
       await installHarnessTaxonomy();
-      // The harness exercises feature-pack surfaces (10b-10e), so load
-      // the pack before running the tests.
-      if (window.__sxLoadFeatures) { try { await window.__sxLoadFeatures(); } catch (e) { console.warn("[Harness] feature pack load failed:", e); } }
+      // The harness exercises feature-pack (10b-10e) and importer-pack
+      // (ProfileIO in 06a-06c) surfaces, so load both lazy packs before
+      // running the tests.
+      const loadFeatures = (window.SX && window.SX.sxLoadFeatures) || window.__sxLoadFeatures;
+      if (loadFeatures) { try { await loadFeatures(); } catch (e) { console.warn("[Harness] feature pack load failed:", e); } }
+      const loadImporters = (window.SX && window.SX.sxLoadImporters) || window.__sxLoadImporters;
+      if (loadImporters) { try { await loadImporters(); } catch (e) { console.warn("[Harness] importer pack load failed:", e); } }
       runAllTests();
     }
     if (document.readyState === "loading") {
