@@ -5820,22 +5820,46 @@ window.SX.sxInit(function initSceneSetterAi() {
       el("Turn").value=""; el("Summary").value=""; el("CopyFallback").value=""; el("CopyFallback").hidden=true; resetConfirmations(); renderPersistBoxes(); el("Consent").checked=false; el("Consent").disabled=false;
       el("Active").hidden=true; el("Start").disabled=false; render();
     }
+    // The room is a view now (stewardRoom is a .sx-app-view section),
+    // not a modal <dialog>: open/close go through the shared dialog
+    // helpers so the view label, body dataset, and view registry stay
+    // in sync. Fall back to showModal/close (or the open attribute)
+    // if the helper is absent.
+    function openRoomView() {
+      if (window.SX.sxDialog && typeof window.SX.sxDialog.open === "function") window.SX.sxDialog.open(dlg);
+      else if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
+      else { dlg.hidden = false; dlg.setAttribute("open", ""); }
+    }
+    function closeRoomView() {
+      if (window.SX.sxDialog && typeof window.SX.sxDialog.close === "function") window.SX.sxDialog.close(dlg);
+      else if (typeof dlg.close === "function" && dlg.open) dlg.close();
+      else { dlg.removeAttribute("open"); dlg.hidden = true; }
+    }
+    // Opening the Steward is an explicit mode switch (owner rule 3):
+    // leave every other view so the room is the one view open.
+    function closeOtherViews() {
+      if (!window.SX.sxDialog || typeof window.SX.sxDialog.closeById !== "function") return;
+      ["negotiationDialog", "scribeDialog", "scribeChoiceDialog", "safetyDialog", "outlineDialog"].forEach(function(id) {
+        try { window.SX.sxDialog.closeById(id); } catch (_) {}
+      });
+    }
     function stop() {
       if(typeof window.SX.sxPauseGuideIfRunning==="function") window.SX.sxPauseGuideIfRunning();
-      clearStored(); clear(); dlg.close();
+      clearStored(); clear(); closeRoomView();
     }
     function closeKeep() {
       if(typeof window.SX.sxPauseGuideIfRunning==="function") window.SX.sxPauseGuideIfRunning();
-      clear(); dlg.close();
+      clear(); closeRoomView();
     }
     function open(fromSentinel, fromScribe) {
       clear();
+      closeOtherViews();
       el("Disclosure").textContent=""; el("Provider").textContent="";
       try{
         var engine=window.SX.sxStewardEngine, guide=fromSentinel&&engine?engine.getGuideState():null;
         var text=guide&&guide.text||(guideText&&guideText.value)||"", cast=negGuideParticipantIds();
         var opts=fromScribe ? window.SX.sxScribeStewardContext() : {guideText:text,castIds:cast,rev:((guide&&guide.revision)||0)+1,includeHardExcluded:false};
-        if(!opts){el("Start").disabled=true;status("No eligible shared Scribe topics. Select two or more participants and review the scope.");dlg.showModal();return;}
+        if(!opts){el("Start").disabled=true;status("No eligible shared Scribe topics. Select two or more participants and review the scope.");openRoomView();return;}
         text=opts.guideText;cast=opts.castIds;
         var data=window.SX.sxSceneStewardPromptData(opts), provider=fromScribe?core.getActiveProvider(document.getElementById("scribeAiProvider")):getActiveProvider(), model=fromScribe?document.getElementById("scribeGeminiModel")?.value:modelSelect&&modelSelect.value;
         if(!text.trim()||cast.length<2||!data.operation||data.names.length!==cast.length||new Set(data.names).size!==cast.length||!model){
@@ -5851,7 +5875,7 @@ window.SX.sxInit(function initSceneSetterAi() {
           if(!data.operation)missing.push("an operation");
           if(!model)missing.push("an AI model");
           status("Not ready yet — missing: "+missing.join("; ")+". Add what is missing, then reopen the room.");
-          dlg.showModal(); return;
+          openRoomView(); return;
         }
         room={opts:opts,data:data,provider:provider,model:model,turns:[],proposal:"",confirmed:new Set(),persistAgreed:new Set(),started:false,fromSentinel:fromSentinel,fromScribe:fromScribe};
         var saved=loadPersisted(room);
@@ -5866,7 +5890,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         clear(); el("Disclosure").textContent="";el("Provider").textContent="";
         el("Start").disabled=true; status("Could not prepare the room. Check the guide, participants and provider, then reopen.");
       }
-      dlg.showModal();
+      openRoomView();
     }
     el("Start").onclick=function(){
       if(!room||!el("Consent").checked)return status("Confirm everyone's agreement first.");
@@ -5972,10 +5996,39 @@ window.SX.sxInit(function initSceneSetterAi() {
     };
     el("Silence").onclick=stopAudio;
     el("Retract").onclick=function(){stop();window.alert("Local conversation cleared. Provider records may remain. Binding limits are unchanged.");};
-    el("Stop").onclick=stop;el("Close").onclick=closeKeep;dlg.addEventListener("cancel",function(e){e.preventDefault();closeKeep();});dlg.addEventListener("close",clear);
+    el("Stop").onclick=stop;el("Close").onclick=closeKeep;
+    // A view section has no cancel/close events: watch the open
+    // attribute instead, and clear the live room when the view closes
+    // by any path (navigation, another view opening). clear() is
+    // idempotent and never touches the open attribute, so no loop.
+    // (Escape does not close a view — consistent with the other views;
+    // Close/Stop remain the explicit close paths.)
+    if (typeof MutationObserver === "function" && dlg) {
+      try {
+        new MutationObserver(function(records) {
+          for (var i = 0; i < records.length; i++) {
+            if (records[i].attributeName !== "open") continue;
+            if (!dlg.hasAttribute("open")) { clear(); break; }
+          }
+        }).observe(dlg, { attributes: true, attributeFilter: ["open"] });
+      } catch (_) { window.SX.sxErrLog("steward-room-close-watch", _); }
+    }
     var a=document.getElementById("setterOpenStewardRoom"),b=document.getElementById("gwOpenStewardRoom");
     if(a)a.onclick=function(){open(false);};if(b)b.onclick=function(){open(true);};
     var c=document.getElementById("scribeOpenStewardRoom");if(c)c.onclick=function(){open(false,true);};
+    // Standalone-view entry: the header menu opens the room directly
+    // (goSteward in view-nav.js). Prefers a guide queued in Scene
+    // Sentinel, falls back to the Scene Setter's guide text.
+    window.SX.sxOpenStewardRoom = function() { open(true); };
+    // No-guide path: leave the Steward view for the Setter. The
+    // Setter entry (openNegotiation) carries its own pack gate.
+    var pg = document.getElementById("stewardRoomPrepareGuide");
+    if (pg) pg.onclick = function() {
+      closeRoomView();
+      var nb = document.getElementById("openNegotiation");
+      if (nb) nb.click();
+      else if (window.SX.sxDialog) { try { window.SX.sxDialog.openById("negotiationDialog"); } catch (_) {} }
+    };
   })();
 
   // Negotiation guide panel init: default provider to the story guide

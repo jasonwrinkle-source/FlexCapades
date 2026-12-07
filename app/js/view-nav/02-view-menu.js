@@ -33,12 +33,14 @@ window.SX.sxInit(function () {
   var scribeDlg = window.SX.sxDialog.get("scribeDialog");
   var scribeChoiceDlg = window.SX.sxDialog.get("scribeChoiceDialog");
   var setterDlg = window.SX.sxDialog.get("negotiationDialog");
+  var stewardDlg = window.SX.sxDialog.get("stewardRoom");
   var menuBtn = null;
 
   function currentView() {
     if (setterDlg && setterDlg.open) return "setter";
     if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) return "scribe";
     if (safetyDlg && safetyDlg.open) return "safety";
+    if (stewardDlg && stewardDlg.open) return "steward";
     if (listDlg && listDlg.open) return "list";
     return "map";
   }
@@ -55,11 +57,15 @@ window.SX.sxInit(function () {
   function closeSetter() {
     if (setterDlg && setterDlg.open) closeDialog(setterDlg);
   }
+  function closeSteward() {
+    if (stewardDlg && stewardDlg.open) closeDialog(stewardDlg);
+  }
   function goMap() {
     closeMenu();
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
     closeScribe();
     closeSetter();
+    closeSteward();
     closeListViaRoute();
     syncBtn();
   }
@@ -68,6 +74,7 @@ window.SX.sxInit(function () {
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
     closeScribe();
     closeSetter();
+    closeSteward();
     if (listDlg && listDlg.open) { syncBtn(); return; }
     var h = String(location.hash || "");
     if (h === "#app/list" || h === "#app/listview") {
@@ -82,6 +89,7 @@ window.SX.sxInit(function () {
     closeMenu();
     closeScribe();
     closeSetter();
+    closeSteward();
     closeListViaRoute();
     if (safetyDlg && safetyDlg.open) { syncBtn(); return; }
     // A fresh Sentinel visit starts a new Steward room epoch: any
@@ -256,6 +264,7 @@ window.SX.sxInit(function () {
     closeMenu();
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
     closeScribe();
+    closeSteward();
     closeListViaRoute();
     if (setterDlg && setterDlg.open) { syncBtn(); return; }
     var btn = SexcapadesRuntime.DOM.byId("openNegotiation");
@@ -268,6 +277,7 @@ window.SX.sxInit(function () {
     closeMenu();
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
     closeSetter();
+    closeSteward();
     closeListViaRoute();
     if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) { syncBtn(); return; }
     var btn = SexcapadesRuntime.DOM.byId("scribeTab");
@@ -275,6 +285,43 @@ window.SX.sxInit(function () {
     else if (scribeChoiceDlg) openDialog(scribeChoiceDlg);
     syncBtn();
   }
+
+  /* Scene Steward as its own view (2026-12-07): the live facilitation
+     room, openable directly from the header without going through
+     Setter or Scribe first. The Steward prompt builders ride in the
+     lazy Scribe pack and the room wiring in the feature pack, so both
+     loads are awaited before the room opens (the Option B gate pattern
+     from openNegotiation) — a first click must never meet a pack
+     load-stub, which is the Scribe Generate race on main. A failed
+     load opens the view with a visible failure status instead of a
+     half-open room, so the user can retry by reopening the view. The
+     room itself opens with open(true): it prefers a guide queued in
+     Scene Sentinel and falls back to the Scene Setter's guide text.
+     With no guide anywhere, the room shows its not-ready state (Start
+     disabled, missing pieces named) plus a Prepare-a-guide button —
+     it never silently runs a room with no guide. */
+  async function goSteward() {
+    closeMenu();
+    try {
+      var loads = [];
+      if (window.__sxLoadFeatures) loads.push(window.__sxLoadFeatures());
+      if (window.__sxLoadScribe) loads.push(window.__sxLoadScribe());
+      await Promise.all(loads);
+    } catch (err) {
+      if (window.SX.sxErrLog) window.SX.sxErrLog("steward-view-load", err);
+      if (stewardDlg) openDialog(stewardDlg);
+      var st = SexcapadesRuntime.DOM.byId("stewardRoomStatus");
+      if (st) st.textContent = "Scene Steward could not be loaded — check your connection, then reopen this view to retry.";
+      var startBtn = SexcapadesRuntime.DOM.byId("stewardRoomStart");
+      if (startBtn) startBtn.disabled = true;
+      syncBtn();
+      return;
+    }
+    if (typeof window.SX.sxOpenStewardRoom === "function") window.SX.sxOpenStewardRoom();
+    else if (stewardDlg) openDialog(stewardDlg);
+    syncBtn();
+  }
+  window.SX.sxOpenSteward = goSteward;
 
   /* Scan or Import is an ACTION, not a view: it opens the import flow
      through the same entry point the Add menu's Scan or Import button
@@ -288,6 +335,7 @@ window.SX.sxInit(function () {
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
     closeScribe();
     closeSetter();
+    closeSteward();
     closeListViaRoute();
     var btn = SexcapadesRuntime.DOM.byId("importProfileChoice");
     if (btn) btn.click();
@@ -329,7 +377,7 @@ window.SX.sxInit(function () {
       if (v !== "import") it.setAttribute("aria-checked", v === cur ? "true" : "false");
       var disabled = false;
       var reason = "";
-      if (v === "setter" || v === "safety") {
+      if (v === "setter" || v === "safety" || v === "steward") {
         if (count < 2) {
           disabled = true;
           reason = "Requires 2 or more profiles in multi-select";
@@ -400,6 +448,7 @@ window.SX.sxInit(function () {
     else if (v === "setter") goSetter();
     else if (v === "safety") goSafety();
     else if (v === "scribe") goScribe();
+    else if (v === "steward") goSteward();
     else if (v === "import") goImport();
     if (btn && document.contains(btn)) {
       try { btn.focus({ preventScroll: true }); } catch (e) { window.SX.sxErrLog("focus", e); }
@@ -470,6 +519,7 @@ window.SX.sxInit(function () {
   var scribeDlg = SexcapadesRuntime.DOM.byId("scribeDialog");
   var scribeChoiceDlg = SexcapadesRuntime.DOM.byId("scribeChoiceDialog");
   var setterDlg = SexcapadesRuntime.DOM.byId("negotiationDialog");
+  var stewardDlg = SexcapadesRuntime.DOM.byId("stewardRoom");
   function listLabel() {
     try {
       if (typeof window.SX.sxOnDeckTotal === "function") {
@@ -484,6 +534,7 @@ window.SX.sxInit(function () {
     if (setterDlg && setterDlg.open) return "Scene Setter";
     if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) return "Scribe";
     if (safetyDlg && safetyDlg.open) return "Scene Sentinel";
+    if (stewardDlg && stewardDlg.open) return "Scene Steward";
     if (listDlg && listDlg.open) return listLabel();
     if (/^#\/?(?:app\/)?compare\/?$/i.test(String(location.hash || ""))) return "Compare";
     return "Hypermap";
@@ -515,7 +566,7 @@ window.SX.sxInit(function () {
     } catch (e) { window.SX.sxErrLog("sentinel-message", e); }
   });
   if (window.MutationObserver) {
-    var dlgs = [listDlg, safetyDlg, scribeDlg, scribeChoiceDlg, setterDlg];
+    var dlgs = [listDlg, safetyDlg, scribeDlg, scribeChoiceDlg, setterDlg, stewardDlg];
     for (var j = 0; j < dlgs.length; j++) {
       if (dlgs[j]) new MutationObserver(sync).observe(dlgs[j], { attributes: true, attributeFilter: ["open"] });
     }
