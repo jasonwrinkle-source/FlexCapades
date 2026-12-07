@@ -1090,6 +1090,35 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
     });
   }
 
+  // Send to Steward (2026-12-07, owner-ordered): sends the BYOK-generated
+  // illustration straight to the Steward's context, then opens the room.
+  // The illustration is bound to the current Scribe prompt — if the prompt
+  // changes afterwards, it stops riding instead of going stale.
+  var sendToStewardBtn = document.getElementById("scribeSendToStewardBtn");
+  var illustrationPasteEl = document.getElementById("scribeIllustrationPaste");
+  if (illustrationPasteEl) {
+    illustrationPasteEl.addEventListener("input", function() {
+      if (typeof window.__sxSetScribeIllustration === "function") {
+        window.__sxSetScribeIllustration(illustrationPasteEl.value, true);
+      }
+    });
+  }
+  if (sendToStewardBtn) {
+    sendToStewardBtn.addEventListener("click", function() {
+      var text = (storyText ? storyText.value : "").trim();
+      if (!text) {
+        if (storyStatus) storyStatus.textContent = "Generate an illustration first — nothing to send yet.";
+        return;
+      }
+      if (typeof window.__sxSetScribeIllustration === "function") {
+        window.__sxSetScribeIllustration(text, true);
+      }
+      var roomBtn = document.getElementById("scribeOpenStewardRoom");
+      if (roomBtn) roomBtn.click();
+      else if (storyStatus) storyStatus.textContent = "Illustration staged for the Steward room.";
+    });
+  }
+
   if (stopStoryBtn) {
     stopStoryBtn.addEventListener("click", function() {
       if (activeAbortController) {
@@ -1097,6 +1126,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
         activeAbortController = null;
         if (storyStatus) storyStatus.textContent = "Generation cancelled.";
         if (genStoryBtn) genStoryBtn.disabled = false;
+        if (sendToStewardBtn) sendToStewardBtn.disabled = false;
         stopStoryBtn.hidden = true;
       }
     });
@@ -1211,6 +1241,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
       if (storyText) storyText.value = "";
       if (storyStatus) storyStatus.textContent = "Connecting to " + prov.toUpperCase() + " (" + model + ")…";
       if (genStoryBtn) genStoryBtn.disabled = true;
+      if (sendToStewardBtn) sendToStewardBtn.disabled = true;
       if (stopStoryBtn) stopStoryBtn.hidden = false;
 
       try {
@@ -1321,6 +1352,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
       } finally {
         stopwatch.stop();
         if (genStoryBtn) genStoryBtn.disabled = false;
+        if (sendToStewardBtn) sendToStewardBtn.disabled = false;
         if (stopStoryBtn) stopStoryBtn.hidden = true;
         activeAbortController = null;
         scribeSyncGenerateLabel();
@@ -5818,6 +5850,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     function clear() {
       stopAudio(); serial++; if(pending) pending.abort(); pending=null; room=null;
       el("Turn").value=""; el("Summary").value=""; el("CopyFallback").value=""; el("CopyFallback").hidden=true; resetConfirmations(); renderPersistBoxes(); el("Consent").checked=false; el("Consent").disabled=false;
+      var illEl = el("Illustration"); if (illEl) illEl.disabled=false;
       el("Active").hidden=true; el("Start").disabled=false; render();
     }
     // The room is a view now (stewardRoom is a .sx-app-view section),
@@ -5843,6 +5876,17 @@ window.SX.sxInit(function initSceneSetterAi() {
         try { window.SX.sxDialog.closeById(id); } catch (_) {}
       });
     }
+    // Scribe illustration (2026-12-07, owner-ordered): the talk the Scribe
+    // prepared, pasted here for rooms opened outside Scribe. Writes back to
+    // the session store on input (bound to the current Scribe prompt when
+    // the room came from Scribe, unbound otherwise). The room's context is
+    // fixed at open, so the field is disabled once the room starts.
+    var roomIllustrationEl = el("Illustration");
+    if (roomIllustrationEl) roomIllustrationEl.addEventListener("input", function(){
+      if (typeof window.__sxSetScribeIllustration === "function") {
+        window.__sxSetScribeIllustration(roomIllustrationEl.value, !!(room && room.fromScribe));
+      }
+    });
     function stop() {
       if(typeof window.SX.sxPauseGuideIfRunning==="function") window.SX.sxPauseGuideIfRunning();
       clearStored(); clear(); closeRoomView();
@@ -5854,6 +5898,11 @@ window.SX.sxInit(function initSceneSetterAi() {
     function open(fromSentinel, fromScribe) {
       clear();
       closeOtherViews();
+      // Pre-fill the illustration field from the session store (whatever the
+      // Scribe staged — BYOK result via Send to Steward, or a paste-back).
+      // The binding check in the getter withholds a stale illustration.
+      var storedIll = (typeof window.__sxGetScribeIllustration === "function") ? window.__sxGetScribeIllustration() : "";
+      var illField = el("Illustration"); if (illField) { illField.value = storedIll; illField.disabled = false; }
       el("Disclosure").textContent=""; el("Provider").textContent="";
       try{
         var engine=window.SX.sxStewardEngine, guide=fromSentinel&&engine?engine.getGuideState():null;
@@ -5894,6 +5943,18 @@ window.SX.sxInit(function initSceneSetterAi() {
     }
     el("Start").onclick=function(){
       if(!room||!el("Consent").checked)return status("Confirm everyone's agreement first.");
+      // Sync the Scribe illustration into the room opts before starting.
+      // The field writes back to the session store on input; the getter
+      // applies the prompt-binding check, so a stale illustration never
+      // starts a room. The field is disabled from here on: the room's
+      // context is fixed at open, and changing it requires reopening.
+      var illNow = (typeof window.__sxGetScribeIllustration === "function") ? window.__sxGetScribeIllustration() : "";
+      if (illNow !== (room.opts.illustration || "")) {
+        room.opts.illustration = illNow;
+        room.data = window.__sxSceneStewardPromptData(room.opts);
+        el("Disclosure").textContent = room.data.disclosure + " · " + room.data.names.join(", ") + " · " + room.data.operation;
+      }
+      var illEl = el("Illustration"); if (illEl) illEl.disabled = true;
       room.started=true; el("Start").disabled=true; el("Consent").disabled=true; el("Active").hidden=false;
       el("Speaker").replaceChildren(); room.data.names.forEach(function(name){var o=document.createElement("option");o.value=name;o.textContent=name;el("Speaker").appendChild(o);});
       el("Speaker").selectedIndex=-1; status("Select your own name before contributing.");
