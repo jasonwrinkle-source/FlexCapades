@@ -263,9 +263,10 @@
         };
     }
 
-    // --- Panel (mounts in the Scribe choice dialog when present) ---
+    // --- Panel (mounts inside Scribe's scrollable dialog-body when present) ---
     function mountPanel() {
-        var host = document.getElementById("scribeChoiceDialog");
+        var dlg = document.getElementById("scribeChoiceDialog");
+        var host = (dlg && dlg.querySelector && dlg.querySelector(".dialog-body")) || dlg;
         if (!host || document.getElementById("castBuilderEvaluatePanel")) return;
         var panel = document.createElement("section");
         panel.id = "castBuilderEvaluatePanel";

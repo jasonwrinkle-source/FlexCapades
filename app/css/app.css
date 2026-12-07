@@ -948,11 +948,22 @@ select,.name-field input{height:38px;border:1px solid var(--line);background:var
 .scene-generator-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
 .scene-generator-head>div{display:grid;gap:6px}
 .scene-generator-head .scribe-section-intro{max-width:520px}
-.scribe-choice-grid{display:grid;gap:14px}
+.scribe-choice-grid{display:grid;gap:12px}
+#scribeChoiceDialog .scribe-choice-grid>.scribe-mode-explanation,
+#scribeChoiceDialog .scribe-choice-grid>.scribe-details-field,
+#scribeChoiceDialog .scribe-choice-grid>.scribe-optional-details,
+#scribeChoiceDialog .scribe-choice-grid>.scribe-explicitness,
+#scribeChoiceDialog .scribe-choice-grid>#scribeEncounterScope,
+#scribeChoiceDialog .scribe-choice-grid>.scribe-compact-row{grid-column:1/-1}
+@media(min-width:860px){
+#scribeChoiceDialog .scribe-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:start}
+}
 #scribeEncounterScope{margin:4px 0 8px}
 #scribeEncounterScope>summary{cursor:pointer;padding:6px 0}
-.scribe-compact-row{justify-content:flex-start;align-items:center;border-top:1px solid var(--line);box-shadow:0 -8px 14px rgba(0,0,0,.18)}
-#castBuilderEvaluatePanel{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.scribe-compact-row{justify-content:flex-start;align-items:center;padding:10px 0 4px;border-top:1px solid var(--line)}
+#castBuilderEvaluatePanel{margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--paper-2)}
+#castBuilderEvaluatePanel>h3{margin:0 0 6px;font-family:Barlow Condensed,sans-serif;font-size:21px;line-height:1.1}
+#castBuilderEvaluatePanel>p{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.4}
 #castBuilderEvaluatePanel label{display:inline-flex;align-items:center;gap:6px;margin:0 10px 8px 0}
 .cast-builder-topics{position:relative;display:inline-block;margin:0 10px 8px 0;vertical-align:top}
 .cast-builder-topics-menu{position:absolute;left:0;top:calc(100% + 4px);z-index:20;display:grid;gap:2px;min-width:260px;max-width:min(420px,90vw);max-height:320px;overflow:auto;padding:10px;border:1px solid var(--line-strong,var(--line));border-radius:8px;background:var(--paper-2);box-shadow:0 12px 24px rgba(0,0,0,.35)}
@@ -2949,30 +2960,30 @@ html.shrink-busy,html.shrink-busy *{cursor:progress!important}
 @media(max-width:960px){.view-nav-btn{width:166px}}
 @media(max-width:620px){.view-nav-btn{width:150px}}
 @media(max-width:430px){.view-nav-btn{width:140px}}
-/* Single doorway (owner ruling, 2026-10-27): Scribe and Scene Setter are
-   reached ONLY through their toolbar buttons (#scribeTab and
-   #openNegotiation) — the view pull-down no longer carries entries for
-   them and there is no deep-link route into Scribe. The buttons' own
-   visibility stays governed by the bundle (hidden until profiles are
-   loaded / a multi-select exists), exactly as before. */
+/* Hypermap view-switch buttons (owner ruling, 2026-12-07): Scribe, Scene Setter,
+   and Scene Sentinel are reached via the header View switcher menu; the
+   individual hypermap toolbar buttons are removed (hidden non-visual command
+   triggers remain for view-nav/pack-gate compatibility). */
+#scribeTab,#openNegotiation,#openSentinel{display:none!important}
 
 
-/* Unified five-view title bar: every main view (Sync Map, Popularity List,
-   Scribe, Scene Setter, Scene Sentinel) opens with the SAME bar — the
-   Sexcapades.IO branding (shrunk to fit, opens About) first at top-left,
-   the view selector button immediately to its right, and the avatar +
-   Capades Companion cluster at top-right. No close buttons on any of the
-   five views: leave a view through the selector (Escape and backdrop clicks
-   also still close the dialogs). All five views fill the whole viewport on
-   the same page background. */
-/* All five views (Hypermap, Hot List, Scene Sentinel, Scene Setter, Scribe) share
-   the identical 104px header height so switching views has zero vertical jump. */
-:root{--sx-view-header-height:104px}
-main.shell>header.intro{grid-template-columns:minmax(105px,max-content) auto minmax(0,1fr) max-content;grid-template-areas:"title switch center review";min-height:var(--sx-view-header-height);box-sizing:border-box}
-main.shell>header.intro h1{font-size:clamp(21px,2vw,29px)}
+/* Unified compact app header bar (owner ruling, 2026-12-07): half the old
+   104px height (52px on desktop) so views get maximum vertical space; the
+   circular avatar + Horizon/Personal rings sit at top-right and dip cleanly
+   below the 52px bar without clipping (overflow: visible, z-index: 95 above
+   toolbar/views and below all popovers/menus >= 120). */
+:root{--sx-view-header-height:52px}
+main.shell{padding:6px clamp(10px,1.8vw,20px) 10px}
+main.shell>header.intro{position:relative;z-index:95;flex:0 0 auto;grid-template-columns:minmax(105px,max-content) auto minmax(0,1fr) max-content;grid-template-areas:"title switch center review";align-items:center;min-height:var(--sx-view-header-height);height:var(--sx-view-header-height);padding:2px 4px;box-sizing:border-box;overflow:visible}
+main.shell>header.intro h1{font-size:clamp(20px,1.9vw,26px);line-height:1}
+main.shell>header.intro>.guide-cluster{position:relative;z-index:96;height:100%;align-items:center;gap:6px;overflow:visible}
+main.shell>header.intro .guide-avatar-wrap{align-self:flex-start;margin-top:2px;margin-bottom:0!important;border-radius:50%;background:var(--paper);box-shadow:0 3px 10px rgba(0,0,0,.48)}
+main.shell>header.intro .header-ring-numbers{left:auto;right:-36px;top:calc(100% + 1px);transform:none;margin-top:0;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--paper) 90%,transparent);font-size:10px;line-height:1.2;text-align:right}
+main.shell>header.intro #reviewLink{min-height:36px;padding:4px 10px}
+main.shell>header.intro #reviewLink .guide-qmark{min-width:auto;min-height:auto;font-size:18px;line-height:1}
 .sx-titlebar{display:flex;align-items:center;gap:10px;min-height:var(--sx-view-header-height);height:var(--sx-view-header-height);max-height:var(--sx-view-header-height);padding:0 14px;box-sizing:border-box;border-bottom:1px solid var(--line);background:var(--paper-2)}
 .sx-titlebar .view-nav-btn{flex:0 0 auto;margin:0}
-.sx-brand{font-family:"Barlow Condensed",sans-serif;font-size:clamp(21px,2vw,29px);font-weight:700;line-height:.94;white-space:nowrap}
+.sx-brand{font-family:"Barlow Condensed",sans-serif;font-size:clamp(20px,1.9vw,26px);font-weight:700;line-height:.94;white-space:nowrap}
 .sx-brand-compact{display:none}
 .sx-guide-slot{margin-left:auto;flex:0 0 auto}
 .sx-titlebar .guide-avatar-wrap,
@@ -2984,7 +2995,7 @@ main.shell>header.intro h1{font-size:clamp(21px,2vw,29px)}
 .outline-shell{grid-template-rows:auto auto minmax(0,1fr)!important;background:var(--paper)}
 .safety-shell{grid-template-rows:auto minmax(0,1fr)!important;background:var(--paper)}
 #negotiationDialog[open],#scribeDialog[open],#scribeChoiceDialog[open]{grid-template-rows:auto auto minmax(0,1fr)}
-@media(max-width:620px){main.shell>header.intro{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title switch review" "center center center"}.sx-titlebar{min-height:64px;height:auto;max-height:none;padding:8px 10px;gap:8px}.sx-brand{font-size:20px}.sx-brand-full{display:none}.sx-brand-compact{display:inline}}
+@media(max-width:620px){main.shell{padding:6px 8px 8px}main.shell>header.intro{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title switch review" "center center center";height:auto;min-height:0;padding:4px 2px}main.shell>header.intro>.guide-cluster{height:auto}main.shell>header.intro .guide-avatar-wrap{align-self:center;margin-top:0;box-shadow:none}main.shell>header.intro .header-ring-numbers{right:0}.sx-titlebar{min-height:40px;height:auto;max-height:none;padding:6px 10px;gap:8px}.sx-brand{font-size:20px}.sx-brand-full{display:none}.sx-brand-compact{display:inline}}
 @media(max-width:430px){main.shell>header.intro{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title switch review" "center center center"}}
 
 
@@ -3653,19 +3664,23 @@ body.sx-no-importers [data-test-choice="checklist"] {
 #profileTabs{min-width:0;scrollbar-width:thin}
 #profileTabs .profile-tab-button{touch-action:pan-x pan-y}
 
-/* Promote Hot List, Scene Sentinel, Scene Setter & Scribe from modal dialogs to
-   in-page views inside main.shell under the shared header.intro (Item #5). */
+/* Promote Hot List, Scene Sentinel, Scene Setter, Scribe & Scene Steward from
+   modal dialogs to in-page views inside main.shell under the shared header.intro
+   (Item #5, compacted 2026-12-07: ~1/3 view header height with inline participants
+   and right-side clearance for the overhanging header avatar/rings). */
 .sx-app-view[hidden]:not([open]){display:none!important}
 body[data-sx-view] main.shell>.toolbar,
 body[data-sx-view] main.shell>.workspace{display:none!important}
 .sx-app-view[open]:not([hidden]){
   position:relative!important;
   inset:auto!important;
+  flex:1 1 0!important;
   width:100%!important;
   max-width:none!important;
-  height:calc(100dvh - var(--sx-view-header-height,104px) - 8px)!important;
+  height:auto!important;
+  min-height:0!important;
   max-height:none!important;
-  margin:0!important;
+  margin:4px 0 0!important;
   padding:0!important;
   border:1px solid var(--line)!important;
   border-radius:10px!important;
@@ -3675,22 +3690,89 @@ body[data-sx-view] main.shell>.workspace{display:none!important}
   overflow:hidden;
 }
 #outlineDialog.sx-app-view[open]:not([hidden]),
-#safetyDialog.sx-app-view[open]:not([hidden]){display:block!important}
+#safetyDialog.sx-app-view[open]:not([hidden]){display:flex!important;flex-direction:column!important}
+#outlineDialog.sx-app-view[open]:not([hidden])>.outline-shell,
+#safetyDialog.sx-app-view[open]:not([hidden])>.safety-shell{flex:1 1 0;min-height:0;height:100%}
 #negotiationDialog.sx-app-view[open]:not([hidden]),
-#scribeChoiceDialog.sx-app-view[open]:not([hidden]){
+#scribeChoiceDialog.sx-app-view[open]:not([hidden]),
+#stewardRoom.sx-app-view[open]:not([hidden]){
   display:grid!important;
   grid-template-rows:auto minmax(0,1fr)!important;
 }
 .sx-app-view .sx-titlebar{
-  min-height:48px!important;
+  min-height:36px!important;
   height:auto!important;
   max-height:none!important;
-  padding:6px 14px!important;
+  padding:4px 124px 4px 14px!important;
 }
 .sx-app-view .sx-titlebar>.sx-brand,
 .sx-app-view .sx-titlebar>.sx-guide-slot{display:none!important}
-.sx-app-view .dialog-head{padding:12px 16px;border-bottom:1px solid var(--line);background:var(--paper-2)}
-.sx-app-view .dialog-body{padding:16px;overflow-y:auto;min-height:0;display:grid;gap:14px;align-content:start}
+#outlineDialog.sx-app-view .outline-head{padding:6px 14px;gap:4px 10px}
+.sx-app-view>.dialog-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 12px;
+  padding:6px 124px 6px 14px;
+  min-height:38px;
+  border-bottom:1px solid var(--line);
+  background:var(--paper-2);
+}
+.sx-app-view>.dialog-head>div{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:2px 10px;
+  min-width:0;
+  flex:1 1 auto;
+}
+.sx-app-view>.dialog-head .head-title-row{
+  display:inline-flex;
+  align-items:baseline;
+  gap:8px;
+  flex:0 0 auto;
+}
+.sx-app-view>.dialog-head h2{
+  font-size:21px;
+  line-height:1.1;
+  margin:0;
+  white-space:nowrap;
+}
+.sx-app-view>.dialog-head .dialog-profile-list{
+  display:inline-flex;
+  align-items:center;
+  margin:0;
+  padding:1px 8px;
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  background:var(--panel);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.3;
+  white-space:nowrap;
+}
+.sx-app-view>.dialog-head .dialog-profile-list:empty,
+.sx-app-view>.dialog-head .dialog-profile-list[hidden]{display:none}
+.sx-app-view>.dialog-head p:not(.dialog-profile-list){
+  margin:0;
+  color:var(--muted);
+  font-size:12.5px;
+  line-height:1.3;
+  flex:1 1 260px;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.sx-app-view>.dialog-head p[hidden]{display:none}
+.sx-app-view>.dialog-body{padding:14px 16px 24px;overflow-y:auto;overscroll-behavior:contain;min-height:0;display:grid;gap:14px;align-content:start}
+@media(max-width:900px){
+  .sx-app-view .sx-titlebar{padding-right:14px!important}
+  .sx-app-view>.dialog-head{padding:6px 14px}
+  .sx-app-view>.dialog-head p:not(.dialog-profile-list){white-space:normal}
+}
+
 
 
 /* --- Component: 07-polygon-cross-widgets.css --- */

@@ -767,9 +767,9 @@
             m && (m.hidden = Boolean(t.length) || fvcDismissed), fvcRestore && (fvcRestore.hidden = Boolean(t.length) || !fvcDismissed), t.length ? n(g, d.join("") + (h ? `<span class="profile-tab-tail">${h}${p}</span>` : u + p) + (h ? u : "") + sxMtHtml) : n(g, u + p + sxMtHtml), 
             !dv.hidden && Qt && (bv = sxFindVeilButton(Qt) || sv), sxRefreshVeilControls(), dv.hidden || sxSetVeilPopoverOpen(!0), sxFitProfileTabLabels();
             const f = e.byId("scribeTab"), activeActions = e.byId("activeProfileActions");
-            activeActions && (activeActions.hidden = !Mt || !vt[Mt]), f.hidden = !(t.length || document.querySelector(".profile-tab-button")), f.textContent = "Scribe";
+            activeActions && (activeActions.hidden = !Mt || !vt[Mt]), f && (f.hidden = !0);
             const y = e.byId("openOpener"), b = e.byId("openNegotiation");
-            y.hidden = _g && _g.open ? !(Hy && vt[Hy] && !ft[Hy]) : !Mt || !vt[Mt] || Boolean(ft[Mt]), b.hidden = !(i.length >= 1 || r && (ft[Mt]?.sourceIds || []).length >= 1);
+            y && (y.hidden = _g && _g.open ? !(Hy && vt[Hy] && !ft[Hy]) : !Mt || !vt[Mt] || Boolean(ft[Mt])), b && (b.hidden = !0);
             const k = e.byId("overlayTab");
             k.hidden = !o, k.textContent = an ? "Hide group overlay" : "Show group overlay", k.title = an ? "Hide the selected profiles’ comparison overlay" : "Show the selected profiles’ comparison overlay", 
             k.setAttribute("aria-pressed", String(an));

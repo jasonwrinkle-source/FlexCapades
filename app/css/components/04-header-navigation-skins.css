@@ -115,30 +115,30 @@
 @media(max-width:960px){.view-nav-btn{width:166px}}
 @media(max-width:620px){.view-nav-btn{width:150px}}
 @media(max-width:430px){.view-nav-btn{width:140px}}
-/* Single doorway (owner ruling, 2026-10-27): Scribe and Scene Setter are
-   reached ONLY through their toolbar buttons (#scribeTab and
-   #openNegotiation) — the view pull-down no longer carries entries for
-   them and there is no deep-link route into Scribe. The buttons' own
-   visibility stays governed by the bundle (hidden until profiles are
-   loaded / a multi-select exists), exactly as before. */
+/* Hypermap view-switch buttons (owner ruling, 2026-12-07): Scribe, Scene Setter,
+   and Scene Sentinel are reached via the header View switcher menu; the
+   individual hypermap toolbar buttons are removed (hidden non-visual command
+   triggers remain for view-nav/pack-gate compatibility). */
+#scribeTab,#openNegotiation,#openSentinel{display:none!important}
 
 
-/* Unified five-view title bar: every main view (Sync Map, Popularity List,
-   Scribe, Scene Setter, Scene Sentinel) opens with the SAME bar — the
-   Sexcapades.IO branding (shrunk to fit, opens About) first at top-left,
-   the view selector button immediately to its right, and the avatar +
-   Capades Companion cluster at top-right. No close buttons on any of the
-   five views: leave a view through the selector (Escape and backdrop clicks
-   also still close the dialogs). All five views fill the whole viewport on
-   the same page background. */
-/* All five views (Hypermap, Hot List, Scene Sentinel, Scene Setter, Scribe) share
-   the identical 104px header height so switching views has zero vertical jump. */
-:root{--sx-view-header-height:104px}
-main.shell>header.intro{grid-template-columns:minmax(105px,max-content) auto minmax(0,1fr) max-content;grid-template-areas:"title switch center review";min-height:var(--sx-view-header-height);box-sizing:border-box}
-main.shell>header.intro h1{font-size:clamp(21px,2vw,29px)}
+/* Unified compact app header bar (owner ruling, 2026-12-07): half the old
+   104px height (52px on desktop) so views get maximum vertical space; the
+   circular avatar + Horizon/Personal rings sit at top-right and dip cleanly
+   below the 52px bar without clipping (overflow: visible, z-index: 95 above
+   toolbar/views and below all popovers/menus >= 120). */
+:root{--sx-view-header-height:52px}
+main.shell{padding:6px clamp(10px,1.8vw,20px) 10px}
+main.shell>header.intro{position:relative;z-index:95;flex:0 0 auto;grid-template-columns:minmax(105px,max-content) auto minmax(0,1fr) max-content;grid-template-areas:"title switch center review";align-items:center;min-height:var(--sx-view-header-height);height:var(--sx-view-header-height);padding:2px 4px;box-sizing:border-box;overflow:visible}
+main.shell>header.intro h1{font-size:clamp(20px,1.9vw,26px);line-height:1}
+main.shell>header.intro>.guide-cluster{position:relative;z-index:96;height:100%;align-items:center;gap:6px;overflow:visible}
+main.shell>header.intro .guide-avatar-wrap{align-self:flex-start;margin-top:2px;margin-bottom:0!important;border-radius:50%;background:var(--paper);box-shadow:0 3px 10px rgba(0,0,0,.48)}
+main.shell>header.intro .header-ring-numbers{left:auto;right:-36px;top:calc(100% + 1px);transform:none;margin-top:0;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--paper) 90%,transparent);font-size:10px;line-height:1.2;text-align:right}
+main.shell>header.intro #reviewLink{min-height:36px;padding:4px 10px}
+main.shell>header.intro #reviewLink .guide-qmark{min-width:auto;min-height:auto;font-size:18px;line-height:1}
 .sx-titlebar{display:flex;align-items:center;gap:10px;min-height:var(--sx-view-header-height);height:var(--sx-view-header-height);max-height:var(--sx-view-header-height);padding:0 14px;box-sizing:border-box;border-bottom:1px solid var(--line);background:var(--paper-2)}
 .sx-titlebar .view-nav-btn{flex:0 0 auto;margin:0}
-.sx-brand{font-family:"Barlow Condensed",sans-serif;font-size:clamp(21px,2vw,29px);font-weight:700;line-height:.94;white-space:nowrap}
+.sx-brand{font-family:"Barlow Condensed",sans-serif;font-size:clamp(20px,1.9vw,26px);font-weight:700;line-height:.94;white-space:nowrap}
 .sx-brand-compact{display:none}
 .sx-guide-slot{margin-left:auto;flex:0 0 auto}
 .sx-titlebar .guide-avatar-wrap,
@@ -150,7 +150,7 @@ main.shell>header.intro h1{font-size:clamp(21px,2vw,29px)}
 .outline-shell{grid-template-rows:auto auto minmax(0,1fr)!important;background:var(--paper)}
 .safety-shell{grid-template-rows:auto minmax(0,1fr)!important;background:var(--paper)}
 #negotiationDialog[open],#scribeDialog[open],#scribeChoiceDialog[open]{grid-template-rows:auto auto minmax(0,1fr)}
-@media(max-width:620px){main.shell>header.intro{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title switch review" "center center center"}.sx-titlebar{min-height:64px;height:auto;max-height:none;padding:8px 10px;gap:8px}.sx-brand{font-size:20px}.sx-brand-full{display:none}.sx-brand-compact{display:inline}}
+@media(max-width:620px){main.shell{padding:6px 8px 8px}main.shell>header.intro{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title switch review" "center center center";height:auto;min-height:0;padding:4px 2px}main.shell>header.intro>.guide-cluster{height:auto}main.shell>header.intro .guide-avatar-wrap{align-self:center;margin-top:0;box-shadow:none}main.shell>header.intro .header-ring-numbers{right:0}.sx-titlebar{min-height:40px;height:auto;max-height:none;padding:6px 10px;gap:8px}.sx-brand{font-size:20px}.sx-brand-full{display:none}.sx-brand-compact{display:inline}}
 @media(max-width:430px){main.shell>header.intro{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title switch review" "center center center"}}
 
 
