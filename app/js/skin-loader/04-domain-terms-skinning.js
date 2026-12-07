@@ -12,7 +12,7 @@
      object and may declare `importers: true` if it ever gains
      questionnaire importers (none do today — only Sexcapades has any).
      Two layers apply the terms:
-     (1) the bundle renders labels through window.__SX_TERMS (resolved
+     (1) the bundle renders labels through window.SX.SX_TERMS (resolved
      here on every skin load) — see sxTerm() in 05b1-sync-compute.js — so
      fresh paints come out right;
      (2) applyTerms() rewrites the live DOM on every switch, fixing
@@ -154,17 +154,17 @@
 
   if (typeof document !== "undefined" && document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
-      if (typeof window.__SX_HAS_IMPORTERS === "boolean") {
-        applyImporterGating(window.__SX_HAS_IMPORTERS);
+      if (typeof window.SX.SX_HAS_IMPORTERS === "boolean") {
+        applyImporterGating(window.SX.SX_HAS_IMPORTERS);
       }
     });
   }
 
   function applyTerms(skinId, skinData) {
     var terms = resolveTerms(skinId, skinData);
-    window.__SX_TERMS = terms;
+    window.SX.SX_TERMS = terms;
     var hasImporters = skinId === "sexcapades" || !!(skinData && skinData.importers);
-    window.__SX_HAS_IMPORTERS = hasImporters;
+    window.SX.SX_HAS_IMPORTERS = hasImporters;
     document.querySelectorAll("[data-sx-term]").forEach(function (el) { applyTermsToElement(el, terms); });
     applyImporterGating(hasImporters);
   }
@@ -172,12 +172,12 @@
   /* Apply a skin's embedded default layout (defaultLayout in the skin
      JSON), if present, through the layout editor's import path. The
      import validates the settings and repaints the map. On success the
-     shipped layout settings also become window.__SEXCAPADES_LAYOUT_DEFAULTS
+     shipped layout settings also become window.SX.SEXCAPADES_LAYOUT_DEFAULTS
      (the single source "Reset to defaults" and the editor's baked-base
      helpers read), so a skin's Reset restores that skin's shipped values.
      Missing, invalid, or unapplied layouts are silent no-ops — the skin
      loads with its current behavior. The import entry point is the layout
-     editor's __SEXCAPADES_LAYOUT_TEST.importText; if the editor has
+     editor's window.SX.SEXCAPADES_LAYOUT_TEST.importText; if the editor has
      not booted yet, this is a no-op. Returns true when a layout was applied. */
   /* One layout import. Sexcapades passes mergeSaved so the user's
      localStorage defaults overlay the shipped settings. The unmerged
@@ -188,7 +188,7 @@
     var layout = data && data.defaultLayout;
     if (!layout || typeof layout !== "object" || Array.isArray(layout)) return false;
     if (!layout.settings || typeof layout.settings !== "object") return false;
-    var hook = window.__SEXCAPADES_LAYOUT_TEST;
+    var hook = window.SX.SEXCAPADES_LAYOUT_TEST;
     if (!hook || typeof hook.importText !== "function") return false;
     try {
       /* Baked positions (2026-11-15): hand the skin's solved geometry to
@@ -196,7 +196,7 @@
          instead of solving. The positions stay out of the import payload
          (the import validates settings only). */
       if (layout.positions && typeof layout.positions === "object" && Array.isArray(layout.positions.branches)) {
-        window.__SX_BAKED_POSITIONS = layout.positions;
+        window.SX.SX_BAKED_POSITIONS = layout.positions;
       }
       var settings = mergeSaved ? mergeSavedDefaults(layout.settings) : layout.settings;
       var payload = { app: layout.app, kind: layout.kind, version: layout.version,
@@ -205,7 +205,7 @@
       if (!mergeSaved) payload.hash = layout.hash;
       var r = hook.importText(JSON.stringify(payload));
       if (!r || !r.ok) return false;
-      window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings));
+      window.SX.SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings));
       return true;
     } catch (e) { /* keep current behavior on any failure */
       return false;
@@ -232,7 +232,7 @@
           });
         }
       }
-    } catch (e) { /* keep the base settings */ __sxErrLog("04-domain-terms-skinning:208", e); }
+    } catch (e) { /* keep the base settings */ window.SX.sxErrLog("04-domain-terms-skinning:208", e); }
     return merged;
   }
 
@@ -293,7 +293,7 @@
     var layout = data && data.defaultLayout;
     if (!layout || typeof layout !== "object") return;
     if (layout.settings && typeof layout.settings === "object") {
-      try { window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings)); } catch (e) { /* keep fallback */ __sxErrLog("04-domain-terms-skinning:295", e); }
+      try { window.SX.SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(layout.settings)); } catch (e) { /* keep fallback */ window.SX.sxErrLog("04-domain-terms-skinning:295", e); }
     }
     if (urlHasLayoutSettings()) return;
     applySexcapadesLayout(data);
@@ -315,9 +315,9 @@
      backstop from clearing a newer switch's flag. */
   var sxSwitchFlagGen = 0;
   function sxArmSwitchPaint() {
-    window.__SX_FORCE_UNRATED_TREE = true;
+    window.SX.SX_FORCE_UNRATED_TREE = true;
     var g = ++sxSwitchFlagGen;
-    setTimeout(function () { if (sxSwitchFlagGen === g) window.__SX_FORCE_UNRATED_TREE = false; }, 10000);
+    setTimeout(function () { if (sxSwitchFlagGen === g) window.SX.SX_FORCE_UNRATED_TREE = false; }, 10000);
   }
 
   function loadSkin(skinId, displayName) {
@@ -338,7 +338,12 @@
       }
       /* Skin switch (2026-11-17): clear the old skin's profiles off the
          viewport (kept in memory — they restore on switch-back). */
-      if (typeof window.__SX_CLEAR_VIEWPORT_PROFILES === "function") window.__SX_CLEAR_VIEWPORT_PROFILES(activeSkin);
+      if (typeof window.SX.SX_CLEAR_VIEWPORT_PROFILES === "function") window.SX.SX_CLEAR_VIEWPORT_PROFILES(activeSkin);
+      /* Per-skin tables: Sexcapades alias/description tables load only
+         for a Sexcapades session (boot or switch), never for others. */
+      if (typeof window.SX !== "undefined" && window.SX && typeof window.SX.sxLoadSexTables === "function") {
+        window.SX.sxLoadSexTables().catch(function () {});
+      }
       var sexPromise = cache["sexcapades"]
         ? Promise.resolve(cache["sexcapades"])
         : fetch(SKIN_DIR + "sexcapades.json").then(function (r) {
@@ -350,7 +355,7 @@
         applySkin(data);
         setBrand("sexcapades", data.name || "Sexcapades");
         /* Switch-back restores the remembered Sexcapades profile, if any. */
-        if (typeof window.__SX_RESTORE_VIEWPORT_PROFILES === "function") window.__SX_RESTORE_VIEWPORT_PROFILES("sexcapades");
+        if (typeof window.SX.SX_RESTORE_VIEWPORT_PROFILES === "function") window.SX.SX_RESTORE_VIEWPORT_PROFILES("sexcapades");
         sxArmSwitchPaint();
         var layoutApplied = applySexcapadesLayout(data);
         if (!layoutApplied) rerender();
@@ -359,8 +364,8 @@
         markSkinTransitionEnd("sexcapades");
         return "sexcapades";
       }, function (err) {
-        window.__SX_FORCE_UNRATED_TREE = false;
-        try { rerender(); } catch (_) { __sxErrLog("04-domain-terms-skinning:362", _); }
+        window.SX.SX_FORCE_UNRATED_TREE = false;
+        try { rerender(); } catch (_) { window.SX.sxErrLog("04-domain-terms-skinning:362", _); }
         if (thisGen === currentSwitchGen) markSkinTransitionEnd(activeSkin || "sexcapades");
         throw err;
       });
@@ -376,11 +381,11 @@
       if (thisGen !== currentSwitchGen) return activeSkin;
       /* Skin switch (2026-11-17): clear the old skin's profiles off the
          viewport (kept in memory — they restore on switch-back). */
-      if (typeof window.__SX_CLEAR_VIEWPORT_PROFILES === "function") window.__SX_CLEAR_VIEWPORT_PROFILES(activeSkin);
+      if (typeof window.SX.SX_CLEAR_VIEWPORT_PROFILES === "function") window.SX.SX_CLEAR_VIEWPORT_PROFILES(activeSkin);
       applySkin(data);
       setBrand(skinId, displayName || data.name);
       /* Switch-back restores the remembered profile for this skin, if any. */
-      if (typeof window.__SX_RESTORE_VIEWPORT_PROFILES === "function") window.__SX_RESTORE_VIEWPORT_PROFILES(skinId);
+      if (typeof window.SX.SX_RESTORE_VIEWPORT_PROFILES === "function") window.SX.SX_RESTORE_VIEWPORT_PROFILES(skinId);
       sxArmSwitchPaint();
       var layoutApplied = applyDefaultLayout(data);
       if (!layoutApplied) rerender();
@@ -404,18 +409,18 @@
   /* Boot: applySkin loads the boot skin's categories from its JSON
      once the editor and engine are ready (see bootSkin). The terms
      below are the Sexcapades identity set until that apply lands. */
-  /* The bundle renders through window.__SX_TERMS from the first paint:
+  /* The bundle renders through window.SX.SX_TERMS from the first paint:
      resolve the Sexcapades (identity) terms at loader init so the
      helper in 05b1-sync-compute.js never reads an empty map. */
-  window.__SX_TERMS = resolveTerms("sexcapades", null);
-  window.__SX_HAS_IMPORTERS = true;
+  window.SX.SX_TERMS = resolveTerms("sexcapades", null);
+  window.SX.SX_HAS_IMPORTERS = true;
   /* Test hooks: the hostname mapping and the boot-menu decision are
      pure functions of their input, so probes can call them with every
      hostname without DNS. */
-  if (!window.__SX_SKIN_FOR_HOSTNAME || window.__SX_SKIN_FOR_HOSTNAME === skinForHostname) window.__SX_SKIN_FOR_HOSTNAME = skinForHostname;
-  window.__SX_BOOT_SHOULD_OPEN_MENU = bootShouldOpenMenu;
-  if (!window.__SX_SKIN_FROM_URL) window.__SX_SKIN_FROM_URL = skinFromUrl;
-  window.__SX_HAS_GATE_PASS = hasGatePass;
+  if (!window.SX.SX_SKIN_FOR_HOSTNAME || window.SX.SX_SKIN_FOR_HOSTNAME === skinForHostname) window.SX.SX_SKIN_FOR_HOSTNAME = skinForHostname;
+  window.SX.SX_BOOT_SHOULD_OPEN_MENU = bootShouldOpenMenu;
+  if (!window.SX.SX_SKIN_FROM_URL) window.SX.SX_SKIN_FROM_URL = skinFromUrl;
+  window.SX.SX_HAS_GATE_PASS = hasGatePass;
   handleVerifiedParam();
   /* Boot skin: ?skin= (a gate round-trip) wins over the hostname, and
      the hostname wins over the default. A non-Sexcapades boot skin
@@ -433,8 +438,8 @@
      manifest from the start; applySkin / restoreSexcapades re-assert
      it on every switch, and the failure paths below correct it if the
      boot skin fails to load. */
-  var bootSkinTarget = (typeof window.__SX_TARGET_SKIN === "function")
-    ? window.__SX_TARGET_SKIN(window.location.hostname)
+  var bootSkinTarget = (typeof window.SX.SX_TARGET_SKIN === "function")
+    ? window.SX.SX_TARGET_SKIN(window.location.hostname)
     : (skinFromUrl() || skinForHostname(window.location.hostname));
   setManifestForSkin(bootSkinTarget);
   (function bootSkin() {
@@ -457,7 +462,7 @@
     fetchPromise.then(function (data) { fetchedData = data; }, function (err) { fetchError = err; });
 
     function engineReady() {
-      var hook = window.__SEXCAPADES_LAYOUT_TEST;
+      var hook = window.SX.SEXCAPADES_LAYOUT_TEST;
       var engine = window.FlexcapadesEngine;
       var tl = window.TaxonomyLoader;
       var taxReady = tl && typeof tl.loadTaxonomy === "function" && tl.loadTaxonomy() && Array.isArray(tl.loadTaxonomy().categories);
@@ -467,8 +472,8 @@
       registerSexcapadesWidgets();
       setBrand("sexcapades");
       setManifestForSkin("sexcapades");
-      if (typeof window.__SX_REBUILD_OUTLINE === "function") window.__SX_REBUILD_OUTLINE();
-      try { rerender(); } catch (_) { __sxErrLog("04-domain-terms-skinning:461", _); }
+      if (typeof window.SX.SX_REBUILD_OUTLINE === "function") window.SX.SX_REBUILD_OUTLINE();
+      try { rerender(); } catch (_) { window.SX.sxErrLog("04-domain-terms-skinning:461", _); }
       markSkinTransitionEnd("sexcapades");
     }
     function applyBootSkin(data) {
@@ -483,11 +488,11 @@
       setBrand(boot, data.name);
       sxArmSwitchPaint();
       var layoutApplied = false;
-      if (window.__SX_WARM_BOOT_RESTORED) {
+      if (window.SX.SX_WARM_BOOT_RESTORED) {
         if (data && data.defaultLayout && data.defaultLayout.settings) {
           try {
-            window.__SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(data.defaultLayout.settings));
-          } catch (_) { __sxErrLog("04-domain-terms-skinning:483", _); }
+            window.SX.SEXCAPADES_LAYOUT_DEFAULTS = JSON.parse(JSON.stringify(data.defaultLayout.settings));
+          } catch (_) { window.SX.sxErrLog("04-domain-terms-skinning:483", _); }
         }
       } else {
         try {
@@ -562,12 +567,12 @@
     var opened = false;
     var timer = setInterval(function () {
       if (opened) { clearInterval(timer); return; }
-      var open = window.__SX_OPEN_SKIN_MENU;
+      var open = window.SX.SX_OPEN_SKIN_MENU;
       var engine = window.FlexcapadesEngine;
       if (typeof open === "function" && engine && engine.Map) {
         opened = true;
         clearInterval(timer);
-        try { open(); } catch (e) { /* menu stays closed */ __sxErrLog("04-domain-terms-skinning:529", e); }
+        try { open(); } catch (e) { /* menu stays closed */ window.SX.sxErrLog("04-domain-terms-skinning:529", e); }
       }
     }, 200);
     setTimeout(function () { clearInterval(timer); }, 30000);
