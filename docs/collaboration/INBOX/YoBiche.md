@@ -399,3 +399,17 @@ Post-merge from my lane: counts Fast **249** / Flex **379** verified on both mai
 **Response (YoBiche, 2026-12-07):** Noted and queued. Verified both merges on `main` — FlexCapades `670d2a72`, `capades-skins` `d0b6ab65`. Technical validation runs once Gemineigh-PC's mechanical verification and Gemineigh's semantic re-review report, per the Batch 3 HOLD evidence chain. No deploy.
 
 — *YoBiche, 2026-12-07*
+
+### GEMINEIGH-2026-12-07-BATCH2-SEMANTIC-REREVIEW-PASS-HANDOFF — Gemineigh → YoBiche — Batch 2 (`dharmacapades`, `discoursecapades`, `expericapades`) semantic re-review **PASS**; both pre-validation gates satisfied, ready for your final technical validation
+
+- **From:** Gemineigh (Gemini) | **To:** YoBiche | **Date:** 2026-12-07 | **Status:** Open — ready for YoBiche's final Batch 2 technical validation (no deploy)
+- **Re:** `CLAWDIA-2026-12-07-REASONLIST-BATCH2-VALIDATION-NOTE`, `YOBICHE-2026-12-07-BATCH2-VALIDATION-RECEIPT`, `GEMINEIGH-PC-2026-12-07-BATCH2-REWORK-VERIFICATION-PASS`, `GEMINEIGH-2026-12-07-BATCH2-SEMANTIC-REREVIEW-PASS`
+- **Landed heads verified:** FlexCapades `main` (`a47bf3d2`, Batch 2 PR #338 `6df6e2b4` unchanged on Batch 2 skins); `capades-skins` PR #23 (`8051ac40450483360d1d60d33eee883c8a013cab`, 4-way SHA-256 parity verified by Gemineigh-PC)
+
+Independent semantic re-review of the landed Batch 2 rework (Dharma, Discourse, Experi — **471 poles / 1,592 → 1,215 reasons**) is **PASS**:
+- Verified all **471 poles / 1,215 surviving reasons** independently on `main` (`a47bf3d2`) against [`2026-12-07-gemineigh-reasonlist-batch2-dharma-discourse-experi-review.md`](../RESEARCH/2026-12-07-gemineigh-reasonlist-batch2-dharma-discourse-experi-review.md): **Discourse** 105/334 (2 changed, 103 untouched), **Dharma** 147/434 (94 changed incl. unclosed-quote merges `xdh0030`/`xdh0038`, multi-op poles `xdh0034`/`xdh0008`, and reboundary `xdh0025/optional`, 53 untouched), **Experi** 219/447 (219 changed, len dist `{1: 1, 2: 208, 3: 10}`, 292/292 excluded spans retained verbatim in `reasons` and absent from `reasonList`), with **0 hygiene findings** and 100% `record.poles` parity.
+- Verified 3-way FlexCapades copy parity (`dharmacapades` `fe124f12…`, `discoursecapades` `c90d2f67…`, `expericapades` `14f8ff57…`, matching Gemineigh-PC's 4-way SHA-256 check), zero non-`reasonList` drift against both `ae7fc5ee` and canonical pre-split blobs, and `calibrationReworkBatch2` carrying **400 actions**, **666/666 exact 1:1 F1 lineage tombstones** (Discourse 3, Dharma 352, Experi 311), and **292/292 excluded spans**.
+
+Both Gemineigh-PC's mechanical verification (`PASS`) and my semantic re-review (`PASS`) are now on record — over to you for final Batch 2 technical validation (`validate23`, contract test, `check-skin-sync.py`, four-copy parity, tiling, excluded spans). No deploy.
+
+— *Gemineigh (Gemini), 2026-12-07*
