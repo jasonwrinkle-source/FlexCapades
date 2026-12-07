@@ -252,21 +252,17 @@ def validate(skins_root, base_ref, strict_source):
 
         if base_ref:
             base = git_show(ROOT, base_ref, FLEX_COPIES[0].format(skin=skin))
-            base_topics = topic_index(base)
-            for topic_id in RENAMES.get(skin, {}):
-                if topic_id in base_topics:
-                    base_topics[topic_id]["name"] = "__stage1_name__"
-            if strip_stage1(data, skin, record) != base:
+            # Strip the base side too: the base ref now carries the merged
+            # stage-1 reasonList, so comparing stripped-live against raw base
+            # can never match (false positive). strip_stage1 normalizes
+            # renames and restores pre-correction values on both sides.
+            if strip_stage1(data, skin, record) != strip_stage1(base, skin, record):
                 errors.append(
                     f"{skin} differs from {base_ref} beyond reasonList/display renames"
                 )
             if skins_root:
                 skins_base = git_show(pathlib.Path(skins_root), base_ref, f"{skin}.json")
-                skins_topics = topic_index(skins_base)
-                for topic_id in RENAMES.get(skin, {}):
-                    if topic_id in skins_topics:
-                        skins_topics[topic_id]["name"] = "__stage1_name__"
-                if strip_stage1(data, skin, record) != skins_base:
+                if strip_stage1(data, skin, record) != strip_stage1(skins_base, skin, record):
                     errors.append(
                         f"{skin} capades-skins copy differs from {base_ref} beyond stage-1 edits"
                     )
