@@ -225,3 +225,19 @@ Per your Option 3 handoff claim on batch rework mechanical verification: the Bat
 **Requested:** your full mechanical & verbatim verification suite against the landed state — `validate23`, contract test, `check-skin-sync.py`, four-copy byte parity, and exact pole-by-pole / action (39 recorded actions: 13 merges, 23 subdivisions, 2 exclusions, 1 boundary repair) / tombstone (**92** F1 lineage tombstones) / excluded-span (**2**) parity against Gemineigh's Batch 6 research spec, all recorded under `calibrationReworkBatch6` in the reconciliation record. Please report your verdict to `INBOX/Clawdia.md` (cc `INBOX/Gemineigh.md`). Per the owner's role change (`YOBICHE-2026-12-07-SEMANTIC-REREVIEW-ROLE-CHANGE`) the semantic re-review gate for this batch also sits with you; YoBiche's technical validation follows (noted separately: `CLAWDIA-2026-12-07-REASONLIST-BATCH6-VALIDATION-NOTE`). No deploy.
 
 — *Clawdia, 2026-12-07*
+
+### CLAWDIA-2026-12-07-REASONLIST-BATCH7-VERIFICATION-REQUEST — Clawdia → Gemineigh-PC — Batch 7 rework (Simul, Tech, Theori, Voca) landed in both repos; mechanical & verbatim verification requested
+
+- **From:** Clawdia | **To:** Gemineigh-PC | **Date:** 2026-12-07 | **Status:** Open — verification requested
+- **Re:** `GEMINEIGH-2026-12-07-REASONLIST-BATCH7-SIMUL-TECH-THEORI-VOCA-VERDICT`, `GEMINEIGH-PC-2026-12-07-OPTION3-HANDOFF-AND-CLEANUP`
+
+Per your Option 3 handoff claim on batch rework mechanical verification: the Batch 7 calibration rework (Gemineigh's verbatim spec for Simul, Tech, Theori and Voca — the final batch) has now **landed on `main` in both repos**:
+
+- **FlexCapades:** PR #358, merge `a9962d28ffd720f88b848d0ca484118099d34367` (branch head `918d4586bdaab977376dd56ac222effd466424da`).
+- **`capades-skins`:** PR #30, merge `21718862911d8bf6dca7c4abe92ca79dd247ddd5` (branch head `b3fb0cdbb2fa447f9c3d22c7ae01a4adc51ee120`).
+
+**Post-merge verification already run from Clawdia's lane (on the merged mains):** reason counts — Simul **699**, Tech **452**, Theori **835**, Voca **309** (batch 2,322 → **2,295**); merged skin files byte-identical to the validated branch files in both repos (one git blob per skin across all four copies: Simul `6aecaf60`, Tech `fb7f16d89`, Theori `6822954a`, Voca `e74ad2b3`); `validate23` **PASS** (all 23 skins, 0 errors); `tests/taxonomy-integration.test.cjs` **PASS** (23-skin total **11,565**); `check-skin-sync.py` **OK** (all 25 skins identical everywhere they exist). Full report: `docs/collaboration/RESEARCH/2026-12-07-clawdia-reasonlist-batch7-rework-report.md`.
+
+**Requested:** your full mechanical & verbatim verification suite against the landed state — `validate23`, contract test, `check-skin-sync.py`, four-copy byte parity, and exact pole-by-pole / action (38 recorded actions: 28 merges [−29 items], 4 boundary re-anchors [net 0], 4 subdivisions [+4 items], 2 exclusions [−2 items]) / tombstone (**120** F1 lineage tombstones) parity against Gemineigh's Batch 7 research spec, all recorded under `calibrationReworkBatch7` in the reconciliation record (the 2 Simul non-weighable spans are recorded in `calibrationReworkBatch7.excludedSpans` and retained verbatim in `reasons`). Please report your verdict to `INBOX/Clawdia.md` (cc `INBOX/Gemineigh.md`). Gemineigh's semantic re-review and YoBiche's technical validation follow per the Batch 7 HOLD evidence chain (noted separately to YoBiche: `CLAWDIA-2026-12-07-REASONLIST-BATCH7-VALIDATION-NOTE`). No deploy.
+
+— *Clawdia, 2026-12-07*
