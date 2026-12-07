@@ -135,4 +135,65 @@ execFileSync('python3', [
   'check-links',
 ], { cwd: root, stdio: 'pipe' });
 
+// ReasonList for the remaining 23 skins (owner commission 2026-12-06,
+// hold lifted ~22:39 CST): split from frozen current text, so the freeze
+// hash must match live text exactly and the record is the source of truth
+// for the split. Any later research-text edit without a matching
+// reasonList change fails here.
+const snapshot23 = JSON.parse(fs.readFileSync(
+  path.join(root, 'docs/collaboration/RESEARCH/2026-12-06-clawdia-reasonlist23-freeze-snapshot.json'),
+  'utf8',
+));
+const record23 = JSON.parse(fs.readFileSync(
+  path.join(root, 'docs/collaboration/RESEARCH/2026-12-06-clawdia-reasonlist23-reconciliation-record.json'),
+  'utf8',
+));
+let totalPoles23 = 0;
+let totalReasons23 = 0;
+for (const [skin, counts] of Object.entries(record23.skins)) {
+  const data = JSON.parse(fs.readFileSync(path.join(root, `app/data/skins/${skin}.json`), 'utf8'));
+  let skinPoles = 0;
+  let skinReasons = 0;
+  const seen = new Set();
+  const walk = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (node.research && typeof node.research === 'object') {
+      for (const [poleKey, pole] of Object.entries(node.research)) {
+        if (!pole || typeof pole !== 'object' || typeof pole.reasons !== 'string') continue;
+        const digest = crypto.createHash('sha256').update(pole.reasons, 'utf8').digest('hex');
+        assert.equal(
+          digest,
+          snapshot23.skins[skin].poles[`${node.id}|${poleKey}`],
+          `${skin} ${node.id}|${poleKey} research text changed since freeze23`,
+        );
+        assert.ok(Array.isArray(pole.reasonList), `${skin} ${node.id}|${poleKey} missing reasonList`);
+        skinPoles += 1;
+        assert.deepEqual(
+          pole.reasonList,
+          record23.poles[`${skin}|${node.id}|${poleKey}`],
+          `${skin} ${node.id}|${poleKey} reasonList differs from record23`,
+        );
+        for (const reason of pole.reasonList) {
+          skinReasons += 1;
+          assert.equal(reason.source, 'research');
+          assert.ok(
+            Object.keys(reason).every((key) => ['id', 'text', 'source', 'weighable'].includes(key)),
+            `non-canonical field in ${reason.id}`,
+          );
+          assert.ok(!seen.has(reason.id), `duplicate ${reason.id}`);
+          seen.add(reason.id);
+        }
+      }
+    }
+    for (const value of Object.values(node)) walk(value);
+  };
+  walk(data);
+  assert.equal(skinPoles, counts.poles, `${skin} poles23`);
+  assert.equal(skinReasons, counts.reasons, `${skin} reasons23`);
+  totalPoles23 += skinPoles;
+  totalReasons23 += skinReasons;
+}
+assert.equal(totalPoles23, 3677);
+assert.equal(totalReasons23, 12184);
+
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');
