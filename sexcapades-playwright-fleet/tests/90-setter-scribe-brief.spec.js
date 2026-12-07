@@ -80,7 +80,8 @@ test.describe("Squad 9 — Setter guide brief for Scribe", () => {
     const fixture = path.join(__dirname, "..", "fixtures", "adam-peasant.sexcapades.json");
     await page.locator("#fileInput").setInputFiles(fixture);
     await expect(page.locator("[data-profile-label]", { hasText: "Adam Peasant" })).toBeVisible({ timeout: 20000 });
-    const out = await page.evaluate(() => {
+    const out = await page.evaluate(async () => {
+      await window.SX.sxLoadScribe();
       const tab = document.querySelector("button.profile-tab-button[data-view]");
       const id = tab ? tab.dataset.view : null;
       if (!id) return { setupFailed: true };
@@ -135,7 +136,8 @@ test.describe("Squad 9b — Setter operations, AI key dialog, declutter", () => 
     const fixture = path.join(__dirname, "..", "fixtures", "adam-peasant.sexcapades.json");
     await page.locator("#fileInput").setInputFiles(fixture);
     await expect(page.locator("[data-profile-label]", { hasText: "Adam Peasant" })).toBeVisible({ timeout: 20000 });
-    const out = await page.evaluate(() => {
+    const out = await page.evaluate(async () => {
+      await window.SX.sxLoadScribe();
       const tab = document.querySelector("button.profile-tab-button[data-view]");
       const id = tab ? tab.dataset.view : null;
       if (!id) return { setupFailed: true };
@@ -152,7 +154,8 @@ test.describe("Squad 9b — Setter operations, AI key dialog, declutter", () => 
     const fixture = path.join(__dirname, "..", "fixtures", "adam-peasant.sexcapades.json");
     await page.locator("#fileInput").setInputFiles(fixture);
     await expect(page.locator("[data-profile-label]", { hasText: "Adam Peasant" })).toBeVisible({ timeout: 20000 });
-    const out = await page.evaluate(() => {
+    const out = await page.evaluate(async () => {
+      await window.SX.sxLoadScribe();
       const tab = document.querySelector("button.profile-tab-button[data-view]");
       const id = tab ? tab.dataset.view : null;
       if (!id) return { setupFailed: true };

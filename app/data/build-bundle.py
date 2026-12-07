@@ -242,14 +242,15 @@ PACK_SHARED_FUNCTIONS = {
         "sxSerializeExportPayload", "sxSerializeCardPayload",
         "sxMergeAsProfile", "sxMergeAsShared", "sxChoiceButtonMarkup",
         "sxWriteTestProgress", "sxOpenResultConverter", "sxInflatePngProfile",
-        "sxOpenQrCamera", "sxInstallHypermapLaunchConsumer",
+        "sxOpenQrCamera", "sxImportSelectedFile", "sxInstallHypermapLaunchConsumer",
     ],
 }
 PACK_SHARED_STATE = {
     "scribe": [
         "Oc", "Bc", "jc", "scribeLeadId", "scribePartnerId", "scribeCastIds",
         "sxNovelAiFields", "scribeMode", "scribeTarget", "scribePromptCache",
-        "scribeLengthValue", "scribeRequestText", "scribeOperation",
+        "scribeLengthValue", "scribeLengthDisplay", "scribeLengthUnit",
+        "scribeDetailLevel", "scribeRigor", "scribeRequestText", "scribeOperation",
         "scribeGuideBriefText", "scribeGuideBriefOrigin",
         "scribeEncounterHandoff", "scribePrivateScope",
     ],
@@ -692,7 +693,7 @@ if bundle_text.count("/*@@PACK_SCOPE@@*/") != 1:
 bundle_text = bundle_text.replace("/*@@PACK_SCOPE@@*/", _scope_entries)
 print(f"[Bundle] Pack scope: {len(_scope_names)} core locals forwarded to lazy packs")
 
-with open(target_app, "w", encoding="utf-8") as out:
+with open(target_app, "w", encoding="utf-8", newline="\n") as out:
     out.write(bundle_text)
 
 target_app_assets = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/data-bootstrap.js")
@@ -713,7 +714,7 @@ _sex_tables = {k: v for k, v in _tables_out.items() if not k.startswith("fetlife
 _fetlife_tables = {k: v for k, v in _tables_out.items() if k.startswith("fetlife-import.")}
 tables_text = "window.__SX_TABLES = Object.assign(window.__SX_TABLES || {}, " + json.dumps(_sex_tables, ensure_ascii=False) + ");\n"
 tables_app = os.path.join(base_dir, "sex-tables.js")
-with open(tables_app, "w", encoding="utf-8") as tf:
+with open(tables_app, "w", encoding="utf-8", newline="\n") as tf:
     tf.write(tables_text)
 for th in [target_app_assets, target_qa, target_qa_assets]:
     tables_th = os.path.join(os.path.dirname(th), "sex-tables.js")
@@ -724,7 +725,7 @@ for th in [target_app_assets, target_qa, target_qa_assets]:
 # Feature pack bundle (companion to FEATURE_PARTS above).
 features_text = "/* --- TaxoPolemics / Flexcapades Feature Pack (lazy) --- */\n" + "\n".join(feature_code) + "\n"
 features_app = os.path.join(base_dir, "data-features.js")
-with open(features_app, "w", encoding="utf-8") as ff:
+with open(features_app, "w", encoding="utf-8", newline="\n") as ff:
     ff.write(features_text)
 for th in [target_app_assets, target_qa, target_qa_assets]:
     features_th = os.path.join(os.path.dirname(th), "data-features.js")
@@ -742,7 +743,7 @@ def _emit_pack(name, filename, chunks, extra_tables=None):
              "function(__sxPackScope) { with (__sxPackScope) {\n"
              + code + "} });\n")
     pack_app = os.path.join(base_dir, filename)
-    with open(pack_app, "w", encoding="utf-8") as pf:
+    with open(pack_app, "w", encoding="utf-8", newline="\n") as pf:
         pf.write(text)
     for th in [target_app_assets, target_qa, target_qa_assets]:
         pack_th = os.path.join(os.path.dirname(th), filename)
@@ -786,7 +787,7 @@ for mod_name in ["layout-editor", "skin-loader", "view-nav"]:
             for mf in mod_files:
                 with open(os.path.join(mod_dir, mf), encoding="utf-8") as mfh:
                     mod_chunks.append(mfh.read())
-            with open(mod_target, "w", encoding="utf-8") as out_m:
+            with open(mod_target, "w", encoding="utf-8", newline="\n") as out_m:
                 out_m.write("".join(mod_chunks))
             print(f"[Bundle] Built {mod_name}.js from {len(mod_files)} modules in app/js/{mod_name}/")
 
@@ -833,7 +834,7 @@ if os.path.isdir(sentinel_dir):
     for fn in sentinel_parts:
         with open(os.path.join(sentinel_dir, fn), encoding="utf-8") as sf:
             sentinel_body.append(sf.read())
-    with open(sentinel_out, "w", encoding="utf-8") as sf:
+    with open(sentinel_out, "w", encoding="utf-8", newline="\n") as sf:
         sf.write("".join(sentinel_body))
     print(f"[Bundle] Built scene-sentinel.js from {len(sentinel_parts)} parts")
 

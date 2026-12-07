@@ -497,7 +497,11 @@ sxHardLimitLines = function sxHardLimitLines(e) {
 sxNovelAiFields = sxNovelAiFields === __sxPackUnset ? (null) : sxNovelAiFields;
 scribeMode = scribeMode === __sxPackUnset ? ("porn") : scribeMode;
 scribeTarget = scribeTarget === __sxPackUnset ? ("grok") : scribeTarget;
-var scribeCastKey = "", scribeLengthDisplay = "~5", scribeLengthUnit = "paragraphs", scribeDetailLevel = "balanced", scribeRigor = 4, scribeCounterpoint = !1;
+var scribeCastKey = "", scribeCounterpoint = !1;
+scribeLengthDisplay = scribeLengthDisplay === __sxPackUnset ? ("~5") : scribeLengthDisplay;
+scribeLengthUnit = scribeLengthUnit === __sxPackUnset ? ("paragraphs") : scribeLengthUnit;
+scribeDetailLevel = scribeDetailLevel === __sxPackUnset ? ("balanced") : scribeDetailLevel;
+scribeRigor = scribeRigor === __sxPackUnset ? (4) : scribeRigor;
 scribePromptCache = scribePromptCache === __sxPackUnset ? ("") : scribePromptCache;
 scribeLengthValue = scribeLengthValue === __sxPackUnset ? ("5") : scribeLengthValue;
 scribeRequestText = scribeRequestText === __sxPackUnset ? ("") : scribeRequestText;

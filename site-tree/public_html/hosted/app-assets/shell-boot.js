@@ -407,6 +407,8 @@ window.__sxProgressWidget=function(refs){
 
 // P0 refactor (Build 2026-10-18_2210): shared error logger for the shell scripts
 window.__sxErrLog = function (where, err) { if (window.console && typeof window.console.warn === "function") { window.console.warn("[Sexcapades] Recovered error (" + where + "):", err); } };
+window.SX = window.SX || {};
+window.SX.sxErrLog = window.__sxErrLog;
 if (window.__sxErrQueue && window.__sxErrQueue.length) { var __sxDrain = window.__sxErrQueue.splice(0, window.__sxErrQueue.length); for (var __sxQi = 0; __sxQi < __sxDrain.length; __sxQi++) { window.__sxErrLog(__sxDrain[__sxQi][0], __sxDrain[__sxQi][1]); } }
 try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) { __sxErrLog("scroll-restoration", e); }
 document.addEventListener('DOMContentLoaded', function () {

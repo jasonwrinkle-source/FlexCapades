@@ -5,6 +5,8 @@ catch blocks, so this stub queues their early calls and the real logger drains t
 queue the moment it lands. Same adoption pattern as the __sxInit queue stub. */
 window.__sxErrQueue=window.__sxErrQueue||[];
 if(typeof window.__sxErrLog!=="function"){window.__sxErrLog=function(where,err){window.__sxErrQueue.push([where,err]);};}
+window.SX=window.SX||{};
+if(typeof window.SX.sxErrLog!=="function"){window.SX.sxErrLog=window.__sxErrLog;}
 
 // Age-gate enforcement with a private-browsing fallback. The gate may
 // return ?verified=1 when persistent storage is unavailable.
@@ -42,6 +44,7 @@ if(typeof window.__sxErrLog!=="function"){window.__sxErrLog=function(where,err){
 
   function continueWithoutSaving() {
     window.__SEXCAPADES_MEMORY_ONLY = true;
+    window.SX.SEXCAPADES_MEMORY_ONLY = true;
     window.__SEXCAPADES_AGE_BLOCKED = false;
     document.documentElement.classList.remove('age-gate-blocked');
     var box = document.getElementById('ageGateStorageError');
@@ -63,6 +66,7 @@ if(typeof window.__sxErrLog!=="function"){window.__sxErrLog=function(where,err){
         try { window.localStorage.setItem('sexcapades_age_verified', 'true'); } catch (e) { __sxErrLog("age-gate-storage", e); }
         continueWithoutSaving();
         window.__SEXCAPADES_MEMORY_ONLY = false;
+        window.SX.SEXCAPADES_MEMORY_ONLY = false;
       } else {
         document.getElementById('ageGateRetryStatus').textContent = 'Storage is still blocked. You can continue without saving profiles.';
       }
@@ -78,6 +82,7 @@ if(typeof window.__sxErrLog!=="function"){window.__sxErrLog=function(where,err){
       try { window.localStorage.setItem('sexcapades_age_verified', 'true'); } catch (e) { __sxErrLog("age-gate-storage", e); }
     } else {
       window.__SEXCAPADES_MEMORY_ONLY = true;
+      window.SX.SEXCAPADES_MEMORY_ONLY = true;
     }
     cleanGateParams();
     return;

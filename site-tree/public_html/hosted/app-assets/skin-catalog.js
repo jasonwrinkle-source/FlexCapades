@@ -93,7 +93,7 @@
   }
 
   function activeOrDefaultSkin(hostname) {
-    return (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || targetBootSkin(hostname);
+    return (typeof window !== "undefined" && ((window.SX && window.SX.SX_ACTIVE_SKIN) || window.__SX_ACTIVE_SKIN)) || targetBootSkin(hostname);
   }
 
   // Dynamic DOM renderer for .skin-menu (Activity vs Stance, alphabetical)
@@ -157,21 +157,31 @@
     } catch (_) {}
   }
 
-  // Export onto window
+  // Export onto window and window.SX (early scripts such as skin-loader.js
+  // read window.SX.* before 01-dispatcher.js installs the forwarding accessors).
   if (typeof window !== "undefined") {
-    window.__SX_SKINS = SKINS;
-    window.__SX_SKIN_IDS = SKIN_IDS;
-    window.__SX_HOSTNAME_SKINS = HOSTNAME_TO_SKIN;
-    window.__SX_SKIN_SUBDOMAIN = SKIN_TO_PREFIX;
-    window.__SX_GATE_SKINS = GATE_SKINS;
-    window.__SX_SKIN_FOR_HOSTNAME = skinForHostname;
-    window.__SX_SKIN_PREFIX_FOR = skinPrefixFor;
-    window.__SX_SKIN_FROM_URL = skinFromUrl;
-    window.__SX_TARGET_SKIN = targetBootSkin;
-    window.__SX_RESOLVE_SKIN = activeOrDefaultSkin;
-    window.__SX_RENDER_SKIN_MENU = renderSkinMenu;
-    window.__SX_SET_INITIAL_TITLE = setInitialTabTitle;
-    window.__SX_INJECT_PRELOAD = injectPreloadLink;
+    var exportsMap = {
+      SX_SKINS: SKINS,
+      SX_SKIN_IDS: SKIN_IDS,
+      SX_HOSTNAME_SKINS: HOSTNAME_TO_SKIN,
+      SX_SKIN_SUBDOMAIN: SKIN_TO_PREFIX,
+      SX_GATE_SKINS: GATE_SKINS,
+      SX_SKIN_FOR_HOSTNAME: skinForHostname,
+      SX_SKIN_PREFIX_FOR: skinPrefixFor,
+      SX_SKIN_FROM_URL: skinFromUrl,
+      SX_TARGET_SKIN: targetBootSkin,
+      SX_RESOLVE_SKIN: activeOrDefaultSkin,
+      SX_RENDER_SKIN_MENU: renderSkinMenu,
+      SX_SET_INITIAL_TITLE: setInitialTabTitle,
+      SX_INJECT_PRELOAD: injectPreloadLink
+    };
+    window.SX = window.SX || {};
+    for (var exportKey in exportsMap) {
+      if (Object.prototype.hasOwnProperty.call(exportsMap, exportKey)) {
+        window["__" + exportKey] = exportsMap[exportKey];
+        window.SX[exportKey] = exportsMap[exportKey];
+      }
+    }
     if (typeof document !== "undefined" && document.head) {
       setInitialTabTitle();
       injectPreloadLink();

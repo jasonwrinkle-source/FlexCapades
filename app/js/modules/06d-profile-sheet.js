@@ -8,6 +8,7 @@
             // (the Add menu's Scan or Import) keeps the ordinary
             // create-a-profile import.
             sxLoadOriginId = qy && vt[qy] ? qy : null, sxPairLoadInto = qy && ft[qy] && "group" === ft[qy].kind ? qy : null, sxCloseLoadMenu(), sxCloseAddMenu(), sxCloseSampleSubmenus(), sxCloseModalDialog(kg), sxSetImportStatus(""), sxOpenModalDialog(Sg);
+            if (window.SX.sxLoadImporters) window.SX.sxLoadImporters().catch(function() {});
         }
         function sxCloseLoadMenu() {
             Oy.hidden = !0, qy = null, tl.querySelectorAll("[data-profile-load],[data-add-profile]").forEach(e => e.setAttribute("aria-expanded", "false"));
@@ -219,6 +220,33 @@
         }), Fw.addEventListener("click", () => {
             sxCloseAddMenu(), Vy = e => sxOpenHotList(e), sxOpenProfileDetails(null);
         }), Nw.addEventListener("click", sxOpenProfileImport);
+        // Core file-input bridge (2026-12-07): #fileInput and #qrImageInput
+        // live in the shell DOM, while the importer pipeline (06c) ships in
+        // the lazy data-importers.js pack. Wiring change and choose-button
+        // clicks in core ensures file selections before the pack arrives
+        // lazy-load data-importers.js and forward the captured File cleanly
+        // without double-binding once 06c registers.
+        (() => {
+            const fileInput = e.byId("fileInput"), qrImageInput = e.byId("qrImageInput");
+            const onFileChange = ev => {
+                const input = ev && ev.target;
+                const file = input && input.files && input.files[0];
+                if (!file) return;
+                if (window.SX.sxPackLoaded && window.SX.sxPackLoaded("importers")) {
+                    sxImportSelectedFile(ev);
+                    return;
+                }
+                window.SX.sxLoadImporters().then(() => {
+                    sxImportSelectedFile({ target: input, sxCapturedFile: file });
+                }).catch(err => {
+                    window.SX.sxErrLog("file-import-pack-load", err);
+                });
+            };
+            fileInput && fileInput.addEventListener("change", onFileChange);
+            qrImageInput && qrImageInput.addEventListener("change", onFileChange);
+            e.byId("chooseFile") && (e.byId("chooseFile").onclick = () => fileInput && fileInput.click());
+            e.byId("chooseQrImage") && (e.byId("chooseQrImage").onclick = () => qrImageInput && qrImageInput.click());
+        })();
         let Dw = 0;
         const Rw = () => {
             Dw && (t.clear(Dw), Dw = 0);

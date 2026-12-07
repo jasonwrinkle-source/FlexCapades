@@ -79,7 +79,8 @@ test.describe("Squad 10 — Setter details wiring + framing chips", () => {
 
   test("C3 polis: details reach the discussion-plan prompt; empty details are byte-identical", async ({ page }) => {
     await openSkin(page, "poliscapades");
-    const probe = await page.evaluate(() => {
+    const probe = await page.evaluate(async () => {
+      await window.SX.sxLoadScribe();
       const area = document.getElementById("setterDetails");
       area.value = "Focus on the bus lane question; keep it civil.";
       const withDetails = window.__sxNegotiationDiscussionPlanPromptText();
@@ -97,7 +98,8 @@ test.describe("Squad 10 — Setter details wiring + framing chips", () => {
 
   test("C4 polis: the play-guide prompt carries the moderation heading too", async ({ page }) => {
     await openSkin(page, "poliscapades");
-    const probe = await page.evaluate(() => {
+    const probe = await page.evaluate(async () => {
+      await window.SX.sxLoadScribe();
       const area = document.getElementById("setterDetails");
       area.value = "Focus on the bus lane question; keep it civil.";
       const withDetails = window.__sxPlayGuidePromptText();
@@ -128,7 +130,8 @@ test.describe("Squad 10 — Setter details wiring + framing chips", () => {
     expect(setter.labels).toEqual(SEX_SETTER_LABELS);
     const scribe = await chipLabels(page, "scribeDetailsChips");
     expect(scribe.labels).toEqual(SEX_SCRIBE_LABELS);
-    const probe = await page.evaluate(() => {
+    const probe = await page.evaluate(async () => {
+      await window.SX.sxLoadScribe();
       [...document.getElementById("scribeDetailsChips").querySelectorAll("button")]
         .find((b) => b.textContent === "Cabin trip").click();
       const scribeValue = document.getElementById("scribeDetails").value;

@@ -10,7 +10,7 @@
 (function() {
     if (typeof window === "undefined") return;
     var SX = window.SX || window.SexcapadesEngine || {};
-    ["SEXCAPADES_COMMUNITY_POPULARITY", "SEXCAPADES_CURRENT_SKIN", "SEXCAPADES_DATA_READY", "SEXCAPADES_DISCORD_GROUPS", "SEXCAPADES_FETLIFE_GROUPS", "SEXCAPADES_LAST_HYPERMAP_EXPORT", "SEXCAPADES_LAYOUT", "SEXCAPADES_LAYOUT_API", "SEXCAPADES_LAYOUT_BUNDLES", "SEXCAPADES_LAYOUT_DEFAULTS", "SEXCAPADES_LAYOUT_FROM_URL", "SEXCAPADES_LAYOUT_ROUTE", "SEXCAPADES_LAYOUT_TEST", "SEXCAPADES_LAYOUT_UI", "SEXCAPADES_MEMORY_ONLY", "SEXCAPADES_POPULARITY_DATA", "SEXCAPADES_PREVALENCE", "SEXCAPADES_PROFILE_SESSION__", "SEXCAPADES_REDDIT_GROUPS", "SEXCAPADES_SET_MAP_DETAIL", "SEXCAPADES_START_ROUTE", "SEXCAPADES_SYNC_ENGINE", "SEXCAPADES_TOPIC_CATALOG", "SX_ACTIVE_SKIN", "SX_ALLOW_DOM_FALLBACK", "SX_BAKED_POSITIONS", "SX_BLIND", "SX_BOOT_SHOULD_OPEN_MENU", "SX_BOOT_SKIN_READY", "SX_CLEAR_VIEWPORT_PROFILES", "SX_COMMUNITIES_FOR_TOPIC", "SX_EMBLEM_YEAR_TEXT", "SX_EXPORT_BE", "SX_FAULT_LINE_SCORES", "SX_FIRST_LADDER", "SX_FORCE_UNRATED_TREE", "SX_GUIDED_LADDER", "SX_HAS_GATE_PASS", "SX_HAS_IMPORTERS", "SX_HEADLESS", "SX_HOSTNAME_SKINS", "SX_IS_BOOT_SKIN_PENDING", "SX_LOAD_SAMPLES", "SX_LOCAL_SAMPLES", "SX_METER", "SX_METER_FOR_TOPIC", "SX_OPEN_SKIN_MENU", "SX_PAINT_GEN", "SX_PENDING_OUTLINE_BOOT", "SX_PHASE_PROGRESS", "SX_POLE_LINES", "SX_POLE_LINE_FOR", "SX_POLE_READINGS", "SX_POPULARITY_FOR_TOPIC", "SX_RA", "SX_REBUILD_OUTLINE", "SX_RESEARCH_FOR_TOPIC", "SX_RESOLVE_SKIN", "SX_RESTORE_VIEWPORT_PROFILES", "SX_ROSTER", "SX_ROSTER_FREEMIUM", "SX_SAMPLE_SUBMENUS", "SX_SAMPLE_YEAR_BADGE", "SX_SCRIBE", "SX_SETTER", "SX_SET_SCRIBE_PANEL", "SX_SET_SETTER_PANEL", "SX_SKINS", "SX_SKIN_COMMUNITIES", "SX_SKIN_DESCRIPTIONS", "SX_SKIN_FOR_HOSTNAME", "SX_SKIN_FROM_URL", "SX_SKIN_IDS", "SX_SKIN_LAYOUT_SYNC", "SX_SKIN_POPULARITY", "SX_SKIN_PREFIX", "SX_SKIN_PREFIX_FOR", "SX_SKIN_REFIT", "SX_SKIN_SUBDOMAIN", "SX_SKIN_TOPIC_COUNT", "SX_SKIN_TOPIC_GLYPHS", "SX_SKIN_WIDGETS", "SX_SYNC_OUTLINE_LADDER", "SX_TARGET_SKIN", "SX_TERMS", "SX_TIP_HIDE", "SX_TIP_SHOW", "SX_TOPIC_RESEARCH", "SX_WARM_BOOT_RESTORED", "SX_WHEN_SKIN_READY", "SX_WIRE_SAMPLE_SUBMENU", "fetlifeMap", "loadPdfLibs", "loadQrScanner", "sexcapades", "sxAnalyticsSkin", "sxAnnealActive", "sxAnnealReport", "sxAnnealRunning", "sxAnnealStageState", "sxAnonUuid", "sxAutofitLast", "sxAutofitOnGateDismiss", "sxBootChunkPaint", "sxBootFinish", "sxBootProgress", "sxCancelNodeTap", "sxCaptureBakedGeometry", "sxCategoryHits", "sxCloseChunkPaint", "sxCommunitySnapshot", "sxCrossingMeasure", "sxCrossingMeasureExcluded", "sxCrossingStagedCloud", "sxDialog", "sxDkLog", "sxErrLog", "sxFetLifeReview", "sxFlushInit", "sxFocusApproximatedBranch", "sxFocusBranch", "sxFocusNode", "sxGetActiveNodeKey", "sxGetSkin", "sxInit", "sxInitFlushed", "sxInitQueue", "sxInterimAnchor", "sxLastBuildMode", "sxLastInterimBranch", "sxLastInterimSnap", "sxLayoutCenterRingScale", "sxLoad", "sxLoadSessionStart", "sxMakeArchetypePhoto", "sxNegotiationDiscussionPlanPromptText", "sxNegotiationReadablePromptText", "sxNoCameraAnim", "sxNodeTick", "sxNodesStart", "sxO6", "sxOnDeck", "sxOnDeckClear", "sxOnDeckIndex", "sxOnDeckMembers", "sxOnDeckTotal", "sxOnKey", "sxOnPtr", "sxOpenSentinel", "sxOutlineHits", "sxOutlineViewMode", "sxPanZoomCamera", "sxPillSessionFinish", "sxPillSessionStart", "sxPlayGuidePromptText", "sxRings", "sxRouteChunkPaint", "sxRunInit", "sxSendAnalytics", "sxSendEvent", "sxSetOutlineSortMode", "sxSetterParticipantIds", "sxSetterSyncGenerateLabel", "sxSmallScreenMax", "sxStopFocusZoom", "sxSurveyOptedIn", "sxSyncMapFontBase", "sxSyncOutlineModeButtons", "sxSyncViewButton", "sxUnmappedShare", "sxZoomFromNavigation", "thRetry", "SX_ALLOW_LOCAL_SURVEY_POST", "SX_INDABA_COPY", "SX_ROLE_LABELS", "SX_TABLES", "sxActiveSkinIsSex", "sxAiByokCore", "sxAttachTopicToString", "sxBuildSceneStewardPrompt", "sxBuildSceneStewardRoomExport", "sxFeaturesLoaded", "sxGetGuidePlayState", "sxGetSignedPlayGuideState", "sxHandleGuideRevision", "sxLoadFeatures", "sxLoadImporters", "sxLoadScribe", "sxLoadSexTables", "sxOpenAiKeyDialog", "sxPauseGuideIfRunning", "sxPrivateIndabaInput", "sxQueueAndPlayGuide", "sxScribeCastNames", "sxScribeNarrate", "sxScribeStewardContext", "sxSendGuideToScribe", "sxSetterEncounterPlan", "sxSetterOperation", "sxStewardEngine", "sxSyncPrivateIndabaButton", "sxSyncScribePresentation", "sxToggleGuidePlay", "sxSentinelRenderAll", "sxSceneStewardDisclosure", "sxSentinelNotifInit", "SX_RENDER_SKIN_MENU", "sxSceneStewardPromptData", "sxListLabel", "sxParsePlayGuide", "sxCurrentViewLabel"].forEach(function(name) {
+    ["SEXCAPADES_COMMUNITY_POPULARITY", "SEXCAPADES_CURRENT_SKIN", "SEXCAPADES_DATA_READY", "SEXCAPADES_DISCORD_GROUPS", "SEXCAPADES_FETLIFE_GROUPS", "SEXCAPADES_LAST_HYPERMAP_EXPORT", "SEXCAPADES_LAYOUT", "SEXCAPADES_LAYOUT_API", "SEXCAPADES_LAYOUT_BUNDLES", "SEXCAPADES_LAYOUT_DEFAULTS", "SEXCAPADES_LAYOUT_FROM_URL", "SEXCAPADES_LAYOUT_ROUTE", "SEXCAPADES_LAYOUT_TEST", "SEXCAPADES_LAYOUT_UI", "SEXCAPADES_MEMORY_ONLY", "SEXCAPADES_POPULARITY_DATA", "SEXCAPADES_PREVALENCE", "SEXCAPADES_PROFILE_SESSION__", "SEXCAPADES_REDDIT_GROUPS", "SEXCAPADES_SET_MAP_DETAIL", "SEXCAPADES_START_ROUTE", "SEXCAPADES_SYNC_ENGINE", "SEXCAPADES_TOPIC_CATALOG", "SX_ACTIVE_SKIN", "SX_ALLOW_DOM_FALLBACK", "SX_BAKED_POSITIONS", "SX_BLIND", "SX_BOOT_SHOULD_OPEN_MENU", "SX_BOOT_SKIN_READY", "SX_CLEAR_VIEWPORT_PROFILES", "SX_COMMUNITIES_FOR_TOPIC", "SX_EMBLEM_YEAR_TEXT", "SX_EXPORT_BE", "SX_FAULT_LINE_SCORES", "SX_FIRST_LADDER", "SX_FORCE_UNRATED_TREE", "SX_GUIDED_LADDER", "SX_HAS_GATE_PASS", "SX_HAS_IMPORTERS", "SX_HEADLESS", "SX_HOSTNAME_SKINS", "SX_IS_BOOT_SKIN_PENDING", "SX_LOAD_SAMPLES", "SX_LOCAL_SAMPLES", "SX_METER", "SX_METER_FOR_TOPIC", "SX_OPEN_SKIN_MENU", "SX_PAINT_GEN", "SX_PENDING_OUTLINE_BOOT", "SX_PHASE_PROGRESS", "SX_POLE_LINES", "SX_POLE_LINE_FOR", "SX_POLE_READINGS", "SX_POPULARITY_FOR_TOPIC", "SX_RA", "SX_REBUILD_OUTLINE", "SX_RESEARCH_FOR_TOPIC", "SX_RESOLVE_SKIN", "SX_RESTORE_VIEWPORT_PROFILES", "SX_ROSTER", "SX_ROSTER_FREEMIUM", "SX_SAMPLE_SUBMENUS", "SX_SAMPLE_YEAR_BADGE", "SX_SCRIBE", "SX_SETTER", "SX_SET_SCRIBE_PANEL", "SX_SET_SETTER_PANEL", "SX_SKINS", "SX_SKIN_COMMUNITIES", "SX_SKIN_DESCRIPTIONS", "SX_SKIN_FOR_HOSTNAME", "SX_SKIN_FROM_URL", "SX_SKIN_IDS", "SX_SKIN_LAYOUT_SYNC", "SX_SKIN_POPULARITY", "SX_SKIN_PREFIX", "SX_SKIN_PREFIX_FOR", "SX_SKIN_REFIT", "SX_SKIN_SUBDOMAIN", "SX_SKIN_TOPIC_COUNT", "SX_SKIN_TOPIC_GLYPHS", "SX_SKIN_WIDGETS", "SX_SYNC_OUTLINE_LADDER", "SX_TARGET_SKIN", "SX_TERMS", "SX_TIP_HIDE", "SX_TIP_SHOW", "SX_TOPIC_RESEARCH", "SX_WARM_BOOT_RESTORED", "SX_WHEN_SKIN_READY", "SX_WIRE_SAMPLE_SUBMENU", "fetlifeMap", "loadPdfLibs", "loadQrScanner", "sexcapades", "sxAnalyticsSkin", "sxAnnealActive", "sxAnnealReport", "sxAnnealRunning", "sxAnnealStageState", "sxAnonUuid", "sxAutofitLast", "sxAutofitOnGateDismiss", "sxBootChunkPaint", "sxBootFinish", "sxBootProgress", "sxCancelNodeTap", "sxCaptureBakedGeometry", "sxCategoryHits", "sxCloseChunkPaint", "sxCommunitySnapshot", "sxCrossingMeasure", "sxCrossingMeasureExcluded", "sxCrossingStagedCloud", "sxDialog", "sxDkLog", "sxErrLog", "sxFetLifeReview", "sxFlushInit", "sxFocusApproximatedBranch", "sxFocusBranch", "sxFocusNode", "sxGetActiveNodeKey", "sxGetSkin", "sxInit", "sxInitFlushed", "sxInitQueue", "sxInterimAnchor", "sxLastBuildMode", "sxLastInterimBranch", "sxLastInterimSnap", "sxLayoutCenterRingScale", "sxLoad", "sxLoadSessionStart", "sxMakeArchetypePhoto", "sxNegotiationDiscussionPlanPromptText", "sxNegotiationReadablePromptText", "sxNoCameraAnim", "sxNodeTick", "sxNodesStart", "sxO6", "sxOnDeck", "sxOnDeckClear", "sxOnDeckIndex", "sxOnDeckMembers", "sxOnDeckTotal", "sxOnKey", "sxOnPtr", "sxOpenSentinel", "sxOutlineHits", "sxOutlineViewMode", "sxPanZoomCamera", "sxPillSessionFinish", "sxPillSessionStart", "sxPlayGuidePromptText", "sxRings", "sxRouteChunkPaint", "sxRunInit", "sxSendAnalytics", "sxSendEvent", "sxSetOutlineSortMode", "sxSetterParticipantIds", "sxSetterSyncGenerateLabel", "sxSmallScreenMax", "sxStopFocusZoom", "sxSurveyOptedIn", "sxSyncMapFontBase", "sxSyncOutlineModeButtons", "sxSyncViewButton", "sxUnmappedShare", "sxZoomFromNavigation", "thRetry", "SX_ALLOW_LOCAL_SURVEY_POST", "SX_INDABA_COPY", "SX_ROLE_LABELS", "SX_TABLES", "sxActiveSkinIsSex", "sxAiByokCore", "sxAttachTopicToString", "sxBuildSceneStewardPrompt", "sxBuildSceneStewardRoomExport", "sxFeaturesLoaded", "sxGetGuidePlayState", "sxGetSignedPlayGuideState", "sxHandleGuideRevision", "sxLoadFeatures", "sxLoadImporters", "sxLoadScribe", "sxLoadSexTables", "sxOpenAiKeyDialog", "sxPauseGuideIfRunning", "sxPrivateIndabaInput", "sxQueueAndPlayGuide", "sxScribeCastNames", "sxScribeNarrate", "sxScribeStewardContext", "sxSendGuideToScribe", "sxSetterEncounterPlan", "sxSetterOperation", "sxStewardEngine", "sxSyncPrivateIndabaButton", "sxSyncScribePresentation", "sxToggleGuidePlay", "sxSentinelRenderAll", "sxSceneStewardDisclosure", "sxSentinelNotifInit", "SX_RENDER_SKIN_MENU", "SX_GATE_SKINS", "SX_SET_INITIAL_TITLE", "SX_INJECT_PRELOAD", "sxSceneStewardPromptData", "sxListLabel", "sxParsePlayGuide", "sxCurrentViewLabel"].forEach(function(name) {
         // Values assigned to the plain-object stub before this ran
         // (view-nav / skin-loader race) seed the __ slot.
         var prior = Object.getOwnPropertyDescriptor(SX, name);
@@ -1781,6 +1781,7 @@ var TAXONOMY_VERSION = "2026-11-14";
         var scribeLeadId = null, scribePartnerId = null, scribeCastIds = [];
         var sxNovelAiFields = null, scribeMode = "porn", scribeTarget = "grok";
         var scribePromptCache = "", scribeLengthValue = "5", scribeRequestText = "";
+        var scribeLengthDisplay = "~5", scribeLengthUnit = "paragraphs", scribeDetailLevel = "balanced", scribeRigor = 4;
         var scribeOperation = "cross", scribeGuideBriefText = "", scribeGuideBriefOrigin = "";
         var scribeEncounterHandoff = null, scribePrivateScope = null;
         var Gk = null, Xk = {}, ktPage = 0;
@@ -1865,6 +1866,7 @@ var TAXONOMY_VERSION = "2026-11-14";
         var sxOpenResultConverter = sxPackStub(function() { return window.SX.sxLoadImporters(); }, function() { return sxOpenResultConverter; });
         var sxInflatePngProfile = sxPackStub(function() { return window.SX.sxLoadImporters(); }, function() { return sxInflatePngProfile; });
         var sxOpenQrCamera = sxPackStub(function() { return window.SX.sxLoadImporters(); }, function() { return sxOpenQrCamera; });
+        var sxImportSelectedFile = sxPackStub(function() { return window.SX.sxLoadImporters(); }, function() { return sxImportSelectedFile; });
         var sxInstallHypermapLaunchConsumer = function() {};
         /* The registrar itself lives in 02h1-pack-registrar.js, inside
            the inner IIFE where the pack fragments originally sat;
@@ -3936,6 +3938,10 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             get scribePromptCache() { return scribePromptCache; }, set scribePromptCache(v) { scribePromptCache = v; },
             get scribeLengthValue() { return scribeLengthValue; }, set scribeLengthValue(v) { scribeLengthValue = v; },
             get scribeRequestText() { return scribeRequestText; }, set scribeRequestText(v) { scribeRequestText = v; },
+            get scribeLengthDisplay() { return scribeLengthDisplay; }, set scribeLengthDisplay(v) { scribeLengthDisplay = v; },
+            get scribeLengthUnit() { return scribeLengthUnit; }, set scribeLengthUnit(v) { scribeLengthUnit = v; },
+            get scribeDetailLevel() { return scribeDetailLevel; }, set scribeDetailLevel(v) { scribeDetailLevel = v; },
+            get scribeRigor() { return scribeRigor; }, set scribeRigor(v) { scribeRigor = v; },
             get scribeOperation() { return scribeOperation; }, set scribeOperation(v) { scribeOperation = v; },
             get scribeGuideBriefText() { return scribeGuideBriefText; }, set scribeGuideBriefText(v) { scribeGuideBriefText = v; },
             get scribeGuideBriefOrigin() { return scribeGuideBriefOrigin; }, set scribeGuideBriefOrigin(v) { scribeGuideBriefOrigin = v; },
@@ -3992,6 +3998,7 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             get sxOpenResultConverter() { return sxOpenResultConverter; }, set sxOpenResultConverter(v) { sxOpenResultConverter = v; },
             get sxInflatePngProfile() { return sxInflatePngProfile; }, set sxInflatePngProfile(v) { sxInflatePngProfile = v; },
             get sxOpenQrCamera() { return sxOpenQrCamera; }, set sxOpenQrCamera(v) { sxOpenQrCamera = v; },
+            get sxImportSelectedFile() { return sxImportSelectedFile; }, set sxImportSelectedFile(v) { sxImportSelectedFile = v; },
             get sxInstallHypermapLaunchConsumer() { return sxInstallHypermapLaunchConsumer; }, set sxInstallHypermapLaunchConsumer(v) { sxInstallHypermapLaunchConsumer = v; },
             get he() { return he; }, set he(v) { he = v; },
             get me() { return me; }, set me(v) { me = v; },
@@ -44765,6 +44772,7 @@ var fw = !1;
             // (the Add menu's Scan or Import) keeps the ordinary
             // create-a-profile import.
             sxLoadOriginId = qy && vt[qy] ? qy : null, sxPairLoadInto = qy && ft[qy] && "group" === ft[qy].kind ? qy : null, sxCloseLoadMenu(), sxCloseAddMenu(), sxCloseSampleSubmenus(), sxCloseModalDialog(kg), sxSetImportStatus(""), sxOpenModalDialog(Sg);
+            if (window.SX.sxLoadImporters) window.SX.sxLoadImporters().catch(function() {});
         }
         function sxCloseLoadMenu() {
             Oy.hidden = !0, qy = null, tl.querySelectorAll("[data-profile-load],[data-add-profile]").forEach(e => e.setAttribute("aria-expanded", "false"));
@@ -44976,6 +44984,33 @@ var Tw = e.byId("newBlankProfile"), Fw = e.byId("newListProfile"), Nw = e.byId("
         }), Fw.addEventListener("click", () => {
             sxCloseAddMenu(), Vy = e => sxOpenHotList(e), sxOpenProfileDetails(null);
         }), Nw.addEventListener("click", sxOpenProfileImport);
+        // Core file-input bridge (2026-12-07): #fileInput and #qrImageInput
+        // live in the shell DOM, while the importer pipeline (06c) ships in
+        // the lazy data-importers.js pack. Wiring change and choose-button
+        // clicks in core ensures file selections before the pack arrives
+        // lazy-load data-importers.js and forward the captured File cleanly
+        // without double-binding once 06c registers.
+        (() => {
+            const fileInput = e.byId("fileInput"), qrImageInput = e.byId("qrImageInput");
+            const onFileChange = ev => {
+                const input = ev && ev.target;
+                const file = input && input.files && input.files[0];
+                if (!file) return;
+                if (window.SX.sxPackLoaded && window.SX.sxPackLoaded("importers")) {
+                    sxImportSelectedFile(ev);
+                    return;
+                }
+                window.SX.sxLoadImporters().then(() => {
+                    sxImportSelectedFile({ target: input, sxCapturedFile: file });
+                }).catch(err => {
+                    window.SX.sxErrLog("file-import-pack-load", err);
+                });
+            };
+            fileInput && fileInput.addEventListener("change", onFileChange);
+            qrImageInput && qrImageInput.addEventListener("change", onFileChange);
+            e.byId("chooseFile") && (e.byId("chooseFile").onclick = () => fileInput && fileInput.click());
+            e.byId("chooseQrImage") && (e.byId("chooseQrImage").onclick = () => qrImageInput && qrImageInput.click());
+        })();
 var Dw = 0;
 var Rw = () => {
             Dw && (t.clear(Dw), Dw = 0);
