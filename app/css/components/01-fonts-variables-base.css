@@ -947,11 +947,22 @@ select,.name-field input{height:38px;border:1px solid var(--line);background:var
 .scene-generator-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
 .scene-generator-head>div{display:grid;gap:6px}
 .scene-generator-head .scribe-section-intro{max-width:520px}
-.scribe-choice-grid{display:grid;gap:14px}
+.scribe-choice-grid{display:grid;gap:12px}
+#scribeChoiceDialog .scribe-choice-grid>.scribe-mode-explanation,
+#scribeChoiceDialog .scribe-choice-grid>.scribe-details-field,
+#scribeChoiceDialog .scribe-choice-grid>.scribe-optional-details,
+#scribeChoiceDialog .scribe-choice-grid>.scribe-explicitness,
+#scribeChoiceDialog .scribe-choice-grid>#scribeEncounterScope,
+#scribeChoiceDialog .scribe-choice-grid>.scribe-compact-row{grid-column:1/-1}
+@media(min-width:860px){
+#scribeChoiceDialog .scribe-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:start}
+}
 #scribeEncounterScope{margin:4px 0 8px}
 #scribeEncounterScope>summary{cursor:pointer;padding:6px 0}
-.scribe-compact-row{justify-content:flex-start;align-items:center;border-top:1px solid var(--line);box-shadow:0 -8px 14px rgba(0,0,0,.18)}
-#castBuilderEvaluatePanel{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.scribe-compact-row{justify-content:flex-start;align-items:center;padding:10px 0 4px;border-top:1px solid var(--line)}
+#castBuilderEvaluatePanel{margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--paper-2)}
+#castBuilderEvaluatePanel>h3{margin:0 0 6px;font-family:Barlow Condensed,sans-serif;font-size:21px;line-height:1.1}
+#castBuilderEvaluatePanel>p{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.4}
 #castBuilderEvaluatePanel label{display:inline-flex;align-items:center;gap:6px;margin:0 10px 8px 0}
 .cast-builder-topics{position:relative;display:inline-block;margin:0 10px 8px 0;vertical-align:top}
 .cast-builder-topics-menu{position:absolute;left:0;top:calc(100% + 4px);z-index:20;display:grid;gap:2px;min-width:260px;max-width:min(420px,90vw);max-height:320px;overflow:auto;padding:10px;border:1px solid var(--line-strong,var(--line));border-radius:8px;background:var(--paper-2);box-shadow:0 12px 24px rgba(0,0,0,.35)}
