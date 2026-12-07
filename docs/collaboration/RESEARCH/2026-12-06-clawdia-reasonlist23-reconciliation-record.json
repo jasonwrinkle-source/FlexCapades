@@ -30,11 +30,11 @@
   },
   "fastcapades": {
    "poles": 82,
-   "reasons": 246
+   "reasons": 249
   },
   "flexcapades": {
    "poles": 94,
-   "reasons": 376
+   "reasons": 379
   },
   "forescapades": {
    "poles": 343,
@@ -20122,16 +20122,21 @@
   "fastcapades|xfa0007|always-hydrate-generously": [
    {
     "id": "R:xfa0007:always-hydrate-generously#1",
-    "text": "water supports kidney clearance and circulation during ketone adaptation, and dehydration adds risk without adding any proven benefit",
+    "text": "water supports kidney clearance and circulation during ketone adaptation",
     "source": "research"
    },
    {
     "id": "R:xfa0007:always-hydrate-generously#2",
-    "text": "the kidneys must excrete urea and ketones, and restricting water while doing so stresses exactly the organ doing the work",
+    "text": "dehydration adds risk without adding any proven benefit",
     "source": "research"
    },
    {
     "id": "R:xfa0007:always-hydrate-generously#3",
+    "text": "the kidneys must excrete urea and ketones, and restricting water while doing so stresses exactly the organ doing the work",
+    "source": "research"
+   },
+   {
+    "id": "R:xfa0007:always-hydrate-generously#4",
     "text": "heat, exercise or illness can turn a dry fast dangerous far faster than a water fast.",
     "source": "research"
    }
@@ -20139,16 +20144,21 @@
   "fastcapades|xfa0007|dawn-to-dusk-or-short-dry-fasts": [
    {
     "id": "R:xfa0007:dawn-to-dusk-or-short-dry-fasts#1",
-    "text": "Ramadan and Yom Kippur sanctify complete abstention from food and water, and hundreds of millions keep the dawn-to-dusk form every year",
+    "text": "Ramadan and Yom Kippur sanctify complete abstention from food and water",
     "source": "research"
    },
    {
     "id": "R:xfa0007:dawn-to-dusk-or-short-dry-fasts#2",
-    "text": "the body produces metabolic water from fat oxidation and conserves urine output during a short dry window",
+    "text": "hundreds of millions keep the dawn-to-dusk form every year",
     "source": "research"
    },
    {
     "id": "R:xfa0007:dawn-to-dusk-or-short-dry-fasts#3",
+    "text": "the body produces metabolic water from fat oxidation and conserves urine output during a short dry window",
+    "source": "research"
+   },
+   {
+    "id": "R:xfa0007:dawn-to-dusk-or-short-dry-fasts#4",
     "text": "the shared, time-limited form ends at sunset with water and a meal, which bounds the risk.",
     "source": "research"
    }
@@ -20666,16 +20676,21 @@
   "fastcapades|xfa0017|uniform-human-physiology": [
    {
     "id": "R:xfa0017:uniform-human-physiology#1",
-    "text": "ancestral humans of both sexes endured unpredictable food gaps, and the core metabolic switch is not sex-specific",
+    "text": "ancestral humans of both sexes endured unpredictable food gaps",
     "source": "research"
    },
    {
     "id": "R:xfa0017:uniform-human-physiology#2",
-    "text": "moderate fasting in trials including women produced weight loss comparable to men's without a signal of unique harm",
+    "text": "the core metabolic switch is not sex-specific",
     "source": "research"
    },
    {
     "id": "R:xfa0017:uniform-human-physiology#3",
+    "text": "moderate fasting in trials including women produced weight loss comparable to men's without a signal of unique harm",
+    "source": "research"
+   },
+   {
+    "id": "R:xfa0017:uniform-human-physiology#4",
     "text": "over-medicalising women's eating risks excluding them from a practice on suspicion rather than evidence.",
     "source": "research"
    }
@@ -21909,16 +21924,21 @@
    },
    {
     "id": "R:xfl0010:just-go#2",
-    "text": "planning the night kills the night, and spontaneity between people who have compared maps is already informed, not reckless",
+    "text": "planning the night kills the night",
     "source": "research"
    },
    {
     "id": "R:xfl0010:just-go#3",
-    "text": "the comparison itself was the negotiation, done properly and in advance",
+    "text": "spontaneity between people who have compared maps is already informed, not reckless",
     "source": "research"
    },
    {
     "id": "R:xfl0010:just-go#4",
+    "text": "the comparison itself was the negotiation, done properly and in advance",
+    "source": "research"
+   },
+   {
+    "id": "R:xfl0010:just-go#5",
     "text": "what two mapped people improvise starts from known limits, which is the only planning that cannot be improvised.",
     "source": "research"
    }
@@ -22586,21 +22606,16 @@
   "flexcapades|xfl0020|gate-first": [
    {
     "id": "R:xfl0020:gate-first#1",
-    "text": "through the gate first \u2014 the front door earns its keep: it says what this is, in a few lines, before anyone rates anything",
+    "text": "through the gate first \u2014 the front door earns its keep: it says what this is, in a few lines, before anyone rates anything; that framing protects newcomers from misunderstanding and the project from misuse",
     "source": "research"
    },
    {
     "id": "R:xfl0020:gate-first#2",
-    "text": "that framing protects newcomers from misunderstanding and the project from misuse",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0020:gate-first#3",
     "text": "the gate is also where consent to the app's terms of engagement is actually informed",
     "source": "research"
    },
    {
-    "id": "R:xfl0020:gate-first#4",
+    "id": "R:xfl0020:gate-first#3",
     "text": "a door read once costs seconds and orients every visit after.",
     "source": "research"
    }
@@ -22701,16 +22716,21 @@
    },
    {
     "id": "R:xfl0021:figure-it-out#2",
-    "text": "my errors are cheap, private and instructive, and I remember what I discovered better than what I was told",
+    "text": "my errors are cheap, private and instructive",
     "source": "research"
    },
    {
     "id": "R:xfl0021:figure-it-out#3",
-    "text": "exploration also shows me the app as it is, not as its manual wishes it were",
+    "text": "I remember what I discovered better than what I was told",
     "source": "research"
    },
    {
     "id": "R:xfl0021:figure-it-out#4",
+    "text": "exploration also shows me the app as it is, not as its manual wishes it were",
+    "source": "research"
+   },
+   {
+    "id": "R:xfl0021:figure-it-out#5",
     "text": "a feature I cannot find by tapping is a feature the app has hidden, whatever the guide says.",
     "source": "research"
    }
@@ -22921,16 +22941,21 @@
    },
    {
     "id": "R:xfl0024:five-oh#2",
-    "text": "the guide works as it is, and every version step taxes every reader who learned the old shape",
+    "text": "the guide works as it is",
     "source": "research"
    },
    {
     "id": "R:xfl0024:five-oh#3",
-    "text": "stability is a feature in a reference work, whose value is that people can cite and remember it",
+    "text": "every version step taxes every reader who learned the old shape",
     "source": "research"
    },
    {
     "id": "R:xfl0024:five-oh#4",
+    "text": "stability is a feature in a reference work, whose value is that people can cite and remember it",
+    "source": "research"
+   },
+   {
+    "id": "R:xfl0024:five-oh#5",
     "text": "holders distrust change whose main product is a new number.",
     "source": "research"
    }
@@ -23212,11 +23237,16 @@
    },
    {
     "id": "R:xfl0028:as-it-is#3",
-    "text": "every control added is a control that can be mis-set, and the current grain's failures are hypothetical while its successes are nightly",
+    "text": "every control added is a control that can be mis-set",
     "source": "research"
    },
    {
     "id": "R:xfl0028:as-it-is#4",
+    "text": "the current grain's failures are hypothetical while its successes are nightly",
+    "source": "research"
+   },
+   {
+    "id": "R:xfl0028:as-it-is#5",
     "text": "holders also value that the veil can be explained in one sentence to a newcomer at a door.",
     "source": "research"
    }
@@ -80919,6 +80949,268 @@
     "id": "R:xex0054:dedicated-subsystem-master#3",
     "text": "dedicated Subsystem Master holds modern frontier experiments too demanding for jacks-of-all-trades, requiring specialized career experts.",
     "pole": "xex0054|dedicated-subsystem-master"
+   }
+  ]
+ },
+ "calibrationReworkBatch3": {
+  "date": "2026-12-07",
+  "skins": [
+   "fastcapades",
+   "flexcapades"
+  ],
+  "authority": "Owner order (Jason, 2026-12-07): continue with Batch 3 (Fast/Flex only; Fores severed by the Option B ruling, GEMINEIGH-2026-12-07-FORES-OPTIONB-RULING); F1 renumbering-with-lineage (YOBICHE-2026-12-07-F1-RULING)",
+  "review": "docs/collaboration/RESEARCH/2026-12-07-gemineigh-reasonlist-batch3-fast-flex-fores-review.md",
+  "counts": {
+   "fastcapades": {
+    "before": 246,
+    "after": 249,
+    "tombstones": 9
+   },
+   "flexcapades": {
+    "before": 376,
+    "after": 379,
+    "tombstones": 15
+   },
+   "batch3Total": {
+    "before": 622,
+    "after": 628,
+    "tombstones": 24
+   }
+  },
+  "actions": [
+   {
+    "skin": "fastcapades",
+    "kind": "subdivision",
+    "pole": "xfa0007|always-hydrate-generously",
+    "bundledText": "water supports kidney clearance and circulation during ketone adaptation, and dehydration adds risk without adding any proven benefit",
+    "separator": ", and ",
+    "parts": [
+     "water supports kidney clearance and circulation during ketone adaptation",
+     "dehydration adds risk without adding any proven benefit"
+    ]
+   },
+   {
+    "skin": "fastcapades",
+    "kind": "subdivision",
+    "pole": "xfa0007|dawn-to-dusk-or-short-dry-fasts",
+    "bundledText": "Ramadan and Yom Kippur sanctify complete abstention from food and water, and hundreds of millions keep the dawn-to-dusk form every year",
+    "separator": ", and ",
+    "parts": [
+     "Ramadan and Yom Kippur sanctify complete abstention from food and water",
+     "hundreds of millions keep the dawn-to-dusk form every year"
+    ]
+   },
+   {
+    "skin": "fastcapades",
+    "kind": "subdivision",
+    "pole": "xfa0017|uniform-human-physiology",
+    "bundledText": "ancestral humans of both sexes endured unpredictable food gaps, and the core metabolic switch is not sex-specific",
+    "separator": ", and ",
+    "parts": [
+     "ancestral humans of both sexes endured unpredictable food gaps",
+     "the core metabolic switch is not sex-specific"
+    ]
+   },
+   {
+    "skin": "flexcapades",
+    "kind": "subdivision",
+    "pole": "xfl0010|just-go",
+    "bundledText": "planning the night kills the night, and spontaneity between people who have compared maps is already informed, not reckless",
+    "separator": ", and ",
+    "parts": [
+     "planning the night kills the night",
+     "spontaneity between people who have compared maps is already informed, not reckless"
+    ]
+   },
+   {
+    "skin": "flexcapades",
+    "kind": "merge",
+    "pole": "xfl0020|gate-first",
+    "components": [
+     "through the gate first \u2014 the front door earns its keep: it says what this is, in a few lines, before anyone rates anything",
+     "that framing protects newcomers from misunderstanding and the project from misuse"
+    ],
+    "result": "through the gate first \u2014 the front door earns its keep: it says what this is, in a few lines, before anyone rates anything; that framing protects newcomers from misunderstanding and the project from misuse"
+   },
+   {
+    "skin": "flexcapades",
+    "kind": "subdivision",
+    "pole": "xfl0021|figure-it-out",
+    "bundledText": "my errors are cheap, private and instructive, and I remember what I discovered better than what I was told",
+    "separator": ", and ",
+    "parts": [
+     "my errors are cheap, private and instructive",
+     "I remember what I discovered better than what I was told"
+    ]
+   },
+   {
+    "skin": "flexcapades",
+    "kind": "subdivision",
+    "pole": "xfl0024|five-oh",
+    "bundledText": "the guide works as it is, and every version step taxes every reader who learned the old shape",
+    "separator": ", and ",
+    "parts": [
+     "the guide works as it is",
+     "every version step taxes every reader who learned the old shape"
+    ]
+   },
+   {
+    "skin": "flexcapades",
+    "kind": "subdivision",
+    "pole": "xfl0028|as-it-is",
+    "bundledText": "every control added is a control that can be mis-set, and the current grain's failures are hypothetical while its successes are nightly",
+    "separator": ", and ",
+    "parts": [
+     "every control added is a control that can be mis-set",
+     "the current grain's failures are hypothetical while its successes are nightly"
+    ]
+   }
+  ],
+  "excludedSpans": [],
+  "tombstones": [
+   {
+    "skin": "fastcapades",
+    "id": "R:xfa0007:always-hydrate-generously#1",
+    "text": "water supports kidney clearance and circulation during ketone adaptation, and dehydration adds risk without adding any proven benefit",
+    "pole": "xfa0007|always-hydrate-generously"
+   },
+   {
+    "skin": "fastcapades",
+    "id": "R:xfa0007:always-hydrate-generously#2",
+    "text": "the kidneys must excrete urea and ketones, and restricting water while doing so stresses exactly the organ doing the work",
+    "pole": "xfa0007|always-hydrate-generously"
+   },
+   {
+    "skin": "fastcapades",
+    "id": "R:xfa0007:always-hydrate-generously#3",
+    "text": "heat, exercise or illness can turn a dry fast dangerous far faster than a water fast.",
+    "pole": "xfa0007|always-hydrate-generously"
+   },
+   {
+    "skin": "fastcapades",
+    "id": "R:xfa0007:dawn-to-dusk-or-short-dry-fasts#1",
+    "text": "Ramadan and Yom Kippur sanctify complete abstention from food and water, and hundreds of millions keep the dawn-to-dusk form every year",
+    "pole": "xfa0007|dawn-to-dusk-or-short-dry-fasts"
+   },
+   {
+    "skin": "fastcapades",
+    "id": "R:xfa0007:dawn-to-dusk-or-short-dry-fasts#2",
+    "text": "the body produces metabolic water from fat oxidation and conserves urine output during a short dry window",
+    "pole": "xfa0007|dawn-to-dusk-or-short-dry-fasts"
+   },
+   {
+    "skin": "fastcapades",
+    "id": "R:xfa0007:dawn-to-dusk-or-short-dry-fasts#3",
+    "text": "the shared, time-limited form ends at sunset with water and a meal, which bounds the risk.",
+    "pole": "xfa0007|dawn-to-dusk-or-short-dry-fasts"
+   },
+   {
+    "skin": "fastcapades",
+    "id": "R:xfa0017:uniform-human-physiology#1",
+    "text": "ancestral humans of both sexes endured unpredictable food gaps, and the core metabolic switch is not sex-specific",
+    "pole": "xfa0017|uniform-human-physiology"
+   },
+   {
+    "skin": "fastcapades",
+    "id": "R:xfa0017:uniform-human-physiology#2",
+    "text": "moderate fasting in trials including women produced weight loss comparable to men's without a signal of unique harm",
+    "pole": "xfa0017|uniform-human-physiology"
+   },
+   {
+    "skin": "fastcapades",
+    "id": "R:xfa0017:uniform-human-physiology#3",
+    "text": "over-medicalising women's eating risks excluding them from a practice on suspicion rather than evidence.",
+    "pole": "xfa0017|uniform-human-physiology"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0010:just-go#2",
+    "text": "planning the night kills the night, and spontaneity between people who have compared maps is already informed, not reckless",
+    "pole": "xfl0010|just-go"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0010:just-go#3",
+    "text": "the comparison itself was the negotiation, done properly and in advance",
+    "pole": "xfl0010|just-go"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0010:just-go#4",
+    "text": "what two mapped people improvise starts from known limits, which is the only planning that cannot be improvised.",
+    "pole": "xfl0010|just-go"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0020:gate-first#1",
+    "text": "through the gate first \u2014 the front door earns its keep: it says what this is, in a few lines, before anyone rates anything",
+    "pole": "xfl0020|gate-first"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0020:gate-first#2",
+    "text": "that framing protects newcomers from misunderstanding and the project from misuse",
+    "pole": "xfl0020|gate-first"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0020:gate-first#3",
+    "text": "the gate is also where consent to the app's terms of engagement is actually informed",
+    "pole": "xfl0020|gate-first"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0020:gate-first#4",
+    "text": "a door read once costs seconds and orients every visit after.",
+    "pole": "xfl0020|gate-first"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0021:figure-it-out#2",
+    "text": "my errors are cheap, private and instructive, and I remember what I discovered better than what I was told",
+    "pole": "xfl0021|figure-it-out"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0021:figure-it-out#3",
+    "text": "exploration also shows me the app as it is, not as its manual wishes it were",
+    "pole": "xfl0021|figure-it-out"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0021:figure-it-out#4",
+    "text": "a feature I cannot find by tapping is a feature the app has hidden, whatever the guide says.",
+    "pole": "xfl0021|figure-it-out"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0024:five-oh#2",
+    "text": "the guide works as it is, and every version step taxes every reader who learned the old shape",
+    "pole": "xfl0024|five-oh"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0024:five-oh#3",
+    "text": "stability is a feature in a reference work, whose value is that people can cite and remember it",
+    "pole": "xfl0024|five-oh"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0024:five-oh#4",
+    "text": "holders distrust change whose main product is a new number.",
+    "pole": "xfl0024|five-oh"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0028:as-it-is#3",
+    "text": "every control added is a control that can be mis-set, and the current grain's failures are hypothetical while its successes are nightly",
+    "pole": "xfl0028|as-it-is"
+   },
+   {
+    "skin": "flexcapades",
+    "id": "R:xfl0028:as-it-is#4",
+    "text": "holders also value that the veil can be explained in one sentence to a newcomer at a door.",
+    "pole": "xfl0028|as-it-is"
    }
   ]
  }

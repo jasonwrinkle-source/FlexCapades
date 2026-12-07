@@ -194,6 +194,6 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
   totalReasons23 += skinReasons;
 }
 assert.equal(totalPoles23, 3677);
-assert.equal(totalReasons23, 11827); // 12204 - Batch 2 (Dharma/Discourse/Experi) calibration rework net -377 (1215 vs 1592)
+assert.equal(totalReasons23, 11833); // 11827 + Batch 3 (Fast/Flex) calibration rework net +6 (628 vs 622)
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');
