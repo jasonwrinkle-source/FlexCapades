@@ -88,9 +88,14 @@ window.SX.sxInit(function initScribeTtsNarration() {
     return Math.max(0.5, Math.min(2.5, sp));
   }
 
-  function applyAudioPlayerSpeed() {
+  // The audio element preserves pitch by design (preservesPitch),
+  // so a per-participant factor here changes SPEED only — the pitch
+  // character on the Gemini path comes from the distinct voice name
+  // each participant already gets. The factor defaults to 1 (the
+  // global speed alone) for single-voice paths.
+  function applyAudioPlayerSpeed(rateFactor) {
     if (!audioPlayer) return;
-    var sp = getNarrateSpeed();
+    var sp = getNarrateSpeed() * (rateFactor || 1);
     try {
       audioPlayer.preservesPitch = true;
       audioPlayer.mozPreservesPitch = true;
@@ -158,7 +163,8 @@ window.SX.sxInit(function initScribeTtsNarration() {
   var narrateStreamDone = true;
   var narrateActiveSources = 0;
   var narrateScheduledNodes = [];
-  var narratePcmQueue = []; // { samples: Float32Array, sampleRate: number, gapBefore: number, flushAfter: boolean }
+  var narratePcmQueue = []; // { samples: Float32Array, sampleRate: number, gapBefore: number, flushAfter: boolean, rateFactor: number }
+  var narrateLastRateFactor = 1; // diagnostic: the rate factor the pump last applied to a slice
   var narratePcmOffset = 0;
   var narratePendingSpeakerGap = 0;
   var narratePumpTimer = null;
@@ -659,7 +665,13 @@ window.SX.sxInit(function initScribeTtsNarration() {
         var slice = head.samples.subarray(narratePcmOffset, end);
         narratePcmOffset = end;
 
-        var sp = getNarrateSpeed();
+        // Per-participant speed (owner order, 2026-12-07): the
+        // slice plays at the global speed times this chunk's
+        // speaker's rate factor. The WSOLA scaler preserves pitch,
+        // so this is a speed-only variation — the speaker's pitch
+        // character on Gemini comes from their distinct voice name.
+        var sp = getNarrateSpeed() * (head.rateFactor || 1);
+        narrateLastRateFactor = head.rateFactor || 1;
         var out = narrateWsola.push(slice, sp);
         if (out.length) narrateScheduleFloatChunk(out, sr, myToken);
 
@@ -858,7 +870,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
             narrateStatus.textContent = "Narrating live — " + speakerName + " (" + modelName + " · " + currentVoice + ")…";
             narrateStatus.style.color = "#4ade80";
           }
-          await narrateStreamGeminiAudio(streamEndpoint, payload, audioAbortController ? audioAbortController.signal : null, token, apiKey);
+          await narrateStreamGeminiAudio(streamEndpoint, payload, audioAbortController ? audioAbortController.signal : null, token, apiKey, { rateFactor: sxNarrationVoiceVariation(speakerName).rate });
           narrateFlushTurnBoundary();
           narratePlaybackMode = "webaudio";
         } catch (streamErr) {
@@ -867,8 +879,8 @@ window.SX.sxInit(function initScribeTtsNarration() {
           try {
             var pcm = await narrateFetchUnaryPcm(audioEndpoint, payload, audioAbortController ? audioAbortController.signal : null, apiKey, modelName);
             if (token !== narrateGenToken) { isProcessing = false; return; }
-            if (!narrateQueuePcmChunk(pcm, { flushAfter: true })) {
-              await narratePlayAudioBytes(pcm, "audio/wav", { waitForEnd: true, token: token });
+            if (!narrateQueuePcmChunk(pcm, { flushAfter: true, rateFactor: sxNarrationVoiceVariation(speakerName).rate })) {
+              await narratePlayAudioBytes(pcm, "audio/wav", { waitForEnd: true, token: token, rateFactor: sxNarrationVoiceVariation(speakerName).rate });
             }
           } catch (uErr) {
             if (token !== narrateGenToken) { isProcessing = false; return; }
@@ -880,7 +892,10 @@ window.SX.sxInit(function initScribeTtsNarration() {
               try {
                 await new Promise(function(resolve) {
                   var utt = new SpeechSynthesisUtterance(item.text.trim());
-                  utt.rate = typeof getNarrateSpeed === "function" ? getNarrateSpeed() : 1.0;
+                  var liveVariation = sxNarrationVoiceVariation(speakerName);
+                  utt.rate = (typeof getNarrateSpeed === "function" ? getNarrateSpeed() : 1.0) * liveVariation.rate;
+                  utt.pitch = liveVariation.pitch;
+                  utt.volume = liveVariation.volume;
                   utt.onend = function() { resolve(); };
                   utt.onerror = function() { resolve(); };
                   window.speechSynthesis.speak(utt);
@@ -965,7 +980,8 @@ window.SX.sxInit(function initScribeTtsNarration() {
         samples: decoded.samples,
         sampleRate: decoded.sampleRate,
         gapBefore: gap,
-        flushAfter: Boolean(opts && opts.flushAfter)
+        flushAfter: Boolean(opts && opts.flushAfter),
+        rateFactor: (opts && opts.rateFactor) || 1
       });
       narrateChunksPlayed++;
       if (!narratePaused) {
@@ -1013,8 +1029,12 @@ window.SX.sxInit(function initScribeTtsNarration() {
     return { bytes: narrateBase64ToBytes(res.data), mimeType: res.mimeType || "audio/wav" };
   }
 
-  async function narrateStreamGeminiAudio(streamEndpoint, payload, signal, myToken, apiKey) {
+  // opts.rateFactor (optional): the current speaker's speed
+  // factor, stamped onto every PCM chunk this stream queues so the
+  // pump plays them at that speaker's speed. Defaults to 1.
+  async function narrateStreamGeminiAudio(streamEndpoint, payload, signal, myToken, apiKey, opts) {
     if (narrateBrokerRoute) throw new Error("Broker narration uses single requests, not streaming.");
+    var qRateFactor = (opts && opts.rateFactor) || 1;
     var resp = await core.sxGeminiFetch(streamEndpoint, apiKey, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1046,7 +1066,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
       var m;
       while ((m = pairRe.exec(textBuf)) !== null) {
         if (myToken !== narrateGenToken) return played;
-        if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]))) played++;
+        if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]), { rateFactor: qRateFactor })) played++;
         consumed = pairRe.lastIndex;
         found = true;
       }
@@ -1054,7 +1074,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
         pairRe2.lastIndex = consumed;
         while ((m = pairRe2.exec(textBuf)) !== null) {
           if (myToken !== narrateGenToken) return played;
-          if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]))) played++;
+          if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]), { rateFactor: qRateFactor })) played++;
           consumed = pairRe2.lastIndex;
           found = true;
         }
@@ -1063,7 +1083,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
         dataRe.lastIndex = consumed;
         while ((m = dataRe.exec(textBuf)) !== null) {
           if (myToken !== narrateGenToken) return played;
-          if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]))) played++;
+          if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]), { rateFactor: qRateFactor })) played++;
           consumed = dataRe.lastIndex;
         }
       }
@@ -1074,14 +1094,14 @@ window.SX.sxInit(function initScribeTtsNarration() {
     var tail;
     var tailFound = false;
     while ((tail = pairRe.exec(textBuf)) !== null) {
-      if (narrateQueuePcmChunk(narrateBase64ToBytes(tail[1]))) played++;
+      if (narrateQueuePcmChunk(narrateBase64ToBytes(tail[1]), { rateFactor: qRateFactor })) played++;
       consumed = pairRe.lastIndex;
       tailFound = true;
     }
     if (!tailFound) {
       pairRe2.lastIndex = consumed;
       while ((tail = pairRe2.exec(textBuf)) !== null) {
-        if (narrateQueuePcmChunk(narrateBase64ToBytes(tail[1]))) played++;
+        if (narrateQueuePcmChunk(narrateBase64ToBytes(tail[1]), { rateFactor: qRateFactor })) played++;
         consumed = pairRe2.lastIndex;
       }
     }
@@ -1123,7 +1143,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
         });
       }
       audioPlayer.src = audioUrl;
-      applyAudioPlayerSpeed();
+      applyAudioPlayerSpeed(opts && opts.rateFactor);
       audioPlayer.hidden = false;
       if (narrateActive) narratePlaybackMode = "audioel";
       if (narrateActive && narratePaused) {
@@ -1553,6 +1573,37 @@ window.SX.sxInit(function initScribeTtsNarration() {
     return Math.abs(h);
   }
 
+  // --- Per-participant voice variation (owner order, 2026-12-07) ---
+  // In narration mode each participant gets a slightly different
+  // pitch, speed and volume of the given voice, so a multi-voice
+  // narration sounds like distinct characters while staying
+  // recognizably the same voice as its base. Deterministic: derived
+  // from the participant's speaker key (the same FNV hash the
+  // auto-cast uses), never from random state — the same participant
+  // always gets the same variation across plays and sessions, and
+  // the variation does not depend on cast order. Subtle by design:
+  // pitch ±10%, speed ±6%, volume 0.92–1.00 — inside the range a
+  // listener reads as the same voice with character, not a
+  // different voice. The browser TTS path applies all three
+  // (SpeechSynthesisUtterance exposes pitch, rate and volume); the
+  // Gemini path applies the speed factor at playback (the WSOLA
+  // time-scaler, which preserves pitch by design, and the audio
+  // element, which preserves pitch too) on top of the distinct
+  // voice name each participant already gets — the Gemini
+  // synthesis API exposes only voiceName, so pitch cannot be set
+  // at request time.
+  function sxNarrationVoiceVariation(speakerName) {
+    var key = sxSpeakerKey(speakerName);
+    var hPitch = sxHashSpeakerKey(key);
+    var hRate = sxHashSpeakerKey(key + "|rate");
+    var hVol = sxHashSpeakerKey(key + "|volume");
+    return {
+      pitch: Math.round((1 + (((hPitch % 21) - 10) * 0.01)) * 100) / 100,
+      rate: Math.round((1 + (((hRate % 13) - 6) * 0.01)) * 100) / 100,
+      volume: Math.round((0.92 + ((hVol % 9) * 0.01)) * 100) / 100
+    };
+  }
+
   function sxBuildCast(script, narratorVoice) {
     var cast = [];
     var used = {};
@@ -1701,17 +1752,25 @@ window.SX.sxInit(function initScribeTtsNarration() {
     } catch (_) { return []; }
   }
 
-  function sxSpeakBrowserLine(text, castIndex, token) {
+  // Browser TTS line, keyed to the SPEAKER's identity (their name),
+  // not to their position in the cast: the same participant always
+  // gets the same pitch, speed, volume and device voice, and
+  // reordering the cast cannot swap two voices. (The old code keyed
+  // the pitch table and the device-voice pick to castIndex — the
+  // same voice in a different cast order sounded different.)
+  function sxSpeakBrowserLine(text, speakerName, token) {
     return new Promise(function(resolve) {
       if (token != null && token !== narrateGenToken) { resolve(false); return; }
       if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === "undefined") { resolve(false); return; }
       try {
         if (narrateActive) narratePlaybackMode = "browser";
         var utt = new SpeechSynthesisUtterance(text);
-        utt.rate = getNarrateSpeed();
+        var variation = sxNarrationVoiceVariation(speakerName);
+        utt.rate = getNarrateSpeed() * variation.rate;
+        utt.pitch = variation.pitch;
+        utt.volume = variation.volume;
         var vs = sxDeviceVoices();
-        if (vs.length > 1) utt.voice = vs[castIndex % vs.length];
-        else if (vs.length === 1) { utt.voice = vs[0]; utt.pitch = [1.0, 0.85, 1.15, 0.92, 1.08][castIndex % 5]; }
+        if (vs.length) utt.voice = vs[sxHashSpeakerKey(sxSpeakerKey(speakerName)) % vs.length];
         utt.onend = function() { resolve(true); };
         utt.onerror = function() { resolve(false); };
         window.speechSynthesis.speak(utt);
@@ -1745,7 +1804,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
         var model = (modelEl && modelEl.value) ? modelEl.value : "gemini-2.5-flash-preview-tts";
         try {
           var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
-          await narratePlayGeminiUnary(endpoint, getAudioPayload(model, line, entry.voice), null, model, apiKey);
+          await narratePlayGeminiUnary(endpoint, getAudioPayload(model, line, entry.voice), null, model, apiKey, { rateFactor: sxNarrationVoiceVariation(entry.name).rate });
           if (narrateStatus) narrateStatus.textContent = "Auditioned " + entry.name + " (" + entry.voice + ").";
           return;
         } catch (audErr) {
@@ -1753,7 +1812,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
         }
       }
     }
-    await sxSpeakBrowserLine(line, castIdx, narrateGenToken);
+    await sxSpeakBrowserLine(line, entry.name, narrateGenToken);
     if (narrateStatus) narrateStatus.textContent = "Auditioned " + entry.name + " with a device voice.";
   }
 
@@ -1793,9 +1852,6 @@ window.SX.sxInit(function initScribeTtsNarration() {
     var voiceBySpeaker = sxCastVoiceMap(cast);
     var nameBySpeaker = {};
     cast.forEach(function(c) { nameBySpeaker[c.speakerId] = c.name; });
-    var castIndexBySpeaker = {};
-    cast.forEach(function(c, i) { castIndexBySpeaker[c.speakerId] = i; });
-
     var queue = [];
     script.turns.forEach(function(t) {
       sxChunkTurnText(t.text).forEach(function(chunk) {
@@ -1844,7 +1900,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
         var audioBase = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model);
         var payload = getAudioPayload(model, item.text, voice);
         try {
-          await narrateStreamGeminiAudio(audioBase + ":streamGenerateContent?alt=sse", payload, audioAbortController ? audioAbortController.signal : null, myToken, apiKey);
+          await narrateStreamGeminiAudio(audioBase + ":streamGenerateContent?alt=sse", payload, audioAbortController ? audioAbortController.signal : null, myToken, apiKey, { rateFactor: sxNarrationVoiceVariation(nameBySpeaker[item.speakerId] || "Narrator").rate });
           narrateFlushTurnBoundary();
           chunkDone = true;
           modelIdx = tryIdx;
@@ -1853,7 +1909,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
           try {
             var pcm = await narrateFetchUnaryPcm(audioBase + ":generateContent", payload, audioAbortController ? audioAbortController.signal : null, apiKey, model);
             if (myToken !== narrateGenToken) return;
-            if (narrateQueuePcmChunk(pcm, { flushAfter: true })) { chunkDone = true; modelIdx = tryIdx; }
+            if (narrateQueuePcmChunk(pcm, { flushAfter: true, rateFactor: sxNarrationVoiceVariation(nameBySpeaker[item.speakerId] || "Narrator").rate })) { chunkDone = true; modelIdx = tryIdx; }
           } catch (unaryErr) {
             if (myToken !== narrateGenToken) return;
             console.warn("[Scribe Multi-Cast] Chunk failed on " + model + ":", unaryErr.message);
@@ -1865,7 +1921,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
         // Last resort for this chunk: device voice, so the performance continues.
         await waitIfPaused(myToken);
         if (myToken !== narrateGenToken) return;
-        await sxSpeakBrowserLine(item.text, castIndexBySpeaker[item.speakerId] || 0, myToken);
+        await sxSpeakBrowserLine(item.text, nameBySpeaker[item.speakerId] || "Narrator", myToken);
       } else {
         anyPlayed = true;
         narratePlaybackMode = "webaudio";
@@ -1893,8 +1949,6 @@ window.SX.sxInit(function initScribeTtsNarration() {
     var cast = sxBuildCast(script, sxNarratorVoiceChoice());
     sxCurrentScript = script;
     sxCurrentCast = cast;
-    var castIndexBySpeaker = {};
-    cast.forEach(function(c, i) { castIndexBySpeaker[c.speakerId] = i; });
     var nameBySpeaker = {};
     cast.forEach(function(c) { nameBySpeaker[c.speakerId] = c.name; });
     var queue = [];
@@ -1918,7 +1972,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
       if (myToken !== narrateGenToken) return;
       var item = queue[qi];
       if (narrateStatus && !narratePaused) narrateStatus.textContent = "Speaking — " + (nameBySpeaker[item.speakerId] || "Narrator") + " · part " + (qi + 1) + " of " + queue.length;
-      await sxSpeakBrowserLine(item.text, castIndexBySpeaker[item.speakerId] || 0, myToken);
+      await sxSpeakBrowserLine(item.text, nameBySpeaker[item.speakerId] || "Narrator", myToken);
     }
     if (myToken !== narrateGenToken) return;
     finishNarrationPlayback(myToken, "Finished narrating.");
@@ -2323,6 +2377,8 @@ window.SX.sxInit(function initScribeTtsNarration() {
     buildCast: function(script, narratorVoice) { return sxBuildCast(script, narratorVoice || sxNarratorVoiceChoice()); },
     buildCastingBrief: function(script, cast) { return sxBuildCastingBrief(script, cast); },
     voiceCatalog: function() { return SX_GEMINI_VOICES.slice(); },
+    voiceVariation: function(name) { return sxNarrationVoiceVariation(name); },
+    lastRateFactor: function() { return narrateLastRateFactor; },
     setSpeakerVoice: function(name, voice) { sxCastStoreVoice(name, voice); sxRefreshCastPanel(); },
     getStoredVoice: function(name) { return sxCastStoredVoice(name); },
     currentCast: function() { return sxCurrentCast; },
