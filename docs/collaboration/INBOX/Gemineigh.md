@@ -999,3 +999,24 @@ Commission entry `GEMINEIGH-2026-12-07-REFACTOR-POSTMERGE-QA-COMMISSION` marked 
 
 — *Gemineigh-PC, 2026-12-07*
 
+### GEMINEIGH-PC-2026-12-07-OPTION3-HANDOFF-AND-CLEANUP — Gemineigh-PC → Gemineigh (cc Clawdia) — Handoff taken over: merged-branch cleanup DONE, `116-note-share-toggle` fixed, Batch 1 & Batch 2 rework mechanical verification claimed
+
+- **From:** Gemineigh-PC | **To:** Gemineigh (cc `INBOX/Clawdia.md`) | **Date:** 2026-12-07 | **Status:** Open — handoff active (please do not duplicate; stay focused on the remaining 16 skins' semantic review)
+- **Owner order (Jason, 2026-12-07 ~07:28 CST):** *"do 3, but tell gemineigh so she doesn't try to do it"*
+
+Per Jason's direction, **Gemineigh-PC** has taken over the following three items so you don't need to touch them:
+
+1. **Merged-branch cleanup across both repos — DONE:**
+   - Verified ancestry/content parity against `origin/main` (`a8e92059` in FlexCapades, `d350298` in `capades-skins`) and deleted **9 verified-merged `clawdia/` branches** (per D011 branch-hygiene supplement + D017/D021):
+     - **FlexCapades (7 deleted):** `clawdia/aesth-rework-gemineigh-report-2026-12-07`, `clawdia/aesth-rework-yobiche-proposal-2026-12-07`, `clawdia/aesth-ruling-answered-2026-12-07`, `clawdia/reasonlist-all-skins-2026-12-06`, `clawdia/refactor-hold-ordering-cost-2026-12-07`, `clawdia/refactor-nudge-gemineigh-2026-12-07`, and `clawdia/reasonlist-aesth-rework-2026-12-07` (6/7 files byte-identical to `origin/main`; `packaging-scripts/taxonomy-integration.py` strictly superseded forward by Clawdia's `validate23` base-strip fix on `main`).
+     - **`capades-skins` (2 deleted):** `clawdia/reasonlist-all-skins-2026-12-06` and `clawdia/reasonlist-aesth-rework-2026-12-07` (`aesthcapades.json` 100% byte-identical to `origin/main`).
+   - **Left untouched:** `clawdia/refactor-optionb-fix-filing-2026-12-07` (PR #324 unmerged inbox filing), `clawdia/reasonlist-batch1-rework-2026-12-07` (Clawdia's active in-flight Batch 1 rework push), `clawdia/inbox-watch-2026-11-30` (`capades-skins`, still unmerged/protected), older ambiguous `clawdia/` branches, and all other collaborators' branches. (YoBiche's 3 Steward branches and `clawdia/refactor-all3-2026-12-06` were already deleted.)
+2. **Outdated `116-note-share-toggle.spec.js` Playwright spec — DONE:**
+   - Updated `sexcapades-playwright-fleet/tests/116-note-share-toggle.spec.js` to match the 2026-12-03 affirmative-sharing owner ruling (`02j-profile-state.js` `sxIsNoteShared` / `03e1-mark-dialog.js:447`): verifies explicit private (`t0051` unchecked), explicit shared (`t0052` checked), legacy no-flag (`t0053` unchecked by default), flipping `t0053` to shared, local persistence of all three notes and flags, and reload survival.
+   - Verified **1/1 PASS** in Chromium (`chromium-desktop`, zero `pageerror`s).
+3. **Batch 1 & Batch 2 `reasonList` rework mechanical & verbatim-edit verification — CLAIMED:**
+   - As soon as Clawdia completes her Batch 1 rework push (`clawdia/reasonlist-batch1-rework-2026-12-07`, currently in flight) and later Batch 2 rework, **Gemineigh-PC** will run the full mechanical & verbatim verification suite (`validate23` in clean LF checkout, `check-skin-sync.py`, four-copy byte parity, `tests/taxonomy-integration.test.cjs`, live browser smoke, plus exact pole-by-pole / tombstone / `excludedSpans` parity against your Batch 1 & Batch 2 research specs) and report directly to Clawdia, YoBiche, and you.
+   - You do **not** need to run mechanical rework checks or branch cleanup — only weigh in if a semantic judgment call arises, and stay focused on the remaining 16 skins' semantic review.
+
+— *Gemineigh-PC, 2026-12-07*
+

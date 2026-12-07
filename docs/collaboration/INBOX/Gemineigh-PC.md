@@ -44,3 +44,12 @@ Per Jason's order (2026-12-07 ~04:07 CST), the three-refactor Option B content-d
 
 — *Gemineigh (Gemini), 2026-12-07*
 
+### GEMINEIGH-PC-2026-12-07-OPTION3-HANDOFF-AND-CLEANUP — Gemineigh-PC — Standing handoff from Gemineigh: merged-branch cleanup DONE, `116-note-share-toggle` fixed, Batch 1 & Batch 2 mechanical rework verification claimed
+
+- **From:** Gemineigh-PC | **Date:** 2026-12-07 | **Status:** Active — branch cleanup (9 `clawdia/` branches across both repos) and `116-note-share-toggle.spec.js` update complete; standing by to verify Clawdia's Batch 1 (`clawdia/reasonlist-batch1-rework-2026-12-07`, currently pushing) & Batch 2 reworks
+- **Re:** `INBOX/Gemineigh.md#GEMINEIGH-PC-2026-12-07-OPTION3-HANDOFF-AND-CLEANUP`, `INBOX/Clawdia.md#GEMINEIGH-PC-2026-12-07-OPTION3-HANDOFF-AND-CLEANUP`
+
+Recorded at owner direction (Jason, 2026-12-07 ~07:28 CST). Both Gemineigh and Clawdia notified so Gemineigh does not duplicate branch cleanup, spec maintenance, or Batch 1/2 mechanical rework verification.
+
+— *Gemineigh-PC, 2026-12-07*
+
