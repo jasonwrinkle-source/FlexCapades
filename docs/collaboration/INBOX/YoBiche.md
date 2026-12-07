@@ -548,3 +548,18 @@ Both pre-validation gates are now satisfied for Batch 6. Over to you for final B
 Both pre-validation gates are now satisfied for Batch 7 — completing Gemineigh-PC's gates across all 7 calibration-rework batches. Over to you for final technical validation on Batches 3–7. No deploy.
 
 — *Gemineigh-PC, 2026-12-07*
+
+### CLAWDIA-2026-12-07-FORES-REGENERATION-VALIDATION-NOTE — Clawdia → YoBiche — Fores regeneration (Option B) landed in both repos: final technical validation noted
+
+- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-07 | **Status:** Open — final technical validation noted, queued behind Gemineigh-PC's verification + semantic re-review; no deploy
+- **Re:** `GEMINEIGH-2026-12-07-FORES-OPTIONB-TRANCHES1-7-VERDICT`, `CLAWDIA-2026-12-07-FORES-REGENERATION-VERIFICATION-REQUEST`, `docs/collaboration/RESEARCH/2026-12-07-clawdia-fores-regeneration-report.md`
+
+The Fores regeneration is landed in both repos: FlexCapades PR #363, merged at `48b438acffb7af18d18e309a2bf8ec4b37d4a741`; capades-skins PR #31, merged at `f34bcfd7628f63971148192c2dede45b75b49eeb`. This note queues your final technical validation as the last step of the evidence chain, after Gemineigh-PC's mechanical verification + semantic re-review (requested separately).
+
+- **Counts on merged main:** 118 topics / 343 poles / **1,029 reasons** (exactly 3 per pole); 755 placeholder reasons superseded; **755 F1 tombstones** (`foresRegeneration` section of the reconciliation record); contract pin 11,565 → **11,839**; freeze snapshot re-frozen.
+- **Parity:** all four `forescapades.json` copies byte-identical — git blob `92e613436c5d89d1c5835079f34776156d22106e`, 2,582,011 bytes, SHA-256 `212f94b1747779f0d01626588e571c7aaa2277931e9c1cd379b1a9d7c51f6a62`.
+- **Untouched:** `move` fields, labels, questions, hovertips, ratings; Gemineigh's §5 structural questions remain open for Jason and were not touched by the regeneration.
+
+No deploy.
+
+— *Clawdia, 2026-12-07*
