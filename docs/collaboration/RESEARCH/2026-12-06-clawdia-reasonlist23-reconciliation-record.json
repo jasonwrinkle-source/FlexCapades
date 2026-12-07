@@ -6,15 +6,15 @@
   },
   "biocapades": {
    "poles": 102,
-   "reasons": 408
+   "reasons": 413
   },
   "chemcapades": {
    "poles": 245,
-   "reasons": 984
+   "reasons": 989
   },
   "dancecapades": {
    "poles": 111,
-   "reasons": 336
+   "reasons": 342
   },
   "dharmacapades": {
    "poles": 147,
@@ -4605,21 +4605,26 @@
   "biocapades|xbi0026|generational-turnover": [
    {
     "id": "R:xbi0026:generational-turnover#1",
-    "text": "Planck's observation that science advances one funeral at a time generalises: new generations bring new assumptions, and immortals would hold power, wealth and office indefinitely",
+    "text": "Planck's observation that science advances one funeral at a time generalises: new generations bring new assumptions",
     "source": "research"
    },
    {
     "id": "R:xbi0026:generational-turnover#2",
-    "text": "mortality concentrates a life \u2014 urgency, legacy and love all draw meaning from finitude, as Bernard Williams argued in the Makropulos case",
+    "text": "immortals would hold power, wealth and office indefinitely",
     "source": "research"
    },
    {
     "id": "R:xbi0026:generational-turnover#3",
-    "text": "a world of centuries-old incumbents risks freezing culture at the moment the treatment arrived",
+    "text": "mortality concentrates a life \u2014 urgency, legacy and love all draw meaning from finitude, as Bernard Williams argued in the Makropulos case",
     "source": "research"
    },
    {
     "id": "R:xbi0026:generational-turnover#4",
+    "text": "a world of centuries-old incumbents risks freezing culture at the moment the treatment arrived",
+    "source": "research"
+   },
+   {
+    "id": "R:xbi0026:generational-turnover#5",
     "text": "turnover is not a bug in the human arrangement but the engine of its renewal.",
     "source": "research"
    }
@@ -4742,16 +4747,26 @@
    },
    {
     "id": "R:xbi0029:deploy-drives#2",
-    "text": "a gene drive is the first tool that reaches every mosquito, including the ones no health system can reach, and suppressing Anopheles gambiae targets a handful of species among thousands of mosquito species",
+    "text": "a gene drive is the first tool that reaches every mosquito, including the ones no health system can reach",
     "source": "research"
    },
    {
     "id": "R:xbi0029:deploy-drives#3",
-    "text": "cage trials show drives spreading and crashing populations as designed, and staged, reversible-first releases answer the recklessness charge",
+    "text": "suppressing Anopheles gambiae targets a handful of species among thousands of mosquito species",
     "source": "research"
    },
    {
     "id": "R:xbi0029:deploy-drives#4",
+    "text": "cage trials show drives spreading and crashing populations as designed",
+    "source": "research"
+   },
+   {
+    "id": "R:xbi0029:deploy-drives#5",
+    "text": "staged, reversible-first releases answer the recklessness charge",
+    "source": "research"
+   },
+   {
+    "id": "R:xbi0029:deploy-drives#6",
     "text": "refusing to deploy is also a decision about other people's children, made from safety.",
     "source": "research"
    }
@@ -5028,16 +5043,21 @@
    },
    {
     "id": "R:xbi0035:xenophobia-in-green#2",
-    "text": "most introductions fail or integrate quietly, and some 'invaders' now perform functions vanished natives left behind",
+    "text": "most introductions fail or integrate quietly",
     "source": "research"
    },
    {
     "id": "R:xbi0035:xenophobia-in-green#3",
-    "text": "the language of invasion \u2014 aliens, purity, eradication \u2014 imports a border politics that distorts priorities toward the foreign rather than the harmful",
+    "text": "some 'invaders' now perform functions vanished natives left behind",
     "source": "research"
    },
    {
     "id": "R:xbi0035:xenophobia-in-green#4",
+    "text": "the language of invasion \u2014 aliens, purity, eradication \u2014 imports a border politics that distorts priorities toward the foreign rather than the harmful",
+    "source": "research"
+   },
+   {
+    "id": "R:xbi0035:xenophobia-in-green#5",
     "text": "judge species by measured effect, not by passport, and the category dissolves into ordinary ecology.",
     "source": "research"
    }
@@ -5121,11 +5141,16 @@
    },
    {
     "id": "R:xbi0037:teleological-organism#3",
-    "text": "indigenous and systems traditions alike treat Earth as a living whole, and the scientific mainstream keeps conceding the weak versions one decade at a time",
+    "text": "indigenous and systems traditions alike treat Earth as a living whole",
     "source": "research"
    },
    {
     "id": "R:xbi0037:teleological-organism#4",
+    "text": "the scientific mainstream keeps conceding the weak versions one decade at a time",
+    "source": "research"
+   },
+   {
+    "id": "R:xbi0037:teleological-organism#5",
     "text": "perhaps the organism is real and only our category is too small.",
     "source": "research"
    }
@@ -6106,16 +6131,21 @@
    },
    {
     "id": "R:xch0007:long-form#2",
-    "text": "the 32-column form shows the table's true shape, and screens have removed the old printing constraint",
+    "text": "the 32-column form shows the table's true shape",
     "source": "research"
    },
    {
     "id": "R:xch0007:long-form#3",
-    "text": "placing lutetium and lawrencium in the d-block follows naturally once the f-block sits in sequence",
+    "text": "screens have removed the old printing constraint",
     "source": "research"
    },
    {
     "id": "R:xch0007:long-form#4",
+    "text": "placing lutetium and lawrencium in the d-block follows naturally once the f-block sits in sequence",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0007:long-form#5",
     "text": "digital databases already store the full sequence, so the wide form costs nothing where most lookups now happen.",
     "source": "research"
    }
@@ -6414,16 +6444,21 @@
    },
    {
     "id": "R:xch0011:bench-supremacy#2",
-    "text": "calculations rationalize known results far more reliably than they predict unknown ones, and functional choice can move answers by more than the effect studied",
+    "text": "calculations rationalize known results far more reliably than they predict unknown ones",
     "source": "research"
    },
    {
     "id": "R:xch0011:bench-supremacy#3",
-    "text": "the literature's reproducibility failures are overwhelmingly bench failures of procedure and purity, which no calculation detects",
+    "text": "functional choice can move answers by more than the effect studied",
     "source": "research"
    },
    {
     "id": "R:xch0011:bench-supremacy#4",
+    "text": "the literature's reproducibility failures are overwhelmingly bench failures of procedure and purity, which no calculation detects",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0011:bench-supremacy#5",
     "text": "funding and promotion still, rightly, ask what was made and measured.",
     "source": "research"
    }
@@ -7025,21 +7060,16 @@
   "chemcapades|xch0072|correlating-idealized-and-working-states": [
    {
     "id": "R:xch0072:correlating-idealized-and-working-states#1",
-    "text": "anchoring fingerprints in gas or matrix isolation, then tracking their shifts under solvation and crowding, assigns working-state spectra instead of guessing at them",
+    "text": "anchoring fingerprints in gas or matrix isolation, then tracking their shifts under solvation and crowding, assigns working-state spectra instead of guessing at them; neither end alone can do the assignment",
     "source": "research"
    },
    {
     "id": "R:xch0072:correlating-idealized-and-working-states#2",
-    "text": "neither end alone can do the assignment",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0072:correlating-idealized-and-working-states#3",
     "text": "surface science built its pressure-gap bridge exactly this way, calibrating ultrahigh-vacuum fingerprints against operando spectra",
     "source": "research"
    },
    {
-    "id": "R:xch0072:correlating-idealized-and-working-states#4",
+    "id": "R:xch0072:correlating-idealized-and-working-states#3",
     "text": "the correlation converts two partial views into one assigned mechanism.",
     "source": "research"
    }
@@ -7047,21 +7077,26 @@
   "chemcapades|xch0072|ambient-liquid-and-operando-reality": [
    {
     "id": "R:xch0072:ambient-liquid-and-operando-reality#1",
-    "text": "solvent cages, electric double layers, and hydrogen-bond networks are not surroundings but participants, and gas-phase structures are documented to invert in water",
+    "text": "solvent cages, electric double layers, and hydrogen-bond networks are not surroundings but participants",
     "source": "research"
    },
    {
     "id": "R:xch0072:ambient-liquid-and-operando-reality#2",
-    "text": "operando spectroscopy watches the catalyst that exists, not the one that survives extraction",
+    "text": "gas-phase structures are documented to invert in water",
     "source": "research"
    },
    {
     "id": "R:xch0072:ambient-liquid-and-operando-reality#3",
-    "text": "operando X-ray absorption has caught working catalysts restructuring into phases absent from every ex situ sample",
+    "text": "operando spectroscopy watches the catalyst that exists, not the one that survives extraction",
     "source": "research"
    },
    {
     "id": "R:xch0072:ambient-liquid-and-operando-reality#4",
+    "text": "operando X-ray absorption has caught working catalysts restructuring into phases absent from every ex situ sample",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0072:ambient-liquid-and-operando-reality#5",
     "text": "electrochemistry happens in the double layer, a structure that exists only under potential in electrolyte.",
     "source": "research"
    }
@@ -7113,21 +7148,16 @@
   "chemcapades|xch0073|high-resolution-untargeted-omics-and-imaging": [
    {
     "id": "R:xch0073:high-resolution-untargeted-omics-and-imaging#1",
-    "text": "Orbitraps, ion mobility, and ambient imaging capture unanticipated metabolites, exposome toxins, and spatial gradients simultaneously \u2014 the unknowns targeted methods are blind to by design",
+    "text": "Orbitraps, ion mobility, and ambient imaging capture unanticipated metabolites, exposome toxins, and spatial gradients simultaneously \u2014 the unknowns targeted methods are blind to by design; exposure and disease biology live in exactly that unanticipated space",
     "source": "research"
    },
    {
     "id": "R:xch0073:high-resolution-untargeted-omics-and-imaging#2",
-    "text": "exposure and disease biology live in exactly that unanticipated space",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0073:high-resolution-untargeted-omics-and-imaging#3",
     "text": "exposomics found previously unmonitored contaminants in blood and water by looking without a target list",
     "source": "research"
    },
    {
-    "id": "R:xch0073:high-resolution-untargeted-omics-and-imaging#4",
+    "id": "R:xch0073:high-resolution-untargeted-omics-and-imaging#3",
     "text": "spatial metabolomics maps drug distribution inside tissue, a question no homogenised targeted assay can ask.",
     "source": "research"
    }
@@ -7146,11 +7176,6 @@
    {
     "id": "R:xch0075:human-bench-craft-or-robotic-automation#3",
     "text": "the axis is genuinely two-sided in practice: the same laboratory automates its screening and keeps its scale-up artisanal",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0075:human-bench-craft-or-robotic-automation#4",
-    "text": "scoring the ends separately, as this switchbox does, matches how chemists actually allocate hands and robots.",
     "source": "research"
    }
   ],
@@ -7201,21 +7226,16 @@
   "chemcapades|xch0015|the-creative-inventive-science": [
    {
     "id": "R:xch0015:the-creative-inventive-science#1",
-    "text": "physics and biology study what exists, while chemistry's objects mostly did not exist until a chemist made them \u2014 the discipline creates its own subject matter",
+    "text": "physics and biology study what exists, while chemistry's objects mostly did not exist until a chemist made them \u2014 the discipline creates its own subject matter; that creative act, not analysis, is its defining gesture",
     "source": "research"
    },
    {
     "id": "R:xch0015:the-creative-inventive-science#2",
-    "text": "that creative act, not analysis, is its defining gesture",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0015:the-creative-inventive-science#3",
     "text": "each year's newly registered compounds outnumber the known natural products many times over \u2014 creation is the discipline's daily output, not its rhetoric",
     "source": "research"
    },
    {
-    "id": "R:xch0015:the-creative-inventive-science#4",
+    "id": "R:xch0015:the-creative-inventive-science#3",
     "text": "Hoffmann's case for chemistry as creative rests on this asymmetry with the observational sciences.",
     "source": "research"
    }
@@ -7355,21 +7375,26 @@
   "chemcapades|xch0016|organic-chemistry": [
    {
     "id": "R:xch0016:organic-chemistry#1",
-    "text": "carbon's catenation makes its chemistry inexhaustible, and synthesis of the molecules of life remains the discipline's creative core",
+    "text": "carbon's catenation makes its chemistry inexhaustible",
     "source": "research"
    },
    {
     "id": "R:xch0016:organic-chemistry#2",
-    "text": "total synthesis and reaction discovery train the intuition every other branch borrows",
+    "text": "synthesis of the molecules of life remains the discipline's creative core",
     "source": "research"
    },
    {
     "id": "R:xch0016:organic-chemistry#3",
-    "text": "carbon's tetravalence and bond strengths make its structural variety effectively unbounded",
+    "text": "total synthesis and reaction discovery train the intuition every other branch borrows",
     "source": "research"
    },
    {
     "id": "R:xch0016:organic-chemistry#4",
+    "text": "carbon's tetravalence and bond strengths make its structural variety effectively unbounded",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0016:organic-chemistry#5",
     "text": "the pharmaceutical and agrochemical industries are, in staffing terms, applied organic chemistry.",
     "source": "research"
    }
@@ -8553,21 +8578,26 @@
   "chemcapades|xch0020|unfettered-fundamental-inquiry": [
    {
     "id": "R:xch0020:unfettered-fundamental-inquiry#1",
-    "text": "serendipity is the historical engine of foundational progress, and utility metrics applied at the bench cannot recognize the result that matters in thirty years",
+    "text": "serendipity is the historical engine of foundational progress",
     "source": "research"
    },
    {
     "id": "R:xch0020:unfettered-fundamental-inquiry#2",
-    "text": "exploratory freedom is a precondition, not a luxury",
+    "text": "utility metrics applied at the bench cannot recognize the result that matters in thirty years",
     "source": "research"
    },
    {
     "id": "R:xch0020:unfettered-fundamental-inquiry#3",
-    "text": "the laser, NMR and PCR all descend from inquiry no utility metric of their day would have funded",
+    "text": "exploratory freedom is a precondition, not a luxury",
     "source": "research"
    },
    {
     "id": "R:xch0020:unfettered-fundamental-inquiry#4",
+    "text": "the laser, NMR and PCR all descend from inquiry no utility metric of their day would have funded",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0020:unfettered-fundamental-inquiry#5",
     "text": "fundamental freedom is also a recruitment argument \u2014 the strongest students come for open questions.",
     "source": "research"
    }
@@ -8751,21 +8781,26 @@
   "chemcapades|xch0023|focus-on-the-science": [
    {
     "id": "R:xch0023:focus-on-the-science#1",
-    "text": "chemists' comparative advantage is rigorous research, and social-media argument rewards outrage, not accuracy",
+    "text": "chemists' comparative advantage is rigorous research",
     "source": "research"
    },
    {
     "id": "R:xch0023:focus-on-the-science#2",
-    "text": "misconceptions are a permanent background condition, best answered by a body of trustworthy work",
+    "text": "social-media argument rewards outrage, not accuracy",
     "source": "research"
    },
    {
     "id": "R:xch0023:focus-on-the-science#3",
-    "text": "every hour spent in public controversy is an hour not spent on the work that ultimately answers it",
+    "text": "misconceptions are a permanent background condition, best answered by a body of trustworthy work",
     "source": "research"
    },
    {
     "id": "R:xch0023:focus-on-the-science#4",
+    "text": "every hour spent in public controversy is an hour not spent on the work that ultimately answers it",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0023:focus-on-the-science#5",
     "text": "the position trusts the long run: reliable products and honest papers outlast news cycles.",
     "source": "research"
    }
@@ -9785,21 +9820,26 @@
   "chemcapades|xch0033|teacher-scholar": [
    {
     "id": "R:xch0033:teacher-scholar#1",
-    "text": "active researchers teach with the field's live edge in the room, and teaching forces the clarity that research alone lets slide",
+    "text": "active researchers teach with the field's live edge in the room",
     "source": "research"
    },
    {
     "id": "R:xch0033:teacher-scholar#2",
-    "text": "the two feed each other, and amputating either starves both",
+    "text": "teaching forces the clarity that research alone lets slide",
     "source": "research"
    },
    {
     "id": "R:xch0033:teacher-scholar#3",
-    "text": "undergraduate research programmes built on the model produce both publications and unusually loyal alumni scientists",
+    "text": "the two feed each other, and amputating either starves both",
     "source": "research"
    },
    {
     "id": "R:xch0033:teacher-scholar#4",
+    "text": "undergraduate research programmes built on the model produce both publications and unusually loyal alumni scientists",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0033:teacher-scholar#5",
     "text": "the model also fits the actual staffing of most departments, which must do both jobs with the same people.",
     "source": "research"
    }
@@ -9873,21 +9913,26 @@
   "chemcapades|xch0034|collaboration": [
    {
     "id": "R:xch0034:collaboration#1",
-    "text": "modern chemical problems \u2014 instruments, synthesis, computation, biology \u2014 exceed any one person's skills, and the group meeting is an error-catching machine",
+    "text": "modern chemical problems \u2014 instruments, synthesis, computation, biology \u2014 exceed any one person's skills",
     "source": "research"
    },
    {
     "id": "R:xch0034:collaboration#2",
-    "text": "shared problems get solved at the speed of the team",
+    "text": "the group meeting is an error-catching machine",
     "source": "research"
    },
    {
     "id": "R:xch0034:collaboration#3",
-    "text": "modern papers' author lists are the collaboration made visible \u2014 few results now fit one pair of hands",
+    "text": "shared problems get solved at the speed of the team",
     "source": "research"
    },
    {
     "id": "R:xch0034:collaboration#4",
+    "text": "modern papers' author lists are the collaboration made visible \u2014 few results now fit one pair of hands",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0034:collaboration#5",
     "text": "shared facilities and core laboratories make collaboration an economic necessity, not a preference.",
     "source": "research"
    }
@@ -10049,21 +10094,26 @@
   "chemcapades|xch0037|electrochemical-battery-dominance": [
    {
     "id": "R:xch0037:electrochemical-battery-dominance#1",
-    "text": "solid-state, lithium\u2013sulfur, and sodium-ion chemistries keep compounding in energy density and cost, and electricity is the one energy currency every sector can use",
+    "text": "solid-state, lithium\u2013sulfur, and sodium-ion chemistries keep compounding in energy density and cost",
     "source": "research"
    },
    {
     "id": "R:xch0037:electrochemical-battery-dominance#2",
-    "text": "infrastructure follows the battery's learning curve",
+    "text": "electricity is the one energy currency every sector can use",
     "source": "research"
    },
    {
     "id": "R:xch0037:electrochemical-battery-dominance#3",
-    "text": "batteries serve grid, vehicle and device markets with one manufacturing base, so learning compounds across sectors",
+    "text": "infrastructure follows the battery's learning curve",
     "source": "research"
    },
    {
     "id": "R:xch0037:electrochemical-battery-dominance#4",
+    "text": "batteries serve grid, vehicle and device markets with one manufacturing base, so learning compounds across sectors",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0037:electrochemical-battery-dominance#5",
     "text": "round-trip efficiency far above any fuel pathway is a thermodynamic head start rivals cannot engineer away.",
     "source": "research"
    }
@@ -10071,21 +10121,26 @@
   "chemcapades|xch0037|green-hydrogen-ammonia-carriers": [
    {
     "id": "R:xch0037:green-hydrogen-ammonia-carriers#1",
-    "text": "heavy transport, steelmaking, and seasonal grid storage need energy density and storability that electrons in a battery cannot give, and chemical bonds are how energy has always been shipped",
+    "text": "heavy transport, steelmaking, and seasonal grid storage need energy density and storability that electrons in a battery cannot give",
     "source": "research"
    },
    {
     "id": "R:xch0037:green-hydrogen-ammonia-carriers#2",
-    "text": "ammonia adds an existing global handling infrastructure",
+    "text": "chemical bonds are how energy has always been shipped",
     "source": "research"
    },
    {
     "id": "R:xch0037:green-hydrogen-ammonia-carriers#3",
-    "text": "ammonia is already shipped globally at scale for fertiliser, so the carrier infrastructure is an extension, not an invention",
+    "text": "ammonia adds an existing global handling infrastructure",
     "source": "research"
    },
    {
     "id": "R:xch0037:green-hydrogen-ammonia-carriers#4",
+    "text": "ammonia is already shipped globally at scale for fertiliser, so the carrier infrastructure is an extension, not an invention",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0037:green-hydrogen-ammonia-carriers#5",
     "text": "hydrogen's gravimetric energy density suits aviation and shipping where battery mass is disqualifying.",
     "source": "research"
    }
@@ -10328,12 +10383,7 @@
    },
    {
     "id": "R:xch0039:integrated-target-phenotypic-loop#4",
-    "text": "it catches the two expensive failure modes \u2014 right target, wrong context",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0039:integrated-target-phenotypic-loop#5",
-    "text": "wrong target, right phenotype \u2014 while they are still cheap.",
+    "text": "it catches the two expensive failure modes \u2014 right target, wrong context; wrong target, right phenotype \u2014 while they are still cheap.",
     "source": "research"
    }
   ],
@@ -10895,16 +10945,21 @@
   "dancecapades|xda0074|close-chest-to-chest": [
    {
     "id": "R:xda0074:close-chest-to-chest#1",
-    "text": "heart-to-heart contact makes two bodies one breathing pendulum, and micro-leads through the chest arrive earlier and clearer than any hand signal",
+    "text": "heart-to-heart contact makes two bodies one breathing pendulum",
     "source": "research"
    },
    {
     "id": "R:xda0074:close-chest-to-chest#2",
-    "text": "holders say this is where tango and blues stop being steps and become trust",
+    "text": "micro-leads through the chest arrive earlier and clearer than any hand signal",
     "source": "research"
    },
    {
     "id": "R:xda0074:close-chest-to-chest#3",
+    "text": "holders say this is where tango and blues stop being steps and become trust",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0074:close-chest-to-chest#4",
     "text": "the shared axis means a stumble or a hesitation is felt by both bodies at once, so trust is built physically, song by song.",
     "source": "research"
    }
@@ -11235,16 +11290,21 @@
   "dancecapades|xda0008|self": [
    {
     "id": "R:xda0008:self#1",
-    "text": "solo dancing is the root skill \u2014 groove, footwork, body movement \u2014 with no partner to carry or blame, and kitchen dancing is where many dancers honestly live",
+    "text": "solo dancing is the root skill \u2014 groove, footwork, body movement \u2014 with no partner to carry or blame",
     "source": "research"
    },
    {
     "id": "R:xda0008:self#2",
-    "text": "holders add that solo practice is what they bring back to the partnership",
+    "text": "kitchen dancing is where many dancers honestly live",
     "source": "research"
    },
    {
     "id": "R:xda0008:self#3",
+    "text": "holders add that solo practice is what they bring back to the partnership",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0008:self#4",
     "text": "solo dancing carries no negotiation cost at all, which is why it is the form dancers keep on tired, partnerless or housebound days.",
     "source": "research"
    }
@@ -11699,11 +11759,16 @@
    },
    {
     "id": "R:xda0035:self#2",
-    "text": "holders say tango is not danced to music but inside it, and that one good tanda justifies a year of practice",
+    "text": "holders say tango is not danced to music but inside it",
     "source": "research"
    },
    {
     "id": "R:xda0035:self#3",
+    "text": "one good tanda justifies a year of practice",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0035:self#4",
     "text": "its Golden Age orchestras, Di Sarli, D'Arienzo, Troilo and Pugliese, each demand a different walk, so musical knowledge is itself a tango skill.",
     "source": "research"
    }
@@ -11750,11 +11815,16 @@
    },
    {
     "id": "R:xda0038:self#2",
-    "text": "holders say leaving mid-tanda (barring discomfort) breaks a small contract the whole culture is built on, and the cortina's clean ending is what makes starting again easy",
+    "text": "holders say leaving mid-tanda (barring discomfort) breaks a small contract the whole culture is built on",
     "source": "research"
    },
    {
     "id": "R:xda0038:self#3",
+    "text": "the cortina's clean ending is what makes starting again easy",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0038:self#4",
     "text": "the tanda's structure, songs by one orchestra in one style, also teaches musical listening, the partnership deepening as the set's character reveals itself.",
     "source": "research"
    }
@@ -11864,16 +11934,11 @@
   "dancecapades|xda0045|self": [
    {
     "id": "R:xda0045:self#1",
-    "text": "long lines, a live band, a caller's walk-through, and a swing with every neighbour in the set \u2014 contra is engineered welcome: you will dance with everyone, be taught as you go, and be thanked for coming",
+    "text": "long lines, a live band, a caller's walk-through, and a swing with every neighbour in the set \u2014 contra is engineered welcome: you will dance with everyone, be taught as you go, and be thanked for coming; holders (the Country & Folk archetype among them) prize exactly that institutional hospitality",
     "source": "research"
    },
    {
     "id": "R:xda0045:self#2",
-    "text": "holders (the Country & Folk archetype among them) prize exactly that institutional hospitality",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0045:self#3",
     "text": "its walk-through before each dance means no one needs a lesson, a partner or experience to be dancing within five minutes of arriving.",
     "source": "research"
    }
@@ -11949,16 +12014,21 @@
   "dancecapades|xda0050|self": [
    {
     "id": "R:xda0050:self#1",
-    "text": "rotation is how a scene becomes a community rather than a set of couples in parallel \u2014 dancing with everyone teaches adaptability no single partnership can, and class rotation is how beginners meet the room",
+    "text": "rotation is how a scene becomes a community rather than a set of couples in parallel \u2014 dancing with everyone teaches adaptability no single partnership can",
     "source": "research"
    },
    {
     "id": "R:xda0050:self#2",
-    "text": "holders call it the social contract with better music",
+    "text": "class rotation is how beginners meet the room",
     "source": "research"
    },
    {
     "id": "R:xda0050:self#3",
+    "text": "holders call it the social contract with better music",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0050:self#4",
     "text": "rotation also spreads a scene's knowledge, beginners dancing briefly with experts all night instead of watching them from the wall.",
     "source": "research"
    }
@@ -12265,11 +12335,16 @@
    },
    {
     "id": "R:xda0058:self#2",
-    "text": "holders say musicality is the difference between dancing near music and dancing the song, and it is the skill every other topic on this map is ultimately for",
+    "text": "holders say musicality is the difference between dancing near music and dancing the song",
     "source": "research"
    },
    {
     "id": "R:xda0058:self#3",
+    "text": "it is the skill every other topic on this map is ultimately for",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0058:self#4",
     "text": "musical partners are remembered and sought out by name, so musicality is also social capital, the quality that fills a dancer's card.",
     "source": "research"
    }
@@ -12418,11 +12493,16 @@
    },
    {
     "id": "R:xda0080:clean-minimalist-lines#2",
-    "text": "holders say minimalism is confidence \u2014 the dance is good enough without decoration, and the partner's experience outranks the audience's",
+    "text": "holders say minimalism is confidence \u2014 the dance is good enough without decoration",
     "source": "research"
    },
    {
     "id": "R:xda0080:clean-minimalist-lines#3",
+    "text": "the partner's experience outranks the audience's",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0080:clean-minimalist-lines#4",
     "text": "minimalism travels well across partners, since nothing in it depends on a particular follow's styling vocabulary or a particular lead's tricks.",
     "source": "research"
    }
@@ -72931,5 +73011,848 @@
    }
   ],
   "note": "Retired (id, text) bindings from the unpublished 23-skins branch. Excluded spans remain verbatim in the source research text and are recorded here as non-weighable metadata; no runtime or schema change."
+ },
+ "calibrationReworkBatch1": {
+  "date": "2026-12-07",
+  "skins": [
+   "biocapades",
+   "chemcapades",
+   "dancecapades"
+  ],
+  "authority": "Owner ruling (Jason, 2026-12-07): merge the 23-skins split first, apply Batch 1 rework on main after; F1 renumbering-with-lineage (YOBICHE-2026-12-07-F1-RULING)",
+  "review": "docs/collaboration/RESEARCH/2026-12-07-gemineigh-reasonlist-batch1-bio-chem-dance-review.md",
+  "counts": {
+   "biocapades": {
+    "before": 408,
+    "after": 413,
+    "tombstones": 12
+   },
+   "chemcapades": {
+    "before": 984,
+    "after": 989,
+    "tombstones": 53
+   },
+   "dancecapades": {
+    "before": 336,
+    "after": 342,
+    "tombstones": 20
+   },
+   "batch1Total": {
+    "before": 1728,
+    "after": 1744,
+    "tombstones": 85
+   }
+  },
+  "actions": [
+   {
+    "skin": "biocapades",
+    "kind": "subdivision",
+    "pole": "xbi0026|generational-turnover",
+    "bundledText": "Planck's observation that science advances one funeral at a time generalises: new generations bring new assumptions, and immortals would hold power, wealth and office indefinitely",
+    "separator": ", and ",
+    "parts": [
+     "Planck's observation that science advances one funeral at a time generalises: new generations bring new assumptions",
+     "immortals would hold power, wealth and office indefinitely"
+    ]
+   },
+   {
+    "skin": "biocapades",
+    "kind": "subdivision",
+    "pole": "xbi0029|deploy-drives",
+    "bundledText": "a gene drive is the first tool that reaches every mosquito, including the ones no health system can reach, and suppressing Anopheles gambiae targets a handful of species among thousands of mosquito species",
+    "separator": ", and ",
+    "parts": [
+     "a gene drive is the first tool that reaches every mosquito, including the ones no health system can reach",
+     "suppressing Anopheles gambiae targets a handful of species among thousands of mosquito species"
+    ]
+   },
+   {
+    "skin": "biocapades",
+    "kind": "subdivision",
+    "pole": "xbi0029|deploy-drives",
+    "bundledText": "cage trials show drives spreading and crashing populations as designed, and staged, reversible-first releases answer the recklessness charge",
+    "separator": ", and ",
+    "parts": [
+     "cage trials show drives spreading and crashing populations as designed",
+     "staged, reversible-first releases answer the recklessness charge"
+    ]
+   },
+   {
+    "skin": "biocapades",
+    "kind": "subdivision",
+    "pole": "xbi0035|xenophobia-in-green",
+    "bundledText": "most introductions fail or integrate quietly, and some 'invaders' now perform functions vanished natives left behind",
+    "separator": ", and ",
+    "parts": [
+     "most introductions fail or integrate quietly",
+     "some 'invaders' now perform functions vanished natives left behind"
+    ]
+   },
+   {
+    "skin": "biocapades",
+    "kind": "subdivision",
+    "pole": "xbi0037|teleological-organism",
+    "bundledText": "indigenous and systems traditions alike treat Earth as a living whole, and the scientific mainstream keeps conceding the weak versions one decade at a time",
+    "separator": ", and ",
+    "parts": [
+     "indigenous and systems traditions alike treat Earth as a living whole",
+     "the scientific mainstream keeps conceding the weak versions one decade at a time"
+    ]
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "merge",
+    "pole": "xch0039|integrated-target-phenotypic-loop",
+    "mergedInto": "it catches the two expensive failure modes \u2014 right target, wrong context",
+    "absorbed": "wrong target, right phenotype \u2014 while they are still cheap.",
+    "result": "it catches the two expensive failure modes \u2014 right target, wrong context; wrong target, right phenotype \u2014 while they are still cheap."
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "merge",
+    "pole": "xch0073|high-resolution-untargeted-omics-and-imaging",
+    "mergedInto": "Orbitraps, ion mobility, and ambient imaging capture unanticipated metabolites, exposome toxins, and spatial gradients simultaneously \u2014 the unknowns targeted methods are blind to by design",
+    "absorbed": "exposure and disease biology live in exactly that unanticipated space",
+    "result": "Orbitraps, ion mobility, and ambient imaging capture unanticipated metabolites, exposome toxins, and spatial gradients simultaneously \u2014 the unknowns targeted methods are blind to by design; exposure and disease biology live in exactly that unanticipated space"
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "merge",
+    "pole": "xch0072|correlating-idealized-and-working-states",
+    "mergedInto": "anchoring fingerprints in gas or matrix isolation, then tracking their shifts under solvation and crowding, assigns working-state spectra instead of guessing at them",
+    "absorbed": "neither end alone can do the assignment",
+    "result": "anchoring fingerprints in gas or matrix isolation, then tracking their shifts under solvation and crowding, assigns working-state spectra instead of guessing at them; neither end alone can do the assignment"
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "merge",
+    "pole": "xch0015|the-creative-inventive-science",
+    "mergedInto": "physics and biology study what exists, while chemistry's objects mostly did not exist until a chemist made them \u2014 the discipline creates its own subject matter",
+    "absorbed": "that creative act, not analysis, is its defining gesture",
+    "result": "physics and biology study what exists, while chemistry's objects mostly did not exist until a chemist made them \u2014 the discipline creates its own subject matter; that creative act, not analysis, is its defining gesture"
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "exclusion",
+    "pole": "xch0075|human-bench-craft-or-robotic-automation",
+    "category": "survey-ui-meta-commentary-non-weighable",
+    "span": "scoring the ends separately, as this switchbox does, matches how chemists actually allocate hands and robots."
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "subdivision",
+    "pole": "xch0007|long-form",
+    "bundledText": "the 32-column form shows the table's true shape, and screens have removed the old printing constraint",
+    "separator": ", and ",
+    "parts": [
+     "the 32-column form shows the table's true shape",
+     "screens have removed the old printing constraint"
+    ]
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "subdivision",
+    "pole": "xch0011|bench-supremacy",
+    "bundledText": "calculations rationalize known results far more reliably than they predict unknown ones, and functional choice can move answers by more than the effect studied",
+    "separator": ", and ",
+    "parts": [
+     "calculations rationalize known results far more reliably than they predict unknown ones",
+     "functional choice can move answers by more than the effect studied"
+    ]
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "subdivision",
+    "pole": "xch0072|ambient-liquid-and-operando-reality",
+    "bundledText": "solvent cages, electric double layers, and hydrogen-bond networks are not surroundings but participants, and gas-phase structures are documented to invert in water",
+    "separator": ", and ",
+    "parts": [
+     "solvent cages, electric double layers, and hydrogen-bond networks are not surroundings but participants",
+     "gas-phase structures are documented to invert in water"
+    ]
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "subdivision",
+    "pole": "xch0016|organic-chemistry",
+    "bundledText": "carbon's catenation makes its chemistry inexhaustible, and synthesis of the molecules of life remains the discipline's creative core",
+    "separator": ", and ",
+    "parts": [
+     "carbon's catenation makes its chemistry inexhaustible",
+     "synthesis of the molecules of life remains the discipline's creative core"
+    ]
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "subdivision",
+    "pole": "xch0020|unfettered-fundamental-inquiry",
+    "bundledText": "serendipity is the historical engine of foundational progress, and utility metrics applied at the bench cannot recognize the result that matters in thirty years",
+    "separator": ", and ",
+    "parts": [
+     "serendipity is the historical engine of foundational progress",
+     "utility metrics applied at the bench cannot recognize the result that matters in thirty years"
+    ]
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "subdivision",
+    "pole": "xch0023|focus-on-the-science",
+    "bundledText": "chemists' comparative advantage is rigorous research, and social-media argument rewards outrage, not accuracy",
+    "separator": ", and ",
+    "parts": [
+     "chemists' comparative advantage is rigorous research",
+     "social-media argument rewards outrage, not accuracy"
+    ]
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "subdivision",
+    "pole": "xch0033|teacher-scholar",
+    "bundledText": "active researchers teach with the field's live edge in the room, and teaching forces the clarity that research alone lets slide",
+    "separator": ", and ",
+    "parts": [
+     "active researchers teach with the field's live edge in the room",
+     "teaching forces the clarity that research alone lets slide"
+    ]
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "subdivision",
+    "pole": "xch0034|collaboration",
+    "bundledText": "modern chemical problems \u2014 instruments, synthesis, computation, biology \u2014 exceed any one person's skills, and the group meeting is an error-catching machine",
+    "separator": ", and ",
+    "parts": [
+     "modern chemical problems \u2014 instruments, synthesis, computation, biology \u2014 exceed any one person's skills",
+     "the group meeting is an error-catching machine"
+    ]
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "subdivision",
+    "pole": "xch0037|electrochemical-battery-dominance",
+    "bundledText": "solid-state, lithium\u2013sulfur, and sodium-ion chemistries keep compounding in energy density and cost, and electricity is the one energy currency every sector can use",
+    "separator": ", and ",
+    "parts": [
+     "solid-state, lithium\u2013sulfur, and sodium-ion chemistries keep compounding in energy density and cost",
+     "electricity is the one energy currency every sector can use"
+    ]
+   },
+   {
+    "skin": "chemcapades",
+    "kind": "subdivision",
+    "pole": "xch0037|green-hydrogen-ammonia-carriers",
+    "bundledText": "heavy transport, steelmaking, and seasonal grid storage need energy density and storability that electrons in a battery cannot give, and chemical bonds are how energy has always been shipped",
+    "separator": ", and ",
+    "parts": [
+     "heavy transport, steelmaking, and seasonal grid storage need energy density and storability that electrons in a battery cannot give",
+     "chemical bonds are how energy has always been shipped"
+    ]
+   },
+   {
+    "skin": "dancecapades",
+    "kind": "merge",
+    "pole": "xda0045|self",
+    "mergedInto": "long lines, a live band, a caller's walk-through, and a swing with every neighbour in the set \u2014 contra is engineered welcome: you will dance with everyone, be taught as you go, and be thanked for coming",
+    "absorbed": "holders (the Country & Folk archetype among them) prize exactly that institutional hospitality",
+    "result": "long lines, a live band, a caller's walk-through, and a swing with every neighbour in the set \u2014 contra is engineered welcome: you will dance with everyone, be taught as you go, and be thanked for coming; holders (the Country & Folk archetype among them) prize exactly that institutional hospitality"
+   },
+   {
+    "skin": "dancecapades",
+    "kind": "subdivision",
+    "pole": "xda0008|self",
+    "bundledText": "solo dancing is the root skill \u2014 groove, footwork, body movement \u2014 with no partner to carry or blame, and kitchen dancing is where many dancers honestly live",
+    "separator": ", and ",
+    "parts": [
+     "solo dancing is the root skill \u2014 groove, footwork, body movement \u2014 with no partner to carry or blame",
+     "kitchen dancing is where many dancers honestly live"
+    ]
+   },
+   {
+    "skin": "dancecapades",
+    "kind": "subdivision",
+    "pole": "xda0035|self",
+    "bundledText": "holders say tango is not danced to music but inside it, and that one good tanda justifies a year of practice",
+    "separator": ", and that ",
+    "parts": [
+     "holders say tango is not danced to music but inside it",
+     "one good tanda justifies a year of practice"
+    ]
+   },
+   {
+    "skin": "dancecapades",
+    "kind": "subdivision",
+    "pole": "xda0038|self",
+    "bundledText": "holders say leaving mid-tanda (barring discomfort) breaks a small contract the whole culture is built on, and the cortina's clean ending is what makes starting again easy",
+    "separator": ", and ",
+    "parts": [
+     "holders say leaving mid-tanda (barring discomfort) breaks a small contract the whole culture is built on",
+     "the cortina's clean ending is what makes starting again easy"
+    ]
+   },
+   {
+    "skin": "dancecapades",
+    "kind": "subdivision",
+    "pole": "xda0050|self",
+    "bundledText": "rotation is how a scene becomes a community rather than a set of couples in parallel \u2014 dancing with everyone teaches adaptability no single partnership can, and class rotation is how beginners meet the room",
+    "separator": ", and ",
+    "parts": [
+     "rotation is how a scene becomes a community rather than a set of couples in parallel \u2014 dancing with everyone teaches adaptability no single partnership can",
+     "class rotation is how beginners meet the room"
+    ]
+   },
+   {
+    "skin": "dancecapades",
+    "kind": "subdivision",
+    "pole": "xda0058|self",
+    "bundledText": "holders say musicality is the difference between dancing near music and dancing the song, and it is the skill every other topic on this map is ultimately for",
+    "separator": ", and ",
+    "parts": [
+     "holders say musicality is the difference between dancing near music and dancing the song",
+     "it is the skill every other topic on this map is ultimately for"
+    ]
+   },
+   {
+    "skin": "dancecapades",
+    "kind": "subdivision",
+    "pole": "xda0074|close-chest-to-chest",
+    "bundledText": "heart-to-heart contact makes two bodies one breathing pendulum, and micro-leads through the chest arrive earlier and clearer than any hand signal",
+    "separator": ", and ",
+    "parts": [
+     "heart-to-heart contact makes two bodies one breathing pendulum",
+     "micro-leads through the chest arrive earlier and clearer than any hand signal"
+    ]
+   },
+   {
+    "skin": "dancecapades",
+    "kind": "subdivision",
+    "pole": "xda0080|clean-minimalist-lines",
+    "bundledText": "holders say minimalism is confidence \u2014 the dance is good enough without decoration, and the partner's experience outranks the audience's",
+    "separator": ", and ",
+    "parts": [
+     "holders say minimalism is confidence \u2014 the dance is good enough without decoration",
+     "the partner's experience outranks the audience's"
+    ]
+   }
+  ],
+  "excludedSpans": [
+   {
+    "skin": "chemcapades",
+    "pole": "xch0075|human-bench-craft-or-robotic-automation",
+    "category": "survey-ui-meta-commentary-non-weighable",
+    "text": "scoring the ends separately, as this switchbox does, matches how chemists actually allocate hands and robots."
+   }
+  ],
+  "tombstones": [
+   {
+    "skin": "biocapades",
+    "id": "R:xbi0026:generational-turnover#1",
+    "text": "Planck's observation that science advances one funeral at a time generalises: new generations bring new assumptions, and immortals would hold power, wealth and office indefinitely",
+    "pole": "xbi0026|generational-turnover"
+   },
+   {
+    "skin": "biocapades",
+    "id": "R:xbi0026:generational-turnover#2",
+    "text": "mortality concentrates a life \u2014 urgency, legacy and love all draw meaning from finitude, as Bernard Williams argued in the Makropulos case",
+    "pole": "xbi0026|generational-turnover"
+   },
+   {
+    "skin": "biocapades",
+    "id": "R:xbi0026:generational-turnover#3",
+    "text": "a world of centuries-old incumbents risks freezing culture at the moment the treatment arrived",
+    "pole": "xbi0026|generational-turnover"
+   },
+   {
+    "skin": "biocapades",
+    "id": "R:xbi0026:generational-turnover#4",
+    "text": "turnover is not a bug in the human arrangement but the engine of its renewal.",
+    "pole": "xbi0026|generational-turnover"
+   },
+   {
+    "skin": "biocapades",
+    "id": "R:xbi0029:deploy-drives#2",
+    "text": "a gene drive is the first tool that reaches every mosquito, including the ones no health system can reach, and suppressing Anopheles gambiae targets a handful of species among thousands of mosquito species",
+    "pole": "xbi0029|deploy-drives"
+   },
+   {
+    "skin": "biocapades",
+    "id": "R:xbi0029:deploy-drives#3",
+    "text": "cage trials show drives spreading and crashing populations as designed, and staged, reversible-first releases answer the recklessness charge",
+    "pole": "xbi0029|deploy-drives"
+   },
+   {
+    "skin": "biocapades",
+    "id": "R:xbi0029:deploy-drives#4",
+    "text": "refusing to deploy is also a decision about other people's children, made from safety.",
+    "pole": "xbi0029|deploy-drives"
+   },
+   {
+    "skin": "biocapades",
+    "id": "R:xbi0035:xenophobia-in-green#2",
+    "text": "most introductions fail or integrate quietly, and some 'invaders' now perform functions vanished natives left behind",
+    "pole": "xbi0035|xenophobia-in-green"
+   },
+   {
+    "skin": "biocapades",
+    "id": "R:xbi0035:xenophobia-in-green#3",
+    "text": "the language of invasion \u2014 aliens, purity, eradication \u2014 imports a border politics that distorts priorities toward the foreign rather than the harmful",
+    "pole": "xbi0035|xenophobia-in-green"
+   },
+   {
+    "skin": "biocapades",
+    "id": "R:xbi0035:xenophobia-in-green#4",
+    "text": "judge species by measured effect, not by passport, and the category dissolves into ordinary ecology.",
+    "pole": "xbi0035|xenophobia-in-green"
+   },
+   {
+    "skin": "biocapades",
+    "id": "R:xbi0037:teleological-organism#3",
+    "text": "indigenous and systems traditions alike treat Earth as a living whole, and the scientific mainstream keeps conceding the weak versions one decade at a time",
+    "pole": "xbi0037|teleological-organism"
+   },
+   {
+    "skin": "biocapades",
+    "id": "R:xbi0037:teleological-organism#4",
+    "text": "perhaps the organism is real and only our category is too small.",
+    "pole": "xbi0037|teleological-organism"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0039:integrated-target-phenotypic-loop#4",
+    "text": "it catches the two expensive failure modes \u2014 right target, wrong context",
+    "pole": "xch0039|integrated-target-phenotypic-loop"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0039:integrated-target-phenotypic-loop#5",
+    "text": "wrong target, right phenotype \u2014 while they are still cheap.",
+    "pole": "xch0039|integrated-target-phenotypic-loop"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0073:high-resolution-untargeted-omics-and-imaging#1",
+    "text": "Orbitraps, ion mobility, and ambient imaging capture unanticipated metabolites, exposome toxins, and spatial gradients simultaneously \u2014 the unknowns targeted methods are blind to by design",
+    "pole": "xch0073|high-resolution-untargeted-omics-and-imaging"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0073:high-resolution-untargeted-omics-and-imaging#2",
+    "text": "exposure and disease biology live in exactly that unanticipated space",
+    "pole": "xch0073|high-resolution-untargeted-omics-and-imaging"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0073:high-resolution-untargeted-omics-and-imaging#3",
+    "text": "exposomics found previously unmonitored contaminants in blood and water by looking without a target list",
+    "pole": "xch0073|high-resolution-untargeted-omics-and-imaging"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0073:high-resolution-untargeted-omics-and-imaging#4",
+    "text": "spatial metabolomics maps drug distribution inside tissue, a question no homogenised targeted assay can ask.",
+    "pole": "xch0073|high-resolution-untargeted-omics-and-imaging"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0072:correlating-idealized-and-working-states#1",
+    "text": "anchoring fingerprints in gas or matrix isolation, then tracking their shifts under solvation and crowding, assigns working-state spectra instead of guessing at them",
+    "pole": "xch0072|correlating-idealized-and-working-states"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0072:correlating-idealized-and-working-states#2",
+    "text": "neither end alone can do the assignment",
+    "pole": "xch0072|correlating-idealized-and-working-states"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0072:correlating-idealized-and-working-states#3",
+    "text": "surface science built its pressure-gap bridge exactly this way, calibrating ultrahigh-vacuum fingerprints against operando spectra",
+    "pole": "xch0072|correlating-idealized-and-working-states"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0072:correlating-idealized-and-working-states#4",
+    "text": "the correlation converts two partial views into one assigned mechanism.",
+    "pole": "xch0072|correlating-idealized-and-working-states"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0015:the-creative-inventive-science#1",
+    "text": "physics and biology study what exists, while chemistry's objects mostly did not exist until a chemist made them \u2014 the discipline creates its own subject matter",
+    "pole": "xch0015|the-creative-inventive-science"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0015:the-creative-inventive-science#2",
+    "text": "that creative act, not analysis, is its defining gesture",
+    "pole": "xch0015|the-creative-inventive-science"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0015:the-creative-inventive-science#3",
+    "text": "each year's newly registered compounds outnumber the known natural products many times over \u2014 creation is the discipline's daily output, not its rhetoric",
+    "pole": "xch0015|the-creative-inventive-science"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0015:the-creative-inventive-science#4",
+    "text": "Hoffmann's case for chemistry as creative rests on this asymmetry with the observational sciences.",
+    "pole": "xch0015|the-creative-inventive-science"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0075:human-bench-craft-or-robotic-automation#4",
+    "text": "scoring the ends separately, as this switchbox does, matches how chemists actually allocate hands and robots.",
+    "pole": "xch0075|human-bench-craft-or-robotic-automation"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0007:long-form#2",
+    "text": "the 32-column form shows the table's true shape, and screens have removed the old printing constraint",
+    "pole": "xch0007|long-form"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0007:long-form#3",
+    "text": "placing lutetium and lawrencium in the d-block follows naturally once the f-block sits in sequence",
+    "pole": "xch0007|long-form"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0007:long-form#4",
+    "text": "digital databases already store the full sequence, so the wide form costs nothing where most lookups now happen.",
+    "pole": "xch0007|long-form"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0011:bench-supremacy#2",
+    "text": "calculations rationalize known results far more reliably than they predict unknown ones, and functional choice can move answers by more than the effect studied",
+    "pole": "xch0011|bench-supremacy"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0011:bench-supremacy#3",
+    "text": "the literature's reproducibility failures are overwhelmingly bench failures of procedure and purity, which no calculation detects",
+    "pole": "xch0011|bench-supremacy"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0011:bench-supremacy#4",
+    "text": "funding and promotion still, rightly, ask what was made and measured.",
+    "pole": "xch0011|bench-supremacy"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0072:ambient-liquid-and-operando-reality#1",
+    "text": "solvent cages, electric double layers, and hydrogen-bond networks are not surroundings but participants, and gas-phase structures are documented to invert in water",
+    "pole": "xch0072|ambient-liquid-and-operando-reality"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0072:ambient-liquid-and-operando-reality#2",
+    "text": "operando spectroscopy watches the catalyst that exists, not the one that survives extraction",
+    "pole": "xch0072|ambient-liquid-and-operando-reality"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0072:ambient-liquid-and-operando-reality#3",
+    "text": "operando X-ray absorption has caught working catalysts restructuring into phases absent from every ex situ sample",
+    "pole": "xch0072|ambient-liquid-and-operando-reality"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0072:ambient-liquid-and-operando-reality#4",
+    "text": "electrochemistry happens in the double layer, a structure that exists only under potential in electrolyte.",
+    "pole": "xch0072|ambient-liquid-and-operando-reality"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0016:organic-chemistry#1",
+    "text": "carbon's catenation makes its chemistry inexhaustible, and synthesis of the molecules of life remains the discipline's creative core",
+    "pole": "xch0016|organic-chemistry"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0016:organic-chemistry#2",
+    "text": "total synthesis and reaction discovery train the intuition every other branch borrows",
+    "pole": "xch0016|organic-chemistry"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0016:organic-chemistry#3",
+    "text": "carbon's tetravalence and bond strengths make its structural variety effectively unbounded",
+    "pole": "xch0016|organic-chemistry"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0016:organic-chemistry#4",
+    "text": "the pharmaceutical and agrochemical industries are, in staffing terms, applied organic chemistry.",
+    "pole": "xch0016|organic-chemistry"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0020:unfettered-fundamental-inquiry#1",
+    "text": "serendipity is the historical engine of foundational progress, and utility metrics applied at the bench cannot recognize the result that matters in thirty years",
+    "pole": "xch0020|unfettered-fundamental-inquiry"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0020:unfettered-fundamental-inquiry#2",
+    "text": "exploratory freedom is a precondition, not a luxury",
+    "pole": "xch0020|unfettered-fundamental-inquiry"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0020:unfettered-fundamental-inquiry#3",
+    "text": "the laser, NMR and PCR all descend from inquiry no utility metric of their day would have funded",
+    "pole": "xch0020|unfettered-fundamental-inquiry"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0020:unfettered-fundamental-inquiry#4",
+    "text": "fundamental freedom is also a recruitment argument \u2014 the strongest students come for open questions.",
+    "pole": "xch0020|unfettered-fundamental-inquiry"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0023:focus-on-the-science#1",
+    "text": "chemists' comparative advantage is rigorous research, and social-media argument rewards outrage, not accuracy",
+    "pole": "xch0023|focus-on-the-science"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0023:focus-on-the-science#2",
+    "text": "misconceptions are a permanent background condition, best answered by a body of trustworthy work",
+    "pole": "xch0023|focus-on-the-science"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0023:focus-on-the-science#3",
+    "text": "every hour spent in public controversy is an hour not spent on the work that ultimately answers it",
+    "pole": "xch0023|focus-on-the-science"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0023:focus-on-the-science#4",
+    "text": "the position trusts the long run: reliable products and honest papers outlast news cycles.",
+    "pole": "xch0023|focus-on-the-science"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0033:teacher-scholar#1",
+    "text": "active researchers teach with the field's live edge in the room, and teaching forces the clarity that research alone lets slide",
+    "pole": "xch0033|teacher-scholar"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0033:teacher-scholar#2",
+    "text": "the two feed each other, and amputating either starves both",
+    "pole": "xch0033|teacher-scholar"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0033:teacher-scholar#3",
+    "text": "undergraduate research programmes built on the model produce both publications and unusually loyal alumni scientists",
+    "pole": "xch0033|teacher-scholar"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0033:teacher-scholar#4",
+    "text": "the model also fits the actual staffing of most departments, which must do both jobs with the same people.",
+    "pole": "xch0033|teacher-scholar"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0034:collaboration#1",
+    "text": "modern chemical problems \u2014 instruments, synthesis, computation, biology \u2014 exceed any one person's skills, and the group meeting is an error-catching machine",
+    "pole": "xch0034|collaboration"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0034:collaboration#2",
+    "text": "shared problems get solved at the speed of the team",
+    "pole": "xch0034|collaboration"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0034:collaboration#3",
+    "text": "modern papers' author lists are the collaboration made visible \u2014 few results now fit one pair of hands",
+    "pole": "xch0034|collaboration"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0034:collaboration#4",
+    "text": "shared facilities and core laboratories make collaboration an economic necessity, not a preference.",
+    "pole": "xch0034|collaboration"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0037:electrochemical-battery-dominance#1",
+    "text": "solid-state, lithium\u2013sulfur, and sodium-ion chemistries keep compounding in energy density and cost, and electricity is the one energy currency every sector can use",
+    "pole": "xch0037|electrochemical-battery-dominance"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0037:electrochemical-battery-dominance#2",
+    "text": "infrastructure follows the battery's learning curve",
+    "pole": "xch0037|electrochemical-battery-dominance"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0037:electrochemical-battery-dominance#3",
+    "text": "batteries serve grid, vehicle and device markets with one manufacturing base, so learning compounds across sectors",
+    "pole": "xch0037|electrochemical-battery-dominance"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0037:electrochemical-battery-dominance#4",
+    "text": "round-trip efficiency far above any fuel pathway is a thermodynamic head start rivals cannot engineer away.",
+    "pole": "xch0037|electrochemical-battery-dominance"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0037:green-hydrogen-ammonia-carriers#1",
+    "text": "heavy transport, steelmaking, and seasonal grid storage need energy density and storability that electrons in a battery cannot give, and chemical bonds are how energy has always been shipped",
+    "pole": "xch0037|green-hydrogen-ammonia-carriers"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0037:green-hydrogen-ammonia-carriers#2",
+    "text": "ammonia adds an existing global handling infrastructure",
+    "pole": "xch0037|green-hydrogen-ammonia-carriers"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0037:green-hydrogen-ammonia-carriers#3",
+    "text": "ammonia is already shipped globally at scale for fertiliser, so the carrier infrastructure is an extension, not an invention",
+    "pole": "xch0037|green-hydrogen-ammonia-carriers"
+   },
+   {
+    "skin": "chemcapades",
+    "id": "R:xch0037:green-hydrogen-ammonia-carriers#4",
+    "text": "hydrogen's gravimetric energy density suits aviation and shipping where battery mass is disqualifying.",
+    "pole": "xch0037|green-hydrogen-ammonia-carriers"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0045:self#1",
+    "text": "long lines, a live band, a caller's walk-through, and a swing with every neighbour in the set \u2014 contra is engineered welcome: you will dance with everyone, be taught as you go, and be thanked for coming",
+    "pole": "xda0045|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0045:self#2",
+    "text": "holders (the Country & Folk archetype among them) prize exactly that institutional hospitality",
+    "pole": "xda0045|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0045:self#3",
+    "text": "its walk-through before each dance means no one needs a lesson, a partner or experience to be dancing within five minutes of arriving.",
+    "pole": "xda0045|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0008:self#1",
+    "text": "solo dancing is the root skill \u2014 groove, footwork, body movement \u2014 with no partner to carry or blame, and kitchen dancing is where many dancers honestly live",
+    "pole": "xda0008|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0008:self#2",
+    "text": "holders add that solo practice is what they bring back to the partnership",
+    "pole": "xda0008|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0008:self#3",
+    "text": "solo dancing carries no negotiation cost at all, which is why it is the form dancers keep on tired, partnerless or housebound days.",
+    "pole": "xda0008|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0035:self#2",
+    "text": "holders say tango is not danced to music but inside it, and that one good tanda justifies a year of practice",
+    "pole": "xda0035|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0035:self#3",
+    "text": "its Golden Age orchestras, Di Sarli, D'Arienzo, Troilo and Pugliese, each demand a different walk, so musical knowledge is itself a tango skill.",
+    "pole": "xda0035|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0038:self#2",
+    "text": "holders say leaving mid-tanda (barring discomfort) breaks a small contract the whole culture is built on, and the cortina's clean ending is what makes starting again easy",
+    "pole": "xda0038|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0038:self#3",
+    "text": "the tanda's structure, songs by one orchestra in one style, also teaches musical listening, the partnership deepening as the set's character reveals itself.",
+    "pole": "xda0038|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0050:self#1",
+    "text": "rotation is how a scene becomes a community rather than a set of couples in parallel \u2014 dancing with everyone teaches adaptability no single partnership can, and class rotation is how beginners meet the room",
+    "pole": "xda0050|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0050:self#2",
+    "text": "holders call it the social contract with better music",
+    "pole": "xda0050|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0050:self#3",
+    "text": "rotation also spreads a scene's knowledge, beginners dancing briefly with experts all night instead of watching them from the wall.",
+    "pole": "xda0050|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0058:self#2",
+    "text": "holders say musicality is the difference between dancing near music and dancing the song, and it is the skill every other topic on this map is ultimately for",
+    "pole": "xda0058|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0058:self#3",
+    "text": "musical partners are remembered and sought out by name, so musicality is also social capital, the quality that fills a dancer's card.",
+    "pole": "xda0058|self"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0074:close-chest-to-chest#1",
+    "text": "heart-to-heart contact makes two bodies one breathing pendulum, and micro-leads through the chest arrive earlier and clearer than any hand signal",
+    "pole": "xda0074|close-chest-to-chest"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0074:close-chest-to-chest#2",
+    "text": "holders say this is where tango and blues stop being steps and become trust",
+    "pole": "xda0074|close-chest-to-chest"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0074:close-chest-to-chest#3",
+    "text": "the shared axis means a stumble or a hesitation is felt by both bodies at once, so trust is built physically, song by song.",
+    "pole": "xda0074|close-chest-to-chest"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0080:clean-minimalist-lines#2",
+    "text": "holders say minimalism is confidence \u2014 the dance is good enough without decoration, and the partner's experience outranks the audience's",
+    "pole": "xda0080|clean-minimalist-lines"
+   },
+   {
+    "skin": "dancecapades",
+    "id": "R:xda0080:clean-minimalist-lines#3",
+    "text": "minimalism travels well across partners, since nothing in it depends on a particular follow's styling vocabulary or a particular lead's tricks.",
+    "pole": "xda0080|clean-minimalist-lines"
+   }
+  ]
  }
 }
