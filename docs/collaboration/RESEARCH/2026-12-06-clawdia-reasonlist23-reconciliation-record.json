@@ -2,7 +2,7 @@
  "skins": {
   "aesthcapades": {
    "poles": 140,
-   "reasons": 560
+   "reasons": 564
   },
   "biocapades": {
    "poles": 102,
@@ -322,16 +322,21 @@
    },
    {
     "id": "R:xae0004:flat#2",
-    "text": "flatness is the screen age's native look, and holders prize its control and clarity",
+    "text": "flatness is the screen age's native look",
     "source": "research"
    },
    {
     "id": "R:xae0004:flat#3",
-    "text": "a flat surface can carry colour and shape with a precision no brush can match",
+    "text": "holders prize its control and clarity",
     "source": "research"
    },
    {
     "id": "R:xae0004:flat#4",
+    "text": "a flat surface can carry colour and shape with a precision no brush can match",
+    "source": "research"
+   },
+   {
+    "id": "R:xae0004:flat#5",
     "text": "it refuses nostalgia for the hand as a condition of seriousness.",
     "source": "research"
    }
@@ -410,16 +415,21 @@
    },
    {
     "id": "R:xae0039:open-remix-collage#2",
-    "text": "remix is not the copy age's fall but its folk process, and originality was always recombination with nerve",
+    "text": "remix is not the copy age's fall but its folk process",
     "source": "research"
    },
    {
     "id": "R:xae0039:open-remix-collage#3",
-    "text": "sampling and collage let marginal voices answer canonical works in their own material",
+    "text": "originality was always recombination with nerve",
     "source": "research"
    },
    {
     "id": "R:xae0039:open-remix-collage#4",
+    "text": "sampling and collage let marginal voices answer canonical works in their own material",
+    "source": "research"
+   },
+   {
+    "id": "R:xae0039:open-remix-collage#5",
     "text": "holders prize transformation over mere priority as the test of making.",
     "source": "research"
    }
@@ -1647,11 +1657,16 @@
    },
    {
     "id": "R:xae0019:curated-plenty#3",
-    "text": "curation is the skill both purisms skip, and it scales from a shelf to a life",
+    "text": "curation is the skill both purisms skip",
     "source": "research"
    },
    {
     "id": "R:xae0019:curated-plenty#4",
+    "text": "it scales from a shelf to a life",
+    "source": "research"
+   },
+   {
+    "id": "R:xae0019:curated-plenty#5",
     "text": "holders enjoy richness without surrendering judgment to it.",
     "source": "research"
    }
@@ -2099,21 +2114,26 @@
   "aesthcapades|xae0032|pure-subjective-preference": [
    {
     "id": "R:xae0032:pure-subjective-preference#1",
-    "text": "beauty is in the beholder's nervous system, full stop, and declarations of superiority are status signals wearing philosophy",
+    "text": "beauty is in the beholder's nervous system, full stop",
     "source": "research"
    },
    {
     "id": "R:xae0032:pure-subjective-preference#2",
-    "text": "the holder's honesty about this is a relief, not a loss \u2014 it ends a rigged argument",
+    "text": "declarations of superiority are status signals wearing philosophy",
     "source": "research"
    },
    {
     "id": "R:xae0032:pure-subjective-preference#3",
-    "text": "subjectivism protects minority and unfashionable loves from correction by their betters",
+    "text": "the holder's honesty about this is a relief, not a loss \u2014 it ends a rigged argument",
     "source": "research"
    },
    {
     "id": "R:xae0032:pure-subjective-preference#4",
+    "text": "subjectivism protects minority and unfashionable loves from correction by their betters",
+    "source": "research"
+   },
+   {
+    "id": "R:xae0032:pure-subjective-preference#5",
     "text": "it alone fully explains taste's stubborn diversity under identical exposure.",
     "source": "research"
    }
@@ -2241,12 +2261,7 @@
    },
    {
     "id": "R:xae0046:emotional-knowledge#3",
-    "text": "emotional knowledge is the precondition of empathy, which is a moral capacity, not a mood",
-    "source": "research"
-   },
-   {
-    "id": "R:xae0046:emotional-knowledge#4",
-    "text": "holders locate art's epistemic dignity exactly there.",
+    "text": "emotional knowledge is the precondition of empathy, which is a moral capacity, not a mood; holders locate art's epistemic dignity exactly there.",
     "source": "research"
    }
   ],
@@ -2368,16 +2383,21 @@
    },
    {
     "id": "R:xae0035:autonomous-work#2",
-    "text": "the dead cannot be punished by our abstention, and the work's other collaborators and audiences are innocent",
+    "text": "the dead cannot be punished by our abstention",
     "source": "research"
    },
    {
     "id": "R:xae0035:autonomous-work#3",
-    "text": "holders separate judgment of the object from judgment of the biography as a basic fairness",
+    "text": "the work's other collaborators and audiences are innocent",
     "source": "research"
    },
    {
     "id": "R:xae0035:autonomous-work#4",
+    "text": "holders separate judgment of the object from judgment of the biography as a basic fairness",
+    "source": "research"
+   },
+   {
+    "id": "R:xae0035:autonomous-work#5",
     "text": "art's survival across its makers' flaws is part of what art is for.",
     "source": "research"
    }
@@ -2681,11 +2701,16 @@
    },
    {
     "id": "R:xae0025:casual#3",
-    "text": "casual dining is democratic, unbooked and unceremonious, and its regulars form a kind of parish",
+    "text": "casual dining is democratic, unbooked and unceremonious",
     "source": "research"
    },
    {
     "id": "R:xae0025:casual#4",
+    "text": "its regulars form a kind of parish",
+    "source": "research"
+   },
+   {
+    "id": "R:xae0025:casual#5",
     "text": "quality without theatre is its quiet boast.",
     "source": "research"
    }
@@ -2925,11 +2950,6 @@
     "id": "R:xae0027:lacto-ovo-vegetarian#3",
     "text": "holders can eat almost anywhere, which makes the position sustainable for a lifetime",
     "source": "research"
-   },
-   {
-    "id": "R:xae0027:lacto-ovo-vegetarian#4",
-    "text": "survey evidence shows vegetarian identification remains a small but durable minority practice.",
-    "source": "research"
    }
   ],
   "aesthcapades|xae0027|vegan": [
@@ -2979,21 +2999,16 @@
   "aesthcapades|xae0028|keto": [
    {
     "id": "R:xae0028:keto#1",
-    "text": "high fat, very low carbohydrate, kept strictly enough to stay in ketosis",
-    "source": "research"
-   },
-   {
-    "id": "R:xae0028:keto#2",
     "text": "holders cite appetite control and the metabolic steadiness they experience on it",
     "source": "research"
    },
    {
-    "id": "R:xae0028:keto#3",
+    "id": "R:xae0028:keto#2",
     "text": "the diet's origin is clinical, in epilepsy treatment, which gives its mechanism a medical pedigree few diets have",
     "source": "research"
    },
    {
-    "id": "R:xae0028:keto#4",
+    "id": "R:xae0028:keto#3",
     "text": "the clarity of a bright-line rule is itself a benefit \u2014 no daily negotiation with the bread basket.",
     "source": "research"
    }
@@ -3116,16 +3131,21 @@
    },
    {
     "id": "R:xae0031:authentic-purism#2",
-    "text": "the purist holds that a dish's identity is a real thing, and that fusion too often means two cuisines' clich\u00e9s at once",
+    "text": "the purist holds that a dish's identity is a real thing",
     "source": "research"
    },
    {
     "id": "R:xae0031:authentic-purism#3",
-    "text": "authenticity protects small traditions against the global blender",
+    "text": "fusion too often means two cuisines' clich\u00e9s at once",
     "source": "research"
    },
    {
     "id": "R:xae0031:authentic-purism#4",
+    "text": "authenticity protects small traditions against the global blender",
+    "source": "research"
+   },
+   {
+    "id": "R:xae0031:authentic-purism#5",
     "text": "getting a classic exactly right is a discipline as demanding as any invention.",
     "source": "research"
    }
@@ -72655,5 +72675,261 @@
   "fragment-short (55): concentrated in dharmacapades (24) and praxicapades (19). Dharma cases are mostly the source's own lead glosses and list fragments (e.g. 'the Jain table', 'clarity and illumination', 'weapons, intoxicants, trafficking') \u2014 the faithful split keeps them as their own reasons; whether a lead gloss should merge with the following claim is a judgment call flagged for Chatterine. Praxi cases are the source's terse trade-off labels for model-taxonomy poles ('sacrifices precision.', 'white-box equations.') which are the poles' complete statements.",
   "shared-with-sibling-pole (28): the frozen text itself states the same comparative claim under both poles (expericapades xex0002, xex0012); the split is faithful to both. One to eyeball: expericapades xex0017, where a lead sentence ('The first judgment on anything unexpected') appears in both poles' texts.",
   "No pole required adjudication: splitting from the frozen current text produced zero drift (every pole's live text still hashes to the freeze snapshot) and zero unfaithful segments that could not be tiled exactly."
- ]
+ ],
+ "calibrationRework": {
+  "date": "2026-12-07",
+  "skin": "aesthcapades",
+  "authority": "docs/collaboration/RESEARCH/2026-12-07-chatterine-aesth-calibration-adjudication.md",
+  "review": "docs/collaboration/RESEARCH/2026-12-06-gemineigh-reasonlist-aesth-calibration-review.md",
+  "counts": {
+   "before": 560,
+   "after": 564,
+   "subdivisions": 7,
+   "merges": 1,
+   "excludedNonWeighable": 2
+  },
+  "actions": [
+   {
+    "kind": "subdivision",
+    "pole": "xae0004|flat",
+    "bundledText": "flatness is the screen age's native look, and holders prize its control and clarity",
+    "separator": ", and ",
+    "parts": [
+     "flatness is the screen age's native look",
+     "holders prize its control and clarity"
+    ]
+   },
+   {
+    "kind": "subdivision",
+    "pole": "xae0019|curated-plenty",
+    "bundledText": "curation is the skill both purisms skip, and it scales from a shelf to a life",
+    "separator": ", and ",
+    "parts": [
+     "curation is the skill both purisms skip",
+     "it scales from a shelf to a life"
+    ]
+   },
+   {
+    "kind": "subdivision",
+    "pole": "xae0025|casual",
+    "bundledText": "casual dining is democratic, unbooked and unceremonious, and its regulars form a kind of parish",
+    "separator": ", and ",
+    "parts": [
+     "casual dining is democratic, unbooked and unceremonious",
+     "its regulars form a kind of parish"
+    ]
+   },
+   {
+    "kind": "exclusion",
+    "pole": "xae0027|lacto-ovo-vegetarian",
+    "category": "demographic-statistic-not-personal-reason",
+    "span": "survey evidence shows vegetarian identification remains a small but durable minority practice."
+   },
+   {
+    "kind": "exclusion",
+    "pole": "xae0028|keto",
+    "category": "definitional-non-weighable",
+    "span": "high fat, very low carbohydrate, kept strictly enough to stay in ketosis"
+   },
+   {
+    "kind": "subdivision",
+    "pole": "xae0031|authentic-purism",
+    "bundledText": "the purist holds that a dish's identity is a real thing, and that fusion too often means two cuisines' clich\u00e9s at once",
+    "separator": ", and that ",
+    "parts": [
+     "the purist holds that a dish's identity is a real thing",
+     "fusion too often means two cuisines' clich\u00e9s at once"
+    ]
+   },
+   {
+    "kind": "subdivision",
+    "pole": "xae0032|pure-subjective-preference",
+    "bundledText": "beauty is in the beholder's nervous system, full stop, and declarations of superiority are status signals wearing philosophy",
+    "separator": ", and ",
+    "parts": [
+     "beauty is in the beholder's nervous system, full stop",
+     "declarations of superiority are status signals wearing philosophy"
+    ]
+   },
+   {
+    "kind": "subdivision",
+    "pole": "xae0035|autonomous-work",
+    "bundledText": "the dead cannot be punished by our abstention, and the work's other collaborators and audiences are innocent",
+    "separator": ", and ",
+    "parts": [
+     "the dead cannot be punished by our abstention",
+     "the work's other collaborators and audiences are innocent"
+    ]
+   },
+   {
+    "kind": "subdivision",
+    "pole": "xae0039|open-remix-collage",
+    "bundledText": "remix is not the copy age's fall but its folk process, and originality was always recombination with nerve",
+    "separator": ", and ",
+    "parts": [
+     "remix is not the copy age's fall but its folk process",
+     "originality was always recombination with nerve"
+    ]
+   },
+   {
+    "kind": "merge",
+    "pole": "xae0046|emotional-knowledge",
+    "mergedInto": "emotional knowledge is the precondition of empathy, which is a moral capacity, not a mood",
+    "absorbed": "holders locate art's epistemic dignity exactly there.",
+    "result": "emotional knowledge is the precondition of empathy, which is a moral capacity, not a mood; holders locate art's epistemic dignity exactly there."
+   }
+  ],
+  "excludedSpans": [
+   {
+    "skin": "aesthcapades",
+    "pole": "xae0027|lacto-ovo-vegetarian",
+    "category": "demographic-statistic-not-personal-reason",
+    "text": "survey evidence shows vegetarian identification remains a small but durable minority practice."
+   },
+   {
+    "skin": "aesthcapades",
+    "pole": "xae0028|keto",
+    "category": "definitional-non-weighable",
+    "text": "high fat, very low carbohydrate, kept strictly enough to stay in ketosis"
+   }
+  ],
+  "tombstones": [
+   {
+    "id": "R:xae0004:flat#2",
+    "text": "flatness is the screen age's native look, and holders prize its control and clarity",
+    "pole": "xae0004|flat"
+   },
+   {
+    "id": "R:xae0004:flat#3",
+    "text": "a flat surface can carry colour and shape with a precision no brush can match",
+    "pole": "xae0004|flat"
+   },
+   {
+    "id": "R:xae0004:flat#4",
+    "text": "it refuses nostalgia for the hand as a condition of seriousness.",
+    "pole": "xae0004|flat"
+   },
+   {
+    "id": "R:xae0019:curated-plenty#3",
+    "text": "curation is the skill both purisms skip, and it scales from a shelf to a life",
+    "pole": "xae0019|curated-plenty"
+   },
+   {
+    "id": "R:xae0019:curated-plenty#4",
+    "text": "holders enjoy richness without surrendering judgment to it.",
+    "pole": "xae0019|curated-plenty"
+   },
+   {
+    "id": "R:xae0025:casual#3",
+    "text": "casual dining is democratic, unbooked and unceremonious, and its regulars form a kind of parish",
+    "pole": "xae0025|casual"
+   },
+   {
+    "id": "R:xae0025:casual#4",
+    "text": "quality without theatre is its quiet boast.",
+    "pole": "xae0025|casual"
+   },
+   {
+    "id": "R:xae0027:lacto-ovo-vegetarian#4",
+    "text": "survey evidence shows vegetarian identification remains a small but durable minority practice.",
+    "pole": "xae0027|lacto-ovo-vegetarian"
+   },
+   {
+    "id": "R:xae0028:keto#1",
+    "text": "high fat, very low carbohydrate, kept strictly enough to stay in ketosis",
+    "pole": "xae0028|keto"
+   },
+   {
+    "id": "R:xae0028:keto#2",
+    "text": "holders cite appetite control and the metabolic steadiness they experience on it",
+    "pole": "xae0028|keto"
+   },
+   {
+    "id": "R:xae0028:keto#3",
+    "text": "the diet's origin is clinical, in epilepsy treatment, which gives its mechanism a medical pedigree few diets have",
+    "pole": "xae0028|keto"
+   },
+   {
+    "id": "R:xae0028:keto#4",
+    "text": "the clarity of a bright-line rule is itself a benefit \u2014 no daily negotiation with the bread basket.",
+    "pole": "xae0028|keto"
+   },
+   {
+    "id": "R:xae0031:authentic-purism#2",
+    "text": "the purist holds that a dish's identity is a real thing, and that fusion too often means two cuisines' clich\u00e9s at once",
+    "pole": "xae0031|authentic-purism"
+   },
+   {
+    "id": "R:xae0031:authentic-purism#3",
+    "text": "authenticity protects small traditions against the global blender",
+    "pole": "xae0031|authentic-purism"
+   },
+   {
+    "id": "R:xae0031:authentic-purism#4",
+    "text": "getting a classic exactly right is a discipline as demanding as any invention.",
+    "pole": "xae0031|authentic-purism"
+   },
+   {
+    "id": "R:xae0032:pure-subjective-preference#1",
+    "text": "beauty is in the beholder's nervous system, full stop, and declarations of superiority are status signals wearing philosophy",
+    "pole": "xae0032|pure-subjective-preference"
+   },
+   {
+    "id": "R:xae0032:pure-subjective-preference#2",
+    "text": "the holder's honesty about this is a relief, not a loss \u2014 it ends a rigged argument",
+    "pole": "xae0032|pure-subjective-preference"
+   },
+   {
+    "id": "R:xae0032:pure-subjective-preference#3",
+    "text": "subjectivism protects minority and unfashionable loves from correction by their betters",
+    "pole": "xae0032|pure-subjective-preference"
+   },
+   {
+    "id": "R:xae0032:pure-subjective-preference#4",
+    "text": "it alone fully explains taste's stubborn diversity under identical exposure.",
+    "pole": "xae0032|pure-subjective-preference"
+   },
+   {
+    "id": "R:xae0035:autonomous-work#2",
+    "text": "the dead cannot be punished by our abstention, and the work's other collaborators and audiences are innocent",
+    "pole": "xae0035|autonomous-work"
+   },
+   {
+    "id": "R:xae0035:autonomous-work#3",
+    "text": "holders separate judgment of the object from judgment of the biography as a basic fairness",
+    "pole": "xae0035|autonomous-work"
+   },
+   {
+    "id": "R:xae0035:autonomous-work#4",
+    "text": "art's survival across its makers' flaws is part of what art is for.",
+    "pole": "xae0035|autonomous-work"
+   },
+   {
+    "id": "R:xae0039:open-remix-collage#2",
+    "text": "remix is not the copy age's fall but its folk process, and originality was always recombination with nerve",
+    "pole": "xae0039|open-remix-collage"
+   },
+   {
+    "id": "R:xae0039:open-remix-collage#3",
+    "text": "sampling and collage let marginal voices answer canonical works in their own material",
+    "pole": "xae0039|open-remix-collage"
+   },
+   {
+    "id": "R:xae0039:open-remix-collage#4",
+    "text": "holders prize transformation over mere priority as the test of making.",
+    "pole": "xae0039|open-remix-collage"
+   },
+   {
+    "id": "R:xae0046:emotional-knowledge#3",
+    "text": "emotional knowledge is the precondition of empathy, which is a moral capacity, not a mood",
+    "pole": "xae0046|emotional-knowledge"
+   },
+   {
+    "id": "R:xae0046:emotional-knowledge#4",
+    "text": "holders locate art's epistemic dignity exactly there.",
+    "pole": "xae0046|emotional-knowledge"
+   }
+  ],
+  "note": "Retired (id, text) bindings from the unpublished 23-skins branch. Excluded spans remain verbatim in the source research text and are recorded here as non-weighable metadata; no runtime or schema change."
+ }
 }

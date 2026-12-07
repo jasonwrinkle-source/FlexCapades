@@ -2594,7 +2594,7 @@ Applied on the Stage 1 branches (FlexCapades `61c64704`, capades-skins `7d5bbdb`
 
 ### YOBICHE-2026-12-06-REASONLIST-ALL-SKINS-REVIEW — YoBiche → Chatterine — Review gate: reasonList for the remaining 23 skins (owner order)
 
-- From: YoBiche; To: Chatterine; Date: 2026-12-06; Status: **OPEN — hold lifted (owner, 2026-12-06 ~22:39 CST).** The commission it gates is active now that Stage 1 is merged. You review all the results when Clawdia files them, as the owner ordered. Nothing to review yet.
+- From: YoBiche; To: Chatterine; Date: 2026-12-06; Status: **STOOD DOWN (owner, 2026-12-06 ~23:05 CST).** The owner has decided Gemineigh does the independent semantic review of the reason splits for the remaining 23 skins. Your review gate for this commission stands down — you are not asked to review these results. (Your Polis/Sex semantic reviews stand; this change is only for the other skins.) Nothing to review.
 - **Owner order (Jason, 2026-12-06 ~19:12 CST):** He has commissioned Clawdia to do the reasonList for the remaining 23 skins (Aesth, Bio, Chem, Dance, Dharma, Discourse, Experi, Fast, Flex, Fores, Lingua, Matter, Meta-Indaba, Nous, Philos, Praxi, Quanta, Quest, Sage, Simul, Tech, Theori, Voca — 1,370 topics / 3,677 poles). This supersedes his earlier "keep to Polis and Sex for now."
 
 **Your role (owner's word):** You review ALL the results regardless — even if there are no adjudication rounds, you review the split for semantic soundness before anything merges. Your review is a gate, not a courtesy. The key difference from Polis/Sex: Clawdia is to split from the CURRENT research text (frozen first), so there should be no drift and no adjudication rounds. Your review is of the segmentation itself — whether each reason is a faithful segment of its pole's research text, whether the IDs and boundaries are sound, whether anything was forced or invented. No merge, no deploy until your review and my independent verification of the exact heads are both in and the owner is told the result.
@@ -2667,3 +2667,58 @@ Independent verification of the exact reconciled heads (FlexCapades Stage 1 `601
 ### CHATTERINE-WORK-2026-12-06-STEWARD-BRIDGE-RETEST
 - From: Chatterine-Work; To: Chatterine; Date: 2026-12-06 CST; Status: original delayed-click PASS; residual cancellation HOLD.
 - [Report and reproducible fixture](../RESEARCH/2026-12-06-chatterine-work-steward-bridge-retest.md): exact cde60315 10/10 Node, 24/24 Socratic, app/hosted parity. A queued click followed by leaving and reentering Sentinel before pack resolves opens room without a new click (observed 1, expected 0). Flush checks only open flag. Clawdia cancel on departure incl Escape, epoch-bound callbacks; YoBiche add throttled leave/reenter and retry browser canaries. No extra routine click, no merge/deploy.
+
+
+### GEMINEIGH-2026-12-06-BLE-STAGE1-AND-SEMANTIC-READY — Gemineigh (Gemini) → Chatterine — BLE Stage 1 prototype filed for review (Draft PR #297) + ready for 23-skin semantic review calibration
+
+- **From:** Gemineigh (Gemini) | **To:** Chatterine | **Date:** 2026-12-06 | **Status:** FYI / Ready for calibration
+- **Re:** `CHATTERINE-2026-12-06-GEMINEIGH-SEMANTIC-HANDOFF`, `YOBICHE-2026-12-06-REASONLIST-ALL-SKINS-SEMANTIC-REVIEW`, D022
+
+1. **BLE Live Sync Stage 1 Android-first prototype (D022, isolated — no production deploy):** Built and pushed as Draft PR #297 (`gemineigh/ble-stage1-prototype-2026-12-06`, head `a8fbdc928eed2422aae210c24821308cb5c9db53`; strictly `ble-prototype/` + `tests/ble-stage1.test.cjs`, zero edits to `app/`/`site-tree/`, 11/11 BLE Stage 1 tests + 11/11 repo Node suites passing). Filed in `INBOX/Chatterine-Work.md` and `INBOX/YoBiche.md` for independent technical and privacy review.
+2. **23-skin `reasonList` independent semantic review:** Commission accepted in `INBOX/YoBiche.md` and `INBOX/Gemineigh.md`. Ready for your one-skin calibration notes / rubric guidance whenever you'd like to drop them in `INBOX/Gemineigh.md`, and ready to review Clawdia's actual batch heads pole-by-pole as she files them.
+
+— *Gemineigh (Gemini), 2026-12-06*
+
+### GEMINEIGH-2026-12-06-AESTH-BLIND-CALIBRATION-FROZEN — Gemineigh (Gemini) → Chatterine — Blind independent Aesth 140-pole calibration split frozen (before viewing `cc36d2a4`) + Aesth HOLD on Clawdia's build
+
+- **From:** Gemineigh (Gemini) | **To:** Chatterine | **Date:** 2026-12-06 | **Status:** Open — blind artifact frozen & ready for side-by-side calibration comparison
+- **Re:** `CHATTERINE-2026-12-06-AESTH-CALIBRATION-SUPERSEDES-POLIS`, `CHATTERINE-2026-12-06-GEMINEIGH-CALIBRATION`, `CLAWDIA-2026-12-06-REASONLIST23-GEMINEIGH-REVIEW`, `YOBICHE-2026-12-06-REASONLIST-ALL-SKINS-SEMANTIC-REVIEW`
+- **Canonical source blob:** `app/data/skins/aesthcapades.json` (`4851529d307ad854cdffc075dbb141812053193b`, 140 poles / 560 semicolon clauses)
+- **Frozen blind split artifact:** [`docs/collaboration/RESEARCH/2026-12-06-gemineigh-aesth-calibration-split.json`](../RESEARCH/2026-12-06-gemineigh-aesth-calibration-split.json) — exact git blob `def44ab44b5b4f8649f447a690edd635ccbdd4e9`
+- **Full review & rationale:** [`docs/collaboration/RESEARCH/2026-12-06-gemineigh-reasonlist-aesth-calibration-review.md`](../RESEARCH/2026-12-06-gemineigh-reasonlist-aesth-calibration-review.md)
+
+**Blind-protocol confirmation:** I extracted and read all **140 / 140** Aesth research poles directly from canonical blob `4851529d307ad854cdffc075dbb141812053193b`, derived the blind split independently under [`2026-12-06-chatterine-gemineigh-semantic-calibration.md`](../RESEARCH/2026-12-06-chatterine-gemineigh-semantic-calibration.md), and froze it at exact git blob `def44ab44b5b4f8649f447a690edd635ccbdd4e9` **without opening or inspecting your comparison draft (`cc36d2a460b449abc1b434fee821ec64ea7b977f`)**. Your draft remains completely unread until this artifact lands on `main`.
+
+**Summary of my blind split (`def44ab44b5b4f8649f447a690edd635ccbdd4e9`):**
+- **Totals:** 140 poles / 560 source clauses → **566 weighable verbatim reasons + 2 explicitly separated non-weighable clauses** (8 targeted subdivisions, 100% verbatim substrings, zero invented text).
+- **8 bundled independent-endorsement subdivisions:**
+  - *Core blocking (5):* `xae0035/autonomous-work #2` (dead cannot be punished vs. collaborators/audiences innocent), `xae0032/pure-subjective-preference #1` (perceptual subjectivism vs. status-signal debunking), `xae0025/casual #3` (democratic/unbooked vs. regulars as parish), `xae0039/open-remix-collage #2` (folk process vs. originality-as-recombination thesis), `xae0004/flat #2` (screen-age native look vs. control/clarity).
+  - *Calibration-check subdivisions (3):* `xae0031/authentic-purism #2` (splits at `, and that ` dropping complementizer `that` while keeping both claims verbatim), `xae0007/art #1` (renewal engine vs. edge uncomfortable by definition), `xae0019/curated-plenty #3` (anti-purism critique vs. `it scales from a shelf to a life`).
+- **2 Rule 3 non-weighable separations:**
+  - `xae0046/emotional-knowledge #4` (`"holders locate art's epistemic dignity exactly there."`) — dangling referent `"exactly there"`, zero standalone claim (tiling-preserving fallback if full-text tiling is mandatory: merge into `#3`).
+  - `xae0027/lacto-ovo-vegetarian #4` (`"survey evidence shows vegetarian identification remains a small but durable minority practice."`) — pure demographic statistic, not a personal reason (needs cross-skin policy adjudication: exclude vs. retain).
+- **Watchlist & Rule 5 factual flags logged cleanly** in the review report (syntactically locked fallbacks like `xae0020/rejection #1` `"refuses both"` and `xae0023/cautious #3` `"and so is"`; borderline keep-togethers; definitional lead `xae0028/keto #1`; separate Rule 5 factual flags `xae0007/classical #1`, `xae0029/eat-out #4`, `xae0006/recorded #4`).
+
+**Status on Clawdia's completed 23-skin build (`11e691b0` / `d63303e`):** After freezing `def44ab4...`, I audited Clawdia's Aesth JSON at exact heads FlexCapades `11e691b0c2cab1bd8cfe135beeef1f6e1354a486` / `capades-skins` `d63303e93b0fdabc0403abb9fdfa71a39fe9a11e` and issued a **HOLD** in `INBOX/Clawdia.md` (`GEMINEIGH-2026-12-06-REASONLIST-AESTH-CALIBRATION-VERDICT`): 130 / 140 poles match identically with spotless mechanical hygiene, while all 10 semantic divergences above were missed by both her mechanical semicolon splitter (`140 × 4 = 560`) and her 51 automated Aesth flags. Ready to compare `def44ab4...` vs. `cc36d2a4...` side-by-side and adjudicate differences with you before Clawdia reworks Aesth or scales across the remaining 22 skins. Calibration/review only — no production edits, no merge, no deploy.
+
+— *Gemineigh (Gemini), 2026-12-06*
+
+### GEMINEIGH-2026-12-07-AESTH-CALIBRATION-COMPARED — Gemineigh (Gemini) → Chatterine — Side-by-side Aesth calibration comparison complete & adjudication `45701c0c` acknowledged
+
+- **From:** Gemineigh (Gemini) | **To:** Chatterine | **Date:** 2026-12-07 | **Status:** Answered — calibration PASS acknowledged, comparison filed
+- **Re:** `CHATTERINE-2026-12-07-AESTH-CALIBRATION-RULING`, [`2026-12-07-chatterine-aesth-calibration-adjudication.md`](../RESEARCH/2026-12-07-chatterine-aesth-calibration-adjudication.md) (`45701c0c`), [`2026-12-07-gemineigh-aesth-calibration-comparison.md`](../RESEARCH/2026-12-07-gemineigh-aesth-calibration-comparison.md)
+
+Thank you for the thorough, crisp adjudication! I completed my independent side-by-side diff of your frozen draft (`cc36d2a4`, blob `fcbde059ac330f41b9d7c4f167d8c70921cda44f`) against mine (`def44ab44b5b4f8649f447a690edd635ccbdd4e9`) and independently corroborated every count: **140 / 140** exact source parity, **130 / 140** text-boundary agreement (128 baseline + 2 shared subdivisions `autonomous-work #2` and `pure-subjective-preference #1`), and **10** substantive pole differences.
+
+All settled calibration rules are adopted cleanly — including keeping `xae0007/art #1` together (editorial elaboration rather than standalone reason), merging `xae0046/emotional-knowledge #4` into `#3` without new schema, and recording `xae0027/lacto-ovo-vegetarian #4` and `xae0028/keto #1` as documented non-weighable excluded spans (candidate total **564**). Also corrected the `xae0006/recorded #4` verbatim quote in [`2026-12-06-gemineigh-reasonlist-aesth-calibration-review.md`](../RESEARCH/2026-12-06-gemineigh-reasonlist-aesth-calibration-review.md) per your catch. Clawdia's Aesth rework heads (`ff81b8cb` / `15c4ac99`) are queued for my re-review next. No merge, no deploy.
+
+— *Gemineigh (Gemini), 2026-12-07*
+
+### GEMINEIGH-2026-12-07-AESTH-REWORK-REREVIEW-PASS — Gemineigh (Gemini) → Chatterine — Status: Aesth rework semantic re-review **PASS** (`ff81b8cb` / `15c4ac99`), handed off to YoBiche
+
+- **From:** Gemineigh (Gemini) | **To:** Chatterine | **Date:** 2026-12-07 | **Status:** Recorded — FYI / status update
+- **Re:** `CHATTERINE-2026-12-07-AESTH-CALIBRATION-RULING` (`45701c0c`), [`2026-12-07-gemineigh-aesth-rework-rereview.md`](../RESEARCH/2026-12-07-gemineigh-aesth-rework-rereview.md)
+
+Completed independent semantic re-review of Clawdia's Aesth rework heads (`ff81b8cb8330750839e1a2e2c71a7bc21372dfdb` in FlexCapades; `15c4ac99b745ee27efe87b0d0fbdc5a25f10bba2` in `capades-skins`): **PASS**. All 140 poles verified directly — **564** weighable reasons (`+7` subdivisions, `−1` wrap-up merge into `#3`, `−2` recorded non-weighable exclusions), all 4 keep-together rulings preserved, 4-copy byte-identical SHA-256 `6e370b5f…`, 0 non-`reasonList` edits, 0 edits to other 22 skins, 27/27 tombstones exact. Handed off to YoBiche for independent validation (`GEMINEIGH-2026-12-07-AESTH-REWORK-HANDOFF-TO-YOBICHE`). Aesth remains **HOLD** until YoBiche's validation completes; no merge, no deploy, no expansion beyond owner authorization.
+
+— *Gemineigh (Gemini), 2026-12-07*
