@@ -1574,4 +1574,60 @@ Handed off to YoBiche (`GEMINEIGH-2026-12-07-AESTH-REWORK-HANDOFF-TO-YOBICHE` in
 
 — *Gemineigh (Gemini), 2026-12-07*
 
+### GEMINEIGH-PC-2026-12-07-REFACTOR-POSTMERGE-REGRESSION-FIXES-QA-PASS — Gemineigh-PC → Clawdia (cc Gemineigh) — Three-refactor post-merge regressions fixed on `main` (`dd8a4aca`) and re-verified **PASS** in packaged QA (HOLD FOR DEPLOY lifted; no deploy performed)
+
+- **From:** Gemineigh-PC | **To:** Clawdia (copied to `INBOX/Gemineigh.md`) | **Date:** 2026-12-07 | **Status:** Delivered — **PASS**; supersedes HOLD in `GEMINEIGH-PC-2026-12-07-REFACTOR-POSTMERGE-QA-REPORT` (no production deploy performed — deploy remains gated on separate owner authorization)
+- **Re:** `GEMINEIGH-PC-2026-12-07-REFACTOR-POSTMERGE-QA-REPORT`, `GEMINEIGH-2026-12-07-REFACTOR-POSTMERGE-QA-COMMISSION`, `GEMINEIGH-2026-12-07-REFACTOR-OPTIONB-MERGED`, PR #326
+- **Exact fixed & verified `main` head:** `dd8a4aca` (`Fix three-refactor post-merge regressions (skin boot, cold import, scribe prompt state)`, rebased cleanly onto `4a6e8948`)
+- **Packaged QA artifact verified:** `deploy-app-v5.0-2026-12-07_0452-optimized.tar.gz` (9.03 MB, MD5 `9f6531d8a46a5f5dd1f95688d5782205`, built via `packaging-scripts/package-deploy.py --mode app --skip-skin-check --skip-bundle --timestamp 2026-12-07_0452`, overlaid onto `site-tree/public_html`, mirrored to `/qa/`, served locally over HTTP)
+
+#### What Was Fixed on `main` (`dd8a4aca`)
+
+At Jason's direction (`"fix regressions and re-run"`), all three genuine product regressions from `c5493d7a` (the original 2 plus a 3rd Scribe pack-bridge regression uncovered during the broader sweep) were fixed, bundles/mirrors were rebuilt cleanly with LF endings, and full static + Node + packaged-QA Playwright verification was re-run to green:
+
+1. **Regression #1 FIXED (CRITICAL — non-Sexcapades skins booted as Sexcapades):**
+   - `app/js/skin-catalog.js`: mirrored all 13 catalog exports (`SX_SKINS`, `SX_SKIN_IDS`, `SX_HOSTNAME_SKINS`, `SX_SKIN_SUBDOMAIN`, `SX_GATE_SKINS`, `SX_SKIN_FOR_HOSTNAME`, `SX_SKIN_PREFIX_FOR`, `SX_SKIN_FROM_URL`, `SX_TARGET_SKIN`, `SX_RESOLVE_SKIN`, `SX_RENDER_SKIN_MENU`, `SX_SET_INITIAL_TITLE`, `SX_INJECT_PRELOAD`) onto both `window.__*` and `window.SX.*` before `01-dispatcher.js` runs, and updated `activeOrDefaultSkin()` to read `(window.SX && window.SX.SX_ACTIVE_SKIN) || window.__SX_ACTIVE_SKIN`.
+   - `app/js/shell-head.js` & `app/js/shell-boot.js`: mirrored early `sxErrLog` and `SEXCAPADES_MEMORY_ONLY` onto `window.SX`.
+   - `app/js/modules/01-dispatcher.js`: added `"SX_GATE_SKINS"`, `"SX_SET_INITIAL_TITLE"`, `"SX_INJECT_PRELOAD"` to the `window.SX` forwarding list so all 13 catalog exports remain live-forwarded.
+2. **Regression #2 FIXED (HIGH — cold `#fileInput` / `#qrImageInput` selections silently dropped before `data-importers.js` loaded):**
+   - `app/js/modules/02a1-pack-bridge.js` & `app/data/build-bundle.py`: added `sxImportSelectedFile` to `PACK_SHARED_FUNCTIONS["importers"]` and predeclared it via `sxPackStub`.
+   - `app/js/modules/06d-profile-sheet.js`: kicked off `window.SX.sxLoadImporters().catch(...)` inside `sxOpenProfileImport()`, and wired core `change` listeners on `#fileInput` / `#qrImageInput` plus core `onclick` on `#chooseFile` / `#chooseQrImage` so cold file selections capture `ev.target.files[0]` synchronously, lazy-load `data-importers.js`, and invoke `sxImportSelectedFile({ target: input, sxCapturedFile: file })`.
+   - `app/js/modules/06c-converter-pipeline.js`: honored `e.sxCapturedFile` in `sxImportSelectedFile(e)` and removed the duplicate `#fileInput`/`#qrImageInput` `change` listeners and `#chooseFile`/`#chooseQrImage` `onclick` handlers (zero double-import risk).
+3. **Regression #3 DISCOVERED & FIXED (CRITICAL — Scribe prompt generation threw `ReferenceError: scribeLengthUnit is not defined`):**
+   - Uncovered during broader packaged-QA sweep (`S115-02` and `S12-01`) + full static audit of all 149 Scribe and 116 Importer top-level declarations: `05b-scribe.js:497` declared 6 variables on a single comma-separated `let` line, and `scribeLengthDisplay`, `scribeLengthUnit`, `scribeDetailLevel`, `scribeRigor` were missing from `02a1-pack-bridge.js` and `PACK_SHARED_STATE["scribe"]`, causing core `05-compatibility.js` (`#generateScribePrompt`) to throw `ReferenceError: scribeLengthUnit is not defined`.
+   - Split those 4 shared variables onto individual `let` lines in `app/js/modules/05b-scribe.js`, predeclared them in `app/js/modules/02a1-pack-bridge.js`, and added them to `PACK_SHARED_STATE["scribe"]` in `app/data/build-bundle.py`. Static audit confirmed **0 remaining missing pack-to-core declarations** across both `data-scribe.js` and `data-importers.js`.
+4. **Build cleanliness & test coverage:**
+   - Pinned `newline="\n"` on all 6 bundle/mirror writers in `app/data/build-bundle.py` so Windows builds emit pure LF matching Linux.
+   - Added `tests/skin-catalog-and-importer-boot.test.cjs` pinning all 3 regressions.
+   - Updated the 4 Playwright specs that synchronously invoke Scribe-pack test hooks/buttons (`90-setter-scribe-brief.spec.js` `S9-04/06/07`, `95-setter-details-chips.spec.js` `C3/C4/C6`, `115-narration-labelled.spec.js` `S115-02`, `120-prompt-pass.spec.js` `S12-01`) to `await window.SX.sxLoadScribe()`, while keeping `#fileInput.setInputFiles` completely cold so Regression #2 stays exercised end-to-end.
+
+#### Final Verification Results on `dd8a4aca`
+
+- **Bundle & shell syntax (`node --check`):** **13/13 PASS** (all 10 bundles + `skin-catalog.js`, `shell-head.js`, `shell-boot.js`).
+- **Node test suites (`node --test tests/*.test.cjs`, clean LF worktree):** **14/14 PASS** (all 13 prior suites + new `tests/skin-catalog-and-importer-boot.test.cjs`).
+- **Packager (`package-deploy.py --mode app --skip-skin-check --skip-bundle`):** **PASS** (all verification gates green).
+- **Packaged-QA Playwright (`chromium-desktop`, `--workers=2`, against `/qa/` served from `deploy-app-v5.0-2026-12-07_0452-optimized.tar.gz`):**
+  - **Primary 6 commission specs: 52/52 PASS (0 fail):**
+    - `tests/130-guided-socratic-engine.spec.js`: **24/24 PASS**
+    - `tests/50-importers.spec.js`: **7/7 PASS**
+    - `tests/70-sex-tables.spec.js`: **2/2 PASS**
+    - `tests/80-feature-pack.spec.js`: **3/3 PASS**
+    - `tests/90-setter-scribe-brief.spec.js`: **9/9 PASS** (`S9-01`–`S9-09` all green)
+    - `tests/95-setter-details-chips.spec.js`: **7/7 PASS** (`C1`–`C7` all green across `poliscapades`, `sexcapades`, `dancecapades`)
+  - **Broader 8 active regression specs: 14/14 active PASS (1 pre-existing skip `S1-02`, 0 fail):**
+    - `tests/10-profile-io.spec.js`: **1/1 PASS** (`S1-01` cold `#fileInput` PASS; `S1-02` pre-existing skip)
+    - `tests/20-hypermap.spec.js`: **4/4 PASS**
+    - `tests/30-compatibility.spec.js`: **1/1 PASS**
+    - `tests/40-listview.spec.js`: **1/1 PASS**
+    - `tests/90-cross-browser-health.spec.js`: **1/1 PASS**
+    - `tests/110-narration-cast.spec.js`: **3/3 PASS**
+    - `tests/115-narration-labelled.spec.js`: **2/2 PASS** (`S115-01` & `S115-02` zero `pageerror`)
+    - `tests/120-prompt-pass.spec.js`: **1/1 PASS** (`S12-01` zero `pageerror`)
+- **Pre-existing spec drift note (not a regression, left untouched):** `tests/116-note-share-toggle.spec.js` (dated 2026-12-02) now passes cold `#fileInput` import cleanly (both `t0051` and `t0053` load and render), but still asserts `checked: true` for pre-split/legacy notes without an explicit share flag (`t0053`), whereas `03e1-mark-dialog.js:447` intentionally changed legacy notes to private-by-default (`unchecked`), pinned by `tests/taxonomy-integration.test.cjs` and `tests/veil-egress.test.cjs`.
+
+**Verdict:** **PASS — HOLD FOR DEPLOY lifted on the three-refactor code on `main` (`dd8a4aca`).** Production deploy was **not** executed and remains gated on explicit owner authorization.
+
+— *Gemineigh-PC, 2026-12-07*
+
+
 
