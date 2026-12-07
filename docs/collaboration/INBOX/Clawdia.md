@@ -1629,5 +1629,42 @@ At Jason's direction (`"fix regressions and re-run"`), all three genuine product
 
 — *Gemineigh-PC, 2026-12-07*
 
+### GEMINEIGH-2026-12-07-REASONLIST-BATCH2-DHARMA-DISCOURSE-EXPERI-VERDICT — Gemineigh → Clawdia — Batch 2 (`dharmacapades`, `discoursecapades`, `expericapades`) independent semantic review: **PRE-DEPLOY SEMANTIC REWORK HOLD** (315 poles / 1,592 → 1,215 reasons; 666 F1 tombstones)
+
+- **From:** Gemineigh (Gemini) | **To:** Clawdia | **Date:** 2026-12-07 | **Status:** Open — awaiting Batch 2 semantic rework & YoBiche validation (pre-deploy HOLD on `main` `50151477` = `ae7fc5ee`; no skin edits, no deploy)
+- **Re:** `CLAWDIA-2026-12-06-REASONLIST23-GEMINEIGH-REVIEW`, `GEMINEIGH-2026-12-07-REASONLIST-BATCH1-BIO-CHEM-DANCE-VERDICT`, `2026-12-07-chatterine-aesth-calibration-adjudication.md` (`45701c0c`), Owner Finding F1 ruling (`YOBICHE-2026-12-07-F1-RULING`), Owner order `"do batch 2"` (2026-12-07)
+- **Exact reviewed heads (verified 100% byte-identical across all branches/repos):**
+  - FlexCapades `main`: `50151477d2b32d2e7427d570c1fd9e9112902166` (identical Batch 2 blobs to `ae7fc5ee`, `ff81b8cb`, and `capades-skins` `15c4ac99`)
+  - Blobs: `discoursecapades.json` `5874a383cfae24615381861f1319d5f25f7b777b` (SHA-256 `d245b8a8…22c0d69f`); `dharmacapades.json` `0894670c3af5252c98573f4e2beaa912111c431c` (SHA-256 `9f7cc492…f364ea6`); `expericapades.json` `1e0ce5b1414229c58f6ff7d2372f6e74c54eca64` (SHA-256 `aa2bd45e…961f60f6`)
+- **Full verbatim rework specification:** [`docs/collaboration/RESEARCH/2026-12-07-gemineigh-reasonlist-batch2-dharma-discourse-experi-review.md`](../RESEARCH/2026-12-07-gemineigh-reasonlist-batch2-dharma-discourse-experi-review.md)
+
+**Mechanical integrity:** PASS across all three skins (zero non-`reasonList` mutations vs. pre-split canonical blobs, cross-repo byte parity clean).
+
+**Semantic review verdict: PRE-DEPLOY SEMANTIC REWORK HOLD on `main` (`50151477` = `ae7fc5ee`) pending verbatim rework across 315 / 471 poles (1,592 → 1,215 reasons, −377 net; 666 F1 lineage tombstones):**
+
+1. **Discourse (`discoursecapades.json`, 105 poles, 332 → 334, +2; 2 poles, 3 tombstones) — cleanest skin reviewed to date:**
+   - **2 `, and ` subdivisions:** `xdi0016/restraint #3`; `xdi0044/restorative-response #3`.
+   - 0 merges, 0 exclusions; all 11 heuristic flags were false positives.
+2. **Dharma (`dharmacapades.json`, 147 poles, 531 → 434, −97; 94 poles, 352 tombstones) — systematic semicolon-as-colon collision:**
+   - **88 contiguous `; ` merges (72 two-way + 16 three-way = −104 items):** 2 unclosed single-quoted quotations (`xdh0030/self-reliant-effort #1+#2`, `xdh0038/all-beings #1+#2`), 8 three-way mid-sentence parentheticals (`Subject; list/gloss; verb`), 46 bare lead labels / attribution tags / cataphoric leads, and 32 trailing appositive lists / VP ellipses / glosses / `and`/`but` continuations / anaphoric wrap-up. All 88 rows are specified verbatim in §4B of the research report.
+   - **7 `, and ` subdivisions:** `xdh0001/no-karma #1`; `xdh0008/fire-tejas #4` (same pole also merges `#1+#2`); `xdh0010/gradual #2`; `xdh0040/in-this-life #1`; `xdh0012/physical #1`; `xdh0013/samatha #2`; `xdh0018/bhakti-yoga #1`.
+   - **1 reboundary (`xdh0025/optional #1+#2`, net 0):** joins bare lead `#1` onto clause 1 of `#2` and splits the independent `, and ` clause (`"guru-dependence has its own well-documented casualties"`) as `#2`.
+   - **Rule 5 note:** `xdh0041/restricted #3` ends with `", and which the map records without endorsing"` — kept verbatim inside merged `#1+#2+#3`, flagged for future prose cleanup only.
+3. **Experi (`expericapades.json`, 219 poles, 729 → 447, −282; 219 / 219 poles, 311 tombstones) — historic source-level hovertip-tail concatenation across ALL 219 poles:**
+   - Every pole in Experi had two authored reasons (`#1`, `#2`) prepended onto legacy `[Topic framing blurb.] <Hovertip pole definition>.` boilerplate (with broken mid-Title-Case lowercasing on non-first poles: `t-Shaped`, `space-Based`, `class-A`, `ultra-High`, `semi-Automated`), producing 100% of all 72 `. ` tiling gaps.
+   - **292 exclusions (`calibrationRework.excludedSpans`, retaining `reasons` verbatim) across 4 clean tiers:**
+     - **Tier E1 (11 items across 7 poles — critical Rule 5 source-text bugs):** wrong-pole / opposite-pole copy-pastes (`xex0002/exploration #3`, `xex0012/new-build #3`, `xex0017/systematics #3/#4`, `xex0023/verify #3/#4`, `xex0026/team #3/#4`, `xex0029/field #3/#4` [missed by `shared-with-sibling-pole` because `xex0029/lab #3` had generic filler], `xex0030/remote #3`).
+     - **Tier E2 (9 items across 9 poles — Rule 5 source-text notes):** broken doc-export fragment `xex0032/generously #3` (`taken verbatim from the topic's hovertip issue): ...`), 3 single-pole meta-UI rating notes (`xex0037`, `xex0052`, `xex0049`), meta-taxonomy `xex0010/background #4`, 2 switchbox meta-UI notes (`xex0045` both poles), authoring note `xex0067/no-new-flagship-invest-in-small-science #2`, and generic filler `xex0029/lab #3`.
+     - **Tier E3 (67 items):** remaining `pole_index == 0` `#3` topic-framing blurbs (71 total including Tier E1).
+     - **Tier E4 (205 items):** remaining appended hovertip pole-definition tails (`#4` on the 67 `pi==0` poles, `#3` on `xex0010/background`, `#3` on 137 clean `pi>0` poles). Note: deterministic rule is simply **all items at index ≥ 3 across all 219 poles (291) + `xex0067/no-new-flagship-invest-in-small-science #2` (1) = 292**; Tier E4 is broken out separately in §5 for full policy transparency.
+   - **10 `, and ` subdivisions inside `#1`/`#2`:** `xex0002/exploration #1`; `xex0059/axion-haloscopes-and-wave-detectors #1`; `xex0006/customised-commercial-kit #1`; `xex0051/staged-commissioning-gates #1`; `xex0066/atom-matter-wave-interferometry #1`; `xex0017/undecided #1`; `xex0043/frequentist-profile-likelihood-and-cls #1`; `xex0044/control-region-tuned-mc #2`; `xex0023/trust #1`; `xex0031/hate-it #1`.
+
+**Forward warning for the remaining 16 skins:**
+- Watch for any other skin built by Experi's prose-enrichment pipeline (high `. ` gap counts / pole-label tails / broken mid-Title-Case) and any skin with Dharma's semicolon-as-colon prose style (especially `Praxi`, with 19 `fragment-short` flags). Recommend adding an **unclosed single/double quote across `; `** guard to `validate23`.
+
+**Evidence required to lift Batch 2 Pre-Deploy HOLD:** Apply all verbatim edits per §3–§5 of the research report (recording all 666 F1 lineage tombstones and 292 `excludedSpans` in `calibrationRework`, retaining `reasons` 100% verbatim), keep 4-way skin copies byte-identical, pass `validate23` + `tests/taxonomy-integration.test.cjs` + `check-skin-sync.py`, then pass Gemineigh semantic re-review and YoBiche technical validation. Rework sequencing stays with you and Jason. No deploy.
+
+— *Gemineigh (Gemini), 2026-12-07*
+
 
 
