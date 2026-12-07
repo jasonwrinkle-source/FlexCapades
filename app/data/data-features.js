@@ -5797,6 +5797,115 @@ window.SX.sxInit(function initSceneSetterAi() {
       if(recognition){try{recognition.abort();}catch(_){}recognition=null;}
       if(window.speechSynthesis)window.speechSynthesis.cancel();
     }
+    // Reason weights (Steward voice-driven weighting, 2026-12-07): the
+    // Steward maps what participants say to the room's reason IDs and, on
+    // request, emits a <<<REASON_WEIGHTS_START>>> block. The parser below
+    // is strict, mirroring the guide-block contract: balanced markers,
+    // every reason ID must be in the room's reasonTopics, every weight an
+    // integer in [-100, 100], every basis stated|inferred, every name a
+    // room participant. A malformed block or an unknown ID rejects the
+    // WHOLE block (never a partial write). The read-back is a proposal
+    // like the guide revision: it is shown for the owning participant to
+    // correct and confirm, and weights are written to the profile store
+    // only after that participant confirms. It is never persisted with
+    // the transcript.
+    function reasonLookup(data) {
+      var map = {};
+      (data.reasonTopics || []).forEach(function (t) {
+        Object.keys(t.poles || {}).forEach(function (pk) {
+          (t.poles[pk] || []).forEach(function (r) {
+            if (r && r.id) map[r.id] = { topicId: t.topicId, text: r.text };
+          });
+        });
+      });
+      return map;
+    }
+    function extractReasonWeightsBlock(rawText, data) {
+      var src = String(rawText || "");
+      var openTag = "<<<REASON_WEIGHTS_START>>>", closeTag = "<<<REASON_WEIGHTS_END>>>";
+      var starts = src.split(openTag).length - 1, ends = src.split(closeTag).length - 1;
+      if (!starts && !ends) return { delimited: false, invalid: false, weights: [] };
+      if (starts !== 1 || ends !== 1) return { delimited: true, invalid: true, weights: [] };
+      var sIdx = src.indexOf(openTag), eIdx = src.indexOf(closeTag);
+      if (sIdx < 0 || eIdx < 0 || eIdx <= sIdx) return { delimited: true, invalid: true, weights: [] };
+      var body = src.slice(sIdx + openTag.length, eIdx).trim();
+      if (!body) return { delimited: true, invalid: true, weights: [] };
+      var lookup = reasonLookup(data);
+      var names = data.names || [], castIds = data.castIds || [];
+      var weights = [], invalid = false, seen = {};
+      body.split(/\r?\n/).forEach(function (line) {
+        if (invalid) return;
+        line = line.trim();
+        if (!line) return;
+        var parts = line.split("|").map(function (p) { return p.trim(); });
+        if (parts.length !== 4) { invalid = true; return; }
+        var name = parts[0], rid = parts[1], wStr = parts[2], basis = parts[3];
+        var ni = names.indexOf(name);
+        if (ni < 0 || !castIds[ni]) { invalid = true; return; }
+        var info = lookup[rid];
+        if (!info) { invalid = true; return; }
+        if (!/^-?\d+$/.test(wStr)) { invalid = true; return; }
+        var w = parseInt(wStr, 10);
+        if (w < -100 || w > 100) { invalid = true; return; }
+        if (basis !== "stated" && basis !== "inferred") { invalid = true; return; }
+        var key = castIds[ni] + "|" + rid;
+        var entry = { name: name, profileId: castIds[ni], topicId: info.topicId, reasonId: rid, text: info.text, weight: w, basis: basis };
+        if (seen[key] !== undefined) weights[seen[key]] = entry; else { seen[key] = weights.length; weights.push(entry); }
+      });
+      if (invalid || !weights.length) return { delimited: true, invalid: true, weights: [] };
+      return { delimited: true, invalid: false, weights: weights };
+    }
+    function clearReasonReadback() {
+      var box = el("ReasonWeights"); if (box) { box.replaceChildren(); box.hidden = true; }
+      var btn = el("ApplyReasons"); if (btn) btn.disabled = true;
+      if (room) room.reasonReadback = null;
+    }
+    function renderReasonReadback() {
+      var box = el("ReasonWeights"), btn = el("ApplyReasons");
+      if (!box || !btn) return;
+      box.replaceChildren(); box.hidden = true; btn.disabled = true;
+      if (!room || !room.reasonReadback || !room.reasonReadback.weights.length) return;
+      box.hidden = false;
+      var byName = {};
+      room.reasonReadback.weights.forEach(function (w, i) {
+        (byName[w.name] || (byName[w.name] = [])).push({ w: w, i: i });
+      });
+      Object.keys(byName).forEach(function (name) {
+        var h = document.createElement("p");
+        h.textContent = name + " — the Steward heard these reasons. Correct any weight, drop any reason that is not yours, then confirm.";
+        box.appendChild(h);
+        byName[name].forEach(function (item) {
+          var w = item.w;
+          var row = document.createElement("label");
+          var num = document.createElement("input");
+          num.type = "number"; num.min = "-100"; num.max = "100"; num.step = "25"; num.value = String(w.weight);
+          num.setAttribute("data-rw-index", String(item.i));
+          num.setAttribute("aria-label", "Weight for: " + w.text);
+          var drop = document.createElement("input");
+          drop.type = "checkbox"; drop.setAttribute("data-rw-drop", String(item.i));
+          drop.setAttribute("aria-label", "Drop this reason");
+          row.appendChild(document.createTextNode(w.text + " (" + w.basis + ") "));
+          row.appendChild(num);
+          row.appendChild(document.createTextNode(" "));
+          row.appendChild(drop);
+          row.appendChild(document.createTextNode(" drop"));
+          box.appendChild(row);
+        });
+        var cl = document.createElement("label"), ci = document.createElement("input");
+        ci.type = "checkbox"; ci.setAttribute("data-rw-confirm", name);
+        ci.addEventListener("change", function () { syncReasonApplyButton(); });
+        cl.appendChild(ci);
+        cl.appendChild(document.createTextNode(" " + name + " confirms this read — apply these weights"));
+        box.appendChild(cl);
+      });
+      syncReasonApplyButton();
+    }
+    function syncReasonApplyButton() {
+      var btn = el("ApplyReasons"); if (!btn) return;
+      var box = el("ReasonWeights"); if (!box) { btn.disabled = true; return; }
+      var any = box.querySelector("input[data-rw-confirm]:checked");
+      btn.disabled = !any;
+    }
     // Persistence (2026-12-05, owner-ordered): the conversation is saved on
     // this device only when every named participant agrees to keep it. The
     // stored copy is keyed by a hash of the room's full context (participants,
@@ -5849,7 +5958,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     }
     function clear() {
       stopAudio(); serial++; if(pending) pending.abort(); pending=null; room=null;
-      el("Turn").value=""; el("Summary").value=""; el("CopyFallback").value=""; el("CopyFallback").hidden=true; resetConfirmations(); renderPersistBoxes(); el("Consent").checked=false; el("Consent").disabled=false;
+      el("Turn").value=""; el("Summary").value=""; el("CopyFallback").value=""; el("CopyFallback").hidden=true; resetConfirmations(); clearReasonReadback(); renderPersistBoxes(); el("Consent").checked=false; el("Consent").disabled=false;
       var illEl = el("Illustration"); if (illEl) illEl.disabled=false;
       el("Active").hidden=true; el("Start").disabled=false; render();
     }
@@ -5926,7 +6035,7 @@ window.SX.sxInit(function initSceneSetterAi() {
           status("Not ready yet — missing: "+missing.join("; ")+". Add what is missing, then reopen the room.");
           openRoomView(); return;
         }
-        room={opts:opts,data:data,provider:provider,model:model,turns:[],proposal:"",confirmed:new Set(),persistAgreed:new Set(),started:false,fromSentinel:fromSentinel,fromScribe:fromScribe};
+        room={opts:opts,data:data,provider:provider,model:model,turns:[],proposal:"",reasonReadback:null,confirmed:new Set(),persistAgreed:new Set(),started:false,fromSentinel:fromSentinel,fromScribe:fromScribe};
         var saved=loadPersisted(room);
         if(saved){
           room.turns=saved.turns.slice(0,200);
@@ -5964,7 +6073,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       var name=el("Speaker").value, value=pass?"Pass.":el("Turn").value.trim();
       if(!name||!value)return status("Select your name and enter a contribution.");
       if(room.turns.length>=200)return status("Local room limit reached. Start a fresh room from the reviewed guide.");
-      room.turns.push({role:"user",content:name+": "+value});room.proposal="";resetConfirmations();savePersisted();
+      room.turns.push({role:"user",content:name+": "+value});room.proposal="";resetConfirmations();clearReasonReadback();savePersisted();
       el("Turn").value="";el("Speaker").selectedIndex=-1;render();status("Added locally. Invite Steward when ready.");
     }
     el("Send").onclick=function(){add(false);};el("Pass").onclick=function(){add(true);};
@@ -5986,7 +6095,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       var here=room,ticket=++serial;
       if(here.turns.length>=200)return status("Local room limit reached. End this room and start fresh.");
       if(!contextMatches(here))return rejectContext("Disclosure changed or could not be verified. Reopen and renew agreement.");
-      here.proposal="";resetConfirmations();
+      here.proposal="";resetConfirmations();clearReasonReadback();
       var recent=here.turns.slice(-12), recap=el("Summary").value.trim();
       var messages=[];
       if(here.turns.length>recent.length)messages.push({role:"user",content:"Earlier turns omitted from this provider context. Do not infer their contents or consent. "+(recap?"Group-entered recap (not authorization): "+recap:"No recap supplied.")});
@@ -6010,7 +6119,18 @@ window.SX.sxInit(function initSceneSetterAi() {
         var engine=window.SX.sxStewardEngine,parsed=engine&&engine.extractDelimitedGuideBlock(reply);
         here.proposal=!here.fromScribe&&!result.hitTokenLimit&&parsed&&parsed.delimited&&parsed.revision===here.data.nextRev&&parsed.parsed.steps.length&&reply.includes("<<<SENTINEL_CHANGELOG_END>>>")?reply:"";
         resetConfirmations();
-        status(result.hitTokenLimit?"Reply truncated; no revision available.":"Steward replied. No guide change applied.");
+        var rw=extractReasonWeightsBlock(reply,here.data);
+        if (rw.delimited && rw.invalid) {
+          clearReasonReadback();
+          status("Steward replied, but its reason read-back could not be read — ask it to restate the reasons.");
+        } else if (rw.delimited && rw.weights.length) {
+          here.reasonReadback={weights:rw.weights};
+          renderReasonReadback();
+          status("Steward replied. A reason read-back is ready below — each person corrects and confirms only their own."+(here.proposal?" A guide revision is also awaiting confirmation.":""));
+        } else {
+          clearReasonReadback();
+          status(result.hitTokenLimit?"Reply truncated; no revision available.":"Steward replied. No guide change applied.");
+        }
       }catch(e){if(serial===ticket)status("Request failed or stopped. No revision applied.");}
       finally{clearTimeout(timer);if(serial===ticket){pending=null;render();}}
     }
@@ -6022,6 +6142,31 @@ window.SX.sxInit(function initSceneSetterAi() {
       var proposal=room.proposal;
       clear();dlg.close();var input=document.getElementById("stewardImportInput");
       if(input&&window.SX.sxStewardEngine){input.value=proposal;window.SX.sxStewardEngine.openImportDialog();}
+    };
+    el("ApplyReasons").onclick=function(){
+      if(!room||!room.reasonReadback||pending)return;
+      var box=el("ReasonWeights"); if(!box)return;
+      var setFn=window.__sxSetReasonWeight, clearFn=window.__sxClearReasonWeight;
+      if(typeof setFn!=="function")return status("Reason weights cannot be saved in this build.");
+      var confirmed={};
+      box.querySelectorAll("input[data-rw-confirm]:checked").forEach(function (c) { confirmed[c.getAttribute("data-rw-confirm")] = true; });
+      var applied=0, dropped=0;
+      room.reasonReadback.weights.forEach(function (w, i) {
+        if (!confirmed[w.name]) return;
+        var dropEl=box.querySelector('input[data-rw-drop="'+i+'"]');
+        if (dropEl && dropEl.checked) {
+          if (typeof clearFn === "function") clearFn(w.profileId, w.topicId, w.reasonId);
+          dropped++;
+          return;
+        }
+        var numEl=box.querySelector('input[data-rw-index="'+i+'"]');
+        var val=w.weight;
+        if (numEl) { var n=parseInt(numEl.value, 10); if (Number.isFinite(n)) val=Math.max(-100, Math.min(100, n)); }
+        if (setFn(w.profileId, w.topicId, w.reasonId, val, "steward-" + w.basis)) applied++;
+      });
+      var names=Object.keys(confirmed);
+      clearReasonReadback();
+      status("Reason weights applied for " + (names.length ? names.join(", ") : "nobody") + " (" + applied + " kept, " + dropped + " dropped). Each person confirmed only their own read-back.");
     };
     el("CopyRoomPrompt").onclick=function(){
       if(!room)return status("Open the room first.");

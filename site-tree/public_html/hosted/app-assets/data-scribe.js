@@ -2543,6 +2543,76 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                 return [];
             }
         }
+        // Reason lists for Steward voice-driven weighting (2026-12-07):
+        // the skin loader already publishes each topic's `research` map
+        // ({poleKey: {reasons, statistic, move, reasonList}}) as
+        // __SX_RESEARCH_FOR_TOPIC. sxTopicReasonList returns the topic's
+        // split reasons as {poleKey: [{id, text}]} — the IDs the Steward
+        // maps spoken words to — or null when the topic carries no
+        // reasonList (skins without a split). No new registry, no
+        // skin-loader change. Exposed on window for the profile store's
+        // orphan rule (02j sxGetReasonWeights).
+        function sxTopicReasonList(topicId) {
+            var research = null;
+            try {
+                research = (typeof window !== "undefined" && typeof window.__SX_RESEARCH_FOR_TOPIC === "function") ? window.__SX_RESEARCH_FOR_TOPIC(topicId) : null;
+            } catch (_) { research = null; }
+            if (!research || "object" !== typeof research) return null;
+            var out = {}, any = false;
+            Object.keys(research).forEach(function (pk) {
+                var r = research[pk] || {};
+                var rl = Array.isArray(r.reasonList) ? r.reasonList : null;
+                if (!rl || !rl.length) return;
+                var list = rl.filter(function (x) { return x && "string" === typeof x.id && "string" === typeof x.text; })
+                    .map(function (x) { return { id: x.id, text: x.text }; });
+                if (list.length) { out[pk] = list; any = true; }
+            });
+            return any ? out : null;
+        }
+        // Reason topics for the room: the topics in scope that carry a
+        // reasonList, with their pole labels and reason IDs. Topic scope
+        // mirrors the room export's derivation: the Scribe path carries
+        // opts.topicIds; the Sentinel path (guide, no topic list) derives
+        // the divergence topics from the minus match, Veil-filtered for
+        // every participant. Topics without a reasonList are omitted, so a
+        // room on a skin without a split is byte-identical to today.
+        function sxStewardReasonTopics(castIds, opts) {
+            var ids = null;
+            try {
+                if (opts && Array.isArray(opts.topicIds) && opts.topicIds.length) ids = opts.topicIds.slice();
+                else if (typeof sxMinusMatchData === "function") {
+                    var minus = sxMinusMatchData(castIds);
+                    ids = ((minus.established || []).concat(minus.curious || [])).map(function (x) { return x.id; });
+                }
+            } catch (_) { ids = null; }
+            if (!Array.isArray(ids) || !ids.length) return [];
+            ids = ids.filter(function (id) {
+                return (castIds || []).every(function (pid) {
+                    try { return sxTopicPassesVeil(id, pid); } catch (_) { return false; }
+                });
+            });
+            var out = [];
+            ids.forEach(function (id) {
+                var rl = null;
+                try { rl = sxTopicReasonList(id); } catch (_) { rl = null; }
+                if (!rl) return;
+                var label = id;
+                try { label = (typeof sxSceneNodeLabel === "function") ? sxSceneNodeLabel(id, castIds) : id; } catch (_) { label = id; }
+                var poleLabels = {};
+                try {
+                    var w = (typeof sxWidgetConfig === "function") ? sxWidgetConfig(id) : null;
+                    if (w && Array.isArray(w.keys)) {
+                        var keyList = w.poleKeys || w.keys, labels = w.labels || [];
+                        Object.keys(rl).forEach(function (pk) {
+                            var idx = keyList.indexOf(pk);
+                            poleLabels[pk] = (idx >= 0 && labels[idx]) || pk;
+                        });
+                    }
+                } catch (_) {}
+                out.push({ topicId: id, label: label, poles: rl, poleLabels: poleLabels });
+            });
+            return out;
+        }
         function sxSceneStewardPromptData(opts) {
             const cfg = opts && "object" === typeof opts ? opts : {};
             const rawCast = Array.isArray(cfg.castIds) && cfg.castIds.length
@@ -2569,7 +2639,8 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
             const safewords = String(cfg.safewords !== undefined ? cfg.safewords : (prefs && prefs.safewords) || "").trim();
             if (cfg.discussionOnly) noteScan.notes = [];
             const illustrationWords = illustration ? illustration.split(/\s+/).filter(Boolean).length : 0;
-            const disclosure = `Included: ${stepCount} step${stepCount === 1 ? "" : "s"}, ${noteScan.notes.length} shared note${noteScan.notes.length === 1 ? "" : "s"}, 0 Veiled ratings, 0 private notes` + (illustration ? `, Scribe illustration included (${illustrationWords} word${illustrationWords === 1 ? "" : "s"})` : "") + (includeHardExcluded ? `, ${hardExcluded.length} mutually reviewed hard-excluded topic${hardExcluded.length === 1 ? "" : "s"}` : ", hard-excluded names omitted (closed-world rule)");
+            const reasonTopics = (typeof sxStewardReasonTopics === "function") ? sxStewardReasonTopics(castIds, cfg) : [];
+            const disclosure = `Included: ${stepCount} step${stepCount === 1 ? "" : "s"}, ${noteScan.notes.length} shared note${noteScan.notes.length === 1 ? "" : "s"}, 0 Veiled ratings, 0 private notes` + (illustration ? `, Scribe illustration included (${illustrationWords} word${illustrationWords === 1 ? "" : "s"})` : "") + (includeHardExcluded ? `, ${hardExcluded.length} mutually reviewed hard-excluded topic${hardExcluded.length === 1 ? "" : "s"}` : ", hard-excluded names omitted (closed-world rule)") + (reasonTopics.length ? `, ${reasonTopics.length} reason-weighted topic${reasonTopics.length === 1 ? "" : "s"}` : "");
             return {
                 castIds,
                 names,
@@ -2585,6 +2656,7 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                 veiledSkipped: noteScan.veiledSkipped,
                 hardExcluded,
                 safewords,
+                reasonTopics,
                 disclosure
             };
         }
@@ -2648,6 +2720,42 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                 lines.push(
                     "SHARED PARTICIPANT NOTES (EXPLICITLY SHARED & VEIL-CLEARED ONLY)",
                     ...d.sharedNotes.map(n => `- ${n.name} on ${n.label}: "${n.text}"`),
+                    ""
+                );
+            }
+            if (d.reasonTopics.length) {
+                // REASON WEIGHTING (voice-driven, 2026-12-07): the room's
+                // topics each carry split reasons with IDs. When a
+                // participant speaks, the Steward listens for which listed
+                // reasons they endorse or reject and how strongly — the
+                // person talks, the Steward maps, and the room shows its
+                // read back for the person to correct. Nobody rates a
+                // reason directly. Weights are provisional until the
+                // owning participant confirms them in the room's read-back;
+                // the app records nothing from the AI's word alone.
+                lines.push(
+                    "REASON WEIGHTING (VOICE-DRIVEN — REASONS ARE WEIGHED BY TALKING, NEVER BY RATING)",
+                    "Each topic below lists its split reasons with IDs. When a participant speaks about a topic, listen for which listed reasons they endorse or reject, and how strongly. Map their words to the reason IDs — do not ask them to pick IDs or numbers.",
+                    "STATED vs INFERRED: if the participant said the reason in their own words (a direct match to a listed reason), mark it stated. If your read is that their words point to a listed reason they did not state directly, mark it inferred. Never present an inference as a statement.",
+                    "Never invent a reason that is not in the list. Never assign a weight to a reason nobody spoke to. If a participant states a reason that matches no listed reason, note it in prose as a candidate for a future split and do NOT put it in the weights block.",
+                    "Weights are -100 to 100: positive means the participant endorses this reason, negative means they reject it as a motive for their position. Use coarse steps (25 slight, 50 moderate, 75 strong, 100 emphatic). A weight is provisional until the owning participant confirms it in the room's read-back — say so when you present it.",
+                    ""
+                );
+                d.reasonTopics.forEach(function (t) {
+                    lines.push("Topic: " + t.label);
+                    Object.keys(t.poles).forEach(function (pk) {
+                        var pl = (t.poleLabels && t.poleLabels[pk]) || pk;
+                        lines.push("  " + pl + ":");
+                        t.poles[pk].forEach(function (r) { lines.push("    " + r.id + " — " + r.text); });
+                    });
+                });
+                lines.push(
+                    "",
+                    "REASON-WEIGHTS OUTPUT CONTRACT (when the group asks to check reasons, on Synthesize, or at wrap-up — emit this block at the end of your reply, after your prose read-back):",
+                    "<<<REASON_WEIGHTS_START>>>",
+                    "Name | R:<topic>:<pole>#N | <weight -100..100> | stated|inferred",
+                    "<<<REASON_WEIGHTS_END>>>",
+                    "One line per weight. Use the participant's name as shown above, the exact reason ID, an integer weight, and stated or inferred. Emit only weights for reasons actually spoken to in this session. If no reason was spoken to, emit no block.",
                     ""
                 );
             }
@@ -2849,6 +2957,7 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
         window.SX.sxSceneStewardDisclosure = sxSceneStewardDisclosure;
         window.SX.sxBuildSceneStewardPrompt = sxBuildSceneStewardPrompt;
         window.SX.sxBuildSceneStewardRoomExport = sxBuildSceneStewardRoomExport;
+        window.SX.sxTopicReasonList = sxTopicReasonList;
 
 
 } });
