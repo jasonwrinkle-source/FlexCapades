@@ -23762,7 +23762,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 ctx.restore();
             }
             function render() {
-                var ctx = canvas.getContext("2d");
+                var ctx = (canvas && typeof canvas.getContext === "function") ? canvas.getContext("2d") : null;
                 if (!ctx) return;
                 var g = geom();
                 var states = { advocacy: get("advocacy"), receptivity: get("receptivity") };

@@ -114,12 +114,13 @@ def stage_app_assets(staged_hosted_dir, src_app_html, build_num):
 
     # Rewrite relative references to /hosted/app-assets/
     html = html.replace('href="css/app.css"', 'href="/hosted/app-assets/app.css"')
+    html = html.replace('href="data/', 'href="/hosted/app-assets/')
     html = html.replace('src="vendor/', 'src="/hosted/app-assets/vendor/')
     html = html.replace('src="data/', 'src="/hosted/app-assets/')
     html = html.replace('src="js/', 'src="/hosted/app-assets/')
     html = html.replace('src="images/', 'src="/hosted/app-assets/images/')
 
-    with open(dest_app_html, "w", encoding="utf-8") as f:
+    with open(dest_app_html, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
 
     # Stamp ?v= on all local assets
@@ -363,6 +364,22 @@ def create_tarball(staged_dir, out_tar_path):
         )
 
 
+def _verify_app_html_assets(app_html, build_num):
+    """Verify hosted/app.html rewrote every relative asset ref and stamped ?v=<build_num>."""
+    unrewritten = re.findall(r'(?:src|href)="(?:data|js|css|vendor|images)/[^"]+"', app_html)
+    if unrewritten:
+        raise AssertionError(f"Unrewritten relative asset ref(s) in app.html: {unrewritten}")
+    expected_preload = f'href="/hosted/app-assets/data-bootstrap.js?v={build_num}"'
+    if expected_preload not in app_html:
+        raise AssertionError(f"app.html lacks rewritten/stamped boot preload: {expected_preload}")
+    refs = re.findall(r'"(/hosted/app-assets/[^"]+)"', app_html)
+    for ref in refs:
+        if ref.endswith(".js") or ref.endswith(".css"):
+            raise AssertionError(f"Unstamped app-assets ref in app.html: {ref}")
+        if ("?v=" in ref) and (not ref.endswith(f"?v={build_num}")):
+            raise AssertionError(f"Wrong build stamp in app.html ref: {ref}")
+
+
 def verify_app_tarball(tar_path, build_num):
     print("Verifying app tarball...")
     with tarfile.open(tar_path, "r:gz") as tar:
@@ -406,12 +423,7 @@ def verify_app_tarball(tar_path, build_num):
             raise AssertionError(f"sw.js lacks sexcapades-v{build_num}")
 
         # Check asset references in app.html
-        refs = re.findall(r'"(/hosted/app-assets/[^"]+)"', app_html)
-        for ref in refs:
-            if ref.endswith(".js") or ref.endswith(".css"):
-                raise AssertionError(f"Unstamped app-assets ref in app.html: {ref}")
-            if ("?v=" in ref) and (not ref.endswith(f"?v={build_num}")):
-                raise AssertionError(f"Wrong build stamp in app.html ref: {ref}")
+        _verify_app_html_assets(app_html, build_num)
 
     print("All verification gates passed for app package.")
 
@@ -455,11 +467,12 @@ def verify_all_tarball(tar_path, build_num):
             if name == "capades.io/index.html":
                 raise AssertionError("Stray capades.io/index.html")
 
-        # Check app.html build marker
+        # Check app.html build marker and asset references
         f_app = tar.extractfile("capades.io/public_html/hosted/app.html")
         app_html = f_app.read().decode("utf-8")
         if f"Build {build_num}" not in app_html:
             raise AssertionError(f"app.html lacks expected build marker Build {build_num}")
+        _verify_app_html_assets(app_html, build_num)
 
         # Check version manifest
         f_man = tar.extractfile("capades.io/public_html/hosted/app-assets/version-manifest.json")

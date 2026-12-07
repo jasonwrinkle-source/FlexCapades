@@ -232,7 +232,7 @@
                 ctx.restore();
             }
             function render() {
-                var ctx = canvas.getContext("2d");
+                var ctx = (canvas && typeof canvas.getContext === "function") ? canvas.getContext("2d") : null;
                 if (!ctx) return;
                 var g = geom();
                 var states = { advocacy: get("advocacy"), receptivity: get("receptivity") };
