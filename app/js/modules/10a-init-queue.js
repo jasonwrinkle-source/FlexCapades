@@ -3,29 +3,29 @@
 // (01-dispatcher through 09-profile-storage and view-nav.js).
 // This file serves as the fallback queue gate and houses client-side Gemini BYOK generation for Scribe.
 
-var __sxInitQueue = window.__sxInitQueue || [];
-var __sxInitFlushed = window.__sxInitFlushed || false;
-function __sxRunInit(fn) {
-  try { fn(); } catch (e) { if (typeof __sxErrLog === "function") __sxErrLog("consolidated-init", e); }
-}
-var __sxInit = window.__sxInit || function(fn) {
-  if (window.__sxInitFlushed) { __sxRunInit(fn); return; }
-  __sxInitQueue.push(fn);
+window.SX.sxInitQueue = window.SX.sxInitQueue || [];
+window.SX.sxInitFlushed = window.SX.sxInitFlushed || false;
+window.SX.sxRunInit = function sxRunInit(fn) {
+  try { fn(); } catch (e) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("consolidated-init", e); }
 };
-function __sxFlushInit() {
-  if (window.__sxInitFlushed) return;
-  window.__sxInitFlushed = true;
-  var queue = __sxInitQueue;
-  __sxInitQueue = [];
-  for (var i = 0; i < queue.length; i++) __sxRunInit(queue[i]);
-}
+window.SX.sxInit = window.SX.sxInit || function(fn) {
+  if (window.SX.sxInitFlushed) { window.SX.sxRunInit(fn); return; }
+  window.SX.sxInitQueue.push(fn);
+};
+window.SX.sxFlushInit = function sxFlushInit() {
+  if (window.SX.sxInitFlushed) return;
+  window.SX.sxInitFlushed = true;
+  var queue = window.SX.sxInitQueue;
+  window.SX.sxInitQueue = [];
+  for (var i = 0; i < queue.length; i++) window.SX.sxRunInit(queue[i]);
+};
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", __sxFlushInit, { once: true });
+  document.addEventListener("DOMContentLoaded", window.SX.sxFlushInit, { once: true });
 } else {
   if (window.SexcapadesRuntime && SexcapadesRuntime.TimerManager) {
-    SexcapadesRuntime.TimerManager.setTimeout(__sxFlushInit, 0);
+    SexcapadesRuntime.TimerManager.setTimeout(window.SX.sxFlushInit, 0);
   } else {
-    setTimeout(__sxFlushInit, 0);
+    setTimeout(window.SX.sxFlushInit, 0);
   }
 }
 

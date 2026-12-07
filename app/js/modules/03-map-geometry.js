@@ -57,7 +57,7 @@
                         });
                     });
                 });
-            } catch (_) { __sxErrLog("layout-sublen-scale", _); }
+            } catch (_) { window.SX.sxErrLog("layout-sublen-scale", _); }
             // Delivered-geometry registry (E4): remember this solve's
             // branches so the driver can enumerate the branch's
             // currently rendered items, and refresh each resolved
@@ -78,7 +78,7 @@
             // renders. Inactive context: no-op, byte-for-byte legacy.
             if (scCtx) try {
                 scRestoreFrozen(n, scCtx);
-            } catch (_) { __sxErrLog("layout-scoped-restore", _); }
+            } catch (_) { window.SX.sxErrLog("layout-scoped-restore", _); }
             return {
                 tree: e,
                 branches: n
@@ -287,7 +287,7 @@
             let i = [];
             try {
                 i = sxScoringProfileIds().slice(0, 2);
-            } catch (e) { __sxErrLog("top-profiles", e); }
+            } catch (e) { window.SX.sxErrLog("top-profiles", e); }
             if (i.length < 2) return;
             const a = i.map(e => {
                 try {
@@ -394,7 +394,7 @@
                         if (typeof k === "number" && k > 0) return length * k;
                     }
                 }
-            } catch (_) { __sxErrLog("layout-override", _); }
+            } catch (_) { window.SX.sxErrLog("layout-override", _); }
             return length;
         }
         // Q6 truthful progress (field fix, 2026-10-24): Ar is a
@@ -402,7 +402,7 @@
         // the layout API's applyChunked (the layout editor's armed
         // task-session apply): Mr then steps the paint one phase per
         // frame instead of running it in one synchronous block, so
-        // the pipeline's own __sxLoad / __sxNodeTick checkpoints get
+        // the pipeline's own window.SX.sxLoad / window.SX.sxNodeTick checkpoints get
         // frames in which to paint - progress becomes stage truth,
         // never an interpolated number. With the flag off (every
         // other render) Mr drives the generator to completion
@@ -415,7 +415,7 @@
         // sxBootChunk in Mr) - bigger slices mean fewer double-rAF
         // waits per render, at the cost of fewer painted values.
         // Thread 2 boot entry: the shell boot controller arms
-        // window.__sxBootChunkPaint with a budget before this bundle
+        // window.SX.sxBootChunkPaint with a budget before this bundle
         // executes; Mr consumes it one-shot for the first paint it
         // starts, so the boot render - and only the boot render -
         // paints its checkpoints progressively. Ordinary renders

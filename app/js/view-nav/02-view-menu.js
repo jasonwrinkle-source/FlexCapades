@@ -1,5 +1,5 @@
 /* ---- module: view-nav ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 /* View navigation dropdown: the view selector is the app's main
    navigation — a pull-down menu (not a modal) listing only Sync Map,
    Popularity List, and Scene Sentinel. Every view carries the
@@ -12,27 +12,27 @@ __sxInit(function () {
    buttons, so they keep the bundle's own gating and open paths; this
    menu only ever leaves them (map / list / safety entries), as do Escape
    and backdrop clicks. Opening Scene Sentinel opens its dialog through the shared
-   dialog helpers (window.__sxDialog) and lets the scene-sentinel module
-   render it (window.__sxSentinelRenderAll); this module also publishes
-   window.__sxOpenSentinel for the notification deep-link. Everything in
+   dialog helpers (window.SX.sxDialog) and lets the scene-sentinel module
+   render it (window.SX.sxSentinelRenderAll); this module also publishes
+   window.SX.sxOpenSentinel for the notification deep-link. Everything in
    this module runs inside boot(), gated on DOMContentLoaded through the
-   shared __sxInit queue: every element lookup and listener attachment
+   shared window.SX.sxInit queue: every element lookup and listener attachment
    waits until the DOM exists, so a build pipeline that splits or reorders
    script execution can never make the shared byId helper capture a null
    and crash on addEventListener. Every listener attachment is additionally
    null-guarded. */
 (function () {
   function boot() {
-  var openDialog = window.__sxDialog.open;
-  var closeDialog = window.__sxDialog.close;
-  function syncBtn() { if (typeof window.__sxSyncViewButton === "function") window.__sxSyncViewButton(); }
+  var openDialog = window.SX.sxDialog.open;
+  var closeDialog = window.SX.sxDialog.close;
+  function syncBtn() { if (typeof window.SX.sxSyncViewButton === "function") window.SX.sxSyncViewButton(); }
 
   var menu = SexcapadesRuntime.DOM.byId("viewNavMenu");
-  var listDlg = window.__sxDialog.get("outlineDialog");
-  var safetyDlg = window.__sxDialog.get("safetyDialog");
-  var scribeDlg = window.__sxDialog.get("scribeDialog");
-  var scribeChoiceDlg = window.__sxDialog.get("scribeChoiceDialog");
-  var setterDlg = window.__sxDialog.get("negotiationDialog");
+  var listDlg = window.SX.sxDialog.get("outlineDialog");
+  var safetyDlg = window.SX.sxDialog.get("safetyDialog");
+  var scribeDlg = window.SX.sxDialog.get("scribeDialog");
+  var scribeChoiceDlg = window.SX.sxDialog.get("scribeChoiceDialog");
+  var setterDlg = window.SX.sxDialog.get("negotiationDialog");
   var menuBtn = null;
 
   function currentView() {
@@ -97,12 +97,16 @@ __sxInit(function () {
     // autoload fires on pointerdown, but that click itself would
     // already be lost).
     if (window.__sxLoadFeatures) { try { window.__sxLoadFeatures().catch(function(err) { stewardRoomLoadFailed(err, stewardVisitEpoch); }); } catch (e) { __sxErrLog("sentinel-feature-load", e); } }
+    // Option B (2026-12-07): the Steward prompt builders ride in the
+    // lazy Scribe pack (05d moved there), so a Sentinel visit kicks
+    // that load too — the room must never open against their absence.
+    if (window.__sxLoadScribe) { try { window.__sxLoadScribe().catch(function(err) { stewardRoomLoadFailed(err, stewardVisitEpoch); }); } catch (e) { __sxErrLog("sentinel-scribe-load", e); } }
     openDialog(safetyDlg);
-    if (window.__sxSentinelNotifInit) window.__sxSentinelNotifInit();
-    if (window.__sxSentinelRenderAll) window.__sxSentinelRenderAll();
+    if (window.SX.sxSentinelNotifInit) window.SX.sxSentinelNotifInit();
+    if (window.SX.sxSentinelRenderAll) window.SX.sxSentinelRenderAll();
     syncBtn();
   }
-  window.__sxOpenSentinel = goSafety;
+  window.SX.sxOpenSentinel = goSafety;
 
   /* Steward room queued-intent bridge (2026-12-06, retest follow-up).
      The room button lives in the Sentinel dialog, but its real click
@@ -226,7 +230,12 @@ __sxInit(function () {
     stewardRoomStatus("Loading the Scene Steward room…");
     var epoch = stewardRoomEpoch;
     if (!window.__sxLoadFeatures) { stewardRoomLoadFailed(new Error("feature loader unavailable"), epoch); return; }
-    try { window.__sxLoadFeatures().then(function () { stewardRoomFlush(epoch); }, function (err) { stewardRoomLoadFailed(err, epoch); }); }
+    // Option B (2026-12-07): the queued intent completes only when
+    // BOTH lazy packs are in — the feature pack carries the room
+    // handler, the Scribe pack carries the Steward prompt builders.
+    var stewardLoads = [window.__sxLoadFeatures()];
+    if (window.__sxLoadScribe) stewardLoads.push(window.__sxLoadScribe());
+    try { Promise.all(stewardLoads).then(function () { stewardRoomFlush(epoch); }, function (err) { stewardRoomLoadFailed(err, epoch); }); }
     catch (e) { stewardRoomLoadFailed(e, epoch); }
   }
   (function bindStewardRoomBridge() {
@@ -296,7 +305,7 @@ __sxInit(function () {
           if (Array.isArray(ids)) return ids.length;
         }
       }
-    } catch (e) { __sxErrLog("02-view-menu:147", e); }
+    } catch (e) { window.SX.sxErrLog("02-view-menu:147", e); }
     var selected = document.querySelectorAll("#profileTabs .profile-tab-button.is-selected, #profileTabs .profile-tab-button.is-multiselected");
     if (selected.length > 0) return selected.length;
     var allTabs = document.querySelectorAll("#profileTabs .profile-tab-button");
@@ -393,7 +402,7 @@ __sxInit(function () {
     else if (v === "scribe") goScribe();
     else if (v === "import") goImport();
     if (btn && document.contains(btn)) {
-      try { btn.focus({ preventScroll: true }); } catch (e) { __sxErrLog("focus", e); }
+      try { btn.focus({ preventScroll: true }); } catch (e) { window.SX.sxErrLog("focus", e); }
     }
   }
   if (menu) menu.addEventListener("click", function (ev) {
@@ -453,7 +462,7 @@ __sxInit(function () {
 
 
 /* ---- module: view-nav-labels & list-ondeck (folded from patches) ---- */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function () {
   function boot() {
   var listDlg = SexcapadesRuntime.DOM.byId("outlineDialog");
@@ -463,12 +472,12 @@ __sxInit(function () {
   var setterDlg = SexcapadesRuntime.DOM.byId("negotiationDialog");
   function listLabel() {
     try {
-      if (typeof window.__sxOnDeckTotal === "function") {
+      if (typeof window.SX.sxOnDeckTotal === "function") {
         var tab = document.querySelector('#profileTabs .profile-tab-button[aria-selected="true"][data-view]');
         var pid = tab ? tab.getAttribute("data-view") : "__empty-profile-preview__";
-        if (pid && window.__sxOnDeckTotal(pid) > 0) return "On Deck";
+        if (pid && window.SX.sxOnDeckTotal(pid) > 0) return "On Deck";
       }
-    } catch (e) { if (window.__sxErrLog) __sxErrLog("list-label", e); }
+    } catch (e) { if (window.SX.sxErrLog) window.SX.sxErrLog("list-label", e); }
     return "Hot List";
   }
   function currentLabel() {
@@ -488,22 +497,22 @@ __sxInit(function () {
       btns[i].removeAttribute("aria-pressed");
     }
   }
-  window.__sxSyncViewButton = sync;
-  window.__sxCurrentViewLabel = currentLabel;
-  window.__sxListLabel = listLabel;
+  window.SX.sxSyncViewButton = sync;
+  window.SX.sxCurrentViewLabel = currentLabel;
+  window.SX.sxListLabel = listLabel;
   try {
     if (String(location.hash || '') === '#sentinel') {
-      try { history.replaceState(null, '', '#app/map'); } catch (e) { __sxErrLog("sentinel-route", e); }
-      setTimeout(function () { if (window.__sxOpenSentinel) window.__sxOpenSentinel(); }, 400);
+      try { history.replaceState(null, '', '#app/map'); } catch (e) { window.SX.sxErrLog("sentinel-route", e); }
+      setTimeout(function () { if (window.SX.sxOpenSentinel) window.SX.sxOpenSentinel(); }, 400);
     }
-  } catch (e) { __sxErrLog("sentinel-open", e); }
+  } catch (e) { window.SX.sxErrLog("sentinel-open", e); }
   window.addEventListener('message', function (ev) {
     try {
       // Origin check (BYOK plan Phase 0.3): only this app's own origin —
       // the service worker's notification click — may open Scene Sentinel.
       if (!ev || ev.origin !== window.location.origin) return;
-      if (ev.data && ev.data.type === 'sexcapades-open-sentinel' && window.__sxOpenSentinel) window.__sxOpenSentinel();
-    } catch (e) { __sxErrLog("sentinel-message", e); }
+      if (ev.data && ev.data.type === 'sexcapades-open-sentinel' && window.SX.sxOpenSentinel) window.SX.sxOpenSentinel();
+    } catch (e) { window.SX.sxErrLog("sentinel-message", e); }
   });
   if (window.MutationObserver) {
     var dlgs = [listDlg, safetyDlg, scribeDlg, scribeChoiceDlg, setterDlg];
@@ -519,7 +528,7 @@ __sxInit(function () {
   if (item) {
     var queued = false;
     function refreshListLabel() {
-      var label = (typeof window.__sxListLabel === "function") ? window.__sxListLabel() : "Hot List";
+      var label = (typeof window.SX.sxListLabel === "function") ? window.SX.sxListLabel() : "Hot List";
       if (item.textContent !== label) item.textContent = label;
       if (item.getAttribute("data-tooltip-name") !== label) item.setAttribute("data-tooltip-name", label);
     }
@@ -536,7 +545,7 @@ __sxInit(function () {
     var count = SexcapadesRuntime.DOM.byId("outlineHeaderCount");
     if (count && window.MutationObserver) new MutationObserver(function () {
       refreshSoon();
-      if (typeof window.__sxSyncViewButton === "function") window.__sxSyncViewButton();
+      if (typeof window.SX.sxSyncViewButton === "function") window.SX.sxSyncViewButton();
     }).observe(count, { childList: true, characterData: true, subtree: true });
     document.addEventListener("click", function (ev) {
       if (ev.target && ev.target.closest && ev.target.closest(".view-nav-btn")) refreshListLabel();

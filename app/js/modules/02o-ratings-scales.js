@@ -15,7 +15,7 @@
             // colored only by its own intensity. An unplaced flank
             // keeps the charcoal; a flank's color never spreads over
             // the whole disc and flanks are never blended.
-            const sxStance = "undefined" != typeof window && Boolean(window.__SX_ACTIVE_SKIN) && "sexcapades" !== window.__SX_ACTIVE_SKIN;
+            const sxStance = "undefined" != typeof window && Boolean(window.SX.SX_ACTIVE_SKIN) && "sexcapades" !== window.SX.SX_ACTIVE_SKIN;
             if (sxStance && (rec.advocacyKnown || rec.receptivityKnown)) {
                 const aI = rec.advocacyIntensityKnown ? rec.advocacyIntensity : null;
                 const rI = rec.receptivityIntensityKnown ? rec.receptivityIntensity : null;
@@ -595,7 +595,7 @@
             for (let t = 0; t < n.length; t++) for (let a = t + 1; a < n.length; a++) i.push(sxClassifyPairMatch(e, n[t], n[a]));
             return i.includes("mismatch") ? "mismatch" : i.includes("mutual") ? "mutual" : i.includes("explore") ? "explore" : "other";
         }
-        if (typeof window !== "undefined") window.__SX_RA = sxFilterBucket;
+        if (typeof window !== "undefined") window.SX.SX_RA = sxFilterBucket;
         function sxIsBranchLimited(e, t = sxActiveProfileId()) {
             const grp = sxActiveGroupRecord();
             const pIds = grp && Array.isArray(grp.sourceIds) ? grp.sourceIds.filter(id => vt[id]) : (sxComparisonActive() ? sxScoringProfileIds() : [ t ]);

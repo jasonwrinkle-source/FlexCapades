@@ -15,7 +15,7 @@
                     if (r && o && !__sxClosestAction(a, "hiddenState")) try {
                         const e = n.matrixTransform(o.inverse()), t = Number(r.getAttribute("x")) || 0, i = Number(r.getAttribute("y")) || 0, s = Number(r.getAttribute("width")) || 0, l = Number(r.getAttribute("height")) || 0;
                         if (e.x >= t && e.x <= t + s && e.y >= i && e.y <= i + l) return a;
-                    } catch (e) { __sxErrLog("matrix-inverse", e); }
+                    } catch (e) { window.SX.sxErrLog("matrix-inverse", e); }
                 }
                 return null;
             }(e.clientX, e.clientY), r = __sxClosestAction(e.target, "directionHit"), o = (__sxClosestAction(e.target, "curveEditHandle"), 
@@ -217,7 +217,7 @@
                 i.x = e.clientX, i.y = e.clientY;
                 const a = i.matrixTransform(__sxScreenCtm(In).inverse());
                 if (sxPendingNodeTapTimer) {
-                    try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-2-map-pointer:220", _); }
+                    try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { window.SX.sxErrLog("06-2-map-pointer:220", _); }
                     sxPendingNodeTapTimer = null;
                 }
                 return eo = {
@@ -392,7 +392,7 @@
             n ? Dp = performance.now() : i && (Dp = performance.now(), function() {
                 const e = performance.now();
                 e - Op < 520 ? Rp += 1 : Rp = 1, Op = e, Bp && t.clear(Bp), 3 === Rp ? (Rp = 0, 
-                window.__SEXCAPADES_LAYOUT_UI && window.__SEXCAPADES_LAYOUT_UI.open()) : Bp = t.setTimeout(() => {
+                window.SX.SEXCAPADES_LAYOUT_UI && window.SX.SEXCAPADES_LAYOUT_UI.open()) : Bp = t.setTimeout(() => {
                     if (2 === Rp) {
                         sxOpenMapAbout();
                     } else if (1 === Rp) {
@@ -408,7 +408,7 @@
             Gp && sxStopViewportCamera();
         }, {
             passive: !0
-        }), window.__sxOnPtr( e => {
+        }), window.SX.sxOnPtr( e => {
             Bh && Fs.visibleFor(Bh) && !__sxClosestAction(e.target, "directionControl") && sxHideRatingFlyout(), Nt && !Cn.contains(e.target) && (Nt = null, 
             sxRequestMapPaint());
         }, !0);
@@ -595,9 +595,9 @@
             ng.hidden || sxPlaceHankyChart();
         }), window.addEventListener("resize", () => {
             ng.hidden || sxPlaceHankyChart(!0);
-        }), window.__sxOnPtr( e => {
+        }), window.SX.sxOnPtr( e => {
             Jh.hidden || !ng.hidden || Zh.contains(e.target) || sxCloseMapLegend();
-        }, !0), window.__sxOnKey( e => {
+        }, !0), window.SX.sxOnKey( e => {
             "Escape" === e.key && (ng.hidden ? Jh.hidden || (e.preventDefault(), sxCloseMapLegend({
                 focus: !0
             })) : (e.preventDefault(), sxHideHankyLightbox({

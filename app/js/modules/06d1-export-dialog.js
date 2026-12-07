@@ -387,7 +387,21 @@
                 persistent: !0
             });
             _g.open && sxCloseModalDialog(_g), !ft[t] && (sxFillOpenerMessage(), sxOpenModalDialog(e.byId("openerDialog")));
-        }), e.byId("openNegotiation") && e.byId("openNegotiation").addEventListener("click", function() {
+        }), e.byId("openNegotiation") && e.byId("openNegotiation").addEventListener("click", async function() {
+            /* Option B gate (2026-12-07): the Scene Setter module
+               rides in the lazy Scribe pack. Await the pack before
+               any synchronous Setter compose runs, so a first click
+               can never meet a pack load-stub (which silently flipped
+               the play genre into moderation mode). A failed load is
+               a visible error, not a half-open Setter. */
+            try {
+                await window.SX.sxLoadScribe();
+            } catch (_) {
+                return void sxShowStatusToast("Scene Setter could not be loaded — check your connection and try again.", {
+                    tone: "error",
+                    persistent: !0
+                });
+            }
             const t = function() {
                 const e = sxListLiveSelections().filter(e => vt[e]);
                 if (e.length >= 2) return e;
@@ -395,7 +409,7 @@
                 return n.length >= 2 ? n : [];
             }();
             if (t.length < 2) return;
-            const i = sxSceneNegotiationData(t), a = e.byId("negotiationPanel"), r = sxSceneCastPrefs(t), isMod = sxSetterIsModeration(), mod = isMod ? sxSetterModerationData(t) : null, setterSpec = window.__SX_SETTER || null, skinKey = String((window.__SX_ACTIVE_SKIN || "sexcapades") + ":" + (isMod ? "mod" : "play")), partKey = t.join(",");
+            const i = sxSceneNegotiationData(t), a = e.byId("negotiationPanel"), r = sxSceneCastPrefs(t), isMod = sxSetterIsModeration(), mod = isMod ? sxSetterModerationData(t) : null, setterSpec = window.SX.SX_SETTER || null, skinKey = String((window.SX.SX_ACTIVE_SKIN || "sexcapades") + ":" + (isMod ? "mod" : "play")), partKey = t.join(",");
             e.byId("negotiationSubtitle").textContent = isMod ? `${i.names.join(" + ")} · ${(setterSpec && setterSpec.panel && setterSpec.panel.subtitleSuffix) || "the ground rules stay in every story guide."}` : `${i.names.join(" + ")} · limits stay out of every play suggestion.`, e.byId("negotiationProfiles").textContent = i.names.join(" + ");
             const reuseExistingPanel = Boolean(a && a.children.length > 0 && ty && ty.dataset.participants === partKey && ty.dataset.setterSkinKey === skinKey);
             if (!reuseExistingPanel) {
@@ -449,11 +463,14 @@
                 throughOnEmpty: !0
             });
         }), e.byId("nextOpenerMessage") && e.byId("nextOpenerMessage").addEventListener("click", sxFillOpenerMessage), e.byId("copyNegotiation") && e.byId("copyNegotiation").addEventListener("click", async () => {
+            await window.SX.sxLoadScribe().catch(() => {});
             setterParticipantIds(), await sxCopyText(playGuidePromptText(), e.byId("negotiationCopyStatus"), sxSetterIsModeration() ? "AI story-guide prompt copied" : "AI story-guide prompt copied", "Copy failed", e.byId("negotiationDialog"));
         }), e.byId("copyNegotiationGuide") && e.byId("copyNegotiationGuide").addEventListener("click", async () => {
+            await window.SX.sxLoadScribe().catch(() => {});
             const t = e.byId("negotiationPanel");
             setterParticipantIds(), await sxCopyText(t.dataset.negotiationGuide || "", e.byId("negotiationGuideStatus"), sxSetterIsModeration() ? "Discussion agreement copied" : "Negotiation guide copied", "Copy failed", e.byId("negotiationDialog"));
-        }), e.byId("downloadNegotiationGuide") && e.byId("downloadNegotiationGuide").addEventListener("click", () => {
+        }), e.byId("downloadNegotiationGuide") && e.byId("downloadNegotiationGuide").addEventListener("click", async () => {
+            await window.SX.sxLoadScribe().catch(() => {});
             const ids = setterParticipantIds();
             const t = e.byId("negotiationPanel"), text = t?.dataset.negotiationGuide || "", status = e.byId("negotiationGuideStatus");
             if (!text) return void (status && (status.textContent = "Select two profiles first."));
@@ -461,7 +478,8 @@
                 type: "text/plain;charset=utf-8"
             }), url = URL.createObjectURL(blob), a = document.createElement("a");
             a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "discussion-agreement" : "negotiation-guide"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Discussion agreement downloaded." : "Negotiation guide downloaded.");
-        }), e.byId("downloadPlayGuide") && e.byId("downloadPlayGuide").addEventListener("click", () => {
+        }), e.byId("downloadPlayGuide") && e.byId("downloadPlayGuide").addEventListener("click", async () => {
+            await window.SX.sxLoadScribe().catch(() => {});
             const ids = setterParticipantIds();
             const t = e.byId("negotiationPanel"), text = playGuidePromptText(), status = e.byId("negotiationCopyStatus");
             if (!text) return void (status && (status.textContent = "Select two profiles first."));
@@ -529,7 +547,7 @@
                 });
                 try {
                     Ym.setPointerCapture(e.pointerId);
-                } catch (e) { __sxErrLog("pointer-capture", e); }
+                } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
                 if (2 === Df.size) {
                     const e = [ ...Df.values() ];
                     _f = {
@@ -608,7 +626,7 @@
                 });
                 try {
                     hm.setPointerCapture(e.pointerId);
-                } catch (e) { __sxErrLog("pointer-capture", e); }
+                } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
                 if (2 === ly.size) {
                     const e = [ ...ly.values() ];
                     sy = {
@@ -717,7 +735,7 @@
                 Ey = e.pointerId, vy.classList.add("is-dragging");
                 try {
                     vy.setPointerCapture(e.pointerId);
-                } catch (e) { __sxErrLog("pointer-capture", e); }
+                } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
                 sxSetCropRotation(sxReadCropDialAngle(e), !1), e.preventDefault(), e.stopPropagation();
             }
         }), vy.addEventListener("pointermove", e => {
@@ -758,7 +776,7 @@
             }, my.classList.add("is-dragging");
             try {
                 my.setPointerCapture(e.pointerId);
-            } catch (e) { __sxErrLog("pointer-capture", e); }
+            } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
             e.preventDefault();
         }), my.addEventListener("pointermove", e => {
             $y && $y.pointerId === e.pointerId && Sy && (Sy.cropX = $y.cropX - (e.clientX - $y.startX) / $y.drawWidth,

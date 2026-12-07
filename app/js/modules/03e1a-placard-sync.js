@@ -183,7 +183,7 @@
         function sxPlacardAboutText(e) {
             const t = je[e.branch] || {};
             let n = "";
-            if ("Category" === e.kind) n = t.description || "A branch of related topics to rate and discuss."; else if ("Subcategory" === e.kind) n = `A navigation group for ${(e.topics || []).length} related topics in ${e.branch}.`; else if (qe[e.label]) n = qe[e.label]; else if (window.__SX_SKIN_DESCRIPTIONS && window.__SX_SKIN_DESCRIPTIONS[e.label]) n = window.__SX_SKIN_DESCRIPTIONS[e.label]; else if (e.parentId) {
+            if ("Category" === e.kind) n = t.description || "A branch of related topics to rate and discuss."; else if ("Subcategory" === e.kind) n = `A navigation group for ${(e.topics || []).length} related topics in ${e.branch}.`; else if (qe[e.label]) n = qe[e.label]; else if (window.SX.SX_SKIN_DESCRIPTIONS && window.SX.SX_SKIN_DESCRIPTIONS[e.label]) n = window.SX.SX_SKIN_DESCRIPTIONS[e.label]; else if (e.parentId) {
                 const t = sxNodeRegistry[e.parentId] || sxNodeById(e.parentId), i = t && qe[t.label];
                 n = i ? `${e.label} is an imported variation of this: ${i}` : `${e.label} is an imported, more specific act or scenario grouped under ${t ? t.label.toLowerCase() : "its parent topic"}.`;
             } else n = je[e.branch]?.description || `${e.label} does not yet have authored About text.`;
@@ -255,8 +255,8 @@
                popularity object contributes Gallup and/or Pew rows,
                weighted by sample size (Gallup 0.235, Pew 0.765) — the
                same weighting as the score itself. */
-            if (!i && typeof window !== "undefined" && window.__SX_POPULARITY_FOR_TOPIC) {
-                const sp = window.__SX_POPULARITY_FOR_TOPIC(e.id);
+            if (!i && typeof window !== "undefined" && window.SX.SX_POPULARITY_FOR_TOPIC) {
+                const sp = window.SX.SX_POPULARITY_FOR_TOPIC(e.id);
                 if (sp && Array.isArray(sp.sources)) {
                     const srcMeta = {
                         gallup: { name: "Gallup — Poll Social Series, Oct 2026 (n=1,200)", weight: .235, pctLabel: "said \u201cextremely important\u201d" },
@@ -353,8 +353,8 @@
                from its skin file. Otherwise the hardcoded Sexcapades maps. */
             let a;
             const skinId = e.dataset.skinTopicId;
-            if (skinId && typeof window !== "undefined" && window.__SX_COMMUNITIES_FOR_TOPIC) {
-                const all = window.__SX_COMMUNITIES_FOR_TOPIC(skinId) || [];
+            if (skinId && typeof window !== "undefined" && window.SX.SX_COMMUNITIES_FOR_TOPIC) {
+                const all = window.SX.SX_COMMUNITIES_FOR_TOPIC(skinId) || [];
                 const key = String(t || "").toLowerCase();
                 a = all.filter(c => String(c.network || "").toLowerCase().replace(/\s+/g, "") === key)
                     .map(c => ({ name: c.name, scope: c.network, url: c.url }));
@@ -388,7 +388,7 @@
             // relabel the dual-slider columns for n-pole topics (and
             // restore the advocacy/receptivity wording otherwise).
             {
-                const sxClassicSkin = !window.__SX_ACTIVE_SKIN || window.__SX_ACTIVE_SKIN === "sexcapades";
+                const sxClassicSkin = !window.SX.SX_ACTIVE_SKIN || window.SX.SX_ACTIVE_SKIN === "sexcapades";
                 document.querySelectorAll(".mark-tri-slider-label").forEach(el => {
                     const isRecLbl = "Receptivity" === el.getAttribute("title");
                     if (sxClassicSkin && !isClassic) el.textContent = isRecLbl ? "○ Receive" : "● Give";

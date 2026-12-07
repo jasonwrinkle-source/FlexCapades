@@ -220,7 +220,7 @@
                 const e = d.branches[t];
                 yield;
                 if (scSeg && scCtx.frozenBranches.has(e.entry.branch.name) && scSeg.has(e.entry.catId)) { scSkipped.add(e.entry.branch.name); continue; }
-                window.__sxNodeTick && window.__sxNodeTick();
+                window.SX.sxNodeTick && window.SX.sxNodeTick();
                 const n = e.entry, i = n.branch, a = e.angle, r = n.selected;
                 if ($n && !$n.has(n.catId) && !n.topics.some(e => $n.has(e.id))) continue;
                 Math.cos(a);
@@ -276,7 +276,7 @@
                 for (let sxTi = 0; sxTi < e.topics.length; sxTi++) {
                     const t = e.topics[sxTi];
                     if (performance.now() - sxBootSlice >= 40) { yield; sxBootSlice = performance.now(); }
-                    window.__sxNodeTick && window.__sxNodeTick();
+                    window.SX.sxNodeTick && window.SX.sxNodeTick();
                     const n = t.topic, a = n.label, r = n.id, o = Boolean(n.isSubcategory);
                     if ($n && !$n.has(r)) continue;
                     t.angle;
@@ -369,7 +369,7 @@
                     }, O), sxTrimRatingPrefixText(r, D), { tapFirst: !0 }), te = sxIconDiameter(2), ne = te / 2, ie = te / 6, ae = te / 24, re = HubRenderer.renderIcon(r, te, B, ee, sxIconInterest ? sxIconInterest.ring : B.color, V, Y, false, o, getPartyHoldings(r), sxIconInterest), oe = o ? "" : k(r, O, !Rt && sxHasActiveProfileFlag(r, Je), !Rt && sxHasActiveProfileFlag(r, et), !Rt && Boolean(tt[D]?.[r]?.length), y.icon, y.ux, y.uy), se = J ? Z.hidden : X.length || (o ? n.group.topics.length : 0), /* HUB-BACKBONE badge: a wholly-unrated collapsed hub wears +N with N = its TOTAL topic count (owner ruling 2026-10-23); expanded and partially-rated hubs keep today's counts; plain topics unchanged */ le = HubRenderer.renderBadges(y.icon.x, y.icon.y, se, r, y.ux, y.uy, ne + 20), ce = X.length ? ` aria-expanded="${J}"` : "", de = X.length ? `${J ? "Topics shown" : "Topics hidden"}; press Enter to ${J ? "collapse" : "expand"}. ` : "", sxFl = isPseudo ? sxGetPseudoSpokeColors(r, B ? B.lineColor : null) : (sxPairTapers ? sxPairTapers(r) : null), sxPlC2 = sxFl ? null : sxPlacementFlankColors(j), sxPlS2 = sxFl ? null : sxSubPlacementFlankColors(o ? n.group : null, D, r), peTr = Ga.trimToIcons(l.x, l.y, V, Y, sxIconRadius(1), sxIconRadius(2)), peT = `M ${peTr.sx0.toFixed(2)} ${peTr.sy0.toFixed(2)} L ${peTr.sx1.toFixed(2)} ${peTr.sy1.toFixed(2)}`, ue = o ? renderKinkLine(l.x, l.y, V, Y, B.hankyKey, Rt ? "var(--green)" : null != R ? sxInterestColor(R) : sxReadableHex(B.lineColor), sxFl ? sxFl.give : sxPlS2 ? sxPlS2.give : Rt || null !== q ? K : null, sxFl ? sxFl.receive : sxPlS2 ? sxPlS2.receive : Rt || null !== H ? z : null, sxFl ? !0 : null !== R, t.cloudCount, r, a, D, pr.categoryIcon, pr.subcategoryIcon, sxIconDiameter(1), sxIconDiameter(2), 2) : renderKinkLine(l.x, l.y, V, Y, B.hankyKey, Rt ? "var(--green)" : (sxFl && sxFl.mid ? sxFl.mid : midColor2), sxFl ? sxFl.give : sxPlC2 ? sxPlC2.give : Rt || (isTriple2 ? j && j[shape2.keys[0] + "Known"] : j && j.giveKnown) ? K : null, sxFl ? sxFl.receive : sxPlC2 ? sxPlC2.receive : Rt || (isTriple2 ? j && j[shape2.keys[2] + "Known"] : j && j.receiveKnown) ? z : null, sxFl ? !0 : null !== R, t.cloudCount, r, a, D, pr.categoryIcon, 48, sxIconDiameter(1), sxIconDiameter(2), 2), pe = o ? "" : `<g class="second-gen-rating-controls-only">${SpokeRenderer.renderTopicSpoke(r, peT, a, y.nx, y.ny, l.x, l.y, V, Y, true, pr.topicIcon, G, true, "", null, null, null, false, true, h.length, null, sxIconDiameter(2), 2)}</g>`, he = o ? "map-label concept-path-label subcategory-label" : "map-label concept-path-label hanky-topic-label", ge = o ? `${sxEscapeHtmlText(a)} subcategory. ${de}` : `${sxEscapeHtmlText(a)}. ${de}Press Shift Enter for description and markers.`;
                     v += `<g class="${E.join(" ")}" data-layout-key="${r}" data-layout-x="${V.toFixed(2)}" data-layout-y="${Y.toFixed(2)}" data-has-visible-children="${t.children.length ? "true" : "false"}" data-hanky-color="${B.hankyKey}" data-rated="${null === R && !(o && !Rt && (null !== sxRollupSubcategory(n.group, D, "advocacyIntensity", r) || null !== sxRollupSubcategory(n.group, D, "receptivityIntensity", r) || null !== sxRollupSubcategory(n.group, D, "givePlacementIntensity", r) || null !== sxRollupSubcategory(n.group, D, "receivePlacementIntensity", r) || null !== sxRollupSubcategory(n.group, D, "intensity", r))) ? "false" : "true"}" style="--profile-color:${f};--family-color:${o ? Q.color : B.color};--hanky-color:${B.labelColor};--hanky-label-stroke:${B.labelStroke}">${ue}${pe}${re}${oe}${le}<path id="p-${r}" class="concept-path" d="${w}" fill="none" stroke="transparent"/>${sxRevPath}<text class="${he}" data-topic-id="${r}" data-id="${r}" data-path-id="p-${r}" data-label-offset="${F.toFixed(2)}" ${sxTopicTooltipAttrs(r, sxNodeRegistry[r], D)} tabindex="0" role="button"${ce} aria-label="${ge}" style="font-size:${fs2.toFixed(2)}px" dominant-baseline="middle" xml:space="preserve"><textPath href="#${T}" xlink:href="#${T}" startOffset="${F.toFixed(2)}"${N}${centred2.textLengthAttr}>${sxEscapeHtmlText(a)}</textPath></text></g>`,
                     t.children.forEach(e => {
-                        window.__sxNodeTick && window.__sxNodeTick();
+                        window.SX.sxNodeTick && window.SX.sxNodeTick();
                         // Per-kink length override for subcategory
                         // children (Build 2026-10-19_0255, same fix as
                         // the gen-2 draw above): the child's drawn
@@ -469,7 +469,7 @@
                 }
             }
             n(In, v);
-            window.__sxLoad && window.__sxLoad(90 /* F5 checkpoint contract (at __sxProgressWidget in index.html): displayed band value — markup injected */);
+            window.SX.sxLoad && window.SX.sxLoad(90 /* F5 checkpoint contract (at __sxProgressWidget in index.html): displayed band value — markup injected */);
             (function() {
                 const e = In.querySelector(".common-overlap-layer");
                 if (!e) return;
@@ -554,7 +554,7 @@
                         const anchor = scCur < scPresentSeq.length ? present.get(scPresentSeq[scCur]) : null;
                         anchor ? In.insertBefore(clone, anchor) : In.appendChild(clone), present.set(key, clone), scSegDone.add(key), scTIns += performance.now() - scTI0;
                     });
-                } catch (_) { __sxErrLog("layout-scoped-paint-splice", _); }
+                } catch (_) { window.SX.sxErrLog("layout-scoped-paint-splice", _); }
                 scTSplice = performance.now() - scTSp0;
             })();
             sxWireMapListeners();
@@ -607,7 +607,7 @@
             } catch (e) {
                 console.warn("Spoke underlay kept in groups.", e);
             }
-            window.__sxLoad && window.__sxLoad(93 /* F5 checkpoint: spoke underlays and geometry settled */);
+            window.SX.sxLoad && window.SX.sxLoad(93 /* F5 checkpoint: spoke underlays and geometry settled */);
             yield "paint";
             const S = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, $ = new Set, E = [], A = [], C = [], M = "lite" === Kp ? 18 : 48;
             In.querySelectorAll("[data-layout-key]").forEach(e => {
@@ -824,21 +824,21 @@
             if (Lt !== sxSelEditorMirrored) {
                 sxSelEditorMirrored = Lt;
                 try {
-                    const ui = window.__SEXCAPADES_LAYOUT_UI;
+                    const ui = window.SX.SEXCAPADES_LAYOUT_UI;
                     if (ui) {
                         if (Lt) ui.selectNode && ui.selectNode(Lt); else ui.clearSelection && ui.clearSelection();
                     }
-                } catch (err) { __sxErrLog("layout-select-sync", err); }
+                } catch (err) { window.SX.sxErrLog("layout-select-sync", err); }
             }
-            window.__sxLoad && window.__sxLoad(96 /* F5 checkpoint: DOM stacks, interaction overlays, and controls installed */);
+            window.SX.sxLoad && window.SX.sxLoad(96 /* F5 checkpoint: DOM stacks, interaction overlays, and controls installed */);
             yield "paint";
             Nt && function(e, t) {
                 const n = Array.from(In.querySelectorAll(".direction-control")).find(n => n.dataset.id === e && n.dataset.direction === t), i = n && __sxClosestAction(n, "nodeGroup");
                 i && (i.appendChild(n), In.appendChild(i));
             }(Nt.id, Nt.direction), sxRefreshSyncGlance(), Jt(), (i.forceRepaint || innerWidth > 620 && Object.keys(wt).length) && sxReflowMapViewBox();
-            window.__sxLoad && window.__sxLoad(98 /* F5 checkpoint: Scribe summary and framing ready */);
+            window.SX.sxLoad && window.SX.sxLoad(98 /* F5 checkpoint: Scribe summary and framing ready */);
             yield "paint";
-            window.__sxLoad && window.__sxLoad(100 /* F5 checkpoint contract: pipeline complete */);
+            window.SX.sxLoad && window.SX.sxLoad(100 /* F5 checkpoint contract: pipeline complete */);
             // Scoped paint (T3), restore half: swap each retained
             // frozen .node-group element back in place of the fresh
             // element this paint built for the same key. The frozen
@@ -873,10 +873,10 @@
                     captured: scSeg ? scSeg.size : scKeep.size,
                     diverged: diverged
                 });
-            } catch (_) { __sxErrLog("layout-scoped-paint", _); }
+            } catch (_) { window.SX.sxErrLog("layout-scoped-paint", _); }
             try {
                 yield* sxFinaliseStems();
-            } catch (_) { __sxErrLog("layout-stem-finalise-restore", _); }
+            } catch (_) { window.SX.sxErrLog("layout-stem-finalise-restore", _); }
             // Segment paint (P1) phase timings for this scoped paint,
             // recorded only in dkLog (no console output): capture =
             // segment capture, assemblyClone = per-group assembly +
@@ -903,14 +903,14 @@
             try {
                 const sxGlanceRings = In && In.querySelector(".center-glance-rings");
                 sxGlanceRings && In.appendChild(sxGlanceRings);
-            } catch (_) { __sxErrLog("03e4-paint-generator:906", _); }
+            } catch (_) { window.SX.sxErrLog("03e4-paint-generator:906", _); }
             try {
                 blitPaintEnd(scKeep, scSeg);
             } catch (_) {
-                __sxErrLog("layout-blit-end", _);
+                window.SX.sxErrLog("layout-blit-end", _);
             try {
                 yield* sxFinaliseStems();
-            } catch (_) { __sxErrLog("layout-stem-finalise-blit", _); }
+            } catch (_) { window.SX.sxErrLog("layout-stem-finalise-blit", _); }
             }
             try {
                 const activeId = Mt && vt[Mt] ? Mt : "__default__";
@@ -920,5 +920,5 @@
                     sxActiveVaultProfileId = activeId;
                     sxSaveWarmBootCache(activeId);
                 }
-            } catch (_) { __sxErrLog("03e4-paint-generator:923", _); }
+            } catch (_) { window.SX.sxErrLog("03e4-paint-generator:923", _); }
         }

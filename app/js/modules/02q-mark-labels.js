@@ -7,7 +7,7 @@
 // The table maps each key to {label, symbol, tooltip} for kink (the "sex"
 // skin, what Sexcapades shows today) and for vanilla (every other skin).
 // Vanilla is detected by the same mechanism as the vanilla guard and
-// docs-skin: window.__SX_SKIN_PREFIX, "sex" vs anything else.
+// docs-skin: window.SX.SX_SKIN_PREFIX, "sex" vs anything else.
 //
 // Symbol sets: kink = ★ ⊘ × ☁ ✓ ; vanilla = ★ ○ × ☁ ✓.
 // The ONLY symbol that changes between kink and vanilla is notinterested
@@ -42,7 +42,7 @@ const sxMarkLabelTable = {
 };
 
 function sxIsVanillaSkin() {
-    return typeof window !== "undefined" && window.__SX_SKIN_PREFIX && "sex" !== window.__SX_SKIN_PREFIX;
+    return typeof window !== "undefined" && window.SX.SX_SKIN_PREFIX && "sex" !== window.SX.SX_SKIN_PREFIX;
 }
 
 function sxMarkKeyNormalize(key) {

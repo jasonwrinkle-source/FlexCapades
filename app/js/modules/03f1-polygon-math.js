@@ -145,7 +145,7 @@
         function sxSwitchboxRoleWords(topicId) {
             // Short role words from the topic's own labels; the classic
             // Sexcapades names apply only on the Sexcapades skin (T2).
-            const classic = !window.__SX_ACTIVE_SKIN || window.__SX_ACTIVE_SKIN === "sexcapades";
+            const classic = !window.SX.SX_ACTIVE_SKIN || window.SX.SX_ACTIVE_SKIN === "sexcapades";
             let g = "Giver", r = "Receiver";
             if (topicId && typeof sxWidgetConfig === "function") {
                 const shape = sxWidgetConfig(topicId);
@@ -224,8 +224,8 @@
             // e.g. "overpower" / "be overpowered"), else the ruled
             // "Give - <topic> / Receive - <topic>" form (Q2).
             if (!topicId || !key) return null;
-            if (typeof window.__SX_POLE_LINE_FOR === "function") {
-                const line = window.__SX_POLE_LINE_FOR(topicId, key);
+            if (typeof window.SX.SX_POLE_LINE_FOR === "function") {
+                const line = window.SX.SX_POLE_LINE_FOR(topicId, key);
                 if (line) return line;
             }
             if (typeof sxWidgetConfig === "function") {
@@ -288,7 +288,7 @@
             const existingLine = wrap.querySelector(":scope > .sx-meter-line");
             if (existingLine) existingLine.remove();
 
-            const word = (typeof window.__SX_METER_FOR_TOPIC === "function") ? window.__SX_METER_FOR_TOPIC(topicId) : null;
+            const word = (typeof window.SX.SX_METER_FOR_TOPIC === "function") ? window.SX.SX_METER_FOR_TOPIC(topicId) : null;
             const labelText = word ? (word.charAt(0).toUpperCase() + word.slice(1)) : "Intensity";
 
             // Update any slider label in this wrap or the dialog stage
@@ -328,21 +328,21 @@
             if (!canvas || canvas.dataset.poleHoverBound) return;
             canvas.dataset.poleHoverBound = "1";
             canvas.addEventListener("pointermove", (evt) => {
-                if ((getDragging && getDragging()) || typeof window.__SX_TIP_SHOW !== "function") return;
+                if ((getDragging && getDragging()) || typeof window.SX.SX_TIP_SHOW !== "function") return;
                 const hit = sxHitPoleLabel(canvas, evt);
                 if (!hit) {
-                    if (typeof window.__SX_TIP_HIDE === "function") window.__SX_TIP_HIDE();
+                    if (typeof window.SX.SX_TIP_HIDE === "function") window.SX.SX_TIP_HIDE();
                     return;
                 }
                 // The popup canvas carries its own hover topic (set fresh
                 // on every open); placard canvases never set it and keep
                 // resolving via Qr, the placard's current topic.
                 const line = sxPoleLine(canvas.__sxHoverTopicId || Qr, hit.key);
-                if (line) window.__SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(canvas.__sxHoverTopicId || Qr, hit.key) : null);
-                else if (typeof window.__SX_TIP_HIDE === "function") window.__SX_TIP_HIDE();
+                if (line) window.SX.SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(canvas.__sxHoverTopicId || Qr, hit.key) : null);
+                else if (typeof window.SX.SX_TIP_HIDE === "function") window.SX.SX_TIP_HIDE();
             });
             canvas.addEventListener("pointerleave", () => {
-                if (typeof window.__SX_TIP_HIDE === "function") window.__SX_TIP_HIDE();
+                if (typeof window.SX.SX_TIP_HIDE === "function") window.SX.SX_TIP_HIDE();
             });
         }
 
@@ -1095,7 +1095,7 @@
                 if (state.isDragging) {
                     state.isDragging = !1;
                     state.activeVertex = null;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { __sxErrLog("03f1-polygon-math:1079", ignore); }
+                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { window.SX.sxErrLog("03f1-polygon-math:1079", ignore); }
                     if (Qr) applyFn(Qr);
                 }
             };

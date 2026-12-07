@@ -400,7 +400,7 @@
             };
             const finishGesture = () => {
                 if (root) {
-                    try { sxRefreshHotListStatus(); } catch (err) { __sxErrLog("03f-polygon-widgets:321", err); }
+                    try { sxRefreshHotListStatus(); } catch (err) { window.SX.sxErrLog("03f-polygon-widgets:321", err); }
                     return;
                 }
                 sxRequestMapPaint();
@@ -505,7 +505,7 @@
                     } catch (e) { rated = false; }
                     const line = rated ? sxPoleLine(tipTopic, hit.key) : null;
                     if (line) {
-                        window.__SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(tipTopic, hit.key) : null);
+                        window.SX.SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(tipTopic, hit.key) : null);
                         return;
                     }
                 }
@@ -523,7 +523,7 @@
                 }
                 isDragging = true;
                 activeIdx = null;
-                try { canvas.setPointerCapture(evt.pointerId); } catch (e) { __sxErrLog("03f-polygon-widgets:432", e); }
+                try { canvas.setPointerCapture(evt.pointerId); } catch (e) { window.SX.sxErrLog("03f-polygon-widgets:432", e); }
                 onPointer(evt);
             };
             const onMove = (evt) => { if (isDragging) onPointer(evt); };
@@ -531,7 +531,7 @@
                 if (isDragging) {
                     isDragging = false;
                     activeIdx = null;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (e) { __sxErrLog("03f-polygon-widgets:440", e); }
+                    try { canvas.releasePointerCapture(evt.pointerId); } catch (e) { window.SX.sxErrLog("03f-polygon-widgets:440", e); }
                     finishGesture();
                 }
             };
@@ -569,7 +569,7 @@
                 redraw();
                 if (root) {
                     clearTimeout(root.__sxWheelWs);
-                    root.__sxWheelWs = setTimeout(() => { try { sxRefreshHotListStatus(); } catch (err) { __sxErrLog("03f-polygon-widgets:478", err); } }, 200);
+                    root.__sxWheelWs = setTimeout(() => { try { sxRefreshHotListStatus(); } catch (err) { window.SX.sxErrLog("03f-polygon-widgets:478", err); } }, 200);
                 } else {
                     sxRequestMapPaint();
                     paintRow();
@@ -798,7 +798,7 @@
             const stopDrag = (evt) => {
                 if (sxTriState.isDragging) {
                     sxTriState.isDragging = !1;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { __sxErrLog("03f-polygon-widgets:673", ignore); }
+                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { window.SX.sxErrLog("03f-polygon-widgets:673", ignore); }
                     if (sxTriState.__sxApplyRaf) { cancelAnimationFrame(sxTriState.__sxApplyRaf); sxTriState.__sxApplyRaf = 0; }
                     // Releasing off the triangle unrates that flank
                     // (2026-12-02); otherwise the drag's final

@@ -88,10 +88,10 @@
         }), cv.addEventListener("change", () => {
             const e = sxResolveVeilProfile();
             e && sxSetVeilEnabled(e, cv.checked);
-        }), window.__sxOnPtr( e => {
+        }), window.SX.sxOnPtr( e => {
             dv.hidden || dv.contains(e.target) || __sxClosestAction(e.target, "profileVeil") || rv.contains(e.target) || (sxCloseVeilPopover(),
             sxHideVeilTooltip());
-        }, !0), window.__sxOnKey( e => {
+        }, !0), window.SX.sxOnKey( e => {
             "Escape" !== e.key || dv.hidden || (e.preventDefault(), sxHideVeilTooltip(), sxCloseVeilPopover(!0));
         }), window.addEventListener("resize", () => {
             sxPlaceVeilPopover(), sxPlaceVeilTooltip();
@@ -138,7 +138,7 @@
                 };
                 try {
                     pv.setPointerCapture(e.pointerId);
-                } catch (e) { __sxErrLog("pointer-capture", e); }
+                } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
             }
         }), pv.addEventListener("pointermove", e => {
             Lv && Lv.pointerId === e.pointerId && (Lv.clearing = sxIsPointerOffVeil(e), sxPreviewVeilOff(Lv.clearing));
@@ -224,7 +224,7 @@
             sxRefreshGroupOwn(t), sxMvHeat(), sxKvHeat(t), Object.keys(ft).forEach(gId => {
                 ft[gId] && "group" === ft[gId].kind && vt[gId] && sxKvHeat(gId);
             }), sxRefreshMatchTabs(), sxRefreshSyncGlance();
-            try { window.SexcapadesEngine?.Map?.invalidateVault(t); } catch (_) { __sxErrLog("06d2-profile-editor:227", _); }
+            try { window.SexcapadesEngine?.Map?.invalidateVault(t); } catch (_) { window.SX.sxErrLog("06d2-profile-editor:227", _); }
             const activeAffected = t === Mt || (typeof sxGroupDependsOn === "function" && sxGroupDependsOn(Mt, t)) || (typeof sxScoringProfileIds === "function" && sxScoringProfileIds().includes(t));
             activeAffected && (sxHeatRaf && cancelAnimationFrame(sxHeatRaf), sxHeatRaf = requestAnimationFrame(() => {
                 sxHeatRaf = 0, sxRequestMapPaint({
@@ -232,10 +232,10 @@
                     forceRepaint: !0
                 });
             }));
-        }), window.__sxOnPtr( ev2 => {
+        }), window.SX.sxOnPtr( ev2 => {
             const pop = e.byId("heatPopover");
             !pop || pop.hidden || pop.contains(ev2.target) || __sxClosestAction(ev2.target, "profileHeat") || sxCvHeat();
-        }, !0), window.__sxOnKey( ev2 => {
+        }, !0), window.SX.sxOnKey( ev2 => {
             if ("Escape" !== ev2.key) return;
             const pop = e.byId("heatPopover");
             pop && !pop.hidden && (ev2.preventDefault(), sxCvHeat(!0));
@@ -245,7 +245,7 @@
             let t = String(e || "").trim().replace(/[\r ]/g, "").replace(/^@/, "").slice(0, 100);
             try {
                 /^https?:\/\//i.test(t) && (t = new URL(t).pathname.split("/").filter(Boolean).pop() || "");
-            } catch (e) { __sxErrLog("app", e); }
+            } catch (e) { window.SX.sxErrLog("app", e); }
             return /^[a-z0-9_.-]{1,100}$/i.test(t) ? t : "";
         }
         function sxNormalizeContactRecord(e) {

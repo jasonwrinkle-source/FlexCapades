@@ -1,5 +1,5 @@
         async function apLoadAndPrep(svgMarkup) {
-            if (void 0 !== window.jspdf && window.jspdf.jsPDF || !window.__loadPdfLibs || await window.__loadPdfLibs(), 
+            if (void 0 !== window.jspdf && window.jspdf.jsPDF || !window.SX.loadPdfLibs || await window.SX.loadPdfLibs(), 
             void 0 === window.jspdf || !window.jspdf.jsPDF) throw new Error("PDF library did not load.");
             var JsPDF = window.jspdf.jsPDF, svgEl = (new DOMParser).parseFromString(svgMarkup, "image/svg+xml").documentElement;
             if (!svgEl || "svg" !== svgEl.tagName.toLowerCase()) throw new Error("Invalid vector data for PDF.");
@@ -63,7 +63,7 @@
                             el.setAttribute("stroke-linecap", "round");
                             el.setAttribute("stroke-linejoin", "round");
                         }
-                    } catch (err) { __sxErrLog("export-style", err); }
+                    } catch (err) { window.SX.sxErrLog("export-style", err); }
                 });
                 svgClone.querySelectorAll("path").forEach(function(el) {
                     el.getAttribute("stroke-linecap") || el.setAttribute("stroke-linecap", "round");
@@ -79,7 +79,7 @@
                         var val = cs.getPropertyValue(prop);
                         val && "initial" !== val && ("normal" !== val || "letter-spacing" !== prop && "paint-order" !== prop) && el.style.setProperty(prop, val);
                     });
-                } catch (err) { __sxErrLog("style-apply", err); }
+                } catch (err) { window.SX.sxErrLog("style-apply", err); }
             });
             svgClone.querySelectorAll("style,script").forEach(function(el) {
                 el.remove();
@@ -126,7 +126,7 @@
                         try {
                             var cs = window.getComputedStyle(labelEl);
                             cs && cs.fill && "none" !== cs.fill && (fillColor = cs.fill);
-                        } catch (err) { __sxErrLog("number-parse", err); }
+                        } catch (err) { window.SX.sxErrLog("number-parse", err); }
                         var rCol = 255, gCol = 255, bCol = 255, hexMatch = String(fillColor).match(/#([0-9a-fA-F]{6})/);
                         if (hexMatch) {
                             rCol = parseInt(hexMatch[1].substr(0, 2), 16);
@@ -145,7 +145,7 @@
                             align: pdfAlign,
                             baseline: "alphabetic"
                         });
-                    } catch (err) { __sxErrLog("app", err); }
+                    } catch (err) { window.SX.sxErrLog("app", err); }
                 });
             } catch (err) {
                 console.warn("PDF label drawing failed", err);
@@ -185,16 +185,16 @@
             var displayTitle = isSingle ? "Profile" : "Shared profile";
             try {
                 isSingle && (displayTitle = String(wt[profileId] || "Profile").replace(/\s+/g, " ").trim() || "Profile");
-            } catch (err) { __sxErrLog("profile-name", err); }
+            } catch (err) { window.SX.sxErrLog("profile-name", err); }
             var handleText = "";
             try {
                 isSingle && (handleText = sxPreferredUserText(profileId));
-            } catch (err) { __sxErrLog("profile-name", err); }
+            } catch (err) { window.SX.sxErrLog("profile-name", err); }
             var ringPcts = [ 0, 0, 0 ];
             try {
                 var glance = sxGlanceBucketsFor(profileId, allowedIds);
                 glance && glance.percentages && (ringPcts = [ glance.percentages.green || 0, glance.percentages.yellow || 0, glance.percentages.red || 0 ]);
-            } catch (err) { __sxErrLog("profile-stats", err); }
+            } catch (err) { window.SX.sxErrLog("profile-stats", err); }
             var cardTopMm = 4.2;
             pdfDoc.setFont("helvetica", "bold");
             pdfDoc.setFontSize(8);
@@ -255,7 +255,7 @@
             var profileNote = "";
             try {
                 isSingle && void 0 !== nt && nt && (profileNote = String(nt[profileId] || "").trim());
-            } catch (err) { __sxErrLog("app", err); }
+            } catch (err) { window.SX.sxErrLog("app", err); }
             if (profileNote) {
                 pdfDoc.setFont("helvetica", "normal");
                 pdfDoc.setFontSize(10);
@@ -265,6 +265,7 @@
             }
         }
         async function sxDrawMapPdfBlob(svgMarkup, profileId, isSingle = !1, includeNotes = !1, allowedIds = null) {
+            await window.SX.sxLoadImporters();
             var prep = await apLoadAndPrep(svgMarkup),
                 svgEl = prep.svgEl,
                 pdfDoc = prep.pdfDoc,
@@ -302,18 +303,18 @@
                 pdfDoc.rect(rightQrX - 1.4, 147.35, 44.8, 44.8, "F");
                 try {
                     pdfDoc.addImage(qrImages[0], "PNG", rightQrX, qrTopMm, qrSizeMm, qrSizeMm);
-                } catch (err) { __sxErrLog("pdf-image", err); }
+                } catch (err) { window.SX.sxErrLog("pdf-image", err); }
             } else if (qrImages.length >= 2) {
                 pdfDoc.setFillColor(255, 255, 255);
                 pdfDoc.rect(rightQrX - 1.4, 147.35, 44.8, 44.8, "F");
                 try {
                     pdfDoc.addImage(qrImages[0], "PNG", rightQrX, qrTopMm, qrSizeMm, qrSizeMm);
-                } catch (err) { __sxErrLog("pdf-image", err); }
+                } catch (err) { window.SX.sxErrLog("pdf-image", err); }
                 pdfDoc.setFillColor(255, 255, 255);
                 pdfDoc.rect(leftQrX - 1.4, 147.35, 44.8, 44.8, "F");
                 try {
                     pdfDoc.addImage(qrImages[1], "PNG", leftQrX, qrTopMm, qrSizeMm, qrSizeMm);
-                } catch (err) { __sxErrLog("pdf-image", err); }
+                } catch (err) { window.SX.sxErrLog("pdf-image", err); }
             }
             if (qrOverflow > 0) {
                 try {
@@ -337,7 +338,7 @@
                             align: "center"
                         });
                     });
-                } catch (err) { __sxErrLog("pdf-qr-note", err); }
+                } catch (err) { window.SX.sxErrLog("pdf-qr-note", err); }
             }
             apHeaderCard(pdfDoc, profileId, allowedIds, isSingle, mmScale);
             var outBlob = pdfDoc.output("blob");
@@ -525,6 +526,7 @@
                         URL.revokeObjectURL(r);
                     }
                     const s = sxTileCardSheet(o, !1, t.paperSize), l = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), c = n ? wt[e] || "Profile" : "Shared profile";
+                    await window.SX.sxLoadImporters();
                     return sxEmbedProfilePng(s, yx.serialize("envelope", {
                         bundleKind: "profile",
                         profiles: [ sxSerializeCardPayload(e, l, c, n, i) ]
@@ -572,6 +574,7 @@
                         URL.revokeObjectURL(r);
                     }
                     const s = sxTileCardSheet(o, !0, t.paperSize), l = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), c = n ? wt[e] || "Profile" : "Shared profile";
+                    await window.SX.sxLoadImporters();
                     return sxEmbedProfilePng(s, yx.serialize("envelope", {
                         bundleKind: "profile",
                         profiles: [ sxSerializeCardPayload(e, l, c, n, i) ]
@@ -604,6 +607,7 @@
             }
         }
         async function sxExportLiveMapSvg(t, n = {}) {
+            await window.SX.sxLoadImporters();
             if (!vt[t] || !sxCanRunProfileAction(t, "exporting this profile as SVG", () => sxExportLiveMapSvg(t, n))) return;
             const i = sxStartExportJob(`Export ${sxFirstWordText(wt[t])}`, "Capturing the live rendered map exactly as it appears…", {
                 profileId: t
@@ -624,7 +628,7 @@
                             i && "initial" !== i && (i = i.replace(/url\((?:[\"']?)[^)]*#([^)\"']+)(?:[\"']?)\)/g, "url(#$1)"), 
                             n.style.setProperty(e, i));
                         });
-                    } catch (e) { __sxErrLog("style-apply", e); }
+                    } catch (e) { window.SX.sxErrLog("style-apply", e); }
                 }), r.setAttribute("xmlns", "http://www.w3.org/2000/svg"), r.setAttribute("xmlns:xlink", "http://www.w3.org/1999/xlink");
                 const c = a.getBoundingClientRect();
                 r.setAttribute("width", String(Math.max(1, Math.round(c.width)))), r.setAttribute("height", String(Math.max(1, Math.round(c.height)))), 
@@ -695,7 +699,7 @@
                             about.push(`${s.name}: ${s.value}. ${s.uncertainty}`);
                         });
                         if (node.risk) about.push("Higher-risk practice requiring specialized knowledge and explicit negotiation.");
-                    } catch (err) { __sxErrLog("risk-note", err); }
+                    } catch (err) { window.SX.sxErrLog("risk-note", err); }
                     const n = parts.length > 2 ? [ parts[0], parts[1], ...about, ...parts.slice(2) ] : [ ...parts, ...about ], text = n.join("\n");
                     const i = document.createElementNS("http://www.w3.org/2000/svg", "title");
                     i.textContent = text, e.insertBefore(i, e.firstChild);
@@ -719,7 +723,7 @@
                     type: "image/svg+xml;charset=utf-8"
                 });
                 if (v.size < 1e3) throw new Error("The sync hypermap export was incomplete.");
-                window.__SEXCAPADES_LAST_HYPERMAP_EXPORT = {
+                window.SX.SEXCAPADES_LAST_HYPERMAP_EXPORT = {
                     variant: n.compressed ? "compressed" : "regular",
                     markup: y,
                     blob: v,
@@ -736,7 +740,7 @@
                     const a = new Blob([ e ], {
                         type: "image/svg+xml"
                     });
-                    window.__SEXCAPADES_LAST_HYPERMAP_EXPORT.compressedBlob = a;
+                    window.SX.SEXCAPADES_LAST_HYPERMAP_EXPORT.compressedBlob = a;
                     return await sxFlushExportProgress(i, 96, "Finalizing export", "Preparing the compressed sync hypermap download…"), 
                     void sxOfferReadyDownload(a, sxExportFileNames(wt[t] || "Profile").svgz, {
                         title: `Sync hypermap · Compressed · ${wt[t] || "Profile"}`,
@@ -822,6 +826,7 @@
             !0;
         }
         async function sxExportProfileHypermap(e, t = {}) {
+            await window.SX.sxLoadImporters();
             if (!sxProfileRatings[e] || !sxCanRunProfileAction(e, "exporting this profile", () => sxExportProfileHypermap(e, t))) return;
             const includeInfo = Boolean(t.includeProfileInfo), blind = Boolean(t.blind), allowedIds = t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds || []);
             const label = includeInfo ? (sxProfileNames[e] || "Profile") : "Shared profile";

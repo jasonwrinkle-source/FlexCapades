@@ -6,14 +6,14 @@
             if (corePhase && corePhase.complete) sxSendEvent("quickstart_completed");
             Jo = t;
             if (n && !Zo) return sxSetOutlineTimerPaused(!0), void sxQueueCompletionCheck();
-            const T = (prog && prog.totalTopics) || window.__SX_SKIN_TOPIC_COUNT || 382;
+            const T = (prog && prog.totalTopics) || window.SX.SX_SKIN_TOPIC_COUNT || 382;
             const honestPct = prog ? prog.honestPct : Math.min(100, e.rated / T * 100);
             const rawPct = prog ? prog.rawPct : honestPct;
             const r = sxClockText(sxOutlineTimerSeconds()), o = Zo ? `${r} paused${ZoAuto ? " \u2014 tab hidden" : ""}` : `${r} elapsed`;
             sxPaintOutlineLadder(prog);
             let headerTxt = `${e.rated} of ${T} topics rated`;
-            if (window.__sxOnDeck) {
-                headerTxt = `${window.__sxOnDeckTotal(Go)} topics on deck`;
+            if (window.SX.sxOnDeck) {
+                headerTxt = `${window.SX.sxOnDeckTotal(Go)} topics on deck`;
             } else if (prog) {
                 if (prog.allComplete) {
                     headerTxt = `Complete · ${prog.totalRated} of ${T} rated`;

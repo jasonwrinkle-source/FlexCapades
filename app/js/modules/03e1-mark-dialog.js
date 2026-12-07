@@ -186,7 +186,7 @@
                 Object.keys(placement).forEach(k => { if (k !== "intensity") values[k] = placement[k]; });
                 if (typeof sxWritePlacement === "function") sxWritePlacement(Qr, mode, Object.assign(values, { intensity: v }), sxActiveProfileId());
                 else if (typeof sxPersistIntensity === "function") sxPersistIntensity(Qr, v, sxActiveProfileId());
-            } catch (err) { __sxErrLog("03e1-mark-dialog:92", err); }
+            } catch (err) { window.SX.sxErrLog("03e1-mark-dialog:92", err); }
         }
         function sxSyncLinearIntensities(id, rec, shape) {
             const linBox = e.byId("markLinearIntensityBox"), swBox = e.byId("markSwitchboxIntensityBox");
@@ -225,7 +225,7 @@
             const bind = (input, out, mode, p) => {
                 if (!input) return;
                 const val = seed(p);
-                if (typeof sxWidenIntensitySlider === "function") { try { sxWidenIntensitySlider(input, val); } catch (err) { __sxErrLog("03e1-mark-dialog:131", err); } }
+                if (typeof sxWidenIntensitySlider === "function") { try { sxWidenIntensitySlider(input, val); } catch (err) { window.SX.sxErrLog("03e1-mark-dialog:131", err); } }
                 const lo = Number(input.min || -100), hi = Number(input.max || 100);
                 input.value = String(Math.max(lo, Math.min(hi, val)));
                 if (out) out.textContent = String(val);
@@ -364,16 +364,16 @@
                         n(Rr, s);
                     } else n(Rr, '<p style="font-size:12px;opacity:0.7;margin:6px 0;">' + e.count + " of " + e.min_required + " ratings submitted for histograms</p>" + t);
                 }
-            }).catch(function (e) { __sxErrLog("histogram-submit", e); }));
+            }).catch(function (e) { window.SX.sxErrLog("histogram-submit", e); }));
             const p = Ir[r.label];
             Br.hidden = !p, p ? Br.href = p : Br.removeAttribute("href"), sxHideCommunityPopover(), function(e) {
                 /* Skin communities (vanilla): the topic's own communities
                    from its skin file, grouped by network. A vanilla topic
                    with none hides the whole community block. A topic with
                    no skin entry (Sexcapades) keeps the hardcoded maps. */
-                const skinComms = typeof window !== "undefined" && window.__SX_COMMUNITIES_FOR_TOPIC
-                    ? window.__SX_COMMUNITIES_FOR_TOPIC(r.id) : null;
-                const isVanilla = typeof window !== "undefined" && window.__SX_SKIN_PREFIX && "sex" !== window.__SX_SKIN_PREFIX;
+                const skinComms = typeof window !== "undefined" && window.SX.SX_COMMUNITIES_FOR_TOPIC
+                    ? window.SX.SX_COMMUNITIES_FOR_TOPIC(r.id) : null;
+                const isVanilla = typeof window !== "undefined" && window.SX.SX_SKIN_PREFIX && "sex" !== window.SX.SX_SKIN_PREFIX;
                 let t = !1;
                 if (skinComms && skinComms.length) {
                     const byNet = {}, order = [];
@@ -420,8 +420,8 @@
                    lists the networks the topic's communities came from
                    (each skin shows its own source labels). Sexcapades
                    keeps the survey/checklist sources. */
-                const skinComms = typeof window !== "undefined" && window.__SX_COMMUNITIES_FOR_TOPIC
-                    ? window.__SX_COMMUNITIES_FOR_TOPIC(r.id) : null;
+                const skinComms = typeof window !== "undefined" && window.SX.SX_COMMUNITIES_FOR_TOPIC
+                    ? window.SX.SX_COMMUNITIES_FOR_TOPIC(r.id) : null;
                 if (skinComms && skinComms.length) {
                     const netHome = { reddit: "https://www.reddit.com/", stackexchange: "https://stackexchange.com/", discord: "https://discord.com/" };
                     const seen = {}, order = [];
@@ -611,7 +611,7 @@
             // so the object and the flat field stay equal. Receptivity
             // is never written from this path.
             if (typeof sxWritePlacement === "function" && typeof sxDualPlacements === "function" && sxDualPlacements(e) && "intensity" !== t && !/Intensity$/.test(String(t))) {
-                const classic = !window.__SX_ACTIVE_SKIN || "sexcapades" === window.__SX_ACTIVE_SKIN;
+                const classic = !window.SX.SX_ACTIVE_SKIN || "sexcapades" === window.SX.SX_ACTIVE_SKIN;
                 const sideKey = classic ? "give" : "advocacy";
                 const prev = c[sideKey] && "object" == typeof c[sideKey] ? c[sideKey] : {};
                 const shape = sxWidgetConfig(e, r);
@@ -815,9 +815,9 @@
             sxCloseMarkPlacard(), sxOpenLocalCommunities());
         }), window.addEventListener("resize", () => {
             no && Ur && !Ur.hidden && sxPlaceCommunityPopover(no);
-        }), e.byId("closeMarkMenu") && e.byId("closeMarkMenu").addEventListener("click", sxCloseMarkPlacard), window.__sxOnPtr( e => {
+        }), e.byId("closeMarkMenu") && e.byId("closeMarkMenu").addEventListener("click", sxCloseMarkPlacard), window.SX.sxOnPtr( e => {
             (!Pr || Pr.hidden) || (!zr || zr.hidden) || __sxClosestAction(e.target, "markMeta") || sxHideMarkSources(), (!Ur || Ur.hidden) || Ur.contains(e.target) || e.target === no || sxHideCommunityPopover(),
             (!Pr || Pr.hidden) || Pr.contains(e.target) || sxCloseMarkPlacard();
-        }, !0), window.__sxOnKey( e => {
+        }, !0), window.SX.sxOnKey( e => {
             "Escape" === e.key && ((!Ur || Ur.hidden) ? sxCloseMarkPlacard() : sxHideCommunityPopover());
         });

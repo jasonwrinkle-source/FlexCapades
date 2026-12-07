@@ -92,7 +92,7 @@
         function sxIsPoleSpaceTopic(topicId) {
             if (!topicId) return !1;
             var skin = "";
-            try { skin = String(window.__SX_ACTIVE_SKIN || "").toLowerCase(); } catch (err) { skin = ""; }
+            try { skin = String(window.SX.SX_ACTIVE_SKIN || "").toLowerCase(); } catch (err) { skin = ""; }
             var list = SX_POLESPACE_TOPICS[skin];
             return Boolean(list && list.indexOf(topicId) !== -1);
         }
@@ -406,7 +406,7 @@
                     startX: p.x,
                     startY: p.y
                 };
-                try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) { __sxErrLog("03f4-polespace-switchbox:start", err); }
+                try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) { window.SX.sxErrLog("03f4-polespace-switchbox:start", err); }
                 window.addEventListener("pointermove", move, true);
                 window.addEventListener("pointerup", end, true);
                 window.addEventListener("pointercancel", end, true);

@@ -107,7 +107,7 @@
             const stopDrag = (evt) => {
                 if (sxCompassState.isDragging) {
                     sxCompassState.isDragging = !1;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { __sxErrLog("03f1b-compass-pentad-widgets:96", ignore); }
+                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { window.SX.sxErrLog("03f1b-compass-pentad-widgets:96", ignore); }
                     // Releasing off the square unrates that flank
                     // (2026-12-02); otherwise the drag's final
                     // position is applied as before.

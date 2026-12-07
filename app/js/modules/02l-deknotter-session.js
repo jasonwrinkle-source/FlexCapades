@@ -113,7 +113,7 @@
                             forceRepaint: !0
                         });
                     } catch (_) {
-                        __sxErrLog("layout-blit-timer", _);
+                        window.SX.sxErrLog("layout-blit-timer", _);
                     }
                     // 3. Post-measure: which clouds did the settle
                     // repaint make worse?
@@ -160,7 +160,7 @@
                                 forceRepaint: !0
                             });
                         } catch (_) {
-                            __sxErrLog("layout-blit-timer", _);
+                            window.SX.sxErrLog("layout-blit-timer", _);
                         }
                         final = await sgMeasureClouds().catch(() => final);
                     }
@@ -202,7 +202,7 @@
                 };
                 bailed && (sgEntry.bailed = !0), dkLog.push(sgEntry), flushEnd();
             } catch (e) {
-                __sxErrLog("layout-settle-guard", e);
+                window.SX.sxErrLog("layout-settle-guard", e);
                 // Fail-open. Before the teardown, nothing has been
                 // touched that the legacy settle would not touch:
                 // run it exactly. After the teardown, the settle
@@ -216,10 +216,10 @@
                             forceRepaint: !0
                         });
                     } catch (mErr) {
-                        __sxErrLog("layout-blit-timer", mErr);
+                        window.SX.sxErrLog("layout-blit-timer", mErr);
                     }
                 } catch (_) {
-                    __sxErrLog("layout-settle-guard", _);
+                    window.SX.sxErrLog("layout-settle-guard", _);
                 } else flushEnd();
             }
         }
@@ -373,7 +373,7 @@
             } else try {
                 blitSwapFromDOM(sess);
             } catch (_) {
-                __sxErrLog("layout-blit-swap", _), blitStripArtifacts(), blitEndSession();
+                window.SX.sxErrLog("layout-blit-swap", _), blitStripArtifacts(), blitEndSession();
             }
         }
         // The blit module's own stack indexes and per-key piece
@@ -613,7 +613,7 @@
             } else if (sess.rasterReady) try {
                 blitSwapFromDOM(sess);
             } catch (_) {
-                return void (__sxErrLog("layout-blit-swap", _), blitStripArtifacts(), blitEndSession());
+                return void (window.SX.sxErrLog("layout-blit-swap", _), blitStripArtifacts(), blitEndSession());
             }
             autofitPaint && (sess.autofitExit = !0), blitSess === sess && blitArmTimer(sess);
         }
@@ -640,21 +640,21 @@
         const dkBaseStates = new Map;
         // Bundle-side equivalents of the editor shell's bakedBranchBase /
         // bakedSubBase(name, "length") / bakedKinkBase: read the same
-        // __SEXCAPADES_LAYOUT_DEFAULTS object, same fallback of 1.
+        // window.SX.SEXCAPADES_LAYOUT_DEFAULTS object, same fallback of 1.
         function dkBakedBranchBase(name) {
-            const d = window.__SEXCAPADES_LAYOUT_DEFAULTS, e = d && d.branchOverrides ? d.branchOverrides[name] : null, v = e ? Number(e.length) : NaN;
+            const d = window.SX.SEXCAPADES_LAYOUT_DEFAULTS, e = d && d.branchOverrides ? d.branchOverrides[name] : null, v = e ? Number(e.length) : NaN;
             return v > 0 ? v : 1;
         }
         function dkBakedSubBase(name) {
-            const d = window.__SEXCAPADES_LAYOUT_DEFAULTS, e = d && d.subcatOverrides ? d.subcatOverrides[name] : null, v = e ? Number(e.length) : NaN;
+            const d = window.SX.SEXCAPADES_LAYOUT_DEFAULTS, e = d && d.subcatOverrides ? d.subcatOverrides[name] : null, v = e ? Number(e.length) : NaN;
             return v > 0 ? v : 1;
         }
         function dkBakedKinkBase(id) {
-            const d = window.__SEXCAPADES_LAYOUT_DEFAULTS, e = d && d.kinkOverrides ? d.kinkOverrides[id] : null, v = e ? Number(e.length) : NaN;
+            const d = window.SX.SEXCAPADES_LAYOUT_DEFAULTS, e = d && d.kinkOverrides ? d.kinkOverrides[id] : null, v = e ? Number(e.length) : NaN;
             return v > 0 ? v : 1;
         }
         function dkBakedNodeBase(id, field) {
-            const d = window.__SEXCAPADES_LAYOUT_DEFAULTS;
+            const d = window.SX.SEXCAPADES_LAYOUT_DEFAULTS;
             if (d && d.nodeOverrides && d.nodeOverrides[id]) {
                 const v = Number(d.nodeOverrides[id][field || "length"]);
                 if (v > 0) return v;

@@ -101,9 +101,10 @@
                             }), d.push(`${e} → ${n.map(([e, t]) => `${sxNodePath(e)} · ${t}`).join(" + ")}${M ? ` · ${M}` : null !== A ? ` · ${A}` : ""}${$ && "Fantasy Only" !== M ? " · Fantasy Only" : ""}${E && "Already Tried" !== M ? " · Already Tried" : ""}`), 
                             void u++;
                         }
-                        const I = sxMatchHtmlFetish(e);
+                        const sxMR = sxImportMatchResolve(e, s, sxMatchHtmlFetish);
+                        const I = sxMR.match;
                         if (!I) return void l.push(`Line ${h}: “${e}” was not recognized or has no matching topic.`);
-                        const P = sxResolveAliasTarget(I, e, s);
+                        const P = sxMR.resolved;
                         if (!P) return void l.push(`Line ${h}: “${e}” maps only to a broad branch, so it was skipped; rate its individual topics instead.`);
                         const L = P.id;
                         // Importer rework Part B/C: a "(watching)" /
@@ -461,8 +462,8 @@
                     ingestProfileSections(n, e, sxConvNoteDropped, !0);
                     sxConvDropped.length && (droppedKeyRecords[n] = (droppedKeyRecords[n] || []).concat(sxConvDropped), sxConvDropped.forEach(rec => {
                         try {
-                            __sxErrLog("converter-drop", new Error(`${i}: dropped ${rec.section} key ${rec.key}`));
-                        } catch (e) { __sxErrLog("06c0-sync-card:455", e); }
+                            window.SX.sxErrLog("converter-drop", new Error(`${i}: dropped ${rec.section} key ${rec.key}`));
+                        } catch (e) { window.SX.sxErrLog("06c0-sync-card:455", e); }
                     }));
                     const s = "kinktest" === i ? "KinkTest.co.uk" : "checklist" === i ? "the Yes / No / Maybe checklist" : "bdsmtest" === i ? "BDSMtest.org" : "the copied FetLife profile", l = wt[n], c = ("kinktest" === i || "checklist" === i) && Boolean(Zk), d = c ? sxElapsedTestSeconds() : 0, u = "kinktest" === i ? ix.length : "checklist" === i ? ax.length : 0, p = c ? Object.values(Xk).filter(e => e.answer).length : 0;
                     const sxHits = Array.isArray(e.categoryHits) ? [ ...new Set(e.categoryHits.filter(e => "string" == typeof e && (isCatId(e) || isSubId(e)))) ] : [];
@@ -487,10 +488,10 @@
                     const sxApplied = Boolean(Object.keys(e.ratings || {}).length || Object.keys(e.annotations || {}).length || Object.keys(e.fantasyOnly || {}).length || Object.keys(e.alreadyTried || {}).length || Object.keys(e.notes || {}).length || Object.keys(e.children || {}).length || Object.keys(e.neutralNodes || {}).length || Object.keys(e.discreteNodes || {}).length || sxHits.length);
                     const sxUnmatched = "fetlife" === i && Array.isArray(e.unmappedFetishes) ? e.unmappedFetishes : [], sxNotApplied = "fetlife" === i && Array.isArray(e.notApplied) ? e.notApplied : [];
                     (sxUnmatched.length || sxNotApplied.length || sxConvDropped.length) && showConverterResultDialog(l, Object.keys(e.ratings || {}).length, sxUnmatched, sxNotApplied, sxConvDropped, s);
-                    "fetlife" === i && (sxOutlineSortMode = "interest"), (sxApplied || "fetlife" === i) && (sxApplied && (window.__sxOnDeck = !0), sxHits.length && (window.__sxCategoryHits = sxHits, window.__sxOutlineHits = new Set(sxHits)), (() => {
+                    "fetlife" === i && (sxOutlineSortMode = "interest"), (sxApplied || "fetlife" === i) && (sxApplied && (window.SX.sxOnDeck = !0), sxHits.length && (window.SX.sxCategoryHits = sxHits, window.SX.sxOutlineHits = new Set(sxHits)), (() => {
                         try {
                             Do.open || /#\/?(app\/)?(?:list|listview)\/?$/i.test(String(location.hash || "")) ? sxOpenHotList(n) : location.hash = "#app/listview";
-                        } catch (e) { __sxErrLog("listview-open", e); }
+                        } catch (e) { window.SX.sxErrLog("listview-open", e); }
                     })()), sxHits.length && "fetlife" === i && window.setTimeout(() => {
                         try {
                             const rd = document.getElementById("importResultDialog");
@@ -498,11 +499,11 @@
                                 const iv = window.setInterval(() => {
                                     if (!rd.open) {
                                         window.clearInterval(iv);
-                                        try { showFetLifeBroadSummary(e); } catch (err) { __sxErrLog("listview-open", err); }
+                                        try { showFetLifeBroadSummary(e); } catch (err) { window.SX.sxErrLog("listview-open", err); }
                                     }
                                 }, 300);
                             } else showFetLifeBroadSummary(e);
-                        } catch (e) { __sxErrLog("listview-open", e); }
+                        } catch (e) { window.SX.sxErrLog("listview-open", e); }
                     }, 450);
                     return n;
                 }(this.validate("converter", t), n) : "shared" === sxKind ? function(e, sxOpts = {}) {
@@ -671,7 +672,7 @@
             });
         }
         function sxRenderMatchPreview(e) {
-            Kk = e, window.__sxUnmappedShare = "fetlife" === Gk ? (() => {
+            Kk = e, window.SX.sxUnmappedShare = "fetlife" === Gk ? (() => {
                 const sxShare = [ ...(Array.isArray(Kk.unmappedFetishes) ? Kk.unmappedFetishes : []), ...(Array.isArray(Kk.suggestions) ? Kk.suggestions : []).map(s => ({
                     fetish_name: s.name,
                     list_type: "curious" === s.section ? "curious" : "into",
@@ -721,7 +722,7 @@
             } catch (t) {
                 try {
                     Pk.textContent = "Preview failed: " + (t && t.message || t);
-                } catch (e) { __sxErrLog("preview-label", e); }
+                } catch (e) { window.SX.sxErrLog("preview-label", e); }
             }
         }
         function sxRatingCampText(e) {
@@ -734,7 +735,7 @@
             if ("DecompressionStream" in window) try {
                 const t = new Blob([ e ]).stream().pipeThrough(new DecompressionStream("deflate"));
                 return new Uint8Array(await new Response(t).arrayBuffer());
-            } catch (e) { __sxErrLog("app", e); }
+            } catch (e) { window.SX.sxErrLog("app", e); }
             return function(e) {
                 if (e.length < 6 || (e[0] << 8 | e[1]) % 31 != 0 || 8 != (15 & e[0]) || 32 & e[1]) throw new Error("The PNG profile data is not readable.");
                 let t = 2, n = [], i = 0, a = !1;

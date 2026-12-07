@@ -15,6 +15,12 @@ window.__sxInitQueue = window.__sxInitQueue || [];
 if (typeof window.__sxInit !== "function") {
   window.__sxInit = function (fn) { window.__sxInitQueue.push(fn); };
 }
+// Call-site migration (2026-12-06): view-nav/scene-sentinel now call
+// window.SX.sxInit; mirror the stub there (same queue, same registrar)
+// until the dispatcher's accessors make the two slots one.
+window.SX = window.SX || {};
+window.SX.sxInitQueue = window.__sxInitQueue;
+if (typeof window.SX.sxInit !== "function") window.SX.sxInit = window.__sxInit;
 
 /* F5: ONE progress-widget component paints both progress instances (the
    boot dialog below and the map loading overlay). */

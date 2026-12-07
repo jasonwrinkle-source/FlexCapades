@@ -1,6 +1,6 @@
         function sxSyncOutlineModeButtons() {
-            const isCat = window.__sxOutlineViewMode === "category";
-            const onDeck = Boolean(window.__sxOnDeck);
+            const isCat = window.SX.sxOutlineViewMode === "category";
+            const onDeck = Boolean(window.SX.sxOnDeck);
             const btnLadder = e.byId("outlineModeLadder"), btnCat = e.byId("outlineModeCategory");
             if (btnLadder) {
                 btnLadder.classList.toggle("is-active", !isCat && !onDeck);
@@ -11,7 +11,7 @@
                 btnCat.setAttribute("aria-pressed", String(isCat && !onDeck));
             }
         }
-        window.__sxSyncOutlineModeButtons = sxSyncOutlineModeButtons;
+        window.SX.sxSyncOutlineModeButtons = sxSyncOutlineModeButtons;
 
         function sxRenderGuidedLadder(t, opts = {}) {
             const preserve = Boolean(opts.preserveDisclosure);
@@ -208,13 +208,13 @@
             if (!t || t !== Et && !vt[t]) return;
             os.clear();
             sxSyncOutlineModeButtons();
-            if (window.__sxOnDeck) return __sxRenderOnDeck(t), void sxRefreshHotListStatus();
+            if (window.SX.sxOnDeck) return __sxRenderOnDeck(t), void sxRefreshHotListStatus();
             // Build 2026-10-18_1549 — FetLife review mode (armed by the
             // post-import summary's “Rate the categories your kinks map
             // to” button): render only the mapped branches, collapsed.
-            const sxReview = window.__sxFetLifeReview instanceof Set && window.__sxFetLifeReview.size ? window.__sxFetLifeReview : null;
-            const sxHits = window.__sxOutlineHits && window.__sxOutlineHits.size ? window.__sxOutlineHits : null;
-            if (!sxReview && !sxHits && window.__sxOutlineViewMode !== "category") {
+            const sxReview = window.SX.sxFetLifeReview instanceof Set && window.SX.sxFetLifeReview.size ? window.SX.sxFetLifeReview : null;
+            const sxHits = window.SX.sxOutlineHits && window.SX.sxOutlineHits.size ? window.SX.sxOutlineHits : null;
+            if (!sxReview && !sxHits && window.SX.sxOutlineViewMode !== "category") {
                 return sxRenderGuidedLadder(t, e);
             }
             const i = Boolean(e.preserveDisclosure), a = i ? new Set(Array.from(Ro.querySelectorAll(".outline-branch[open]")).map(e => e.dataset.outlineBranch)) : null, o = i ? new Set(Array.from(Ro.querySelectorAll('.outline-subcategory[data-subcategory-expanded="true"]')).map(e => e.dataset.outlineSubcategory)) : null, s = i ? new Set(Array.from(Ro.querySelectorAll('.outline-topic-label[data-outline-expandable="true"][aria-expanded="true"]')).map(e => __sxClosestAction(e, "outlineRow")?.dataset.outlineId).filter(Boolean)) : null;
@@ -416,15 +416,15 @@
            Ms). */
         function sxIsBootSkinPending() {
             try {
-                const active = window.__SX_ACTIVE_SKIN || null;
+                const active = window.SX.SX_ACTIVE_SKIN || null;
                 let target = "sexcapades";
-                if (typeof window.__SX_TARGET_SKIN === "function") {
-                    target = window.__SX_TARGET_SKIN(location.hostname) || "sexcapades";
-                } else if (typeof window.__SX_SKIN_FROM_URL === "function") {
-                    const u = window.__SX_SKIN_FROM_URL();
+                if (typeof window.SX.SX_TARGET_SKIN === "function") {
+                    target = window.SX.SX_TARGET_SKIN(location.hostname) || "sexcapades";
+                } else if (typeof window.SX.SX_SKIN_FROM_URL === "function") {
+                    const u = window.SX.SX_SKIN_FROM_URL();
                     if (u) target = u;
-                    else if (typeof window.__SX_SKIN_FOR_HOSTNAME === "function") {
-                        target = window.__SX_SKIN_FOR_HOSTNAME(location.hostname);
+                    else if (typeof window.SX.SX_SKIN_FOR_HOSTNAME === "function") {
+                        target = window.SX.SX_SKIN_FOR_HOSTNAME(location.hostname);
                     }
                 }
                 return active !== target;
@@ -432,11 +432,11 @@
                 return false;
             }
         }
-        window.__SX_IS_BOOT_SKIN_PENDING = sxIsBootSkinPending;
-        window.__SX_REBUILD_OUTLINE = function () {
-            if (window.__SX_PENDING_OUTLINE_BOOT) {
-                const pendingArg = window.__SX_PENDING_OUTLINE_BOOT;
-                window.__SX_PENDING_OUTLINE_BOOT = null;
+        window.SX.SX_IS_BOOT_SKIN_PENDING = sxIsBootSkinPending;
+        window.SX.SX_REBUILD_OUTLINE = function () {
+            if (window.SX.SX_PENDING_OUTLINE_BOOT) {
+                const pendingArg = window.SX.SX_PENDING_OUTLINE_BOOT;
+                window.SX.SX_PENDING_OUTLINE_BOOT = null;
                 sxOpenHotList(pendingArg, !0);
                 document.documentElement.classList.remove("route-listview-pending");
                 return true;
@@ -446,8 +446,8 @@
             if (!Do || !Do.open) return false;
             sxRenderHotList();
             Ro.dataset.outlineProfile = Go || "";
-            Ro.dataset.outlineSkin = String(window.__SX_ACTIVE_SKIN || "sexcapades");
-            if (typeof window.__SX_SYNC_OUTLINE_LADDER === "function") window.__SX_SYNC_OUTLINE_LADDER();
+            Ro.dataset.outlineSkin = String(window.SX.SX_ACTIVE_SKIN || "sexcapades");
+            if (typeof window.SX.SX_SYNC_OUTLINE_LADDER === "function") window.SX.SX_SYNC_OUTLINE_LADDER();
             return true;
         };
         let sxOutlineScrollTop = 0, sxOutlineScrollLeft = 0, sxOutlinePausedByViewSwitch = !1, sxOutlineRatedAtOpen = -1;
@@ -457,13 +457,13 @@
         function sxOpenHotList(n = sxActiveProfileId(), forceFresh = !1) {
             sxSendEvent("quickstart_started");
             if (sxIsBootSkinPending()) {
-                window.__SX_PENDING_OUTLINE_BOOT = n || sxActiveProfileId();
+                window.SX.SX_PENDING_OUTLINE_BOOT = n || sxActiveProfileId();
                 return;
             }
             const i = n === Et;
             if (!i && !vt[n]) return Vy = e => sxOpenHotList(e, !0), void sxOpenProfileDetails(null);
-            const curSkin = String(window.__SX_ACTIVE_SKIN || "sexcapades");
-            const hasSpecialMode = Boolean(window.__sxFetLifeReview instanceof Set && window.__sxFetLifeReview.size) || Boolean(window.__sxOutlineHits && window.__sxOutlineHits.size);
+            const curSkin = String(window.SX.SX_ACTIVE_SKIN || "sexcapades");
+            const hasSpecialMode = Boolean(window.SX.sxFetLifeReview instanceof Set && window.SX.sxFetLifeReview.size) || Boolean(window.SX.sxOutlineHits && window.SX.sxOutlineHits.size);
             const canResumeView = !forceFresh && !hasSpecialMode && Go === n && Ro && Ro.children.length > 0 && Ro.dataset.outlineProfile === String(n) && Ro.dataset.outlineSkin === curSkin;
             if (canResumeView) {
                 e.byId("doneOutlineButton").textContent = i ? "Create profile from ratings" : "Submit what you’ve got";
@@ -502,15 +502,15 @@
             sxOutlineScrollLeft = sxOutlineScroller().scrollLeft;
             try {
                 sxSendSessionStats();
-            } catch (e) { __sxErrLog("ui-refresh", e); }
+            } catch (e) { window.SX.sxErrLog("ui-refresh", e); }
             sxHideOutlineTooltip(), sxResetCelebrationState(!1);
             const i = Go;
             const a = zo;
             zo = null, sxEndOutlineDrag(a);
             if (!n) {
                 // Explicit submit ("Submit what you've got"): finalize session and refit map
-                sxOutlineSortMode = "popularity", window.__sxFetLifeReview = null;
-                window.__sxOnDeckClear && window.__sxOnDeckClear();
+                sxOutlineSortMode = "popularity", window.SX.sxFetLifeReview = null;
+                window.SX.sxOnDeckClear && window.SX.sxOnDeckClear();
                 t.clear(Xo), Xo = 0, sxCloseModalDialog(Do), e.byId("doneOutlineButton").textContent = i === Et ? "Create profile from ratings" : "Submit what you’ve got",
                 Go = null, Ko = null, Vo = 0, Yo = 0, Zo = !0, Qs = !1, Qo = !1, Jo = !1, sxOutlinePausedByViewSwitch = !1;
                 if (Ro) { Ro.dataset.outlineProfile = ""; Ro.replaceChildren(); }
@@ -543,7 +543,7 @@
             let o = String(location.hash || "");
             try {
                 o = decodeURIComponent(o);
-            } catch (e) { __sxErrLog("hash-decode", e); }
+            } catch (e) { window.SX.sxErrLog("hash-decode", e); }
             /^#\/?(app\/)?(?:list|listview)\/?(?:&.*)?$/i.test(o) && (history.replaceState(null, "", "#app"),
             rS = !1), sxRefreshSyncGlance();
         }
@@ -554,12 +554,12 @@
         // and unindicated. This wrapper gives exactly those closes
         // the route render's treatment, modeled on sxRouteRender:
         // arm the "Building your map…" overlay session
-        // (__sxLoadSessionStart — its map-complete gate holds the
+        // (window.SX.sxLoadSessionStart — its map-complete gate holds the
         // session through any settle/blit tail after the paint) and
-        // the #9 paintbrush pill (__sxPillSessionStart/Finish), defer
+        // the #9 paintbrush pill (window.SX.sxPillSessionStart/Finish), defer
         // the close behind the house double-rAF + setTimeout(0)
         // pattern so the armed state paints before work begins, and
-        // set the one-shot __sxCloseChunkPaint flag immediately
+        // set the one-shot window.SX.sxCloseChunkPaint flag immediately
         // before the close runs so Is()'s Mr consumes it and paints
         // chunked. The pill finishes on the overlay session's
         // onDone — the same completion signal sxRouteRender uses —
@@ -581,19 +581,19 @@
                 const t = pillToken;
                 pillToken = null;
                 try {
-                    window.__sxPillSessionFinish(t);
-                } catch (e) { __sxErrLog("close-paint-pill-finish", e); }
+                    window.SX.sxPillSessionFinish(t);
+                } catch (e) { window.SX.sxErrLog("close-paint-pill-finish", e); }
             };
             if (!jn) try {
-                if ("function" == typeof window.__sxPillSessionStart) pillToken = window.__sxPillSessionStart({
+                if ("function" == typeof window.SX.sxPillSessionStart) pillToken = window.SX.sxPillSessionStart({
                     button: null
                 });
-                if ("function" == typeof window.__sxLoadSessionStart) armed = !!window.__sxLoadSessionStart({
+                if ("function" == typeof window.SX.sxLoadSessionStart) armed = !!window.SX.sxLoadSessionStart({
                     onDone: pillDone
                 });
-            } catch (e) { __sxErrLog("close-paint-arm", e); }
+            } catch (e) { window.SX.sxErrLog("close-paint-arm", e); }
             const doClose = () => {
-                if (armed && Do.open) window.__sxCloseChunkPaint = 50;
+                if (armed && Do.open) window.SX.sxCloseChunkPaint = 50;
                 run();
                 if (!armed) pillDone();
             };
@@ -693,7 +693,7 @@
            has no DOM node per pole, so the paint module calls this with
            the canvas as anchor, the pole's full label as name, and its
            "Label — text" line as the definition. */
-        window.__SX_TIP_SHOW = function (anchorEl, name, text, clientX, clientY, nameColor) {
+        window.SX.SX_TIP_SHOW = function (anchorEl, name, text, clientX, clientY, nameColor) {
             if (!anchorEl) return;
             let tipName = name || "Details";
             let tipDef = text || "";
@@ -714,7 +714,7 @@
                 point: (Number.isFinite(clientX) && Number.isFinite(clientY)) ? { x: clientX, y: clientY, pointerType: "mouse" } : null
             });
         };
-        window.__SX_TIP_HIDE = function () { Fs.hide(); };
+        window.SX.SX_TIP_HIDE = function () { Fs.hide(); };
         const Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             matches: !0
         };
@@ -787,7 +787,7 @@
                 }
                 def.textContent = "";
                 def.appendChild(frag);
-            } catch (err) { __sxErrLog("about-pole-mentions", err); }
+            } catch (err) { window.SX.sxErrLog("about-pole-mentions", err); }
         }
         function sxOutlineTooltipHost(e) {
             return e instanceof Element ? __sxClosestAction(e, "outlineTooltipSource") : null;
