@@ -1359,13 +1359,6 @@
     "xfo0004|belief-in-the-holy-books-kutub": "8b6ebfa84e6a769bb9750f8b025af10de45ac349b743575a9e926429ffddcc42",
     "xfo0004|belief-in-the-last-day-qiyamah": "7e65df50b1e6108c7cfefb5dab810548add00c2e27ca766d739db635ea2a1136",
     "xfo0004|belief-in-the-prophets-anbiya": "07efe69ada96cf1f54a1582b74b96727d6cc32baa59404e7be9ba859db7157a2",
-    "xfo0005|camael-mars": "e999ed60b168fd17bbbffe659ac1713abd1c978fca999ac95d65b855c10060a4",
-    "xfo0005|cassiel-zaphkiel-saturn": "74cf71564f00e22e4f7bd0bf63c817d8f5f07a6acdba99d26281e54a24ee6e0b",
-    "xfo0005|gabriel-moon-luna": "be23d04c5cf616514a06b90a1198b33835892e9a867c547f3ab3a2294506c3ac",
-    "xfo0005|haniel-venus": "ffe187b9ab3d4fe2d2c22a49e62ff60ab138ef3c9b7f22153828b189bd4447e9",
-    "xfo0005|michael-sun-sol": "e6dc15caeaf143a5b49ac5c5b5cdf6e61f546fc6bf0fa3fbc4ebac2e3acdf798",
-    "xfo0005|raphael-mercury": "2458d73f4b9e0ba72d6f17f2c64217b6602cec895b7e0cfc511b3115b22cefc7",
-    "xfo0005|zadkiel-jupiter": "fcd5bcd5fd9e22efec1371d9c9542f3cbde3d61a40f9446d2c9c98da64239cba",
     "xfo0006|brit-milah-the-flesh-covenant-foreskin": "735aa90432785f62e88cd200e0be667a7086cd6f81ab2df86e93989317a89ac3",
     "xfo0006|eucharistic-mystery-sacramental-real-presence": "d4f3959447053d841092249e827b58191ad6239e1a6ca5ccf8ada02a664f6839",
     "xfo0006|gospel-of-grace-pauline-faith": "26ec1d964e288c44f9f67315de1841aefd3845b993d0c5b664d5e74de035be20",
@@ -1685,7 +1678,14 @@
     "xfo0117|possible": "ad4f29c3d4a9fcff0b1b281d408a3fb6984815ea487493d2c40a28195e59214e",
     "xfo0117|progressive": "49e6a1c027da9f27a70bf0f7522d37af88f167d74e3b530a56e518ec22156a4b",
     "xfo0118|revelation": "801aa867d101adc2fcabff2426dda0c17732d0d5428fda52655e8b8feb6f0645",
-    "xfo0118|social-pressure": "70a9dd4ae696b7d291b0a7ab6e02cf78b7d3664f558f585a77d77e74d279a1f3"
+    "xfo0118|social-pressure": "70a9dd4ae696b7d291b0a7ab6e02cf78b7d3664f558f585a77d77e74d279a1f3",
+    "xfo0005|sun-sol": "8878e950ff628c0d21f71ce65eafdb1f86b3892472217ccf50bd2b34035e66b0",
+    "xfo0005|venus": "ffe187b9ab3d4fe2d2c22a49e62ff60ab138ef3c9b7f22153828b189bd4447e9",
+    "xfo0005|mars": "e999ed60b168fd17bbbffe659ac1713abd1c978fca999ac95d65b855c10060a4",
+    "xfo0005|jupiter": "fcd5bcd5fd9e22efec1371d9c9542f3cbde3d61a40f9446d2c9c98da64239cba",
+    "xfo0005|saturn": "74cf71564f00e22e4f7bd0bf63c817d8f5f07a6acdba99d26281e54a24ee6e0b",
+    "xfo0005|moon-luna": "078df502a7f22bc6cf6281fccbd7a865c6e8eacb1c84a43707da41438bba0315",
+    "xfo0005|mercury": "b4c63c4cac908b89446eb65491408a55d89ad39cbdbd2d7f99d5ebbb3c86465d"
    }
   },
   "linguacapades": {
