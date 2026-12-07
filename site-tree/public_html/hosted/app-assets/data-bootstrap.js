@@ -39438,11 +39438,34 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION STORY GUIDE FOR
            never enter the prompt. Option A closed-world default: omits individual HARD-EXCLUDED
            topic names unless the participant explicitly opts in after mutual review. */
         function sxStewardCountSteps(guideText) {
+            // One step grammar everywhere: the Steward disclosure must
+            // count exactly the steps Scene Sentinel's parser accepts
+            // (app/js/scene-sentinel/03-guide.js parsePlayGuide) — the
+            // old bracket-only counter read 0 for guides Sentinel had
+            // happily queued with steps (unbracketed, single-time, T+,
+            // H:MM:SS and colon-separated lines). Prefer the Sentinel
+            // parser itself when it is loaded; otherwise mirror its
+            // line grammar here (parity pinned by
+            // tests/scene-steward.test.cjs).
+            if ("undefined" !== typeof window && window && "function" === typeof window.__sxParsePlayGuide) {
+                try { return window.__sxParsePlayGuide(guideText).steps.length; } catch (_) { /* fall through to the mirror */ }
+            }
             const lines = String(guideText || "").split(/\r?\n/);
             let count = 0;
-            const re = /^\[(\d{1,3}:\d{2})(?:\s*[-–—]\s*(\d{1,3}:\d{2}))?\]\s*(.+)$/;
+            const re = /^\[?\s*(?:T\s*\+?\s*)?(\d{1,3}:\d{2}(?::\d{2})?)(?:\s*(?:[-–—]|to)\s*(\d{1,3}:\d{2}(?::\d{2})?))?\s*\]?\s*[:\-–—]?\s*(.+)$/i;
             for (let i = 0; i < lines.length; i++) {
-                if (re.test(lines[i].trim())) count++;
+                const m = re.exec(lines[i].trim());
+                if (!m) continue;
+                let rest = m[3].trim();
+                let activity = rest;
+                let dash = rest.indexOf(" — ");
+                if (dash < 0) dash = rest.indexOf(" - ");
+                if (dash > 0) activity = rest.slice(0, dash).trim();
+                else {
+                    const pipe = rest.indexOf("|");
+                    if (pipe > 0) activity = rest.slice(0, pipe).trim();
+                }
+                if (activity) count++;
             }
             return count;
         }

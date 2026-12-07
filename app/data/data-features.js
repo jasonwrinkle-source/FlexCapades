@@ -204,7 +204,24 @@ var __sxAiByokCore = (function() {
     return new Promise(function(resolve, reject) {
       var frame = ensureBrokerFrame();
       var id = "g" + (++__sxBrokerSeq) + "-" + Date.now().toString(36);
-      __sxBrokerPending[id] = { kind: "stream", totalText: "", onChunk: opts.onChunk || null, resolve: resolve, reject: reject };
+      // Watchdog (mirrors the TTS path's 90s timer): a broker stream
+      // that never posts done/genError must not pend forever — before
+      // this, a stalled broker generation hung its caller silently
+      // with no error and no recovery. 150s stays above every caller's
+      // own deadline (60–120s), so caller policy fires first and this
+      // only backstops a caller with no timer of its own.
+      var timer = setTimeout(function() {
+        if (__sxBrokerPending[id]) {
+          delete __sxBrokerPending[id];
+          try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-watchdog", _); }
+          reject(new Error("AI key broker generation timed out."));
+        }
+      }, 150000);
+      __sxBrokerPending[id] = {
+        kind: "stream", totalText: "", onChunk: opts.onChunk || null,
+        resolve: function(v) { clearTimeout(timer); resolve(v); },
+        reject: function(e) { clearTimeout(timer); reject(e); }
+      };
       var send = function() {
         if (!__sxBrokerPending[id] || (opts.signal && opts.signal.aborted)) return;
         try {
@@ -223,6 +240,7 @@ var __sxAiByokCore = (function() {
           try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-abort", _); }
           if (__sxBrokerPending[id]) {
             delete __sxBrokerPending[id];
+            clearTimeout(timer);
             var ae = new Error("Aborted.");
             ae.name = "AbortError";
             reject(ae);
@@ -5812,7 +5830,19 @@ __sxInit(function initSceneSetterAi() {
         text=opts.guideText;cast=opts.castIds;
         var data=window.__sxSceneStewardPromptData(opts), provider=fromScribe?core.getActiveProvider(document.getElementById("scribeAiProvider")):getActiveProvider(), model=fromScribe?document.getElementById("scribeGeminiModel")?.value:modelSelect&&modelSelect.value;
         if(!text.trim()||cast.length<2||!data.operation||data.names.length!==cast.length||new Set(data.names).size!==cast.length||!model){
-          el("Start").disabled=true; status("Prepare a guide, select two or more distinctly named participants, an operation and AI model first."); dlg.showModal(); return;
+          el("Start").disabled=true;
+          // Name what is actually missing instead of listing every
+          // precondition: the old one-size message left users guessing
+          // which of the four was absent (and a silent-looking room
+          // when the missing piece was not obvious).
+          var missing=[];
+          if(!text.trim())missing.push(fromSentinel?"a guide queued in Scene Sentinel (or drafted in the Scene Setter)":"a guide in the Scene Setter");
+          if(cast.length<2)missing.push("two or more selected participants");
+          else if(data.names.length!==cast.length||new Set(data.names).size!==cast.length)missing.push("a distinct name for every participant (two participants share a name — rename one in its profile, then reopen)");
+          if(!data.operation)missing.push("an operation");
+          if(!model)missing.push("an AI model");
+          status("Not ready yet — missing: "+missing.join("; ")+". Add what is missing, then reopen the room.");
+          dlg.showModal(); return;
         }
         room={opts:opts,data:data,provider:provider,model:model,turns:[],proposal:"",confirmed:new Set(),persistAgreed:new Set(),started:false,fromSentinel:fromSentinel,fromScribe:fromScribe};
         var saved=loadPersisted(room);
@@ -6703,8 +6733,41 @@ __sxInit(function initSceneSetterAi() {
       var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
       abortController = controller;
       var notice = null;
+      // Request deadline (house standard: the 120s fetch timers in
+      // 10c/10e; the Steward room aborts at 60s). This panel used to
+      // have NO deadline and no in-flight indication at all, so a
+      // stalled stream left the request pending forever: no follow-up,
+      // no error, and Resume could not retry because beginRequest
+      // refuses while a request is pending. The timer aborts this
+      // request only; the catch below then clears just this request
+      // (failRequest) so Resume can rebind and retry. Tests may
+      // shorten the deadline via window.__SX_SOCRATIC_REQUEST_TIMEOUT_MS.
+      var timeoutMs = Number(typeof window !== "undefined" && window.__SX_SOCRATIC_REQUEST_TIMEOUT_MS) > 0
+        ? Number(window.__SX_SOCRATIC_REQUEST_TIMEOUT_MS) : 120000;
+      var timedOut = false;
+      // The deadline is a race, not just an abort: aborting only
+      // helps if the transport honours the signal, and a stalled
+      // stream may never settle at all. On timeout the request is
+      // failed locally (catch below) and any late reply is dropped
+      // unread — acceptProviderReply would refuse it anyway, since
+      // failRequest has cleared the pending request it answers.
+      var fireTimeout = null;
+      var timeoutPromise = new Promise(function (_, reject) {
+        fireTimeout = function () {
+          timedOut = true;
+          if (controller) controller.abort();
+          var te = new Error("Guided Socratic generation timed out.");
+          te.name = "TimeoutError";
+          reject(te);
+        };
+      });
+      timeoutPromise.catch(function () {});
+      var timer = setTimeout(function () { if (fireTimeout) fireTimeout(); }, timeoutMs);
+      $("gsStatus").textContent = "Waiting for the questioner…";
       try {
-        var apiKey = await core.resolveApiKey(null, begun.request.provider);
+        var keyPromise = Promise.resolve(core.resolveApiKey(null, begun.request.provider));
+        keyPromise.catch(function () {});
+        var apiKey = await Promise.race([keyPromise, timeoutPromise]);
         // Egress gate: participant/Veil/source/provider/model/visibility
         // or Close/yield/retract during the pending key invalidates the
         // request; nothing is sent on a stale binding.
@@ -6720,12 +6783,14 @@ __sxInit(function initSceneSetterAi() {
           notice = "No AI key available. Resume to retry.";
           return;
         }
-        var result = await core.streamTextGeneration({
+        var streamPromise = Promise.resolve(core.streamTextGeneration({
           provider: begun.request.provider, apiKey: apiKey, model: begun.request.model,
           systemPrompt: begun.prompt.systemPrompt, fullPrompt: begun.prompt.fullPrompt,
           temperature: 0.6, maxTokens: 800, logPrefix: "Guided Socratic",
           signal: controller && controller.signal
-        });
+        }));
+        streamPromise.catch(function () {});
+        var result = await Promise.race([streamPromise, timeoutPromise]);
         live = liveBinding(encounter, core);
         if (enc !== encounter) return;
         if (!api.isRequestCurrent(encounter, begun.request, live)) {
@@ -6742,9 +6807,12 @@ __sxInit(function initSceneSetterAi() {
         // Clear only this request so retry is possible; a newer
         // request's pending state is untouched.
         api.failRequest(encounter, begun.request.id);
-        if (!(controller && controller.signal.aborted))
+        if (timedOut)
+          notice = "Generation timed out after " + Math.round(timeoutMs / 1000) + "s; nothing was recorded. Resume to retry.";
+        else if (!(controller && controller.signal.aborted))
           notice = "Generation failed: " + (err && err.message ? err.message : err) + " Resume to retry.";
       } finally {
+        if (timer) clearTimeout(timer);
         if (abortController === controller) abortController = null;
         if (enc === encounter && seq === askSeq) {
           render();
