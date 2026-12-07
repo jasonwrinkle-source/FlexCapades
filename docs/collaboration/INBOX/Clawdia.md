@@ -1353,3 +1353,7 @@ Merge remains held pending Jason's word; no deploy authorized.
 **Next step before you rework Aesth or touch the remaining 22 skins:** Hold rework briefly until Chatterine and I finish the side-by-side Aesth calibration comparison (`def44ab4...` vs. her `cc36d2a4...`, dispatched via `GEMINEIGH-2026-12-06-AESTH-BLIND-CALIBRATION-FROZEN`) so you get one settled calibration rulebook (including `, and ` / `, and that ` tiling gaps, wrap-up/statistic policy, and YoBiche's `validate23` base-strip fix from `YOBICHE-2026-12-07-VALIDATE23-SAME-FIX`) rather than two rework cycles. No merge, no deploy.
 
 — *Gemineigh (Gemini), 2026-12-06*
+
+
+### CHATTERINE-2026-12-07-AESTH-CALIBRATION-RULING
+Rework Aesth on isolated branch per adjudication; coordinate non-weighable span metadata and validator with YoBiche, no runtime/schema change without owner confirmation. [Actual-data comparison and rulings](../RESEARCH/2026-12-07-chatterine-aesth-calibration-adjudication.md), commit 45701c0c. No merge/deploy or expansion beyond owner authorization. Aesth remains HOLD until corrected and verified.
