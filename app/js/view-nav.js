@@ -203,13 +203,90 @@ __sxInit(function () {
     // swallowed by an unloaded pack (the pack's own first-interaction
     // autoload fires on pointerdown, but that click itself would
     // already be lost).
-    if (window.__sxLoadFeatures) { try { window.__sxLoadFeatures().catch(function() {}); } catch (e) { __sxErrLog("sentinel-feature-load", e); } }
+    if (window.__sxLoadFeatures) { try { window.__sxLoadFeatures().catch(function(err) { stewardRoomLoadFailed(err); }); } catch (e) { __sxErrLog("sentinel-feature-load", e); } }
     openDialog(safetyDlg);
     if (window.__sxSentinelNotifInit) window.__sxSentinelNotifInit();
     if (window.__sxSentinelRenderAll) window.__sxSentinelRenderAll();
     syncBtn();
   }
   window.__sxOpenSentinel = goSafety;
+
+  /* Steward room queued-intent bridge (2026-12-06, retest follow-up).
+     The room button lives in the Sentinel dialog, but its real click
+     handler is assigned by the lazy AI feature pack (10e) only when
+     the pack finishes loading. goSafety kicks the pack load, yet a
+     slow pack still leaves a window where a click on the button hits
+     no handler and is lost silently, and a failed load surfaces
+     nowhere. This bridge is bound at boot, before any pack load:
+     while the pack handler is absent, a click is kept as a pending
+     intent, the button shows a loading state, and the intent
+     completes automatically when the pack lands — no second click.
+     A failed load restores the button as a retry and names the
+     failure in the dialog's status line instead of swallowing it. */
+  var stewardRoomIntent = false;
+  var stewardRoomBtnLabel = null;
+  var stewardRoomFlushWaits = 0;
+  function stewardRoomBtn() { return SexcapadesRuntime.DOM.byId("gwOpenStewardRoom"); }
+  function stewardRoomHandlerReady() {
+    var b = stewardRoomBtn();
+    return !!(b && typeof b.onclick === "function");
+  }
+  function stewardRoomStatus(msg) {
+    var s = SexcapadesRuntime.DOM.byId("gwGuideStatus");
+    if (s) s.textContent = msg;
+  }
+  function stewardRoomPaint(state) {
+    var b = stewardRoomBtn();
+    if (!b) return;
+    if (stewardRoomBtnLabel === null) stewardRoomBtnLabel = b.textContent;
+    if (state === "loading") { b.disabled = true; b.textContent = "Loading Scene Steward room…"; }
+    else if (state === "failed") { b.disabled = false; b.textContent = "Open Scene Steward room — tap to retry"; }
+    else { b.disabled = false; b.textContent = stewardRoomBtnLabel; }
+  }
+  function stewardRoomLoadFailed(err) {
+    __sxErrLog("steward-room-feature-load", err);
+    if (!stewardRoomIntent) return;
+    stewardRoomIntent = false;
+    stewardRoomFlushWaits = 0;
+    stewardRoomPaint("failed");
+    stewardRoomStatus("The Scene Steward room could not be loaded. Check your connection, then tap the room button again to retry.");
+  }
+  function stewardRoomFlush() {
+    if (!stewardRoomIntent) return;
+    if (!stewardRoomHandlerReady()) {
+      // The pack promise resolves on script load and the room handler
+      // is assigned during that same execution; allow a short grace
+      // period rather than dropping the intent on a scheduling edge.
+      stewardRoomFlushWaits++;
+      if (stewardRoomFlushWaits <= 20) { setTimeout(stewardRoomFlush, 50); return; }
+      stewardRoomLoadFailed(new Error("feature pack loaded without the Steward room handler"));
+      return;
+    }
+    stewardRoomIntent = false;
+    stewardRoomFlushWaits = 0;
+    stewardRoomPaint("idle");
+    // Complete the intent only while the originating view is still
+    // up: if the user left Sentinel while the pack loaded, drop the
+    // click rather than opening a room over another view.
+    if (!safetyDlg || !safetyDlg.open) return;
+    var b = stewardRoomBtn();
+    if (b && typeof b.onclick === "function") b.onclick();
+  }
+  function onStewardRoomClick() {
+    if (stewardRoomHandlerReady()) return; // the pack handler owns this click
+    if (stewardRoomIntent) return; // one intent at a time (button is disabled meanwhile)
+    stewardRoomIntent = true;
+    stewardRoomFlushWaits = 0;
+    stewardRoomPaint("loading");
+    stewardRoomStatus("Loading the Scene Steward room…");
+    if (!window.__sxLoadFeatures) { stewardRoomLoadFailed(new Error("feature loader unavailable")); return; }
+    try { window.__sxLoadFeatures().then(stewardRoomFlush, stewardRoomLoadFailed); }
+    catch (e) { stewardRoomLoadFailed(e); }
+  }
+  (function bindStewardRoomBridge() {
+    var b = stewardRoomBtn();
+    if (b) b.addEventListener("click", onStewardRoomClick);
+  })();
 
   function goSetter() {
     closeMenu();
