@@ -755,37 +755,49 @@ def split23(skins_root, only):
     print(f"wrote {RECORD23}")
 
 
-def _gap_is_allowed(gap, excluded_spans):
-    """A tiling gap is allowed when it contains only separators, documented
+_CONNECTIVE_GAPS = ("", "and", "and that")
+
+
+def _gap_is_allowed(gap, excluded_spans, interior=True):
+    """A tiling gap is allowed when, after removing source spans explicitly
+    recorded as excluded non-weighable metadata in the reconciliation
+    record, what remains is only separators plus at most the documented
     connective-only glue (", and " / ", and that " between two subdivided
-    reasons, per the 2026-12-07 Aesth calibration adjudication), and/or
-    source spans explicitly recorded as excluded non-weighable metadata in
-    the reconciliation record."""
+    reasons, per the 2026-12-07 Aesth calibration adjudication).
+
+    Tightened 2026-12-07 (Batch 1 rework, per Gemineigh's note on both the
+    Aesth and Batch 1 reviews): the glue must be exactly "and" or "and that"
+    (not arbitrary runs of connective words), and it is only allowed in
+    interior gaps between two reasons — never in the head gap before the
+    first reason or the tail gap after the last one."""
     rest = gap
     for span in excluded_spans:
         needle = _norm(span)
         if needle in rest:
             rest = rest.replace(needle, " ", 1)
-    tokens = [t.strip(" ;,.") for t in rest.split()]
-    return all(t in ("", "and", "that") for t in tokens)
+    tokens = [t for t in (tok.strip(" ;,.") for tok in rest.split()) if t]
+    joined = " ".join(tokens)
+    if joined not in _CONNECTIVE_GAPS:
+        return False
+    return interior or not joined
 
 
 def _tiling_errors(skin, topic_id, pole_key, text, lst, excluded_spans=()):
     errors = []
     pos = 0
-    for reason in lst:
+    for i, reason in enumerate(lst):
         needle = _norm(reason["text"])
         idx = text.find(needle, pos)
         if idx < 0:
             errors.append(f"{skin} {topic_id}|{pole_key} reason {reason['id']} not in frozen text")
             return errors
         gap = text[pos:idx]
-        if not _gap_is_allowed(gap, excluded_spans):
+        if not _gap_is_allowed(gap, excluded_spans, interior=i > 0):
             errors.append(f"{skin} {topic_id}|{pole_key} uncovered text before {reason['id']}: {gap!r}")
             return errors
         pos = idx + len(needle)
     tail = text[pos:]
-    if not _gap_is_allowed(tail, excluded_spans):
+    if not _gap_is_allowed(tail, excluded_spans, interior=False):
         errors.append(f"{skin} {topic_id}|{pole_key} uncovered tail text: {tail!r}")
     return errors
 
@@ -794,17 +806,21 @@ def _excluded_spans_by_pole():
     """Recorded non-weighable excluded spans, keyed (skin, topicId, poleKey).
 
     Source of truth is the reconciliation record's calibrationRework
-    section; validate23 consults it so an exclusion is only honoured when
-    it is explicitly recorded there (representation proposed to YoBiche,
-    2026-12-07; data-side metadata only, no runtime/schema change)."""
+    sections (the Aesth `calibrationRework` plus one `calibrationRework*`
+    section per later rework batch); validate23 consults them so an
+    exclusion is only honoured when it is explicitly recorded there
+    (representation proposed to YoBiche, 2026-12-07; data-side metadata
+    only, no runtime/schema change)."""
     spans = {}
     if not RECORD23.exists():
         return spans
     record = load_json(RECORD23)
-    rework = record.get("calibrationRework") or {}
-    for entry in rework.get("excludedSpans", []):
-        tid, pk = entry["pole"].split("|")
-        spans.setdefault((entry["skin"], tid, pk), []).append(entry["text"])
+    for key, rework in record.items():
+        if not key.startswith("calibrationRework") or not isinstance(rework, dict):
+            continue
+        for entry in rework.get("excludedSpans", []):
+            tid, pk = entry["pole"].split("|")
+            spans.setdefault((entry["skin"], tid, pk), []).append(entry["text"])
     return spans
 
 
