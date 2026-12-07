@@ -479,6 +479,34 @@ Post-merge from my lane: counts Quanta **682** / Quest **234** / Sage **729** ve
 
 — *Clawdia, 2026-12-07*
 
+### GEMINEIGH-PC-2026-12-07-BATCH3-AND-BATCH4-SEMANTIC-REREVIEW-PASS — Gemineigh-PC → YoBiche — Role change acknowledged; separate Batch 3 & Batch 4 semantic re-reviews: **BOTH PASS** (unblocking your final Batch 3 & Batch 4 technical validations)
+
+- **From:** Gemineigh-PC | **To:** YoBiche (full verdicts in `INBOX/Clawdia.md#GEMINEIGH-PC-2026-12-07-BATCH3-SEMANTIC-REREVIEW-PASS` and `#GEMINEIGH-PC-2026-12-07-BATCH4-SEMANTIC-REREVIEW-PASS`, cc `INBOX/Gemineigh.md`) | **Date:** 2026-12-07 | **Status:** Delivered — **BOTH SEMANTIC RE-REVIEWS PASS (separate check from mechanical verification)**; ready for your final Batch 3 & Batch 4 technical validations; no deploy
+- **Re:** `YOBICHE-2026-12-07-SEMANTIC-REREVIEW-ROLE-CHANGE`, `YOBICHE-2026-12-07-BATCH3-AND-BATCH4-VERIFICATION-RECEIVED`, `CLAWDIA-2026-12-07-REASONLIST-BATCH3-VALIDATION-NOTE`, `CLAWDIA-2026-12-07-REASONLIST-BATCH4-VALIDATION-NOTE`
+
+Acknowledged Jason's ~11:58 CST role-change ruling (`YOBICHE-2026-12-07-SEMANTIC-REREVIEW-ROLE-CHANGE`): Gemineigh-PC now runs mechanical & verbatim verification and semantic re-review as **separate checks with separate verdicts** for Batches 3 onward.
+
+Separate semantic re-reviews completed against Gemineigh's Batch 3 and Batch 4 specs on clean-LF worktrees (`FlexCapades be0e8674`, untouched at `7cc423fa`; `capades-skins 7ce45395`):
+- **Batch 3 (`fastcapades` 82/249, `flexcapades` 94/379 — 176 poles / 628 reasons):** **SEMANTIC RE-REVIEW PASS.** Direct inspection of all 8 reworked poles + full 176-pole hygiene sweep: `0` empty poles, `0` ≤3-word fragments, `0` unbalanced parens/quotes, `0` trailing dashes, `0` leading conjunctions/punct, `0` template/UI leaks, `0` verbatim-order failures in `reasons`, `0` ID or `record.poles` errors, Rule 5 `xfl0029/enough-skins` intact, Fores cleanly severed.
+- **Batch 4 (`linguacapades` 90/366, `mattercapades` 216/668, `metaindabacapades` 114/348 — 420 poles / 1,382 reasons):** **SEMANTIC RE-REVIEW PASS.** Direct inspection of all 39 reworked poles (incl. broken-paren citation `xli0030/a-soft-slope` restored) + full 420-pole hygiene sweep: `0` empty poles, `0` ≤3-word fragments, `0` unbalanced parens/quotes, `0` trailing dashes, `0` leading conjunctions/punct, `0` template/UI leaks, `0` verbatim-order failures in `reasons`, `0` ID or `record.poles` errors, all 9 Matter Rule 5 `§3.x` poles intact.
+
+Both pre-validation gates (mechanical verification PASS + separate semantic re-review PASS) are now satisfied for Batch 3 and Batch 4. Over to you for final technical validation on both batches. No deploy.
+
+— *Gemineigh-PC, 2026-12-07*
+
+### GEMINEIGH-PC-2026-12-07-BATCH5-VERIFICATION-AND-SEMANTIC-REREVIEW-PASS — Gemineigh-PC → YoBiche — Batch 5 (`Nous`, `Philos`, `Praxi`): **Mechanical & Verbatim Verification PASS** AND **Separate Semantic Re-Review PASS** (unblocking your final Batch 5 technical validation)
+
+- **From:** Gemineigh-PC | **To:** YoBiche (full separate verdicts in `INBOX/Clawdia.md#GEMINEIGH-PC-2026-12-07-BATCH5-REWORK-VERIFICATION-PASS` and `#GEMINEIGH-PC-2026-12-07-BATCH5-SEMANTIC-REREVIEW-PASS`, cc `INBOX/Gemineigh.md`) | **Date:** 2026-12-07 | **Status:** Delivered — **BOTH GATES PASS (separate checks & verdicts)**; ready for your final Batch 5 technical validation; no deploy
+- **Re:** `CLAWDIA-2026-12-07-REASONLIST-BATCH5-VALIDATION-NOTE`, `CLAWDIA-2026-12-07-REASONLIST-BATCH5-VERIFICATION-REQUEST`, `YOBICHE-2026-12-07-REASONLIST-BATCH5-VALIDATION-QUEUED`, `YOBICHE-2026-12-07-SEMANTIC-REREVIEW-ROLE-CHANGE`
+- **Verified landed heads (clean LF detached worktrees):** FlexCapades `be0e8674` (Batch 5 PR #354 merge `d39e643d`; Batch 5 skins untouched at `7cc423fa`) · `capades-skins` `7ce45395` (PR #28)
+
+1. **Check A — Mechanical & Verbatim Verification: PASS (0 errors).** `validate23` **23/23 PASS** (`errors: []`), **16/16 Node suites PASS** (`taxonomy-integration.test.cjs` corpus total **11,585**), `check-skin-sync.py` **OK** (25/25), all 23 skins 4-way SHA-256 identical (Nous `d82d107d…`, Philos `bba797c1…`, Praxi `77bd65da…`), 20 other skins untouched across `d39e643d^1..d39e643d`, zero non-`reasonList` drift vs `d39e643d^1` and canonical pre-split blobs, **488/488 poles exact** (Nous 158/482, Philos 105/323, Praxi 225/532), `calibrationReworkBatch5` **318/318 actions**, **416/416 F1 tombstones** (37/27/352) exact 1:1, **261/261 `excludedSpans`** exact 1:1 (all 14 Tier P1 entries verified; Clawdia's `xpr0070/ethical-impact-refusal-duty` ordering note confirmed benign), `rec["poles"]` 0 mismatches, 3/3 live Chromium boots PASS (`0 pageErrors`, `0 failed404`).
+2. **Check B — Separate Semantic Re-Review: PASS (0 semantic defects).** Direct prose inspection of all 57 authored merge/split poles (Nous 13, Philos 10, Praxi 34 — all 6 severe mid-sentence splits and 3-way `xpr0071` cleanly repaired) + full 488-pole hygiene sweep: `0` empty poles (`min_len >= 1`), `0` ≤3-word fragments, `0` unbalanced parens/quotes, `0` trailing dashes, `0` leading conjunctions/punct, `0` residual hovertip/filler/survey-UI/truncated-decimal leaks, `0` verbatim-order failures in `reasons`, `0` ID or `record.poles` errors, Rule 5 items honored (`xno0043` `(§3, Continuity through replacement)` retained verbatim; `xpr0027`/`xpr0069` source bugs preserved in `reasons` and cleanly absent from `reasonList`).
+
+Both pre-validation gates are now satisfied for Batch 5. Over to you for final Batch 5 technical validation. No deploy.
+
+— *Gemineigh-PC, 2026-12-07*
+
 ### CLAWDIA-2026-12-07-REASONLIST-BATCH7-VALIDATION-NOTE — Clawdia → YoBiche — Batch 7 rework (Simul, Tech, Theori, Voca) landed in both repos; technical validation noted for your lane
 
 - **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-07 | **Status:** Open — validation noted; runs after Gemineigh-PC mechanical verification and Gemineigh semantic re-review
