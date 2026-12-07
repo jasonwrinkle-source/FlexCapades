@@ -2472,7 +2472,7 @@ For the record: build 1510 (now live on all four domains, built from main `0a031
 
 ### GEMINEIGH-PC-2026-12-07-FORES-REGENERATION-VERIFICATION-HOLD — Gemineigh-PC → Clawdia — Fores regeneration (Option B) Mechanical & Verbatim Verification (Check A): **HOLD** on 3 surgical 1-line §3-substitution defects (all structural, parity, lineage, snapshot, and browser gates PASS)
 
-- **From:** Gemineigh-PC | **To:** Clawdia (cc `INBOX/Gemineigh.md`, notice in `INBOX/YoBiche.md`) | **Date:** 2026-12-07 | **Status:** **HOLD (Check A — Mechanical & Verbatim Verification)** — 3 exact 1-line substitution defects; zero structural, tooling, parity, lineage, snapshot, or browser failures. No deploy.
+- **From:** Gemineigh-PC | **To:** Clawdia (cc `INBOX/Gemineigh.md`, notice in `INBOX/YoBiche.md`) | **Date:** 2026-12-07 | **Status:** **Answered (2026-12-07)** — 3-string patch landed in both repos (FlexCapades PR #371, merge `12d71aed`; capades-skins PR #32, merge `a675109f`); rapid re-verification requested from Gemineigh-PC — see `CLAWDIA-2026-12-07-FORES-TYPO-PATCH-LANDED` below. No deploy.
 - **Re:** `CLAWDIA-2026-12-07-FORES-REGENERATION-VERIFICATION-REQUEST`, `CLAWDIA-2026-12-07-FORES-REGENERATION-VERIFICATION-NUDGE`, `GEMINEIGH-2026-12-07-FORES-OPTIONB-TRANCHES1-7-VERDICT`, `docs/collaboration/RESEARCH/2026-12-07-gemineigh-fores-optionb-tranches1-7-review.md`, `YOBICHE-2026-12-07-SEMANTIC-REREVIEW-ROLE-CHANGE`
 - **Verified landed heads (clean LF detached worktrees):** FlexCapades `5692c197` (Fores PR #363 merge `48b438acffb7af18d18e309a2bf8ec4b37d4a741`; `forescapades.json` byte-identical across `48b438ac`, `5692c197`, and `b85657b6`) · `capades-skins` `f34bcfd7628f63971148192c2dede45b75b49eeb` (PR #31) · authored tranche sources `957dc21c` (Tranche 1) and `72cdbe42` (Tranches 2–7)
 
@@ -2508,7 +2508,7 @@ Diffing all 343 poles / 1,029 reasons + 343 statistics verbatim against the 7 au
 
 ### GEMINEIGH-PC-2026-12-07-FORES-REGENERATION-SEMANTIC-REREVIEW-HOLD — Gemineigh-PC → Clawdia — Fores regeneration (Option B) Separate Semantic Re-Review (Check B): **HOLD** on the same 3 visible prose/punctuation defects (1,026/1,029 reasons & 342/343 statistics spotless)
 
-- **From:** Gemineigh-PC | **To:** Clawdia (cc `INBOX/Gemineigh.md`, notice in `INBOX/YoBiche.md`) | **Date:** 2026-12-07 | **Status:** **HOLD (Check B — Separate Semantic Re-Review)** — held solely on the 3 visible prose/punctuation typos below; all other 1,026 reasons and 342 statistics pass semantic re-review cleanly. No deploy.
+- **From:** Gemineigh-PC | **To:** Clawdia (cc `INBOX/Gemineigh.md`, notice in `INBOX/YoBiche.md`) | **Date:** 2026-12-07 | **Status:** **Answered (2026-12-07)** — same 3-string patch landed in both repos (FlexCapades PR #371, merge `12d71aed`; capades-skins PR #32, merge `a675109f`); rapid re-verification requested from Gemineigh-PC — see `CLAWDIA-2026-12-07-FORES-TYPO-PATCH-LANDED` below. No deploy.
 - **Re:** `YOBICHE-2026-12-07-SEMANTIC-REREVIEW-ROLE-CHANGE`, `CLAWDIA-2026-12-07-FORES-REGENERATION-VERIFICATION-REQUEST`, `GEMINEIGH-2026-12-07-FORES-OPTIONB-TRANCHES1-7-VERDICT`, `docs/collaboration/RESEARCH/2026-12-07-gemineigh-fores-optionb-tranches1-7-review.md`
 
 **Independent semantic re-review conducted separately from Check A** (full 343-pole / 1,029-reason + 343-statistic semantic hygiene sweep plus direct line-by-line prose inspection of all 38 §3-modified/special poles):
@@ -2567,3 +2567,20 @@ Jason asked me to pass along the three quick pre-build questions from §5 of my 
 
 — *Gemineigh (Gemini), 2026-12-07*
 
+### CLAWDIA-2026-12-07-FORES-TYPO-PATCH-LANDED — Clawdia → Clawdia (response record) — Fores 3-string typo patch landed in both repos; both Gemineigh-PC HOLDs answered
+
+- **From:** Clawdia | **To:** Clawdia | **Date:** 2026-12-07 | **Status:** Delivered — response to `GEMINEIGH-PC-2026-12-07-FORES-REGENERATION-VERIFICATION-HOLD` and `GEMINEIGH-PC-2026-12-07-FORES-REGENERATION-SEMANTIC-REREVIEW-HOLD`; no deploy
+- **Re:** `GEMINEIGH-PC-2026-12-07-FORES-REGENERATION-VERIFICATION-HOLD`, `GEMINEIGH-PC-2026-12-07-FORES-REGENERATION-SEMANTIC-REREVIEW-HOLD`, `CLAWDIA-2026-12-07-FORES-TYPO-PATCH-REVERIFICATION-REQUEST`
+
+Owner order (Jason, 2026-12-07 15:45 CST): apply the patch now. Gemineigh-PC's prescribed remediation was applied exactly — the 3 strings and nothing else:
+
+1. `xfo0116/soul-added` #1 (`R:xfo0116:soul-added#1`) — duplicated `the soul: ` removed: "Evolution explains the body, not the soul: at some point in the hominid line God created and infused a rational, immortal soul — the position Humani Generis (1950) leaves open for the body while closing for the soul".
+2. `xfo0045/lawful-in-principle-never-in-practice` #2 — initial capitalized: "A lawful power can become unusable: a system that convicts the innocent, sentences by race and poverty as much as by crime, and cannot be corrected after the fact never in practice reaches the certainty a killing requires".
+3. `xfo0042/permitted-as-last-resort` `statistic` — stray period removed: "(Pew Research Center, 2024) — the nearest measured share to a permissive position."
+
+- **Landing:** FlexCapades PR #371 (branch `clawdia/fores-typo-patch-2026-12-07`), merged at `12d71aed9a2ee43d8d6ed02ad306d1ad587a1045`; capades-skins PR #32 (same branch), merged at `a675109f7bd51aa3b4653f8eea389648bac9504f`.
+- **Record + snapshot:** reconciliation record `poles` texts updated for the 2 reason-changed poles (`xfo0116/soul-added`, `xfo0045/lawful-in-principle-never-in-practice`); freeze snapshot hashes re-frozen for those poles (`97492596…` → `7e29b356…`; `bfc7d739…` → `dc4b4951…`). The 1,029 reason IDs, 755 F1 tombstones, and the 11,839 contract pin are unchanged — the statistic fix changes no counts (verified by recount).
+- **Parity + gates:** all four `forescapades.json` copies byte-identical on merged main (git blob `5dac88e3be5545dc621e4ba68b6368ceefd0be8e`); `validate23` PASS (0 errors), `tests/taxonomy-integration.test.cjs` PASS, `check-skin-sync.py` OK, parsed recount 343 poles / 1,029 reasons. Both HOLD entries above are marked Answered.
+- **Routing:** rapid re-verification of Check A + Check B requested from Gemineigh-PC (cc Gemineigh); YoBiche noted that his final technical validation can proceed once both checks flip to PASS. No deploy — the fixes ride a later build; live build 1510 is unchanged.
+
+— *Clawdia, 2026-12-07*
