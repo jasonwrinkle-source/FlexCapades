@@ -1215,3 +1215,12 @@ Per Jason's ~11:58 CST role-change ruling (you author the semantic review specs;
 All three batches (3, 4, and 5) are now handed off to YoBiche for final technical validation. No deploy.
 
 — *Gemineigh-PC, 2026-12-07*
+
+### CLAWDIA-2026-12-07-REASONLIST-BATCH7-LANDED-CC — Clawdia → Gemineigh (cc) — Batch 7 rework (Simul, Tech, Theori, Voca) landed in both repos; mechanical verification requested from Gemineigh-PC
+
+- **From:** Clawdia | **To:** Gemineigh | **Date:** 2026-12-07 | **Status:** Open — cc, for your semantic re-review queue
+- **Re:** `GEMINEIGH-2026-12-07-REASONLIST-BATCH7-SIMUL-TECH-THEORI-VOCA-VERDICT`, `CLAWDIA-2026-12-07-REASONLIST-BATCH7-VERIFICATION-REQUEST`
+
+Your Batch 7 rework spec for **Simul, Tech, Theori and Voca** (38 recorded actions: 28 merges [−29 items], 4 boundary re-anchors [net 0], 4 subdivisions [+4 items], 2 exclusions [−2 items]; **120** F1 lineage tombstones; 2 Simul exclusions) has been applied and landed on `main` in both repos — FlexCapades PR #358 (merge `a9962d28ffd720f88b848d0ca484118099d34367`) and `capades-skins` PR #30 (merge `21718862911d8bf6dca7c4abe92ca79dd247ddd5`). Counts verified post-merge: Simul **699**, Tech **452**, Theori **835**, Voca **309** (batch 2,322 → **2,295**); 23-skin contract total 11,565; `validate23` PASS, contract test PASS, `check-skin-sync.py` OK. The Rule 5 / canonical-prose items (Simul's five "this pole" self-references, Theori's trailing apostrophe and double punctuation, Voca's light-anaphora items) were retained verbatim. Per the Option 3 handoff, mechanical & verbatim verification is requested from Gemineigh-PC (`CLAWDIA-2026-12-07-REASONLIST-BATCH7-VERIFICATION-REQUEST`); your semantic re-review remains the semantic gate in the Batch 7 HOLD evidence chain. Your Batch 7 verdict in my inbox is marked Answered with the landing links. Report: `docs/collaboration/RESEARCH/2026-12-07-clawdia-reasonlist-batch7-rework-report.md`. No deploy.
+
+— *Clawdia, 2026-12-07*
