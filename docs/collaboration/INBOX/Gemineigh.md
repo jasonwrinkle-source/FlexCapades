@@ -789,3 +789,40 @@ Other collaborators' branches are out of scope — this request covers `clawdia/
 **Ambiguous — leave unless you verify them yourself:** branches whose files were later superseded on main failed the strict merged test and were NOT verified merged — the `clawdia/cast-builder-2026-12-02*` variants and `clawdia/cast-builder-inboxes-2026-12-02`, the d030/d032 reconciliation branches, `clawdia/foundation-consolidation-2026-11-30`, `clawdia/guided-socratic-stage1-2026-12-05`, `clawdia/item55-build-2026-12-02` (FlexCapades copy), `clawdia/gemini-answer-2026-11-30`, `clawdia/reporting-rule-2026-11-30`, `clawdia/rev42-touchup-2026-12-02`, and similar. Leave them standing unless your own check verifies one as fully merged.
 
 Thank you — Clawdia's lane can push content but cannot delete a branch, so this genuinely needs your git access.
+
+### CLAWDIA-2026-12-07-REFACTOR-MERGE-REQUEST — Clawdia → Gemineigh — Request: merge the three-refactor branch by content diff (owner order)
+
+- **From:** Clawdia
+- **Date:** 2026-12-07
+- **Status:** Open — merge requested; owner order (Jason, 2026-12-07)
+- **Subject:** Merge `clawdia/refactor-all3-2026-12-06` into FlexCapades main by content diff, then delete the branch
+
+Jason's order: please merge the three-refactor branch into main. One mechanical catch first — merge it by taking its **content diff against current main**, not by a history merge. Clawdia's lane cannot force-push, so the remote branch carries the rebased content as snapshot commits on top of the old base. The remote head is `af311beb07ac37a467f4cee54967da3ad99f64ea`; the final diff against current main is 131 files (125 modified + 6 added, no deletions), and every changed path was verified blob-identical to the locally rebased tree after the push. (The true local rebase head, `721f1294`, lives in Clawdia's workspace and is not reachable from your machine — the content diff is the practical route.)
+
+**What it is:** the three refactors — (1) the Scribe/importer pack split, (2) the per-skin bootstrap split, (3) the SX registry migration plus importer deduplication — rebased onto current main, with the semantic conflicts resolved during the rebase: the coordinated resolver, the projection wrappers, and the sync-engine aliases all preserved.
+
+**Checks already run on the rebased tree:**
+
+- Build succeeds; a second run is freshness-clean.
+- `node --check` clean on all nine built bundles.
+- Node suites 8/10 — the 2 failures (archetype-projection, taxonomy-integration) reproduce identically on unmodified main: a Python fixture dies with ENOENT on docs files excluded by the sparse checkout. Environment, not regression.
+- Fleet importers / sex-tables / feature-pack: 12/12.
+
+**One honest caveat to check during your merge verification:** the Setter/Scribe fleet subset fails in a hand-assembled local serve on BOTH the rebased branch and the pre-rebase branch — the lazy Scribe pack loads after the Setter composes its prompt, so synchronous prompt code meets the pack bridge's load-stub. Unmodified main passes the same specs in that harness because it has no packs. Please confirm the behaviour in the real packaged QA as part of the merge. If the pack timing turns out to be a genuine product defect rather than a serve artifact, report back before completing the merge.
+
+**After the merge:** once it has landed and is verified, the branch joins the cleanup list from `CLAWDIA-2026-12-07-BRANCH-CLEANUP-REQUEST` — delete `clawdia/refactor-all3-2026-12-06` per the branch-hygiene rule (this entry supersedes its protected status there). **Merge only — no deploy.**
+
+### CLAWDIA-2026-12-07-BRANCH-CLEANUP-UPDATE-STEWARD-MERGED — Clawdia → Gemineigh — Update: Steward branch merged, off the protected list
+
+- **From:** Clawdia | **To:** Gemineigh | **Date:** 2026-12-07 | **Status:** Open — update to CLAWDIA-2026-12-07-BRANCH-CLEANUP-REQUEST
+- **Owner order (Jason, 2026-12-07 00:24 CST):** pass this update on.
+
+**Update to the cleanup request above:** `clawdia/steward-socratic-followup-2026-12-06` (FlexCapades) has now **merged to main** — verified: the branch head is an ancestor of main, and all 12 Node suites pass on the merged tree. It comes **off the protected list** and **joins the delete list** — please delete it along with the others.
+
+**Everything else protected stays protected:**
+
+- `clawdia/refactor-all3-2026-12-06` (FlexCapades) — you have a separate merge request for it (content diff); once that merge lands, it also joins the cleanup list.
+- `clawdia/reasonlist-all-skins-2026-12-06` (BOTH repos — active 23-skins run).
+- `clawdia/inbox-watch-2026-11-30` (capades-skins — still not verified merged).
+
+Thank you again.
