@@ -4693,14 +4693,36 @@ var sxProfileTimes = mt;
             var stored = (m && pid && tid && m[pid] && m[pid][tid]) || {};
             var live = null;
             try {
-                if (typeof sxTopicReasonList === "function") {
-                    var rl = sxTopicReasonList(tid);
-                    if (rl) {
-                        live = {};
-                        Object.keys(rl).forEach(function (pk) {
-                            (rl[pk] || []).forEach(function (r) { if (r && r.id) live[r.id] = true; });
-                        });
+                var rl = null;
+                var rlFn = (typeof sxTopicReasonList === "function") ? sxTopicReasonList
+                    : (typeof window !== "undefined" && window.SX && typeof window.SX.sxTopicReasonList === "function") ? window.SX.sxTopicReasonList
+                    : null;
+                if (rlFn) {
+                    rl = rlFn(tid);
+                } else {
+                    var resFn = (typeof window !== "undefined" && window.SX && typeof window.SX.SX_RESEARCH_FOR_TOPIC === "function") ? window.SX.SX_RESEARCH_FOR_TOPIC
+                        : (typeof window !== "undefined" && typeof window.__SX_RESEARCH_FOR_TOPIC === "function") ? window.__SX_RESEARCH_FOR_TOPIC
+                        : null;
+                    if (resFn) {
+                        var research = resFn(tid);
+                        if (research && "object" === typeof research) {
+                            var tmp = {}, any = false;
+                            Object.keys(research).forEach(function (pk) {
+                                var r = research[pk] || {};
+                                if (Array.isArray(r.reasonList) && r.reasonList.length) {
+                                    tmp[pk] = r.reasonList;
+                                    any = true;
+                                }
+                            });
+                            if (any) rl = tmp;
+                        }
                     }
+                }
+                if (rl) {
+                    live = {};
+                    Object.keys(rl).forEach(function (pk) {
+                        (rl[pk] || []).forEach(function (r) { if (r && r.id) live[r.id] = true; });
+                    });
                 }
             } catch (_) { live = null; }
             if (!live) return Object.assign({}, stored);

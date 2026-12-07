@@ -6140,7 +6140,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       if(!room||!room.proposal||pending||room.confirmed.size!==room.data.names.length)return;
       if(!contextMatches(room))return rejectContext("Disclosure changed or could not be verified; reopen and renew agreement.");
       var proposal=room.proposal;
-      clear();dlg.close();var input=document.getElementById("stewardImportInput");
+      clear();closeRoomView();var input=document.getElementById("stewardImportInput");
       if(input&&window.SX.sxStewardEngine){input.value=proposal;window.SX.sxStewardEngine.openImportDialog();}
     };
     el("ApplyReasons").onclick=function(){

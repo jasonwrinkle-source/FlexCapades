@@ -5,13 +5,22 @@ const src = fs.readFileSync('app/js/modules/10e-setter-ai-byok.js','utf8');
 const roomCode = src.slice(src.indexOf('(function initStewardRoom()'),src.indexOf('// Negotiation guide panel init'));
 const nodes = new Map();
 function node(id) {
-  if (!nodes.has(id)) nodes.set(id,{value:'',checked:false,disabled:false,hidden:false,selectedIndex:-1,children:[],listeners:{},attrs:{},showModalCalls:0,replaceChildren(){this.children=[];},appendChild(x){this.children.push(x);},addEventListener(k,v){this.listeners[k]=v;},setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},hasAttribute(k){return k in this.attrs;},showModal(){this.open=true;this.showModalCalls++;},close(){this.open=false;},click(){if(typeof this.onclick==='function')this.onclick();}});
+  if (!nodes.has(id)) {
+    const el = {value:'',checked:false,disabled:false,hidden:false,selectedIndex:-1,children:[],listeners:{},attrs:{},showModalCalls:0,replaceChildren(){this.children=[];},appendChild(x){this.children.push(x);},addEventListener(k,v){this.listeners[k]=v;},setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},hasAttribute(k){return k in this.attrs;},click(){if(typeof this.onclick==='function')this.onclick();}};
+    // #stewardRoom is a <section class="sx-app-view">, NOT a <dialog>, so it
+    // must NOT expose showModal()/close() in the mock either.
+    if (id !== 'stewardRoom') {
+      el.showModal = function(){this.open=true;this.showModalCalls++;};
+      el.close = function(){this.open=false;};
+    }
+    nodes.set(id, el);
+  }
   return nodes.get(id);
 }
-const requests=[];let paused=0;
+const requests=[];let paused=0, importDialogOpens=0;
 const data={nextRev:1,operation:'cross',names:['A','B'],disclosure:'0 private notes',guideText:'guide'};
 const sxDialogMock={open:d=>{d.hidden=false;d.setAttribute('open','');d.open=true;},close:d=>{d.removeAttribute('open');d.hidden=true;d.open=false;},openById:id=>sxDialogMock.open(node(id)),closeById:id=>sxDialogMock.close(node(id))};
-const ctx={document:{getElementById:node,createElement:()=>({children:[],listeners:{},appendChild(x){this.children.push(x);},addEventListener(k,v){this.listeners[k]=v;}}),createTextNode:s=>s},window:{SX:{sxSceneStewardPromptData:()=>data,sxBuildSceneStewardPrompt:()=> 'safe system prompt',sxPauseGuideIfRunning:()=>paused++,sxDialog:sxDialogMock,sxStewardEngine:{extractDelimitedGuideBlock:()=>null,getGuideState:()=>({text:'guide'})}},confirm:()=>true,alert:()=>{}},guideText:{value:'guide'},negGuideParticipantIds:()=>['a','b'],getActiveProvider:()=> 'openai',modelSelect:{value:'model'},core:{resolveApiKey:async()=> 'test',streamTextGeneration:async p=>{requests.push(p);return {totalText:'A useful question',hitTokenLimit:false};}},AbortController,setTimeout,clearTimeout};
+const ctx={document:{getElementById:node,createElement:()=>({children:[],listeners:{},appendChild(x){this.children.push(x);},addEventListener(k,v){this.listeners[k]=v;}}),createTextNode:s=>s},window:{SX:{sxSceneStewardPromptData:()=>data,sxBuildSceneStewardPrompt:()=> 'safe system prompt',sxPauseGuideIfRunning:()=>paused++,sxDialog:sxDialogMock,sxStewardEngine:{extractDelimitedGuideBlock:()=>null,getGuideState:()=>({text:'guide'}),openImportDialog:()=>{importDialogOpens++;}}},confirm:()=>true,alert:()=>{}},guideText:{value:'guide'},negGuideParticipantIds:()=>['a','b'],getActiveProvider:()=> 'openai',modelSelect:{value:'model'},core:{resolveApiKey:async()=> 'test',streamTextGeneration:async p=>{requests.push(p);return {totalText:'A useful question',hitTokenLimit:false};}},AbortController,setTimeout,clearTimeout};
 vm.runInNewContext(roomCode,ctx);
 const e=k=>node('stewardRoom'+k);
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
@@ -80,6 +89,30 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  assert.equal(e('Review').disabled,false);
  current={...freshData(),nextRev:2};e('Review').onclick();assertCleared();
  assert.equal(node('stewardImportInput').value,'');
+ assert.equal(importDialogOpens,0);
+
+ // Happy-path Review revised guide: unchanged context + all confirmations
+ // closes the <section id="stewardRoom"> view via closeRoomView() (never
+ // dlg.close()) and hands the proposal to Sentinel import.
+ current=freshData();startRoom();
+ ctx.core.streamTextGeneration=async()=>({totalText:'<<<SENTINEL_CHANGELOG_END>>>',hitTokenLimit:false});
+ e('Ask').onclick();await settle();
+ const happyChecks=e('Confirmations').children.map(x=>x.children[0]);
+ assert.equal(happyChecks.length,2);
+ for(const c of happyChecks){c.checked=true;c.listeners.change();}
+ assert.equal(e('Review').disabled,false);
+ assert.doesNotThrow(()=>e('Review').onclick());
+ assert.equal(e('Active').hidden,true);
+ assert.equal(e('Consent').checked,false);
+ assert.equal(e('Review').disabled,true);
+ assert.equal(e('Transcript').textContent,'');
+ assert.equal(e('Confirmations').children.length,0);
+ assert.equal(e('').open,false);
+ assert.equal(e('').hidden,true);
+ assert.equal(e('').hasAttribute('open'),false);
+ assert.equal(node('stewardImportInput').value,'<<<SENTINEL_CHANGELOG_END>>>');
+ assert.equal(importDialogOpens,1);
+ node('stewardImportInput').value='';
 
  // Preparation exceptions must leave a visible, safe dialog without stale disclosure.
  ctx.window.SX.sxSceneStewardPromptData=()=>{throw Error('private implementation detail');};
