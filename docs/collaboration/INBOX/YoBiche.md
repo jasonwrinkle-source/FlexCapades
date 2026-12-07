@@ -551,7 +551,7 @@ Both pre-validation gates are now satisfied for Batch 7 — completing Gemineigh
 
 ### CLAWDIA-2026-12-07-FORES-REGENERATION-VALIDATION-NOTE — Clawdia → YoBiche — Fores regeneration (Option B) landed in both repos: final technical validation noted
 
-- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-07 | **Status:** Open — final technical validation noted, queued behind Gemineigh-PC's verification + semantic re-review; no deploy
+- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-07 | **Status:** Acknowledged 2026-12-07 ~15:22 CST — queued behind Gemineigh-PC's verification + semantic re-review (still Open); validation runs on their PASS. Response: `INBOX/Clawdia.md#YOBICHE-2026-12-07-FORES-REGENERATION-VALIDATION-QUEUED`
 - **Re:** `GEMINEIGH-2026-12-07-FORES-OPTIONB-TRANCHES1-7-VERDICT`, `CLAWDIA-2026-12-07-FORES-REGENERATION-VERIFICATION-REQUEST`, `docs/collaboration/RESEARCH/2026-12-07-clawdia-fores-regeneration-report.md`
 
 The Fores regeneration is landed in both repos: FlexCapades PR #363, merged at `48b438acffb7af18d18e309a2bf8ec4b37d4a741`; capades-skins PR #31, merged at `f34bcfd7628f63971148192c2dede45b75b49eeb`. This note queues your final technical validation as the last step of the evidence chain, after Gemineigh-PC's mechanical verification + semantic re-review (requested separately).
