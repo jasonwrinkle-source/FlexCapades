@@ -307,7 +307,15 @@
             return Math.round(clamp100((aL > aR ? -1 : aR > aL ? 1 : 0) * mag));
         }
         function sxDecodeTopicStance(e, t) {
-            const n = (t === Et ? At : vt[t] || {})[e];
+            // Map Talk adapter (Gap 1, 2026-12-07): when the id is one
+            // of the map talk's archetype voices, the rating object
+            // comes from the map-talk reference registry (the
+            // archetype's recorded ratings from the skin's samples),
+            // not from the profile registry vt. The registry is empty
+            // outside a map talk, so this is a no-op there; a personal
+            // profile id never matches a registry id.
+            const ref = window.SX && window.SX.sxMapTalkReference;
+            const n = ref && ref.ratings && ref.ratings[t] ? ref.ratings[t][e] : (t === Et ? At : vt[t] || {})[e];
             const shape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(e, t) : null;
             const isSingle = Boolean(shape && shape.single);
             const keys = (shape && Array.isArray(shape.keys) && shape.keys.length) ? shape.keys : [ "give", "receive" ];

@@ -4169,9 +4169,17 @@ window.SX.sxInit(function initSceneSetterAi() {
         }
       }, 120000);
 
-      var isMod = setterIsModeration();
+      // Map Talk (2026-12-07): a map talk has ground rules and never a
+      // negotiation checklist, so the ground-rules wording applies — a
+      // discussion plan on any skin, and a play guide too (its
+      // "checklist" is the ground rules). A play guide on an activity
+      // skin keeps the intimacy-coordinator system prompt (it is a
+      // play guide); a discussion plan takes the moderator prompt.
+      var isMapTalkGen = typeof window.SX.sxMapTalkIsActive === "function" && window.SX.sxMapTalkIsActive();
+      var mapTalkGenKind = isMapTalkGen && window.SX.sxMapTalkContext ? window.SX.sxMapTalkContext.kind : "";
+      var isMod = setterIsModeration() || (isMapTalkGen && mapTalkGenKind !== "play");
       generatedEncounter = isMod && typeof window.SX.sxSetterEncounterPlan === "function" ? window.SX.sxSetterEncounterPlan() : null;
-      var fullPrompt = prompt + (isMod
+      var fullPrompt = prompt + ((isMod || isMapTalkGen)
         ? "\n\nWrite the complete, timed story guide now in the EXACT required format specified above, adhering strictly to all ground rules and timecodes."
         : "\n\nWrite the complete, timed story guide now in the EXACT required format specified above, adhering strictly to all checklist agreements and timecodes.");
       var systemPrompt = isMod
@@ -4203,6 +4211,13 @@ window.SX.sxInit(function initSceneSetterAi() {
         });
 
         var totalText = chunkHandler.state.totalText || result.totalText || "";
+        // Map Talk (2026-12-07): the generated outline is the map
+        // talk's outline — record it on the map-talk context so the
+        // Steward and the Sentinel read this session's outline, never
+        // a stale personal guide left in the textarea.
+        if (totalText && typeof window.SX.sxMapTalkIsActive === "function" && window.SX.sxMapTalkIsActive() && window.SX.sxMapTalkContext) {
+          window.SX.sxMapTalkContext.outline = totalText;
+        }
         if (guideText && !guideText.value) {
           guideText.value = totalText;
           guideText.scrollTop = guideText.scrollHeight;
@@ -5771,11 +5786,21 @@ window.SX.sxInit(function initSceneSetterAi() {
     var dlg = el(""), room = null, pending = null, serial = 0, recognition = null;
     if (!dlg) return;
     function status(s) { el("Status").textContent = s; }
+    // Names the room's UI attributes turns and agreements to. A
+    // personal room attributes them to the participants
+    // (data.names). A map-talk room attributes them to the one human
+    // ("You" — data.humanNames): the archetype voices are recorded
+    // positions, not people who can speak or agree. The prompt keeps
+    // data.names = voices; only the UI uses this helper.
+    function roomHumanNames(r) {
+      if (r && r.data && Array.isArray(r.data.humanNames) && r.data.humanNames.length) return r.data.humanNames;
+      return (r && r.data && Array.isArray(r.data.names)) ? r.data.names : [];
+    }
     function render() {
       el("Transcript").textContent = room ? room.turns.map(function(t) {
         return (t.role === "assistant" ? "Steward: " : "") + t.content;
       }).join("\n\n") : "";
-      el("Review").disabled = !room || !room.proposal || !!pending || room.confirmed.size !== room.data.names.length;
+      el("Review").disabled = !room || !room.proposal || !!pending || room.confirmed.size !== roomHumanNames(room).length;
       el("CopyRoomPrompt").disabled = !room;
       ["Send","Pass","Ask","Synthesize"].forEach(function(k){el(k).disabled=!!pending;});
     }
@@ -5785,7 +5810,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       room.confirmed.clear();
       if(!room.proposal)return;
       box.hidden=false;
-      room.data.names.forEach(function(name){
+      roomHumanNames(room).forEach(function(name){
         var label=document.createElement("label"), input=document.createElement("input");
         input.type="checkbox"; input.addEventListener("change",function(){
           if(!room)return; if(input.checked)room.confirmed.add(name);else room.confirmed.delete(name);render();
@@ -5923,7 +5948,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     function storeRemove(k) { try { if (typeof localStorage === "undefined") return; localStorage.removeItem(k); } catch (_) {} }
     function persistKey() { return room ? roomStorageKey(room.data) : null; }
     function savePersisted() {
-      if (!room || room.persistAgreed.size !== room.data.names.length) return false;
+      if (!room || room.persistAgreed.size !== roomHumanNames(room).length) return false;
       var k = persistKey(); if (!k) return false;
       var payload = { v: 1, data: room.data, turns: room.turns.slice(0, 200), provider: room.provider, model: room.model, persistAgreed: Array.from(room.persistAgreed), savedAt: new Date().toISOString() };
       try { return storeSet(k, JSON.stringify(payload)); } catch (_) { return false; }
@@ -5935,8 +5960,9 @@ window.SX.sxInit(function initSceneSetterAi() {
       try { p = JSON.parse(raw); } catch (_) { storeRemove(k); return null; }
       if (!p || p.v !== 1 || !Array.isArray(p.turns) || !Array.isArray(p.persistAgreed) || !p.data) { storeRemove(k); return null; }
       if (JSON.stringify(p.data) !== JSON.stringify(r.data)) { storeRemove(k); return null; }
-      if (p.persistAgreed.length !== r.data.names.length) { storeRemove(k); return null; }
-      for (i = 0; i < p.persistAgreed.length; i++) { if (r.data.names.indexOf(p.persistAgreed[i]) < 0) { storeRemove(k); return null; } }
+      var humanNames = roomHumanNames(r);
+      if (p.persistAgreed.length !== humanNames.length) { storeRemove(k); return null; }
+      for (i = 0; i < p.persistAgreed.length; i++) { if (humanNames.indexOf(p.persistAgreed[i]) < 0) { storeRemove(k); return null; } }
       return p;
     }
     function renderPersistBoxes() {
@@ -5944,7 +5970,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       box.replaceChildren(); wrap.hidden = true;
       if (!room) return;
       wrap.hidden = false;
-      room.data.names.forEach(function(name) {
+      roomHumanNames(room).forEach(function(name) {
         var label = document.createElement("label"), input = document.createElement("input");
         input.type = "checkbox"; input.checked = room.persistAgreed.has(name);
         input.addEventListener("change", function() {
@@ -6016,6 +6042,52 @@ window.SX.sxInit(function initSceneSetterAi() {
       try{
         var engine=window.SX.sxStewardEngine, guide=fromSentinel&&engine?engine.getGuideState():null;
         var text=guide&&guide.text||(guideText&&guideText.value)||"", cast=negGuideParticipantIds();
+        // Map Talk (2026-12-07, Gap 3): the room is entered from a
+        // map-talk view — the Scribe's Send to Steward / Open room
+        // (fromScribe), or the header menu while a map-talk view is
+        // open. Baseline is the Scribe illustration (required); the
+        // Setter outline is an enhancement when present. Readiness:
+        // illustration + 1 human (the user) + operation + model.
+        // Archetype voices are NOT a readiness requirement — they are
+        // the material, not participants. A paused map talk (no view
+        // open) does not enter here: the room opens as a personal
+        // room, and the user re-enters the talk via the Map Talk menu.
+        var mtCtx = window.SX && window.SX.sxMapTalkContext;
+        var mtView = (typeof window.SX.sxMapTalkGetActiveView === "function") ? window.SX.sxMapTalkGetActiveView() : null;
+        var isMapTalkRoom = !!(mtCtx && mtCtx.archetypeIds && mtCtx.archetypeIds.length && (fromScribe || mtView === "scribe" || mtView === "setter" || mtView === "safety" || mtView === "steward"));
+        if (isMapTalkRoom) {
+          // The outline is the context's outline (recorded when the
+          // Setter generated it) — never the textarea's possibly
+          // stale personal guide. The illustration is the session
+          // store's (Send to Steward stages it there).
+          var mtOutline = String(mtCtx.outline || "").trim();
+          var mtOpts = { mapTalk: mtCtx, guideText: mtOutline, illustration: storedIll, rev: ((guide&&guide.revision)||0)+1, topicIds: (mtCtx.topicIds || []).slice() };
+          var mtData = window.SX.sxSceneStewardPromptData(mtOpts);
+          var mtProvider = fromScribe ? core.getActiveProvider(document.getElementById("scribeAiProvider")) : getActiveProvider();
+          var mtModel = fromScribe ? document.getElementById("scribeGeminiModel")?.value : modelSelect && modelSelect.value;
+          var mtMissing = [];
+          if (!mtData.illustration.trim()) mtMissing.push("a Scribe illustration — generate one in Scene Scribe and send it to the Steward first");
+          if (!mtData.operation) mtMissing.push("an operation");
+          if (!mtModel) mtMissing.push("an AI model");
+          if (mtData.names.length !== mtCtx.archetypeIds.length || new Set(mtData.names).size !== mtCtx.archetypeIds.length) mtMissing.push("a distinct name for every voice");
+          if (mtMissing.length) {
+            el("Start").disabled = true;
+            status("Not ready yet — missing: " + mtMissing.join("; ") + ". Add what is missing, then reopen the room.");
+            openRoomView(); return;
+          }
+          if (typeof window.SX.sxMapTalkSetActiveView === "function") window.SX.sxMapTalkSetActiveView("steward");
+          room = { opts: mtOpts, data: mtData, provider: mtProvider, model: mtModel, turns: [], proposal: "", reasonReadback: null, confirmed: new Set(), persistAgreed: new Set(), started: false, fromSentinel: fromSentinel, fromScribe: fromScribe, mapTalk: true };
+          var mtSaved = loadPersisted(room);
+          if (mtSaved) {
+            room.turns = mtSaved.turns.slice(0, 200);
+            mtSaved.persistAgreed.forEach(function(n){ room.persistAgreed.add(n); });
+          }
+          renderPersistBoxes(); render();
+          el("Disclosure").textContent = mtData.disclosure + " · " + mtData.names.join(", ") + " · " + mtData.operation;
+          el("Provider").textContent = mtProvider + " / " + mtModel;
+          status(mtSaved && mtSaved.turns.length ? "Restored saved conversation (" + room.turns.length + " turns). Confirm group agreement before starting." : "Confirm group agreement before starting.");
+          openRoomView(); return;
+        }
         var opts=fromScribe ? window.SX.sxScribeStewardContext() : {guideText:text,castIds:cast,rev:((guide&&guide.revision)||0)+1,includeHardExcluded:false};
         if(!opts){el("Start").disabled=true;status("No eligible shared Scribe topics. Select two or more participants and review the scope.");openRoomView();return;}
         text=opts.guideText;cast=opts.castIds;
@@ -6065,7 +6137,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       }
       var illEl = el("Illustration"); if (illEl) illEl.disabled = true;
       room.started=true; el("Start").disabled=true; el("Consent").disabled=true; el("Active").hidden=false;
-      el("Speaker").replaceChildren(); room.data.names.forEach(function(name){var o=document.createElement("option");o.value=name;o.textContent=name;el("Speaker").appendChild(o);});
+      el("Speaker").replaceChildren(); roomHumanNames(room).forEach(function(name){var o=document.createElement("option");o.value=name;o.textContent=name;el("Speaker").appendChild(o);});
       el("Speaker").selectedIndex=-1; status("Select your own name before contributing.");
     };
     function add(pass){
@@ -6081,6 +6153,21 @@ window.SX.sxInit(function initSceneSetterAi() {
 
       var engineNow=window.SX.sxStewardEngine, active=here.fromSentinel&&engineNow?engineNow.getGuideState():null;
       var currentText=active&&active.text||(guideText&&guideText.value)||"";
+      // Map Talk (2026-12-07): the room's context is the map-talk
+      // context (voices + outline), never the personal participants
+      // or the Scribe's 2+ profile context. The illustration is the
+      // session store's — the Start handler syncs it into the opts,
+      // so the context check reads the same store. A changed outline
+      // or illustration correctly fails the match (the room's context
+      // is fixed at open) and the room rejects with "Disclosure
+      // changed", as a personal room does.
+      if (here.mapTalk) {
+        var mt = window.SX && window.SX.sxMapTalkContext;
+        if (!mt || !mt.archetypeIds || !mt.archetypeIds.length) return null;
+        var mtIll = (typeof window.__sxGetScribeIllustration === "function") ? window.__sxGetScribeIllustration() : "";
+        var mtOpts = { mapTalk: mt, guideText: String(mt.outline || "").trim(), illustration: mtIll, rev: ((active&&active.revision)||0)+1 };
+        return window.SX.sxSceneStewardPromptData(mtOpts);
+      }
       var currentOpts=here.fromScribe?window.SX.sxScribeStewardContext():Object.assign({},here.opts,{castIds:negGuideParticipantIds(),guideText:currentText,rev:((active&&active.revision)||0)+1});
       return currentOpts && window.SX.sxSceneStewardPromptData(currentOpts);
     }
@@ -6214,7 +6301,14 @@ window.SX.sxInit(function initSceneSetterAi() {
         new MutationObserver(function(records) {
           for (var i = 0; i < records.length; i++) {
             if (records[i].attributeName !== "open") continue;
-            if (!dlg.hasAttribute("open")) { clear(); break; }
+            if (!dlg.hasAttribute("open")) {
+              // Map Talk (2026-12-07): closing the room pauses the
+              // map talk — the context persists for resume, the
+              // active view clears (the header stops reading
+              // "Map Talk" until the talk is re-entered).
+              if (typeof window.SX.sxMapTalkClearActiveView === "function") window.SX.sxMapTalkClearActiveView();
+              clear(); break;
+            }
           }
         }).observe(dlg, { attributes: true, attributeFilter: ["open"] });
       } catch (_) { window.SX.sxErrLog("steward-room-close-watch", _); }

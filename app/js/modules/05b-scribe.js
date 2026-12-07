@@ -63,6 +63,13 @@
             return !!(window.SX.SX_SETTER && "moderation" === window.SX.SX_SETTER.genre);
         }
         function sxCastNameText(e) {
+            // Map Talk adapter (Gap 1, 2026-12-07): an archetype voice
+            // is named by its full recorded name — first-word
+            // truncation would collapse distinct archetypes that
+            // share a first word ("The ..."), so the registry name is
+            // returned whole. No-op outside a map talk.
+            var ref = window.SX && window.SX.sxMapTalkReference;
+            if (ref && ref.names && ref.names[e]) return ref.names[e];
             const t = wt[e] || "Participant";
             return sxFirstWordText(/^profile\s*1$/i.test(t) ? "Jason" : t) || "Participant";
         }
@@ -72,6 +79,11 @@
         // names share a first word (e.g. two "The ..." archetypes) stay
         // distinct and the room's distinct-names guard can pass.
         function sxCastFullNameText(e) {
+            // Map Talk adapter (Gap 1, 2026-12-07): same registry
+            // name as sxCastNameText, for the Steward room's
+            // distinct-names guard.
+            var ref = window.SX && window.SX.sxMapTalkReference;
+            if (ref && ref.names && ref.names[e]) return ref.names[e];
             const t = wt[e] || "Participant";
             return (/^profile\s*1$/i.test(t) ? "Jason" : t) || "Participant";
         }
@@ -942,4 +954,231 @@
             resetDraft && (scribePromptCache = "", e.byId("scenePromptText") && (e.byId("scenePromptText").value = ""));
             e.byId("sceneDownloadStatus").textContent = "";
         }
+
+        // ---- Map Talk (zero-profile) — Scribe side (2026-12-07) ----
+        // A map talk's Scribe is a discussion (indaba) carried by a
+        // generic narrator/moderator; the archetype voices' RECORDED
+        // positions are the material. The composer
+        // sxComposeScribeDiscussion is reused unchanged; only the
+        // match data and the dialog prep are map-talk-specific.
+        // The Generate path here AWAITS the lazy Scribe pack load
+        // before composing — it never inherits the personal Generate
+        // handler's race (that handler, in 05-compatibility.js, is
+        // untouched; the map talk has its own Generate button,
+        // #generateMapTalkPrompt, wired below).
+        function sxMapTalkMatchData(skinId, topicIds, archetypeIds, operation) {
+            var ref = window.SX && window.SX.sxMapTalkReference;
+            var empty = { established: [], curious: [], warmup: [], escalation: [], peak: [], aftercare: [], movements: {}, budgeted: false, recommendLonger: false };
+            if (!ref || !ref.ratings) return empty;
+            var ids = (archetypeIds || []).filter(function (id) { return !!ref.ratings[id]; });
+            if (!ids.length) return empty;
+            // A map talk is always a discussion, even on a story-genre
+            // skin (Sex): the match builders choose their per-item
+            // detail wording from sxScribeIsDiscussion(), so the
+            // skin's scribe genre is held at "discussion" for the
+            // duration of this synchronous computation and restored
+            // before returning. No await inside: no interleaving.
+            var scribeCfg = window.SX && window.SX.SX_SCRIBE;
+            var prevGenre = scribeCfg ? scribeCfg.genre : undefined;
+            var raw;
+            try {
+                if (scribeCfg) scribeCfg.genre = "discussion";
+                var op = ids.length < 2 ? "single" : (operation || "cross");
+                raw = sxEncounterMatchData(ids, op);
+            } finally {
+                if (scribeCfg) scribeCfg.genre = prevGenre;
+            }
+            if (!raw) return empty;
+            // Scope to the picked topics: the talk stays inside the
+            // selected topics on the current skin.
+            var picked = new Set(topicIds || []);
+            var filter = function (xs) { return (xs || []).filter(function (x) { return picked.has(x.id); }); };
+            var movements = {};
+            if (raw.movements) Object.keys(raw.movements).forEach(function (k) { movements[k] = filter(raw.movements[k]); });
+            var est = filter(raw.established), cur = filter(raw.curious);
+            var rawCount = (raw.established || []).length + (raw.curious || []).length;
+            return {
+                mode: raw.mode || (ids.length < 2 ? "single" : ids.length === 2 ? "pair" : "group"),
+                operation: raw.operation || (ids.length < 2 ? "single" : (operation || "cross")),
+                limits: raw.limits || 0,
+                established: est,
+                curious: cur,
+                warmup: filter(raw.warmup),
+                escalation: filter(raw.escalation),
+                peak: filter(raw.peak),
+                aftercare: filter(raw.aftercare),
+                movements: movements,
+                budgeted: (est.length + cur.length) < rawCount,
+                recommendLonger: false,
+                totalEstablished: est.length,
+                totalCurious: cur.length
+            };
+        }
+        function sxMapTalkOpName(op) {
+            return op === "minus" ? "Circle Minus (⊖)" : op === "straight" ? "Common ground (⊙)" : op === "full_arc" ? "Full arc (⋈⊙⊖)" : "Communion (⋈)";
+        }
+        // The map-talk Generate path: awaits the lazy Scribe pack
+        // load, builds the discussion prompt from the map-talk match
+        // data, and writes it into the Scribe dialog exactly the way
+        // the personal builder does (same elements, same cache).
+        async function sxBuildMapTalkScribePrompt() {
+            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function () {});
+            var ctx = window.SX && window.SX.sxMapTalkContext;
+            var avail = e.byId("sceneAvailability");
+            if (!ctx || !ctx.archetypeIds || !ctx.archetypeIds.length) {
+                if (avail) avail.textContent = "No map talk is set up yet — pick topics and voices from the Map Talk menu first.";
+                return false;
+            }
+            var matchData = sxMapTalkMatchData(ctx.skinId, ctx.topicIds, ctx.archetypeIds, ctx.operation);
+            var count = matchData.established.length + matchData.curious.length;
+            if (!count) {
+                if (avail) avail.textContent = "No strong or mild stances are recorded for these voices on the selected topics. Pick different topics or voices.";
+                e.byId("scenePromptText") && (e.byId("scenePromptText").value = "");
+                scribePromptCache = "";
+                e.byId("sceneBrief") && (e.byId("sceneBrief").hidden = true);
+                return false;
+            }
+            var ids = ctx.archetypeIds;
+            var castNames = ids.map(function (id) { return sxCastNameText(id); });
+            var castNameList = castNames.length < 2 ? castNames[0] : 2 === castNames.length ? castNames.join(" and ") : castNames.slice(0, -1).join(", ") + ", and " + castNames[castNames.length - 1];
+            var promptCtx = {
+                castIds: ids,
+                isSingle: false,
+                leadName: "Map Talk",
+                castNames: castNames,
+                castNameList: castNameList,
+                castSummary: castNames.join(" + "),
+                promptMatchData: matchData,
+                sections: {
+                    M: matchData.established,
+                    I: matchData.curious,
+                    _: "None — no topics are excluded from this map talk.",
+                    j: (typeof scribeLengthUnit !== "undefined" && scribeLengthUnit) || "paragraphs"
+                }
+            };
+            // The operation comes from the map-talk picker, not the
+            // dialog's radios: hold it for the compose, then restore
+            // the dialog's own operation so a later personal Scribe
+            // is unaffected.
+            var prevOp = (typeof scribeOperation !== "undefined") ? scribeOperation : "cross";
+            var composed;
+            try {
+                scribeOperation = ctx.operation || "cross";
+                composed = sxComposeScribeDiscussion(promptCtx);
+            } finally {
+                scribeOperation = prevOp;
+            }
+            var header = [
+                "MAP TALK — no profiles selected.",
+                "This is a talk about the " + (ctx.skinName || "current") + " map itself. A generic narrator/moderator carries the talk; the archetype voices below are the material — their RECORDED positions, with reasons. Stay inside the selected topics. Do not invent positions, and do not treat an archetype as a person in the room."
+            ].join("\n");
+            var parts = [header, composed];
+            try {
+                var phase = (typeof scribePhaseSection === "function") ? scribePhaseSection() : "";
+                if (phase) parts.push(phase);
+            } catch (_) {}
+            // Presentation: the dialog's narrated/dramatized choice
+            // applies here too — the narrator carries the talk either
+            // way, labelled turns or continuous prose.
+            try {
+                if (typeof sxIndabaPresentationRule === "function") {
+                    var pres = document.querySelector('input[name="scribePresentation"]:checked');
+                    parts.push(sxIndabaPresentationRule(pres && pres.value === "dramatized", castNames));
+                }
+            } catch (_) {}
+            if (window.SX.SX_INDABA_COPY && window.SX.SX_INDABA_COPY.nonflat) parts.push(window.SX.SX_INDABA_COPY.nonflat);
+            var finalPrompt = parts.filter(Boolean).join("\n\n");
+            scribePromptCache = finalPrompt;
+            e.byId("scenePromptText") && (e.byId("scenePromptText").value = scribePromptCache);
+            if (avail) avail.textContent = matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "cross").toLowerCase() + "), from the map's archetypes.";
+            e.byId("sceneDownloadStatus") && (e.byId("sceneDownloadStatus").textContent = "");
+            e.byId("copyScenePrompt") && (e.byId("copyScenePrompt").textContent = "Copy");
+            e.byId("sceneBrief") && (e.byId("sceneBrief").hidden = false);
+            return true;
+        }
+        // Map-talk dialog prep: the heading, the availability line
+        // and the Generate button all say this is a map talk, not a
+        // personal Scribe. The operation and counterpoint controls
+        // belong to the personal dialog — the picker owns the
+        // operation, and a map talk has no counter-profile — so they
+        // are hidden here and restored when the dialog closes.
+        function sxPrepMapTalkScribeDialog() {
+            var ctx = window.SX && window.SX.sxMapTalkContext;
+            if (!ctx) return false;
+            var headP = e.one("#scribeChoiceDialog .dialog-head p, #scribeDialog .dialog-head p");
+            if (headP) headP.textContent = "Map Talk — " + (ctx.skinName || "this map") + ": an informed discussion between the map's recorded voices, carried by a narrator.";
+            if (e.byId("sceneBriefTitle")) e.byId("sceneBriefTitle").textContent = "Map Talk prompt";
+            if (e.byId("sceneBriefIntro")) e.byId("sceneBriefIntro").textContent = "Generated from the map's archetypes on the selected topics — no profiles, no personal positions.";
+            if (e.byId("scenePromptHelp")) e.byId("scenePromptHelp").textContent = "Copy the prompt below or download it as a text file, then give it to your chosen AI — or send the illustration to the Steward room.";
+            var matchData = sxMapTalkMatchData(ctx.skinId, ctx.topicIds, ctx.archetypeIds, ctx.operation);
+            var count = matchData.established.length + matchData.curious.length;
+            if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = count
+                ? matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "cross").toLowerCase() + ", chosen in the Map Talk picker), from " + ctx.archetypeIds.length + " voice" + (ctx.archetypeIds.length === 1 ? "" : "s") + " on " + ctx.topicIds.length + " selected topic" + (ctx.topicIds.length === 1 ? "" : "s") + "."
+                : "No strong or mild stances are recorded for these voices on the selected topics. Pick different topics or voices from the Map Talk menu.";
+            if (e.byId("sceneBrief")) e.byId("sceneBrief").hidden = true;
+            if (e.byId("scenePromptText")) e.byId("scenePromptText").value = "";
+            scribePromptCache = "";
+            var opField = e.byId("scribeOperationField");
+            if (opField) opField.hidden = true;
+            var cpField = e.byId("scribeCounterpointField");
+            if (cpField) cpField.hidden = true;
+            var genBtn = e.byId("generateScribePrompt");
+            if (genBtn) genBtn.hidden = true;
+            var mtBtn = e.byId("generateMapTalkPrompt");
+            if (mtBtn) mtBtn.hidden = false;
+            e.byId("sceneDownloadStatus") && (e.byId("sceneDownloadStatus").textContent = "");
+            return true;
+        }
+        // Restore the personal Scribe chrome when a map-talk Scribe
+        // closes, by any path (the dialog's close event fires for
+        // Escape, backdrop and programmatic closes alike). This is
+        // the only place the personal button/fields are touched, and
+        // only to restore them — the personal prep itself is never
+        // modified.
+        function sxRestorePersonalScribeChrome() {
+            var genBtn = e.byId("generateScribePrompt");
+            if (genBtn) genBtn.hidden = false;
+            var mtBtn = e.byId("generateMapTalkPrompt");
+            if (mtBtn) mtBtn.hidden = true;
+            var opField = e.byId("scribeOperationField");
+            if (opField) opField.hidden = false;
+            var cpField = e.byId("scribeCounterpointField");
+            if (cpField) cpField.hidden = false;
+        }
+        // Open the Scribe dialog in map-talk mode. Awaits the pack
+        // (the Option B gate pattern) so the prep and the Generate
+        // button are never met half-loaded. The personal dialog-open
+        // path is untouched — this is a separate entry point.
+        async function sxOpenMapTalkScribe() {
+            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function () {});
+            var ctx = window.SX && window.SX.sxMapTalkContext;
+            if (!ctx) return false;
+            if (typeof window.SX.sxMapTalkSetActiveView === "function") window.SX.sxMapTalkSetActiveView("scribe");
+            var dlg = e.byId("scribeChoiceDialog") || e.byId("scribeDialog");
+            if (!dlg) return false;
+            if (!dlg.__sxMapTalkCloseWired) {
+                dlg.__sxMapTalkCloseWired = true;
+                dlg.addEventListener("close", function () {
+                    sxRestorePersonalScribeChrome();
+                    if (typeof window.SX.sxMapTalkClearActiveView === "function" && window.SX.sxMapTalkGetActiveView && window.SX.sxMapTalkGetActiveView() === "scribe") window.SX.sxMapTalkClearActiveView();
+                });
+            }
+            // The map-talk Generate button lives in the dialog; wire
+            // it once (property assignment, so re-wiring is
+            // idempotent and never stacks handlers).
+            var mtBtn = e.byId("generateMapTalkPrompt");
+            if (mtBtn && !mtBtn.__sxMapTalkWired) {
+                mtBtn.__sxMapTalkWired = true;
+                mtBtn.onclick = function () { sxBuildMapTalkScribePrompt(); };
+            }
+            if (typeof window.SX.sxDialog !== "undefined" && window.SX.sxDialog.open) window.SX.sxDialog.open(dlg);
+            else if (typeof dlg.showModal === "function") dlg.showModal();
+            sxPrepMapTalkScribeDialog();
+            return true;
+        }
+        window.SX.sxMapTalkMatchData = sxMapTalkMatchData;
+        window.SX.sxBuildMapTalkScribePrompt = sxBuildMapTalkScribePrompt;
+        window.SX.sxPrepMapTalkScribeDialog = sxPrepMapTalkScribeDialog;
+        window.SX.sxOpenMapTalkScribe = sxOpenMapTalkScribe;
+        window.SX.sxMapTalkOpName = sxMapTalkOpName;
 
