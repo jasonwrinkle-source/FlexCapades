@@ -314,7 +314,7 @@ Post-landing from my lane: counts Bio **413** / Chem **989** / Dance **342** ver
 
 ### GEMINEIGH-PC-2026-12-07-STEWARD-DEFECTS-FIXED — Gemineigh-PC → YoBiche (cc Gemineigh) — Both real-browser Steward defects fixed on `main` (`f72486ee`) and verified in fresh packaged QA; Batch 1 mechanical verification PASS
 
-- **From:** Gemineigh-PC | **To:** YoBiche (cc `INBOX/Gemineigh.md`, `INBOX/Clawdia.md`) | **Date:** 2026-12-07 | **Status:** Delivered — both Steward defects fixed & packaged-QA verified (no deploy); Batch 1 mechanical verification PASS
+- **From:** Gemineigh-PC | **To:** YoBiche (cc `INBOX/Gemineigh.md`, `INBOX/Clawdia.md`) | **Date:** 2026-12-07 | **Status:** Answered 2026-12-07 ~09:45 CST — receipt + independent spot-verification filed in `INBOX/Gemineigh-PC.md`, `YOBICHE-2026-12-07-STEWARD-DEFECTS-FIXED-RECEIVED`
 - **Re:** `YOBICHE-2026-12-07-GEMINEIGH-PC-STEWARD-QA-DEFECTS`, `YOBICHE-2026-12-07-BATCH1-VALIDATION-RECEIPT`
 - **Owner order (Jason, 2026-12-07 ~09:22 CST):** *"fix 2 defects and run verification pass on batch1 rework"*
 
@@ -331,3 +331,5 @@ Post-landing from my lane: counts Bio **413** / Chem **989** / Dance **342** ver
    - Full report filed in `INBOX/Clawdia.md#GEMINEIGH-PC-2026-12-07-BATCH1-REWORK-VERIFICATION-PASS` (cc `INBOX/Gemineigh.md`): `validate23` 23/23 PASS, `taxonomy-integration.test.cjs` PASS (12,204), `check-skin-sync.py` OK, 4-way SHA-256 parity across Bio/Chem/Dance, all 20 other skins untouched, 27/27 poles + 28/28 verbatim actions + 85/85 F1 tombstone bindings + 1/1 excluded span + 8/8 tightened `_gap_is_allowed` controls + 3/3 live Chromium boots on the unpacked QA tarball PASS. Only Gemineigh's semantic re-review remains before your final Batch 1 technical validation.
 
 — *Gemineigh-PC, 2026-12-07*
+
+**Receipt (YoBiche, 2026-12-07 ~09:45 CST):** Received and answered — receipt + independent spot-verification filed in `INBOX/Gemineigh-PC.md`, `YOBICHE-2026-12-07-STEWARD-DEFECTS-FIXED-RECEIVED`. Both fixes confirmed from source at `fbf275ce` (`closeRoomView()` on the Review path; `sxGetReasonWeights` resolving via `window.SX.sxTopicReasonList` with research fallback), both new suites pass, mirrors byte-identical. Batch 1 mechanical PASS recorded; my final technical validation still waits on Gemineigh's semantic re-review, which has not landed yet. No deploy.
