@@ -18,9 +18,10 @@ function node(id) {
   return nodes.get(id);
 }
 const requests=[];let paused=0, importDialogOpens=0;
+let participantIds=['a','b'];
 const data={nextRev:1,operation:'cross',names:['A','B'],disclosure:'0 private notes',guideText:'guide'};
 const sxDialogMock={open:d=>{d.hidden=false;d.setAttribute('open','');d.open=true;},close:d=>{d.removeAttribute('open');d.hidden=true;d.open=false;},openById:id=>sxDialogMock.open(node(id)),closeById:id=>sxDialogMock.close(node(id))};
-const ctx={document:{getElementById:node,createElement:()=>({children:[],listeners:{},appendChild(x){this.children.push(x);},addEventListener(k,v){this.listeners[k]=v;}}),createTextNode:s=>s},window:{SX:{sxSceneStewardPromptData:()=>data,sxBuildSceneStewardPrompt:()=> 'safe system prompt',sxPauseGuideIfRunning:()=>paused++,sxDialog:sxDialogMock,sxStewardEngine:{extractDelimitedGuideBlock:()=>null,getGuideState:()=>({text:'guide'}),openImportDialog:()=>{importDialogOpens++;}}},confirm:()=>true,alert:()=>{}},guideText:{value:'guide'},negGuideParticipantIds:()=>['a','b'],getActiveProvider:()=> 'openai',modelSelect:{value:'model'},core:{resolveApiKey:async()=> 'test',streamTextGeneration:async p=>{requests.push(p);return {totalText:'A useful question',hitTokenLimit:false};}},AbortController,setTimeout,clearTimeout};
+const ctx={document:{getElementById:node,createElement:()=>({children:[],listeners:{},appendChild(x){this.children.push(x);},addEventListener(k,v){this.listeners[k]=v;}}),createTextNode:s=>s},window:{SX:{sxSceneStewardPromptData:()=>data,sxBuildSceneStewardPrompt:()=> 'safe system prompt',sxPauseGuideIfRunning:()=>paused++,sxDialog:sxDialogMock,sxStewardEngine:{extractDelimitedGuideBlock:()=>null,getGuideState:()=>({text:'guide'}),openImportDialog:()=>{importDialogOpens++;}}},confirm:()=>true,alert:()=>{}},guideText:{value:'guide'},negGuideParticipantIds:()=>participantIds,getActiveProvider:()=> 'openai',modelSelect:{value:'model'},core:{resolveApiKey:async()=> 'test',streamTextGeneration:async p=>{requests.push(p);return {totalText:'A useful question',hitTokenLimit:false};}},AbortController,setTimeout,clearTimeout};
 vm.runInNewContext(roomCode,ctx);
 const e=k=>node('stewardRoom'+k);
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
@@ -170,11 +171,37 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  assert.equal(e('').hidden, true);
  assert.equal(setterClicked, true);
 
+ // A single participant is enough for the Steward room: it opens,
+ // Start enables, and one voice can contribute and Ask.
+ participantIds = ['a'];
+ current = {...freshData(), names:['A']};
+ ctx.window.SX.sxSceneStewardPromptData = () => current;
+ let soloCalls = 0;
+ ctx.core.streamTextGeneration = async () => { soloCalls++; return {totalText:'A useful question', hitTokenLimit:false}; };
+ node('setterOpenStewardRoom').onclick();
+ assert.equal(e('Start').disabled, false);
+ assert.equal(e('').open, true);
+ e('Consent').checked = true;
+ e('Start').onclick();
+ assert.equal(e('Active').hidden, false);
+ e('Speaker').value = 'A'; e('Turn').value = 'A solo question'; e('Send').onclick();
+ e('Ask').onclick(); await settle();
+ assert.equal(soloCalls, 1);
+ e('Stop').onclick();
+ participantIds = ['a','b'];
+ current = freshData();
+ ctx.window.SX.sxSceneStewardPromptData = () => current;
+
  // Static: the header menu carries the Steward, and the room is a
  // view section (not a dialog).
  const tailHtml = fs.readFileSync('app/html/09-tail.html', 'utf8');
  assert.match(tailHtml, /data-view-target="steward"/);
  assert.match(tailHtml, /Scene Steward/);
+ // The view selector lists Scribe as "Scene Scribe" (label only — the
+ // view id, functions, and files are still "scribe").
+ assert.match(tailHtml, /data-tooltip-name="Scene Scribe"/);
+ assert.match(tailHtml, />Scene Scribe<\/button>/);
+ assert.doesNotMatch(tailHtml, /data-tooltip-name="Scribe"/);
  assert.match(html, /<section class="sx-app-view" id="stewardRoom"/);
  assert.doesNotMatch(html, /<dialog id="stewardRoom"/);
  const viewNav = fs.readFileSync('app/js/view-nav.js', 'utf8');
@@ -188,5 +215,35 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  const viewNavMenu = fs.readFileSync('app/js/view-nav/02-view-menu.js', 'utf8');
  assert.match(viewNavMenu, /sxOpenSteward = goSteward/);
  assert.match(viewNavMenu, /async function goSteward/);
+ // One profile is enough for all four scene views — Steward, Setter,
+ // Scribe, and Scene Sentinel — with no special case by count. The
+ // current-view label for Scribe is "Scene Scribe".
+ assert.match(viewNavMenu, /v === "scribe" \|\| v === "steward" \|\| v === "setter" \|\| v === "safety"/);
+ assert.doesNotMatch(viewNavMenu, /Requires 2 or more profiles/);
+ assert.match(viewNavMenu, /return "Scene Scribe"/);
+ // The Setter stores a scene guide and builds negotiation data for a
+ // single profile; the Steward room export allows one participant.
+ // The Setter's AI guide buttons also accept one profile.
+ const setterSrc = fs.readFileSync('app/js/modules/05d-scene-setter.js', 'utf8');
+ assert.match(setterSrc, /data = ids\.length >= 1 \? sxSceneNegotiationData\(ids\) : null/);
+ assert.match(setterSrc, /return ids\.length >= 1 && sxStoreSceneGuide\(ids\), ids;/);
+ assert.match(setterSrc, /d\.castIds\.length < 1\) return "";/);
+ const byokSrc = fs.readFileSync('app/js/modules/10e-setter-ai-byok.js', 'utf8');
+ assert.match(byokSrc, /if \(!prompt \|\| \(!ids \|\| ids\.length < 1\)\) \{/);
+ assert.match(byokSrc, /Please select at least one profile in Scene Setter first/);
+ assert.doesNotMatch(byokSrc, /at least two profiles in Scene Setter/);
+ assert.doesNotMatch(byokSrc, /ids\.length < 2/);
+ // The Setter dialog itself opens for one profile: its participant
+ // resolution, early return, checklist save, chip visibility, and
+ // settings save all accept one.
+ const exportDlgSrc = fs.readFileSync('app/js/modules/06d1-export-dialog.js', 'utf8');
+ assert.match(exportDlgSrc, /if \(e\.length >= 1\) return e;/);
+ assert.match(exportDlgSrc, /return n\.length >= 1 \? n : \[\];/);
+ assert.match(exportDlgSrc, /if \(t\.length < 1\) return;/);
+ assert.match(exportDlgSrc, /if \(curIds\.length < 1\) return;/);
+ const sheetSrc = fs.readFileSync('app/js/modules/06d-profile-sheet.js', 'utf8');
+ assert.match(sheetSrc, /b\.hidden = !\(i\.length >= 1 \|\| r && \(ft\[Mt\]\?\.sourceIds \|\| \[\]\)\.length >= 1\);/);
+ const compatSrc = fs.readFileSync('app/js/modules/05-compatibility.js', 'utf8');
+ assert.match(compatSrc, /const ids = String\(e\.byId\("negotiationDialog"\)\?\.dataset\.participants \|\| ""\)\.split\(","\)\.filter\(Boolean\);\n            if \(ids\.length < 1\) return;/);
  console.log('PASS: in-app Steward explicit invitation, pass, consent, stop, ephemeral transcript, context-change rejection and preparation recovery');
 })().catch(e=>{console.error(e);process.exitCode=1;});

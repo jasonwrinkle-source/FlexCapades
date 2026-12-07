@@ -105,6 +105,25 @@ assert.ok(promptDefault.includes("<<<SENTINEL_CHANGELOG_START rev=1>>>"), "Must 
 assert.ok(discDefault.includes("Included: 3 steps, 2 shared notes, 0 Veiled ratings, 0 private notes"), "Compact disclosure must report exact counts");
 assert.ok(discDefault.includes("hard-excluded names omitted"), "Disclosure must state closed-world omission by default");
 
+// One participant is enough for the Steward: the prompt builds with a
+// single voice, flexible turn-taking (not circle-batch), and a
+// one-person disclosure.
+const promptSolo = setterCtx.sxBuildSceneStewardPrompt({
+    guideText: baselineGuide,
+    castIds: ["alice"],
+    rev: 1
+});
+const discSolo = setterCtx.sxSceneStewardDisclosure({
+    guideText: baselineGuide,
+    castIds: ["alice"],
+    rev: 1
+});
+assert.ok(promptSolo.includes("Participants (1): alice"), "Single-participant prompt must name the one voice");
+assert.ok(promptSolo.includes("FLEXIBLE TURN-TAKING"), "Single participant must use flexible turn-taking");
+assert.ok(!promptSolo.includes("CIRCLE-BATCH CADENCE"), "Single participant must not get circle-batch cadence");
+assert.ok(promptSolo.includes("Scene Steward"), "Single-participant prompt must use Scene Steward user-facing name");
+assert.ok(discSolo.includes("Included: 3 steps, 1 shared note, 0 Veiled ratings, 0 private notes"), "Single-participant disclosure must count one shared note");
+
 // Opt-in hard-excluded names + Circle-Batch for 4 participants
 const promptOptIn = setterCtx.sxBuildSceneStewardPrompt({
     guideText: baselineGuide,

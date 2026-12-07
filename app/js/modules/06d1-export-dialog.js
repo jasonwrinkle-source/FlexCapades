@@ -404,11 +404,11 @@
             }
             const t = function() {
                 const e = sxListLiveSelections().filter(e => vt[e]);
-                if (e.length >= 2) return e;
+                if (e.length >= 1) return e;
                 const t = sxActiveGroupRecord(), n = (t?.sourceIds || []).filter(e => vt[e]);
-                return n.length >= 2 ? n : [];
+                return n.length >= 1 ? n : [];
             }();
-            if (t.length < 2) return;
+            if (t.length < 1) return;
             const i = sxSceneNegotiationData(t), a = e.byId("negotiationPanel"), r = sxSceneCastPrefs(t), isMod = sxSetterIsModeration(), mod = isMod ? sxSetterModerationData(t) : null, setterSpec = window.SX.SX_SETTER || null, skinKey = String((window.SX.SX_ACTIVE_SKIN || "sexcapades") + ":" + (isMod ? "mod" : "play")), partKey = t.join(",");
             e.byId("negotiationSubtitle").textContent = isMod ? `${i.names.join(" + ")} · ${(setterSpec && setterSpec.panel && setterSpec.panel.subtitleSuffix) || "the ground rules stay in every story guide."}` : `${i.names.join(" + ")} · limits stay out of every play suggestion.`, e.byId("negotiationProfiles").textContent = i.names.join(" + ");
             const reuseExistingPanel = Boolean(a && a.children.length > 0 && ty && ty.dataset.participants === partKey && ty.dataset.setterSkinKey === skinKey);
@@ -422,7 +422,7 @@
                     a.__sxNegotiationInputWired = true;
                     a.addEventListener("input", () => {
                         const curIds = String(e.byId("negotiationDialog")?.dataset.participants || "").split(",").filter(Boolean);
-                        if (curIds.length < 2) return;
+                        if (curIds.length < 1) return;
                         const curState = sxSceneCastPrefs(curIds), swEl = a.querySelector("[data-negotiation-safewords]");
                         if (swEl) curState.safewords = swEl.value;
                         a.querySelectorAll("[data-negotiation-aftercare]").forEach(el => {
