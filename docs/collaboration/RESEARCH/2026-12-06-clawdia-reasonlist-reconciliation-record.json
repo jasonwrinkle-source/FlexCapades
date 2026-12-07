@@ -9330,5 +9330,27 @@
   "ruling": "Jason ruled retire-and-reissue for the 9 held poles (Chatterine concurring, entry CHATTERINE-2026-12-06-NINE-HELD-SEX-POLES-RULING); both old IDs tombstoned, fresh IDs for the new text, no weight transfer. YoBiche owns the nine adjudications (not Clawdia). Applied 2026-12-06.",
   "pending_sex": 0,
   "semantic_review_correction": "Chatterine semantic review (CHATTERINE-2026-12-06-SEX-SEMANTIC-REVIEW), 2026-12-06: t0431/t0432 #2 changed from remap to retire \u2014 the old generic irreplaceability claim has no faithful counterpart in the new specific motivation (a remap would transfer endorsement from a generic claim to a specific one). The #4 reasons are unchanged as text; only their lineage changed (fresh, not remap targets). Tombstoned total still 32. Finding (4) (t0406 stag/vixen role misassignment, confirmed) is a research-text correction proposal, not applied \u2014 it needs the owner's ruling (it changes displayed text + the freeze)."
- }
+ },
+ "content_corrections": [
+  {
+   "skin": "sexcapades",
+   "topic": "t0406",
+   "pole": "stag",
+   "field": "move",
+   "old": "a partner who wants to be my vixen - and a man we both choose for her - or a first scene where watching her desired by another man feels like pride rather than threat.",
+   "new": "a partner who wants to be my cuckqueen - and a vixen we both choose - or a first scene where being desired by two women at once feels like pride rather than pressure.",
+   "ruling": "Owner ruling (Jason, 2026-12-06 ~18:12 CST): in the cuckqueen / stag / vixen topic, the stag IS a guy desired by two women and the vixen IS the invited woman (cuckqueen-dynamic convention). The stag/vixen move lines used the hotwife reading and were inconsistent with the ruled convention; aligned to the cuckqueen convention. Owner said 'put in' 2026-12-06 ~18:15 CST.",
+   "date": "2026-12-06"
+  },
+  {
+   "skin": "sexcapades",
+   "topic": "t0406",
+   "pole": "vixen",
+   "field": "move",
+   "old": "a partner who wants me as his vixen - desired by another man with his blessing - or a first scene where being the desired one, with my partner watching proudly, turns out to be the charge.",
+   "new": "a couple who wants me as their vixen - desired by the stag, watched by his partner - or a first scene where being the desired one, with the couple watching proudly, turns out to be the charge.",
+   "ruling": "Owner ruling (Jason, 2026-12-06 ~18:12 CST): same as stag \u2014 the vixen IS the invited woman (cuckqueen-dynamic convention). Owner said 'put in' 2026-12-06 ~18:15 CST.",
+   "date": "2026-12-06"
+  }
+ ]
 }

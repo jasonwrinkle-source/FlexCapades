@@ -165,7 +165,7 @@ def git_show(repo, ref, relpath):
     return json.loads(result.stdout.decode("utf-8"))
 
 
-def strip_stage1(data, skin):
+def strip_stage1(data, skin, record=None):
     data = copy.deepcopy(data)
     topics = topic_index(data)
     for topic in topics.values():
@@ -179,6 +179,23 @@ def strip_stage1(data, skin):
     for topic_id in RENAMES.get(skin, {}):
         if topic_id in topics:
             topics[topic_id]["name"] = "__stage1_name__"
+    # Owner-ordered content corrections (recorded in the reconciliation
+    # record under `content_corrections`): restore the pre-correction value
+    # for the invariance comparison, so the comparison against base only
+    # sees the stage-1 edits. The corrected values are validated separately
+    # (they must match the record's `new` value exactly).
+    for corr in (record or {}).get("content_corrections", []):
+        if corr.get("skin") != skin:
+            continue
+        topic = topics.get(corr.get("topic"))
+        if not topic:
+            continue
+        research = topic.get("research")
+        if not isinstance(research, dict):
+            continue
+        pole = research.get(corr.get("pole"))
+        if isinstance(pole, dict) and corr.get("field") in pole:
+            pole[corr["field"]] = corr["old"]
     return data
 
 
@@ -239,7 +256,7 @@ def validate(skins_root, base_ref, strict_source):
             for topic_id in RENAMES.get(skin, {}):
                 if topic_id in base_topics:
                     base_topics[topic_id]["name"] = "__stage1_name__"
-            if strip_stage1(data, skin) != base:
+            if strip_stage1(data, skin, record) != base:
                 errors.append(
                     f"{skin} differs from {base_ref} beyond reasonList/display renames"
                 )
@@ -249,10 +266,26 @@ def validate(skins_root, base_ref, strict_source):
                 for topic_id in RENAMES.get(skin, {}):
                     if topic_id in skins_topics:
                         skins_topics[topic_id]["name"] = "__stage1_name__"
-                if strip_stage1(data, skin) != skins_base:
+                if strip_stage1(data, skin, record) != skins_base:
                     errors.append(
                         f"{skin} capades-skins copy differs from {base_ref} beyond stage-1 edits"
                     )
+
+        # Owner-ordered content corrections: the live value must match the
+        # record's `new` value exactly (the correction is applied, not just
+        # normalized away for the invariance comparison above).
+        for corr in record.get("content_corrections", []):
+            if corr.get("skin") != skin:
+                continue
+            topic = topics.get(corr.get("topic"))
+            research = topic.get("research") if topic else None
+            pole = research.get(corr.get("pole")) if isinstance(research, dict) else None
+            live = pole.get(corr.get("field")) if isinstance(pole, dict) else None
+            if live != corr.get("new"):
+                errors.append(
+                    f"{skin} {corr.get('topic')} {corr.get('pole')} {corr.get('field')} "
+                    f"does not match the recorded content correction"
+                )
 
         if skin not in REASON_SKINS:
             continue
