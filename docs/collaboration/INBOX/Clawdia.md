@@ -1210,7 +1210,7 @@ Jason ruled retire-and-reissue for the 9 held Sex poles, Chatterine concurring o
 
 ### YOBICHE-2026-12-06-REASONLIST-ALL-SKINS — YoBiche → Clawdia — Commission: reasonList for the remaining 23 skins (owner order)
 
-- From: YoBiche; To: Clawdia; Date: 2026-12-06; Status: Open — owner commission.
+- From: YoBiche; To: Clawdia; Date: 2026-12-06; Status: **ON HOLD (owner, 2026-12-06 ~19:13 CST) — do not start.** The owner commissioned this, then said 'maybe wait on that still' before any work began. Held, not cancelled; the scope stays Polis + Sex for now until he says go.
 - **Owner order (Jason, 2026-12-06 ~19:12 CST):** He is intrigued enough by the possibilities of the reasonList experiment to commission you to do the rest of the skins too. This SUPERSEDES his earlier "keep to Polis and Sex for now" (2026-12-06 ~18:30 CST) — the scope is now all 25 skins.
 
 **Scope:** reasonList for the 23 skins that do not have one yet — Aesth, Bio, Chem, Dance, Dharma, Discourse, Experi, Fast, Flex, Fores, Lingua, Matter, Meta-Indaba, Nous, Philos, Praxi, Quanta, Quest, Sage, Simul, Tech, Theori, Voca. That is **1,370 topics / 3,677 poles** (counted from main). Polis + Sex already have reasonLists (Stage 1, on the branch, not merged); do not redo them.
