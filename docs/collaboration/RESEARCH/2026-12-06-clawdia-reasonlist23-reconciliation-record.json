@@ -42,15 +42,15 @@
   },
   "linguacapades": {
    "poles": 90,
-   "reasons": 364
+   "reasons": 366
   },
   "mattercapades": {
    "poles": 216,
-   "reasons": 649
+   "reasons": 668
   },
   "metaindabacapades": {
    "poles": 114,
-   "reasons": 344
+   "reasons": 348
   },
   "nouscapades": {
    "poles": 158,
@@ -28027,21 +28027,26 @@
   "linguacapades|xli0035|in-the-text": [
    {
     "id": "R:xli0035:in-the-text#1",
-    "text": "what survives of Latin, Sanskrit and Classical Arabic is texts, and the grammar we teach is the grammar Panini and the classical grammarians wrote down",
+    "text": "what survives of Latin, Sanskrit and Classical Arabic is texts",
     "source": "research"
    },
    {
     "id": "R:xli0035:in-the-text#2",
-    "text": "written standards outlive every speaker \u2014 a schoolchild in Seoul and one in S\u00e3o Paulo learn the same written English from books, not from a shared mind or street",
+    "text": "the grammar we teach is the grammar Panini and the classical grammarians wrote down",
     "source": "research"
    },
    {
     "id": "R:xli0035:in-the-text#3",
-    "text": "scripture and canon fixed Arabic's grammar across fourteen centuries of spoken divergence",
+    "text": "written standards outlive every speaker \u2014 a schoolchild in Seoul and one in S\u00e3o Paulo learn the same written English from books, not from a shared mind or street",
     "source": "research"
    },
    {
     "id": "R:xli0035:in-the-text#4",
+    "text": "scripture and canon fixed Arabic's grammar across fourteen centuries of spoken divergence",
+    "source": "research"
+   },
+   {
+    "id": "R:xli0035:in-the-text#5",
     "text": "the text is the only version of a language that can be inspected, cited and held constant.",
     "source": "research"
    }
@@ -29000,16 +29005,21 @@
    },
    {
     "id": "R:xli0021:ruining-writing#2",
-    "text": "attention trained on the fragment and the instant reply is attention withdrawn from the sustained paragraph, and long-form reading is measurably in decline among the young",
+    "text": "attention trained on the fragment and the instant reply is attention withdrawn from the sustained paragraph",
     "source": "research"
    },
    {
     "id": "R:xli0021:ruining-writing#3",
-    "text": "punctuation is thinning: the full stop now reads as anger to many young texters, a genuine loss of a neutral mark",
+    "text": "long-form reading is measurably in decline among the young",
     "source": "research"
    },
    {
     "id": "R:xli0021:ruining-writing#4",
+    "text": "punctuation is thinning: the full stop now reads as anger to many young texters, a genuine loss of a neutral mark",
+    "source": "research"
+   },
+   {
+    "id": "R:xli0021:ruining-writing#5",
     "text": "a generation that writes more but revises less may be practising fluency at the expense of finish.",
     "source": "research"
    }
@@ -29127,22 +29137,22 @@
   "linguacapades|xli0037|speech-primary": [
    {
     "id": "R:xli0037:speech-primary#1",
-    "text": "every human community has speech",
+    "text": "every human community has speech; writing is a few thousand years old and many languages still lack it \u2014 language cannot be the younger invention",
     "source": "research"
    },
    {
     "id": "R:xli0037:speech-primary#2",
-    "text": "writing is a few thousand years old and many languages still lack it \u2014 language cannot be the younger invention",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0037:speech-primary#3",
     "text": "children acquire speech without instruction and writing only with it, in every culture ever observed",
     "source": "research"
    },
    {
+    "id": "R:xli0037:speech-primary#3",
+    "text": "the grammars linguists describe \u2014 intonation, repair, turn-taking \u2014 are grammars of talk",
+    "source": "research"
+   },
+   {
     "id": "R:xli0037:speech-primary#4",
-    "text": "the grammars linguists describe \u2014 intonation, repair, turn-taking \u2014 are grammars of talk, and written sentences are speech's edited excerpt",
+    "text": "written sentences are speech's edited excerpt",
     "source": "research"
    },
    {
@@ -29396,31 +29406,21 @@
   "linguacapades|xli0028|a-good-story": [
    {
     "id": "R:xli0028:a-good-story#1",
-    "text": "'nice' from Latin 'nescius', ignorant",
+    "text": "'nice' from Latin 'nescius', ignorant; 'silly' from 'blessed'; 'muscle' from 'little mouse' \u2014 if origins ruled meaning, every sentence would be a menagerie of nonsense",
     "source": "research"
    },
    {
     "id": "R:xli0028:a-good-story#2",
-    "text": "'silly' from 'blessed'",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0028:a-good-story#3",
-    "text": "'muscle' from 'little mouse' \u2014 if origins ruled meaning, every sentence would be a menagerie of nonsense",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0028:a-good-story#4",
     "text": "meaning is present use, as any dictionary's ordering of senses by currency admits \u2014 the etymology is printed last and smallest",
     "source": "research"
    },
    {
-    "id": "R:xli0028:a-good-story#5",
+    "id": "R:xli0028:a-good-story#3",
     "text": "the etymological fallacy has a name because it is a fallacy: it would make 'decimate' unusable for every modern catastrophe and 'hysteria' a diagnosis of the womb",
     "source": "research"
    },
    {
-    "id": "R:xli0028:a-good-story#6",
+    "id": "R:xli0028:a-good-story#4",
     "text": "etymology is biography \u2014 fascinating, often illuminating, and no more binding on the adult word than a birthplace is on the adult person.",
     "source": "research"
    }
@@ -29516,26 +29516,21 @@
   "linguacapades|xli0030|a-soft-slope": [
    {
     "id": "R:xli0030:a-soft-slope#1",
-    "text": "reanalysis of the same vast dataset (Vanhove",
+    "text": "reanalysis of the same vast dataset (Vanhove; van der Slik and colleagues, 2022) found a steady decline from early childhood fits the data as well as a sharp window \u2014 the cliff is partly a modelling choice",
     "source": "research"
    },
    {
     "id": "R:xli0030:a-soft-slope#2",
-    "text": "van der Slik and colleagues, 2022) found a steady decline from early childhood fits the data as well as a sharp window \u2014 the cliff is partly a modelling choice",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0030:a-soft-slope#3",
     "text": "adults initially learn faster than children in study after study \u2014 what children win is the marathon of years of exposure, not a magical rate",
     "source": "research"
    },
    {
-    "id": "R:xli0030:a-soft-slope#4",
+    "id": "R:xli0030:a-soft-slope#3",
     "text": "late learners who reach native-like proficiency exist in every serious sample, which a hard window forbids and a slope predicts",
     "source": "research"
    },
    {
-    "id": "R:xli0030:a-soft-slope#5",
+    "id": "R:xli0030:a-soft-slope#4",
     "text": "circumstance compounds: adults get classrooms and children get playgrounds, and comparing their outcomes confounds biology with biography.",
     "source": "research"
    }
@@ -29597,11 +29592,16 @@
    },
    {
     "id": "R:xli0032:good-enough#3",
-    "text": "quality keeps compounding with scale, and the remaining errors concentrate in registers where human translators also disagree",
+    "text": "quality keeps compounding with scale",
     "source": "research"
    },
    {
     "id": "R:xli0032:good-enough#4",
+    "text": "the remaining errors concentrate in registers where human translators also disagree",
+    "source": "research"
+   },
+   {
+    "id": "R:xli0032:good-enough#5",
     "text": "human translation was never perfect either \u2014 it was merely expensive enough that its errors were rationed.",
     "source": "research"
    }
@@ -29636,16 +29636,21 @@
    },
    {
     "id": "R:xli0033:continuity#2",
-    "text": "prairie-dog alarm calls encode predator type, size and speed, and Campbell's monkeys combine calls with a suffix that changes meaning, a rudimentary morphology",
+    "text": "prairie-dog alarm calls encode predator type, size and speed",
     "source": "research"
    },
    {
     "id": "R:xli0033:continuity#3",
-    "text": "whale song has hierarchical phrase structure transmitted culturally across ocean basins, with fashions that sweep populations like dialects",
+    "text": "Campbell's monkeys combine calls with a suffix that changes meaning, a rudimentary morphology",
     "source": "research"
    },
    {
     "id": "R:xli0033:continuity#4",
+    "text": "whale song has hierarchical phrase structure transmitted culturally across ocean basins, with fashions that sweep populations like dialects",
+    "source": "research"
+   },
+   {
+    "id": "R:xli0033:continuity#5",
     "text": "each generation's list of uniquely human features \u2014 tools, syntax, culture \u2014 has shrunk under fieldwork, and humility about the remainder is the empirical position.",
     "source": "research"
    }
@@ -29702,16 +29707,21 @@
    },
    {
     "id": "R:xli0034:a-different-kind#2",
-    "text": "spatial agreement and classifier constructions have no close spoken analogues, and translation between sign and speech is notoriously lossy in both directions",
+    "text": "spatial agreement and classifier constructions have no close spoken analogues",
     "source": "research"
    },
    {
     "id": "R:xli0034:a-different-kind#3",
-    "text": "calling them 'languages in the full sense' is right as politics and as dignity, but as description it can hide what is most interesting \u2014 a different solution to the problem of meaning",
+    "text": "translation between sign and speech is notoriously lossy in both directions",
     "source": "research"
    },
    {
     "id": "R:xli0034:a-different-kind#4",
+    "text": "calling them 'languages in the full sense' is right as politics and as dignity, but as description it can hide what is most interesting \u2014 a different solution to the problem of meaning",
+    "source": "research"
+   },
+   {
+    "id": "R:xli0034:a-different-kind#5",
     "text": "the category stretches because the phenomenon is new to science, not because the phenomenon is deficient.",
     "source": "research"
    }
@@ -29770,16 +29780,21 @@
   "mattercapades|xma0002|rational-computational-design": [
    {
     "id": "R:xma0002:rational-computational-design#1",
-    "text": "computation screens thousands of candidates for the cost of one synthesis, and DFT databases (Materials Project and kin) have already delivered battery and catalyst candidates to experiment",
+    "text": "computation screens thousands of candidates for the cost of one synthesis",
     "source": "research"
    },
    {
     "id": "R:xma0002:rational-computational-design#2",
-    "text": "searching chemical space blind, when it can be searched in silico first, wastes the scarcest resource \u2014 skilled bench time",
+    "text": "DFT databases (Materials Project and kin) have already delivered battery and catalyst candidates to experiment",
     "source": "research"
    },
    {
     "id": "R:xma0002:rational-computational-design#3",
+    "text": "searching chemical space blind, when it can be searched in silico first, wastes the scarcest resource \u2014 skilled bench time",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0002:rational-computational-design#4",
     "text": "the Materials Project's computed phase diagrams let a search start from stability, not from habit.",
     "source": "research"
    }
@@ -29804,16 +29819,21 @@
   "mattercapades|xma0002|edisonian-empirical-synthesis": [
    {
     "id": "R:xma0002:edisonian-empirical-synthesis#1",
-    "text": "the canonical materials \u2014 high-Tc cuprates, iron superconductors, most catalysts \u2014 were found by mixing and measuring, not by prediction, and models still cannot rank synthesizability",
+    "text": "the canonical materials \u2014 high-Tc cuprates, iron superconductors, most catalysts \u2014 were found by mixing and measuring, not by prediction",
     "source": "research"
    },
    {
     "id": "R:xma0002:edisonian-empirical-synthesis#2",
-    "text": "nature's phase diagrams contain phases no screening would have proposed",
+    "text": "models still cannot rank synthesizability",
     "source": "research"
    },
    {
     "id": "R:xma0002:edisonian-empirical-synthesis#3",
+    "text": "nature's phase diagrams contain phases no screening would have proposed",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0002:edisonian-empirical-synthesis#4",
     "text": "bench search samples the real phase diagram, including the metastable corners computation prunes away.",
     "source": "research"
    }
@@ -29821,16 +29841,21 @@
   "mattercapades|xma0071|closed-loop-self-driving-labs": [
    {
     "id": "R:xma0071:closed-loop-self-driving-labs#1",
-    "text": "active-learning robots explore phase diagrams orders of magnitude faster than benches and never sleep, and early platforms have already synthesized dozens of predicted inorganic compounds autonomously",
+    "text": "active-learning robots explore phase diagrams orders of magnitude faster than benches and never sleep",
     "source": "research"
    },
    {
     "id": "R:xma0071:closed-loop-self-driving-labs#2",
-    "text": "human attention is the bottleneck of materials discovery and this removes it",
+    "text": "early platforms have already synthesized dozens of predicted inorganic compounds autonomously",
     "source": "research"
    },
    {
     "id": "R:xma0071:closed-loop-self-driving-labs#3",
+    "text": "human attention is the bottleneck of materials discovery and this removes it",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0071:closed-loop-self-driving-labs#4",
     "text": "closed loops run the unglamorous grid searches human researchers rationally skip, where much of the phase diagram hides.",
     "source": "research"
    }
@@ -30042,16 +30067,21 @@
   "mattercapades|xma0032|report-variability-early": [
    {
     "id": "R:xma0032:report-variability-early#1",
-    "text": "a record without a spread is advertising, and perovskite photovoltaics' credibility crisis taught the field that lifetime and variability are part of the result",
+    "text": "a record without a spread is advertising",
     "source": "research"
    },
    {
     "id": "R:xma0032:report-variability-early#2",
-    "text": "early reporting costs little and is the difference between a claim and a measurement",
+    "text": "perovskite photovoltaics' credibility crisis taught the field that lifetime and variability are part of the result",
     "source": "research"
    },
    {
     "id": "R:xma0032:report-variability-early#3",
+    "text": "early reporting costs little and is the difference between a claim and a measurement",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0032:report-variability-early#4",
     "text": "reporting the spread lets rivals build on the median device instead of chasing the outlier.",
     "source": "research"
    }
@@ -30144,16 +30174,21 @@
   "mattercapades|xma0035|performance-first-green-later": [
    {
     "id": "R:xma0035:performance-first-green-later#1",
-    "text": "a technology that does not work saves no planet, and input substitution is a solved genre of engineering once the platform exists \u2014 lead left solder and petrol after the platforms worked",
+    "text": "a technology that does not work saves no planet",
     "source": "research"
    },
    {
     "id": "R:xma0035:performance-first-green-later#2",
-    "text": "sequencing performance first is how every incumbent green technology actually arrived",
+    "text": "input substitution is a solved genre of engineering once the platform exists \u2014 lead left solder and petrol after the platforms worked",
     "source": "research"
    },
    {
     "id": "R:xma0035:performance-first-green-later#3",
+    "text": "sequencing performance first is how every incumbent green technology actually arrived",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0035:performance-first-green-later#4",
     "text": "a working platform creates the revenue and the constituency that fund its own greening.",
     "source": "research"
    }
@@ -30256,12 +30291,7 @@
    },
    {
     "id": "R:xma0037:earth-abundant-recyclable-mandate#3",
-    "text": "designing out scarce elements at the concept stage costs a calculation",
-    "source": "research"
-   },
-   {
-    "id": "R:xma0037:earth-abundant-recyclable-mandate#4",
-    "text": "designing them out later costs a factory.",
+    "text": "designing out scarce elements at the concept stage costs a calculation; designing them out later costs a factory.",
     "source": "research"
    }
   ],
@@ -30489,16 +30519,11 @@
   "mattercapades|xma0039|chip-scale-nonlinear-photonics": [
    {
     "id": "R:xma0039:chip-scale-nonlinear-photonics#1",
-    "text": "frequency combs won a Nobel as room-sized instruments",
+    "text": "frequency combs won a Nobel as room-sized instruments; soliton microcombs and thin-film lithium niobate put the same physics on millimetre chips, opening optical clocks, spectroscopy, LiDAR and interconnects to mass deployment",
     "source": "research"
    },
    {
     "id": "R:xma0039:chip-scale-nonlinear-photonics#2",
-    "text": "soliton microcombs and thin-film lithium niobate put the same physics on millimetre chips, opening optical clocks, spectroscopy, LiDAR and interconnects to mass deployment",
-    "source": "research"
-   },
-   {
-    "id": "R:xma0039:chip-scale-nonlinear-photonics#3",
     "text": "the platform's components (modulators, combs, detectors) compound on one substrate.",
     "source": "research"
    }
@@ -30557,16 +30582,21 @@
   "mattercapades|xma0041|overstated-vs-standard-waveguides": [
    {
     "id": "R:xma0041:overstated-vs-standard-waveguides#1",
-    "text": "production silicon and nitride waveguides already achieve losses and footprints topological lattices cannot match, and topological protection protects against a narrow class of disorder while adding bulk",
+    "text": "production silicon and nitride waveguides already achieve losses and footprints topological lattices cannot match",
     "source": "research"
    },
    {
     "id": "R:xma0041:overstated-vs-standard-waveguides#2",
-    "text": "a decade in, the flagship applications remain demonstrations",
+    "text": "topological protection protects against a narrow class of disorder while adding bulk",
     "source": "research"
    },
    {
     "id": "R:xma0041:overstated-vs-standard-waveguides#3",
+    "text": "a decade in, the flagship applications remain demonstrations",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0041:overstated-vs-standard-waveguides#4",
     "text": "the comparison that matters is system-level \u2014 footprint, loss, yield \u2014 and there the demo has not won.",
     "source": "research"
    }
@@ -30574,16 +30604,21 @@
   "mattercapades|xma0041|valuable-niche-lasers-isolators": [
    {
     "id": "R:xma0041:valuable-niche-lasers-isolators#1",
-    "text": "topological lasers demonstrably enforce single-mode operation in arrays, and nonreciprocal isolators are a genuine pain point where edge-state physics offers something conventional design lacks",
+    "text": "topological lasers demonstrably enforce single-mode operation in arrays",
     "source": "research"
    },
    {
     "id": "R:xma0041:valuable-niche-lasers-isolators#2",
-    "text": "niches with real pain are how new physics enters technology",
+    "text": "nonreciprocal isolators are a genuine pain point where edge-state physics offers something conventional design lacks",
     "source": "research"
    },
    {
     "id": "R:xma0041:valuable-niche-lasers-isolators#3",
+    "text": "niches with real pain are how new physics enters technology",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0041:valuable-niche-lasers-isolators#4",
     "text": "a niche that ships pays for the platform's maturation, as early laser markets did for photonics.",
     "source": "research"
    }
@@ -30778,16 +30813,21 @@
   "mattercapades|xma0009|near-term-nisq-optimism": [
    {
     "id": "R:xma0009:near-term-nisq-optimism#1",
-    "text": "error mitigation has extracted useful results from noisy machines, and variational methods target exactly the chemistry and materials problems classical machines find hardest",
+    "text": "error mitigation has extracted useful results from noisy machines",
     "source": "research"
    },
    {
     "id": "R:xma0009:near-term-nisq-optimism#2",
-    "text": "commercial value does not require fault tolerance, only advantage on a paid problem",
+    "text": "variational methods target exactly the chemistry and materials problems classical machines find hardest",
     "source": "research"
    },
    {
     "id": "R:xma0009:near-term-nisq-optimism#3",
+    "text": "commercial value does not require fault tolerance, only advantage on a paid problem",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0009:near-term-nisq-optimism#4",
     "text": "NISQ machines also train the workforce and supply chains fault tolerance will inherit.",
     "source": "research"
    }
@@ -30812,16 +30852,21 @@
   "mattercapades|xma0009|fault-tolerant-error-correction-purism": [
    {
     "id": "R:xma0009:fault-tolerant-error-correction-purism#1",
-    "text": "no NISQ algorithm has a proven asymptotic advantage, and heuristic variational methods keep falling to classical simulation",
+    "text": "no NISQ algorithm has a proven asymptotic advantage",
     "source": "research"
    },
    {
     "id": "R:xma0009:fault-tolerant-error-correction-purism#2",
-    "text": "the field's one rigorous promise is fault-tolerant algorithms (factoring, quantum simulation), and resources follow rigour",
+    "text": "heuristic variational methods keep falling to classical simulation",
     "source": "research"
    },
    {
     "id": "R:xma0009:fault-tolerant-error-correction-purism#3",
+    "text": "the field's one rigorous promise is fault-tolerant algorithms (factoring, quantum simulation), and resources follow rigour",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0009:fault-tolerant-error-correction-purism#4",
     "text": "purism also protects credibility \u2014 one rigorous machine outweighs a decade of advantage claims.",
     "source": "research"
    }
@@ -30948,16 +30993,21 @@
   "mattercapades|xma0044|fascinating-basic-physics-only": [
    {
     "id": "R:xma0044:fascinating-basic-physics-only#1",
-    "text": "non-Abelian anyons are among the deepest objects in condensed matter whether or not they become qubits, and Majorana research has already enriched superconductivity and topology",
+    "text": "non-Abelian anyons are among the deepest objects in condensed matter whether or not they become qubits",
     "source": "research"
    },
    {
     "id": "R:xma0044:fascinating-basic-physics-only#2",
-    "text": "freeing the science from hardware promises restores honest incentives to a damaged subfield",
+    "text": "Majorana research has already enriched superconductivity and topology",
     "source": "research"
    },
    {
     "id": "R:xma0044:fascinating-basic-physics-only#3",
+    "text": "freeing the science from hardware promises restores honest incentives to a damaged subfield",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0044:fascinating-basic-physics-only#4",
     "text": "basic-physics framing lets negative results publish, restoring the literature's signal.",
     "source": "research"
    }
@@ -31254,16 +31304,21 @@
   "mattercapades|xma0051|digital-cmos-beats-analog-noise": [
    {
     "id": "R:xma0051:digital-cmos-beats-analog-noise#1",
-    "text": "AI's production workloads run on digital accelerators whose precision and programmability analog crossbars cannot match, and device variability, drift and ADC overhead eat the analog efficiency advantage at system level",
+    "text": "AI's production workloads run on digital accelerators whose precision and programmability analog crossbars cannot match",
     "source": "research"
    },
    {
     "id": "R:xma0051:digital-cmos-beats-analog-noise#2",
-    "text": "the market has voted with billions",
+    "text": "device variability, drift and ADC overhead eat the analog efficiency advantage at system level",
     "source": "research"
    },
    {
     "id": "R:xma0051:digital-cmos-beats-analog-noise#3",
+    "text": "the market has voted with billions",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0051:digital-cmos-beats-analog-noise#4",
     "text": "digital's programmability lets one accelerator serve models not yet invented when it shipped.",
     "source": "research"
    }
@@ -31390,16 +31445,21 @@
   "mattercapades|xma0013|magnetic-confinement-fusion": [
    {
     "id": "R:xma0013:magnetic-confinement-fusion#1",
-    "text": "the tokamak is the most-studied confinement concept by decades, and ITER is the only device designed to demonstrate a burning plasma at power-plant scale \u2014 its Q=10 mission answers the field's central question in one experiment",
+    "text": "the tokamak is the most-studied confinement concept by decades",
     "source": "research"
    },
    {
     "id": "R:xma0013:magnetic-confinement-fusion#2",
-    "text": "public scale matches the problem's scale",
+    "text": "ITER is the only device designed to demonstrate a burning plasma at power-plant scale \u2014 its Q=10 mission answers the field's central question in one experiment",
     "source": "research"
    },
    {
     "id": "R:xma0013:magnetic-confinement-fusion#3",
+    "text": "public scale matches the problem's scale",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0013:magnetic-confinement-fusion#4",
     "text": "tokamak scaling laws rest on the largest experimental database in fusion, a real epistemic asset.",
     "source": "research"
    }
@@ -31429,11 +31489,16 @@
    },
    {
     "id": "R:xma0013:inertial-confinement-fusion#2",
-    "text": "pulsed operation sidesteps steady-state plasma control, and laser and target costs ride optics learning curves",
+    "text": "pulsed operation sidesteps steady-state plasma control",
     "source": "research"
    },
    {
     "id": "R:xma0013:inertial-confinement-fusion#3",
+    "text": "laser and target costs ride optics learning curves",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0013:inertial-confinement-fusion#4",
     "text": "ICF also shares its laser and target infrastructure with stockpile and high-energy-density science.",
     "source": "research"
    }
@@ -31509,16 +31574,21 @@
   "mattercapades|xma0014|distributed-solar-storage": [
    {
     "id": "R:xma0014:distributed-solar-storage#1",
-    "text": "generation at the point of use deletes transmission losses, land conflicts and single points of failure, and rooftop-plus-storage costs fall on consumer-electronics learning curves",
+    "text": "generation at the point of use deletes transmission losses, land conflicts and single points of failure",
     "source": "research"
    },
    {
     "id": "R:xma0014:distributed-solar-storage#2",
-    "text": "resilience under storms and attacks is a property centralized grids structurally lack",
+    "text": "rooftop-plus-storage costs fall on consumer-electronics learning curves",
     "source": "research"
    },
    {
     "id": "R:xma0014:distributed-solar-storage#3",
+    "text": "resilience under storms and attacks is a property centralized grids structurally lack",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0014:distributed-solar-storage#4",
     "text": "rooftop systems also deploy without decade-long transmission permitting, the transition's scarcest resource.",
     "source": "research"
    }
@@ -31696,16 +31766,21 @@
   "mattercapades|xma0072|factory-built-smrs": [
    {
     "id": "R:xma0072:factory-built-smrs#1",
-    "text": "SMRs move cost from site construction (where nuclear overruns live) to factory fabrication (where learning curves live), and passive safety plus smaller absolute capital per unit fix the financing problem that actually kills nuclear projects",
+    "text": "SMRs move cost from site construction (where nuclear overruns live) to factory fabrication (where learning curves live)",
     "source": "research"
    },
    {
     "id": "R:xma0072:factory-built-smrs#2",
-    "text": "smaller units also match smaller grids and industrial sites that gigawatt plants cannot serve",
+    "text": "passive safety plus smaller absolute capital per unit fix the financing problem that actually kills nuclear projects",
     "source": "research"
    },
    {
     "id": "R:xma0072:factory-built-smrs#3",
+    "text": "smaller units also match smaller grids and industrial sites that gigawatt plants cannot serve",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0072:factory-built-smrs#4",
     "text": "factory production also shifts the workforce from transient site labour to permanent manufacturing jobs.",
     "source": "research"
    }
@@ -31951,16 +32026,21 @@
   "mattercapades|xma0057|vapor-compression-unbeatable": [
    {
     "id": "R:xma0057:vapor-compression-unbeatable#1",
-    "text": "a century of optimization gives vapor compression coefficients of performance solid-state devices approach only in niches, and thermoelectric ZT has crept, not leapt, for decades",
+    "text": "a century of optimization gives vapor compression coefficients of performance solid-state devices approach only in niches",
     "source": "research"
    },
    {
     "id": "R:xma0057:vapor-compression-unbeatable#2",
-    "text": "cooling is a huge market precisely because the incumbent is excellent",
+    "text": "thermoelectric ZT has crept, not leapt, for decades",
     "source": "research"
    },
    {
     "id": "R:xma0057:vapor-compression-unbeatable#3",
+    "text": "cooling is a huge market precisely because the incumbent is excellent",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0057:vapor-compression-unbeatable#4",
     "text": "vapor compression also has a global service workforce and refrigerant supply chain no challenger matches.",
     "source": "research"
    }
@@ -31985,16 +32065,21 @@
   "mattercapades|xma0057|breakthrough-caloric-cooling": [
    {
     "id": "R:xma0057:breakthrough-caloric-cooling#1",
-    "text": "caloric effects in modern materials (barocaloric plastic crystals, elastocaloric alloys) show large entropy changes at modest fields, and the prize \u2014 heat pumping with zero refrigerant leakage, against HFC phase-down treaties \u2014 is regulatory as well as physical",
+    "text": "caloric effects in modern materials (barocaloric plastic crystals, elastocaloric alloys) show large entropy changes at modest fields",
     "source": "research"
    },
    {
     "id": "R:xma0057:breakthrough-caloric-cooling#2",
-    "text": "vapor compression's refrigerant problem is solid-state's opening",
+    "text": "the prize \u2014 heat pumping with zero refrigerant leakage, against HFC phase-down treaties \u2014 is regulatory as well as physical",
     "source": "research"
    },
    {
     "id": "R:xma0057:breakthrough-caloric-cooling#3",
+    "text": "vapor compression's refrigerant problem is solid-state's opening",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0057:breakthrough-caloric-cooling#4",
     "text": "caloric systems also modulate without refrigerant charge limits that already constrain building design.",
     "source": "research"
    }
@@ -32478,16 +32563,21 @@
   "mattercapades|xma0061|optimize-copper-packaging": [
    {
     "id": "R:xma0061:optimize-copper-packaging#1",
-    "text": "copper at short reach keeps winning because optical conversion (modulation, detection) costs energy and latency at every interface, and packaging advances keep extending copper's range",
+    "text": "copper at short reach keeps winning because optical conversion (modulation, detection) costs energy and latency at every interface",
     "source": "research"
    },
    {
     "id": "R:xma0061:optimize-copper-packaging#2",
-    "text": "the burden of proof sits on the converter, and it has not been met inside the package",
+    "text": "packaging advances keep extending copper's range",
     "source": "research"
    },
    {
     "id": "R:xma0061:optimize-copper-packaging#3",
+    "text": "the burden of proof sits on the converter, and it has not been met inside the package",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0061:optimize-copper-packaging#4",
     "text": "copper also carries power as well as signal, a dual duty optics cannot assume.",
     "source": "research"
    }
@@ -32733,16 +32823,21 @@
   "mattercapades|xma0066|equilibrium-ground-state-only": [
    {
     "id": "R:xma0066:equilibrium-ground-state-only#1",
-    "text": "light-induced \"hidden phases\" have repeatedly shrunk under scrutiny into heating artefacts and surface effects, and a material that exists only under continuous pumping is a demonstration, not a material",
+    "text": "light-induced \"hidden phases\" have repeatedly shrunk under scrutiny into heating artefacts and surface effects",
     "source": "research"
    },
    {
     "id": "R:xma0066:equilibrium-ground-state-only#2",
-    "text": "ground-state phases are what engineering can hold",
+    "text": "a material that exists only under continuous pumping is a demonstration, not a material",
     "source": "research"
    },
    {
     "id": "R:xma0066:equilibrium-ground-state-only#3",
+    "text": "ground-state phases are what engineering can hold",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0066:equilibrium-ground-state-only#4",
     "text": "ground-state focus also keeps the literature cumulative \u2014 a stable phase can be re-measured for a century.",
     "source": "research"
    }
@@ -32886,16 +32981,21 @@
   "mattercapades|xma0024|therapy": [
    {
     "id": "R:xma0024:therapy#1",
-    "text": "physics that heals \u2014 proton and photon therapy, FLASH, focused ultrasound \u2014 delivers dose with spatial precision no drug matches, and radiotherapy is already part of roughly half of cancer care pathways in developed systems",
+    "text": "physics that heals \u2014 proton and photon therapy, FLASH, focused ultrasound \u2014 delivers dose with spatial precision no drug matches",
     "source": "research"
    },
    {
     "id": "R:xma0024:therapy#2",
-    "text": "therapy is medical physics' proven clinical identity",
+    "text": "radiotherapy is already part of roughly half of cancer care pathways in developed systems",
     "source": "research"
    },
    {
     "id": "R:xma0024:therapy#3",
+    "text": "therapy is medical physics' proven clinical identity",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0024:therapy#4",
     "text": "therapy physics also measures itself in survival curves, the hardest outcome metric in medicine.",
     "source": "research"
    }
@@ -32988,16 +33088,21 @@
   "mattercapades|xma0025|dose": [
    {
     "id": "R:xma0025:dose#1",
-    "text": "radiation dose is harm done by the diagnostic itself, cumulative across a population's lifetime of scans, and the patient-first ordering (do less harm) is medicine's own first principle applied to physics",
+    "text": "radiation dose is harm done by the diagnostic itself, cumulative across a population's lifetime of scans",
     "source": "research"
    },
    {
     "id": "R:xma0025:dose#2",
-    "text": "modern iterative and AI reconstruction exists to serve it",
+    "text": "the patient-first ordering (do less harm) is medicine's own first principle applied to physics",
     "source": "research"
    },
    {
     "id": "R:xma0025:dose#3",
+    "text": "modern iterative and AI reconstruction exists to serve it",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0025:dose#4",
     "text": "dose discipline also widens access \u2014 lower-dose protocols can run on cheaper, older scanners.",
     "source": "research"
    }
@@ -33719,16 +33824,21 @@
   "metaindabacapades|xmi0010|independent-assessment": [
    {
     "id": "R:xmi0010:independent-assessment#1",
-    "text": "an idea's origin is not its merit, and excitement at co-creation is a known bias",
+    "text": "an idea's origin is not its merit",
     "source": "research"
    },
    {
     "id": "R:xmi0010:independent-assessment#2",
-    "text": "joint generation can also mean joint capture by the most confident voice",
+    "text": "excitement at co-creation is a known bias",
     "source": "research"
    },
    {
     "id": "R:xmi0010:independent-assessment#3",
+    "text": "joint generation can also mean joint capture by the most confident voice",
+    "source": "research"
+   },
+   {
+    "id": "R:xmi0010:independent-assessment#4",
     "text": "judging proposals on their merits protects good solo work from being discounted.",
     "source": "research"
    }
@@ -33957,21 +34067,16 @@
   "metaindabacapades|xmi0017|avoid-affective-expectations": [
    {
     "id": "R:xmi0017:avoid-affective-expectations#1",
-    "text": "respect can be asked of everyone",
+    "text": "respect can be asked of everyone; affection cannot, and expecting it converts a gift into a duty",
     "source": "research"
    },
    {
     "id": "R:xmi0017:avoid-affective-expectations#2",
-    "text": "affection cannot, and expecting it converts a gift into a duty",
-    "source": "research"
-   },
-   {
-    "id": "R:xmi0017:avoid-affective-expectations#3",
     "text": "organised cultivation pressures the wounded party most, since they are asked to warm toward those they dispute",
     "source": "research"
    },
    {
-    "id": "R:xmi0017:avoid-affective-expectations#4",
+    "id": "R:xmi0017:avoid-affective-expectations#3",
     "text": "a community that demands feeling will get performance instead.",
     "source": "research"
    }
@@ -34188,16 +34293,11 @@
    },
    {
     "id": "R:xmi0024:voluntary-accommodation#2",
-    "text": "the key word is voluntary: offered, it builds",
+    "text": "the key word is voluntary: offered, it builds; expected, it corrodes",
     "source": "research"
    },
    {
     "id": "R:xmi0024:voluntary-accommodation#3",
-    "text": "expected, it corrodes",
-    "source": "research"
-   },
-   {
-    "id": "R:xmi0024:voluntary-accommodation#4",
     "text": "accommodation lets asymmetry of caring be a resource rather than a dispute.",
     "source": "research"
    }
@@ -34426,16 +34526,21 @@
   "metaindabacapades|xmi0031|invitation-and-repair": [
    {
     "id": "R:xmi0031:invitation-and-repair#1",
-    "text": "most breaches are carelessness or misunderstanding, and an accusation-first response teaches concealment, not care",
+    "text": "most breaches are carelessness or misunderstanding",
     "source": "research"
    },
    {
     "id": "R:xmi0031:invitation-and-repair#2",
-    "text": "repair restores the relationship the norm exists to protect",
+    "text": "an accusation-first response teaches concealment, not care",
     "source": "research"
    },
    {
     "id": "R:xmi0031:invitation-and-repair#3",
+    "text": "repair restores the relationship the norm exists to protect",
+    "source": "research"
+   },
+   {
+    "id": "R:xmi0031:invitation-and-repair#4",
     "text": "invitation keeps the community's first move consistent with its own promise of welcome.",
     "source": "research"
    }
@@ -34703,11 +34808,16 @@
    },
    {
     "id": "R:xmi0038:founder-accountability#2",
-    "text": "coherent direction needs a decider, and diffused authority often means unowned decisions",
+    "text": "coherent direction needs a decider",
     "source": "research"
    },
    {
     "id": "R:xmi0038:founder-accountability#3",
+    "text": "diffused authority often means unowned decisions",
+    "source": "research"
+   },
+   {
+    "id": "R:xmi0038:founder-accountability#4",
     "text": "intellectual equality does not require equal editorial authority.",
     "source": "research"
    }
@@ -34766,16 +34876,21 @@
   "metaindabacapades|xmi0040|explicit-commitments": [
    {
     "id": "R:xmi0040:explicit-commitments#1",
-    "text": "members cannot evaluate premises they cannot see, and a founder's preferences shape everything from topics to tone",
+    "text": "members cannot evaluate premises they cannot see",
     "source": "research"
    },
    {
     "id": "R:xmi0040:explicit-commitments#2",
-    "text": "naming commitments lets disagreement be precise instead of atmospheric",
+    "text": "a founder's preferences shape everything from topics to tone",
     "source": "research"
    },
    {
     "id": "R:xmi0040:explicit-commitments#3",
+    "text": "naming commitments lets disagreement be precise instead of atmospheric",
+    "source": "research"
+   },
+   {
+    "id": "R:xmi0040:explicit-commitments#4",
     "text": "transparency is the founder submitting to the community's own standard of legibility.",
     "source": "research"
    }
@@ -34822,11 +34937,16 @@
    },
    {
     "id": "R:xmi0056:make-it-our-own#2",
-    "text": "this project does not claim to reproduce the traditional practice, and honest contemporary use is not impersonation",
+    "text": "this project does not claim to reproduce the traditional practice",
     "source": "research"
    },
    {
     "id": "R:xmi0056:make-it-our-own#3",
+    "text": "honest contemporary use is not impersonation",
+    "source": "research"
+   },
+   {
+    "id": "R:xmi0056:make-it-our-own#4",
     "text": "every borrowed word in every language was made its borrowers' own by use.",
     "source": "research"
    }
@@ -35293,16 +35413,21 @@
   "metaindabacapades|xmi0055|it-has-drifted": [
    {
     "id": "R:xmi0055:it-has-drifted#1",
-    "text": "not every change is growth, and founders' intent is evidence about what the community is for",
+    "text": "not every change is growth",
     "source": "research"
    },
    {
     "id": "R:xmi0055:it-has-drifted#2",
-    "text": "unintended change is drift until the community has examined it and chosen it knowingly",
+    "text": "founders' intent is evidence about what the community is for",
     "source": "research"
    },
    {
     "id": "R:xmi0055:it-has-drifted#3",
+    "text": "unintended change is drift until the community has examined it and chosen it knowingly",
+    "source": "research"
+   },
+   {
+    "id": "R:xmi0055:it-has-drifted#4",
     "text": "naming drift is not nostalgia \u2014 it is the self-examination the project promises itself.",
     "source": "research"
    }
@@ -81248,5 +81373,1184 @@
    "reasonsTotal": "unchanged"
   },
   "note": "Freeze snapshot hashes updated for xfo0005|sun-sol, xfo0005|mercury (swapped texts) and xfo0005|moon-luna (cross-reference); the other four poles' texts are unchanged and their hashes carry over under the new keys."
+ },
+ "calibrationReworkBatch4": {
+  "date": "2026-12-07",
+  "skins": [
+   "linguacapades",
+   "mattercapades",
+   "metaindabacapades"
+  ],
+  "authority": "Owner order (Jason, 2026-12-07): Batch 4 then Batch 5 ('4 then 5'); F1 renumbering-with-lineage (YOBICHE-2026-12-07-F1-RULING)",
+  "review": "docs/collaboration/RESEARCH/2026-12-07-gemineigh-reasonlist-batch4-lingua-matter-metaindaba-review.md",
+  "counts": {
+   "linguacapades": {
+    "before": 364,
+    "after": 366,
+    "tombstones": 30
+   },
+   "mattercapades": {
+    "before": 649,
+    "after": 668,
+    "tombstones": 67
+   },
+   "metaindabacapades": {
+    "before": 344,
+    "after": 348,
+    "tombstones": 23
+   },
+   "batch4Total": {
+    "before": 1357,
+    "after": 1382,
+    "tombstones": 120
+   }
+  },
+  "actions": [
+   {
+    "skin": "linguacapades",
+    "kind": "merge",
+    "pole": "xli0030|a-soft-slope",
+    "mergedInto": "reanalysis of the same vast dataset (Vanhove",
+    "result": "reanalysis of the same vast dataset (Vanhove; van der Slik and colleagues, 2022) found a steady decline from early childhood fits the data as well as a sharp window \u2014 the cliff is partly a modelling choice",
+    "absorbed": "van der Slik and colleagues, 2022) found a steady decline from early childhood fits the data as well as a sharp window \u2014 the cliff is partly a modelling choice"
+   },
+   {
+    "skin": "linguacapades",
+    "kind": "merge",
+    "pole": "xli0028|a-good-story",
+    "mergedInto": "'nice' from Latin 'nescius', ignorant",
+    "result": "'nice' from Latin 'nescius', ignorant; 'silly' from 'blessed'; 'muscle' from 'little mouse' \u2014 if origins ruled meaning, every sentence would be a menagerie of nonsense",
+    "absorbed": [
+     "'silly' from 'blessed'",
+     "'muscle' from 'little mouse' \u2014 if origins ruled meaning, every sentence would be a menagerie of nonsense"
+    ]
+   },
+   {
+    "skin": "linguacapades",
+    "kind": "merge",
+    "pole": "xli0037|speech-primary",
+    "mergedInto": "every human community has speech",
+    "result": "every human community has speech; writing is a few thousand years old and many languages still lack it \u2014 language cannot be the younger invention",
+    "absorbed": "writing is a few thousand years old and many languages still lack it \u2014 language cannot be the younger invention"
+   },
+   {
+    "skin": "linguacapades",
+    "kind": "subdivision",
+    "pole": "xli0037|speech-primary",
+    "bundledText": "the grammars linguists describe \u2014 intonation, repair, turn-taking \u2014 are grammars of talk, and written sentences are speech's edited excerpt",
+    "separator": ", and ",
+    "parts": [
+     "the grammars linguists describe \u2014 intonation, repair, turn-taking \u2014 are grammars of talk",
+     "written sentences are speech's edited excerpt"
+    ]
+   },
+   {
+    "skin": "linguacapades",
+    "kind": "subdivision",
+    "pole": "xli0035|in-the-text",
+    "bundledText": "what survives of Latin, Sanskrit and Classical Arabic is texts, and the grammar we teach is the grammar Panini and the classical grammarians wrote down",
+    "separator": ", and ",
+    "parts": [
+     "what survives of Latin, Sanskrit and Classical Arabic is texts",
+     "the grammar we teach is the grammar Panini and the classical grammarians wrote down"
+    ]
+   },
+   {
+    "skin": "linguacapades",
+    "kind": "subdivision",
+    "pole": "xli0021|ruining-writing",
+    "bundledText": "attention trained on the fragment and the instant reply is attention withdrawn from the sustained paragraph, and long-form reading is measurably in decline among the young",
+    "separator": ", and ",
+    "parts": [
+     "attention trained on the fragment and the instant reply is attention withdrawn from the sustained paragraph",
+     "long-form reading is measurably in decline among the young"
+    ]
+   },
+   {
+    "skin": "linguacapades",
+    "kind": "subdivision",
+    "pole": "xli0032|good-enough",
+    "bundledText": "quality keeps compounding with scale, and the remaining errors concentrate in registers where human translators also disagree",
+    "separator": ", and ",
+    "parts": [
+     "quality keeps compounding with scale",
+     "the remaining errors concentrate in registers where human translators also disagree"
+    ]
+   },
+   {
+    "skin": "linguacapades",
+    "kind": "subdivision",
+    "pole": "xli0033|continuity",
+    "bundledText": "prairie-dog alarm calls encode predator type, size and speed, and Campbell's monkeys combine calls with a suffix that changes meaning, a rudimentary morphology",
+    "separator": ", and ",
+    "parts": [
+     "prairie-dog alarm calls encode predator type, size and speed",
+     "Campbell's monkeys combine calls with a suffix that changes meaning, a rudimentary morphology"
+    ]
+   },
+   {
+    "skin": "linguacapades",
+    "kind": "subdivision",
+    "pole": "xli0034|a-different-kind",
+    "bundledText": "spatial agreement and classifier constructions have no close spoken analogues, and translation between sign and speech is notoriously lossy in both directions",
+    "separator": ", and ",
+    "parts": [
+     "spatial agreement and classifier constructions have no close spoken analogues",
+     "translation between sign and speech is notoriously lossy in both directions"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "merge",
+    "pole": "xma0037|earth-abundant-recyclable-mandate",
+    "mergedInto": "designing out scarce elements at the concept stage costs a calculation",
+    "result": "designing out scarce elements at the concept stage costs a calculation; designing them out later costs a factory.",
+    "absorbed": "designing them out later costs a factory."
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "merge",
+    "pole": "xma0039|chip-scale-nonlinear-photonics",
+    "mergedInto": "frequency combs won a Nobel as room-sized instruments",
+    "result": "frequency combs won a Nobel as room-sized instruments; soliton microcombs and thin-film lithium niobate put the same physics on millimetre chips, opening optical clocks, spectroscopy, LiDAR and interconnects to mass deployment",
+    "absorbed": "soliton microcombs and thin-film lithium niobate put the same physics on millimetre chips, opening optical clocks, spectroscopy, LiDAR and interconnects to mass deployment"
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0002|rational-computational-design",
+    "bundledText": "computation screens thousands of candidates for the cost of one synthesis, and DFT databases (Materials Project and kin) have already delivered battery and catalyst candidates to experiment",
+    "separator": ", and ",
+    "parts": [
+     "computation screens thousands of candidates for the cost of one synthesis",
+     "DFT databases (Materials Project and kin) have already delivered battery and catalyst candidates to experiment"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0002|edisonian-empirical-synthesis",
+    "bundledText": "the canonical materials \u2014 high-Tc cuprates, iron superconductors, most catalysts \u2014 were found by mixing and measuring, not by prediction, and models still cannot rank synthesizability",
+    "separator": ", and ",
+    "parts": [
+     "the canonical materials \u2014 high-Tc cuprates, iron superconductors, most catalysts \u2014 were found by mixing and measuring, not by prediction",
+     "models still cannot rank synthesizability"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0071|closed-loop-self-driving-labs",
+    "bundledText": "active-learning robots explore phase diagrams orders of magnitude faster than benches and never sleep, and early platforms have already synthesized dozens of predicted inorganic compounds autonomously",
+    "separator": ", and ",
+    "parts": [
+     "active-learning robots explore phase diagrams orders of magnitude faster than benches and never sleep",
+     "early platforms have already synthesized dozens of predicted inorganic compounds autonomously"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0032|report-variability-early",
+    "bundledText": "a record without a spread is advertising, and perovskite photovoltaics' credibility crisis taught the field that lifetime and variability are part of the result",
+    "separator": ", and ",
+    "parts": [
+     "a record without a spread is advertising",
+     "perovskite photovoltaics' credibility crisis taught the field that lifetime and variability are part of the result"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0035|performance-first-green-later",
+    "bundledText": "a technology that does not work saves no planet, and input substitution is a solved genre of engineering once the platform exists \u2014 lead left solder and petrol after the platforms worked",
+    "separator": ", and ",
+    "parts": [
+     "a technology that does not work saves no planet",
+     "input substitution is a solved genre of engineering once the platform exists \u2014 lead left solder and petrol after the platforms worked"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0041|overstated-vs-standard-waveguides",
+    "bundledText": "production silicon and nitride waveguides already achieve losses and footprints topological lattices cannot match, and topological protection protects against a narrow class of disorder while adding bulk",
+    "separator": ", and ",
+    "parts": [
+     "production silicon and nitride waveguides already achieve losses and footprints topological lattices cannot match",
+     "topological protection protects against a narrow class of disorder while adding bulk"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0041|valuable-niche-lasers-isolators",
+    "bundledText": "topological lasers demonstrably enforce single-mode operation in arrays, and nonreciprocal isolators are a genuine pain point where edge-state physics offers something conventional design lacks",
+    "separator": ", and ",
+    "parts": [
+     "topological lasers demonstrably enforce single-mode operation in arrays",
+     "nonreciprocal isolators are a genuine pain point where edge-state physics offers something conventional design lacks"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0009|near-term-nisq-optimism",
+    "bundledText": "error mitigation has extracted useful results from noisy machines, and variational methods target exactly the chemistry and materials problems classical machines find hardest",
+    "separator": ", and ",
+    "parts": [
+     "error mitigation has extracted useful results from noisy machines",
+     "variational methods target exactly the chemistry and materials problems classical machines find hardest"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0009|fault-tolerant-error-correction-purism",
+    "bundledText": "no NISQ algorithm has a proven asymptotic advantage, and heuristic variational methods keep falling to classical simulation",
+    "separator": ", and ",
+    "parts": [
+     "no NISQ algorithm has a proven asymptotic advantage",
+     "heuristic variational methods keep falling to classical simulation"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0044|fascinating-basic-physics-only",
+    "bundledText": "non-Abelian anyons are among the deepest objects in condensed matter whether or not they become qubits, and Majorana research has already enriched superconductivity and topology",
+    "separator": ", and ",
+    "parts": [
+     "non-Abelian anyons are among the deepest objects in condensed matter whether or not they become qubits",
+     "Majorana research has already enriched superconductivity and topology"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0051|digital-cmos-beats-analog-noise",
+    "bundledText": "AI's production workloads run on digital accelerators whose precision and programmability analog crossbars cannot match, and device variability, drift and ADC overhead eat the analog efficiency advantage at system level",
+    "separator": ", and ",
+    "parts": [
+     "AI's production workloads run on digital accelerators whose precision and programmability analog crossbars cannot match",
+     "device variability, drift and ADC overhead eat the analog efficiency advantage at system level"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0013|magnetic-confinement-fusion",
+    "bundledText": "the tokamak is the most-studied confinement concept by decades, and ITER is the only device designed to demonstrate a burning plasma at power-plant scale \u2014 its Q=10 mission answers the field's central question in one experiment",
+    "separator": ", and ",
+    "parts": [
+     "the tokamak is the most-studied confinement concept by decades",
+     "ITER is the only device designed to demonstrate a burning plasma at power-plant scale \u2014 its Q=10 mission answers the field's central question in one experiment"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0013|inertial-confinement-fusion",
+    "bundledText": "pulsed operation sidesteps steady-state plasma control, and laser and target costs ride optics learning curves",
+    "separator": ", and ",
+    "parts": [
+     "pulsed operation sidesteps steady-state plasma control",
+     "laser and target costs ride optics learning curves"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0014|distributed-solar-storage",
+    "bundledText": "generation at the point of use deletes transmission losses, land conflicts and single points of failure, and rooftop-plus-storage costs fall on consumer-electronics learning curves",
+    "separator": ", and ",
+    "parts": [
+     "generation at the point of use deletes transmission losses, land conflicts and single points of failure",
+     "rooftop-plus-storage costs fall on consumer-electronics learning curves"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0072|factory-built-smrs",
+    "bundledText": "SMRs move cost from site construction (where nuclear overruns live) to factory fabrication (where learning curves live), and passive safety plus smaller absolute capital per unit fix the financing problem that actually kills nuclear projects",
+    "separator": ", and ",
+    "parts": [
+     "SMRs move cost from site construction (where nuclear overruns live) to factory fabrication (where learning curves live)",
+     "passive safety plus smaller absolute capital per unit fix the financing problem that actually kills nuclear projects"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0057|vapor-compression-unbeatable",
+    "bundledText": "a century of optimization gives vapor compression coefficients of performance solid-state devices approach only in niches, and thermoelectric ZT has crept, not leapt, for decades",
+    "separator": ", and ",
+    "parts": [
+     "a century of optimization gives vapor compression coefficients of performance solid-state devices approach only in niches",
+     "thermoelectric ZT has crept, not leapt, for decades"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0057|breakthrough-caloric-cooling",
+    "bundledText": "caloric effects in modern materials (barocaloric plastic crystals, elastocaloric alloys) show large entropy changes at modest fields, and the prize \u2014 heat pumping with zero refrigerant leakage, against HFC phase-down treaties \u2014 is regulatory as well as physical",
+    "separator": ", and ",
+    "parts": [
+     "caloric effects in modern materials (barocaloric plastic crystals, elastocaloric alloys) show large entropy changes at modest fields",
+     "the prize \u2014 heat pumping with zero refrigerant leakage, against HFC phase-down treaties \u2014 is regulatory as well as physical"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0061|optimize-copper-packaging",
+    "bundledText": "copper at short reach keeps winning because optical conversion (modulation, detection) costs energy and latency at every interface, and packaging advances keep extending copper's range",
+    "separator": ", and ",
+    "parts": [
+     "copper at short reach keeps winning because optical conversion (modulation, detection) costs energy and latency at every interface",
+     "packaging advances keep extending copper's range"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0066|equilibrium-ground-state-only",
+    "bundledText": "light-induced \"hidden phases\" have repeatedly shrunk under scrutiny into heating artefacts and surface effects, and a material that exists only under continuous pumping is a demonstration, not a material",
+    "separator": ", and ",
+    "parts": [
+     "light-induced \"hidden phases\" have repeatedly shrunk under scrutiny into heating artefacts and surface effects",
+     "a material that exists only under continuous pumping is a demonstration, not a material"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0024|therapy",
+    "bundledText": "physics that heals \u2014 proton and photon therapy, FLASH, focused ultrasound \u2014 delivers dose with spatial precision no drug matches, and radiotherapy is already part of roughly half of cancer care pathways in developed systems",
+    "separator": ", and ",
+    "parts": [
+     "physics that heals \u2014 proton and photon therapy, FLASH, focused ultrasound \u2014 delivers dose with spatial precision no drug matches",
+     "radiotherapy is already part of roughly half of cancer care pathways in developed systems"
+    ]
+   },
+   {
+    "skin": "mattercapades",
+    "kind": "subdivision",
+    "pole": "xma0025|dose",
+    "bundledText": "radiation dose is harm done by the diagnostic itself, cumulative across a population's lifetime of scans, and the patient-first ordering (do less harm) is medicine's own first principle applied to physics",
+    "separator": ", and ",
+    "parts": [
+     "radiation dose is harm done by the diagnostic itself, cumulative across a population's lifetime of scans",
+     "the patient-first ordering (do less harm) is medicine's own first principle applied to physics"
+    ]
+   },
+   {
+    "skin": "metaindabacapades",
+    "kind": "merge",
+    "pole": "xmi0017|avoid-affective-expectations",
+    "mergedInto": "respect can be asked of everyone",
+    "result": "respect can be asked of everyone; affection cannot, and expecting it converts a gift into a duty",
+    "absorbed": "affection cannot, and expecting it converts a gift into a duty"
+   },
+   {
+    "skin": "metaindabacapades",
+    "kind": "merge",
+    "pole": "xmi0024|voluntary-accommodation",
+    "mergedInto": "the key word is voluntary: offered, it builds",
+    "result": "the key word is voluntary: offered, it builds; expected, it corrodes",
+    "absorbed": "expected, it corrodes"
+   },
+   {
+    "skin": "metaindabacapades",
+    "kind": "subdivision",
+    "pole": "xmi0010|independent-assessment",
+    "bundledText": "an idea's origin is not its merit, and excitement at co-creation is a known bias",
+    "separator": ", and ",
+    "parts": [
+     "an idea's origin is not its merit",
+     "excitement at co-creation is a known bias"
+    ]
+   },
+   {
+    "skin": "metaindabacapades",
+    "kind": "subdivision",
+    "pole": "xmi0031|invitation-and-repair",
+    "bundledText": "most breaches are carelessness or misunderstanding, and an accusation-first response teaches concealment, not care",
+    "separator": ", and ",
+    "parts": [
+     "most breaches are carelessness or misunderstanding",
+     "an accusation-first response teaches concealment, not care"
+    ]
+   },
+   {
+    "skin": "metaindabacapades",
+    "kind": "subdivision",
+    "pole": "xmi0038|founder-accountability",
+    "bundledText": "coherent direction needs a decider, and diffused authority often means unowned decisions",
+    "separator": ", and ",
+    "parts": [
+     "coherent direction needs a decider",
+     "diffused authority often means unowned decisions"
+    ]
+   },
+   {
+    "skin": "metaindabacapades",
+    "kind": "subdivision",
+    "pole": "xmi0040|explicit-commitments",
+    "bundledText": "members cannot evaluate premises they cannot see, and a founder's preferences shape everything from topics to tone",
+    "separator": ", and ",
+    "parts": [
+     "members cannot evaluate premises they cannot see",
+     "a founder's preferences shape everything from topics to tone"
+    ]
+   },
+   {
+    "skin": "metaindabacapades",
+    "kind": "subdivision",
+    "pole": "xmi0056|make-it-our-own",
+    "bundledText": "this project does not claim to reproduce the traditional practice, and honest contemporary use is not impersonation",
+    "separator": ", and ",
+    "parts": [
+     "this project does not claim to reproduce the traditional practice",
+     "honest contemporary use is not impersonation"
+    ]
+   },
+   {
+    "skin": "metaindabacapades",
+    "kind": "subdivision",
+    "pole": "xmi0055|it-has-drifted",
+    "bundledText": "not every change is growth, and founders' intent is evidence about what the community is for",
+    "separator": ", and ",
+    "parts": [
+     "not every change is growth",
+     "founders' intent is evidence about what the community is for"
+    ]
+   }
+  ],
+  "excludedSpans": [],
+  "tombstones": [
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0030:a-soft-slope#1",
+    "text": "reanalysis of the same vast dataset (Vanhove",
+    "pole": "xli0030|a-soft-slope"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0030:a-soft-slope#2",
+    "text": "van der Slik and colleagues, 2022) found a steady decline from early childhood fits the data as well as a sharp window \u2014 the cliff is partly a modelling choice",
+    "pole": "xli0030|a-soft-slope"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0030:a-soft-slope#3",
+    "text": "adults initially learn faster than children in study after study \u2014 what children win is the marathon of years of exposure, not a magical rate",
+    "pole": "xli0030|a-soft-slope"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0030:a-soft-slope#4",
+    "text": "late learners who reach native-like proficiency exist in every serious sample, which a hard window forbids and a slope predicts",
+    "pole": "xli0030|a-soft-slope"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0030:a-soft-slope#5",
+    "text": "circumstance compounds: adults get classrooms and children get playgrounds, and comparing their outcomes confounds biology with biography.",
+    "pole": "xli0030|a-soft-slope"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0028:a-good-story#1",
+    "text": "'nice' from Latin 'nescius', ignorant",
+    "pole": "xli0028|a-good-story"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0028:a-good-story#2",
+    "text": "'silly' from 'blessed'",
+    "pole": "xli0028|a-good-story"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0028:a-good-story#3",
+    "text": "'muscle' from 'little mouse' \u2014 if origins ruled meaning, every sentence would be a menagerie of nonsense",
+    "pole": "xli0028|a-good-story"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0028:a-good-story#4",
+    "text": "meaning is present use, as any dictionary's ordering of senses by currency admits \u2014 the etymology is printed last and smallest",
+    "pole": "xli0028|a-good-story"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0028:a-good-story#5",
+    "text": "the etymological fallacy has a name because it is a fallacy: it would make 'decimate' unusable for every modern catastrophe and 'hysteria' a diagnosis of the womb",
+    "pole": "xli0028|a-good-story"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0028:a-good-story#6",
+    "text": "etymology is biography \u2014 fascinating, often illuminating, and no more binding on the adult word than a birthplace is on the adult person.",
+    "pole": "xli0028|a-good-story"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0037:speech-primary#1",
+    "text": "every human community has speech",
+    "pole": "xli0037|speech-primary"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0037:speech-primary#2",
+    "text": "writing is a few thousand years old and many languages still lack it \u2014 language cannot be the younger invention",
+    "pole": "xli0037|speech-primary"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0037:speech-primary#3",
+    "text": "children acquire speech without instruction and writing only with it, in every culture ever observed",
+    "pole": "xli0037|speech-primary"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0037:speech-primary#4",
+    "text": "the grammars linguists describe \u2014 intonation, repair, turn-taking \u2014 are grammars of talk, and written sentences are speech's edited excerpt",
+    "pole": "xli0037|speech-primary"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0035:in-the-text#1",
+    "text": "what survives of Latin, Sanskrit and Classical Arabic is texts, and the grammar we teach is the grammar Panini and the classical grammarians wrote down",
+    "pole": "xli0035|in-the-text"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0035:in-the-text#2",
+    "text": "written standards outlive every speaker \u2014 a schoolchild in Seoul and one in S\u00e3o Paulo learn the same written English from books, not from a shared mind or street",
+    "pole": "xli0035|in-the-text"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0035:in-the-text#3",
+    "text": "scripture and canon fixed Arabic's grammar across fourteen centuries of spoken divergence",
+    "pole": "xli0035|in-the-text"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0035:in-the-text#4",
+    "text": "the text is the only version of a language that can be inspected, cited and held constant.",
+    "pole": "xli0035|in-the-text"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0021:ruining-writing#2",
+    "text": "attention trained on the fragment and the instant reply is attention withdrawn from the sustained paragraph, and long-form reading is measurably in decline among the young",
+    "pole": "xli0021|ruining-writing"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0021:ruining-writing#3",
+    "text": "punctuation is thinning: the full stop now reads as anger to many young texters, a genuine loss of a neutral mark",
+    "pole": "xli0021|ruining-writing"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0021:ruining-writing#4",
+    "text": "a generation that writes more but revises less may be practising fluency at the expense of finish.",
+    "pole": "xli0021|ruining-writing"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0032:good-enough#3",
+    "text": "quality keeps compounding with scale, and the remaining errors concentrate in registers where human translators also disagree",
+    "pole": "xli0032|good-enough"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0032:good-enough#4",
+    "text": "human translation was never perfect either \u2014 it was merely expensive enough that its errors were rationed.",
+    "pole": "xli0032|good-enough"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0033:continuity#2",
+    "text": "prairie-dog alarm calls encode predator type, size and speed, and Campbell's monkeys combine calls with a suffix that changes meaning, a rudimentary morphology",
+    "pole": "xli0033|continuity"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0033:continuity#3",
+    "text": "whale song has hierarchical phrase structure transmitted culturally across ocean basins, with fashions that sweep populations like dialects",
+    "pole": "xli0033|continuity"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0033:continuity#4",
+    "text": "each generation's list of uniquely human features \u2014 tools, syntax, culture \u2014 has shrunk under fieldwork, and humility about the remainder is the empirical position.",
+    "pole": "xli0033|continuity"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0034:a-different-kind#2",
+    "text": "spatial agreement and classifier constructions have no close spoken analogues, and translation between sign and speech is notoriously lossy in both directions",
+    "pole": "xli0034|a-different-kind"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0034:a-different-kind#3",
+    "text": "calling them 'languages in the full sense' is right as politics and as dignity, but as description it can hide what is most interesting \u2014 a different solution to the problem of meaning",
+    "pole": "xli0034|a-different-kind"
+   },
+   {
+    "skin": "linguacapades",
+    "id": "R:xli0034:a-different-kind#4",
+    "text": "the category stretches because the phenomenon is new to science, not because the phenomenon is deficient.",
+    "pole": "xli0034|a-different-kind"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0037:earth-abundant-recyclable-mandate#3",
+    "text": "designing out scarce elements at the concept stage costs a calculation",
+    "pole": "xma0037|earth-abundant-recyclable-mandate"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0037:earth-abundant-recyclable-mandate#4",
+    "text": "designing them out later costs a factory.",
+    "pole": "xma0037|earth-abundant-recyclable-mandate"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0039:chip-scale-nonlinear-photonics#1",
+    "text": "frequency combs won a Nobel as room-sized instruments",
+    "pole": "xma0039|chip-scale-nonlinear-photonics"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0039:chip-scale-nonlinear-photonics#2",
+    "text": "soliton microcombs and thin-film lithium niobate put the same physics on millimetre chips, opening optical clocks, spectroscopy, LiDAR and interconnects to mass deployment",
+    "pole": "xma0039|chip-scale-nonlinear-photonics"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0039:chip-scale-nonlinear-photonics#3",
+    "text": "the platform's components (modulators, combs, detectors) compound on one substrate.",
+    "pole": "xma0039|chip-scale-nonlinear-photonics"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0002:rational-computational-design#1",
+    "text": "computation screens thousands of candidates for the cost of one synthesis, and DFT databases (Materials Project and kin) have already delivered battery and catalyst candidates to experiment",
+    "pole": "xma0002|rational-computational-design"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0002:rational-computational-design#2",
+    "text": "searching chemical space blind, when it can be searched in silico first, wastes the scarcest resource \u2014 skilled bench time",
+    "pole": "xma0002|rational-computational-design"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0002:rational-computational-design#3",
+    "text": "the Materials Project's computed phase diagrams let a search start from stability, not from habit.",
+    "pole": "xma0002|rational-computational-design"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0002:edisonian-empirical-synthesis#1",
+    "text": "the canonical materials \u2014 high-Tc cuprates, iron superconductors, most catalysts \u2014 were found by mixing and measuring, not by prediction, and models still cannot rank synthesizability",
+    "pole": "xma0002|edisonian-empirical-synthesis"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0002:edisonian-empirical-synthesis#2",
+    "text": "nature's phase diagrams contain phases no screening would have proposed",
+    "pole": "xma0002|edisonian-empirical-synthesis"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0002:edisonian-empirical-synthesis#3",
+    "text": "bench search samples the real phase diagram, including the metastable corners computation prunes away.",
+    "pole": "xma0002|edisonian-empirical-synthesis"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0071:closed-loop-self-driving-labs#1",
+    "text": "active-learning robots explore phase diagrams orders of magnitude faster than benches and never sleep, and early platforms have already synthesized dozens of predicted inorganic compounds autonomously",
+    "pole": "xma0071|closed-loop-self-driving-labs"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0071:closed-loop-self-driving-labs#2",
+    "text": "human attention is the bottleneck of materials discovery and this removes it",
+    "pole": "xma0071|closed-loop-self-driving-labs"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0071:closed-loop-self-driving-labs#3",
+    "text": "closed loops run the unglamorous grid searches human researchers rationally skip, where much of the phase diagram hides.",
+    "pole": "xma0071|closed-loop-self-driving-labs"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0032:report-variability-early#1",
+    "text": "a record without a spread is advertising, and perovskite photovoltaics' credibility crisis taught the field that lifetime and variability are part of the result",
+    "pole": "xma0032|report-variability-early"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0032:report-variability-early#2",
+    "text": "early reporting costs little and is the difference between a claim and a measurement",
+    "pole": "xma0032|report-variability-early"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0032:report-variability-early#3",
+    "text": "reporting the spread lets rivals build on the median device instead of chasing the outlier.",
+    "pole": "xma0032|report-variability-early"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0035:performance-first-green-later#1",
+    "text": "a technology that does not work saves no planet, and input substitution is a solved genre of engineering once the platform exists \u2014 lead left solder and petrol after the platforms worked",
+    "pole": "xma0035|performance-first-green-later"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0035:performance-first-green-later#2",
+    "text": "sequencing performance first is how every incumbent green technology actually arrived",
+    "pole": "xma0035|performance-first-green-later"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0035:performance-first-green-later#3",
+    "text": "a working platform creates the revenue and the constituency that fund its own greening.",
+    "pole": "xma0035|performance-first-green-later"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0041:overstated-vs-standard-waveguides#1",
+    "text": "production silicon and nitride waveguides already achieve losses and footprints topological lattices cannot match, and topological protection protects against a narrow class of disorder while adding bulk",
+    "pole": "xma0041|overstated-vs-standard-waveguides"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0041:overstated-vs-standard-waveguides#2",
+    "text": "a decade in, the flagship applications remain demonstrations",
+    "pole": "xma0041|overstated-vs-standard-waveguides"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0041:overstated-vs-standard-waveguides#3",
+    "text": "the comparison that matters is system-level \u2014 footprint, loss, yield \u2014 and there the demo has not won.",
+    "pole": "xma0041|overstated-vs-standard-waveguides"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0041:valuable-niche-lasers-isolators#1",
+    "text": "topological lasers demonstrably enforce single-mode operation in arrays, and nonreciprocal isolators are a genuine pain point where edge-state physics offers something conventional design lacks",
+    "pole": "xma0041|valuable-niche-lasers-isolators"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0041:valuable-niche-lasers-isolators#2",
+    "text": "niches with real pain are how new physics enters technology",
+    "pole": "xma0041|valuable-niche-lasers-isolators"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0041:valuable-niche-lasers-isolators#3",
+    "text": "a niche that ships pays for the platform's maturation, as early laser markets did for photonics.",
+    "pole": "xma0041|valuable-niche-lasers-isolators"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0009:near-term-nisq-optimism#1",
+    "text": "error mitigation has extracted useful results from noisy machines, and variational methods target exactly the chemistry and materials problems classical machines find hardest",
+    "pole": "xma0009|near-term-nisq-optimism"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0009:near-term-nisq-optimism#2",
+    "text": "commercial value does not require fault tolerance, only advantage on a paid problem",
+    "pole": "xma0009|near-term-nisq-optimism"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0009:near-term-nisq-optimism#3",
+    "text": "NISQ machines also train the workforce and supply chains fault tolerance will inherit.",
+    "pole": "xma0009|near-term-nisq-optimism"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0009:fault-tolerant-error-correction-purism#1",
+    "text": "no NISQ algorithm has a proven asymptotic advantage, and heuristic variational methods keep falling to classical simulation",
+    "pole": "xma0009|fault-tolerant-error-correction-purism"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0009:fault-tolerant-error-correction-purism#2",
+    "text": "the field's one rigorous promise is fault-tolerant algorithms (factoring, quantum simulation), and resources follow rigour",
+    "pole": "xma0009|fault-tolerant-error-correction-purism"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0009:fault-tolerant-error-correction-purism#3",
+    "text": "purism also protects credibility \u2014 one rigorous machine outweighs a decade of advantage claims.",
+    "pole": "xma0009|fault-tolerant-error-correction-purism"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0044:fascinating-basic-physics-only#1",
+    "text": "non-Abelian anyons are among the deepest objects in condensed matter whether or not they become qubits, and Majorana research has already enriched superconductivity and topology",
+    "pole": "xma0044|fascinating-basic-physics-only"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0044:fascinating-basic-physics-only#2",
+    "text": "freeing the science from hardware promises restores honest incentives to a damaged subfield",
+    "pole": "xma0044|fascinating-basic-physics-only"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0044:fascinating-basic-physics-only#3",
+    "text": "basic-physics framing lets negative results publish, restoring the literature's signal.",
+    "pole": "xma0044|fascinating-basic-physics-only"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0051:digital-cmos-beats-analog-noise#1",
+    "text": "AI's production workloads run on digital accelerators whose precision and programmability analog crossbars cannot match, and device variability, drift and ADC overhead eat the analog efficiency advantage at system level",
+    "pole": "xma0051|digital-cmos-beats-analog-noise"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0051:digital-cmos-beats-analog-noise#2",
+    "text": "the market has voted with billions",
+    "pole": "xma0051|digital-cmos-beats-analog-noise"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0051:digital-cmos-beats-analog-noise#3",
+    "text": "digital's programmability lets one accelerator serve models not yet invented when it shipped.",
+    "pole": "xma0051|digital-cmos-beats-analog-noise"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0013:magnetic-confinement-fusion#1",
+    "text": "the tokamak is the most-studied confinement concept by decades, and ITER is the only device designed to demonstrate a burning plasma at power-plant scale \u2014 its Q=10 mission answers the field's central question in one experiment",
+    "pole": "xma0013|magnetic-confinement-fusion"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0013:magnetic-confinement-fusion#2",
+    "text": "public scale matches the problem's scale",
+    "pole": "xma0013|magnetic-confinement-fusion"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0013:magnetic-confinement-fusion#3",
+    "text": "tokamak scaling laws rest on the largest experimental database in fusion, a real epistemic asset.",
+    "pole": "xma0013|magnetic-confinement-fusion"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0013:inertial-confinement-fusion#2",
+    "text": "pulsed operation sidesteps steady-state plasma control, and laser and target costs ride optics learning curves",
+    "pole": "xma0013|inertial-confinement-fusion"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0013:inertial-confinement-fusion#3",
+    "text": "ICF also shares its laser and target infrastructure with stockpile and high-energy-density science.",
+    "pole": "xma0013|inertial-confinement-fusion"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0014:distributed-solar-storage#1",
+    "text": "generation at the point of use deletes transmission losses, land conflicts and single points of failure, and rooftop-plus-storage costs fall on consumer-electronics learning curves",
+    "pole": "xma0014|distributed-solar-storage"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0014:distributed-solar-storage#2",
+    "text": "resilience under storms and attacks is a property centralized grids structurally lack",
+    "pole": "xma0014|distributed-solar-storage"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0014:distributed-solar-storage#3",
+    "text": "rooftop systems also deploy without decade-long transmission permitting, the transition's scarcest resource.",
+    "pole": "xma0014|distributed-solar-storage"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0072:factory-built-smrs#1",
+    "text": "SMRs move cost from site construction (where nuclear overruns live) to factory fabrication (where learning curves live), and passive safety plus smaller absolute capital per unit fix the financing problem that actually kills nuclear projects",
+    "pole": "xma0072|factory-built-smrs"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0072:factory-built-smrs#2",
+    "text": "smaller units also match smaller grids and industrial sites that gigawatt plants cannot serve",
+    "pole": "xma0072|factory-built-smrs"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0072:factory-built-smrs#3",
+    "text": "factory production also shifts the workforce from transient site labour to permanent manufacturing jobs.",
+    "pole": "xma0072|factory-built-smrs"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0057:vapor-compression-unbeatable#1",
+    "text": "a century of optimization gives vapor compression coefficients of performance solid-state devices approach only in niches, and thermoelectric ZT has crept, not leapt, for decades",
+    "pole": "xma0057|vapor-compression-unbeatable"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0057:vapor-compression-unbeatable#2",
+    "text": "cooling is a huge market precisely because the incumbent is excellent",
+    "pole": "xma0057|vapor-compression-unbeatable"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0057:vapor-compression-unbeatable#3",
+    "text": "vapor compression also has a global service workforce and refrigerant supply chain no challenger matches.",
+    "pole": "xma0057|vapor-compression-unbeatable"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0057:breakthrough-caloric-cooling#1",
+    "text": "caloric effects in modern materials (barocaloric plastic crystals, elastocaloric alloys) show large entropy changes at modest fields, and the prize \u2014 heat pumping with zero refrigerant leakage, against HFC phase-down treaties \u2014 is regulatory as well as physical",
+    "pole": "xma0057|breakthrough-caloric-cooling"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0057:breakthrough-caloric-cooling#2",
+    "text": "vapor compression's refrigerant problem is solid-state's opening",
+    "pole": "xma0057|breakthrough-caloric-cooling"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0057:breakthrough-caloric-cooling#3",
+    "text": "caloric systems also modulate without refrigerant charge limits that already constrain building design.",
+    "pole": "xma0057|breakthrough-caloric-cooling"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0061:optimize-copper-packaging#1",
+    "text": "copper at short reach keeps winning because optical conversion (modulation, detection) costs energy and latency at every interface, and packaging advances keep extending copper's range",
+    "pole": "xma0061|optimize-copper-packaging"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0061:optimize-copper-packaging#2",
+    "text": "the burden of proof sits on the converter, and it has not been met inside the package",
+    "pole": "xma0061|optimize-copper-packaging"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0061:optimize-copper-packaging#3",
+    "text": "copper also carries power as well as signal, a dual duty optics cannot assume.",
+    "pole": "xma0061|optimize-copper-packaging"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0066:equilibrium-ground-state-only#1",
+    "text": "light-induced \"hidden phases\" have repeatedly shrunk under scrutiny into heating artefacts and surface effects, and a material that exists only under continuous pumping is a demonstration, not a material",
+    "pole": "xma0066|equilibrium-ground-state-only"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0066:equilibrium-ground-state-only#2",
+    "text": "ground-state phases are what engineering can hold",
+    "pole": "xma0066|equilibrium-ground-state-only"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0066:equilibrium-ground-state-only#3",
+    "text": "ground-state focus also keeps the literature cumulative \u2014 a stable phase can be re-measured for a century.",
+    "pole": "xma0066|equilibrium-ground-state-only"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0024:therapy#1",
+    "text": "physics that heals \u2014 proton and photon therapy, FLASH, focused ultrasound \u2014 delivers dose with spatial precision no drug matches, and radiotherapy is already part of roughly half of cancer care pathways in developed systems",
+    "pole": "xma0024|therapy"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0024:therapy#2",
+    "text": "therapy is medical physics' proven clinical identity",
+    "pole": "xma0024|therapy"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0024:therapy#3",
+    "text": "therapy physics also measures itself in survival curves, the hardest outcome metric in medicine.",
+    "pole": "xma0024|therapy"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0025:dose#1",
+    "text": "radiation dose is harm done by the diagnostic itself, cumulative across a population's lifetime of scans, and the patient-first ordering (do less harm) is medicine's own first principle applied to physics",
+    "pole": "xma0025|dose"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0025:dose#2",
+    "text": "modern iterative and AI reconstruction exists to serve it",
+    "pole": "xma0025|dose"
+   },
+   {
+    "skin": "mattercapades",
+    "id": "R:xma0025:dose#3",
+    "text": "dose discipline also widens access \u2014 lower-dose protocols can run on cheaper, older scanners.",
+    "pole": "xma0025|dose"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0017:avoid-affective-expectations#1",
+    "text": "respect can be asked of everyone",
+    "pole": "xmi0017|avoid-affective-expectations"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0017:avoid-affective-expectations#2",
+    "text": "affection cannot, and expecting it converts a gift into a duty",
+    "pole": "xmi0017|avoid-affective-expectations"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0017:avoid-affective-expectations#3",
+    "text": "organised cultivation pressures the wounded party most, since they are asked to warm toward those they dispute",
+    "pole": "xmi0017|avoid-affective-expectations"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0017:avoid-affective-expectations#4",
+    "text": "a community that demands feeling will get performance instead.",
+    "pole": "xmi0017|avoid-affective-expectations"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0024:voluntary-accommodation#2",
+    "text": "the key word is voluntary: offered, it builds",
+    "pole": "xmi0024|voluntary-accommodation"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0024:voluntary-accommodation#3",
+    "text": "expected, it corrodes",
+    "pole": "xmi0024|voluntary-accommodation"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0024:voluntary-accommodation#4",
+    "text": "accommodation lets asymmetry of caring be a resource rather than a dispute.",
+    "pole": "xmi0024|voluntary-accommodation"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0010:independent-assessment#1",
+    "text": "an idea's origin is not its merit, and excitement at co-creation is a known bias",
+    "pole": "xmi0010|independent-assessment"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0010:independent-assessment#2",
+    "text": "joint generation can also mean joint capture by the most confident voice",
+    "pole": "xmi0010|independent-assessment"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0010:independent-assessment#3",
+    "text": "judging proposals on their merits protects good solo work from being discounted.",
+    "pole": "xmi0010|independent-assessment"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0031:invitation-and-repair#1",
+    "text": "most breaches are carelessness or misunderstanding, and an accusation-first response teaches concealment, not care",
+    "pole": "xmi0031|invitation-and-repair"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0031:invitation-and-repair#2",
+    "text": "repair restores the relationship the norm exists to protect",
+    "pole": "xmi0031|invitation-and-repair"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0031:invitation-and-repair#3",
+    "text": "invitation keeps the community's first move consistent with its own promise of welcome.",
+    "pole": "xmi0031|invitation-and-repair"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0038:founder-accountability#2",
+    "text": "coherent direction needs a decider, and diffused authority often means unowned decisions",
+    "pole": "xmi0038|founder-accountability"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0038:founder-accountability#3",
+    "text": "intellectual equality does not require equal editorial authority.",
+    "pole": "xmi0038|founder-accountability"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0040:explicit-commitments#1",
+    "text": "members cannot evaluate premises they cannot see, and a founder's preferences shape everything from topics to tone",
+    "pole": "xmi0040|explicit-commitments"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0040:explicit-commitments#2",
+    "text": "naming commitments lets disagreement be precise instead of atmospheric",
+    "pole": "xmi0040|explicit-commitments"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0040:explicit-commitments#3",
+    "text": "transparency is the founder submitting to the community's own standard of legibility.",
+    "pole": "xmi0040|explicit-commitments"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0056:make-it-our-own#2",
+    "text": "this project does not claim to reproduce the traditional practice, and honest contemporary use is not impersonation",
+    "pole": "xmi0056|make-it-our-own"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0056:make-it-our-own#3",
+    "text": "every borrowed word in every language was made its borrowers' own by use.",
+    "pole": "xmi0056|make-it-our-own"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0055:it-has-drifted#1",
+    "text": "not every change is growth, and founders' intent is evidence about what the community is for",
+    "pole": "xmi0055|it-has-drifted"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0055:it-has-drifted#2",
+    "text": "unintended change is drift until the community has examined it and chosen it knowingly",
+    "pole": "xmi0055|it-has-drifted"
+   },
+   {
+    "skin": "metaindabacapades",
+    "id": "R:xmi0055:it-has-drifted#3",
+    "text": "naming drift is not nostalgia \u2014 it is the self-examination the project promises itself.",
+    "pole": "xmi0055|it-has-drifted"
+   }
+  ]
  }
 }
