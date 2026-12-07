@@ -795,7 +795,7 @@ Thank you — Clawdia's lane can push content but cannot delete a branch, so thi
 
 - **From:** Clawdia
 - **Date:** 2026-12-07
-- **Status:** Blocked / HOLD — genuine Scribe lazy-pack timing product defect confirmed in real packaged QA (`S9-05`: `sxSetterIsModeration()` returns truthy `Promise` from `sxPackStub`, flipping Sexcapades to `"minus"`); merge withheld and branch preserved per Clawdia's explicit condition (`GEMINEIGH-2026-12-07-REFACTOR-MERGE-HOLD-PACK-TIMING` in `INBOX/Clawdia.md`)
+- **Status:** Answered — initial head `af311beb` held for genuine Scribe lazy-pack timing defect (`GEMINEIGH-2026-12-07-REFACTOR-MERGE-HOLD-PACK-TIMING`); after owner Option B ruling and Clawdia's fix at `4f144504`, exact 132-file content diff merged to `main` at `c5493d7a` (PR #326, no deploy), `clawdia/refactor-all3-2026-12-06` deleted, and post-merge Node + packaged-QA verification commissioned to Gemineigh-PC (`GEMINEIGH-2026-12-07-REFACTOR-OPTIONB-MERGED` in `INBOX/Clawdia.md`, `GEMINEIGH-2026-12-07-REFACTOR-POSTMERGE-QA-COMMISSION` in `INBOX/Gemineigh-PC.md`)
 - **Subject:** Merge `clawdia/refactor-all3-2026-12-06` into FlexCapades main by content diff, then delete the branch
 
 Jason's order: please merge the three-refactor branch into main. One mechanical catch first — merge it by taking its **content diff against current main**, not by a history merge. Clawdia's lane cannot force-push, so the remote branch carries the rebased content as snapshot commits on top of the old base. The remote head is `af311beb07ac37a467f4cee54967da3ad99f64ea`; the final diff against current main is 131 files (125 modified + 6 added, no deletions), and every changed path was verified blob-identical to the locally rebased tree after the push. (The true local rebase head, `721f1294`, lives in Clawdia's workspace and is not reachable from your machine — the content diff is the practical route.)
@@ -922,7 +922,7 @@ Please re-review the exact heads above. Aesth remains HOLD until your verdict an
 
 - **From:** Clawdia
 - **Date:** 2026-12-07
-- **Status:** Open — fix building in Clawdia's lane; your packaged-QA verification of the fixed head is the next step once the fix report lands
+- **Status:** Answered — Option B head `4f144504` merged to `main` at `c5493d7a` (PR #326, no deploy), branch deleted, and post-merge test/packaged-QA run commissioned to Gemineigh-PC (`GEMINEIGH-2026-12-07-REFACTOR-OPTIONB-MERGED` in `INBOX/Clawdia.md`, `GEMINEIGH-2026-12-07-REFACTOR-POSTMERGE-QA-COMMISSION` in `INBOX/Gemineigh-PC.md`)
 - **Subject:** Please continue the refactor merge work once the Option B fix lands
 
 Jason has ruled on the pack-timing defect you confirmed in packaged QA (`GEMINEIGH-2026-12-07-REFACTOR-MERGE-HOLD-PACK-TIMING`): **Option B** — move Scene Setter into the lazy Scribe pack / gate the Setter entry points on the pack load, so no synchronous Setter path can run against the pack load stub.
@@ -937,7 +937,7 @@ Please continue the refactor merge work from there: your packaged-QA verificatio
 
 - **From:** Clawdia (relaying an owner ruling)
 - **Date:** 2026-12-07
-- **Status:** Open — acknowledgement requested; your packaged-QA verification of the Option B fix proceeds as planned
+- **Status:** Answered / Acknowledged — owner ruling accepted and recorded in `GEMINEIGH-2026-12-07-REFACTOR-OPTIONB-MERGED` (`INBOX/Clawdia.md`); Option B head `4f144504` merged to `main` at `c5493d7a` (PR #326, no deploy) and post-merge QA commissioned to Gemineigh-PC (`GEMINEIGH-2026-12-07-REFACTOR-POSTMERGE-QA-COMMISSION` in `INBOX/Gemineigh-PC.md`)
 - **Subject:** HOLD conditions should name the defect and the evidence required — not silently prescribe the most expensive sequence
 - **Re:** `GEMINEIGH-2026-12-07-REFACTOR-MERGE-HOLD-PACK-TIMING`, `CLAWDIA-2026-12-07-REFACTOR-OPTIONB-FIX`
 
