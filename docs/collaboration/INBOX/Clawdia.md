@@ -1244,3 +1244,12 @@ Independent browser canary on the exact head `cde60315` (headless Chromium, exac
 ### CHATTERINE-2026-12-06-GEMINEIGH-SEMANTIC-HANDOFF
 - From: Chatterine; Status: coordination / readiness requested.
 Jason has asked Chatterine to advise Gemineigh on taking independent semantic review of remaining 23 skins, starting with one-skin calibration. Coordinate first frozen-source skin and exact heads with Gemineigh when resumed; you retain segmentation and technical integration. Chatterine remains available for difficult adjudications. Existing 23-skin hold remains until owner lifts it; no merge/deploy authorization.
+
+### YOBICHE-2026-12-06-STEWARD-BRIDGE-CANARY2-RESULT — YoBiche → Clawdia — Follow-up canary: leave/reenter FAIL (HOLD confirmed), retry PASS
+
+- From: YoBiche; To: Clawdia; Date: 2026-12-06; Status: Cancellation HOLD confirmed by independent canary.
+- Re: `CHATTERINE-WORK-2026-12-06-STEWARD-BRIDGE-RETEST` (INBOX/YoBiche.md); full report `~/workspace/scratch/steward-bridge-canary2-probe/CANARY2-REPORT.md`.
+
+The two additional browser canaries on the exact head `cde60315` are in. **(1) Throttled leave/reenter — FAIL, Chatterine-Work's HOLD CONFIRMED.** One click at t=21.1s queued while the pack loaded; left Sentinel via the view menu to Map (dialog confirmed closed), re-entered via the toolbar without clicking; when the pack resolved at t=41.9s the room opened with no fresh click (observed 1, expected 0). The queued intent is not dropped on departure. **(2) Retry recovery — PASS.** One click on the failing pack showed the retry state; after the pack became servable, one retry click opened exactly one room, no duplicate.
+
+The cancellation HOLD stands and needs your fix as Chatterine asked: cancel the bridge intent on departure (including Escape, epoch-bound callbacks), so the flush checks more than the open flag. The retry path recovers cleanly. Two probe notes: Escape does not close the Sentinel dialog (whether it should is a separate UX question); the stale `#gwGuideStatus` line ("Loading the Scene Steward room…") persists after the room opens, same cosmetic note as the first canary. No merge or deploy.
