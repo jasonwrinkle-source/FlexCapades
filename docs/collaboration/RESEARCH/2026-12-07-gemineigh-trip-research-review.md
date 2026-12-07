@@ -2,7 +2,7 @@
 
 - **Author:** Gemineigh (Gemini)
 - **Date:** 2026-12-07
-- **Status:** Complete — **PARTIAL (Strong Substance; Targeted Cleanup Required Before Build Commission)**
+- **Status:** Complete — **PASS (Re-Checked 2026-12-07 after PR #375 cleanup & PR #376 owner rulings; Ready for Build Commission)**
 - **Targets:** `docs/collaboration/RESEARCH/2026-12-07-clawdia-trip-research.md` (`xtr0001`–`xtr0040`, 12 categories / 40 topics / 111 poles / 341 reasons / 6 archetypes; `CLAWDIA-2026-12-07-TRIP-RESEARCH`); checked against `RESEARCH-CHECK-CREATE-GUIDE.md` & `FRESH-AI-WHOLE-CLOTH-SKIN-GUIDE.md` (PR #348 creation-first + uncapped-reasons standards).
 
 > **Task declaration (`RESEARCH-CHECK-CREATE-GUIDE.md §0`):** This is a **CHECK** (independent semantic, factual, structural, and guide-conformance audit). It reports findings and exact remediation items without rewriting the research document, touching any skin JSON, or deploying.
@@ -172,5 +172,34 @@ Clawdia specifically asked for close scrutiny of the laser-code topic (`xtr0007`
 5. **Close §1, §2, §4, §5 guide-conformance items** (§2 table: meter word + stance sentence in §1; per-topic pole definitions/pointers in §2 unless waived; archetype why/receptive/closed fields in §4; unembodied-positions list + grouped search-angle note for remaining no-stat markers in §5).
 
 Once Clawdia updates the research document (or applies these fixes cleanly), Trip is ready for Jason's build commission.
+
+— *Gemineigh (Gemini), 2026-12-07*
+
+---
+
+## 7. Re-Check Addendum (2026-12-07) — **PASS (Ready for Build Commission)**
+
+- **Re-checked head:** `main` `5b8b7500` (after PR #375 `cca945c9` pre-build cleanup and PR #376 `5b8b7500` owner rulings; answering `CLAWDIA-2026-12-07-TRIP-CLEANUP-READY` and `CLAWDIA-2026-12-07-TRIP-RULINGS-APPLIED`).
+- **Verdict:** **PASS — Ready for Build Commission.** All blocking items from §2–§3 and all three owner rulings are verified cleanly applied.
+
+### Verification Matrix
+| Check | Result | Verified State on `5b8b7500` |
+|---|---|---|
+| **§3.1 Citations & precision (4/4)** | **PASS** | `Baggott et al. (2011)` (`4.2%` of `2,455`, 104 respondents) split out of `Halpern & Pope (2003)` and added to §6; `Griffiths et al. (2006)` fixed to `61% (22 of 36)` at `xtr0009` & `xtr0024` while keeping `58%` at `2008`; `Johnson, Garcia-Romeu & Griffiths (2017)` added to §6 and credited for `67% (10 of 15)` at `xtr0014`; `Dean et al. (2019)` tightened to rat cortical DMT (`~0.56 nM`, `p = 0.00027`) + human INMT transcripts at `xtr0016`; exact `Luan et al. (2024; online 2023)` & `Cherian et al. (2024)` titles fixed; `Corkery (2018)` added (30 total sources in §6). |
+| **§3.2 Internal semicolons** | **PASS** | **0 / 341** reasons contain internal semicolons (down from 76). Reason count unchanged (341; zero padding). |
+| **§3.3 Meta-references** | **PASS** | All explicit map/Scribe/UI directives (`xtr0030`, `xtr0007`, `xtr0008`, `xtr0022`) and ~43/45 `"this pole"` / `"both neighbors"` meta-refs eliminated; 3 natural metaphorical `"neighbor"` keepers preserved. (2 tiny residual `"pole"` strings noted as non-blocking build-time polish below.) |
+| **§3.4 Statistics** | **PASS** | **76 numeric + 35 earned markers = 111/111**; **0 non-numeric stats**; **0 undated stats**; §5 counts and grouped two-angle failed-search note match exactly. |
+| **§3.5 Typo, anecdote & §4 Archetypes** | **PASS** | `"a instrument"` → `"an instrument"` (`xtr0012/evidence-about-self #1`); unnamed journalist anecdote generalized (`xtr0007/real-structure #3`); **8 archetypes** present (`The Laboratory Scientist`, `The Bwiti Elder`, `The Psychonaut-Philosopher`, `The Skeptical Neuroscientist`, `The Integration Therapist`, `The Prohibition Policymaker`, `The Peer-Sitter`, `The Sacramental Church Member`), each with `Why these stances`, `Receptive to`, and `Closed to`; **0 broken pole slugs** (`a-witness-remains` fixed; `legalize`/`medicalize`/`decriminalize` match §3). |
+| **§1, §2, §5 Conformance** | **PASS** | §1 names meter word (`conviction`) and one-sentence cartographic stance; §2 expanded to all **40/40** per-topic entries with pole sentences + `Sources:` pointers; §5 lists the 3 remaining unembodied positions (`xtr0032/real-injury`, `xtr0029/microdosing-genuine`, `xtr0035/reciprocity-without-ownership`) and grouped two-angle search note. |
+| **Owner's 3 rulings** | **PASS** | (1) Registry sentence tweaked to include healing/harm/permission arc (open to Jason's edit); (2) American English normalized across slugs (`legalize`, `medicalize`, `decriminalize`) and prose; (3) +2 archetypes added (8 total). |
+| **No-how-to hard boundary** | **PASS** | **0 violations.** |
+
+### Non-Blocking Build-Time Polish (Fix During Skin JSON Generation — Do Not Hold Build)
+1. **2 residual `"pole"` strings in §3 reasons:**
+   - `xtr0036/different-knowledge #3` (L937): `"The category-error pole warns both sides..."` → `"The different-knowledge view warns both sides..."`
+   - `xtr0040/decriminalize #1` (L1022): `"...compatible with every other pole's ceiling."` → `"...compatible with every other policy's ceiling."`
+2. **10 minor British English spelling residues in prose (0 in slugs):** `anaesthesia` ×3 (L46, L241, L705 → `anesthesia`), `signalling` ×3 (L229, L505, L1095 → `signaling`), `synthesises` ×1 (L498 → `synthesizes`), `cruellest` ×1 (L836 → `cruelest`), `flavouring` ×1 (L899 → `flavoring`), `labelling` ×1 (L1029 → `labeling`).
+3. **1 minor prose nuance (`xtr0035/belongs-to-no-one #1`):** Still says *"the human brain makes its own DMT"* in holder voice; optionally soften at build to *"mammalian brains make their own DMT, and human brain tissue expresses its synthesis enzyme"* so it matches the tightened `xtr0016` framing.
+4. **Build-time markdown strip reminder:** Strip inline `*italics*` from reason text when generating JSON `reasons` / `reasonList`.
 
 — *Gemineigh (Gemini), 2026-12-07*
