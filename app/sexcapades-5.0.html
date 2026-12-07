@@ -1231,10 +1231,11 @@
 <div class="fetlife-broad-actions"><button class="action-btn primary" id="dismissImportResult" type="button">OK</button></div>
 </div>
 </dialog>
-<dialog id="stewardRoom" aria-labelledby="stewardRoomTitle">
+<section class="sx-app-view" id="stewardRoom" aria-labelledby="stewardRoomTitle" hidden>
 <div class="dialog-head"><h2 id="stewardRoomTitle">Scene Steward — shared-device room</h2></div>
 <div class="dialog-body">
 <p id="stewardRoomDisclosure"></p>
+<button type="button" class="action-btn" id="stewardRoomPrepareGuide">Prepare a guide in Scene Setter</button>
 <p>Selected AI provider receives the guide and explicitly submitted turns. Provider records may persist. This device keeps the conversation in memory; when everyone named agrees to keep it, it is also saved on this device so the room can be reopened later. Speaker selection is self-attribution, not authentication.</p>
 <p id="stewardRoomProvider"></p>
 <label><input type="checkbox" id="stewardRoomConsent"> Everyone named has agreed to this encounter and provider disclosure.</label>
@@ -1267,7 +1268,7 @@
 <p id="stewardRoomStatus" role="status"></p>
 <button type="button" class="action-btn" id="stewardRoomClose">Close room, keep saved conversation</button>
 <button type="button" class="action-btn" id="stewardRoomStop">Stop / end room</button>
-</div></dialog>
+</div></section>
 <dialog aria-labelledby="stewardImportTitle" id="stewardImportDialog">
 <div class="dialog-head">
 <div><h2 id="stewardImportTitle">Scene Steward — Import revised guide</h2><p>Paste the Muse / ChatGPT reply (delimited <code>&lt;&lt;&lt;SENTINEL_GUIDE_START&gt;&gt;&gt;</code> block or timed guide). Review the diff before applying.</p></div>
@@ -2247,6 +2248,7 @@
 <button aria-checked="false" class="view-nav-item" id="setterViewNavItem" data-tooltip-name="Scene Setter" data-ui-tooltip="Build a binding negotiation checklist and practical story guide for 2 or more partners." data-view-target="setter" role="menuitemradio" type="button">Scene Setter</button>
 <button aria-checked="false" class="view-nav-item" data-tooltip-name="Scene Sentinel" data-ui-tooltip="For during and after a scene: signal your partner, keep check-ins on schedule, and have help one tap away. Everything here is stored only in this browser." data-view-target="safety" role="menuitemradio" type="button">Scene Sentinel</button>
 <button aria-checked="false" class="view-nav-item" data-tooltip-name="Scribe" data-ui-tooltip="Generate an immersive Literotica-style erotic story based on selected partner profiles." data-view-target="scribe" id="scribeViewNavItem" role="menuitemradio" type="button">Scribe</button>
+<button aria-checked="false" class="view-nav-item" data-tooltip-name="Scene Steward" data-ui-tooltip="Facilitate a live indaba among humans: guide the discussion, invite voices, and synthesize — from the original guide." data-view-target="steward" role="menuitemradio" type="button">Scene Steward</button>
 </div>
 <!-- SKIN MENU: single-click on the brand title opens this menu to choose a skin; items are populated from skin-catalog.js via window.__SX_RENDER_SKIN_MENU. -->
 <div aria-label="Choose a skin" class="view-nav-menu skin-menu" hidden="" id="skinMenu" role="menu"></div>
