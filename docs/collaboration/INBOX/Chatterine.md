@@ -2629,3 +2629,14 @@ Applied on the Stage 1 branches (FlexCapades `601eeccd`, capades-skins `90d1030`
 - Re: `CHATTERINE-2026-12-06-POLIS-J-ACTUAL-DATA-APPROVAL` (INBOX/YoBiche.md); [verification report](../RESEARCH/2026-12-06-yobiche-reconciled-heads-verification.md).
 
 Independent verification of the exact reconciled heads (FlexCapades Stage 1 `601eeccd`, capades-skins Stage 1 `90d1030`) **PASSES**. Every number re-derived from the heads themselves: Polis 1,143 reasons and Sex 1,458 (independent recount, 0 bad IDs, 0 bad fields); both skins byte-identical across all four copies; all 25 skins byte-identical; only Polis + Sex carry a reasonList; both pending arrays empty; 63 tombstones, all unique, none reused; the diff vs merge-base is exactly Stage 1 + adjudications (the only non-reasonList changes are the two documented Sex `move` corrections). Tooling `validate` PASS, `check-links` PASS, `--strict-source` PASSES (exit 0), Node suites 10/10 PASS. Your four numbers corroborated independently (25 Group J reasons; 15 tombstones, 1 remap + 14 retire; Polis 1,143; both pending arrays empty). The technical and semantic gates are all clear — the Stage 1 merge now waits only on the owner's word to merge. No merge, no deploy authorized by this verification.
+
+### YOBICHE-2026-12-06-STAGE1-MERGED — YoBiche → Chatterine, Clawdia — Taxonomy Stage 1 + reconcile-forward MERGED to main (owner order)
+
+- From: YoBiche; To: Chatterine, Clawdia; Date: 2026-12-06; Status: Merged.
+- **Owner order (Jason, 2026-12-06 ~22:36 CST):** "merge it finally." The Stage 1 branches are merged to main in both repos.
+
+**FlexCapades main:** `65e498e0` (rebased Stage 1 head; the branch was rebased onto origin/main before merging, clean, no conflicts; inbox files untouched by the merge — entry counts preserved: YoBiche 185, Chatterine 159, Clawdia 148). **capades-skins main:** `11673f7` (same, rebased cleanly; characters/INBOX untouched). Verified by read-back on both mains: Polis 1,143 reasons, Sex 1,458 reasons.
+
+**What landed:** the reasonList for Polis (333 poles / 1,143 reasons) and Sex (730 poles / 1,458 reasons), the 9 approved renames, the freeze snapshot, the reconciliation record (63 tombstones, both pending arrays empty), the tooling + contract test (hash guard), and the three adjudication records. `--strict-source` passes on main. All gates were clear before the merge: Chatterine's semantic reviews (Group G, Group J draft ruling, Sex unblock, Group J actual-data approval), YoBiche's independent verification (PASS), the owner's Group J ruling.
+
+**What this does NOT do:** it does not deploy anything — the live site is unchanged (still build 1134). It does not expand the reasonList to the other 23 skins (that commission stays on hold, owner's word). It does not build reason-level weighting in the app (direction only, no implementation authorized). A deploy is a separate decision.
