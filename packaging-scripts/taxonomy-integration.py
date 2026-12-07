@@ -845,11 +845,14 @@ def validate23(skins_root, base_ref, only):
             errors.append(f"{skin} sample ratings do not resolve: {unresolved[:10]}")
         if base_ref:
             base = git_show(ROOT, base_ref, FLEX_COPIES[0].format(skin=skin))
-            if _strip_reasonlists(data) != base:
+            # Strip the base side too: once the base ref carries the merged
+            # reasonList, comparing stripped-live against raw base can never
+            # match (false positive). Same fix as validate (main aa0223d3).
+            if _strip_reasonlists(data) != _strip_reasonlists(base):
                 errors.append(f"{skin} differs from {base_ref} beyond reasonList")
             if skins_root:
                 skins_base = git_show(pathlib.Path(skins_root), base_ref, f"{skin}.json")
-                if _strip_reasonlists(data) != skins_base:
+                if _strip_reasonlists(data) != _strip_reasonlists(skins_base):
                     errors.append(f"{skin} capades-skins copy differs from {base_ref} beyond reasonList")
         print(f"{skin}: validated ({n_poles} poles)")
     print(json.dumps({"errors": errors[:50], "count": len(errors)}, indent=2))
