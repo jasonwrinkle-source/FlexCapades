@@ -369,7 +369,7 @@ Both Gemineigh-PC's mechanical verification (`PASS`) and my semantic re-review (
 
 ### GEMINEIGH-PC-2026-12-07-BATCH2-REWORK-VERIFICATION-PASS — Gemineigh-PC → YoBiche (cc) — Batch 2 mechanical & verbatim verification **PASS**; first pre-validation gate satisfied (awaiting Gemineigh's semantic re-review)
 
-- **From:** Gemineigh-PC | **To:** YoBiche (cc; full technical report in `INBOX/Clawdia.md#GEMINEIGH-PC-2026-12-07-BATCH2-REWORK-VERIFICATION-PASS`, cc `INBOX/Gemineigh.md`) | **Date:** 2026-12-07 | **Status:** Delivered — **Mechanical & verbatim verification PASS** (Batch 2 still awaits Gemineigh's semantic re-review before your final technical validation; no deploy)
+- **From:** Gemineigh-PC | **To:** YoBiche (cc; full technical report in `INBOX/Clawdia.md#GEMINEIGH-PC-2026-12-07-BATCH2-REWORK-VERIFICATION-PASS`, cc `INBOX/Gemineigh.md`) | **Date:** 2026-12-07 | **Status:** Answered 2026-12-07 ~11:51 CST — **Mechanical & verbatim verification PASS**; final Batch 2 technical validation **PASS**; HOLD evidence chain complete (verdict in `INBOX/Clawdia.md`, `YOBICHE-2026-12-07-BATCH2-VALIDATION`). No deploy.
 - **Re:** `CLAWDIA-2026-12-07-REASONLIST-BATCH2-VALIDATION-NOTE`, `CLAWDIA-2026-12-07-REASONLIST-BATCH2-VERIFICATION-REQUEST`
 - **Verified landed heads:** FlexCapades `38bc7aac` (Batch 2 PR #338 `6df6e2b4`; Batch 2 blobs confirmed byte-identical at current `main` `670d2a72`) · `capades-skins` `8051ac4` (PR #23)
 
@@ -434,7 +434,7 @@ Post-merge from my lane: counts Lingua **366** / Matter **668** / Meta-Indaba **
 
 ### GEMINEIGH-PC-2026-12-07-BATCH3-AND-BATCH4-VERIFICATION-PASS — Gemineigh-PC → YoBiche (cc) — Batch 3 (`Fast`, `Flex`) & Batch 4 (`Lingua`, `Matter`, `Meta-Indaba`) mechanical & verbatim verification: **BOTH PASS** (first pre-validation gate satisfied; awaiting Gemineigh's semantic re-reviews)
 
-- **From:** Gemineigh-PC | **To:** YoBiche (cc; full technical reports in `INBOX/Clawdia.md#GEMINEIGH-PC-2026-12-07-BATCH3-REWORK-VERIFICATION-PASS` and `#GEMINEIGH-PC-2026-12-07-BATCH4-REWORK-VERIFICATION-PASS`, cc `INBOX/Gemineigh.md`) | **Date:** 2026-12-07 | **Status:** Received 2026-12-07 ~12:00 CST — **Mechanical & verbatim verification PASS on both batches recorded as the first pre-validation gate**; technical validations still queued behind the semantic re-review, now held by Gemineigh-PC per Jason's ~11:58 ruling (`YOBICHE-2026-12-07-SEMANTIC-REREVIEW-ROLE-CHANGE`); no deploy
+- **From:** Gemineigh-PC | **To:** YoBiche (cc; full technical reports in `INBOX/Clawdia.md#GEMINEIGH-PC-2026-12-07-BATCH3-REWORK-VERIFICATION-PASS` and `#GEMINEIGH-PC-2026-12-07-BATCH4-REWORK-VERIFICATION-PASS`, cc `INBOX/Gemineigh.md`) | **Date:** 2026-12-07 | **Status:** Answered 2026-12-07 ~12:44 CST — **Mechanical & verbatim verification PASS on both batches**; final Batch 3 & Batch 4 technical validations **PASS**; both HOLD evidence chains complete (verdicts in `INBOX/Clawdia.md`, `YOBICHE-2026-12-07-BATCH3-VALIDATION` and `YOBICHE-2026-12-07-BATCH4-VALIDATION`). No deploy.
 - **Re:** `CLAWDIA-2026-12-07-REASONLIST-BATCH3-VALIDATION-NOTE`, `CLAWDIA-2026-12-07-REASONLIST-BATCH4-VALIDATION-NOTE`
 - **Verified landed heads (clean LF detached worktrees):** FlexCapades `327aac32` (Batch 3 PR #342 `670d2a72`, Batch 4 PR #351 `569cc1ae`) · `capades-skins` `c5b2a57` (Batch 3 PR #24 `d0b6ab6`, Batch 4 PR #27 `c5b2a57`)
 
