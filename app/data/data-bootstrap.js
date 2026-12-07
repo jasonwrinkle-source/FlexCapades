@@ -4077,6 +4077,7 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             get sxProfileNames() { return sxProfileNames; }, set sxProfileNames(v) { sxProfileNames = v; },
             get sxProfileNotes() { return sxProfileNotes; }, set sxProfileNotes(v) { sxProfileNotes = v; },
             get sxIsNoteShared() { return sxIsNoteShared; }, set sxIsNoteShared(v) { sxIsNoteShared = v; },
+            get sxGetReasonWeights() { return sxGetReasonWeights; }, set sxGetReasonWeights(v) { sxGetReasonWeights = v; },
             get sxTouchProfile() { return sxTouchProfile; }, set sxTouchProfile(v) { sxTouchProfile = v; },
             get sxClearProfileDirty() { return sxClearProfileDirty; }, set sxClearProfileDirty(v) { sxClearProfileDirty = v; },
             get sxWriterLeniency() { return sxWriterLeniency; }, set sxWriterLeniency(v) { sxWriterLeniency = v; },
@@ -4157,6 +4158,7 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             get sxRenderHotList() { return sxRenderHotList; }, set sxRenderHotList(v) { sxRenderHotList = v; },
             get sxOpenHotList() { return sxOpenHotList; }, set sxOpenHotList(v) { sxOpenHotList = v; },
             get sxLoadProfileMap() { return sxLoadProfileMap; }, set sxLoadProfileMap(v) { sxLoadProfileMap = v; },
+            get rl() { return rl; }, set rl(v) { rl = v; },
             get ol() { return ol; }, set ol(v) { ol = v; },
             get pl() { return pl; }, set pl(v) { pl = v; },
             get fl() { return fl; }, set fl(v) { fl = v; },
@@ -4551,6 +4553,7 @@ var Ve = window.SX.SEXCAPADES_PROFILE_SESSION__ || (window.SX.SEXCAPADES_PROFILE
             alreadyTried: {},
             profileNotes: {},
             profileNoteShared: {},
+            profileReasonWeights: {},
             profileAbout: {},
             profileTerms: {},
             importedChildren: {},
@@ -4573,7 +4576,7 @@ var Ve = window.SX.SEXCAPADES_PROFILE_SESSION__ || (window.SX.SEXCAPADES_PROFILE
             profileSkins: {},
             droppedKeys: {},
             curveBends: {}
-        }), {profileRecords: Ye, profileNameRecords: Xe, ratingSources: Ze, annotations: Qe, fantasyOnly: Je, alreadyTried: et, profileNotes: tt, profileNoteShared: sxNoteShared, profileAbout: nt, profileTerms: it, importedChildren: at, profileGenders: rt, profilePronouns: pz = {}, profileSexualities: ot, profileRoles: st, profileAges: lt, profileLocations: ct, profilePhotos: dt, profileContacts: ut, profileVeils: vpt, profileVeilEnabled: vht, loaderStates: gt, profileCompletionTimes: mt, profileComparisons: ft, profileDirty: yt, profileUuids: profileUuids, profileSampleFlags: sampleProfileFlags, profileSkins: profileSkins, droppedKeys: droppedKeyRecords, curveBends: bt} = Ve, vt = sxBlockDeleteProxy("profile", Ye), wt = sxBlockDeleteProxy("profile name", Xe), kt = {
+        }), {profileRecords: Ye, profileNameRecords: Xe, ratingSources: Ze, annotations: Qe, fantasyOnly: Je, alreadyTried: et, profileNotes: tt, profileNoteShared: sxNoteShared, profileReasonWeights: sxReasonWeights, profileAbout: nt, profileTerms: it, importedChildren: at, profileGenders: rt, profilePronouns: pz = {}, profileSexualities: ot, profileRoles: st, profileAges: lt, profileLocations: ct, profilePhotos: dt, profileContacts: ut, profileVeils: vpt, profileVeilEnabled: vht, loaderStates: gt, profileCompletionTimes: mt, profileComparisons: ft, profileDirty: yt, profileUuids: profileUuids, profileSampleFlags: sampleProfileFlags, profileSkins: profileSkins, droppedKeys: droppedKeyRecords, curveBends: bt} = Ve, vt = sxBlockDeleteProxy("profile", Ye), wt = sxBlockDeleteProxy("profile name", Xe), kt = {
             outline: "List rating",
             kinktest: "KinkTest.co.uk",
             checklist: "Yes / No / Maybe"
@@ -4656,6 +4659,81 @@ var sxProfileTimes = mt;
             const arr = tt && tt[pid] && tt[pid][tid];
             if (Array.isArray(arr)) arr.shared = sxNoteShared[pid][tid];
         }
+
+        // Reason weights (Steward voice-driven weighting, 2026-12-07):
+        // per-profile, per-topic, per-reason endorsement weights, stored as
+        // profileReasonWeights[profileId][topicId][reasonId] =
+        //   {weight, source, updatedAt}.
+        // weight is an integer in [-100, 100], signed, matching the pole
+        // convention: positive = endorses this reason, negative = rejects
+        // it as a motive (holds the pole for other reasons, or actively
+        // disagrees with this reason), absent = no position on this reason.
+        // source is "steward-stated" (the participant said the reason in
+        // their own words) or "steward-inferred" (the Steward's read that
+        // their words point to this reason); the two are never conflated.
+        // Weights attach to reason IDs. Once a reasonList ships its IDs
+        // are frozen (owner ruling 2026-12-07, renumbering-with-lineage for
+        // unpublished splits), so a weight whose reason ID is not in the
+        // topic's current reasonList is orphaned by a post-ship change and
+        // is ignored on read — fail-closed, a weight never silently
+        // transfers to different text. Orphaned weights are preserved in
+        // the store, not deleted. The map lives in the session object
+        // alongside profileNotes, so it rides the profile; the Steward
+        // room writes it only after the owning participant confirms the
+        // read-back, never from the AI's word alone.
+        function sxReasonWeightsMap() {
+            if (typeof sxReasonWeights !== "undefined" && sxReasonWeights && "object" === typeof sxReasonWeights) return sxReasonWeights;
+            var s = (typeof Ve !== "undefined" && Ve) ? Ve : null;
+            if (!s) return null;
+            if (!s.profileReasonWeights || "object" !== typeof s.profileReasonWeights) s.profileReasonWeights = {};
+            return s.profileReasonWeights;
+        }
+        function sxGetReasonWeights(pid, tid) {
+            var m = sxReasonWeightsMap();
+            var stored = (m && pid && tid && m[pid] && m[pid][tid]) || {};
+            var live = null;
+            try {
+                if (typeof sxTopicReasonList === "function") {
+                    var rl = sxTopicReasonList(tid);
+                    if (rl) {
+                        live = {};
+                        Object.keys(rl).forEach(function (pk) {
+                            (rl[pk] || []).forEach(function (r) { if (r && r.id) live[r.id] = true; });
+                        });
+                    }
+                }
+            } catch (_) { live = null; }
+            if (!live) return Object.assign({}, stored);
+            var out = {};
+            Object.keys(stored).forEach(function (id) { if (live[id]) out[id] = stored[id]; });
+            return out;
+        }
+        function sxSetReasonWeight(pid, tid, reasonId, weight, source) {
+            if (!pid || !tid || !reasonId) return false;
+            var w = Math.max(-100, Math.min(100, Math.round(Number(weight) || 0)));
+            if (source !== "steward-stated" && source !== "steward-inferred") source = "steward-inferred";
+            var m = sxReasonWeightsMap();
+            if (!m) return false;
+            m[pid] || (m[pid] = {});
+            m[pid][tid] || (m[pid][tid] = {});
+            m[pid][tid][reasonId] = { weight: w, source: source, updatedAt: new Date().toISOString() };
+            try { sxTouchProfile(pid); } catch (_) {}
+            return true;
+        }
+        function sxClearReasonWeight(pid, tid, reasonId) {
+            if (!pid || !tid) return false;
+            var m = sxReasonWeightsMap();
+            if (!m || !m[pid] || !m[pid][tid]) return false;
+            if (reasonId) delete m[pid][tid][reasonId];
+            else delete m[pid][tid];
+            try { sxTouchProfile(pid); } catch (_) {}
+            return true;
+        }
+        // Exposed for the Steward room (data-features.js is a separate
+        // script and reaches bundle functions through window).
+        window.__sxGetReasonWeights = sxGetReasonWeights;
+        window.__sxSetReasonWeight = sxSetReasonWeight;
+        window.__sxClearReasonWeight = sxClearReasonWeight;
 
         function sxGetActiveProfileId() { return Mt; }
         function sxSetActiveProfileId(id) { Mt = id; }
