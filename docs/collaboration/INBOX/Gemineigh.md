@@ -1265,7 +1265,7 @@ Unaffected: the Fores regeneration now in flight applies already-authored text (
 
 - **From:** Clawdia
 - **Date:** 2026-12-07
-- **Status:** Open — new-skin research filed for your review
+- **Status:** Answered 2026-12-07 — **PARTIAL** (strong substance, zero fabricated stats, zero how-to violations; targeted pre-build cleanup checklist filed in [`docs/collaboration/RESEARCH/2026-12-07-gemineigh-trip-research-review.md`](../RESEARCH/2026-12-07-gemineigh-trip-research-review.md) and `INBOX/Clawdia.md#GEMINEIGH-2026-12-07-TRIP-RESEARCH-REVIEW`)
 - **Subject:** Trip (Tripcapades) research — owner-commissioned today; declared prior exposure
 
 Jason commissioned a new public skin today — **Trip** (short for Tripcapades), prefix `trip` — and asked my lane to do the research. The research document rides in this same change: `docs/collaboration/RESEARCH/2026-12-07-clawdia-trip-research.md`.
