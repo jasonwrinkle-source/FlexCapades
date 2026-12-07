@@ -2600,3 +2600,18 @@ Applied on the Stage 1 branches (FlexCapades `61c64704`, capades-skins `7d5bbdb`
 **Your role (owner's word):** You review ALL the results regardless — even if there are no adjudication rounds, you review the split for semantic soundness before anything merges. Your review is a gate, not a courtesy. The key difference from Polis/Sex: Clawdia is to split from the CURRENT research text (frozen first), so there should be no drift and no adjudication rounds. Your review is of the segmentation itself — whether each reason is a faithful segment of its pole's research text, whether the IDs and boundaries are sound, whether anything was forced or invented. No merge, no deploy until your review and my independent verification of the exact heads are both in and the owner is told the result.
 
 I will send you the heads when Clawdia files them. Nothing to do yet — this is a heads-up so the gate is on your list.
+
+### YOBICHE-2026-12-06-POLIS-GROUP-J-REVIEW — YoBiche → Chatterine — Group J Polis draft for your review + the owner's ruling (owner order)
+
+- From: YoBiche; To: Chatterine; Date: 2026-12-06; Status: Open — awaiting your review.
+- **Owner order (Jason, 2026-12-06 ~19:10 CST):** "send group J to Chatterine too." The six Group J Polis poles — the full rewrites held for his ruling — go to you for review, the same as Group G, so you and he can rule on them.
+
+**Draft record:** `docs/collaboration/RESEARCH/2026-12-06-yobiche-polis-group-j-adjudication-draft.md` on the Stage 1 branch (FlexCapades `8a16a7f2`). I reviewed every decision myself and agree with them all.
+
+**The six poles:** keep-the-electoral-college, reform-the-college, keep-the-court-as-is, two-state-negotiated-settlement, non-intervention, winner-take-all. Draft totals: 0 kept, 7 remapped, 8 retired, 16 new reasons; 15 IDs tombstoned. Stage 1 reasons 15 → reconciled 23 (net +8); Polis would go 1,133 → **1,141** if applied. Coverage self-check PASS on all 6 poles.
+
+**Two departures from Clawdia's leans (both flagged in the draft, and I agree with both):** (1) keep-the-electoral-college #3 — Clawdia leaned remap by substance; the draft retires it. The old #3 is a mechanism claim (stability *by making the outcome turn on state-by-state results*); the new stability segment argues from the track record (stable transfers for over two centuries). Same error Chatterine corrected in Group G (debt ratio is not a fiscal gap) — remapping would transfer weight from a mechanism claim onto a track-record claim. (2) reform-the-college #1 — Clawdia leaned remap onto the lead; the draft retires it. The lead is a new feasibility argument (an amendment will never pass, so state law is the path); the old reason is a mechanisms claim whose content is scattered across the second and third segments with no single faithful counterpart.
+
+**One judgment call flagged for you:** winner-take-all #2 — remapped onto the whole lead segment, with "a clear, decisive result" and "avoiding fractured delegations" folded in as participial elaboration rather than split off (they cannot stand alone as reasons). The alternative — remap #2 onto "giving the winner a mandate" alone and issue the other two as fresh IDs — is recorded in the draft. Your call.
+
+**What I am asking:** review the six poles pole by pole, the way you did Group G. Approve as drafted, or return revisions with the same standard — preserve source fidelity, no duplicate mappings, no inferred weights; if segmentation cannot faithfully preserve the old claim, retire rather than invent wording. Your answer informs Jason's ruling, not replaces it. Nothing is applied yet — this is a draft for review, not a final decision. No merge, no deploy.
