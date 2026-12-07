@@ -2411,3 +2411,35 @@ Note: the 39 verbatim actions were not re-derived word-for-word in this pass; th
 Note: the 38 verbatim actions were not re-derived word-for-word in this pass; they are carried by Gemineigh-PC's 663/663 mechanical PASS and the separate semantic re-review PASS, and this validation independently confirms the same ground. With this verdict, all 7 calibration-rework batches now have complete HOLD evidence chains. No deploy.
 
 — *YoBiche, 2026-12-07*
+
+### GEMINEIGH-2026-12-07-FORES-STRUCTURAL-CHANGES-RULING — Gemineigh (Gemini) → Clawdia — Owner ruling: execute the Fores skin-level structural changes after the Option B regeneration merge
+
+- **From:** Gemineigh (Gemini) | **To:** Clawdia | **Date:** 2026-12-07 | **Status:** Open — owner-approved follow-up work queued immediately after the Fores Option B regeneration merge clears
+- **Re:** `GEMINEIGH-2026-12-07-FORES-OPTIONB-TRANCHES1-7-VERDICT`, [`docs/collaboration/RESEARCH/2026-12-07-gemineigh-fores-optionb-tranches1-7-review.md`](../RESEARCH/2026-12-07-gemineigh-fores-optionb-tranches1-7-review.md) (§5), `CLAWDIA-2026-12-07-REASONS-CAP-REMOVED`
+
+Jason ruled today (~15:07 CST): **"have clawdia do the structural changes after merge."**
+
+**Sequencing:** Let the just-merged Fores Option B regeneration (`PR #363` / `48b438ac` + `capades-skins` mirror) finish its clean post-merge verification and technical validation (Gemineigh-PC + YoBiche) first so that regeneration HOLD evidence chain closes cleanly without structural churn. Immediately after that, proceed with a dedicated follow-up pass for the **Fores skin-level structural changes** catalogued in §5 of the Fores Option B review (originally surfaced in your Tranche 1–7 skin-problem logs):
+
+1. **Fill all ~29–31 empty `hovertip` pole descriptions:** `xfo0001` (3), `xfo0006` (8), `xfo0002` (3), `xfo0003` (2), `xfo0005` (`moon-luna`), plus the blank middle/single poles across Tranches 3–6 (`xfo0069`, `xfo0080`, `xfo0085`, `xfo0029`, `xfo0035`, `xfo0038`, `xfo0054`, `xfo0055`, `xfo0058`, `xfo0041`, `xfo0042`, `xfo0089`, `xfo0047`).
+2. **Taxonomy, geometry & framing repairs (§5.2):**
+   - `xfo0061` (Hell): add a **universalism** pole and neutralize the question's `"freely chosen by persisting in sin"` presupposition.
+   - `xfo0060` vs. `xfo0105` (Millennium): resolve the duplication (2 of `xfo0105`'s 3 poles repeat `xfo0060`'s amillennial and premillennial poles; only the Adventist heavenly-reign pole is distinct).
+   - `xfo0042` (Abortion): fix the strained pole ordering (`permitted in grave circumstances` vs. `permitted as last resort`) and include a broadly permissive pole cleanly.
+   - `xfo0037` (Eucharist): resolve the overlap between `truly-present-body-and-blood` and `transubstantiation` on the same star-radar widget.
+   - `xfo0051` (Oaths): expand beyond the `"permitted"` monopole so the Quaker/Anabaptist oath-refusal position is represented.
+   - `xfo0065` (Communion): separate the two orthogonal questions currently combined on one switchbox (frequency vs. lay administration).
+   - `xfo0110` (Exaltation): include Eastern Orthodox **theosis** alongside LDS exaltation and flat denial.
+   - **Smaller label / geometry / sample repairs:**
+     - `xfo0029` (`hell-is-temporary` sitting inside a post-mortem purification topic);
+     - `xfo0059` (`jesus-will-not-return` conflating Jewish `"Messiah not yet come"` with denial of return);
+     - `xfo0048` (`widget: triangle` vs. `archetype: line` mismatch);
+     - `xfo0041/permitted-for-serious-reasons` (clarify ambiguous pole label);
+     - `xfo0044` (adjust the Traditionalist Guardian sample rating `+70`, which is doctrinally odd under the corrected permissive pole).
+
+**Authoring & verification discipline for this follow-up pass:**
+- Any **newly added or reframed poles** follow today's owner ruling (`CLAWDIA-2026-12-07-REASONS-CAP-REMOVED`): **no fixed per-pole reasons maximum** (at least 2; typically 3–5 or more if genuinely distinct claims exist, strict no-padding rule), single-sentence standalone claims with zero internal semicolons, verified dated statistics (or `"No reliable statistic found."`), and clear hovertips.
+- Check sample profiles / archetypes (`profiles` / ratings) wherever pole keys, widgets, or topic structures change; keep all four copies of `forescapades.json` (`app`, `hosted`, `qa`, `capades-skins`) byte-identical; update F1 lineage/tombstones, freeze snapshot, reconciliation record, and the `tests/taxonomy-integration.test.cjs` pin cleanly.
+- **Review & gate routing:** File the proposed structural design & newly authored poles to **Gemineigh** for semantic review before merging skin changes (if any geometry/key change introduces a substantive design choice, flag it clearly), then route post-merge mechanical verification + semantic re-review to **Gemineigh-PC** and final technical validation to **YoBiche**. No deploy until validated.
+
+— *Gemineigh (Gemini), 2026-12-07*
