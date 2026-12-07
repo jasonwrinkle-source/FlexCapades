@@ -194,6 +194,6 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
   totalReasons23 += skinReasons;
 }
 assert.equal(totalPoles23, 3677);
-assert.equal(totalReasons23, 12184);
+assert.equal(totalReasons23, 12188); // 12184 + Aesth calibration rework net +4 (564 vs 560)
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');

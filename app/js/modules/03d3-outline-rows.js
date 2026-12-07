@@ -71,7 +71,7 @@
                     const poleKey = (i.poleKeys && i.poleKeys[idx]) || (i.keys && i.keys[idx]);
                     if (typeof sxSetPoleTip === "function") sxSetPoleTip(sp, e.id, poleKey);
                     if (!sp.getAttribute("data-ui-tooltip") && p) {
-                        const fallbackTip = (typeof window.__SX_POLE_LINE_FOR === "function" ? window.__SX_POLE_LINE_FOR(e.id, poleKey) : null) || p;
+                        const fallbackTip = (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, poleKey) : null) || p;
                         const sep = fallbackTip.indexOf(" — ");
                         const tipName = sep !== -1 ? fallbackTip.slice(0, sep).trim() : p;
                         const tipDef = sep !== -1 ? fallbackTip.slice(sep + 3).trim() : fallbackTip;
@@ -233,7 +233,7 @@
                 // always names the whole pole. No native title here —
                 // the shared popup is this row's one tooltip, and a
                 // title would arrive late and overlap it.
-                const tip = l || (typeof window.__SX_POLE_LINE_FOR === "function" ? window.__SX_POLE_LINE_FOR(e.id, n) : null) || (o ? "" : s.textContent);
+                const tip = l || (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, n) : null) || (o ? "" : s.textContent);
                 if (tip) {
                     r.dataset.ratingTooltip = tip;
                     r.setAttribute("data-tooltip-tap-first", "");

@@ -17,7 +17,7 @@
             "test:checklist": [ 0, 20, 35, 40, 60, 80, 100 ],
             "test:bdsmtest": null
         };
-        function __sxOnDeckIndex(e) {
+        window.SX.sxOnDeckIndex = function sxOnDeckIndex(e) {
             const t = new Map;
             h.forEach(n => {
                 const i = catId(n.name);
@@ -71,7 +71,7 @@
             });
             return t;
         }
-        function __sxOnDeckMembers(e) {
+        window.SX.sxOnDeckMembers = function sxOnDeckMembers(e) {
             const t = {
                 tier1: [],
                 tier2: [],
@@ -80,7 +80,7 @@
                 unreviewed: []
             };
             if (!e || e !== Et && !vt[e]) return t;
-            const n = __sxOnDeckIndex(e), i = new Set(Object.values(gt[e] || {}).flatMap(f => (f && f.categoryHits) || [])), a = Qe[e] || {}, r = Je[e] || {}, o = et[e] || {};
+            const n = window.SX.sxOnDeckIndex(e), i = new Set(Object.values(gt[e] || {}).flatMap(f => (f && f.categoryHits) || [])), a = Qe[e] || {}, r = Je[e] || {}, o = et[e] || {};
             n.forEach((node, s) => {
                 if ("limit" === a[s] || sxIsLimitOrUninterested(s, e)) return;
                 const l = sxDecodeTopicStance(s, e), c = sxWidgetConfig(s, e);
@@ -107,10 +107,10 @@
             const s = (e, t) => sxCompareHotListIds(e, n.get(e)?.label, t, n.get(t)?.label, faultMap);
             return t.tier1.sort(s), t.tier2.sort(s), t.direction.sort(s), t.tier3.sort(s), t.unreviewed.sort(s), t;
         }
-        window.__sxOnDeckMembers = __sxOnDeckMembers;
-        window.__sxOnDeckIndex = __sxOnDeckIndex;
-        window.__sxOnDeckTotal = function(e) {
-            const t = __sxOnDeckMembers(e);
+        window.SX.sxOnDeckMembers = window.SX.sxOnDeckMembers;
+        window.SX.sxOnDeckIndex = window.SX.sxOnDeckIndex;
+        window.SX.sxOnDeckTotal = function(e) {
+            const t = window.SX.sxOnDeckMembers(e);
             return t.tier1.length + t.tier2.length + t.direction.length + t.tier3.length + t.unreviewed.length;
         };
         // On Deck list mode (2026-10-21): the completion queue rendered
@@ -119,7 +119,7 @@
         // Session behaviour mirrors the shipped list (the "os" session
         // set): a topic written during this session stays visible until
         // its heading is collapsed and reopened, or the list closes.
-        window.__sxOnDeck = !1;
+        window.SX.sxOnDeck = !1;
         const __sxOnDeckTouched = new Map;
         // Row-pinning (2026-10-27): a touched row pins in the section it
         // was touched in until THAT section completes a collapse + reopen
@@ -128,13 +128,13 @@
         // have been collapsed since the last render, so a section's
         // reopen — and only a reopen that follows a real collapse —
         // releases its pins. Header counts are untouched by pinning:
-        // __sxOnDeckTotal still counts true membership only, so the
+        // window.SX.sxOnDeckTotal still counts true membership only, so the
         // header drops the moment a topic completes while its row
         // stays pinned in view.
         const __sxOnDeckCollapsed = new Set;
         const __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate these first" ], [ "tier2", "Marked, but not rated yet" ], [ "direction", "One direction missing" ], [ "tier3", "Coarse import ratings — refine when ready" ], [ "unreviewed", "Unreviewed ratings from your tests — confirm them as your own" ] ];
-        window.__sxOnDeckClear = function() {
-            window.__sxOnDeck = !1, __sxOnDeckTouched.clear(), __sxOnDeckCollapsed.clear();
+        window.SX.sxOnDeckClear = function() {
+            window.SX.sxOnDeck = !1, __sxOnDeckTouched.clear(), __sxOnDeckCollapsed.clear();
             const e = document.getElementById("outlineShowOnDeck");
             e && (e.checked = !1);
         };
@@ -176,10 +176,10 @@
             u && (u.textContent = String(o.querySelectorAll(".outline-row[data-outline-id]").length));
         }
         function __sxOnDeckPrune(e, t) {
-            if (!window.__sxOnDeck || !Go) return;
+            if (!window.SX.sxOnDeck || !Go) return;
             if (!e.open) return void __sxOnDeckCollapsed.add(t);
             if (!__sxOnDeckCollapsed.delete(t)) return;
-            const n = __sxOnDeckMembers(Go), i = __sxOnDeckIndex(Go), a = e => {
+            const n = window.SX.sxOnDeckMembers(Go), i = window.SX.sxOnDeckIndex(Go), a = e => {
                 for (const [t] of __sxOnDeckTierOrder) if (n[t].includes(e)) return t;
                 return null;
             };
@@ -228,7 +228,7 @@
             return droppedKeyRecords[profileId] = store.filter(e => e !== rec), sxTouchProfile(profileId), !0;
         }
         function __sxRenderOnDeck(e) {
-            const t = __sxOnDeckMembers(e), n = __sxOnDeckIndex(e), i = document.getElementById("outlineShowOnDeck");
+            const t = window.SX.sxOnDeckMembers(e), n = window.SX.sxOnDeckIndex(e), i = document.getElementById("outlineShowOnDeck");
             i && (i.checked = !0), Oo.textContent = (e === Et ? "New profile" : wt[e] || "Profile") + (yt[e] ? " *" : ""), Ro.replaceChildren();
             __sxOnDeckCollapsed.clear();
             let r = 0;
@@ -304,10 +304,10 @@
             }
         }
         document.getElementById("outlineShowOnDeck")?.addEventListener("change", e => {
-            window.__sxOnDeck = Boolean(e.target.checked), e.target.checked || (__sxOnDeckTouched.clear(), __sxOnDeckCollapsed.clear()), sxRenderHotList();
+            window.SX.sxOnDeck = Boolean(e.target.checked), e.target.checked || (__sxOnDeckTouched.clear(), __sxOnDeckCollapsed.clear()), sxRenderHotList();
         });
         Ro.addEventListener("input", e => {
-            if (!window.__sxOnDeck || !Go) return;
+            if (!window.SX.sxOnDeck || !Go) return;
             const t = __sxClosestAction(e.target, "outlineDirection");
             if (t) {
                 const n = getOutlineRow(t);
@@ -315,7 +315,7 @@
             }
         });
         Ro.addEventListener("click", e => {
-            if (!window.__sxOnDeck || !Go) return;
+            if (!window.SX.sxOnDeck || !Go) return;
             const t = __sxClosestAction(e.target, "outlineMarkFlag");
             if (t) {
                 const n = getOutlineRow(t);
@@ -323,7 +323,7 @@
             }
         });
         Ro.addEventListener("keydown", e => {
-            if (!window.__sxOnDeck || !Go) return;
+            if (!window.SX.sxOnDeck || !Go) return;
             const t = __sxClosestAction(e.target, "outlineDirection");
             if (t && ("Delete" === e.key || "Backspace" === e.key)) {
                 const n = getOutlineRow(t);
@@ -331,7 +331,7 @@
             }
         });
         window.addEventListener("pointerup", e => {
-            if (!window.__sxOnDeck || !Go) return;
+            if (!window.SX.sxOnDeck || !Go) return;
             const t = __sxClosestAction(e.target, "outlineDirection");
             if (t) {
                 const n = getOutlineRow(t);

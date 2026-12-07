@@ -1,7 +1,7 @@
 const {readFileSync}=require('node:fs');
 const vm=require('node:vm'); const assert=require('node:assert/strict');
 const src=readFileSync('app/js/modules/05b2-scribe-prompts.js','utf8');
-const context=vm.createContext({window:{},sxAliasProfileOneText:x=>x,sxCastNameText:x=>x});
+const context=vm.createContext({window:{SX:{}},sxAliasProfileOneText:x=>x,sxCastNameText:x=>x});
 vm.runInContext(src,context);
 const item=(id,score,primaryOp)=>({id,label:id,score,primaryOp});
 const a=item('a',90,'cross'), b=item('b',80,'straight'), c=item('c',70,'minus'), d=item('d',60,'minus'), f={...item('f',99,'cross'),fantasyOnly:true};
@@ -17,7 +17,7 @@ const note=context.sxPersonalNoteText('a',['A','B','C']);assert.match(note,/allo
 console.log('Encounter selection, full-arc pruning, protected IDs, custom brief scope and explicit note sharing passed.');
 context.sxDecodeTopicStance=(topic,id)=>({shape:{keys:['left','right']},advocacy:{left:80},receptivity:id==='A'?{right:50}:null,leftKnown:true,left:80});
 context.sxWidgetConfig=()=>({keys:['left','right'],labels:['Left','Right']});
-context.window.__SX_RESEARCH_FOR_TOPIC=()=>({left:{reasons:'possible reason',statistic:'No reliable statistic found.',move:'new evidence'}});
+context.window.SX.SX_RESEARCH_FOR_TOPIC=()=>({left:{reasons:'possible reason',statistic:'No reliable statistic found.',move:'new evidence'}});
 context.scribeOperation='minus';context.scribeRigor=5;context.scribeLengthValue='5';context.scribeLengthUnit='paragraphs';context.scribeDetailLevel='balanced';context.scribeCounterpoint=false;
 const data=context.sxEncounterPlan(['A','B'],'minus',{match:{established:[a],curious:[]},length:5});
 const prompt=context.sxComposeScribeDiscussion({castIds:['A','B'],isSingle:false,castNameList:'A and B',leadName:'A',promptMatchData:data,sections:{M:data.established,I:[],_:'none',j:'paragraphs'}});
@@ -37,7 +37,7 @@ console.log('Exact handoff scope, stale excluded selection, authoritative durabl
 const polis = {"id":"xpo0007","label":"Civic Resource Allocation Pentad","research":{"healthcare-social-welfare":{"reasons":"health and a floor under income are preconditions for every other good; a society is judged by whether illness means ruin.","statistic":"No reliable statistic found.","move":"evidence that welfare spending at the margin bought less wellbeing than the same funds elsewhere."},"infrastructure-clean-energy":{"reasons":"roads, grids and water are the platform all private activity stands on; deferred maintenance compounds like debt.","statistic":"No reliable statistic found.","move":"audits showing infrastructure funds systematically wasted relative to other uses."},"education-science-frontier-rd":{"reasons":"knowledge compounds across generations and markets underfund research whose returns no firm can capture; education is the main ladder of mobility.","statistic":"No reliable statistic found.","move":"evidence that public R&D and education spending had stopped raising productivity or mobility."},"defense-border-security-resilience":{"reasons":"safety is the first public good, without which all others are hostage; deterrence is cheaper than war.","statistic":"No reliable statistic found.","move":"evidence that current security spending already exceeded any plausible threat by a wide margin."},"ecology-climate-biodiversity":{"reasons":"ecosystems are irreplaceable capital whose loss is irreversible; future generations cannot bid in today's markets.","statistic":"human-caused warming reached about 1.1 °C in 2011–2020 relative to 1850–1900 (IPCC AR6 Synthesis Report, 2023).","move":"evidence that ecological decline was reversing without public priority."}}};
 const keys=Object.keys(polis.research);
 context.sxWidgetConfig=()=>({keys,labels:keys});
-context.window.__SX_RESEARCH_FOR_TOPIC=id=>id===polis.id?polis.research:null;
+context.window.SX.SX_RESEARCH_FOR_TOPIC=id=>id===polis.id?polis.research:null;
 context.sxDecodeTopicStance=(topic,id)=>({shape:{keys},[keys[4]+'Known']:true,[keys[4]]:id==='A'?85:-80,advocacy:{[keys[4]]:id==='A'?85:-80},receptivity:{[keys[0]]:40}});
 const rendered=context.sxEncounterTopicText({id:polis.id,label:polis.label,detail:'Synthetic test profiles; opposing recorded ratings'},['A','B']);
 assert.match(rendered,/IPCC AR6 Synthesis Report/);assert.match(rendered,/not either voice's own reason/);assert.match(rendered,/ecological decline was reversing/);

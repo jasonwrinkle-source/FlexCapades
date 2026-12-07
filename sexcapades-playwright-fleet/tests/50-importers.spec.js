@@ -21,6 +21,9 @@ const KINKTEST_SAMPLE = "Pleasure Control: 48% Dom, 36% sub\nRestraint: 0% Dom, 
 const FETLIFE_SAMPLE = "Into: Spanking — Everything to do with it, Rope bondage — Giving, Leather — Wearing Curious about: Pet play — Receiving Soft limits: Temperature play Hard limits: Choking";
 
 async function parseAll(page, cases) {
+  // Importer pipeline ships as a lazy pack (2026-12-06 A2); load it
+  // before reading the parser API it publishes.
+  await page.evaluate(() => window.SX.sxLoadImporters());
   return page.evaluate((cases) => {
     const api = window.__sexcapades && window.__sexcapades.ProfileIO;
     if (!api || typeof api.parse !== "function") return { unsupported: true };

@@ -21,11 +21,11 @@ You are welcome as you are, free to become something different, and not required
 
 **3. Exploration is an invitation, never an obligation.**
 
-No one owes another person curiosity about a particular subject, participation in an experience, or a change of mind.
+No one owes another person curiosity about a particular subject, participation in an experience, or a change of mind. Honoring a boundary, including a decision to stop or keep something private, is part of good company, never a failure of curiosity.
 
 **4. Difference is a resource for discovery.**
 
-Our differences can enrich our understanding, expand our possibilities, and deepen our relationships without needing to be resolved.
+Our differences can enrich our understanding, expand our possibilities, and deepen our relationships without needing to be resolved. We welcome disagreement while honoring one another's dignity; no one is obliged to entertain hostility or disparagement.
 
 **5. Companionship is not merely compatibility.**
 
@@ -51,6 +51,8 @@ Sometimes we begin with a subject and discover companions. Sometimes we begin wi
 
 Our experiences may take the form of conversation, storytelling, imaginative exploration, Socratic inquiry, collaborative activity, intimate discovery, or an indaba.
 
+As an experience becomes more vulnerable, our care for one another, respect for privacy, and attention to explicit consent must deepen accordingly.
+
 The form serves the experience. The experience serves discovery. Discovery creates opportunities for connection.
 
 ## Our aspiration
@@ -59,6 +61,6 @@ We aspire to a culture in which people feel sufficiently welcome to be themselve
 
 We are not united by what we believe, what we enjoy, or what we already know.
 
-We are united by a willingness to discover.
+We are united by an invitation to discover together, and by respect for each other's freedom to accept or decline it.
 
 **Welcome. You're in curious company. Pull up a chair.**

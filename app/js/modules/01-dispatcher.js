@@ -6,24 +6,61 @@
    should use SX.<name>; existing call sites migrate incrementally, and a
    global may only be retired once no window.__ reference to it remains. */
 (function() {
-    if (typeof window === "undefined" || window.SX) return;
-    var SX = {};
-    ["SEXCAPADES_COMMUNITY_POPULARITY", "SEXCAPADES_CURRENT_SKIN", "SEXCAPADES_DATA_READY", "SEXCAPADES_DISCORD_GROUPS", "SEXCAPADES_FETLIFE_GROUPS", "SEXCAPADES_LAST_HYPERMAP_EXPORT", "SEXCAPADES_LAYOUT", "SEXCAPADES_LAYOUT_API", "SEXCAPADES_LAYOUT_BUNDLES", "SEXCAPADES_LAYOUT_DEFAULTS", "SEXCAPADES_LAYOUT_FROM_URL", "SEXCAPADES_LAYOUT_ROUTE", "SEXCAPADES_LAYOUT_TEST", "SEXCAPADES_LAYOUT_UI", "SEXCAPADES_MEMORY_ONLY", "SEXCAPADES_POPULARITY_DATA", "SEXCAPADES_PREVALENCE", "SEXCAPADES_PROFILE_SESSION__", "SEXCAPADES_REDDIT_GROUPS", "SEXCAPADES_SET_MAP_DETAIL", "SEXCAPADES_START_ROUTE", "SEXCAPADES_SYNC_ENGINE", "SEXCAPADES_TOPIC_CATALOG", "SX_ACTIVE_SKIN", "SX_ALLOW_DOM_FALLBACK", "SX_BAKED_POSITIONS", "SX_BLIND", "SX_BOOT_SHOULD_OPEN_MENU", "SX_BOOT_SKIN_READY", "SX_CLEAR_VIEWPORT_PROFILES", "SX_COMMUNITIES_FOR_TOPIC", "SX_EMBLEM_YEAR_TEXT", "SX_EXPORT_BE", "SX_FAULT_LINE_SCORES", "SX_FIRST_LADDER", "SX_FORCE_UNRATED_TREE", "SX_GUIDED_LADDER", "SX_HAS_GATE_PASS", "SX_HAS_IMPORTERS", "SX_HEADLESS", "SX_HOSTNAME_SKINS", "SX_IS_BOOT_SKIN_PENDING", "SX_LOAD_SAMPLES", "SX_LOCAL_SAMPLES", "SX_METER", "SX_METER_FOR_TOPIC", "SX_OPEN_SKIN_MENU", "SX_PAINT_GEN", "SX_PENDING_OUTLINE_BOOT", "SX_PHASE_PROGRESS", "SX_POLE_LINES", "SX_POLE_LINE_FOR", "SX_POLE_READINGS", "SX_POPULARITY_FOR_TOPIC", "SX_RA", "SX_REBUILD_OUTLINE", "SX_RESEARCH_FOR_TOPIC", "SX_RESOLVE_SKIN", "SX_RESTORE_VIEWPORT_PROFILES", "SX_ROSTER", "SX_ROSTER_FREEMIUM", "SX_SAMPLE_SUBMENUS", "SX_SAMPLE_YEAR_BADGE", "SX_SCRIBE", "SX_SETTER", "SX_SET_SCRIBE_PANEL", "SX_SET_SETTER_PANEL", "SX_SKINS", "SX_SKIN_COMMUNITIES", "SX_SKIN_DESCRIPTIONS", "SX_SKIN_FOR_HOSTNAME", "SX_SKIN_FROM_URL", "SX_SKIN_IDS", "SX_SKIN_LAYOUT_SYNC", "SX_SKIN_POPULARITY", "SX_SKIN_PREFIX", "SX_SKIN_PREFIX_FOR", "SX_SKIN_REFIT", "SX_SKIN_SUBDOMAIN", "SX_SKIN_TOPIC_COUNT", "SX_SKIN_TOPIC_GLYPHS", "SX_SKIN_WIDGETS", "SX_SYNC_OUTLINE_LADDER", "SX_TARGET_SKIN", "SX_TERMS", "SX_TIP_HIDE", "SX_TIP_SHOW", "SX_TOPIC_RESEARCH", "SX_WARM_BOOT_RESTORED", "SX_WHEN_SKIN_READY", "SX_WIRE_SAMPLE_SUBMENU", "fetlifeMap", "loadPdfLibs", "loadQrScanner", "sexcapades", "sxAnalyticsSkin", "sxAnnealActive", "sxAnnealReport", "sxAnnealRunning", "sxAnnealStageState", "sxAnonUuid", "sxAutofitLast", "sxAutofitOnGateDismiss", "sxBootChunkPaint", "sxBootFinish", "sxBootProgress", "sxCancelNodeTap", "sxCaptureBakedGeometry", "sxCategoryHits", "sxCloseChunkPaint", "sxCommunitySnapshot", "sxCrossingMeasure", "sxCrossingMeasureExcluded", "sxCrossingStagedCloud", "sxDialog", "sxDkLog", "sxErrLog", "sxFetLifeReview", "sxFlushInit", "sxFocusApproximatedBranch", "sxFocusBranch", "sxFocusNode", "sxGetActiveNodeKey", "sxGetSkin", "sxInit", "sxInitFlushed", "sxInitQueue", "sxInterimAnchor", "sxLastBuildMode", "sxLastInterimBranch", "sxLastInterimSnap", "sxLayoutCenterRingScale", "sxLoad", "sxLoadSessionStart", "sxMakeArchetypePhoto", "sxNegotiationDiscussionPlanPromptText", "sxNegotiationReadablePromptText", "sxNoCameraAnim", "sxNodeTick", "sxNodesStart", "sxO6", "sxOnDeck", "sxOnDeckClear", "sxOnDeckIndex", "sxOnDeckMembers", "sxOnDeckTotal", "sxOnKey", "sxOnPtr", "sxOpenSentinel", "sxOutlineHits", "sxOutlineViewMode", "sxPanZoomCamera", "sxPillSessionFinish", "sxPillSessionStart", "sxPlayGuidePromptText", "sxRings", "sxRouteChunkPaint", "sxRunInit", "sxSendAnalytics", "sxSendEvent", "sxSetOutlineSortMode", "sxSetterParticipantIds", "sxSetterSyncGenerateLabel", "sxSmallScreenMax", "sxStopFocusZoom", "sxSurveyOptedIn", "sxSyncMapFontBase", "sxSyncOutlineModeButtons", "sxSyncViewButton", "sxUnmappedShare", "sxZoomFromNavigation", "thRetry"].forEach(function(name) {
+    if (typeof window === "undefined") return;
+    var SX = window.SX || window.SexcapadesEngine || {};
+    ["SEXCAPADES_COMMUNITY_POPULARITY", "SEXCAPADES_CURRENT_SKIN", "SEXCAPADES_DATA_READY", "SEXCAPADES_DISCORD_GROUPS", "SEXCAPADES_FETLIFE_GROUPS", "SEXCAPADES_LAST_HYPERMAP_EXPORT", "SEXCAPADES_LAYOUT", "SEXCAPADES_LAYOUT_API", "SEXCAPADES_LAYOUT_BUNDLES", "SEXCAPADES_LAYOUT_DEFAULTS", "SEXCAPADES_LAYOUT_FROM_URL", "SEXCAPADES_LAYOUT_ROUTE", "SEXCAPADES_LAYOUT_TEST", "SEXCAPADES_LAYOUT_UI", "SEXCAPADES_MEMORY_ONLY", "SEXCAPADES_POPULARITY_DATA", "SEXCAPADES_PREVALENCE", "SEXCAPADES_PROFILE_SESSION__", "SEXCAPADES_REDDIT_GROUPS", "SEXCAPADES_SET_MAP_DETAIL", "SEXCAPADES_START_ROUTE", "SEXCAPADES_SYNC_ENGINE", "SEXCAPADES_TOPIC_CATALOG", "SX_ACTIVE_SKIN", "SX_ALLOW_DOM_FALLBACK", "SX_BAKED_POSITIONS", "SX_BLIND", "SX_BOOT_SHOULD_OPEN_MENU", "SX_BOOT_SKIN_READY", "SX_CLEAR_VIEWPORT_PROFILES", "SX_COMMUNITIES_FOR_TOPIC", "SX_EMBLEM_YEAR_TEXT", "SX_EXPORT_BE", "SX_FAULT_LINE_SCORES", "SX_FIRST_LADDER", "SX_FORCE_UNRATED_TREE", "SX_GUIDED_LADDER", "SX_HAS_GATE_PASS", "SX_HAS_IMPORTERS", "SX_HEADLESS", "SX_HOSTNAME_SKINS", "SX_IS_BOOT_SKIN_PENDING", "SX_LOAD_SAMPLES", "SX_LOCAL_SAMPLES", "SX_METER", "SX_METER_FOR_TOPIC", "SX_OPEN_SKIN_MENU", "SX_PAINT_GEN", "SX_PENDING_OUTLINE_BOOT", "SX_PHASE_PROGRESS", "SX_POLE_LINES", "SX_POLE_LINE_FOR", "SX_POLE_READINGS", "SX_POPULARITY_FOR_TOPIC", "SX_RA", "SX_REBUILD_OUTLINE", "SX_RESEARCH_FOR_TOPIC", "SX_RESOLVE_SKIN", "SX_RESTORE_VIEWPORT_PROFILES", "SX_ROSTER", "SX_ROSTER_FREEMIUM", "SX_SAMPLE_SUBMENUS", "SX_SAMPLE_YEAR_BADGE", "SX_SCRIBE", "SX_SETTER", "SX_SET_SCRIBE_PANEL", "SX_SET_SETTER_PANEL", "SX_SKINS", "SX_SKIN_COMMUNITIES", "SX_SKIN_DESCRIPTIONS", "SX_SKIN_FOR_HOSTNAME", "SX_SKIN_FROM_URL", "SX_SKIN_IDS", "SX_SKIN_LAYOUT_SYNC", "SX_SKIN_POPULARITY", "SX_SKIN_PREFIX", "SX_SKIN_PREFIX_FOR", "SX_SKIN_REFIT", "SX_SKIN_SUBDOMAIN", "SX_SKIN_TOPIC_COUNT", "SX_SKIN_TOPIC_GLYPHS", "SX_SKIN_WIDGETS", "SX_SYNC_OUTLINE_LADDER", "SX_TARGET_SKIN", "SX_TERMS", "SX_TIP_HIDE", "SX_TIP_SHOW", "SX_TOPIC_RESEARCH", "SX_WARM_BOOT_RESTORED", "SX_WHEN_SKIN_READY", "SX_WIRE_SAMPLE_SUBMENU", "fetlifeMap", "loadPdfLibs", "loadQrScanner", "sexcapades", "sxAnalyticsSkin", "sxAnnealActive", "sxAnnealReport", "sxAnnealRunning", "sxAnnealStageState", "sxAnonUuid", "sxAutofitLast", "sxAutofitOnGateDismiss", "sxBootChunkPaint", "sxBootFinish", "sxBootProgress", "sxCancelNodeTap", "sxCaptureBakedGeometry", "sxCategoryHits", "sxCloseChunkPaint", "sxCommunitySnapshot", "sxCrossingMeasure", "sxCrossingMeasureExcluded", "sxCrossingStagedCloud", "sxDialog", "sxDkLog", "sxErrLog", "sxFetLifeReview", "sxFlushInit", "sxFocusApproximatedBranch", "sxFocusBranch", "sxFocusNode", "sxGetActiveNodeKey", "sxGetSkin", "sxInit", "sxInitFlushed", "sxInitQueue", "sxInterimAnchor", "sxLastBuildMode", "sxLastInterimBranch", "sxLastInterimSnap", "sxLayoutCenterRingScale", "sxLoad", "sxLoadSessionStart", "sxMakeArchetypePhoto", "sxNegotiationDiscussionPlanPromptText", "sxNegotiationReadablePromptText", "sxNoCameraAnim", "sxNodeTick", "sxNodesStart", "sxO6", "sxOnDeck", "sxOnDeckClear", "sxOnDeckIndex", "sxOnDeckMembers", "sxOnDeckTotal", "sxOnKey", "sxOnPtr", "sxOpenSentinel", "sxOutlineHits", "sxOutlineViewMode", "sxPanZoomCamera", "sxPillSessionFinish", "sxPillSessionStart", "sxPlayGuidePromptText", "sxRings", "sxRouteChunkPaint", "sxRunInit", "sxSendAnalytics", "sxSendEvent", "sxSetOutlineSortMode", "sxSetterParticipantIds", "sxSetterSyncGenerateLabel", "sxSmallScreenMax", "sxStopFocusZoom", "sxSurveyOptedIn", "sxSyncMapFontBase", "sxSyncOutlineModeButtons", "sxSyncViewButton", "sxUnmappedShare", "sxZoomFromNavigation", "thRetry", "SX_ALLOW_LOCAL_SURVEY_POST", "SX_INDABA_COPY", "SX_ROLE_LABELS", "SX_TABLES", "sxActiveSkinIsSex", "sxAiByokCore", "sxAttachTopicToString", "sxBuildSceneStewardPrompt", "sxBuildSceneStewardRoomExport", "sxFeaturesLoaded", "sxGetGuidePlayState", "sxGetSignedPlayGuideState", "sxHandleGuideRevision", "sxLoadFeatures", "sxLoadImporters", "sxLoadScribe", "sxLoadSexTables", "sxOpenAiKeyDialog", "sxPauseGuideIfRunning", "sxPrivateIndabaInput", "sxQueueAndPlayGuide", "sxScribeCastNames", "sxScribeNarrate", "sxScribeStewardContext", "sxSendGuideToScribe", "sxSetterEncounterPlan", "sxSetterOperation", "sxStewardEngine", "sxSyncPrivateIndabaButton", "sxSyncScribePresentation", "sxToggleGuidePlay", "sxSentinelRenderAll", "sxSceneStewardDisclosure", "sxSentinelNotifInit", "SX_RENDER_SKIN_MENU", "sxSceneStewardPromptData", "sxListLabel", "sxParsePlayGuide", "sxCurrentViewLabel"].forEach(function(name) {
+        // Values assigned to the plain-object stub before this ran
+        // (view-nav / skin-loader race) seed the __ slot.
+        var prior = Object.getOwnPropertyDescriptor(SX, name);
+        if (prior && "value" in prior && window["__" + name] === undefined) window["__" + name] = prior.value;
         Object.defineProperty(SX, name, {
             enumerable: true, configurable: true,
             get: function() { return window["__" + name]; },
             set: function(v) { window["__" + name] = v; }
         });
     });
+    window.SexcapadesEngine = SX;
     window.SX = SX;
 })();
 
+/* Lazy data tables (2026-12-06 per-skin bootstrap split): core modules
+   bind @@DATA datasets through this proxy instead of the loaded object,
+   so sex-tables.js can arrive after boot (or never, on a non-Sexcapades
+   skin) and every read forwards to whatever is loaded by then. Reads
+   before load see an empty table, which is the correct answer for a
+   skin those tables do not describe. */
+window.__sxLazyTable = function(name) {
+    function target() {
+        var tables = window.SX.SX_TABLES;
+        var t = tables && tables[name];
+        /* Empty-array fallback, not {}: several tables are arrays
+           (link-pair lists), and pre-load reads must answer like an
+           empty table of either shape - [].forEach exists, {}.forEach
+           does not, and property reads on [] answer undefined just
+           as they do on {}. */
+        return (t && (typeof t === "object" || typeof t === "function")) ? t : [];
+    }
+    return new Proxy({}, {
+        get: function(_, prop) {
+            var t = target(), v = t[prop];
+            return typeof v === "function" ? v.bind(t) : v;
+        },
+        has: function(_, prop) { return prop in target(); },
+        ownKeys: function() { return Reflect.ownKeys(target()); },
+        getOwnPropertyDescriptor: function(_, prop) {
+            var d = Object.getOwnPropertyDescriptor(target(), prop);
+            return d ? Object.assign({}, d, { configurable: true }) : undefined;
+        },
+        set: function(_, prop, v) { target()[prop] = v; return true; }
+    });
+};
+
 /* P0 refactor (Build 2026-10-18_2210): shared error logger + single document
    event dispatchers for this bundle.
-   - __sxErrLog: every previously empty catch block in this bundle (74
+   - window.SX.sxErrLog: every previously empty catch block in this bundle (74
      try/catch + promise sites, plus 3 arrow-form promise catches) now logs
      through this helper instead of swallowing the error silently.
-   - __sxOnPtr / __sxOnKey: the bundle's 13 document pointerdown and 9
+   - window.SX.sxOnPtr / window.SX.sxOnKey: the bundle's 13 document pointerdown and 9
      document keydown handlers now register into capture/bubble queues, and
      ONE real document listener per type+phase dispatches them in
      registration order. The dispatcher honors each handler's capture flag
@@ -84,13 +121,13 @@
      single __sxActionSelectors table defined beside the runtime
      destructure at the top of the app IIFE; the one computed-selector
      call passes its selector through the same handler. */
-/* F8 logger dedupe: the canonical __sxErrLog definition lives in the
+/* F8 logger dedupe: the canonical window.SX.sxErrLog definition lives in the
    shell (index.html), which has already run — and drained the head
    stub's queue — by the time this bundle loads. Define the logger here
    only if none exists, so this bundle still works standalone without
    ever overwriting the canonical shell definition. */
-if (typeof window.__sxErrLog !== "function") {
-    window.__sxErrLog = function (where, err) {
+if (typeof window.SX.sxErrLog !== "function") {
+    window.SX.sxErrLog = function (where, err) {
         if (window.console && typeof window.console.warn === "function") {
             window.console.warn("[Sexcapades] Recovered error (" + where + "):", err);
         }
@@ -104,7 +141,7 @@ if (!window.SexcapadesRuntime) {
         var DOM = {
             byId: function(id) {
                 var key = String(id), el = document.getElementById(key);
-                if (!el && window.__SX_ALLOW_DOM_FALLBACK) {
+                if (!el && window.SX.SX_ALLOW_DOM_FALLBACK) {
                     el = document.createElement("div");
                     el.id = key;
                     el.setAttribute("data-test-stub", "true");
@@ -115,7 +152,7 @@ if (!window.SexcapadesRuntime) {
             },
             one: function(sel) {
                 var key = String(sel), el = document.querySelector(key);
-                if (!el && window.__SX_ALLOW_DOM_FALLBACK) {
+                if (!el && window.SX.SX_ALLOW_DOM_FALLBACK) {
                     if (key.charAt(0) === "#" && !/[ .>+~:[\]]/.test(key.slice(1))) return DOM.byId(key.slice(1));
                     el = document.createElement("div");
                     el.setAttribute("data-test-stub-query", key);
@@ -153,8 +190,8 @@ if (window.SexcapadesRuntime) {
     window.FlexcapadesRuntime = window.SexcapadesRuntime;
 }
 if (typeof window !== "undefined") {
-    if (!window.__SEXCAPADES_LAYOUT_DEFAULTS || typeof window.__SEXCAPADES_LAYOUT_DEFAULTS !== "object") {
-        window.__SEXCAPADES_LAYOUT_DEFAULTS = {
+    if (!window.SX.SEXCAPADES_LAYOUT_DEFAULTS || typeof window.SX.SEXCAPADES_LAYOUT_DEFAULTS !== "object") {
+        window.SX.SEXCAPADES_LAYOUT_DEFAULTS = {
             spacing: "airy", branchOrder: "landscape-antipodal", propFan: true, subcatOrder: true,
             staggerDensity: false, stagger: true, expandAll: true, crossmin: false, nudge: false,
             showRelations: false, repulsionEnabled: false, staticMap: false, animations: false,
@@ -166,8 +203,8 @@ if (typeof window !== "undefined") {
             solverMidline: "repulsion"
         };
     }
-    if (!window.__SEXCAPADES_LAYOUT || typeof window.__SEXCAPADES_LAYOUT !== "object") {
-        window.__SEXCAPADES_LAYOUT = JSON.parse(JSON.stringify(window.__SEXCAPADES_LAYOUT_DEFAULTS));
+    if (!window.SX.SEXCAPADES_LAYOUT || typeof window.SX.SEXCAPADES_LAYOUT !== "object") {
+        window.SX.SEXCAPADES_LAYOUT = JSON.parse(JSON.stringify(window.SX.SEXCAPADES_LAYOUT_DEFAULTS));
     }
 }
 (function () {
@@ -188,16 +225,16 @@ if (typeof window !== "undefined") {
                 if (typeof original === "function") original.call(ev);
             };
             try { entry.fn.call(document, ev); }
-            catch (err) { window.__sxErrLog("dispatched " + ev.type + " handler", err); }
+            catch (err) { window.SX.sxErrLog("dispatched " + ev.type + " handler", err); }
             ev.stopImmediatePropagation = original;
             if (stopped) break;
         }
     }
-    window.__sxOnPtr = function (fn, opts) {
+    window.SX.sxOnPtr = function (fn, opts) {
         var o = optionsOf(opts);
         (o.capture ? ptrCapture : ptrBubble).push({ fn: fn, once: !!o.once });
     };
-    window.__sxOnKey = function (fn, opts) {
+    window.SX.sxOnKey = function (fn, opts) {
         var o = optionsOf(opts);
         (o.capture ? keyCapture : keyBubble).push({ fn: fn, once: !!o.once });
     };
@@ -206,22 +243,22 @@ if (typeof window !== "undefined") {
     document.addEventListener('keydown', function (ev) { dispatch(keyCapture, ev); }, !0);
     document.addEventListener('keydown', function (ev) { dispatch(keyBubble, ev); });
 
-    window.__sxInitQueue = window.__sxInitQueue || [];
-    window.__sxInitFlushed = window.__sxInitFlushed || false;
-    window.__sxRunInit = function (fn) {
-        if (window.__SX_HEADLESS) return;
-        try { fn(); } catch (e) { if (typeof window.__sxErrLog === "function") window.__sxErrLog("consolidated-init", e); }
+    window.SX.sxInitQueue = window.SX.sxInitQueue || [];
+    window.SX.sxInitFlushed = window.SX.sxInitFlushed || false;
+    window.SX.sxRunInit = function (fn) {
+        if (window.SX.SX_HEADLESS) return;
+        try { fn(); } catch (e) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("consolidated-init", e); }
     };
-    window.__sxInit = function (fn) {
-        if (window.__sxInitFlushed) { window.__sxRunInit(fn); return; }
-        window.__sxInitQueue.push(fn);
+    window.SX.sxInit = function (fn) {
+        if (window.SX.sxInitFlushed) { window.SX.sxRunInit(fn); return; }
+        window.SX.sxInitQueue.push(fn);
     };
-    window.__sxFlushInit = function () {
-        if (window.__sxInitFlushed) return;
-        window.__sxInitFlushed = true;
-        var queue = window.__sxInitQueue;
-        window.__sxInitQueue = [];
-        for (var i = 0; i < queue.length; i++) window.__sxRunInit(queue[i]);
+    window.SX.sxFlushInit = function () {
+        if (window.SX.sxInitFlushed) return;
+        window.SX.sxInitFlushed = true;
+        var queue = window.SX.sxInitQueue;
+        window.SX.sxInitQueue = [];
+        for (var i = 0; i < queue.length; i++) window.SX.sxRunInit(queue[i]);
     };
     try {
         const _origGetElementById = Document.prototype.getElementById;
@@ -237,17 +274,16 @@ if (typeof window !== "undefined") {
             }
             return _origQuerySelector.call(this, sel);
         };
-    } catch (_) { __sxErrLog("01-dispatcher:240", _); }
+    } catch (_) { window.SX.sxErrLog("01-dispatcher:240", _); }
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", window.__sxFlushInit, { once: true });
+        document.addEventListener("DOMContentLoaded", window.SX.sxFlushInit, { once: true });
     } else {
-        setTimeout(window.__sxFlushInit, 0);
+        setTimeout(window.SX.sxFlushInit, 0);
     }
 })();
-var __sxInit = window.__sxInit;
 
-(window.__SEXCAPADES_DATA_READY || Promise.resolve()).then(function() {
+(window.SX.SEXCAPADES_DATA_READY || Promise.resolve()).then(function() {
     /* Boot gate (Build 2026-10-18_1250, restructured 2026-10-18_1321):
        wait for BOTH the embedded data (the promise above) and
        DOMContentLoaded before running any app init. This bundle wires DOM
@@ -258,7 +294,7 @@ var __sxInit = window.__sxInit;
        ("Uncaught (in promise) TypeError: Cannot read properties of null
        (reading 'addEventListener')"). With defer in the artifact the DOM is
        already parsed and the extra wait resolves immediately. The leading
-       "(window.__SEXCAPADES_DATA_READY" expression must stay at byte 0:
+       "(window.SX.SEXCAPADES_DATA_READY" expression must stay at byte 0:
        the optimizer identifies this bundle in the single-file export by
        that decoded prefix. */
     if ("loading" === document.readyState) return new Promise(function(r) {
