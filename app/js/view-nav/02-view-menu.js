@@ -1,17 +1,15 @@
 /* ---- module: view-nav ---- */
 window.SX.sxInit(function () {
 /* View navigation dropdown: the view selector is the app's main
-   navigation — a pull-down menu (not a modal) listing only Sync Map,
-   Popularity List, and Scene Sentinel. Every view carries the
+   navigation — a pull-down menu (not a modal) listing the seven views
+   in owner-ruled order (2026-12-07): Hot List, Hypermap, Scene Scout,
+   Scene Setter, Scene Scribe, Scene Sentinel, Scene Steward. Scan or
+   Import is NOT a view: profile import lives on the Add menu
+   (#importProfileChoice), never in this selector. Every view carries the
    same button naming the current view; clicking it opens the menu under the
    button, arrow keys move through the options, and Enter or a tap selects.
    The bundle's direct-to-list handler on the header button is intercepted
-   in the capture phase so the menu always wins. Scribe and Scene Setter
-   are NOT menu entries (owner ruling, 2026-10-27; sweep completed by the
-   shell-ui stage): they are reached only by clicking their toolbar
-   buttons, so they keep the bundle's own gating and open paths; this
-   menu only ever leaves them (map / list / safety entries), as do Escape
-   and backdrop clicks. Opening Scene Sentinel opens its dialog through the shared
+   in the capture phase so the menu always wins. Opening Scene Sentinel opens its dialog through the shared
    dialog helpers (window.SX.sxDialog) and lets the scene-sentinel module
    render it (window.SX.sxSentinelRenderAll); this module also publishes
    window.SX.sxOpenSentinel for the notification deep-link. Everything in
@@ -587,26 +585,6 @@ window.SX.sxInit(function () {
   }
   window.SX.sxOpenZeroProfilePicker = sxOpenZeroProfilePicker;
 
-  /* Scan or Import is an ACTION, not a view: it opens the import flow
-     through the same entry point the Add menu's Scan or Import button
-     uses (#importProfileChoice → ww() in 06d-profile-sheet.js), so the
-     origin handling (ordinary create-a-profile import, no pair origin)
-     is identical. It must never become the "current view": currentView()
-     never returns "import", so no checkmark lands on it and
-     currentLabel() never renames the button to it. */
-  function goImport() {
-    closeMenu();
-    if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
-    closeScout();
-    closeScribe();
-    closeSetter();
-    closeSteward();
-    closeListViaRoute();
-    var btn = SexcapadesRuntime.DOM.byId("importProfileChoice");
-    if (btn) btn.click();
-    syncBtn();
-  }
-
   /* -------- View navigation dropdown (pull-down menu, not a modal) -------- */
   function menuItems() {
     return menu ? Array.prototype.slice.call(menu.querySelectorAll("[data-view-target]")) : [];
@@ -616,10 +594,7 @@ window.SX.sxInit(function () {
     var cur = currentView();
     menuItems().forEach(function (it) {
       var v = it.getAttribute("data-view-target");
-      /* "import" is an action, not a view: it never carries a checkmark
-         (the ✓ comes from aria-checked="true"), and aria-checked is
-         invalid on role="menuitem", so leave the attribute off it. */
-      if (v !== "import") it.setAttribute("aria-checked", v === cur ? "true" : "false");
+      it.setAttribute("aria-checked", v === cur ? "true" : "false");
       // Uniform rule (owner ruling, 2026-12-07; reworked 2026-12-07):
       // every scene view is available at every profile count (0 / 1 /
       // 2+), with no per-view profile-count gates. The views differ in
@@ -682,7 +657,6 @@ window.SX.sxInit(function () {
     else if (v === "safety") goSafety();
     else if (v === "scribe") goScribe();
     else if (v === "steward") goSteward();
-    else if (v === "import") goImport();
     if (btn && document.contains(btn)) {
       try { btn.focus({ preventScroll: true }); } catch (e) { window.SX.sxErrLog("focus", e); }
     }
