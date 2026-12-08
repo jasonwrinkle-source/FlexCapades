@@ -80,7 +80,16 @@
         function sxOpenScribeChoice(t, handoff = null) {
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
-            if (!handoff) { const field = e.byId("scribeGuideBrief"); if (field) { field.value = ""; delete field.dataset.origin; } const bd = e.byId("scribeBriefDetails"); if (bd) bd.open = false; }
+            if (!handoff) {
+                const field = e.byId("scribeGuideBrief"); if (field) { field.value = ""; delete field.dataset.origin; }
+                const bd = e.byId("scribeBriefDetails"); if (bd) bd.open = false;
+                const sd = e.byId("scribeDetails");
+                if (sd && sd.dataset.fromSetter && sd.value.trim() === sd.dataset.fromSetter.trim()) {
+                    sd.value = "";
+                    delete sd.dataset.fromSetter;
+                    sd.dispatchEvent(new Event("input", { bubbles: true }));
+                }
+            }
             if (typeof window.SX.sxSyncScribePresentation === "function") window.SX.sxSyncScribePresentation(!1);
             const i = t[0];
             if (!i || !vt[i]) return;
@@ -187,9 +196,12 @@
                 cb.type="checkbox"; cb.value=x.id; label.style.display="block"; label.append(cb,document.createTextNode(" "+x.label)); scope.append(label);
             });
         }
-        window.SX.sxSendGuideToScribe = function(ids, text, origin, operation, encounter) {
+        window.SX.sxSendGuideToScribe = function(ids, text, origin, operation, encounter, setterDetails) {
             const t = (Array.isArray(ids) ? ids : []).filter(e => vt[e]);
             if (!t.length || !String(text || "").trim()) return !1;
+            const rawSetterDetails = typeof setterDetails === "string"
+                ? setterDetails.trim()
+                : String(e.byId("setterDetails")?.value || "").trim();
             /* Option B gate (2026-12-07): the handoff opens Scribe,
                whose panel lives in the lazy Scribe pack. If the pack
                has not landed yet, queue the handoff behind its load
@@ -199,7 +211,7 @@
                first, so an unusable handoff returns false at once. */
             if (window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe")) {
                 window.SX.sxLoadScribe().then(() => {
-                    window.SX.sxSendGuideToScribe(ids, text, origin, operation, encounter);
+                    window.SX.sxSendGuideToScribe(ids, text, origin, operation, encounter, rawSetterDetails);
                 }).catch(() => {});
                 return !0;
             }
@@ -207,6 +219,32 @@
             ta && (ta.value = String(text), ta.dataset.origin = String(origin || ""));
             const bd = e.byId("scribeBriefDetails");
             bd && (bd.open = true);
+            // Carry Scene Setter's talk-type chips and details into
+            // Scribe's details box so Scribe honors Setter's framing
+            // automatically when using Setter as input (2026-12-07).
+            const sd = e.byId("scribeDetails");
+            if (sd) {
+                const carried = rawSetterDetails
+                    ? (typeof window.SX.sxTranslateSetterDetailsToScribe === "function"
+                        ? window.SX.sxTranslateSetterDetailsToScribe(rawSetterDetails)
+                        : rawSetterDetails)
+                    : "";
+                const cur = String(sd.value || "").trim();
+                const prevCarried = String(sd.dataset.fromSetter || "").trim();
+                if (carried) {
+                    if (!cur || (prevCarried && cur === prevCarried)) {
+                        sd.value = carried;
+                    } else if (!cur.includes(carried)) {
+                        sd.value = carried + "\n" + cur;
+                    }
+                    sd.dataset.fromSetter = carried;
+                    sd.dispatchEvent(new Event("input", { bubbles: true }));
+                } else if (prevCarried && cur === prevCarried) {
+                    sd.value = "";
+                    delete sd.dataset.fromSetter;
+                    sd.dispatchEvent(new Event("input", { bubbles: true }));
+                }
+            }
             // Handoff coherence (2026-11-29, Jason's ruling): the
             // Setter's operation pre-selects the same operation in
             // Scribe. Checking the radio before sxOpenScribeChoice is

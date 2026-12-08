@@ -179,7 +179,8 @@ window.SX.sxInit(function initSceneSetterAi() {
       if (encounter) setterOp = encounter.operation;
       var setterOpName = { cross: "Communion", straight: "Common ground", minus: "Circle Minus", full_arc: "Full arc" }[setterOp] || "";
       if (setterOpName) origin = origin + " · " + setterOpName;
-      if (typeof window.SX.sxSendGuideToScribe !== "function" || !window.SX.sxSendGuideToScribe(ids, text, origin, setterOp, encounter)) {
+      var setterDetails = String((document.getElementById("setterDetails") && document.getElementById("setterDetails").value) || "").trim();
+      if (typeof window.SX.sxSendGuideToScribe !== "function" || !window.SX.sxSendGuideToScribe(ids, text, origin, setterOp, encounter, setterDetails)) {
         if (guideStatus) guideStatus.textContent = "Could not open Scribe with this guide.";
         return;
       }

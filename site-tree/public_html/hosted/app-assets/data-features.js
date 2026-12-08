@@ -4154,7 +4154,8 @@ window.SX.sxInit(function initSceneSetterAi() {
       if (encounter) setterOp = encounter.operation;
       var setterOpName = { cross: "Communion", straight: "Common ground", minus: "Circle Minus", full_arc: "Full arc" }[setterOp] || "";
       if (setterOpName) origin = origin + " · " + setterOpName;
-      if (typeof window.SX.sxSendGuideToScribe !== "function" || !window.SX.sxSendGuideToScribe(ids, text, origin, setterOp, encounter)) {
+      var setterDetails = String((document.getElementById("setterDetails") && document.getElementById("setterDetails").value) || "").trim();
+      if (typeof window.SX.sxSendGuideToScribe !== "function" || !window.SX.sxSendGuideToScribe(ids, text, origin, setterOp, encounter, setterDetails)) {
         if (guideStatus) guideStatus.textContent = "Could not open Scribe with this guide.";
         return;
       }
@@ -7302,9 +7303,11 @@ window.SX.sxInit(function initSceneSetterAi() {
     $("gsClose").addEventListener("click", function () { if (enc) { abortPending(); api.close(enc); render(); } });
   }
 
-  if (typeof window.__sxInit === "function") window.__sxInit(initUi);
-  else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initUi);
-  else initUi();
+  // UI unmounted (owner instruction, 2026-12-07): Guided Socratic belongs
+  // as a Scribe prompt output (for voice AI chat), not an in-app Q&A widget
+  // inside Scene Scribe's view. Engine API stays on window.__sxGuidedSocratic;
+  // mountUi is exposed only for explicit callers.
+  api.mountUi = initUi;
 })();
 
 /* --- Module: 10g-cast-builder-evaluate.js --- */
