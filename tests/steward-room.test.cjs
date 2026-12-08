@@ -246,7 +246,8 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  assert.match(exportDlgSrc, /if \(t\.length < 1\) return;/);
  assert.match(exportDlgSrc, /if \(curIds\.length < 1\) return;/);
  const sheetSrc = fs.readFileSync('app/js/modules/06d-profile-sheet.js', 'utf8');
- assert.match(sheetSrc, /b\.hidden = !\(i\.length >= 1 \|\| r && \(ft\[Mt\]\?\.sourceIds \|\| \[\]\)\.length >= 1\);/);
+ // #openNegotiation stays hidden on the hypermap toolbar (owner-ordered button removal); Scene Setter opens via the View menu.
+ assert.match(sheetSrc, /b && \(b\.hidden = !0\);/);
  const compatSrc = fs.readFileSync('app/js/modules/05-compatibility.js', 'utf8');
  assert.match(compatSrc, /const ids = String\(e\.byId\("negotiationDialog"\)\?\.dataset\.participants \|\| ""\)\.split\(","\)\.filter\(Boolean\);\n            if \(ids\.length < 1\) return;/);
  console.log('PASS: in-app Steward explicit invitation, pass, consent, stop, ephemeral transcript, context-change rejection and preparation recovery');
