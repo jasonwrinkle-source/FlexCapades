@@ -1,8 +1,8 @@
 /* ---- Flexcapades Skin Catalog (Single Source of Truth) ----
-   Defines the authoritative catalog of all 25 hypermap skins:
+   Defines the authoritative catalog of all 26 hypermap skins:
    - 3 Activity Maps (dancecapades, questcapades, sexcapades)
-   - 22 Stance Maps (aesth, bio, chem, dharma, discourse, experi, fast, fores, lingua, matter,
-     meta, meta-indaba, nous, philo, polis, praxi, quanta, sage, simul, tech, theori, voca)
+   - 23 Stance Maps (aesth, bio, chem, dharma, discourse, experi, fast, fores, lingua, matter,
+     meta, meta-indaba, nous, philo, polis, praxi, quanta, sage, simul, tech, theori, trip, voca)
    Provides unified resolution for hostnames, subdomains, preload links,
    initial tab title painting, analytics skin tagging, and menu rendering.
 */
@@ -43,6 +43,7 @@
     simulcapades: { id: "simulcapades", prefix: "simul", name: "Simulcapades", desc: "computational physics", type: "stance" },
     techcapades: { id: "techcapades", prefix: "tech", name: "Techcapades", desc: "technology", type: "stance" },
     theoricapades: { id: "theoricapades", prefix: "theori", name: "Theoricapades", desc: "pure mathematics", type: "stance" },
+    tripcapades: { id: "tripcapades", prefix: "trip", name: "Trip", desc: "the psychedelic experience", type: "stance" },
     vocapades: { id: "vocapades", prefix: "voca", name: "Vocapades", desc: "vocation & work", type: "stance" }
   };
 

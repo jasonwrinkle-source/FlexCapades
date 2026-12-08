@@ -193,7 +193,7 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
   totalPoles23 += skinPoles;
   totalReasons23 += skinReasons;
 }
-assert.equal(totalPoles23, 3677);
-assert.equal(totalReasons23, 11839); // 11565 + Fores regeneration (Option B authored reasons) net +274 (1029 vs 755 placeholder)
+assert.equal(totalPoles23, 3788); // 3677 + Trip build (111 poles, 2026-12-07)
+assert.equal(totalReasons23, 12180); // 11565 + Fores regeneration (Option B authored reasons) net +274 (1029 vs 755 placeholder) + Trip build 341 (2026-12-07)
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');

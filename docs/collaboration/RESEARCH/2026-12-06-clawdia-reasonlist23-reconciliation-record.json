@@ -88,6 +88,10 @@
    "poles": 212,
    "reasons": 835
   },
+  "tripcapades": {
+   "poles": 111,
+   "reasons": 341
+  },
   "vocapades": {
    "poles": 101,
    "reasons": 309
@@ -64777,6 +64781,1933 @@
     "source": "research"
    }
   ],
+  "tripcapades|xtr0001|a-witness-remains": [
+   {
+    "id": "R:xtr0001:a-witness-remains#1",
+    "text": "Even at the peak of dissolution, travelers consistently report that *something* was present to register the experience \u2014 memory of the trip is itself evidence that a recording point of view persisted",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0001:a-witness-remains#2",
+    "text": "The question \"do I exist?\" arising *inside* the experience presupposes the asker. The doubt performs the existence it doubts, as Descartes argued from a quieter room",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0001:a-witness-remains#3",
+    "text": "DMTx travelers held in the state for tens of minutes report continuous narration of a journey \u2014 a thread of witness that runs unbroken through a landscape where everything else changes",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0001:a-witness-remains#4",
+    "text": "The witness claim is also the minimal claim: it defends neither the ego, the name, nor the story \u2014 only that experience was never, even once, reported from nowhere.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0001|nothing-remains": [
+   {
+    "id": "R:xtr0001:nothing-remains#1",
+    "text": "At sufficient depth the report is not \"I saw wonders\" but \"there was seeing, and no seer\" \u2014 the grammatical subject is added afterwards, by the returning mind, out of habit",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0001:nothing-remains#2",
+    "text": "The brain's self-model is a construction that can be switched off like its other constructions. When alpha rhythms collapse under DMT, the sense of being a located self collapses with them, while experience continues",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0001:nothing-remains#3",
+    "text": "Contemplative traditions reached the same report independently over millennia \u2014 no-self is the oldest replicated finding in this entire domain",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0001:nothing-remains#4",
+    "text": "The returning traveler's insistence on a witness may be the self-model rebooting and claiming retroactive authorship \u2014 the brain does exactly this with dreams, whose \"I\" is assembled on waking.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0001|self-not-as-thought": [
+   {
+    "id": "R:xtr0001:self-not-as-thought#1",
+    "text": "What dissolves is the *narrative* self \u2014 the name, the story, the social face \u2014 while a more basic subjectivity survives untouched. The trip distinguishes the two rather than abolishing both",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0001:self-not-as-thought#2",
+    "text": "Travelers return changed but continuous: they rate the experience among the most meaningful of their lives, and meaning is something that happens to a self that persisted to be changed",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0001:self-not-as-thought#3",
+    "text": "The terror of ego death is the ego's terror. The peace reported on the far side of it suggests something was present to feel the peace",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0001:self-not-as-thought#4",
+    "text": "Only a surviving subject makes sense of the commonest sentence in the literature \u2014 \"I died and I was fine\" \u2014 which is gibberish unless something survived that was never the thing that died.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0002|liberation": [
+   {
+    "id": "R:xtr0002:liberation#1",
+    "text": "The ego that dissolves is largely a bundle of defenses \u2014 rumination, shame, self-monitoring \u2014 and its temporary absence is experienced as the first rest from being oneself",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0002:liberation#2",
+    "text": "Depressed and addicted patients describe the dissolution, not the visuals, as the moment the illness loosened its grip. The self that returns is less defended against its own life",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0002:liberation#3",
+    "text": "Every tradition that uses these substances ritually treats the dissolution as the point, not a side effect \u2014 the Bwiti funeral-for-the-self, the ayahuasca ceremony's unmaking",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0002:liberation#4",
+    "text": "Liberation is also the reading with a mechanism in the clinic: the dissolution correlates with the loosening of rigid self-referential processing that depression and addiction share \u2014 the ego that dissolves is, measurably, the one that was ill.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0002|loss": [
+   {
+    "id": "R:xtr0002:loss#1",
+    "text": "Some travelers do not come all the way back: depersonalization and derealization that persist for months are documented sequelae, and \"liberation\" is not the word sufferers use",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0002:loss#2",
+    "text": "The self is not only a prison. It is also the load-bearing structure of a life \u2014 dissolving it in someone whose hold on reality is already fragile can remove the floor, not the walls",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0002:loss#3",
+    "text": "The liberation story is told by the survivors who integrated. It is a selection effect wearing a philosophy",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0002:loss#4",
+    "text": "Those who count dissolution as loss note the marketing asymmetry: liberation stories are published by clinics and traditions. The depersonalized write in forums, years later, in the grammar of people asking whether they will ever feel real again.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0002|depends-on-the-self": [
+   {
+    "id": "R:xtr0002:depends-on-the-self#1",
+    "text": "Dissolution amplifies the traveler's prior relation to themselves: the defended experience relief, the fragmented experience terror, and the molecule takes neither side",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0002:depends-on-the-self#2",
+    "text": "Set, setting, and integration decide the valence more than the pharmacology does \u2014 the same dissolution is baptism in a ceremony and emergency in a nightclub",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0002:depends-on-the-self#3",
+    "text": "The clinical literature quietly behaves this way already: the same compound is therapy in a screened, supported room and a risk factor outside one \u2014 the field acts as if context, not chemistry, assigns the valence.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0003|same-person-changed": [
+   {
+    "id": "R:xtr0003:same-person-changed#1",
+    "text": "Memory, relationships, and responsibility all resume. The law, the family, and the traveler's own conscience treat the returner as the one who left, and they are right to",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0003:same-person-changed#2",
+    "text": "Change is not replacement: a person who survives grief or war is also \"not who they were,\" and we do not hold funerals for them",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0003:same-person-changed#3",
+    "text": "Even the strongest transformation reports preserve the thread: travelers say \"I finally became myself\" far more often than \"I became someone else\" \u2014 the grammar of return is the grammar of identity kept.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0003|someone-new": [
+   {
+    "id": "R:xtr0003:someone-new#1",
+    "text": "Atheists return as believers, addicts return abstinent, the dying return unafraid \u2014 at some point \"change\" understates a conversion of the whole orientation of a life",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0003:someone-new#2",
+    "text": "Ibogaine's life review is explicitly a death-and-rebirth in Bwiti practice: the initiate's old self is mourned because the community holds that it died",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0003:someone-new#3",
+    "text": "The change can be discontinuous in kind, not just degree: new metaphysics, new vocation, new moral center \u2014 the cluster of traits by which we actually individuate persons, replaced within a season.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0003|persons-are-processes": [
+   {
+    "id": "R:xtr0003:persons-are-processes#1",
+    "text": "A person is a process, not a pebble. Asking whether the *same* one returned assumes a static essence that ordinary life already refutes every seven years of cellular and biographical turnover",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0003:persons-are-processes#2",
+    "text": "Continuity is a story the brain tells fluently in both directions \u2014 the trip only makes the storytelling visible",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0003:persons-are-processes#3",
+    "text": "Law and love both track processes, not essences \u2014 we hold the seventy-year-old to the seventeen-year-old's promises without metaphysical anxiety. The trip only asks why the same courtesy shocks us here.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0004|stable-traveler": [
+   {
+    "id": "R:xtr0004:stable-traveler#1",
+    "text": "Extended-infusion volunteers describe an ongoing expedition with a continuous protagonist \u2014 they explore, converse, and remember in sequence, which requires a persisting point of view",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0004:stable-traveler#2",
+    "text": "The very design of DMTx \u2014 holding the state steady so it can be *studied from inside* \u2014 presupposes and reports a resident observer who can be interviewed on return about a coherent duration",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0004:stable-traveler#3",
+    "text": "Volunteers in extended sessions respond coherently to the unfolding state \u2014 deciding to explore, to ask, to rest \u2014 and decision is the observer's signature.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0004|observer-dissolves": [
+   {
+    "id": "R:xtr0004:observer-dissolves#1",
+    "text": "Reports of stable travel come from the far side of return, where the narrative mind rebuilds a protagonist the way it rebuilds one from dreams \u2014 fluently and without asking permission",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0004:observer-dissolves#2",
+    "text": "At breakthrough depth the testimony converges with the five-minute reports: no observer, no time, no thread \u2014 the extension lengthens the *state*, not the witness",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0004:observer-dissolves#3",
+    "text": "The deepest reports across substances converge on the same grammar \u2014 experience in the passive voice, events without a witness \u2014 which is an odd coincidence if a witness were present throughout taking notes.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0004|intermittent-observer": [
+   {
+    "id": "R:xtr0004:intermittent-observer#1",
+    "text": "Travelers describe surfacing and submerging \u2014 moments of lucid witness alternating with stretches of pure immersion \u2014 which fits a state held near threshold for half an hour",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0004:intermittent-observer#2",
+    "text": "The infusion can be titrated, and the phenomenology tracks the level, which suggests the observer is a function of depth, not a resident",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0004:intermittent-observer#3",
+    "text": "Anaesthesia, the design's parent field, knows this profile well: awareness under a held drug level flickers rather than switches, and the infusion model imports the flicker with the machinery.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0005|really-there": [
+   {
+    "id": "R:xtr0005:really-there#1",
+    "text": "The beings behave with autonomy: they surprise, refuse, teach, and joke in ways the traveler does not script and often does not welcome \u2014 the phenomenology is of *meeting*, not of imagining",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0005:really-there#2",
+    "text": "Encountered beings communicate information the traveler experiences as received, not composed \u2014 most entity encounters involve a message delivered to a passive recipient",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0005:really-there#3",
+    "text": "The traveler's prior beliefs are a poor predictor: skeptics and materialists meet them too, and many return with their ontology revised against their preference",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0005:really-there#4",
+    "text": "The encounters also display *resistance to the traveler's will* \u2014 beings who end audiences, refuse questions, and mock the visitor \u2014 and a hallucination that heckles its author is doing something imagination rarely does unassisted.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0005|brain-generated": [
+   {
+    "id": "R:xtr0005:brain-generated#1",
+    "text": "The brain is a social simulator of unmatched power. Deprived of sensory input and flooded with signal, it does what it does in dreams every night \u2014 populates the dark with persons",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0005:brain-generated#2",
+    "text": "Entity content tracks culture and era: machine elves in the industrial age, gods and ancestors in traditional settings, aliens after the space age \u2014 a real external population should not redecorate with our centuries",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0005:brain-generated#3",
+    "text": "Every element of the encounter has a neural correlate story \u2014 agency detection, theory-of-mind circuitry running unsupervised \u2014 and parsimony bills the brain, not a dimension",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0005:brain-generated#4",
+    "text": "Generation also predicts the failure mode the realist cannot explain: in a century of encounters, no being has ever produced a single verifiable fact about the world \u2014 a silence that is total, and telling.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0005|question-premature": [
+   {
+    "id": "R:xtr0005:question-premature#1",
+    "text": "Both certainties outrun the evidence: the encounter literature is surveys and retrospect, with no controlled test yet capable of separating discovery from generation",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0005:question-premature#2",
+    "text": "The honest position is a research program, not a verdict \u2014 DMTx, real-time reporting, and cross-subject comparison are the first instruments that could even address the question",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0005:question-premature#3",
+    "text": "History counsels patience: mesmerism's fluid and the luminiferous ether were both \"obvious\" to their centuries' experiencers, and the instruments, when they came, honored neither side's certainty.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0006|shared-place": [
+   {
+    "id": "R:xtr0006:shared-place#1",
+    "text": "Independent travelers with no contact describe the same locales, the same jester and mother figures, the same waiting-room architecture \u2014 correspondence is what a shared destination looks like",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0006:shared-place#2",
+    "text": "Traditional cultures separated by oceans built the same spirit taxonomies around these plants long before global media could synchronize them",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0006:shared-place#3",
+    "text": "The correspondence extends to *sequence*: travelers describe the same itinerary \u2014 the waiting space, the encounter, the farewell \u2014 and shared plot is harder for coincidence to counterfeit than shared furniture.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0006|shared-brain": [
+   {
+    "id": "R:xtr0006:shared-brain#1",
+    "text": "All human brains share the same visual and social architecture. The same perturbation produces the same forms the way the same frost produces the same ferns on every window",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0006:shared-brain#2",
+    "text": "Geometric constants in hallucination are already explained by visual-cortex structure. Persons are the next constant, generated by social circuitry every brain carries",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0006:shared-brain#3",
+    "text": "The beings' behavior is suspiciously well-matched to human social cognition \u2014 they gesture, tease, withhold, and teach like persons because the module that renders them renders nothing else.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0006|cultural-priming": [
+   {
+    "id": "R:xtr0006:cultural-priming#1",
+    "text": "Nobody meets a machine elf who has not, somewhere, heard of machine elves. The modern entity canon was published by famous psychonauts and read by everyone who later \"discovered\" it",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0006:cultural-priming#2",
+    "text": "Where the canon differs, the beings differ: Bwiti travelers meet ancestors, Amazonian travelers meet plant mothers, and each tradition finds exactly whom it raised its children to expect",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0006:cultural-priming#3",
+    "text": "Priming is not an accusation of dishonesty: perception genuinely is prediction, and a prediction stocked by a famous lecturer's books will see his elves with complete sincerity.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0007|real-structure": [
+   {
+    "id": "R:xtr0007:real-structure#1",
+    "text": "Independent viewers report the same character-like forms in the diffracted laser field, stable when looked away from and back to \u2014 stability and intersubjectivity are the marks of something perceived, not imagined",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0007:real-structure#2",
+    "text": "The claim is falsifiable and its holders invite the test: fix the optics, blind the viewers, compare the drawings \u2014 a claim that asks for instruments deserves instruments, not dismissal",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0007:real-structure#3",
+    "text": "Defenders note reports in which one viewer sees only speckle while companions in the same room report script-like glyphs \u2014 a split that cuts against pure suggestion.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0007|pattern-hunger": [
+   {
+    "id": "R:xtr0007:pattern-hunger#1",
+    "text": "A diffracted laser field is physically guaranteed to produce grainy, shifting speckle. A visual system tuned to find script and faces, pharmacologically amplified, will find them in any rich noise",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0007:pattern-hunger#2",
+    "text": "The reported glyphs resemble the scripts of the viewers' own media environment \u2014 the finding resembles the finder",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0007:pattern-hunger#3",
+    "text": "Expectation is the strongest known variable in ambiguous perception, and this claim circulates with its expectation pre-installed by documentaries and forums.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0007|unverified-claim": [
+   {
+    "id": "R:xtr0007:unverified-claim#1",
+    "text": "The entire published record is one uncontrolled pilot letter by the claim's originator, with an unregistered sample and no blinding. Nothing else in the peer-reviewed literature tests it",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0007:unverified-claim#2",
+    "text": "Both belief and dismissal currently rest on the same empty evidence base. The claim stands as *open*, which is where unrun experiments live",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0007:unverified-claim#3",
+    "text": "A claim with a protocol, a named originator, and no controlled test belongs in the catalogue of open questions, not in either the findings or the bin.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0008|they-remember": [
+   {
+    "id": "R:xtr0008:they-remember#1",
+    "text": "Returning travelers report recognition: beings who resume conversations, express impatience at the traveler's absence, or reference earlier meetings unprompted",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0008:they-remember#2",
+    "text": "Traditional practitioners treat the relationships as ongoing and reciprocal \u2014 one does not re-introduce oneself to the plant mother each ceremony",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0008:they-remember#3",
+    "text": "DMTx now permits the first real test: hold the traveler in the state, return them days later, and code the reports blind",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0008:they-remember#4",
+    "text": "The Bwiti and Amazonian records treat continuity as unremarkable \u2014 one greets the ancestor or the plant mother as one greets a neighbor \u2014 and the burden, holders argue, sits on the claim that every tradition hallucinated the same etiquette.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0008|generated-fresh": [
+   {
+    "id": "R:xtr0008:generated-fresh#1",
+    "text": "The sense of recognition is a feeling the state itself manufactures \u2014 d\u00e9j\u00e0 vu is one of its stock effects, and a being who \"remembers\" is a character written with a memory the way dream figures are",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0008:generated-fresh#2",
+    "text": "No traveler has returned with a checkable token from a prior visit \u2014 a name, a fact, a prediction confirmed \u2014 that would distinguish memory from confabulation",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0008:generated-fresh#3",
+    "text": "Travelers' own reports betray the freshness: the beings' \"memories\" are never checkable against the traveler's records of the earlier visit \u2014 the recognition is a feeling delivered with the figure, like a face in a dream that arrives already familiar.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0008|soon-testable": [
+   {
+    "id": "R:xtr0008:soon-testable#1",
+    "text": "Until extended-infusion protocols, this was untestable in principle \u2014 five minutes permits no longitudinal design. Thirty minutes, repeated, does",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0008:soon-testable#2",
+    "text": "Neither metaphysics should be allowed to fill the slot by default while the test that could settle it goes unrun",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0008:soon-testable#3",
+    "text": "Reserving judgment is not fence-sitting here: it is the one position in this debate whose deciding test can actually be scheduled in a laboratory this decade.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0009|certifies-contact": [
+   {
+    "id": "R:xtr0009:certifies-contact#1",
+    "text": "The hyperreal quality is the single most consistent report across substances, cultures, and centuries. A feeling that reliable is data, and data that uniform points outward",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0009:certifies-contact#2",
+    "text": "Ordinary dreams and fantasies are known by their thinness on waking. This state is known by the opposite \u2014 the comparison class is waking life, and waking life loses",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0009:certifies-contact#3",
+    "text": "The feeling survives cross-examination by the traveler's own skepticism: materialists report fighting the conviction and losing, which is not how decorative feelings behave.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0009|certifies-nothing": [
+   {
+    "id": "R:xtr0009:certifies-nothing#1",
+    "text": "The brain has a \"this is real\" tag it applies to experience, and the tag can be applied wrongly \u2014 in dreams nightly, in d\u00e9j\u00e0 vu, in delusion. A drug that forces the tag proves nothing about what it is glued to",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0009:certifies-nothing#2",
+    "text": "Felt certainty correlates with nothing checkable: the same hyperreal conviction attaches to contradictory revelations in different travelers, and both cannot be contact with the same reality",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0009:certifies-nothing#3",
+    "text": "The tag can be detached in the laboratory of ordinary life: d\u00e9j\u00e0 vu certifies a present moment as remembered, falsely, with total conviction \u2014 the machinery's error rate is not hypothetical.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0009|certifies-significance": [
+   {
+    "id": "R:xtr0009:certifies-significance#1",
+    "text": "\"Realer than real\" may be the mind's way of flagging *importance* \u2014 the experience matters more than ordinary events, and the flag is misread as a metaphysical report",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0009:certifies-significance#2",
+    "text": "The fruits are real even if the metaphysics is not: people reorganize lives around these experiences with measurable benefit, which is a fact about significance, not about dimensions",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0009:certifies-significance#3",
+    "text": "On this reading the traveler and the skeptic are both right about their own datum: something momentous happened (significance), and nothing about ontology follows (no certificate) \u2014 the feeling is the mind's highlighter, not its telescope.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0010|a-place": [
+   {
+    "id": "R:xtr0010:a-place#1",
+    "text": "The geography is navigable and re-visitable: travelers return to the same rooms, are expected, and learn routes \u2014 placehood is as placehood does",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0010:a-place#2",
+    "text": "Multiple occupants are reported simultaneously in the same locale with consistent descriptions, which is how places, not moods, behave",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0010:a-place#3",
+    "text": "Places explain the encounters' etiquette: travelers report being *received*, *tolerated*, or *expelled* \u2014 the social physics of arriving somewhere that was already occupied.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0010|a-state": [
+   {
+    "id": "R:xtr0010:a-state#1",
+    "text": "Everything place-like about it is generated by a brain that renders all experience as space. The \"geography\" dissolves with the dose, leaves no residue, and admits no measurement",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0010:a-state#2",
+    "text": "Hyperspace's physics is dream physics \u2014 distances are emotional, architecture is symbolic, and return visits never bring back a surveyor's consistency",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0010:a-state#3",
+    "text": "No traveler has ever brought back a measurement: the place yields testimony only, in unlimited quantity and zero instruments, which is the signature of a state describing itself.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0011|filter-model": [
+   {
+    "id": "R:xtr0011:filter-model#1",
+    "text": "The oldest serious alternative in the field \u2014 Bergson, Huxley, Myers: the brain's ordinary job is to *restrict* consciousness to what survival needs, and psychedelics loosen the valve rather than build the flood",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0011:filter-model#2",
+    "text": "The phenomenology fits: travelers report not addition but *disclosure* \u2014 a world that was always there, unfiltered \u2014 and the neural data show decreased, not increased, organized activity in key hubs",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0011:filter-model#3",
+    "text": "The model also explains the dose paradox its rivals find awkward: less organized brain, more world \u2014 subtraction producing addition is the filter's home turf.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0011|generator-model": [
+   {
+    "id": "R:xtr0011:generator-model#1",
+    "text": "Every mental phenomenon ever localized has yielded to production explanations. The receiver is a placeholder that retreats as neuroscience advances, and it has never once predicted a finding first",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0011:generator-model#2",
+    "text": "A damaged receiver should degrade a signal, not compose symphonies: brain injury and stimulation produce structured, novel content, which is generator behavior",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0011:generator-model#3",
+    "text": "The receiver has a falsification problem its holders rarely face: no observation is ever allowed to count against it, since any content can be re-described as \"what the receiver tuned to.\"",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0011|live-metaphor": [
+   {
+    "id": "R:xtr0011:live-metaphor#1",
+    "text": "\"Filter\" currently names a feeling about the data rather than a mechanism: it makes no measurement prediction the generator model doesn't also make",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0011:live-metaphor#2",
+    "text": "The filter metaphor's value is disciplinary \u2014 it stops the generator camp from mistaking correlation for explanation \u2014 and that value survives its metaphorical status",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0011:live-metaphor#3",
+    "text": "Metaphors in science are scaffolding, not shame: \"selfish gene\" and \"black hole\" both began as disciplined images, and the filter may yet earn its mechanism or be honorably retired.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0012|experience-is-evidence": [
+   {
+    "id": "R:xtr0012:experience-is-evidence#1",
+    "text": "All evidence bottoms out in experience: instruments are read by eyes, data by minds. Excluding the first-person wholesale would saw off the branch every laboratory sits on",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0012:experience-is-evidence#2",
+    "text": "The trip is evidence *of something* even for skeptics \u2014 of the brain's capacities, of the self's fragility \u2014 and the fight is only over what it evidences",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0012:experience-is-evidence#3",
+    "text": "The law already runs on this: testimony is evidence, weighed rather than worshipped \u2014 and the traveler is a witness whose credibility varies by claim, which is the ordinary epistemic condition, not a scandal.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0012|compromised-witness": [
+   {
+    "id": "R:xtr0012:compromised-witness#1",
+    "text": "The witness is the organ being drugged. A scale that reports its own malfunction as revelation cannot be entered into evidence about anything outside itself",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0012:compromised-witness#2",
+    "text": "Contradictory revelations cancel: the ayahuasca church learns Christ, the Bwiti initiate learns the ancestors, the psychonaut learns the simulation \u2014 a source that confirms every prior is evidence for none",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0012:compromised-witness#3",
+    "text": "The compromise is not metaphorical: the state degrades exactly the faculties \u2014 source-monitoring, consistency-checking, doubt \u2014 that testimony's reliability depends on.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0012|evidence-about-self": [
+   {
+    "id": "R:xtr0012:evidence-about-self#1",
+    "text": "The trip is an instrument pointed inward: it evidences the traveler's own structure \u2014 their fears, attachments, and self-model \u2014 with a reliability it never achieves about cosmology",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0012:evidence-about-self#2",
+    "text": "Therapy works with the trip for exactly this reason: the revelations that heal are autobiographical, and their truth is the patient's to verify against a life",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0012:evidence-about-self#3",
+    "text": "The traditions and the trials agree on exactly this: both treat the journey as a mirror with unusually good lighting.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0013|noetic-perception": [
+   {
+    "id": "R:xtr0013:noetic-perception#1",
+    "text": "The feeling of knowing is not ordinarily a liar: it accompanies every genuine insight, proof, and recognition in a life, and dismissing it only here is special pleading",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0013:noetic-perception#2",
+    "text": "The noetic quality is *the* defining feature of the mystical experience across traditions \u2014 the sense that what was shown was not believed but *known*",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0013:noetic-perception#3",
+    "text": "Holders note the asymmetry of the demand: no one asks a mathematician to distrust the felt obviousness of a proof's final step, though that too is a feeling that could, in principle, misfire.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0013|noetic-symptom": [
+   {
+    "id": "R:xtr0013:noetic-symptom#1",
+    "text": "Certainty is a brain state like euphoria, and it can be produced by seizures, stimulation, and drugs in the total absence of anything known. The feeling is the phenomenon, not the credential",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0013:noetic-symptom#2",
+    "text": "The same absolute certainty attaches to mutually exclusive revelations, which is logically impossible for a truth-perception and trivially easy for a symptom",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0013:noetic-symptom#3",
+    "text": "Certainty's promiscuity tells the same story: it attaches to the profound and the banal alike in the reports \u2014 revelations about the universe and about a traveler's choice of breakfast arrive with the same thunder.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0014|messages-matter": [
+   {
+    "id": "R:xtr0014:messages-matter#1",
+    "text": "Most messages are moral and personal \u2014 forgive, love, return, pay attention \u2014 and their value does not depend on their postal address. Travelers who heed them report changed lives",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0014:messages-matter#2",
+    "text": "A minority of messages are specific and strange enough to resist the \"banal wisdom\" reading, and those deserve collection rather than ridicule",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0014:messages-matter#3",
+    "text": "The research failure cuts both ways: thousands of recorded messages sit unanalyzed because the academy finds the topic embarrassing \u2014 the absence of content analysis is a fact about institutions, not about messages.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0014|mind-in-costume": [
+   {
+    "id": "R:xtr0014:mind-in-costume#1",
+    "text": "The content is overwhelmingly what the traveler needed to hear, in the idiom they already speak \u2014 the signature of an internal voice with production values",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0014:mind-in-costume#2",
+    "text": "No message has ever carried checkable new information into the world \u2014 no proofs, no cures, no coordinates \u2014 though the beings are allegedly advanced enough to have them",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0014:mind-in-costume#3",
+    "text": "The costume department is well stocked: the beings speak the traveler's language, share the traveler's century, and never once mention anything the traveler's culture lacks a word for.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0014|judge-by-fruits": [
+   {
+    "id": "R:xtr0014:judge-by-fruits#1",
+    "text": "The pragmatic tradition asks not \"was it sent?\" but \"did it help?\" \u2014 a message that reconciles a family or ends an addiction has passed the only test available",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0014:judge-by-fruits#2",
+    "text": "The pragmatic test refuses both credulity and contempt: the message is data about what the traveler's depths consider urgent",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0014:judge-by-fruits#3",
+    "text": "The fruits test is also the traditions' own: Bwiti judges the vision by the life that follows it, and the clinic, in its follow-up columns, does the same \u2014 the test has elders on both sides.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0015|expanded": [
+   {
+    "id": "R:xtr0015:expanded#1",
+    "text": "Travelers report \u2014 and behavioral measures partly confirm \u2014 heightened sensitivity: colors, sounds, emotions, and thoughts arrive with a bandwidth ordinary consciousness filters out",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0015:expanded#2",
+    "text": "The entropic-brain finding is an expansion signature: the repertoire of states the brain can enter measurably widens under psychedelics",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0015:expanded#3",
+    "text": "Creativity and insight measures give the expansion claim partial laboratory support: divergent-thinking and problem-incubation effects are among the few cognitive findings in the field that point upward rather than down.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0015|degraded": [
+   {
+    "id": "R:xtr0015:degraded#1",
+    "text": "By every functional measure \u2014 working memory, judgment, reality-testing, motor control \u2014 the psychedelic subject is impaired, and impairment that *feels* like enhancement is the oldest trick in pharmacology. Alcohol discovered it first",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0015:degraded#2",
+    "text": "The \"more\" is less signal with less editing: noise experienced as abundance by a critic who has left the room",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0015:degraded#3",
+    "text": "The strongest exhibit is the traveler's own retrospective embarrassment: the notebook of cosmic insights that reads, the next morning, as a shopping list with exclamation marks.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0015|different-regime": [
+   {
+    "id": "R:xtr0015:different-regime#1",
+    "text": "Expansion and degradation both assume consciousness is a quantity. The state is better described as a *reorganization* \u2014 some functions up, some down, the architecture itself rearranged",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0015:different-regime#2",
+    "text": "Dreams are not degraded waking. This state is not degraded or expanded sobriety \u2014 it is a third regime with its own competences and incompetences",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0015:different-regime#3",
+    "text": "Talk of regimes also dissolves a fake fight: expansionists cite phenomenology, degradationists cite task performance, and both datasets can be \u2014 and largely are \u2014 simultaneously true.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0016|endogenous-relevant": [
+   {
+    "id": "R:xtr0016:endogenous-relevant#1",
+    "text": "The rat brain synthesises DMT and releases it at concentrations comparable to canonical neurotransmitters like serotonin \u2014 evolution does not usually maintain pointless chemistry at that level",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0016:endogenous-relevant#2",
+    "text": "Endogenous DMT levels surge in the dying brain in animal models, which at minimum licenses the hypothesis that endogenous DMT participates in extreme states \u2014 dreams, birth, death \u2014 rather than being metabolic litter",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0016:endogenous-relevant#3",
+    "text": "The machinery is not a stray trace: in rat cortex both synthesizing enzymes are co-expressed and the product is synthesized and released at neurotransmitter-like levels, and the human brain carries the key enzyme's transcripts in cortex, pineal gland, and choroid plexus. Pathways are what selection maintains, and this one is present.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0016|trace-irrelevance": [
+   {
+    "id": "R:xtr0016:trace-irrelevance#1",
+    "text": "Detection is not function: the body is full of trace compounds with no signalling role, and the concentrations found are orders of magnitude below a psychedelic dose's brain levels",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0016:trace-irrelevance#2",
+    "text": "The pineal-DMT story in particular outran its evidence years ago \u2014 a charismatic hypothesis repeated until it sounded like a finding",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0016:trace-irrelevance#3",
+    "text": "Holders add that the burden is asymmetric: whoever claims relevance must show a function, while irrelevance is the default every trace compound enjoys until promoted by evidence.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0017|neural-explains": [
+   {
+    "id": "R:xtr0017:neural-explains#1",
+    "text": "REBUS and the entropic brain make risky predictions \u2014 about rigidity in depression, about why relaxation of priors should relieve it \u2014 and the predictions are surviving contact with trials",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0017:neural-explains#2",
+    "text": "Every year the correlation net tightens: dose, receptor occupancy, network disintegration, and reported intensity move together, which is what an explanation looks like while it is being built",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0017:neural-explains#3",
+    "text": "The explanation is already clinically fertile: REBUS-derived reasoning about relaxing rigid priors is how the depression trials justify themselves to ethics boards \u2014 the story earns its keep in predictions, not just pictures.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0017|neural-correlates": [
+   {
+    "id": "R:xtr0017:neural-correlates#1",
+    "text": "Knowing which networks quiet down no more explains the entity encounter than knowing the wattage explains the novel. Correlation is the beginning of the question",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0017:neural-correlates#2",
+    "text": "The hard problem is untouched by every finding in this literature: no account yet says why disintegrated alpha should feel like *meeting someone*",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0017:neural-correlates#3",
+    "text": "Even the correlation is less tidy than advertised: the same network signatures accompany dreams, seizures, and meditation, states no one confuses with each other from the inside.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0017|different-question": [
+   {
+    "id": "R:xtr0017:different-question#1",
+    "text": "Neuroscience answers *how the state is implemented*. The traveler's questions \u2014 is it real, does it matter, am I \u2014 are not implementation questions, and neither side should bill the other",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0017:different-question#2",
+    "text": "The healthiest settlement is a division of labor: mechanism for the clinic, meaning for the person, and no imperialism in either direction",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0017:different-question#3",
+    "text": "Confusing the levels has casualties in both directions: patients promised metaphysics by clinics, and travelers whose genuine experiences are waved away with a brain scan, as if an MRI were a rebuttal.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0018|constructed-clock": [
+   {
+    "id": "R:xtr0018:constructed-clock#1",
+    "text": "Duration is not read off the world. It is inferred from memory density and attention \u2014 flood the minute with a year's worth of novel experience and the inference returns \"eternity\" honestly",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0018:constructed-clock#2",
+    "text": "The same dilation, in miniature, occurs in accidents and fevers, where no one posits a metaphysics \u2014 the clock is known to be soft",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0018:constructed-clock#3",
+    "text": "DMTx sharpens the point: an eternity that fits inside a thirty-minute infusion, and ends when the infusion does, is reporting on the clock's construction, not on the cosmos's calendar.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0018|outside-time": [
+   {
+    "id": "R:xtr0018:outside-time#1",
+    "text": "The report is not \"time felt long\" but \"time was absent, and I was where it is not\" \u2014 a categorical, not quantitative, testimony that the clock explanation flattens",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0018:outside-time#2",
+    "text": "Mystical traditions on every continent place the sacred outside time. The convergence of the report is itself the evidence for taking the testimony at face value",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0018:outside-time#3",
+    "text": "Why should the clock explanation be privileged? \"Memory density\" is itself an inference from the same reports it claims to explain away, and the traveler was, after all, the only witness present.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0019|discovery-about-time": [
+   {
+    "id": "R:xtr0019:discovery-about-time#1",
+    "text": "Physics already suspects the flowing present is a local artifact \u2014 relativity has no universal now. The traveler's report may be the phenomenology of a truth the equations reached first",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0019:discovery-about-time#2",
+    "text": "The experience reorganizes lives around it: people who have \"seen\" that all moments coexist fear death differently ever after, which suggests contact with something, not merely a symptom",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0019:discovery-about-time#3",
+    "text": "Seeing time truly makes a prediction mere clock failure doesn't: travelers should return with their *relationship* to time permanently altered \u2014 and the death-anxiety data show exactly that residue.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0019|symptom-of-clock": [
+   {
+    "id": "R:xtr0019:symptom-of-clock#1",
+    "text": "Remove the brain's time-stamping and every moment arrives stamped \"now, forever\" \u2014 the eternity is what a present with no neighbors feels like from inside",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0019:symptom-of-clock#2",
+    "text": "The feeling proves the mechanism by its failure modes: it is indistinguishable from timelessness reported in seizures and sensory deprivation, where no discovery is claimed",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0019:symptom-of-clock#3",
+    "text": "The stopped-clock account also predicts the report's content-poverty: travelers return with the feeling of eternity and no information from any other moment \u2014 precisely what a present with no neighbors would contain.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0020|rehearsal": [
+   {
+    "id": "R:xtr0020:rehearsal#1",
+    "text": "The traveler practices the one thing dying will ask: letting go of the self entirely, and surviving the letting-go \u2014 the fear of death is largely fear of that surrender, and it can be trained",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0020:rehearsal#2",
+    "text": "The dying themselves testify to the transfer: patients who underwent ego dissolution meet their prognosis with measurably less terror",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0020:rehearsal#3",
+    "text": "Near-death experience research is the rehearsal's close cousin: people who believe they have already died once report the same durable fearlessness, suggesting the rehearsal works by whichever door it enters.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0020|not-death": [
+   {
+    "id": "R:xtr0020:not-death#1",
+    "text": "The traveler always returns, and knows beforehand that they will. A rehearsal with a guaranteed exit rehearses theater, not dying",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0020:not-death#2",
+    "text": "Death is the end of the organism, not an experience the organism has. Whatever ego death is, it is undergone by a living brain that keeps its witness \u2014 precisely what death removes",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0020:not-death#3",
+    "text": "The phenomenology presses the same point: ego death is an *experience*, richly remembered \u2014 while death, on the materialist view the traveler usually returns to, is the one event that cannot be experienced at all.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0020|rehearses-the-idea": [
+   {
+    "id": "R:xtr0020:rehearses-the-idea#1",
+    "text": "Nobody fears death-as-biology in the abstract. They fear the imagined moment of ego extinction \u2014 and that imagined moment is exactly what the trip stages and survives",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0020:rehearses-the-idea#2",
+    "text": "The rehearsal need not resemble the event to defuse it, any more than a fire drill must burn",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0020:rehearses-the-idea#3",
+    "text": "This explains the data's shape better than either rival claim: relief concentrates in patients whose fear was of annihilation-as-experience, and the trip addresses the imagination, where that fear is manufactured.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0021|genuine-reckoning": [
+   {
+    "id": "R:xtr0021:genuine-reckoning#1",
+    "text": "In Bwiti practice the review is the sacrament's core: the initiate is shown their life from outside, by the ancestors, and returns accountable \u2014 a technology of conscience refined over generations",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0021:genuine-reckoning#2",
+    "text": "Western patients with no Bwiti formation report the same structure \u2014 the life replayed, the harm done made vivid, resolve formed \u2014 which suggests the review is in the encounter, not the catechism",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0021:genuine-reckoning#3",
+    "text": "The reckoning has a moral texture generic memory-replay lacks: patients describe being shown not their highlights but their *effects on others* \u2014 the review is from the receiving end, which is why it changes behavior rather than merely mood.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0021|pharmacological-replay": [
+   {
+    "id": "R:xtr0021:pharmacological-replay#1",
+    "text": "Ibogaine's oneiric, dream-like state runs memory the way dreaming does \u2014 associatively, emotionally, in scenes \u2014 and a life is simply the largest file the dreamer owns",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0021:pharmacological-replay#2",
+    "text": "The \"judgment\" is the dreamer's own conscience with the volume raised. No external bench is required to explain a defendant who prosecutes himself",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0021:pharmacological-replay#3",
+    "text": "A replay would also be unreliable in exactly the way the record shows: life reviews are vivid, confident, and \u2014 where checkable \u2014 no more accurate than ordinary autobiographical memory.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0022|measured-effect": [
+   {
+    "id": "R:xtr0022:measured-effect#1",
+    "text": "Death-anxiety reduction is among the best-replicated findings in the modern literature: death anxiety falls after mystical-type psychedelic experience, in the population with most reason to fear death",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0022:measured-effect#2",
+    "text": "The effect is durable \u2014 measured at six months, not in the afterglow \u2014 and tracks the depth of the experience rather than the mere fact of dosing",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0022:measured-effect#3",
+    "text": "Two independent centers (Johns Hopkins and NYU) produced the same pattern in parallel trials published the same day \u2014 replication, the field's rarest currency, exists here.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0022|thinner-evidence": [
+   {
+    "id": "R:xtr0022:thinner-evidence#1",
+    "text": "The trials are small, the samples self-selected and largely psychedelic-positive, and blinding is functionally broken \u2014 everyone knows who got the real thing, and expectation is a drug too",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0022:thinner-evidence#2",
+    "text": "The flagship depression trial's sustained effect faded by twelve weeks. The field's habit of quoting the six-month cancer data without the twelve-week depression data is advocacy, not summary",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0022:thinner-evidence#3",
+    "text": "None of this is nihilism: the pilot data stand, and the only demand is that confidence match the sample sizes \u2014 small, selected, and unblinded in effect if not in name.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0023|revelation": [
+   {
+    "id": "R:xtr0023:revelation#1",
+    "text": "The experience has the structure of *reception*: it arrives unbidden, contradicts the traveler's prior views, and resists editing \u2014 projections obey their authors better than this",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0023:revelation#2",
+    "text": "Converts are the control group: people whose projections should have confirmed their atheism return with it overturned",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0023:revelation#3",
+    "text": "Revelation also claims the oldest pedigree in the room: every contemplative tradition treats such reception as its founding event, and the burden of proof, historically, has sat on the denier.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0023|projection": [
+   {
+    "id": "R:xtr0023:projection#1",
+    "text": "The content is biography with the contrast raised: the grieving meet the dead, the guilty meet judgment, the seekers meet exactly the doctrine they were raised near or lately reading",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0023:projection#2",
+    "text": "Cross-cultural divergence is the fingerprint: revelation should converge, projection should diverge along cultural lines \u2014 and divergence is what the record shows",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0023:projection#3",
+    "text": "Projection explains the one datum revelation never touches: why the shown world is always furnished in the traveler's own symbolism, down to the language the beings speak.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0024|counts-as-religious": [
+   {
+    "id": "R:xtr0024:counts-as-religious#1",
+    "text": "By the classic measures \u2014 unity, transcendence of time and space, noetic certainty, ineffability, lasting transformation \u2014 the psychedelic mystical experience scores where the canonized mystics score. Excluding it protects a guild, not a definition",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0024:counts-as-religious#2",
+    "text": "The law already half-agrees: sacramental use is protected precisely because courts accepted the experiences as religious exercise",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0024:counts-as-religious#3",
+    "text": "Excluding the psychedelic case on grounds of its *occasion* would also exclude experiences occasioned by fasting, sleep deprivation, grief, and fever \u2014 technologies every tradition has used and canonized.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0024|not-religious": [
+   {
+    "id": "R:xtr0024:not-religious#1",
+    "text": "The traditions distinguish the experience from its integration into a life of practice. A sacrament without a discipline is tourism, and the mystics themselves warned against chasing visions",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0024:not-religious#2",
+    "text": "Classification has consequences: calling every intense trip religious inflates a protected category until it protects nothing, and hands the state a reason to police the genuine article",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0024:not-religious#3",
+    "text": "The mystics are witnesses for restraint, not enemies of the experience: the classic contemplatives themselves ranked unsolicited visions low and warned that chasing them was a spiritual disorder \u2014 the traditions police this border from inside.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0024|classification-is-political": [
+   {
+    "id": "R:xtr0024:classification-is-political#1",
+    "text": "\"Religious\" is a status granted by institutions with interests \u2014 states protecting some churches, traditions guarding their borders \u2014 and the trip exposes the granting machinery by failing to fit it",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0024:classification-is-political#2",
+    "text": "The honest map records who classifies, and why, rather than pretending the category is a fact of nature",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0024:classification-is-political#3",
+    "text": "The courtroom record proves the political reading: the same brew is a sacrament or a felony depending on which institution's classification a judge applies \u2014 a status that varies by courtroom is a political status.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0025|met-something": [
+   {
+    "id": "R:xtr0025:met-something#1",
+    "text": "The conversion is testimony-shaped: not \"I felt religious\" but \"I was *met*\" \u2014 and the straightforward reading of a meeting is that someone was there",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0025:met-something#2",
+    "text": "The change is durable and specific \u2014 belief in an ultimate reality, not a vague warm spirituality \u2014 which is what an encounter, rather than a mood, would produce",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0025:met-something#3",
+    "text": "The converts' own explanations are the primary evidence, and they are strikingly unembarrassed: not \"I felt something\" but \"I was wrong about what exists\" \u2014 testimony in the plain form every other domain accepts as data.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0025|belief-machinery": [
+   {
+    "id": "R:xtr0025:belief-machinery#1",
+    "text": "Belief is a brain product like color or agency-detection. A compound that floods the relevant systems will manufacture conviction the way it manufactures geometry \u2014 sincerely, and without an object",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0025:belief-machinery#2",
+    "text": "The content of the new belief is tellingly generic \u2014 \"something more\" \u2014 which is what a stimulated faculty produces when it has no specific input to work with",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0025:belief-machinery#3",
+    "text": "A driven faculty also predicts the dose-dependence the surveys show: stronger entity experiences, stronger belief revision \u2014 a faculty being driven, in proportion to the driving.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0025|existential-need": [
+   {
+    "id": "R:xtr0025:existential-need#1",
+    "text": "The converts are disproportionately people in crisis \u2014 addicted, dying, grieving \u2014 and a mind in extremis adopts the interpretation that lets it live. The belief is a raft, and rafts are judged by floating",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0025:existential-need#2",
+    "text": "This reading honors the change without adjudicating it: the belief is real *as a turning*, whatever its object",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0025:existential-need#3",
+    "text": "Need alone explains the selection in the data: conversion clusters where life has cracked open \u2014 diagnosis, addiction, bereavement \u2014 and is rarer in the merely curious.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0026|the-molecule": [
+   {
+    "id": "R:xtr0026:the-molecule#1",
+    "text": "The pharmacology is specific \u2014 receptor binding, network disintegration, a window of plasticity \u2014 and dose-response relationships in trials behave the way drug effects behave",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0026:the-molecule#2",
+    "text": "If the molecule is the medicine, the treatment can be standardized, blinded, and delivered at scale. The experience is the drug's *route*, not its essence",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0026:the-molecule#3",
+    "text": "Advocates of the molecule also own the field's most under-discussed fact: the antidepressant signal appears within a day, long before any narrative integration could plausibly reorganize a life \u2014 timing is pharmacology's fingerprint.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0026|the-experience": [
+   {
+    "id": "R:xtr0026:the-experience#1",
+    "text": "Across trials, the depth of mystical-type experience predicts the outcome better than the dose does \u2014 the medicine is what happens to the person, not what circulates in them",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0026:the-experience#2",
+    "text": "Patients themselves locate the cure in specific moments \u2014 the dissolution, the encounter, the forgiveness \u2014 and their testimony converges across substances with different chemistries",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0026:the-experience#3",
+    "text": "Within-trial analyses keep returning the same verdict: mystical-experience scores mediate outcome more strongly than dose group \u2014 the trialists' own statistics state the experience's claim.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0026|the-integration": [
+   {
+    "id": "R:xtr0026:the-integration#1",
+    "text": "The trip proposes. The life disposes: outcomes track what happens in the weeks after \u2014 therapy, practice, changed habits \u2014 and the unintegrated trip fades like an unreviewed lesson",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0026:the-integration#2",
+    "text": "Traditional use knew this: the ceremony is embedded in community, diet, and obligation that do the slow work the molecule only starts",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0026:the-integration#3",
+    "text": "The traditions vote with their calendars: the ceremony is a day, the dieta and the obligations are months \u2014 the cultures that know these medicines best budget their effort overwhelmingly for after.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0027|genuine-interruption": [
+   {
+    "id": "R:xtr0027:genuine-interruption#1",
+    "text": "The core report replicates across decades and continents: withdrawal that should take a week of agony is drastically reduced within days, and craving stays quiet for a window long enough to build a life in",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0027:genuine-interruption#2",
+    "text": "No conventional treatment produces this testimony profile. Dismissing it wholesale because the trials are imperfect wastes the strongest lead addiction medicine has been offered in years",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0027:genuine-interruption#3",
+    "text": "The interruption's shape is itself evidence: patients describe the compulsion *absent*, not resisted \u2014 a qualitative report no placebo detox produces, and one that animal self-administration studies echo.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0027|dangerous-promise": [
+   {
+    "id": "R:xtr0027:dangerous-promise#1",
+    "text": "The entire efficacy literature is observational \u2014 self-selected patients, unregulated clinics, no controls \u2014 the exact profile of every addiction \"cure\" that ever disappointed",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0027:dangerous-promise#2",
+    "text": "The substance stops hearts: it prolongs the QT interval, and people have died in treatment, including inside the very cohorts quoted for efficacy. A medicine whose trial reports include a body count has a burden no testimony discharges",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0027:dangerous-promise#3",
+    "text": "The promise is sold, not just believed: unregulated clinics charge the desperate five figures for a treatment whose deaths are documented in forensic journals \u2014 the objection is as much to the market as to the molecule.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0027|a-window": [
+   {
+    "id": "R:xtr0027:a-window#1",
+    "text": "Even its strongest advocates' data show decay: half abstinent at a month becomes a quarter at a year. Ibogaine opens a door. It does not walk anyone through the rest of their life",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0027:a-window#2",
+    "text": "Framed as a window, the ethics clarify: the question becomes what support must surround the opening, and who is being sold a cure instead",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0027:a-window#3",
+    "text": "The window framing is the one position both the clinics and the critics can sign: it converts a war over essence into a question about what the window is *for* \u2014 and who is helped through it.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0028|breakthrough": [
+   {
+    "id": "R:xtr0028:breakthrough#1",
+    "text": "A single supported session producing response in treatment-resistant patients \u2014 people the entire existing pharmacopoeia failed \u2014 within a week, is not an incremental result. It is a new shape of result",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0028:breakthrough#2",
+    "text": "The ayahuasca trial tells the same story in another tradition's medicine: rapid, large effects where slow, small ones were the standard",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0028:breakthrough#3",
+    "text": "Regulators have begun voting the same way: breakthrough-therapy designations are not awarded for hype, and psilocybin has received them from agencies professionally committed to skepticism.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0028|hype-cycle": [
+   {
+    "id": "R:xtr0028:hype-cycle#1",
+    "text": "The field's pattern is familiar: small ecstatic trials, broken blinding, expectancy doing unmeasured work, commercial money arriving before replication \u2014 and effect sizes shrinking as trials grow",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0028:hype-cycle#2",
+    "text": "The largest trial is the cautionary tale: real effect at three weeks, gone statistically by twelve, adverse events in three-quarters of participants \u2014 a profile the headlines declined to quote",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0028:hype-cycle#3",
+    "text": "Skeptics keep the receipts of the last cycle: the 1960s also had ecstatic early results, charismatic advocates, and cultural overreach \u2014 and the backlash cost the field fifty years.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0028|real-effect-unknown-size": [
+   {
+    "id": "R:xtr0028:real-effect-unknown-size#1",
+    "text": "Both stronger claims overclaim: the signal has replicated too often to be nothing, and shrunk too reliably to be what the first headlines said. The honest position is a confidence interval, not a slogan",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0028:real-effect-unknown-size#2",
+    "text": "The open questions are engineering questions \u2014 durability, repeat dosing, who responds \u2014 and they are answerable by ordinary science in ordinary time",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0028:real-effect-unknown-size#3",
+    "text": "This is where the trialists themselves mostly live, whatever their press releases say: the methods sections of the major papers are written in exactly this cautious voice.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0029|microdosing-genuine": [
+   {
+    "id": "R:xtr0029:microdosing-genuine#1",
+    "text": "The testimony is vast, consistent, and specific \u2014 mood, focus, energy, creativity \u2014 reported by people with no doctrine to defend and often against their own skepticism",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0029:microdosing-genuine#2",
+    "text": "Sub-perceptual does not mean sub-pharmacological: the compounds are active at the receptor at these levels, and absence of a trip is not absence of an effect",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0029:microdosing-genuine#3",
+    "text": "Holders add that the citizen-science null is not the last word: self-blinding volunteers guessing their own condition is a design with known leaks, and laboratory trials with verified blinding are only now being run.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0029|microdosing-placebo": [
+   {
+    "id": "R:xtr0029:microdosing-placebo#1",
+    "text": "The largest controlled test let citizens blind themselves \u2014 and microdose and placebo improved identically on every psychological outcome. Expectation explained what pharmacology was credited for",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0029:microdosing-placebo#2",
+    "text": "Reading the result as placebo is not an insult: it locates the real effect in ritual, attention, and hope, which are themselves worth studying honestly",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0029:microdosing-placebo#3",
+    "text": "The null result is itself a positive finding about expectation \u2014 the largest such demonstration in the psychedelic literature \u2014 and deserves citation as knowledge, not embarrassment.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0029|microdosing-ritual": [
+   {
+    "id": "R:xtr0029:microdosing-ritual#1",
+    "text": "A microdosing regimen is a discipline: scheduled intention, self-observation, journaling, hope practiced on a calendar \u2014 a structure that would improve a life with water in the capsule",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0029:microdosing-ritual#2",
+    "text": "The practice absorbs the placebo data without conceding fraud: the ritual is a real technology of attention, misattributed to its smallest component",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0029:microdosing-ritual#3",
+    "text": "A practice predicts what the surveys find: benefits concentrate in adherents who keep the schedule and the journal, and fade in casual users \u2014 adherence-dependence is the signature of a practice, not a drug.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0030|least-harmful": [
+   {
+    "id": "R:xtr0030:least-harmful#1",
+    "text": "On structured expert assessment across mortality, dependence, injury, and social harm, the classic psychedelics sit at the bottom of the table \u2014 below alcohol by an order of magnitude \u2014 and decades of population data have not produced the epidemic of harm the scheduling implies",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0030:least-harmful#2",
+    "text": "Classic psychedelics are non-addictive by mechanism and testimony: no craving economy forms around a drug that confronts its user",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0030:least-harmful#3",
+    "text": "The physiological record backs the table: classic psychedelics have no established lethal dose in ordinary use and no organ-toxicity profile \u2014 their risks are behavioral and psychiatric, which is a categorically smaller claim on the morgue.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0030|danger-is-contextual": [
+   {
+    "id": "R:xtr0030:danger-is-contextual#1",
+    "text": "The rankings measure the drug in an average user in an average setting. The actual harms concentrate predictably \u2014 the predisposed, the unsupported, the adolescent, the cardiac patient handed ibogaine \u2014 and a league table hides exactly the people who die",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0030:danger-is-contextual#2",
+    "text": "Ibogaine is a psychedelic with a body count. Salvia produces terror and disorientation with no tradition of gentle use in its modern form. The category \"classic psychedelics are safe\" launders its dangerous members",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0030:danger-is-contextual#3",
+    "text": "Set and setting are not soft variables here. They are the difference between the trial literature's safety record and the emergency department's \u2014 the same molecule, opposite dossiers.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0030|compared-to-what": [
+   {
+    "id": "R:xtr0030:compared-to-what#1",
+    "text": "Both league-table triumphalism and prohibitionist alarm commit the same sin: quoting a number without its denominator, population, or comparator",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0030:compared-to-what#2",
+    "text": "Honest comparison keeps its terms explicit \u2014 per user, per use, per condition \u2014 and refuses the single adjective",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0030:compared-to-what#3",
+    "text": "A bare adjective \u2014 \"safe,\" \"dangerous\" \u2014 is unearned until the denominator, the population, and the comparator are on the table. Every answer to the danger question should be disciplined by that demand.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0031|population-acquits": [
+   {
+    "id": "R:xtr0031:population-acquits#1",
+    "text": "In the largest population analyses, lifetime psychedelic use is not associated with increased rates of psychosis or other mental-health problems \u2014 several associations run the other way \u2014 across tens of thousands of users",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0031:population-acquits#2",
+    "text": "If classic psychedelics triggered psychosis at meaningful rates in the general population, a signal this size could not hide in data this large",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0031:population-acquits#3",
+    "text": "The acquittal is corroborated from the other direction: countries and eras with high population use do not show corresponding elevations in psychosis incidence in their health statistics.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0031|individual-catastrophe": [
+   {
+    "id": "R:xtr0031:individual-catastrophe#1",
+    "text": "Case literature and emergency practice contain the people the averages dissolve: first psychotic breaks in the days after a trip, some enduring, concentrated in the young and the predisposed \u2014 for them the population rate is a statistic about other people",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0031:individual-catastrophe#2",
+    "text": "Screening exists precisely because clinicians believe the risk is real for an identifiable minority. The trials exclude family history of psychosis on exactly that logic",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0031:individual-catastrophe#3",
+    "text": "The asymmetry of the bet is the point: the benefit forgone by a screened-out predisposed person is an experience. The harm risked is a mind \u2014 and no population average settles another person's wager.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0031|concentrated-manageable": [
+   {
+    "id": "R:xtr0031:concentrated-manageable#1",
+    "text": "Both bodies of data are right about what they measure: the population signal is null *because* the risk is concentrated in a small, partly identifiable group \u2014 which is the profile of a screenable risk, not an argument for either blanket permission or blanket ban",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0031:concentrated-manageable#2",
+    "text": "The policy that fits the evidence is the clinic's: exclude the predisposed, prepare the rest, and stop asking population averages to do a clinician's job",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0031:concentrated-manageable#3",
+    "text": "Screening protocols already implement exactly this: family-history exclusions in every modern trial are concentration logic written into eligibility criteria.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0032|real-injury": [
+   {
+    "id": "R:xtr0032:real-injury#1",
+    "text": "People live with visual snow, trailing images, and halos for years after use, are routinely disbelieved or misdiagnosed, and organize online because medicine had no door for them \u2014 the condition's obscurity is part of the injury",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0032:real-injury#2",
+    "text": "Survey estimates of lingering perceptual symptoms are not trivial, and \"rare\" is a word used by people who have not had to read through static",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0032:real-injury#3",
+    "text": "The injury's cruellest feature is its banality: not madness, but static \u2014 a visual field that never clears, reported by people whose lives are otherwise intact and whose symptom sounds too small to insure and too constant to ignore.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0032|rare-and-inflated": [
+   {
+    "id": "R:xtr0032:rare-and-inflated#1",
+    "text": "The flagship reviewers of the field conclude the data do not permit even a crude prevalence estimate for strict HPPD \u2014 the confident percentages circulating online rest on self-selected web surveys of the symptomatic",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0032:rare-and-inflated#2",
+    "text": "Centuries of sacramental peyote use at high frequency produced no encountered cases in hundreds of examined church members \u2014 a natural experiment the alarm has never absorbed",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0032:rare-and-inflated#3",
+    "text": "Holders add that the mild end of the spectrum \u2014 transient visual echoes \u2014 is common and usually fades, and that folding it into the same acronym as the disabling condition inflates the injury by definitional courtesy.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0033|terror-not-tuition": [
+   {
+    "id": "R:xtr0033:terror-not-tuition#1",
+    "text": "The worst experiences are among the worst of people's lives by their own rating. A fraction put themselves or others in physical danger during them, and some sought treatment for years afterward \u2014 calling this \"lesson\" afterward is the survivor decorating the accident",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0033:terror-not-tuition#2",
+    "text": "No ethics board would approve deliberately inflicting the experience the bad-trip literature describes. Benefiting from an accident does not retroactively justify it",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0033:terror-not-tuition#3",
+    "text": "Who tells the lesson story matters: researchers and traditions with a stake in the experience's value tell it \u2014 while the minority who were simply damaged mostly leave the conversation, and the dataset.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0033|hard-lesson": [
+   {
+    "id": "R:xtr0033:hard-lesson#1",
+    "text": "The same survey's respondents largely judged even their worst experiences meaningful and beneficial in retrospect \u2014 the difficulty and the value are the same event read at different distances",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0033:hard-lesson#2",
+    "text": "Every serious tradition in this domain treats the terrifying passage as the curriculum \u2014 the Bwiti ordeal, the ayahuasca purge, the dark night \u2014 and the modern clinic rediscovers it as \"challenging experience\" with better paperwork",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0033:hard-lesson#3",
+    "text": "Clinical data have the same shape: in the cancer trials, the most difficult sessions were not the failures \u2014 difficulty and benefit correlate weakly enough that no clinician now treats a hard session as a spoiled one.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0033|depends-on-support": [
+   {
+    "id": "R:xtr0033:depends-on-support#1",
+    "text": "The strongest predictor of whether terror becomes trauma or tuition is the presence of support during and integration after \u2014 the identical experience is harm in an empty room and lesson in a held one",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0033:depends-on-support#2",
+    "text": "Support-dependence is the one harm finding with immediate design consequences: it converts a metaphysical argument into a staffing requirement",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0033:depends-on-support#3",
+    "text": "Support is the one variable in the entire harm literature that is cheap, legal everywhere, and effective in every dataset that measures it. It should be the headline of harm reduction, not a footnote.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0034|traditional-holder": [
+   {
+    "id": "R:xtr0034:traditional-holder#1",
+    "text": "The lineages hold centuries of accumulated case knowledge \u2014 who should not take it, what the terror means, how to bring someone back \u2014 earned in the only laboratory that existed until recently",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0034:traditional-holder#2",
+    "text": "The guide's authority in these traditions is not charisma but office: trained, initiated, accountable to a community that watches the work for a lifetime",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0034:traditional-holder#3",
+    "text": "The holder's knowledge is also diagnostic in a way the clinic is still learning: lineages screen by biography and bearing, excluding the fragile on grounds a checklist would miss \u2014 the office includes a gate.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0034|the-clinician": [
+   {
+    "id": "R:xtr0034:the-clinician#1",
+    "text": "Screening, dosing discipline, emergency capacity, and accountability to a licensing body are not bureaucratic garnish. They are what the harm data \u2014 psychosis, cardiac risk, enduring symptoms \u2014 actually demands",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0034:the-clinician#2",
+    "text": "The clinical frame is the only one that can say no with authority: exclude the predisposed, stop the session, refer the casualty",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0034:the-clinician#3",
+    "text": "Clinicians concede the ceremony's power and claim only the casualties: whatever guidance means spiritually, someone in the room must be able to recognize a cardiac event and a psychotic break, and that someone is trained, not initiated.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0034|peers-or-no-one": [
+   {
+    "id": "R:xtr0034:peers-or-no-one#1",
+    "text": "Most actual use happens without any authority, and harm-reduction practice \u2014 the sitter, the friend who stays sober, the festival sanctuary \u2014 has quietly become the real safety system of the underground",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0034:peers-or-no-one#2",
+    "text": "Some travelers hold that a guide is a contaminant: the experience's authority should be the traveler's own, and every tradition of guidance is also a tradition of control",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0034:peers-or-no-one#3",
+    "text": "The underground's safety record is the quiet argument: millions of unsupervised sessions a year produce casualty rates the prohibition predicted would be catastrophic \u2014 the informal system, whatever its gaps, is load-bearing.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0035|traditions-own": [
+   {
+    "id": "R:xtr0035:traditions-own#1",
+    "text": "Iboga is not a molecule that happens to grow in Gabon. It is the center of Bwiti religious life, and the global appetite for ibogaine now strains the plant and the priesthood that kept it \u2014 extraction without reciprocity repeats the oldest pattern in the colonial catalogue",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0035:traditions-own#2",
+    "text": "The ayahuasca churches and Amazonian peoples are living communities, not flavouring for Western self-development. Their consent and benefit are moral facts, not branding questions",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0035:traditions-own#3",
+    "text": "The plant itself is entering the argument: wild iboga is under pressure from global demand, and a sacrament harvested to scarcity by outsiders is not a metaphor for extraction \u2014 it is the thing itself.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0035|belongs-to-no-one": [
+   {
+    "id": "R:xtr0035:belongs-to-no-one#1",
+    "text": "Consciousness is not property. The molecule occurs on every continent, the human brain makes its own DMT, and a tradition's custodianship of a practice does not deed them the inner life of the species",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0035:belongs-to-no-one#2",
+    "text": "The traditions themselves were once innovations and borrowings. Freezing them as owners mistakes a living river for a fence",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0035:belongs-to-no-one#3",
+    "text": "Holders press the historical point: the traditions were built by borrowing \u2014 across peoples, plants, and centuries \u2014 and a commons that was open when one's own ancestors arrived is hard to fence at the moment of one's own arrival.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0035|reciprocity-without-ownership": [
+   {
+    "id": "R:xtr0035:reciprocity-without-ownership#1",
+    "text": "The middle position holds both: no one owns the experience, and everyone who profits from a tradition's knowledge owes that tradition \u2014 credit, money, restraint, and a veto over sacred specifics",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0035:reciprocity-without-ownership#2",
+    "text": "Reciprocity is what the source communities' own spokespeople consistently ask for: not a fence around the plant, but a seat at the table where its future is decided",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0035:reciprocity-without-ownership#3",
+    "text": "Reciprocity is already the working settlement where it exists: benefit-sharing agreements, source-community seats in research governance, and harvest restraint are reciprocity written into contracts rather than manifestos.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0036|jungle-knows": [
+   {
+    "id": "R:xtr0036:jungle-knows#1",
+    "text": "The traditions selected, combined, and ritualized these substances over centuries \u2014 including solving, without chemistry, problems the lab only recently framed \u2014 and their knowledge is empirical in the only currency that existed: generations of observed outcomes",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0036:jungle-knows#2",
+    "text": "The lab keeps confirming the traditions' core claims a century late \u2014 the healing power of the ceremony, the reality of the life review \u2014 which suggests the backlog is the lab's",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0036:jungle-knows#3",
+    "text": "The jungle's strongest exhibit is a solved problem the lab never posed: combining two plants so that an orally inactive compound becomes a day-long medicine is applied pharmacology of a high order, achieved without a single laboratory.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0036|lab-knows": [
+   {
+    "id": "R:xtr0036:lab-knows#1",
+    "text": "Tradition preserves error as faithfully as truth \u2014 every lineage also carried claims that dissolved on contact with measurement \u2014 and only the controlled test sorts the inheritance",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0036:lab-knows#2",
+    "text": "The lab's knowledge is cumulative and correctable in public. The jungle's is neither, which is why the lab found the cardiac risk the clinics missed",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0036:lab-knows#3",
+    "text": "The lab's claim is not that tradition knows nothing, but that it cannot *grade* what it knows \u2014 and a body of knowledge that cannot rank its own claims will carry its errors at the same authority as its insights.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0036|different-knowledge": [
+   {
+    "id": "R:xtr0036:different-knowledge#1",
+    "text": "The lab knows what the substance does to a population. The jungle knows what the experience means to a person. These are different objects, and ranking them is like ranking a map against a poem about the same country",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0036:different-knowledge#2",
+    "text": "The mature field emerging now \u2014 trials with ceremonial intelligence, traditions adopting cardiac screening \u2014 is the two knowledges correcting each other's characteristic blindness",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0036:different-knowledge#3",
+    "text": "The category-error pole warns both sides against the same theft: the lab annexing meaning with a scanner, the jungle annexing safety with a lineage \u2014 each is a way of not listening.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0037|fundamental-right": [
+   {
+    "id": "R:xtr0037:fundamental-right#1",
+    "text": "Freedom of thought is the one liberty every other liberty presupposes, and it is empty if the state may criminalize the means of thinking otherwise. The inside of one's own skull is the last place a free society's police power should reach",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0037:fundamental-right#2",
+    "text": "The experiences at issue are, for many, religious exercise, self-knowledge, and medicine at once \u2014 three protected categories in one act \u2014 and a right that evaporates when exercised unusually was never a right",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0037:fundamental-right#3",
+    "text": "The right's defenders note the burden it would place on the state: to ban the key to a citizen's own inner life, the government must claim an interest inside the one place its writ was never supposed to run.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0037|no-such-right": [
+   {
+    "id": "R:xtr0037:no-such-right#1",
+    "text": "Rights protect belief and speech, not every act a belief inspires. The state regulates what citizens may ingest in a hundred accepted places \u2014 medicines, foods, poisons \u2014 and consciousness-altering drugs are not a constitutional exception",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0037:no-such-right#2",
+    "text": "The liberty claim proves too much: it would constitutionalize every substance and every dose, leaving no room for the distinctions even liberty's defenders draw at the school gate and the motorway",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0037:no-such-right#3",
+    "text": "The religious framing gets the same answer: free exercise protects belief and ritual practice broadly, but courts have never held it to immunize the use of every substance a faith might choose. The line exists, and the courts' record draws it.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0037|right-with-limits": [
+   {
+    "id": "R:xtr0037:right-with-limits#1",
+    "text": "The mature liberties all have this shape: protected at the core \u2014 the adult, the private, the sacramental \u2014 regulable at the edges of commerce, vulnerability, and public safety",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0037:right-with-limits#2",
+    "text": "The actual law is visibly drifting this way: sacramental exemptions, decriminalized cities, licensed therapy \u2014 the right being built piecemeal, as rights usually are",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0037:right-with-limits#3",
+    "text": "Limited liberty is also the only account that describes the world as it is: every jurisdiction now liberalizing is building exactly this shape \u2014 protected cores, regulated edges \u2014 whatever its rhetoric.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0038|politics-not-pharmacology": [
+   {
+    "id": "R:xtr0038:politics-not-pharmacology#1",
+    "text": "The scheduling inverts the harm table: the most harmful common drug is sold in supermarkets while among the least harmful sits in the strictest schedule \u2014 an arrangement no pharmacologist would design and every historian can explain",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0038:politics-not-pharmacology#2",
+    "text": "The prohibition was built in a specific political moment, aimed at specific populations and movements, and inherited by inertia. Its survival is a fact about institutions, not molecules",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0038:politics-not-pharmacology#3",
+    "text": "The historical record is documentary, not conjectural: the prohibition era's own archives tie the scheduling to the politics of its moment, and no subsequent review has ever re-derived the schedule from harm data.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0038|difference-is-real": [
+   {
+    "id": "R:xtr0038:difference-is-real#1",
+    "text": "Alcohol's harms are the harms of a *known* drug: titratable, short-acting, socially scripted over millennia \u2014 while a DMT experience abolishes the user's competence entirely, which is a different regulatory problem than toxicity",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0038:difference-is-real#2",
+    "text": "Legal status tracks manageability as much as harm: societies legalize what their institutions know how to hold",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0038:difference-is-real#3",
+    "text": "Holders concede the harm table and change the subject deliberately: the question before a legislature is not \"which molecule is worse?\" but \"which regime can our institutions actually run?\" \u2014 and familiarity is a real institutional asset.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0038|unstable-asymmetry": [
+   {
+    "id": "R:xtr0038:unstable-asymmetry#1",
+    "text": "Every year the gap between the harm table and the statute book is republished to a wider audience, and legal regimes built on a known inversion live on borrowed time",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0038:unstable-asymmetry#2",
+    "text": "The sacramental and medical carve-outs are the cracks spreading: each exception concedes the principle that the prohibition is not about the molecule",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0038:unstable-asymmetry#3",
+    "text": "The instability is generational as well as legal: each cohort arrives having read the harm table in school, and a law that every new generation of citizens regards as an error must be re-legitimated forever or fall.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0039|exception-is-principle": [
+   {
+    "id": "R:xtr0039:exception-is-principle#1",
+    "text": "When the state was forced to argue its case against a small, disciplined ayahuasca church, it lost unanimously: the prohibition could not survive strict scrutiny against sincere religious exercise, which means the ban's legitimacy is narrower than its text",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0039:exception-is-principle#2",
+    "text": "The Native American Church's peyote exemption has operated for decades without the predicted harms \u2014 a running natural experiment in sacramental legalization",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0039:exception-is-principle#3",
+    "text": "The exception's defenders add that it has already survived the state's best argument: in *O Centro* the government was required to prove a compelling interest as applied to one small church \u2014 and lost, unanimously, on evidence rather than sentiment.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0039|anomaly-contained": [
+   {
+    "id": "R:xtr0039:anomaly-contained#1",
+    "text": "Exemptions are pressure valves that protect the prohibition, not precedents that dissolve it: each is narrow, membership-bound, and substance-specific by design, and courts have refused to generalize them to self-declared religions of one",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0039:anomaly-contained#2",
+    "text": "Extending the exception by sincerity alone is administratively impossible \u2014 the state cannot audit souls \u2014 so the exception survives precisely by staying exceptional",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0039:anomaly-contained#3",
+    "text": "Containment, on this account, is not hypocrisy but constitutional engineering: narrow exemptions let a general rule survive contact with the cases that would otherwise break it in court.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0040|keep-prohibition": [
+   {
+    "id": "R:xtr0040:keep-prohibition#1",
+    "text": "The harms are real for a vulnerable minority, the benefits are not yet proven to clinical standard, and legalization is a one-way door: no society has ever re-prohibited a drug it commercialized, whatever the data later showed",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0040:keep-prohibition#2",
+    "text": "Prohibition's failures are enforcement failures, argue its defenders. The alternative's failures would be marketing successes \u2014 an industry selling dissolution is a harm the current regime at least does not subsidize",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0040:keep-prohibition#3",
+    "text": "Prohibition's defenders also claim the young: adolescent brains are the one population every harm dataset worries about, and a legal market's age gates leak in every country that has built them \u2014 the ban, for all its costs, does not advertise.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0040|medicalize": [
+   {
+    "id": "R:xtr0040:medicalize#1",
+    "text": "The evidence, where it is strong, is clinical: screened patients, prepared sessions, measured outcomes \u2014 the medical frame is the one the data actually supports, and it protects the vulnerable by the same gatekeeping that makes the trials work",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0040:medicalize#2",
+    "text": "Medicalization is also the politically passable door: it converts a culture war into a licensing question, and has already carried psilocybin to the edge of approval in several jurisdictions",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0040:medicalize#3",
+    "text": "Medicalization's honest cost is named by its own holders: it will license the experience for the diagnosed and leave the seeker, the dying-but-undiagnosed, and the traditions outside the gate \u2014 a defensible triage, and a triage all the same.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0040|decriminalize": [
+   {
+    "id": "R:xtr0040:decriminalize#1",
+    "text": "Whatever the final regime, arresting and imprisoning users is a harm out of all proportion to the offense the harm table describes \u2014 decriminalization is the floor of decency, compatible with every other pole's ceiling",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0040:decriminalize#2",
+    "text": "Decriminalization is the only reform with a track record long enough to read: jurisdictions that stopped arresting users did not see use explode",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0040:decriminalize#3",
+    "text": "Decriminalization also has the prohibitionists' own evidence problem to cite: after decades of the strictest enforcement in the world, use stands at millions a year \u2014 the deterrent the arrests were buying is not visible in the numbers.",
+    "source": "research"
+   }
+  ],
+  "tripcapades|xtr0040|legalize": [
+   {
+    "id": "R:xtr0040:legalize#1",
+    "text": "Every harm of the black market \u2014 unknown purity, no screening, no recourse, criminal records \u2014 is a prohibition product, and the regulated alternative is the only regime that can impose age gates, quality control, and honest labelling at once",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0040:legalize#2",
+    "text": "Adults are permitted the most harmful drug on the table in every shop in the country. The liberty and the consistency arguments converge on the same door",
+    "source": "research"
+   },
+   {
+    "id": "R:xtr0040:legalize#3",
+    "text": "Legalization's holders close with the consistency challenge their opponents must answer in every session of this topic: name the principle that permits the 72 and forbids the 5, in words a citizen can repeat without embarrassment.",
+    "source": "research"
+   }
+  ],
   "vocapades|xvo0001|calling": [
    {
     "id": "R:xvo0001:calling#1",
@@ -95582,6 +97513,23 @@
     "text": "on the topic's question \u2014 Why was the priesthood ban lifted in 1978 \u2014 by revelation, or by social pressure? \u2014 this pole, unlike Revelation, keeps faith with the evidence and lived practice its holders trust most.",
     "pole": "xfo0118|social-pressure"
    }
+  ]
+ },
+ "tripBuild": {
+  "date": "2026-12-07",
+  "skin": "tripcapades",
+  "authority": "Owner build commission (Jason, 2026-12-07) after Gemineigh's Trip research re-check PASS (GEMINEIGH-2026-12-07-TRIP-RESEARCH-REVIEW + re-check).",
+  "review": "docs/collaboration/RESEARCH/2026-12-07-clawdia-trip-research.md (research of record; skin built from it natively, reasons and reasonList authored as one act).",
+  "counts": {
+   "topics": 40,
+   "poles": 111,
+   "reasons": 341,
+   "archetypes": 8
+  },
+  "notes": [
+   "Trip is a new skin (26th registered, 24th with reasonList research), not part of the original 23-skins split; it enters this record and the freeze snapshot at build time so the contract test covers it on the same terms.",
+   "Reason IDs R:xtrNNNN:<pole-key>#<n> are first-issue IDs; per F1 they freeze on ship/deploy, not on merge.",
+   "Sample ratings for the 8 archetypes were authored at build: advocacy per pole from the research document's section 4 signature stances plus a documented stance table; openness per topic authored per archetype; receptivity derived with exact fractions, round-half-even (samples only)."
   ]
  }
 }
