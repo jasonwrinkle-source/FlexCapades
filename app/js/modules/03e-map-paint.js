@@ -441,8 +441,8 @@
             // refused call can never eat an arm, and THIS paint
             // runs chunked at the armed budget (see
             // sxConsumeChunkArm above).
-            const sxBootArm = sxConsumeChunkArm("window.SX.sxBootChunkPaint");
-            let sxBootChunk = sxBootArm || sxConsumeChunkArm("window.SX.sxRouteChunkPaint") || sxConsumeChunkArm("window.SX.sxCloseChunkPaint");
+            const sxBootArm = sxConsumeChunkArm("__sxBootChunkPaint");
+            let sxBootChunk = sxBootArm || sxConsumeChunkArm("__sxRouteChunkPaint") || sxConsumeChunkArm("__sxCloseChunkPaint");
             // Boot-stall fix (mechanism 2): the boot paint always paints
             // the map. The Remember restore can land before this paint
             // starts, leaving profiles restored but none selected, and
