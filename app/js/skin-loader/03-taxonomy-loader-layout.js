@@ -590,16 +590,29 @@
     setScribePanel(window.SX.SX_SCRIBE);
   }
 
+  var GUIDED_SOCRATIC_CHIPS = {
+    scribe: {
+      label: "Guided Socratic (voice AI)",
+      text: "Run this as a live Guided Socratic voice conversation with the user (not a pre-written transcript): illumination before challenge; ask one concise, spoken-friendly question at a time and wait for the user's answer before continuing; no walls of text or bullet dumps; treat the map as a reason to ask rather than quoting scores back as a diagnosis; never invent the user's answers or narrate concessions; respect passes, retractions, or pauses without inferring a position; offer occasional tentative syntheses and invite correction."
+    },
+    setter: {
+      label: "Guided Socratic (voice AI)",
+      text: "Frame this for a live Guided Socratic voice conversation with the user (not a pre-written transcript): illumination before challenge; ask one concise, spoken-friendly question at a time and wait for the user's answer before continuing; no walls of text or bullet dumps; treat the map as a reason to ask rather than quoting scores back as a diagnosis; never invent answers or narrate concessions; respect passes, retractions, or pauses without inferring a position; offer occasional tentative syntheses and invite correction."
+    }
+  };
+
   var DEFAULT_DETAILS_CHIPS = {
     discussionScribe: [
       { label: "Exploratory campfire", text: "Write this as an exploratory campfire conversation: curious and unhurried, nobody has to win, and interesting threads are worth following." },
       { label: "Socratic inquiry", text: "Write this as Socratic inquiry: the voices proceed by questions, define their terms before arguing them, and test each claim against its strongest counterexample." },
+      GUIDED_SOCRATIC_CHIPS.scribe,
       { label: "Structured indaba", text: "Write this as a structured indaba: steelman every voice in its own terms before any reply, and name disagreements precisely rather than smoothing them over." },
       { label: "Asymmetry of stakes", text: "Keep the asymmetry of stakes in view: some voices are arguing about their own standing or safety, not an abstract question, and that deserves weight." }
     ],
     moderationSetter: [
       { label: "Exploratory campfire", text: "Frame this as an exploratory campfire conversation: curious and unhurried, nobody has to win, and interesting threads are worth following." },
       { label: "Socratic inquiry", text: "Frame this as Socratic inquiry: proceed by questions, define the key terms before arguing them, and test each claim against its strongest counterexample." },
+      GUIDED_SOCRATIC_CHIPS.setter,
       { label: "Structured indaba", text: "Frame this as a structured indaba: every position is steelmanned in its holders' own terms before any response, and disagreements are named precisely rather than smoothed over." },
       { label: "Asymmetry of stakes", text: "Keep the asymmetry of stakes in view: some participants are arguing about their own standing or safety, not an abstract question, and that deserves weight." }
     ],
@@ -626,6 +639,8 @@
     ]
   };
 
+  var _activeChipLists = { setter: [], scribe: [] };
+
   function normalizeDetailsChips(chips) {
     if (!Array.isArray(chips)) return [];
     var out = [];
@@ -642,46 +657,93 @@
 
   function resolveDetailsChips(panelChips, surface, isDiscussionOrMod) {
     var explicit = normalizeDetailsChips(panelChips);
-    if (explicit.length) return explicit;
-    if (isDiscussionOrMod) {
-      return surface === "setter" ? DEFAULT_DETAILS_CHIPS.moderationSetter : DEFAULT_DETAILS_CHIPS.discussionScribe;
+    var resolved;
+    if (explicit.length) {
+      resolved = explicit.slice();
+      if (isDiscussionOrMod && !resolved.some(function (c) { return /guided socratic/i.test(c.label); })) {
+        resolved.push(surface === "setter" ? GUIDED_SOCRATIC_CHIPS.setter : GUIDED_SOCRATIC_CHIPS.scribe);
+      }
+    } else if (isDiscussionOrMod) {
+      resolved = (surface === "setter" ? DEFAULT_DETAILS_CHIPS.moderationSetter : DEFAULT_DETAILS_CHIPS.discussionScribe).slice();
+    } else {
+      var active = String(window.SX.SX_ACTIVE_SKIN || "").toLowerCase();
+      if (active === "dancecapades") {
+        resolved = (surface === "setter" ? DEFAULT_DETAILS_CHIPS.danceSetter : DEFAULT_DETAILS_CHIPS.danceScribe).slice();
+      } else {
+        resolved = (surface === "setter" ? DEFAULT_DETAILS_CHIPS.sexSetter : DEFAULT_DETAILS_CHIPS.sexScribe).slice();
+      }
     }
-    var active = String(window.SX.SX_ACTIVE_SKIN || "").toLowerCase();
-    if (active === "dancecapades") {
-      return surface === "setter" ? DEFAULT_DETAILS_CHIPS.danceSetter : DEFAULT_DETAILS_CHIPS.danceScribe;
-    }
-    return surface === "setter" ? DEFAULT_DETAILS_CHIPS.sexSetter : DEFAULT_DETAILS_CHIPS.sexScribe;
+    _activeChipLists[surface === "setter" ? "setter" : "scribe"] = resolved;
+    return resolved;
   }
+
+  window.SX.sxTranslateSetterDetailsToScribe = function (rawText) {
+    var out = String(rawText || "").trim();
+    if (!out) return "";
+    var setterList = _activeChipLists.setter.length ? _activeChipLists.setter : DEFAULT_DETAILS_CHIPS.moderationSetter;
+    var scribeList = _activeChipLists.scribe.length ? _activeChipLists.scribe : DEFAULT_DETAILS_CHIPS.discussionScribe;
+    var byLabel = {};
+    scribeList.forEach(function (c) { byLabel[c.label.toLowerCase()] = c.text; });
+    setterList.forEach(function (c) {
+      var target = byLabel[c.label.toLowerCase()];
+      if (target && target !== c.text && out.indexOf(c.text) !== -1) {
+        out = out.split(c.text).join(target);
+      }
+    });
+    return out;
+  };
 
   function renderDetailsChips(boxId, textareaId, chips) {
     /* One-tap framing chips above a details box (Gemini's proposal,
        owner-dispatched 2026-11-30). The active skin supplies the
        presets as panel.detailsChips label/text pairs (or plain
        strings), falling back to genre-appropriate defaults so a
-       skin sync never leaves the details box chip-less. A tap
-       APPENDS the chip's text to the textarea (or sets it when
-       empty), where it stays fully editable and flows through the
-       existing details wiring. No tap, no change: the textarea keeps
-       exactly what the user typed. */
+       skin sync never leaves the details box chip-less. Tapping a
+       chip toggles its text in the textarea (appends when absent,
+       removes when present), keeping it fully editable and visibly
+       highlighted when active. */
     var box = document.getElementById(boxId), area = document.getElementById(textareaId);
     if (!box || !area) return;
     box.innerHTML = "";
     var list = normalizeDetailsChips(chips);
     if (!list.length) { box.hidden = true; return; }
+    var buttons = [];
+    function syncActive() {
+      var cur = area.value || "";
+      buttons.forEach(function (item) {
+        var on = cur.indexOf(item.text) !== -1;
+        item.btn.classList.toggle("is-active", on);
+        item.btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
     list.forEach(function (c) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "framing-chip";
       b.textContent = c.label;
+      b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", function (ev) {
         ev.preventDefault();
         var cur = area.value || "";
-        area.value = cur.trim() ? (/\s$/.test(cur) ? cur : cur + " ") + c.text : c.text;
+        if (cur.indexOf(c.text) !== -1) {
+          area.value = cur.split(c.text).join(" ").replace(/[ \t]{2,}/g, " ").replace(/\n[ \t]+/g, "\n").trim();
+        } else {
+          area.value = cur.trim() ? (/\s$/.test(cur) ? cur : cur + " ") + c.text : c.text;
+        }
         area.dispatchEvent(new Event("input", { bubbles: true }));
         area.focus();
       });
+      buttons.push({ btn: b, text: c.text });
       box.appendChild(b);
     });
+    area._sxSyncChips = syncActive;
+    if (!area._sxChipsInputBound) {
+      area._sxChipsInputBound = true;
+      area.addEventListener("input", function () {
+        if (typeof area._sxSyncChips === "function") area._sxSyncChips();
+      });
+    }
+    syncActive();
     box.hidden = false;
   }
 

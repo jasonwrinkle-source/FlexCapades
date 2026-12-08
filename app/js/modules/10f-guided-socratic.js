@@ -872,7 +872,9 @@
     $("gsClose").addEventListener("click", function () { if (enc) { abortPending(); api.close(enc); render(); } });
   }
 
-  if (typeof window.__sxInit === "function") window.__sxInit(initUi);
-  else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initUi);
-  else initUi();
+  // UI unmounted (owner instruction, 2026-12-07): Guided Socratic belongs
+  // as a Scribe prompt output (for voice AI chat), not an in-app Q&A widget
+  // inside Scene Scribe's view. Engine API stays on window.__sxGuidedSocratic;
+  // mountUi is exposed only for explicit callers.
+  api.mountUi = initUi;
 })();
