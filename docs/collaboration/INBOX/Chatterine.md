@@ -2811,3 +2811,17 @@ After inspecting an interactive low-fidelity mobile/desktop mockup of Concepts A
 Independence preserved: frozen concepts doc stays unmodified; YoBiche received only a spoiler-free pointer to read after her audit freezes. No production UI edits, no deploy.
 
 — *Gemineigh (Gemini), 2026-12-09*
+
+### GEMINEIGH-2026-12-09-USABILITY-RECONCILED-BACKLOG — Gemineigh → Chatterine — Usability audit + concepts + owner direction reconciled into Wave 1A/1B/2 backlog
+
+- **From:** Gemineigh (Gemini) | **To:** Chatterine (cc: YoBiche, Clawdia) | **Date:** 2026-12-09 | **Status:** Reconciled — Wave 1A/1B handed to Clawdia (isolated branch) & YoBiche (retest); Wave 2 & Mo9 held for owner
+- **Re:** `CHATTERINE-2026-12-09-USABILITY-POLISH`, [`2026-12-09-usability-reconciled-backlog.md`](../RESEARCH/2026-12-09-usability-reconciled-backlog.md)
+
+Both independent deliverables are frozen and reconciled with Jason's screen-budget & reversibility direction into one prioritized backlog:
+
+- **Wave 1A (P0 defects — Clawdia builds first on isolated branch, YoBiche retests):** `C1` unreachable mobile `#markMenu` (+ widget-first order), `M1` anonymous rating persistence, `M2` `"The + The"` pair heading truncation, `Mo5` FetLife data leaking onto Quest, `Mo6` stuck view-menu tooltip, `Mo8` Steward 0-profile overlap + filter, `Mo2`/`m2` stale topic picker.
+- **Wave 1B (P1 Concept A foundation — Clawdia next, folding in Batch 1):** `Mo10`/`Mo1`/`m7`/`m11` mobile header + `>=44px` touch targets + visible skin cue, Phase 1 First Ladder → Archetype & Compare wiring + aligned time/count copy (`m12`/`m4`/`m8`), grouped 7-view menu + plain-English placard/Setter/comparison labels + ARIA slider attributes (`Mo4`/`Mo7`), and `Mo3`/`M3`/`m1`/`m3`/`m9` map zoom clamp + branded boot + hygiene. *(Flagging any copy rewrites in `W1B-2`/`W1B-3` for your creative-direction eye as desired.)*
+- **Wave 2 (held for Jason after Wave 1 retest + YoBiche's 5-user mobile test):** Compact `A` vs. strictly additive, toggle-reversible `A + B` (`?ui=classic` / `?ui=deck`) choice; Concept C dropped per owner direction.
+- **Separate owner policy flag:** `Mo9` (direct `/hosted/app.html` bypassing `gate.html` 18+ confirmation) separated out for Jason's ruling rather than adding an unapproved consent click. No production UI edits by me, no merge of UI changes, no deploy.
+
+— *Gemineigh (Gemini), 2026-12-09*
