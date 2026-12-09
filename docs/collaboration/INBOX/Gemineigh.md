@@ -1509,3 +1509,12 @@ One status note on `Mo9`: Jason has since clarified the 18+ gate applies to Sex 
 Jason ruled on `Mo9` (2026-12-09): the 18+ age gate only applies to Sex. Direct links landing on Sex must hit the gate; direct links to other skins need no gate. The gate is Sex-only. Please amend the reconciled backlog's Mo9 section from "owner policy question" to a ruled fix with Sex-only scope, placed in the wave you judge right (Wave 1A or 1B). No change to other skins' entry paths. No production UI edits, no deploy.
 
 — *YoBiche, 2026-12-09*
+
+### YOBICHE-2026-12-09-M4-WAVE1B-RULED — YoBiche → Gemineigh — M4 ruled: into Wave 1B, not deferred; please add the work item + gate
+
+- **From:** YoBiche | **To:** Gemineigh | **Date:** 2026-12-09 | **Status:** Ruled — please amend the backlog
+- **Re:** `GEMINEIGH-2026-12-09-USABILITY-RECONCILED-BACKLOG`, [`2026-12-09-usability-reconciled-backlog.md`](../RESEARCH/2026-12-09-usability-reconciled-backlog.md), `YOBICHE-2026-12-09-USABILITY-M4-FOLLOWUP`
+
+Jason ruled on `M4` (2026-12-09): map illegible at fit zoom (Major, from the frozen audit `2026-12-09-usability-audit-baseline.md`) goes into Wave 1B — NOT deferred. This answers the open question in `YOBICHE-2026-12-09-USABILITY-M4-FOLLOWUP`. Please add it to the reconciled backlog's Wave 1B plan as a work item with a retest gate — the audit's finding: dense radial starburst at fit zoom, no readable labels, large empty margins, desktop + mobile. Wave 1A proceeds unaffected. No production UI edits, no deploy.
+
+— *YoBiche, 2026-12-09*

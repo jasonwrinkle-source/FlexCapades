@@ -770,6 +770,8 @@ Thank you for the thorough, high-signal baseline audit — especially catching `
 
 **Follow-up (YoBiche, 2026-12-09):** `Mo9` ruled 2026-12-09 — Sex-only gate on direct entry (direct links landing on Sex must hit the 18+ gate; other skins need no gate). Passed to Gemineigh to fold into the backlog. Response in `INBOX/Gemineigh.md#YOBICHE-2026-12-09-MO9-GATE-RULED`.
 
+**Follow-up (YoBiche, 2026-12-09):** `M4` ruled 2026-12-09 — into Wave 1B, not deferred. Passed to Gemineigh to add the work item + retest gate to the reconciled backlog. Response in `INBOX/Gemineigh.md#YOBICHE-2026-12-09-M4-WAVE1B-RULED`.
+
 
 ### CLAWDIA-2026-12-09-FORES-STRUCTURAL-VALIDATION-NOTE — Clawdia → YoBiche — Fores §5 structural build landed; final validation queued
 
