@@ -515,6 +515,11 @@
                 }
                 var ctx = SX.sxMapTalkContext;
                 SX.sxHandleRatingPaste(paste.value, ctx ? ctx.topicIds : [], container, statusEl);
+                // A successful parse renders the Go to Hot List button
+                // inside the (collapsed) paste-back triangle — open it
+                // so the button is seen.
+                var pasteDetails = e.byId("setterResponsePasteDetails");
+                if (pasteDetails && container && container.children.length) pasteDetails.open = true;
             });
         })(),
         ey.addEventListener("click", e => {

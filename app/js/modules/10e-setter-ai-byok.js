@@ -534,6 +534,7 @@ window.SX.sxInit(function initSceneSetterAi() {
   var negGuideText = document.getElementById("negGuideOutputText");
   var negGuideStatus = document.getElementById("negGuideStatus");
   var negGuideCopyBtn = document.getElementById("negGuideCopyBtn");
+  var negGuideCopyPromptBtn = document.getElementById("negGuideCopyPromptBtn");
   var negGuideDownloadBtn = document.getElementById("negGuideDownloadBtn");
   var negGuideDownloadPdfsBtn = document.getElementById("negGuideDownloadPdfsBtn");
   var negGuidePlayBtn = document.getElementById("negGuidePlayBtn");
@@ -705,6 +706,29 @@ window.SX.sxInit(function initSceneSetterAi() {
       var text = (negGuideText ? negGuideText.value : "").trim();
       if (!text) return;
       await core.copyTextWithFeedback(text, negGuideText, negGuideCopyBtn, "Copy");
+    });
+  }
+
+  // Copy the story-guide prompt itself (2026-12-09, owner ruling):
+  // the prompt Generate would send — plan mode is the discussion-plan
+  // prompt, readable mode is the readable-version prompt — so the
+  // owner can paste it into another program. Generate is untouched.
+  if (negGuideCopyPromptBtn) {
+    negGuideCopyPromptBtn.addEventListener("click", async function() {
+      await window.SX.sxLoadScribe().catch(function() {});
+      var kind = negGuideMode;
+      var prompt = "";
+      if (kind === "readable") {
+        prompt = typeof window.SX.sxNegotiationReadablePromptText === "function" ? window.SX.sxNegotiationReadablePromptText() : "";
+      } else {
+        prompt = typeof window.SX.sxNegotiationDiscussionPlanPromptText === "function" ? window.SX.sxNegotiationDiscussionPlanPromptText() : "";
+      }
+      if (!prompt) {
+        var panel = document.getElementById("negotiationPanel");
+        if (panel && panel.dataset.negotiationGuide) prompt = panel.dataset.negotiationGuide;
+      }
+      if (!prompt) return;
+      await core.copyTextWithFeedback(prompt, null, negGuideCopyPromptBtn, "Copy story guide prompt");
     });
   }
 

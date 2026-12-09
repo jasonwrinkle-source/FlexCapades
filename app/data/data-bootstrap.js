@@ -38393,20 +38393,14 @@ var sxExpandHold = null;
             // the operation is active ONLY when there are two or
             // more voices to work with. Fewer than two -> greyed
             // out. The voices are the selected personal profiles;
-            // with none selected (a talk about the map) the voices
-            // are the map's archetypes. A Scene Setter handoff ALSO
-            // locks the radios to the piped operation. (The 1218
-            // build read the 12:10 "only when set in Setter" as the
-            // whole rule and dropped the count rule - that was a
-            // misreading; the count rule was never lifted.)
+            // a talk about the map has none, so the operation is
+            // greyed out there too — the map's archetypes do NOT
+            // count as voices for the operation. A Scene Setter
+            // handoff ALSO locks the radios to the piped operation.
+            // (The 1218 build read the 12:10 "only when set in
+            // Setter" as the whole rule and dropped the count rule -
+            // that was a misreading; the count rule was never lifted.)
             var voiceCount = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(function (x) { return vt[x]; }).length;
-            if (!voiceCount) {
-                // Talk about the map: the voices are the map's
-                // archetypes (the bundled samples with ratings).
-                try {
-                    if (window.SX && typeof window.SX.sxMapTalkArchetypes === "function") voiceCount = (window.SX.sxMapTalkArchetypes() || []).length;
-                } catch (_) {}
-            }
             const active = voiceCount >= 2 && !handoffOp;
             if (!active) {
                 opField.style.opacity = "0.55";
@@ -38475,15 +38469,10 @@ var sxExpandHold = null;
             const a = t.filter(e => vt[e]).length > 1, l = e.byId("generateScribePrompt"), c = e.byId("scribeLengthUnit");
             const opField = e.byId("scribeOperationField");
             // The default operation radio is set for a multi-profile
-            // cast, and for a talk about the map when the map has
-            // two or more archetype voices (the operation then
-            // applies to those voices). With fewer than two voices
-            // the radios are greyed out by sxSyncScribeOperationField.
-            var mapVoices = 0;
-            if (!valid.length) {
-                try { if (window.SX && typeof window.SX.sxMapTalkArchetypes === "function") mapVoices = (window.SX.sxMapTalkArchetypes() || []).length; } catch (_) {}
-            }
-            if (opField && (a || mapVoices >= 2)) {
+            // cast only. With fewer than two profiles the radios are
+            // greyed out by sxSyncScribeOperationField — a talk about
+            // the map has no profiles, so no default is set there.
+            if (opField && a) {
                 opField.hidden = false;
                 const minusLabel = e.byId("scribeOpMinusLabel");
                 if (minusLabel) {
@@ -43844,6 +43833,11 @@ var ey = e.byId("openerDialog"), ty = e.byId("negotiationDialog");
                 }
                 var ctx = SX.sxMapTalkContext;
                 SX.sxHandleRatingPaste(paste.value, ctx ? ctx.topicIds : [], container, statusEl);
+                // A successful parse renders the Go to Hot List button
+                // inside the (collapsed) paste-back triangle — open it
+                // so the button is seen.
+                var pasteDetails = e.byId("setterResponsePasteDetails");
+                if (pasteDetails && container && container.children.length) pasteDetails.open = true;
             });
         })(),
         ey.addEventListener("click", e => {

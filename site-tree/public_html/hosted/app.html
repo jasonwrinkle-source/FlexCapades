@@ -623,6 +623,8 @@
 <div><div class="head-title-row"><h2 id="negotiationTitle">Scene Setter</h2></div><p class="dialog-profile-list" id="negotiationProfiles"></p><p id="negotiationSubtitle">Build the agreement first, then take it as a standalone negotiation guide, an AI-ready story guide, or both. A hypermap match is not consent.</p></div>
 </div>
 <div class="dialog-body">
+<details class="setter-setup-details" id="setterSetupDetails">
+<summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Compare settings</summary>
 <div class="scribe-choice-grid" id="setterSetup">
 <fieldset class="scribe-length-field scribe-operation-field" id="setterOperationField">
 <legend id="setterOperationLegend">Operation</legend>
@@ -653,11 +655,13 @@
 <fieldset class="scribe-length-field" title="Length for the standalone negotiation guide only. One page (or 500 words) is compact; larger targets add the rated-aftercare detail, then a full per-topic appendix. It never changes the story guide."><legend id="setterNegotiationLegend">Negotiation guide length</legend><div class="scribe-length-controls setter-negotiation-length-controls"><label><span class="sr-only">Negotiation guide length amount</span><input autocomplete="off" id="setterNegotiationLength" inputmode="decimal" maxlength="9" placeholder="1" type="text"/></label><label><span class="sr-only">Negotiation guide length unit</span><select aria-label="Negotiation guide length unit" id="setterNegotiationLengthUnit"><option value="words">word count</option><option value="paragraphs">paragraphs</option><option selected="" value="pages">pages</option><option value="chapters">chapters</option></select></label></div></fieldset>
 <fieldset class="scribe-length-field scribe-phases-field" title="Enabled phases are added to the generated story-guide prompt as a Scene structure section, in warm-up, main, cool-down order. Turn a phase off to leave it out."><legend id="setterPhasesLegend">Scene phases</legend><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseWarmupOn"><input checked="" id="setterPhaseWarmupOn" type="checkbox"/><span id="setterPhaseWarmupLabel">Warm-up</span></label><label><span class="sr-only">Warm-up intensity</span><select aria-label="Warm-up intensity" id="setterPhaseWarmupIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Warm-up duration</span><select aria-label="Warm-up duration" id="setterPhaseWarmupDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseMainOn"><input checked="" id="setterPhaseMainOn" type="checkbox"/><span id="setterPhaseMainLabel">Main phase</span></label><label><span class="sr-only">Main phase intensity</span><select aria-label="Main phase intensity" id="setterPhaseMainIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Main phase duration</span><select aria-label="Main phase duration" id="setterPhaseMainDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option><option value="marathon">marathon · largest portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseCooldownOn"><input checked="" id="setterPhaseCooldownOn" type="checkbox"/><span id="setterPhaseCooldownLabel">Cool-down / aftercare</span></label><label><span class="sr-only">Cool-down / aftercare style</span><select aria-label="Cool-down / aftercare style" id="setterPhaseCooldownStyle"><option selected="" value="tender aftercare">tender aftercare</option><option value="quiet rest">quiet rest</option><option value="playful wind-down">playful wind-down</option></select></label><label><span class="sr-only">Cool-down / aftercare duration</span><select aria-label="Cool-down / aftercare duration" id="setterPhaseCooldownDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div></fieldset>
 </div>
+</details>
 <section aria-labelledby="setterOutputsTitle" class="setter-outputs">
 <div class="setter-outputs-head"><h3 id="setterOutputsTitle">Documents</h3><p id="setterOutputsIntro">Two separate outputs. Take either one on its own; each carries the compare-settings stamp and the same binding checklist content.</p></div>
 <div class="setter-output-grid">
 <section aria-labelledby="negotiationGuideOutputTitle" class="setter-output-card">
-<h4 id="negotiationGuideOutputTitle">Negotiation guide</h4>
+<details class="setter-output-details" id="negotiationGuideDetails">
+<summary><h4 id="negotiationGuideOutputTitle" style="display:inline;">Negotiation guide</h4></summary>
 <p id="negotiationGuideOutputDesc">The completed checklist as a finished, standalone agreement document — not an AI prompt.</p>
 <div class="setter-output-actions"><button class="action-btn primary" id="copyNegotiationGuide" type="button">Copy negotiation guide</button><button class="action-btn" id="downloadNegotiationGuide" type="button">Download negotiation guide (.txt)</button><button class="action-btn" id="negGuideDownloadPdfsBtn" type="button" title="Download both PDFs — the written guide and the conversation record — whether or not everyone has signed. Documents that are not fully signed are marked DRAFT.">Download PDFs (.pdf)</button></div>
 <span class="copy-status" id="negotiationGuideStatus" role="status"></span>
@@ -699,6 +703,7 @@
 <button type="button" class="action-btn primary" id="negGuideModePlanBtn" aria-pressed="true" style="padding: 8px 14px; font-size: 13px;">Story guide</button>
 <button type="button" class="action-btn" id="negGuideModeReadableBtn" aria-pressed="false" style="padding: 8px 14px; font-size: 13px;">Readable version</button>
 <button type="button" class="action-btn primary" id="negGuideGenerateBtn" style="padding: 8px 16px; font-size: 13px; font-weight: 700; background: #0284c7;">✨ Generate Story Guide with AI</button>
+<button type="button" class="action-btn" id="negGuideCopyPromptBtn" style="padding: 8px 14px; font-size: 13px;">Copy story guide prompt</button>
 <button type="button" class="action-btn" id="negGuideStopBtn" hidden style="padding: 8px 14px; font-size: 13px; color: #f87171; border-color: #f87171;">Stop</button>
 </div>
 <div id="negGuideOutputContainer" hidden style="margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(148, 163, 184, 0.15);">
@@ -716,6 +721,7 @@
 </div>
 </div>
 <div id="negGuideSignatureSection" style="margin-top: 16px;"></div>
+</details>
 </section>
 <section aria-labelledby="playGuideOutputTitle" class="setter-output-card">
 <h4 id="playGuideOutputTitle">Story guide</h4>
@@ -808,11 +814,13 @@
 </section>
 <div class="guide-panel" id="negotiationPanel"></div>
 <div id="setterResponsePasteWrap" hidden style="margin-top: 12px;">
-  <label for="setterResponsePaste" style="font-size: 12px; color: #cbd5e1;">Paste back the AI's response (optional)</label>
-  <textarea id="setterResponsePaste" rows="4" placeholder="If you used another AI to generate the discussion from this prompt, paste its reply here — the talk plus its predicted ratings." style="width: 100%; box-sizing: border-box; padding: 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-size: 13px; line-height: 1.5; resize: vertical; margin-top: 4px;"></textarea>
+<details class="setter-paste-details" id="setterResponsePasteDetails">
+<summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Paste back the AI's response (optional)</summary>
+  <textarea id="setterResponsePaste" rows="4" aria-label="Paste back the AI's response" placeholder="If you used another AI to generate the discussion from this prompt, paste its reply here — the talk plus its predicted ratings." style="width: 100%; box-sizing: border-box; padding: 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-size: 13px; line-height: 1.5; resize: vertical; margin-top: 4px;"></textarea>
   <p style="font-size: 11px; color: #94a3b8; margin: 4px 0 0 0;">Paste the AI's reply to see its predicted ratings as suggestions. Nothing is recorded until you confirm each one.</p>
   <p id="setterRatingStatus" style="font-size: 12px; color: #a5f3fc; margin: 6px 0 0 0;"></p>
   <div id="setterRatingSuggestions" hidden></div>
+</details>
 </div>
 <p class="negotiation-ai-note" id="setterAiNote"><strong>How this differs from Scribe:</strong> this workspace puts limits, stop signals, and aftercare into a binding negotiation checklist first. Its story-guide source is inspiration only; the checklist always controls the generated plan.</p>
 </div>

@@ -2534,6 +2534,7 @@ sxWriterStamp = function sxWriterStamp(ids) {
             return {
                 label: `${labelNum} ${unitWord(labelNum, unit)}`,
                 tier: tier,
+                pages: pages,
                 // The moderation tier labels name the shared-ground
                 // detail instead of the rated-aftercare detail - there
                 // is no aftercare on a stance map.
@@ -2810,29 +2811,73 @@ sxSetterModerationData = function sxSetterModerationData(ids) {
             // Tier-gated detail mirrors the negotiation guide's tiers,
             // without the aftercare mention - there is no aftercare on
             // a stance map.
+            // Length (2026-12-09, owner ruling): the set length is
+            // honoured in the BODY, not just the header. At compact
+            // the long lists are capped (top few, short entries, no
+            // research text); at about a paragraph or less (brief)
+            // they fold to counts, so a paragraph setting copies a
+            // paragraph, not pages. Standard and full are unchanged.
             const st = sxSceneCastPrefs(ids), sp = sxNegotiationLengthSpec(st),
+                brief = "compact" === sp.tier && (sp.pages || 1) <= 0.25,
+                detailLabel = brief ? "brief (folded to a short record)" : sp.tierLabel,
                 list = (items, empty) => items && items.length ? items.map(x => `- ${x}`) : [ `- ${empty}` ],
-                L = [ "DISCUSSION AGREEMENT", mod.names.join(" + "), sxWriterStamp(ids), `Target length: ${sp.label} · Detail: ${sp.tierLabel}`, "This document records the completed ground rules as the agreement itself. A hypermap match is not agreement." ];
+                // Short stance line: label, score, and the stance
+                // reading plus the person's own note — the research
+                // WHY (the bulk of a full entry) stays in the longer
+                // settings only.
+                shortStance = e => `- ${e.label} (${Math.round(e.score)}%): ${e.detail || ""}${sxPersonalNoteText(e.id, mod.ids)}`,
+                // Short idea line: an idea string is "Label [— direction]
+                // Why: <full research WHY>" — cut at the first " Why: "
+                // so the short version shows the label, not ~600 chars
+                // of research per idea. No " Why: " present: unchanged.
+                shortIdea = s => { const i = String(s).indexOf(" Why: "); return i >= 0 ? s.slice(0, i) : s; },
+                fullStance = e => `- ${e.label} (${Math.round(e.score)}%): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`,
+                agreeLine = e => `${e.label} (${Math.round(e.score)}%; agreement ${Math.round((null == e.agreement ? 1 : e.agreement) * 100)}%)`,
+                L = [ "DISCUSSION AGREEMENT", mod.names.join(" + "), sxWriterStamp(ids), `Target length: ${sp.label} · Detail: ${detailLabel}`, "This document records the completed ground rules as the agreement itself. A hypermap match is not agreement." ];
             L.push("", "CAST", ...mod.names.map(n => `- ${n}`));
             mod.perPerson.forEach((p, i) => {
-                const top = (p.established || []).slice().sort((a, b) => Math.abs(b.score) - Math.abs(a.score)).slice(0, 10);
-                // Research WHY appended after the detail, exactly as
-                // the Scribe discussion composer does - the stored
-                // agreement carries the reasons for the humans who meet.
-                // The participant's own shared note is appended the
-                // same way (sxPersonalNoteText) - their own words,
-                // attributed; a private note is never read.
-                L.push("", `${mod.names[i]} — RECORDED STANCES`, ...(top.length ? top.map(e => `- ${e.label} (${Math.round(e.score)}%): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`) : [ "- No established stance recorded." ]));
-                const cur = p.curious || [];
-                L.push("", `${mod.names[i]} — CURIOUS ABOUT`, ...(cur.length ? cur.slice(0, 5).map(e => `- ${e.label} (${Math.round(e.score)}%): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`) : [ "- None recorded." ]));
+                const est = (p.established || []).slice().sort((a, b) => Math.abs(b.score) - Math.abs(a.score)),
+                    cur = p.curious || [];
+                if (brief) {
+                    L.push("", `${mod.names[i]} — RECORDED STANCES`, `- ${est.length} recorded stance${est.length === 1 ? "" : "s"}${est.length ? ` — strongest: ${est[0].label} (${Math.round(est[0].score)}%)` : ""}.`);
+                    L.push("", `${mod.names[i]} — CURIOUS ABOUT`, `- ${cur.length} recorded curiosit${cur.length === 1 ? "y" : "ies"}.`);
+                } else if ("compact" === sp.tier) {
+                    const top = est.slice(0, 3), topCur = cur.slice(0, 3);
+                    L.push("", `${mod.names[i]} — RECORDED STANCES`, ...(top.length ? top.map(shortStance) : [ "- No established stance recorded." ]), ...(est.length > 3 ? [ `- and ${est.length - 3} more recorded.` ] : []));
+                    L.push("", `${mod.names[i]} — CURIOUS ABOUT`, ...(topCur.length ? topCur.map(shortStance) : [ "- None recorded." ]), ...(cur.length > 3 ? [ `- and ${cur.length - 3} more recorded.` ] : []));
+                } else {
+                    // Research WHY appended after the detail, exactly as
+                    // the Scribe discussion composer does - the stored
+                    // agreement carries the reasons for the humans who meet.
+                    // The participant's own shared note is appended the
+                    // same way (sxPersonalNoteText) - their own words,
+                    // attributed; a private note is never read.
+                    const top = est.slice(0, 10);
+                    L.push("", `${mod.names[i]} — RECORDED STANCES`, ...(top.length ? top.map(fullStance) : [ "- No established stance recorded." ]));
+                    L.push("", `${mod.names[i]} — CURIOUS ABOUT`, ...(cur.length ? cur.slice(0, 5).map(fullStance) : [ "- None recorded." ]));
+                }
             });
-            L.push("", "WHERE THEY AGREE", ...list(mod.agree.map(e => `${e.label} (${Math.round(e.score)}%; agreement ${Math.round((null == e.agreement ? 1 : e.agreement) * 100)}%)`), "No shared established stance."));
-            L.push("", "WHERE THEY PART", ...list(mod.part.map(e => `${e.label} (${Math.round(e.score)}%; agreement ${Math.round((null == e.agreement ? 1 : e.agreement) * 100)}%)`), "No shared established stance where they part."));
+            if (brief) {
+                L.push("", "WHERE THEY AGREE", `- ${mod.agree.length} shared established stance${mod.agree.length === 1 ? "" : "s"}.`);
+                L.push("", "WHERE THEY PART", `- ${mod.part.length} shared established stance${mod.part.length === 1 ? "" : "s"} where they part.`);
+            } else if ("compact" === sp.tier) {
+                L.push("", "WHERE THEY AGREE", ...list(mod.agree.slice(0, 5).map(agreeLine), "No shared established stance."), ...(mod.agree.length > 5 ? [ `- and ${mod.agree.length - 5} more recorded.` ] : []));
+                L.push("", "WHERE THEY PART", ...list(mod.part.slice(0, 5).map(agreeLine), "No shared established stance where they part."), ...(mod.part.length > 5 ? [ `- and ${mod.part.length - 5} more recorded.` ] : []));
+            } else {
+                L.push("", "WHERE THEY AGREE", ...list(mod.agree.map(agreeLine), "No shared established stance."));
+                L.push("", "WHERE THEY PART", ...list(mod.part.map(agreeLine), "No shared established stance where they part."));
+            }
             const spec = window.SX.SX_SETTER || null, rules = (spec && Array.isArray(spec.groundRules)) ? spec.groundRules : [];
             L.push("", "GROUND RULES", ...list(rules, "Steelman every position: state each side in its strongest form before comparing."));
-            L.push("", "DISCUSSION DATA", "", "Opening", ...list(iuData.warmup, "Agree on a gentle opening together."), "", "Development", ...list(iuData.main, "No shared development topic is recorded."), "", "Closing", ...list(iuData.aftercare, "No shared closing topic is recorded."));
+            if (brief) {
+                L.push("", "DISCUSSION DATA", `- ${iuData.warmup.length} opening, ${iuData.main.length} development, and ${iuData.aftercare.length} closing ideas recorded.`);
+            } else if ("compact" === sp.tier) {
+                L.push("", "DISCUSSION DATA", "", "Opening", ...list(iuData.warmup.slice(0, 3).map(shortIdea), "Agree on a gentle opening together."), ...(iuData.warmup.length > 3 ? [ `- and ${iuData.warmup.length - 3} more recorded.` ] : []), "", "Development", ...list(iuData.main.slice(0, 3).map(shortIdea), "No shared development topic is recorded."), ...(iuData.main.length > 3 ? [ `- and ${iuData.main.length - 3} more recorded.` ] : []), "", "Closing", ...list(iuData.aftercare.slice(0, 3).map(shortIdea), "No shared closing topic is recorded."), ...(iuData.aftercare.length > 3 ? [ `- and ${iuData.aftercare.length - 3} more recorded.` ] : []));
+            } else {
+                L.push("", "DISCUSSION DATA", "", "Opening", ...list(iuData.warmup, "Agree on a gentle opening together."), "", "Development", ...list(iuData.main, "No shared development topic is recorded."), "", "Closing", ...list(iuData.aftercare, "No shared closing topic is recorded."));
+            }
             if ("compact" === sp.tier) {
-                L.push("", "PER-TOPIC DETAIL — FOLDED AT THIS LENGTH", `- Topic detail folded: ${iuData.warmup.length} opening, ${iuData.main.length} development, and ${iuData.aftercare.length} closing ideas are recorded.`);
+                L.push("", "PER-TOPIC DETAIL — FOLDED AT THIS LENGTH", brief ? "- Detail folded: per-person stances, shared ground, and discussion data are recorded as counts above; the full lists are in the longer settings." : `- Topic detail folded: ${iuData.warmup.length} opening, ${iuData.main.length} development, and ${iuData.aftercare.length} closing ideas are recorded.`);
             } else {
                 L.push("", "PER-TOPIC DETAIL — SHARED GROUND", "", "Where they agree", ...list(mod.agree.map(e => `- ${e.label}: ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`), "None."), "", "Where they part", ...list(mod.part.map(e => `- ${e.label}: ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`), "None."));
             }
@@ -2859,7 +2904,7 @@ sxSetterModerationPanelHtml = function sxSetterModerationPanelHtml(i, mod) {
             // attached (06d). Called from the dialog's open handler.
             const spec = window.SX.SX_SETTER || null,
                 rules = (spec && Array.isArray(spec.groundRules)) ? spec.groundRules : [];
-            return `<p class="sx-stamp">${sxEscapeHtmlText(sxWriterStamp(i.ids))}</p><section class="guide-block"><h4>Ground rules</h4><p class="guide-source-intro">The ground rules below are the binding layer for the story guide. The shared ground and the per-person stances come from the selected profiles' recorded ratings.</p><h5>Where they agree</h5><ul>${sxListItemMarkup(mod.agree.map(e => null == e.agreement ? e.label : `${e.label} — ${Math.round(e.agreement * 100)}% agreement`), "No shared established stance.")}</ul><h5>Where they part</h5><ul>${sxListItemMarkup(mod.part.map(e => `${e.label} — ${Math.round(e.agreement * 100)}% agreement`), "No shared established stance where they part.")}</ul>${mod.perPerson.map((p, pi) => `<strong>${sxEscapeHtmlText(mod.names[pi])}</strong><ul>${sxListItemMarkup((p.established || []).slice().sort((x, y) => Math.abs(y.score) - Math.abs(x.score)).slice(0, 5).map(e => `${e.label} (${Math.round(e.score)}%)`), "No established stance recorded.")}</ul>`).join("")}<h5>Ground rules</h5><ul>${sxListItemMarkup(rules, "Steelman every position: state each side in its strongest form before comparing.")}</ul></section><section class="guide-block"><h4>Discussion source material</h4><p class="guide-source-intro">This is the profile-derived idea pool the AI may arrange into a plan. It is not an agreement: the ground rules above are the binding layer.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Opening ideas</h5><ul>${sxListItemMarkup(i.warmup, "Agree on a gentle opening together.")}</ul></div><div class="guide-source-group"><h5>Development ideas</h5><ul>${sxListItemMarkup(i.main, "No shared development topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Closing ideas</h5><ul>${sxListItemMarkup(i.aftercare, "No shared closing topic is recorded.")}</ul></div><div class="guide-source-group"><h5>${sxIsVanillaSkin() ? "Red-line-excluded" : "Hard-excluded"}</h5><ul>${sxListItemMarkup([ ...new Set(i.excluded.concat(i.mutuals)) ].concat(i.names.map((e, t) => i.terms[t] ? e + ` — ${sxIsVanillaSkin() ? "red lines" : "hard limits"} named in Terms (binding), quoted above` : "").filter(Boolean)), "None marked.")}</ul></div></div></section>`;
+            return `<p class="sx-stamp">${sxEscapeHtmlText(sxWriterStamp(i.ids))}</p><details class="guide-block"><summary><h4 style="display:inline;">Ground rules</h4></summary><p class="guide-source-intro">The ground rules below are the binding layer for the story guide. The shared ground and the per-person stances come from the selected profiles' recorded ratings.</p><h5>Where they agree</h5><ul>${sxListItemMarkup(mod.agree.map(e => null == e.agreement ? e.label : `${e.label} — ${Math.round(e.agreement * 100)}% agreement`), "No shared established stance.")}</ul><h5>Where they part</h5><ul>${sxListItemMarkup(mod.part.map(e => `${e.label} — ${Math.round(e.agreement * 100)}% agreement`), "No shared established stance where they part.")}</ul><details class="guide-voices-details"><summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Recorded stances</summary>${mod.perPerson.map((p, pi) => `<strong>${sxEscapeHtmlText(mod.names[pi])}</strong><ul>${sxListItemMarkup((p.established || []).slice().sort((x, y) => Math.abs(y.score) - Math.abs(x.score)).slice(0, 5).map(e => `${e.label} (${Math.round(e.score)}%)`), "No established stance recorded.")}</ul>`).join("")}</details><h5>Ground rules</h5><ul>${sxListItemMarkup(rules, "Steelman every position: state each side in its strongest form before comparing.")}</ul></details><details class="guide-block"><summary><h4 style="display:inline;">Discussion source material</h4></summary><p class="guide-source-intro">This is the profile-derived idea pool the AI may arrange into a plan. It is not an agreement: the ground rules above are the binding layer.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Opening ideas</h5><ul>${sxListItemMarkup(i.warmup, "Agree on a gentle opening together.")}</ul></div><div class="guide-source-group"><h5>Development ideas</h5><ul>${sxListItemMarkup(i.main, "No shared development topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Closing ideas</h5><ul>${sxListItemMarkup(i.aftercare, "No shared closing topic is recorded.")}</ul></div><div class="guide-source-group"><h5>${sxIsVanillaSkin() ? "Red-line-excluded" : "Hard-excluded"}</h5><ul>${sxListItemMarkup([ ...new Set(i.excluded.concat(i.mutuals)) ].concat(i.names.map((e, t) => i.terms[t] ? e + ` — ${sxIsVanillaSkin() ? "red lines" : "hard limits"} named in Terms (binding), quoted above` : "").filter(Boolean)), "None marked.")}</ul></div></div></details>`;
         }
         // Draft data computed once per open (writers refactor): the
         // open handler hands Fu the Iu() result it already computed
@@ -3071,7 +3116,7 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
             var spec = window.SX.SX_SETTER || null,
                 rules = (spec && Array.isArray(spec.groundRules)) ? spec.groundRules : [];
             var ctx = window.SX && window.SX.sxMapTalkContext;
-            return `<p class="sx-stamp">${sxEscapeHtmlText(sxWriterStamp(mod.ids))}</p><p class="guide-source-intro">About this map — no profile · ${sxEscapeHtmlText(ctx && ctx.skinName ? ctx.skinName : "")} · ${mod.ids.length} voice${mod.ids.length === 1 ? "" : "s"}. The ground rules below are the binding layer for the outline. The shared ground and the per-voice stances come from the map's archetypes' recorded ratings.</p><section class="guide-block"><h4>Ground rules</h4><h5>Where they agree</h5><ul>${sxListItemMarkup(mod.agree.map(function (x) { return null == x.agreement ? x.label : x.label + " — " + Math.round(x.agreement * 100) + "% agreement"; }), "No shared established stance.")}</ul><h5>Where they part</h5><ul>${sxListItemMarkup(mod.part.map(function (x) { return x.label + " — " + Math.round(x.agreement * 100) + "% agreement"; }), "No shared established stance where they part.")}</ul>${mod.perPerson.map(function (p, pi) { return `<strong>${sxEscapeHtmlText(mod.names[pi])}</strong><ul>${sxListItemMarkup((p.established || []).slice().sort(function (x, y) { return Math.abs(y.score) - Math.abs(x.score); }).slice(0, 5).map(function (x) { return x.label + " (" + Math.round(x.score) + "%)"; }), "No established stance recorded.")}</ul>`; }).join("")}<h5>Ground rules</h5><ul>${sxListItemMarkup(rules, "Steelman every position: state each side in its strongest form before comparing.")}</ul></section><section class="guide-block"><h4>Discussion source material</h4><p class="guide-source-intro">This is the map-derived idea pool the AI may arrange into a plan. It is not an agreement: the ground rules above are the binding layer.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Opening ideas</h5><ul>${sxListItemMarkup(mod.encounter.warmup ? mod.encounter.warmup.map(function (x) { return x.label; }) : [], "Agree on a gentle opening together.")}</ul></div><div class="guide-source-group"><h5>Development ideas</h5><ul>${sxListItemMarkup(mod.encounter.escalation ? mod.encounter.escalation.map(function (x) { return x.label; }) : [], "No shared development topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Closing ideas</h5><ul>${sxListItemMarkup(mod.encounter.aftercare ? mod.encounter.aftercare.map(function (x) { return x.label; }) : [], "No shared closing topic is recorded.")}</ul></div></div></section>`;
+            return `<p class="sx-stamp">${sxEscapeHtmlText(sxWriterStamp(mod.ids))}</p><p class="guide-source-intro">About this map — no profile · ${sxEscapeHtmlText(ctx && ctx.skinName ? ctx.skinName : "")} · ${mod.ids.length} voice${mod.ids.length === 1 ? "" : "s"}. The ground rules below are the binding layer for the outline. The shared ground and the per-voice stances come from the map's archetypes' recorded ratings.</p><details class="guide-block"><summary><h4 style="display:inline;">Ground rules</h4></summary><h5>Where they agree</h5><ul>${sxListItemMarkup(mod.agree.map(function (x) { return null == x.agreement ? x.label : x.label + " — " + Math.round(x.agreement * 100) + "% agreement"; }), "No shared established stance.")}</ul><h5>Where they part</h5><ul>${sxListItemMarkup(mod.part.map(function (x) { return x.label + " — " + Math.round(x.agreement * 100) + "% agreement"; }), "No shared established stance where they part.")}</ul><details class="guide-voices-details"><summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Archetype stances</summary>${mod.perPerson.map(function (p, pi) { return `<strong>${sxEscapeHtmlText(mod.names[pi])}</strong><ul>${sxListItemMarkup((p.established || []).slice().sort(function (x, y) { return Math.abs(y.score) - Math.abs(x.score); }).slice(0, 5).map(function (x) { return x.label + " (" + Math.round(x.score) + "%)"; }), "No established stance recorded.")}</ul>`; }).join("")}</details><h5>Ground rules</h5><ul>${sxListItemMarkup(rules, "Steelman every position: state each side in its strongest form before comparing.")}</ul></details><details class="guide-block"><summary><h4 style="display:inline;">Discussion source material</h4></summary><p class="guide-source-intro">This is the map-derived idea pool the AI may arrange into a plan. It is not an agreement: the ground rules above are the binding layer.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Opening ideas</h5><ul>${sxListItemMarkup(mod.encounter.warmup ? mod.encounter.warmup.map(function (x) { return x.label; }) : [], "Agree on a gentle opening together.")}</ul></div><div class="guide-source-group"><h5>Development ideas</h5><ul>${sxListItemMarkup(mod.encounter.escalation ? mod.encounter.escalation.map(function (x) { return x.label; }) : [], "No shared development topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Closing ideas</h5><ul>${sxListItemMarkup(mod.encounter.aftercare ? mod.encounter.aftercare.map(function (x) { return x.label; }) : [], "No shared closing topic is recorded.")}</ul></div></div></details>`;
         }
         // Open the standard Setter dialog with no profile loaded.
         // Awaits the pack (the Option B gate pattern) so the compose
