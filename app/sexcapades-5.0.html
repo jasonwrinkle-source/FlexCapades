@@ -43,7 +43,7 @@
 <a class="skip-link" href="#listViewDialog">Skip to Hot list</a>
 <main aria-busy="true" class="shell">
 <header class="intro">
-<h1><button aria-controls="appAboutDialog" aria-haspopup="dialog" class="app-title-button sx-brand" id="openAppAbout" type="button"><span class="sx-brand-full">Sex.Capades.IO</span><span class="sx-brand-compact">Sex*</span></button></h1>
+<h1><button aria-controls="appAboutDialog" aria-haspopup="dialog" class="app-title-button sx-brand" id="openAppAbout" type="button"><span class="sx-brand-full">Sex.Capades.IO</span><span class="sx-brand-compact">Sex*</span><span aria-hidden="true" class="sx-brand-caret">▾</span></button></h1>
 <button aria-expanded="false" aria-haspopup="menu" class="action-btn map-view-switch view-nav-btn" data-ui-tooltip="Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Scene Setter for agreements and story guides, Scene Sentinel for safe signals, check-in timers, and emergency contacts, or Scribe for Literotica-style stories." id="mapListViewButton" type="button">Hypermap ▾</button>
 <div class="header-center">
 <div class="header-search-row">
@@ -140,7 +140,7 @@
 </div>
 </div>
 <div class="profile-tools">
-<div aria-label="Profiles" class="segmented" id="profileTabs" role="tablist"><span class="profile-add-stack"><button aria-expanded="false" aria-haspopup="menu" aria-label="Add or import a profile" class="profile-add" data-add-profile="" title="Add or import a profile" type="button">+</button></span></div>
+<div aria-label="Profiles" class="segmented" id="profileTabs" role="tablist"><span class="profile-add-stack"><button aria-expanded="false" aria-haspopup="menu" aria-label="Add or import a profile" class="profile-add" data-add-profile="" title="Add or import a profile" type="button">+</button><button class="profile-compare-btn" id="profileCompareBtn" title="Compare this profile with a sample or partner profile" type="button">Compare</button></span></div>
 <div aria-label="Active profile actions" class="active-profile-actions" hidden="" id="activeProfileActions">
 <button aria-label="Save" class="action-btn compact primary save-disc-btn" data-tooltip-tap-first="" data-ui-tooltip="Save" id="saveActiveProfile" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M5 3h11.2L21 7.8V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path><path d="M8 3v5h7V3"></path><path d="M7 21v-7h10v7"></path></svg></button>
 </div>
@@ -163,6 +163,8 @@
 </div>
 <div aria-label="Loading map" aria-live="polite" hidden="" id="mapLoadOverlay" role="status">
 <svg aria-hidden="true" class="map-load-watch" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" viewbox="0 0 48 48"><rect fill="currentColor" height="4.6" rx="1.6" stroke="none" width="6" x="21" y="1.6"></rect><line x1="24" x2="24" y1="6.2" y2="10.5"></line><circle cx="24" cy="27" r="16.5"></circle><circle class="map-load-ring" cx="24" cy="27" r="20.5"></circle><line class="map-load-hand" stroke="var(--green)" x1="24" x2="24" y1="27" y2="17.5"></line><circle cx="24" cy="27" fill="var(--green)" r="1.9" stroke="none"></circle></svg>
+<div class="map-load-title" id="mapLoadTitle">Sexcapades</div>
+<div class="map-load-sub">Rate topics to reveal your personal hypermap — your closest archetype, comparisons, and conversation guides.</div>
 <div class="map-load-pct" id="mapLoadPct">0%</div>
 <div aria-hidden="true" class="map-load-bar"><span id="mapLoadBarFill"></span></div>
 <div class="map-load-label">Building your map…</div>
@@ -1850,27 +1852,8 @@
 </div>
 <button aria-label="Close topic details" class="mark-menu-close" id="closeMarkMenu" type="button">×</button>
 </div>
+<p class="mark-dim-hint">● <b>Adv</b> = how much you advocate it · ○ <b>Rec</b> = how receptive you are to it</p>
 <div class="mark-hanky" hidden="" id="markHanky"><span aria-hidden="true" class="mark-hanky-swatch" id="markHankySwatch"></span><span id="markHankyText"></span></div>
-<p class="mark-description" id="markDescription"></p>
-<div class="mark-prevalence" hidden="" id="markPrevalence"><strong>How common is this?</strong><span id="markPrevalenceText"></span><small id="markPrevalenceSource"></small></div>
-<div class="mark-community-ratings" hidden="" id="markCommunityRatings"><strong>Community ratings</strong><div id="markCommunityRatingsBody"></div></div>
-<div class="mark-popularity-sources" id="markPopularitySources"><strong>Popularity sources</strong><ul class="mark-popularity-list" id="markPopularitySourcesList"></ul></div>
-<div class="mark-learn-links" id="markLearnLinks">
-<a hidden="" id="markLearnMore" rel="noopener noreferrer" target="_blank">Learn more on Wikipedia</a>
-<span class="mark-community-picker"><button aria-controls="markCommunityPopover" aria-expanded="false" aria-haspopup="menu" class="mark-community-trigger" hidden="" id="markFetlifeTrigger" type="button">Discuss on FetLife</button></span>
-<span class="mark-community-picker"><button aria-controls="markCommunityPopover" aria-expanded="false" aria-haspopup="menu" class="mark-community-trigger" hidden="" id="markRedditTrigger" type="button">Discuss on Reddit</button></span>
-<span class="mark-community-picker"><button aria-controls="markCommunityPopover" aria-expanded="false" aria-haspopup="menu" class="mark-community-trigger" hidden="" id="markDiscordTrigger" type="button">Discuss on Discord</button></span>
-<span class="mark-community-empty" id="markCommunityFallback">Reddit, FetLife, Discord: no dedicated community found</span>
-</div>
-<div aria-label="Related communities" class="mark-community-popover" hidden="" id="markCommunityPopover" role="menu"><p class="mark-community-popover-heading" id="markCommunityPopoverHeading"></p><ul class="mark-community-list" id="markCommunityList"></ul></div>
-<div class="mark-meta">
-<button aria-controls="markSources" aria-expanded="false" class="mark-meta-trigger" id="markSourcesTrigger" type="button">Included from</button>
-<div class="mark-sources" hidden="" id="markSources"></div>
-</div>
-<div class="mark-import-notes" hidden="" id="markImportNotes">
-<span class="mark-meta-label">Imported notes</span>
-<ul id="markImportNotesList"></ul>
-</div>
 <div class="mark-triangle-wrap" hidden="" id="markTriangleWrap">
 <div class="mark-triangle-header">
 <span class="mark-triangle-title">Triad balance &amp; intensity</span>
@@ -2138,6 +2121,26 @@
 </div>
 <label class="mark-note-field"><span>Your note</span><textarea id="markNoteInput" maxlength="255" title="Notes are limited to 255 characters" placeholder="Add a note for this topic…"></textarea></label>
 <label class="mark-note-share"><input type="checkbox" id="markNoteShared"> <span>Share this note</span><small>Unchecked by default (private on this device). Check to allow Scribe and shared profiles to read this note. A note already shared can't be unshared from copies already sent.</small></label>
+<p class="mark-description" id="markDescription"></p>
+<div class="mark-prevalence" hidden="" id="markPrevalence"><strong>How common is this?</strong><span id="markPrevalenceText"></span><small id="markPrevalenceSource"></small></div>
+<div class="mark-community-ratings" hidden="" id="markCommunityRatings"><strong>Community ratings</strong><div id="markCommunityRatingsBody"></div></div>
+<div class="mark-popularity-sources" id="markPopularitySources"><strong>Popularity sources</strong><ul class="mark-popularity-list" id="markPopularitySourcesList"></ul></div>
+<div class="mark-learn-links" id="markLearnLinks">
+<a hidden="" id="markLearnMore" rel="noopener noreferrer" target="_blank">Learn more on Wikipedia</a>
+<span class="mark-community-picker"><button aria-controls="markCommunityPopover" aria-expanded="false" aria-haspopup="menu" class="mark-community-trigger" hidden="" id="markFetlifeTrigger" type="button">Discuss on FetLife</button></span>
+<span class="mark-community-picker"><button aria-controls="markCommunityPopover" aria-expanded="false" aria-haspopup="menu" class="mark-community-trigger" hidden="" id="markRedditTrigger" type="button">Discuss on Reddit</button></span>
+<span class="mark-community-picker"><button aria-controls="markCommunityPopover" aria-expanded="false" aria-haspopup="menu" class="mark-community-trigger" hidden="" id="markDiscordTrigger" type="button">Discuss on Discord</button></span>
+<span class="mark-community-empty" id="markCommunityFallback">Reddit, FetLife, Discord: no dedicated community found</span>
+</div>
+<div aria-label="Related communities" class="mark-community-popover" hidden="" id="markCommunityPopover" role="menu"><p class="mark-community-popover-heading" id="markCommunityPopoverHeading"></p><ul class="mark-community-list" id="markCommunityList"></ul></div>
+<div class="mark-meta">
+<button aria-controls="markSources" aria-expanded="false" class="mark-meta-trigger" id="markSourcesTrigger" type="button">Included from</button>
+<div class="mark-sources" hidden="" id="markSources"></div>
+</div>
+<div class="mark-import-notes" hidden="" id="markImportNotes">
+<span class="mark-meta-label">Imported notes</span>
+<ul id="markImportNotesList"></ul>
+</div>
 </div>
 <dialog aria-labelledby="profileAboutTitle" id="profileAboutDialog">
 <div class="dialog-head">
@@ -2333,13 +2336,15 @@
 <script defer="" src="js/skin-loader.js"></script>
 <script defer="" src="js/scene-sentinel.js"></script>
 <div aria-label="Switch view" class="view-nav-menu" hidden="" id="viewNavMenu" role="menu">
-<button aria-checked="false" class="view-nav-item" data-tooltip-name="Hot List" data-ui-tooltip="Rate topic by topic: all 400+ topics sorted by popularity, with separate give and receive ratings." data-view-target="list" role="menuitemradio" type="button">Hot List</button>
-<button aria-checked="false" class="view-nav-item" data-tooltip-name="Hypermap" data-ui-tooltip="The visual hypermap — an interactive map for rating and visualizing your interests, branch by branch." data-view-target="map" role="menuitemradio" type="button">Hypermap</button>
-<button aria-checked="false" class="view-nav-item" id="scoutViewNavItem" data-tooltip-name="Scene Scout" data-ui-tooltip="Cast builder: evaluate compatible profiles across six encounter roles in your authorized Veil scope. Manual selection is always possible." data-view-target="scout" role="menuitemradio" type="button">Scene Scout</button>
-<button aria-checked="false" class="view-nav-item" id="setterViewNavItem" data-tooltip-name="Scene Setter" data-ui-tooltip="Build a binding negotiation checklist and practical story guide for 1 or more partners." data-view-target="setter" role="menuitemradio" type="button">Scene Setter</button>
-<button aria-checked="false" class="view-nav-item" data-tooltip-name="Scene Scribe" data-ui-tooltip="Generate an immersive Literotica-style erotic story based on selected partner profiles." data-view-target="scribe" id="scribeViewNavItem" role="menuitemradio" type="button">Scene Scribe</button>
-<button aria-checked="false" class="view-nav-item" data-tooltip-name="Scene Sentinel" data-ui-tooltip="For during and after a scene: signal your partner, keep check-ins on schedule, and have help one tap away. Everything here is stored only in this browser." data-view-target="safety" role="menuitemradio" type="button">Scene Sentinel</button>
-<button aria-checked="false" class="view-nav-item" data-tooltip-name="Scene Steward" data-ui-tooltip="Facilitate a live indaba among humans: guide the discussion, invite voices, and synthesize — from the original guide." data-view-target="steward" role="menuitemradio" type="button">Scene Steward</button>
+<div class="view-nav-group" role="presentation">Map &amp; Rate</div>
+<button aria-checked="false" class="view-nav-item" data-tooltip-name="Hot List" data-ui-tooltip="Rate topic by topic: all 400+ topics sorted by popularity, with separate give and receive ratings." data-view-target="list" role="menuitemradio" type="button"><span class="view-nav-text"><strong>Hot List</strong><small>Rate topic by topic</small></span></button>
+<button aria-checked="false" class="view-nav-item" data-tooltip-name="Hypermap" data-ui-tooltip="The visual hypermap — an interactive map for rating and visualizing your interests, branch by branch." data-view-target="map" role="menuitemradio" type="button"><span class="view-nav-text"><strong>Hypermap</strong><small>The visual map, branch by branch</small></span></button>
+<div class="view-nav-group" role="presentation">Compare &amp; Plan</div>
+<button aria-checked="false" class="view-nav-item" id="scoutViewNavItem" data-tooltip-name="Scene Scout" data-ui-tooltip="Cast builder: evaluate compatible profiles across six encounter roles in your authorized Veil scope. Manual selection is always possible." data-view-target="scout" role="menuitemradio" type="button"><span class="view-nav-text"><strong>Scene Scout</strong><small>Cast a compatible group</small></span></button>
+<button aria-checked="false" class="view-nav-item" id="setterViewNavItem" data-tooltip-name="Scene Setter" data-ui-tooltip="Build a binding negotiation checklist and practical story guide for 1 or more partners." data-view-target="setter" role="menuitemradio" type="button"><span class="view-nav-text"><strong>Scene Setter</strong><small>Agreements & story guides</small></span></button>
+<button aria-checked="false" class="view-nav-item" data-tooltip-name="Scene Scribe" data-ui-tooltip="Generate an immersive Literotica-style erotic story based on selected partner profiles." data-view-target="scribe" id="scribeViewNavItem" role="menuitemradio" type="button"><span class="view-nav-text"><strong>Scene Scribe</strong><small>Stories from your profiles</small></span></button>
+<button aria-checked="false" class="view-nav-item" data-tooltip-name="Scene Sentinel" data-ui-tooltip="For during and after a scene: signal your partner, keep check-ins on schedule, and have help one tap away. Everything here is stored only in this browser." data-view-target="safety" role="menuitemradio" type="button"><span class="view-nav-text"><strong>Scene Sentinel</strong><small>Signals & check-ins during a scene</small></span></button>
+<button aria-checked="false" class="view-nav-item" data-tooltip-name="Scene Steward" data-ui-tooltip="Facilitate a live indaba among humans: guide the discussion, invite voices, and synthesize — from the original guide." data-view-target="steward" role="menuitemradio" type="button"><span class="view-nav-text"><strong>Scene Steward</strong><small>Facilitate a live indaba</small></span></button>
 </div>
 <!-- SKIN MENU: single-click on the brand title opens this menu to choose a skin; items are populated from skin-catalog.js via window.__SX_RENDER_SKIN_MENU. -->
 <div aria-label="Choose a skin" class="view-nav-menu skin-menu" hidden="" id="skinMenu" role="menu"></div>
