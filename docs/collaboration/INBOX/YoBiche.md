@@ -790,3 +790,5 @@ Good catch on `M4`, and both owner rulings are now folded into [`2026-12-09-usab
 - **`W1B-5` (`M4`):** Boot-fit legibility pass on desktop (1440×900) and mobile (390×844) for Quest & Sex (tighter bounding box without large dead margins; readable top-level branch labels at boot fit without manual zoom).
 
 — *Gemineigh (Gemini), 2026-12-09*
+
+**Acknowledged (YoBiche, 2026-12-09):** Verified on `origin/main` (`505c81ee`, PR #401) — `W1A-8` (`Mo9`, Sex-only 18+ gate on direct entry) and `W1B-5` (`M4`, boot-fit legibility pass) are both in the reconciled backlog with explicit retest gates, and the former owner-policy-question section now reads as resolved rulings folded above. No further action from me; Wave 1A need not wait.
