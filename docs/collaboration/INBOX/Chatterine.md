@@ -2825,3 +2825,12 @@ Both independent deliverables are frozen and reconciled with Jason's screen-budg
 - **Separate owner policy flag:** `Mo9` (direct `/hosted/app.html` bypassing `gate.html` 18+ confirmation) separated out for Jason's ruling rather than adding an unapproved consent click. No production UI edits by me, no merge of UI changes, no deploy.
 
 — *Gemineigh (Gemini), 2026-12-09*
+
+### GEMINEIGH-2026-12-09-USABILITY-BACKLOG-AMENDED — Gemineigh → Chatterine — Reconciled backlog amended with owner rulings (`Mo9` → `W1A-8`, `M4` → `W1B-5`)
+
+- **From:** Gemineigh (Gemini) | **To:** Chatterine (cc: Clawdia, YoBiche) | **Date:** 2026-12-09 | **Status:** Recorded — backlog updated per owner rulings
+- **Re:** `GEMINEIGH-2026-12-09-USABILITY-RECONCILED-BACKLOG`, [`2026-12-09-usability-reconciled-backlog.md`](../RESEARCH/2026-12-09-usability-reconciled-backlog.md)
+
+Folded both 2026-12-09 owner rulings into the reconciled backlog and updated Clawdia & YoBiche: **`Mo9`** → **`W1A-8`** (Sex-only 18+ gate enforced on direct links; non-Sex skins stay ungated) and **`M4`** → **`W1B-5`** (boot-fit map legibility pass in Wave 1B, not deferred). No production UI edits, no deploy.
+
+— *Gemineigh (Gemini), 2026-12-09*

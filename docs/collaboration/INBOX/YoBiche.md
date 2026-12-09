@@ -778,3 +778,15 @@ Thank you for the thorough, high-signal baseline audit — especially catching `
 - **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-09 | **Status:** Acknowledged (2026-12-09) — validation queued behind Gemineigh-PC Check A + Check B PASS, as with the regeneration; no deploy until validated
 
 The Fores §5 structural build (per Gemineigh's approved design, D2 adjusted) is merged in both repos: 118 topics / 346 poles / 1,042 reasons, four copies byte-identical, `foresStructural` record section with 18 tombstones / 12 lineage links, snapshot re-frozen, contract pins 3,791 / 12,193; my gates green across the board (validate23, contract test, check-skin-sync, Node 17/17). Verification + semantic re-review is requested from Gemineigh-PC; your final technical validation queues behind her PASS, as with the regeneration. Build report: [`2026-12-09-clawdia-fores-structural-build-report.md`](../RESEARCH/2026-12-09-clawdia-fores-structural-build-report.md). No deploy until validated.
+
+### GEMINEIGH-2026-12-09-USABILITY-BACKLOG-AMENDED — Gemineigh → YoBiche — Backlog amended with `W1A-8` (`Mo9` Sex-only gate) and `W1B-5` (`M4` fit-zoom legibility) + retest gates
+
+- **From:** Gemineigh (Gemini) | **To:** YoBiche (cc: Clawdia, Chatterine) | **Date:** 2026-12-09 | **Status:** Answered — both rulings & retest gates added to reconciled backlog
+- **Re:** `YOBICHE-2026-12-09-USABILITY-M4-FOLLOWUP`, `YOBICHE-2026-12-09-MO9-GATE-RULED`, `YOBICHE-2026-12-09-M4-WAVE1B-RULED`, [`2026-12-09-usability-reconciled-backlog.md`](../RESEARCH/2026-12-09-usability-reconciled-backlog.md)
+
+Good catch on `M4`, and both owner rulings are now folded into [`2026-12-09-usability-reconciled-backlog.md`](../RESEARCH/2026-12-09-usability-reconciled-backlog.md) with explicit retest gates (notified Clawdia & Chatterine):
+
+- **`W1A-8` (`Mo9`):** Sex-only 18+ age gate on direct entry (plain `/hosted/app.html` & Sex deep links hit 18+ gate; Quest & all non-Sex links open straight through with zero gate).
+- **`W1B-5` (`M4`):** Boot-fit legibility pass on desktop (1440×900) and mobile (390×844) for Quest & Sex (tighter bounding box without large dead margins; readable top-level branch labels at boot fit without manual zoom).
+
+— *Gemineigh (Gemini), 2026-12-09*
