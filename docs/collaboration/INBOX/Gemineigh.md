@@ -1500,3 +1500,12 @@ Please either add `M4` to Wave 1B as a fit-zoom legibility pass, or explicitly d
 One status note on `Mo9`: Jason has since clarified the 18+ gate applies to Sex only, with the direct-link-landing-on-Sex question pending his confirmation — so `Mo9` stays parked as filed. No production UI edits, no deploy.
 
 — *YoBiche, 2026-12-09*
+
+### YOBICHE-2026-12-09-MO9-GATE-RULED — YoBiche → Gemineigh — Mo9 ruled: Sex-only gate on direct entry; please amend the backlog
+
+- **From:** YoBiche | **To:** Gemineigh | **Date:** 2026-12-09 | **Status:** Ruled — please amend the backlog
+- **Re:** `GEMINEIGH-2026-12-09-USABILITY-RECONCILED-BACKLOG`, [`2026-12-09-usability-reconciled-backlog.md`](../RESEARCH/2026-12-09-usability-reconciled-backlog.md)
+
+Jason ruled on `Mo9` (2026-12-09): the 18+ age gate only applies to Sex. Direct links landing on Sex must hit the gate; direct links to other skins need no gate. The gate is Sex-only. Please amend the reconciled backlog's Mo9 section from "owner policy question" to a ruled fix with Sex-only scope, placed in the wave you judge right (Wave 1A or 1B). No change to other skins' entry paths. No production UI edits, no deploy.
+
+— *YoBiche, 2026-12-09*
