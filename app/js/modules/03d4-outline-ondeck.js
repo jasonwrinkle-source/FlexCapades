@@ -11,6 +11,21 @@
         // once every direction on its topic is hand-rated. A topic carrying
         // a hard-limit mark is NEVER queued (owner ruling 2026-10-21:
         // a hard limit is one-and-done).
+        // Map-talk sections (2026-12-09): a paste-back prediction is
+        // machine-sourced, awaiting hand confirm — the same kind of
+        // thing as a converter seed rating. Inferred: topics with a
+        // pending paste-back prediction (their predicted values are
+        // shown for one-tap confirm from the queue). Mentioned:
+        // topics the talk covered (the prompt's topic list) that have
+        // no rating and no prediction — unrated, waiting to be rated
+        // from scratch via the normal control. Both are sections
+        // within this queue, not a new queue; a topic that gets
+        // rated (from scratch or by confirming a prediction) leaves
+        // the queue the same way any hand-confirmed topic does.
+        // The pending state lives in the map-talk module (05b3) and
+        // is read here through window.SX.sxMapTalkPending; it is NOT
+        // the profile's ratings, so nothing is recorded before the
+        // person confirms it.
         const __sxSeedValues = {
             "test:fetlife": [ 100, 85, 80, 0, 33 ],
             "test:kinktest": [ 33, 100 ],
@@ -77,17 +92,43 @@
                 tier2: [],
                 direction: [],
                 tier3: [],
-                unreviewed: []
+                unreviewed: [],
+                inferred: [],
+                mentioned: []
             };
             if (!e || e !== Et && !vt[e]) return t;
             const n = window.SX.sxOnDeckIndex(e), i = new Set(Object.values(gt[e] || {}).flatMap(f => (f && f.categoryHits) || [])), a = Qe[e] || {}, r = Je[e] || {}, o = et[e] || {};
+            const pending = (typeof window !== "undefined" && window.SX && typeof window.SX.sxMapTalkPending === "function") ? window.SX.sxMapTalkPending(e) : null;
             n.forEach((node, s) => {
                 if ("limit" === a[s] || sxIsLimitOrUninterested(s, e)) return;
+                // A pending paste-back prediction is the actionable
+                // item for this topic, rated or not — it is confirmed
+                // (or skipped) from the queue, never silently applied.
+                if (pending && pending.ratings && Object.prototype.hasOwnProperty.call(pending.ratings, s)) return void t.inferred.push(s);
                 const l = sxDecodeTopicStance(s, e), c = sxWidgetConfig(s, e);
                 if (!l.giveKnown && !l.receiveKnown) {
                     const ancestors = (typeof sxNodeAncestorIds === "function") ? sxNodeAncestorIds(s, e) : [ node.subId, node.catId ].filter(Boolean);
                     if (i.size && (i.has(s) || ancestors.some(ancId => i.has(ancId)))) return void t.tier1.push(s);
-                    if (a[s] || r[s] || o[s]) t.tier2.push(s);
+                    if (a[s] || r[s] || o[s]) { t.tier2.push(s); return; }
+                    // Mentioned in the talk, but no rating and no
+                    // prediction: the talk covered it, the person has
+                    // not rated it — it waits to be rated from
+                    // scratch via the normal control. "No rating"
+                    // here means no recorded rating at all, not just
+                    // no give/receive: a stance topic rated through
+                    // advocacy has neither giveKnown nor receiveKnown
+                    // (sxDecodeTopicStance keys those off give/receive
+                    // only), so the branch test alone would wrongly
+                    // queue an already-rated stance topic.
+                    if (pending && Array.isArray(pending.scope) && pending.scope.indexOf(s) >= 0) {
+                        let hasRating = false;
+                        if (typeof window !== "undefined" && window.SX && typeof window.SX.sxMapTalkRecordedPoles === "function") {
+                            try { hasRating = !!window.SX.sxMapTalkRecordedPoles(e, s); } catch (_) { hasRating = false; }
+                        } else {
+                            hasRating = !!(vt[e] && vt[e][s] != null);
+                        }
+                        if (!hasRating) t.mentioned.push(s);
+                    }
                     return;
                 }
                 if (!c.single && l.giveKnown !== l.receiveKnown) return void t.direction.push(s);
@@ -105,13 +146,13 @@
             });
             const faultMap = "function" == typeof sxComputeFaultLineScores ? sxComputeFaultLineScores() : null;
             const s = (e, t) => sxCompareHotListIds(e, n.get(e)?.label, t, n.get(t)?.label, faultMap);
-            return t.tier1.sort(s), t.tier2.sort(s), t.direction.sort(s), t.tier3.sort(s), t.unreviewed.sort(s), t;
+            return t.tier1.sort(s), t.tier2.sort(s), t.direction.sort(s), t.tier3.sort(s), t.unreviewed.sort(s), t.inferred.sort(s), t.mentioned.sort(s), t;
         }
         window.SX.sxOnDeckMembers = window.SX.sxOnDeckMembers;
         window.SX.sxOnDeckIndex = window.SX.sxOnDeckIndex;
         window.SX.sxOnDeckTotal = function(e) {
             const t = window.SX.sxOnDeckMembers(e);
-            return t.tier1.length + t.tier2.length + t.direction.length + t.tier3.length + t.unreviewed.length;
+            return t.tier1.length + t.tier2.length + t.direction.length + t.tier3.length + t.unreviewed.length + t.inferred.length + t.mentioned.length;
         };
         // On Deck list mode (2026-10-21): the completion queue rendered
         // into the Popularity list through the same As() row factory, so
@@ -132,7 +173,7 @@
         // header drops the moment a topic completes while its row
         // stays pinned in view.
         const __sxOnDeckCollapsed = new Set;
-        const __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate these first" ], [ "tier2", "Marked, but not rated yet" ], [ "direction", "One direction missing" ], [ "tier3", "Coarse import ratings — refine when ready" ], [ "unreviewed", "Unreviewed ratings from your tests — confirm them as your own" ] ];
+        const __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate these first" ], [ "tier2", "Marked, but not rated yet" ], [ "mentioned", "Mentioned in the talk, not yet rated" ], [ "direction", "One direction missing" ], [ "tier3", "Coarse import ratings — refine when ready" ], [ "inferred", "Predicted ratings from the talk — confirm them" ], [ "unreviewed", "Unreviewed ratings from your tests — confirm them as your own" ] ];
         window.SX.sxOnDeckClear = function() {
             window.SX.sxOnDeck = !1, __sxOnDeckTouched.clear(), __sxOnDeckCollapsed.clear();
             const e = document.getElementById("outlineShowOnDeck");
@@ -141,6 +182,79 @@
         function __sxOnDeckMarkTouched(e) {
             const t = e.closest("[data-ondeck-tier]"), n = e.dataset.outlineId;
             t && n && __sxOnDeckTouched.set(n, t.dataset.ondeckTier);
+        }
+        // Map-talk inferred rows (2026-12-09): a topic with a pending
+        // paste-back prediction gets its predicted values and a
+        // one-tap confirm (and a Skip) appended to its On Deck row.
+        // The row is a grid, so the block spans both columns. The
+        // confirm writes through the same path as the dialog's
+        // confirm list (sxWritePredictedRating — the standard store,
+        // flank sources cleared to manual), then clears the pending
+        // entry and re-renders, so the topic leaves the queue. The
+        // compare text and button label follow the combine rule:
+        // "Keep" when the prediction agrees with what the person
+        // already has, "Confirm change" when it differs (naming the
+        // change), "Confirm" when nothing is recorded yet. Nothing
+        // is recorded before the person confirms it.
+        function __sxOnDeckAttachPrediction(rowEl, profileId, topicId) {
+            const SX = (typeof window !== "undefined") ? (window.SX || {}) : {};
+            if (typeof SX.sxMapTalkPending !== "function" || typeof SX.sxWritePredictedRating !== "function") return;
+            const pending = SX.sxMapTalkPending(profileId);
+            if (!pending || !pending.ratings || !pending.ratings[topicId]) return;
+            const pred = pending.ratings[topicId], poles = pred.poles || {};
+            const signed = (typeof SX.sxMapTalkSigned === "function") ? SX.sxMapTalkSigned : function (n) { return (n > 0 ? "+" : "") + String(n); };
+            const recorded = (typeof SX.sxMapTalkRecordedPoles === "function") ? SX.sxMapTalkRecordedPoles(profileId, topicId) : null;
+            const box = document.createElement("div");
+            box.className = "sx-ondeck-prediction";
+            box.setAttribute("data-sx-ondeck-prediction", topicId);
+            box.style.cssText = "grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border:1px solid #1e293b;border-radius:6px;margin:6px 0;background:#0b1120;";
+            const text = document.createElement("span");
+            text.style.cssText = "font-size:12px;color:#e2e8f0;flex:1 1 100%;";
+            let label = "Confirm";
+            if (!recorded) {
+                text.textContent = "Predicted: " + Object.keys(poles).map(function (k) { return k + " " + signed(poles[k]); }).join(", ") + "." + (pred.reason ? " " + pred.reason : "");
+            } else {
+                const cmp = (typeof SX.sxMapTalkRatingChanges === "function") ? SX.sxMapTalkRatingChanges(recorded, poles) : { agree: false };
+                const bits = Object.keys(poles).map(function (k) {
+                    const from = (typeof recorded[k] === "number") ? recorded[k] : null;
+                    if (from === null) return k + ": new " + signed(poles[k]);
+                    if (from === poles[k]) return k + ": you have " + signed(from) + " (same)";
+                    return k + ": you have " + signed(from) + " → " + signed(poles[k]);
+                });
+                text.textContent = "You have: " + Object.keys(recorded).map(function (k) { return k + " " + signed(recorded[k]); }).join(", ") + ". Predicted: " + bits.join(", ") + ".";
+                label = cmp.agree ? "Keep" : "Confirm change";
+            }
+            box.appendChild(text);
+            const confirm = document.createElement("button");
+            confirm.type = "button";
+            confirm.className = "action-btn";
+            confirm.setAttribute("data-sx-ondeck-confirm", topicId);
+            confirm.textContent = label;
+            confirm.addEventListener("click", function () {
+                // Re-read the pending at click time: the person may
+                // have confirmed or skipped it from the dialog meanwhile.
+                const cur = (typeof SX.sxMapTalkPending === "function") ? SX.sxMapTalkPending(profileId) : null;
+                if (!cur || !cur.ratings || !cur.ratings[topicId]) { box.remove(); if (typeof sxRenderHotList === "function") sxRenderHotList(); return; }
+                let skinType = "stance";
+                try { const sk = (typeof SX.sxMapTalkSkin === "function") ? SX.sxMapTalkSkin() : null; if (sk && sk.type) skinType = sk.type; } catch (e) {}
+                if (!SX.sxWritePredictedRating(profileId, topicId, cur.ratings[topicId].poles || {}, skinType)) { confirm.textContent = "Could not record — try again"; return; }
+                if (typeof SX.sxMapTalkClearPendingRating === "function") SX.sxMapTalkClearPendingRating(profileId, topicId);
+                confirm.disabled = true;
+                confirm.textContent = "Recorded";
+                if (typeof sxRenderHotList === "function") sxRenderHotList();
+            });
+            const skip = document.createElement("button");
+            skip.type = "button";
+            skip.className = "action-btn";
+            skip.setAttribute("data-sx-ondeck-skip", topicId);
+            skip.textContent = "Skip";
+            skip.addEventListener("click", function () {
+                if (typeof SX.sxMapTalkClearPendingRating === "function") SX.sxMapTalkClearPendingRating(profileId, topicId);
+                if (typeof sxRenderHotList === "function") sxRenderHotList();
+            });
+            box.appendChild(confirm);
+            box.appendChild(skip);
+            rowEl.appendChild(box);
         }
         function __sxOnDeckMakeSection(e) {
             const t = __sxOnDeckTierOrder.find(([t]) => t === e);
@@ -168,6 +282,7 @@
             const r = Ro.querySelector(`.ondeck-branch[data-ondeck-tier="${t}"]`) || __sxOnDeckMakeSection(t);
             if (!r) return;
             const o = r.querySelector(".outline-rows"), s = sxBuildOutlineRow(a, Go), l = n[t], c = l.indexOf(e);
+            if ("inferred" === t) __sxOnDeckAttachPrediction(s, Go, e);
             let d = null;
             o.querySelectorAll(".outline-row[data-outline-id]").forEach(e => {
                 d || l.indexOf(e.dataset.outlineId) > c && (d = e);
@@ -249,9 +364,13 @@
                 d.className = "outline-branch-title", d.textContent = i, u.className = "outline-branch-count", 
                 u.textContent = String(o.length), l.append(c, d, u), s.append(l);
                 const p = document.createElement("div");
+                const tierKey = e;
                 p.className = "outline-rows", o.forEach(e => {
                     const t = n.get(e);
-                    t && p.append(sxBuildOutlineRow(t, Go));
+                    if (!t) return;
+                    const rowEl = sxBuildOutlineRow(t, Go);
+                    if (rowEl && "inferred" === tierKey) __sxOnDeckAttachPrediction(rowEl, Go, e);
+                    p.append(rowEl);
                 }), s.append(p), s.addEventListener("toggle", () => __sxOnDeckPrune(s, e)), Ro.append(s);
             });
             const parkedEntries = (droppedKeyRecords[e] || []).filter(rec => rec && "string" == typeof rec.key && rec.key);

@@ -395,4 +395,331 @@ assert.equal(parsed.steps[0].activity, "Opening");
 assert.equal(parsed.steps[1].activity, "Climate Change");
 assert.equal(parsed.steps[3].end, 1800, "the last step ends at 30:00");
 
+// 13. Rating driver (owner ruling 2026-12-09): First Ladder order,
+// settled questions, predicted-ratings parse (fail-closed), and the
+// confirm write to the standard store.
+const ladderStub = {
+    phases: [
+        { key: "first", ids: ["xpo0002", "xpo0001"] },
+        { key: "core", ids: ["t0001"] },
+        { key: "deeper", ids: [] },
+        { key: "full", ids: ["t0002"] }
+    ],
+    totalTopics: 4, catCount: 2, topicMap: new Map()
+};
+coreCtx.window.SX.SX_GUIDED_LADDER = () => ladderStub;
+const rankMap = SX.sxMapTalkLadderRankMap();
+assert.equal(rankMap.get("xpo0002"), 0, "First Ladder rank 0 is the first separator");
+assert.equal(rankMap.get("xpo0001"), 1);
+assert.equal(rankMap.get("t0001"), 2, "Core Balance follows the First Ladder");
+assert.equal(rankMap.get("t0002"), 3, "Full Map is last");
+assert.deepEqual(h(SX.sxMapTalkLadderRatingOrder(["t0002", "xpo0001", "xpo0002", "t0001"])),
+    ["xpo0002", "xpo0001", "t0001", "t0002"], "pure First Ladder order for the ratings list");
+
+// Settled: a firm recorded rating, or a note, on the topic. A missing
+// rating is never settled; no "You" profile settles nothing. "You" is
+// read by a stored id, never the active profile (activating a profile
+// ends the zero-profile state).
+const recordedRatings = {
+    xpo0002: { advocacy: { support: 80, oppose: -70, intensity: 80 } },
+    xpo0001: { advocacy: { support: 20, intensity: 20 } }
+};
+const recordedNotes = { t0001: "We tried this once; I want it slower next time." };
+let capturedWrites = [];
+const lsStore = new Map();
+coreCtx.localStorage = {
+    getItem: (k) => (lsStore.has(k) ? lsStore.get(k) : null),
+    setItem: (k, v) => { lsStore.set(k, String(v)); },
+    removeItem: (k) => { lsStore.delete(k); }
+};
+lsStore.set("sx_you_profile_id", "you-test");
+coreCtx.window.FlexcapadesStore = {
+    getProfile: (id) => (id === "you-test" ? { ratings: recordedRatings } : null),
+    getActiveProfileId: () => "you-test",
+    getRatings: (id) => (id === "you-test" ? recordedRatings : {}),
+    getRating: (pid, tid) => (pid === "you-test" ? (recordedRatings[tid] || null) : null),
+    getNotes: (id) => (id === "you-test" ? recordedNotes : {}),
+    setRating: (pid, tid, valObj) => { capturedWrites.push({ pid, tid, valObj: h(valObj) }); },
+    saveProfile: (id, data) => { capturedWrites.push({ saveProfile: id, data: h(data) }); },
+    setActiveProfileId: (id) => { capturedWrites.push({ setActive: id }); }
+};
+const settled = SX.sxMapTalkSettledTopicIds();
+assert.equal(settled.has("xpo0002"), true, "a firm rating (|80|) settles the question");
+assert.equal(settled.has("xpo0001"), false, "a mild rating (|20|) does not settle it");
+assert.equal(settled.has("t0001"), true, "a note on the topic settles it");
+assert.equal(settled.has("t0002"), false, "no rating and no note is not settled");
+// Talk order: live questions first in ladder order, settled after.
+assert.deepEqual(h(SX.sxMapTalkOrderItems([{ id: "xpo0002" }, { id: "xpo0001" }, { id: "t0001" }, { id: "t0002" }]).map(x => x.id)),
+    ["xpo0001", "t0002", "xpo0002", "t0001"], "live first (ladder order), settled last (ladder order)");
+// Known positions: the inference material, in ladder order.
+const known = SX.sxMapTalkKnownPositionsBlock(["t0002", "xpo0001", "xpo0002", "t0001"]);
+assert.ok(known.includes("WHAT THIS PERSON HAS ALREADY SAID"), "the block names itself as inference material");
+assert.ok(known.indexOf("Electoral Systems") < known.indexOf("Impact Play"), "known positions run in ladder order");
+assert.ok(known.includes("support +80"), "the firm rating is carried");
+assert.ok(known.includes("We tried this once"), "the note is carried");
+assert.ok(!known.includes("Bondage"), "a topic with nothing recorded is not listed");
+// No profile: nothing known, nothing settled. "You" is read by a
+// stored id; with no id stored there is nothing to read.
+lsStore.delete("sx_you_profile_id");
+assert.equal(SX.sxMapTalkKnownPositionsBlock(["xpo0001"]), "", "no stored id carries no positions");
+assert.equal(SX.sxMapTalkSettledTopicIds().size, 0, "no stored id settles nothing");
+lsStore.set("sx_you_profile_id", "you-test");
+
+// Predicted-ratings instruction: names the block, the format, the
+// First Ladder order, and that suggestions are never silently recorded.
+const instr = SX.sxPredictedRatingsInstruction(["t0002", "xpo0001", "xpo0002"]);
+assert.ok(instr.includes("<<<PREDICTED_RATINGS_START>>>"), "the instruction names the block delimiters");
+assert.ok(instr.includes("topic-id | pole=value, pole=value | reason"), "the instruction states the line format");
+assert.ok(instr.includes("Questions, First Ladder order: xpo0002, xpo0001, t0002"), "the instruction lists the questions in ladder order");
+assert.ok(instr.includes("suggestions only"), "the instruction says suggestions, never silent recording");
+
+// Parser: strict, fail-closed, mirroring the Steward weights rule.
+const VALID = {
+    xpo0001: { label: "Climate Change", poles: ["support", "oppose"] },
+    xpo0002: { label: "Electoral Systems", poles: ["support", "oppose"] },
+    t0001: { label: "Impact Play", poles: ["give", "receive"] }
+};
+const goodPaste = [
+    "Here is the talk about the map. The voices part sharply on the question of how we choose.",
+    "<<<PREDICTED_RATINGS_START>>>",
+    "xpo0002 | support=75, oppose=-60 | You said the current system entrenches the loudest voices.",
+    "xpo0001 | support=80, oppose=-70 | You talked about the subject as if the science is settled.",
+    "<<<PREDICTED_RATINGS_END>>>",
+    "That is the talk."
+].join("\n");
+const good = SX.sxParsePredictedRatings(goodPaste, VALID);
+assert.equal(good.delimited, true);
+assert.equal(good.invalid, false);
+assert.equal(good.predictions.length, 2, "two lines parse");
+assert.deepEqual(h(good.predictions[0].poles), { support: 75, oppose: -60 });
+assert.equal(good.predictions[1].topicId, "xpo0001");
+assert.ok(good.predictions[1].reason.includes("science is settled"), "the reason is carried");
+assert.equal(SX.sxParsePredictedRatings("just a talk, no block", VALID).delimited, false, "no block is not an error");
+const badTopic = SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo9999 | support=50 | No such topic.\n<<<PREDICTED_RATINGS_END>>>", VALID);
+assert.equal(badTopic.invalid, true, "an unknown topic rejects the whole block");
+assert.equal(badTopic.predictions.length, 0, "nothing survives a rejected block");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support=150 | Too big.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "a value outside -100..100 rejects the block");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | cheer=50 | No such pole.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "an unknown pole rejects the block");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support=50\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "a line without a reason rejects the block");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support=50 | Fine.\n", VALID).invalid, true, "an unclosed block rejects");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "an empty block rejects");
+const dup = SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support=10 | First.\nxpo0001 | support=90 | Second wins.\n<<<PREDICTED_RATINGS_END>>>", VALID);
+assert.equal(dup.invalid, false);
+assert.equal(dup.predictions.length, 1, "a duplicate topic keeps one line");
+assert.equal(dup.predictions[0].poles.support, 90, "the last line wins, as in the Steward rule");
+
+// Confirm write: stance records advocacy with intensity (the signed
+// largest-|value| pole); activity records the poles directly. Both go
+// through the standard store, so the next prompt reads them.
+capturedWrites = [];
+assert.equal(SX.sxWritePredictedRating("you-test", "xpo0001", { support: 80, oppose: -70 }, "stance"), true);
+assert.deepEqual(h(capturedWrites[0].valObj), { advocacy: { support: 80, oppose: -70, intensity: 80 } }, "stance: advocacy plus derived intensity");
+capturedWrites = [];
+assert.equal(SX.sxWritePredictedRating("you-test", "t0001", { give: 90, receive: -20 }, "activity"), true);
+assert.deepEqual(h(capturedWrites[0].valObj), { give: 90, receive: -20 }, "activity: poles recorded directly");
+// Target: the stored "You" profile when there is one; a fresh "You"
+// profile is created on first confirm when there is not, and it is
+// NOT activated — activating it would end the zero-profile state.
+assert.deepEqual(h(SX.sxRatingSuggestionsTarget()), { profileId: "you-test", isNew: false });
+lsStore.delete("sx_you_profile_id");
+assert.deepEqual(h(SX.sxRatingSuggestionsTarget()), { profileId: null, isNew: true });
+capturedWrites = [];
+const freshId = SX.sxEnsureRatingProfile();
+assert.ok(freshId && freshId.startsWith("you-"), "a fresh profile id is minted");
+assert.equal(capturedWrites[0].saveProfile, freshId, "the fresh profile is saved");
+assert.equal(capturedWrites[0].data.name, "You", "the fresh profile is named You");
+assert.equal(lsStore.get("sx_you_profile_id"), freshId, "the created id is stored for the next round");
+assert.ok(!capturedWrites.some((w) => w.setActive), "the fresh profile is not activated");
+lsStore.set("sx_you_profile_id", "you-test");
+
+// ---------------------------------------------------------------- section 14
+// Predicted reasons (owner refinement 2026-12-09): the inference is
+// NOT ratings-only — the AI returns a Steward-format predicted-
+// reasons block alongside the ratings block, and the confirm list
+// covers both. The combine rule applies to both: a prediction never
+// overwrites what the person already entered; it is shown beside
+// it, and only an explicit confirm of that specific change records
+// it.
+const RESEARCH_STUB = {
+    xpo0001: {
+        support: { reasonList: [
+            { id: "R:xpo0001:climate-urgent#1", text: "The climate is warming fast and the window to act is closing." },
+            { id: "R:xpo0001:climate-urgent#2", text: "Clean energy is now cheaper than fossil fuels." }
+        ] },
+        oppose: { reasonList: [
+            { id: "R:xpo0001:climate-slow#1", text: "The models have overstated warming before." }
+        ] }
+    },
+    xpo0002: {
+        support: { reasonList: [
+            { id: "R:xpo0002:electoral-fair#1", text: "Every vote should count the same." }
+        ] }
+    }
+};
+coreCtx.window.__SX_RESEARCH_FOR_TOPIC = (tid) => RESEARCH_STUB[tid] || null;
+const reasonWeightStore = {};
+coreCtx.window.__sxGetReasonWeights = (pid, tid) => {
+    const m = (reasonWeightStore[pid] && reasonWeightStore[pid][tid]) || {};
+    return JSON.parse(JSON.stringify(m));
+};
+coreCtx.window.__sxSetReasonWeight = (pid, tid, rid, weight, source) => {
+    if (!pid || !tid || !rid) return false;
+    reasonWeightStore[pid] || (reasonWeightStore[pid] = {});
+    reasonWeightStore[pid][tid] || (reasonWeightStore[pid][tid] = {});
+    reasonWeightStore[pid][tid][rid] = { weight, source };
+    capturedWrites.push({ reasonWeight: { pid, tid, rid, weight, source } });
+    return true;
+};
+coreCtx.window.__sxClearReasonWeight = (pid, tid, rid) => {
+    if (reasonWeightStore[pid] && reasonWeightStore[pid][tid]) delete reasonWeightStore[pid][tid][rid];
+    return true;
+};
+
+// Reason lookup: Steward shape, from the skin's reasonLists.
+const rts = SX.sxMapTalkReasonTopics(["xpo0001", "xpo0002", "t0001"]);
+assert.equal(rts.length, 2, "only topics with a reasonList are listed");
+assert.equal(rts[0].topicId, "xpo0001");
+assert.deepEqual(h(Object.keys(rts[0].poles)), ["support", "oppose"]);
+const rlookup = SX.sxMapTalkReasonLookup(["xpo0001", "xpo0002"]);
+assert.equal(rlookup["R:xpo0001:climate-urgent#1"].topicId, "xpo0001");
+assert.equal(rlookup["R:xpo0002:electoral-fair#1"].text, "Every vote should count the same.");
+assert.equal(rlookup["R:nope#1"], undefined, "unknown reason is not in the lookup");
+// Reason-ids block: every reason, id + shortened text, grouped by topic.
+const idsBlock = SX.sxMapTalkReasonIdsBlock(["xpo0001"]);
+assert.ok(idsBlock.includes("REASON IDS YOU CAN CITE"), "the block names itself");
+assert.ok(idsBlock.includes("R:xpo0001:climate-urgent#1"), "the ids are listed exactly");
+assert.ok(idsBlock.includes("warming fast"), "the reason text is carried");
+assert.equal(SX.sxMapTalkReasonIdsBlock(["t0001"]), "", "a topic without a reasonList contributes nothing");
+
+// Reasons instruction: the Steward block, unchanged in format —
+// same delimiters, same four-part line, the name always You — plus
+// the look-back.
+const rInstr = SX.sxPredictedReasonsInstruction(["xpo0001", "xpo0002"]);
+assert.ok(rInstr.includes("<<<REASON_WEIGHTS_START>>>"), "the instruction names the block delimiters");
+assert.ok(rInstr.includes("You | reason-id | weight | basis"), "the instruction states the line format");
+assert.ok(rInstr.includes("The name is always You"), "the name is fixed to You");
+assert.ok(rInstr.includes("look back over everything the person said"), "the look-back is in the instruction");
+assert.ok(rInstr.includes("R:xpo0001:climate-urgent#1"), "the reason ids ride with the instruction");
+// The ratings instruction carries the look-back too.
+assert.ok(SX.sxPredictedRatingsInstruction(["xpo0001"]).includes("look back over everything the person said"), "the ratings instruction carries the look-back");
+
+// Reasons parser: strict, fail-closed, mirroring the Steward rule.
+const RLOOKUP = SX.sxMapTalkReasonLookup(["xpo0001", "xpo0002"]);
+const goodReasons = [
+    "Here is the talk. The voices part sharply on the question of how we choose.",
+    "<<<REASON_WEIGHTS_START>>>",
+    "You | R:xpo0001:climate-urgent#1 | 75 | stated",
+    "You | R:xpo0002:electoral-fair#1 | -40 | inferred",
+    "<<<REASON_WEIGHTS_END>>>",
+    "That is the talk."
+].join("\n");
+const goodR = SX.sxParsePredictedReasons(goodReasons, RLOOKUP);
+assert.equal(goodR.delimited, true);
+assert.equal(goodR.invalid, false);
+assert.equal(goodR.weights.length, 2, "two lines parse");
+assert.equal(goodR.weights[0].reasonId, "R:xpo0001:climate-urgent#1");
+assert.equal(goodR.weights[0].topicId, "xpo0001");
+assert.equal(goodR.weights[0].weight, 75);
+assert.equal(goodR.weights[0].basis, "stated");
+assert.equal(goodR.weights[1].weight, -40);
+assert.equal(goodR.weights[1].basis, "inferred");
+assert.equal(SX.sxParsePredictedReasons("just a talk, no block", RLOOKUP).delimited, false, "no block is not an error");
+assert.equal(SX.sxParsePredictedReasons("<<<REASON_WEIGHTS_START>>>\nYou | R:nope#1 | 50 | stated\n<<<REASON_WEIGHTS_END>>>", RLOOKUP).invalid, true, "an unknown reason rejects the whole block");
+assert.equal(SX.sxParsePredictedReasons("<<<REASON_WEIGHTS_START>>>\nYou | R:xpo0001:climate-urgent#1 | 150 | stated\n<<<REASON_WEIGHTS_END>>>", RLOOKUP).invalid, true, "a weight outside -100..100 rejects the block");
+assert.equal(SX.sxParsePredictedReasons("<<<REASON_WEIGHTS_START>>>\nYou | R:xpo0001:climate-urgent#1 | 50 | guessed\n<<<REASON_WEIGHTS_END>>>", RLOOKUP).invalid, true, "a basis other than stated|inferred rejects the block");
+assert.equal(SX.sxParsePredictedReasons("<<<REASON_WEIGHTS_START>>>\nAdam | R:xpo0001:climate-urgent#1 | 50 | stated\n<<<REASON_WEIGHTS_END>>>", RLOOKUP).invalid, true, "a name other than You rejects the block");
+assert.equal(SX.sxParsePredictedReasons("<<<REASON_WEIGHTS_START>>>\nYou | R:xpo0001:climate-urgent#1 | 50\n<<<REASON_WEIGHTS_END>>>", RLOOKUP).invalid, true, "a line without all four parts rejects the block");
+assert.equal(SX.sxParsePredictedReasons("<<<REASON_WEIGHTS_START>>>\nYou | R:xpo0001:climate-urgent#1 | 50 | stated\n", RLOOKUP).invalid, true, "an unclosed block rejects");
+assert.equal(SX.sxParsePredictedReasons("<<<REASON_WEIGHTS_START>>>\n<<<REASON_WEIGHTS_END>>>", RLOOKUP).invalid, true, "an empty block rejects");
+const dupR = SX.sxParsePredictedReasons("<<<REASON_WEIGHTS_START>>>\nYou | R:xpo0001:climate-urgent#1 | 10 | stated\nYou | R:xpo0001:climate-urgent#1 | 90 | inferred\n<<<REASON_WEIGHTS_END>>>", RLOOKUP);
+assert.equal(dupR.invalid, false);
+assert.equal(dupR.weights.length, 1, "a duplicate reason keeps one line");
+assert.equal(dupR.weights[0].weight, 90, "the last line wins, as in the Steward rule");
+
+// Combine rule — ratings: a prediction is compared against what the
+// person already has, never silently overwritten.
+assert.deepEqual(h(SX.sxMapTalkRecordedPoles("you-test", "xpo0002")), { support: 80, oppose: -70 }, "recorded poles read flat, intensity stripped");
+assert.equal(SX.sxMapTalkRecordedPoles("you-test", "t0002"), null, "no rating reads as nothing recorded");
+assert.deepEqual(h(SX.sxMapTalkRatingChanges({ support: 80, oppose: -70 }, { support: 80, oppose: -70 })), { agree: true, changes: [] }, "identical values agree");
+assert.deepEqual(h(SX.sxMapTalkRatingChanges({ support: 80, oppose: -70 }, { support: 60, oppose: -70 })), { agree: false, changes: [{ pole: "support", from: 80, to: 60 }] }, "a differing pole is named with from and to");
+assert.deepEqual(h(SX.sxMapTalkRatingChanges(null, { support: 60 })), { agree: false, changes: [{ pole: "support", from: null, to: 60 }] }, "a new pole has no recorded value");
+// Combine rule — reasons: new, keep, change.
+assert.deepEqual(h(SX.sxMapTalkReasonChange(null, 75)), { kind: "new", from: null, to: 75 });
+assert.deepEqual(h(SX.sxMapTalkReasonChange(75, 75)), { kind: "keep", from: 75, to: 75 });
+assert.deepEqual(h(SX.sxMapTalkReasonChange(40, 75)), { kind: "change", from: 40, to: 75 });
+assert.equal(SX.sxMapTalkRecordedReasonWeight("you-test", "xpo0001", "R:xpo0001:climate-urgent#1"), null, "no recorded weight reads as null");
+
+// Reason weight write: through the Steward store, steward-tagged.
+capturedWrites = [];
+assert.equal(SX.sxWritePredictedReason("you-test", { topicId: "xpo0001", reasonId: "R:xpo0001:climate-urgent#1", weight: 75, basis: "stated" }), true);
+assert.deepEqual(h(capturedWrites[0].reasonWeight), { pid: "you-test", tid: "xpo0001", rid: "R:xpo0001:climate-urgent#1", weight: 75, source: "steward-stated" }, "the write carries the Steward source tag");
+assert.equal(SX.sxMapTalkRecordedReasonWeight("you-test", "xpo0001", "R:xpo0001:climate-urgent#1"), 75, "the weight reads back from the store");
+// Known positions now carry confirmed reason weights, so the next
+// round's prompt deepens on reasons too.
+const knownR = SX.sxMapTalkKnownPositionsBlock(["xpo0001"]);
+assert.ok(knownR.includes("reason weights:"), "the known-positions block lists reason weights");
+assert.ok(knownR.includes("warming fast"), "the reason text is carried");
+assert.ok(knownR.includes("+75"), "the weight is carried");
+
+
+// ---------------------------------------------------------------- section 15
+// On Deck pending predictions (owner ruling 2026-12-09): a paste-back
+// prediction is machine-sourced, awaiting hand confirm — the same kind
+// of thing as a converter seed rating — so the On Deck queue carries
+// it in two sections (inferred: pending predictions with their values;
+// mentioned: talk scope with no rating and no prediction). The pending
+// state is NOT the profile's ratings: nothing is recorded until the
+// person confirms. The scope is the prompt's topic list.
+const pendRatings = { delimited: true, invalid: false, predictions: [
+    { topicId: "xpo0001", poles: { support: 80, oppose: -70 }, label: "Climate Change", reason: "You talked as if the science is settled." },
+    { topicId: "xpo0002", poles: { support: 75, oppose: -60 }, label: "Electoral Systems", reason: "You said the system entrenches the loudest voices." }
+] };
+const pendReasons = { delimited: true, invalid: false, weights: [
+    { reasonId: "R:xpo0001:climate-urgent#1", topicId: "xpo0001", weight: 75, basis: "stated", text: "warming fast", label: "Climate Change" }
+] };
+assert.equal(SX.sxMapTalkPending("you-test"), null, "no pending state before any paste-back");
+assert.equal(SX.sxMapTalkPendingKey(), "you-test", "the pending key is the stored You id when there is one");
+const pend = SX.sxMapTalkPendingSet("you-test", ["xpo0001", "xpo0002", "t0001"], pendRatings, pendReasons);
+assert.deepEqual(h(pend.scope), ["xpo0001", "xpo0002", "t0001"], "the scope is the talk's topic list");
+assert.deepEqual(h(pend.ratings["xpo0001"].poles), { support: 80, oppose: -70 }, "the pending rating carries the predicted poles");
+assert.equal(pend.reasons["R:xpo0001:climate-urgent#1"].weight, 75, "the pending reason carries its weight");
+assert.deepEqual(h(Object.keys(SX.sxMapTalkPending("you-test").ratings)), ["xpo0001", "xpo0002"], "both predicted topics are pending");
+// Clearing one prediction leaves the other and the scope (the scope
+// survives the predictions being resolved — a mentioned topic stays
+// on deck until it is rated).
+SX.sxMapTalkClearPendingRating("you-test", "xpo0001");
+assert.equal(SX.sxMapTalkPending("you-test").ratings["xpo0001"], undefined, "clearing a pending rating drops that topic");
+assert.ok(SX.sxMapTalkPending("you-test").ratings["xpo0002"], "the sibling prediction survives");
+assert.deepEqual(h(SX.sxMapTalkPending("you-test").scope), ["xpo0001", "xpo0002", "t0001"], "the scope survives a clear");
+SX.sxMapTalkClearPendingReason("you-test", "R:xpo0001:climate-urgent#1");
+assert.equal(SX.sxMapTalkPending("you-test").reasons["R:xpo0001:climate-urgent#1"], undefined, "clearing a pending reason drops it");
+// A paste with no valid block clears the entry.
+assert.equal(SX.sxMapTalkPendingSet("you-test", ["xpo0001"], { delimited: false }, { delimited: false }), null, "no valid block clears the pending entry");
+assert.equal(SX.sxMapTalkPending("you-test"), null, "the entry is gone");
+// Predictions parked while "You" has no stored id move onto the
+// profile the first confirm mints.
+lsStore.delete("sx_you_profile_id");
+assert.equal(SX.sxMapTalkPendingKey(), "__new__", "with no stored id the pending key is the placeholder");
+SX.sxMapTalkPendingSet("__new__", ["xpo0001", "xpo0002"], pendRatings, { delimited: false });
+capturedWrites = [];
+const minted = SX.sxEnsureRatingProfile();
+assert.ok(minted && minted.startsWith("you-"), "a fresh profile id is minted");
+assert.equal(SX.sxMapTalkPending("__new__"), null, "the placeholder entry is gone after minting");
+assert.ok(SX.sxMapTalkPending(minted), "the parked predictions moved onto the minted profile");
+assert.deepEqual(h(SX.sxMapTalkPending(minted).ratings["xpo0002"].poles), { support: 75, oppose: -60 }, "the parked prediction survives the move");
+lsStore.set("sx_you_profile_id", "you-test");
+
+// Confirm write clears the flank sources (hand-confirmed): a topic
+// imported with a seed rating must leave the On Deck seed/unreviewed
+// queue once the person confirms a paste-back prediction for it.
+const flankCalls = [];
+coreCtx.sxSetFlankSource = (pid, tid, flank, src) => { flankCalls.push({ pid, tid, flank, src }); };
+capturedWrites = [];
+assert.equal(SX.sxWritePredictedRating("you-test", "xpo0001", { support: 80, oppose: -70 }, "stance"), true);
+assert.deepEqual(h(flankCalls.map(c => c.flank).sort()), ["advocacy", "give", "receive"], "a stance confirm clears advocacy and the give/receive sources the queue reads");
+assert.ok(flankCalls.every(c => c.src === "manual" && c.pid === "you-test" && c.tid === "xpo0001"), "every cleared source is manual for the written topic");
+flankCalls.length = 0;
+assert.equal(SX.sxWritePredictedRating("you-test", "t0001", { give: 90, receive: -20 }, "activity"), true);
+assert.deepEqual(h(flankCalls.map(c => c.flank).sort()), ["advocacy", "give", "receive"], "an activity confirm clears the same flanks");
+
 console.log("map-talk: all assertions passed");

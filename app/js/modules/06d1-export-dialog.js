@@ -481,8 +481,41 @@
             }
             const scoutEl = e.byId("sceneScoutDialog");
             scoutEl && scoutEl.open && sxCloseModalDialog(scoutEl);
+            // Personal Setter: the paste-back field belongs to a talk
+            // about the map, not a personal scene — hide it and clear
+            // any suggestions from a zero-profile talk.
+            var setterPasteWrap = e.byId("setterResponsePasteWrap");
+            if (setterPasteWrap) setterPasteWrap.hidden = true;
+            var setterSugg = e.byId("setterRatingSuggestions");
+            if (setterSugg) { setterSugg.replaceChildren(); setterSugg.hidden = true; }
+            var setterRStatus = e.byId("setterRatingStatus");
+            if (setterRStatus) setterRStatus.textContent = "";
             sxStoreSceneGuide(t, i, mod), e.byId("negotiationDialog").dataset.participants = partKey, e.byId("negotiationDialog").dataset.setterSkinKey = skinKey, sxOpenModalDialog(e.byId("negotiationDialog"));
         }), e.byId("closeOpener").onclick = () => sxCloseModalDialog(ey), e.byId("closeNegotiation") && (e.byId("closeNegotiation").onclick = () => sxCloseModalDialog(ty)),
+        // Setter paste-back (rating driver, owner ruling 2026-12-09):
+        // the AI's single reply is pasted here; its predicted-ratings
+        // block is parsed and shown as one-tap confirm suggestions.
+        // Only live during a talk about the map (zero-profile
+        // context); a personal Setter has no map-talk topics to
+        // validate against, so the field is hidden there.
+        (() => {
+            var paste = e.byId("setterResponsePaste");
+            if (!paste || paste.__sxRatingPasteWired) return;
+            paste.__sxRatingPasteWired = true;
+            paste.addEventListener("input", () => {
+                var SX = window.SX || {};
+                var container = e.byId("setterRatingSuggestions");
+                var statusEl = e.byId("setterRatingStatus");
+                if (typeof SX.sxHandleRatingPaste !== "function") return;
+                if (typeof SX.sxZeroProfileActive !== "function" || !SX.sxZeroProfileActive()) {
+                    if (container) { container.replaceChildren(); container.hidden = true; }
+                    if (statusEl) statusEl.textContent = "";
+                    return;
+                }
+                var ctx = SX.sxMapTalkContext;
+                SX.sxHandleRatingPaste(paste.value, ctx ? ctx.topicIds : [], container, statusEl);
+            });
+        })(),
         ey.addEventListener("click", e => {
             e.target === ey && sxCloseModalDialog(ey);
         }), ey.addEventListener("cancel", e => {

@@ -1101,6 +1101,17 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
       if (typeof window.__sxSetScribeIllustration === "function") {
         window.__sxSetScribeIllustration(illustrationPasteEl.value, true);
       }
+      // Rating driver (owner ruling 2026-12-09): the same paste may
+      // carry the AI's predicted-ratings block. During a talk about
+      // the map, parse it and show one-tap confirm suggestions; a
+      // personal Scribe keeps the illustration behavior only.
+      var SX = window.SX || {};
+      if (typeof SX.sxHandleRatingPaste !== "function") return;
+      if (typeof SX.sxZeroProfileActive !== "function" || !SX.sxZeroProfileActive()) return;
+      var ctx = SX.sxMapTalkContext;
+      var container = document.getElementById("scribeRatingSuggestions");
+      var statusEl = document.getElementById("scribeRatingStatus");
+      SX.sxHandleRatingPaste(illustrationPasteEl.value, ctx ? ctx.topicIds : [], container, statusEl);
     });
   }
   if (sendToStewardBtn) {
