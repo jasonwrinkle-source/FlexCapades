@@ -37311,6 +37311,32 @@ var sxExpandHold = null;
             // through zt as usual.
             delete yt[o], sxSyncUnsavedFlag(), sxRenderProfileTabs(), sxRequestMapPaint(), sxApplyMapFit(), !0;
         }
+        // Drop a Setter handoff and return Scribe to its independent
+        // brief (2026-12-09, owner ruling): clearing the Story Guide
+        // brief field, or the Disconnect from Setter button, releases
+        // the piped-in operation and topic scope. The brief help text
+        // has always said clearing the field returns Scribe to its
+        // independent brief; before this fix it only cleared the text
+        // while the handoff object stayed live, so the operation guard
+        // kept firing. The handoff binding is shared with the Scribe
+        // pack (pack transform sentinel), so nulling it here releases
+        // the prompt builder's topic scope too.
+        function sxDropScribeHandoff() {
+            scribeEncounterHandoff = null;
+            const ta = e.byId("scribeGuideBrief");
+            if (ta) { ta.value = ""; delete ta.dataset.origin; }
+            const sd = e.byId("scribeDetails");
+            if (sd && sd.dataset.fromSetter && String(sd.value || "").trim() === String(sd.dataset.fromSetter || "").trim()) {
+                sd.value = "";
+                delete sd.dataset.fromSetter;
+                sd.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+            document.querySelectorAll('input[name="scribeOperation"]').forEach(r => { r.disabled = false; });
+            const opHelpEl = e.byId("scribeOperationHelp");
+            if (opHelpEl) opHelpEl.textContent = "";
+            const discBtn = e.byId("scribeBriefDisconnectBtn");
+            if (discBtn) discBtn.hidden = true;
+        }
         function sxOpenScribeChoice(t, handoff = null) {
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
@@ -37361,6 +37387,30 @@ var sxExpandHold = null;
                     }
                 }
             }
+            // Piped-in operation (2026-12-09, owner ruling): when a
+            // Setter handoff carries one of the four operations, the
+            // radios are pre-selected AND disabled in Scribe — the
+            // operation belongs to the Setter plan, so Scribe cannot
+            // change it into a mismatch. A single-profile handoff
+            // carries operation "single" (no radio, no choice), so
+            // nothing locks. Direct Scribe (no handoff) leaves the
+            // radios free. The Disconnect button shows whenever a
+            // handoff is active, legacy or not — the piped brief is
+            // what it drops.
+            const handoffOp = (handoff && !handoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(handoff.operation)) ? handoff.operation : null;
+            document.querySelectorAll('input[name="scribeOperation"]').forEach(r => { r.disabled = !!handoffOp; });
+            const opHelpEl = e.byId("scribeOperationHelp");
+            if (opHelpEl) opHelpEl.textContent = handoffOp ? "Operation set in Scene Setter — change it there, or Disconnect from Setter below to set it here." : "";
+            const discBtn = e.byId("scribeBriefDisconnectBtn");
+            if (discBtn) discBtn.hidden = !handoff;
+            // Reset wiring (property assignment, so re-opening never
+            // stacks handlers): clearing the brief field, or the
+            // Disconnect button, drops the handoff and frees Scribe.
+            const briefTa = e.byId("scribeGuideBrief");
+            if (briefTa) briefTa.oninput = function() {
+                if (!String(briefTa.value || "").trim() && scribeEncounterHandoff) sxDropScribeHandoff();
+            };
+            if (discBtn) discBtn.onclick = function() { sxDropScribeHandoff(); };
             // The panel copy comes from the active skin's `scribe`
             // section (window.SX.SX_SCRIBE, set by the loader). The
             // loader swaps the same strings at boot; this re-applies
@@ -37401,8 +37451,6 @@ var sxExpandHold = null;
             }
             if (scope && l && scope.parentElement === l.closest(".action-row")) l.closest(".action-row").insertAdjacentElement("beforebegin", scope);
             if (scope) { scope.hidden = !sxScribeIsDiscussion() || Boolean(handoff); scope.open = false; scope.querySelectorAll("label,p").forEach(x=>x.remove()); }
-            const opHelpEl = e.byId("scribeOperationHelp");
-            opHelpEl && (opHelpEl.textContent = sxOperationExpectationText(scribeOperation, t.length));
         }
         // Scene Setter -> Scribe handoff (feature pack 10e calls
         // this): the Setter's guide enters Scribe as an optional
@@ -37965,7 +38013,12 @@ var sxExpandHold = null;
                 if (sxScribeIsDiscussion()) scribeRigor = Math.min(5, Math.max(1, Number(e.byId("scribeExplicitness")?.value) || 4));
                 const opInput = document.querySelector('input[name="scribeOperation"]:checked');
                 if (opInput) scribeOperation = opInput.value;
-                if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && scribeEncounterHandoff.operation !== scribeOperation) {
+                // Handoff coherence: a piped-in operation binds Scribe
+                // to it — but only when it is one of the four operation
+                // radios. A single-profile encounter carries operation
+                // "single", which has no radio and no operation choice
+                // to cohere with, so it never blocks Generate.
+                if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(scribeEncounterHandoff.operation) && scribeEncounterHandoff.operation !== scribeOperation) {
                     alert("The imported encounter was planned for a different operation. Return to Scene Setter or open direct Scribe to change it."); return;
                 }
                 const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]), sxSharedData = sxSharedIds.length ? sxScribeMatchData(sxSharedIds, 1 === sxSharedIds.length) : null;
@@ -38005,7 +38058,7 @@ var sxExpandHold = null;
         document.querySelectorAll('input[name="scribeOperation"]').forEach(r => {
             r.addEventListener("change", () => {
                 if (r.checked) {
-                    if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && scribeEncounterHandoff.operation !== r.value) {
+                    if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(scribeEncounterHandoff.operation) && scribeEncounterHandoff.operation !== r.value) {
                         const prev = document.querySelector(`input[name="scribeOperation"][value="${scribeEncounterHandoff.operation}"]`);
                         if (prev) prev.checked = !0;
                         scribeOperation = scribeEncounterHandoff.operation;
@@ -38015,8 +38068,6 @@ var sxExpandHold = null;
                     scribeOperation = r.value;
                     const scope = e.byId("scribeEncounterScope");
                     if (scope && !scope.hidden && !scope.open) scope.querySelectorAll("label,p").forEach(x => x.remove());
-                    const opHelp = e.byId("scribeOperationHelp");
-                    opHelp && (opHelp.textContent = sxOperationExpectationText(scribeOperation, (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]).length));
                     const briefEl = e.byId("sceneBrief");
                     if (briefEl && !briefEl.hidden) {
                         const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]);
