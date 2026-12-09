@@ -2924,6 +2924,24 @@ setterParticipantIds = function setterParticipantIds() {
         // uses), with the ground rules as its binding layer and the
         // discussion data as inspiration. The Sexcapades story-guide
         // path below is untouched.
+        // M2 (usability Wave 1A): collision-aware display names — when
+        // two participants' first-word names collide ("The Forever GM"
+        // + "The Rules Lawyer" both shorten to "The"), fall back to the
+        // full name for the colliding entries so pair headings never
+        // collapse to "The + The". Mirrors sxCastFullNameText (05b).
+        function sxCollisionAwareNames(ids) {
+            var ref = window.SX && window.SX.sxMapTalkReference;
+            var short = ids.map(id => sxCastNameText(id));
+            var counts = {};
+            short.forEach(n => { counts[n] = (counts[n] || 0) + 1; });
+            return ids.map((id, i) => {
+                if (counts[short[i]] < 2) return short[i];
+                if (ref && ref.names && ref.names[id]) return ref.names[id];
+                var full = String(wt[id] || "").trim();
+                if (/^profile\s*1$/i.test(full)) full = "Jason";
+                return full || short[i];
+            });
+        }
 sxSetterModerationData = function sxSetterModerationData(ids) {
             // The shared ground for the Scene Setter's own participant
             // ids - unlike sxScribeMatchData, which reads the Scribe
@@ -2941,7 +2959,7 @@ sxSetterModerationData = function sxSetterModerationData(ids) {
             // single-profile or unrated entry) counts as agreed - it
             // is in the shared pool, not a disagreement.
             return {
-                ids, names: ids.map(id => sxCastNameText(id)),
+                ids, names: sxCollisionAwareNames(ids),
                 encounter:match, settings, established, curious,
                 agree: established.filter(e => null == e.agreement || e.agreement * 100 >= 50),
                 part: established.filter(e => null != e.agreement && e.agreement * 100 < 50),
@@ -3170,7 +3188,7 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
             });
             return {
                 ids: (archetypeIds || []).slice(),
-                names: (archetypeIds || []).map(function (id) { return sxCastNameText(id); }),
+                names: sxCollisionAwareNames(archetypeIds || []),
                 encounter: matchData,
                 settings: {},
                 established: established,
