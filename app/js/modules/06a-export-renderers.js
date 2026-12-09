@@ -683,7 +683,7 @@
                     // (po / co / B / uo / popularitySourceStats) the dialog uses.
                     const node = sxNodeRegistry[e.getAttribute("data-layout-key")], about = [];
                     if (node) try {
-                        const l = sxChildPrevalenceStats(node), c = l ? null : sxTopPrevalenceRow(node.label), d = l ? null : sxPeakPopularity(node.label);
+                        const l = sxChildPrevalenceStats(node), c = l ? null : sxTopPrevalenceRow(node.label), d = l ? null : ("sexcapades" === (window.SX && window.SX.SX_ACTIVE_SKIN)) ? sxPeakPopularity(node.label) : null;
                         if (l) {
                             about.push(`${"category" === l.kind ? "Topics in this category" : "Child topics"} range from ${sxNumberAsText(l.min)}% to ${sxNumberAsText(l.max)}% common; average ${sxNumberAsText(l.average)}% across ${l.count} with study data.`);
                             about.push(`Simple average of available child-topic prevalence estimates${l.missing ? `; ${l.missing} without study data skipped` : ""}.`);

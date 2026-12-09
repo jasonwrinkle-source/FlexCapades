@@ -449,8 +449,10 @@ window.SX.sxInit(function () {
 
   function writeRememberFlag(on) {
     try {
+      // "0" records an explicit opt-out so a first-run default (below)
+      // never overrides a user who deliberately turned remembering off.
       if (on) localStorage.setItem(rememberFlagKey, "1");
-      else localStorage.removeItem(rememberFlagKey);
+      else localStorage.setItem(rememberFlagKey, "0");
     } catch (error) {
       if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
     }
@@ -909,7 +911,17 @@ window.SX.sxInit(function () {
     });
     suppressRememberChange = true;
     control.checked = false;
-    if (readRememberFlag()) {
+    var storedRememberFlag = null;
+    try { storedRememberFlag = localStorage.getItem(rememberFlagKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
+    if (storedRememberFlag === null) {
+      // M1 (usability Wave 1A): first run on this device — remember by
+      // default so anonymous and sample-profile ratings survive a reload
+      // instead of vanishing silently. Storage stays local-only; the
+      // checkbox remains the opt-out and flushes stored profiles.
+      control.checked = true;
+      rememberEnabled = true;
+      writeRememberFlag(true);
+    } else if (readRememberFlag()) {
       control.checked = true;
       rememberEnabled = true;
     }

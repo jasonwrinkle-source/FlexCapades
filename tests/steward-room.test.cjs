@@ -200,7 +200,7 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  // The view selector lists Scribe as "Scene Scribe" (label only — the
  // view id, functions, and files are still "scribe").
  assert.match(tailHtml, /data-tooltip-name="Scene Scribe"/);
- assert.match(tailHtml, />Scene Scribe<\/button>/);
+ assert.match(tailHtml, />Scene Scribe<\/strong>/); // W1B-3: view menu items carry name in <strong> + subtitle <small>
  assert.doesNotMatch(tailHtml, /data-tooltip-name="Scribe"/);
  assert.match(html, /<section class="sx-app-view" id="stewardRoom"/);
  assert.doesNotMatch(html, /<dialog id="stewardRoom"/);

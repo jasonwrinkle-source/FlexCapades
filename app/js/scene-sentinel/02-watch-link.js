@@ -598,7 +598,7 @@
   }
   if (gwBleBtn) gwBleBtn.addEventListener("click", function () {
     if (!bleSupported()) {
-      bleSetStatus("Watch link: Bluetooth is not available in this browser (iPhone Safari has no Web Bluetooth) — GGWave chirps are the transport, no action needed.");
+      bleSetStatus("Watch link: Bluetooth is not available in this browser" + (/iphone|ipad|ipod/i.test(navigator.userAgent || "") ? " (iPhone Safari has no Web Bluetooth)" : "") + " — GGWave chirps are the transport, no action needed.");
       return;
     }
     if (ble.on) {
@@ -630,7 +630,7 @@
     });
   });
   if (!bleSupported()) {
-    bleSetStatus("Watch link: Bluetooth is not available in this browser (iPhone Safari has no Web Bluetooth) — GGWave chirps are the transport, no action needed.");
+    bleSetStatus("Watch link: Bluetooth is not available in this browser" + (/iphone|ipad|ipod/i.test(navigator.userAgent || "") ? " (iPhone Safari has no Web Bluetooth)" : "") + " — GGWave chirps are the transport, no action needed.");
   } else {
     bleSetStatus("Watch link: Bluetooth available but not connected — tap Connect to pair the watch for this scene; until then GGWave chirps are the transport.");
   }

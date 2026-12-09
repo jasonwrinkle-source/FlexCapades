@@ -1,6 +1,11 @@
 (function(){
   var overlay=document.getElementById("mapLoadOverlay");
   if(!overlay){window.__sxLoad=function(){};window.__sxNodesStart=function(){};window.__sxNodeTick=function(){};return;}
+  var titleEl=document.getElementById("mapLoadTitle");
+  document.addEventListener("sx-skin-ready",function(){
+    var b=document.querySelector("#openAppAbout .sx-brand-full");
+    if(titleEl&&b&&b.textContent.trim())titleEl.textContent=b.textContent.trim();
+  });
   var pctEl=document.getElementById("mapLoadPct"),barEl=document.getElementById("mapLoadBarFill"),handEl=overlay.querySelector(".map-load-hand"),labelEl=overlay.querySelector(".map-load-label");
   var visible=false,done=false,nodesTotal=0,nodesDone=0;
   var sessionBoot=true,sessionMsg=null,sessionOnDone=null;

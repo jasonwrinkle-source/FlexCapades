@@ -696,7 +696,7 @@
             if (!sxMatchIconsVisible()) return "";
             return [ "circledot", "bowtie", "circleminus" ].map(kind => {
                 const m = sxMatchKindMeta(kind), term = m.term ? ` data-sx-term="${m.term}"` : "";
-                return `<button type="button" class="profile-match-btn" data-sx-match-open="${kind}" aria-label="Open ${m.label} for the selected profiles" title="${m.label}"${term}>${m.glyph}</button>`;
+                return `<button type="button" class="profile-match-btn" data-sx-match-open="${kind}" aria-label="Open ${m.label} for the selected profiles" title="${m.label}"${term}><span aria-hidden="true">${m.glyph}</span> ${m.label}</button>`;
             }).join("");
         }
         function sxMatchTabsHtml() {

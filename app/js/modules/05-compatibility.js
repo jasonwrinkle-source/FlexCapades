@@ -140,6 +140,20 @@
             const discBtn = e.byId("scribeBriefDisconnectBtn");
             if (discBtn) discBtn.hidden = true;
         }
+        // M2 (usability Wave 1A): join cast names with " + ", expanding any
+        // first-word name that collides within the cast to the full name.
+        function sxCollisionAwareCastText(ids) {
+            var short = ids.map(e => sxCastNameText(e));
+            var counts = {};
+            short.forEach(n => { counts[n] = (counts[n] || 0) + 1; });
+            return ids.map((e, i) => {
+                if (counts[short[i]] < 2) return short[i];
+                var full = String(wt[e] || "").trim();
+                if (/^profile\s*1$/i.test(full)) full = "Jason";
+                return full || short[i];
+            }).join(" + ");
+        }
+
         function sxOpenScribeChoice(t, handoff = null) {
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
@@ -167,7 +181,7 @@
                 if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = "No profiles selected";
             } else {
                 scribeCastIds = t.slice(), scribeLeadId = i;
-                const castText = valid.map(e => sxCastNameText(e)).join(" + ");
+                const castText = sxCollisionAwareCastText(valid);
                 if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castText;
                 if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castText;
             }
@@ -861,7 +875,7 @@
                     sxCloseModalDialog(Bc);
                     return sxOpenModalDialog(jc), void requestAnimationFrame(() => jc.querySelector("[data-copy-novelai]")?.focus());
                 }
-                const castNamesText = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]).map(e => sxCastNameText(e)).join(" + ");
+                const castNamesText = sxCollisionAwareCastText((scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]));
                 if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castNamesText;
                 if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castNamesText;
                 const genBtn = e.byId("generateScribePrompt");

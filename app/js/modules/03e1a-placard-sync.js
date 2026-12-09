@@ -250,7 +250,7 @@
             return n?.topics || [];
         }
         function popularitySourceStats(e, t) {
-            const n = "Category" === e.kind ? h.find(t => t.name === e.branch)?.topics || [] : "Subcategory" === e.kind ? sxSubcategoryTopics(e) : [ e.label ], i = "Category" === e.kind || "Subcategory" === e.kind, a = Math.max(1, n.length), r = [], o = n.map(sxPeakPopularity).filter(Number.isFinite), s = o.map(E), l = o.length ? o.reduce((e, t) => e + t, 0) / o.length : null, c = sxPopulationStdev(o);
+            const n = "Category" === e.kind ? h.find(t => t.name === e.branch)?.topics || [] : "Subcategory" === e.kind ? sxSubcategoryTopics(e) : [ e.label ], i = "Category" === e.kind || "Subcategory" === e.kind, a = Math.max(1, n.length), r = [], o = (sxFetlifeAllowed() ? n.map(sxPeakPopularity) : []).filter(Number.isFinite), s = o.map(E), l = o.length ? o.reduce((e, t) => e + t, 0) / o.length : null, c = sxPopulationStdev(o);
             /* Skin popularity (vanilla): a Polis topic carrying a scored
                popularity object contributes Gallup and/or Pew rows,
                weighted by sample size (Gallup 0.235, Pew 0.765) — the
@@ -276,14 +276,14 @@
             }
                 r.push({
                     name: "FetLife",
-                    value: Number.isFinite(l) ? i ? `${Math.round(l).toLocaleString()} average kinksters across ${o.length} kinks` : `${Math.round(l).toLocaleString()} kinksters` : "No matched count",
-                    uncertainty: null === c ? "Single matched-topic count; spread unavailable" : `Average ±2σ: ${Math.round(l).toLocaleString()} ± ${Math.round(2 * c).toLocaleString()} kinksters across matched kinks`,
+                    value: Number.isFinite(l) ? i ? `${Math.round(l).toLocaleString()} average kinksters across ${o.length} ${sxKinkNoun(o.length)}` : `${Math.round(l).toLocaleString()} kinksters` : "No matched count",
+                    uncertainty: null === c ? "Single matched-topic count; spread unavailable" : `Average ±2σ: ${Math.round(l).toLocaleString()} ± ${Math.round(2 * c).toLocaleString()} kinksters across matched ${sxKinkNoun(o.length)}`,
                     weight: s.reduce((e, t) => e + t, 0) / a
                 }), [ "joyal", "lehmiller" ].forEach(e => {
                     const t = n.map(t => sxStudySourceRow(t, e)).filter(Boolean), o = t.map(e => Number(e.pct)), s = S[e], l = o.length ? o.reduce((e, t) => e + t, 0) / o.length : null, c = sxPopulationStdev(o), d = "joyal" === e ? "Joyal et al. 2015 (n=1,516)" : "Lehmiller 2018 (n=4,175)";
                     r.push({
                         name: d,
-                        value: Number.isFinite(l) ? i ? `${l.toFixed(1)}% average across ${o.length} kinks` : `${l.toFixed(1)}% prevalence` : "No matched estimate",
+                        value: Number.isFinite(l) ? i ? `${l.toFixed(1)}% average across ${o.length} ${sxKinkNoun(o.length)}` : `${l.toFixed(1)}% prevalence` : "No matched estimate",
                         uncertainty: null !== c ? `Average ±2σ: ${l.toFixed(1)}% ± ${(2 * c).toFixed(1)} percentage points across matched kinks` : "Single matched-topic estimate; spread unavailable",
                         weight: t.length ? t.length * $(s) / a : 0
                     });
@@ -292,7 +292,7 @@
                 r.push({
                     name: "Community ratings",
                     value: `${Math.round(p).toLocaleString()} submitted${Number.isFinite(f) ? `; ${f.toFixed(1)} average` : ""}`,
-                    uncertainty: null !== m ? `Average ±2σ: ${f.toFixed(1)} ± ${(2 * m).toFixed(1)} rating points across matched kinks` : g.length ? "Single matched-topic average; spread unavailable" : "Submission count only; average and spread unavailable",
+                    uncertainty: null !== m ? `Average ±2σ: ${f.toFixed(1)} ± ${(2 * m).toFixed(1)} rating points across matched ${sxKinkNoun(g.length)}` : g.length ? "Single matched-topic average; spread unavailable" : "Submission count only; average and spread unavailable",
                     weight: $(p)
                 });
                 const available = r.filter(e => Number.isFinite(e.weight) && e.weight > 0 && !/^No matched|^0 submitted/.test(e.value));
@@ -320,6 +320,12 @@
                 });
             return available;
         }
+        // Mo5 (usability Wave 1A): FetLife kinkster counts are Sexcapades
+        // domain data — never render them on Quest or stance skins.
+        function sxFetlifeAllowed() {
+            return "sexcapades" === (window.SX && window.SX.SX_ACTIVE_SKIN);
+        }
+        function sxKinkNoun(n) { return 1 === n ? "kink" : "kinks"; }
         function sxFillPopularitySources(e, t) {
             const i = popularitySourceStats(e, t);
             n(Or, i.map(e => `<li><b>${sxEscapeHtmlText(e.name)}</b><span>${sxEscapeHtmlText(e.value)}</span><small>${sxEscapeHtmlText(e.uncertainty)}</small></li>`).join(""));
