@@ -210,6 +210,8 @@
 .sx-boot-bar,.map-load-bar{width:var(--pw-barw);height:8px;border-radius:4px;background:var(--pw-track);overflow:hidden}
 .sx-boot-bar span,.map-load-bar span{display:block;height:100%;width:0;background:var(--pw-accent);border-radius:4px;transition:width .04s linear}
 .sx-boot-label,.map-load-label{max-width:min(460px,90vw);padding:0 16px;font-size:var(--pw-label);color:var(--pw-muted);text-align:center;line-height:1.35}
+.map-load-title{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;line-height:1;color:var(--pw-ink);text-align:center}
+.map-load-sub{max-width:min(460px,90vw);padding:0 16px;font-size:13px;color:var(--pw-muted);text-align:center;line-height:1.4}
 .sx-boot-ring,.map-load-ring{fill:none;stroke:var(--pw-accent);stroke-width:1.6;stroke-dasharray:4 5;opacity:.65;transform-box:fill-box;transform-origin:center;animation:var(--pw-spin) 7s linear infinite}
 @keyframes sxBootRingSpin{to{transform:rotate(360deg)}}
 @keyframes mapLoadRingSpin{to{transform:rotate(360deg)}}

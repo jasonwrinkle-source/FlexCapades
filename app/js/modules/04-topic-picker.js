@@ -291,6 +291,13 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
             window.SX.SX_WHEN_SKIN_READY(rebuildTopicPickerData);
         }
         window.sxRebuildTopicPicker = rebuildTopicPickerData;
+        // Mo2 (usability Wave 1A): SX_WHEN_SKIN_READY callbacks are
+        // one-shot, so the picker went stale after an in-place skin
+        // switch. Rebuild picker data + button on every skin-ready.
+        document.addEventListener("sx-skin-ready", function () {
+            rebuildTopicPickerData();
+            if (typeof sxRefreshPickerButton === "function") sxRefreshPickerButton();
+        });
         const ec = sxCreateTopicPicker({
             root: __sxClosestAction(Bl, "searchLabel"),
             trigger: Bl,
@@ -417,7 +424,7 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
         });
         function sxRefreshPickerButton() {
             const e = Xl.get(ql.value);
-            if (n(Hl, e ? sxPracticeIconMarkup(e.icon, e.isBranch) + `<span class="topic-picker-label">${sxEscapeHtmlText(e.label)}</span>` : '<span class="topic-picker-label">Choose a topic…</span>'), 
+            if (n(Hl, e ? sxPracticeIconMarkup(e.icon, e.isBranch) + `<span class="topic-picker-label">${sxEscapeHtmlText(e.displayLabel || e.label)}</span>` : '<span class="topic-picker-label">Choose a topic…</span>'), 
             !Wl.hidden) {
                 tc.reveal(ql.value);
                 const e = tc.getItems().findIndex(e => e.value === ql.value);

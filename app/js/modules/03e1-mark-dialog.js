@@ -328,7 +328,7 @@
                 const n = "Subcategory" === e.kind, i = n ? sxHubIcon(e.label, e.branch) : sxTopicIcon(e.label, e.branch);
                 return `<span>${t}${sxEscapeHtmlText(e.label)}</span><svg class="mark-title-icon topic-icon${n ? " subcategory-icon" : sxTitleDisc ? "" : "noCode" === i.hankyKey ? " no-hanky-code-icon" : ""}" viewBox="0 0 48 48" aria-hidden="true" style="--icon-family:${sxTitleDisc ? sxTitleDisc.ring : i.color};color:${sxTitleDisc ? sxTitleDisc.ring : i.color}"><circle class="icon-ring-outline icon-ring-outline-outer" cx="24" cy="24" r="23.5"/>${sxTitleDisc ? sxTitleDiscSvg(sxTitleDisc) : '<circle class="icon-disc" cx="24" cy="24" r="22"/>'}<circle class="icon-ring-outline icon-ring-outline-inner" cx="24" cy="24" r="20.5"/><svg viewBox="${i.viewBox || "0 0 24 24"}" width="29.76" height="29.76" x="9.12" y="9.12" overflow="visible">${i.glyph}${i.accent}</svg></svg><sup class="mark-menu-title-note">(${sxEscapeHtmlText(sxLabelFromKey(i.key))})</sup>`;
             }(r)), Tr.textContent = sxPlacardAboutText(r);
-            const l = sxChildPrevalenceStats(r), c = l ? null : sxTopPrevalenceRow(r.label), d = l ? null : sxPeakPopularity(r.label);
+            const l = sxChildPrevalenceStats(r), c = l ? null : sxTopPrevalenceRow(r.label), d = l ? null : ("sexcapades" === (window.SX && window.SX.SX_ACTIVE_SKIN)) ? sxPeakPopularity(r.label) : null;
             if (Fr.hidden = !l && !c && !Number.isFinite(d), l) {
                 const e = "category" === l.kind ? "Topics in this category" : "Child topics";
                 Nr.textContent = `${e} range from ${sxNumberAsText(l.min)}% to ${sxNumberAsText(l.max)}% common; average ${sxNumberAsText(l.average)}% across ${l.count} with study data.`, 

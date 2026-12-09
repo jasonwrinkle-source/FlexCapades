@@ -96,6 +96,35 @@
                         });
                         banner.append(nextBtn);
                     }
+                    if (phase.key === "first") {
+                        // W1B-2 (usability Wave 1B): wire the First
+                        // Ladder's promised payoff — archetype projection
+                        // and one-tap compare, not just Phase 2.
+                        const archBtn = document.createElement("button");
+                        archBtn.type = "button";
+                        archBtn.className = "action-btn outline-phase-next-btn";
+                        archBtn.textContent = "See my Archetype";
+                        archBtn.addEventListener("click", ev => {
+                            ev.preventDefault();
+                            ev.stopPropagation();
+                            sxOpenProfileDetails(sxActiveProfileId(), { mode: "about" });
+                            setTimeout(() => {
+                                document.getElementById("profileArchetypeBtn")?.click();
+                                document.getElementById("profileArchetypeSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                            }, 120);
+                        });
+                        banner.append(archBtn);
+                        const cmpBtn = document.createElement("button");
+                        cmpBtn.type = "button";
+                        cmpBtn.className = "action-btn outline-phase-next-btn";
+                        cmpBtn.textContent = "Compare with a Sample / Partner";
+                        cmpBtn.addEventListener("click", ev => {
+                            ev.preventDefault();
+                            ev.stopPropagation();
+                            if (window.SX && typeof window.SX.sxStartCompare === "function") window.SX.sxStartCompare();
+                        });
+                        banner.append(cmpBtn);
+                    }
                     rowsWrap.append(banner);
                 }
 

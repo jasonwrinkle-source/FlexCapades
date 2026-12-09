@@ -791,7 +791,26 @@
                 sxCancelTabHold(), n || (vl = Date.now(), sxSuppressTabClick(), sxToggleCompareProfile(t.dataset.view));
             });
             let sxLastTabTapTime = 0, sxLastTabTapId = null;
+            // W1B-2 (usability Wave 1B): one-tap Compare — put the active
+            // profile into the comparison selection and guide the user
+            // to add a sample/partner, instead of hiding compare behind
+            // long-press / Ctrl+click alone.
+            function sxStartCompare() {
+                const pid = sxActiveProfileId();
+                if (!pid || !vt[pid]) return;
+                const others = Object.keys(vt).filter(id => id !== pid);
+                if (!others.length) {
+                    const i = tl.querySelector("[data-add-profile]");
+                    i && sxToggleAddProfileMenu(i);
+                    sxShowStatusToast("Add a sample or import a partner profile, then tap Compare.");
+                    return;
+                }
+                sxSel(null, "clear"), sxToggleCompareProfile(pid);
+                sxShowStatusToast("Comparing: hold another profile tab — or Ctrl+click — to add them.");
+            }
+            window.SX.sxStartCompare = sxStartCompare;
             tl.addEventListener("click", t => {
+                if (__sxClosestAction(t.target, "profileCompareBtn")) return void sxStartCompare();
                 const n = __sxClosestAction(t.target, "profileVeil");
                 if (n) {
                     const e = n.dataset.profileVeil;

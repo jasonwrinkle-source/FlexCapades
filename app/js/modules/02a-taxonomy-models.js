@@ -339,6 +339,7 @@ var TAXONOMY_CATEGORIES = [];
             centerHit: ".center-hit",
             outlineDescTrigger: ".outline-description-trigger",
             addProfile: "[data-add-profile]",
+            profileCompareBtn: "#profileCompareBtn",
             genderValue: "[data-gender-value]",
             sexualityValue: "[data-sexuality-value]",
             roleValue: "[data-role-value]",

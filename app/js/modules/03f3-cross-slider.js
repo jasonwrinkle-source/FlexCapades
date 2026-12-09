@@ -183,6 +183,8 @@
             var track = root.querySelector(".xs-track");
             var fill = root.querySelector(".xs-fill");
             var puck = root.querySelector(".xs-puck");
+            puck.setAttribute("aria-valuemin", "-100");
+            puck.setAttribute("aria-valuemax", "100");
             var arm = root.querySelector(".xs-arm");
             var bubble = root.querySelector(".xs-bubble");
             var vals = root.querySelector(".xs-vals");
@@ -261,6 +263,7 @@
                     arm.style.left = parkX + "px";
                     bubble.style.left = parkX + "px";
                     bubble.style.top = (stageH / 2) + "px";
+                    puck.removeAttribute("aria-valuenow");
                     puck.setAttribute("aria-valuetext", "Unrated. Drag along the line to rate.");
                     vals.textContent = "Unrated";
                     return;
@@ -274,6 +277,7 @@
                 var leanText = scaleIsPoles
                     ? (lean < 0 ? (Math.abs(Math.round(lean)) + " toward " + leftLabel) : lean > 0 ? (Math.round(lean) + " toward " + rightLabel) : ("Balanced between " + leftLabel + " and " + rightLabel))
                     : ("Leaning " + Math.round(lean) + " of 100");
+                puck.setAttribute("aria-valuenow", String(Math.round(lean)));
                 puck.setAttribute("aria-valuetext", leanText + ", appetite " + (app > 0 ? "+" : "") + Math.round(app));
                 var puckX = inset + (pct / 100) * Math.max(40, stageW - inset * 2);
                 arm.style.left = puckX + "px";
