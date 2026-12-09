@@ -1149,7 +1149,7 @@ select,.name-field input{height:38px;border:1px solid var(--line);background:var
 .profile-crop-controls{gap:7px}
 }
 @media(max-width:620px){
-.mark-menu{left:10px;right:10px;width:auto}
+.mark-menu{left:10px;right:10px;width:auto;top:max(10px,env(safe-area-inset-top))}
 }
 @media(max-width:390px){
 .profile-username-fields{grid-template-columns:1fr}
@@ -1213,6 +1213,8 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .category-label:focus-visible,.map-label:focus-visible{stroke:var(--focus);stroke-width:8px}
 .mark-menu{position:fixed;z-index:2147483000;display:grid;gap:10px;width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;padding:16px;background:var(--ink);color:var(--paper);border:1px solid color-mix(in srgb,var(--paper) 22%,transparent);border-radius:12px;box-shadow:0 18px 50px #0000006b}
 .mark-menu[hidden]{display:none}
+.mark-menu-title-note{display:none}
+.mark-dim-hint{margin:0;font-size:12px;color:color-mix(in srgb,var(--paper) 75%,transparent)}
 .mark-menu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .mark-menu-heading{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .mark-menu strong{display:flex;align-items:center;flex-wrap:wrap;gap:.32em;min-width:0;font-family:Barlow Condensed,sans-serif;font-size:24px;line-height:1.05;color:var(--paper)}
@@ -2308,6 +2310,8 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .sx-boot-bar,.map-load-bar{width:var(--pw-barw);height:8px;border-radius:4px;background:var(--pw-track);overflow:hidden}
 .sx-boot-bar span,.map-load-bar span{display:block;height:100%;width:0;background:var(--pw-accent);border-radius:4px;transition:width .04s linear}
 .sx-boot-label,.map-load-label{max-width:min(460px,90vw);padding:0 16px;font-size:var(--pw-label);color:var(--pw-muted);text-align:center;line-height:1.35}
+.map-load-title{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;line-height:1;color:var(--pw-ink);text-align:center}
+.map-load-sub{max-width:min(460px,90vw);padding:0 16px;font-size:13px;color:var(--pw-muted);text-align:center;line-height:1.4}
 .sx-boot-ring,.map-load-ring{fill:none;stroke:var(--pw-accent);stroke-width:1.6;stroke-dasharray:4 5;opacity:.65;transform-box:fill-box;transform-origin:center;animation:var(--pw-spin) 7s linear infinite}
 @keyframes sxBootRingSpin{to{transform:rotate(360deg)}}
 @keyframes mapLoadRingSpin{to{transform:rotate(360deg)}}
@@ -3074,8 +3078,38 @@ main.shell>header.intro #reviewLink .guide-qmark{min-width:auto;min-height:auto;
 .sx-guide-slot .review-callout{border:0;background:transparent;padding:0}
 .sx-avatar-music-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
+/* Mo8 (usability Wave 1A): Map Talk picker — normal-flow subtitle lines
+   (previously overlapped) + topic filter input. */
+#zeroProfilePickerDialog{padding:20px;overflow-y:auto}
+#zeroProfilePickerDialog h2{margin:0 0 6px;line-height:1.15}
+.map-talk-skin-line{margin:0 0 6px;line-height:1.4;font-weight:600}
+.map-talk-intro{margin:0 0 14px;line-height:1.45}
+.map-talk-topic-filter{display:block;width:100%;box-sizing:border-box;margin:8px 0 10px;min-height:44px;padding:8px 10px}
+.map-talk-pickers fieldset{margin:0 0 14px}
+.map-talk-branch{font-weight:700;margin:10px 0 4px}
 
+/* W1B-1 (usability Wave 1B): mobile header — full readable brand name,
+   visible skin-switch caret, one unified topic finder, >=44px targets. */
+.sx-brand-caret{font-size:.62em;margin-left:2px;color:var(--muted)}
+@media(max-width:620px){
+main.shell>header.intro .sx-brand-full{display:inline}
+main.shell>header.intro .sx-brand-compact{display:none}
+main.shell>header.intro .header-search-row .topic-picker{display:none}
+main.shell>header.intro .header-search-row .search{flex:1 1 auto}
+main.shell>header.intro .header-search-row .search input{min-height:44px}
+main.shell>header.intro #mapListViewButton{min-height:44px}
+main.shell>header.intro #reviewLink{min-height:44px;min-width:44px;justify-content:center}
+main.shell>header.intro #reviewLink .guide-qmark{font-family:inherit;font-weight:700;font-size:20px}
+}
 
+/* W1B-3 (usability Wave 1B): grouped view menu, subtitles, visible
+   Setter phase-dropdown captions. */
+.view-nav-menu .view-nav-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto;text-align:left}
+.view-nav-menu .view-nav-text strong{font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.2}
+.view-nav-menu .view-nav-text small{font-size:11px;color:var(--muted);font-weight:400;line-height:1.25;white-space:normal}
+.view-nav-group{padding:8px 12px 3px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.scribe-phase-row label:not(.scribe-phase-toggle){display:inline-flex;flex-direction:column;gap:2px}
+.scribe-phase-row label:not(.scribe-phase-toggle)>span.sr-only{position:static;width:auto;height:auto;clip:auto;clip-path:none;font-size:11px;color:var(--muted);white-space:normal}
 
 /* --- Component: 05-outline-relations-importers.css --- */
 /* Build 2026-10-16_0949: Progressive rating-milestone celebrations and next-step actions. */
