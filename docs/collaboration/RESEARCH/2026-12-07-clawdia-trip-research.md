@@ -43,7 +43,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 
 **xtr0003 — Who comes back?** Transformation is the best-attested long-term report in the literature; what it does to personal identity is contested. *The same person, changed*: memory, relationships, and responsibility resume, and change is not replacement. *Someone new*: conversion of metaphysics, vocation, and moral center within a season is replacement in everything but paperwork. *Persons are processes*: a person was never a static essence, so the question's premise fails in ordinary life too. Sources: Griffiths et al. (2008); Davis et al. (2020).
 
-**xtr0004 — The observing self under DMTx.** Extended infusion holds a traveler inside the state for tens of minutes, which makes the observer question empirical for the first time. *A stable traveler persists*: volunteers explore, converse, and remember in sequence, which requires a persisting point of view. *Even the observer dissolves*: the coherent traveler is a retrospective stitching, as in dreams. *The observer is intermittent*: witness surfaces and submerges with depth, as awareness flickers under held drug levels in anaesthesia. Sources: Luan et al. (2023); Gallimore & Strassman (2016).
+**xtr0004 — The observing self under DMTx.** Extended infusion holds a traveler inside the state for tens of minutes, which makes the observer question empirical for the first time. *A stable traveler persists*: volunteers explore, converse, and remember in sequence, which requires a persisting point of view. *Even the observer dissolves*: the coherent traveler is a retrospective stitching, as in dreams. *The observer is intermittent*: witness surfaces and submerges with depth, as awareness flickers under held drug levels in anesthesia. Sources: Luan et al. (2023); Gallimore & Strassman (2016).
 
 **Entities (4 topics).** The most distinctive testimony in the domain: beings who seem to be met, not imagined.
 
@@ -148,8 +148,8 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 ### xtr0001 — Do I exist? (Self)
 
 **Pole: A witness remains (`a-witness-remains`)**
-1. Even at the peak of dissolution, travelers consistently report that *something* was present to register the experience — memory of the trip is itself evidence that a recording point of view persisted.
-2. The question "do I exist?" arising *inside* the experience presupposes the asker. The doubt performs the existence it doubts, as Descartes argued from a quieter room.
+1. Even at the peak of dissolution, travelers consistently report that something was present to register the experience — memory of the trip is itself evidence that a recording point of view persisted.
+2. The question "do I exist?" arising inside the experience presupposes the asker. The doubt performs the existence it doubts, as Descartes argued from a quieter room.
 3. DMTx travelers held in the state for tens of minutes report continuous narration of a journey — a thread of witness that runs unbroken through a landscape where everything else changes.
 4. The witness claim is also the minimal claim: it defends neither the ego, the name, nor the story — only that experience was never, even once, reported from nowhere.
 **Statistic:** No reliable statistic found.
@@ -160,15 +160,15 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 2. The brain's self-model is a construction that can be switched off like its other constructions. When alpha rhythms collapse under DMT, the sense of being a located self collapses with them, while experience continues.
 3. Contemplative traditions reached the same report independently over millennia — no-self is the oldest replicated finding in this entire domain.
 4. The returning traveler's insistence on a witness may be the self-model rebooting and claiming retroactive authorship — the brain does exactly this with dreams, whose "I" is assembled on waking.
-**Statistic:** In Timmermann et al. (2019, *Scientific Reports*), intravenous DMT in 13 volunteers produced a marked drop in alpha-wave power and a rise in dream-like delta/theta activity, coinciding with reports of ego dissolution.
+**Statistic:** In Timmermann et al. (2019, Scientific Reports), intravenous DMT in 13 volunteers produced a marked drop in alpha-wave power and a rise in dream-like delta/theta activity, coinciding with reports of ego dissolution.
 **What would move this position:** Evidence that a minimal self-model remains measurably active at the deepest reported dissolution — a neural signature of self-location that never switches off — would show the witness was there all along.
 
 **Pole: The self is real, but not what you thought it was (`self-not-as-thought`)**
-1. What dissolves is the *narrative* self — the name, the story, the social face — while a more basic subjectivity survives untouched. The trip distinguishes the two rather than abolishing both.
+1. What dissolves is the narrative self — the name, the story, the social face — while a more basic subjectivity survives untouched. The trip distinguishes the two rather than abolishing both.
 2. Travelers return changed but continuous: they rate the experience among the most meaningful of their lives, and meaning is something that happens to a self that persisted to be changed.
 3. The terror of ego death is the ego's terror. The peace reported on the far side of it suggests something was present to feel the peace.
 4. Only a surviving subject makes sense of the commonest sentence in the literature — "I died and I was fine" — which is gibberish unless something survived that was never the thing that died.
-**Statistic:** In Griffiths et al. (2008, *Journal of Psychopharmacology*), at 14-month follow-up 58% of volunteers rated their psilocybin experience among the five most personally meaningful of their lives.
+**Statistic:** In Griffiths et al. (2008, Journal of Psychopharmacology), at 14-month follow-up 58% of volunteers rated their psilocybin experience among the five most personally meaningful of their lives.
 **What would move this position:** A clean demonstration that post-trip personality change is fully explained by suggestion and expectancy, with no residual attributable to the dissolution itself, would weaken the claim that a deeper self was contacted.
 
 ### xtr0002 — Ego dissolution: loss or liberation? (Self)
@@ -178,15 +178,15 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 2. Depressed and addicted patients describe the dissolution, not the visuals, as the moment the illness loosened its grip. The self that returns is less defended against its own life.
 3. Every tradition that uses these substances ritually treats the dissolution as the point, not a side effect — the Bwiti funeral-for-the-self, the ayahuasca ceremony's unmaking.
 4. Liberation is also the reading with a mechanism in the clinic: the dissolution correlates with the loosening of rigid self-referential processing that depression and addiction share — the ego that dissolves is, measurably, the one that was ill.
-**Statistic:** In Griffiths et al. (2016, *Journal of Psychopharmacology*), about 80% of 51 cancer patients continued to show clinically significant decreases in depressed mood and anxiety six months after a psilocybin session centered on ego-dissolving mystical experience.
-**What would move this position:** Trials showing dissolution intensity predicts *worse* long-term outcomes — more destabilization, more regret — would turn liberation into a rationalization.
+**Statistic:** In Griffiths et al. (2016, Journal of Psychopharmacology), about 80% of 51 cancer patients continued to show clinically significant decreases in depressed mood and anxiety six months after a psilocybin session centered on ego-dissolving mystical experience.
+**What would move this position:** Trials showing dissolution intensity predicts worse long-term outcomes — more destabilization, more regret — would turn liberation into a rationalization.
 
 **Pole: Loss — a real danger to a real self (`loss`)**
 1. Some travelers do not come all the way back: depersonalization and derealization that persist for months are documented sequelae, and "liberation" is not the word sufferers use.
 2. The self is not only a prison. It is also the load-bearing structure of a life — dissolving it in someone whose hold on reality is already fragile can remove the floor, not the walls.
 3. The liberation story is told by the survivors who integrated. It is a selection effect wearing a philosophy.
 4. Those who count dissolution as loss note the marketing asymmetry: liberation stories are published by clinics and traditions. The depersonalized write in forums, years later, in the grammar of people asking whether they will ever feel real again.
-**Statistic:** In Carbonaro et al. (2016, *Journal of Psychopharmacology*), of respondents whose worst psilocybin experience was more than a year past, 7.6% had sought treatment for enduring psychological symptoms.
+**Statistic:** In Carbonaro et al. (2016, Journal of Psychopharmacology), of respondents whose worst psilocybin experience was more than a year past, 7.6% had sought treatment for enduring psychological symptoms.
 **What would move this position:** Long-term follow-up showing persistent depersonalization after dissolution is vanishingly rare and fully predicted by pre-existing conditions would confine the loss to a screening problem.
 
 **Pole: Neither — it depends on what the self was carrying (`depends-on-the-self`)**
@@ -202,18 +202,18 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 1. Memory, relationships, and responsibility all resume. The law, the family, and the traveler's own conscience treat the returner as the one who left, and they are right to.
 2. Change is not replacement: a person who survives grief or war is also "not who they were," and we do not hold funerals for them.
 3. Even the strongest transformation reports preserve the thread: travelers say "I finally became myself" far more often than "I became someone else" — the grammar of return is the grammar of identity kept.
-**Statistic:** In Griffiths et al. (2008), 64% of volunteers said the psilocybin experience increased their sense of well-being or life satisfaction at 14 months — change reported *by* a continuing self.
+**Statistic:** In Griffiths et al. (2008), 64% of volunteers said the psilocybin experience increased their sense of well-being or life satisfaction at 14 months — change reported by a continuing self.
 **What would move this position:** Evidence of discontinuity in core dispositions — values, attachments, temperament — large enough that intimates consistently judge the returner a different person would strain "changed" past breaking.
 
 **Pole: Someone new (`someone-new`)**
 1. Atheists return as believers, addicts return abstinent, the dying return unafraid — at some point "change" understates a conversion of the whole orientation of a life.
 2. Ibogaine's life review is explicitly a death-and-rebirth in Bwiti practice: the initiate's old self is mourned because the community holds that it died.
 3. The change can be discontinuous in kind, not just degree: new metaphysics, new vocation, new moral center — the cluster of traits by which we actually individuate persons, replaced within a season.
-**Statistic:** In Davis et al. (2020, *Journal of Psychopharmacology*), the share of respondents identifying as atheist fell from 28% before a DMT entity encounter to 10% afterward (N = 2,561).
+**Statistic:** In Davis et al. (2020, Journal of Psychopharmacology), the share of respondents identifying as atheist fell from 28% before a DMT entity encounter to 10% afterward (N = 2,561).
 **What would move this position:** Longitudinal personality data showing psychedelic change is within the normal range of adult personality drift would return conversion to the rhetoric column.
 
 **Pole: The question mistakes what a person is (`persons-are-processes`)**
-1. A person is a process, not a pebble. Asking whether the *same* one returned assumes a static essence that ordinary life already refutes every seven years of cellular and biographical turnover.
+1. A person is a process, not a pebble. Asking whether the same one returned assumes a static essence that ordinary life already refutes every seven years of cellular and biographical turnover.
 2. Continuity is a story the brain tells fluently in both directions — the trip only makes the storytelling visible.
 3. Law and love both track processes, not essences — we hold the seventy-year-old to the seventeen-year-old's promises without metaphysical anxiety. The trip only asks why the same courtesy shocks us here.
 **Statistic:** No reliable statistic found.
@@ -223,14 +223,14 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 
 **Pole: A stable traveler persists through the extended stay (`stable-traveler`)**
 1. Extended-infusion volunteers describe an ongoing expedition with a continuous protagonist — they explore, converse, and remember in sequence, which requires a persisting point of view.
-2. The very design of DMTx — holding the state steady so it can be *studied from inside* — presupposes and reports a resident observer who can be interviewed on return about a coherent duration.
+2. The very design of DMTx — holding the state steady so it can be studied from inside — presupposes and reports a resident observer who can be interviewed on return about a coherent duration.
 3. Volunteers in extended sessions respond coherently to the unfolding state — deciding to explore, to ask, to rest — and decision is the observer's signature.
-**Statistic:** In Luan et al. (2023, *Journal of Psychopharmacology*), 11 volunteers were held at a steady DMT experience level for roughly 30 minutes by bolus plus constant-rate infusion, with subjective effects maintained throughout and anxiety ratings low. One of the 11 ended the third dose regimen early, asking to stop at minute 26 after anxiety and chest pain that began around minute 20; both subsided within 10 minutes of the infusion ending, and follow-up ECG and blood tests showed no abnormalities.
-**What would move this position:** In-state reports gathered by real-time signalling showing the "traveler" is a retrospective stitching of disconnected fragments would dissolve the stable observer into narration.
+**Statistic:** In Luan et al. (2023, Journal of Psychopharmacology), 11 volunteers were held at a steady DMT experience level for roughly 30 minutes by bolus plus constant-rate infusion, with subjective effects maintained throughout and anxiety ratings low. One of the 11 ended the third dose regimen early, asking to stop at minute 26 after anxiety and chest pain that began around minute 20; both subsided within 10 minutes of the infusion ending, and follow-up ECG and blood tests showed no abnormalities.
+**What would move this position:** In-state reports gathered by real-time signaling showing the "traveler" is a retrospective stitching of disconnected fragments would dissolve the stable observer into narration.
 
 **Pole: Even the observer dissolves — continuity is reconstructed afterwards (`observer-dissolves`)**
 1. Reports of stable travel come from the far side of return, where the narrative mind rebuilds a protagonist the way it rebuilds one from dreams — fluently and without asking permission.
-2. At breakthrough depth the testimony converges with the five-minute reports: no observer, no time, no thread — the extension lengthens the *state*, not the witness.
+2. At breakthrough depth the testimony converges with the five-minute reports: no observer, no time, no thread — the extension lengthens the state, not the witness.
 3. The deepest reports across substances converge on the same grammar — experience in the passive voice, events without a witness — which is an odd coincidence if a witness were present throughout taking notes.
 **Statistic:** No reliable statistic found.
 **What would move this position:** Real-time, in-state communication from extended-infusion volunteers demonstrating continuous self-location during the deepest phase would establish the traveler as present, not reconstructed.
@@ -238,7 +238,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **Pole: The observer is intermittent — it comes and goes (`intermittent-observer`)**
 1. Travelers describe surfacing and submerging — moments of lucid witness alternating with stretches of pure immersion — which fits a state held near threshold for half an hour.
 2. The infusion can be titrated, and the phenomenology tracks the level, which suggests the observer is a function of depth, not a resident.
-3. Anaesthesia, the design's parent field, knows this profile well: awareness under a held drug level flickers rather than switches, and the infusion model imports the flicker with the machinery.
+3. Anesthesia, the design's parent field, knows this profile well: awareness under a held drug level flickers rather than switches, and the infusion model imports the flicker with the machinery.
 **Statistic:** No reliable statistic found.
 **What would move this position:** Depth-tracked phenomenology showing observer-presence is all-or-nothing rather than graded would collapse this pole into one of its neighbors.
 
@@ -247,10 +247,10 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 ### xtr0005 — Encountered beings: discovered or generated? (Entities)
 
 **Pole: They are encountered — something is really there (`really-there`)**
-1. The beings behave with autonomy: they surprise, refuse, teach, and joke in ways the traveler does not script and often does not welcome — the phenomenology is of *meeting*, not of imagining.
+1. The beings behave with autonomy: they surprise, refuse, teach, and joke in ways the traveler does not script and often does not welcome — the phenomenology is of meeting, not of imagining.
 2. Encountered beings communicate information the traveler experiences as received, not composed — most entity encounters involve a message delivered to a passive recipient.
 3. The traveler's prior beliefs are a poor predictor: skeptics and materialists meet them too, and many return with their ontology revised against their preference.
-4. The encounters also display *resistance to the traveler's will* — beings who end audiences, refuse questions, and mock the visitor — and a hallucination that heckles its author is doing something imagination rarely does unassisted.
+4. The encounters also display resistance to the traveler's will — beings who end audiences, refuse questions, and mock the visitor — and a hallucination that heckles its author is doing something imagination rarely does unassisted.
 **Statistic:** In Davis et al. (2020), a survey of 2,561 DMT entity-encounter respondents, 69% reported receiving a message from the entity.
 **What would move this position:** A demonstration that entity behavior is fully predictable from the traveler's expectations and priming — that no encounter ever outruns its script — would reduce encounter to theater.
 
@@ -274,7 +274,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **Pole: Because the place is shared (`shared-place`)**
 1. Independent travelers with no contact describe the same locales, the same jester and mother figures, the same waiting-room architecture — correspondence is what a shared destination looks like.
 2. Traditional cultures separated by oceans built the same spirit taxonomies around these plants long before global media could synchronize them.
-3. The correspondence extends to *sequence*: travelers describe the same itinerary — the waiting space, the encounter, the farewell — and shared plot is harder for coincidence to counterfeit than shared furniture.
+3. The correspondence extends to sequence: travelers describe the same itinerary — the waiting space, the encounter, the farewell — and shared plot is harder for coincidence to counterfeit than shared furniture.
 **Statistic:** No reliable statistic found.
 **What would move this position:** A blinded correspondence study — travelers' reports coded without knowledge of each other — showing agreement no better than chance once shared culture is removed.
 
@@ -283,7 +283,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 2. Geometric constants in hallucination are already explained by visual-cortex structure. Persons are the next constant, generated by social circuitry every brain carries.
 3. The beings' behavior is suspiciously well-matched to human social cognition — they gesture, tease, withhold, and teach like persons because the module that renders them renders nothing else.
 **Statistic:** In Timmermann et al. (2019), DMT shifted brain activity toward the chaotic, dream-like regime in all 13 participants — the shared instrument producing its characteristic weather.
-**What would move this position:** Entity reports containing specific shared *content* — names, facts, messages — that brain architecture alone cannot supply would push correspondence past form into information.
+**What would move this position:** Entity reports containing specific shared content — names, facts, messages — that brain architecture alone cannot supply would push correspondence past form into information.
 
 **Pole: Because the culture is shared (`cultural-priming`)**
 1. Nobody meets a machine elf who has not, somewhere, heard of machine elves. The modern entity canon was published by famous psychonauts and read by everyone who later "discovered" it.
@@ -310,9 +310,9 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 
 **Pole: Unverified — the claim has not yet earned a verdict (`unverified-claim`)**
 1. The entire published record is one uncontrolled pilot letter by the claim's originator, with an unregistered sample and no blinding. Nothing else in the peer-reviewed literature tests it.
-2. Both belief and dismissal currently rest on the same empty evidence base. The claim stands as *open*, which is where unrun experiments live.
+2. Both belief and dismissal currently rest on the same empty evidence base. The claim stands as open, which is where unrun experiments live.
 3. A claim with a protocol, a named originator, and no controlled test belongs in the catalogue of open questions, not in either the findings or the bin.
-**Statistic:** The sole published report is Goler (2025, *IPI Letters*), an uncontrolled "News and Views" pilot letter; a Europe PMC search for DMT-and-laser studies returns no controlled or blinded test of the claim (checked 2026-12-07).
+**Statistic:** The sole published report is Goler (2025, IPI Letters), an uncontrolled "News and Views" pilot letter; a Europe PMC search for DMT-and-laser studies returns no controlled or blinded test of the claim (checked 2026-12-07).
 **What would move this position:** The experiment itself — any preregistered controlled test, in either direction, moves this pole off the fence.
 
 ### xtr0008 — Do they remember you? (Entities)
@@ -347,7 +347,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 1. The hyperreal quality is the single most consistent report across substances, cultures, and centuries. A feeling that reliable is data, and data that uniform points outward.
 2. Ordinary dreams and fantasies are known by their thinness on waking. This state is known by the opposite — the comparison class is waking life, and waking life loses.
 3. The feeling survives cross-examination by the traveler's own skepticism: materialists report fighting the conviction and losing, which is not how decorative feelings behave.
-**Statistic:** In Griffiths et al. (2006, *Psychopharmacology*), 61% of volunteers (22 of 36) met criteria for a "complete" mystical experience under psilocybin — an experience class defined partly by its felt reality exceeding the ordinary.
+**Statistic:** In Griffiths et al. (2006, Psychopharmacology), 61% of volunteers (22 of 36) met criteria for a "complete" mystical experience under psilocybin — an experience class defined partly by its felt reality exceeding the ordinary.
 **What would move this position:** A manipulation that produces the full hyperreal feeling with no corresponding richness of content — certainty as a dial that turns independently — would show the feeling is an internal tag, not a perception.
 
 **Pole: It certifies only itself — certainty is a feeling, and feelings can be switched on (`certifies-nothing`)**
@@ -358,7 +358,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **What would move this position:** Hyperreal experiences yielding veridical, independently confirmed information at rates beyond chance would entitle the feeling to its claim.
 
 **Pole: It certifies significance, not ontology (`certifies-significance`)**
-1. "Realer than real" may be the mind's way of flagging *importance* — the experience matters more than ordinary events, and the flag is misread as a metaphysical report.
+1. "Realer than real" may be the mind's way of flagging importance — the experience matters more than ordinary events, and the flag is misread as a metaphysical report.
 2. The fruits are real even if the metaphysics is not: people reorganize lives around these experiences with measurable benefit, which is a fact about significance, not about dimensions.
 3. On this reading the traveler and the skeptic are both right about their own datum: something momentous happened (significance), and nothing about ontology follows (no certificate) — the feeling is the mind's highlighter, not its telescope.
 **Statistic:** In Griffiths et al. (2008), 67% of volunteers rated the experience among the five most spiritually significant of their lives at 14 months.
@@ -369,7 +369,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **Pole: A place (`a-place`)**
 1. The geography is navigable and re-visitable: travelers return to the same rooms, are expected, and learn routes — placehood is as placehood does.
 2. Multiple occupants are reported simultaneously in the same locale with consistent descriptions, which is how places, not moods, behave.
-3. Places explain the encounters' etiquette: travelers report being *received*, *tolerated*, or *expelled* — the social physics of arriving somewhere that was already occupied.
+3. Places explain the encounters' etiquette: travelers report being received, tolerated, or expelled — the social physics of arriving somewhere that was already occupied.
 **Statistic:** No reliable statistic found.
 **What would move this position:** Blinded cartography — independent travelers' maps of the "same" locale agreeing no better than maps of an invented place — would demote hyperspace to state.
 
@@ -383,10 +383,10 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 ### xtr0011 — The filter model: is the brain a receiver? (Reality)
 
 **Pole: The brain reduces reality — a filter, not a generator (`filter-model`)**
-1. The oldest serious alternative in the field — Bergson, Huxley, Myers: the brain's ordinary job is to *restrict* consciousness to what survival needs, and psychedelics loosen the valve rather than build the flood.
-2. The phenomenology fits: travelers report not addition but *disclosure* — a world that was always there, unfiltered — and the neural data show decreased, not increased, organized activity in key hubs.
+1. The oldest serious alternative in the field — Bergson, Huxley, Myers: the brain's ordinary job is to restrict consciousness to what survival needs, and psychedelics loosen the valve rather than build the flood.
+2. The phenomenology fits: travelers report not addition but disclosure — a world that was always there, unfiltered — and the neural data show decreased, not increased, organized activity in key hubs.
 3. The model also explains the dose paradox its rivals find awkward: less organized brain, more world — subtraction producing addition is the filter's home turf.
-**Statistic:** In Timmermann et al. (2019), in 13 volunteers DMT *suppressed* alpha rhythms — the brain's dominant organizing signal — while experience intensified, the inverse of a simple more-activity-more-experience model.
+**Statistic:** In Timmermann et al. (2019), in 13 volunteers DMT suppressed alpha rhythms — the brain's dominant organizing signal — while experience intensified, the inverse of a simple more-activity-more-experience model.
 **What would move this position:** A complete generative account — a neural model that produces the full phenomenology, entity by entity, from mechanism alone — would make the filter an unnecessary extra.
 
 **Pole: The brain generates experience — no receiver required (`generator-model`)**
@@ -409,7 +409,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 
 **Pole: Yes — first-person experience is a kind of evidence (`experience-is-evidence`)**
 1. All evidence bottoms out in experience: instruments are read by eyes, data by minds. Excluding the first-person wholesale would saw off the branch every laboratory sits on.
-2. The trip is evidence *of something* even for skeptics — of the brain's capacities, of the self's fragility — and the fight is only over what it evidences.
+2. The trip is evidence of something even for skeptics — of the brain's capacities, of the self's fragility — and the fight is only over what it evidences.
 3. The law already runs on this: testimony is evidence, weighed rather than worshipped — and the traveler is a witness whose credibility varies by claim, which is the ordinary epistemic condition, not a scandal.
 **Statistic:** In Griffiths et al. (2006), psilocybin occasioned mystical-type experiences with sustained personal meaning in 36 hallucinogen-naïve volunteers under double-blind conditions — the experience itself was the measured phenomenon.
 **What would move this position:** A showing that trip reports are as malleable as hypnotic confabulation — rewritten wholesale by post-hoc suggestion — would demote them below testimony.
@@ -418,7 +418,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 1. The witness is the organ being drugged. A scale that reports its own malfunction as revelation cannot be entered into evidence about anything outside itself.
 2. Contradictory revelations cancel: the ayahuasca church learns Christ, the Bwiti initiate learns the ancestors, the psychonaut learns the simulation — a source that confirms every prior is evidence for none.
 3. The compromise is not metaphorical: the state degrades exactly the faculties — source-monitoring, consistency-checking, doubt — that testimony's reliability depends on.
-**Statistic:** In Davis et al. (2018, *Journal of Psychopharmacology*), a survey of 515 5-MeO-DMT users found reported symptom improvement of 79% for PTSD, 77% for depression, 69% for anxiety — self-report all the way down, with no independent verification, illustrating both the power and the limit of testimony.
+**Statistic:** In Davis et al. (2018, Journal of Psychopharmacology), a survey of 515 5-MeO-DMT users found reported symptom improvement of 79% for PTSD, 77% for depression, 69% for anxiety — self-report all the way down, with no independent verification, illustrating both the power and the limit of testimony.
 **What would move this position:** A class of trip-derived claims that survives independent checking — predictions, information transfer — would rehabilitate the witness for that class.
 
 **Pole: Evidence, but only about the experiencer (`evidence-about-self`)**
@@ -426,13 +426,13 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 2. Therapy works with the trip for exactly this reason: the revelations that heal are autobiographical, and their truth is the patient's to verify against a life.
 3. The traditions and the trials agree on exactly this: both treat the journey as a mirror with unusually good lighting.
 **Statistic:** In Griffiths et al. (2016), cancer patients' improvements were in attitudes about life, self, and death — the autobiographical register — sustained at six months in about 80% of participants.
-**What would move this position:** Trip content that is demonstrably *not* autobiographical — specific, alien, and checkable — would widen the evidence beyond the self.
+**What would move this position:** Trip content that is demonstrably not autobiographical — specific, alien, and checkable — would widen the evidence beyond the self.
 
 ### xtr0013 — The noetic feeling (Knowledge)
 
 **Pole: Felt certainty is a perception of truth (`noetic-perception`)**
 1. The feeling of knowing is not ordinarily a liar: it accompanies every genuine insight, proof, and recognition in a life, and dismissing it only here is special pleading.
-2. The noetic quality is *the* defining feature of the mystical experience across traditions — the sense that what was shown was not believed but *known*.
+2. The noetic quality is the defining feature of the mystical experience across traditions — the sense that what was shown was not believed but known.
 3. Holders note the asymmetry of the demand: no one asks a mathematician to distrust the felt obviousness of a proof's final step, though that too is a feeling that could, in principle, misfire.
 **Statistic:** In Griffiths et al. (2008), 58% of volunteers met criteria for a complete mystical experience, whose standard scale includes the noetic quality as a scored dimension.
 **What would move this position:** A demonstration that noetic intensity is uncorrelated with the truth of any proposition it attaches to — across many travelers and checkable claims — would reclassify it as noise.
@@ -464,8 +464,8 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 1. The pragmatic tradition asks not "was it sent?" but "did it help?" — a message that reconciles a family or ends an addiction has passed the only test available.
 2. The pragmatic test refuses both credulity and contempt: the message is data about what the traveler's depths consider urgent.
 3. The fruits test is also the traditions' own: Bwiti judges the vision by the life that follows it, and the clinic, in its follow-up columns, does the same — the test has elders on both sides.
-**Statistic:** In Johnson et al. (2014, *Journal of Psychopharmacology*), 80% of 15 smokers in a psilocybin program — built around the session's personally meaningful content — were abstinent at six months; the 12-month figure, 67% (10 of 15), was reported in Johnson, Garcia-Romeu & Griffiths (2017, *American Journal of Drug and Alcohol Abuse*).
-**What would move this position:** Evidence that heeding entity messages predicts *worse* decisions than ignoring them would end the pragmatic defense.
+**Statistic:** In Johnson et al. (2014, Journal of Psychopharmacology), 80% of 15 smokers in a psilocybin program — built around the session's personally meaningful content — were abstinent at six months; the 12-month figure, 67% (10 of 15), was reported in Johnson, Garcia-Romeu & Griffiths (2017, American Journal of Drug and Alcohol Abuse).
+**What would move this position:** Evidence that heeding entity messages predicts worse decisions than ignoring them would end the pragmatic defense.
 
 ### Consciousness
 
@@ -479,14 +479,14 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **What would move this position:** Performance data showing the "expansion" is pure loss — every faculty degraded, every gain an illusion of significance — would collapse expansion into intoxication.
 
 **Pole: Degraded — a broken instrument reporting its breakage as breadth (`degraded`)**
-1. By every functional measure — working memory, judgment, reality-testing, motor control — the psychedelic subject is impaired, and impairment that *feels* like enhancement is the oldest trick in pharmacology. Alcohol discovered it first.
+1. By every functional measure — working memory, judgment, reality-testing, motor control — the psychedelic subject is impaired, and impairment that feels like enhancement is the oldest trick in pharmacology. Alcohol discovered it first.
 2. The "more" is less signal with less editing: noise experienced as abundance by a critic who has left the room.
 3. The strongest exhibit is the traveler's own retrospective embarrassment: the notebook of cosmic insights that reads, the next morning, as a shopping list with exclamation marks.
-**Statistic:** In Goodwin et al. (2022, *New England Journal of Medicine*), adverse events occurred in 77% of participants receiving psilocybin for treatment-resistant depression — the state's costs are not subtle.
+**Statistic:** In Goodwin et al. (2022, New England Journal of Medicine), adverse events occurred in 77% of participants receiving psilocybin for treatment-resistant depression — the state's costs are not subtle.
 **What would move this position:** A faculty — perception, insight, problem-solving — shown to genuinely improve in-state under controlled measurement, not merely to feel improved.
 
 **Pole: Neither — a different regime, not a bigger or smaller one (`different-regime`)**
-1. Expansion and degradation both assume consciousness is a quantity. The state is better described as a *reorganization* — some functions up, some down, the architecture itself rearranged.
+1. Expansion and degradation both assume consciousness is a quantity. The state is better described as a reorganization — some functions up, some down, the architecture itself rearranged.
 2. Dreams are not degraded waking. This state is not degraded or expanded sobriety — it is a third regime with its own competences and incompetences.
 3. Talk of regimes also dissolves a fake fight: expansionists cite phenomenology, degradationists cite task performance, and both datasets can be — and largely are — simultaneously true.
 **Statistic:** No reliable statistic found.
@@ -495,14 +495,14 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 ### xtr0016 — Endogenous DMT: relevant, or trace irrelevance? (Consciousness)
 
 **Pole: Relevant — the brain makes it for a reason (`endogenous-relevant`)**
-1. The rat brain synthesises DMT and releases it at concentrations comparable to canonical neurotransmitters like serotonin — evolution does not usually maintain pointless chemistry at that level.
+1. The rat brain synthesizes DMT and releases it at concentrations comparable to canonical neurotransmitters like serotonin — evolution does not usually maintain pointless chemistry at that level.
 2. Endogenous DMT levels surge in the dying brain in animal models, which at minimum licenses the hypothesis that endogenous DMT participates in extreme states — dreams, birth, death — rather than being metabolic litter.
 3. The machinery is not a stray trace: in rat cortex both synthesizing enzymes are co-expressed and the product is synthesized and released at neurotransmitter-like levels, and the human brain carries the key enzyme's transcripts in cortex, pineal gland, and choroid plexus. Pathways are what selection maintains, and this one is present.
-**Statistic:** Dean et al. (2019, *Scientific Reports*) measured extracellular DMT in rat cerebral cortex at a baseline average of ~0.56 nM (range 0.05–1.8 nM) — comparable to canonical neurotransmitters such as serotonin — rising significantly after induced cardiac arrest (p = 0.00027), with INMT transcripts identified in human cortex, pineal gland, and choroid plexus.
+**Statistic:** Dean et al. (2019, Scientific Reports) measured extracellular DMT in rat cerebral cortex at a baseline average of ~0.56 nM (range 0.05–1.8 nM) — comparable to canonical neurotransmitters such as serotonin — rising significantly after induced cardiac arrest (p = 0.00027), with INMT transcripts identified in human cortex, pineal gland, and choroid plexus.
 **What would move this position:** A demonstration that brain DMT never reaches concentrations capable of affecting its receptors in any natural state — a hard pharmacokinetic ceiling — would reduce it to trace irrelevance.
 
 **Pole: Trace irrelevance — presence is not purpose (`trace-irrelevance`)**
-1. Detection is not function: the body is full of trace compounds with no signalling role, and the concentrations found are orders of magnitude below a psychedelic dose's brain levels.
+1. Detection is not function: the body is full of trace compounds with no signaling role, and the concentrations found are orders of magnitude below a psychedelic dose's brain levels.
 2. The pineal-DMT story in particular outran its evidence years ago — a charismatic hypothesis repeated until it sounded like a finding.
 3. Holders add that the burden is asymmetric: whoever claims relevance must show a function, while irrelevance is the default every trace compound enjoys until promoted by evidence.
 **Statistic:** No reliable statistic found.
@@ -519,13 +519,13 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 
 **Pole: It correlates — the map is not the territory (`neural-correlates`)**
 1. Knowing which networks quiet down no more explains the entity encounter than knowing the wattage explains the novel. Correlation is the beginning of the question.
-2. The hard problem is untouched by every finding in this literature: no account yet says why disintegrated alpha should feel like *meeting someone*.
+2. The hard problem is untouched by every finding in this literature: no account yet says why disintegrated alpha should feel like meeting someone.
 3. Even the correlation is less tidy than advertised: the same network signatures accompany dreams, seizures, and meditation, states no one confuses with each other from the inside.
 **Statistic:** No reliable statistic found.
 **What would move this position:** A neural model that generates specific phenomenology in advance — predicting the content of a naive traveler's trip from their scan — would graduate correlation to explanation.
 
 **Pole: It answers a different question (`different-question`)**
-1. Neuroscience answers *how the state is implemented*. The traveler's questions — is it real, does it matter, am I — are not implementation questions, and neither side should bill the other.
+1. Neuroscience answers how the state is implemented. The traveler's questions — is it real, does it matter, am I — are not implementation questions, and neither side should bill the other.
 2. The healthiest settlement is a division of labor: mechanism for the clinic, meaning for the person, and no imperialism in either direction.
 3. Confusing the levels has casualties in both directions: patients promised metaphysics by clinics, and travelers whose genuine experiences are waved away with a brain scan, as if an MRI were a rebuttal.
 **Statistic:** No reliable statistic found.
@@ -540,7 +540,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 2. The same dilation, in miniature, occurs in accidents and fevers, where no one posits a metaphysics — the clock is known to be soft.
 3. DMTx sharpens the point: an eternity that fits inside a thirty-minute infusion, and ends when the infusion does, is reporting on the clock's construction, not on the cosmos's calendar.
 **Statistic:** No reliable statistic found.
-**What would move this position:** In-state time-production experiments under DMTx showing travelers' duration judgments remain accurate while the *feeling* of eternity persists would separate the clock from the testimony.
+**What would move this position:** In-state time-production experiments under DMTx showing travelers' duration judgments remain accurate while the feeling of eternity persists would separate the clock from the testimony.
 
 **Pole: The traveler steps outside time — the eternity is veridical (`outside-time`)**
 1. The report is not "time felt long" but "time was absent, and I was where it is not" — a categorical, not quantitative, testimony that the clock explanation flattens.
@@ -554,7 +554,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **Pole: A discovery about time (`discovery-about-time`)**
 1. Physics already suspects the flowing present is a local artifact — relativity has no universal now. The traveler's report may be the phenomenology of a truth the equations reached first.
 2. The experience reorganizes lives around it: people who have "seen" that all moments coexist fear death differently ever after, which suggests contact with something, not merely a symptom.
-3. Seeing time truly makes a prediction mere clock failure doesn't: travelers should return with their *relationship* to time permanently altered — and the death-anxiety data show exactly that residue.
+3. Seeing time truly makes a prediction mere clock failure doesn't: travelers should return with their relationship to time permanently altered — and the death-anxiety data show exactly that residue.
 **Statistic:** In Griffiths et al. (2016), psilocybin sessions in 51 cancer patients produced decreases in death anxiety sustained at six months, with about 80% showing clinically significant decreases in depressed mood and anxiety — the eternal-now experience's most measurable footprint.
 **What would move this position:** A complete cognitive account that predicts exactly who reports timelessness, when, and with what content — leaving nothing for the discovery reading to explain.
 
@@ -579,11 +579,11 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **Pole: No — dissolution is not death, and the resemblance is a metaphor (`not-death`)**
 1. The traveler always returns, and knows beforehand that they will. A rehearsal with a guaranteed exit rehearses theater, not dying.
 2. Death is the end of the organism, not an experience the organism has. Whatever ego death is, it is undergone by a living brain that keeps its witness — precisely what death removes.
-3. The phenomenology presses the same point: ego death is an *experience*, richly remembered — while death, on the materialist view the traveler usually returns to, is the one event that cannot be experienced at all.
+3. The phenomenology presses the same point: ego death is an experience, richly remembered — while death, on the materialist view the traveler usually returns to, is the one event that cannot be experienced at all.
 **Statistic:** No reliable statistic found.
-**What would move this position:** Near-death experiencers and ego-death travelers converging on identical phenomenology *and* identical after-effects, beyond what expectation supplies, would strengthen the identity claim.
+**What would move this position:** Near-death experiencers and ego-death travelers converging on identical phenomenology and identical after-effects, beyond what expectation supplies, would strengthen the identity claim.
 
-**Pole: It rehearses the *idea* of death, which is where the fear lives (`rehearses-the-idea`)**
+**Pole: It rehearses the idea of death, which is where the fear lives (`rehearses-the-idea`)**
 1. Nobody fears death-as-biology in the abstract. They fear the imagined moment of ego extinction — and that imagined moment is exactly what the trip stages and survives.
 2. The rehearsal need not resemble the event to defuse it, any more than a fire drill must burn.
 3. This explains the data's shape better than either rival claim: relief concentrates in patients whose fear was of annihilation-as-experience, and the trip addresses the imagination, where that fear is manufactured.
@@ -595,15 +595,15 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **Pole: A genuine reckoning — the review judges a life (`genuine-reckoning`)**
 1. In Bwiti practice the review is the sacrament's core: the initiate is shown their life from outside, by the ancestors, and returns accountable — a technology of conscience refined over generations.
 2. Western patients with no Bwiti formation report the same structure — the life replayed, the harm done made vivid, resolve formed — which suggests the review is in the encounter, not the catechism.
-3. The reckoning has a moral texture generic memory-replay lacks: patients describe being shown not their highlights but their *effects on others* — the review is from the receiving end, which is why it changes behavior rather than merely mood.
-**Statistic:** In Davis et al. (2017, *Journal of Psychedelic Studies*), 80% of 88 people who took ibogaine for opioid problems reported their withdrawal was eliminated or drastically reduced — the review's most common reported fruit.
+3. The reckoning has a moral texture generic memory-replay lacks: patients describe being shown not their highlights but their effects on others — the review is from the receiving end, which is why it changes behavior rather than merely mood.
+**Statistic:** In Davis et al. (2017, Journal of Psychedelic Studies), 80% of 88 people who took ibogaine for opioid problems reported their withdrawal was eliminated or drastically reduced — the review's most common reported fruit.
 **What would move this position:** Blind-coded comparisons showing life-review content is entirely predicted by prior religious formation would return the review to instruction.
 
 **Pole: A pharmacological autobiographical replay (`pharmacological-replay`)**
 1. Ibogaine's oneiric, dream-like state runs memory the way dreaming does — associatively, emotionally, in scenes — and a life is simply the largest file the dreamer owns.
 2. The "judgment" is the dreamer's own conscience with the volume raised. No external bench is required to explain a defendant who prosecutes himself.
 3. A replay would also be unreliable in exactly the way the record shows: life reviews are vivid, confident, and — where checkable — no more accurate than ordinary autobiographical memory.
-**Statistic:** In Brown & Alper (2018, *American Journal of Drug and Alcohol Abuse*), 30 patients' opioid withdrawal scores fell from 31.0 to 14.0 within about 76 hours of ibogaine treatment — the physiological storm inside which the review occurs.
+**Statistic:** In Brown & Alper (2018, American Journal of Drug and Alcohol Abuse), 30 patients' opioid withdrawal scores fell from 31.0 to 14.0 within about 76 hours of ibogaine treatment — the physiological storm inside which the review occurs.
 **What would move this position:** Review content containing verified information about the traveler's own past that they had genuinely forgotten and could not have reconstructed — memory behaving like testimony, not replay.
 
 ### xtr0022 — Do psychedelics reduce fear of death? (Death)
@@ -627,7 +627,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 ### xtr0023 — Revelation or projection? (Revelation)
 
 **Pole: Revelation — something is shown (`revelation`)**
-1. The experience has the structure of *reception*: it arrives unbidden, contradicts the traveler's prior views, and resists editing — projections obey their authors better than this.
+1. The experience has the structure of reception: it arrives unbidden, contradicts the traveler's prior views, and resists editing — projections obey their authors better than this.
 2. Converts are the control group: people whose projections should have confirmed their atheism return with it overturned.
 3. Revelation also claims the oldest pedigree in the room: every contemplative tradition treats such reception as its founding event, and the burden of proof, historically, has sat on the denier.
 **Statistic:** In Davis et al. (2020), the share of respondents identifying as atheist fell from 28% before a DMT entity encounter to 10% afterward (N = 2,561).
@@ -645,7 +645,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **Pole: Yes — it meets every criterion the traditions themselves use (`counts-as-religious`)**
 1. By the classic measures — unity, transcendence of time and space, noetic certainty, ineffability, lasting transformation — the psychedelic mystical experience scores where the canonized mystics score. Excluding it protects a guild, not a definition.
 2. The law already half-agrees: sacramental use is protected precisely because courts accepted the experiences as religious exercise.
-3. Excluding the psychedelic case on grounds of its *occasion* would also exclude experiences occasioned by fasting, sleep deprivation, grief, and fever — technologies every tradition has used and canonized.
+3. Excluding the psychedelic case on grounds of its occasion would also exclude experiences occasioned by fasting, sleep deprivation, grief, and fever — technologies every tradition has used and canonized.
 **Statistic:** In Griffiths et al. (2006), 61% of volunteers (22 of 36) met criteria for a complete mystical experience on the standard questionnaire — the same instrument used to study contemplative religion.
 **What would move this position:** A principled criterion — accepted by the traditions for their own cases — that psychedelic experiences uniquely fail would justify the exclusion; mere pharmacological origin is not one, since fasting, vigil, and fever are also technologies.
 
@@ -666,7 +666,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 ### xtr0025 — Why do atheists come back believers? (Revelation)
 
 **Pole: Because they met something (`met-something`)**
-1. The conversion is testimony-shaped: not "I felt religious" but "I was *met*" — and the straightforward reading of a meeting is that someone was there.
+1. The conversion is testimony-shaped: not "I felt religious" but "I was met" — and the straightforward reading of a meeting is that someone was there.
 2. The change is durable and specific — belief in an ultimate reality, not a vague warm spirituality — which is what an encounter, rather than a mood, would produce.
 3. The converts' own explanations are the primary evidence, and they are strikingly unembarrassed: not "I felt something" but "I was wrong about what exists" — testimony in the plain form every other domain accepts as data.
 **Statistic:** In Davis et al. (2020), over half of pre-experience atheists in a 2,561-respondent survey no longer identified as atheist after a single DMT entity encounter.
@@ -681,7 +681,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 
 **Pole: Because the experience answers an existential need (`existential-need`)**
 1. The converts are disproportionately people in crisis — addicted, dying, grieving — and a mind in extremis adopts the interpretation that lets it live. The belief is a raft, and rafts are judged by floating.
-2. This reading honors the change without adjudicating it: the belief is real *as a turning*, whatever its object.
+2. This reading honors the change without adjudicating it: the belief is real as a turning, whatever its object.
 3. Need alone explains the selection in the data: conversion clusters where life has cracked open — diagnosis, addiction, bereavement — and is rarer in the merely curious.
 **Statistic:** In Davis et al. (2018), among 515 5-MeO-DMT users with diagnoses, 79% reported improvement in PTSD symptoms and 77% in depression — the population converting is a population in pain.
 **What would move this position:** Equal conversion rates among comfortable, curious, crisis-free travelers would detach belief from need.
@@ -692,7 +692,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 
 **Pole: The molecule (`the-molecule`)**
 1. The pharmacology is specific — receptor binding, network disintegration, a window of plasticity — and dose-response relationships in trials behave the way drug effects behave.
-2. If the molecule is the medicine, the treatment can be standardized, blinded, and delivered at scale. The experience is the drug's *route*, not its essence.
+2. If the molecule is the medicine, the treatment can be standardized, blinded, and delivered at scale. The experience is the drug's route, not its essence.
 3. Advocates of the molecule also own the field's most under-discussed fact: the antidepressant signal appears within a day, long before any narrative integration could plausibly reorganize a life — timing is pharmacology's fingerprint.
 **Statistic:** In Goodwin et al. (2022), response at week 3 was 37% in the high-dose arm against 18% in the control arm of 233 patients — a dose-graded drug effect.
 **What would move this position:** A non-hallucinogenic analogue with the same receptor profile producing the same clinical outcomes would prove the molecule sufficient — and a failure of such analogues would prove it isn't.
@@ -701,8 +701,8 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 1. Across trials, the depth of mystical-type experience predicts the outcome better than the dose does — the medicine is what happens to the person, not what circulates in them.
 2. Patients themselves locate the cure in specific moments — the dissolution, the encounter, the forgiveness — and their testimony converges across substances with different chemistries.
 3. Within-trial analyses keep returning the same verdict: mystical-experience scores mediate outcome more strongly than dose group — the trialists' own statistics state the experience's claim.
-**Statistic:** In Griffiths et al. (2016), improvements were attributed by participants to the high-dose *experience*, with over 80% endorsing increased well-being and life satisfaction at six months.
-**What would move this position:** Equal outcomes under anaesthesia — the molecule delivered with the experience pharmacologically erased — would end the experience claim.
+**Statistic:** In Griffiths et al. (2016), improvements were attributed by participants to the high-dose experience, with over 80% endorsing increased well-being and life satisfaction at six months.
+**What would move this position:** Equal outcomes under anesthesia — the molecule delivered with the experience pharmacologically erased — would end the experience claim.
 
 **Pole: The integration (`the-integration`)**
 1. The trip proposes. The life disposes: outcomes track what happens in the weeks after — therapy, practice, changed habits — and the unintegrated trip fades like an unreviewed lesson.
@@ -716,7 +716,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **Pole: A genuine interruption — the reset is real (`genuine-interruption`)**
 1. The core report replicates across decades and continents: withdrawal that should take a week of agony is drastically reduced within days, and craving stays quiet for a window long enough to build a life in.
 2. No conventional treatment produces this testimony profile. Dismissing it wholesale because the trials are imperfect wastes the strongest lead addiction medicine has been offered in years.
-3. The interruption's shape is itself evidence: patients describe the compulsion *absent*, not resisted — a qualitative report no placebo detox produces, and one that animal self-administration studies echo.
+3. The interruption's shape is itself evidence: patients describe the compulsion absent, not resisted — a qualitative report no placebo detox produces, and one that animal self-administration studies echo.
 **Statistic:** In Davis et al. (2017), 80% of 88 respondents reported opioid withdrawal eliminated or drastically reduced after ibogaine; in Brown & Alper (2018), withdrawal scores in 30 patients fell from 31.0 to 14.0 within about 76 hours, with 50% reporting no opioid use in the following month.
 **What would move this position:** A properly powered randomized trial showing ibogaine no better than standard detox on withdrawal or abstinence would end the claim on evidence rather than on caution.
 
@@ -724,15 +724,15 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 1. The entire efficacy literature is observational — self-selected patients, unregulated clinics, no controls — the exact profile of every addiction "cure" that ever disappointed.
 2. The substance stops hearts: it prolongs the QT interval, and people have died in treatment, including inside the very cohorts quoted for efficacy. A medicine whose trial reports include a body count has a burden no testimony discharges.
 3. The promise is sold, not just believed: unregulated clinics charge the desperate five figures for a treatment whose deaths are documented in forensic journals — the objection is as much to the market as to the molecule.
-**Statistic:** Alper, Stajić & Gill (2012, *Journal of Forensic Sciences*) documented 19 fatalities temporally associated with ibogaine ingestion between 1990 and 2008; a later count reached 33 publicly reported deaths by 2018 (Corkery 2018, summarized in Cherian et al. 2024). In Noller et al. (2018), one of 14 followed patients died during the treatment period.
+**Statistic:** Alper, Stajić & Gill (2012, Journal of Forensic Sciences) documented 19 fatalities temporally associated with ibogaine ingestion between 1990 and 2008; a later count reached 33 publicly reported deaths by 2018 (Corkery 2018, summarized in Cherian et al. 2024). In Noller et al. (2018), one of 14 followed patients died during the treatment period.
 **What would move this position:** A controlled trial with cardiac screening showing mortality no worse than standard care, plus real abstinence effects, would convert the promise from dangerous to merely difficult.
 
 **Pole: A window, not a cure (`a-window`)**
 1. Even its strongest advocates' data show decay: half abstinent at a month becomes a quarter at a year. Ibogaine opens a door. It does not walk anyone through the rest of their life.
 2. Framed as a window, the ethics clarify: the question becomes what support must surround the opening, and who is being sold a cure instead.
-3. The window framing is the one position both the clinics and the critics can sign: it converts a war over essence into a question about what the window is *for* — and who is helped through it.
+3. The window framing is the one position both the clinics and the critics can sign: it converts a war over essence into a question about what the window is for — and who is helped through it.
 **Statistic:** In Brown & Alper (2018), 50% of patients reported no opioid use in the month after treatment, falling to 23% at twelve months.
-**What would move this position:** Long-term data showing the window's gains persist *without* aftercare would upgrade it toward cure; data showing aftercare alone matches it would downgrade it toward ritual.
+**What would move this position:** Long-term data showing the window's gains persist without aftercare would upgrade it toward cure; data showing aftercare alone matches it would downgrade it toward ritual.
 
 ### xtr0028 — Psilocybin for depression: breakthrough or hype cycle? (Healing)
 
@@ -740,7 +740,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 1. A single supported session producing response in treatment-resistant patients — people the entire existing pharmacopoeia failed — within a week, is not an incremental result. It is a new shape of result.
 2. The ayahuasca trial tells the same story in another tradition's medicine: rapid, large effects where slow, small ones were the standard.
 3. Regulators have begun voting the same way: breakthrough-therapy designations are not awarded for hype, and psilocybin has received them from agencies professionally committed to skepticism.
-**Statistic:** In Palhano-Fontes et al. (2019, *Psychological Medicine*), a randomized placebo-controlled trial of ayahuasca in 29 treatment-resistant patients found day-7 response rates of 64% versus 27% on placebo. In Goodwin et al. (2022), psilocybin's week-3 response was 37% versus 18%.
+**Statistic:** In Palhano-Fontes et al. (2019, Psychological Medicine), a randomized placebo-controlled trial of ayahuasca in 29 treatment-resistant patients found day-7 response rates of 64% versus 27% on placebo. In Goodwin et al. (2022), psilocybin's week-3 response was 37% versus 18%.
 **What would move this position:** Large trials failing to separate from active placebo, or effects evaporating by twelve weeks across the board, would reclassify the breakthrough as a promising start that stalled.
 
 **Pole: Hype cycle (`hype-cycle`)**
@@ -770,7 +770,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 1. The largest controlled test let citizens blind themselves — and microdose and placebo improved identically on every psychological outcome. Expectation explained what pharmacology was credited for.
 2. Reading the result as placebo is not an insult: it locates the real effect in ritual, attention, and hope, which are themselves worth studying honestly.
 3. The null result is itself a positive finding about expectation — the largest such demonstration in the psychedelic literature — and deserves citation as knowledge, not embarrassment.
-**Statistic:** In Szigeti et al. (2021, *eLife*), a self-blinding citizen-science trial with 191 completers found all psychological outcomes improved in both groups with no significant between-group differences between microdose and placebo.
+**Statistic:** In Szigeti et al. (2021, eLife), a self-blinding citizen-science trial with 191 completers found all psychological outcomes improved in both groups with no significant between-group differences between microdose and placebo.
 **What would move this position:** A blinded trial — laboratory-grade — showing a specific outcome separating microdose from placebo would reopen the pharmacological case.
 
 **Pole: Ritual — the practice is the active ingredient (`microdosing-ritual`)**
@@ -788,7 +788,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 1. On structured expert assessment across mortality, dependence, injury, and social harm, the classic psychedelics sit at the bottom of the table — below alcohol by an order of magnitude — and decades of population data have not produced the epidemic of harm the scheduling implies.
 2. Classic psychedelics are non-addictive by mechanism and testimony: no craving economy forms around a drug that confronts its user.
 3. The physiological record backs the table: classic psychedelics have no established lethal dose in ordinary use and no organ-toxicity profile — their risks are behavioral and psychiatric, which is a categorically smaller claim on the morgue.
-**Statistic:** Nutt, King & Phillips (2010, *The Lancet*) scored overall harm at 72 for alcohol, 55 for heroin, 54 for crack cocaine — against 7 for LSD and 5 for psilocybin mushrooms. In Davis et al. (2018), only 8% of 5-MeO-DMT users reported drug craving afterward.
+**Statistic:** Nutt, King & Phillips (2010, The Lancet) scored overall harm at 72 for alcohol, 55 for heroin, 54 for crack cocaine — against 7 for LSD and 5 for psilocybin mushrooms. In Davis et al. (2018), only 8% of 5-MeO-DMT users reported drug craving afterward.
 **What would move this position:** Population data showing psychedelic-attributable mortality or dependence at rates the rankings missed would force a re-scoring.
 
 **Pole: Danger is not a property of molecules alone (`danger-is-contextual`)**
@@ -811,7 +811,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 1. In the largest population analyses, lifetime psychedelic use is not associated with increased rates of psychosis or other mental-health problems — several associations run the other way — across tens of thousands of users.
 2. If classic psychedelics triggered psychosis at meaningful rates in the general population, a signal this size could not hide in data this large.
 3. The acquittal is corroborated from the other direction: countries and eras with high population use do not show corresponding elevations in psychosis incidence in their health statistics.
-**Statistic:** Krebs & Johansen (2013, *PLoS ONE*) analyzed 130,152 NSDUH respondents, including 21,967 lifetime psychedelic users, and found no significant association between lifetime psychedelic use and increased rates of mental-health problems.
+**Statistic:** Krebs & Johansen (2013, PLoS ONE) analyzed 130,152 NSDUH respondents, including 21,967 lifetime psychedelic users, and found no significant association between lifetime psychedelic use and increased rates of mental-health problems.
 **What would move this position:** Registry studies with diagnosis-level data showing elevated psychosis incidence in users after controlling for prior risk would overturn the acquittal.
 
 **Pole: Individual catastrophe is real — averages are not people (`individual-catastrophe`)**
@@ -822,7 +822,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **What would move this position:** Prospective data showing post-trip psychosis occurs only where it was already imminently developing — the trip as witness, never as trigger — would soften catastrophe into coincidence of timing.
 
 **Pole: The risk is real, concentrated, and manageable (`concentrated-manageable`)**
-1. Both bodies of data are right about what they measure: the population signal is null *because* the risk is concentrated in a small, partly identifiable group — which is the profile of a screenable risk, not an argument for either blanket permission or blanket ban.
+1. Both bodies of data are right about what they measure: the population signal is null because the risk is concentrated in a small, partly identifiable group — which is the profile of a screenable risk, not an argument for either blanket permission or blanket ban.
 2. The policy that fits the evidence is the clinic's: exclude the predisposed, prepare the rest, and stop asking population averages to do a clinician's job.
 3. Screening protocols already implement exactly this: family-history exclusions in every modern trial are concentration logic written into eligibility criteria.
 **Statistic:** Krebs & Johansen (2013) found no population-level increase across 130,152 respondents, while Carbonaro et al. (2016) documented 3 cases of enduring psychotic symptoms among 1,993 respondents — the two findings are compatible only under the concentration reading.
@@ -833,8 +833,8 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **Pole: A real and under-recognized injury (`real-injury`)**
 1. People live with visual snow, trailing images, and halos for years after use, are routinely disbelieved or misdiagnosed, and organize online because medicine had no door for them — the condition's obscurity is part of the injury.
 2. Survey estimates of lingering perceptual symptoms are not trivial, and "rare" is a word used by people who have not had to read through static.
-3. The injury's cruellest feature is its banality: not madness, but static — a visual field that never clears, reported by people whose lives are otherwise intact and whose symptom sounds too small to insure and too constant to ignore.
-**Statistic:** In Baggott et al. (2011, *Drug and Alcohol Dependence*), 4.2% of 2,455 screened hallucinogen users (104 respondents) reported HPPD-like symptoms serious enough that they considered seeking professional help.
+3. The injury's cruelest feature is its banality: not madness, but static — a visual field that never clears, reported by people whose lives are otherwise intact and whose symptom sounds too small to insure and too constant to ignore.
+**Statistic:** In Baggott et al. (2011, Drug and Alcohol Dependence), 4.2% of 2,455 screened hallucinogen users (104 respondents) reported HPPD-like symptoms serious enough that they considered seeking professional help.
 **What would move this position:** Rigorous epidemiology showing persistent, distressing cases are orders of magnitude rarer than the surveys suggest — and that most reports resolve untreated — would shrink the injury to a footnote.
 
 **Pole: Real but rare, and inflated by its own literature (`rare-and-inflated`)**
@@ -896,7 +896,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 
 **Pole: Living traditions own their sacraments — use without reciprocity is theft (`traditions-own`)**
 1. Iboga is not a molecule that happens to grow in Gabon. It is the center of Bwiti religious life, and the global appetite for ibogaine now strains the plant and the priesthood that kept it — extraction without reciprocity repeats the oldest pattern in the colonial catalogue.
-2. The ayahuasca churches and Amazonian peoples are living communities, not flavouring for Western self-development. Their consent and benefit are moral facts, not branding questions.
+2. The ayahuasca churches and Amazonian peoples are living communities, not flavoring for Western self-development. Their consent and benefit are moral facts, not branding questions.
 3. The plant itself is entering the argument: wild iboga is under pressure from global demand, and a sacrament harvested to scarcity by outsiders is not a metaphor for extraction — it is the thing itself.
 **Statistic:** No reliable statistic found.
 **What would move this position:** A demonstrated model in which global use funds, protects, and defers to the source traditions — benefit-sharing the communities themselves ratify — would convert theft into exchange.
@@ -927,14 +927,14 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **Pole: The lab — knowledge is what survives the blind (`lab-knows`)**
 1. Tradition preserves error as faithfully as truth — every lineage also carried claims that dissolved on contact with measurement — and only the controlled test sorts the inheritance.
 2. The lab's knowledge is cumulative and correctable in public. The jungle's is neither, which is why the lab found the cardiac risk the clinics missed.
-3. The lab's claim is not that tradition knows nothing, but that it cannot *grade* what it knows — and a body of knowledge that cannot rank its own claims will carry its errors at the same authority as its insights.
+3. The lab's claim is not that tradition knows nothing, but that it cannot grade what it knows — and a body of knowledge that cannot rank its own claims will carry its errors at the same authority as its insights.
 **Statistic:** The ibogaine fatality mechanism — QT prolongation via hERG channel blockade — was established in the laboratory literature (Koenig & Hilber, 2015), not by the traditions or the clinics that administered it. The deaths it explains reached 19 documented cases by 2012 (Alper, Stajić & Gill, 2012) and 33 known cases by 2018 (Corkery, 2018).
 **What would move this position:** A major traditional claim — specific, surprising, and confirmed by the lab after dismissal — would demonstrate a knowledge channel the blind cannot audit.
 
 **Pole: Different knowledge — the question is a category error (`different-knowledge`)**
 1. The lab knows what the substance does to a population. The jungle knows what the experience means to a person. These are different objects, and ranking them is like ranking a map against a poem about the same country.
 2. The mature field emerging now — trials with ceremonial intelligence, traditions adopting cardiac screening — is the two knowledges correcting each other's characteristic blindness.
-3. The category-error pole warns both sides against the same theft: the lab annexing meaning with a scanner, the jungle annexing safety with a lineage — each is a way of not listening.
+3. The category-error position warns both sides against the same theft: the lab annexing meaning with a scanner, the jungle annexing safety with a lineage — each is a way of not listening.
 **Statistic:** No reliable statistic found.
 **What would move this position:** One side fully absorbing the other's domain — the lab predicting meaning, or the tradition predicting dose-response — would collapse the distinction.
 
@@ -960,7 +960,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 1. The mature liberties all have this shape: protected at the core — the adult, the private, the sacramental — regulable at the edges of commerce, vulnerability, and public safety.
 2. The actual law is visibly drifting this way: sacramental exemptions, decriminalized cities, licensed therapy — the right being built piecemeal, as rights usually are.
 3. Limited liberty is also the only account that describes the world as it is: every jurisdiction now liberalizing is building exactly this shape — protected cores, regulated edges — whatever its rhetoric.
-**Statistic:** In *Gonzales v. O Centro* (2006), the US Supreme Court ruled 8–0 (Justice Alito not participating) to protect a small ayahuasca church's sacramental use against federal prohibition — the core of the right, recognized at its sacramental edge.
+**Statistic:** In Gonzales v. O Centro (2006), the US Supreme Court ruled 8–0 (Justice Alito not participating) to protect a small ayahuasca church's sacramental use against federal prohibition — the core of the right, recognized at its sacramental edge.
 **What would move this position:** Either neighbor winning outright — a general right declared, or the exemptions repealed and prohibition reaffirmed as fully legitimate — would close the middle.
 
 ### xtr0038 — Why is alcohol legal and DMT not? (Permission)
@@ -973,7 +973,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **What would move this position:** A principled harm-based account that reproduces the current schedule — showing the inversion is an artifact of the scoring — would acquit the law of the politics charge.
 
 **Pole: The difference is real — familiarity, dose discipline, and social embedding (`difference-is-real`)**
-1. Alcohol's harms are the harms of a *known* drug: titratable, short-acting, socially scripted over millennia — while a DMT experience abolishes the user's competence entirely, which is a different regulatory problem than toxicity.
+1. Alcohol's harms are the harms of a known drug: titratable, short-acting, socially scripted over millennia — while a DMT experience abolishes the user's competence entirely, which is a different regulatory problem than toxicity.
 2. Legal status tracks manageability as much as harm: societies legalize what their institutions know how to hold.
 3. Holders concede the harm table and change the subject deliberately: the question before a legislature is not "which molecule is worse?" but "which regime can our institutions actually run?" — and familiarity is a real institutional asset.
 **Statistic:** No reliable statistic found.
@@ -983,7 +983,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 1. Every year the gap between the harm table and the statute book is republished to a wider audience, and legal regimes built on a known inversion live on borrowed time.
 2. The sacramental and medical carve-outs are the cracks spreading: each exception concedes the principle that the prohibition is not about the molecule.
 3. The instability is generational as well as legal: each cohort arrives having read the harm table in school, and a law that every new generation of citizens regards as an error must be re-legitimated forever or fall.
-**Statistic:** The US Supreme Court's unanimous 8–0 *O Centro* ruling (2006) and subsequent municipal decriminalizations mark the asymmetry already yielding at its edges.
+**Statistic:** The US Supreme Court's unanimous 8–0 O Centro ruling (2006) and subsequent municipal decriminalizations mark the asymmetry already yielding at its edges.
 **What would move this position:** A generation of stable, scandal-free prohibition — no carve-outs, no drift — would show the asymmetry can, in fact, simply persist.
 
 ### xtr0039 — The sacrament exception (Permission)
@@ -991,7 +991,7 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 **Pole: The exception proves a principle — sincere religious use is protected (`exception-is-principle`)**
 1. When the state was forced to argue its case against a small, disciplined ayahuasca church, it lost unanimously: the prohibition could not survive strict scrutiny against sincere religious exercise, which means the ban's legitimacy is narrower than its text.
 2. The Native American Church's peyote exemption has operated for decades without the predicted harms — a running natural experiment in sacramental legalization.
-3. The exception's defenders add that it has already survived the state's best argument: in *O Centro* the government was required to prove a compelling interest as applied to one small church — and lost, unanimously, on evidence rather than sentiment.
+3. The exception's defenders add that it has already survived the state's best argument: in O Centro the government was required to prove a compelling interest as applied to one small church — and lost, unanimously, on evidence rather than sentiment.
 **Statistic:** Halpern & Pope (2003) noted no HPPD cases among 500 Native American Church members with at least 100 peyote occasions each — decades of exempt sacramental use without the signature injury appearing.
 **What would move this position:** Documented serious harms emerging from the exempt churches at rates the prohibition prevents elsewhere would justify narrowing the exception.
 
@@ -1015,18 +1015,18 @@ Scale: 12 categories, 40 topics, 111 poles. Most topics carry three poles (a cla
 1. The evidence, where it is strong, is clinical: screened patients, prepared sessions, measured outcomes — the medical frame is the one the data actually supports, and it protects the vulnerable by the same gatekeeping that makes the trials work.
 2. Medicalization is also the politically passable door: it converts a culture war into a licensing question, and has already carried psilocybin to the edge of approval in several jurisdictions.
 3. Medicalization's honest cost is named by its own holders: it will license the experience for the diagnosed and leave the seeker, the dying-but-undiagnosed, and the traditions outside the gate — a defensible triage, and a triage all the same.
-**Statistic:** Goodwin et al. (2022) — a 233-patient phase 2b trial in the *New England Journal of Medicine* — is the medical pathway's proof of concept: real effects, inside medicine's own evidentiary rules.
+**Statistic:** Goodwin et al. (2022) — a 233-patient phase 2b trial in the New England Journal of Medicine — is the medical pathway's proof of concept: real effects, inside medicine's own evidentiary rules.
 **What would move this position:** Evidence that medical gatekeeping excludes most of the people who benefit — the dying without diagnoses, the traditions without licenses — at a scale that makes the gate the harm.
 
 **Pole: Decriminalize (`decriminalize`)**
-1. Whatever the final regime, arresting and imprisoning users is a harm out of all proportion to the offense the harm table describes — decriminalization is the floor of decency, compatible with every other pole's ceiling.
+1. Whatever the final regime, arresting and imprisoning users is a harm out of all proportion to the offense the harm table describes — decriminalization is the floor of decency, compatible with the ceiling of every other position.
 2. Decriminalization is the only reform with a track record long enough to read: jurisdictions that stopped arresting users did not see use explode.
 3. Decriminalization also has the prohibitionists' own evidence problem to cite: after decades of the strictest enforcement in the world, use stands at millions a year — the deterrent the arrests were buying is not visible in the numbers.
 **Statistic:** NSDUH 2023 estimated 8.8 million past-year US hallucinogen users — the population currently exposed to criminal penalty for conduct the harm rankings place below alcohol.
 **What would move this position:** A decriminalized jurisdiction showing clear, attributable deterioration — use, harm, public disorder — would give prohibition its missing natural experiment.
 
 **Pole: Legalize and regulate (`legalize`)**
-1. Every harm of the black market — unknown purity, no screening, no recourse, criminal records — is a prohibition product, and the regulated alternative is the only regime that can impose age gates, quality control, and honest labelling at once.
+1. Every harm of the black market — unknown purity, no screening, no recourse, criminal records — is a prohibition product, and the regulated alternative is the only regime that can impose age gates, quality control, and honest labeling at once.
 2. Adults are permitted the most harmful drug on the table in every shop in the country. The liberty and the consistency arguments converge on the same door.
 3. Legalization's holders close with the consistency challenge their opponents must answer in every session of this topic: name the principle that permits the 72 and forbids the 5, in words a citizen can repeat without embarrassment.
 **Statistic:** Nutt, King & Phillips (2010) scored alcohol — legal, regulated, taxed — at 72 for overall harm, against 7 for LSD and 5 for psilocybin mushrooms under prohibition.
@@ -1055,7 +1055,7 @@ The ethnobotanist-lecturer archetype: hyperspace is a place, the elves are its i
 **Receptive to:** traveler testimony in bulk, traditional cosmologies that corroborate the realist reading, and any experiment that lets entities demonstrate knowledge. **Closed to:** reduction of the encounter to brain noise, and to every gatekeeper — clinical, traditional, or legal — standing between adults and the experience (xtr0037, xtr0040).
 
 ### The Skeptical Neuroscientist — `trip-archetype-skeptical-neuroscientist.svg`
-The cognitive neuroscientist for whom the trip is the brain's most interesting malfunction. Not a debunker of the *experience* — its data are real — but of every inference drawn from it: entities are social circuitry, certainty is a tag, eternity is a stopped clock.
+The cognitive neuroscientist for whom the trip is the brain's most interesting malfunction. Not a debunker of the experience — its data are real — but of every inference drawn from it: entities are social circuitry, certainty is a tag, eternity is a stopped clock.
 **Signature stances:** xtr0001 nothing-remains; xtr0005 brain-generated, strongly; xtr0006 shared-brain; xtr0009 certifies-nothing; xtr0013 noetic-symptom; xtr0017 neural-correlates; xtr0019 symptom-of-clock; xtr0029 microdosing-placebo.
 **Why these stances:** her discipline's instruments keep finding mechanism where travelers find metaphysics — social circuitry generating persons (xtr0005), a certainty tag detachable from truth (xtr0013), a stopped clock reporting eternity (xtr0019) — so she grants the experience's data and contests every inference drawn from it.
 **Receptive to:** any controlled result her models cannot absorb, above all veridical information transfer under blinded conditions. **Closed to:** arguments from felt certainty, and to clinical enthusiasm that quotes small, unblinded trials at headline strength (xtr0028).
