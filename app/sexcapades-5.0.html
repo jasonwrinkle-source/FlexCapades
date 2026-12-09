@@ -6,9 +6,9 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="The Sexcapades hypermap: rate 400+ kinks across 18 categories on the visual map or in the Hot list, compare profiles with a partner, and generate stories and story guides." name="description"/>
 <meta content="dark" name="color-scheme"/>
-<meta content="2026-12-09_1218" name="sexcapades-build"/>
-<meta content="release-5.0-1209-1218" name="sexcapades-build-tag"/>
-<!-- BUILD-MANIFEST {"build": "2026-12-09_1218", "version": "5.0", "channel": "release"} -->
+<meta content="2026-12-09_1339" name="sexcapades-build"/>
+<meta content="release-5.0-1209-1339" name="sexcapades-build-tag"/>
+<!-- BUILD-MANIFEST {"build": "2026-12-09_1339", "version": "5.0", "channel": "release"} -->
 <link href="/hosted/favicon.ico" rel="icon"/>
 <title>Sex.Capades.IO</title>
 <script src="js/skin-catalog.js"></script>
@@ -336,7 +336,7 @@
 <label class="outline-show-rated" for="outlineShowOnDeck">
 <input aria-describedby="outlineShowOnDeckTip" id="outlineShowOnDeck" type="checkbox"/>
 <span>Show On Deck</span>
-<span class="outline-show-rated-tip" id="outlineShowOnDeckTip" role="tooltip">Topics from imports that still need full ratings: broad branch matches, topics with only a mark or flag, topics rated in one direction only, coarse import values, and unreviewed test ratings. Items you finish stay visible until their heading is collapsed and reopened, or the list is closed. Topics with a hard limit are never listed.</span>
+<span class="outline-show-rated-tip" id="outlineShowOnDeckTip" role="tooltip">Topics from imports that still need full ratings: broad branch matches, topics with only a mark or flag, topics rated in one direction only, coarse import values, and unreviewed test ratings. After a talk about the map, it also lists the ratings the talk predicted (confirm them) and the topics the talk mentioned that are not yet rated. Items you finish stay visible until their heading is collapsed and reopened, or the list is closed. Topics with a hard limit are never listed.</span>
 </label>
 <div aria-label="Phase progress with topic-count and estimated-time milestones" class="outline-progress">
 <div class="outline-progress-track" role="progressbar">
@@ -807,6 +807,13 @@
 </div>
 </section>
 <div class="guide-panel" id="negotiationPanel"></div>
+<div id="setterResponsePasteWrap" hidden style="margin-top: 12px;">
+  <label for="setterResponsePaste" style="font-size: 12px; color: #cbd5e1;">Paste back the AI's response (optional)</label>
+  <textarea id="setterResponsePaste" rows="4" placeholder="If you used another AI to generate the discussion from this prompt, paste its reply here — the talk plus its predicted ratings." style="width: 100%; box-sizing: border-box; padding: 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-size: 13px; line-height: 1.5; resize: vertical; margin-top: 4px;"></textarea>
+  <p style="font-size: 11px; color: #94a3b8; margin: 4px 0 0 0;">Paste the AI's reply to see its predicted ratings as suggestions. Nothing is recorded until you confirm each one.</p>
+  <p id="setterRatingStatus" style="font-size: 12px; color: #a5f3fc; margin: 6px 0 0 0;"></p>
+  <div id="setterRatingSuggestions" hidden></div>
+</div>
 <p class="negotiation-ai-note" id="setterAiNote"><strong>How this differs from Scribe:</strong> this workspace puts limits, stop signals, and aftercare into a binding negotiation checklist first. Its story-guide source is inspiration only; the checklist always controls the generated plan.</p>
 </div>
 </section>
@@ -1028,6 +1035,8 @@
   <label for="scribeIllustrationPaste" style="font-size: 12px; color: #cbd5e1;">Paste back an illustration from an external AI (optional)</label>
   <textarea id="scribeIllustrationPaste" rows="4" placeholder="If you used another AI to generate the talk from this prompt, paste it here so the Steward can discuss it." style="width: 100%; box-sizing: border-box; padding: 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-size: 13px; line-height: 1.5; resize: vertical; margin-top: 4px;"></textarea>
   <p style="font-size: 11px; color: #94a3b8; margin: 4px 0 0 0;">The Steward will introduce and summarize it for anyone who has not read it. It is carried only while it still illustrates the current prompt — if the prompt changes, paste the illustration again.</p>
+  <p id="scribeRatingStatus" style="font-size: 12px; color: #a5f3fc; margin: 6px 0 0 0;"></p>
+  <div id="scribeRatingSuggestions" hidden></div>
 </div>
 <div class="scene-brief-meta" id="sceneBriefMeta"></div>
 <details class="scene-phase"><summary><h4 id="sceneNegotiationTitle">Story ingredients</h4></summary><ul id="sceneNegotiation"></ul></details>
@@ -1065,8 +1074,8 @@
 <h2 id="appAboutTitle">About Sex.Capades.IO</h2>
 <div class="app-about-header-meta">
 <div class="app-about-version-cluster">
-<span class="app-about-version">Version 5.0 · Build 2026-12-09_1218</span>
-<span class="app-about-version app-about-buildtag">release-5.0-1209-1218</span>
+<span class="app-about-version">Version 5.0 · Build 2026-12-09_1339</span>
+<span class="app-about-version app-about-buildtag">release-5.0-1209-1339</span>
 <label class="remember-profile-label"><input id="rememberProfileCheckbox2x" type="checkbox"/><span>Remember this tab's profiles on this device</span></label>
 <button class="flush-profiles-btn" id="flushProfilesBtn2x" title="Clear all saved profiles from this device" type="button">Flush profiles</button>
 </div>

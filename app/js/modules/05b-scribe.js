@@ -1008,6 +1008,18 @@
             var movements = {};
             if (raw.movements) Object.keys(raw.movements).forEach(function (k) { movements[k] = filter(raw.movements[k]); });
             var est = filter(raw.established), cur = filter(raw.curious);
+            // First Ladder order (owner ruling 2026-12-09): the talk
+            // walks the Guided Ladder — most revealing questions
+            // first — with settled questions moved after the live
+            // ones (they are pre-filled, not opened with). The
+            // helper is in core (05b3); without it, keep the
+            // engine's order.
+            if (window.SX && typeof window.SX.sxMapTalkOrderItems === "function") {
+                try {
+                    est = window.SX.sxMapTalkOrderItems(est);
+                    cur = window.SX.sxMapTalkOrderItems(cur);
+                } catch (e) {}
+            }
             var rawCount = (raw.established || []).length + (raw.curious || []).length;
             return {
                 mode: raw.mode || (ids.length < 2 ? "single" : ids.length === 2 ? "pair" : "group"),
@@ -1182,10 +1194,54 @@
                 "CLOSING — END WITH AN OPEN QUESTION",
                 "Close the narration with a question worth carrying away — one of the big questions this map raises that no recorded position settles. Then invite the listener plainly: write down the topics this talk opened up, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map."
             ].join("\n"));
+            // Rating driver (owner ruling 2026-12-09): the talk walks
+            // First Ladder order (the topics below are already in it,
+            // live questions first; settled ones are pre-filled, not
+            // opened with) and the AI returns the talk plus predicted
+            // ratings in one block. The known positions are what this
+            // person has already said — the inference material. The
+            // next round is deeper because confirmed ratings land in
+            // the same store this block reads.
+            //
+            // The instruction lists cover the WHOLE selection, not
+            // just the topics the match surfaces as established or
+            // curious: legality is the owner's example — rank 0 in
+            // the ladder, yet in neither list (the match only
+            // surfaces topics where the voices hold a strong or mild
+            // stance). The topics the match does not surface are
+            // listed below as further questions, so the AI sees every
+            // question it is asked to rate.
+            try {
+                var allIds = (ctx.topicIds || []).slice();
+                var knownBlock = (window.SX && typeof window.SX.sxMapTalkKnownPositionsBlock === "function") ? window.SX.sxMapTalkKnownPositionsBlock(allIds) : "";
+                if (knownBlock) parts.push(knownBlock);
+                if (window.SX && typeof window.SX.sxPredictedRatingsInstruction === "function") parts.push(window.SX.sxPredictedRatingsInstruction(allIds));
+                if (window.SX && typeof window.SX.sxPredictedReasonsInstruction === "function") parts.push(window.SX.sxPredictedReasonsInstruction(allIds));
+                var coveredIds = {};
+                matchData.established.concat(matchData.curious).forEach(function (x) { if (x && x.id) coveredIds[x.id] = true; });
+                var restIds = allIds.filter(function (id) { return !coveredIds[id]; });
+                if (restIds.length && window.SX && typeof window.SX.sxMapTalkTopics === "function" && typeof sxEncounterTopicText === "function") {
+                    var restTopics = window.SX.sxMapTalkTopics().filter(function (t) { return t && restIds.indexOf(t.id) >= 0; });
+                    if (window.SX && typeof window.SX.sxMapTalkOrderItems === "function") {
+                        try { restTopics = window.SX.sxMapTalkOrderItems(restTopics); } catch (e) {}
+                    }
+                    if (restTopics.length) {
+                        parts.push(["FURTHER QUESTIONS — the rest of this map, in First Ladder order. The voices hold no strong or mild stance on these, so there is no recorded position to discuss — but they are questions the map raises, and the listener is asked to rate them.", ...restTopics.map(function (t) { return sxEncounterTopicText(t, ids); })].join("\n\n"));
+                    }
+                }
+            } catch (_) {}
+            parts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is pre-filled in the predicted ratings, never opened with.");
             if (window.SX.SX_INDABA_COPY && window.SX.SX_INDABA_COPY.nonflat) parts.push(window.SX.SX_INDABA_COPY.nonflat);
             var finalPrompt = parts.filter(Boolean).join("\n\n");
             scribePromptCache = finalPrompt;
             e.byId("scenePromptText") && (e.byId("scenePromptText").value = scribePromptCache);
+            // A new prompt voids any suggestions pasted for the old
+            // one: clear them (the person pastes again for this
+            // prompt). Same freshness rule as the illustration.
+            var scribeSugg = e.byId("scribeRatingSuggestions");
+            if (scribeSugg) { scribeSugg.replaceChildren(); scribeSugg.hidden = true; }
+            var scribeRStatus = e.byId("scribeRatingStatus");
+            if (scribeRStatus) scribeRStatus.textContent = "";
             if (avail) avail.textContent = matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "cross").toLowerCase() + "), from the map's archetypes.";
             e.byId("sceneDownloadStatus") && (e.byId("sceneDownloadStatus").textContent = "");
             e.byId("copyScenePrompt") && (e.byId("copyScenePrompt").textContent = "Copy");
