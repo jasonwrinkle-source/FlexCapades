@@ -445,6 +445,16 @@
   (function bootSkin() {
     var boot = bootSkinTarget;
 
+    /* W1A-8 (Mo9, RULED 2026-12-09): the 18+ gate follows the Sexcapades
+       skin on DIRECT entry too — the inline head script gates only on
+       sex hosts, and in-app switches gate in loadSkin, but a direct
+       /hosted/app.html (or deep link) on any other host booted
+       Sexcapades ungated. Non-Sex boots pass straight through. */
+    if (boot === "sexcapades" && !hasGatePass()) {
+      redirectToGateForSkin("sexcapades");
+      return;
+    }
+
     /* Immediately fetch skin JSON across network in parallel with data-bootstrap stream loading. */
     var url = SKIN_DIR + boot + ".json";
     var fetchPromise = cache[boot]

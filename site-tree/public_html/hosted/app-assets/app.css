@@ -2443,6 +2443,13 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 
 
 
+/* W1B-5 (M4): at overview zoom the leaf labels render as ~3px noise — hide
+   them until the user zooms close enough to read (scale 0.01 ≈ 9px leaf
+   text). visibility (not display) keeps getBBox / fit math unchanged, and
+   the class is toggled live by the camera settle, so zooming in restores
+   full detail. Branch labels stay visible: they are the map's structure. */
+#mapSvg.sx-overview .map-label { visibility: hidden; }
+
 /* --- Component: 03-scene-sentinel-layout-editor.css --- */
 /* Scene Sentinel — GibberWear listener, live two-way view, aftercare (sentinel-1106-0321). */
 .gw-live{display:grid;grid-template-columns:1fr 1fr;gap:10px}

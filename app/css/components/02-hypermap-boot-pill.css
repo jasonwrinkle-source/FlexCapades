@@ -342,3 +342,10 @@
 @media(max-width:620px){#safetyDialog{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0}.safety-sections{grid-template-columns:1fr;padding:12px}.safety-pre-item{grid-template-columns:26px 1fr}.safety-pre-text{grid-column:2}}
 
 
+
+/* W1B-5 (M4): at overview zoom the leaf labels render as ~3px noise — hide
+   them until the user zooms close enough to read (scale 0.01 ≈ 9px leaf
+   text). visibility (not display) keeps getBBox / fit math unchanged, and
+   the class is toggled live by the camera settle, so zooming in restores
+   full detail. Branch labels stay visible: they are the map's structure. */
+#mapSvg.sx-overview .map-label { visibility: hidden; }
