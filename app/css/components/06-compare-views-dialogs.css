@@ -17,7 +17,7 @@
 .sx-match-rings{display:block;width:min(300px,70vw);height:auto;margin:0 auto}
 .sx-ring-topics{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.5}
 .sx-ring-listing{display:grid;gap:4px}
-.profile-tab-heat{position:absolute;z-index:3;left:50%;bottom:0;transform:translateX(-50%);display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:2px;height:14px;min-height:14px!important;margin-left:0;max-width:100%;overflow:visible;padding:0 2px;border:0;border-radius:5px;background:transparent;color:var(--muted);font-size:10px;font-weight:700;line-height:1;opacity:.75;touch-action:manipulation;white-space:nowrap}
+.profile-tab-heat{position:absolute;z-index:3;left:50%;bottom:0;transform:translateX(-50%);display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:2px;height:24px;min-height:24px!important;margin-left:0;max-width:100%;overflow:visible;padding:0 2px;border:0;border-radius:5px;background:transparent;color:var(--muted);font-size:10px;font-weight:700;line-height:1;opacity:.75;touch-action:manipulation;white-space:nowrap}
 .profile-tab-heat .sx-heat-zone{order:0;font-size:9px;line-height:1}
 .profile-tab-heat svg{width:10px;height:10px;flex:0 0 auto;display:block}
 .sx-heat-popover{display:grid;gap:8px;justify-items:stretch}
