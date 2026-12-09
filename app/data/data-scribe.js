@@ -658,8 +658,11 @@ sxSyncCounterpointField = function sxSyncCounterpointField(reset) {
                 };
             }
             const text = sxCounterpointCastText(ids.length ? ids : [ scribeLeadId ]);
-            if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = text;
-            if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = text;
+            // Zero profiles: the counterpoint text is empty, so say
+            // so plainly instead of blanking the cast line.
+            const castLine = text || "No profiles selected";
+            if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castLine;
+            if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castLine;
         }
         function sxScribeTargetInfo(target) {
             return sxScribeTargets[target] || sxScribeTargets.grok;
@@ -841,7 +844,15 @@ setterDetailsSection = function setterDetailsSection() {
 sxBuildScribePrompt = function sxBuildScribePrompt(precomputed) {
             scribePrivateScope = null;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
-            if (!vt[scribeLeadId]) return;
+            if (!vt[scribeLeadId]) {
+                // Zero profiles (owner ruling 2026-12-09): no map
+                // talk, no empty prompt. Say plainly that a profile
+                // is needed to generate from recorded positions.
+                if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "No profiles selected. Select a profile tab to generate from recorded positions.";
+                if (e.byId("scenePromptText")) e.byId("scenePromptText").value = "";
+                scribePromptCache = "";
+                return;
+            }
             const requestedCastIds = scribeCastIds.filter(e => vt[e]), castIds = requestedCastIds.length ? requestedCastIds : [ scribeLeadId ], isSingle = 1 === castIds.length;
             // Missing gender/orientation is handled neutrally downstream
             // (unspecified wording, neutral pronouns): it no longer
