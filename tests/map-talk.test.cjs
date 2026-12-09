@@ -147,6 +147,32 @@ assert.equal(SX.sxMapTalkReference.ratings["pol-democrat"]["xpo0001"].advocacy.i
 assert.equal(SX.sxMapTalkReference.names["pol-republican"], "Republican Party platform");
 assert.equal(SX.sxMapTalkHasContext(), true, "context exists after start");
 
+// 4b. Default selection (direct entry, owner ruling 2026-12-09):
+// the whole map — all topics, all archetype voices, Communion,
+// discussion plan (play guide on activity skins). No picker.
+const def = SX.sxMapTalkStartDefault();
+assert.ok(def, "the default selection starts on a map with voices");
+assert.deepEqual(h(def.topicIds), TOPIC_IDS, "all the skin's topics");
+assert.deepEqual(h(def.archetypeIds), ["pol-democrat", "masochist", "pol-republican", "sadist"], "all the map's archetype voices");
+assert.equal(def.operation, "cross");
+assert.equal(def.kind, "discussion", "a stance skin gets the discussion plan");
+// (Stub the profile selectors, as section 5 does — the bare
+// context fails closed to "profiles present".)
+coreCtx.sxScoringProfileIds = () => [];
+coreCtx.sxListLiveSelections = () => [];
+assert.equal(SX.sxZeroProfileActive(), true, "the default selection puts the talk in effect");
+coreCtx.window.SX.SX_ACTIVE_SKIN = "sexcapades";
+const defSex = SX.sxMapTalkStartDefault();
+assert.ok(defSex, "the default selection starts on an activity skin");
+assert.equal(defSex.kind, "play", "an activity skin gets the play guide");
+assert.equal(defSex.skinId, "sexcapades");
+coreCtx.window.SX.SX_ACTIVE_SKIN = "poliscapades";
+SX.sxMapTalkStartDefault();
+assert.equal(SX.sxMapTalkContext.skinId, "poliscapades", "a Polis default is restored for the sections below");
+// (Drop the stubs again — section 5 checks the bare context first.)
+delete coreCtx.sxScoringProfileIds;
+delete coreCtx.sxListLiveSelections;
+
 // 5. Zero-profile detection (reworked 2026-12-07): no active-view
 // machinery remains — the views key on "no profiles in play AND a
 // selection for the current skin". The removed functions are gone.

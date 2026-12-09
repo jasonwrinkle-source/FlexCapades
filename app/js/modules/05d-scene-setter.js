@@ -709,7 +709,7 @@
                     plan.budgeted ? "Scope: " + topics.length + " selected of " + ((plan.totalEstablished || 0) + (plan.totalCurious || 0)) + " eligible topics. Omitted topics are outside this talk." : "",
                     ...topics.map(function (t) { return sxEncounterTopicText(t, archetypeIds); }),
                     "Honor all recorded exclusions; do not name or introduce excluded topics.",
-                    "Close with a question worth carrying away. Preserve the required machine-readable timing and activity labels for Scene Sentinel; check-ins are progress checks on the talk, not welfare checks."
+                    "Close with a question worth carrying away — one of the big questions this map raises that no recorded position settles — and name the topics this talk leaves open, inviting the listener to write their own topics, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map. Preserve the required machine-readable timing and activity labels for Scene Sentinel; check-ins are progress checks on the talk, not welfare checks."
                 ].filter(Boolean).join("\n\n");
             }
             return [
@@ -725,7 +725,7 @@
                 ...topics.map(function (t) { return sxEncounterTopicText(t, archetypeIds); }),
                 sxGroundRulesBlock(mod),
                 "Honor all recorded exclusions; do not name or introduce excluded topics.",
-                "Close with a question worth carrying away. Preserve the required machine-readable timing and activity labels for Scene Sentinel; check-ins are progress checks on the talk, not welfare checks."
+                "Close with a question worth carrying away — one of the big questions this map raises that no recorded position settles — and name the topics this talk leaves open, inviting the listener to write their own topics, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map. Preserve the required machine-readable timing and activity labels for Scene Sentinel; check-ins are progress checks on the talk, not welfare checks."
             ].filter(Boolean).join("\n\n");
         }
         // Gap 4: the map-talk outline builder. Stores the composed

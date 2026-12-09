@@ -207,6 +207,28 @@
         return context;
     }
 
+    // Start the default zero-profile selection for direct entry
+    // (owner ruling 2026-12-09): the whole map — all the skin's
+    // topics, all the map's archetype voices, operation cross,
+    // discussion plan (play guide on activity skins, owner ruling).
+    // No picker: entering a scene view with no profiles opens
+    // straight onto the map with this selection already in effect.
+    // Returns the context, or null when the map has nothing to
+    // talk about (no topics, no voices, or no voice with ratings).
+    function sxMapTalkStartDefault() {
+        var skin = sxMapTalkSkin();
+        var topicIds = sxMapTalkTopics().map(function (t) { return t.id; });
+        var archetypeIds = sxMapTalkArchetypes().map(function (a) { return a.id; });
+        return sxMapTalkStart({
+            skinId: skin.id,
+            skinName: skin.name,
+            topicIds: topicIds,
+            archetypeIds: archetypeIds,
+            operation: "cross",
+            kind: skin.type === "activity" ? "play" : "discussion"
+        });
+    }
+
     // End the zero-profile selection: the context and the registry
     // both go. There is no mode to leave — this just clears the
     // selection (used when the user clears it, and by the tests).
@@ -226,5 +248,6 @@
     SX.sxZeroProfileSelected = sxZeroProfileSelected;
     SX.sxZeroProfileActive = sxZeroProfileActive;
     SX.sxMapTalkStart = sxMapTalkStart;
+    SX.sxMapTalkStartDefault = sxMapTalkStartDefault;
     SX.sxMapTalkEnd = sxMapTalkEnd;
 })();

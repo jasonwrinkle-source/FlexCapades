@@ -842,12 +842,12 @@
             scribePrivateScope = null;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
             if (!vt[scribeLeadId]) {
-                // Zero profiles (owner ruling 2026-12-09): no map
-                // talk, no empty prompt. Say plainly that a profile
-                // is needed to generate from recorded positions.
-                if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "No profiles selected. Select a profile tab to generate from recorded positions.";
-                if (e.byId("scenePromptText")) e.byId("scenePromptText").value = "";
-                scribePromptCache = "";
+                // Zero profiles (owner ruling 2026-12-09): Scribe
+                // talks about the map itself, driven by the standard
+                // dialog controls. Route to the dialog's own builder
+                // (defense in depth — the Generate handler routes
+                // there first).
+                sxBuildMapDiscussionFromDialog();
                 return;
             }
             const requestedCastIds = scribeCastIds.filter(e => vt[e]), castIds = requestedCastIds.length ? requestedCastIds : [ scribeLeadId ], isSingle = 1 === castIds.length;
@@ -1029,6 +1029,69 @@
         function sxMapTalkOpName(op) {
             return op === "minus" ? "Circle Minus (⊖)" : op === "straight" ? "Common ground (⊙)" : op === "full_arc" ? "Full arc (⋈⊙⊖)" : "Communion (⋈)";
         }
+        // A talk about the map, from Scribe's own dialog (owner
+        // ruling 2026-12-09): when no profile is selected, Generate
+        // builds a discussion about the map itself - its archetypes'
+        // recorded positions and the questions they raise - driven
+        // by the standard Scribe controls. No picker, no extra
+        // buttons, no special header. The operation comes from the
+        // dialog's radios (active when the map has two or more
+        // archetype voices); the topics from the dialog's scope, or
+        // all the skin's topics when none are checked; the voices
+        // are all the map's archetypes; the brief below is the
+        // user's guidance. The existing zero-profile builder does
+        // the composing; this wrapper only supplies its inputs
+        // from the dialog instead of from the picker.
+        async function sxBuildMapDiscussionFromDialog() {
+            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function () {});
+            var avail = e.byId("sceneAvailability");
+            // Sync the brief from the dialog field first, so this
+            // builder works whichever path called it (the Generate
+            // handler sets the variable first; a direct call does
+            // not).
+            try {
+                var briefField = e.byId("scribeGuideBrief");
+                if (briefField && typeof scribeGuideBriefText !== "undefined") scribeGuideBriefText = String(briefField.value || "").trim();
+            } catch (_) {}
+            // Operation: the dialog's checked radio, else the skin's
+            // discussion default (full arc for a discussion skin,
+            // Communion otherwise).
+            var opRadio = document.querySelector('input[name="scribeOperation"]:checked');
+            var isDisc = typeof sxScribeIsDiscussion === "function" && sxScribeIsDiscussion();
+            var operation = (opRadio && opRadio.value) || (isDisc ? "full_arc" : "cross");
+            // Topics: the dialog's checked scope, else all the skin's
+            // topics.
+            var topicIds = [];
+            try {
+                topicIds = Array.from((e.byId("scribeEncounterScope") || {}).querySelectorAll ? e.byId("scribeEncounterScope").querySelectorAll("input:checked") : [], function (x) { return x.value; });
+            } catch (_) { topicIds = []; }
+            if (!topicIds.length) {
+                try {
+                    if (window.SX && typeof window.SX.sxMapTalkTopics === "function") topicIds = (window.SX.sxMapTalkTopics() || []).map(function (t) { return t.id; });
+                } catch (_) { topicIds = []; }
+            }
+            // Voices: all the map's archetypes with ratings.
+            var archetypeIds = [];
+            try {
+                if (window.SX && typeof window.SX.sxMapTalkArchetypes === "function") archetypeIds = (window.SX.sxMapTalkArchetypes() || []).map(function (a) { return a.id; });
+            } catch (_) { archetypeIds = []; }
+            if (!archetypeIds.length) {
+                if (avail) avail.textContent = "This map has no recorded archetype positions to talk about.";
+                return false;
+            }
+            if (!topicIds.length) {
+                if (avail) avail.textContent = "This map has no topics to talk about.";
+                return false;
+            }
+            var skin = null;
+            try { if (window.SX && typeof window.SX.sxMapTalkSkin === "function") skin = window.SX.sxMapTalkSkin(); } catch (_) {}
+            var ctx = window.SX.sxMapTalkStart({ skinId: skin && skin.id, skinName: skin && skin.name, topicIds: topicIds, archetypeIds: archetypeIds, operation: operation, kind: "discussion" });
+            if (!ctx) {
+                if (avail) avail.textContent = "No strong or mild stances are recorded for these voices on the selected topics.";
+                return false;
+            }
+            return sxBuildZeroProfileScribePrompt();
+        }
         // The zero-profile Generate path: awaits the lazy Scribe pack
         // load, builds the discussion prompt from the zero-profile match
         // data, and writes it into the Scribe dialog exactly the way
@@ -1038,7 +1101,7 @@
             var ctx = window.SX && window.SX.sxMapTalkContext;
             var avail = e.byId("sceneAvailability");
             if (!ctx || !ctx.archetypeIds || !ctx.archetypeIds.length) {
-                if (avail) avail.textContent = "No topics and voices picked yet — use the picker to choose them.";
+                if (avail) avail.textContent = "This map has no recorded archetype positions to talk about.";
                 return false;
             }
             var matchData = sxMapTalkMatchData(ctx.skinId, ctx.topicIds, ctx.archetypeIds, ctx.operation);
@@ -1081,10 +1144,21 @@
                 scribeOperation = prevOp;
             }
             var header = [
-                "ABOUT THIS MAP — no profiles selected.",
+                "A TALK ABOUT THE MAP — no profiles selected.",
                 "This is a talk about the " + (ctx.skinName || "current") + " map itself. A generic narrator/moderator carries the talk; the archetype voices below are the material — their RECORDED positions, with reasons. Stay inside the selected topics. Do not invent positions, and do not treat an archetype as a person in the room."
             ].join("\n");
             var parts = [header, composed];
+            // The brief field is the user's guidance for this talk
+            // (owner ruling 2026-12-09: "about someone's input
+            // about guiding it"). When it is set it enters the
+            // prompt as a creative-direction block, in the same
+            // spirit as the personal builder's brief: source
+            // material to realise, never a script, and never
+            // overriding a recorded position.
+            try {
+                var briefText = String((typeof scribeGuideBriefText !== "undefined" && scribeGuideBriefText) || "").trim();
+                if (briefText) parts.push([ "YOUR GUIDANCE — CREATIVE DIRECTION", briefText, "Honor this guidance — the topics and questions to raise, the framing, the talk type — wherever it fits the map data above. If any part conflicts with a recorded position or a binding requirement, omit the conflicting part and preserve the recorded positions." ].join("\n"));
+            } catch (_) {}
             try {
                 var phase = (typeof scribePhaseSection === "function") ? scribePhaseSection() : "";
                 if (phase) parts.push(phase);
@@ -1098,6 +1172,16 @@
                     parts.push(sxIndabaPresentationRule(pres && pres.value === "dramatized", castNames));
                 }
             } catch (_) {}
+            // Closing (owner ruling 2026-12-09): the narration ends
+            // with an open question and an explicit invitation — the
+            // listener writes their own topics, in their own words,
+            // for the map to explore next. The talk succeeds when
+            // the listener wants to add to the map, not just listen
+            // to it.
+            parts.push([
+                "CLOSING — END WITH AN OPEN QUESTION",
+                "Close the narration with a question worth carrying away — one of the big questions this map raises that no recorded position settles. Then invite the listener plainly: write down the topics this talk opened up, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map."
+            ].join("\n"));
             if (window.SX.SX_INDABA_COPY && window.SX.SX_INDABA_COPY.nonflat) parts.push(window.SX.SX_INDABA_COPY.nonflat);
             var finalPrompt = parts.filter(Boolean).join("\n\n");
             scribePromptCache = finalPrompt;
@@ -1111,12 +1195,12 @@
         // Zero-profile dialog prep: the heading and the availability
         // line say this is a talk about the map, not a personal
         // Scribe. The operation and counterpoint controls belong to
-        // the personal dialog — the picker owns the operation, and a
-        // zero-profile talk has no counter-profile — so they are
-        // hidden here and restored when the dialog closes. The
-        // dialog's single Generate button serves both paths (its
-        // handler branches on zero profiles). A Change button opens
-        // the picker in place; confirming re-preps the dialog.
+        // the personal dialog — a zero-profile talk has no
+        // counter-profile, and the operation comes from the dialog's
+        // own radios at Generate time — so they are hidden here and
+        // restored when the dialog closes. The dialog's single
+        // Generate button serves both paths (its handler branches
+        // on zero profiles).
         function sxPrepZeroProfileScribeDialog() {
             var ctx = window.SX && window.SX.sxMapTalkContext;
             if (!ctx) return false;
@@ -1128,8 +1212,8 @@
             var matchData = sxMapTalkMatchData(ctx.skinId, ctx.topicIds, ctx.archetypeIds, ctx.operation);
             var count = matchData.established.length + matchData.curious.length;
             if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = count
-                ? matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "cross").toLowerCase() + ", chosen in the picker), from " + ctx.archetypeIds.length + " voice" + (ctx.archetypeIds.length === 1 ? "" : "s") + " on " + ctx.topicIds.length + " selected topic" + (ctx.topicIds.length === 1 ? "" : "s") + "."
-                : "No strong or mild stances are recorded for these voices on the selected topics. Pick different topics or voices from the picker.";
+                ? matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "cross").toLowerCase() + "), from " + ctx.archetypeIds.length + " voice" + (ctx.archetypeIds.length === 1 ? "" : "s") + " on " + ctx.topicIds.length + " selected topic" + (ctx.topicIds.length === 1 ? "" : "s") + "."
+                : "No strong or mild stances are recorded for these voices on the selected topics.";
             if (e.byId("sceneBrief")) e.byId("sceneBrief").hidden = true;
             if (e.byId("scenePromptText")) e.byId("scenePromptText").value = "";
             scribePromptCache = "";
@@ -1137,23 +1221,11 @@
             if (opField) opField.hidden = true;
             var cpField = e.byId("scribeCounterpointField");
             if (cpField) cpField.hidden = true;
-            var availEl = e.byId("sceneAvailability");
-            if (availEl && availEl.parentNode) {
-                var changeBtn = e.byId("zeroProfileChangeBtn");
-                if (!changeBtn) {
-                    changeBtn = document.createElement("button");
-                    changeBtn.type = "button";
-                    changeBtn.id = "zeroProfileChangeBtn";
-                    changeBtn.className = "action-btn";
-                    changeBtn.onclick = function () {
-                        if (typeof window.SX.sxOpenZeroProfilePicker === "function") {
-                            window.SX.sxOpenZeroProfilePicker(function () { sxPrepZeroProfileScribeDialog(); });
-                        }
-                    };
-                    availEl.parentNode.insertBefore(changeBtn, availEl.nextSibling);
-                }
-                changeBtn.textContent = "Change topics & voices";
-            }
+            // No "Change topics & voices" button (2026-12-09, owner
+            // ruling): the picker it opened is gone. The dialog's
+            // own scope controls the topics from here on.
+            var staleChangeBtn = e.byId("zeroProfileChangeBtn");
+            if (staleChangeBtn && staleChangeBtn.parentNode) staleChangeBtn.parentNode.removeChild(staleChangeBtn);
             e.byId("sceneDownloadStatus") && (e.byId("sceneDownloadStatus").textContent = "");
             return true;
         }
@@ -1193,6 +1265,7 @@
         }
         window.SX.sxMapTalkMatchData = sxMapTalkMatchData;
         window.SX.sxBuildZeroProfileScribePrompt = sxBuildZeroProfileScribePrompt;
+        window.SX.sxBuildMapDiscussionFromDialog = sxBuildMapDiscussionFromDialog;
         window.SX.sxPrepZeroProfileScribeDialog = sxPrepZeroProfileScribeDialog;
         window.SX.sxOpenZeroProfileScribe = sxOpenZeroProfileScribe;
         window.SX.sxMapTalkOpName = sxMapTalkOpName;
