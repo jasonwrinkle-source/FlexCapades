@@ -25164,7 +25164,16 @@ var LabelRenderer = {
                 Dt && !$ && w.push("is-dim"), Dt && dCat === Dt && w.push("is-preview");
                 let E = Math.max(140, .48 * (s - ea.lineStartRadius)) + (t % 2 ? 55 : -35);
                 const A = Za.categoryFontSize(i.name, g.labelWidth, E, r);
-                const catFs = (sxFontSize(1) * A / 23);
+                /* W1B-5 (M4): branch labels read at ~2px on the Sex fit zoom at
+                   the spoke-fitted size — double them for the horizontal seat.
+                   x3 overlapped two adjacent label pairs at fit zoom, so x2.5:
+                   labels read 7px on Sex desktop / 22px on Quest, with one
+                   adjacent pair whose boxes just touch at the edge (7px row
+                   pitch = 7px box height; glyphs clear — see wave2 smoke,
+                   m4j/m4k). Leaf fonts are untouched (they stay hidden at
+                   overview). A fully-readable-at-fit label would need a
+                   screen-space layer — flagged, not built here. */
+                const catFs = (sxFontSize(1) * A / 23) * 2.5;
                 const catTextW = Za.measure(i.name, catFs, "category");
                 const catGap = Math.max(22, 6 * Za.measure(" ", catFs, "category"));
                 const availSpoke = s - ea.lineStartRadius - (sxIconRadius(1) || 48);
@@ -25194,13 +25203,13 @@ var LabelRenderer = {
                 // inward of that centre. Settle reseats this after the
                 // icon moves.
                 const iconR1 = sxIconRadius(1) || 48, spokeInner = ea.spokeStartRadius, spokeOuter = Math.max(spokeInner + 48, s - iconR1), spokeMid = (spokeInner + spokeOuter) / 2, halfText = catTextW / 2, anchorR = Math.max(spokeInner, Math.min(spokeOuter - Math.min(catTextW, Math.max(8, spokeOuter - spokeInner)), spokeMid - halfText));
-                const j = pr.centerX + Math.cos(a) * anchorR, q = pr.centerY + Math.sin(a) * anchorR, H = Math.atan2(l.y - o.y, l.x - o.x), W = Math.cos(H) < 0, U = W ? -g.ux : g.ux, G = j, K = q, z = 180 * (H + (W ? Math.PI : 0)) / Math.PI, V = W ? ' text-anchor="end"' : "", Y = sxIconDiameter(1), X = Y / 2, Z = Y / 24, Q = ge[i.name], J = sxPolarPoint(a, sxBranchSpokeLength(i)), ee = Q ? HubRenderer.renderIcon(dCat, Y, Q, sxTopicTooltipAttrs(dCat, sxNodeRegistry[dCat], C, { tapFirst: !0 }), sxCatDisc ? sxCatDisc.ring : sxCatHeat || Q.color, J.x, J.y, true, false, null, sxCatDisc) : "", te = k(dCat, M, !Rt && sxHasActiveProfileFlag(dCat, Je), !Rt && sxHasActiveProfileFlag(dCat, et), !Rt && Boolean(tt[C]?.[dCat]?.length), J, g.ux, g.uy), ne = j - 11 * g.ux, ie = q - 11 * g.uy, ae = i.risk ? `<text class="risk-mark" x="${ne.toFixed(2)}" y="${ie.toFixed(2)}" dy="-8" text-anchor="middle" transform="rotate(${z.toFixed(2)} ${ne.toFixed(2)} ${ie.toFixed(2)})" aria-hidden="true">*</text>` : "", re = r ? h.hidden : n.topics.length, oe = X + 20, se = HubRenderer.renderBadges(J.x, J.y, re, dCat, -g.ux, -g.uy, oe, true), le = r ? function(e, t, n, i, a, r) {
+                const j = pr.centerX + Math.cos(a) * anchorR, q = pr.centerY + Math.sin(a) * anchorR, H = Math.atan2(l.y - o.y, l.x - o.x), W = Math.cos(H) < 0, U = W ? -g.ux : g.ux, G = j, K = q, z = 180 * (H + (W ? Math.PI : 0)) / Math.PI, /* W1B-5 (M4): branch labels read horizontally, never rotated along the spoke — rotated labels rendered as 2-22px slivers at fit zoom. Near-vertical spokes centre the label on the spoke tip (middle anchor); other spokes anchor outward (end on the left half, start on the right). The settle engine only rewrites an existing rotate, so emitting none keeps them upright. */ ulMid = Math.abs(Math.cos(H)) < 0.35, V = ulMid ? ' text-anchor="middle"' : (W ? ' text-anchor="end"' : ""), Y = sxIconDiameter(1), X = Y / 2, Z = Y / 24, Q = ge[i.name], J = sxPolarPoint(a, sxBranchSpokeLength(i)), ee = Q ? HubRenderer.renderIcon(dCat, Y, Q, sxTopicTooltipAttrs(dCat, sxNodeRegistry[dCat], C, { tapFirst: !0 }), sxCatDisc ? sxCatDisc.ring : sxCatHeat || Q.color, J.x, J.y, true, false, null, sxCatDisc) : "", te = k(dCat, M, !Rt && sxHasActiveProfileFlag(dCat, Je), !Rt && sxHasActiveProfileFlag(dCat, et), !Rt && Boolean(tt[C]?.[dCat]?.length), J, g.ux, g.uy), ne = j - 11 * g.ux, ie = q - 11 * g.uy, ae = i.risk ? `<text class="risk-mark" x="${ne.toFixed(2)}" y="${ie.toFixed(2)}" dy="-8" text-anchor="middle" aria-hidden="true">*</text>` : "", re = r ? h.hidden : n.topics.length, oe = X + 20, se = HubRenderer.renderBadges(J.x, J.y, re, dCat, -g.ux, -g.uy, oe, true), le = r ? function(e, t, n, i, a, r) {
                     if (!n) return "";
                     const o = `+${n} more`, s = Math.max(58, 7 * o.length + 16), l = i + s / 2 * Math.abs(a) + 12 * Math.abs(r), c = t + r * l;
                     return `<g class="hidden-count-badge density-count-badge" data-width="${s}" transform="translate(${(e + a * l - s / 2).toFixed(2)} ${(c - 12).toFixed(2)})" role="note" aria-label="${n} more ${1 === n ? "topic" : "topics"} hidden by hypermap density"><rect width="${s}" height="24" rx="7"/><text x="${(s / 2).toFixed(2)}" y="12" text-anchor="middle" dominant-baseline="middle">${o}</text></g>`;
                 }(l.x, l.y, n.densityHidden, X, g.ux, g.uy) : "";
                 const branchSpokeSvg = SpokeRenderer.renderBranchSpoke(dCat, m, i.name, g.nx, g.ny, o2.x, o2.y, c.x, c.y, sxCatHeat, L, D, null != sxCatAdv ? sxInterestColor(sxCatAdv) : null != sxCatGv ? sxInterestColor(sxCatGv) : null != sxCatGI ? sxInterestColor(sxCatGI) : null === I ? L : N, null != sxCatRec ? sxInterestColor(sxCatRec) : null != sxCatRc ? sxInterestColor(sxCatRc) : null != sxCatRI ? sxInterestColor(sxCatRI) : null === I ? L : _, ("noCode" === P.key ? Ga.FALLBACK_COLOR : P.lineColor || P.color || Ga.FALLBACK_COLOR), "noCode" === P.key, null !== I || null != sxCatAdv || null != sxCatRec || null != sxCatGv || null != sxCatRc || null != sxCatGI || null != sxCatRI, p, SpokeGeometry.buildBaseCircle(pr.centerX, pr.centerY, gen1SpokeBaseRadius()), sxIconDiameter(1));
-                v += `<g class="${w.join(" ")} gen1-line-group" data-layout-key="${dCat}" data-layout-x="${J.x.toFixed(2)}" data-layout-y="${J.y.toFixed(2)}" data-icon-distance-override="${g.labelWidth.toFixed(2)}" data-rated="${null === I ? "false" : "true"}" style="--profile-color:${f};--family-color:${sxCatHeat || (Q && Q.color) || Ga.FALLBACK_COLOR};--gen1-line-color:${sxCatHeat || L};--gen1-line-dash:${R}">${branchSpokeSvg}${sxCatHeat ? `<path class="branch-heat" d="${m}" fill="none" stroke="${sxCatHeat}" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linecap="round" pointer-events="none"/>` : ""}${ee}${te}${ae}${se}${le}<path id="p-${dCat}" d="${y}" fill="none" stroke="transparent"/><line class="node-label-underline" style="stroke:${f}" data-offset="0" x1="${j.toFixed(2)}" y1="${q.toFixed(2)}" x2="${(j + g.ux * catUnderlineW).toFixed(2)}" y2="${(q + g.uy * catUnderlineW).toFixed(2)}"/><text class="category-label" data-id="${dCat}" data-path-id="p-${dCat}" data-label-offset="${E}" ${sxTopicTooltipAttrs(dCat, sxNodeRegistry[dCat], C)} tabindex="0" role="button" aria-expanded="${r}" aria-label="${sxEscapeHtmlText(i.name)}${i.risk ? ", higher-risk practice requiring specialized knowledge and explicit negotiation" : ""}${x && x.has(i.name) ? ", contains newly imported additions" : ""}. ${r ? `${h.mode} children shown; press Enter to collapse` : `Children hidden; press Enter to expand with ${h.mode} children`}; press Shift Enter for description and markers." style="font-size:${catFs.toFixed(2)}px" x="${G.toFixed(2)}" y="${K.toFixed(2)}" dominant-baseline="middle"${V} transform="rotate(${z.toFixed(2)} ${G.toFixed(2)} ${K.toFixed(2)})">${sxEscapeHtmlText(i.name)}</text></g>`;
+                v += `<g class="${w.join(" ")} gen1-line-group" data-layout-key="${dCat}" data-layout-x="${J.x.toFixed(2)}" data-layout-y="${J.y.toFixed(2)}" data-icon-distance-override="${g.labelWidth.toFixed(2)}" data-rated="${null === I ? "false" : "true"}" style="--profile-color:${f};--family-color:${sxCatHeat || (Q && Q.color) || Ga.FALLBACK_COLOR};--gen1-line-color:${sxCatHeat || L};--gen1-line-dash:${R}">${branchSpokeSvg}${sxCatHeat ? `<path class="branch-heat" d="${m}" fill="none" stroke="${sxCatHeat}" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linecap="round" pointer-events="none"/>` : ""}${ee}${te}${ae}${se}${le}<path id="p-${dCat}" d="${y}" fill="none" stroke="transparent"/><line class="node-label-underline" style="stroke:${f}" data-offset="0" x1="${(ulMid ? j - catUnderlineW / 2 : j).toFixed(2)}" y1="${q.toFixed(2)}" x2="${(ulMid ? j + catUnderlineW / 2 : j + (W ? -1 : 1) * catUnderlineW).toFixed(2)}" y2="${q.toFixed(2)}"/><text class="category-label" data-id="${dCat}" data-path-id="p-${dCat}" data-label-offset="${E}" ${sxTopicTooltipAttrs(dCat, sxNodeRegistry[dCat], C)} tabindex="0" role="button" aria-expanded="${r}" aria-label="${sxEscapeHtmlText(i.name)}${i.risk ? ", higher-risk practice requiring specialized knowledge and explicit negotiation" : ""}${x && x.has(i.name) ? ", contains newly imported additions" : ""}. ${r ? `${h.mode} children shown; press Enter to collapse` : `Children hidden; press Enter to expand with ${h.mode} children`}; press Shift Enter for description and markers." style="font-size:${catFs.toFixed(2)}px" x="${G.toFixed(2)}" y="${K.toFixed(2)}" dominant-baseline="middle"${V}>${sxEscapeHtmlText(i.name)}</text></g>`;
                 for (let sxTi = 0; sxTi < e.topics.length; sxTi++) {
                     const t = e.topics[sxTi];
                     if (performance.now() - sxBootSlice >= 40) { yield; sxBootSlice = performance.now(); }
@@ -43030,7 +43039,7 @@ var vh = null;
             sxLiveCameraProfile(), sxCancelZoomFrame(), sxCancelPoseTween(), t.clear(Up), Up = 0, Hp && (cancelAnimationFrame(Hp), Hp = 0),
             "gpu" === Kp && Vp && sxDowngradeSlowCamera(!0), Jp.setAttribute("transform", `translate(${Ep} ${Ap}) scale(${$p})`),
             sxSyncEmptyDirectionHits(), th.scale = $p, th.tx = Ep, th.ty = Ap, Mn.style.transform = "none", Cn.classList.remove("is-camera-moving"),
-            Cn.classList.toggle("is-zoomed", $p > 1.3), sxClipCameraOverlays(), sxRefreshMapChrome(), fh = null, sxSyncRailPx();
+            Cn.classList.toggle("is-zoomed", $p > 1.3), Cn.classList.toggle("sx-overview", $p < 0.01), sxClipCameraOverlays(), sxRefreshMapChrome(), fh = null, sxSyncRailPx();
             // Blit session (P3) camera hook: the viewBox (after any
             // mode downgrade) and the transform are committed above;
             // re-rasterize the session image if the settled scale
@@ -43218,11 +43227,17 @@ var fitSettleTimer = 0, fitSettleSnap = null, fitSettleActive = !1, fitSettleBox
             }, l = sxComparisonActive() ? sxScoringProfileIds() : Mt && vt[Mt] ? [ Mt ] : [], c = l.length ? l.every(e => 0 === Object.keys(vt[e] || {}).length) : 0 === Object.keys(At).length;
             (In.querySelectorAll(".node-group:not(.is-hidden)").forEach(s), s(In.querySelector(".center-glance-rings")));
             /* Fit framing (Build 2026-10-17_2026): fit against the REAL visible region — the viewBox is square (3200x3200) but the map card usually is not, so the visible span in world units grows along the card's long axis; the old square assumption fitted wide maps as if the screen were only as wide as it is tall, leaving the map small with the center node dominating. Tighter padding/margin, and one shared scale cap for rated and unrated profiles (the unrated cap of 1 no longer holds the full map back). The Fit button and every opening/profile-change view call this same function, so both frame the full map the same way. Build 2026-10-18_0343: the rated-profile branch (category node groups only, looser padding, .12 scale floor) could open noticeably zoomed-in with outer topics off-screen, so framing now always accumulates every visible node group and uses the tighter padding and a 1e-9 floor for every profile. */
-            const d = Math.max(pr.centerRadius, t - i, r - t) + 20, u = Math.max(pr.centerRadius, n - a, o - n) + 20, p = innerWidth <= 620 ? 90 : 44, sw = Cn && Cn.clientWidth ? Cn.clientWidth : innerWidth, sh = Cn && Cn.clientHeight ? Cn.clientHeight : innerHeight, asp = sw > 0 && sh > 0 ? sw / sh : 1, hw = e.width / 2 * Math.max(1, asp), hh = e.height / 2 * Math.max(1, 1 / asp), g = Math.min((hw - p) / d, (hh - p) / u), m = innerWidth <= 620 ? 2.18 : 2.3, scale = Math.max(1e-9, Math.min(m, g));
+            /* W1B-5 (M4): centre the fit on the CONTENT box, not the layout
+               centre. The content is asymmetric (the longest spokes point
+               up/down), so the old symmetric max-extent framing wasted up to
+               ~20% of the scale and sat off-centre in the card. Half-extents
+               of the real box keep the whole map visible at a larger scale,
+               centred; symmetric content frames identically. */
+            const cx = (i + r) / 2, cy = (a + o) / 2, d = Math.max(pr.centerRadius, (r - i) / 2) + 20, u = Math.max(pr.centerRadius, (o - a) / 2) + 20, p = innerWidth <= 620 ? 90 : 44, sw = Cn && Cn.clientWidth ? Cn.clientWidth : innerWidth, sh = Cn && Cn.clientHeight ? Cn.clientHeight : innerHeight, asp = sw > 0 && sh > 0 ? sw / sh : 1, hw = e.width / 2 * Math.max(1, asp), hh = e.height / 2 * Math.max(1, 1 / asp), g = Math.min((hw - p) / d, (hh - p) / u), m = innerWidth <= 620 ? 2.18 : 2.3, scale = Math.max(1e-9, Math.min(m, g));
             return {
                 scale: scale,
-                x: e.x + e.width / 2 - t * scale,
-                y: e.y + e.height / 2 - n * scale,
+                x: e.x + e.width / 2 - cx * scale,
+                y: e.y + e.height / 2 - cy * scale,
                 empty: c
             };
         }
@@ -43364,7 +43379,23 @@ var sxCenterPointerTapTime = 0, sxCenterPointerTapX = 0, sxCenterPointerTapY = 0
                     const lx = Number(leafEl.dataset.layoutX), ly = Number(leafEl.dataset.layoutY);
                     if (Number.isFinite(lx) && Number.isFinite(ly)) {
                         const vb = Cn.viewBox && Cn.viewBox.baseVal && Cn.viewBox.baseVal.width > 0 ? Cn.viewBox.baseVal : nh;
-                        const targetScale = Math.max(1e-9, Math.min(2.5, ($p > 1.0 ? $p : 1.35)));
+                        /* Mo3 (measured 2026-12-09): the 1.35 leaf-focus scale rendered
+                           a leaf icon ~704px wide on a 390px viewport — the icon
+                           dwarfed the screen and covered the zoom controls. Cap the
+                           default focus scale so the icon fits ~75% of the smaller
+                           screen dimension; the icon's world diameter rides on its
+                           .topic-icon[data-diameter]. A user who already zoomed past
+                           1.0 keeps their zoom. */
+                        let iconFitCap = 1.35;
+                        try {
+                            const iconEl = leafEl.querySelector(":scope > .topic-icon");
+                            const iconD = Number(iconEl && iconEl.dataset.diameter);
+                            if (Number.isFinite(iconD) && iconD > 0 && Cn.clientWidth > 0 && Cn.clientHeight > 0 && vb.width > 0 && vb.height > 0) {
+                                const k = Math.min(Cn.clientWidth / vb.width, Cn.clientHeight / vb.height);
+                                iconFitCap = (0.75 * Math.min(Cn.clientWidth, Cn.clientHeight)) / (iconD * k);
+                            }
+                        } catch (e) { window.SX.sxErrLog("app", e); }
+                        const targetScale = Math.max(1e-9, Math.min(2.5, ($p > 1.0 ? $p : Math.min(1.35, iconFitCap))));
                         const tx = (vb.x + vb.width / 2) - lx * targetScale;
                         const ty = (vb.y + vb.height / 2) - ly * targetScale;
                         return void sxEaseViewportCamera(targetScale, tx, ty);
