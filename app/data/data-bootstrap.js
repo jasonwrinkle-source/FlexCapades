@@ -37332,18 +37332,23 @@ var sxExpandHold = null;
         function sxSyncScribeOperationField() {
             const opField = e.byId("scribeOperationField");
             if (!opField) return;
-            const multi = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]).length > 1;
             const handoffOp = (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(scribeEncounterHandoff.operation)) ? scribeEncounterHandoff.operation : null;
             const opHelpEl = e.byId("scribeOperationHelp");
             opField.hidden = false;
-            if (!multi) {
+            // Owner ruling 2026-12-09: the operation radios are greyed
+            // out ONLY when Scene Setter set the operation (a handoff
+            // lock). Profile count alone never greys them out — a
+            // single-profile cast in direct Scribe leaves them free.
+            // (Supersedes the 2026-12-09 one-profile grey-out, which
+            // greyed them for any cast under two profiles.)
+            if (handoffOp) {
                 opField.style.opacity = "0.55";
                 document.querySelectorAll('input[name="scribeOperation"]').forEach(r => { r.disabled = true; });
-                if (opHelpEl) opHelpEl.textContent = "Operation applies to two or more profiles — with one profile there is no operation to choose.";
+                if (opHelpEl) opHelpEl.textContent = "Operation set in Scene Setter — change it there, or Disconnect from Setter below to set it here.";
             } else {
                 opField.style.opacity = "";
-                document.querySelectorAll('input[name="scribeOperation"]').forEach(r => { r.disabled = !!handoffOp; });
-                if (opHelpEl) opHelpEl.textContent = handoffOp ? "Operation set in Scene Setter — change it there, or Disconnect from Setter below to set it here." : "";
+                document.querySelectorAll('input[name="scribeOperation"]').forEach(r => { r.disabled = false; });
+                if (opHelpEl) opHelpEl.textContent = "";
             }
         }
         function sxDropScribeHandoff() {
@@ -37377,11 +37382,22 @@ var sxExpandHold = null;
             }
             if (typeof window.SX.sxSyncScribePresentation === "function") window.SX.sxSyncScribePresentation(!1);
             const i = t[0];
-            if (!i || !vt[i]) return;
-            scribeCastIds = t.slice(), scribeLeadId = i;
-            const castText = t.filter(e => vt[e]).map(e => sxCastNameText(e)).join(" + ");
-            if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castText;
-            if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castText;
+            const valid = t.filter(e => vt[e]);
+            if (!valid.length) {
+                // Zero profiles (owner ruling 2026-12-09): Scribe
+                // opens as Scribe, with an empty cast — never the
+                // map talk. The cast line says so plainly; Generate
+                // needs a profile (see the Generate handler and
+                // sxBuildScribePrompt).
+                scribeCastIds = [], scribeLeadId = null;
+                if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = "No profiles selected";
+                if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = "No profiles selected";
+            } else {
+                scribeCastIds = t.slice(), scribeLeadId = i;
+                const castText = valid.map(e => sxCastNameText(e)).join(" + ");
+                if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castText;
+                if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castText;
+            }
             scribePartnerId = 2 === t.length ? t[1] : null;
             // Counterpoint (2026-12-02, owner ruling; unhidden on Sex
             // 2026-12-02): reset to off on open, show the checkbox
@@ -37437,6 +37453,10 @@ var sxExpandHold = null;
                 d && (d.textContent = "Story length in word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs."),
                 s && (s.textContent = a ? "Multiple profiles selected: Scribe will create a Literotica-style erotic Story featuring all selected partners." : "One profile selected: Scribe will create a Literotica-style erotic Story.");
             }
+            // Zero profiles: the panel copy above defaults to the
+            // single-profile form; correct the intro line so it does
+            // not claim "one profile" when none is selected.
+            if (!valid.length && e.byId("scribeChoiceIntro")) e.byId("scribeChoiceIntro").textContent = "No profiles selected: pick a profile tab to generate from recorded positions.";
             // (Pre-existing syntax repair, 2026-12-07: the Scene Scout
             // promotion put this `const` in the middle of a comma
             // expression, which is a syntax error and broke the whole
@@ -37553,25 +37573,14 @@ var sxExpandHold = null;
             return sxOpenScribeChoice(t, encounter || {operation:operation, topicIds:null, legacy:true}), !0;
         };
         function sxEnterScribeCast(e) {
-            // Zero profiles (2026-12-07, reworked): Scribe talks
-            // about the map itself. With a selection in effect, open
-            // the standard dialog prepped for it; otherwise open the
-            // picker first, then open the dialog on confirm. The
-            // opener lives in the lazy Scribe pack, so it is awaited
-            // behind the pack gate (Option B) — the same queued-intent
-            // shape as the guide handoff. This branch replaces the
-            // old "Scribe needs at least 1 profile" toast: at zero
-            // profiles Scribe is available, it just works from the
-            // map instead of from a profile.
+            // Zero profiles (owner ruling 2026-12-09): Scribe opens
+            // as Scribe, with an empty cast — never the map talk.
+            // The map-talk picker and the map-talk dialog prep are
+            // not offered here; the owner does not want to see that
+            // interface in Scribe at all. (Supersedes the 2026-12-07
+            // zero-profile map-talk routing.)
             if (typeof window.SX.sxZeroProfileSelected === "function" && window.SX.sxZeroProfileSelected()) {
-                var openZeroProfileScribe = function () {
-                    (async function () {
-                        try { if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe(); } catch (err) {}
-                        if (typeof window.SX.sxOpenZeroProfileScribe === "function") window.SX.sxOpenZeroProfileScribe();
-                    })();
-                };
-                if (typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive()) openZeroProfileScribe();
-                else if (typeof window.SX.sxOpenZeroProfilePicker === "function") window.SX.sxOpenZeroProfilePicker(function () { openZeroProfileScribe(); });
+                sxOpenScribeChoice([]);
                 return;
             }
             const t = sxScoringProfileIds(), n = t[0] || Mt;
@@ -37955,25 +37964,10 @@ var sxExpandHold = null;
             return ownTa && ta.remove(), statusEl && (statusEl.textContent = ok ? okText : failText), ok;
         }
         e.byId("generateScribePrompt") && e.byId("generateScribePrompt").addEventListener("click", function() {
-            // Zero profiles (2026-12-07, reworked): the dialog's
-            // single Generate button builds the talk-about-the-map
-            // prompt. The builder lives in the lazy Scribe pack, so
-            // it is awaited behind the pack gate (Option B). The
-            // personal path below is untouched — and unreachable at
-            // zero profiles, so a stale cast from an earlier personal
-            // Scribe can never generate here. With no selection yet,
-            // the picker opens first and Generate runs on confirm.
-            if (typeof window.SX.sxZeroProfileSelected === "function" && window.SX.sxZeroProfileSelected()) {
-                var buildZeroProfile = function () {
-                    (async function () {
-                        try { if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe(); } catch (err) {}
-                        if (typeof window.SX.sxBuildZeroProfileScribePrompt === "function") window.SX.sxBuildZeroProfileScribePrompt();
-                    })();
-                };
-                if (typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive()) buildZeroProfile();
-                else if (typeof window.SX.sxOpenZeroProfilePicker === "function") window.SX.sxOpenZeroProfilePicker(function () { buildZeroProfile(); });
-                return;
-            }
+            // Zero profiles (owner ruling 2026-12-09): Generate does
+            // NOT build a map-talk prompt and does NOT open the
+            // picker. It falls through to the normal path, which
+            // says plainly that a profile is needed (see below).
             const t = function() {
                 const t = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]);
                 return {
@@ -37992,6 +37986,14 @@ var sxExpandHold = null;
                     pageCount: String(e.byId("scribePageCount")?.value || "").trim()
                 };
             }();
+            if (!t.participantIds.length) {
+                // Zero profiles (owner ruling 2026-12-09): no map
+                // talk, no empty prompt. Say plainly that a profile
+                // is needed to generate from recorded positions.
+                if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "No profiles selected. Select a profile tab to generate from recorded positions.";
+                if (e.byId("scenePromptText")) e.byId("scenePromptText").value = "";
+                return;
+            }
             t.participantIds.length && t.topicData.length && (scribeRequestText = t.details, scribeGuideBriefText = t.guideBrief, scribeGuideBriefOrigin = t.guideBriefOrigin, function(t, n) {
                 const i = e.byId("scribePageCount"), u = e.byId("scribeLengthUnit"), d = e.byId("scribeDetailLevel"), a = function() {
                     const t = e.byId("scribePageCount"), n = String(t?.value || "").trim().replace(/[–—]/g, "-");
