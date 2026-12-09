@@ -2126,14 +2126,14 @@ window.SX.sxInit(function initSceneSetterAi() {
       try{
         var engine=window.SX.sxStewardEngine, guide=fromSentinel&&engine?engine.getGuideState():null;
         var text=guide&&guide.text||(guideText&&guideText.value)||"", cast=negGuideParticipantIds();
-        // Zero profiles, no selection yet (2026-12-07, reworked):
-        // the room needs topics and voices to talk about — open the
-        // picker first, then re-open the room on confirm. The room
-        // view itself stays closed until the selection exists.
+        // Zero profiles, no selection yet (2026-12-09, owner ruling):
+        // the room needs topics and voices to talk about — start the
+        // default selection (the whole map) and re-open the room on
+        // it. No picker. The room view itself stays closed until the
+        // selection exists.
         if (typeof window.SX.sxZeroProfileSelected === "function" && window.SX.sxZeroProfileSelected()
-            && !(typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive())
-            && typeof window.SX.sxOpenZeroProfilePicker === "function") {
-          window.SX.sxOpenZeroProfilePicker(function () { open(fromSentinel, fromScribe); });
+            && !(typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive())) {
+          if (typeof window.SX.sxMapTalkStartDefault === "function" && window.SX.sxMapTalkStartDefault()) open(fromSentinel, fromScribe);
           return;
         }
         // Zero-profile (2026-12-07, reworked; Gap 3): the room is

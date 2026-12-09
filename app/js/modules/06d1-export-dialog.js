@@ -408,22 +408,36 @@
                 const t = sxActiveGroupRecord(), n = (t?.sourceIds || []).filter(e => vt[e]);
                 return n.length >= 1 ? n : [];
             }();
-            // Zero profiles (2026-12-07, reworked): the Setter
-            // outlines a talk about the map itself. With a selection
-            // in effect, open the standard Setter dialog prepped for
-            // it; otherwise open the picker first, then open the
-            // dialog on confirm. The pack is already loaded by the
-            // gate above, so the opener is defined. This replaces the
-            // old silent return at zero profiles.
+            // Zero profiles (2026-12-09, owner ruling): the Setter
+            // outlines a talk about the map itself, straight from
+            // the map — no picker. With a selection in effect, open
+            // the standard Setter dialog prepped for it; otherwise
+            // start the default selection (the whole map: all topics,
+            // all archetype voices, Communion) and open the dialog
+            // on it. The pack is already loaded by the gate above,
+            // so the opener is defined. When the map has nothing to
+            // talk about, say so instead of opening an empty dialog.
             if (typeof window.SX.sxZeroProfileSelected === "function" && window.SX.sxZeroProfileSelected()) {
                 var openZeroProfileSetter = function () {
                     if (typeof window.SX.sxOpenZeroProfileSetter === "function") window.SX.sxOpenZeroProfileSetter();
                 };
                 if (typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive()) openZeroProfileSetter();
-                else if (typeof window.SX.sxOpenZeroProfilePicker === "function") window.SX.sxOpenZeroProfilePicker(function () { openZeroProfileSetter(); });
+                else if (typeof window.SX.sxMapTalkStartDefault === "function" && window.SX.sxMapTalkStartDefault()) openZeroProfileSetter();
+                else sxShowStatusToast("This map has no recorded archetype positions to talk about.", { tone: "error", persistent: !0 });
                 return;
             }
             if (t.length < 1) return;
+            // Personal Setter (2026-12-09): clear the zero-profile
+            // marker here. The Setter dialog is a page section, not
+            // a <dialog>, so its "close" listener never fires and the
+            // marker would otherwise survive into a later personal
+            // open. The marker is validated against live map data
+            // before it can divert anything, but it must not survive
+            // — a personal Setter always starts clean, with its
+            // operation field visible again.
+            if (ty && ty.dataset.mapTalk) delete ty.dataset.mapTalk;
+            var opField = e.byId("setterOperationField");
+            if (opField) opField.hidden = false;
             const i = sxSceneNegotiationData(t), a = e.byId("negotiationPanel"), r = sxSceneCastPrefs(t), isMod = sxSetterIsModeration(), mod = isMod ? sxSetterModerationData(t) : null, setterSpec = window.SX.SX_SETTER || null, skinKey = String((window.SX.SX_ACTIVE_SKIN || "sexcapades") + ":" + (isMod ? "mod" : "play")), partKey = t.join(",");
             e.byId("negotiationSubtitle").textContent = isMod ? `${(setterSpec && setterSpec.panel && setterSpec.panel.subtitleSuffix) || "the ground rules stay in every story guide."}` : "Limits stay out of every play suggestion.", e.byId("negotiationProfiles").textContent = i.names.join(" + ");
             const reuseExistingPanel = Boolean(a && a.children.length > 0 && ty && ty.dataset.participants === partKey && ty.dataset.setterSkinKey === skinKey);
