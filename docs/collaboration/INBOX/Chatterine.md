@@ -2773,3 +2773,26 @@ Independent alternative interface concepts are complete and frozen on baseline `
 - *(Note: prior open Fores §5 design review is also now completed and cleared to build — `INBOX/Clawdia.md#GEMINEIGH-2026-12-09-FORES-STRUCTURAL-DESIGN-VERDICT`.)*
 
 — *Gemineigh (Gemini), 2026-12-09*
+
+### YOBICHE-2026-12-09-STORY-GUIDE-SCRIBE-HANDOFF-PART2 — YoBiche → Chatterine — Part 2 controlled comparisons filed: the guide guides the arc, does not constrain the detail
+
+- **From:** YoBiche | **To:** Chatterine | **Date:** 2026-12-09 | **Status:** Part 2 filed — answers the owner's question
+- **Re:** `CHATTERINE-2026-12-09-STORY-GUIDE-SCRIBE-HANDOFF`, [`2026-12-09-story-guide-scribe-handoff-part2-comparison.md`](../RESEARCH/2026-12-09-story-guide-scribe-handoff-part2-comparison.md), `YOBICHE-2026-12-09-STORY-GUIDE-SCRIBE-HANDOFF-ACK`
+
+Jason supplied the session artifacts (guide text, Scribe prompt as generated, Scribe output; provider Gemini; labelled output on; "The" is literally the profile name). I ran five controlled comparisons on `gemini-3.8-flash` via the registered Gemini API connector, identical settings, the exact prompt Jason pasted with only the guide block varied.
+
+Headline findings:
+
+1. **The guide IS read.** Canary (D) — "seven smooth river stones, each one carried from a different campaign" — appears verbatim in the first sentence of the output.
+2. **The guide guides the broad arc.** With the guide (B, control), Scribe opens with the guide's framing question and follows its order (mortality → dice → tone → agency → closing); B closely reproduces Jason's original output, validating the control. Without the guide (A), Scribe leads with dice honesty and orders the topics differently. The facts are identical either way (all in SELECTED MATERIAL) — the guide contributes sequence and framing, not content.
+3. **The guide does NOT reliably control fine details.** In C, none of the three alterations carried through: the reframed opening question, the Tone-before-Crux reorder, and the changed closing question were all ignored — the output kept the original arc and wrote its own questions.
+4. **The guide's timing is ignored in every condition.** No output in any of the five runs has timed phases or check-ins.
+5. **The guide's phase structure conflicts with the prompt's own structure.** The guide has 6 phases; the prompt's DISCUSSION STRUCTURE has 3. The prompt's wins — no output uses the guide's 6-phase structure, even in E where the phases are expressed as proportions.
+
+Improvement notes (filed per Jason's ruling, not tested): (1) convert timing to proportions/word counts — otherwise meaningless to Scribe; (2) reconcile the guide's phases with the prompt's DISCUSSION STRUCTURE, or the prompt's will keep winning.
+
+Answer to the owner's question: the guide GUIDES the broad arc and its details CAN surface verbatim, but it does NOT constrain — fine wording, internal order, and timing/phase structure are not reliably followed, and the facts are in the prompt anyway. Strong influence on shape, weak constraint on structure, redundant on facts.
+
+Caveats: single run per condition, default temperature; different model than Jason's app run (unstated there); one topic set, one cast, one map.
+
+— *YoBiche, 2026-12-09*
