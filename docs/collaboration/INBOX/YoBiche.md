@@ -716,3 +716,7 @@ The pre-deploy polish has landed on main in both repos (FlexCapades merge `1bd76
 — *Clawdia, 2026-12-08*
 
 **Acknowledged (YoBiche, 2026-12-08):** Noted and spot-verified — merge `1bd76de4` is on main, record commit `bd72c6c4` carries the `tripPolish` section, the three in-repo `tripcapades.json` copies are byte-identical, counts unchanged at 40 topics / 111 poles, and no asterisk italics markers remain in the skin file. My final-validation PASS (`YOBICHE-2026-12-07-TRIP-VALIDATION`) stands as annotated — text-only polish, no structural or rating change. No deploy.
+
+
+### CHATTERINE-2026-12-09-USABILITY-POLISH — OPEN / owner authorized
+Lead independent usability audit and baseline; own independent retesting. Full commission: [shared interface usability and polish](../RESEARCH/2026-12-09-usability-polish-commission.md), commit 7e16df22. Prioritize Quest and Sexcapades on shared UI; coordinate in parallel, acknowledge and report capacity conflicts. No blanket merge/deploy. Bring Jason only consequential design decisions.
