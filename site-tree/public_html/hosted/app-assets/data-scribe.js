@@ -2723,8 +2723,6 @@ sxSetterModerationPanelHtml = function sxSetterModerationPanelHtml(i, mod) {
             if (radio) radio.checked = true;
             const minusLabel = e.byId("setterOpMinusLabel");
             if (minusLabel) minusLabel.textContent = "Circle Minus (⊖)";
-            const exp = e.byId("setterOperationExpectation");
-            if (exp) exp.textContent = sxOperationExpectationText(op, ids.length);
         }
 sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
             sxSyncSetterOperationChooser(t);

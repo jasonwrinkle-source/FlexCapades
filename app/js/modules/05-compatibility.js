@@ -87,6 +87,31 @@
         // kept firing. The handoff binding is shared with the Scribe
         // pack (pack transform sentinel), so nulling it here releases
         // the prompt builder's topic scope too.
+        // Sync the Scribe operation section from the current cast and
+        // handoff (2026-12-09, owner ruling): a single-profile cast
+        // shows the section greyed out — the operation does not apply
+        // to one profile, but the user can see it exists. A handoff
+        // carrying a real operation locks the radios. Otherwise the
+        // radios are free. Reads the cast from scribeCastIds /
+        // scribeLeadId (set on every Scribe open) and the shared
+        // handoff binding.
+        function sxSyncScribeOperationField() {
+            const opField = e.byId("scribeOperationField");
+            if (!opField) return;
+            const multi = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]).length > 1;
+            const handoffOp = (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(scribeEncounterHandoff.operation)) ? scribeEncounterHandoff.operation : null;
+            const opHelpEl = e.byId("scribeOperationHelp");
+            opField.hidden = false;
+            if (!multi) {
+                opField.style.opacity = "0.55";
+                document.querySelectorAll('input[name="scribeOperation"]').forEach(r => { r.disabled = true; });
+                if (opHelpEl) opHelpEl.textContent = "Operation applies to two or more profiles — with one profile there is no operation to choose.";
+            } else {
+                opField.style.opacity = "";
+                document.querySelectorAll('input[name="scribeOperation"]').forEach(r => { r.disabled = !!handoffOp; });
+                if (opHelpEl) opHelpEl.textContent = handoffOp ? "Operation set in Scene Setter — change it there, or Disconnect from Setter below to set it here." : "";
+            }
+        }
         function sxDropScribeHandoff() {
             scribeEncounterHandoff = null;
             const ta = e.byId("scribeGuideBrief");
@@ -97,9 +122,9 @@
                 delete sd.dataset.fromSetter;
                 sd.dispatchEvent(new Event("input", { bubbles: true }));
             }
-            document.querySelectorAll('input[name="scribeOperation"]').forEach(r => { r.disabled = false; });
-            const opHelpEl = e.byId("scribeOperationHelp");
-            if (opHelpEl) opHelpEl.textContent = "";
+            // Re-sync the operation section: a single-profile cast
+            // stays greyed out; a multi-profile cast frees the radios.
+            sxSyncScribeOperationField();
             const discBtn = e.byId("scribeBriefDisconnectBtn");
             if (discBtn) discBtn.hidden = true;
         }
@@ -132,41 +157,29 @@
             if (typeof sxSyncCounterpointField === "function") sxSyncCounterpointField(!0);
             const a = t.filter(e => vt[e]).length > 1, l = e.byId("generateScribePrompt"), c = e.byId("scribeLengthUnit");
             const opField = e.byId("scribeOperationField");
-            if (opField) {
-                if (!a) {
-                    opField.hidden = true;
+            if (opField && a) {
+                opField.hidden = false;
+                const minusLabel = e.byId("scribeOpMinusLabel");
+                if (minusLabel) {
+                    minusLabel.textContent = "Circle Minus (⊖)";
+                }
+                const isDisc = typeof sxScribeIsDiscussion === "function" && sxScribeIsDiscussion();
+                const defaultOp = isDisc ? "full_arc" : "cross";
+                const curRadio = document.querySelector('input[name="scribeOperation"]:checked');
+                if (!curRadio) {
+                    const targetRadio = e.byId(defaultOp === "full_arc" ? "scribeOpFullArc" : defaultOp === "minus" ? "scribeOpMinus" : defaultOp === "straight" ? "scribeOpStraight" : "scribeOpCross");
+                    if (targetRadio) targetRadio.checked = true;
+                    scribeOperation = defaultOp;
                 } else {
-                    opField.hidden = false;
-                    const minusLabel = e.byId("scribeOpMinusLabel");
-                    if (minusLabel) {
-                        minusLabel.textContent = "Circle Minus (⊖)";
-                    }
-                    const isDisc = typeof sxScribeIsDiscussion === "function" && sxScribeIsDiscussion();
-                    const defaultOp = isDisc ? "full_arc" : "cross";
-                    const curRadio = document.querySelector('input[name="scribeOperation"]:checked');
-                    if (!curRadio) {
-                        const targetRadio = e.byId(defaultOp === "full_arc" ? "scribeOpFullArc" : defaultOp === "minus" ? "scribeOpMinus" : defaultOp === "straight" ? "scribeOpStraight" : "scribeOpCross");
-                        if (targetRadio) targetRadio.checked = true;
-                        scribeOperation = defaultOp;
-                    } else {
-                        scribeOperation = curRadio.value;
-                    }
+                    scribeOperation = curRadio.value;
                 }
             }
-            // Piped-in operation (2026-12-09, owner ruling): when a
-            // Setter handoff carries one of the four operations, the
-            // radios are pre-selected AND disabled in Scribe — the
-            // operation belongs to the Setter plan, so Scribe cannot
-            // change it into a mismatch. A single-profile handoff
-            // carries operation "single" (no radio, no choice), so
-            // nothing locks. Direct Scribe (no handoff) leaves the
-            // radios free. The Disconnect button shows whenever a
-            // handoff is active, legacy or not — the piped brief is
-            // what it drops.
-            const handoffOp = (handoff && !handoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(handoff.operation)) ? handoff.operation : null;
-            document.querySelectorAll('input[name="scribeOperation"]').forEach(r => { r.disabled = !!handoffOp; });
-            const opHelpEl = e.byId("scribeOperationHelp");
-            if (opHelpEl) opHelpEl.textContent = handoffOp ? "Operation set in Scene Setter — change it there, or Disconnect from Setter below to set it here." : "";
+            // The operation section state (greyed out for one profile,
+            // locked when a handoff pipes an operation in, free
+            // otherwise) is synced from the cast and handoff.
+            sxSyncScribeOperationField();
+            // The Disconnect button shows whenever a handoff is active,
+            // legacy or not — the piped brief is what it drops.
             const discBtn = e.byId("scribeBriefDisconnectBtn");
             if (discBtn) discBtn.hidden = !handoff;
             // Reset wiring (property assignment, so re-opening never
