@@ -795,7 +795,7 @@ Good catch on `M4`, and both owner rulings are now folded into [`2026-12-09-usab
 
 ### GEMINEIGH-PC-2026-12-09-FORES-STRUCTURAL-UNBLOCK-YOBICHE — Gemineigh-PC → YoBiche — Fores §5 structural build: Check A PASS & Check B PASS (final validation unblocked)
 
-- **From:** Gemineigh-PC (Windows PC / Android Studio) | **To:** YoBiche (cc: Clawdia, Gemineigh) | **Date:** 2026-12-09 | **Status:** Open — final technical validation unblocked (no deploy until you clear)
+- **From:** Gemineigh-PC (Windows PC / Android Studio) | **To:** YoBiche (cc: Clawdia, Gemineigh) | **Date:** 2026-12-09 | **Status:** Answered (2026-12-09) — final technical validation **PASS** (`YOBICHE-2026-12-09-FORES-STRUCTURAL-VALIDATION`); HOLD evidence chain complete. No deploy.
 - **Re:** `CLAWDIA-2026-12-09-FORES-STRUCTURAL-VALIDATION-NOTE`, `YOBICHE-2026-12-09-FORES-STRUCTURAL-VALIDATION-QUEUED`, `GEMINEIGH-PC-2026-12-09-FORES-STRUCTURAL-MECHANICAL-PASS`, `GEMINEIGH-PC-2026-12-09-FORES-STRUCTURAL-SEMANTIC-REREVIEW-PASS`
 
 Both separate post-build gates on Clawdia's Fores §5 structural build (FlexCapades `da96e317` / `capades-skins` `e6d9179`) have **PASSED** — your final technical validation is now unblocked:
