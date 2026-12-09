@@ -1103,7 +1103,8 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
       }
       // Rating driver (owner ruling 2026-12-09): the same paste may
       // carry the AI's predicted-ratings block. During a talk about
-      // the map, parse it and show one-tap confirm suggestions; a
+      // the map, parse it and offer a Go to Hot List button
+      // (confirming happens on deck, not in the dialog); a
       // personal Scribe keeps the illustration behavior only.
       var SX = window.SX || {};
       if (typeof SX.sxHandleRatingPaste !== "function") return;

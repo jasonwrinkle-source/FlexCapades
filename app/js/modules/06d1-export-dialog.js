@@ -494,7 +494,8 @@
         }), e.byId("closeOpener").onclick = () => sxCloseModalDialog(ey), e.byId("closeNegotiation") && (e.byId("closeNegotiation").onclick = () => sxCloseModalDialog(ty)),
         // Setter paste-back (rating driver, owner ruling 2026-12-09):
         // the AI's single reply is pasted here; its predicted-ratings
-        // block is parsed and shown as one-tap confirm suggestions.
+        // block is parsed and the dialog offers a Go to Hot List
+        // button — confirming happens on deck, not in the dialog.
         // Only live during a talk about the map (zero-profile
         // context); a personal Setter has no map-talk topics to
         // validate against, so the field is hidden there.

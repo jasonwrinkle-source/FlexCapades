@@ -105,6 +105,12 @@
                 // item for this topic, rated or not — it is confirmed
                 // (or skipped) from the queue, never silently applied.
                 if (pending && pending.ratings && Object.prototype.hasOwnProperty.call(pending.ratings, s)) return void t.inferred.push(s);
+                // A pending reason weight is likewise actionable: the
+                // topic stays on deck until the reason is confirmed
+                // or skipped, even after its rating prediction was
+                // confirmed (the rating and the reason are confirmed
+                // separately, on deck).
+                if (pending && pending.reasons && Object.keys(pending.reasons).some(function (rid) { var w = pending.reasons[rid]; return w && w.topicId === s; })) return void t.inferred.push(s);
                 const l = sxDecodeTopicStance(s, e), c = sxWidgetConfig(s, e);
                 if (!l.giveKnown && !l.receiveKnown) {
                     const ancestors = (typeof sxNodeAncestorIds === "function") ? sxNodeAncestorIds(s, e) : [ node.subId, node.catId ].filter(Boolean);
@@ -256,6 +262,68 @@
             box.appendChild(skip);
             rowEl.appendChild(box);
         }
+        // Map-talk reason weights (2026-12-09, owner ruling: On Deck
+        // is the single confirm surface): a pending reason weight for
+        // this topic gets its own one-tap confirm on the row, beside
+        // the rating prediction. The compare text and button label
+        // follow the combine rule, exactly as the rating confirm
+        // does ("Keep" when the prediction agrees with what the
+        // person already has, "Confirm change" when it differs).
+        // Nothing is recorded before the person confirms it.
+        function __sxOnDeckAttachReasons(rowEl, profileId, topicId) {
+            const SX = (typeof window !== "undefined") ? (window.SX || {}) : {};
+            if (typeof SX.sxMapTalkPending !== "function") return;
+            const pending = SX.sxMapTalkPending(profileId);
+            if (!pending || !pending.reasons) return;
+            const signed = (typeof SX.sxMapTalkSigned === "function") ? SX.sxMapTalkSigned : function (n) { return (n > 0 ? "+" : "") + String(n); };
+            Object.keys(pending.reasons).forEach(function (reasonId) {
+                const w = pending.reasons[reasonId];
+                if (!w || w.topicId !== topicId) return;
+                const recorded = (typeof SX.sxMapTalkRecordedReasonWeight === "function") ? SX.sxMapTalkRecordedReasonWeight(profileId, topicId, reasonId) : null;
+                const box = document.createElement("div");
+                box.className = "sx-ondeck-reason";
+                box.setAttribute("data-sx-ondeck-reason", reasonId);
+                box.style.cssText = "grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border:1px solid #1e293b;border-radius:6px;margin:6px 0;background:#0b1120;";
+                const text = document.createElement("span");
+                text.style.cssText = "font-size:12px;color:#e2e8f0;flex:1 1 100%;";
+                let label = "Confirm";
+                if (recorded === null || recorded === undefined) {
+                    text.textContent = (w.text || reasonId) + " — " + (w.label || topicId) + " (" + (w.basis || "inferred") + "). Predicted weight: " + signed(w.weight) + ".";
+                } else {
+                    const cmp = (typeof SX.sxMapTalkReasonChange === "function") ? SX.sxMapTalkReasonChange(recorded, w.weight) : { kind: "change" };
+                    text.textContent = (w.text || reasonId) + " — " + (w.label || topicId) + " (" + (w.basis || "inferred") + "). You have: " + signed(recorded) + ". Predicted: " + signed(w.weight) + (cmp.kind === "keep" ? " (same)." : " — change " + signed(recorded) + " → " + signed(w.weight) + ".");
+                    label = cmp.kind === "keep" ? "Keep" : "Confirm change";
+                }
+                box.appendChild(text);
+                const confirm = document.createElement("button");
+                confirm.type = "button";
+                confirm.className = "action-btn";
+                confirm.setAttribute("data-sx-ondeck-confirm-reason", reasonId);
+                confirm.textContent = label;
+                confirm.addEventListener("click", function () {
+                    const cur = (typeof SX.sxMapTalkPending === "function") ? SX.sxMapTalkPending(profileId) : null;
+                    if (!cur || !cur.reasons || !cur.reasons[reasonId]) { box.remove(); if (typeof sxRenderHotList === "function") sxRenderHotList(); return; }
+                    const entry = cur.reasons[reasonId];
+                    if (typeof SX.sxWritePredictedReason !== "function" || !SX.sxWritePredictedReason(profileId, { topicId: topicId, reasonId: reasonId, weight: entry.weight, basis: entry.basis })) { confirm.textContent = "Could not record — try again"; return; }
+                    if (typeof SX.sxMapTalkClearPendingReason === "function") SX.sxMapTalkClearPendingReason(profileId, reasonId);
+                    confirm.disabled = true;
+                    confirm.textContent = "Recorded";
+                    if (typeof sxRenderHotList === "function") sxRenderHotList();
+                });
+                const skip = document.createElement("button");
+                skip.type = "button";
+                skip.className = "action-btn";
+                skip.setAttribute("data-sx-ondeck-skip-reason", reasonId);
+                skip.textContent = "Skip";
+                skip.addEventListener("click", function () {
+                    if (typeof SX.sxMapTalkClearPendingReason === "function") SX.sxMapTalkClearPendingReason(profileId, reasonId);
+                    if (typeof sxRenderHotList === "function") sxRenderHotList();
+                });
+                box.appendChild(confirm);
+                box.appendChild(skip);
+                rowEl.appendChild(box);
+            });
+        }
         function __sxOnDeckMakeSection(e) {
             const t = __sxOnDeckTierOrder.find(([t]) => t === e);
             if (!t) return null;
@@ -282,7 +350,7 @@
             const r = Ro.querySelector(`.ondeck-branch[data-ondeck-tier="${t}"]`) || __sxOnDeckMakeSection(t);
             if (!r) return;
             const o = r.querySelector(".outline-rows"), s = sxBuildOutlineRow(a, Go), l = n[t], c = l.indexOf(e);
-            if ("inferred" === t) __sxOnDeckAttachPrediction(s, Go, e);
+            if ("inferred" === t) { __sxOnDeckAttachPrediction(s, Go, e); __sxOnDeckAttachReasons(s, Go, e); }
             let d = null;
             o.querySelectorAll(".outline-row[data-outline-id]").forEach(e => {
                 d || l.indexOf(e.dataset.outlineId) > c && (d = e);
@@ -369,7 +437,7 @@
                     const t = n.get(e);
                     if (!t) return;
                     const rowEl = sxBuildOutlineRow(t, Go);
-                    if (rowEl && "inferred" === tierKey) __sxOnDeckAttachPrediction(rowEl, Go, e);
+                    if (rowEl && "inferred" === tierKey) { __sxOnDeckAttachPrediction(rowEl, Go, e); __sxOnDeckAttachReasons(rowEl, Go, e); }
                     p.append(rowEl);
                 }), s.append(p), s.addEventListener("toggle", () => __sxOnDeckPrune(s, e)), Ro.append(s);
             });

@@ -954,211 +954,59 @@
     // the values differ, "Keep" when they agree). A paste-back
     // never overwrites a live rating on its own; only an explicit
     // confirm of that specific change records it.
-    function sxRenderRatingSuggestions(container, predictions, opts) {
-        opts = opts || {};
-        if (!container) return 0;
-        if (!predictions || !predictions.length) return 0;
-        var skinType = "stance";
-        try { var sk = sxMapTalkSkin(); if (sk && sk.type) skinType = sk.type; } catch (e) {}
-        var target = sxRatingSuggestionsTarget();
-        var pid = target.isNew ? null : target.profileId;
-        predictions.forEach(function (pred) {
-            var row = document.createElement("div");
-            row.className = "sx-rating-suggestion";
-            row.setAttribute("data-sx-suggestion", pred.topicId);
-            row.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border:1px solid #1e293b;border-radius:6px;margin:6px 0;background:#0b1120;";
-            var label = document.createElement("span");
-            label.style.cssText = "font-size:13px;color:#e2e8f0;flex:1 1 100%;";
-            label.textContent = pred.label + " — " + pred.reason;
-            row.appendChild(label);
-            var recorded = pid ? sxMapTalkRecordedPoles(pid, pred.topicId) : null;
-            var compare = document.createElement("p");
-            compare.style.cssText = "font-size:12px;color:#94a3b8;flex:1 1 100%;margin:0;";
-            row.appendChild(compare);
-            var inputs = {};
-            Object.keys(pred.poles).forEach(function (key) {
-                var wrap = document.createElement("label");
-                wrap.style.cssText = "font-size:12px;color:#cbd5e1;display:flex;align-items:center;gap:4px;";
-                wrap.appendChild(document.createTextNode(key + " "));
-                var num = document.createElement("input");
-                num.type = "number"; num.min = "-100"; num.max = "100"; num.step = "5";
-                num.value = String(pred.poles[key]);
-                num.setAttribute("aria-label", "Predicted value for " + key + " on " + pred.label);
-                num.setAttribute("data-sx-pole", key);
-                num.style.cssText = "width:70px;padding:4px;background:#0f172a;border:1px solid #1e293b;border-radius:4px;color:#e2e8f0;font-size:13px;";
-                wrap.appendChild(num);
-                row.appendChild(wrap);
-                inputs[key] = num;
-            });
-            var confirm = document.createElement("button");
-            confirm.type = "button";
-            confirm.className = "action-btn";
-            confirm.setAttribute("data-sx-confirm", pred.topicId);
-            var skip = document.createElement("button");
-            skip.type = "button";
-            skip.className = "action-btn";
-            skip.setAttribute("data-sx-skip", pred.topicId);
-            skip.textContent = "Skip";
-            skip.addEventListener("click", function () {
-                row.remove();
-                if (typeof opts.onSkipped === "function") { try { opts.onSkipped(pred.topicId); } catch (e) {} }
-            });
-            var refreshCompare = function () {
-                var cur = {}, bad = false;
-                Object.keys(inputs).forEach(function (key) {
-                    var raw = String(inputs[key].value || "").trim();
-                    if (!/^-?\d+$/.test(raw)) { bad = true; return; }
-                    var n = parseInt(raw, 10);
-                    if (n < -100 || n > 100) { bad = true; return; }
-                    cur[key] = n;
-                });
-                if (bad) { compare.textContent = ""; confirm.textContent = "Confirm"; return; }
-                if (!recorded) {
-                    compare.textContent = "Predicted: " + Object.keys(cur).map(function (k) { return k + " " + sxMapTalkSigned(cur[k]); }).join(", ") + ".";
-                    confirm.textContent = "Confirm";
-                    return;
-                }
-                var cmp = sxMapTalkRatingChanges(recorded, cur);
-                var bits = Object.keys(cur).map(function (k) {
-                    var from = (typeof recorded[k] === "number") ? recorded[k] : null;
-                    if (from === null) return k + ": new " + sxMapTalkSigned(cur[k]);
-                    if (from === cur[k]) return k + ": you have " + sxMapTalkSigned(from) + " (same)";
-                    return k + ": you have " + sxMapTalkSigned(from) + " → " + sxMapTalkSigned(cur[k]);
-                });
-                compare.textContent = "You have: " + Object.keys(recorded).map(function (k) { return k + " " + sxMapTalkSigned(recorded[k]); }).join(", ") + ". Predicted: " + bits.join(", ") + ".";
-                confirm.textContent = cmp.agree ? "Keep" : "Confirm change";
-            };
-            Object.keys(inputs).forEach(function (key) {
-                inputs[key].addEventListener("input", refreshCompare);
-            });
-            refreshCompare();
-            confirm.addEventListener("click", function () {
-                var poles = {}, bad = null;
-                Object.keys(inputs).forEach(function (key) {
-                    var raw = String(inputs[key].value || "").trim();
-                    if (!/^-?\d+$/.test(raw)) { bad = key; return; }
-                    var n = parseInt(raw, 10);
-                    if (n < -100 || n > 100) { bad = key; return; }
-                    poles[key] = n;
-                });
-                if (bad) { confirm.textContent = "Fix " + bad + " (-100..100)"; return; }
-                var pid2 = sxEnsureRatingProfile();
-                if (!pid2) { confirm.textContent = "Could not record — no profile store"; return; }
-                if (!sxWritePredictedRating(pid2, pred.topicId, poles, skinType)) { confirm.textContent = "Could not record — try again"; return; }
-                confirm.disabled = true;
-                confirm.textContent = "Recorded";
-                Object.keys(inputs).forEach(function (key) { inputs[key].disabled = true; });
-                skip.disabled = true;
-                row.style.opacity = "0.65";
-                if (typeof opts.onRecorded === "function") { try { opts.onRecorded(pred.topicId, poles, pid2); } catch (e) {} }
-            });
-            row.appendChild(confirm);
-            row.appendChild(skip);
-            container.appendChild(row);
-        });
-        return predictions.length;
+    // "Go to Hot List" (owner ruling 2026-12-09): the dialog confirm
+    // list is gone — On Deck (the Hot List queue) is the single
+    // confirm surface. After a successful paste-back parse the dialog
+    // shows this button instead; one tap makes sure the "You" profile
+    // exists and is the active profile (so the queue has a home),
+    // turns on the On Deck queue, and opens the Hot List. The tap
+    // itself records nothing — the predictions stay pending until the
+    // person confirms them on deck. The Hot List can resume its
+    // previous render instead of re-rendering (or bounce the hash
+    // first), so the On Deck queue is re-asserted after the view
+    // settles.
+    function sxGoToHotListOnDeck() {
+        try {
+            var pid = sxEnsureRatingProfile();
+            if (pid) {
+                var store = window.FlexcapadesStore;
+                if (store && typeof store.setActiveProfileId === "function") store.setActiveProfileId(pid);
+            }
+        } catch (e) {}
+        try {
+            var cb = document.getElementById("outlineShowOnDeck");
+            if (cb) cb.checked = true;
+            if (window.SX) window.SX.sxOnDeck = true;
+        } catch (e) {}
+        try {
+            if (window.SX && typeof window.SX.sxOpenList === "function") window.SX.sxOpenList();
+            else {
+                var item = document.querySelector('#viewNavMenu [data-view-target="list"]');
+                if (item) item.click();
+                else location.hash = "#app/list";
+            }
+        } catch (e) {
+            try { location.hash = "#app/list"; } catch (e2) {}
+        }
+        setTimeout(function () {
+            try {
+                var cb2 = document.getElementById("outlineShowOnDeck");
+                if (cb2) { cb2.checked = true; cb2.dispatchEvent(new Event("change", { bubbles: true })); }
+                if (window.SX) window.SX.sxOnDeck = true;
+            } catch (e) {}
+        }, 300);
     }
 
-    // The reason confirm list: one row per predicted reason weight.
-    // Each row shows the reason (its recorded text), the topic, and
-    // whether the person stated it or it was inferred; a number
-    // input (Steward step 25) lets the person correct the weight
-    // before confirming; Confirm records it (one tap) and Skip drops
-    // it. NOTHING is recorded until Confirm. The combine rule
-    // applies exactly as for ratings: a recorded weight is shown
-    // beside the prediction, and Confirm names the change ("Keep"
-    // when they agree, "Confirm change" when they differ).
-    function sxRenderReasonSuggestions(container, weights, opts) {
-        opts = opts || {};
-        if (!container) return 0;
-        if (!weights || !weights.length) return 0;
-        var target = sxRatingSuggestionsTarget();
-        var pid = target.isNew ? null : target.profileId;
-        weights.forEach(function (entry) {
-            var row = document.createElement("div");
-            row.className = "sx-reason-suggestion";
-            row.setAttribute("data-sx-reason", entry.reasonId);
-            row.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border:1px solid #1e293b;border-radius:6px;margin:6px 0;background:#0b1120;";
-            var label = document.createElement("span");
-            label.style.cssText = "font-size:13px;color:#e2e8f0;flex:1 1 100%;";
-            label.textContent = (entry.text || entry.reasonId) + " — " + (entry.label || entry.topicId) + " (" + entry.basis + ")";
-            row.appendChild(label);
-            var recorded = pid ? sxMapTalkRecordedReasonWeight(pid, entry.topicId, entry.reasonId) : null;
-            var compare = document.createElement("p");
-            compare.style.cssText = "font-size:12px;color:#94a3b8;flex:1 1 100%;margin:0;";
-            row.appendChild(compare);
-            var wrap = document.createElement("label");
-            wrap.style.cssText = "font-size:12px;color:#cbd5e1;display:flex;align-items:center;gap:4px;";
-            wrap.appendChild(document.createTextNode("weight "));
-            var num = document.createElement("input");
-            num.type = "number"; num.min = "-100"; num.max = "100"; num.step = "25";
-            num.value = String(entry.weight);
-            num.setAttribute("aria-label", "Predicted weight for: " + (entry.text || entry.reasonId));
-            num.setAttribute("data-sx-reason-weight", entry.reasonId);
-            num.style.cssText = "width:70px;padding:4px;background:#0f172a;border:1px solid #1e293b;border-radius:4px;color:#e2e8f0;font-size:13px;";
-            wrap.appendChild(num);
-            row.appendChild(wrap);
-            var confirm = document.createElement("button");
-            confirm.type = "button";
-            confirm.className = "action-btn";
-            confirm.setAttribute("data-sx-confirm-reason", entry.reasonId);
-            var skip = document.createElement("button");
-            skip.type = "button";
-            skip.className = "action-btn";
-            skip.setAttribute("data-sx-skip-reason", entry.reasonId);
-            skip.textContent = "Skip";
-            skip.addEventListener("click", function () {
-                row.remove();
-                if (typeof opts.onSkipped === "function") { try { opts.onSkipped(entry.reasonId); } catch (e) {} }
-            });
-            var refreshCompare = function () {
-                var raw = String(num.value || "").trim();
-                if (!/^-?\d+$/.test(raw)) { compare.textContent = ""; confirm.textContent = "Confirm"; return; }
-                var n = parseInt(raw, 10);
-                if (n < -100 || n > 100) { compare.textContent = ""; confirm.textContent = "Confirm"; return; }
-                if (recorded === null || recorded === undefined) {
-                    compare.textContent = "Predicted weight: " + sxMapTalkSigned(n) + ".";
-                    confirm.textContent = "Confirm";
-                    return;
-                }
-                var cmp = sxMapTalkReasonChange(recorded, n);
-                compare.textContent = cmp.kind === "keep"
-                    ? "You have: " + sxMapTalkSigned(recorded) + ". Predicted: " + sxMapTalkSigned(n) + " (same)."
-                    : "You have: " + sxMapTalkSigned(recorded) + ". Predicted: " + sxMapTalkSigned(n) + " — change " + sxMapTalkSigned(recorded) + " → " + sxMapTalkSigned(n) + ".";
-                confirm.textContent = cmp.kind === "keep" ? "Keep" : "Confirm change";
-            };
-            num.addEventListener("input", refreshCompare);
-            refreshCompare();
-            confirm.addEventListener("click", function () {
-                var raw = String(num.value || "").trim();
-                if (!/^-?\d+$/.test(raw)) { confirm.textContent = "Fix weight (-100..100)"; return; }
-                var n = parseInt(raw, 10);
-                if (n < -100 || n > 100) { confirm.textContent = "Fix weight (-100..100)"; return; }
-                var pid2 = sxEnsureRatingProfile();
-                if (!pid2) { confirm.textContent = "Could not record — no profile store"; return; }
-                if (!sxWritePredictedReason(pid2, { topicId: entry.topicId, reasonId: entry.reasonId, weight: n, basis: entry.basis })) { confirm.textContent = "Could not record — try again"; return; }
-                confirm.disabled = true;
-                confirm.textContent = "Recorded";
-                num.disabled = true;
-                skip.disabled = true;
-                row.style.opacity = "0.65";
-                if (typeof opts.onRecorded === "function") { try { opts.onRecorded(entry.reasonId, n, pid2); } catch (e) {} }
-            });
-            row.appendChild(confirm);
-            row.appendChild(skip);
-            container.appendChild(row);
-        });
-        return weights.length;
-    }
-
-    // Parse a paste-back and render its suggestions into a dialog's
-    // confirm container. Shared by the Setter and Scribe paste
-    // fields. topicIds: the talk's topics (the map-talk context).
-    // Both blocks are parsed independently and fail-closed per
-    // block: a bad ratings block never voids a good reasons block,
-    // or the reverse. Returns { ratings, reasons }. A valid block
-    // shows suggestions; an invalid block shows the error and
-    // records nothing; no block clears the container.
+    // Parse a paste-back and show the "Go to Hot List" button when
+    // it yields anything to confirm. Shared by the Setter and Scribe
+    // paste fields. topicIds: the talk's topics (the map-talk
+    // context). Both blocks are parsed independently and fail-closed
+    // per block: a bad ratings block never voids a good reasons
+    // block, or the reverse. Returns { ratings, reasons }. A valid
+    // block stores its predictions in the On Deck pending state and
+    // shows the button; an invalid block shows the error and records
+    // nothing; no valid block shows no button. There is no confirm
+    // list in the dialog — confirming happens on deck.
     function sxHandleRatingPaste(rawText, topicIds, container, statusEl) {
         var valid = sxMapTalkValidTopics(topicIds || []);
         var res = sxParsePredictedRatings(rawText, valid);
@@ -1167,18 +1015,9 @@
         // The paste-back's predictions become the On Deck pending
         // state: the talk's scope (topicIds — the prompt's topic
         // list) plus the valid parsed blocks. Confirming or
-        // skipping a row in the dialog clears that row's pending
-        // entry, so the Hot List queue follows it.
+        // skipping a row on deck clears that row's pending entry.
         var pendingKey = sxMapTalkPendingKey();
         sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2);
-        var ratingOpts = {
-            onRecorded: function (topicId, poles, pid2) { sxMapTalkClearPendingRating(pid2 || pendingKey, topicId); },
-            onSkipped: function (topicId) { sxMapTalkClearPendingRating(sxMapTalkPendingKey(), topicId); }
-        };
-        var reasonOpts = {
-            onRecorded: function (reasonId, weight, pid2) { sxMapTalkClearPendingReason(pid2 || pendingKey, reasonId); },
-            onSkipped: function (reasonId) { sxMapTalkClearPendingReason(sxMapTalkPendingKey(), reasonId); }
-        };
         if (statusEl) {
             var msgs = [];
             if (res.delimited && res.invalid) msgs.push("Predicted ratings not used: " + (res.error || "the block could not be read."));
@@ -1189,23 +1028,23 @@
                 var bits = [];
                 if (res.delimited && !res.invalid) bits.push(res.predictions.length + " predicted rating" + (res.predictions.length === 1 ? "" : "s"));
                 if (res2.delimited && !res2.invalid) bits.push(res2.weights.length + " predicted reason" + (res2.weights.length === 1 ? "" : "s"));
-                statusEl.textContent = bits.join(" and ") + " — confirm each one to record it.";
+                statusEl.textContent = bits.join(" and ") + " are waiting on the Hot List — go there to confirm them.";
             }
         }
         if (container) {
             container.replaceChildren();
-            var shown = 0;
-            if (!res.invalid && res.predictions.length) shown += sxRenderRatingSuggestions(container, res.predictions, ratingOpts);
-            if (!res2.invalid && res2.weights.length) shown += sxRenderReasonSuggestions(container, res2.weights, reasonOpts);
-            if (!shown) {
+            var hasValid = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length);
+            if (!hasValid) {
                 container.hidden = true;
             } else {
                 container.hidden = false;
-                var target = sxRatingSuggestionsTarget();
-                var head = document.createElement("p");
-                head.style.cssText = "font-size:12px;color:#e2e8f0;margin:6px 0;";
-                head.textContent = "The AI's reply suggests these ratings and reasons. Correct any value, skip any line that is not yours, then confirm — nothing is recorded until you confirm it." + (target.isNew ? " No profile yet — confirming the first one starts your profile, named You." : " They will be recorded on your profile.");
-                container.prepend(head);
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "action-btn";
+                btn.setAttribute("data-sx-goto-hotlist", "1");
+                btn.textContent = "Go to Hot List";
+                btn.addEventListener("click", function () { sxGoToHotListOnDeck(); });
+                container.appendChild(btn);
             }
         }
         return { ratings: res, reasons: res2 };
@@ -1243,7 +1082,6 @@
     SX.sxMapTalkRecordedReasonWeight = sxMapTalkRecordedReasonWeight;
     SX.sxMapTalkReasonChange = sxMapTalkReasonChange;
     SX.sxWritePredictedReason = sxWritePredictedReason;
-    SX.sxRenderReasonSuggestions = sxRenderReasonSuggestions;
     SX.sxRatingYouProfileId = sxRatingYouProfileId;
     SX.sxRatingSuggestionsTarget = sxRatingSuggestionsTarget;
     SX.sxEnsureRatingProfile = sxEnsureRatingProfile;
@@ -1254,6 +1092,6 @@
     SX.sxMapTalkClearPendingRating = sxMapTalkClearPendingRating;
     SX.sxMapTalkClearPendingReason = sxMapTalkClearPendingReason;
     SX.sxMapTalkPendingAdopt = sxMapTalkPendingAdopt;
-    SX.sxRenderRatingSuggestions = sxRenderRatingSuggestions;
     SX.sxHandleRatingPaste = sxHandleRatingPaste;
+    SX.sxGoToHotListOnDeck = sxGoToHotListOnDeck;
 })();

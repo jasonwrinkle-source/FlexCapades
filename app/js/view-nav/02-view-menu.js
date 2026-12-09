@@ -370,6 +370,7 @@ window.SX.sxInit(function () {
     syncBtn();
   }
   window.SX.sxOpenSteward = goSteward;
+  window.SX.sxOpenList = goList;
 
   /* -------- View navigation dropdown (pull-down menu, not a modal) -------- */
   function menuItems() {
