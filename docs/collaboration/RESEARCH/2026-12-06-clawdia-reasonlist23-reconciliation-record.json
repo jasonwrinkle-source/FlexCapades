@@ -37,8 +37,8 @@
    "reasons": 379
   },
   "forescapades": {
-   "poles": 343,
-   "reasons": 1029
+   "poles": 346,
+   "reasons": 1042
   },
   "linguacapades": {
    "poles": 90,
@@ -26896,23 +26896,6 @@
     "source": "research"
    }
   ],
-  "forescapades|xfo0029|hell-is-temporary": [
-   {
-    "id": "R:xfo0029:hell-is-temporary#1",
-    "text": "In Islam's mainstream teaching, the punishment of the monotheist sinner is finite: whoever has an atom's weight of faith in his heart is brought out of the fire at last, and hell is eternal only for those who died rejecting God \u2014 mercy, in the Prophet's word, outruns wrath",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0029:hell-is-temporary#2",
-    "text": "Judaism's Gehenna is likewise a purgation with a term: the Mishnah's school caps the judgment of the wicked at twelve months, after which the soul is refined and rises \u2014 a hell that purifies cannot also be a hell that merely stores",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0029:hell-is-temporary#3",
-    "text": "A temporary hell for believers keeps two truths together that the alternatives split: sin is punished really, not waved away, and God's purpose for everyone who belongs to him is finally restoration \u2014 discipline with an end is a father's act, endless torment of his own children is not.",
-    "source": "research"
-   }
-  ],
   "forescapades|xfo0030|venerated-and-invoked": [
    {
     "id": "R:xfo0030:venerated-and-invoked#1",
@@ -27267,23 +27250,6 @@
    {
     "id": "R:xfo0065:frequent-celebration#3",
     "text": "The reformers themselves wanted weekly communion and were restrained by circumstance rather than conviction, so frequency recovers an intention that infrequent practice has buried.",
-    "source": "research"
-   }
-  ],
-  "forescapades|xfo0065|lay-administration": [
-   {
-    "id": "R:xfo0065:lay-administration#1",
-    "text": "The priesthood of all believers is not a slogan but a constitution, and a meal instituted at a table among disciples is not so hedged by office that a congregation cannot authorise its own members to preside and distribute",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0065:lay-administration#2",
-    "text": "The earliest house churches had no separate ordained caste standing between the assembly and its supper, so lay presidency recovers the meal's original household form rather than inventing a novelty",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0065:lay-administration#3",
-    "text": "Where ordained ministers are scarce, refusing lay administration starves congregations of the sacrament for want of a credential, and necessity has always been allowed to order the church's practice.",
     "source": "research"
    }
   ],
@@ -28701,17 +28667,173 @@
   "forescapades|xfo0059|jesus-will-not-return": [
    {
     "id": "R:xfo0059:jesus-will-not-return#1",
-    "text": "On the Jewish reading this pole chiefly carries, Jesus cannot return because he never came as Messiah in the first place: the messianic age \u2014 gathered exiles, rebuilt Temple, universal peace \u2014 did not arrive, and a Messiah whose work remains undone has not yet come at all",
+    "text": "The return doctrine began as a repair: when the crucified Jesus did not bring the age to come, the expectation was deferred into a second coming rather than surrendered — and a deferral renewed for two thousand years is the original prediction's failure, administered in installments",
     "source": "research"
    },
    {
     "id": "R:xfo0059:jesus-will-not-return#2",
-    "text": "The return doctrine, holders argue, is the early church's repair for that failure: when the crucified Jesus did not bring the age to come, the expectation was deferred into a second coming rather than surrendered",
+    "text": "The expectation was dated by its own texts: 'this generation will not pass away until all these things take place' (Mark 13:30) — the generation passed, and every century since has rebuilt the timetable instead of reading the result",
     "source": "research"
    },
    {
     "id": "R:xfo0059:jesus-will-not-return#3",
-    "text": "Expectation itself needs no Jesus to complete it: the hope of a coming Messiah stands on the prophets' own terms, and those terms \u2014 a human king of David's line reigning in a redeemed Israel \u2014 describe a future arrival, not a return.",
+    "text": "Realized eschatology reads the coming as present: Christ comes in word, sacrament, judgment and the Spirit's life now, and the church's work is to discern the coming that happens daily rather than scan the sky for one that does not",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0061|hell-is-temporary": [
+   {
+    "id": "R:xfo0061:hell-is-temporary#1",
+    "text": "In Islam's mainstream teaching, the punishment of the monotheist sinner is finite: whoever has an atom's weight of faith in his heart is brought out of the fire at last, and hell is eternal only for those who died rejecting God — mercy, in the Prophet's word, outruns wrath",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0061:hell-is-temporary#2",
+    "text": "Judaism's Gehenna is likewise a purgation with a term: the Mishnah's school caps the judgment of the wicked at twelve months, after which the soul is refined and rises — a hell that purifies cannot also be a hell that merely stores",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0061:hell-is-temporary#3",
+    "text": "A temporary hell for believers keeps two truths together that the alternatives split: sin is punished really, not waved away, and God's purpose for everyone who belongs to him is finally restoration — discipline with an end is a father's act, endless torment of his own children is not.",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0061|universal-restoration": [
+   {
+    "id": "R:xfo0061:universal-restoration#1",
+    "text": "The apostle's parallel is exact: 'as in Adam all die, so in Christ shall all be made alive' (1 Corinthians 15:22), and God 'has consigned all to disobedience, that he may have mercy on all' (Romans 11:32) — the 'all' of the fall is answered by an 'all' of the same size in the restoration",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0061:universal-restoration#2",
+    "text": "God wills that all be saved (1 Timothy 2:4) and takes no pleasure in the death of the wicked (Ezekiel 33:11), and a will that is both omnipotent and perfectly loving is not finally defeated by the creatures it made",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0061:universal-restoration#3",
+    "text": "Punishment in God's hands is a father's medicine, not a jailer's vengeance: Gregory of Nyssa taught that evil, being finite, must one day be exhausted and purged away, leaving the whole rational creation restored — the apokatastasis that the early church's theologians could confess",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0061:universal-restoration#4",
+    "text": "A hell that never ends makes evil eternal alongside good, a second everlasting kingdom that God sustains forever — but if God is to be 'all in all' (1 Corinthians 15:28), no corner of creation can remain forever outside his reign",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0060|a-literal-reign-in-heaven-earth-desolate": [
+   {
+    "id": "R:xfo0060:a-literal-reign-in-heaven-earth-desolate#1",
+    "text": "The saints are caught up to meet Christ in the air (1 Thessalonians 4:17) and go where he is — to the Father's house (John 14) — so the thousand years are spent in heaven, where the books are opened and the saints share in the judgment of the wicked (Revelation 20:4, 12)",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0060:a-literal-reign-in-heaven-earth-desolate#2",
+    "text": "The earth in that interval matches the prophets' pictures of desolation: Jeremiah sees the earth without form and void, no man, no bird, cities broken down (Jeremiah 4:23–27) — the abyss into which Satan is bound is a depopulated planet, and his chain is the circumstance of having no one to deceive",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0060:a-literal-reign-in-heaven-earth-desolate#3",
+    "text": "This reading gives the millennium a judicial purpose the earthly versions lack: the redeemed review the records of the lost and see God's justice from inside, so that when judgment is finally executed no creature can call it arbitrary — the theodicy is completed before the sentence is carried out.",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0042|permitted-on-request": [
+   {
+    "id": "R:xfo0042:permitted-on-request#1",
+    "text": "Bodily authority is the foundation: no one may be compelled to sustain another's life with her own body against her will, and a pregnancy the state forces to term is a conscription of the body that no other area of law permits — we do not compel even a parent to give a kidney to a dying child",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0042:permitted-on-request#2",
+    "text": "Conscience is the competent judge here: the woman alone bears the pregnancy, its risks and its lifelong consequences, and a decision this intimate made by legislators substitutes strangers' convictions for the knowledge of the person whose life it is",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0042:permitted-on-request#3",
+    "text": "Prohibition does not abolish abortion but sorts it by wealth: where the law forbids, the well-off travel and the poor resort to danger, so the permissive position is also the egalitarian one — the same act and the same safety, regardless of means",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0042:permitted-on-request#4",
+    "text": "The moral weight of the act is real but graduated: early in pregnancy the embryo's claim, though not nothing, does not override the rights of the woman who carries it, and she — not the state — is the one appointed to weigh what remains",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0051|oaths-refused": [
+   {
+    "id": "R:xfo0051:oaths-refused#1",
+    "text": "The command is unqualified in the text: 'Do not swear an oath at all — all you need to say is simply Yes or No, and anything beyond this comes from the evil one' (Matthew 5:34–37), and James repeats it nearly word for word (James 5:12) — the refusal reads the Sermon on the Mount as instruction for disciples, not hyperbole to be explained away",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0051:oaths-refused#2",
+    "text": "An oath implies a double standard of truth — sworn words binding, unsworn words loose — and the refusal abolishes the second tier: a people whose ordinary speech is always oath-grade truthful has no need of the ceremony and must not pretend one exists",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0051:oaths-refused#3",
+    "text": "The refusal is also a refusal of the powers' claim on the conscience: to swear is to place one's truth at the service of authorities that may command evil, and the historic peace churches accepted prison and exclusion rather than let a magistrate own their yes",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0051:oaths-refused#4",
+    "text": "The cost of the refusal is its credential: Anabaptists died under Protestant and Catholic magistrates alike rather than swear, and Quakers filled English prisons under the oath acts — a position kept at that price is not scrupulosity but a doctrine of truth",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0110|theosis-deification-by-grace": [
+   {
+    "id": "R:xfo0110:theosis-deification-by-grace#1",
+    "text": "The promise is scriptural before it is Greek: 'partakers of the divine nature' (2 Peter 1:4) and 'we shall be like him, for we shall see him as he is' (1 John 3:2) describe a destiny stronger than pardon — a real sharing in the life of God",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0110:theosis-deification-by-grace#2",
+    "text": "Athanasius states the exchange at the center of the incarnation: 'He was made man, that we might be made God' — the Son took what is ours so that we might receive what is his, and a salvation that stopped at forgiveness would leave the exchange half finished",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0110:theosis-deification-by-grace#3",
+    "text": "The essence–energies distinction keeps the doctrine orthodox: humans never become God in essence, which remains unapproachable, but truly participate in his uncreated energies — deification by grace and not by nature, so the Creator–creature line is honored precisely in being crossed by gift",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0110:theosis-deification-by-grace#4",
+    "text": "Theosis is the church's lived goal rather than a speculation: liturgy, sacraments, fasting and prayer are its instruments, and the transfigured saints are its evidence that the transformation is real and already begun",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0119|lay-administration": [
+   {
+    "id": "R:xfo0119:lay-administration#1",
+    "text": "The priesthood of all believers is not a slogan but a constitution, and a meal instituted at a table among disciples is not so hedged by office that a congregation cannot authorise its own members to preside and distribute",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0119:lay-administration#2",
+    "text": "The earliest house churches had no separate ordained caste standing between the assembly and its supper, so lay presidency recovers the meal's original household form rather than inventing a novelty",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0119:lay-administration#3",
+    "text": "Where ordained ministers are scarce, refusing lay administration starves congregations of the sacrament for want of a credential, and necessity has always been allowed to order the church's practice.",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0059|messiah-not-yet-come": [
+   {
+    "id": "R:xfo0059:messiah-not-yet-come#1",
+    "text": "On the Jewish reading this pole chiefly carries, Jesus cannot return because he never came as Messiah in the first place: the messianic age — gathered exiles, rebuilt Temple, universal peace — did not arrive, and a Messiah whose work remains undone has not yet come at all",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0059:messiah-not-yet-come#2",
+    "text": "Expectation itself needs no Jesus to complete it: the hope of a coming Messiah stands on the prophets' own terms, and those terms — a human king of David's line reigning in a redeemed Israel — describe a future arrival, not a return.",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0059:messiah-not-yet-come#3",
+    "text": "Maimonides gives the test its sharpest form: a king from David's house who fights the wars of the Lord and rebuilds the Temple is presumed the Messiah, and one who fails or is killed is known not to be — by that test the question is settled by accomplishment, not by claim",
     "source": "research"
    }
   ],
@@ -28933,57 +29055,6 @@
    {
     "id": "R:xfo0063:soul-sleep-until-resurrection#3",
     "text": "Soul sleep guards the resurrection's centrality and the soul's unity alike: the person is not a detachable spirit that lives on regardless, but a whole being who dies whole and is raised whole \u2014 which is why the hope is resurrection and not survival.",
-    "source": "research"
-   }
-  ],
-  "forescapades|xfo0105|no-literal-millennium": [
-   {
-    "id": "R:xfo0105:no-literal-millennium#1",
-    "text": "The question's premise is refused: there is no literal thousand-year reign in either location, because the thousand years of Revelation 20 symbolise the whole church age, in which Christ reigns from heaven and the martyrs reign with him",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0105:no-literal-millennium#2",
-    "text": "Locating a symbol is a category error the text itself exposes: the same passage chains Satan with a great chain and seals him in a bottomless pit, and no reader locates the chain \u2014 the geography belongs to the vision's imagery, not to a map of the end",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0105:no-literal-millennium#3",
-    "text": "The kingdom's location in the New Testament is wherever Christ's word is obeyed: it comes without observation (Luke 17:20\u201321), grows through the age, and is handed to the Father at the end \u2014 a reign already running, not a future administration awaiting its capital.",
-    "source": "research"
-   }
-  ],
-  "forescapades|xfo0105|a-literal-reign-on-earth": [
-   {
-    "id": "R:xfo0105:a-literal-reign-on-earth#1",
-    "text": "Revelation 20 places the thrones where the action is \u2014 on the earth of the nations Satan deceives, the earth where the camp of the saints is surrounded at the period's end (Revelation 20:9) \u2014 a reign in heaven over an absent earth does not fit the scene's own geography",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0105:a-literal-reign-on-earth#2",
-    "text": "The reign's purpose is earthly: Christ returns to the Mount of Olives (Zechariah 14), sits on David's throne in Jerusalem, and governs nations that still marry, rebel and are ruled with a rod of iron \u2014 promises that require an earth populated by mortals, not a heaven of the already glorified",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0105:a-literal-reign-on-earth#3",
-    "text": "The first resurrection raises the saints to reign where they suffered: vindication in the same arena as the martyrdom is the pattern of the whole book, and a reign removed to heaven while the earth waits empty defers that vindication past recognition.",
-    "source": "research"
-   }
-  ],
-  "forescapades|xfo0105|a-literal-reign-in-heaven-earth-desolate": [
-   {
-    "id": "R:xfo0105:a-literal-reign-in-heaven-earth-desolate#1",
-    "text": "The saints are caught up to meet Christ in the air (1 Thessalonians 4:17) and go where he is \u2014 to the Father's house (John 14) \u2014 so the thousand years are spent in heaven, where the books are opened and the saints share in the judgment of the wicked (Revelation 20:4, 12)",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0105:a-literal-reign-in-heaven-earth-desolate#2",
-    "text": "The earth in that interval matches the prophets' pictures of desolation: Jeremiah sees the earth without form and void, no man, no bird, cities broken down (Jeremiah 4:23\u201327) \u2014 the abyss into which Satan is bound is a depopulated planet, and his chain is the circumstance of having no one to deceive",
-    "source": "research"
-   },
-   {
-    "id": "R:xfo0105:a-literal-reign-in-heaven-earth-desolate#3",
-    "text": "This reading gives the millennium a judicial purpose the earthly versions lack: the redeemed review the records of the lost and see God's justice from inside, so that when judgment is finally executed no creature can call it arbitrary \u2014 the theodicy is completed before the sentence is carried out.",
     "source": "research"
    }
   ],
@@ -97552,5 +97623,166 @@
   "notes": [
    "No deploy. Trip ships only on the owner's separate word."
   ]
+ }
+,
+ "foresStructural": {
+  "date": "2026-12-09",
+  "skins": [
+   "forescapades"
+  ],
+  "authority": "Owner ruling (Jason, 2026-12-07): 'have clawdia do the structural changes after merge', relayed as GEMINEIGH-2026-12-07-FORES-STRUCTURAL-CHANGES-RULING",
+  "review": "docs/collaboration/RESEARCH/2026-12-07-clawdia-fores-structural-changes-design.md",
+  "verdict": "GEMINEIGH-2026-12-09-FORES-STRUCTURAL-DESIGN-VERDICT (APPROVED TO BUILD; D2 adjusted: Sunni/Twelver universal-restoration -40, Shulchan Aruch +20, Orthodox Jewish creed +15; six pre-build cleanups folded in)",
+  "counts": {
+   "forescapades": {
+    "before": 1029,
+    "after": 1042,
+    "tombstones": 18
+   },
+   "foresStructuralTotal": {
+    "before": 1029,
+    "after": 1042,
+    "tombstones": 18
+   }
+  },
+  "actions": [
+   "xfo0061 (Hell): question neutralized to \"What finally becomes of the condemned — is hell eternal, does it end, or does it empty?\"; orphan third hovertip entry resolved; universal-restoration pole added (4 reasons); hell-is-temporary migrated in from xfo0029 (D1 order: eternal, temporary, restoration, annihilation).",
+   "xfo0029 (Purgatory): hell-is-temporary pole migrated to xfo0061 — key, claim, statistic, move and its 44 sample ratings carried unchanged (D3); reasons retired at xfo0029 and reissued under xfo0061 (F1); the pole's missing hovertip authored at its new home.",
+   "Millennium: topic xfo0105 retired (ID never reused) into xfo0060; a-literal-thousand-year-reign relabelled \"A literal reign on earth\"; a-literal-reign-in-heaven-earth-desolate migrated with hovertip/statistic/move and reasons reissued under xfo0060; ratings migrated by the D5 rule (xfo0060 value for no-literal-millennium where rated incl. Sumerian +65 per D4, xfo0105 earth value wins, heaven value carries for all 58 samples).",
+   "xfo0042 (Abortion): permitted-on-request pole added (4 reasons, Gallup May 2024 statistic); sample advocacy for all 29 raters per the D7 table (triad-verified at build); grave-circumstances and last-resort hovertips clarified to name their distinct axes (D6).",
+   "xfo0037 (The Lord's Supper): overlap resolved by reframe only (D8) — truly-present-body-and-blood relabelled 'Truly present, body and blood (real presence)' with rewritten hovertip; transubstantiation hovertip sharpened; no pole added/removed, no ratings changed.",
+   "xfo0051 (Oaths): widget monopole-slider -> trilinear-line; oaths-and-swearing relabelled \"Oaths are permitted\"; oaths-refused pole added (4 reasons); advocacy is the negative mirror of the permitted pole for all raters except the Jehovah's Witness samples at +55, set to +20 (D9).",
+   "xfo0065 split (D10 Option A): xfo0065 becomes \"Communion frequency\" (monopole-slider, frequent-celebration carried whole); new topic xfo0119 \"Who may administer the Eucharist\" carries lay-administration whole (reasons reissued under xfo0119); all 49 samples' ratings carried 1:1.",
+   "xfo0110 (Exaltation): theosis-deification-by-grace pole added (4 reasons; statistic honestly \"No reliable statistic found.\" after two recorded search angles); Orthodox samples take it at +85/+80/+85/+75 with not-possible advocacy +80 -> -50; Catholic samples +50 with not-possible +80 -> +30; LDS samples -30; Sumerian Religion -15; all other raters -70 (D11). Receptivity for every new/changed value derived from the sample's topic openness (round-half-even), never hand-set.",
+   "xfo0059 (The return of Christ): conflated pole split (D12/D13) — messiah-not-yet-come added carrying the old pole's reasons #1 and #3 (reissued) plus a new Maimonides reason and the Jewish-population statistic clause; jesus-will-not-return reframed with new hovertip, 3 new reasons, the Pew 2010 statistic clause and a new move field; Jewish samples migrate advocacy to messiah-not-yet-come at +80/+85 keeping reduced +60/+65 on the reframed pole; Muslim creeds take messiah-not-yet-come at -80.",
+   "Small repairs (§11): xfo0048 archetype line -> simplex (sole triangle/line mismatch); xfo0041 permitted-for-serious-reasons label -> \"Permitted only for serious reasons\"; Traditionalist Guardian xfo0044 advocacy +70 -> -90, receptivity recomputed by his own ratio (24/70) -> -31.",
+   "Verdict pre-build cleanups applied: contract pins totalPoles23 3788 -> 3791 and totalReasons23 12180 -> 12193; the three \"the pole\" meta-references in new move fields reworded; centre/honoured/instalments Americanized to center/honored/installments; advocacy.intensity and receptivity.intensity recomputed on every touched sample rating object.",
+   "Freeze snapshot re-frozen for forescapades only: 346 pole hashes match the new reasons text; four copies of forescapades.json byte-identical."
+  ],
+  "excludedSpans": [],
+  "tombstones": [
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0029:hell-is-temporary#1",
+    "text": "In Islam's mainstream teaching, the punishment of the monotheist sinner is finite: whoever has an atom's weight of faith in his heart is brought out of the fire at last, and hell is eternal only for those who died rejecting God — mercy, in the Prophet's word, outruns wrath",
+    "pole": "xfo0029|hell-is-temporary"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0029:hell-is-temporary#2",
+    "text": "Judaism's Gehenna is likewise a purgation with a term: the Mishnah's school caps the judgment of the wicked at twelve months, after which the soul is refined and rises — a hell that purifies cannot also be a hell that merely stores",
+    "pole": "xfo0029|hell-is-temporary"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0029:hell-is-temporary#3",
+    "text": "A temporary hell for believers keeps two truths together that the alternatives split: sin is punished really, not waved away, and God's purpose for everyone who belongs to him is finally restoration — discipline with an end is a father's act, endless torment of his own children is not.",
+    "pole": "xfo0029|hell-is-temporary"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0105:no-literal-millennium#1",
+    "text": "The question's premise is refused: there is no literal thousand-year reign in either location, because the thousand years of Revelation 20 symbolise the whole church age, in which Christ reigns from heaven and the martyrs reign with him",
+    "pole": "xfo0105|no-literal-millennium"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0105:no-literal-millennium#2",
+    "text": "Locating a symbol is a category error the text itself exposes: the same passage chains Satan with a great chain and seals him in a bottomless pit, and no reader locates the chain — the geography belongs to the vision's imagery, not to a map of the end",
+    "pole": "xfo0105|no-literal-millennium"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0105:no-literal-millennium#3",
+    "text": "The kingdom's location in the New Testament is wherever Christ's word is obeyed: it comes without observation (Luke 17:20–21), grows through the age, and is handed to the Father at the end — a reign already running, not a future administration awaiting its capital.",
+    "pole": "xfo0105|no-literal-millennium"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0105:a-literal-reign-on-earth#1",
+    "text": "Revelation 20 places the thrones where the action is — on the earth of the nations Satan deceives, the earth where the camp of the saints is surrounded at the period's end (Revelation 20:9) — a reign in heaven over an absent earth does not fit the scene's own geography",
+    "pole": "xfo0105|a-literal-reign-on-earth"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0105:a-literal-reign-on-earth#2",
+    "text": "The reign's purpose is earthly: Christ returns to the Mount of Olives (Zechariah 14), sits on David's throne in Jerusalem, and governs nations that still marry, rebel and are ruled with a rod of iron — promises that require an earth populated by mortals, not a heaven of the already glorified",
+    "pole": "xfo0105|a-literal-reign-on-earth"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0105:a-literal-reign-on-earth#3",
+    "text": "The first resurrection raises the saints to reign where they suffered: vindication in the same arena as the martyrdom is the pattern of the whole book, and a reign removed to heaven while the earth waits empty defers that vindication past recognition.",
+    "pole": "xfo0105|a-literal-reign-on-earth"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0105:a-literal-reign-in-heaven-earth-desolate#1",
+    "text": "The saints are caught up to meet Christ in the air (1 Thessalonians 4:17) and go where he is — to the Father's house (John 14) — so the thousand years are spent in heaven, where the books are opened and the saints share in the judgment of the wicked (Revelation 20:4, 12)",
+    "pole": "xfo0105|a-literal-reign-in-heaven-earth-desolate"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0105:a-literal-reign-in-heaven-earth-desolate#2",
+    "text": "The earth in that interval matches the prophets' pictures of desolation: Jeremiah sees the earth without form and void, no man, no bird, cities broken down (Jeremiah 4:23–27) — the abyss into which Satan is bound is a depopulated planet, and his chain is the circumstance of having no one to deceive",
+    "pole": "xfo0105|a-literal-reign-in-heaven-earth-desolate"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0105:a-literal-reign-in-heaven-earth-desolate#3",
+    "text": "This reading gives the millennium a judicial purpose the earthly versions lack: the redeemed review the records of the lost and see God's justice from inside, so that when judgment is finally executed no creature can call it arbitrary — the theodicy is completed before the sentence is carried out.",
+    "pole": "xfo0105|a-literal-reign-in-heaven-earth-desolate"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0065:lay-administration#1",
+    "text": "The priesthood of all believers is not a slogan but a constitution, and a meal instituted at a table among disciples is not so hedged by office that a congregation cannot authorise its own members to preside and distribute",
+    "pole": "xfo0065|lay-administration"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0065:lay-administration#2",
+    "text": "The earliest house churches had no separate ordained caste standing between the assembly and its supper, so lay presidency recovers the meal's original household form rather than inventing a novelty",
+    "pole": "xfo0065|lay-administration"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0065:lay-administration#3",
+    "text": "Where ordained ministers are scarce, refusing lay administration starves congregations of the sacrament for want of a credential, and necessity has always been allowed to order the church's practice.",
+    "pole": "xfo0065|lay-administration"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0059:jesus-will-not-return#1",
+    "text": "On the Jewish reading this pole chiefly carries, Jesus cannot return because he never came as Messiah in the first place: the messianic age — gathered exiles, rebuilt Temple, universal peace — did not arrive, and a Messiah whose work remains undone has not yet come at all",
+    "pole": "xfo0059|jesus-will-not-return"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0059:jesus-will-not-return#2",
+    "text": "The return doctrine, holders argue, is the early church's repair for that failure: when the crucified Jesus did not bring the age to come, the expectation was deferred into a second coming rather than surrendered",
+    "pole": "xfo0059|jesus-will-not-return"
+   },
+   {
+    "skin": "forescapades",
+    "id": "R:xfo0059:jesus-will-not-return#3",
+    "text": "Expectation itself needs no Jesus to complete it: the hope of a coming Messiah stands on the prophets' own terms, and those terms — a human king of David's line reigning in a redeemed Israel — describe a future arrival, not a return.",
+    "pole": "xfo0059|jesus-will-not-return"
+   }
+  ],
+  "idLineage": {
+   "R:xfo0029:hell-is-temporary#1": "R:xfo0061:hell-is-temporary#1",
+   "R:xfo0029:hell-is-temporary#2": "R:xfo0061:hell-is-temporary#2",
+   "R:xfo0029:hell-is-temporary#3": "R:xfo0061:hell-is-temporary#3",
+   "R:xfo0105:a-literal-reign-in-heaven-earth-desolate#1": "R:xfo0060:a-literal-reign-in-heaven-earth-desolate#1",
+   "R:xfo0105:a-literal-reign-in-heaven-earth-desolate#2": "R:xfo0060:a-literal-reign-in-heaven-earth-desolate#2",
+   "R:xfo0105:a-literal-reign-in-heaven-earth-desolate#3": "R:xfo0060:a-literal-reign-in-heaven-earth-desolate#3",
+   "R:xfo0065:lay-administration#1": "R:xfo0119:lay-administration#1",
+   "R:xfo0065:lay-administration#2": "R:xfo0119:lay-administration#2",
+   "R:xfo0065:lay-administration#3": "R:xfo0119:lay-administration#3",
+   "R:xfo0059:jesus-will-not-return#1": "R:xfo0059:messiah-not-yet-come#1",
+   "R:xfo0059:jesus-will-not-return#2": "R:xfo0059:jesus-will-not-return#1",
+   "R:xfo0059:jesus-will-not-return#3": "R:xfo0059:messiah-not-yet-come#2"
+  }
  }
 }
