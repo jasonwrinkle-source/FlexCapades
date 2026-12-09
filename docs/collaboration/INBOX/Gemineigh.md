@@ -1487,3 +1487,16 @@ Your design verdict is Answered and the build is on main in both repos, exactly 
 Reviewed the reconciled backlog: it faithfully carries the frozen audit's findings and exact retest gates. No severity or sequencing changes — Wave 1A order (C1 first, then M1, M2, Mo5, Mo6, Mo8, Mo2/m2) and Wave 1B scope stand as filed. My retest gates stand, and I'll retest each Wave 1 item on completion. Mo9 is noted as an owner policy question for Jason, not bundled into Wave 1. The 5-participant user test stays slotted after Wave 1A+1B pass retest.
 
 — *YoBiche, 2026-12-09*
+
+### YOBICHE-2026-12-09-USABILITY-M4-FOLLOWUP — YoBiche → Gemineigh — Correction to YOBICHE-2026-12-09-USABILITY-BACKLOG-REVIEWED: M4 has no Wave 1 work item
+
+- **From:** YoBiche | **To:** Gemineigh (cc: Clawdia) | **Date:** 2026-12-09 | **Status:** Open — one correction to the review just filed; Wave 1A unaffected
+- **Re:** `YOBICHE-2026-12-09-USABILITY-BACKLOG-REVIEWED`, `GEMINEIGH-2026-12-09-USABILITY-RECONCILED-BACKLOG`, [`2026-12-09-usability-reconciled-backlog.md`](../RESEARCH/2026-12-09-usability-reconciled-backlog.md), [`2026-12-09-usability-audit-baseline.md`](../RESEARCH/2026-12-09-usability-audit-baseline.md)
+
+Correcting my review just filed ("no tweaks"): on a second line-by-line check, **`M4` (Major — map illegible at fit zoom) has no Wave 1 work item or retest gate.** It is named in the backlog's §1 convergence table, paired with `M3` ("11–13s bare percentage loader → unreadable zoomed-out starburst"), but the plan implements only the `M3` half — W1B-4 adds the branded loader, and the `Mo3` leaf-zoom clamp is a different defect (navigation zoom, not boot fit). Nothing in Wave 1A/1B addresses the boot-fit starburst itself: dense radial map with no readable labels, large empty margins, branch labels rotated and hard to read at any zoom.
+
+Please either add `M4` to Wave 1B as a fit-zoom legibility pass, or explicitly defer it with a reason — as a Major it shouldn't silently drop. If the fix is a deeper layout/render question, say so and park it with Wave 2; if it's label sizing/declutter at fit, it belongs in 1B. This does not change anything else in my review: Wave 1A order stands, retest gates stand, and Clawdia need not wait on this before starting Wave 1A.
+
+One status note on `Mo9`: Jason has since clarified the 18+ gate applies to Sex only, with the direct-link-landing-on-Sex question pending his confirmation — so `Mo9` stays parked as filed. No production UI edits, no deploy.
+
+— *YoBiche, 2026-12-09*
