@@ -4621,8 +4621,10 @@ window.SX.sxInit(function initSceneSetterAi() {
     }
     if (negGuidePlanSigSection) {
       // E-sign is sex-only (item 64): the conversation-record form never
-      // unhides on another skin.
-      negGuidePlanSigSection.hidden = !(negGuideIsSexSkin() && negGuideMode === "plan" && negGuideOutputs.plan && negGuideOutputs.plan.trim());
+      // unhides on another skin. A talk about the map has no real
+      // signers, so it never unhides there either.
+      var isMapTalkSig = typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive();
+      negGuidePlanSigSection.hidden = !(negGuideIsSexSkin() && !isMapTalkSig && negGuideMode === "plan" && negGuideOutputs.plan && negGuideOutputs.plan.trim());
     }
     // Only the story guide is timed and playable in Scene Sentinel;
     // the readable version has no timecodes.
@@ -5687,6 +5689,15 @@ window.SX.sxInit(function initSceneSetterAi() {
       negGuideSigSection.innerHTML = "";
       return;
     }
+    // A talk about the map has no real signers: the dialog carries
+    // the map's archetype list as "participants", so rendering here
+    // would ask every archetype to sign. Never render in a
+    // zero-profile talk.
+    if (typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive()) {
+      negGuideSigSection.hidden = true;
+      negGuideSigSection.innerHTML = "";
+      return;
+    }
     var names = negGuideParticipantNames();
     var panel = document.getElementById("negotiationPanel");
     var guideText = panel ? (panel.dataset.negotiationGuide || "") : "";
@@ -5742,6 +5753,15 @@ window.SX.sxInit(function initSceneSetterAi() {
     // E-sign is sex-only (item 64): never render the conversation-record
     // signature block on another skin.
     if (!negGuideIsSexSkin()) {
+      negGuidePlanSigSection.hidden = true;
+      negGuidePlanSigSection.innerHTML = "";
+      return;
+    }
+    // A talk about the map has no real signers: the dialog carries
+    // the map's archetype list as "participants", so rendering here
+    // would ask every archetype to sign. Never render in a
+    // zero-profile talk.
+    if (typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive()) {
       negGuidePlanSigSection.hidden = true;
       negGuidePlanSigSection.innerHTML = "";
       return;
