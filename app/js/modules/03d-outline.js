@@ -418,6 +418,17 @@
             ft[e] && "group" === ft[e].kind ? (sxHoldExpansion(), sxExpandGroupMap()) : sxReleaseExpansion();
             sxCloseLoadMenu(), sxCloseAddMenu(), sxCloseSampleSubmenus(), sxDeactivateMatchStage(), wf && sxDismissClosePrompt(), It = e, Mt = e, Nt = null, sxRenderProfileTabs();
 
+            // If the Hot List is open for another profile, re-open it
+            // for the newly activated one: switching profile tabs
+            // while the list is showing must show the new profile's
+            // rows — including any On Deck pending predictions from
+            // the same paste-back — not keep rendering the old
+            // profile's rows. A plain sxRenderHotList would render
+            // for the stale Go; sxOpenHotList re-asserts Go for the
+            // new profile. No-op when the list is closed or already
+            // on this profile.
+            if (Do && Do.open && Go && Go !== e && vt[e]) { sxOpenHotList(e); }
+
             // Layer Vault (Step 1): If this profile was already rendered with
             // identical state, restore its DOM fragment instantly (< 5ms).
             if (sxVaultTryRestore(e)) {

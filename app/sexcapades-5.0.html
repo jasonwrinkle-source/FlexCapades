@@ -325,6 +325,7 @@
 <button aria-pressed="true" class="outline-mode-btn is-active" data-outline-mode="ladder" id="outlineModeLadder" type="button">Guided Ladder</button>
 <button aria-pressed="false" class="outline-mode-btn" data-outline-mode="category" id="outlineModeCategory" type="button">By Category</button>
 </div>
+<button class="action-btn" id="cartographyTalkButton" type="button" title="Have a conversation about this map instead of rating topics one by one">Talk about this map</button>
 <div class="outline-search-wrap">
 <input aria-label="Search topics in list" class="outline-search-input" type="search" id="outlineSearch" placeholder="Search topics in list…"/>
 </div>
@@ -1330,6 +1331,56 @@
 <div class="safety-row steward-import-actions">
 <button class="action-btn primary" disabled="" id="stewardHotSwapBtn" type="button">Hot-swap upcoming steps (keep timer &amp; journal)</button>
 <button class="action-btn" disabled="" id="stewardReplaceBtn" type="button">Replace &amp; reset timer</button>
+</div>
+</div>
+</dialog>
+
+<dialog aria-labelledby="cartographyTitle" id="cartographyDialog" style="max-width: 640px; width: calc(100vw - 32px);">
+<div class="dialog-head">
+<h2 id="cartographyTitle">Talk about this map</h2>
+<button aria-label="Close conversation" class="close-btn" id="cartographyClose" type="button">×</button>
+</div>
+<div class="dialog-body">
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">A conversation about this map — an alternative to rating topics one by one. No test, no score. Anything it suggests is yours to keep, correct, or drop at the end. Nothing is recorded until you confirm it on the Hot List.</p>
+<div id="cartographyPathwayChoice">
+<p style="font-size: 13px; color: #e2e8f0; margin: 0 0 8px 0;">How would you like to start?</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+<button type="button" class="action-btn primary" id="cartographyPathEncounter">Have a conversation</button>
+<button type="button" class="action-btn" id="cartographyPathInterview">Answer questions</button>
+</div>
+<p style="font-size: 12px; color: #94a3b8; margin: 8px 0 0 0;">“Have a conversation” is a relaxed chat about the map — fastest to something meaningful. “Answer questions” walks the big questions one at a time, in the order that separates the map's voices fastest.</p>
+</div>
+<div id="cartographyConversation" hidden>
+<div id="cartographyTranscript" aria-live="polite" style="font-size: 13px; color: #e2e8f0; white-space: pre-wrap; max-height: 300px; overflow-y: auto; border: 1px solid #1e293b; border-radius: 6px; padding: 10px; background: #0b1120; margin-bottom: 8px;"></div>
+<div id="cartographyListen" hidden style="margin-bottom: 8px;">
+<button type="button" class="action-btn" id="cartographyListenBtn">Hear one way people see this</button>
+<p id="cartographyListenText" hidden style="font-size: 13px; color: #e2e8f0; margin: 6px 0 0 0;"></p>
+</div>
+<textarea id="cartographyAnswer" rows="3" aria-label="Your reply" placeholder="Your reply — or Pass, or say you don't know." style="width: 100%; box-sizing: border-box; padding: 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+<button type="button" class="action-btn primary" id="cartographySend">Send</button>
+<button type="button" class="action-btn" id="cartographyPass">Pass</button>
+<button type="button" class="action-btn" id="cartographyUnknown">I don't know</button>
+<button type="button" class="action-btn" id="cartographyRetract">Retract last answer</button>
+<button type="button" class="action-btn" id="cartographyYield">Pause</button>
+<button type="button" class="action-btn" id="cartographyResume">Resume</button>
+<button type="button" class="action-btn" id="cartographyStop">Stop &amp; see what this drew out</button>
+</div>
+<p id="cartographyStatus" role="status" style="font-size: 12px; color: #94a3b8; margin: 8px 0 0 0;"></p>
+</div>
+<div id="cartographyLookback" hidden style="margin-top: 12px;">
+<p style="font-size: 13px; color: #e2e8f0; margin: 0 0 8px 0;"><strong>Look-back.</strong> Copy this prompt to your AI (or any chat), and paste its reply back below. The AI reads the conversation and suggests ratings — nothing is recorded until you confirm each one on the Hot List.</p>
+<textarea id="cartographyLookbackPrompt" rows="8" readonly aria-label="Look-back prompt" style="width: 100%; box-sizing: border-box; padding: 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-size: 12px; line-height: 1.5; resize: vertical;"></textarea>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+<button type="button" class="action-btn" id="cartographyCopyLookback">Copy look-back prompt</button>
+<button type="button" class="action-btn" id="cartographyLookbackBtn">Refresh look-back</button>
+</div>
+<div style="margin-top: 12px;">
+<p style="font-size: 13px; color: #a5f3fc; margin: 0 0 4px 0;">Paste back the AI's response (optional)</p>
+<textarea id="cartographyPaste" rows="4" aria-label="Paste back the AI's response" placeholder="Paste the AI's reply here — the look-back plus its predicted ratings." style="width: 100%; box-sizing: border-box; padding: 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
+<p id="cartographyPasteStatus" role="status" style="font-size: 12px; color: #94a3b8; margin: 6px 0 0 0;"></p>
+<div id="cartographyPasteActions" hidden style="margin-top: 8px;"></div>
+</div>
 </div>
 </div>
 </dialog>

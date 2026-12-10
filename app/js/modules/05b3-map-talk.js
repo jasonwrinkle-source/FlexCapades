@@ -452,25 +452,56 @@
     // AI's single response carries the talk PLUS this block; the app
     // parses it from the one paste-back. topicIds arrive in First
     // Ladder order (the rating order).
-    function sxPredictedRatingsInstruction(topicIds) {
+    function sxPredictedRatingsInstruction(topicIds, opts) {
         var ids = sxMapTalkLadderRatingOrder(topicIds || []);
+        var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
+        var multi = !!(people && people.length > 1);
+        if (!multi) {
+            return [
+                "PREDICTED RATINGS — return these with the talk, in one block:",
+                "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. One line per question, in the order below, exactly:",
+                "topic-id | pole=value, pole=value | reason",
+                "Ratings ONLY count if they are inside that block, in that exact form. A rating written any other way — a list, bullets, a table, a paragraph — is lost: the app cannot read it and nothing is recorded.",
+                "Example of the shape (EXAMPLE ONLY — do not copy these lines; use the real topic ids from the list below):",
+                "<<<PREDICTED_RATINGS_START>>>",
+                "xtr0000 | pole-a=50, pole-b=-20 | short reason grounded in what the person said",
+                "xtr9999 | pole-a=80 | short reason grounded in what the person said",
+                "<<<PREDICTED_RATINGS_END>>>",
+                "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
+                "- pole is a pole key from that topic's recorded voices. value is an integer from -100 to 100: your prediction of this person's rating on that pole.",
+                "- reason is one short line grounded in what this person has already said (quote or paraphrase it), or, for a live question, what the talk drew out.",
+                "- A question this person has a firm position on (settled — visible in WHAT THIS PERSON HAS ALREADY SAID) is pre-filled from that position: predict the rating it implies, and do not open the talk with it. Every other question gets its prediction from the talk itself.",
+                "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and derive the final settled ratings here: this block is that look-back, not a first guess.",
+                "- Every question in the list gets a line. Do not skip any. Do not add topics outside the list. Nothing else goes inside the block.",
+                "- These are suggestions only — the person confirms each one before anything is recorded.",
+                "Questions, First Ladder order: " + ids.join(", ")
+            ].join("\n");
+        }
+        // More than one person in the conversation: the block carries
+        // one PROFILE section per person, so the paste-back
+        // attributes each prediction to the person who said it.
+        var names = people.map(function (p) { return p.name; });
         return [
             "PREDICTED RATINGS — return these with the talk, in one block:",
-            "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. One line per question, in the order below, exactly:",
+            "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. There is more than one person in this conversation: " + names.join(", ") + ". Give each person's predictions under their own PROFILE line, in this form:",
+            "PROFILE: <name>",
             "topic-id | pole=value, pole=value | reason",
             "Ratings ONLY count if they are inside that block, in that exact form. A rating written any other way — a list, bullets, a table, a paragraph — is lost: the app cannot read it and nothing is recorded.",
             "Example of the shape (EXAMPLE ONLY — do not copy these lines; use the real topic ids from the list below):",
             "<<<PREDICTED_RATINGS_START>>>",
-            "xtr0000 | pole-a=50, pole-b=-20 | short reason grounded in what the person said",
-            "xtr9999 | pole-a=80 | short reason grounded in what the person said",
+            "PROFILE: " + names[0],
+            "xtr0000 | pole-a=50, pole-b=-20 | short reason grounded in what " + names[0] + " said",
+            "PROFILE: " + names[1],
+            "xtr9999 | pole-a=80 | short reason grounded in what " + names[1] + " said",
             "<<<PREDICTED_RATINGS_END>>>",
+            "- PROFILE: <name> starts that person's predictions. Use the exact names above (" + names.join(", ") + "). Every person gets their own PROFILE section. Lines before the first PROFILE line belong to no one — do not write any.",
             "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
-            "- pole is a pole key from that topic's recorded voices. value is an integer from -100 to 100: your prediction of this person's rating on that pole.",
-            "- reason is one short line grounded in what this person has already said (quote or paraphrase it), or, for a live question, what the talk drew out.",
-            "- A question this person has a firm position on (settled — visible in WHAT THIS PERSON HAS ALREADY SAID) is pre-filled from that position: predict the rating it implies, and do not open the talk with it. Every other question gets its prediction from the talk itself.",
-            "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and derive the final settled ratings here: this block is that look-back, not a first guess.",
-            "- Every question in the list gets a line. Do not skip any. Do not add topics outside the list. Nothing else goes inside the block.",
-            "- These are suggestions only — the person confirms each one before anything is recorded.",
+            "- pole is a pole key from that topic's recorded voices. value is an integer from -100 to 100: your prediction of that person's rating on that pole.",
+            "- reason is one short line grounded in what the person named in the PROFILE line said (quote or paraphrase them), or, for a live question, what the talk drew out. Attribute every reason to the person who said it — never to the other person.",
+            "- A question a person has a firm position on is pre-filled from that position: predict the rating it implies, and do not open the talk with it. Every other question gets its prediction from the talk itself.",
+            "- At the end of the discussion, look back over everything each person said — the whole conversation, not just the last exchange — and derive the final settled ratings here: this block is that look-back, not a first guess.",
+            "- Every question each person spoke to gets a line under their PROFILE section. Do not skip any. Do not add topics outside the list. Nothing else goes inside the block.",
+            "- These are suggestions only — each person confirms their own before anything is recorded.",
             "Questions, First Ladder order: " + ids.join(", ")
         ].join("\n");
     }
@@ -551,25 +582,47 @@
     // and the Scribe narration so both ask for the same block. The
     // format is the Steward reason-weights block, unchanged:
     // <<<REASON_WEIGHTS_START>>> / <<<REASON_WEIGHTS_END>>>, one
-    // line per reason, "You | reason-id | weight | basis". The AI's
+    // line per reason, "name | reason-id | weight | basis". The AI's
     // single response carries the talk PLUS this block and the
     // ratings block; the app parses both from the one paste-back.
-    // The name is always You — the one listening. The weight is how
-    // strongly this person holds that reason, from what they said.
-    function sxPredictedReasonsInstruction(topicIds) {
+    // The name is always You in a one-person talk — the one
+    // listening. The weight is how strongly this person holds that
+    // reason, from what they said. In a multi-person talk the name
+    // is the person whose reason it is, exactly as listed in the
+    // conversation; there is no "You" in that block.
+    function sxPredictedReasonsInstruction(topicIds, opts) {
         var idsBlock = sxMapTalkReasonIdsBlock(topicIds);
-        var parts = [
-            "PREDICTED REASONS — return these with the talk, in one block:",
-            "After the talk, add a machine-readable block delimited by <<<REASON_WEIGHTS_START>>> and <<<REASON_WEIGHTS_END>>> on their own lines. One line per reason the talk drew out, exactly:",
-            "You | reason-id | weight | basis",
-            "- reason-id is an id from REASON IDS YOU CAN CITE below — a recorded reason from the map's reason list. Use only those ids, exactly as written; never invent one.",
-            "- weight is an integer from -100 to 100: how strongly this person holds that reason, from what they said. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold.",
-            "- basis is stated if the person said the reason in their own words, or inferred if it follows from what they said.",
-            "- The name is always You — this person, the one listening. There is no other name in this block.",
-            "- Only reasons the talk actually drew out. A reason the person never touched gets no line. Do not pad the block.",
-            "- These are suggestions only — the person confirms each one before anything is recorded.",
-            "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and derive the final settled reasons here, alongside the final settled ratings."
-        ];
+        var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
+        var multi = !!(people && people.length > 1);
+        var parts;
+        if (!multi) {
+            parts = [
+                "PREDICTED REASONS — return these with the talk, in one block:",
+                "After the talk, add a machine-readable block delimited by <<<REASON_WEIGHTS_START>>> and <<<REASON_WEIGHTS_END>>> on their own lines. One line per reason the talk drew out, exactly:",
+                "You | reason-id | weight | basis",
+                "- reason-id is an id from REASON IDS YOU CAN CITE below — a recorded reason from the map's reason list. Use only those ids, exactly as written; never invent one.",
+                "- weight is an integer from -100 to 100: how strongly this person holds that reason, from what they said. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold.",
+                "- basis is stated if the person said the reason in their own words, or inferred if it follows from what they said.",
+                "- The name is always You — this person, the one listening. There is no other name in this block.",
+                "- Only reasons the talk actually drew out. A reason the person never touched gets no line. Do not pad the block.",
+                "- These are suggestions only — the person confirms each one before anything is recorded.",
+                "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and derive the final settled reasons here, alongside the final settled ratings."
+            ];
+        } else {
+            var names = people.map(function (p) { return p.name; });
+            parts = [
+                "PREDICTED REASONS — return these with the talk, in one block:",
+                "After the talk, add a machine-readable block delimited by <<<REASON_WEIGHTS_START>>> and <<<REASON_WEIGHTS_END>>> on their own lines. One line per reason the talk drew out, exactly:",
+                "name | reason-id | weight | basis",
+                "- reason-id is an id from REASON IDS YOU CAN CITE below — a recorded reason from the map's reason list. Use only those ids, exactly as written; never invent one.",
+                "- weight is an integer from -100 to 100: how strongly this person holds that reason, from what they said. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold.",
+                "- basis is stated if the person said the reason in their own words, or inferred if it follows from what they said.",
+                "- The name is the person whose reason it is — exactly " + names.join(" or ") + ", as listed in the conversation above. Each person's reasons carry their own name. There is no 'You' in this block.",
+                "- Only reasons the talk actually drew out. A reason a person never touched gets no line. Do not pad the block.",
+                "- These are suggestions only — each person confirms their own before anything is recorded.",
+                "- At the end of the discussion, look back over everything each person said — the whole conversation, not just the last exchange — and derive the final settled reasons here, alongside the final settled ratings."
+            ];
+        }
         if (idsBlock) parts.push(idsBlock);
         return parts.join("\n");
     }
@@ -616,7 +669,21 @@
     // reason }]. A duplicate topic line keeps the last one (same as
     // the Steward rule). A missing topic is not malformed — it just
     // has no suggestion.
-    function sxParsePredictedRatings(rawText, validTopics) {
+    // Predicted-ratings parser — the <<<PREDICTED_RATINGS_START>>> /
+    // <<<PREDICTED_RATINGS_END>>> block, one line per topic,
+    // "topic-id | pole=value, ... | reason". Strict, fail-closed:
+    // a malformed block or an unknown id rejects the WHOLE block —
+    // never a partial write. Returns { delimited, invalid,
+    // predictions, error }. predictions: [{ topicId, label, poles,
+    // reason, profileName }]. A duplicate topic keeps the last one.
+    // validProfiles (optional): when more than one user is in the
+    // conversation, the block may carry PROFILE: <name> section
+    // lines; each prediction is filed under that name
+    // (entry.profileName, canonical case). Lines before any PROFILE
+    // line are malformed, and an unknown PROFILE name is malformed,
+    // fail-closed. Without validProfiles the form is exactly as
+    // before (profileName null on every entry).
+    function sxParsePredictedRatings(rawText, validTopics, validProfiles) {
         var src = String(rawText || "");
         var openTag = "<<<PREDICTED_RATINGS_START>>>";
         var closeTag = "<<<PREDICTED_RATINGS_END>>>";
@@ -628,10 +695,23 @@
         var body = src.slice(sIdx + openTag.length, eIdx).trim();
         if (!body) return { delimited: true, invalid: true, predictions: [], error: "The predicted-ratings block is empty." };
         var predictions = [], invalid = null, seen = {};
+        var multi = !!(validProfiles && validProfiles.length > 1);
+        var currentProfile = null;
         body.split(/\r?\n/).forEach(function (line) {
             if (invalid) return;
             line = line.trim();
             if (!line) return;
+            // PROFILE: <name> — starts that person's predictions.
+            var pm = line.match(/^PROFILE\s*:\s*(.+)$/i);
+            if (pm) {
+                if (!multi) { invalid = "A PROFILE line appears in a one-person talk — there is only one person here."; return; }
+                var pname = pm[1].trim();
+                var hits = validProfiles.filter(function (n) { return String(n).toLowerCase() === pname.toLowerCase(); });
+                if (hits.length !== 1) { invalid = "Unknown person in the predicted ratings: " + pname + "."; return; }
+                currentProfile = hits[0];
+                return;
+            }
+            if (multi && !currentProfile) { invalid = "A predicted rating appears before any PROFILE line — each rating must sit under the person who said it."; return; }
             var parts = line.split("|").map(function (p) { return p.trim(); });
             if (parts.length !== 3) { invalid = "Each predicted-rating line must have three parts: topic-id | pole=value, ... | reason."; return; }
             var tid = parts[0], assign = parts[1], reason = parts[2];
@@ -652,8 +732,10 @@
                 if (key in poles) { invalid = "A pole is listed twice (" + tid + " " + key + ")."; return; }
                 poles[key] = n;
             }
-            var entry = { topicId: tid, label: info.label || tid, poles: poles, reason: reason };
-            if (seen[tid] !== undefined) predictions[seen[tid]] = entry; else { seen[tid] = predictions.length; predictions.push(entry); }
+            var entry = { topicId: tid, label: info.label || tid, poles: poles, reason: reason, profileName: currentProfile };
+            // A repeated topic keeps the last line, per person.
+            var dupKey = (currentProfile || "") + "\0" + tid;
+            if (seen[dupKey] !== undefined) predictions[seen[dupKey]] = entry; else { seen[dupKey] = predictions.length; predictions.push(entry); }
         });
         if (invalid) return { delimited: true, invalid: true, predictions: [], error: invalid };
         if (!predictions.length) return { delimited: true, invalid: true, predictions: [], error: "The predicted-ratings block has no usable lines." };
@@ -662,19 +744,25 @@
 
     // Predicted-reasons parser — the Steward reason-weights block,
     // unchanged in format: <<<REASON_WEIGHTS_START>>> /
-    // <<<REASON_WEIGHTS_END>>>, one line per reason, "You |
+    // <<<REASON_WEIGHTS_END>>>, one line per reason, "name |
     // reason-id | weight | basis". Strict, fail-closed, mirroring
     // extractReasonWeightsBlock (10e): balanced markers, every
     // reason id in the lookup, every weight an integer in [-100,
-    // 100], every basis stated|inferred, the name always You. A
-    // malformed block or an unknown id rejects the WHOLE block —
-    // never a partial write. Returns { delimited, invalid, weights,
-    // error }. weights: [{ name, topicId, reasonId, text, weight,
-    // basis }]. A duplicate reason keeps the last one (same as the
-    // Steward rule). A missing reason is not malformed — it just
-    // has no suggestion. The two blocks are independent: a bad
-    // reasons block never voids a good ratings block, or the reverse.
-    function sxParsePredictedReasons(rawText, reasonLookup) {
+    // 100], every basis stated|inferred. A malformed block or an
+    // unknown id rejects the WHOLE block — never a partial write.
+    // Returns { delimited, invalid, weights, error }. weights:
+    // [{ name, topicId, reasonId, text, weight, basis }]. A
+    // duplicate reason keeps the last one (same as the Steward
+    // rule), per person. A missing reason is not malformed — it
+    // just has no suggestion. The two blocks are independent: a
+    // bad reasons block never voids a good ratings block, or the
+    // reverse. The name is always "You" in a one-person talk.
+    // validProfiles (optional): when more than one user is in the
+    // conversation, the name must be exactly one of those people
+    // (case-insensitive match, canonical case kept); any other name
+    // is malformed, fail-closed. There is no "You" in a multi-person
+    // reasons block.
+    function sxParsePredictedReasons(rawText, reasonLookup, validProfiles) {
         var src = String(rawText || "");
         var openTag = "<<<REASON_WEIGHTS_START>>>";
         var closeTag = "<<<REASON_WEIGHTS_END>>>";
@@ -685,23 +773,30 @@
         if (sIdx < 0 || eIdx < 0 || eIdx <= sIdx) return { delimited: true, invalid: true, weights: [], error: "The predicted-reasons block is not properly closed." };
         var body = src.slice(sIdx + openTag.length, eIdx).trim();
         if (!body) return { delimited: true, invalid: true, weights: [], error: "The predicted-reasons block is empty." };
+        var multi = !!(validProfiles && validProfiles.length > 1);
         var weights = [], invalid = null, seen = {};
         body.split(/\r?\n/).forEach(function (line) {
             if (invalid) return;
             line = line.trim();
             if (!line) return;
             var parts = line.split("|").map(function (p) { return p.trim(); });
-            if (parts.length !== 4) { invalid = "Each predicted-reason line must have four parts: You | reason-id | weight | basis."; return; }
+            if (parts.length !== 4) { invalid = "Each predicted-reason line must have four parts: name | reason-id | weight | basis."; return; }
             var name = parts[0], rid = parts[1], wStr = parts[2], basis = parts[3];
-            if (name !== "You") { invalid = "A predicted reason names someone other than You: " + name + "."; return; }
+            if (multi) {
+                var hits = validProfiles.filter(function (n) { return String(n).toLowerCase() === name.toLowerCase(); });
+                if (hits.length !== 1) { invalid = "A predicted reason names someone who is not in this conversation: " + name + "."; return; }
+                name = hits[0];
+            } else if (name !== "You") { invalid = "A predicted reason names someone other than You: " + name + "."; return; }
             var info = reasonLookup && reasonLookup[rid];
             if (!info) { invalid = "Unknown reason in the predicted reasons: " + rid + "."; return; }
             if (!/^-?\d+$/.test(wStr)) { invalid = "A predicted reason weight is not a whole number (" + rid + ")."; return; }
             var w = parseInt(wStr, 10);
             if (w < -100 || w > 100) { invalid = "A predicted reason weight is outside -100..100 (" + rid + ")."; return; }
             if (basis !== "stated" && basis !== "inferred") { invalid = "A predicted reason basis must be stated or inferred (" + rid + ")."; return; }
-            var entry = { name: "You", topicId: info.topicId, label: info.label, reasonId: rid, text: info.text, weight: w, basis: basis };
-            if (seen[rid] !== undefined) weights[seen[rid]] = entry; else { seen[rid] = weights.length; weights.push(entry); }
+            var entry = { name: name, topicId: info.topicId, label: info.label, reasonId: rid, text: info.text, weight: w, basis: basis };
+            // A duplicate reason keeps the last one, per person.
+            var dupKey = name + "\0" + rid;
+            if (seen[dupKey] !== undefined) weights[seen[dupKey]] = entry; else { seen[dupKey] = weights.length; weights.push(entry); }
         });
         if (invalid) return { delimited: true, invalid: true, weights: [], error: invalid };
         if (!weights.length) return { delimited: true, invalid: true, weights: [], error: "The predicted-reasons block has no usable lines." };
@@ -970,14 +1065,52 @@
     // person confirms them on deck. The Hot List can resume its
     // previous render instead of re-rendering (or bounce the hash
     // first), so the On Deck queue is re-asserted after the view
-    // settles.
-    function sxGoToHotListOnDeck() {
+    // settles. targetProfileId (optional): when the paste-back
+    // belongs to a multi-person conversation, open the Hot List for
+    // that participant directly — a real profile, already in the
+    // store — instead of creating a "You" profile. The other
+    // participants are reached by switching profile tabs; the same
+    // paste-back's predictions wait under each profile's id.
+    function sxGoToHotListOnDeck(targetProfileId) {
+        var targetOk = false;
         try {
-            var pid = sxEnsureRatingProfile();
-            if (pid) {
-                var store = window.FlexcapadesStore;
-                if (store && typeof store.setActiveProfileId === "function") store.setActiveProfileId(pid);
+            if (targetProfileId) {
+                var store0 = window.FlexcapadesStore;
+                if (store0 && typeof store0.getProfile === "function" && store0.getProfile(targetProfileId)) targetOk = true;
             }
+        } catch (e) {}
+        try {
+            if (targetOk) {
+                var storeT = window.FlexcapadesStore;
+                if (storeT && typeof storeT.setActiveProfileId === "function") storeT.setActiveProfileId(targetProfileId);
+            } else {
+                var pid = sxEnsureRatingProfile();
+                if (pid) {
+                    var store = window.FlexcapadesStore;
+                    if (store && typeof store.setActiveProfileId === "function") store.setActiveProfileId(pid);
+                }
+            }
+        } catch (e) {}
+        // The paste-back may have come from a dialog that sits on top
+        // of the Hot List (the cartography dialog is a modal) — close
+        // it, or the Hot List opens behind it and its rows are never
+        // reachable. And the Hot List may already be open for a
+        // different profile (the cartography entry lives on the Hot
+        // List, opened for the empty-profile preview): goList()
+        // early-returns when the list dialog is open, so the outline
+        // would keep rendering for that profile and never see the
+        // pending predictions, which live under the "You" id. Closing
+        // it first makes goList() take the hash path and re-open the
+        // list for the active ("You") profile — the hash router opens
+        // for Mt, which setActiveProfileId just set. Both closes are
+        // no-ops when the dialog in question is not open (the
+        // Setter/Scribe flows), so this changes nothing for them.
+        try {
+            var closeDlg = (window.SX && window.SX.sxDialog && typeof window.SX.sxDialog.closeById === "function")
+                ? function (id) { window.SX.sxDialog.closeById(id); }
+                : function (id) { var d = document.getElementById(id); if (d && d.open && typeof d.close === "function") d.close(); };
+            closeDlg("cartographyDialog");
+            closeDlg("outlineDialog");
         } catch (e) {}
         try {
             var cb = document.getElementById("outlineShowOnDeck");
@@ -1008,22 +1141,69 @@
     // paste fields. topicIds: the talk's topics (the map-talk
     // context). Both blocks are parsed independently and fail-closed
     // per block: a bad ratings block never voids a good reasons
-    // block, or the reverse. Returns { ratings, reasons }. A valid
-    // block stores its predictions in the On Deck pending state and
-    // shows the button; an invalid block shows the error and records
-    // nothing; no valid block shows no button. There is no confirm
-    // list in the dialog — confirming happens on deck.
-    function sxHandleRatingPaste(rawText, topicIds, container, statusEl) {
+    // block, or the reverse. Returns { ratings, reasons, profiles }.
+    // A valid block stores its predictions in the On Deck pending
+    // state and shows the button; an invalid block shows the error
+    // and records nothing; no valid block shows no button. There is
+    // no confirm list in the dialog — confirming happens on deck.
+    // opts.participants (optional): [{ id, name }] for a multi-person
+    // conversation. The parser then attributes each prediction to a
+    // person, and each person's predictions are filed under their
+    // own profile id in the pending store — one paste-back covers
+    // every participant; switching profile tabs shows that person's
+    // pending predictions from the same paste-back. Without
+    // participants the behavior is exactly as before (the pending
+    // key, "You").
+    function sxHandleRatingPaste(rawText, topicIds, container, statusEl, opts) {
+        var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
+        var multi = !!(people && people.length > 1);
+        var validNames = multi ? people.map(function (p) { return p.name; }) : null;
         var valid = sxMapTalkValidTopics(topicIds || []);
-        var res = sxParsePredictedRatings(rawText, valid);
+        var res = sxParsePredictedRatings(rawText, valid, validNames);
         var lookup = sxMapTalkReasonLookup(topicIds || []);
-        var res2 = sxParsePredictedReasons(rawText, lookup);
+        var res2 = sxParsePredictedReasons(rawText, lookup, validNames);
         // The paste-back's predictions become the On Deck pending
         // state: the talk's scope (topicIds — the prompt's topic
         // list) plus the valid parsed blocks. Confirming or
         // skipping a row on deck clears that row's pending entry.
         var pendingKey = sxMapTalkPendingKey();
-        sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2);
+        var byProfile = {};
+        if (!multi) {
+            sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2);
+        } else {
+            // File each prediction under its own profile id.
+            var bucketFor = function (profileName) {
+                if (!profileName) return null;
+                var hit = null;
+                people.forEach(function (p) { if (String(p.name).toLowerCase() === String(profileName).toLowerCase()) hit = p; });
+                return hit;
+            };
+            (res.predictions || []).forEach(function (p) {
+                var person = bucketFor(p.profileName);
+                if (!person) return;
+                var bk = byProfile[person.id] || (byProfile[person.id] = { id: person.id, name: person.name, ratings: [], weights: [] });
+                bk.ratings.push(p);
+            });
+            (res2.weights || []).forEach(function (w) {
+                var person2 = bucketFor(w.name);
+                if (!person2) return;
+                var bk2 = byProfile[person2.id] || (byProfile[person2.id] = { id: person2.id, name: person2.name, ratings: [], weights: [] });
+                bk2.weights.push(w);
+            });
+            var ids = Object.keys(byProfile);
+            if (!ids.length) {
+                // Nothing valid for anyone: the old clear behavior on
+                // the default key, participant entries untouched.
+                sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2);
+            } else {
+                ids.forEach(function (pid) {
+                    var bk = byProfile[pid];
+                    sxMapTalkPendingSet(pid, topicIds || [],
+                        { delimited: true, invalid: false, predictions: bk.ratings },
+                        { delimited: true, invalid: false, weights: bk.weights });
+                });
+            }
+        }
         if (statusEl) {
             var msgs = [];
             if (res.delimited && res.invalid) msgs.push("Predicted ratings not used: " + (res.error || "the block could not be read."));
@@ -1032,8 +1212,16 @@
             else if (!res.delimited && !res2.delimited) statusEl.textContent = "";
             else {
                 var bits = [];
-                if (res.delimited && !res.invalid) bits.push(res.predictions.length + " predicted rating" + (res.predictions.length === 1 ? "" : "s"));
-                if (res2.delimited && !res2.invalid) bits.push(res2.weights.length + " predicted reason" + (res2.weights.length === 1 ? "" : "s"));
+                if (!multi) {
+                    if (res.delimited && !res.invalid) bits.push(res.predictions.length + " predicted rating" + (res.predictions.length === 1 ? "" : "s"));
+                    if (res2.delimited && !res2.invalid) bits.push(res2.weights.length + " predicted reason" + (res2.weights.length === 1 ? "" : "s"));
+                } else {
+                    Object.keys(byProfile).forEach(function (pid) {
+                        var bk = byProfile[pid];
+                        if (bk.ratings.length) bits.push(bk.ratings.length + " predicted rating" + (bk.ratings.length === 1 ? "" : "s") + " for " + bk.name);
+                        if (bk.weights.length) bits.push(bk.weights.length + " predicted reason" + (bk.weights.length === 1 ? "" : "s") + " for " + bk.name);
+                    });
+                }
                 statusEl.textContent = bits.join(" and ") + " are waiting on the Hot List — go there to confirm them.";
             }
         }
@@ -1049,11 +1237,23 @@
                 btn.className = "action-btn";
                 btn.setAttribute("data-sx-goto-hotlist", "1");
                 btn.textContent = "Go to Hot List";
-                btn.addEventListener("click", function () { sxGoToHotListOnDeck(); });
+                // Multi-person: open the Hot List for the first
+                // participant (in rotation order) who has anything
+                // to confirm. The others are reached by switching
+                // profile tabs — the same paste-back's predictions
+                // wait under each profile's id.
+                var targetId = null;
+                if (multi) {
+                    for (var i = 0; i < people.length; i++) {
+                        var bk3 = byProfile[people[i].id];
+                        if (bk3 && ((bk3.ratings.length + bk3.weights.length) > 0)) { targetId = people[i].id; break; }
+                    }
+                }
+                btn.addEventListener("click", function () { sxGoToHotListOnDeck(targetId); });
                 container.appendChild(btn);
             }
         }
-        return { ratings: res, reasons: res2 };
+        return { ratings: res, reasons: res2, profiles: byProfile };
     }
 
     SX.sxMapTalkReference = null;
