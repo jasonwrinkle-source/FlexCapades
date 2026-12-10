@@ -2521,7 +2521,24 @@ sxSceneNegotiationData = function sxSceneNegotiationData(e, t = {}) {
                     (i.giveKnown && i.give <= -36 || i.receiveKnown && i.receive <= -36 || a && (a.giveKnown && a.give <= -36 || a.receiveKnown && a.receive <= -36)) && t.add(sxCanon(n));
                 }), t;
             });
-            const n = [ ...new Set((Array.isArray(e) ? e : []).filter(e => vt[e])) ], i = n.map(e => sxCastNameText(e)), a = new Set(sxAllTopicIds().filter(e => n.some(t => sxIsLimitOrUninterested(e, t)))), r = new Set(t.excludeFantasy ? sxAllTopicIds().filter(e => n.some(t => sxIsFantasyOnly(e, t))) : []), o = new Set([ ...a, ...r ]), s = n.map(e => sxHardLimitLines([ e ])), l = n.map(e => [ ...new Set([ ...new Set(sxOwnUniverse(e).map(e => sxCanon(e))) ].filter(n => !(t.hideExcludedNames && o.has(n))).filter(t => sxDeepSets[n.indexOf(e)].has(t)).map(e => sxSceneNodeLabel(e, n)).sort()) ]), c = [];
+            const n = [ ...new Set((Array.isArray(e) ? e : []).filter(e => vt[e])) ], i = (() => {
+                // W1A-3 (M2, usability Wave 1A, fix 2026-12-09): these names
+                // are joined with " + " into the Setter heading
+                // (#negotiationProfiles) and the guide/panel headings, so
+                // first-word forms must never collapse distinct names
+                // sharing a first word ("The Forever GM" + "The Rules
+                // Lawyer" -> "The + The"). Expand any first-word form
+                // that collides within the cast to the full name, matching
+                // sxCollisionAwareCastText (05-compatibility.js). The full
+                // name keeps the "profile 1" -> "Jason" special case.
+                const firsts = n.map(e => sxCastNameText(e)), counts = {};
+                firsts.forEach(f => { counts[f] = (counts[f] || 0) + 1; });
+                return n.map((e, t) => {
+                    if (counts[firsts[t]] < 2) return firsts[t];
+                    const full = String(wt[e] || "").trim();
+                    return (/^profile\s*1$/i.test(full) ? "Jason" : full) || firsts[t];
+                });
+            })(), a = new Set(sxAllTopicIds().filter(e => n.some(t => sxIsLimitOrUninterested(e, t)))), r = new Set(t.excludeFantasy ? sxAllTopicIds().filter(e => n.some(t => sxIsFantasyOnly(e, t))) : []), o = new Set([ ...a, ...r ]), s = n.map(e => sxHardLimitLines([ e ])), l = n.map(e => [ ...new Set([ ...new Set(sxOwnUniverse(e).map(e => sxCanon(e))) ].filter(n => !(t.hideExcludedNames && o.has(n))).filter(t => sxDeepSets[n.indexOf(e)].has(t)).map(e => sxSceneNodeLabel(e, n)).sort()) ]), c = [];
             sxAllTopicIds().forEach(e => {
                 a.has(e) || t.excludeFantasy && r.has(e) || sxAllUnorderedPairs(n).forEach(([t, a]) => {
                     const r = n.indexOf(t), o = n.indexOf(a), s = sxDecodeTopicStance(e, t), l = sxDecodeTopicStance(e, a), d = [];

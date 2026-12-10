@@ -118,6 +118,16 @@ if (typeof window.SX.sxAttachTopicToString !== "function") {
         if (typeof console !== "undefined" && console.error) console.error("[FlexcapadesSkins] error in window.SX.SX_WHEN_SKIN_READY callback:", e);
       }
     });
+    // Mo2 (usability Wave 1A, fix 2026-12-09): announce EVERY skin-ready
+    // (boot AND in-place switch) as a repeatable event. SX_WHEN_SKIN_READY
+    // callbacks are registered once at setup, so they cannot cover a later
+    // switch — and the "sx-skin-ready" listeners the picker and the boot
+    // overlay registered never fired because nothing dispatched the event.
+    // This dispatch is the signal: the topic picker rebuilds its data +
+    // button, the overlay retitles, on every skin-ready.
+    if (typeof document !== "undefined" && typeof document.dispatchEvent === "function") {
+      try { document.dispatchEvent(new CustomEvent("sx-skin-ready", { detail: { skin: resolvedSkin } })); } catch (e) {}
+    }
   }
 
   function whenSkinReady(cb) {

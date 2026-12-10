@@ -50,7 +50,7 @@ button{cursor:pointer}
 .intro:has(.search-dropdown:not([hidden])){z-index:1000}
 .intro.topic-picker-open{z-index:130}
 .intro h1{grid-area:title;margin:0;min-width:0;font-family:Barlow Condensed,sans-serif;font-size:clamp(28px,3.1vw,42px);line-height:.94;letter-spacing:0}
-.app-title-button{display:block;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;line-height:inherit;letter-spacing:inherit;cursor:pointer;text-align:left;min-height:24px}
+.app-title-button{display:block;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;line-height:inherit;letter-spacing:inherit;cursor:pointer;text-align:left;min-height:44px}
 .app-title-button:hover{text-decoration:underline;text-decoration-color:var(--focus);text-decoration-thickness:2px;text-underline-offset:5px}
 .app-title-button:focus-visible{border-radius:4px;outline:2px solid var(--focus);outline-offset:5px}
 .header-center{grid-area:center;min-width:0;padding-inline:14px;border-inline:1px solid var(--line);overflow:visible}
@@ -2096,6 +2096,17 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .steward-changelog{margin:8px 0 0;font-size:12px;color:var(--muted)}
 .steward-sign-notice{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);font-size:12px;line-height:1.4;color:#fde68a}
 .steward-import-actions{justify-content:flex-end;flex-wrap:wrap;gap:8px}
+
+/* W1B-2 (usability Wave 1B, fix 2026-12-09): the Compare button sits
+   next to the + in the profile strip. The add-stack widens from its
+   19px glyph slot to fit the labelled button beside the +; the match
+   icons flow inline after it. This override sits last in the file so
+   it beats the 19px/21px stack widths above (including the mobile
+   media-query rule). */
+#profileTabs .profile-add-stack{display:flex;align-items:center;gap:6px;flex:0 0 auto;width:auto}
+#profileTabs .profile-add-stack.has-leniency{flex-basis:auto;width:auto}
+.profile-compare-btn{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:4px 10px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font-size:12px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.profile-compare-btn:hover,.profile-compare-btn:focus-visible{background:var(--panel);outline:2px solid var(--focus);outline-offset:-2px}
 
 /* --- Component: 02-hypermap-boot-pill.css --- */
 /* Group 3b (Build 2026-10-20_0814): overscroll-behavior:contain on the

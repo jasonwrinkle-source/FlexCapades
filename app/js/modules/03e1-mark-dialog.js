@@ -383,19 +383,37 @@
                         if (!byNet[k]) { byNet[k] = []; order.push(k); }
                         byNet[k].push(c);
                     });
+                    // W1A-4 (Jason's ruling, 2026-12-09): FetLife presence
+                    // is Sex-only. On a vanilla (non-Sex) skin, drop any
+                    // FetLife network from the community triggers even if
+                    // the skin's data ever lists one, so no "Discuss on
+                    // FetLife" link can render off the Sex skin.
+                    const gatedOrder = isVanilla ? order.filter(k => "fetlife" !== k) : order;
                     const displayName = { reddit: "Reddit", stackexchange: "Stack Exchange", discord: "Discord", fetlife: "FetLife" };
                     const triggers = [ jr, qr, Hr ];
                     triggers.forEach(a => { a.hidden = !0; });
-                    order.slice(0, 3).forEach((k, idx) => {
+                    gatedOrder.slice(0, 3).forEach((k, idx) => {
                         const a = triggers[idx];
                         a.style.removeProperty("display"), a.hidden = !1, a.dataset.network = k,
                         a.dataset.topic = e, a.dataset.skinTopicId = r.id,
                         a.textContent = "guide" === k ? "Read the guide" : "Discuss on " + (displayName[k] || k),
                         a.setAttribute("aria-expanded", "false"), t = !0;
                     });
+                    // Clear any stale FetLife text on the unused trigger
+                    // slots (e.g. left over from a Sex placard before a
+                    // skin switch), so the DOM carries no FetLife link
+                    // on a non-Sex skin.
+                    if (isVanilla) triggers.forEach(a => { if (a.hidden) a.textContent = ""; });
                     Wr.hidden = !0, Wr.textContent = "";
                 } else if (isVanilla) {
                     [ jr, qr, Hr ].forEach(a => { a.hidden = !0; });
+                    // W1A-4 (Jason's ruling, 2026-12-09): FetLife presence
+                    // is Sex-only. Clear the FetLife trigger's text when
+                    // hiding it on a vanilla skin — the trigger element
+                    // is reused across skins, and its "Discuss on
+                    // FetLife" text from a Sex placard would otherwise
+                    // linger in the DOM after a skin switch.
+                    jr.textContent = "";
                     Wr.hidden = !0, Wr.textContent = "";
                 } else {
                     [ {
@@ -486,6 +504,16 @@
             })();
             Pr.hidden = !1;
             sxSyncMarkRatings(e);
+            // W1A-4 (Jason's ruling, 2026-12-09): FetLife presence is
+            // Sex-only. This runs last on every placard open, after the
+            // community triggers above, so no "Discuss on FetLife" link
+            // or FetLife fallback text can survive onto a non-Sex skin
+            // — even if the skin's data or a stale static default left
+            // one behind. On Sexcapades this is a no-op.
+            if (typeof window !== "undefined" && window.SX && window.SX.SX_SKIN_PREFIX && "sex" !== window.SX.SX_SKIN_PREFIX) {
+                if (typeof jr !== "undefined" && jr) { jr.hidden = !0; jr.textContent = ""; }
+                if (typeof Wr !== "undefined" && Wr) { Wr.hidden = !0; Wr.textContent = ""; }
+            }
             if (innerWidth <= 620) Pr.style.removeProperty("left"), Pr.style.removeProperty("top"); else {
                 const e = Pr.getBoundingClientRect(), n = 12;
                 Pr.style.left = Math.max(8, Math.min(innerWidth - e.width - 8, t - e.width / 2)) + "px", 

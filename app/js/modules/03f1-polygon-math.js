@@ -533,6 +533,14 @@
             slider.min = String(-lim);
             slider.max = String(lim);
             slider.value = String(Math.round(Number(value) || 0));
+            // W1B-3 (usability Wave 1B, fix 2026-12-09): keep the ARIA
+            // value attributes in sync with the value. Native range
+            // inputs do not expose aria-valuenow via getAttribute
+            // unless it is set explicitly, and the gate requires
+            // valuenow/min/max on every placard range input.
+            slider.setAttribute("aria-valuemin", String(-lim));
+            slider.setAttribute("aria-valuemax", String(lim));
+            slider.setAttribute("aria-valuenow", String(Math.round(Number(value) || 0)));
         }
         // Brightness ramps with |intensity| up to full at ±100. Zero is
         // the dim don't-care floor. Negative uses each channel's complement.

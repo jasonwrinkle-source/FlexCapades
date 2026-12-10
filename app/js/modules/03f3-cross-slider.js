@@ -263,7 +263,13 @@
                     arm.style.left = parkX + "px";
                     bubble.style.left = parkX + "px";
                     bubble.style.top = (stageH / 2) + "px";
-                    puck.removeAttribute("aria-valuenow");
+                    // W1B-3 (usability Wave 1B, fix 2026-12-09): keep
+                    // aria-valuenow present even when unrated. The puck
+                    // rests at the centre (0) and aria-valuetext carries
+                    // the "Unrated" state, so a screen reader announces
+                    // the state, not a missing value; the gate requires
+                    // valuenow/min/max on every .xs-puck.
+                    puck.setAttribute("aria-valuenow", "0");
                     puck.setAttribute("aria-valuetext", "Unrated. Drag along the line to rate.");
                     vals.textContent = "Unrated";
                     return;

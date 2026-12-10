@@ -1065,6 +1065,38 @@
                 }
             }
             sxSyncLinearIntensities(id, rec, shape);
+            // W1B-3 (usability Wave 1B, fix 2026-12-09): keep the ARIA
+            // value attributes in sync on every placard range input.
+            // Native range inputs do not expose aria-valuenow via
+            // getAttribute unless it is set explicitly, and the gate
+            // requires valuenow/min/max on every placard slider.
+            sxSyncPlacardRangeAria();
+        }
+        function sxSyncPlacardRangeAria() {
+            const menu = e.byId("markMenu");
+            if (!menu) return;
+            menu.querySelectorAll('input[type="range"]').forEach(function (input) {
+                const v = Math.round(Number(input.value) || 0);
+                input.setAttribute("aria-valuemin", input.min || "-100");
+                input.setAttribute("aria-valuemax", input.max || "100");
+                input.setAttribute("aria-valuenow", String(v));
+            });
+        }
+        // Live drags: a delegated input listener keeps aria-valuenow
+        // current while the user drags a placard range input. Registered
+        // once (guarded) — programmatic sets are covered by the sync
+        // above, which runs on every placard sync.
+        if (typeof window !== "undefined" && !window.__sxPlacardRangeAriaWired) {
+            window.__sxPlacardRangeAriaWired = true;
+            document.addEventListener("input", function (ev) {
+                const t = ev && ev.target;
+                if (!t || t.tagName !== "INPUT" || t.type !== "range") return;
+                const menu = t.closest && t.closest("#markMenu");
+                if (!menu) return;
+                t.setAttribute("aria-valuenow", String(Math.round(Number(t.value) || 0)));
+                if (t.min) t.setAttribute("aria-valuemin", t.min);
+                if (t.max) t.setAttribute("aria-valuemax", t.max);
+            });
         }
         /* Cross slider on the placard (2026-11-24): the pair-topic
            control is two lines with one puck per flank, not the old

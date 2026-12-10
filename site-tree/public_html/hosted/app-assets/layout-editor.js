@@ -3721,7 +3721,7 @@
       }catch (error) { __sxErrLog("layout-import", error);built={error:"Those settings couldn't be read — nothing was applied."} }
       if(!built||built.error)return{ok:false,error:(built&&built.error)||"Those settings couldn't be read — nothing was applied."};
       apply(built.settings,sourceLabel==="file"?"Settings loaded":"Settings applied");
-      if(built.solverPicked!==undefined){try{setSolverMode(built.solverPicked);writeSolverModeHash(built.solverPicked)}catch (error) { __sxErrLog("layout-import-solver", error); }}
+      if(built.solverPicked!==undefined){try{setSolverMode(built.solverPicked);/* m3 (usability Wave 1B, fix 2026-12-09): the boot/skin-load layout import (source "test") must not write layout-solverMidline into the URL hash — the solver mode there comes from the skin's own default layout and is re-applied on every boot, so the hash is redundant bookkeeping that leaves a debug token on every fresh boot. Only an explicit user import (file/paste) writes the hash, so a refresh preserves a deliberately imported solver mode. */if(sourceLabel!=="test")writeSolverModeHash(built.solverPicked)}catch (error) { __sxErrLog("layout-import-solver", error); }}
       return{ok:true};
     }
     var layoutImportStatusTimer=null;
