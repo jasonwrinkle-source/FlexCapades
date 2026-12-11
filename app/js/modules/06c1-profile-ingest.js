@@ -19,7 +19,7 @@
             return tail.join(" ") || String(key);
         }
         function importDroppedLine(rec) {
-            let line = "retired" === rec.kind ? `${rec.key} — a retired topic` : "trimmed" === rec.kind ? `${rec.key} — a note over 64 characters, trimmed to fit` : "value" === rec.kind ? `${rec.key} — ${"notes" === rec.section ? "notes past the limit of 16 per topic" : "a value that isn't allowed"}` : `${rec.key} — best guess: “${importDroppedGuess(rec.key)}”`;
+            let line = "retired" === rec.kind ? `${rec.key} — a retired topic` : "trimmed" === rec.kind ? `${rec.key} — a note over 255 characters, trimmed to fit` : "value" === rec.kind ? `${rec.key} — ${"notes" === rec.section ? "notes past the limit of 16 per topic" : "a value that isn't allowed"}` : `${rec.key} — best guess: “${importDroppedGuess(rec.key)}”`;
             if (rec.section && "ratings" !== rec.section) {
                 const sectionNames = {
                     annotations: "annotations",
@@ -1023,16 +1023,19 @@
                 if (!Ke.has(id) && !isCatId(id) && !isSubId(id)) return void noteDropped(id, "notes", value);
                 if (!Array.isArray(value)) return;
                 // Importer fix package (2026-11-05): a note longer than
-                // 64 characters is trimmed to 64 WITH RECORD (kind
-                // "trimmed"), never silently shortened.
-                const filtered = value.filter(v => "string" == typeof v).map(v => v.trim()).filter(Boolean).map(v => v.length > 64 ? (noteDropped(id, "notes", v, "trimmed"), v.slice(0, 64)) : v);
+                // 255 characters is trimmed to 255 WITH RECORD (kind
+                // "trimmed"), never silently shortened. Cap raised
+                // 64 -> 255 by owner ruling 2026-12-11 ("lift it") so
+                // 255-char annotations survive export/import round trip.
+                const filtered = value.filter(v => "string" == typeof v).map(v => v.trim()).filter(Boolean).map(v => v.length > 255 ? (noteDropped(id, "notes", v, "trimmed"), v.slice(0, 255)) : v);
                 const merged = mergeNotes ? [ ...new Set((tt[c][id] || []).concat(filtered)) ] : [ ...new Set(filtered) ];
                 const capped = merged.slice(0, 16);
                 // R1 STRICT, caps ruled 2026-11-05: notes are trimmed /
                 // deduped / capped at 16 per topic; the excess over the
                 // cap is dropped WITH RECORD as a value-drop (kind
                 // "value") - the topic is current, only the extra
-                // values are refused.
+                // values are refused. Per-note character trim is 255
+                // (raised from 64 by owner ruling 2026-12-11).
                 merged.length > 16 && noteDropped(id, "notes", merged.slice(16), "value"), capped.length && (tt[c][id] = capped);
                 // Gap 2 / D020 (2026-12-04): restore explicit shared flags on
                 // imported notes; fail closed (false) when no explicit flag

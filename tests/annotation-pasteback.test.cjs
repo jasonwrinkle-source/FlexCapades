@@ -250,3 +250,80 @@ const block = (body) => "<<<ANNOTATIONS_START>>>\n" + body + "\n<<<ANNOTATIONS_E
     assert.match(two, /PROFILE: <name>/);
     assert.match(two, /Ada, Ben/);
 }
+
+// ---------------------------------------------------------------- import trim (255 cap)
+// Owner ruling 2026-12-11 ("lift it"): the import note trim is 255,
+// matching the annotation cap, so a 255-char annotation survives
+// export/import round trip intact. A note over 255 is still trimmed
+// to 255 WITH RECORD, never silently shortened. The trim lives in
+// ingestProfileSections (06c1-profile-ingest.js); run the real
+// function in a vm context with stubbed module-scope stores.
+const INGEST_SRC = readFileSync("app/js/modules/06c1-profile-ingest.js", "utf8");
+{
+    const ictx = {
+        console: { log: () => {} },
+        Ke: new Set(["xpo0001", "xpo0002"]),
+        isCatId: () => false,
+        isSubId: () => false,
+        Qe: {},
+        Je: {},
+        et: {},
+        tt: {},
+        sxNoteShared: {},
+    };
+    vm.createContext(ictx);
+    vm.runInContext(extractFunction(INGEST_SRC, "ingestProfileSections"), ictx);
+    const ingest = ictx.ingestProfileSections;
+    const dropped = [];
+    const record = (key, section, value, kind) => { dropped.push({ key, section, value, kind }); };
+    function run(notes, mergeNotes) {
+        ictx.tt = { test: {} };
+        ictx.sxNoteShared = {};
+        dropped.length = 0;
+        ingest("test", { notes }, record, mergeNotes);
+        return h(ictx.tt.test);
+    }
+    const n255 = "a".repeat(255);
+    const n256 = "b".repeat(256);
+    const n300 = "c".repeat(300);
+    // 255 survives intact, no record.
+    let out = run({ xpo0001: [n255] }, false);
+    assert.equal(out.xpo0001[0], n255);
+    assert.equal(out.xpo0001[0].length, 255);
+    assert.equal(dropped.filter(d => d.kind === "trimmed").length, 0);
+    // 256 is trimmed to 255 WITH RECORD.
+    out = run({ xpo0001: [n256] }, false);
+    assert.equal(out.xpo0001[0].length, 255);
+    assert.equal(out.xpo0001[0], "b".repeat(255));
+    assert.equal(dropped.filter(d => d.kind === "trimmed").length, 1);
+    assert.equal(dropped[0].value, n256);
+    assert.equal(dropped[0].section, "notes");
+    // 300 likewise.
+    out = run({ xpo0001: [n300] }, false);
+    assert.equal(out.xpo0001[0].length, 255);
+    assert.equal(dropped.filter(d => d.kind === "trimmed").length, 1);
+    // Scoped stored form: a 255-char pole annotation note (tag + text)
+    // survives; a 256-char one is trimmed to 255.
+    const scoped255 = "[pole:support] " + "d".repeat(255 - "[pole:support] ".length);
+    assert.equal(scoped255.length, 255);
+    out = run({ xpo0001: [scoped255] }, false);
+    assert.equal(out.xpo0001[0], scoped255);
+    assert.equal(dropped.filter(d => d.kind === "trimmed").length, 0);
+    const scoped256 = "[pole:support] " + "e".repeat(256 - "[pole:support] ".length);
+    assert.equal(scoped256.length, 256);
+    out = run({ xpo0001: [scoped256] }, false);
+    assert.equal(out.xpo0001[0].length, 255);
+    assert.equal(dropped.filter(d => d.kind === "trimmed").length, 1);
+    // Merge path (load-into) trims the same way.
+    out = run({ xpo0001: [n256] }, true);
+    assert.equal(out.xpo0001[0].length, 255);
+    assert.equal(dropped.filter(d => d.kind === "trimmed").length, 1);
+}
+// Dialog line and trim expression name the 255 limit; no 64 remains.
+assert.match(INGEST_SRC, /a note over 255 characters, trimmed to fit/);
+assert.doesNotMatch(INGEST_SRC, /a note over 64 characters/);
+assert.match(INGEST_SRC, /v\.length > 255/);
+assert.match(INGEST_SRC, /v\.slice\(0, 255\)/);
+assert.doesNotMatch(INGEST_SRC, /v\.length > 64/);
+assert.doesNotMatch(INGEST_SRC, /v\.slice\(0, 64\)/);
+assert.match(INGEST_SRC, /64 -> 255 by owner ruling 2026-12-11/);
