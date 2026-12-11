@@ -1317,6 +1317,7 @@
                 if (knownBlock) parts.push(knownBlock);
                 if (window.SX && typeof window.SX.sxPredictedRatingsInstruction === "function") parts.push(window.SX.sxPredictedRatingsInstruction(allIds));
                 if (window.SX && typeof window.SX.sxPredictedReasonsInstruction === "function") parts.push(window.SX.sxPredictedReasonsInstruction(allIds));
+                if (window.SX && typeof window.SX.sxPredictedAnnotationsInstruction === "function") parts.push(window.SX.sxPredictedAnnotationsInstruction(allIds));
                 var coveredIds = {};
                 matchData.established.concat(matchData.curious).forEach(function (x) { if (x && x.id) coveredIds[x.id] = true; });
                 var restIds = allIds.filter(function (id) { return !coveredIds[id]; });

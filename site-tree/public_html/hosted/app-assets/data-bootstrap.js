@@ -4889,6 +4889,31 @@ var sxProfileTimes = mt;
             getSampleFlags: (id) => (id ? sampleProfileFlags[id] : sampleProfileFlags),
             getDirty: (id) => (id ? yt[id] : yt),
             getNotes: (id) => (id ? tt[id] : tt),
+            // Append one free-text note to a topic, reusing the import
+            // contract's rules (06c1): strings only, trimmed, deduped,
+            // capped at 16 per topic. Appends — never replaces — so a
+            // confirmed paste-back annotation preserves notes already
+            // on the topic. New notes are capped at 255 characters
+            // (owner ruling 2026-12-11): overlength text is rejected
+            // (false), never silently truncated. Existing longer notes
+            // are never touched by this call — no destructive migration.
+            // Returns true when the note is stored (or already there),
+            // false when it cannot be stored.
+            appendNote: (profileId, topicId, text) => {
+                if (!profileId || !topicId) return false;
+                var t = String(text == null ? "" : text).trim();
+                if (!t || t.length > 255) return false;
+                if (!vt[profileId]) return false;
+                tt[profileId] || (tt[profileId] = {});
+                var arr = tt[profileId][topicId];
+                if (!Array.isArray(arr)) arr = tt[profileId][topicId] = [];
+                if (arr.indexOf(t) < 0) {
+                    arr.push(t);
+                    if (arr.length > 16) arr.length = 16;
+                    sxTouchProfile(profileId);
+                }
+                return true;
+            },
             raw: {
                 ratings: vt,
                 names: wt,
@@ -4905,6 +4930,12 @@ var sxProfileTimes = mt;
                 times: mt
             }
         };
+        // Expose the note-privacy read/write on SX: the On Deck confirm
+        // and export/import paths use the bare functions, but a
+        // paste-back confirm (and any external reader) needs the SX
+        // accessor — without it, a privacy check reads undefined.
+        window.SX.sxIsNoteShared = sxIsNoteShared;
+        window.SX.sxSetNoteShared = sxSetNoteShared;
         function sxDirtyProfileId() {
             return Mt && yt[Mt] ? Mt : Object.keys(yt).find(e => vt[e] && yt[e]) || null;
         }
@@ -29588,7 +29619,7 @@ var xs = 0;
             const m = document.createElement("span");
             m.textContent = `Note about ${e.label}`;
             const f = document.createElement("textarea");
-            f.rows = 2, f.maxLength = 800, f.dataset.outlineNoteInput = "", f.placeholder = "Add context, preferences, or anything you want to remember…";
+            f.rows = 2, f.maxLength = 255, f.title = "Notes are limited to 255 characters", f.dataset.outlineNoteInput = "", f.placeholder = "Add context, preferences, or anything you want to remember…";
             // Gap 2 (2026-11-30): per-note share toggle. Shared by default
             // (checked); uncheck to keep the note private on this device.
             const sh = document.createElement("span");
@@ -29715,6 +29746,12 @@ var __sxSeedValues = {
                 // confirmed (the rating and the reason are confirmed
                 // separately, on deck).
                 if (pending && pending.reasons && Object.keys(pending.reasons).some(function (rid) { var w = pending.reasons[rid]; return w && w.topicId === s; })) return void t.inferred.push(s);
+                // A pending annotation is likewise actionable: the
+                // topic stays on deck until the annotation is
+                // confirmed or skipped, even after its rating
+                // prediction was confirmed (the rating and the
+                // annotation are confirmed separately, on deck).
+                if (pending && pending.annotations && Object.keys(pending.annotations).some(function (k) { var a = pending.annotations[k]; return a && a.topicId === s; })) return void t.inferred.push(s);
                 const l = sxDecodeTopicStance(s, e), c = sxWidgetConfig(s, e);
                 if (!l.giveKnown && !l.receiveKnown) {
                     const ancestors = (typeof sxNodeAncestorIds === "function") ? sxNodeAncestorIds(s, e) : [ node.subId, node.catId ].filter(Boolean);
@@ -29928,6 +29965,117 @@ var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate 
                 rowEl.appendChild(box);
             });
         }
+        // Map-talk annotations (2026-12-11, owner ruling: On Deck is
+        // the single confirm surface): a pending annotation for this
+        // topic gets its own confirm box on the row, beside the rating
+        // prediction and the reason weights. The box previews the
+        // annotation with its scope and basis (stated vs inferred),
+        // offers an edit field to correct it before confirming, a
+        // Share checkbox (default off — private unless the person
+        // affirmatively shares it), and Confirm / Skip. Confirm
+        // appends the annotation to the topic's notes — never
+        // replacing notes already there — and only an explicit
+        // confirm records it. Nothing is recorded before the person
+        // confirms it.
+        function __sxOnDeckAttachAnnotations(rowEl, profileId, topicId) {
+            const SX = (typeof window !== "undefined") ? (window.SX || {}) : {};
+            if (typeof SX.sxMapTalkPending !== "function") return;
+            const pending = SX.sxMapTalkPending(profileId);
+            if (!pending || !pending.annotations) return;
+            const storedText = (typeof SX.sxAnnotationStoredText === "function") ? SX.sxAnnotationStoredText : function (scope, target, text) {
+                var t = String(text == null ? "" : text).trim();
+                if (scope === "pole" || scope === "reason") return "[" + scope + ":" + String(target || "") + "] " + t;
+                return t;
+            };
+            Object.keys(pending.annotations).forEach(function (scopeKey) {
+                const a = pending.annotations[scopeKey];
+                if (!a || a.topicId !== topicId) return;
+                const scopeLabel = a.scope === "pole" ? ("Pole " + (a.target || "")) : a.scope === "reason" ? ("Reason " + (a.target || "")) : "Topic note";
+                let existing = [];
+                try {
+                    // Notes live on SX.State, not on FlexcapadesStore —
+                    // the Store read never worked, so the existing-notes
+                    // check silently read nothing.
+                    const st = (window.SX && window.SX.State) || null;
+                    let all = null;
+                    if (st && typeof st.getNotes === "function") all = st.getNotes(profileId) || {};
+                    else {
+                        const store = window.FlexcapadesStore;
+                        if (store && typeof store.getNotes === "function") all = store.getNotes(profileId) || {};
+                    }
+                    if (all && Array.isArray(all[topicId])) existing = all[topicId].slice();
+                } catch (e) { existing = []; }
+                const box = document.createElement("div");
+                box.className = "sx-ondeck-annotation";
+                box.setAttribute("data-sx-ondeck-annotation", scopeKey);
+                box.style.cssText = "grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border:1px solid #1e293b;border-radius:6px;margin:6px 0;background:#0b1120;";
+                const text = document.createElement("span");
+                text.style.cssText = "font-size:12px;color:#e2e8f0;flex:1 1 100%;";
+                let label = "Confirm";
+                const alreadyThere = existing.indexOf(a.stored || storedText(a.scope, a.target, a.text)) >= 0;
+                if (alreadyThere) {
+                    text.textContent = scopeLabel + " (" + (a.basis || "inferred") + "): " + (a.text || "") + " — already on this topic.";
+                    label = "Keep";
+                } else if (existing.length) {
+                    text.textContent = "You have: " + existing.map(function (n) { return "\u201C" + String(n).slice(0, 80) + "\u201D"; }).join("; ") + ". Suggested " + scopeLabel + " (" + (a.basis || "inferred") + "): " + (a.text || "");
+                    label = "Add note";
+                } else {
+                    text.textContent = "Suggested " + scopeLabel + " (" + (a.basis || "inferred") + "): " + (a.text || "");
+                }
+                box.appendChild(text);
+                const edit = document.createElement("input");
+                edit.type = "text";
+                edit.maxLength = 255;
+                edit.value = a.text || "";
+                edit.setAttribute("aria-label", "Edit the suggested " + scopeLabel.toLowerCase());
+                edit.setAttribute("data-sx-ondeck-annotation-edit", scopeKey);
+                edit.style.cssText = "flex:1 1 100%;font-size:12px;padding:6px;border:1px solid #334155;border-radius:4px;background:#0f172a;color:#e2e8f0;";
+                box.appendChild(edit);
+                const shareWrap = document.createElement("label");
+                shareWrap.style.cssText = "font-size:12px;color:#e2e8f0;display:flex;align-items:center;gap:4px;";
+                const share = document.createElement("input");
+                share.type = "checkbox";
+                share.setAttribute("data-sx-ondeck-annotation-share", scopeKey);
+                share.title = "Share this topic's notes with the group (off means private)";
+                shareWrap.appendChild(share);
+                shareWrap.appendChild(document.createTextNode("Share note"));
+                box.appendChild(shareWrap);
+                const confirm = document.createElement("button");
+                confirm.type = "button";
+                confirm.className = "action-btn";
+                confirm.setAttribute("data-sx-ondeck-confirm-annotation", scopeKey);
+                confirm.textContent = label;
+                confirm.addEventListener("click", function () {
+                    const cur = (typeof SX.sxMapTalkPending === "function") ? SX.sxMapTalkPending(profileId) : null;
+                    if (!cur || !cur.annotations || !cur.annotations[scopeKey]) { box.remove(); if (typeof sxRenderHotList === "function") sxRenderHotList(); return; }
+                    const entry = cur.annotations[scopeKey];
+                    const value = String(edit.value || "").trim();
+                    if (!value) { confirm.textContent = "Write something first"; return; }
+                    const stored = storedText(entry.scope, entry.target, value);
+                    if (stored.length > 255) { confirm.textContent = "Too long — 255 characters max"; return; }
+                    if (typeof SX.sxWritePendingAnnotation !== "function" || !SX.sxWritePendingAnnotation(profileId, topicId, stored)) { confirm.textContent = "Could not record — try again"; return; }
+                    if (share.checked && typeof sxSetNoteShared === "function") {
+                        try { sxSetNoteShared(profileId, topicId, true); } catch (e) {}
+                    }
+                    if (typeof SX.sxMapTalkClearPendingAnnotation === "function") SX.sxMapTalkClearPendingAnnotation(profileId, scopeKey);
+                    confirm.disabled = true;
+                    confirm.textContent = "Recorded";
+                    if (typeof sxRenderHotList === "function") sxRenderHotList();
+                });
+                const skip = document.createElement("button");
+                skip.type = "button";
+                skip.className = "action-btn";
+                skip.setAttribute("data-sx-ondeck-skip-annotation", scopeKey);
+                skip.textContent = "Skip";
+                skip.addEventListener("click", function () {
+                    if (typeof SX.sxMapTalkClearPendingAnnotation === "function") SX.sxMapTalkClearPendingAnnotation(profileId, scopeKey);
+                    if (typeof sxRenderHotList === "function") sxRenderHotList();
+                });
+                box.appendChild(confirm);
+                box.appendChild(skip);
+                rowEl.appendChild(box);
+            });
+        }
         function __sxOnDeckMakeSection(e) {
             const t = __sxOnDeckTierOrder.find(([t]) => t === e);
             if (!t) return null;
@@ -29954,7 +30102,7 @@ var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate 
             const r = Ro.querySelector(`.ondeck-branch[data-ondeck-tier="${t}"]`) || __sxOnDeckMakeSection(t);
             if (!r) return;
             const o = r.querySelector(".outline-rows"), s = sxBuildOutlineRow(a, Go), l = n[t], c = l.indexOf(e);
-            if ("inferred" === t) { __sxOnDeckAttachPrediction(s, Go, e); __sxOnDeckAttachReasons(s, Go, e); }
+            if ("inferred" === t) { __sxOnDeckAttachPrediction(s, Go, e); __sxOnDeckAttachReasons(s, Go, e); __sxOnDeckAttachAnnotations(s, Go, e); }
             let d = null;
             o.querySelectorAll(".outline-row[data-outline-id]").forEach(e => {
                 d || l.indexOf(e.dataset.outlineId) > c && (d = e);
@@ -30041,7 +30189,7 @@ var __sxParkedSectionNames = {
                     const t = n.get(e);
                     if (!t) return;
                     const rowEl = sxBuildOutlineRow(t, Go);
-                    if (rowEl && "inferred" === tierKey) { __sxOnDeckAttachPrediction(rowEl, Go, e); __sxOnDeckAttachReasons(rowEl, Go, e); }
+                    if (rowEl && "inferred" === tierKey) { __sxOnDeckAttachPrediction(rowEl, Go, e); __sxOnDeckAttachReasons(rowEl, Go, e); __sxOnDeckAttachAnnotations(rowEl, Go, e); }
                     p.append(rowEl);
                 }), s.append(p), s.addEventListener("toggle", () => __sxOnDeckPrune(s, e)), Ro.append(s);
             });
@@ -36124,7 +36272,10 @@ var sxShareCache = null;
                     if (r) out.ratings[t.id] = r;
                 });
             }
-            if (typeof store.getNotes === "function") out.notes = store.getNotes(pid) || {};
+            // Notes live on SX.State; the Store read never worked.
+            // (st is set above, beside the ratings read.)
+            if (st && typeof st.getNotes === "function") out.notes = st.getNotes(pid) || {};
+            else if (typeof store.getNotes === "function") out.notes = store.getNotes(pid) || {};
         } catch (e) {}
         return out;
     }
@@ -36164,6 +36315,10 @@ var sxShareCache = null;
             Object.keys(rec.notes || {}).forEach(function (tid) {
                 var note = rec.notes[tid];
                 if (typeof note === "string" && note.trim()) settled.add(tid);
+                // Notes are arrays of strings: any non-empty element
+                // settles the topic (an array's .text is undefined, so
+                // the object branch below never fired for them).
+                else if (Array.isArray(note) && note.some(function (n) { return typeof n === "string" && n.trim(); })) settled.add(tid);
                 else if (note && typeof note === "object" && String(note.text || "").trim()) settled.add(tid);
             });
         } catch (e) {}
@@ -36227,7 +36382,7 @@ var sxShareCache = null;
                 });
                 if (parts.length) bits.push("recorded rating: " + parts.join(", "));
             }
-            var noteText = typeof note === "string" ? note : (note && typeof note === "object" ? String(note.text || "") : "");
+            var noteText = typeof note === "string" ? note : (Array.isArray(note) ? note.filter(function (n) { return typeof n === "string" && n.trim(); }).join("; ") : (note && typeof note === "object" ? String(note.text || "") : ""));
             if (noteText.trim()) bits.push("note: \"" + noteText.trim().slice(0, 300) + "\"");
             // Confirmed reason weights on this topic — the inference
             // material that makes the next round deeper on reasons
@@ -36432,6 +36587,169 @@ var sxShareCache = null;
         }
         if (idsBlock) parts.push(idsBlock);
         return parts.join("\n");
+    }
+
+    // The predicted-annotations instruction, shared by the Setter
+    // outline, the Scribe narration and the cartography look-back so
+    // all three ask for the same block. The AI's single response
+    // carries the talk PLUS this block; the app parses it from the
+    // one paste-back. An annotation is a free-text personal note —
+    // what this person wants remembered about a topic, a pole, or a
+    // reason — independent of predicted ratings and reason weights.
+    // Three scopes, one line each:
+    //   topic-id | stated | text
+    //   topic-id | pole:<pole-key> | stated | text
+    //   topic-id | reason:<reason-id> | stated | text
+    // The block is optional: only annotations the talk actually drew
+    // out. Each annotation is 255 characters or fewer, scope tag
+    // included — an overlong one is rejected whole, never truncated.
+    // Basis is stated if the person said it in their own words, or
+    // inferred if it follows from what they said.
+    function sxPredictedAnnotationsInstruction(topicIds, opts) {
+        var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
+        var multi = !!(people && people.length > 1);
+        var head = [
+            "PERSONAL ANNOTATIONS — return these with the talk, in one block, only if the talk drew any out:",
+            "After the talk, add a machine-readable block delimited by <<<ANNOTATIONS_START>>> and <<<ANNOTATIONS_END>>> on their own lines. One line per annotation, in one of these three forms:",
+            "topic-id | stated | annotation text",
+            "topic-id | pole:<pole-key> | stated | annotation text",
+            "topic-id | reason:<reason-id> | stated | annotation text",
+            "An annotation is a free-text personal note — what this person wants remembered — attached to a whole topic, to one pole of a topic, or to one recorded reason. It extends or qualifies the topic, pole or reason; it never changes the map itself.",
+            "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
+            "- pole:<pole-key> names one pole of that topic — use only the pole keys shown for the topic in this prompt. reason:<reason-id> names one recorded reason — use only ids from REASON IDS YOU CAN CITE below, exactly as written; never invent one.",
+            "- stated means the person said the annotation in their own words; inferred means it follows from what they said. Say which, on every line.",
+            "- Keep each annotation to 255 characters or fewer, scope tag included. A longer annotation is rejected whole — the app cannot store it, and it will not be shortened for you.",
+            "- Only annotations the talk actually drew out. An annotation for a topic, pole or reason the person never touched gets no line. Do not pad the block. An empty block means no annotations — that is fine, and the block may be left out entirely.",
+            "- These are suggestions only — the person confirms each one before anything is recorded."
+        ];
+        if (!multi) {
+            head.push("Example of the shape (EXAMPLE ONLY — do not copy these lines; use the real topic ids from the list below):");
+            head.push("<<<ANNOTATIONS_START>>>");
+            head.push("xtr0000 | stated | remember this for me in my own words");
+            head.push("xtr0000 | pole:pole-a | inferred | only when the room is quiet");
+            head.push("xtr9999 | reason:R:xtr9999:pole-a#LT1 | stated | this reason is why I stay");
+            head.push("<<<ANNOTATIONS_END>>>");
+            head.push("- No name is written in this block in a one-person talk — each line belongs to this person, the one listening.");
+            return head.join("\n");
+        }
+        var names = people.map(function (p) { return p.name; });
+        head.push("There is more than one person in this conversation: " + names.join(", ") + ". Give each person's annotations under their own PROFILE line, in this form:");
+        head.push("PROFILE: <name>");
+        head.push("topic-id | stated | annotation text");
+        head.push("Example of the shape (EXAMPLE ONLY — do not copy these lines; use the real topic ids from the list below):");
+        head.push("<<<ANNOTATIONS_START>>>");
+        head.push("PROFILE: " + names[0]);
+        head.push("xtr0000 | stated | remember this for me in my own words");
+        head.push("PROFILE: " + names[1]);
+        head.push("xtr9999 | pole:pole-a | inferred | only when the room is quiet");
+        head.push("<<<ANNOTATIONS_END>>>");
+        head.push("- PROFILE: <name> starts that person's annotations. Use the exact names above (" + names.join(", ") + "). Every person gets their own PROFILE section. Lines before the first PROFILE line belong to no one — do not write any.");
+        return head.join("\n");
+    }
+
+    // Predicted-annotations parser — the <<<ANNOTATIONS_START>>> /
+    // <<<ANNOTATIONS_END>>> block. One line per annotation, in one of
+    // three scopes:
+    //   topic-id | stated | text                 (topic-level)
+    //   topic-id | pole:<key> | stated | text    (pole-level)
+    //   topic-id | reason:<id> | stated | text   (reason-level)
+    // Strict, fail-closed, mirroring the ratings/reasons parsers: a
+    // malformed block or an unknown id rejects the WHOLE block — never
+    // a partial write. Returns { delimited, invalid, annotations,
+    // error }. annotations: [{ topicId, label, scope, target, basis,
+    // text, stored, profileName }]. scope is "topic" | "pole" |
+    // "reason"; target is the pole key or reason id (null for topic).
+    // stored is the note text as it will be written (scope tag +
+    // text for pole/reason, plain text for topic). The stored note is
+    // capped at 255 characters (owner ruling 2026-12-11): an
+    // overlength annotation is rejected with an actionable error
+    // naming the topic and the length — never silently truncated. A
+    // duplicate scope keeps the last one, per person. A missing
+    // annotation is not malformed — it just has no suggestion. The
+    // block is independent: a bad annotations block never voids a
+    // good ratings or reasons block, or the reverse. validProfiles
+    // (optional): PROFILE sections, as in the ratings block.
+    // reasonLookup (optional): reason id -> { topicId } for
+    // validating reason-level annotations.
+    function sxParsePredictedAnnotations(rawText, validTopics, reasonLookup, validProfiles) {
+        var src = String(rawText || "");
+        var openTag = "<<<ANNOTATIONS_START>>>";
+        var closeTag = "<<<ANNOTATIONS_END>>>";
+        var starts = src.split(openTag).length - 1, ends = src.split(closeTag).length - 1;
+        if (!starts && !ends) return { delimited: false, invalid: false, annotations: [], error: null };
+        if (starts !== 1 || ends !== 1) return { delimited: true, invalid: true, annotations: [], error: "The annotations block must appear exactly once." };
+        var sIdx = src.indexOf(openTag), eIdx = src.indexOf(closeTag);
+        if (sIdx < 0 || eIdx < 0 || eIdx <= sIdx) return { delimited: true, invalid: true, annotations: [], error: "The annotations block is not properly closed." };
+        var body = src.slice(sIdx + openTag.length, eIdx).trim();
+        if (!body) return { delimited: true, invalid: true, annotations: [], error: "The annotations block is empty." };
+        var multi = !!(validProfiles && validProfiles.length > 1);
+        var annotations = [], invalid = null, seen = {};
+        var currentProfile = null;
+        body.split(/\r?\n/).forEach(function (line) {
+            if (invalid) return;
+            line = line.trim();
+            if (!line) return;
+            var pm = line.match(/^PROFILE\s*:\s*(.+)$/i);
+            if (pm) {
+                if (!multi) { invalid = "A PROFILE line appears in a one-person talk — there is only one person here."; return; }
+                var pname = pm[1].trim();
+                var hits = validProfiles.filter(function (n) { return String(n).toLowerCase() === pname.toLowerCase(); });
+                if (hits.length !== 1) { invalid = "Unknown person in the annotations: " + pname + "."; return; }
+                currentProfile = hits[0];
+                return;
+            }
+            if (multi && !currentProfile) { invalid = "An annotation appears before any PROFILE line — each annotation must sit under the person who said it."; return; }
+            var parts = line.split("|").map(function (p) { return p.trim(); });
+            var tid, scope, target, basis, text;
+            if (parts.length === 3) {
+                tid = parts[0]; basis = parts[1]; text = parts[2];
+                scope = "topic"; target = null;
+            } else if (parts.length === 4) {
+                tid = parts[0]; basis = parts[2]; text = parts[3];
+                var scopePart = parts[1];
+                var poleM = scopePart.match(/^pole\s*:\s*(.+)$/i);
+                var reasonM = scopePart.match(/^reason\s*:\s*(.+)$/i);
+                if (poleM) { scope = "pole"; target = poleM[1].trim(); }
+                else if (reasonM) { scope = "reason"; target = reasonM[1].trim(); }
+                else { invalid = "An annotation scope must be pole:<key> or reason:<id> (" + tid + ")."; return; }
+            } else {
+                invalid = "Each annotation line must have three or four parts: topic-id | stated | text, or topic-id | pole:<key> | stated | text, or topic-id | reason:<id> | stated | text.";
+                return;
+            }
+            if (basis !== "stated" && basis !== "inferred") { invalid = "An annotation basis must be stated or inferred (" + tid + ")."; return; }
+            var info = validTopics && validTopics[tid];
+            if (!info) { invalid = "Unknown topic in the annotations: " + tid + "."; return; }
+            if (scope === "pole" && (info.poles || []).indexOf(target) < 0) { invalid = "Unknown pole for " + tid + ": " + target + "."; return; }
+            if (scope === "reason") {
+                var rinfo = reasonLookup && reasonLookup[target];
+                if (!rinfo || rinfo.topicId !== tid) { invalid = "Unknown reason for " + tid + ": " + target + "."; return; }
+            }
+            if (!text) { invalid = "An annotation is missing its text (" + tid + ")."; return; }
+            var stored = (scope === "topic") ? text : ("[" + scope + ":" + target + "] " + text);
+            if (stored.length > 255) { invalid = "An annotation for " + tid + " is " + stored.length + " characters — the limit is 255. Shorten it and paste again."; return; }
+            var entry = { topicId: tid, label: info.label || tid, scope: scope, target: target, basis: basis, text: text, stored: stored, profileName: currentProfile };
+            var dupKey = (currentProfile || "") + "\0" + tid + "\0" + scope + "\0" + (target || "");
+            if (seen[dupKey] !== undefined) annotations[seen[dupKey]] = entry; else { seen[dupKey] = annotations.length; annotations.push(entry); }
+        });
+        if (invalid) return { delimited: true, invalid: true, annotations: [], error: invalid };
+        if (!annotations.length) return { delimited: true, invalid: true, annotations: [], error: "The annotations block has no usable lines." };
+        return { delimited: true, invalid: false, annotations: annotations, error: null };
+    }
+
+    // The scope key for a pending annotation: topic + scope + target.
+    // A topic may carry several pending annotations at once (one per
+    // scope), so the pending map is keyed by this, not by topic id.
+    function sxAnnotationScopeKey(topicId, scope, target) {
+        return String(topicId || "") + "|" + String(scope || "topic") + "|" + String(target || "");
+    }
+
+    // The note text as it will be written for a pending annotation:
+    // scope tag + text for pole/reason, plain text for topic. The tag
+    // is what keeps the scope in the plain-string notes store.
+    function sxAnnotationStoredText(scope, target, text) {
+        var t = String(text == null ? "" : text).trim();
+        if (scope === "pole" || scope === "reason") return "[" + scope + ":" + String(target || "") + "] " + t;
+        return t;
     }
 
     // Valid topics for the predicted-ratings parser: the topic label
@@ -36686,20 +37004,25 @@ var sxShareCache = null;
     // the talk's topic list; the ratings and reasons are the valid
     // parsed blocks only. A paste with no valid block clears the
     // entry (the paste-back is gone). Returns the entry or null.
-    function sxMapTalkPendingSet(profileId, topicIds, ratingsRes, reasonsRes) {
+    function sxMapTalkPendingSet(profileId, topicIds, ratingsRes, reasonsRes, annotationsRes) {
         if (!profileId) return null;
         var hasRatings = !!(ratingsRes && ratingsRes.delimited && !ratingsRes.invalid && ratingsRes.predictions && ratingsRes.predictions.length);
         var hasReasons = !!(reasonsRes && reasonsRes.delimited && !reasonsRes.invalid && reasonsRes.weights && reasonsRes.weights.length);
-        if (!hasRatings && !hasReasons) { delete __sxMapTalkPending[profileId]; return null; }
-        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {} };
+        var hasAnnotations = !!(annotationsRes && annotationsRes.delimited && !annotationsRes.invalid && annotationsRes.annotations && annotationsRes.annotations.length);
+        if (!hasRatings && !hasReasons && !hasAnnotations) { delete __sxMapTalkPending[profileId]; return null; }
+        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {} };
         entry.scope = (topicIds || []).filter(Boolean).slice();
         entry.ratings = {};
         entry.reasons = {};
+        entry.annotations = {};
         if (hasRatings) ratingsRes.predictions.forEach(function (p) {
             entry.ratings[p.topicId] = { poles: p.poles, label: p.label, reason: p.reason };
         });
         if (hasReasons) reasonsRes.weights.forEach(function (w) {
             entry.reasons[w.reasonId] = { topicId: w.topicId, weight: w.weight, basis: w.basis, text: w.text, label: w.label };
+        });
+        if (hasAnnotations) annotationsRes.annotations.forEach(function (a) {
+            entry.annotations[sxAnnotationScopeKey(a.topicId, a.scope, a.target)] = { topicId: a.topicId, label: a.label, scope: a.scope, target: a.target, basis: a.basis, text: a.text, stored: a.stored };
         });
         __sxMapTalkPending[profileId] = entry;
         return entry;
@@ -36712,6 +37035,10 @@ var sxShareCache = null;
         var e = profileId && __sxMapTalkPending[profileId];
         if (e && e.reasons) delete e.reasons[reasonId];
     }
+    function sxMapTalkClearPendingAnnotation(profileId, scopeKey) {
+        var e = profileId && __sxMapTalkPending[profileId];
+        if (e && e.annotations) delete e.annotations[scopeKey];
+    }
     // Move predictions parked under the "__new__" key onto a real
     // profile id (when the first confirm mints "You"). The scope
     // from the parked entry is the latest talk; predictions merge
@@ -36721,10 +37048,11 @@ var sxShareCache = null;
         var parked = __sxMapTalkPending[__sxMapTalkPendingNew];
         if (!parked) return;
         delete __sxMapTalkPending[__sxMapTalkPendingNew];
-        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {} };
+        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {} };
         if (parked.scope && parked.scope.length) entry.scope = parked.scope.slice();
         Object.keys(parked.ratings || {}).forEach(function (k) { entry.ratings[k] = parked.ratings[k]; });
         Object.keys(parked.reasons || {}).forEach(function (k) { entry.reasons[k] = parked.reasons[k]; });
+        Object.keys(parked.annotations || {}).forEach(function (k) { entry.annotations[k] = parked.annotations[k]; });
         __sxMapTalkPending[profileId] = entry;
     }
     // The profile id a paste-back's pending state is stored under:
@@ -36855,6 +37183,33 @@ var sxShareCache = null;
         } catch (e) { return false; }
     }
 
+    // Write one confirmed annotation to the profile notes store (the
+    // same store the next prompt reads as inference material — that is
+    // what makes the rounds deepen on annotations too). The stored
+    // text carries the scope tag for pole/reason annotations, so the
+    // scope survives in the plain-string notes. Appends — never
+    // replaces — so notes already on the topic are preserved; an
+    // exact duplicate is a no-op. Private by default: the share flag
+    // is only set when the person ticks Share at confirm time, so an
+    // annotation is never shared without affirmative permission.
+    // The note store caps new notes at 255 characters (owner ruling
+    // 2026-12-11); the parser already enforces it, and this is the
+    // second gate — an overlength write is refused, never truncated.
+    function sxWritePendingAnnotation(profileId, topicId, storedText) {
+        if (!profileId || !topicId) return false;
+        try {
+            // Notes live on SX.State (SexcapadesEngine.State), not on
+            // FlexcapadesStore (a small 16-method object without
+            // getNotes/appendNote) — the Store path never worked, so a
+            // confirmed annotation silently failed to record.
+            var st = (window.SX && window.SX.State) || null;
+            if (st && typeof st.appendNote === "function") return !!st.appendNote(profileId, topicId, storedText);
+            var store = window.FlexcapadesStore;
+            if (!store || typeof store.appendNote !== "function") return false;
+            return !!store.appendNote(profileId, topicId, storedText);
+        } catch (e) { return false; }
+    }
+
     // Signed value for the comparison lines: +90, -80, 0.
     function sxMapTalkSigned(n) {
         return (n > 0 ? "+" : "") + String(n);
@@ -36982,6 +37337,7 @@ var sxShareCache = null;
         var res = sxParsePredictedRatings(rawText, valid, validNames);
         var lookup = sxMapTalkReasonLookup(topicIds || []);
         var res2 = sxParsePredictedReasons(rawText, lookup, validNames);
+        var res3 = sxParsePredictedAnnotations(rawText, valid, lookup, validNames);
         // The paste-back's predictions become the On Deck pending
         // state: the talk's scope (topicIds — the prompt's topic
         // list) plus the valid parsed blocks. Confirming or
@@ -36993,14 +37349,15 @@ var sxShareCache = null;
             // 2026-12-11): the block keeps the one-person form, but
             // the predictions belong to that profile — never to the
             // zero-profile "You" key.
-            sxMapTalkPendingSet(people[0].id, topicIds || [], res, res2);
+            sxMapTalkPendingSet(people[0].id, topicIds || [], res, res2, res3);
             byProfile[people[0].id] = {
                 id: people[0].id, name: people[0].name,
                 ratings: (!res.invalid && res.predictions) || [],
-                weights: (!res2.invalid && res2.weights) || []
+                weights: (!res2.invalid && res2.weights) || [],
+                annotations: (!res3.invalid && res3.annotations) || []
             };
         } else if (!multi) {
-            sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2);
+            sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3);
         } else {
             // File each prediction under its own profile id.
             var bucketFor = function (profileName) {
@@ -37012,26 +37369,33 @@ var sxShareCache = null;
             (res.predictions || []).forEach(function (p) {
                 var person = bucketFor(p.profileName);
                 if (!person) return;
-                var bk = byProfile[person.id] || (byProfile[person.id] = { id: person.id, name: person.name, ratings: [], weights: [] });
+                var bk = byProfile[person.id] || (byProfile[person.id] = { id: person.id, name: person.name, ratings: [], weights: [], annotations: [] });
                 bk.ratings.push(p);
             });
             (res2.weights || []).forEach(function (w) {
                 var person2 = bucketFor(w.name);
                 if (!person2) return;
-                var bk2 = byProfile[person2.id] || (byProfile[person2.id] = { id: person2.id, name: person2.name, ratings: [], weights: [] });
+                var bk2 = byProfile[person2.id] || (byProfile[person2.id] = { id: person2.id, name: person2.name, ratings: [], weights: [], annotations: [] });
                 bk2.weights.push(w);
+            });
+            (res3.annotations || []).forEach(function (a) {
+                var person3 = bucketFor(a.profileName);
+                if (!person3) return;
+                var bk3a = byProfile[person3.id] || (byProfile[person3.id] = { id: person3.id, name: person3.name, ratings: [], weights: [], annotations: [] });
+                bk3a.annotations.push(a);
             });
             var ids = Object.keys(byProfile);
             if (!ids.length) {
                 // Nothing valid for anyone: the old clear behavior on
                 // the default key, participant entries untouched.
-                sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2);
+                sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3);
             } else {
                 ids.forEach(function (pid) {
                     var bk = byProfile[pid];
                     sxMapTalkPendingSet(pid, topicIds || [],
                         { delimited: true, invalid: false, predictions: bk.ratings },
-                        { delimited: true, invalid: false, weights: bk.weights });
+                        { delimited: true, invalid: false, weights: bk.weights },
+                        { delimited: true, invalid: false, annotations: bk.annotations });
                 });
             }
         }
@@ -37039,18 +37403,21 @@ var sxShareCache = null;
             var msgs = [];
             if (res.delimited && res.invalid) msgs.push("Predicted ratings not used: " + (res.error || "the block could not be read."));
             if (res2.delimited && res2.invalid) msgs.push("Predicted reasons not used: " + (res2.error || "the block could not be read."));
+            if (res3.delimited && res3.invalid) msgs.push("Annotations not used: " + (res3.error || "the block could not be read."));
             if (msgs.length) statusEl.textContent = msgs.join(" ");
-            else if (!res.delimited && !res2.delimited) statusEl.textContent = "";
+            else if (!res.delimited && !res2.delimited && !res3.delimited) statusEl.textContent = "";
             else {
                 var bits = [];
                 if (!multi && !(people && people.length === 1)) {
                     if (res.delimited && !res.invalid) bits.push(res.predictions.length + " predicted rating" + (res.predictions.length === 1 ? "" : "s"));
                     if (res2.delimited && !res2.invalid) bits.push(res2.weights.length + " predicted reason" + (res2.weights.length === 1 ? "" : "s"));
+                    if (res3.delimited && !res3.invalid) bits.push(res3.annotations.length + " annotation" + (res3.annotations.length === 1 ? "" : "s"));
                 } else {
                     Object.keys(byProfile).forEach(function (pid) {
                         var bk = byProfile[pid];
                         if (bk.ratings.length) bits.push(bk.ratings.length + " predicted rating" + (bk.ratings.length === 1 ? "" : "s") + " for " + bk.name);
                         if (bk.weights.length) bits.push(bk.weights.length + " predicted reason" + (bk.weights.length === 1 ? "" : "s") + " for " + bk.name);
+                        if (bk.annotations.length) bits.push(bk.annotations.length + " annotation" + (bk.annotations.length === 1 ? "" : "s") + " for " + bk.name);
                     });
                 }
                 statusEl.textContent = bits.join(" and ") + " are waiting on the Hot List — go there to confirm them.";
@@ -37058,7 +37425,7 @@ var sxShareCache = null;
         }
         if (container) {
             container.replaceChildren();
-            var hasValid = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length);
+            var hasValid = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length) || (!res3.invalid && res3.annotations.length);
             if (!hasValid) {
                 container.hidden = true;
             } else {
@@ -37078,14 +37445,14 @@ var sxShareCache = null;
                 if (multi) {
                     for (var i = 0; i < people.length; i++) {
                         var bk3 = byProfile[people[i].id];
-                        if (bk3 && ((bk3.ratings.length + bk3.weights.length) > 0)) { targetId = people[i].id; break; }
+                        if (bk3 && ((bk3.ratings.length + bk3.weights.length + bk3.annotations.length) > 0)) { targetId = people[i].id; break; }
                     }
                 }
                 btn.addEventListener("click", function () { sxGoToHotListOnDeck(targetId); });
                 container.appendChild(btn);
             }
         }
-        return { ratings: res, reasons: res2, profiles: byProfile };
+        return { ratings: res, reasons: res2, annotations: res3, profiles: byProfile };
     }
 
     SX.sxMapTalkReference = null;
@@ -37113,6 +37480,11 @@ var sxShareCache = null;
     SX.sxMapTalkReasonLookup = sxMapTalkReasonLookup;
     SX.sxMapTalkReasonIdsBlock = sxMapTalkReasonIdsBlock;
     SX.sxPredictedReasonsInstruction = sxPredictedReasonsInstruction;
+    SX.sxPredictedAnnotationsInstruction = sxPredictedAnnotationsInstruction;
+    SX.sxParsePredictedAnnotations = sxParsePredictedAnnotations;
+    SX.sxAnnotationScopeKey = sxAnnotationScopeKey;
+    SX.sxAnnotationStoredText = sxAnnotationStoredText;
+    SX.sxWritePendingAnnotation = sxWritePendingAnnotation;
     SX.sxParsePredictedReasons = sxParsePredictedReasons;
     SX.sxMapTalkRecordedPoles = sxMapTalkRecordedPoles;
     SX.sxMapTalkRatingChanges = sxMapTalkRatingChanges;
@@ -37129,6 +37501,7 @@ var sxShareCache = null;
     SX.sxMapTalkPendingKey = sxMapTalkPendingKey;
     SX.sxMapTalkClearPendingRating = sxMapTalkClearPendingRating;
     SX.sxMapTalkClearPendingReason = sxMapTalkClearPendingReason;
+    SX.sxMapTalkClearPendingAnnotation = sxMapTalkClearPendingAnnotation;
     SX.sxMapTalkPendingAdopt = sxMapTalkPendingAdopt;
     SX.sxHandleRatingPaste = sxHandleRatingPaste;
     SX.sxGoToHotListOnDeck = sxGoToHotListOnDeck;
@@ -37348,10 +37721,14 @@ var sxShareCache = null;
                 if (vals.some(function (v) { return Math.abs(v) >= 50; })) settled.add(tid);
             });
             var notes = {};
-            if (typeof store.getNotes === "function") notes = store.getNotes(profileId) || {};
+            // Notes live on SX.State (st is set above, beside ratings);
+            // the Store read never worked. Notes are arrays of strings.
+            if (st && typeof st.getNotes === "function") notes = st.getNotes(profileId) || {};
+            else if (typeof store.getNotes === "function") notes = store.getNotes(profileId) || {};
             Object.keys(notes).forEach(function (tid) {
                 var note = notes[tid];
                 if (typeof note === "string" && note.trim()) settled.add(tid);
+                else if (Array.isArray(note) && note.some(function (n) { return typeof n === "string" && n.trim(); })) settled.add(tid);
                 else if (note && typeof note === "object" && String(note.text || "").trim()) settled.add(tid);
             });
         } catch (e) {}
@@ -37823,6 +38200,10 @@ var sxShareCache = null;
         parts.push("");
         try {
             if (SX && typeof SX.sxPredictedReasonsInstruction === "function") parts.push(SX.sxPredictedReasonsInstruction(topicIds, instrOpts));
+        } catch (e) {}
+        parts.push("");
+        try {
+            if (SX && typeof SX.sxPredictedAnnotationsInstruction === "function") parts.push(SX.sxPredictedAnnotationsInstruction(topicIds, instrOpts));
         } catch (e) {}
         return parts.join("\n");
     }

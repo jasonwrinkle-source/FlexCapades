@@ -1320,6 +1320,7 @@ sxPrepScribeDialog = function sxPrepScribeDialog(precomputed, resetDraft) {
                 if (knownBlock) parts.push(knownBlock);
                 if (window.SX && typeof window.SX.sxPredictedRatingsInstruction === "function") parts.push(window.SX.sxPredictedRatingsInstruction(allIds));
                 if (window.SX && typeof window.SX.sxPredictedReasonsInstruction === "function") parts.push(window.SX.sxPredictedReasonsInstruction(allIds));
+                if (window.SX && typeof window.SX.sxPredictedAnnotationsInstruction === "function") parts.push(window.SX.sxPredictedAnnotationsInstruction(allIds));
                 var coveredIds = {};
                 matchData.established.concat(matchData.curious).forEach(function (x) { if (x && x.id) coveredIds[x.id] = true; });
                 var restIds = allIds.filter(function (id) { return !coveredIds[id]; });
@@ -3163,6 +3164,7 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                 if (knownBlock) ratingParts.push(knownBlock);
                 if (window.SX && typeof window.SX.sxPredictedRatingsInstruction === "function") ratingParts.push(window.SX.sxPredictedRatingsInstruction(allTopicIds));
                 if (window.SX && typeof window.SX.sxPredictedReasonsInstruction === "function") ratingParts.push(window.SX.sxPredictedReasonsInstruction(allTopicIds));
+                if (window.SX && typeof window.SX.sxPredictedAnnotationsInstruction === "function") ratingParts.push(window.SX.sxPredictedAnnotationsInstruction(allTopicIds));
                 ratingParts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is pre-filled in the predicted ratings, never opened with.");
             } catch (e) {}
             var prefs = sxSceneCastPrefs(archetypeIds);

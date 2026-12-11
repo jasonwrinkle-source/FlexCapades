@@ -111,6 +111,12 @@
                 // confirmed (the rating and the reason are confirmed
                 // separately, on deck).
                 if (pending && pending.reasons && Object.keys(pending.reasons).some(function (rid) { var w = pending.reasons[rid]; return w && w.topicId === s; })) return void t.inferred.push(s);
+                // A pending annotation is likewise actionable: the
+                // topic stays on deck until the annotation is
+                // confirmed or skipped, even after its rating
+                // prediction was confirmed (the rating and the
+                // annotation are confirmed separately, on deck).
+                if (pending && pending.annotations && Object.keys(pending.annotations).some(function (k) { var a = pending.annotations[k]; return a && a.topicId === s; })) return void t.inferred.push(s);
                 const l = sxDecodeTopicStance(s, e), c = sxWidgetConfig(s, e);
                 if (!l.giveKnown && !l.receiveKnown) {
                     const ancestors = (typeof sxNodeAncestorIds === "function") ? sxNodeAncestorIds(s, e) : [ node.subId, node.catId ].filter(Boolean);
@@ -324,6 +330,117 @@
                 rowEl.appendChild(box);
             });
         }
+        // Map-talk annotations (2026-12-11, owner ruling: On Deck is
+        // the single confirm surface): a pending annotation for this
+        // topic gets its own confirm box on the row, beside the rating
+        // prediction and the reason weights. The box previews the
+        // annotation with its scope and basis (stated vs inferred),
+        // offers an edit field to correct it before confirming, a
+        // Share checkbox (default off — private unless the person
+        // affirmatively shares it), and Confirm / Skip. Confirm
+        // appends the annotation to the topic's notes — never
+        // replacing notes already there — and only an explicit
+        // confirm records it. Nothing is recorded before the person
+        // confirms it.
+        function __sxOnDeckAttachAnnotations(rowEl, profileId, topicId) {
+            const SX = (typeof window !== "undefined") ? (window.SX || {}) : {};
+            if (typeof SX.sxMapTalkPending !== "function") return;
+            const pending = SX.sxMapTalkPending(profileId);
+            if (!pending || !pending.annotations) return;
+            const storedText = (typeof SX.sxAnnotationStoredText === "function") ? SX.sxAnnotationStoredText : function (scope, target, text) {
+                var t = String(text == null ? "" : text).trim();
+                if (scope === "pole" || scope === "reason") return "[" + scope + ":" + String(target || "") + "] " + t;
+                return t;
+            };
+            Object.keys(pending.annotations).forEach(function (scopeKey) {
+                const a = pending.annotations[scopeKey];
+                if (!a || a.topicId !== topicId) return;
+                const scopeLabel = a.scope === "pole" ? ("Pole " + (a.target || "")) : a.scope === "reason" ? ("Reason " + (a.target || "")) : "Topic note";
+                let existing = [];
+                try {
+                    // Notes live on SX.State, not on FlexcapadesStore —
+                    // the Store read never worked, so the existing-notes
+                    // check silently read nothing.
+                    const st = (window.SX && window.SX.State) || null;
+                    let all = null;
+                    if (st && typeof st.getNotes === "function") all = st.getNotes(profileId) || {};
+                    else {
+                        const store = window.FlexcapadesStore;
+                        if (store && typeof store.getNotes === "function") all = store.getNotes(profileId) || {};
+                    }
+                    if (all && Array.isArray(all[topicId])) existing = all[topicId].slice();
+                } catch (e) { existing = []; }
+                const box = document.createElement("div");
+                box.className = "sx-ondeck-annotation";
+                box.setAttribute("data-sx-ondeck-annotation", scopeKey);
+                box.style.cssText = "grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border:1px solid #1e293b;border-radius:6px;margin:6px 0;background:#0b1120;";
+                const text = document.createElement("span");
+                text.style.cssText = "font-size:12px;color:#e2e8f0;flex:1 1 100%;";
+                let label = "Confirm";
+                const alreadyThere = existing.indexOf(a.stored || storedText(a.scope, a.target, a.text)) >= 0;
+                if (alreadyThere) {
+                    text.textContent = scopeLabel + " (" + (a.basis || "inferred") + "): " + (a.text || "") + " — already on this topic.";
+                    label = "Keep";
+                } else if (existing.length) {
+                    text.textContent = "You have: " + existing.map(function (n) { return "\u201C" + String(n).slice(0, 80) + "\u201D"; }).join("; ") + ". Suggested " + scopeLabel + " (" + (a.basis || "inferred") + "): " + (a.text || "");
+                    label = "Add note";
+                } else {
+                    text.textContent = "Suggested " + scopeLabel + " (" + (a.basis || "inferred") + "): " + (a.text || "");
+                }
+                box.appendChild(text);
+                const edit = document.createElement("input");
+                edit.type = "text";
+                edit.maxLength = 255;
+                edit.value = a.text || "";
+                edit.setAttribute("aria-label", "Edit the suggested " + scopeLabel.toLowerCase());
+                edit.setAttribute("data-sx-ondeck-annotation-edit", scopeKey);
+                edit.style.cssText = "flex:1 1 100%;font-size:12px;padding:6px;border:1px solid #334155;border-radius:4px;background:#0f172a;color:#e2e8f0;";
+                box.appendChild(edit);
+                const shareWrap = document.createElement("label");
+                shareWrap.style.cssText = "font-size:12px;color:#e2e8f0;display:flex;align-items:center;gap:4px;";
+                const share = document.createElement("input");
+                share.type = "checkbox";
+                share.setAttribute("data-sx-ondeck-annotation-share", scopeKey);
+                share.title = "Share this topic's notes with the group (off means private)";
+                shareWrap.appendChild(share);
+                shareWrap.appendChild(document.createTextNode("Share note"));
+                box.appendChild(shareWrap);
+                const confirm = document.createElement("button");
+                confirm.type = "button";
+                confirm.className = "action-btn";
+                confirm.setAttribute("data-sx-ondeck-confirm-annotation", scopeKey);
+                confirm.textContent = label;
+                confirm.addEventListener("click", function () {
+                    const cur = (typeof SX.sxMapTalkPending === "function") ? SX.sxMapTalkPending(profileId) : null;
+                    if (!cur || !cur.annotations || !cur.annotations[scopeKey]) { box.remove(); if (typeof sxRenderHotList === "function") sxRenderHotList(); return; }
+                    const entry = cur.annotations[scopeKey];
+                    const value = String(edit.value || "").trim();
+                    if (!value) { confirm.textContent = "Write something first"; return; }
+                    const stored = storedText(entry.scope, entry.target, value);
+                    if (stored.length > 255) { confirm.textContent = "Too long — 255 characters max"; return; }
+                    if (typeof SX.sxWritePendingAnnotation !== "function" || !SX.sxWritePendingAnnotation(profileId, topicId, stored)) { confirm.textContent = "Could not record — try again"; return; }
+                    if (share.checked && typeof sxSetNoteShared === "function") {
+                        try { sxSetNoteShared(profileId, topicId, true); } catch (e) {}
+                    }
+                    if (typeof SX.sxMapTalkClearPendingAnnotation === "function") SX.sxMapTalkClearPendingAnnotation(profileId, scopeKey);
+                    confirm.disabled = true;
+                    confirm.textContent = "Recorded";
+                    if (typeof sxRenderHotList === "function") sxRenderHotList();
+                });
+                const skip = document.createElement("button");
+                skip.type = "button";
+                skip.className = "action-btn";
+                skip.setAttribute("data-sx-ondeck-skip-annotation", scopeKey);
+                skip.textContent = "Skip";
+                skip.addEventListener("click", function () {
+                    if (typeof SX.sxMapTalkClearPendingAnnotation === "function") SX.sxMapTalkClearPendingAnnotation(profileId, scopeKey);
+                    if (typeof sxRenderHotList === "function") sxRenderHotList();
+                });
+                box.appendChild(confirm);
+                box.appendChild(skip);
+                rowEl.appendChild(box);
+            });
+        }
         function __sxOnDeckMakeSection(e) {
             const t = __sxOnDeckTierOrder.find(([t]) => t === e);
             if (!t) return null;
@@ -350,7 +467,7 @@
             const r = Ro.querySelector(`.ondeck-branch[data-ondeck-tier="${t}"]`) || __sxOnDeckMakeSection(t);
             if (!r) return;
             const o = r.querySelector(".outline-rows"), s = sxBuildOutlineRow(a, Go), l = n[t], c = l.indexOf(e);
-            if ("inferred" === t) { __sxOnDeckAttachPrediction(s, Go, e); __sxOnDeckAttachReasons(s, Go, e); }
+            if ("inferred" === t) { __sxOnDeckAttachPrediction(s, Go, e); __sxOnDeckAttachReasons(s, Go, e); __sxOnDeckAttachAnnotations(s, Go, e); }
             let d = null;
             o.querySelectorAll(".outline-row[data-outline-id]").forEach(e => {
                 d || l.indexOf(e.dataset.outlineId) > c && (d = e);
@@ -437,7 +554,7 @@
                     const t = n.get(e);
                     if (!t) return;
                     const rowEl = sxBuildOutlineRow(t, Go);
-                    if (rowEl && "inferred" === tierKey) { __sxOnDeckAttachPrediction(rowEl, Go, e); __sxOnDeckAttachReasons(rowEl, Go, e); }
+                    if (rowEl && "inferred" === tierKey) { __sxOnDeckAttachPrediction(rowEl, Go, e); __sxOnDeckAttachReasons(rowEl, Go, e); __sxOnDeckAttachAnnotations(rowEl, Go, e); }
                     p.append(rowEl);
                 }), s.append(p), s.addEventListener("toggle", () => __sxOnDeckPrune(s, e)), Ro.append(s);
             });

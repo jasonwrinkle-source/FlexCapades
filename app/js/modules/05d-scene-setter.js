@@ -814,6 +814,7 @@
                 if (knownBlock) ratingParts.push(knownBlock);
                 if (window.SX && typeof window.SX.sxPredictedRatingsInstruction === "function") ratingParts.push(window.SX.sxPredictedRatingsInstruction(allTopicIds));
                 if (window.SX && typeof window.SX.sxPredictedReasonsInstruction === "function") ratingParts.push(window.SX.sxPredictedReasonsInstruction(allTopicIds));
+                if (window.SX && typeof window.SX.sxPredictedAnnotationsInstruction === "function") ratingParts.push(window.SX.sxPredictedAnnotationsInstruction(allTopicIds));
                 ratingParts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is pre-filled in the predicted ratings, never opened with.");
             } catch (e) {}
             var prefs = sxSceneCastPrefs(archetypeIds);

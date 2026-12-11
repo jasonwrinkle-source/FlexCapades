@@ -280,6 +280,31 @@
             getSampleFlags: (id) => (id ? sampleProfileFlags[id] : sampleProfileFlags),
             getDirty: (id) => (id ? yt[id] : yt),
             getNotes: (id) => (id ? tt[id] : tt),
+            // Append one free-text note to a topic, reusing the import
+            // contract's rules (06c1): strings only, trimmed, deduped,
+            // capped at 16 per topic. Appends — never replaces — so a
+            // confirmed paste-back annotation preserves notes already
+            // on the topic. New notes are capped at 255 characters
+            // (owner ruling 2026-12-11): overlength text is rejected
+            // (false), never silently truncated. Existing longer notes
+            // are never touched by this call — no destructive migration.
+            // Returns true when the note is stored (or already there),
+            // false when it cannot be stored.
+            appendNote: (profileId, topicId, text) => {
+                if (!profileId || !topicId) return false;
+                var t = String(text == null ? "" : text).trim();
+                if (!t || t.length > 255) return false;
+                if (!vt[profileId]) return false;
+                tt[profileId] || (tt[profileId] = {});
+                var arr = tt[profileId][topicId];
+                if (!Array.isArray(arr)) arr = tt[profileId][topicId] = [];
+                if (arr.indexOf(t) < 0) {
+                    arr.push(t);
+                    if (arr.length > 16) arr.length = 16;
+                    sxTouchProfile(profileId);
+                }
+                return true;
+            },
             raw: {
                 ratings: vt,
                 names: wt,
@@ -296,6 +321,12 @@
                 times: mt
             }
         };
+        // Expose the note-privacy read/write on SX: the On Deck confirm
+        // and export/import paths use the bare functions, but a
+        // paste-back confirm (and any external reader) needs the SX
+        // accessor — without it, a privacy check reads undefined.
+        window.SX.sxIsNoteShared = sxIsNoteShared;
+        window.SX.sxSetNoteShared = sxSetNoteShared;
         function sxDirtyProfileId() {
             return Mt && yt[Mt] ? Mt : Object.keys(yt).find(e => vt[e] && yt[e]) || null;
         }

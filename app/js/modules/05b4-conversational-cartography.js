@@ -211,10 +211,14 @@
                 if (vals.some(function (v) { return Math.abs(v) >= 50; })) settled.add(tid);
             });
             var notes = {};
-            if (typeof store.getNotes === "function") notes = store.getNotes(profileId) || {};
+            // Notes live on SX.State (st is set above, beside ratings);
+            // the Store read never worked. Notes are arrays of strings.
+            if (st && typeof st.getNotes === "function") notes = st.getNotes(profileId) || {};
+            else if (typeof store.getNotes === "function") notes = store.getNotes(profileId) || {};
             Object.keys(notes).forEach(function (tid) {
                 var note = notes[tid];
                 if (typeof note === "string" && note.trim()) settled.add(tid);
+                else if (Array.isArray(note) && note.some(function (n) { return typeof n === "string" && n.trim(); })) settled.add(tid);
                 else if (note && typeof note === "object" && String(note.text || "").trim()) settled.add(tid);
             });
         } catch (e) {}
@@ -686,6 +690,10 @@
         parts.push("");
         try {
             if (SX && typeof SX.sxPredictedReasonsInstruction === "function") parts.push(SX.sxPredictedReasonsInstruction(topicIds, instrOpts));
+        } catch (e) {}
+        parts.push("");
+        try {
+            if (SX && typeof SX.sxPredictedAnnotationsInstruction === "function") parts.push(SX.sxPredictedAnnotationsInstruction(topicIds, instrOpts));
         } catch (e) {}
         return parts.join("\n");
     }

@@ -264,7 +264,7 @@
             const m = document.createElement("span");
             m.textContent = `Note about ${e.label}`;
             const f = document.createElement("textarea");
-            f.rows = 2, f.maxLength = 800, f.dataset.outlineNoteInput = "", f.placeholder = "Add context, preferences, or anything you want to remember…";
+            f.rows = 2, f.maxLength = 255, f.title = "Notes are limited to 255 characters", f.dataset.outlineNoteInput = "", f.placeholder = "Add context, preferences, or anything you want to remember…";
             // Gap 2 (2026-11-30): per-note share toggle. Shared by default
             // (checked); uncheck to keep the note private on this device.
             const sh = document.createElement("span");
