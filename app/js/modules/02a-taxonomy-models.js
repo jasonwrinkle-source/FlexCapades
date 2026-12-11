@@ -244,6 +244,40 @@ var TAXONOMY_CATEGORIES = [];
                     receive: "Adopt / Support",
                     mutual: "Consensus"
                 }
+            },
+            oikoscapades: {
+                appName: "Oikos",
+                domain: "Ways of Inhabiting the World",
+                mapName: "Hypermap",
+                heatNoun: "Commitment",
+                categoryNounSingular: "category",
+                categoryNounPlural: "categories",
+                subcategoryNounSingular: "subcategory",
+                subcategoryNounPlural: "subcategories",
+                topicNounSingular: "topic",
+                topicNounPlural: "topics",
+                itemNounSingular: "stance",
+                itemNounPlural: "stances",
+                kinkNounSingular: "stance",
+                kinkNounPlural: "stances",
+                partnerNounSingular: "participant",
+                partnerNounPlural: "participants",
+                participantNounSingular: "participant",
+                participantNounPlural: "participants",
+                profileNounSingular: "profile",
+                profileNounPlural: "profiles",
+                ratings: {
+                    hardLimit: "Red Line / Dealbreaker",
+                    notInterested: "Opposed",
+                    favorite: "Core Priority",
+                    fantasyOnly: "Aspirational Ideal",
+                    alreadyTried: "Supported / Enacted",
+                    unrated: "Unstated",
+                    everything: "All Topics",
+                    give: "Champion / Propose",
+                    receive: "Adopt / Support",
+                    mutual: "Consensus"
+                }
             }
         };
         let currentSkin = "sexcapades";

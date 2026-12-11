@@ -1,8 +1,8 @@
 /* ---- Flexcapades Skin Catalog (Single Source of Truth) ----
-   Defines the authoritative catalog of all 26 hypermap skins:
+   Defines the authoritative catalog of all 27 hypermap skins:
    - 3 Activity Maps (dancecapades, questcapades, sexcapades)
-   - 23 Stance Maps (aesth, bio, chem, dharma, discourse, experi, fast, fores, lingua, matter,
-     meta, meta-indaba, nous, philo, polis, praxi, quanta, sage, simul, tech, theori, trip, voca)
+   - 24 Stance Maps (aesth, bio, chem, dharma, discourse, experi, fast, fores, lingua, matter,
+     meta, meta-indaba, nous, oikos, philo, polis, praxi, quanta, sage, simul, tech, theori, trip, voca)
    Provides unified resolution for hostnames, subdomains, preload links,
    initial tab title painting, analytics skin tagging, and menu rendering.
 */
@@ -35,6 +35,7 @@
     flexcapades: { id: "flexcapades", prefix: "flex", name: "Flexcapades", desc: "how you use Flexcapades, and how you want it to grow", type: "stance" },
     metaindabacapades: { id: "metaindabacapades", prefix: "meta-indaba", name: "Meta-IndabaCapades", desc: "the Indaba itself", type: "stance" },
     nouscapades: { id: "nouscapades", prefix: "nous", name: "Nouscapades", desc: "what counts as a mind", type: "stance" },
+    oikoscapades: { id: "oikoscapades", prefix: "oikos", name: "Oikos", desc: "ways of inhabiting the world", type: "stance" },
     philoscapades: { id: "philoscapades", prefix: "philo", name: "Philoscapades", desc: "philosophy", type: "stance" },
     poliscapades: { id: "poliscapades", prefix: "polis", name: "Poliscapades", desc: "politics", type: "stance" },
     praxicapades: { id: "praxicapades", prefix: "praxi", name: "Praxicapades", desc: "applied mathematics", type: "stance" },

@@ -203,8 +203,8 @@ for (const filename of readdirSync("app/data/skins").filter(x=>x.endsWith(".json
         crossSkinCases++;
     }
 }
-assert.equal(crossSkinCases,104); // 26 skins x 4 operations (Trip added 2026-12-07)
-console.log("PASS: 104 assembled Steward skin/operation prompt contracts");
+assert.equal(crossSkinCases,108); // 27 skins x 4 operations (Oikos added 2026-12-11)
+console.log("PASS: 108 assembled Steward skin/operation prompt contracts");
 setterCtx.sxSkinDownloadPrefix = () => "Sexcapades";
 const scribeOnly = setterCtx.sxBuildSceneStewardPrompt({
     guideText: "UNTIMED CONVERSATIONAL SCOPE — Topic A", castIds: ["alice", "bob"],
