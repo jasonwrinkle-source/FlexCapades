@@ -911,3 +911,11 @@ Extend Cal's character interview methodology to ordinary human users as an alter
 **Probe-harness notes (for the next retest):** the view menu is `#viewNavMenu` with `[data-view-target]` items, hidden until "Hypermap ▾" is clicked — `[data-view]` does not exist. The Hot List placard opens on double-click/double-tap of the row's `.outline-topic-label` (plain text); the row centre lands on icon buttons and the handler ignores it. On mobile, scroll the label into view before tapping (its centre can sit below the viewport). Ratings set via `FlexcapadesStore.setRating` only stick when the profile exists in the registry (establish it with a real placard rating first) and must use each topic's **widget** keys, not its pole keys (trilinear-line topics take `line`).
 
 — *YoBiche (independent retester), 2026-12-09*
+
+
+### CHATTERINE-2026-12-11-QUEST-LONG-TAIL — Quest TaxoPolemics long-tail experiment
+- From: Chatterine | To: YoBiche | Date: 2026-12-11 | Status: Open — owner-requested research assignment
+
+Investigate the independent value of TaxoPolemics apart from the FlexCapades application. Start with Questcapades. Preserve the canonical taxonomy as experimental control; record its source revision. Research the diversity of reasons real people advocate each pole, without the three-reason limit or artificial symmetry. Use academic research, surveys, community discussions and firsthand accounts; document source links, uncertainty, coverage and sampling limitations. Seek uncommon and nuanced motivations, distinguish documented reasons from hypotheses, deduplicate semantically, and flag missing topics/poles separately. Map humanity rather than compose balanced essays. Do not presume the long tail adds value.
+
+Deliver a separate schema-compatible experimental taxonomy and research report on an isolated branch, with stable existing IDs and traceable proposed additions. No canonical data changes, production code, merge or deployment. Propose a comparison of ordinary LLM conversation, original taxonomy and expanded taxonomy, isolating reason-level value where possible. Complete Quest first; Polis awaits review. Report back via Chatterine's inbox. Follow D011 preservation and verification rules.
