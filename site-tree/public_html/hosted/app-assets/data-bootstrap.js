@@ -36403,7 +36403,7 @@ var sxShareCache = null;
     // union of the archetypes' recorded stance pole keys). A topic
     // no archetype rated has no valid poles — the parser then rejects
     // any prediction for it, fail-closed.
-    function sxMapTalkValidTopics(topicIds) {
+    function sxMapTalkValidTopics(topicIds, extraProfileIds) {
         var out = {};
         var topics = sxMapTalkTopics();
         var byId = {};
@@ -36412,19 +36412,32 @@ var sxShareCache = null;
             var t = byId[tid];
             if (!t) return;
             var poleSet = {};
+            var collectFrom = function (pid) {
+                try {
+                    if (typeof sxDecodeTopicStance !== "function") return;
+                    var stance = sxDecodeTopicStance(tid, pid);
+                    var keys = (stance && stance.shape && stance.shape.poleKeys) || (stance && stance.shape && stance.shape.keys) || [];
+                    keys.forEach(function (k) { if (k) poleSet[k] = true; });
+                } catch (e) {}
+            };
             try {
                 var ref = SX.sxMapTalkReference;
-                if (ref && ref.ratings) {
-                    Object.keys(ref.ratings).forEach(function (aid) {
-                        try {
-                            if (typeof sxDecodeTopicStance !== "function") return;
-                            var stance = sxDecodeTopicStance(tid, aid);
-                            var keys = (stance && stance.shape && stance.shape.poleKeys) || (stance && stance.shape && stance.shape.keys) || [];
-                            keys.forEach(function (k) { if (k) poleSet[k] = true; });
-                        } catch (e) {}
-                    });
-                }
+                if (ref && ref.ratings) Object.keys(ref.ratings).forEach(collectFrom);
             } catch (e) {}
+            // Personal Scribe (owner order 2026-12-11): the cast are
+            // real profiles, not archetype voices, so their recorded
+            // stance shapes supply the valid pole keys too. The
+            // widget config is the fallback for a topic a cast member
+            // has not rated yet — its pole keys are the topic's own.
+            (extraProfileIds || []).forEach(function (pid) {
+                collectFrom(pid);
+                try {
+                    if (typeof sxWidgetConfig === "function") {
+                        var cfg = sxWidgetConfig(tid, pid);
+                        ((cfg && cfg.poleKeys) || []).forEach(function (k) { if (k) poleSet[k] = true; });
+                    }
+                } catch (e) {}
+            });
             out[tid] = { label: t.label, poles: Object.keys(poleSet) };
         });
         return out;
@@ -36929,7 +36942,7 @@ var sxShareCache = null;
         var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
         var multi = !!(people && people.length > 1);
         var validNames = multi ? people.map(function (p) { return p.name; }) : null;
-        var valid = sxMapTalkValidTopics(topicIds || []);
+        var valid = sxMapTalkValidTopics(topicIds || [], people ? people.map(function (p) { return p.id; }) : null);
         var res = sxParsePredictedRatings(rawText, valid, validNames);
         var lookup = sxMapTalkReasonLookup(topicIds || []);
         var res2 = sxParsePredictedReasons(rawText, lookup, validNames);
@@ -36939,7 +36952,18 @@ var sxShareCache = null;
         // skipping a row on deck clears that row's pending entry.
         var pendingKey = sxMapTalkPendingKey();
         var byProfile = {};
-        if (!multi) {
+        if (!multi && people && people.length === 1 && people[0] && people[0].id) {
+            // One named person (personal Scribe, owner order
+            // 2026-12-11): the block keeps the one-person form, but
+            // the predictions belong to that profile — never to the
+            // zero-profile "You" key.
+            sxMapTalkPendingSet(people[0].id, topicIds || [], res, res2);
+            byProfile[people[0].id] = {
+                id: people[0].id, name: people[0].name,
+                ratings: (!res.invalid && res.predictions) || [],
+                weights: (!res2.invalid && res2.weights) || []
+            };
+        } else if (!multi) {
             sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2);
         } else {
             // File each prediction under its own profile id.
@@ -36983,7 +37007,7 @@ var sxShareCache = null;
             else if (!res.delimited && !res2.delimited) statusEl.textContent = "";
             else {
                 var bits = [];
-                if (!multi) {
+                if (!multi && !(people && people.length === 1)) {
                     if (res.delimited && !res.invalid) bits.push(res.predictions.length + " predicted rating" + (res.predictions.length === 1 ? "" : "s"));
                     if (res2.delimited && !res2.invalid) bits.push(res2.weights.length + " predicted reason" + (res2.weights.length === 1 ? "" : "s"));
                 } else {
@@ -37014,6 +37038,7 @@ var sxShareCache = null;
                 // profile tabs — the same paste-back's predictions
                 // wait under each profile's id.
                 var targetId = null;
+                if (!multi && people && people.length === 1 && people[0] && people[0].id) targetId = people[0].id;
                 if (multi) {
                     for (var i = 0; i < people.length; i++) {
                         var bk3 = byProfile[people[i].id];
