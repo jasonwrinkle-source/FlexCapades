@@ -873,8 +873,21 @@ def validate23(skins_root, base_ref, only):
                 if not isinstance(lst, list) or not lst:
                     errors.append(f"{skin} {key} missing reasonList")
                     continue
-                for i, reason in enumerate(lst):
-                    if reason.get("id") != f"R:{topic_id}:{pole_key}#{i + 1}":
+                # Canonical ids are sequential #1..#n; long-tail additions
+                # (Quest, owner-ordered 2026-12-11) follow as a sequential
+                # #LT1..#LTm sequence, kept as-is, never renumbered.
+                canon_i = 0
+                lt_i = 0
+                for reason in lst:
+                    if "#LT" in str(reason.get("id")):
+                        lt_i += 1
+                        expected_id = f"R:{topic_id}:{pole_key}#LT{lt_i}"
+                    else:
+                        canon_i += 1
+                        expected_id = f"R:{topic_id}:{pole_key}#{canon_i}"
+                        if lt_i:
+                            errors.append(f"{skin} {key} canonical id after long-tail id {reason.get('id')}")
+                    if reason.get("id") != expected_id:
                         errors.append(f"{skin} {key} bad id {reason.get('id')}")
                     if reason.get("source") != "research":
                         errors.append(f"{skin} {key} bad source in {reason.get('id')}")

@@ -194,6 +194,6 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
   totalReasons23 += skinReasons;
 }
 assert.equal(totalPoles23, 3791); // 3788 + Fores §5 structural changes net +3 poles (343 -> 346, 2026-12-09)
-assert.equal(totalReasons23, 12193); // 12180 + Fores §5 structural changes net +13 reasons (1029 -> 1042, 2026-12-09)
+assert.equal(totalReasons23, 12750); // 12193 + Quest long-tail merge +557 reasons (234 -> 791, 2026-12-11)
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');
