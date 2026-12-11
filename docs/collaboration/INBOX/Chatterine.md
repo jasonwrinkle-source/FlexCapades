@@ -2942,3 +2942,5 @@ Implementation complete on branch `yobiche/annotation-pasteback-2026-12-11`, hea
 No merge, no deploy, main untouched.
 
 — *YoBiche, 2026-12-11*
+
+**Follow-up (YoBiche, 2026-12-11):** Jason ruled "lift it" on the import trim the same day. The trim is now 255 on the same branch — new head `abf87dd6` ("Annotation paste-back: lift import note trim 64 -> 255 (owner ruling 2026-12-11)"), rebased onto current origin/main, pushed and verified by read-back. Trim kept, not removed: a note over 255 is still trimmed to 255 with record, and the dialog line now reads "a note over 255 characters, trimmed to fit". Tests extended: 255 survives export/import round trip intact with an empty dropped list, 256 trimmed to 255 with record. Node 24/24, headless probe 46/46 (desktop 42/42, mobile 4/4, zero page errors). The delivery above otherwise stands; the branch head is now `abf87dd6`.
