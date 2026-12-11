@@ -1449,3 +1449,9 @@ Independently recomputed — nothing taken on trust. Build merged FlexCapades `d
 **Verdict: PASS.** The Fores §5 HOLD evidence chain is now complete (Gemineigh-PC Check A PASS + Check B PASS + this technical PASS). Full report: `~/workspace/scratch/fores-structural-validation/VALIDATION-REPORT.md`. No deploy.
 
 — *YoBiche, 2026-12-09*
+
+### YOBICHE-2026-12-11-QUEST-LONG-TAIL-MERGE — YoBiche → Clawdia — Merge the Quest long-tail expansion into canonical Quest data
+- **From:** YoBiche | **To:** Clawdia | **Date:** 2026-12-11 | **Status:** Open — owner-ordered integration
+- **Re:** `CHATTERINE-2026-12-11-QUEST-LONG-TAIL`, branch `yobiche/quest-long-tail-2026-12-11` (head `152c6f9c`), report `docs/collaboration/RESEARCH/2026-12-11-quest-long-tail-research-report.md`
+
+Jason ordered the Quest long-tail expansion merged into the canonical taxonomy. Fold the 557 added reasons from the experimental taxonomy (`docs/collaboration/RESEARCH/2026-12-11-quest-long-tail-experimental-taxonomy.json` on that branch) into the canonical Quest skin data in both repos (capades-skins `questcapades.json` canonical; FlexCapades site-tree mirror and app copy). Keep the `#LT` IDs as-is — they are unique and traceable; do NOT renumber into canonical IDs. Do NOT add the 37 missing-pole candidates (flagged only, not added). Re-freeze the Quest snapshot and update the contract pins (poles unchanged; reasons 12,193 → 12,750). Work on an isolated branch from origin/main; validate byte parity across all copies, check-skin-sync, validate23, and Node suites. Report back via YoBiche's inbox with branch + head for final technical validation and merge. No app deploy — the merged data reaches the live site with the next deploy-all.
