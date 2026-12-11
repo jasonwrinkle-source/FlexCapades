@@ -841,6 +841,51 @@ setterDetailsSection = function setterDetailsSection() {
                 illustration: sxGetScribeIllustration(),
                 isModeration: sxScribeIsDiscussion(), rev: 1, includeHardExcluded: false, discussionOnly: true};
         };
+        // Personal Scribe paste-back (owner order 2026-12-11): the
+        // same predicted-ratings loop Scene Setter and the
+        // zero-profile talk already run, for a discussion Scribe
+        // with profiles selected. The prompt asks for the talk plus
+        // the predicted-ratings (and predicted-reasons) block in
+        // the shared format; the paste-back box parses it and the
+        // predictions wait on the Hot List — nothing is recorded
+        // until each one is confirmed there. The predictions are
+        // drafted from what the person said, kept out of the talk
+        // itself: capture never turns the talk into an interview,
+        // and no question is owed to the listener. Returns the
+        // prompt section, or "" when the loop cannot run honestly
+        // (no topics, no shared instruction, or two cast members
+        // sharing a first name — the block attributes by name, so
+        // a collision fails closed rather than guessing).
+        function sxScribeRatingPasteSection(castIds, topicIds) {
+            window.SX.sxScribeRatingPasteContext = null;
+            var ids = (topicIds || []).filter(Boolean);
+            var cast = (castIds || []).filter(Boolean);
+            if (!ids.length || !cast.length) return "";
+            if (!window.SX || typeof window.SX.sxPredictedRatingsInstruction !== "function") return "";
+            var participants = cast.map(function (id) {
+                return { id: id, name: sxCastNameText(id) };
+            });
+            var seenNames = {}, duplicate = false;
+            participants.forEach(function (person) {
+                var key = String(person.name || "").toLowerCase();
+                if (!key || seenNames[key]) duplicate = true;
+                seenNames[key] = true;
+            });
+            if (duplicate) return "";
+            var opts = participants.length > 1 ? { participants: participants } : null;
+            var parts = [
+                "PREDICTED RATINGS FOR THIS TALK — after the finished talk, look back over everything each person said in the conversation and derive their settled ratings in the block below. The block is separate from the talk: never interrupt the talk to ask for a rating, never end a section with a question owed to the listener, and never let the capture turn the talk into an interview.",
+                window.SX.sxPredictedRatingsInstruction(ids, opts)
+            ];
+            if (typeof window.SX.sxPredictedReasonsInstruction === "function") {
+                parts.push(window.SX.sxPredictedReasonsInstruction(ids, opts));
+            }
+            window.SX.sxScribeRatingPasteContext = {
+                topicIds: ids.slice(),
+                participants: participants
+            };
+            return parts.join("\n\n");
+        }
 sxBuildScribePrompt = function sxBuildScribePrompt(precomputed) {
             scribePrivateScope = null;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
@@ -884,7 +929,21 @@ sxBuildScribePrompt = function sxBuildScribePrompt(precomputed) {
             const promptCtx = { castIds, isSingle, isStory, leadName, castNames, castNameList, castSummary, establishedKindLabel, targetInfo, targetDisplayName, roleDynamics, roleDynamicText, fantasyTopics, triedTopics, promptMatchData, sections: null };
             sxRenderScribeBrief(promptCtx);
             promptCtx.sections = sxScribeSharedSections(castIds, isSingle, isStory, roleDynamics, promptMatchData, fantasyTopics, triedTopics);
-            const composedPrompt = isStory ? (sxScribeIsDiscussion() ? sxComposeScribeDiscussion(promptCtx) : sxComposeScribeStory(promptCtx)) : sxComposeScribeGuide(promptCtx), finalPrompt = sxFinishScribePrompt(composedPrompt, promptCtx);
+            const composedPrompt = isStory ? (sxScribeIsDiscussion() ? sxComposeScribeDiscussion(promptCtx) : sxComposeScribeStory(promptCtx)) : sxComposeScribeGuide(promptCtx);
+            let finalPrompt = sxFinishScribePrompt(composedPrompt, promptCtx);
+            // Paste-back loop (owner order 2026-12-11): discussion
+            // Scribe only — a story or story guide records no
+            // ratings. A new prompt voids suggestions pasted for
+            // the old one, same freshness rule as the zero-profile
+            // builder.
+            const ratingSection = sxScribeIsDiscussion()
+                ? sxScribeRatingPasteSection(castIds, promptMatchData.established.concat(promptMatchData.curious).map(x => x.id))
+                : (window.SX.sxScribeRatingPasteContext = null, "");
+            if (ratingSection) finalPrompt = [finalPrompt, ratingSection].join("\n\n");
+            const scribeSugg = e.byId("scribeRatingSuggestions");
+            if (scribeSugg) { scribeSugg.replaceChildren(); scribeSugg.hidden = true; }
+            const scribeRStatus = e.byId("scribeRatingStatus");
+            if (scribeRStatus) scribeRStatus.textContent = "";
             scribePromptCache = finalPrompt, e.byId("scenePromptText").value = scribePromptCache, e.byId("sceneAvailability").textContent = targetInfo.note(isStory, isSingle) + (promptMatchData.recommendLonger ? " Your customized encounter exceeds this length target; consider a longer output." : ""), 
             e.byId("sceneDownloadStatus").textContent = "", e.byId("copyScenePrompt").textContent = "Copy", 
             e.byId("sceneBrief").hidden = !1;
@@ -1241,6 +1300,7 @@ sxPrepScribeDialog = function sxPrepScribeDialog(precomputed, resetDraft) {
             // A new prompt voids any suggestions pasted for the old
             // one: clear them (the person pastes again for this
             // prompt). Same freshness rule as the illustration.
+            window.SX.sxScribeRatingPasteContext = null;
             var scribeSugg = e.byId("scribeRatingSuggestions");
             if (scribeSugg) { scribeSugg.replaceChildren(); scribeSugg.hidden = true; }
             var scribeRStatus = e.byId("scribeRatingStatus");
