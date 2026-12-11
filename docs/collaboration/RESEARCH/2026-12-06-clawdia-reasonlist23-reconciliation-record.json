@@ -56,6 +56,10 @@
    "poles": 158,
    "reasons": 482
   },
+  "oikoscapades": {
+   "poles": 80,
+   "reasons": 160
+  },
   "philoscapades": {
    "poles": 105,
    "reasons": 323
@@ -39599,6 +39603,966 @@
    {
     "id": "R:xno0050:guard-individual-biological-boundaries#3",
     "text": "accountability is the load-bearing wall: a person can answer for their acts, and a merged collective, so far, cannot.",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0001|own": [
+   {
+    "id": "R:xoi0001:own#1",
+    "text": "Build equity",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0001:own#2",
+    "text": "control alterations",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0001|rent": [
+   {
+    "id": "R:xoi0001:rent#1",
+    "text": "Keep mobility",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0001:rent#2",
+    "text": "avoid repair liability",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0002|detached": [
+   {
+    "id": "R:xoi0002:detached#1",
+    "text": "Reduce neighbor noise",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0002:detached#2",
+    "text": "gain outdoor privacy",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0002|attached": [
+   {
+    "id": "R:xoi0002:attached#1",
+    "text": "Use less land",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0002:attached#2",
+    "text": "share maintenance",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0003|compact": [
+   {
+    "id": "R:xoi0003:compact#1",
+    "text": "Shorten errands",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0003:compact#2",
+    "text": "widen daily access",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0003|dispersed": [
+   {
+    "id": "R:xoi0003:dispersed#1",
+    "text": "Gain quiet",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0003:dispersed#2",
+    "text": "keep land for projects",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0004|small": [
+   {
+    "id": "R:xoi0004:small#1",
+    "text": "Reduce upkeep",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0004:small#2",
+    "text": "lower overhead",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0004|large": [
+   {
+    "id": "R:xoi0004:large#1",
+    "text": "Accommodate guests",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0004:large#2",
+    "text": "separate competing uses",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0005|stay": [
+   {
+    "id": "R:xoi0005:stay#1",
+    "text": "Deepen relationships",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0005:stay#2",
+    "text": "retain local knowledge",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0005|move": [
+   {
+    "id": "R:xoi0005:move#1",
+    "text": "Follow opportunities",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0005:move#2",
+    "text": "explore other settings",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0006|private": [
+   {
+    "id": "R:xoi0006:private#1",
+    "text": "Set own rhythms",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0006:private#2",
+    "text": "protect retreat",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0006|shared": [
+   {
+    "id": "R:xoi0006:shared#1",
+    "text": "Split costs",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0006:shared#2",
+    "text": "share daily companionship",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0007|separate": [
+   {
+    "id": "R:xoi0007:separate#1",
+    "text": "Protect adult autonomy",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0007:separate#2",
+    "text": "avoid role conflict",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0007|together": [
+   {
+    "id": "R:xoi0007:together#1",
+    "text": "Share caregiving",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0007:together#2",
+    "text": "transmit family knowledge",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0008|raise-children": [
+   {
+    "id": "R:xoi0008:raise-children#1",
+    "text": "Nurture another generation",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0008:raise-children#2",
+    "text": "build family continuity",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0008|childfree": [
+   {
+    "id": "R:xoi0008:childfree#1",
+    "text": "Preserve autonomy",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0008:childfree#2",
+    "text": "direct care elsewhere",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0009|family-care": [
+   {
+    "id": "R:xoi0009:family-care#1",
+    "text": "Preserve trust",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0009:family-care#2",
+    "text": "know personal routines",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0009|professional-care": [
+   {
+    "id": "R:xoi0009:professional-care#1",
+    "text": "Access trained support",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0009:professional-care#2",
+    "text": "protect family capacity",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0010|animals": [
+   {
+    "id": "R:xoi0010:animals#1",
+    "text": "Share affection",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0010:animals#2",
+    "text": "enjoy care routines",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0010|animal-free": [
+   {
+    "id": "R:xoi0010:animal-free#1",
+    "text": "Keep flexibility",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0010:animal-free#2",
+    "text": "avoid allergy or care burden",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0011|car": [
+   {
+    "id": "R:xoi0011:car#1",
+    "text": "Carry loads",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0011:car#2",
+    "text": "reach dispersed destinations",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0011|car-light": [
+   {
+    "id": "R:xoi0011:car-light#1",
+    "text": "Reduce parking burden",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0011:car-light#2",
+    "text": "avoid vehicle costs",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0012|nearby": [
+   {
+    "id": "R:xoi0012:nearby#1",
+    "text": "Know local places deeply",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0012:nearby#2",
+    "text": "save travel time",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0012|farther": [
+   {
+    "id": "R:xoi0012:farther#1",
+    "text": "Encounter unfamiliar cultures",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0012:farther#2",
+    "text": "sustain distant ties",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0013|on-site": [
+   {
+    "id": "R:xoi0013:on-site#1",
+    "text": "Separate home and work",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0013:on-site#2",
+    "text": "learn informally",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0013|flexible-location": [
+   {
+    "id": "R:xoi0013:flexible-location#1",
+    "text": "Avoid commute",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0013:flexible-location#2",
+    "text": "fit household rhythms",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0014|dedicated": [
+   {
+    "id": "R:xoi0014:dedicated#1",
+    "text": "Ensure availability",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0014:dedicated#2",
+    "text": "customize to needs",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0014|shared": [
+   {
+    "id": "R:xoi0014:shared#1",
+    "text": "Reduce storage",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0014:shared#2",
+    "text": "pay only for use",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0015|predictable": [
+   {
+    "id": "R:xoi0015:predictable#1",
+    "text": "Coordinate obligations",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0015:predictable#2",
+    "text": "reduce uncertainty",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0015|spontaneous": [
+   {
+    "id": "R:xoi0015:spontaneous#1",
+    "text": "Follow opportunities",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0015:spontaneous#2",
+    "text": "avoid rigid schedules",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0016|more-paid-work": [
+   {
+    "id": "R:xoi0016:more-paid-work#1",
+    "text": "Build financial margin",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0016:more-paid-work#2",
+    "text": "develop skills",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0016|protected-free-time": [
+   {
+    "id": "R:xoi0016:protected-free-time#1",
+    "text": "Preserve care time",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0016:protected-free-time#2",
+    "text": "sustain personal projects",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0017|routine": [
+   {
+    "id": "R:xoi0017:routine#1",
+    "text": "Reduce decisions",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0017:routine#2",
+    "text": "coordinate family time",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0017|flexible": [
+   {
+    "id": "R:xoi0017:flexible#1",
+    "text": "Adapt to energy",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0017:flexible#2",
+    "text": "respond to opportunities",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0018|specialize": [
+   {
+    "id": "R:xoi0018:specialize#1",
+    "text": "Use strengths",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0018:specialize#2",
+    "text": "reduce coordination",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0018|rotate": [
+   {
+    "id": "R:xoi0018:rotate#1",
+    "text": "Share competence",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0018:rotate#2",
+    "text": "balance unpleasant duties",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0019|make": [
+   {
+    "id": "R:xoi0019:make#1",
+    "text": "Control ingredients",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0019:make#2",
+    "text": "enjoy craft",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0019|buy": [
+   {
+    "id": "R:xoi0019:buy#1",
+    "text": "Save labor",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0019:buy#2",
+    "text": "access expertise",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0020|solitary": [
+   {
+    "id": "R:xoi0020:solitary#1",
+    "text": "Reduce stimulation",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0020:solitary#2",
+    "text": "regain attention",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0020|social": [
+   {
+    "id": "R:xoi0020:social#1",
+    "text": "Renew bonds",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0020:social#2",
+    "text": "enjoy collective play",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0021|few": [
+   {
+    "id": "R:xoi0021:few#1",
+    "text": "Simplify upkeep",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0021:few#2",
+    "text": "free space",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0021|many": [
+   {
+    "id": "R:xoi0021:many#1",
+    "text": "Support varied activities",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0021:many#2",
+    "text": "preserve memories",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0022|repair": [
+   {
+    "id": "R:xoi0022:repair#1",
+    "text": "Preserve materials",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0022:repair#2",
+    "text": "learn maintenance",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0022|replace": [
+   {
+    "id": "R:xoi0022:replace#1",
+    "text": "Gain reliability",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0022:replace#2",
+    "text": "avoid repeated failures",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0023|new": [
+   {
+    "id": "R:xoi0023:new#1",
+    "text": "Get warranty",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0023:new#2",
+    "text": "choose exact features",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0023|used": [
+   {
+    "id": "R:xoi0023:used#1",
+    "text": "Stretch budgets",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0023:used#2",
+    "text": "reduce new production",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0024|save": [
+   {
+    "id": "R:xoi0024:save#1",
+    "text": "Weather shocks",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0024:save#2",
+    "text": "preserve future choices",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0024|spend": [
+   {
+    "id": "R:xoi0024:spend#1",
+    "text": "Use resources while able",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0024:spend#2",
+    "text": "create memories",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0025|pool": [
+   {
+    "id": "R:xoi0025:pool#1",
+    "text": "Share risk",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0025:pool#2",
+    "text": "support unequal earnings",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0025|separate": [
+   {
+    "id": "R:xoi0025:separate#1",
+    "text": "Preserve autonomy",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0025:separate#2",
+    "text": "clarify responsibility",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0026|cook": [
+   {
+    "id": "R:xoi0026:cook#1",
+    "text": "Shape flavors",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0026:cook#2",
+    "text": "control ingredients",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0026|convenience": [
+   {
+    "id": "R:xoi0026:convenience#1",
+    "text": "Free time",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0026:convenience#2",
+    "text": "reduce kitchen demands",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0027|grow": [
+   {
+    "id": "R:xoi0027:grow#1",
+    "text": "Learn seasons",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0027:grow#2",
+    "text": "gain fresh produce",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0027|purchase": [
+   {
+    "id": "R:xoi0027:purchase#1",
+    "text": "Avoid land demands",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0027:purchase#2",
+    "text": "access variety",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0028|plant-centered": [
+   {
+    "id": "R:xoi0028:plant-centered#1",
+    "text": "Reduce animal reliance",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0028:plant-centered#2",
+    "text": "enjoy diverse crops",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0028|mixed": [
+   {
+    "id": "R:xoi0028:mixed#1",
+    "text": "Retain traditions",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0028:mixed#2",
+    "text": "value varied ingredients",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0029|cultivated": [
+   {
+    "id": "R:xoi0029:cultivated#1",
+    "text": "Create usable space",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0029:cultivated#2",
+    "text": "grow selected plants",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0029|habitat-led": [
+   {
+    "id": "R:xoi0029:habitat-led#1",
+    "text": "Support wildlife",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0029:habitat-led#2",
+    "text": "reduce intensive upkeep",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0030|conserve": [
+   {
+    "id": "R:xoi0030:conserve#1",
+    "text": "Reduce bills",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0030:conserve#2",
+    "text": "protect limited supply",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0030|ample": [
+   {
+    "id": "R:xoi0030:ample#1",
+    "text": "Enjoy gardens and bathing",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0030:ample#2",
+    "text": "prioritize comfort",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0031|close": [
+   {
+    "id": "R:xoi0031:close#1",
+    "text": "Share practical help",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0031:close#2",
+    "text": "build trust",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0031|reserved": [
+   {
+    "id": "R:xoi0031:reserved#1",
+    "text": "Protect privacy",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0031:reserved#2",
+    "text": "avoid unwanted obligations",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0032|reciprocity": [
+   {
+    "id": "R:xoi0032:reciprocity#1",
+    "text": "Respond quickly",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0032:reciprocity#2",
+    "text": "strengthen relationships",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0032|formal-services": [
+   {
+    "id": "R:xoi0032:formal-services#1",
+    "text": "Clarify duties",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0032:formal-services#2",
+    "text": "obtain reliable expertise",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0033|household-autonomy": [
+   {
+    "id": "R:xoi0033:household-autonomy#1",
+    "text": "Act quickly",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0033:household-autonomy#2",
+    "text": "protect personal choice",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0033|collective-input": [
+   {
+    "id": "R:xoi0033:collective-input#1",
+    "text": "Coordinate commons",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0033:collective-input#2",
+    "text": "hear affected neighbors",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0034|home": [
+   {
+    "id": "R:xoi0034:home#1",
+    "text": "Offer comfort",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0034:home#2",
+    "text": "tailor gatherings",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0034|public": [
+   {
+    "id": "R:xoi0034:public#1",
+    "text": "Avoid hosting burden",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0034:public#2",
+    "text": "meet diverse people",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0035|local": [
+   {
+    "id": "R:xoi0035:local#1",
+    "text": "Share place-based knowledge",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0035:local#2",
+    "text": "exchange immediate help",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0035|distributed": [
+   {
+    "id": "R:xoi0035:distributed#1",
+    "text": "Find affinity",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0035:distributed#2",
+    "text": "retain ties across moves",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0036|grid": [
+   {
+    "id": "R:xoi0036:grid#1",
+    "text": "Share backup capacity",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0036:grid#2",
+    "text": "avoid maintenance",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0036|independent": [
+   {
+    "id": "R:xoi0036:independent#1",
+    "text": "Gain autonomy",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0036:independent#2",
+    "text": "reduce outage exposure",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0037|active": [
+   {
+    "id": "R:xoi0037:active#1",
+    "text": "Maintain stable comfort",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0037:active#2",
+    "text": "support differing needs",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0037|passive-first": [
+   {
+    "id": "R:xoi0037:passive-first#1",
+    "text": "Reduce energy demand",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0037:passive-first#2",
+    "text": "enjoy seasonal variation",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0038|convenience": [
+   {
+    "id": "R:xoi0038:convenience#1",
+    "text": "Save household time",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0038:convenience#2",
+    "text": "centralize processing",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0038|recovery": [
+   {
+    "id": "R:xoi0038:recovery#1",
+    "text": "Reduce discarded materials",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0038:recovery#2",
+    "text": "recover useful resources",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0039|connected": [
+   {
+    "id": "R:xoi0039:connected#1",
+    "text": "Coordinate remotely",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0039:connected#2",
+    "text": "access services",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0039|limited": [
+   {
+    "id": "R:xoi0039:limited#1",
+    "text": "Protect attention",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0039:limited#2",
+    "text": "reduce data exposure",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0040|stock": [
+   {
+    "id": "R:xoi0040:stock#1",
+    "text": "Buffer disruption",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0040:stock#2",
+    "text": "avoid urgent purchases",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0040|just-in-time": [
+   {
+    "id": "R:xoi0040:just-in-time#1",
+    "text": "Save space",
+    "source": "research"
+   },
+   {
+    "id": "R:xoi0040:just-in-time#2",
+    "text": "avoid waste",
     "source": "research"
    }
   ],
@@ -107347,6 +108311,24 @@
     ],
     "note": "RPGnet 'never play' thread lists collecting-the-series ('gotta catch them all') as a distinct purchase reason; the limited-edition thread documents numbered/signed editions (e.g. Swords & Wizardry leather 32/50, Game of Thrones deluxe #456 of 2500); Board Games Guide documents limited deluxe tiers appreciating in value. Completionism plus scarcity/value as one collecting motive. This block gets 7 reasons because the topic merges two distinct hobbies (dice and books) with non-overlapping motives."
    }
+  ]
+ },
+ "oikosPublish": {
+  "date": "2026-12-11",
+  "skin": "oikoscapades",
+  "authority": "Owner order (Jason, 2026-12-11, direct: 'let's get Oikos out'; release order CHATTERINE-WORK-2026-12-11-OIKOS-RELEASE-ORDER in Clawdia's inbox). Lifts the 2026-12-06 wiring hold for the initial stance/desired-only release; actual-experience layer remains out of scope.",
+  "review": "capades-skins independent-research/chatgpt-gpt-6.2-work-2026-12-04-oikos/ (repaired package, Clawdia fixes-only re-review PASS 2026-12-05; wired package 2026-12-05, all five wiring tasks DONE). No new academic review, per owner order.",
+  "counts": {
+   "topics": 40,
+   "poles": 80,
+   "reasons": 160,
+   "archetypes": 8,
+   "samples": 4
+  },
+  "notes": [
+   "Oikos is the 27th registered skin, 25th with reasonList research; it enters this record and the freeze snapshot at publish time so the contract test covers it on the same terms.",
+   "Research objects embedded at publish from oikos-research.md section 3 verbatim: 2 standalone reasons per pole, statistic with its geographic-scope caveat preserved in the statistic field, mover as move. Reason IDs R:xoiNNNN:<pole-key>#<n> are first-issue; per F1 they freeze on ship/deploy.",
+   "Reconciled to current schema only: payload app identifier sexcapades -> capades (the 2026-12-07 migration every other skin carries); name capitalized oikos -> Oikos. Topic IDs, pole keys, widgets, ratings (including per-rating openness and line receptivity), commitment meter, and stance/desired-only framing unchanged from the wired package."
   ]
  }
 }
