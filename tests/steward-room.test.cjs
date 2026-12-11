@@ -233,7 +233,12 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  assert.match(setterSrc, /return ids\.length >= 1 && sxStoreSceneGuide\(ids\), ids;/);
  assert.match(setterSrc, /d\.castIds\.length < 1\) return "";/);
  const byokSrc = fs.readFileSync('app/js/modules/10e-setter-ai-byok.js', 'utf8');
- assert.match(byokSrc, /if \(!prompt \|\| \(!ids \|\| ids\.length < 1\)\) \{/);
+ // A personal Setter still requires at least one profile; a talk about
+ // the map legitimately has none (its prompt is the stored outline),
+ // so the guard carries a map-talk carve-out (2026-12-11 voices /
+ // participants separation: archetype voices are not missing people).
+ assert.match(byokSrc, /if \(!prompt \|\| \(!isMapTalkGenerate && \(!ids \|\| ids\.length < 1\)\)\) \{/);
+ assert.match(byokSrc, /var isMapTalkGenerate = typeof window\.SX\.sxZeroProfileActive === "function" && window\.SX\.sxZeroProfileActive\(\);/);
  assert.match(byokSrc, /Please select at least one profile in Scene Setter first/);
  assert.doesNotMatch(byokSrc, /at least two profiles in Scene Setter/);
  assert.doesNotMatch(byokSrc, /ids\.length < 2/);

@@ -215,7 +215,12 @@ window.SX.sxInit(function initSceneSetterAi() {
         var panel = document.getElementById("negotiationPanel");
         if (panel && panel.dataset.playGuide) prompt = panel.dataset.playGuide;
       }
-      if (!prompt || (!ids || ids.length < 1)) {
+      // A talk about the map legitimately has no participants — the
+      // prompt is the stored outline, not a personal guide — so the
+      // "select a profile" requirement does not apply there. The
+      // archetype voices are the talk's voices, not missing people.
+      var isMapTalkGenerate = typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive();
+      if (!prompt || (!isMapTalkGenerate && (!ids || ids.length < 1))) {
         alert("Please select at least one profile in Scene Setter first.");
         return;
       }

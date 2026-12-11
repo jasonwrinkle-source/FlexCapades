@@ -292,7 +292,14 @@
         }
         window.SX.sxSendGuideToScribe = function(ids, text, origin, operation, encounter, setterDetails) {
             const t = (Array.isArray(ids) ? ids : []).filter(e => vt[e]);
-            if (!t.length || !String(text || "").trim()) return !1;
+            // A talk about the map legitimately has no cast: Scribe
+            // opens with "No profiles selected" and Generate talks
+            // about the map. The archetype voices are the talk's
+            // voices, never the cast, so an empty cast is not a
+            // failed handoff here — the voices already live in the
+            // map-talk context Scribe reads.
+            const isMapTalkHandoff = typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive();
+            if ((!t.length && !isMapTalkHandoff) || !String(text || "").trim()) return !1;
             const rawSetterDetails = typeof setterDetails === "string"
                 ? setterDetails.trim()
                 : String(e.byId("setterDetails")?.value || "").trim();

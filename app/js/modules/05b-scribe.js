@@ -1190,6 +1190,7 @@
             var promptCtx = {
                 castIds: ids,
                 isSingle: false,
+                isMapTalk: true,
                 leadName: "About this map",
                 castNames: castNames,
                 castNameList: castNameList,
