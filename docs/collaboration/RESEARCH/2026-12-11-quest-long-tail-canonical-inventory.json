@@ -1,0 +1,3296 @@
+{
+ "source": {
+  "repo": "capades-skins",
+  "file": "questcapades.json",
+  "md5": "1432f3cceac846ee426916c263e81aaf",
+  "flexcapades_origin_main": "cfa1b001",
+  "capades_skins_origin_main": "ae4dbe6",
+  "note": "All three copies byte-identical (capades-skins root, FlexCapades site-tree mirror, FlexCapades app/data copy)."
+ },
+ "skin": "questcapades",
+ "name": "Questcapades",
+ "topics": [
+  {
+   "id": "xqu0001",
+   "name": "Your seat",
+   "category_id": "xquc01",
+   "category": "Your seat at the table",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": "triangle",
+   "type": null,
+   "question": "Where do you sit at the table: running the game, playing in it, or rotating between the two?",
+   "blocks": [
+    {
+     "key": "game-master",
+     "label": "Game master",
+     "research_text": "running the game is the creative seat: world, cast, and rules in one pair of hands; the GM's fun is real fun — building a world other people get to live in is the hobby's deepest craft",
+     "statistic": "In Sly Flourish's 2016 survey of 6,600 DMs, 83% spent an hour or more preparing for each session (24% two hours) — the GM seat is a labour commitment, not just a chair.",
+     "move": "playing in a long campaign that gave them the player's joy so fully they wanted the other seat as often.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0001:game-master#1",
+       "text": "running the game is the creative seat: world, cast, and rules in one pair of hands",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0001:game-master#2",
+       "text": "the GM's fun is real fun — building a world other people get to live in is the hobby's deepest craft",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "player",
+     "label": "Player",
+     "research_text": "the player's seat is the purest play: one character, fully inhabited, with the world as a genuine surprise; bringing one character well is a discipline the GM's divided attention never permits",
+     "statistic": "More than 50 million people have played D&D (Hasbro, 2023), and D&D Beyond had 19 million registered users (2024 year in review) — the player's seat is the hobby's mass seat.",
+     "move": "running a one-shot that turned out to be more fun than a year of playing.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0001:player#1",
+       "text": "the player's seat is the purest play: one character, fully inhabited, with the world as a genuine surprise",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0001:player#2",
+       "text": "bringing one character well is a discipline the GM's divided attention never permits",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "rotating",
+     "label": "Rotating",
+     "research_text": "rotation keeps both crafts alive and shares the hobby's scarcest labour; a table where the chair moves never burns out its one GM, and every player learns what running costs",
+     "statistic": "No reliable statistic found.",
+     "move": "a rotating table whose campaigns kept dying at every handover.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0001:rotating#1",
+       "text": "rotation keeps both crafts alive and shares the hobby's scarcest labour",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0001:rotating#2",
+       "text": "a table where the chair moves never burns out its one GM",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0001:rotating#3",
+       "text": "every player learns what running costs",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0002",
+   "name": "Player styles",
+   "category_id": "xquc01",
+   "category": "Your seat at the table",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": "triangle",
+   "type": null,
+   "question": "The character stance you bring to a party: the same role every time, a new one each game, or whatever the party needs?",
+   "blocks": [
+    {
+     "key": "anchor",
+     "label": "The Anchor",
+     "research_text": "the anchor is the party's load-bearing member: a known healer, tank, or face lets everyone else plan, specialize, and take risks; reliability is a gift a player gives the whole table",
+     "statistic": "No reliable statistic found.",
+     "move": "a campaign where the anchor role became a cage the player could not leave.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0002:anchor#1",
+       "text": "the anchor is the party's load-bearing member: a known healer, tank, or face lets everyone else plan, specialize, and take risks",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0002:anchor#2",
+       "text": "reliability is a gift a player gives the whole table",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "gap-filler",
+     "label": "The Gap-Filler",
+     "research_text": "the gap-filler plays the party, not just a character: reading what is missing and supplying it is a social craft; parties with a gap-filler work, and everyone at the table can feel it",
+     "statistic": "No reliable statistic found.",
+     "move": "a table where gap-filling meant never once playing the character they actually wanted.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0002:gap-filler#1",
+       "text": "the gap-filler plays the party, not just a character: reading what is missing and supplying it is a social craft",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0002:gap-filler#2",
+       "text": "parties with a gap-filler work, and everyone at the table can feel it",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "wanderer",
+     "label": "The Wanderer",
+     "research_text": "the wanderer treats each game as a new instrument to learn — a different role is a different game inside the game; novelty is how this player stays in love with the hobby",
+     "statistic": "No reliable statistic found.",
+     "move": "a role tried once that fitted so well the wandering stopped feeling necessary.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0002:wanderer#1",
+       "text": "the wanderer treats each game as a new instrument to learn — a different role is a different game inside the game",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0002:wanderer#2",
+       "text": "novelty is how this player stays in love with the hobby",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0003",
+   "name": "Game mastering",
+   "category_id": "xquc01",
+   "category": "Your seat at the table",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Game mastering: the screen, the secrets, every NPC in the world — the hot seat that runs the whole table.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "running games is a complete creative practice — worldbuilding, performance, improvisation, and hospitality in one role; the Forever GM's affinity is not self-sacrifice, it is appetite: the prep is play, the session is play, and other people's delight is the score",
+     "statistic": "In the same Sly Flourish 2016 survey (n=6,600), 64% of DMs ran adventures of their own devising rather than published modules, and 55% used a setting of their own creation — the GM's craft is authorship, not just refereeing.",
+     "move": "a year spent only playing that turned out to feed them better than running did.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0003:self#1",
+       "text": "running games is a complete creative practice — worldbuilding, performance, improvisation, and hospitality in one role",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0003:self#2",
+       "text": "the Forever GM's affinity is not self-sacrifice, it is appetite: the prep is play, the session is play, and other people's delight is the score",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0004",
+   "name": "Playing a character",
+   "category_id": "xquc01",
+   "category": "Your seat at the table",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Playing a character: one sheet, one voice, one beloved disaster to steer through the story.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "playing a character is the hobby's core experience — one life, lived from inside, with real stakes and no authorial control; affinity for the player's seat is affinity for surrender: the world is not yours, and that is the pleasure",
+     "statistic": "In 2023, 1.9 million D&D Beyond players rolled dice 141 million times (D&D Beyond 2024 year in review) — the player's seat, measured in rolls.",
+     "move": "a campaign where playing felt so passive that running started to look like the only real seat.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0004:self#1",
+       "text": "playing a character is the hobby's core experience — one life, lived from inside, with real stakes and no authorial control",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0004:self#2",
+       "text": "affinity for the player's seat is affinity for surrender: the world is not yours, and that is the pleasure",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0005",
+   "name": "GM-less games",
+   "category_id": "xquc01",
+   "category": "Your seat at the table",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "GM-less games: no one behind the screen — the table shares the wheel and the cliff edge alike.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "GM-less games distribute the author: everyone builds the world, nobody carries it alone — Fiasco and Microscope show the form's range; removing the GM removes the bottleneck and the single point of failure at once",
+     "statistic": "Ironsworn — which ships rules for solo and GM-less play — held 0.15% of Roll20 campaigns in the Orr Group Industry Report Q2 2021, which explicitly notes its solo and cooperative GM-less rules. This is the platform share of a system that supports GM-less play, not a measure of GM-less play itself; no survey of GM-less play exists.",
+     "move": "a GM-less session that drifted so badly the table begged for a referee.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0005:self#1",
+       "text": "GM-less games distribute the author: everyone builds the world, nobody carries it alone — Fiasco and Microscope show the form's range",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0005:self#2",
+       "text": "removing the GM removes the bottleneck and the single point of failure at once",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0006",
+   "name": "Spectating",
+   "category_id": "xquc01",
+   "category": "Your seat at the table",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Spectating: watching a game you are not in — the audience seat, popcorn optional, feelings real.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "spectating is real participation in the hobby's culture: watching skilled play teaches, entertains, and keeps people connected between campaigns; the audience is not a failed player, it is a fan, and fandom is a legitimate seat",
+     "statistic": "Critical Role drew 60,000–75,000 live viewers per episode and 1.2–1.5 million total viewers per episode including on-demand (Variety, 2021); by January 2021 the channel had 220 million views and 44,000 paid Twitch subscribers.",
+     "move": "a streamed campaign so inert it cured the habit entirely.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0006:self#1",
+       "text": "spectating is real participation in the hobby's culture: watching skilled play teaches, entertains, and keeps people connected between campaigns",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0006:self#2",
+       "text": "the audience is not a failed player, it is a fan, and fandom is a legitimate seat",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0007",
+   "name": "Solo roleplay & journaling games",
+   "category_id": "xquc01",
+   "category": "Your seat at the table",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Solo roleplay & journaling games: one player, one notebook, a whole campaign of letters and dice at your own pace.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "solo games make the table portable and private: an oracle, a deck, and a journal deliver genuine roleplay with no scheduling boss at all; journaling games like Thousand Year Old Vampire produce artefacts — the written record is the treasure",
+     "statistic": "itch.io lists ~390 top-selling physical RPGs tagged solo (catalogue count, 2026 — a measure of supply, not of how many people play solo); Thousand Year Old Vampire, the genre's flagship journaling game, is multi-award-winning and reached a 4th printing in 2020.",
+     "move": "a solo campaign whose journal showed, on re-reading, that the oracle had been doing all the interesting work.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0007:self#1",
+       "text": "solo games make the table portable and private: an oracle, a deck, and a journal deliver genuine roleplay with no scheduling boss at all",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0007:self#2",
+       "text": "journaling games like Thousand Year Old Vampire produce artefacts — the written record is the treasure",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0008",
+   "name": "Playing by post",
+   "category_id": "xquc01",
+   "category": "Your seat at the table",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Playing by post: the campaign that lives in text — a few paragraphs a day, a story that never quite sleeps.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "play-by-post fits roleplay into a working life: thoughtful, written, revised posts, a game that is always in your pocket; the writing *is* the roleplay, at a polish live tables cannot reach",
+     "statistic": "Myth-Weavers' homepage counts more than 1,300 active games across about 150 systems (the site's own count, 2026, via Any Tale RPG) — play-by-post is a live format, not a relic.",
+     "move": "a play-by-post game that died of its own pace, one three-week combat round at a time.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0008:self#1",
+       "text": "play-by-post fits roleplay into a working life: thoughtful, written, revised posts, a game that is always in your pocket",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0008:self#2",
+       "text": "the writing *is* the roleplay, at a polish live tables cannot reach",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0009",
+   "name": "System weight",
+   "category_id": "xquc02",
+   "category": "Systems & weight",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": "trilinear-line",
+   "type": null,
+   "question": "How much machinery should the game carry?",
+   "blocks": [
+    {
+     "key": "heavy-crunch",
+     "label": "Heavy crunch",
+     "research_text": "heavy crunch is a pleasure in itself: mastery of a deep system is a game before the game, and a rule for everything means the dice, not the GM's mood, decide; the table that knows its system plays it like an instrument",
+     "statistic": "Pathfinder 1e (3.4%) and 2e (1.8%) together held 5.2% of Roll20 campaigns (Orr Group Industry Report Q2 2021) — the heavy-crunch flagship's platform share.",
+     "move": "a heavy system whose mastery demands finally cost more sessions than they enriched.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0009:heavy-crunch#1",
+       "text": "heavy crunch is a pleasure in itself: mastery of a deep system is a game before the game",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0009:heavy-crunch#2",
+       "text": "a rule for everything means the dice, not the GM's mood, decide",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0009:heavy-crunch#3",
+       "text": "the table that knows its system plays it like an instrument",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "medium-crunch",
+     "label": "Medium crunch",
+     "research_text": "a real rulebook, consulted but not worshipped, is most tables' working settlement: enough machinery to be fair, light enough to keep moving; medium crunch is the compromise that survived contact with real groups",
+     "statistic": "No reliable statistic found.",
+     "move": "a medium-crunch game whose exceptions accumulated until it was heavy crunch wearing a costume.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0009:medium-crunch#1",
+       "text": "a real rulebook, consulted but not worshipped, is most tables' working settlement: enough machinery to be fair, light enough to keep moving",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0009:medium-crunch#2",
+       "text": "medium crunch is the compromise that survived contact with real groups",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "rules-light",
+     "label": "Rules-light",
+     "research_text": "a page or two of rules and the table's judgement carries the rest — rules-light games start in minutes and never stop for a lookup; the ruling is faster, and often fairer, than the rule",
+     "statistic": "No reliable statistic found.",
+     "move": "a rules-light session that collapsed into argument precisely where a written rule would have settled it.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0009:rules-light#1",
+       "text": "a page or two of rules and the table's judgement carries the rest — rules-light games start in minutes and never stop for a lookup",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0009:rules-light#2",
+       "text": "the ruling is faster, and often fairer, than the rule",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0010",
+   "name": "Old-school (OSR) play",
+   "category_id": "xquc02",
+   "category": "Systems & weight",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "give_receive",
+   "question": "Old-school play: rulings over rules, deadly dungeons, player skill over character sheet — do you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "old-school play trusts the player, not the sheet: running it means building an impartial, perilous world and letting cleverness decide; playing in it means your wits, not your build, keep you alive — the OSR's doctrine is that challenge honestly faced is the fun",
+     "statistic": "Old School Essentials' Classic & Advanced box sets Kickstarter (2022) raised over $550,000 from 4,500+ backers — the OSR's flagship reissue, crowdfunded at scale.",
+     "move": "an OSR campaign whose impartial world felt merely arbitrary, and whose deaths taught nothing.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0010:self#1",
+       "text": "old-school play trusts the player, not the sheet: running it means building an impartial, perilous world and letting cleverness decide",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0010:self#2",
+       "text": "playing in it means your wits, not your build, keep you alive — the OSR's doctrine is that challenge honestly faced is the fun",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0011",
+   "name": "Story games",
+   "category_id": "xquc02",
+   "category": "Systems & weight",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "give_receive",
+   "question": "Story games: narrative first, shared authorship, mechanics that serve the fiction — do you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "story games aim the machinery at narrative itself — moves, arcs, and shared authorship instead of physics; running one is facilitating a writers' room, playing in one is co-writing with dice, and both flanks prize the story over the simulation",
+     "statistic": "Powered by the Apocalypse held 0.41% of Roll20 campaigns and Dungeon World 0.33% (Orr Group Industry Report Q2 2021), 0.74% combined — the story-game family's platform share.",
+     "move": "a story game whose narrative machinery produced a tale nobody at the table actually cared about.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0011:self#1",
+       "text": "story games aim the machinery at narrative itself — moves, arcs, and shared authorship instead of physics",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0011:self#2",
+       "text": "running one is facilitating a writers' room, playing in one is co-writing with dice, and both flanks prize the story over the simulation",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0012",
+   "name": "Simulationist detail",
+   "category_id": "xquc02",
+   "category": "Systems & weight",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "give_receive",
+   "question": "Simulationist detail: encumbrance counted, worlds that run on their own logic — do you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "simulationist detail makes the world trustworthy: prices, weather, and wounds that obey rules whether or not the plot is watching; running it is worldbuilding with integrity, playing in it is exploring a place that pushes back consistently",
+     "statistic": "No reliable statistic found.",
+     "move": "a simulation whose lovingly consistent economy ground the actual adventure to a halt.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0012:self#1",
+       "text": "simulationist detail makes the world trustworthy: prices, weather, and wounds that obey rules whether or not the plot is watching",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0012:self#2",
+       "text": "running it is worldbuilding with integrity, playing in it is exploring a place that pushes back consistently",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0013",
+   "name": "One-page & micro games",
+   "category_id": "xquc02",
+   "category": "Systems & weight",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "give_receive",
+   "question": "One-page & micro games: a whole game on a single sheet — do you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "a one-page game is the hobby's haiku: teachable in a breath, playable in an hour, and honest about how little machinery a good night needs; running and playing micro games is how tables sample genres they would never commit a campaign to",
+     "statistic": "Lasers & Feelings, the one-page game, averages 4.9 out of 5 from 205 ratings on itch.io (2026) — a storefront rating, not a play count, but the micro-game's flagship is the form's most-rated title.",
+     "move": "a micro game whose missing page turned out to be the one containing the game.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0013:self#1",
+       "text": "a one-page game is the hobby's haiku: teachable in a breath, playable in an hour, and honest about how little machinery a good night needs",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0013:self#2",
+       "text": "running and playing micro games is how tables sample genres they would never commit a campaign to",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0014",
+   "name": "Licensed worlds",
+   "category_id": "xquc02",
+   "category": "Systems & weight",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "give_receive",
+   "question": "Licensed worlds: playing in Middle-earth, the Federation, a galaxy far away — do you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "a licensed world hands the table a fiction everyone already loves — the setting's canon is a shared imagination no homebrew can match on day one; running it is stewardship of a beloved world, playing in it is finally walking streets you have only read about",
+     "statistic": "The One Ring 2nd edition Kickstarter (Feb–Mar 2021) raised $2,025,288 from 16,591 backers — a licensed world crowdfunded at seven figures.",
+     "move": "a licensed game whose canon lawyers — at the table and in the text — strangled every original idea.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0014:self#1",
+       "text": "a licensed world hands the table a fiction everyone already loves — the setting's canon is a shared imagination no homebrew can match on day one",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0014:self#2",
+       "text": "running it is stewardship of a beloved world, playing in it is finally walking streets you have only read about",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0015",
+   "name": "Homebrew & house rules",
+   "category_id": "xquc02",
+   "category": "Systems & weight",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Homebrew & house rules: the game as published is a draft — your table's penciled margins are the real edition.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "homebrew is the table's sovereignty: rules that annoy get fixed, worlds that inspire get built, and the game becomes *ours*; house rules are also how the hobby has always developed — every published system began as someone's homebrew",
+     "statistic": "D&D Beyond's public homebrew library held 36,960+ homebrew races, 21,400+ homebrew feats and 20,320+ homebrew evocation spells (2021 count, via Nerdarchy) — tens of thousands of public homebrew entries per category.",
+     "move": "a house rule, adopted casually, that quietly broke the game's mathematics for a year.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0015:self#1",
+       "text": "homebrew is the table's sovereignty: rules that annoy get fixed, worlds that inspire get built, and the game becomes *ours*",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0015:self#2",
+       "text": "house rules are also how the hobby has always developed — every published system began as someone's homebrew",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0072",
+   "name": "Rulings vs. Rules",
+   "category_id": "xquc02",
+   "category": "Systems & weight",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": "xy-switchbox",
+   "type": null,
+   "question": "When an unusual action comes up, should the table improvise a bespoke ruling or look up exact mechanics?",
+   "blocks": [
+    {
+     "key": "consistent-written-precedent",
+     "label": "Consistent Written Precedent",
+     "research_text": "written precedent is fairness a player can plan around: the rules are the same for the bold plan and the cautious one; predictability is what lets players be genuinely clever instead of lucky",
+     "statistic": "No reliable statistic found.",
+     "move": "a precedent-bound table that spent its best hour litigating a rule instead of playing the scene it governed.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0072:consistent-written-precedent#1",
+       "text": "written precedent is fairness a player can plan around: the rules are the same for the bold plan and the cautious one",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0072:consistent-written-precedent#2",
+       "text": "predictability is what lets players be genuinely clever instead of lucky",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "gm-fiat-common-sense",
+     "label": "GM Fiat & Common Sense",
+     "research_text": "fast, fair rulings keep the game moving and reward the creative action no rulebook anticipated; a GM trusted to rule is a table that can attempt anything",
+     "statistic": "No reliable statistic found.",
+     "move": "a fiat ruling so inconsistent that players stopped attempting anything unlisted.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0072:gm-fiat-common-sense#1",
+       "text": "fast, fair rulings keep the game moving and reward the creative action no rulebook anticipated",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0072:gm-fiat-common-sense#2",
+       "text": "a GM trusted to rule is a table that can attempt anything",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0081",
+   "name": "Advancement and XP",
+   "category_id": "xquc02",
+   "category": "Systems & weight",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": "triangle",
+   "type": null,
+   "question": "How should characters get better — by earning XP, by story milestones, or by using their skills?",
+   "blocks": [
+    {
+     "key": "milestone-based",
+     "label": "Milestone-based",
+     "research_text": "milestones free the story from bookkeeping: the party advances when the arc says they have grown; no goblin-accounting, no grinding — advancement as narrative punctuation",
+     "statistic": "Two-thirds of DMs use milestone levelling and only a fifth use traditional XP (Sly Flourish Twitter poll, 2020); a separate r/DnD community poll found 86% prefer milestone. Both are self-selected community polls, not random samples.",
+     "move": "a milestone campaign where 'when the story says' meant 'when the GM remembers', twice a year.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0081:milestone-based#1",
+       "text": "milestones free the story from bookkeeping: the party advances when the arc says they have grown",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0081:milestone-based#2",
+       "text": "no goblin-accounting, no grinding — advancement as narrative punctuation",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "skill-based",
+     "label": "Skill-based",
+     "research_text": "skill-based growth is the honest simulation: you improve at what you actually do, so the character sheet becomes a biography of the campaign; use it and it grows is the most believable advancement ever designed",
+     "statistic": "No reliable statistic found.",
+     "move": "a skill-growth system whose optimal strategy was to attempt everything, constantly, in character and out.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0081:skill-based#1",
+       "text": "skill-based growth is the honest simulation: you improve at what you actually do, so the character sheet becomes a biography of the campaign",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0081:skill-based#2",
+       "text": "use it and it grows is the most believable advancement ever designed",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "xp-based",
+     "label": "XP-based",
+     "research_text": "XP makes growth earned and legible: the points are a receipt for risks taken and sessions survived; levelling up feels like a wage honestly paid",
+     "statistic": "Only about a fifth of DMs use traditional XP; two-thirds use milestone levelling (Sly Flourish Twitter poll, 2020 — a self-selected community poll, via Scroll for Initiative).",
+     "move": "an XP economy that rewarded exactly the behaviour the table least enjoyed.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0081:xp-based#1",
+       "text": "XP makes growth earned and legible: the points are a receipt for risks taken and sessions survived",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0081:xp-based#2",
+       "text": "levelling up feels like a wage honestly paid",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0082",
+   "name": "Build optimisation",
+   "category_id": "xquc02",
+   "category": "Systems & weight",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": "triangle",
+   "type": null,
+   "question": "Should you build the strongest character possible, the most interesting one, or a balance?",
+   "blocks": [
+    {
+     "key": "balanced",
+     "label": "Balanced",
+     "research_text": "balanced building is the working settlement of most tables: numbers good enough to contribute, character strong enough to love; the balance is not indecision, it is the actual objective most players optimize",
+     "statistic": "No reliable statistic found.",
+     "move": "a balanced build that satisfied neither the puzzle nor the portrait, and pleased no one.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0082:balanced#1",
+       "text": "balanced building is the working settlement of most tables: numbers good enough to contribute, character strong enough to love",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0082:balanced#2",
+       "text": "the balance is not indecision, it is the actual objective most players optimize",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "expressive",
+     "label": "Expressive (character first)",
+     "research_text": "the character comes first and the numbers serve the person: an expressive build is a portrait, and a portrait that happens to be weak is still the character you wanted to play; tables remember people, not spreadsheets",
+     "statistic": "No reliable statistic found.",
+     "move": "an expressive build so ineffective its player spent the campaign watching other people play.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0082:expressive#1",
+       "text": "the character comes first and the numbers serve the person: an expressive build is a portrait, and a portrait that happens to be weak is still the character you wanted to play",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0082:expressive#2",
+       "text": "tables remember people, not spreadsheets",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "optimised",
+     "label": "Optimised (min-max)",
+     "research_text": "optimisation is a craft with real depth: the build is a puzzle the system sets before the campaign starts, and solving it well is play, not cheating; a strong build also serves the party that depends on it",
+     "statistic": "No reliable statistic found.",
+     "move": "a campaign where the optimised build made every other character at the table decorative.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0082:optimised#1",
+       "text": "optimisation is a craft with real depth: the build is a puzzle the system sets before the campaign starts, and solving it well is play, not cheating",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0082:optimised#2",
+       "text": "a strong build also serves the party that depends on it",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0016",
+   "name": "High Fantasy",
+   "category_id": "xquc03",
+   "category": "Genres & settings",
+   "subcategory_id": "xqus01",
+   "subcategory": "Fantasy & mythic",
+   "widget": null,
+   "type": "give_receive",
+   "question": "High Fantasy: quests, prophecies, and good against ancient evil — would you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "high fantasy is the genre the hobby was born in: quests, ancient magic, and evil that can be fought; running it offers the full toybox, playing in it offers the hero's journey with your name on it",
+     "statistic": "Hasbro has put D&D's cumulative player base at more than 50 million people (Hasbro, 2023).",
+     "move": "a high-fantasy campaign so generic its world could be swapped mid-session without a player noticing.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0016:self#1",
+       "text": "high fantasy is the genre the hobby was born in: quests, ancient magic, and evil that can be fought",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0016:self#2",
+       "text": "running it offers the full toybox, playing in it offers the hero's journey with your name on it",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0017",
+   "name": "Sword & Sorcery",
+   "category_id": "xquc03",
+   "category": "Genres & settings",
+   "subcategory_id": "xqus01",
+   "subcategory": "Fantasy & mythic",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Sword & Sorcery: rogues, dark gods, and gold that spends fast — would you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "sword & sorcery is fantasy with the morality removed and the weirdness restored: selfish heroes, decadent cities, magic that corrupts; it is the genre of Appendix N, and its grit is a deliberate antidote to epic bloat",
+     "statistic": "Robert E. Howard's Conan: Adventures in an Age Undreamed Of raised £436,755 from 4,352 backers on Kickstarter (Feb–Mar 2016) — nearly ten times its £45,000 goal (Wikipedia; Modiphius).",
+     "move": "a sword & sorcery game whose amorality slid into mere ugliness and lost the table.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0017:self#1",
+       "text": "sword & sorcery is fantasy with the morality removed and the weirdness restored: selfish heroes, decadent cities, magic that corrupts",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0017:self#2",
+       "text": "it is the genre of Appendix N, and its grit is a deliberate antidote to epic bloat",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0024",
+   "name": "Urban Fantasy",
+   "category_id": "xquc03",
+   "category": "Genres & settings",
+   "subcategory_id": "xqus01",
+   "subcategory": "Fantasy & mythic",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Urban Fantasy: magic in the modern city, monsters with day jobs — would you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "urban fantasy runs on the double life: magic behind the coffee shop, monsters with day jobs; the modern city gives every player instant setting knowledge, and the hidden world gives it back with interest",
+     "statistic": "World of Darkness — the urban-fantasy flagship (Vampire: The Masquerade) — held 1.2% of Roll20 campaigns (Orr Group Industry Report Q2 2021). This is the platform share of the genre's flagship system, not a survey of urban-fantasy preference.",
+     "move": "an urban fantasy campaign where the mundane half kept outshining the magical half.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0024:self#1",
+       "text": "urban fantasy runs on the double life: magic behind the coffee shop, monsters with day jobs",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0024:self#2",
+       "text": "the modern city gives every player instant setting knowledge, and the hidden world gives it back with interest",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0023",
+   "name": "Superheroes",
+   "category_id": "xquc03",
+   "category": "Genres & settings",
+   "subcategory_id": "xqus01",
+   "subcategory": "Fantasy & mythic",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Superheroes: capes, secret identities, and saving the city by session's end — would you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "superhero games deliver the power fantasy in its purest form — flight, strength, and a city that needs saving; the genre's moral clarity is a feature: capes know what the right thing is, and the fun is doing it spectacularly",
+     "statistic": "Mutants & Masterminds — the superhero genre's flagship system — held 0.26% of Roll20 campaigns in Q2 2021 (0.22% in Q4 2020, 0.24% in Q1 2021; Orr Group Industry Reports). Platform share of the flagship system, not a genre-preference survey.",
+     "move": "a superhero campaign whose power levels made every problem a nail for the same hammer.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0023:self#1",
+       "text": "superhero games deliver the power fantasy in its purest form — flight, strength, and a city that needs saving",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0023:self#2",
+       "text": "the genre's moral clarity is a feature: capes know what the right thing is, and the fun is doing it spectacularly",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0019",
+   "name": "Science Fiction",
+   "category_id": "xquc03",
+   "category": "Genres & settings",
+   "subcategory_id": "xqus02",
+   "subcategory": "Sci-fi & dark",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Science Fiction: first contacts, hard questions, the future as a place to adventure — would you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "science fiction lets the table think: first contact, generation ships, and technologies that change what people are; running it is applied philosophy, playing in it is living inside a thought experiment",
+     "statistic": "Starfinder (0.7%) and Star Wars (0.6%) together held 1.3% of Roll20 campaigns (Orr Group Industry Report Q2 2021) — the science-fiction genre's platform share, via its two flagship systems.",
+     "move": "an SF campaign whose big idea was exhausted by session three, leaving only the corridors.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0019:self#1",
+       "text": "science fiction lets the table think: first contact, generation ships, and technologies that change what people are",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0019:self#2",
+       "text": "running it is applied philosophy, playing in it is living inside a thought experiment",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0020",
+   "name": "Space Opera",
+   "category_id": "xquc03",
+   "category": "Genres & settings",
+   "subcategory_id": "xqus02",
+   "subcategory": "Sci-fi & dark",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Space Opera: starfighters, empires, and feelings at galactic scale — would you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "space opera is scale as emotion: fleets, empires, ancient mysteries, and heroes whose choices move worlds; it is the genre where roleplay gets to be *epic* without a single elf",
+     "statistic": "Star Wars — space opera's flagship system — held 0.6% of Roll20 campaigns (Orr Group Industry Report Q2 2021). Platform share of the flagship system, not a genre-preference survey.",
+     "move": "a space opera so vast its characters became tour guides in their own saga.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0020:self#1",
+       "text": "space opera is scale as emotion: fleets, empires, ancient mysteries, and heroes whose choices move worlds",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0020:self#2",
+       "text": "it is the genre where roleplay gets to be *epic* without a single elf",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0021",
+   "name": "Cyberpunk",
+   "category_id": "xquc03",
+   "category": "Genres & settings",
+   "subcategory_id": "xqus02",
+   "subcategory": "Sci-fi & dark",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Cyberpunk: neon, chrome, and sticking it to the corps — would you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "cyberpunk is the genre of now, extrapolated: megacorps, body modification, and resistance with style; its attitude is the point — high tech, low life, and a table full of mirrorshades",
+     "statistic": "Cyberpunk RED's first print run — the largest in R. Talsorian's 30+ year history — sold out in just over two weeks (December 2020), and sales rose ~400% after E3 2018; a February 2024 Humble RPG Bundle of the line sold 20,730 bundles (R. Talsorian / ICv2 reporting).",
+     "move": "a cyberpunk game whose rebellion was purely cosmetic, sponsored by the corp it opposed.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0021:self#1",
+       "text": "cyberpunk is the genre of now, extrapolated: megacorps, body modification, and resistance with style",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0021:self#2",
+       "text": "its attitude is the point — high tech, low life, and a table full of mirrorshades",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0022",
+   "name": "Post-Apocalyptic",
+   "category_id": "xquc03",
+   "category": "Genres & settings",
+   "subcategory_id": "xqus02",
+   "subcategory": "Sci-fi & dark",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Post-Apocalyptic: the world after, scavenged and strange — would you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "post-apocalyptic play strips civilization to the interesting parts: scarcity makes every can of beans a moral decision, and rebuilding asks what the characters value when nothing is given; the ruins are the best dungeon ever published",
+     "statistic": "The Fallout TV show's popularity in spring 2024 doubled sales of the Fallout tabletop games and sold out the official Fallout RPG (Dicebreaker, May 2024) — the post-apocalyptic genre's flagship, measured by a screen-driven sales spike.",
+     "move": "a post-apocalyptic campaign whose scarcity bookkeeping ate the story it was meant to season.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0022:self#1",
+       "text": "post-apocalyptic play strips civilization to the interesting parts: scarcity makes every can of beans a moral decision",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0022:self#2",
+       "text": "rebuilding asks what the characters value when nothing is given",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0022:self#3",
+       "text": "the ruins are the best dungeon ever published",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0018",
+   "name": "Horror",
+   "category_id": "xquc03",
+   "category": "Genres & settings",
+   "subcategory_id": "xqus03",
+   "subcategory": "Period & pulp",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Horror: dread at the table, characters who may not survive their curiosity — would you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "horror is the genre that only works by consent: the table agrees to be frightened, and investigation, dread, and helplessness replace the power fantasy; running it is conducting fear, playing in it is volunteering for it — both are crafts",
+     "statistic": "Call of Cthulhu — horror's flagship system — held 16.3% of Roll20 campaigns in Q2 2021, up from 10.95% in Q1 (Orr Group Industry Report) — the second-most-played system on the platform.",
+     "move": "a horror session whose scares slid into comedy, and could not be brought back.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0018:self#1",
+       "text": "horror is the genre that only works by consent: the table agrees to be frightened, and investigation, dread, and helplessness replace the power fantasy",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0018:self#2",
+       "text": "running it is conducting fear, playing in it is volunteering for it — both are crafts",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0025",
+   "name": "Historical",
+   "category_id": "xquc03",
+   "category": "Genres & settings",
+   "subcategory_id": "xqus03",
+   "subcategory": "Period & pulp",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Historical: real centuries as the setting, research as half the fun — would you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "historical play gets a setting no imagination can out-research: real stakes, real texture, and constraints that make choices mean something; the past is the best-documented worldbook ever written, and it is free",
+     "statistic": "King Arthur Pendragon has been in print since 1985, six editions over 39 years (Chaosium; Wikipedia) — a longevity fact, not a survey: the historical genre's flagship has outlasted most of the hobby.",
+     "move": "a historical campaign where accuracy policing strangled every scene it touched.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0025:self#1",
+       "text": "historical play gets a setting no imagination can out-research: real stakes, real texture, and constraints that make choices mean something",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0025:self#2",
+       "text": "the past is the best-documented worldbook ever written, and it is free",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0026",
+   "name": "Weird West",
+   "category_id": "xquc03",
+   "category": "Genres & settings",
+   "subcategory_id": "xqus03",
+   "subcategory": "Period & pulp",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Weird West: six-shooters and things that should stay buried — would you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "the Weird West is two great flavours in one holster: frontier grit and supernatural dread; haunted mines and cursed revolvers give the Western a second engine, and the mix has been beloved since Deadlands",
+     "statistic": "The Deadlands: The Weird West relaunch raised over $485,000 on Kickstarter (2019, via Bleeding Cool) — the Weird West's flagship, crowdfunded far past its $10,000 goal.",
+     "move": "a Weird West game whose two halves kept cancelling each other's tone.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0026:self#1",
+       "text": "the Weird West is two great flavours in one holster: frontier grit and supernatural dread",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0026:self#2",
+       "text": "haunted mines and cursed revolvers give the Western a second engine, and the mix has been beloved since Deadlands",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0027",
+   "name": "Pirates & Swashbuckling",
+   "category_id": "xquc03",
+   "category": "Genres & settings",
+   "subcategory_id": "xqus03",
+   "subcategory": "Period & pulp",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Pirates & Swashbuckling: duels on deck, treasure maps, honor among rogues — would you run it, play in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "swashbuckling is roleplay at rapier speed: duels on staircases, ships to steal, honour to defend; the genre runs on daring, and daring is the most fun a player character can have",
+     "statistic": "7th Sea 2nd edition raised $1,316,813 from 11,483 backers on Kickstarter (Feb–Mar 2016) — the first tabletop RPG Kickstarter to break $1 million (Chaosium / ENWorld).",
+     "move": "a pirate campaign that bogged down in naval logistics and never once swung from a rope.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0027:self#1",
+       "text": "swashbuckling is roleplay at rapier speed: duels on staircases, ships to steal, honour to defend",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0027:self#2",
+       "text": "the genre runs on daring, and daring is the most fun a player character can have",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0028",
+   "name": "Dice honesty",
+   "category_id": "xquc04",
+   "category": "Dice, death & danger",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": "trilinear-line",
+   "type": null,
+   "question": "When a roll would wreck the story, what should the hand behind the screen do?",
+   "blocks": [
+    {
+     "key": "avert-disaster",
+     "label": "Fudge only to avert disaster",
+     "research_text": "honest dice with one quiet exception is most experienced GMs' actual practice: the thumb comes out only for the roll that would end the campaign *wrong*; the discipline is in how rarely it happens",
+     "statistic": "In a D&D Beyond forum survey (275+ respondents), 54.2% of GMs said they fudge rarely and 29.2% never — \"rarely\" is the modal GM practice (survey by forum user Filippo Rodrigues; self-selected).",
+     "move": "discovering the exception had quietly become the rule.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0028:avert-disaster#1",
+       "text": "honest dice with one quiet exception is most experienced GMs' actual practice: the thumb comes out only for the roll that would end the campaign *wrong*; the discipline is in how rarely it happens",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "fudge",
+     "label": "Fudge to save the story",
+     "research_text": "the story is the table's shared treasure and a single roll can be a thief: fudging, sparingly and invisibly, protects months of build-up from one meaningless crit; the screen exists for a reason",
+     "statistic": "In an ENWorld poll (January 2015, n=58), 22.4% of GMs said they never fudge — so 77.6% have fudged at least once. Small, self-selected forum poll; treat the direction, not the decimal, as the finding.",
+     "move": "learning that a beloved campaign moment was fudged, and feeling the whole history of the table cheapen.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0028:fudge#1",
+       "text": "the story is the table's shared treasure and a single roll can be a thief: fudging, sparingly and invisibly, protects months of build-up from one meaningless crit",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0028:fudge#2",
+       "text": "the screen exists for a reason",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "let-them-fall",
+     "label": "Let them fall",
+     "research_text": "let them fall is the trust position: dice that can be overridden are decoration, and stakes that can be negotiated are not stakes; the table that trusts its dice gets real fear and real triumph, which no fudge can manufacture",
+     "statistic": "In an ENWorld poll (January 2015, n=58), 22.4% of GMs said they never fudge — the never-fudge minority is roughly a fifth of GMs (self-selected forum poll, small n).",
+     "move": "a campaign killed by an honest roll so pointless that the table itself voted to rewind it.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0028:let-them-fall#1",
+       "text": "let them fall is the trust position: dice that can be overridden are decoration, and stakes that can be negotiated are not stakes",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0028:let-them-fall#2",
+       "text": "the table that trusts its dice gets real fear and real triumph, which no fudge can manufacture",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0029",
+   "name": "Random character generation",
+   "category_id": "xquc04",
+   "category": "Dice, death & danger",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Random character generation: roll the stats, take what the dice give you, and discover who you are playing.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "random generation discovers characters no one would have designed: the dice hand you a one-armed shepherd with genius-level luck and the roleplay writes itself; rolled characters also equalize — nobody's concept outranks the table's fortune",
+     "statistic": "No reliable statistic found.",
+     "move": "a randomly generated character so mismatched to its player that the mismatch, not the game, became the campaign.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0029:self#1",
+       "text": "random generation discovers characters no one would have designed: the dice hand you a one-armed shepherd with genius-level luck and the roleplay writes itself",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0029:self#2",
+       "text": "rolled characters also equalize — nobody's concept outranks the table's fortune",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0030",
+   "name": "Lifepath character creation",
+   "category_id": "xquc04",
+   "category": "Dice, death & danger",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Lifepath character creation: your backstory rolled chapter by chapter before the first session — scars included.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "lifepath creation front-loads the biography: by the first session the character has a childhood, a career, and enemies, all rolled honestly; Traveller's famous risk — dying in character creation — is the genre's badge of honour",
+     "statistic": "No reliable statistic found.",
+     "move": "a lifepath so rich the actual campaign felt like an epilogue to it.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0030:self#1",
+       "text": "lifepath creation front-loads the biography: by the first session the character has a childhood, a career, and enemies, all rolled honestly",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0030:self#2",
+       "text": "Traveller's famous risk — dying in character creation — is the genre's badge of honour",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0031",
+   "name": "Point-buy building",
+   "category_id": "xquc04",
+   "category": "Dice, death & danger",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Point-buy building: every point placed on purpose — the character as an argument about what matters.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "point-buy is fairness formalized: the same purse for every player means builds differ by choice, not by dice luck at creation; it also teaches the system — spending points is the first real game decision",
+     "statistic": "No reliable statistic found.",
+     "move": "a point-buy table where the fairness of the purse produced five identical optimal purchases.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0031:self#1",
+       "text": "point-buy is fairness formalized: the same purse for every player means builds differ by choice, not by dice luck at creation",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0031:self#2",
+       "text": "it also teaches the system — spending points is the first real game decision",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0032",
+   "name": "Character death",
+   "category_id": "xquc04",
+   "category": "Dice, death & danger",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": "trilinear-line",
+   "type": null,
+   "question": "Character death: when the dice say the story ends here — how final should that ending be?",
+   "blocks": [
+    {
+     "key": "cheap-resurrection",
+     "label": "Cheap resurrection",
+     "research_text": "death is a speed bump, not a wall: characters come back easily, and the story never stops for a funeral; tables that love cheap resurrection love the freedom it buys — players take wild swings, try reckless plans, and the campaign keeps its momentum because nobody is ever really gone.",
+     "statistic": "No reliable statistic found.",
+     "move": "a death so meaningless the table stopped caring whether anyone lived or died, and the stakes drained out of every fight.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0032:cheap-resurrection#1",
+       "text": "death is a speed bump, not a wall: characters come back easily, and the story never stops for a funeral",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0032:cheap-resurrection#2",
+       "text": "tables that love cheap resurrection love the freedom it buys — players take wild swings, try reckless plans, and the campaign keeps its momentum because nobody is ever really gone.",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "costly-reversible",
+     "label": "Costly but reversible",
+     "research_text": "death should cost something real — a quest, a sacrifice, a debt owed to a god or a devil — but not end the character's story outright; the table that loves costly resurrection loves the stakes without the finality, the death that matters because bringing someone back takes something the party cannot get back.",
+     "statistic": "No reliable statistic found.",
+     "move": "a resurrection so cheap the party stopped fearing death at all, or so costly the dead character's player spent the campaign waiting to come back.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0032:costly-reversible#1",
+       "text": "death should cost something real — a quest, a sacrifice, a debt owed to a god or a devil — but not end the character's story outright",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0032:costly-reversible#2",
+       "text": "the table that loves costly resurrection loves the stakes without the finality, the death that matters because bringing someone back takes something the party cannot get back.",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "permanent",
+     "label": "Permanent",
+     "research_text": "death is what makes courage a real choice: a game where characters can die permanently is a game where their risks mean something; tables that love permanent death love it for the honesty, not the body count — when a character dies, the story remembers them, and the next character inherits a world shaped by that loss.",
+     "statistic": "In a D&D Beyond forum survey (275+ respondents), 81% had a character killed in an unplanned situation (dice and mechanics, not choice), and 88.5% of those players said they did not stop having fun (survey by forum user Filippo Rodrigues; self-selected).",
+     "move": "a beloved character's death so random it converted the whole table against lethality.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0032:permanent#1",
+       "text": "death is what makes courage a real choice: a game where characters can die permanently is a game where their risks mean something",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0032:permanent#2",
+       "text": "tables that love permanent death love it for the honesty, not the body count — when a character dies, the story remembers them, and the next character inherits a world shaped by that loss.",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0033",
+   "name": "Total party kills",
+   "category_id": "xquc04",
+   "category": "Dice, death & danger",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Total party kills: the night everyone died — how much do you dread, or secretly relish, a campaign that can end that way?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "the TPK is the campaign's true fail state, and its possibility is what makes a party's survival an achievement rather than a schedule; affinity for TPK-permitting tables is affinity for endings that are earned in both directions",
+     "statistic": "No reliable statistic found.",
+     "move": "a TPK that ended a two-year campaign on a rules misunderstanding.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0033:self#1",
+       "text": "the TPK is the campaign's true fail state, and its possibility is what makes a party's survival an achievement rather than a schedule",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0033:self#2",
+       "text": "affinity for TPK-permitting tables is affinity for endings that are earned in both directions",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0034",
+   "name": "Diceless play",
+   "category_id": "xquc04",
+   "category": "Dice, death & danger",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Diceless play: no randomizers at all — resolution by negotiation, resources, and nerve.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "diceless play resolves by talk, tokens, and trust — Amber's lesson that negotiation can carry a whole campaign; without dice, every outcome is somebody's decision, which makes the drama personal in a way dice never allow",
+     "statistic": "No reliable statistic found.",
+     "move": "a diceless game whose resolutions tracked the GM's favourites with embarrassing fidelity.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0034:self#1",
+       "text": "diceless play resolves by talk, tokens, and trust — Amber's lesson that negotiation can carry a whole campaign",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0034:self#2",
+       "text": "without dice, every outcome is somebody's decision, which makes the drama personal in a way dice never allow",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0035",
+   "name": "Card-based resolution",
+   "category_id": "xquc04",
+   "category": "Dice, death & danger",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Card-based resolution: the hand you're dealt instead of the die you roll — tarot, playing cards, or bespoke decks.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "cards give chance a hand to hold: drawing creates suspense dice cannot, and playing a card is a decision, not just a result; card-based games also travel — a deck is the whole engine",
+     "statistic": "No reliable statistic found.",
+     "move": "a card-based system whose shuffling and dealing overhead ate the pace it was bought for.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0035:self#1",
+       "text": "cards give chance a hand to hold: drawing creates suspense dice cannot",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0035:self#2",
+       "text": "playing a card is a decision, not just a result",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0035:self#3",
+       "text": "card-based games also travel — a deck is the whole engine",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0076",
+   "name": "Character Mortality",
+   "category_id": "xquc04",
+   "category": "Dice, death & danger",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": "trilinear-line",
+   "type": null,
+   "question": "How easily can a beloved character die from bad luck or a reckless choice?",
+   "blocks": [
+    {
+     "key": "osr-meat-grinder-danger",
+     "label": "OSR Meat-Grinder Danger",
+     "research_text": "the meat-grinder is the old school's honesty: fragile characters, real dread, and cleverness as the only armour — OSR tables prize the fear because it makes caution, planning, and retreat into gameplay",
+     "statistic": "Old School Essentials' first Kickstarter (2019) raised €160,390 (~$175,000) for a ruleset whose doctrine is fragile characters and real dread — the meat-grinder's flagship, crowdfunded at scale.",
+     "move": "a meat-grinder dungeon whose body count stopped being frightening and started being funny.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0076:osr-meat-grinder-danger#1",
+       "text": "the meat-grinder is the old school's honesty: fragile characters, real dread, and cleverness as the only armour — OSR tables prize the fear because it makes caution, planning, and retreat into gameplay",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "plot-armored-arcs",
+     "label": "Plot-Armored Arcs",
+     "research_text": "plot armour protects the investment: a character with forty sessions of arc should not die to a corridor trap; the story is the asset, and random death is a tax on exactly the players who invested most",
+     "statistic": "No reliable statistic found.",
+     "move": "a plot-armoured campaign whose stakes drained away once the armour became visible.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0076:plot-armored-arcs#1",
+       "text": "plot armour protects the investment: a character with forty sessions of arc should not die to a corridor trap",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0076:plot-armored-arcs#2",
+       "text": "the story is the asset, and random death is a tax on exactly the players who invested most",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "telegraphed-fair-lethality",
+     "label": "Telegraphed Fair Lethality",
+     "research_text": "telegraphed lethality is the fairness settlement: death is real, but it knocks first — warnings, omens, and escalating danger make every death a choice the player made with open eyes; stakes without cheap shots",
+     "statistic": "No reliable statistic found.",
+     "move": "a 'telegraphed' death the whole table agreed had not, in fact, been telegraphed.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0076:telegraphed-fair-lethality#1",
+       "text": "telegraphed lethality is the fairness settlement: death is real, but it knocks first — warnings, omens, and escalating danger make every death a choice the player made with open eyes; stakes without cheap shots",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0080",
+   "name": "Loot and treasure",
+   "category_id": "xquc04",
+   "category": "Dice, death & danger",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": "triangle",
+   "type": null,
+   "question": "Is loot the point of the game, an afterthought, or a tool for the story?",
+   "blocks": [
+    {
+     "key": "a-tool",
+     "label": "A tool",
+     "research_text": "loot as a tool is the storyteller's refinement: the artefact that drives the plot, the hoard that buys the army, the cursed ring that *is* the next arc; treasure earns its place by what it causes",
+     "statistic": "No reliable statistic found.",
+     "move": "a plot-tool treasure so obviously a hook that the party sold it and walked away from the arc.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0080:a-tool#1",
+       "text": "loot as a tool is the storyteller's refinement: the artefact that drives the plot, the hoard that buys the army, the cursed ring that *is* the next arc",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0080:a-tool#2",
+       "text": "treasure earns its place by what it causes",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "incidental",
+     "label": "Incidental",
+     "research_text": "incidental loot keeps the story in charge: treasure arrives as the plot's byproduct, welcome but not worshipped; the table that plays for the tale finds gold a pleasant interruption, not the agenda",
+     "statistic": "No reliable statistic found.",
+     "move": "an incidental-loot table that discovered, too late, its game's whole advancement economy ran on treasure.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0080:incidental#1",
+       "text": "incidental loot keeps the story in charge: treasure arrives as the plot's byproduct, welcome but not worshipped",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0080:incidental#2",
+       "text": "the table that plays for the tale finds gold a pleasant interruption, not the agenda",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "the-point",
+     "label": "The point",
+     "research_text": "loot is the point is the founding contract: the delve is a treasure hunt, the score is kept in gold, and 'check the barrel' is a complete philosophy of play; gold-as-score made the original game a game",
+     "statistic": "No reliable statistic found.",
+     "move": "a loot-first campaign that collapsed when the treasure stopped meaning anything to the characters.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0080:the-point#1",
+       "text": "loot is the point is the founding contract: the delve is a treasure hunt, the score is kept in gold, and 'check the barrel' is a complete philosophy of play",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0080:the-point#2",
+       "text": "gold-as-score made the original game a game",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0036",
+   "name": "Plot structure",
+   "category_id": "xquc05",
+   "category": "Story & character",
+   "subcategory_id": "xqus04",
+   "subcategory": "Campaign format",
+   "widget": "trilinear-line",
+   "type": null,
+   "question": "How much road should the plot lay down ahead of the party?",
+   "blocks": [
+    {
+     "key": "railroad",
+     "label": "Guided story",
+     "research_text": "the guided story, honestly run, is a story with stations: a crafted arc with set-pieces no sandbox reliably delivers; some tables love being *told* a great tale with their characters inside it, and the love is legitimate",
+     "statistic": "No reliable statistic found.",
+     "move": "a guided story whose stations ran so on-time the players stopped bringing characters and started bringing popcorn.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0036:railroad#1",
+       "text": "the guided story, honestly run, is a story with stations: a crafted arc with set-pieces no sandbox reliably delivers",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0036:railroad#2",
+       "text": "some tables love being *told* a great tale with their characters inside it, and the love is legitimate",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "sandbox",
+     "label": "Open sandbox",
+     "research_text": "the open sandbox is the world as promise: the party goes where it will, and the story is what their choices collide with; sandbox GMs build places, not plots, and prize the session nobody predicted",
+     "statistic": "No reliable statistic found.",
+     "move": "a sandbox so open its party wandered for a month asking what they were supposed to do.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0036:sandbox#1",
+       "text": "the open sandbox is the world as promise: the party goes where it will, and the story is what their choices collide with",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0036:sandbox#2",
+       "text": "sandbox GMs build places, not plots, and prize the session nobody predicted",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "structured-sandbox",
+     "label": "Structured sandbox",
+     "research_text": "the structured sandbox is the working settlement: a prepared region, stocked hooks, freedom inside a fence the players cannot see; it buys the sandbox's agency at a prep price a working GM can pay",
+     "statistic": "No reliable statistic found.",
+     "move": "a structured sandbox whose fence became visible, and resented, in a single session.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0036:structured-sandbox#1",
+       "text": "the structured sandbox is the working settlement: a prepared region, stocked hooks, freedom inside a fence the players cannot see",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0036:structured-sandbox#2",
+       "text": "it buys the sandbox's agency at a prep price a working GM can pay",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0037",
+   "name": "Long campaigns",
+   "category_id": "xquc05",
+   "category": "Story & character",
+   "subcategory_id": "xqus04",
+   "subcategory": "Campaign format",
+   "widget": null,
+   "type": "single",
+   "question": "Long campaigns: years with the same characters — the slow epic that becomes part of the group's own history.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "the long campaign is the hobby's epic: characters who grow for years, a world with a real history the party made; affinity for long campaigns is affinity for depth over novelty — the table as a long marriage, not a series of dates",
+     "statistic": "Only about 10% of campaigns that reach a second session make it to 20 sessions, and 1% to 50 or more; the median campaign runs 6 sessions over 86 days (Archivist, 2026 — measured from 25,000+ recorded sessions, not recalled in a survey).",
+     "move": "a long campaign that outlived its own story by a year of scheduling momentum.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0037:self#1",
+       "text": "the long campaign is the hobby's epic: characters who grow for years, a world with a real history the party made",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0037:self#2",
+       "text": "affinity for long campaigns is affinity for depth over novelty — the table as a long marriage, not a series of dates",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0038",
+   "name": "One-shots",
+   "category_id": "xquc05",
+   "category": "Story & character",
+   "subcategory_id": "xqus04",
+   "subcategory": "Campaign format",
+   "widget": null,
+   "type": "single",
+   "question": "One-shots: a whole story in a single night — no commitment, all climax.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "the one-shot is the hobby's short story and its laboratory: a complete arc in one night, a new system or genre with no commitment; wanderers and busy adults keep the hobby alive one evening at a time",
+     "statistic": "30.6% of campaigns in Archivist's 2026 data (25,000+ recorded sessions) logged only one session — a mix of planned one-shots and first nights that never returned, so the figure is a ceiling for one-shot play, not a pure count of it.",
+     "move": "a one-shot so good its table spent a year mourning that it could not continue.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0038:self#1",
+       "text": "the one-shot is the hobby's short story and its laboratory: a complete arc in one night, a new system or genre with no commitment",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0038:self#2",
+       "text": "wanderers and busy adults keep the hobby alive one evening at a time",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0039",
+   "name": "West Marches",
+   "category_id": "xquc05",
+   "category": "Story & character",
+   "subcategory_id": "xqus04",
+   "subcategory": "Campaign format",
+   "widget": null,
+   "type": "single",
+   "question": "West Marches: the map at the tavern, the party that forms per expedition — exploration on the players' initiative.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "West Marches solves the modern table: a roster of players, a persistent wild, sessions scheduled by the players who show up; exploration is player-driven by design, and the map fills in like a frontier being settled — because it is one",
+     "statistic": "No reliable statistic found.",
+     "move": "a West Marches roster whose three keenest players quietly annexed the frontier.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0039:self#1",
+       "text": "West Marches solves the modern table: a roster of players, a persistent wild, sessions scheduled by the players who show up",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0039:self#2",
+       "text": "exploration is player-driven by design, and the map fills in like a frontier being settled — because it is one",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0040",
+   "name": "Backstories",
+   "category_id": "xquc05",
+   "category": "Story & character",
+   "subcategory_id": "xqus05",
+   "subcategory": "Roleplay & drama",
+   "widget": null,
+   "type": "single",
+   "question": "Backstories: the pages before page one — how much do you enjoy writing the past a character brings to their future?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "backstories are the player's down payment on the character: a past the GM can mine for hooks, villains, and homecomings; a table that loves backstories loves characters who arrive already mattering to someone",
+     "statistic": "No reliable statistic found.",
+     "move": "a backstory so complete it left the character nowhere to go in play.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0040:self#1",
+       "text": "backstories are the player's down payment on the character: a past the GM can mine for hooks, villains, and homecomings",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0040:self#2",
+       "text": "a table that loves backstories loves characters who arrive already mattering to someone",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0041",
+   "name": "Character voices & accents",
+   "category_id": "xquc05",
+   "category": "Story & character",
+   "subcategory_id": "xqus05",
+   "subcategory": "Roleplay & drama",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Character voices & accents: doing the voice at the table — commitment, comedy, or a crime against three nations' ears?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "voices are the table's theatre: the accent is the moment the character stops being a sheet and starts being a person; tables that love voices love the transformation, wobbles and all",
+     "statistic": "No reliable statistic found.",
+     "move": "a voices table where the one player who could not do them quietly stopped speaking in character at all.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0041:self#1",
+       "text": "voices are the table's theatre: the accent is the moment the character stops being a sheet and starts being a person",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0041:self#2",
+       "text": "tables that love voices love the transformation, wobbles and all",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0042",
+   "name": "Romance in game",
+   "category_id": "xquc05",
+   "category": "Story & character",
+   "subcategory_id": "xqus05",
+   "subcategory": "Roleplay & drama",
+   "widget": null,
+   "type": "single",
+   "question": "Romance in game: love stories between characters, played at a table of your friends — sweet, awkward, or strictly off-screen?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "romance gives characters something to lose that is not hit points: love interests, rivalries, and weddings raise stakes no dragon matches; tables that welcome romance welcome a whole register of story",
+     "statistic": "No reliable statistic found.",
+     "move": "a table romance arc that made two players uncomfortable and the whole table careful forever after.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0042:self#1",
+       "text": "romance gives characters something to lose that is not hit points: love interests, rivalries, and weddings raise stakes no dragon matches",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0042:self#2",
+       "text": "tables that welcome romance welcome a whole register of story",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0043",
+   "name": "Player-versus-player",
+   "category_id": "xquc05",
+   "category": "Story & character",
+   "subcategory_id": "xqus05",
+   "subcategory": "Roleplay & drama",
+   "widget": null,
+   "type": "single",
+   "question": "Player-versus-player: when the conflict is across the table, not across the dungeon — rivalry, betrayal, and the talk afterward.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "PvP, consented and bounded, creates the hobby's most electric scenes: betrayals and duels between characters whose players are grinning; the writers'-room tables prize inter-party conflict as drama's richest vein",
+     "statistic": "No reliable statistic found.",
+     "move": "a PvP scene whose in-character betrayal turned out to be an out-of-character one.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0043:self#1",
+       "text": "PvP, consented and bounded, creates the hobby's most electric scenes: betrayals and duels between characters whose players are grinning",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0043:self#2",
+       "text": "the writers'-room tables prize inter-party conflict as drama's richest vein",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0044",
+   "name": "Moral dilemmas",
+   "category_id": "xquc05",
+   "category": "Story & character",
+   "subcategory_id": "xqus05",
+   "subcategory": "Roleplay & drama",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Moral dilemmas: the choice with no clean answer, set deliberately in the party's path — the GM's cruelest gift.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "moral dilemmas are the encounters dice cannot settle: the trolley problems of the campaign world, where the party's values are the mechanic; tables that love them love leaving the session still arguing, kindly",
+     "statistic": "No reliable statistic found.",
+     "move": "a dilemma so rigged that the party's real conclusion was that the GM wanted them to suffer, not to choose.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0044:self#1",
+       "text": "moral dilemmas are the encounters dice cannot settle: the trolley problems of the campaign world, where the party's values are the mechanic",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0044:self#2",
+       "text": "tables that love them love leaving the session still arguing, kindly",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0045",
+   "name": "Tone",
+   "category_id": "xquc05",
+   "category": "Story & character",
+   "subcategory_id": "xqus06",
+   "subcategory": "Style & collaboration",
+   "widget": "xy-switchbox",
+   "type": null,
+   "question": "Two crossed questions — how funny, and how dark? Together they set the table's tone: slapstick, light adventure, grim comedy, or grimdark.",
+   "blocks": [
+    {
+     "key": "comedy",
+     "label": "Comedy",
+     "research_text": "comedy is a load-bearing tone: the funny table laughs every session, and the laughter is what brings five adults back through winter; humour also defuses the hobby's real tensions before they harden",
+     "statistic": "No reliable statistic found.",
+     "move": "a comedy table whose jokes slowly ate a campaign someone at it had wanted to be serious.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0045:comedy#1",
+       "text": "comedy is a load-bearing tone: the funny table laughs every session, and the laughter is what brings five adults back through winter",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0045:comedy#2",
+       "text": "humour also defuses the hobby's real tensions before they harden",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "darkness",
+     "label": "Darkness",
+     "research_text": "darkness is where the stakes live: horror, loss, and moral weight make victories cost something; a dark table trusts its players with heavy material and gets the hobby's most memorable sessions for it",
+     "statistic": "No reliable statistic found.",
+     "move": "a dark campaign whose weight became homework nobody had consented to.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0045:darkness#1",
+       "text": "darkness is where the stakes live: horror, loss, and moral weight make victories cost something",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0045:darkness#2",
+       "text": "a dark table trusts its players with heavy material and gets the hobby's most memorable sessions for it",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0073",
+   "name": "Prep vs. Improvisation",
+   "category_id": "xquc05",
+   "category": "Story & character",
+   "subcategory_id": "xqus06",
+   "subcategory": "Style & collaboration",
+   "widget": "trilinear-line",
+   "type": null,
+   "question": "How much of the campaign should exist before the session starts?",
+   "blocks": [
+    {
+     "key": "curated-story-arc",
+     "label": "Curated Story Arc",
+     "research_text": "the curated arc is authorship: foreshadowing planted in session two paying off in session thirty is a pleasure no improvisation reliably manufactures; bespoke prep is the GM's love language, and handouts are its poetry",
+     "statistic": "In Sly Flourish's 2016 survey of 6,600 DMs, 36% spent three hours or more preparing a single session (14% three hours, 8% four, 14% more than four) — the heavy-prep end the curated arc lives on; a 2020 poll of 3,663 DMs found 29% at three hours or more.",
+     "move": "a curated arc whose centrepiece the party bypassed in nine minutes, permanently.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0073:curated-story-arc#1",
+       "text": "the curated arc is authorship: foreshadowing planted in session two paying off in session thirty is a pleasure no improvisation reliably manufactures",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0073:curated-story-arc#2",
+       "text": "bespoke prep is the GM's love language, and handouts are its poetry",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "reactive-sandbox-prep",
+     "label": "Reactive Sandbox Prep",
+     "research_text": "reactive sandbox prep is the professional's middle: stock factions, clocks, and places, and let the world react with logic instead of script; the prep is a machine for generating sessions, not a script for one",
+     "statistic": "The working middle is the modal answer: in Sly Flourish's April 2020 poll of 3,663 DMs, 61% spent one to two hours preparing a roughly four-hour game (33% about an hour, 28% about two) — the reactive-prep range between the zero-prep and curated extremes.",
+     "move": "a reactive sandbox whose clocks all fired at once and buried the campaign in consequences.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0073:reactive-sandbox-prep#1",
+       "text": "reactive sandbox prep is the professional's middle: stock factions, clocks, and places, and let the world react with logic instead of script",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0073:reactive-sandbox-prep#2",
+       "text": "the prep is a machine for generating sessions, not a script for one",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "zero-prep-play-to-find-out",
+     "label": "Zero-Prep Play-to-Find-Out",
+     "research_text": "zero-prep play-to-find-out makes the GM a player too: nobody at the table knows what happens next, and the surprise is shared property; collaborative prompts build a world no single imagination would have dared",
+     "statistic": "Only 2% of DMs in Sly Flourish's 2016 survey of 6,600 reported preparing nothing at all for a session — zero-prep as a practice is a small minority, though a further 14% spent 30 minutes or less.",
+     "move": "a zero-prep campaign that kept producing the same three surprises in different hats.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0073:zero-prep-play-to-find-out#1",
+       "text": "zero-prep play-to-find-out makes the GM a player too: nobody at the table knows what happens next, and the surprise is shared property",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0073:zero-prep-play-to-find-out#2",
+       "text": "collaborative prompts build a world no single imagination would have dared",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0074",
+   "name": "Shared Worldbuilding",
+   "category_id": "xquc05",
+   "category": "Story & character",
+   "subcategory_id": "xqus06",
+   "subcategory": "Style & collaboration",
+   "widget": "xy-switchbox",
+   "type": null,
+   "question": "Should players discover an external world strictly through their character's eyes, or invent facts in the scene?",
+   "blocks": [
+    {
+     "key": "gm-authored-mystery",
+     "label": "GM-Authored Mystery",
+     "research_text": "a world that pushes back is a world that can be discovered: GM-authored mystery makes exploration real, because the answer existed before the question; finding out is a pleasure co-authorship cannot counterfeit",
+     "statistic": "No reliable statistic found.",
+     "move": "a GM-authored mystery whose author had, in fact, been improvising the answers all along.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0074:gm-authored-mystery#1",
+       "text": "a world that pushes back is a world that can be discovered: GM-authored mystery makes exploration real, because the answer existed before the question",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0074:gm-authored-mystery#2",
+       "text": "finding out is a pleasure co-authorship cannot counterfeit",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "players-co-author-setting",
+     "label": "Players Co-Author Setting",
+     "research_text": "players who name their hometowns invest in them: co-authorship turns the setting into shared property, and shared property gets defended, explored, and remembered; the writers'-room table builds a world with five imaginations instead of one",
+     "statistic": "No reliable statistic found.",
+     "move": "a co-authored setting whose five imaginations produced a world nobody could keep consistent.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0074:players-co-author-setting#1",
+       "text": "players who name their hometowns invest in them: co-authorship turns the setting into shared property, and shared property gets defended, explored, and remembered",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0074:players-co-author-setting#2",
+       "text": "the writers'-room table builds a world with five imaginations instead of one",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0078",
+   "name": "Acting vs. Third-Person Narration",
+   "category_id": "xquc05",
+   "category": "Story & character",
+   "subcategory_id": "xqus06",
+   "subcategory": "Style & collaboration",
+   "widget": "xy-switchbox",
+   "type": null,
+   "question": "Do players speak directly in character voices, or describe their character's intent from the outside?",
+   "blocks": [
+    {
+     "key": "first-person-voice-dialogue",
+     "label": "First-Person Voice & Dialogue",
+     "research_text": "first-person voice is immersion in its direct form: *I* draw my sword lands differently from 'she draws her sword'; speaking as the character builds the table chemistry every actual-play audience recognizes",
+     "statistic": "No reliable statistic found.",
+     "move": "a first-person table where the acting bar rose until quiet players stopped contributing.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0078:first-person-voice-dialogue#1",
+       "text": "first-person voice is immersion in its direct form: *I* draw my sword lands differently from 'she draws her sword'",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0078:first-person-voice-dialogue#2",
+       "text": "speaking as the character builds the table chemistry every actual-play audience recognizes",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "third-person-authorial-summary",
+     "label": "Third-Person Authorial Summary",
+     "research_text": "third-person narration is the inclusive form: it lets a shy player play a bard, a terse player play a poet; authorial summary keeps the story sharp without demanding theatre skills the hobby never promised to require",
+     "statistic": "No reliable statistic found.",
+     "move": "a third-person table whose summaries flattened every scene into a police report.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0078:third-person-authorial-summary#1",
+       "text": "third-person narration is the inclusive form: it lets a shy player play a bard, a terse player play a poet",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0078:third-person-authorial-summary#2",
+       "text": "authorial summary keeps the story sharp without demanding theatre skills the hobby never promised to require",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0046",
+   "name": "Grid vs. Theater of the Mind",
+   "category_id": "xquc06",
+   "category": "Combat & challenge",
+   "subcategory_id": "xqus07",
+   "subcategory": "Combat & fights",
+   "widget": "xy-switchbox",
+   "type": null,
+   "question": "Should combat play out on a measured tactical grid with minis, or in shared verbal theater of the mind?",
+   "blocks": [
+    {
+     "key": "tactical-grid",
+     "label": "Tactical Grid",
+     "research_text": "the grid makes combat a game inside the game: flanking, cover, and measured movement reward tactics a narrated fight cannot adjudicate fairly; minis on a map also give the table a shared, unambiguous picture of the fight",
+     "statistic": "In Sly Flourish's 2016 survey of 6,600 DMs, 63% ran 5-foot gridded combat as their preferred combat type — the grid is the hobby's default, not a niche.",
+     "move": "a grid fight that took three hours to resolve eleven minutes of fiction.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0046:tactical-grid#1",
+       "text": "the grid makes combat a game inside the game: flanking, cover, and measured movement reward tactics a narrated fight cannot adjudicate fairly",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0046:tactical-grid#2",
+       "text": "minis on a map also give the table a shared, unambiguous picture of the fight",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "theater-of-the-mind",
+     "label": "Theater of the Mind",
+     "research_text": "theater of the mind is combat at the speed of imagination: cinematic, fluid, and free of the grid's bookkeeping; the fight lives in the shared picture, and rulings keep it honest",
+     "statistic": "In the same 2016 survey of 6,600 DMs, 18% preferred theater of the mind (and 19% abstract maps) — a real minority against the grid's 63%.",
+     "move": "a theater-of-the-mind fight that collapsed into five incompatible mental maps of the same room.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0046:theater-of-the-mind#1",
+       "text": "theater of the mind is combat at the speed of imagination: cinematic, fluid, and free of the grid's bookkeeping",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0046:theater-of-the-mind#2",
+       "text": "the fight lives in the shared picture, and rulings keep it honest",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0050",
+   "name": "Boss Fights",
+   "category_id": "xquc06",
+   "category": "Combat & challenge",
+   "subcategory_id": "xqus07",
+   "subcategory": "Combat & fights",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Boss Fights: the big set-piece at the end of the arc, lair actions and all — do you run it, face it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "the boss fight is the campaign's set-piece: phases, lairs, and a villain built to be remembered; running one is stagecraft, playing in one is the test everything before it was rehearsal for — both flanks love the spectacle",
+     "statistic": "No reliable statistic found.",
+     "move": "a boss fight so scripted its phases felt like cutscenes the party was allowed to watch.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0050:self#1",
+       "text": "the boss fight is the campaign's set-piece: phases, lairs, and a villain built to be remembered",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0050:self#2",
+       "text": "running one is stagecraft, playing in one is the test everything before it was rehearsal for — both flanks love the spectacle",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0077",
+   "name": "Challenge Style",
+   "category_id": "xquc06",
+   "category": "Combat & challenge",
+   "subcategory_id": "xqus07",
+   "subcategory": "Combat & fights",
+   "widget": "xy-switchbox",
+   "type": null,
+   "question": "Are traps and mysteries solved by players asking smart questions, or by rolling investigation bonuses?",
+   "blocks": [
+    {
+     "key": "character-sheet-rolls",
+     "label": "Character Sheet Rolls",
+     "research_text": "character-sheet rolls are the fairness of embodiment: the scholarly character should find the clue the player would miss, because we are playing people who are not us; rolling for it lets everyone play beyond their own skills",
+     "statistic": "No reliable statistic found.",
+     "move": "an investigation-by-roll session where the dice, not the players, had all the ideas.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0077:character-sheet-rolls#1",
+       "text": "character-sheet rolls are the fairness of embodiment: the scholarly character should find the clue the player would miss, because we are playing people who are not us",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0077:character-sheet-rolls#2",
+       "text": "rolling for it lets everyone play beyond their own skills",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "player-skill-ingenuity",
+     "label": "Player Skill & Ingenuity",
+     "research_text": "player skill makes the *player* the hero of the puzzle: prodding flagstones and interviewing the duke engage real cleverness, and a solution earned by wit is remembered for years; the sheet should not play the game for you",
+     "statistic": "No reliable statistic found.",
+     "move": "a player-skill table where the one quick-minded player solved every trap while the rest watched.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0077:player-skill-ingenuity#1",
+       "text": "player skill makes the *player* the hero of the puzzle: prodding flagstones and interviewing the duke engage real cleverness, and a solution earned by wit is remembered for years",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0077:player-skill-ingenuity#2",
+       "text": "the sheet should not play the game for you",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0083",
+   "name": "Combat share of the session",
+   "category_id": "xquc06",
+   "category": "Combat & challenge",
+   "subcategory_id": "xqus07",
+   "subcategory": "Combat & fights",
+   "widget": "trilinear-line",
+   "type": null,
+   "question": "How much of a session should be fighting — most of it, a balance, or barely any?",
+   "blocks": [
+    {
+     "key": "balanced",
+     "label": "Balanced",
+     "research_text": "balanced sessions are the hobby's centre of gravity: a fight, a discovery, and a conversation walk into every evening; the balance is not blandness, it is variety as a design principle",
+     "statistic": "The balanced session is the statistical centre: in Sly Flourish's 2016 survey of 6,600 DMs, the modal session gave combat encounters about 30 minutes (26% of sessions) and exploration and roleplay about 15–30 minutes (25% and 23%) — derived from the published time distributions, not a direct question.",
+     "move": "a balanced campaign so evenly spread that no single element ever got a whole evening to shine.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0083:balanced#1",
+       "text": "balanced sessions are the hobby's centre of gravity: a fight, a discovery, and a conversation walk into every evening",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0083:balanced#2",
+       "text": "the balance is not blandness, it is variety as a design principle",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "little-combat",
+     "label": "Little combat",
+     "research_text": "little combat makes the rare fight *mean* something: when swords come out twice a campaign, everyone at the table sits up; story-first tables prize the weight rarity buys",
+     "statistic": "In Sly Flourish's 2016 survey of 6,600 DMs, 21% of sessions gave combat encounters five minutes or none at all (9% none, 12% five minutes) — the little-combat end of the table.",
+     "move": "a little-combat campaign whose two fights, when they came, were anticlimaxes the system could not carry.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0083:little-combat#1",
+       "text": "little combat makes the rare fight *mean* something: when swords come out twice a campaign, everyone at the table sits up",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0083:little-combat#2",
+       "text": "story-first tables prize the weight rarity buys",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "mostly-combat",
+     "label": "Mostly combat",
+     "research_text": "mostly combat is the wargame's honest heir: the fight is the session's substance and the story is how you get to the next one; tactical tables know exactly what they love and schedule accordingly",
+     "statistic": "In Sly Flourish's 2016 survey of 6,600 DMs, 29% of sessions gave combat encounters an hour or more (21% one hour, 5% two, 3% more than two) — the combat-mostly end of the table.",
+     "move": "a combat-mostly campaign whose fights, however good, began to repeat by the second month.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0083:mostly-combat#1",
+       "text": "mostly combat is the wargame's honest heir: the fight is the session's substance and the story is how you get to the next one",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0083:mostly-combat#2",
+       "text": "tactical tables know exactly what they love and schedule accordingly",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0051",
+   "name": "Dungeon Delving",
+   "category_id": "xquc06",
+   "category": "Combat & challenge",
+   "subcategory_id": "xqus08",
+   "subcategory": "Dungeons & hazards",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Dungeon Delving: torches, ten-foot poles, and what's behind the next door — do you run it, delve it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "the dungeon is the hobby's founding architecture: a mapped underworld where procedure, torchlight, and greed meet; running one is designing a machine for adventure, playing in one is the purest exploration the hobby offers",
+     "statistic": "The dungeon-delving Starter Set adventure Lost Mine of Phandelver is the most-played adventure of D&D 5e (Sly Flourish, 2018); Bloomberg reported the Starter Set sold 126,000 units in North America in 2014 and 306,000 in 2018 — figures as quoted on the Reading D&D Aloud podcast (2025), so the sales numbers are second-hand.",
+     "move": "a dungeon so procedural its rooms blurred into a spreadsheet with torches.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0051:self#1",
+       "text": "the dungeon is the hobby's founding architecture: a mapped underworld where procedure, torchlight, and greed meet",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0051:self#2",
+       "text": "running one is designing a machine for adventure, playing in one is the purest exploration the hobby offers",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0049",
+   "name": "Traps",
+   "category_id": "xquc06",
+   "category": "Combat & challenge",
+   "subcategory_id": "xqus08",
+   "subcategory": "Dungeons & hazards",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Traps: the click underfoot that stops the whole table breathing — do you set them, outwit them, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "traps are the dungeon's sentences: they punish the hasty, reward the methodical, and make a corridor into a scene; a well-set trap is a puzzle, a warning, and a story about whoever built this place",
+     "statistic": "No reliable statistic found.",
+     "move": "a trap whose only lesson was that the party should have said a different magic sentence.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0049:self#1",
+       "text": "traps are the dungeon's sentences: they punish the hasty, reward the methodical, and make a corridor into a scene",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0049:self#2",
+       "text": "a well-set trap is a puzzle, a warning, and a story about whoever built this place",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0048",
+   "name": "Puzzles & Riddles",
+   "category_id": "xquc06",
+   "category": "Combat & challenge",
+   "subcategory_id": "xqus08",
+   "subcategory": "Dungeons & hazards",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Puzzles & Riddles: the door that opens for the clever, not the strong — do you write them, solve them, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "puzzles test the table itself: a riddle solved by a player's midnight insight is a story retold for decades; the oldest practice in the hobby survives because thinking together, out loud, is joy",
+     "statistic": "No reliable statistic found.",
+     "move": "a puzzle that stopped a campaign dead for two sessions while its one intended insight went unguessed.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0048:self#1",
+       "text": "puzzles test the table itself: a riddle solved by a player's midnight insight is a story retold for decades",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0048:self#2",
+       "text": "the oldest practice in the hobby survives because thinking together, out loud, is joy",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0052",
+   "name": "Hexcrawl Exploration",
+   "category_id": "xquc06",
+   "category": "Combat & challenge",
+   "subcategory_id": "xqus09",
+   "subcategory": "Exploration & intrigue",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Hexcrawl Exploration: the map filling in hex by hex, wilderness as the adventure — do you run it, roam it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "the hexcrawl makes travel the game: supplies, weather, and a map that fills in hex by hex; exploration as procedure gives discovery a texture no fast-travel montage can match",
+     "statistic": "No reliable statistic found.",
+     "move": "a hexcrawl whose empty hexes outnumbered its wonders four to one.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0052:self#1",
+       "text": "the hexcrawl makes travel the game: supplies, weather, and a map that fills in hex by hex",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0052:self#2",
+       "text": "exploration as procedure gives discovery a texture no fast-travel montage can match",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0053",
+   "name": "Political Intrigue",
+   "category_id": "xquc06",
+   "category": "Combat & challenge",
+   "subcategory_id": "xqus09",
+   "subcategory": "Exploration & intrigue",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Political Intrigue: courts, factions, and knives made of words — do you run it, scheme in it, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "intrigue is combat for the socially brave: factions, secrets, and words that cannot be unsaid; courts and councils give charisma-based characters their dungeon, and the knives are all metaphorical until they are not",
+     "statistic": "No reliable statistic found.",
+     "move": "an intrigue campaign whose web of secrets grew past what any player, including its author, could track.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0053:self#1",
+       "text": "intrigue is combat for the socially brave: factions, secrets, and words that cannot be unsaid",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0053:self#2",
+       "text": "courts and councils give charisma-based characters their dungeon, and the knives are all metaphorical until they are not",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0054",
+   "name": "Heists",
+   "category_id": "xquc06",
+   "category": "Combat & challenge",
+   "subcategory_id": "xqus09",
+   "subcategory": "Exploration & intrigue",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Heists: the plan, the crew, the moment it all goes wrong — do you run it, pull it off, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "the heist is the perfect session shape: a plan the players make, a score worth taking, and the glorious moment it all goes wrong; caper structure gives every character a job and every job a complication",
+     "statistic": "No reliable statistic found.",
+     "move": "a heist whose planning phase consumed the session, the backup plan, and the evening's goodwill.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0054:self#1",
+       "text": "the heist is the perfect session shape: a plan the players make, a score worth taking, and the glorious moment it all goes wrong",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0054:self#2",
+       "text": "caper structure gives every character a job and every job a complication",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0055",
+   "name": "Session zero",
+   "category_id": "xquc07",
+   "category": "The table itself",
+   "subcategory_id": "xqus10",
+   "subcategory": "Table norms & safety",
+   "widget": null,
+   "type": "single",
+   "question": "The session before the first session: tone, expectations, and boundaries agreed before a single die rolls. The table's negotiation ritual.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "session zero is the table's constitution: tone, boundaries, and expectations agreed before they are needed; the skin's own framing is right — the splits over dice, death, and tone are cheaper found here than after the first fight",
+     "statistic": "No reliable statistic found.",
+     "move": "a session zero so thorough it became the campaign's most memorable session, which is its own kind of warning.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0055:self#1",
+       "text": "session zero is the table's constitution: tone, boundaries, and expectations agreed before they are needed",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0055:self#2",
+       "text": "the skin's own framing is right — the splits over dice, death, and tone are cheaper found here than after the first fight",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0056",
+   "name": "Safety tools — lines & veils",
+   "category_id": "xquc07",
+   "category": "The table itself",
+   "subcategory_id": "xqus10",
+   "subcategory": "Table norms & safety",
+   "widget": null,
+   "type": "single",
+   "question": "Lines (never in the game) and veils (fade to black), agreed in advance — this hobby's own consent layer, invented at tables like yours.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "lines and veils are consent made practical: agreed in advance, usable in the moment without a speech; they let tables play closer to difficult material, safely, because the exits are marked — the hobby invented this layer itself, at tables, and it works",
+     "statistic": "No reliable statistic found.",
+     "move": "a table whose safety tools existed on paper and were quietly mocked whenever anyone reached for one.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0056:self#1",
+       "text": "lines and veils are consent made practical: agreed in advance, usable in the moment without a speech",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0056:self#2",
+       "text": "they let tables play closer to difficult material, safely, because the exits are marked — the hobby invented this layer itself, at tables, and it works",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0063",
+   "name": "Phones at the table",
+   "category_id": "xquc07",
+   "category": "The table itself",
+   "subcategory_id": "xqus10",
+   "subcategory": "Table norms & safety",
+   "widget": "xy-switchbox",
+   "type": null,
+   "question": "Phones at the table: the glowing rectangle in the dungeon — tool, lifeline, or immersion's natural predator?",
+   "blocks": [
+    {
+     "key": "immersion-predator",
+     "label": "Immersion's natural predator",
+     "research_text": "the phone is immersion's natural predator — a glowing rectangle that pulls attention out of the dungeon and into the feed; tables that ban phones do it because the shared fiction is fragile, and one person's scroll breaks the spell for everyone at the table.",
+     "statistic": "No reliable statistic found.",
+     "move": "a phone-free table where the ban felt like a rule imposed on adults, and the resentment cost more than the scrolling ever did.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0063:immersion-predator#1",
+       "text": "the phone is immersion's natural predator — a glowing rectangle that pulls attention out of the dungeon and into the feed",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0063:immersion-predator#2",
+       "text": "tables that ban phones do it because the shared fiction is fragile, and one person's scroll breaks the spell for everyone at the table.",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "tool-lifeline",
+     "label": "Tool & lifeline",
+     "research_text": "the phone is a tool the hobby already uses — character sheets, dice rollers, quick rule lookups, a lifeline to the group chat between sessions; tables that welcome phones gain speed and convenience, and the demonization is generational habit, not a real cost.",
+     "statistic": "No reliable statistic found.",
+     "move": "a phone-welcome table that lost a climactic reveal to a group chat about lunch.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0063:tool-lifeline#1",
+       "text": "the phone is a tool the hobby already uses — character sheets, dice rollers, quick rule lookups, a lifeline to the group chat between sessions",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0063:tool-lifeline#2",
+       "text": "tables that welcome phones gain speed and convenience",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0063:tool-lifeline#3",
+       "text": "the demonization is generational habit, not a real cost.",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0075",
+   "name": "Metagaming & Table Talk",
+   "category_id": "xquc07",
+   "category": "The table itself",
+   "subcategory_id": "xqus10",
+   "subcategory": "Table norms & safety",
+   "widget": "xy-switchbox",
+   "type": null,
+   "question": "Should players separate character knowledge strictly from player knowledge, or conspire openly for dramatic effect?",
+   "blocks": [
+    {
+     "key": "open-writers-room-collaboration",
+     "label": "Open Writers'-Room Collaboration",
+     "research_text": "the writers' room is collaboration at full strength: dramatic irony shared openly lets every player aim their character at the best story, not just their own survival; the table conspires, kindly, against its characters",
+     "statistic": "No reliable statistic found.",
+     "move": "a writers'-room table whose openness dissolved a mystery the GM had spent a season building.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0075:open-writers-room-collaboration#1",
+       "text": "the writers' room is collaboration at full strength: dramatic irony shared openly lets every player aim their character at the best story, not just their own survival",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0075:open-writers-room-collaboration#2",
+       "text": "the table conspires, kindly, against its characters",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "strict-in-character-fog",
+     "label": "Strict In-Character Fog",
+     "research_text": "strict fog is immersion's discipline: playing only what your character knows manufactures real suspense and real discovery; the fog is what makes information a treasure inside the fiction",
+     "statistic": "No reliable statistic found.",
+     "move": "a strict-fog table whose players began keeping secrets from each other off-table too.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0075:strict-in-character-fog#1",
+       "text": "strict fog is immersion's discipline: playing only what your character knows manufactures real suspense and real discovery",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0075:strict-in-character-fog#2",
+       "text": "the fog is what makes information a treasure inside the fiction",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0057",
+   "name": "Hosting & snacks",
+   "category_id": "xquc07",
+   "category": "The table itself",
+   "subcategory_id": "xqus11",
+   "subcategory": "Logistics & hosting",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Hosting & snacks: your table, your dice tower, your legendary snack spread — are you the host, the grateful guest, or both?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "hosting is the table's hidden labour and its hospitality: a room, a meal, and a host who makes five people welcome weekly; being hosted well is its own pleasure — and noticing the labour is the guest's part of the practice",
+     "statistic": "No reliable statistic found.",
+     "move": "a hosting arrangement whose invisible labour, once finally noticed, turned out to have been resented for a year.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0057:self#1",
+       "text": "hosting is the table's hidden labour and its hospitality: a room, a meal, and a host who makes five people welcome weekly",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0057:self#2",
+       "text": "being hosted well is its own pleasure — and noticing the labour is the guest's part of the practice",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0058",
+   "name": "Weekly game night",
+   "category_id": "xquc07",
+   "category": "The table itself",
+   "subcategory_id": "xqus11",
+   "subcategory": "Logistics & hosting",
+   "widget": null,
+   "type": "single",
+   "question": "Weekly game night: same day, same table, same beautiful obligation — the campaign's heartbeat.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "the weekly night is the campaign's heartbeat: a fixed rhythm that survives busy lives because it asks no weekly negotiation; regularity compounds — worlds deepen when the table meets like a standing appointment with wonder",
+     "statistic": "In Sly Flourish's 2016 survey of 6,600 DMs, 43% played weekly — the most common cadence (26% twice monthly, 13% monthly); measured session records put the average gap between sessions at 11.0 days (Archivist, 2026).",
+     "move": "a weekly game whose fixed night became an obligation its players feared to break more than they enjoyed keeping.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0058:self#1",
+       "text": "the weekly night is the campaign's heartbeat: a fixed rhythm that survives busy lives because it asks no weekly negotiation",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0058:self#2",
+       "text": "regularity compounds — worlds deepen when the table meets like a standing appointment with wonder",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0065",
+   "name": "Scheduling the game",
+   "category_id": "xquc07",
+   "category": "The table itself",
+   "subcategory_id": "xqus11",
+   "subcategory": "Logistics & hosting",
+   "widget": null,
+   "type": "single",
+   "question": "The true final boss of every campaign: five adults, one calendar.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "scheduling is unglamorous and decisive: the person who herds five calendars is doing the hobby's most consequential work; affinity for solving it — polls, reminders, ruthless kindness about the date — is affinity for games actually happening",
+     "statistic": "In a community poll by The DM Lair (about 1,700 respondents), 73% said scheduling was the reason their game ended; Sly Flourish's 2022 YouTube poll of 2,600 players and DMs likewise found scheduling the number-one reason campaigns never reach a satisfying conclusion.",
+     "move": "a scheduling regime so optimized it optimized the spontaneity, and then the group, away.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0065:self#1",
+       "text": "scheduling is unglamorous and decisive: the person who herds five calendars is doing the hobby's most consequential work",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0065:self#2",
+       "text": "affinity for solving it — polls, reminders, ruthless kindness about the date — is affinity for games actually happening",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0064",
+   "name": "Teaching new players",
+   "category_id": "xquc07",
+   "category": "The table itself",
+   "subcategory_id": "xqus11",
+   "subcategory": "Logistics & hosting",
+   "widget": null,
+   "type": "give_receive",
+   "question": "Teaching new players: handing someone their first character sheet — the hobby reproducing itself, one 'wait, which die?' at a time.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "teaching is how the hobby reproduces: every veteran was once the newcomer someone patiently explained advantage to; tables that love teaching stay young, and the hobby's growth is measured in explained dice",
+     "statistic": "No survey measures teaching directly. The nearest measure is the hobby's intake: D&D Beyond passed 19 million registered users in 2024, and Wizards of the Coast counted more than 85 million D&D fans worldwide (September 2024) — every one of those players was taught by someone.",
+     "move": "a teaching table whose veterans' patience curdled into a hierarchy the newcomers could feel.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0064:self#1",
+       "text": "teaching is how the hobby reproduces: every veteran was once the newcomer someone patiently explained advantage to",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0064:self#2",
+       "text": "tables that love teaching stay young",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0064:self#3",
+       "text": "the hobby's growth is measured in explained dice",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0079",
+   "name": "Spotlight & Party Cohesion",
+   "category_id": "xquc07",
+   "category": "The table itself",
+   "subcategory_id": "xqus11",
+   "subcategory": "Logistics & hosting",
+   "widget": "xy-switchbox",
+   "type": null,
+   "question": "Should player characters always pull in the same direction, or pursue hidden agendas and dramatic conflict?",
+   "blocks": [
+    {
+     "key": "inter-party-friction-secrets",
+     "label": "Inter-Party Friction & Secrets",
+     "research_text": "friction and secrets are drama's fuel: divergent loyalties, honestly played between aligned players, produce the scenes tables retell for years; the axis is real because the risk is real — it works exactly when the players, unlike the characters, are on the same side",
+     "statistic": "No reliable statistic found.",
+     "move": "a secrets-heavy party whose friction escaped the fiction and lodged between the players.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0079:inter-party-friction-secrets#1",
+       "text": "friction and secrets are drama's fuel: divergent loyalties, honestly played between aligned players, produce the scenes tables retell for years",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0079:inter-party-friction-secrets#2",
+       "text": "the axis is real because the risk is real — it works exactly when the players, unlike the characters, are on the same side",
+       "source": "research"
+      }
+     ]
+    },
+    {
+     "key": "unified-cooperative-party",
+     "label": "Unified Cooperative Party",
+     "research_text": "a unified party is momentum: characters who pull together let the campaign spend its hours on the world instead of on itself; trust inside the fiction is what long campaigns are built from",
+     "statistic": "No reliable statistic found.",
+     "move": "a unified party so harmonious it had no internal story left to tell.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0079:unified-cooperative-party#1",
+       "text": "a unified party is momentum: characters who pull together let the campaign spend its hours on the world instead of on itself",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0079:unified-cooperative-party#2",
+       "text": "trust inside the fiction is what long campaigns are built from",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0059",
+   "name": "Playing on a VTT",
+   "category_id": "xquc07",
+   "category": "The table itself",
+   "subcategory_id": "xqus12",
+   "subcategory": "Play aids & atmosphere",
+   "widget": null,
+   "type": "single",
+   "question": "Playing on a VTT: the table is a browser tab — tokens, fog of war, and friends in four time zones.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "the VTT saved the dispersed table: friends across three time zones still play weekly, with maps, tokens, and automation no kitchen table matches; online play is not the hobby's fallback, it is its second home",
+     "statistic": "Roll20 passed 10 million users in early 2022, doubling from 5 million in March 2020, and Wizards of the Coast reported virtual play rose 86% in 2020 (Roll20/Dicebreaker, 2022; Wizards of the Coast, 2020).",
+     "move": "a VTT campaign whose automation quietly played more of the game than its players did.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0059:self#1",
+       "text": "the VTT saved the dispersed table: friends across three time zones still play weekly, with maps, tokens, and automation no kitchen table matches",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0059:self#2",
+       "text": "online play is not the hobby's fallback, it is its second home",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0060",
+   "name": "Miniatures & terrain",
+   "category_id": "xquc07",
+   "category": "The table itself",
+   "subcategory_id": "xqus12",
+   "subcategory": "Play aids & atmosphere",
+   "widget": null,
+   "type": "single",
+   "question": "Miniatures & terrain: the painted horde and the foam mountain — the game you can walk around.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "miniatures make the fiction tangible: a painted figure *is* your character in a way a token never is, and terrain turns a fight into a place; the craft wing of the hobby is play before the session even starts",
+     "statistic": "The miniatures segment of the hobby market reached $545 million in 2024 (ICv2, as reported in the 2026 Board Game Cafe Growth Report) — the craft wing of the hobby is a half-billion-dollar market.",
+     "move": "a terrain collection so magnificent its owner could no longer bring himself to play anywhere else.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0060:self#1",
+       "text": "miniatures make the fiction tangible: a painted figure *is* your character in a way a token never is",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0060:self#2",
+       "text": "terrain turns a fight into a place",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0060:self#3",
+       "text": "the craft wing of the hobby is play before the session even starts",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0061",
+   "name": "Maps & handouts",
+   "category_id": "xquc07",
+   "category": "The table itself",
+   "subcategory_id": "xqus12",
+   "subcategory": "Play aids & atmosphere",
+   "widget": null,
+   "type": "single",
+   "question": "Maps & handouts: the tea-stained letter, the drawn dungeon — props that make the fiction touchable.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "maps and handouts are props with evidentiary force: the letter you can hold, the portrait you can study — physical artefacts anchor the shared imagination, and a good handout is a session's souvenir and its clue in one",
+     "statistic": "In Sly Flourish's 2016 survey of 6,600 DMs, 55% spent time on props and handouts for a session (20% five minutes, 15% fifteen, 11% thirty, 6% an hour), while 45% spent none.",
+     "move": "a handout so dense it required its own session to read.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0061:self#1",
+       "text": "maps and handouts are props with evidentiary force: the letter you can hold, the portrait you can study — physical artefacts anchor the shared imagination",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0061:self#2",
+       "text": "a good handout is a session's souvenir and its clue in one",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0062",
+   "name": "Music & ambience",
+   "category_id": "xquc07",
+   "category": "The table itself",
+   "subcategory_id": "xqus12",
+   "subcategory": "Play aids & atmosphere",
+   "widget": null,
+   "type": "single",
+   "question": "Music & ambience: the playlist under the session — tavern loops, battle drums, and the track that now means that one boss fight.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "music is the cheapest immersion there is: the right playlist turns a kitchen table into a tavern in four bars; ambience is the GM's invisible set design, and tables that curate it feel the difference in their first minute",
+     "statistic": "No reliable statistic found.",
+     "move": "an ambience setup whose boss-fight track looped so noticeably it became the session's running joke.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0062:self#1",
+       "text": "music is the cheapest immersion there is: the right playlist turns a kitchen table into a tavern in four bars",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0062:self#2",
+       "text": "ambience is the GM's invisible set design, and tables that curate it feel the difference in their first minute",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0066",
+   "name": "Actual-play podcasts",
+   "category_id": "xquc08",
+   "category": "Formats & fandom",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Actual-play podcasts: other people's campaigns in your ears — entertainment, education, or a standard no home table can meet?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "actual-play podcasts are the hobby's broadcast wing: they teach the game by showing it, recruit players by the thousand, and turned table culture into a shared canon; listening to a great table is its own evening's entertainment",
+     "statistic": "The Adventure Zone passed 200 million all-time downloads and drew over 6 million monthly downloads as of 2021 (Maximum Fun / Wikipedia, Actual play) — and by 2021 there were already hundreds of actual-play podcasts.",
+     "move": "a beloved actual-play whose professional polish quietly made a home table feel inadequate by comparison.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0066:self#1",
+       "text": "actual-play podcasts are the hobby's broadcast wing: they teach the game by showing it, recruit players by the thousand, and turned table culture into a shared canon",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0066:self#2",
+       "text": "listening to a great table is its own evening's entertainment",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0067",
+   "name": "Watching streams",
+   "category_id": "xquc08",
+   "category": "Formats & fandom",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Watching streams: live tables, chat scrolling — the spectator sport the hobby grew while nobody was looking.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "watching streams is the hobby live: chat, chaos, and a table performing for an audience that is also a community; the biggest streams are events, and their tables set styles the whole hobby borrows",
+     "statistic": "Critical Role's Legend of Vox Machina Kickstarter raised $11.3 million in 2019, the hobby's clearest measure of actual-play's scale (Kickstarter, 2019).",
+     "move": "a flagship stream whose chat culture finally outweighed the show itself.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0067:self#1",
+       "text": "watching streams is the hobby live: chat, chaos, and a table performing for an audience that is also a community",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0067:self#2",
+       "text": "the biggest streams are events, and their tables set styles the whole hobby borrows",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0068",
+   "name": "Session write-ups",
+   "category_id": "xquc08",
+   "category": "Formats & fandom",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Session write-ups: the campaign retold in prose after the fact — who writes them, who reads them, who embellishes?",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "write-ups are the campaign's afterlife: the session becomes a story others can read, and the table becomes its own historian; the written record is also how absent players, and future nostalgia, are served",
+     "statistic": "No reliable statistic found.",
+     "move": "a write-up practice so thorough it became a second, unpaid campaign for its author.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0068:self#1",
+       "text": "write-ups are the campaign's afterlife: the session becomes a story others can read, and the table becomes its own historian",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0068:self#2",
+       "text": "the written record is also how absent players, and future nostalgia, are served",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0069",
+   "name": "Campaign journals & wikis",
+   "category_id": "xquc08",
+   "category": "Formats & fandom",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Campaign journals & wikis: the lore archive the group builds together — canon, contradictions and all.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "the campaign wiki is long memory made useful: names, debts, and prophecies a two-year campaign cannot hold in five heads; the Lore Keeper's archive is infrastructure, and infrastructure is a form of love",
+     "statistic": "No reliable statistic found.",
+     "move": "a wiki so complete that consulting it mid-session became the session.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0069:self#1",
+       "text": "the campaign wiki is long memory made useful: names, debts, and prophecies a two-year campaign cannot hold in five heads",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0069:self#2",
+       "text": "the Lore Keeper's archive is infrastructure, and infrastructure is a form of love",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0070",
+   "name": "Publishing your own adventures",
+   "category_id": "xquc08",
+   "category": "Formats & fandom",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Publishing your own adventures: your dungeon, typeset for strangers — the hobby's door from player to author.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "publishing is the hobby's authorship dream: your dungeon, in print, at strangers' tables; the ladder from handout to sold module is how the hobby's professional literature has always been recruited",
+     "statistic": "In 2024, $220 million was pledged to successful tabletop game campaigns on Kickstarter across 5,314 funded projects at an 80% success rate — the highest in Kickstarter's 15-year history (Kickstarter, 2024); the year's top tabletop project, Brandon Sanderson's Cosmere RPG, raised $15.1 million from 55,106 backers. The $220 million covers tabletop games broadly, not RPGs alone.",
+     "move": "a published adventure whose reviews taught its author what their home table had been too kind to say.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0070:self#1",
+       "text": "publishing is the hobby's authorship dream: your dungeon, in print, at strangers' tables",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0070:self#2",
+       "text": "the ladder from handout to sold module is how the hobby's professional literature has always been recruited",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xqu0071",
+   "name": "Dice & book collecting",
+   "category_id": "xquc08",
+   "category": "Formats & fandom",
+   "subcategory_id": null,
+   "subcategory": null,
+   "widget": null,
+   "type": "single",
+   "question": "Dice & book collecting: the hoard — goblin math rocks, shelves of systems you swear you will run someday.",
+   "blocks": [
+    {
+     "key": "self",
+     "label": "self",
+     "research_text": "collecting is the hobby at rest: dice with heft, shelves with spines — the collection is a museum of tables past and a promise of tables future; the shelf is part of the pleasure, and pretending otherwise fools nobody",
+     "statistic": "No reliable statistic found.",
+     "move": "a collection that crossed, unnoticed, from promise into storage.",
+     "existing_reasons": [
+      {
+       "id": "R:xqu0071:self#1",
+       "text": "collecting is the hobby at rest: dice with heft, shelves with spines — the collection is a museum of tables past and a promise of tables future",
+       "source": "research"
+      },
+      {
+       "id": "R:xqu0071:self#2",
+       "text": "the shelf is part of the pleasure, and pretending otherwise fools nobody",
+       "source": "research"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "topics": 82,
+  "reason_blocks": 115,
+  "existing_reasons": 234,
+  "reasons_per_block": {
+   "1": 3,
+   "2": 105,
+   "3": 7
+  },
+  "blocks_missing_research": []
+ }
+}
