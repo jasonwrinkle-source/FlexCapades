@@ -1096,23 +1096,38 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
   // changes afterwards, it stops riding instead of going stale.
   var sendToStewardBtn = document.getElementById("scribeSendToStewardBtn");
   var illustrationPasteEl = document.getElementById("scribeIllustrationPaste");
+  // Paste-back predicted ratings (owner ruling 2026-12-09 for the
+  // talk about the map; owner order 2026-12-11 extending the same
+  // loop to a personal discussion Scribe, mirroring Scene Setter):
+  // the AI's reply may carry a predicted-ratings block. Parse it
+  // and offer a Go to Hot List button — confirming happens on
+  // deck, not in the dialog, and nothing is recorded until each
+  // suggestion is confirmed there. Zero-profile: predictions file
+  // under the persistent "You" profile. Personal: they file under
+  // the cast profile(s) the prompt named. Used for both the
+  // paste-back box and an in-app (BYOK) generation, so either way
+  // the reply lands in the same place.
+  function sxScribeHandleRatingText(text) {
+    var SX = window.SX || {};
+    if (typeof SX.sxHandleRatingPaste !== "function") return;
+    var container = document.getElementById("scribeRatingSuggestions");
+    var statusEl = document.getElementById("scribeRatingStatus");
+    if (typeof SX.sxZeroProfileActive === "function" && SX.sxZeroProfileActive()) {
+      var ctx = SX.sxMapTalkContext;
+      SX.sxHandleRatingPaste(text, ctx ? ctx.topicIds : [], container, statusEl);
+      return;
+    }
+    var personal = SX.sxScribeRatingPasteContext;
+    if (personal && personal.topicIds && personal.participants && personal.participants.length) {
+      SX.sxHandleRatingPaste(text, personal.topicIds, container, statusEl, { participants: personal.participants });
+    }
+  }
   if (illustrationPasteEl) {
     illustrationPasteEl.addEventListener("input", function() {
       if (typeof window.__sxSetScribeIllustration === "function") {
         window.__sxSetScribeIllustration(illustrationPasteEl.value, true);
       }
-      // Rating driver (owner ruling 2026-12-09): the same paste may
-      // carry the AI's predicted-ratings block. During a talk about
-      // the map, parse it and offer a Go to Hot List button
-      // (confirming happens on deck, not in the dialog); a
-      // personal Scribe keeps the illustration behavior only.
-      var SX = window.SX || {};
-      if (typeof SX.sxHandleRatingPaste !== "function") return;
-      if (typeof SX.sxZeroProfileActive !== "function" || !SX.sxZeroProfileActive()) return;
-      var ctx = SX.sxMapTalkContext;
-      var container = document.getElementById("scribeRatingSuggestions");
-      var statusEl = document.getElementById("scribeRatingStatus");
-      SX.sxHandleRatingPaste(illustrationPasteEl.value, ctx ? ctx.topicIds : [], container, statusEl);
+      sxScribeHandleRatingText(illustrationPasteEl.value);
     });
   }
   if (sendToStewardBtn) {
@@ -1328,6 +1343,12 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
           storyText.value = totalText;
           storyText.scrollTop = storyText.scrollHeight;
         }
+
+        // In-app generation carries the same predicted-ratings
+        // block the paste-back box parses — land it the same way,
+        // so generating here and pasting from another AI are one
+        // loop. Suggestions only; confirming happens on deck.
+        if (isDisc) sxScribeHandleRatingText(totalText);
 
         var finalElapsedSec = stopwatch.stop();
         var wordCount = (totalText.trim().match(/\S+/g) || []).length;
