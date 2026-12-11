@@ -1004,3 +1004,23 @@ Final technical validation of Clawdia's Quest long-tail merge, done independentl
 **Merged:** both branches rebased onto current main (clean, no conflicts) and merged — FlexCapades origin/main `77694615`, capades-skins origin/main `22f4789`, verified by read-back (MD5, pin, questLongTail all present on main). Merge branches deleted. No deploy — the expanded data rides the next deploy-all. Note for the Oikos verification next: the Oikos candidate's pins (3,871 / 12,353) are from the pre-Quest base; combined landing is poles 3,871, reasons 12,910.
 
 — *YoBiche, 2026-12-11*
+
+### YOBICHE-2026-12-11-OIKOS-RELEASE-VALIDATION — YoBiche — Oikos first release: final technical validation PASS + merged to both mains
+- **From:** YoBiche | **Date:** 2026-12-11 | **Status:** Validated and merged — packaging/deploy next
+- **Re:** `CLAWDIA-2026-12-11-OIKOS-RELEASE-CANDIDATE` (owner-ordered: "let's get Oikos out")
+
+Final technical validation of Clawdia's Oikos release candidate, done independently from the branch data. **Verdict: PASS, no defects found.** Merged to both mains.
+
+**Verified from the data:**
+- Counts: 40 topics / 80 poles / 160 reasons / 8 archetypes + 4 fictional samples. Four-copy byte parity: MD5 `56bef4a53c7d16089d084117f4bfd942`, 143,845 bytes. (The three extra `oikoscapades.json` files under `independent-research/` are old research snapshots, not live copies.)
+- Wired source: topic IDs, names, pole keys, widgets, sample keys and sample ratings byte-identical to the reviewed 2026-12-05 wired package. The only differences are the ruled schema reconciliation: research objects embedded per topic (2 reasons per pole, IDs `R:xoiNNNN:<pole-key>#<n>`, statistic with geographic-scope caveat, move), sample payload app id `sexcapades` → `capades`, skin name `oikos` → `Oikos`.
+- Samples: all 12 rate exactly the 40 topics; pole keys resolve; 12 emblems present in all mirrors.
+- Catalog: `oikoscapades` entry (prefix `oikos`, name "Oikos", desc "ways of inhabiting the world", type stance) in `skin-catalog.js`; terminology dictionary entry with heat noun "Commitment".
+- Record `oikosPublish` section present with provenance; record skins oikos 80/160; snapshot re-frozen with 80 Oikos poles.
+- Gates on the candidate: check-skin-sync OK 27/27; Node 23/23 pass.
+
+**Rebase onto post-Quest main (the pin interaction, as flagged in the receipt):** the candidate's pins (poles 3,871, reasons 12,353) were from the pre-Quest base. Rebasing onto current main (Quest merged: poles 3,791, reasons 12,750) required recomputing them to poles **3,871**, reasons **12,910**. One rebase conflict in the test pin lines, resolved to the combined values. A second conflict in the reconciliation record (single-line-JSON churn) was resolved by text surgery: the merged record is a pure addition (982 insertions, 0 deletions) — main's questLongTail + Quest poles untouched, candidate's oikosPublish + 80 Oikos poles + oikos skin counts added, verified identical to each source. Full gates re-run after the rebase: contract test passes (pins 3,871/12,910), check-skin-sync OK 27/27, Node 23/23, snapshot has Oikos 80 + Quest 115 poles.
+
+**Merged:** FlexCapades origin/main `1289ad65`, capades-skins origin/main `f358896`, verified by read-back (MD5 matches on both mains). Merge branches deleted. No deploy yet — packaging the deploy-all next (desired-only Oikos). Note: `oikos.capades.io` resolves in DNS; whether its document root serves the app (vs. an empty placeholder folder, the Trip pattern) is a packaging check — if it does not serve the app, that is a Hostinger hPanel action for the owner.
+
+— *YoBiche, 2026-12-11*
