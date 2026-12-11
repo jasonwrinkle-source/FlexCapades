@@ -62,6 +62,39 @@
         function sxSetterIsModeration() {
             return !!(window.SX.SX_SETTER && "moderation" === window.SX.SX_SETTER.genre);
         }
+        // An archetype or sample voice (2026-12-11 fix): a profile
+        // imported from the skin's samples catalog, or a catalog key
+        // itself. Detected the way the codebase already detects
+        // samples — the loaded-sample flag (set on import when the
+        // payload carries sampleProfile/archetype), a direct hit in
+        // the samples registry, or the loader's Zy catalog-key ->
+        // runtime-id mapping (guarded: Zy is not a pack-scope
+        // local, so it only fires where it happens to be visible).
+        // User profiles match none of these.
+        function sxIsArchetypeOrSampleVoice(e) {
+            try {
+                if (!e) return false;
+                if (typeof sampleProfileFlags !== "undefined" && sampleProfileFlags && sampleProfileFlags[e]) return true;
+                var reg = (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES) || null;
+                if (reg) {
+                    var direct = reg[e];
+                    if (direct && (direct.kind === "archetype" || direct.kind === "sample")) return true;
+                    var zy = null;
+                    try { zy = (typeof Zy !== "undefined") ? Zy : null; } catch (_) { zy = null; }
+                    if (zy) {
+                        var keys = Object.keys(zy);
+                        for (var i = 0; i < keys.length; i++) {
+                            if (zy[keys[i]] === e) {
+                                var entry = reg[keys[i]];
+                                if (entry && (entry.kind === "archetype" || entry.kind === "sample")) return true;
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (_) {}
+            return false;
+        }
         function sxCastNameText(e) {
             // Map Talk adapter (Gap 1, 2026-12-07): an archetype voice
             // is named by its full recorded name — first-word
@@ -71,7 +104,14 @@
             var ref = window.SX && window.SX.sxMapTalkReference;
             if (ref && ref.names && ref.names[e]) return ref.names[e];
             const t = wt[e] || "Participant";
-            return sxFirstWordText(/^profile\s*1$/i.test(t) ? "Jason" : t) || "Participant";
+            const name = /^profile\s*1$/i.test(t) ? "Jason" : t;
+            // Archetype/sample voices (2026-12-11 fix): the same
+            // full-name rule as a map talk, in a personal talk too —
+            // an archetype added as a voice was truncated to its
+            // first word ("The Forever GM" -> "The"). User profiles
+            // keep first-word: their first word is their first name.
+            if (sxIsArchetypeOrSampleVoice(e)) return name || "Participant";
+            return sxFirstWordText(name) || "Participant";
         }
         // Full-name twin of sxCastNameText for the Steward room only:
         // same lookup and the same "profile 1" -> "Jason" special case,

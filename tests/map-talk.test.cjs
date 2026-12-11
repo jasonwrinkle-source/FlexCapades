@@ -235,6 +235,7 @@ const carveCtx = {
     Et: "et", At: { xpo0001: 50 },
     vt: { adam: { xpo0001: 40, xpo0002: -10 }, eve: { xpo0001: -30, xpo0002: 20 } },
     wt: { adam: "Adam", eve: "Eve" },
+    sampleProfileFlags: {},
     Qe: {}, Je: {}, et: {}, at: {}, rt: {}, ot: {},
     sxWidgetConfig: (e) => (e === "xpo0001" || e === "xpo0002")
         ? { keys: ["support", "oppose"], poleKeys: ["support", "oppose"], widget: "stance" }
@@ -252,6 +253,7 @@ vm.createContext(carveCtx);
     [decodeSrc, "sxDecodeTopicStance"],
     [syncSrc, "sxProfileById"],
     [syncSrc, "sxPairByIds"],
+    [scribeSrc, "sxIsArchetypeOrSampleVoice"],
     [scribeSrc, "sxCastNameText"],
     [scribeSrc, "sxCastFullNameText"]
 ].forEach(([src, fn]) => vm.runInContext(extractFunction(src, fn), carveCtx));
@@ -312,6 +314,20 @@ SX.sxMapTalkEnd();
 carveCtx.window.SX.sxMapTalkReference = SX.sxMapTalkReference;
 assert.equal(carveCtx.sxDecodeTopicStance("xpo0001", "pol-democrat").giveKnown, false, "after end, an archetype id decodes nothing (vt has no such profile)");
 assert.equal(carveCtx.sxPairByIds("pol-democrat", "pol-republican", {}), null, "after end, the archetype pair is gone");
+
+// 11b. Personal talk, archetype added as a voice (2026-12-11 fix):
+// with the registry cleared, an archetype voice is named by its FULL
+// recorded name — first-word truncation would collapse it to "The".
+// A user profile still gets its first name.
+carveCtx.sampleProfileFlags["quest-forever-gm"] = true;
+carveCtx.wt["quest-forever-gm"] = "The Forever GM";
+assert.equal(carveCtx.sxCastNameText("quest-forever-gm"), "The Forever GM", "imported archetype voice keeps its full name in a personal talk (flag path)");
+carveCtx.wt["quest-rules-lawyer"] = "The Rules Lawyer";
+carveCtx.window.SEXCAPADES_SAMPLE_PROFILES = { "quest-rules-lawyer": { kind: "archetype", name: "The Rules Lawyer" } };
+assert.equal(carveCtx.sxCastNameText("quest-rules-lawyer"), "The Rules Lawyer", "archetype voice keeps its full name in a personal talk (registry path)");
+carveCtx.wt["jason-user"] = "Jason Mark Wrinkle";
+assert.equal(carveCtx.sxCastNameText("jason-user"), "Jason", "a user profile still renders its first name only");
+assert.equal(carveCtx.sxCastNameText("adam"), "Adam", "single-word user name unchanged");
 
 // ------------------------------------------------- Steward prompt data (05d)
 // The map-talk branch: cast = archetype voices, names = full recorded
