@@ -40621,6 +40621,28 @@ var sxExpandHold = null;
             return sxOpenScribeChoice(t, encounter || {operation:operation, topicIds:null, legacy:true}), !0;
         };
         function sxEnterScribeCast(e) {
+            // Pack gate (2026-12-11): the Scribe panel prep reads
+            // pack functions synchronously (cast names, discussion
+            // genre, counterpoint). Before the lazy Scribe pack
+            // lands those names are load-and-reinvoke stubs that
+            // return Promises, so a first entry against a slow pack
+            // opened a half-prepped panel and the Prompt button
+            // then died silently. Await the pack first — with a
+            // visible loading toast, so the click registers — the
+            // same Option B gate Scene Setter entry already carries.
+            if (window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe") && window.SX.sxLoadScribe) {
+                sxShowStatusToast("Loading Scene Scribe…", { persistent: !0 });
+                window.SX.sxLoadScribe().then(function() {
+                    sxClearStatusToast();
+                    sxEnterScribeCast(e);
+                }).catch(function() {
+                    sxShowStatusToast("Scene Scribe could not be loaded — check your connection and try again.", {
+                        tone: "error",
+                        persistent: !0
+                    });
+                });
+                return;
+            }
             // Zero profiles (owner ruling 2026-12-09): Scribe opens
             // as Scribe, with an empty cast — never the map talk.
             // The map-talk picker and the map-talk dialog prep are
@@ -41011,7 +41033,26 @@ var sxExpandHold = null;
             const ok = await sxCopyClipboardText(text, ta);
             return ownTa && ta.remove(), statusEl && (statusEl.textContent = ok ? okText : failText), ok;
         }
-        e.byId("generateScribePrompt") && e.byId("generateScribePrompt").addEventListener("click", function() {
+        e.byId("generateScribePrompt") && e.byId("generateScribePrompt").addEventListener("click", async function() {
+            // Pack gate (2026-12-11): this handler composes
+            // synchronously against Scribe-pack functions (match
+            // data, mode resolution, prompt build). Before the pack
+            // lands those are load-and-reinvoke stubs returning
+            // Promises; the handler fed a Promise in as match data
+            // and the reinvoked builders threw async TypeErrors —
+            // the click did nothing visible, the prompt stayed
+            // empty, and Generate then said to generate a prompt
+            // first. Await the pack (the Scene Setter Option B
+            // gate) and name the wait in the availability line.
+            if (window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe") && window.SX.sxLoadScribe) {
+                if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Loading Scribe…";
+                try {
+                    await window.SX.sxLoadScribe();
+                } catch (_) {
+                    if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Scribe could not be loaded — check your connection, then click Prompt again.";
+                    return;
+                }
+            }
             // Zero profiles (owner ruling 2026-12-09): Generate
             // builds a talk about the map itself, from the dialog's
             // own controls — no picker, no extra interface. The
@@ -41212,7 +41253,7 @@ var sxExpandHold = null;
                 ta: n
             });
             a.textContent = o ? "Copied" : "Retry", o && t.setTimeout(() => {
-                a.textContent = "Copy";
+                a.textContent = "Copy prompt";
             }, 1600);
         }), e.byId("downloadScenePrompt") && e.byId("downloadScenePrompt").addEventListener("click", function() {
             const n = e.byId("scenePromptText"), i = e.byId("sceneDownloadStatus"), a = currentScribePrompt();
@@ -45732,8 +45773,11 @@ var ey = e.byId("openerDialog"), ty = e.byId("negotiationDialog");
                can never meet a pack load-stub (which silently flipped
                the play genre into moderation mode). A failed load is
                a visible error, not a half-open Setter. */
+            const sxSetterPackPending = window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe");
+            if (sxSetterPackPending) sxShowStatusToast("Loading Scene Setter…", { persistent: !0 });
             try {
                 await window.SX.sxLoadScribe();
+                if (sxSetterPackPending) sxClearStatusToast();
             } catch (_) {
                 return void sxShowStatusToast("Scene Setter could not be loaded — check your connection and try again.", {
                     tone: "error",

@@ -1039,8 +1039,15 @@
             const scribeRStatus = e.byId("scribeRatingStatus");
             if (scribeRStatus) scribeRStatus.textContent = "";
             scribePromptCache = finalPrompt, e.byId("scenePromptText").value = scribePromptCache, e.byId("sceneAvailability").textContent = targetInfo.note(isStory, isSingle) + (promptMatchData.recommendLonger ? " Your customized encounter exceeds this length target; consider a longer output." : ""), 
-            e.byId("sceneDownloadStatus").textContent = "", e.byId("copyScenePrompt").textContent = "Copy", 
+            e.byId("sceneDownloadStatus").textContent = "", e.byId("copyScenePrompt").textContent = "Copy prompt", 
             e.byId("sceneBrief").hidden = !1;
+            // Show the prompt itself (2026-12-11): the textarea sat
+            // inside a closed "No AI key?" disclosure, so a
+            // generated prompt was invisible and its Copy button
+            // read as a bare "Copy" at the panel's edge. Open the
+            // disclosure on generation so where the prompt went is
+            // plain.
+            if (e.byId("scribeManualPath")) e.byId("scribeManualPath").open = true;
         }
         // Scribe dialog prep counts (refactor F8): the count
         // computation, split out of the dialog prep below. It reads
@@ -1411,8 +1418,9 @@
             if (scribeRStatus) scribeRStatus.textContent = "";
             if (avail) avail.textContent = matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "cross").toLowerCase() + "), from the map's archetypes.";
             e.byId("sceneDownloadStatus") && (e.byId("sceneDownloadStatus").textContent = "");
-            e.byId("copyScenePrompt") && (e.byId("copyScenePrompt").textContent = "Copy");
+            e.byId("copyScenePrompt") && (e.byId("copyScenePrompt").textContent = "Copy prompt");
             e.byId("sceneBrief") && (e.byId("sceneBrief").hidden = false);
+            if (e.byId("scribeManualPath")) e.byId("scribeManualPath").open = true;
             return true;
         }
         // Zero-profile dialog prep: the heading and the availability

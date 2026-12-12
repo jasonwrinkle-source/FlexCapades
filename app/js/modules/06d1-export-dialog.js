@@ -394,8 +394,11 @@
                can never meet a pack load-stub (which silently flipped
                the play genre into moderation mode). A failed load is
                a visible error, not a half-open Setter. */
+            const sxSetterPackPending = window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe");
+            if (sxSetterPackPending) sxShowStatusToast("Loading Scene Setter…", { persistent: !0 });
             try {
                 await window.SX.sxLoadScribe();
+                if (sxSetterPackPending) sxClearStatusToast();
             } catch (_) {
                 return void sxShowStatusToast("Scene Setter could not be loaded — check your connection and try again.", {
                     tone: "error",
