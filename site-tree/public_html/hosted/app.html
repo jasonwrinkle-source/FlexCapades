@@ -328,6 +328,7 @@
 <button aria-pressed="false" class="outline-mode-btn" data-outline-mode="category" id="outlineModeCategory" type="button">By Category</button>
 </div>
 <button class="action-btn" id="cartographyTalkButton" type="button" title="Have a conversation about this map instead of rating topics one by one">Talk about this map</button>
+<button class="action-btn" id="interviewMeButton" type="button" title="Copy a prompt that walks an AI through this map's questions in Hot List order — a guided tour, nothing recorded">Interview me</button>
 <div class="outline-search-wrap">
 <input aria-label="Search topics in list" class="outline-search-input" type="search" id="outlineSearch" placeholder="Search topics in list…"/>
 </div>
@@ -1397,6 +1398,20 @@
 <div id="cartographyPasteActions" hidden style="margin-top: 8px;"></div>
 </div>
 </div>
+</div>
+</dialog>
+<dialog aria-labelledby="interviewMeTitle" id="interviewMeDialog" style="max-width: 640px; width: calc(100vw - 32px);">
+<div class="dialog-head">
+<h2 id="interviewMeTitle">Interview me</h2>
+<button aria-label="Close interview prompt" class="close-btn" id="interviewMeClose" type="button">×</button>
+</div>
+<div class="dialog-body">
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">A guided tour of this map's questions. Copy the prompt into your AI chat and it will walk the questions in Hot List order — most-answered first — one at a time, listing each question's poles. Answer in your own words, ask for more information, or ask it to clarify anything. Purely a tour: no ratings are suggested and nothing is recorded. If you want a position kept, rate it by hand here in the app.</p>
+<textarea id="interviewMePrompt" rows="8" readonly aria-label="Interview me prompt" style="width: 100%; box-sizing: border-box; padding: 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-size: 12px; line-height: 1.5; resize: vertical;"></textarea>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+<button type="button" class="action-btn primary" id="interviewMeCopy">Copy interview prompt</button>
+</div>
+<p id="interviewMeStatus" role="status" style="font-size: 12px; color: #94a3b8; margin: 6px 0 0 0;"></p>
 </div>
 </dialog>
 <dialog aria-labelledby="profileDetailsTitle" id="profileDetailsDialog">
