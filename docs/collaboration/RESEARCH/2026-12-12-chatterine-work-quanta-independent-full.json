@@ -1,0 +1,971 @@
+{
+  "skin": "quantacapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "bbb76a762b59c446ac74c821be0baef1f45cbb6520f84c3fd0f6c6d1adeb37b8",
+    "topics": 70
+  },
+  "reviewedTopicCount": 70,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xqa0001",
+      "topic": "Quantum Interpretations",
+      "decision": "no-add",
+      "note": "The baseline already contrasts ontologies, interpretation of probability and parsimony.",
+      "baselineBlocks": {
+        "copenhagen-epistemic-orthodox": 3,
+        "many-worlds-everettian": 3,
+        "de-broglie-bohm-pilot-wave": 3,
+        "qbism-agent-bayesian": 3,
+        "grw-objective-collapse": 3,
+        "relational-quantum-mechanics": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0002",
+      "topic": "Wavefunction",
+      "decision": "no-add",
+      "note": "Preparation assumptions, observer perspective and state updating are represented.",
+      "baselineBlocks": {
+        "psi-ontic": 3,
+        "relational-and-perspectival-state": 3,
+        "psi-epistemic": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0003",
+      "topic": "Measurement",
+      "decision": "no-add",
+      "note": "Physical reduction, environmental explanation and fully unitary evolution are represented.",
+      "baselineBlocks": {
+        "collapse": 3,
+        "decoherence": 3,
+        "no-collapse": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0004",
+      "topic": "Determinism",
+      "decision": "no-add",
+      "note": "Different places for uncertainty and the range of deterministic approximation are represented.",
+      "baselineBlocks": {
+        "strict-determinism": 3,
+        "mostly-deterministic": 3,
+        "irreducible-randomness": 4
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0005",
+      "topic": "Bell's theorem",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish locality, realism, independence and branching choices.",
+      "baselineBlocks": {
+        "non-local-realism": 3,
+        "superdeterminism-retrocausality": 3,
+        "local-anti-realism": 3,
+        "local-branching": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0031",
+      "topic": "What counts as an observer?",
+      "decision": "no-add",
+      "note": "The existing poles distinguish record, interaction, agent and absence of a privileged observer.",
+      "baselineBlocks": {
+        "classical-apparatus": 3,
+        "any-physical-system": 3,
+        "the-agent": 3,
+        "no-observer": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0032",
+      "topic": "Where does quantum probability come from?",
+      "decision": "no-add",
+      "note": "Probability as primitive, branch measure, belief and physical chance are represented.",
+      "baselineBlocks": {
+        "fundamental-born": 3,
+        "emergent-branching": 3,
+        "subjective-belief": 3,
+        "objective-collapse": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0033",
+      "topic": "Can your interpretation be tested?",
+      "decision": "no-add",
+      "note": "Empirical distinctions and equivalence under shared predictions already distinguish the positions.",
+      "baselineBlocks": {
+        "testable": 3,
+        "untestable": 3,
+        "question-misposed": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0034",
+      "topic": "\"Shut Up and Calculate!\" vs. Foundational Realism",
+      "decision": "no-add",
+      "note": "Practical payoff, experimental conditions and conceptual coherence are represented.",
+      "baselineBlocks": {
+        "operational-pragmatism-first": 3,
+        "foundations-only-when-testable": 3,
+        "foundational-clarity-is-primary": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0035",
+      "topic": "Does Decoherence Solve the Measurement Problem?",
+      "decision": "no-add",
+      "note": "Preferred bases, improper mixtures and assumptions about outcomes are represented.",
+      "baselineBlocks": {
+        "solves-it-fapp": 3,
+        "explains-basis-not-definite-outcomes": 3,
+        "leaves-core-problem-untouched": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0036",
+      "topic": "Wigner's Friend & Observer-Independence of Facts",
+      "decision": "no-add",
+      "note": "Observer-relativity, cross-checked records and objective facts are already contrasted.",
+      "baselineBlocks": {
+        "facts-strictly-observer-relative": 3,
+        "contextual-yet-inter-subjective": 3,
+        "single-objective-reality-of-facts": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0037",
+      "topic": "Reconstructing Quantum Theory from Operational Axioms",
+      "decision": "no-add",
+      "note": "The baseline already uses neighboring theories to test which assumptions do explanatory work.",
+      "baselineBlocks": {
+        "hilbert-space-primitive-physical-law": 3,
+        "illuminating-consistency-check": 3,
+        "operational-information-axioms-explain-why-qm": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0038",
+      "topic": "Indefinite Causal Order & Quantum Switches",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish controlled operational value from claims about fundamental spacetime.",
+      "baselineBlocks": {
+        "fixed-background-spacetime-causality": 3,
+        "useful-operational-quantum-circuit-tool": 3,
+        "fundamental-quantum-gravity-feature": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0039",
+      "topic": "Role of Paradoxes & Thought Experiments",
+      "decision": "no-add",
+      "note": "Prior conceptual successes and the risk of detachment from anomalies are already represented.",
+      "baselineBlocks": {
+        "wait-for-experimental-anomalies": 3,
+        "targeted-conceptual-checks": 3,
+        "paradoxes-drive-physics-revolutions": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0006",
+      "topic": "The Quantum Gravity Crossroads",
+      "decision": "no-add",
+      "note": "The candidate programs, their theoretical aims and modeling commitments already appear.",
+      "baselineBlocks": {
+        "string-m-theory": 3,
+        "loop-quantum-gravity-lqg": 3,
+        "asymptotic-safety-frg": 3,
+        "causal-dynamical-triangulations-cdt": 3,
+        "causal-sets-and-discrete-approaches": 3,
+        "emergent-thermodynamic-gravity": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0007",
+      "topic": "Spacetime",
+      "decision": "no-add",
+      "note": "The existing poles separate background, granularity and emergence.",
+      "baselineBlocks": {
+        "fundamental-spacetime": 4,
+        "quantum-geometric-granularity": 4,
+        "emergent-spacetime": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0008",
+      "topic": "Supersymmetry (SUSY) Stance",
+      "decision": "no-add",
+      "note": "Null findings, high-scale compatibility and theoretical structure are already represented.",
+      "baselineBlocks": {
+        "beautiful-failed-hypothesis-for-nature": 3,
+        "realized-only-at-high-planck-scales": 3,
+        "still-essential-symmetry-of-physics": 4
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0009",
+      "topic": "Singularities",
+      "decision": "no-add",
+      "note": "Several distinct interpretations of breakdown or avoidance are already represented.",
+      "baselineBlocks": {
+        "quantum-bounce-invariant-cutoff": 3,
+        "finite-density": 3,
+        "quantum-no-boundary-tunneling": 3,
+        "pre-geometric-phase-transition": 3,
+        "physical-singularity-spacetime-breakdown": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0010",
+      "topic": "Theory scope",
+      "decision": "no-add",
+      "note": "Empirical success by scale and incentive for unification are present.",
+      "baselineBlocks": {
+        "gut": 3,
+        "eft-now-gut-as-horizon": 3,
+        "eft": 4
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0011",
+      "topic": "Ambition",
+      "decision": "no-add",
+      "note": "Scope of ambition, caution and effective predictions already distinguish the research aims.",
+      "baselineBlocks": {
+        "grand-unified-ambition-toe": 4,
+        "hedged-ambition": 3,
+        "pragmatic-effective-field-theory-eft": 4
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0040",
+      "topic": "Must Gravity Actually Be Quantized?",
+      "decision": "no-add",
+      "note": "No additional motivation survived the distinction among classical, hybrid and fully quantum gravity.",
+      "baselineBlocks": {
+        "gravity-may-remain-classical": 5,
+        "hybrid-classical-quantum-dynamics": 3,
+        "gravity-must-be-fully-quantum": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0041",
+      "topic": "AdS/CFT & Holography Beyond Anti-de Sitter",
+      "decision": "no-add",
+      "note": "Evidence within a class of spacetime and reasons for extrapolation are already contrasted.",
+      "baselineBlocks": {
+        "mathematical-toy-in-wrong-spacetime": 3,
+        "deep-clue-needing-ds-breakthrough": 3,
+        "universal-principle-of-real-quantum-gravity": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0042",
+      "topic": "Background Independence Mandate",
+      "decision": "no-add",
+      "note": "Dynamical geometry is already represented as the reason for strict background independence.",
+      "baselineBlocks": {
+        "strict-non-perturbative-background-independence": 4
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0043",
+      "topic": "Quantum Complexity as Physical Geometry (Complexity = Volume / Action)",
+      "decision": "no-add",
+      "note": "Convention dependence, geometric analogy and the stronger constitutive proposal already appear.",
+      "baselineBlocks": {
+        "arbitrary-gate-set-metaphor": 3,
+        "promising-semiclassical-clue": 3,
+        "circuit-complexity-drives-spacetime-growth": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0044",
+      "topic": "Celestial & Flat-Space Holography",
+      "decision": "no-add",
+      "note": "Reinterpretation, stepping stone and proposed equivalence are distinct.",
+      "baselineBlocks": {
+        "soft-theorem-kinematical-reformulation": 3,
+        "valuable-stepping-stone-to-real-spacetime": 3,
+        "true-holographic-dual-of-asymptotically-flat-world": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0045",
+      "topic": "Cosmic Censorship Conjecture (Weak & Strong)",
+      "decision": "no-add",
+      "note": "Predictability, exceptions and possible limitations of classical theory already appear.",
+      "baselineBlocks": {
+        "nature-abhors-naked-singularities": 3,
+        "holds-generically-in-4d-fails-edge-cases": 3,
+        "quantum-gravity-resolves-singularities-anyway": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0046",
+      "topic": "Beyond General Relativity: Modified Gravity Landscape",
+      "decision": "no-add",
+      "note": "The existing blocks distinguish rigidity under assumptions, corrections and substantive extensions.",
+      "baselineBlocks": {
+        "einsteins-gr-uniquely-rigid": 3,
+        "gr-plus-higher-derivative-eft-corrections": 3,
+        "scalar-tensor-massive-and-torsion-extensions": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0047",
+      "topic": "Strong-Field Gravitational-Wave Theory & Black-Hole Spectroscopy",
+      "decision": "no-add",
+      "note": "Testing the no-hair prediction in the strong-field regime is already the defining reason.",
+      "baselineBlocks": {
+        "prioritizing-strong-field-ringdown-and-no-hair-tests": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0012",
+      "topic": "Cosmic origin",
+      "decision": "no-add",
+      "note": "Observational convergence, avoiding an absolute beginning and the perfect cosmological principle are distinct.",
+      "baselineBlocks": {
+        "big-bang": 3,
+        "cyclic": 3,
+        "steady-state": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0013",
+      "topic": "Dark matter",
+      "decision": "no-add",
+      "note": "Data across scales, galactic regularity and hybrid explanations are already covered.",
+      "baselineBlocks": {
+        "particle-dark-matter": 3,
+        "hybrid-models": 3,
+        "modified-gravity-mond": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0014",
+      "topic": "Dark energy",
+      "decision": "no-add",
+      "note": "Fit, suggestive deviations and explanation by dynamics are existing.",
+      "baselineBlocks": {
+        "constant": 4,
+        "slowly-dynamical": 3,
+        "dynamical": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0015",
+      "topic": "The Cosmological Constant Problem",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish selection, symmetry, screening, modified gravity and formulation of the coupling.",
+      "baselineBlocks": {
+        "anthropic-multiverse": 3,
+        "undiscovered-symmetry": 3,
+        "modified-cosmic-gravity": 3,
+        "dynamical-screening": 3,
+        "qft-vacuum-energy-misframed": 4
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0016",
+      "topic": "Universes",
+      "decision": "no-add",
+      "note": "The evidence, underdetermination and objection from testability are already present.",
+      "baselineBlocks": {
+        "multiverse": 3,
+        "undecided": 3,
+        "one-universe": 4
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0017",
+      "topic": "Arrow of time",
+      "decision": "no-add",
+      "note": "Boundary conditions, emergent structure, symmetry and irreversible law are differentiated.",
+      "baselineBlocks": {
+        "past-hypothesis-statistical-fluke": 3,
+        "gravitational-dynamical-complexity": 3,
+        "two-headed-cosmos": 3,
+        "fundamental-dynamical-irreversibility": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0070",
+      "topic": "Cosmological Initial Conditions & the Measure Problem",
+      "decision": "no-add",
+      "note": "Initial law, measure, prior dynamics and observational input are represented.",
+      "baselineBlocks": {
+        "fundamental-initial-law": 3,
+        "eternal-inflation-multiverse-measure": 3,
+        "dynamical-bounce-or-typicality": 3,
+        "brute-empirical-boundary-condition": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0018",
+      "topic": "Time",
+      "decision": "no-add",
+      "note": "Relativity, an unsettled future, emergent time and experience of becoming already distinguish the blocks.",
+      "baselineBlocks": {
+        "block-universe-eternalism": 3,
+        "growing-block": 3,
+        "emergent-thermodynamic-time": 3,
+        "presentism-dynamic-time": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0048",
+      "topic": "Cosmic Inflation vs. Bouncing & Cyclic Cosmologies",
+      "decision": "no-add",
+      "note": "Existing comparisons cover successes, unsettled assumptions and departures from inflation.",
+      "baselineBlocks": {
+        "inflation-is-established-pillar": 2,
+        "inflation-promising-yet-unfinished": 3,
+        "bouncing-cyclic-alternatives-preferable": 4
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0049",
+      "topic": "Interpreting the Hubble Tension (H₀)",
+      "decision": "add",
+      "note": "A probe independent of the standard candles adds a cross-check to the existing alternative-ladder rationale.",
+      "baselineBlocks": {
+        "unresolved-astrophysical-systematics": 3,
+        "new-early-universe-physics": 3,
+        "late-time-dark-energy-or-modified-gravity": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 1
+    },
+    {
+      "id": "xqa0050",
+      "topic": "Dark Matter Theory Landscape",
+      "decision": "no-add",
+      "note": "Existing options cite advantages and limits of the respective candidates.",
+      "baselineBlocks": {
+        "wimps-and-thermal-dark-sectors": 3,
+        "ultralight-wave-fuzzy-axions": 3,
+        "primordial-black-holes-pbhs": 3,
+        "self-interacting-complex-dark-sectors": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0019",
+      "topic": "Micro-macro",
+      "decision": "no-add",
+      "note": "Novel scale-level laws and explanatory autonomy are already weighed against reduction and equivalence.",
+      "baselineBlocks": {
+        "fundamental-reductionism": 3,
+        "autonomous-emergence": 3,
+        "duality-equivalence": 3,
+        "emergent-organizing-laws-fundamental": 3
+      },
+      "category": "Emergence & Information",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0020",
+      "topic": "Information",
+      "decision": "no-add",
+      "note": "The relation between information and its carriers or structural constraints is already examined.",
+      "baselineBlocks": {
+        "fundamental-it-from-bit": 3,
+        "information-as-structure": 3,
+        "derived": 4
+      },
+      "category": "Emergence & Information",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0021",
+      "topic": "Theory status",
+      "decision": "no-add",
+      "note": "Predictive success, persistence of mathematical structure and ontological abstinence are already distinct.",
+      "baselineBlocks": {
+        "realism": 3,
+        "structural-realism": 3,
+        "instrumentalism": 3
+      },
+      "category": "Emergence & Information",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0051",
+      "topic": "Philosophical Meaning of the Renormalization Group",
+      "decision": "no-add",
+      "note": "Resummation, effective description and universality are represented.",
+      "baselineBlocks": {
+        "technical-recipe-for-removing-infinities": 3,
+        "scale-flow-of-effective-descriptions": 3,
+        "deepest-law-of-universality-and-autonomy": 3
+      },
+      "category": "Emergence & Information",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0052",
+      "topic": "Symmetry Breaking vs. Topological Order",
+      "decision": "no-add",
+      "note": "Local order and longer-range organization are already contrasted.",
+      "baselineBlocks": {
+        "exact-symmetry-and-spontaneous-breaking": 3,
+        "long-range-entanglement-and-topological-order": 3
+      },
+      "category": "Emergence & Information",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0053",
+      "topic": "Thermalization vs. Many-Body Localization (MBL) & Quantum Scars",
+      "decision": "no-add",
+      "note": "Typical relaxation, transients and stable exceptions are already distinct.",
+      "baselineBlocks": {
+        "generic-interacting-systems-always-thermalize": 3,
+        "prethermal-and-scarred-exceptions": 3,
+        "true-stable-non-ergodic-mbl-phases-exist": 4
+      },
+      "category": "Emergence & Information",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0054",
+      "topic": "Quantum Thermodynamics & Microscopic Second Law",
+      "decision": "no-add",
+      "note": "The existing options distinguish one-shot accounting and fluctuation-informed claims.",
+      "baselineBlocks": {
+        "resource-theoretic-quantum-thermodynamics": 3,
+        "fluctuation-theorems-and-stochastic-thermodynamics": 3
+      },
+      "category": "Emergence & Information",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0055",
+      "topic": "Quantum Chaos & Fast Scrambling Bounds",
+      "decision": "no-add",
+      "note": "The central reason linking bounds to concrete dynamics is already represented.",
+      "baselineBlocks": {
+        "centrality-of-chaos-bounds-and-otocs": 3
+      },
+      "category": "Emergence & Information",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0022",
+      "topic": "Symmetry",
+      "decision": "no-add",
+      "note": "Symmetry constraints and structure from their violation are represented.",
+      "baselineBlocks": {
+        "fundamental": 4,
+        "broken": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0023",
+      "topic": "Fine-Tuning",
+      "decision": "no-add",
+      "note": "Record of heuristic successes and failures already motivates the intermediate position.",
+      "baselineBlocks": {
+        "naturalness-dogma": 3,
+        "naturalness-as-a-heuristic": 3,
+        "acceptance-of-fine-tuning": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0024",
+      "topic": "Anthropic principle",
+      "decision": "no-add",
+      "note": "Observer selection, predictive claims and post-hoc accommodation are represented.",
+      "baselineBlocks": {
+        "accept": 3,
+        "weak-anthropic-only": 3,
+        "reject": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0025",
+      "topic": "Beauty",
+      "decision": "no-add",
+      "note": "Prior scientific returns from beauty and failures of elegance are already contrasted.",
+      "baselineBlocks": {
+        "aesthetic-structural-beauty-dirac": 3,
+        "strict-falsifiability-popper": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0026",
+      "topic": "Black hole information",
+      "decision": "no-add",
+      "note": "Current blocks contrast retention, loss and changes to semiclassical assumptions.",
+      "baselineBlocks": {
+        "unitary-hawking-radiation": 3,
+        "firewalls-or-fuzzballs": 3,
+        "remnants-or-baby-universes": 3,
+        "true-information-loss": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0056",
+      "topic": "Local Lagrangians vs. On-Shell S-Matrix & Bootstrap",
+      "decision": "no-add",
+      "note": "Redundancy, complementary uses and consistency constraints are already represented.",
+      "baselineBlocks": {
+        "local-lagrangians-and-path-integrals": 3,
+        "complementary-dual-languages": 3,
+        "on-shell-amplitudes-and-bootstrap-first": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0068",
+      "topic": "Ontology of Quantum Field Theory",
+      "decision": "no-add",
+      "note": "Existing blocks already contrast working fields, algebra, scattering and primitive events.",
+      "baselineBlocks": {
+        "effective-quantum-fields": 3,
+        "local-operator-algebras": 3,
+        "on-shell-scattering-amplitudes": 3,
+        "primitive-particles-or-flashes": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0057",
+      "topic": "Effective Field Theory vs. UV Completion",
+      "decision": "no-add",
+      "note": "Decoupling, consistency limits and explanations available only at short distances are distinguished.",
+      "baselineBlocks": {
+        "eft-is-all-empirical-physics-needs": 3,
+        "eft-plus-swampland-uv-ir-constraints": 3,
+        "only-complete-uv-theory-satisfies": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0069",
+      "topic": "Carving Out UV Physics: Explicit Models vs. Bootstrap Axioms vs. Experiment",
+      "decision": "no-add",
+      "note": "Consistency constraints, concrete models and empirical evidence are already distinct.",
+      "baselineBlocks": {
+        "explicit-uv-complete-models": 3,
+        "model-independent-bootstrap-positivity": 3,
+        "bottom-up-experimental-guidance": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0058",
+      "topic": "Mechanism of Color Confinement in QCD",
+      "decision": "no-add",
+      "note": "Existing blocks already contrast mechanisms, numerical evidence and dual-description models.",
+      "baselineBlocks": {
+        "dual-superconductor-monopole-condensation": 3,
+        "center-vortices-and-topology": 3,
+        "lattice-and-dyson-schwinger-numerical-reality": 3,
+        "holographic-string-flux-tube-duality": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0059",
+      "topic": "Perturbative Loops vs. Non-Perturbative Anomalies, Instantons & Resurgence",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish precision, nonperturbative constraints and bridge strategies.",
+      "baselineBlocks": {
+        "precision-multi-loop-perturbation-theory": 3,
+        "resurgent-trans-series-bridge": 3,
+        "non-perturbative-anomalies-and-dualities-first": 4
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0060",
+      "topic": "Generalized Higher-Form & Non-Invertible Symmetries",
+      "decision": "no-add",
+      "note": "Novel explanatory work versus repackaging is already the point of disagreement.",
+      "baselineBlocks": {
+        "over-formalized-repackaging": 3,
+        "sharp-tool-for-confinement-and-phases": 3,
+        "revolutionary-new-paradigm-of-symmetry": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0061",
+      "topic": "Integrability vs. Generic Non-Integrable Chaos in QFT",
+      "decision": "no-add",
+      "note": "Exact solutions, controlled perturbation and generic dynamics are represented.",
+      "baselineBlocks": {
+        "exact-integrability-and-bethe-ansatz": 3,
+        "integrable-anchor-plus-perturbative-breaking": 3,
+        "embrace-generic-non-integrable-dynamics": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0062",
+      "topic": "Strong CP Problem & Axion vs. Anthropic/Massless-Quark Explanations",
+      "decision": "no-add",
+      "note": "Existing alternatives distinguish the three theoretical accounts of a small parameter.",
+      "baselineBlocks": {
+        "peccei-quinn-qcd-axion-solution": 3,
+        "nelson-barr-spontaneous-cp-violation": 3,
+        "re-examine-topological-vacuum-and-uv-framing": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0027",
+      "topic": "Theorist's method",
+      "decision": "no-add",
+      "note": "Existing discussion covers intuition and computational scale. An additional cross-check lead did not isolate a reason to favor symbolic work independently of hand calculation.",
+      "baselineBlocks": {
+        "analytic-pen-chalk": 4,
+        "automated-symbolic-computation": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0028",
+      "topic": "Mathematics",
+      "decision": "no-add",
+      "note": "Existing positions cover discovery, human convention and constrained consequences.",
+      "baselineBlocks": {
+        "discovered": 3,
+        "invented-then-discovered": 3,
+        "invented": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0029",
+      "topic": "Research focus",
+      "decision": "no-add",
+      "note": "The different aims of fundamental structure, empirical contact and prediction are already represented.",
+      "baselineBlocks": {
+        "theory": 3,
+        "theory-at-the-phenomena": 3,
+        "phenomenology": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0030",
+      "topic": "Working style",
+      "decision": "add",
+      "note": "Collaboration can be valuable precisely when it preserves rival explanations and asks their advocates to agree on what would distinguish them.",
+      "baselineBlocks": {
+        "solitude": 4,
+        "solo-stretches-in-a-team": 3,
+        "collaboration": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 1
+    },
+    {
+      "id": "xqa0063",
+      "topic": "Non-Empirical Theory Assessment vs. Strict Falsifiability",
+      "decision": "add",
+      "note": "The apparent absence of alternatives is weaker evidence when research incentives determine how widely alternatives are explored.",
+      "baselineBlocks": {
+        "strict-popperian-falsifiability": 3,
+        "cautious-heuristic-priors": 3,
+        "bayesian-non-empirical-confirmation": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 1
+    },
+    {
+      "id": "xqa0064",
+      "topic": "Mathematical Rigor in Quantum Field Theory",
+      "decision": "no-add",
+      "note": "Heuristic fertility, rigorous anchor points and full formalization are already represented.",
+      "baselineBlocks": {
+        "physical-path-integral-intuition": 3,
+        "selective-rigorous-anchors": 3,
+        "axiomatic-and-constructive-qft-mandate": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0065",
+      "topic": "Toy Models vs. Realistic Complexity & Analytic vs. Symbolic Tools",
+      "decision": "no-add",
+      "note": "Transferable principles and representativeness are already weighed against tractability.",
+      "baselineBlocks": {
+        "solvable-toy-models-vs-realistic-systems": 3,
+        "pen-and-paper-analytical-vs-computer-algebra": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0066",
+      "topic": "Preferred Theoretical Aesthetic",
+      "decision": "no-add",
+      "note": "The listed aesthetics are already distinct and operational terms for them are represented.",
+      "baselineBlocks": {
+        "symmetry-and-invariance": 3,
+        "analytical-solvability": 3,
+        "minimal-free-parameters": 3,
+        "unexpected-cross-domain-duality": 3,
+        "sharp-experimental-predictivity": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 0
+    },
+    {
+      "id": "xqa0067",
+      "topic": "Research Strategy: Mainstream Program vs. Independent Contrarian",
+      "decision": "no-add",
+      "note": "The baseline already acknowledges portfolio diversity and career incentives, distinct from how those incentives affect inference about truth.",
+      "baselineBlocks": {
+        "advance-dominant-mainstream-program": 3,
+        "mainstream-core-plus-contrarian-bets": 3,
+        "independent-unorthodox-foundations": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xqa0030:collaboration#CWXQA1",
+      "topicId": "xqa0030",
+      "blockKey": "collaboration",
+      "text": "I like collaborating with someone who favors a competing explanation, because agreeing in advance on a discriminating result makes it harder for either of us to move the goalposts.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nature.com/articles/s41562-021-01285-4"
+      ],
+      "note": "An editorial describes adversarial collaboration in theory development in psychology. Transfer to theoretical physics is a hypothesis about research practice."
+    },
+    {
+      "id": "R:xqa0049:unresolved-astrophysical-systematics#CWXQA2",
+      "topicId": "xqa0049",
+      "blockKey": "unresolved-astrophysical-systematics",
+      "text": "I want an expansion-rate measurement with a genuinely different source of distance information before concluding that the remaining disagreement requires new physics.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ligo.caltech.edu/MIT/news/ligo20260526"
+      ],
+      "note": "LIGO documents an independent Hubble constant measurement using gravitational-wave sources. The choice to withhold model revision pending improved cross-checks is inferred."
+    },
+    {
+      "id": "R:xqa0063:cautious-heuristic-priors#CWXQA3",
+      "topicId": "xqa0063",
+      "blockKey": "cautious-heuristic-priors",
+      "text": "I give less weight to the claim that a theory has no alternatives when grants and jobs have encouraged most of the field to search the same part of the space.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2022/entries/scientific-realism/"
+      ],
+      "note": "The entry discusses the historical recurrence of unconceived alternatives. Its application to resource concentration is an inferred reason to temper the prior."
+    }
+  ]
+}
