@@ -1,0 +1,4993 @@
+{
+  "skin": "sexcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "c2e050c1012e2bc073257845c18580bea0fba82d83dcb8f547d08c16c99aaae8",
+    "topics": 382
+  },
+  "reviewedTopicCount": 382,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "t0002",
+      "topic": "Protocols",
+      "category": "Power exchange",
+      "decision": "add",
+      "note": "UC Davis describes specificity and ongoing communication. The motive concerns making conventions legible while keeping new decisions open.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "candidates": 1
+    },
+    {
+      "id": "t0003",
+      "topic": "Collars & symbols",
+      "category": "Power exchange",
+      "decision": "add",
+      "note": "Planned Parenthood describes specific, freely given and reversible consent. The identity-disclosure and symbolic preferences are inferred, distinct from using a symbol as authority.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "candidates": 1
+    },
+    {
+      "id": "t0007",
+      "topic": "Scene-based roles",
+      "category": "Power exchange",
+      "decision": "no-add",
+      "note": "Compared the label-specific and role-based reasons. No distinct consent or communication lead survived for this topic.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0423",
+      "topic": "BDSM archetypes",
+      "category": "Power exchange",
+      "decision": "no-add",
+      "note": "Compared the label-specific and role-based reasons. No distinct consent or communication lead survived for this topic.",
+      "baselineBlocks": {
+        "sovereign": 2,
+        "caregiver": 2,
+        "primal": 2,
+        "sadist": 2,
+        "brat": 2,
+        "switch": 2,
+        "slave": 2,
+        "masochist": 2,
+        "primal-prey": 2,
+        "brat-tamer": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0409",
+      "topic": "Sensation / power / intimacy",
+      "category": "Power exchange",
+      "decision": "no-add",
+      "note": "Compared the label-specific and role-based reasons. No distinct consent or communication lead survived for this topic.",
+      "baselineBlocks": {
+        "sensation": 2,
+        "power": 2,
+        "intimacy": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0434",
+      "topic": "24/7 or scene-only",
+      "category": "Power exchange",
+      "decision": "add",
+      "note": "The source establishes that agreement remains specific and ongoing. Preferring an endpoint for ordinary disagreement adds a reason to the baseline description of scope.",
+      "baselineBlocks": {
+        "lifestyle": 2,
+        "scene-only": 2,
+        "depends": 2
+      },
+      "candidates": 1
+    },
+    {
+      "id": "t0004",
+      "topic": "Reward & correction",
+      "category": "Power exchange",
+      "decision": "no-add",
+      "note": "The baseline emphasizes authority and partner response. General consent language would apply across the group and would not distinguish this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0005",
+      "topic": "Discipline",
+      "category": "Power exchange",
+      "decision": "no-add",
+      "note": "The baseline emphasizes authority and partner response. General consent language would apply across the group and would not distinguish this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0018",
+      "topic": "Play Punishment",
+      "category": "Power exchange",
+      "decision": "no-add",
+      "note": "The baseline emphasizes authority and partner response. General consent language would apply across the group and would not distinguish this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0016",
+      "topic": "Behavior Modification",
+      "category": "Power exchange",
+      "decision": "no-add",
+      "note": "The baseline emphasizes authority and partner response. General consent language would apply across the group and would not distinguish this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0020",
+      "topic": "Domestic Discipline",
+      "category": "Power exchange",
+      "decision": "no-add",
+      "note": "The baseline emphasizes authority and partner response. General consent language would apply across the group and would not distinguish this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0006",
+      "topic": "Begging",
+      "category": "Power exchange",
+      "decision": "no-add",
+      "note": "The represented motives already include role, chosen attention and relationship structure. General negotiation remains applicable across topics.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0011",
+      "topic": "Ordered To Masturbate",
+      "category": "Power exchange",
+      "decision": "no-add",
+      "note": "The represented motives already include role, chosen attention and relationship structure. General negotiation remains applicable across topics.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0019",
+      "topic": "Bathroom Use Control",
+      "category": "Power exchange",
+      "decision": "no-add",
+      "note": "The represented motives already include role, chosen attention and relationship structure. General negotiation remains applicable across topics.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0017",
+      "topic": "Female Supremacy",
+      "category": "Power exchange",
+      "decision": "no-add",
+      "note": "The represented motives already include role, chosen attention and relationship structure. General negotiation remains applicable across topics.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0021",
+      "topic": "Pro Domme",
+      "category": "Power exchange",
+      "decision": "no-add",
+      "note": "The represented motives already include role, chosen attention and relationship structure. General negotiation remains applicable across topics.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0435",
+      "topic": "Financial domination",
+      "category": "Power exchange",
+      "decision": "add",
+      "note": "The Hotline identifies controlling someone’s spending and denying account access as examples of financial abuse. The entry supplies explicit criteria absent from the generic exploitation label.",
+      "baselineBlocks": {
+        "real-dominance": 2,
+        "fetish": 2,
+        "exploitation": 2
+      },
+      "candidates": 1
+    },
+    {
+      "id": "t0426",
+      "topic": "Restraint",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "Reviewed eight modality blocks. A general consent standard should apply across modalities and would repeat rather than distinguish these blocks.",
+      "baselineBlocks": {
+        "rope": 2,
+        "shibari": 2,
+        "cuffs": 2,
+        "tape": 2,
+        "mummification": 2,
+        "blindfold": 2,
+        "caging": 2,
+        "suspension": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0115",
+      "topic": "Smothering",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks. No additional candidate was developed in the conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0428",
+      "topic": "Erotic asphyxiation",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks. No additional candidate was developed in the conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0023",
+      "topic": "Scarf bondage",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "The baseline frames a give/receive distinction. No practice-specific candidate was retained in the conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0024",
+      "topic": "Hair Bondage",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "The baseline frames a give/receive distinction. No practice-specific candidate was retained in the conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0026",
+      "topic": "Spreaders",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "Compared the topic’s role blocks with the parent category and nearby topics. No additional conceptual motive was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0027",
+      "topic": "Medieval",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "Compared the topic’s role blocks with the parent category and nearby topics. No additional conceptual motive was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0028",
+      "topic": "Armbinders",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "Compared the topic’s role blocks with the parent category and nearby topics. No additional conceptual motive was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0041",
+      "topic": "Crucifixion Play",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "Compared the topic’s role blocks with the parent category and nearby topics. No additional conceptual motive was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0030",
+      "topic": "Duct tape",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "The baseline frames a give/receive distinction. Additional practice-specific details are outside the conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0031",
+      "topic": "Cling film",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "The baseline frames a give/receive distinction. Additional practice-specific details are outside the conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0035",
+      "topic": "Gags",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "Matched against adjacent topics concerning communication, sensory preference and agency. No additional topic-specific lead was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0036",
+      "topic": "Speech restriction",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "Matched against adjacent topics concerning communication, sensory preference and agency. No additional topic-specific lead was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0042",
+      "topic": "Furniture",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "A generic preference for privacy or advance boundaries would not distinguish this topic. No addition.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0044",
+      "topic": "Predicament Bondage",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "The represented baseline includes challenge and attention. No distinct conceptual communication reason was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0045",
+      "topic": "Escape play",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "The represented baseline includes challenge and attention. No distinct conceptual communication reason was retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0046",
+      "topic": "Breast bondage",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "Reviewed the category and role placement. No context-supported, topic-specific motive was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0047",
+      "topic": "Anal hooks",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "Reviewed the category and role placement. No context-supported, topic-specific motive was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0048",
+      "topic": "Self-bondage",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "Reviewed the category and role placement. No context-supported, topic-specific motive was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0049",
+      "topic": "Waterbondage",
+      "category": "Bondage & restriction",
+      "decision": "no-add",
+      "note": "Reviewed the category and role placement. No context-supported, topic-specific motive was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0051",
+      "topic": "Sadomasochism",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed both parent roles and compared them with the narrower impact topics. General preference for exploring a role duplicates the baseline.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0052",
+      "topic": "Corporal Punishment",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed both parent roles and compared them with adjacent discipline and impact topics. No additional conceptual lead was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0053",
+      "topic": "Impact Play",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed parent-level roles and nearby categories. A generic attention or sensation argument is already represented.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0054",
+      "topic": "Percussion Play",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed both parent roles. No distinct consent, communication or accessibility motive was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0055",
+      "topic": "Pressure points",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed both parent roles. No additional candidate was developed in the conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0056",
+      "topic": "Hand spanking",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Giving and receiving motives are already present. No practice-specific candidate was retained in this conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0057",
+      "topic": "OTK Spanking",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Giving and receiving motives are already present. No practice-specific candidate was retained in this conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0059",
+      "topic": "Clit Spanking",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Giving and receiving motives are already present. No practice-specific candidate was retained in this conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0060",
+      "topic": "Pussy Spanking",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Giving and receiving motives are already present. No practice-specific candidate was retained in this conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0061",
+      "topic": "Tit Slapping",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Giving and receiving motives are already present. No practice-specific candidate was retained in this conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0062",
+      "topic": "Flogging",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "The baseline includes role and partner-response motives. No additional conceptual candidate was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0063",
+      "topic": "Fire Flogging",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "The baseline includes role and partner-response motives. No additional conceptual candidate was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0064",
+      "topic": "Whips",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "The baseline includes role and partner-response motives. No additional conceptual candidate was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0065",
+      "topic": "Belt Whippings",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "The baseline includes role and partner-response motives. No additional conceptual candidate was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0066",
+      "topic": "Breast Whipping",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "The baseline includes role and partner-response motives. No additional conceptual candidate was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0067",
+      "topic": "Caning",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Compared the role blocks and adjacent labels. No differentiating candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0068",
+      "topic": "Riding crops",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Compared the role blocks and adjacent labels. No differentiating candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0069",
+      "topic": "Paddles & straps",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Compared the role blocks and adjacent labels. No differentiating candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0070",
+      "topic": "Clamps",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Role and attention motives recur across the category. No practice-specific reasons were retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0071",
+      "topic": "Clothespins",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Role and attention motives recur across the category. No practice-specific reasons were retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0072",
+      "topic": "Pinching",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Role and attention motives recur across the category. No practice-specific reasons were retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0073",
+      "topic": "Cutting",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No candidates beyond the non-graphic conceptual scope were developed.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0074",
+      "topic": "Needle Play",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No candidates beyond the non-graphic conceptual scope were developed.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0075",
+      "topic": "Corset Piercing",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No candidates beyond the non-graphic conceptual scope were developed.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0076",
+      "topic": "Scarification",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No candidates beyond the non-graphic conceptual scope were developed.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0077",
+      "topic": "Staples",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No candidates beyond the non-graphic conceptual scope were developed.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0078",
+      "topic": "Fish Hooks",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No candidates beyond the non-graphic conceptual scope were developed.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0079",
+      "topic": "Flesh Hooks",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No candidates beyond the non-graphic conceptual scope were developed.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0080",
+      "topic": "Cell Popping",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No candidates beyond the non-graphic conceptual scope were developed.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0081",
+      "topic": "Ball Kicking",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No candidates beyond the non-graphic conceptual scope were developed.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0082",
+      "topic": "Ballbusting",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No candidates beyond the non-graphic conceptual scope were developed.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0083",
+      "topic": "Cock Slapping",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No candidates beyond the non-graphic conceptual scope were developed.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0084",
+      "topic": "Cock and Ball Torture",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No candidates beyond the non-graphic conceptual scope were developed.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0085",
+      "topic": "Fire Play",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No additional topic-specific candidate was retained in the conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0086",
+      "topic": "Knife Play",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No additional topic-specific candidate was retained in the conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0087",
+      "topic": "Waterboarding",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No additional topic-specific candidate was retained in the conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0088",
+      "topic": "Figging",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No additional topic-specific candidate was retained in the conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0094",
+      "topic": "Abrasion Play",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No additional topic-specific candidate was retained in the conceptual review.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0097",
+      "topic": "Extreme endurance",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed classification and represented roles. No additional topic-specific candidate was retained in the conceptual review.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0090",
+      "topic": "Trampling",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed represented role and attention distinctions. No additional candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0091",
+      "topic": "Kicking",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed represented role and attention distinctions. No additional candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0092",
+      "topic": "Bastinado",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed represented role and attention distinctions. No additional candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0093",
+      "topic": "Hair pulling",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed represented role and attention distinctions. No additional candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0095",
+      "topic": "Bruises",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed represented role and attention distinctions. No additional candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0096",
+      "topic": "Heavy marking",
+      "category": "Impact, pain & body modification",
+      "decision": "no-add",
+      "note": "Reviewed represented role and attention distinctions. No additional candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0098",
+      "topic": "Temperature",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "The baseline accounts for sensory preference and role. General accessibility commitments would sit better at the sensory-modality or atmosphere level.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0099",
+      "topic": "Cold Touch",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "The baseline accounts for sensory preference and role. General accessibility commitments would sit better at the sensory-modality or atmosphere level.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0100",
+      "topic": "Tickling",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "The baseline accounts for sensory preference and role. General accessibility commitments would sit better at the sensory-modality or atmosphere level.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0112",
+      "topic": "Wartenberg Pinwheels",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "The baseline accounts for sensory preference and role. General accessibility commitments would sit better at the sensory-modality or atmosphere level.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0116",
+      "topic": "Cupping",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "The baseline accounts for sensory preference and role. General accessibility commitments would sit better at the sensory-modality or atmosphere level.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0118",
+      "topic": "Vampire gloves",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "The baseline accounts for sensory preference and role. General accessibility commitments would sit better at the sensory-modality or atmosphere level.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0101",
+      "topic": "Electrical Play",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "Reviewed represented role and sensation distinctions. No additional candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0111",
+      "topic": "Violet Wand",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "Reviewed represented role and sensation distinctions. No additional candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0114",
+      "topic": "Tens Unit",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "Reviewed represented role and sensation distinctions. No additional candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0119",
+      "topic": "Smoking",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "Reviewed represented role and sensation distinctions. No additional candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0120",
+      "topic": "Formicophilia",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "Reviewed represented role and sensation distinctions. No additional candidate was retained within the conceptual scope.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0412",
+      "topic": "Tantric / frantic / trance",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "Compared the sensory and mood-setting motives already represented. No topic-specific communication or accessibility lead was retained here.",
+      "baselineBlocks": {
+        "tantric": 2,
+        "frantic": 2,
+        "trance": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0424",
+      "topic": "Sensory modalities",
+      "category": "Sensation & atmosphere",
+      "decision": "add",
+      "note": "The Autism Society recommends reducing background noise and accommodating individual needs in care settings. The interpersonal preference is inferred and depends on the person.",
+      "baselineBlocks": {
+        "tactile": 2,
+        "thermal": 2,
+        "impact": 2,
+        "electric": 2,
+        "scent": 2,
+        "sound": 2,
+        "vestibular": 2
+      },
+      "candidates": 1
+    },
+    {
+      "id": "t0106",
+      "topic": "Music",
+      "category": "Sensation & atmosphere",
+      "decision": "add",
+      "note": "Janata and colleagues examined autobiographical memories cued by familiar songs. Using music to recall a shared event is inferred and distinct from enjoying music as stimulation.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "candidates": 1
+    },
+    {
+      "id": "t0107",
+      "topic": "Mirrors",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "Compared the sensory and mood-setting motives already represented. No topic-specific communication or accessibility lead was retained here.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0108",
+      "topic": "Low light",
+      "category": "Sensation & atmosphere",
+      "decision": "add",
+      "note": "The Autism Society’s checklist supports adjusting lighting with individual sensitivities in mind. The first-person preference is inferred and does not generalize low-light needs.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "candidates": 1
+    },
+    {
+      "id": "t0113",
+      "topic": "Panty-Sniffing",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "Compared the sensory and mood-setting motives already represented. No topic-specific communication or accessibility lead was retained here.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0117",
+      "topic": "Auralism",
+      "category": "Sensation & atmosphere",
+      "decision": "no-add",
+      "note": "Compared the sensory and mood-setting motives already represented. No topic-specific communication or accessibility lead was retained here.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "t0151",
+      "topic": "Siblings",
+      "decision": "no-add",
+      "note": "Familial framing remains outside this conceptual expansion.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0121",
+      "topic": "ABDL",
+      "decision": "no-add",
+      "note": "No new inference about age-coded participation.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0122",
+      "topic": "DDlg",
+      "decision": "no-add",
+      "note": "No new inference about age-coded participation.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0123",
+      "topic": "Age play",
+      "decision": "no-add",
+      "note": "No new inference about age-coded participation.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0124",
+      "topic": "Infantilism",
+      "decision": "no-add",
+      "note": "No new inference about age-coded participation.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0125",
+      "topic": "Caregiver",
+      "decision": "no-add",
+      "note": "The generic attention and role cues do not establish a separate motive for a caregiver framework.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0126",
+      "topic": "Mommy/girl",
+      "decision": "no-add",
+      "note": "No new inference about age-coded or familial participation.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0127",
+      "topic": "Authority roles",
+      "decision": "no-add",
+      "note": "A generic interest in clear leadership does not distinguish this role from adjacent authority choices.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0128",
+      "topic": "Teacher/student",
+      "decision": "no-add",
+      "note": "No source-verified adult role-specific motive retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0129",
+      "topic": "Doctor/patient",
+      "decision": "no-add",
+      "note": "No new medical direction retained. The existing broad characterization leaves personal meanings open.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0130",
+      "topic": "Medical",
+      "decision": "no-add",
+      "note": "No new medical direction retained. Broad context alone cannot distinguish this from the adjacent role.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0131",
+      "topic": "Owner/property",
+      "decision": "no-add",
+      "note": "Ownership as an aesthetic concept was not distinct enough from the current role framing.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0132",
+      "topic": "Gor",
+      "decision": "no-add",
+      "note": "No specific adult conceptual motive was verified beyond general fictional-world affinity.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0133",
+      "topic": "Kidnapping",
+      "decision": "no-add",
+      "note": "No new enactment or coercion-related inference retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0134",
+      "topic": "CNC fantasy",
+      "decision": "no-add",
+      "note": "No new enactment or coercion-related inference retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0135",
+      "topic": "Damsels",
+      "decision": "no-add",
+      "note": "The initial lead about being central to an imagined story remains too close to the existing attention reason.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0136",
+      "topic": "Pet",
+      "decision": "no-add",
+      "note": "No safe, source-verified subtype motive retained beyond general costuming and role identification.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0137",
+      "topic": "Puppy",
+      "decision": "no-add",
+      "note": "Character identity alone does not distinguish this from the neighboring pet roles.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0138",
+      "topic": "Pony",
+      "decision": "no-add",
+      "note": "No source-grounded character motive retained that distinguishes the subtype.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0139",
+      "topic": "Piggy",
+      "decision": "no-add",
+      "note": "No source-grounded character motive retained that distinguishes the subtype.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0140",
+      "topic": "Creature fantasy",
+      "decision": "no-add",
+      "note": "Fictional transformation overlaps Costume transformation; retain this topic for creature-specific leads once sourced.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0141",
+      "topic": "1950s",
+      "decision": "no-add",
+      "note": "No candidate that distinguishes period styling from a generic attraction to vintage design.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0142",
+      "topic": "Historical",
+      "decision": "no-add",
+      "note": "Studying a historical period can inform setting without establishing a preference for the role.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0143",
+      "topic": "Pirates",
+      "decision": "no-add",
+      "note": "Adventure and genre signaling are plausible but lack a sufficiently direct context source in this pass.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0144",
+      "topic": "Victorian",
+      "decision": "no-add",
+      "note": "A general interest in historical detail could be recorded under Historical and does not isolate Victorian styling.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0145",
+      "topic": "Superheroes",
+      "decision": "add",
+      "note": "A visible distinction between an everyday identity and an exceptional one adds a narrative motive.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 1
+    },
+    {
+      "id": "t0146",
+      "topic": "Vampires",
+      "decision": "no-add",
+      "note": "No source-verified reason retained beyond general genre and character affinity.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0147",
+      "topic": "Clowns",
+      "decision": "no-add",
+      "note": "Humorous costume preferences are not by themselves specific to a clown persona.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0148",
+      "topic": "Robots",
+      "decision": "no-add",
+      "note": "No finding that distinguishes an attraction to playing technology from adjacent science-fiction styling.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0149",
+      "topic": "Dollification",
+      "decision": "no-add",
+      "note": "A proposed visual transformation lead overlaps the broader costume topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0150",
+      "topic": "Librarians",
+      "decision": "no-add",
+      "note": "Occupational symbolism alone was not enough to substantiate a separate motive on this role.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Roleplay & identity",
+      "candidates": 0
+    },
+    {
+      "id": "t0152",
+      "topic": "Latex",
+      "decision": "no-add",
+      "note": "No safe material-specific rationale verified in this pass.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0153",
+      "topic": "Leather",
+      "decision": "add",
+      "note": "Wearing leather as a connection to a community aesthetic is distinct from tactile or general material preference.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 1
+    },
+    {
+      "id": "t0154",
+      "topic": "PVC",
+      "decision": "no-add",
+      "note": "Reflective finish is plausible but the evidence did not clearly distinguish this label from the adjacent Vinyl topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0155",
+      "topic": "Vinyl",
+      "decision": "no-add",
+      "note": "The material label overlaps PVC in common garment use, so a generic surface-finish reason would duplicate.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0156",
+      "topic": "Metal",
+      "decision": "no-add",
+      "note": "Symbolic ornamentation and surface feel are preliminary leads absent separable evidence about role direction.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0163",
+      "topic": "Lycra/Spandex",
+      "decision": "no-add",
+      "note": "Flexibility is a general garment affordance and did not establish a distinct motive on this pass.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0157",
+      "topic": "Satin",
+      "decision": "no-add",
+      "note": "Contrasts among weaves may warrant future evidence; a sheen candidate risks repeating another material without more grounding.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0158",
+      "topic": "Silk",
+      "decision": "no-add",
+      "note": "No independent motive established beyond general fabric preference and qualities shared with neighboring material terms.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0159",
+      "topic": "Velvet",
+      "decision": "add",
+      "note": "Direction-dependent color and luster distinguish the appeal of the pile from generic appreciation of material.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 1
+    },
+    {
+      "id": "t0160",
+      "topic": "Lace",
+      "decision": "add",
+      "note": "Openwork can be appreciated for the pattern formed by its empty spaces.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 1
+    },
+    {
+      "id": "t0161",
+      "topic": "Denim",
+      "decision": "no-add",
+      "note": "Casual styling is a plausible lead, but a general preference for contrast between casual and formal does not settle pole fit.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0162",
+      "topic": "Fur",
+      "decision": "no-add",
+      "note": "No source-verified conceptual distinction retained beyond material affinity.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0164",
+      "topic": "Nylon",
+      "decision": "no-add",
+      "note": "The reviewed themes did not differentiate this material from the adjacent garment or fabric categories.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0166",
+      "topic": "Heels & boots",
+      "decision": "no-add",
+      "note": "A general preference for footwear style does not distinguish the combined label from the narrower footwear topics.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0167",
+      "topic": "High Heels",
+      "decision": "no-add",
+      "note": "A specific silhouette motive would need evidence that distinguishes this topic from Pumps and the grouped footwear topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0168",
+      "topic": "Pumps",
+      "decision": "no-add",
+      "note": "General formality and silhouette were already adjacent footwear leads; no distinct verified addition retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0169",
+      "topic": "Retifism",
+      "decision": "no-add",
+      "note": "No new source-verified non-graphic motive distinct from interest in the garments themselves.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0170",
+      "topic": "Knee High Socks",
+      "decision": "no-add",
+      "note": "General clothing contrast or uniform associations do not isolate this sock style.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0171",
+      "topic": "Socks",
+      "decision": "no-add",
+      "note": "No specific reason emerged that was sufficiently distinct from the nearby sock topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0172",
+      "topic": "Business Suits",
+      "decision": "add",
+      "note": "Structured tailoring provides a way to make formality expressive without relying solely on prescribed dress rules.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 1
+    },
+    {
+      "id": "t0174",
+      "topic": "Military Uniforms",
+      "decision": "no-add",
+      "note": "Uniform symbolism in general does not isolate an independent reason for this subtype.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0175",
+      "topic": "Schoolgirl Uniform",
+      "decision": "no-add",
+      "note": "No new inference about age-coded participation.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0176",
+      "topic": "Uniforms (general)",
+      "decision": "no-add",
+      "note": "Recognition and group identity are plausible but did not distinguish a role direction here.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0177",
+      "topic": "Cosplay",
+      "decision": "add",
+      "note": "Using a recognizable character to try a presentation absent from daily life adds a concrete identity motive.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 1
+    },
+    {
+      "id": "t0178",
+      "topic": "Costume transformation",
+      "decision": "no-add",
+      "note": "Generic role experimentation overlaps cosplay; the prior generic styling reason remains the only accepted lead here.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0179",
+      "topic": "Geisha",
+      "decision": "no-add",
+      "note": "Historical dress alone does not substantiate an interest in a cultural role. No extrapolation retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0180",
+      "topic": "Steampunk",
+      "decision": "no-add",
+      "note": "The suggested imagined-history motive would need firmer specific evidence than general costume design.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0199",
+      "topic": "Kilts",
+      "decision": "add",
+      "note": "Wearing a kilt can serve as a specific heritage marker rather than general garment appreciation.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 1
+    },
+    {
+      "id": "t0181",
+      "topic": "Lingerie",
+      "decision": "no-add",
+      "note": "Existing general garment interest lacks a source-verified extension in this pass.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0182",
+      "topic": "Fishnets",
+      "decision": "no-add",
+      "note": "Open geometry is a plausible motive but the review found no sufficiently direct documentation of this garment and rationale.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0183",
+      "topic": "Pantyhose/Stockings",
+      "decision": "no-add",
+      "note": "No sourced distinction from adjacent legwear styles retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0184",
+      "topic": "Corsets",
+      "decision": "no-add",
+      "note": "No physical practice or body-alteration direction retained; silhouette claims would need an independent aesthetic source.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0185",
+      "topic": "Diapers",
+      "decision": "no-add",
+      "note": "No new inference about age-coded participation.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0186",
+      "topic": "Sissy Panties",
+      "decision": "no-add",
+      "note": "No distinct, source-verified conceptual motive retained, and no degrading characterization added.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0187",
+      "topic": "Petticoats",
+      "decision": "no-add",
+      "note": "A layering motive would need sources specifically explaining this garment’s separate visual role.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0188",
+      "topic": "Skirts",
+      "decision": "no-add",
+      "note": "No new source-verified motive that differentiates this broad garment from adjacent fashion labels.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0189",
+      "topic": "Gas Masks",
+      "decision": "no-add",
+      "note": "No equipment-use or practice direction retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0190",
+      "topic": "Hoods",
+      "decision": "no-add",
+      "note": "No equipment-use or practice direction retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0191",
+      "topic": "Costume masks",
+      "decision": "no-add",
+      "note": "Concealment as costume symbolism is an adjacent idea, but its visual and privacy claims require separate evidence.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0192",
+      "topic": "Glasses",
+      "decision": "no-add",
+      "note": "Eyewear as style has some plausibility but role-specific significance was not established.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0193",
+      "topic": "Anal beads",
+      "decision": "no-add",
+      "note": "No physical or object-use candidate retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0194",
+      "topic": "Glass Dildos",
+      "decision": "no-add",
+      "note": "No physical or object-use candidate retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0195",
+      "topic": "Inflatables",
+      "decision": "no-add",
+      "note": "No new sourced conceptual reason retained beyond general object affection.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0196",
+      "topic": "Harnesses",
+      "decision": "no-add",
+      "note": "No equipment-use or practice direction retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0197",
+      "topic": "Gloves",
+      "decision": "no-add",
+      "note": "Generic visual association with formality or occupations does not establish a distinguishable preference here.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0198",
+      "topic": "Chaps",
+      "decision": "no-add",
+      "note": "Occupational costume context alone does not establish a specific preference for this garment.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0200",
+      "topic": "Zentai",
+      "decision": "no-add",
+      "note": "No new sourced conceptual reason retained, and no equipment-use direction added.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Clothing, materials & objects",
+      "candidates": 0
+    },
+    {
+      "id": "t0427",
+      "topic": "Anatomical Focus",
+      "decision": "no-add",
+      "note": "The parent already maps distinct features and their specificity; new appearance preferences fit more precisely under relevant child topics.",
+      "baselineBlocks": {
+        "feet": 2,
+        "hands": 2,
+        "breasts": 2,
+        "glutes": 2,
+        "muscles": 2,
+        "hair": 2,
+        "bodyhair": 2,
+        "pregnancy": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0205",
+      "topic": "Pigtails",
+      "decision": "no-add",
+      "note": "No expansion of age-coded inferences, and no distinct adult styling candidate verified.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0206",
+      "topic": "Bald Girls",
+      "decision": "no-add",
+      "note": "The texture or outline of a hairstyle does not establish who uses this label or why.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0207",
+      "topic": "Head Shaving",
+      "decision": "no-add",
+      "note": "Styling autonomy is possible across appearance topics and did not establish a separate reason here.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0212",
+      "topic": "Depilation",
+      "decision": "no-add",
+      "note": "No physical technique or procedure retained; styling preference alone did not establish a novel reason.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0214",
+      "topic": "Toes",
+      "decision": "no-add",
+      "note": "No new source-verified non-graphic reason clearly distinct from general feature attention.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0215",
+      "topic": "Foot Worship",
+      "decision": "no-add",
+      "note": "No new physical direction or source-verified conceptual motive retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0216",
+      "topic": "Boot Worship",
+      "decision": "no-add",
+      "note": "No practice direction retained. Costume symbolism would need to distinguish footwear style from this focus.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0217",
+      "topic": "Legs",
+      "decision": "no-add",
+      "note": "The general feature label leaves individual styling motives open; no independent reason sourced.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0221",
+      "topic": "Large Labia",
+      "decision": "no-add",
+      "note": "No new source-verified non-graphic motive retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0219",
+      "topic": "Big Tits",
+      "decision": "no-add",
+      "note": "No new source-verified non-graphic motive retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0226",
+      "topic": "Armpits",
+      "decision": "no-add",
+      "note": "No new source-verified non-graphic motive retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0223",
+      "topic": "Makeup",
+      "decision": "no-add",
+      "note": "Color contrast or stylization is a broad makeup lead; the more concrete candidate belongs under Lipstick.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0224",
+      "topic": "Lipstick",
+      "decision": "add",
+      "note": "A distinctive color can intentionally become the visual focus of a presentation.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 1
+    },
+    {
+      "id": "t0225",
+      "topic": "Freckles",
+      "decision": "no-add",
+      "note": "A general appreciation of natural variation does not establish a separable motive for this appearance choice.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0227",
+      "topic": "Braces",
+      "decision": "no-add",
+      "note": "No age inference or new non-graphic preference claim retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0228",
+      "topic": "Tongues",
+      "decision": "no-add",
+      "note": "No new source-verified non-graphic motive retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0229",
+      "topic": "BBW",
+      "decision": "no-add",
+      "note": "No generalized claim linking body size to personality or roles was retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0230",
+      "topic": "BBC",
+      "decision": "no-add",
+      "note": "No racial or anatomical stereotype was retained as a reason.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0232",
+      "topic": "Older Men",
+      "decision": "no-add",
+      "note": "No age-related generalizations about behavior or preference were retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0233",
+      "topic": "Older Women",
+      "decision": "no-add",
+      "note": "No age-related generalizations about behavior or preference were retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0234",
+      "topic": "Size contrast",
+      "decision": "no-add",
+      "note": "Attention to contrasts is not a source-verified rationale apart from the existing attention framing.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0235",
+      "topic": "Uncut Cock",
+      "decision": "no-add",
+      "note": "No new anatomy or health inference retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0236",
+      "topic": "Body Modification",
+      "decision": "add",
+      "note": "A voluntary personal mark can carry a story or publicly express identity.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 1
+    },
+    {
+      "id": "t0237",
+      "topic": "Body worship",
+      "decision": "no-add",
+      "note": "Existing feature appreciation framing is broad; no separate safe, sourced motive retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0238",
+      "topic": "Muscle Worship",
+      "decision": "no-add",
+      "note": "No new physical direction or source-verified non-graphic motive retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Body focus & appearance",
+      "candidates": 0
+    },
+    {
+      "id": "t0408",
+      "topic": "Sensual / primal / humiliation",
+      "decision": "no-add",
+      "note": "Parent topic reviewed across instinctive spontaneity, sustained sensory attention and negotiated emotional exposure. Practice-specific differences belong to narrower topics.",
+      "baselineBlocks": {
+        "primal": 2,
+        "sensual": 2,
+        "humiliation": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0239",
+      "topic": "Degradation",
+      "decision": "no-add",
+      "note": "Reviewed role pacing, negotiated boundaries and partner attention. Sources on consent or communication do not establish a distinct motive for the specific language or identity frame.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0240",
+      "topic": "Humiliation language",
+      "decision": "no-add",
+      "note": "The existing reasons address giving and receiving distinct language with agreed limits. General verbal feedback would not differentiate this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0241",
+      "topic": "Female humiliation",
+      "decision": "no-add",
+      "note": "Reviewed role pacing, negotiated boundaries and partner attention. Sources on consent or communication do not establish a distinct motive for the specific language or identity frame.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0438",
+      "topic": "Male humiliation",
+      "decision": "no-add",
+      "note": "Reviewed role pacing, negotiated boundaries and partner attention. Sources on consent or communication do not establish a distinct motive for the specific language or identity frame.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0242",
+      "topic": "SPH humiliation",
+      "decision": "no-add",
+      "note": "Reviewed role pacing, negotiated boundaries and partner attention. Sources on consent or communication do not establish a distinct motive for the specific language or identity frame.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0243",
+      "topic": "Objectification",
+      "decision": "no-add",
+      "note": "Reviewed role pacing, negotiated boundaries and partner attention. Sources on consent or communication do not establish a distinct motive for the specific language or identity frame.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0437",
+      "topic": "Race play",
+      "decision": "no-add",
+      "note": "General relationship or trust findings do not support a race-specific motive. An additional rationale would require evidence specific to the identity and power context.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0244",
+      "topic": "Fear",
+      "decision": "no-add",
+      "note": "Reviewed negotiated boundaries, tension and relational attention. General findings on anticipation do not distinguish this specific scenario.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0245",
+      "topic": "Fear Play",
+      "decision": "no-add",
+      "note": "Reviewed negotiated boundaries, tension and relational attention. General findings on anticipation do not distinguish this specific scenario.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0246",
+      "topic": "Interrogation",
+      "decision": "no-add",
+      "note": "Reviewed negotiated boundaries, tension and relational attention. General findings on anticipation do not distinguish this specific scenario.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0247",
+      "topic": "Military Interrogation",
+      "decision": "no-add",
+      "note": "Reviewed negotiated boundaries, tension and relational attention. General findings on anticipation do not distinguish this specific scenario.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0248",
+      "topic": "Hypnosis",
+      "decision": "no-add",
+      "note": "General relaxation or attention findings do not establish a role-specific attraction or motivation.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0249",
+      "topic": "Mind fucks",
+      "decision": "no-add",
+      "note": "Reviewed response, relinquishing direction and role framing. The screened consent and communication literature does not identify a motive specific to this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0250",
+      "topic": "Mental bondage",
+      "decision": "no-add",
+      "note": "Reviewed response, relinquishing direction and role framing. The screened consent and communication literature does not identify a motive specific to this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0251",
+      "topic": "Emotional Sadism",
+      "decision": "no-add",
+      "note": "Reviewed negotiated pacing, responsiveness and emotional intensity. General relationship findings do not establish a topic-specific motive.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0253",
+      "topic": "Affectionate Cruelty",
+      "decision": "no-add",
+      "note": "Reviewed negotiated pacing, responsiveness and emotional intensity. General relationship findings do not establish a topic-specific motive.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0255",
+      "topic": "Dacryphilia",
+      "decision": "no-add",
+      "note": "Reviewed negotiated pacing, responsiveness and emotional intensity. General relationship findings do not establish a topic-specific motive.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0257",
+      "topic": "Tearing off Clothing",
+      "decision": "no-add",
+      "note": "Reviewed negotiated pacing, responsiveness and emotional intensity. General relationship findings do not establish a topic-specific motive.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0258",
+      "topic": "Anticipation",
+      "decision": "no-add",
+      "note": "General positive anticipation research would not distinguish this particular negotiated context.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0259",
+      "topic": "Trust",
+      "decision": "add",
+      "note": "Reviewed canonical role or pole blocks. Retained a distinct non-graphic candidate with research context.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 1
+    },
+    {
+      "id": "t0260",
+      "topic": "Attention",
+      "decision": "add",
+      "note": "Reviewed canonical role or pole blocks. Retained a distinct non-graphic candidate with research context.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 1
+    },
+    {
+      "id": "t0261",
+      "topic": "Blushing",
+      "decision": "no-add",
+      "note": "Reviewed pacing, attention and responsiveness. More specific leads were retained only where evidence distinguished their context.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0262",
+      "topic": "Secrets",
+      "decision": "add",
+      "note": "Reviewed canonical role or pole blocks. Retained a distinct non-graphic candidate with research context.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 1
+    },
+    {
+      "id": "t0263",
+      "topic": "Dirty talk",
+      "decision": "no-add",
+      "note": "Reviewed both speaker and listener roles. General relationship evidence does not differentiate this particular expressive form.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0264",
+      "topic": "Praise",
+      "decision": "add",
+      "note": "Reviewed canonical role or pole blocks. Retained a distinct non-graphic candidate with research context.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 1
+    },
+    {
+      "id": "t0265",
+      "topic": "Graphoerotica",
+      "decision": "no-add",
+      "note": "Reviewed both speaker and listener roles. General relationship evidence does not differentiate this particular expressive form.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Psychological dynamics",
+      "candidates": 0
+    },
+    {
+      "id": "t0266",
+      "topic": "Watching & being watched",
+      "decision": "no-add",
+      "note": "The basic visibility and attention rationales are present. No separate motivation with evidence specific to this context was identified.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Watching, exposure & settings",
+      "candidates": 0
+    },
+    {
+      "id": "t0269",
+      "topic": "Public Play",
+      "decision": "no-add",
+      "note": "The basic visibility and attention rationales are present. No separate motivation with evidence specific to this context was identified.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Watching, exposure & settings",
+      "candidates": 0
+    },
+    {
+      "id": "t0268",
+      "topic": "Performance for a partner",
+      "decision": "no-add",
+      "note": "The current reason already covers responsiveness and concentrated attention. The documented theatrical-craft lead was assigned to the more specific performance tradition.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Watching, exposure & settings",
+      "candidates": 0
+    },
+    {
+      "id": "t0273",
+      "topic": "Sex in the cemetery",
+      "decision": "no-add",
+      "note": "A generic novelty or atmosphere motive would not support the venue-specific topic. No candidate retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Watching, exposure & settings",
+      "candidates": 0
+    },
+    {
+      "id": "t0271",
+      "topic": "Sexting",
+      "decision": "add",
+      "note": "Reviewed canonical role or pole blocks. Retained a distinct non-graphic candidate with research context.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Watching, exposure & settings",
+      "candidates": 1
+    },
+    {
+      "id": "t0267",
+      "topic": "Private Media",
+      "decision": "add",
+      "note": "Reviewed canonical role or pole blocks. Retained a distinct non-graphic candidate with research context.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Watching, exposure & settings",
+      "candidates": 1
+    },
+    {
+      "id": "t0272",
+      "topic": "Burlesque",
+      "decision": "add",
+      "note": "Reviewed canonical role or pole blocks. Retained a distinct non-graphic candidate with research context.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Watching, exposure & settings",
+      "candidates": 1
+    },
+    {
+      "id": "t0274",
+      "topic": "Pin-Ups",
+      "decision": "add",
+      "note": "Reviewed canonical role or pole blocks. Retained a distinct non-graphic candidate with research context.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Watching, exposure & settings",
+      "candidates": 1
+    },
+    {
+      "id": "t0275",
+      "topic": "Fetish Models",
+      "decision": "no-add",
+      "note": "Artistic composition was attributed to the better-evidenced illustration topic. Distinct viewer and model motives need direct evidence.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Watching, exposure & settings",
+      "candidates": 0
+    },
+    {
+      "id": "t0276",
+      "topic": "Vintage Porn",
+      "decision": "no-add",
+      "note": "Evidence for historical illustration does not support an analogous motive for this separate medium.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Watching, exposure & settings",
+      "candidates": 0
+    },
+    {
+      "id": "t0277",
+      "topic": "Bellydancing",
+      "decision": "no-add",
+      "note": "Dance-history sources alone would not establish motives in the intimate context. No inferred cross-context motivation retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Watching, exposure & settings",
+      "candidates": 0
+    },
+    {
+      "id": "t0278",
+      "topic": "Threesomes",
+      "decision": "no-add",
+      "note": "General multi-person consent does not establish preference for this group size. The more precise situational rationale is filed against t0436.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0286",
+      "topic": "FMF threesomes",
+      "decision": "no-add",
+      "note": "Reviewed role and group-configuration reasons. Broad relationship-structure evidence does not isolate this particular configuration.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0279",
+      "topic": "Group encounters",
+      "decision": "no-add",
+      "note": "Group participation, communication and relationship choice are adjacent. No sufficiently differentiated evidence for this broader umbrella.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0280",
+      "topic": "Swinging",
+      "decision": "no-add",
+      "note": "Established-partner commitment with social or relational variation is already represented in the adjacent Intimacy geometry block. No duplicate applied here.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0283",
+      "topic": "Group service",
+      "decision": "no-add",
+      "note": "Reviewed role and group-configuration reasons. Broad relationship-structure evidence does not isolate this particular configuration.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0284",
+      "topic": "Gangbang",
+      "decision": "no-add",
+      "note": "Reviewed role and group-configuration reasons. Broad relationship-structure evidence does not isolate this particular configuration.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0436",
+      "topic": "MMF threesomes",
+      "decision": "add",
+      "note": "Reviewed canonical role or pole blocks. Retained a distinct non-graphic candidate with research context.",
+      "baselineBlocks": {
+        "hot": 2,
+        "not-for-me": 2,
+        "situational": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 1
+    },
+    {
+      "id": "t0281",
+      "topic": "Bull / Hotwife / Cuckold",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish coordinated attention, chosen framing and shared enjoyment. No role-specific research lead retained.",
+      "baselineBlocks": {
+        "bull": 2,
+        "hotwife": 1,
+        "cuckold": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0406",
+      "topic": "Cuckqueen / stag / vixen",
+      "decision": "no-add",
+      "note": "Existing role-specific blocks already distinguish attention, chosen framing and shared enjoyment. No role-specific research lead retained.",
+      "baselineBlocks": {
+        "vixen": 2,
+        "stag": 1,
+        "cuckqueen": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0289",
+      "topic": "Cuckold Humiliation",
+      "decision": "no-add",
+      "note": "Reviewed agreed role framing and attention. General CNM or trust sources do not isolate this scenario.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0282",
+      "topic": "Polyamory with kink",
+      "decision": "add",
+      "note": "Reviewed canonical role or pole blocks. Retained a distinct non-graphic candidate with research context.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 1
+    },
+    {
+      "id": "t0430",
+      "topic": "Exclusivity & Openness",
+      "decision": "add",
+      "note": "Reviewed canonical role or pole blocks. Retained a distinct non-graphic candidate with research context.",
+      "baselineBlocks": {
+        "strict-monogamy": 2,
+        "monogamish-play": 2,
+        "polyamorous-autonomy": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 1
+    },
+    {
+      "id": "t0285",
+      "topic": "Age gap",
+      "decision": "no-add",
+      "note": "Adult relationship communication does not establish age-disparity motivations. No candidate retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0433",
+      "topic": "Compersion",
+      "decision": "add",
+      "note": "Reviewed canonical role or pole blocks. Retained a distinct non-graphic candidate with research context.",
+      "baselineBlocks": {
+        "real": 2,
+        "aspirational": 2,
+        "not-real": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 1
+    },
+    {
+      "id": "t0407",
+      "topic": "Top / bottom / side",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish leadership, reception, nonhierarchical mutuality and versatility. A broad autonomy rationale would duplicate those ideas.",
+      "baselineBlocks": {
+        "top": 2,
+        "side": 2,
+        "bottom": 2,
+        "versatile": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0415",
+      "topic": "Intimacy geometry",
+      "decision": "no-add",
+      "note": "The existing blocks already distinguish witnessing, shared novelty, hierarchy and independently negotiated connection. The new distributed-needs rationale sits under exclusivity and openness.",
+      "baselineBlocks": {
+        "voyeur": 2,
+        "swinging": 2,
+        "hierarchical": 2,
+        "anarchy": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0418",
+      "topic": "Erotic intimacy languages",
+      "decision": "no-add",
+      "note": "Existing poles distinguish words, contact, service, disclosure and attention. The new narrowly responsive-attention rationale is attached to its specific topic.",
+      "baselineBlocks": {
+        "words": 2,
+        "touch": 2,
+        "service": 2,
+        "vulnerability": 2,
+        "autonomy": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0420",
+      "topic": "Erotic love styles",
+      "decision": "no-add",
+      "note": "The six underlying love styles are already named and differentiated. The screened materials did not justify a new motive about a particular style.",
+      "baselineBlocks": {
+        "eros": 2,
+        "ludus": 2,
+        "storge": 2,
+        "pragma": 2,
+        "mania": 2,
+        "agape": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0425",
+      "topic": "Relational dynamics",
+      "decision": "no-add",
+      "note": "The seven relational configurations already distinguish intimacy, passion and commitment. General responsiveness evidence does not differentiate them.",
+      "baselineBlocks": {
+        "liking": 2,
+        "infatuation": 2,
+        "empty": 2,
+        "romantic": 2,
+        "companionate": 2,
+        "fatuous": 2,
+        "consummate": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0287",
+      "topic": "Interracial Sex",
+      "decision": "no-add",
+      "note": "No motive inferred from broad relationship research for a preference indexed by racial difference.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Partner configurations",
+      "candidates": 0
+    },
+    {
+      "id": "t0290",
+      "topic": "Morning Sex",
+      "decision": "add",
+      "note": "Reviewed canonical role or pole blocks. Retained a distinct non-graphic candidate with research context.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Sex acts",
+      "candidates": 1
+    },
+    {
+      "id": "t0291",
+      "topic": "Oral sex",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks. Relationship-attention evidence does not establish a motive specific to this activity.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0292",
+      "topic": "Facefucking",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks. Relationship-attention evidence does not establish a motive specific to this activity.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0293",
+      "topic": "Facesitting",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks. Relationship-attention evidence does not establish a motive specific to this activity.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0294",
+      "topic": "Rimming",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks. Relationship-attention evidence does not establish a motive specific to this activity.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0295",
+      "topic": "Mouth fingering",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks. Relationship-attention evidence does not establish a motive specific to this activity.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0296",
+      "topic": "Road head",
+      "decision": "no-add",
+      "note": "Generic novelty and role reasons do not justify an activity-specific addition. No procedural candidate considered.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0429",
+      "topic": "Licking",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks. Relationship-attention evidence does not establish a motive specific to this activity.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0297",
+      "topic": "Anal sex",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks. General preferences and interpersonal research do not identify a differentiated motivation for this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0298",
+      "topic": "Training",
+      "decision": "no-add",
+      "note": "A generic learning or coaching rationale is insufficient for an activity-specific addition.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0299",
+      "topic": "Fingering",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks. General preferences and interpersonal research do not identify a differentiated motivation for this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0300",
+      "topic": "Anal fisting",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks. General preferences and interpersonal research do not identify a differentiated motivation for this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0301",
+      "topic": "Pegging",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks. General preferences and interpersonal research do not identify a differentiated motivation for this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0302",
+      "topic": "Handjobs",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks where present. No documented, distinct rationale for this particular form emerged from the screened sources.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0303",
+      "topic": "Mutual masturbation",
+      "decision": "no-add",
+      "note": "A survey reports associations with satisfaction, but the result does not identify why participants choose the activity or establish a differentiated motive.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0304",
+      "topic": "Vaginal fingering",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks where present. No documented, distinct rationale for this particular form emerged from the screened sources.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0305",
+      "topic": "Nipple play",
+      "decision": "no-add",
+      "note": "Reviewed both role blocks where present. No documented, distinct rationale for this particular form emerged from the screened sources.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0306",
+      "topic": "Penetration",
+      "decision": "no-add",
+      "note": "Reviewed role-specific reasons. General autonomy and responsiveness context does not differentiate a motive for this act or equipment.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0307",
+      "topic": "Machines",
+      "decision": "no-add",
+      "note": "Generic accessibility or novelty sources do not establish preference for this equipment-specific topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0308",
+      "topic": "Large objects",
+      "decision": "no-add",
+      "note": "Reviewed role-specific reasons. General autonomy and responsiveness context does not differentiate a motive for this act or equipment.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0309",
+      "topic": "Stretching",
+      "decision": "no-add",
+      "note": "Reviewed role-specific reasons. General autonomy and responsiveness context does not differentiate a motive for this act or equipment.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0310",
+      "topic": "Fisting",
+      "decision": "no-add",
+      "note": "Reviewed role-specific reasons. General autonomy and responsiveness context does not differentiate a motive for this act or equipment.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0311",
+      "topic": "Pumping",
+      "decision": "no-add",
+      "note": "Reviewed role-specific reasons. General autonomy and responsiveness context does not differentiate a motive for this act or equipment.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0312",
+      "topic": "Urethral",
+      "decision": "no-add",
+      "note": "Generic relationship or healthcare sources do not establish motive for the specific context and role.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0313",
+      "topic": "Catheters",
+      "decision": "no-add",
+      "note": "Generic relationship or healthcare sources do not establish motive for the equipment-specific context and role.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0089",
+      "topic": "Sounding",
+      "decision": "no-add",
+      "note": "Reviewed role-specific reasons. General autonomy and responsiveness context does not differentiate a motive for this act or equipment.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0314",
+      "topic": "Facials",
+      "decision": "no-add",
+      "note": "Reviewed attention and role reasons. The screened literature does not establish a distinct motive specific to this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0315",
+      "topic": "Creampies",
+      "decision": "no-add",
+      "note": "Reviewed attention and role reasons. The screened literature does not establish a distinct motive specific to this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0316",
+      "topic": "Squirting",
+      "decision": "no-add",
+      "note": "Reviewed attention and role reasons. The screened literature does not establish a distinct motive specific to this topic.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Sex acts",
+      "candidates": 0
+    },
+    {
+      "id": "t0317",
+      "topic": "69",
+      "decision": "no-add",
+      "note": "Baseline uses a shared category template. No independent source retained for an experience motive at this exact topic.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Positions",
+      "candidates": 0
+    },
+    {
+      "id": "t0318",
+      "topic": "Cowgirl",
+      "decision": "no-add",
+      "note": "No independent basis to map a general comfort or communication preference to this specific label.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Positions",
+      "candidates": 0
+    },
+    {
+      "id": "t0319",
+      "topic": "Doggystyle",
+      "decision": "no-add",
+      "note": "Common category-level preference language does not establish a differentiated motive for this exact label.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Positions",
+      "candidates": 0
+    },
+    {
+      "id": "t0320",
+      "topic": "Missionary",
+      "decision": "no-add",
+      "note": "Familiarity would be a new motif, but without topic-specific evidence it could merely repeat cultural assumptions.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Positions",
+      "candidates": 0
+    },
+    {
+      "id": "t0321",
+      "topic": "Reverse cowgirl",
+      "decision": "no-add",
+      "note": "A contrast with a neighboring label would require source evidence distinguishing the preferences.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Positions",
+      "candidates": 0
+    },
+    {
+      "id": "t0322",
+      "topic": "Spooning",
+      "decision": "no-add",
+      "note": "A general preference for physical closeness is non-specific. No source retained that distinguishes this exact topic from neighboring ways of experiencing closeness.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Positions",
+      "candidates": 0
+    },
+    {
+      "id": "t0323",
+      "topic": "Standing Sex",
+      "decision": "no-add",
+      "note": "General mobility and accessibility framing does not justify assigning an experience motive to this exact label.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Positions",
+      "candidates": 0
+    },
+    {
+      "id": "t0324",
+      "topic": "Queening",
+      "decision": "no-add",
+      "note": "Both existing blocks express role choice and attention. No additional autonomy motive unique to these blocks established.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Positions",
+      "candidates": 0
+    },
+    {
+      "id": "t0325",
+      "topic": "Gorean Slave Positions",
+      "decision": "no-add",
+      "note": "The label contains an explicitly fictional cultural reference, but a new motive should not be projected from the name alone.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Positions",
+      "candidates": 0
+    },
+    {
+      "id": "t0326",
+      "topic": "Orgasm control",
+      "decision": "no-add",
+      "note": "Interest in discussion and consent to participate remain distinct. A blanket consent reminder belongs at the general level and would be repetitive here.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 0
+    },
+    {
+      "id": "t0327",
+      "topic": "Orgasm denial",
+      "decision": "no-add",
+      "note": "Both blocks already contain abstract role motives. A separate reason for the underlying preference was not verified.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 0
+    },
+    {
+      "id": "t0328",
+      "topic": "Chastity",
+      "decision": "no-add",
+      "note": "Bodily autonomy remains applicable regardless of role. No activity-specific or practical material retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 0
+    },
+    {
+      "id": "t0337",
+      "topic": "Anal Chastity",
+      "decision": "no-add",
+      "note": "The inherited generic blocks do not supply substantive evidence, and no specific non-operational communication lead was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 0
+    },
+    {
+      "id": "t0335",
+      "topic": "Cock Milking",
+      "decision": "no-add",
+      "note": "A new role-linked rationale would need direct provenance rather than extrapolating from the category’s templates.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 0
+    },
+    {
+      "id": "t0329",
+      "topic": "Edging",
+      "decision": "no-add",
+      "note": "Generic participation and attention motives already exist. The present pass does not add technique or experiential instructions.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 0
+    },
+    {
+      "id": "t0330",
+      "topic": "Teasing",
+      "decision": "no-add",
+      "note": "A playful tone may apply to many topics. A parallel topic-specific motivation was not verified.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 0
+    },
+    {
+      "id": "t0336",
+      "topic": "Tease & Denial",
+      "decision": "no-add",
+      "note": "A combined label does not establish a motive beyond the component topics. No duplication introduced.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 0
+    },
+    {
+      "id": "t0414",
+      "topic": "Orgasm dynamics",
+      "decision": "no-add",
+      "note": "Four poles are present in the active control. No reason implying blurred consent was retained, and the general evidence did not distinguish the exact poles.",
+      "baselineBlocks": {
+        "ruined": 2,
+        "edged": 2,
+        "forced": 2,
+        "cathartic": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 0
+    },
+    {
+      "id": "t0422",
+      "topic": "Orgasm topography",
+      "decision": "no-add",
+      "note": "Six poles are present in the active control. The general sources do not support ranking or mapping lived sensation to any one pole.",
+      "baselineBlocks": {
+        "clitoral": 2,
+        "pelvic": 2,
+        "cervical": 2,
+        "anal": 2,
+        "somatic": 2,
+        "psychic": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 0
+    },
+    {
+      "id": "t0331",
+      "topic": "Breeding / pregnancy fantasy",
+      "decision": "add",
+      "note": "A person may distinguish an imagined pregnancy theme from their separate real-world reproductive decisions. This communication preference differs from the baseline about role and attention.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 1
+    },
+    {
+      "id": "t0332",
+      "topic": "Surrogacy fantasy",
+      "decision": "no-add",
+      "note": "It would be inappropriate to map a fantasy label onto an actual assisted-reproduction decision. The fantasy-versus-intention distinction is recorded once under the pregnancy fantasy topic.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 0
+    },
+    {
+      "id": "t0333",
+      "topic": "Oviposition fantasy",
+      "decision": "no-add",
+      "note": "No source supported attributing a real-world intention or distinct communication motive to this fictional theme.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 0
+    },
+    {
+      "id": "t0334",
+      "topic": "Edge Play",
+      "decision": "no-add",
+      "note": "The topic covers broad and individually variable meanings. A public health or autonomy statement would be applicable across numerous topics and does not establish a reason to prefer this one.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Orgasm & reproductive play",
+      "candidates": 0
+    },
+    {
+      "id": "t0338",
+      "topic": "Watersports",
+      "decision": "no-add",
+      "note": "No differentiated non-operational communication motive was sourced for this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fluids & messy play",
+      "candidates": 0
+    },
+    {
+      "id": "t0345",
+      "topic": "Toilet slave",
+      "decision": "no-add",
+      "note": "No differentiated non-operational autonomy motive was sourced. The exact designation should not be conflated with actual status or consent.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fluids & messy play",
+      "candidates": 0
+    },
+    {
+      "id": "t0347",
+      "topic": "Douching",
+      "decision": "no-add",
+      "note": "Clinical guidance and the topic’s conceptual rating context are distinct. No recommendation or practical material retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fluids & messy play",
+      "candidates": 0
+    },
+    {
+      "id": "t0350",
+      "topic": "Klismaphilia",
+      "decision": "no-add",
+      "note": "No independent evidence distinguished a topic-specific communication reason from general boundaries.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fluids & messy play",
+      "candidates": 0
+    },
+    {
+      "id": "t0339",
+      "topic": "Lactation",
+      "decision": "no-add",
+      "note": "A medical or lived-life circumstance should not be assumed to imply a preference. No new topic-linked evidence retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fluids & messy play",
+      "candidates": 0
+    },
+    {
+      "id": "t0343",
+      "topic": "Breastfeeding",
+      "decision": "no-add",
+      "note": "The meaning of a real-world caregiving or health behavior is distinct from this taxonomy context. No implication about third parties or preference inferred.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fluids & messy play",
+      "candidates": 0
+    },
+    {
+      "id": "t0340",
+      "topic": "Blood play",
+      "decision": "no-add",
+      "note": "No differentiated non-operational reason retained. The review did not seek or add methods.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fluids & messy play",
+      "candidates": 0
+    },
+    {
+      "id": "t0341",
+      "topic": "Spit",
+      "decision": "no-add",
+      "note": "General attitudes to mess, comfort or health do not establish one of these exact roles.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fluids & messy play",
+      "candidates": 0
+    },
+    {
+      "id": "t0344",
+      "topic": "Creampie Cleanup",
+      "decision": "no-add",
+      "note": "Existing roles use generic reasons. No additional non-graphic reason was documented for this exact label.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fluids & messy play",
+      "candidates": 0
+    },
+    {
+      "id": "t0346",
+      "topic": "Liquor",
+      "decision": "no-add",
+      "note": "An alcohol-related consent concern would apply across activities. The meaning of the label was not expanded into a consumption recommendation.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fluids & messy play",
+      "candidates": 0
+    },
+    {
+      "id": "t0348",
+      "topic": "Nyotaimori",
+      "decision": "no-add",
+      "note": "A motif about artistic presentation would need a specific source connecting it to the exact topic. No activity details retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fluids & messy play",
+      "candidates": 0
+    },
+    {
+      "id": "t0349",
+      "topic": "Chocolate",
+      "decision": "no-add",
+      "note": "Sensory preference and liking a particular food are not interchangeable with a stance about this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fluids & messy play",
+      "candidates": 0
+    },
+    {
+      "id": "t0351",
+      "topic": "Hunter / prey",
+      "decision": "add",
+      "note": "An interest in the fictional roles can be made legible without communicating willingness to take part in pursuit. This is a representation motive independent of the canonical generic preference rationale.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Primal & pursuit",
+      "candidates": 1
+    },
+    {
+      "id": "t0352",
+      "topic": "Chase scenes",
+      "decision": "no-add",
+      "note": "The fiction-versus-participation distinction is covered once under Hunter / prey. No duplicate reason added.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Primal & pursuit",
+      "candidates": 0
+    },
+    {
+      "id": "t0353",
+      "topic": "Wrestling",
+      "decision": "no-add",
+      "note": "General consent and physical comfort apply broadly. No non-operational topic-specific lead was retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Primal & pursuit",
+      "candidates": 0
+    },
+    {
+      "id": "t0354",
+      "topic": "Biting & scratching",
+      "decision": "no-add",
+      "note": "No non-operational stance motive documented. Physical methods or instructions were outside scope.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Primal & pursuit",
+      "candidates": 0
+    },
+    {
+      "id": "t0355",
+      "topic": "Being Overpowered",
+      "decision": "no-add",
+      "note": "The reviewed abstract role labels should not be interpreted as real-world permission. This principle is general and not added as a pole-specific preference.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Primal & pursuit",
+      "candidates": 0
+    },
+    {
+      "id": "t0356",
+      "topic": "Manhandling",
+      "decision": "no-add",
+      "note": "No differentiation of this label was established through non-operational autonomy sources.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Primal & pursuit",
+      "candidates": 0
+    },
+    {
+      "id": "t0357",
+      "topic": "Pursuit & Capture",
+      "decision": "no-add",
+      "note": "An imagined narrative is distinct from consent to actual pursuit. The conceptual distinction is recorded once under Hunter / prey.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Primal & pursuit",
+      "candidates": 0
+    },
+    {
+      "id": "t0358",
+      "topic": "Primal",
+      "decision": "no-add",
+      "note": "The umbrella topic is broad, and the current sources do not establish a unique motive beyond its narrower topics.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Primal & pursuit",
+      "candidates": 0
+    },
+    {
+      "id": "t0359",
+      "topic": "Acts of service",
+      "decision": "no-add",
+      "note": "The existing blocks already cover noticing a partner's response and receiving care or relief. Repeating a shared ritual is more precisely assigned to Daily tasks.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0360",
+      "topic": "Domestic service",
+      "decision": "no-add",
+      "note": "The control covers attention and relief from directing tasks. Additional motives specific to a domestic setting were not independently sourced in this pass.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0369",
+      "topic": "Domestic Servitude",
+      "decision": "no-add",
+      "note": "The service blocks are generic. No distinct participant rationale was established from retrieved sources, and broader domestic labor research would not substantiate this specific interest.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0370",
+      "topic": "French Maids",
+      "decision": "no-add",
+      "note": "Current reasons cover role attention and partner response. General clothing or ritual research would not establish a preference for this costume and role.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0371",
+      "topic": "Maid",
+      "decision": "no-add",
+      "note": "The current blocks express giving and receiving service. This overlaps with neighboring role labels, and no evidence supports distinguishing them here.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0365",
+      "topic": "Daily tasks",
+      "decision": "add",
+      "note": "The control covers service, attention and partner response. A familiar task that serves as a mutually recognized sign adds a distinct repeated, shared-meaning motive.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 1
+    },
+    {
+      "id": "t0362",
+      "topic": "Grooming rituals",
+      "decision": "no-add",
+      "note": "The control covers giving deliberate looks and attention to a partner's response, and receiving individualized care. No distinct grooming-specific motive was sourced.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0363",
+      "topic": "Dressing a partner",
+      "decision": "no-add",
+      "note": "Clothing-related expression is distinct in principle, but the sources on a person's own dress do not establish a motive for dressing a partner.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0368",
+      "topic": "Foot Massage",
+      "decision": "no-add",
+      "note": "The existing blocks already include attending to someone's reactions and receiving a person's focused care. A generalized touch benefit would not support a more specific self-report from this topic.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0373",
+      "topic": "Boot Blacking",
+      "decision": "no-add",
+      "note": "Skill or restoration as a craft is plausible, but the sources retrieved here did not establish a motive specific to this community practice.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0372",
+      "topic": "Crawling",
+      "decision": "no-add",
+      "note": "The template covers attention, focus and role enactment. No evidence specific to this practice was established in the non-graphic source pass.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0405",
+      "topic": "Forniphilia",
+      "decision": "no-add",
+      "note": "The subject-specific motives are not established by the current generic service blocks or by the sources reviewed. No addition supported.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0361",
+      "topic": "Formal etiquette",
+      "decision": "no-add",
+      "note": "Shared scripts might make roles more legible, but no source specific to formal etiquette established an additional motive. Shared meaning fits daily tasks more closely.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0364",
+      "topic": "Permission rituals",
+      "decision": "no-add",
+      "note": "The control covers negotiated limits. Making room to pause or ask is better represented by Verbal check-ins than treated as a benefit of every permission ritual.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0366",
+      "topic": "Ceremonial scenes",
+      "decision": "no-add",
+      "note": "The existing reasons are generic about ceremony. The shared-meaning evidence is relevant to ritual broadly but does not establish a distinct motive for this narrower topic.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0367",
+      "topic": "Spiritual play",
+      "decision": "no-add",
+      "note": "Religious practice research would not establish motives here. The current generic reasons should not be extended by analogy alone.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0374",
+      "topic": "Religious Play",
+      "decision": "no-add",
+      "note": "The generic role responses do not establish a religious or religiously critical motive. No participant reason specific to the topic was sourced.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Service & ritual",
+      "candidates": 0
+    },
+    {
+      "id": "t0376",
+      "topic": "Seduction scenarios",
+      "decision": "no-add",
+      "note": "The control already mentions directing a role and response or feeling wanted. Further motives for this particular imagined framing were not independently sourced.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0377",
+      "topic": "Strangers fantasy",
+      "decision": "no-add",
+      "note": "The present rationale is generic. Evidence about newly acquainted participants' consent practices does not establish a reason for choosing an imagined strangers scenario.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0378",
+      "topic": "Secret identity",
+      "decision": "no-add",
+      "note": "Alternate role and identity are present in the generic block. No source specific to keeping an imagined identity concealed was established.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0387",
+      "topic": "Celebrity fantasy",
+      "decision": "no-add",
+      "note": "Parasocial literature alone would not substantiate a distinct motive for this specific fantasy. No addition retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0388",
+      "topic": "Reading Erotica",
+      "decision": "add",
+      "note": "Reader survey directly supports distraction as a motive. The current block addresses imagined selves but does not identify reading as a break from routine.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 1
+    },
+    {
+      "id": "t0391",
+      "topic": "Writing Erotica",
+      "decision": "no-add",
+      "note": "Reading-distraction data cannot establish creative writing motives. No writer-specific source established in this pass.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0379",
+      "topic": "Mythical creatures",
+      "decision": "no-add",
+      "note": "A general interest in mythology would not establish what an adult participant seeks from this fantasy. No addition retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0380",
+      "topic": "Aliens",
+      "decision": "no-add",
+      "note": "The existing block attributes imaginative appeal generically. No source distinguished motives for this setting from other speculative fantasies.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0381",
+      "topic": "Growth / shrinking fantasy",
+      "decision": "no-add",
+      "note": "The current rationale does not distinguish scale-specific storytelling motives. No traceable source was established for an additional participant motive.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0382",
+      "topic": "Body-swapping fantasy",
+      "decision": "no-add",
+      "note": "Imagined identity change is already named in the generic block. Evidence specific to swapping perspectives rather than broader cross-identity imagination was unavailable in this pass.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0383",
+      "topic": "Furry transformation fantasy",
+      "decision": "no-add",
+      "note": "Any adjacent fan-identity research would require careful distinction between personal expression and this specific fantasy. No addition retained.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0389",
+      "topic": "Anime",
+      "decision": "no-add",
+      "note": "The current reasons do not establish why viewers choose this medium. General media preferences do not establish an adult motive in this taxonomy.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0390",
+      "topic": "Hentai",
+      "decision": "no-add",
+      "note": "The subject needs direct motive evidence separate from animation preferences. No addition retained in this non-graphic review.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0384",
+      "topic": "Gender Play",
+      "decision": "no-add",
+      "note": "Dress and identity sources describe expression in ordinary life. They should not be used to infer motives for adult fantasy or play.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0385",
+      "topic": "Crossdressing",
+      "decision": "no-add",
+      "note": "Clothing-related studies do not distinguish this taxonomy's role-specific interest from broader gender expression. No inferred motive retained from those sources.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0386",
+      "topic": "Sissification",
+      "decision": "no-add",
+      "note": "No source distinguishes the particular meanings of this label from gender expression or from general negotiation and partner response. No addition retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0393",
+      "topic": "Androgyny",
+      "decision": "no-add",
+      "note": "Existing reasons describe a give/receive role generically. They should not be interpreted as evidence about androgynous identity or everyday appearance.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0394",
+      "topic": "Butches",
+      "decision": "no-add",
+      "note": "Existing reasons are generic. An identity label alone does not supply a participant motive or establish a role preference.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0395",
+      "topic": "Psycholagny",
+      "decision": "no-add",
+      "note": "The category's generic imaginative reasons do not establish which forms of intellectual or psychological connection matter to a participant. No direct candidate identified.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Fantasy & transformation",
+      "candidates": 0
+    },
+    {
+      "id": "t0396",
+      "topic": "Verbal check-ins",
+      "decision": "add",
+      "note": "An explicit invitation to state a present preference rather than infer comfort from behavior is a practical motive beyond the current general references to care and closeness.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Connection & aftercare",
+      "candidates": 1
+    },
+    {
+      "id": "t0397",
+      "topic": "Cuddling",
+      "decision": "no-add",
+      "note": "Physical closeness is implicit in the present rationale. No independent evidence of a distinct reason-specific preference was verified beyond general affectionate contact.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Connection & aftercare",
+      "candidates": 0
+    },
+    {
+      "id": "t0398",
+      "topic": "Nourishment",
+      "decision": "no-add",
+      "note": "The control already covers focus, care and relief. No physiological or dietary claim was retained.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Connection & aftercare",
+      "candidates": 0
+    },
+    {
+      "id": "t0399",
+      "topic": "Quiet decompression",
+      "decision": "no-add",
+      "note": "Calm and room for decompression already fit the core rationale. No distinct motive was sourced separately from the adjacent Solitude topic.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Connection & aftercare",
+      "candidates": 0
+    },
+    {
+      "id": "t0400",
+      "topic": "Praise (aftercare)",
+      "decision": "no-add",
+      "note": "Feeling appreciated is already part of the current receiving rationale. A reproducible reason specific to concrete praise statements was not established.",
+      "baselineBlocks": {
+        "give": 2,
+        "receive": 2
+      },
+      "category": "Connection & aftercare",
+      "candidates": 0
+    },
+    {
+      "id": "t0402",
+      "topic": "Solitude",
+      "decision": "no-add",
+      "note": "Quiet space and having less immediate stimulation are neighboring ideas. The available aftercare study did not establish a distinct motive for making time alone.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Connection & aftercare",
+      "candidates": 0
+    },
+    {
+      "id": "t0401",
+      "topic": "Post-scene review",
+      "decision": "no-add",
+      "note": "The control refers generically to a review after an encounter. Allowing time for feelings to shift fits the next-day item more precisely.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Connection & aftercare",
+      "candidates": 0
+    },
+    {
+      "id": "t0403",
+      "topic": "Next-day check-in",
+      "decision": "add",
+      "note": "A later conversation can surface an interpretation that changed over time, a temporal motive separate from generic care or immediate review.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Connection & aftercare",
+      "candidates": 1
+    },
+    {
+      "id": "t0404",
+      "topic": "Affection",
+      "decision": "no-add",
+      "note": "General affection and closeness are already present, and a specific timing-based motive is recorded on Next-day check-in.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Connection & aftercare",
+      "candidates": 0
+    },
+    {
+      "id": "t0416",
+      "topic": "Kink motivations",
+      "decision": "no-add",
+      "note": "The motive labels already provide the main distinctions. A specific behavior example alone cannot establish that a participant is seeking one of these motives.",
+      "baselineBlocks": {
+        "escape": 2,
+        "union": 2,
+        "catharsis": 2,
+        "transgression": 2,
+        "pleasure": 2
+      },
+      "category": "Connection & aftercare",
+      "candidates": 0
+    },
+    {
+      "id": "t0431",
+      "topic": "Spontaneous sex",
+      "decision": "no-add",
+      "note": "Being wanted now is already explicit. Existing comparative research does not imply a universal advantage for spontaneous timing.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Connection & aftercare",
+      "candidates": 0
+    },
+    {
+      "id": "t0432",
+      "topic": "Planned & scheduled sex",
+      "decision": "no-add",
+      "note": "Anticipation and setting aside time are already explicit. Research with parents supports the time-protection idea without adding a distinct motive.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Connection & aftercare",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:t0002:self#CWSXA1",
+      "topicId": "t0002",
+      "blockKey": "self",
+      "text": "I like agreed routines because I can ask what something means before it gets taken for granted. What we agreed last time does not tell me what the other person wants today.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://shcs.ucdavis.edu/guide-consent-and-sexcessful-communication"
+      ],
+      "note": "UC Davis describes specificity and ongoing communication. The motive concerns making conventions legible while keeping new decisions open."
+    },
+    {
+      "id": "R:t0003:self#CWSXA2",
+      "topicId": "t0003",
+      "blockKey": "self",
+      "text": "I like a symbol when the two of us get to decide what it means. I can value a private sign of connection without being expected to explain it in public or agree to anything else because I wear it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.plannedparenthood.org/blog/what-is-consent"
+      ],
+      "note": "Planned Parenthood describes specific, freely given and reversible consent. The identity-disclosure and symbolic preferences are inferred, distinct from using a symbol as authority."
+    },
+    {
+      "id": "R:t0434:scene-only#CWSXA3",
+      "topicId": "t0434",
+      "blockKey": "scene-only",
+      "text": "I prefer a clear endpoint because I want it to be ordinary to disagree afterward. I like being able to bring up practical decisions on equal terms once the agreed period is over.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://shcs.ucdavis.edu/guide-consent-and-sexcessful-communication"
+      ],
+      "note": "The source establishes that agreement remains specific and ongoing. Preferring an endpoint for ordinary disagreement adds a reason to the baseline description of scope."
+    },
+    {
+      "id": "R:t0435:exploitation#CWSXA4",
+      "topicId": "t0435",
+      "blockKey": "exploitation",
+      "text": "I am concerned when someone’s access to their own money shrinks or they face pressure over what they can spend. Those changes can make it harder for them to refuse or leave.",
+      "status": "documented",
+      "sources": [
+        "https://www.thehotline.org/pdf/What_Is_Financial_Abuse.pdf#page=1"
+      ],
+      "researchContext": [
+        "https://www.thehotline.org/pdf/What_Is_Financial_Abuse.pdf#page=1"
+      ],
+      "note": "The Hotline identifies controlling someone’s spending and denying account access as examples of financial abuse. The entry supplies explicit criteria absent from the generic exploitation label."
+    },
+    {
+      "id": "R:t0424:sound#CWSXA5",
+      "topicId": "t0424",
+      "blockKey": "sound",
+      "text": "I want sound to be something I can choose. Reducing background noise can leave more room to notice the sounds I actually enjoy or to hear someone who is speaking to me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://autismsociety.org/wp-content/uploads/2025/06/AutismSociety_Sensory-Checklist_2025-06V1F_Digital.pdf#page=1"
+      ],
+      "note": "The Autism Society recommends reducing background noise and accommodating individual needs in care settings. The interpersonal preference is inferred and depends on the person."
+    },
+    {
+      "id": "R:t0106:self#CWSXA6",
+      "topicId": "t0106",
+      "blockKey": "self",
+      "text": "I like choosing music together when the songs remind us of ordinary good moments we shared. A familiar track can bring a particular memory into the room.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/17965981/"
+      ],
+      "note": "Janata and colleagues examined autobiographical memories cued by familiar songs. Using music to recall a shared event is inferred and distinct from enjoying music as stimulation."
+    },
+    {
+      "id": "R:t0108:self#CWSXA7",
+      "topicId": "t0108",
+      "blockKey": "self",
+      "text": "I prefer softer light when glare pulls my attention away from the people I am with. I still want the room to be easy for everyone present to see and move around in.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://autismsociety.org/wp-content/uploads/2025/06/AutismSociety_Sensory-Checklist_2025-06V1F_Digital.pdf#page=1"
+      ],
+      "note": "The Autism Society’s checklist supports adjusting lighting with individual sensitivities in mind. The first-person preference is inferred and does not generalize low-light needs."
+    },
+    {
+      "id": "R:t0145:give#CWSB1",
+      "topicId": "t0145",
+      "blockKey": "give",
+      "text": "I like the costume to signal when an ordinary character steps into a second identity, because the change is part of the story I want to tell.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.americanhistory.si.edu/explore/stories/see-clark-kents-superman-suit-ohio-history-center"
+      ],
+      "note": "The Smithsonian documents the superhero costume in the context of Clark Kent’s alternate identity. The personal storytelling motive is inferred."
+    },
+    {
+      "id": "R:t0153:self#CWSB2",
+      "topicId": "t0153",
+      "blockKey": "self",
+      "text": "I like wearing leather when its style connects me to a community and a shared history that the material can signal without words.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://chicagocollections.org/membership/consortium-current-members/leather-archives-museum"
+      ],
+      "note": "Chicago Collections describes a museum and archival network dedicated to leather culture. The individual reason for wearing the material is inferred."
+    },
+    {
+      "id": "R:t0159:give#CWSB3",
+      "topicId": "t0159",
+      "blockKey": "give",
+      "text": "I choose velvet because its pile can make the same color look deeper or lighter as I move.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mci.si.edu/node/1317448"
+      ],
+      "note": "Smithsonian conservation documentation identifies the relationship between velvet pile and light reflection. The aesthetic preference is inferred."
+    },
+    {
+      "id": "R:t0160:give#CWSB4",
+      "topicId": "t0160",
+      "blockKey": "give",
+      "text": "I choose lace when I want the open spaces to form as much of the pattern as the threads do.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.metmuseum.org/art/collection/search/218985"
+      ],
+      "note": "The Met describes Venetian needle lace as openwork defined by negative space. The preference is inferred from the visual property."
+    },
+    {
+      "id": "R:t0172:give#CWSB5",
+      "topicId": "t0172",
+      "blockKey": "give",
+      "text": "I like using the formality of a tailored suit as a starting point for expressing a style that feels recognizably mine.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.metmuseum.org/exhibitions/superfine-tailoring-black-style"
+      ],
+      "note": "The Met documents the historical use of tailoring as self-fashioning in specific Black diasporic traditions. The general first-person motive is inferred."
+    },
+    {
+      "id": "R:t0177:give#CWSB6",
+      "topicId": "t0177",
+      "blockKey": "give",
+      "text": "I choose a recognizable character because the costume gives me a concrete way to try out a presentation that is hard to explore in my everyday clothes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.tandfonline.com/doi/full/10.1080/10304312.2019.1569410"
+      ],
+      "note": "The study examines identity play and gender performance in cosplay. This wording uses an inferred individual motive and does not generalize all participants."
+    },
+    {
+      "id": "R:t0199:give#CWSB7",
+      "topicId": "t0199",
+      "blockKey": "give",
+      "text": "I choose a kilt when I want what I am wearing to connect a gathering to a Scottish family or cultural tradition.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.metmuseum.org/essays/the-kilt"
+      ],
+      "note": "The Met documents the kilt as Scottish national dress. A wearer’s individual or family motive is inferred, with no assertion about a given tartan or ancestry."
+    },
+    {
+      "id": "R:t0224:give#CWSB8",
+      "topicId": "t0224",
+      "blockKey": "give",
+      "text": "I like choosing a lip color that makes the look feel deliberately styled, even when the rest of my clothes and makeup are simple.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://scholars.luc.edu/ws/portalfiles/portal/40135675/The%20Feminist%20Politics%20of%20Choice_%20Lipstick%20as%20a%20Marketplace%20Icon.pdf#page=3"
+      ],
+      "note": "The article discusses lipstick as an object of choice within gendered fashion. The precise aesthetic motivation is inferred."
+    },
+    {
+      "id": "R:t0236:receive#CWSB9",
+      "topicId": "t0236",
+      "blockKey": "receive",
+      "text": "I am drawn to a lasting personal mark because I can choose a design that carries a piece of my history.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.si.edu/server/api/core/bitstreams/d10fbd2d-79fe-4406-a95c-e5ba855329b7/content#page=1"
+      ],
+      "note": "The Smithsonian repository article discusses body art and identity. This is an inferred motive about receiving a chosen mark, with no procedure or health claim."
+    },
+    {
+      "id": "R:t0259:self#CWSC1",
+      "topicId": "t0259",
+      "blockKey": "self",
+      "text": "I build trust when I can say I have changed my mind and see that the other person accepts it without asking me to justify myself.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ncsfreedom.org/wp-content/uploads/2023/06/Sample-Consent-Policy-for-Clubs-and-Events.pdf"
+      ],
+      "note": "NCSF’s sample event policy treats consent as specific and revocable. The change-of-mind response as a practical reason to trust is inferred, beyond the baseline reference to negotiation."
+    },
+    {
+      "id": "R:t0260:receive#CWSC2",
+      "topicId": "t0260",
+      "blockKey": "receive",
+      "text": "I value attention that adjusts to what I say I need, because being understood matters to me more than the amount of time someone spends focused on me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/37302209/"
+      ],
+      "note": "The review identifies perceived understanding, validation, and care as distinct elements of responsiveness related to intimacy. The personal preference for responsive attention is inferred. The baseline focuses on feeling selected and the amount of attention."
+    },
+    {
+      "id": "R:t0262:give#CWSC3",
+      "topicId": "t0262",
+      "blockKey": "give",
+      "text": "I want to be able to tell a partner something personal I have kept private, because being able to speak honestly makes it easier to feel known in the relationship.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/33488051/"
+      ],
+      "note": "A survey of undergraduates describes disclosure and reports some participants appreciating honesty. Application is inferred, with no causal claim or suggestion that a person owes disclosure."
+    },
+    {
+      "id": "R:t0264:give#CWSC4",
+      "topicId": "t0264",
+      "blockKey": "give",
+      "text": "I like making praise specific enough that my partner knows I noticed a quality in them or something they did, rather than hearing a compliment I could have said to anyone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/27570582/"
+      ],
+      "note": "Couple studies found other-directed praise in gratitude conversations associated with perceived responsiveness and positive feelings. Application to chosen praise language here is inferred."
+    },
+    {
+      "id": "R:t0271:self#CWSC5",
+      "topicId": "t0271",
+      "blockKey": "self",
+      "text": "I like having a private way to maintain our connection when my partner and I are apart for days at a time.",
+      "status": "documented",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614518/"
+      ],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614518/"
+      ],
+      "note": "Adult qualitative accounts explicitly describe digital intimacy for maintaining feelings of closeness, including in long-distance relationships. This is distinct from the generic baseline appeal to the activity itself."
+    },
+    {
+      "id": "R:t0267:give#CWSC6",
+      "topicId": "t0267",
+      "blockKey": "give",
+      "text": "I can feel comfortable creating a private keepsake when I know which person can see it and that anyone else would need my permission.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.esafety.gov.au/key-topics/image-based-abuse/faq-about-image-based-abuse"
+      ],
+      "note": "The eSafety Commissioner distinguishes permission to share once from subsequent permission to redistribute. Making audience control a reason to participate is inferred."
+    },
+    {
+      "id": "R:t0272:receive#CWSC7",
+      "topicId": "t0272",
+      "blockKey": "receive",
+      "text": "I enjoy seeing how a performer combines costume, stagecraft, and humor into a distinct performance style.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://burlesquehall.com/about/"
+      ],
+      "note": "The Burlesque Hall of Fame documents burlesque as an art form spanning performers, comics and stage artifacts. This viewing motive is inferred and differs from receiving a partner’s attention."
+    },
+    {
+      "id": "R:t0274:self#CWSC8",
+      "topicId": "t0274",
+      "blockKey": "self",
+      "text": "I like pin-ups for the illustration itself, especially seeing how a period’s style comes through in the drawing and composition.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aaa.si.edu/download_pdf_transcript/ajax?record_id=edanmdm-AAADCD_oh_282712#page=35"
+      ],
+      "note": "The Smithsonian oral history discusses pin-ups as calendar art and addresses illustration technique. Appreciation of composition and period style as a reason is inferred."
+    },
+    {
+      "id": "R:t0282:self#CWSC9",
+      "topicId": "t0282",
+      "blockKey": "self",
+      "text": "I value being able to pursue a specific shared interest with a willing partner without pressuring another partner who does not share it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/34128141/"
+      ],
+      "note": "Vilkin and Sprott identify mismatched kink interests as a relationship experience and managing those interests as a motive for consensual nonmonogamy among the adults studied. Avoiding pressure is an inferred application. This concerns a specific mismatch around kink rather than distributing general relationship needs."
+    },
+    {
+      "id": "R:t0430:polyamorous-autonomy#CWSC10",
+      "topicId": "t0430",
+      "blockKey": "polyamorous-autonomy",
+      "text": "I value a relationship structure where different voluntary connections can meet different needs, so I do not expect any one person to fill every role in my life.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7886188/"
+      ],
+      "note": "Wood and colleagues explicitly discuss dispersing needs among partners. This rationale concerns distributing expectations, beyond the baseline autonomy to pursue independent connections. The assignment to this pole is inferred."
+    },
+    {
+      "id": "R:t0433:real#CWSC11",
+      "topicId": "t0433",
+      "blockKey": "real",
+      "text": "It is easier for me to feel glad about my partner’s other connection when I feel secure in ours and have a good impression of the other person.",
+      "status": "documented",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/35876980/"
+      ],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/35876980/"
+      ],
+      "note": "Qualitative reports from CNM participants who had experienced compersion name security, needs being met, and regard for the partner’s partner as facilitating conditions. This is conditional and does not imply universality."
+    },
+    {
+      "id": "R:t0436:situational#CWSC12",
+      "topicId": "t0436",
+      "blockKey": "situational",
+      "text": "The configuration alone tells me little; my interest depends on whether everyone involved would feel equally able to speak and decide for themselves.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ncsfreedom.org/wp-content/uploads/2023/06/Sample-Consent-Policy-for-Clubs-and-Events.pdf"
+      ],
+      "note": "The sample consent policy emphasizes each individual’s explicit prior agreement. Its application to group dynamics and this particular conditional preference is inferred. The specific differentiator is agency across everyone, beyond simply liking particular people."
+    },
+    {
+      "id": "R:t0290:self#CWSC13",
+      "topicId": "t0290",
+      "blockKey": "self",
+      "text": "I prefer sharing private time early when we are both morning people, since that is when our energy and availability are most likely to overlap.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/29670559/"
+      ],
+      "note": "A chronotype study examined preferred timing and participants’ timing agreement. The specific preference for a mutually preferred early window is inferred. The sample does not represent all couples."
+    },
+    {
+      "id": "R:t0331:receive#CWSXD1",
+      "topicId": "t0331",
+      "blockKey": "receive",
+      "text": "I want to be able to discuss an imagined pregnancy theme without having that conversation stand in for my real decisions about whether to become pregnant.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S2352250X22002172",
+        "https://pcainitiative.acog.org/contraceptive-counseling/"
+      ],
+      "note": "The peer-reviewed review distinguishes fantasy, desire and behavior. ACOG separately supports autonomous reproductive decisions. This first-person topic application is inferred and does not endorse any conduct."
+    },
+    {
+      "id": "R:t0351:self#CWSXD2",
+      "topicId": "t0351",
+      "blockKey": "self",
+      "text": "I read the hunter and prey labels as possible characters in a story. I want the rating to convey that fictional interest without implying I want real pursuit.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S2352250X22002172"
+      ],
+      "note": "The review documents fantasy and behavior as distinct constructs. The association with these particular fictional roles is inferred."
+    },
+    {
+      "id": "R:t0365:give#CWSE1",
+      "topicId": "t0365",
+      "blockKey": "give",
+      "text": "I like doing a small task regularly when my partner and I both see it as our way of showing that we are paying attention to each other.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.journals.uchicago.edu/doi/full/10.1086/702761"
+      ],
+      "note": "Research distinguishes routines from rituals based on whether both people agree on the action’s meaning. Applying that distinction to a recurring service task is an inferred motive."
+    },
+    {
+      "id": "R:t0388:self#CWSE2",
+      "topicId": "t0388",
+      "blockKey": "self",
+      "text": "I read these stories when I want a relaxing distraction from my usual day.",
+      "status": "documented",
+      "sources": [
+        "https://www.nature.com/articles/s41599-021-00764-3"
+      ],
+      "researchContext": [
+        "https://www.nature.com/articles/s41599-021-00764-3"
+      ],
+      "note": "The reader survey identifies distraction and ease as reported reading rewards. This is a synthesis of one surveyed motive without generalizing to all readers."
+    },
+    {
+      "id": "R:t0396:self#CWSE3",
+      "topicId": "t0396",
+      "blockKey": "self",
+      "text": "I want us to ask each other directly what feels comfortable now so we can make an adjustment without either person having to guess.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://kuscholarworks.ku.edu/server/api/core/bitstreams/de52d552-5f8a-4287-acb8-1c5959bd8a67/content#page=3"
+      ],
+      "note": "Interview research documents ongoing communication and how people negotiate adjustments. The motive for a direct verbal check-in is inferred."
+    },
+    {
+      "id": "R:t0403:self#CWSE4",
+      "topicId": "t0403",
+      "blockKey": "self",
+      "text": "I want to check in the next day because something that seemed fine at first can feel different after I have had time to think it through.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39360893/"
+      ],
+      "note": "The interview study discusses changing perspectives over time and communication after encounters. Choosing the following day as a chance to revisit an initial impression is inferred."
+    }
+  ]
+}
