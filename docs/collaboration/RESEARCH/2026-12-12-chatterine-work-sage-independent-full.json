@@ -1,0 +1,834 @@
+{
+  "skin": "sagecapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "4602ba4e42256b6fedfffe10e64543cc8b53eee35904316bac64d0af2c9bec85",
+    "topics": 54
+  },
+  "reviewedTopicCount": 54,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xsa0001",
+      "topic": "Best model for writing",
+      "decision": "no-add",
+      "note": "Style continuity, editing, research integration and speed are already represented. A current brand-wide writing lead would need comparable independent tests.",
+      "baselineBlocks": {
+        "claude": 4,
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4
+      },
+      "category": "Which model for which job",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0002",
+      "topic": "Best model for coding",
+      "decision": "no-add",
+      "note": "Repository refactors, mixed workloads, price, and self-hosting are represented. A narrower candidate would require a verified workflow-specific difference.",
+      "baselineBlocks": {
+        "claude": 4,
+        "chatgpt": 4,
+        "deepseek": 4,
+        "grok": 4
+      },
+      "category": "Which model for which job",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0003",
+      "topic": "Best model for reasoning",
+      "decision": "no-add",
+      "note": "The existing motifs are effort control, routing, multimodal context and ensemble reasoning. Benchmark comparisons are release-sensitive.",
+      "baselineBlocks": {
+        "claude": 4,
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4
+      },
+      "category": "Which model for which job",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0004",
+      "topic": "Best model for research and search",
+      "decision": "no-add",
+      "note": "Current search, cross-checking, source citation and personal-document integration are represented. Product availability must not stand in for comparative research reliability.",
+      "baselineBlocks": {
+        "perplexity": 4,
+        "gemini": 4,
+        "chatgpt": 4,
+        "grok": 4
+      },
+      "category": "Which model for which job",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0047",
+      "topic": "Best model for learning",
+      "decision": "add",
+      "note": "Active recall and practice before seeing an answer add a different learning aim from accessible explanations and voice practice.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "claude": 4,
+        "gemini": 4,
+        "grok": 4
+      },
+      "category": "Which model for which job",
+      "candidates": 1
+    },
+    {
+      "id": "xsa0005",
+      "topic": "The everyday assistant",
+      "decision": "no-add",
+      "note": "Existing reasons address breadth, habits, voice, documents and workspaces. Recurred convenience in a single ecosystem adds no distinct motive.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4,
+        "claude": 4
+      },
+      "category": "Which model for which job",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0006",
+      "topic": "Best model for images and media",
+      "decision": "no-add",
+      "note": "Integrated creation, editing, specialist pipelines and style support are represented. Quality comparisons require defined inputs and criteria.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4,
+        "dedicated": 4
+      },
+      "category": "Which model for which job",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0007",
+      "topic": "Best model for voice",
+      "decision": "add",
+      "note": "Readable live replies and later transcript review add an accessibility motive beyond fluency, spoken context and voice character.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4,
+        "claude": 4
+      },
+      "category": "Which model for which job",
+      "candidates": 1
+    },
+    {
+      "id": "xsa0042",
+      "topic": "Recommending a model",
+      "decision": "no-add",
+      "note": "Familiarity, specialized work, ecosystem and personality are represented. A newcomer accessibility scenario belongs under voice or learning if it is independently evidenced.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "claude": 4,
+        "gemini": 4,
+        "grok": 4
+      },
+      "category": "Which model for which job",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0043",
+      "topic": "Best model in other languages",
+      "decision": "no-add",
+      "note": "Coverage, register, local tuning and input modalities are represented. Performance by specific dialect requires direct evidence.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "claude": 4,
+        "qwen": 4
+      },
+      "category": "Which model for which job",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0044",
+      "topic": "Best AI inside your work apps",
+      "decision": "no-add",
+      "note": "In-app presence and suite neutrality are already contrasted. Administration-specific checks belong under company procurement.",
+      "baselineBlocks": {
+        "copilot": 4,
+        "gemini": 4,
+        "chatgpt": 4,
+        "claude": 4
+      },
+      "category": "Which model for which job",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0048",
+      "topic": "Best model for data and spreadsheets",
+      "decision": "add",
+      "note": "Action previews give a user a concrete opportunity to inspect a proposed sheet edit before applying it.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "claude": 4,
+        "copilot": 4
+      },
+      "category": "Which model for which job",
+      "candidates": 1
+    },
+    {
+      "id": "xsa0008",
+      "topic": "Paying for a model",
+      "decision": "no-add",
+      "note": "Paid access, caps and value per hour already capture the main leads. Batch pricing belongs under deployment at scale rather than a consumer subscription.",
+      "baselineBlocks": {
+        "pay": 4,
+        "stay-free": 4
+      },
+      "category": "Paying and access",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0009",
+      "topic": "The right price",
+      "decision": "no-add",
+      "note": "Typical limits, commitment and bursty usage are represented. No new point dependent on exact plan prices.",
+      "baselineBlocks": {
+        "free-only": 4,
+        "twenty": 4,
+        "hundred": 4,
+        "per-use": 4
+      },
+      "category": "Paying and access",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0010",
+      "topic": "Free-tier limits",
+      "decision": "no-add",
+      "note": "Insufficient headroom and utility-style access are represented. A changing free entitlement is a current feature claim, not a durable motivation.",
+      "baselineBlocks": {
+        "generous": 4,
+        "tight": 4,
+        "unlimited": 4
+      },
+      "category": "Paying and access",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0011",
+      "topic": "Stacking subscriptions",
+      "decision": "no-add",
+      "note": "Task-specific model choice, expenditure and switching are represented. A passthrough billing feature would illustrate the existing metered-use reason.",
+      "baselineBlocks": {
+        "one": 4,
+        "several": 5,
+        "per-use": 4
+      },
+      "category": "Paying and access",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0039",
+      "topic": "The top tier",
+      "decision": "no-add",
+      "note": "Seat sponsorship, marginal capacity and individualized value are represented. A price or promotion is not an enduring reason.",
+      "baselineBlocks": {
+        "worth-it": 4,
+        "never": 4,
+        "work-only": 4
+      },
+      "category": "Paying and access",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0054",
+      "topic": "The cost of running at scale",
+      "decision": "add",
+      "note": "A cost reduction available to delay-tolerant jobs differs from simply selecting a weaker or cheaper model.",
+      "baselineBlocks": {
+        "cheapest": 4,
+        "best": 4,
+        "own": 4
+      },
+      "category": "Paying and access",
+      "candidates": 1
+    },
+    {
+      "id": "xsa0012",
+      "topic": "Context window",
+      "decision": "no-add",
+      "note": "Sufficient context, retrieval and extra latency are already covered. Position sensitivity may support the existing retrieval rationale without constituting a separate reason here.",
+      "baselineBlocks": {
+        "more": 4,
+        "enough": 4,
+        "short": 4
+      },
+      "category": "Paying and access",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0013",
+      "topic": "Usage caps",
+      "decision": "no-add",
+      "note": "Waiting for reset, paying and switching cover the coping strategies considered. Budgeted batch processing is a separate enterprise deployment matter.",
+      "baselineBlocks": {
+        "accept": 4,
+        "pay": 4,
+        "switch": 4
+      },
+      "category": "Paying and access",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0014",
+      "topic": "API versus chat",
+      "decision": "no-add",
+      "note": "Integration and use-based control are represented. Version stability is handled under Model updates to avoid repeating it here.",
+      "baselineBlocks": {
+        "chat-only": 4,
+        "api": 4,
+        "both": 4
+      },
+      "category": "Paying and access",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0045",
+      "topic": "Buying for a whole company",
+      "decision": "no-add",
+      "note": "Procurement familiarity, controls, risk and in-suite availability are represented. A source about GitHub Copilot audit events is not automatically evidence about Microsoft 365 Copilot.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "claude": 4,
+        "gemini": 4,
+        "copilot": 4
+      },
+      "category": "Paying and access",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0015",
+      "topic": "Open weights",
+      "decision": "no-add",
+      "note": "Independent rights, local use, vendor leverage and model performance are already represented. The distinction between licensing and mere weight availability is addressed under Open weights and licence.",
+      "baselineBlocks": {
+        "matter": 4,
+        "closed-ok": 4,
+        "dont-care": 4
+      },
+      "category": "Open and closed",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0016",
+      "topic": "Running models locally",
+      "decision": "no-add",
+      "note": "Offline availability, privacy, hardware overhead and setup effort account for likely additions. A named local tool would be an implementation example.",
+      "baselineBlocks": {
+        "local": 4,
+        "cloud": 4,
+        "would": 4
+      },
+      "category": "Open and closed",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0017",
+      "topic": "Best open model",
+      "decision": "no-add",
+      "note": "Licensed use, a deployment ecosystem, practical model size and multilingual fit are represented. Claims of best open model require exact checkpoints and tasks.",
+      "baselineBlocks": {
+        "deepseek": 4,
+        "llama": 4,
+        "mistral": 4,
+        "qwen": 4
+      },
+      "category": "Open and closed",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0038",
+      "topic": "Best free model",
+      "decision": "no-add",
+      "note": "Free accessibility, usage limits, coupling with existing accounts and task fit are represented. Avoid ranking on potentially stale plan details.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "claude": 4,
+        "deepseek": 4
+      },
+      "category": "Open and closed",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0052",
+      "topic": "Open weights and licence",
+      "decision": "add",
+      "note": "The license and reproducibility motive is different from possession of weights and protection against withdrawal.",
+      "baselineBlocks": {
+        "essential": 4,
+        "useful": 4,
+        "irrelevant": 4
+      },
+      "category": "Open and closed",
+      "candidates": 1
+    },
+    {
+      "id": "xsa0018",
+      "topic": "Training on your chats",
+      "decision": "no-add",
+      "note": "Consent and data asymmetry already cover opting out. Temporary mode and retention are distinct from whether ordinary conversations are used for training.",
+      "baselineBlocks": {
+        "opt-out": 4,
+        "default": 4,
+        "dont-mind": 4
+      },
+      "category": "Open and closed",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0019",
+      "topic": "Where the company is from",
+      "decision": "no-add",
+      "note": "Jurisdiction, provenance neutrality, and policy evidence are represented. Specific legal obligations need service- and contract-level analysis.",
+      "baselineBlocks": {
+        "matters": 4,
+        "doesnt-matter": 4,
+        "policy-only": 4
+      },
+      "category": "Open and closed",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0020",
+      "topic": "Privacy as a factor",
+      "decision": "no-add",
+      "note": "Privacy first, function first and self-filtering are represented. A specific access or retention control supports the existing privacy motive.",
+      "baselineBlocks": {
+        "top-factor": 4,
+        "capability-wins": 4,
+        "barely": 4
+      },
+      "category": "Open and closed",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0021",
+      "topic": "Work data",
+      "decision": "no-add",
+      "note": "Ownership, contract coverage and defensible approvals are present. A new security mechanism belongs to a concrete approved-tool policy rather than a broad new reason.",
+      "baselineBlocks": {
+        "freely": 4,
+        "keep-out": 4,
+        "approved-only": 4
+      },
+      "category": "Open and closed",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0051",
+      "topic": "Self-hosting",
+      "decision": "no-add",
+      "note": "Hardware control, rented-region choice and hosted capability are represented. Self-hosted operation entails monitoring and security work regardless of provider access policy.",
+      "baselineBlocks": {
+        "mine": 4,
+        "rented": 4,
+        "cloud": 4
+      },
+      "category": "Open and closed",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0053",
+      "topic": "Data sovereignty",
+      "decision": "no-add",
+      "note": "Location, legal compulsion and provider trust are already present. A particular region setting does not establish data sovereignty by itself.",
+      "baselineBlocks": {
+        "jurisdiction-matters": 4,
+        "trust-the-provider": 4
+      },
+      "category": "Open and closed",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0022",
+      "topic": "Hallucinations",
+      "decision": "no-add",
+      "note": "Workplace consequences, tolerance by task type and verification burden are represented. No unsupported claim about decreasing error frequency.",
+      "baselineBlocks": {
+        "deal-breaker": 4,
+        "manageable": 4,
+        "overblown": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0023",
+      "topic": "Citations",
+      "decision": "no-add",
+      "note": "Checkability and irrelevant references are represented. Requiring citations that support each clause is a refinement of source validation rather than a new pole motive.",
+      "baselineBlocks": {
+        "always": 4,
+        "nice": 4,
+        "dont-need": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0024",
+      "topic": "Verification habit",
+      "decision": "no-add",
+      "note": "Checking important claims and distinguishing task stakes are represented. A verification routine exemplifies those existing motives.",
+      "baselineBlocks": {
+        "verify-all": 4,
+        "spot-check": 4,
+        "trust": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0025",
+      "topic": "Most trusted model",
+      "decision": "no-add",
+      "note": "The reasons already include caution, track record, grounding and candor. These indicators cannot independently establish which named model is most reliable.",
+      "baselineBlocks": {
+        "claude": 4,
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0041",
+      "topic": "Most responsible company",
+      "decision": "no-add",
+      "note": "Visibility, restraint, scale and governance are present as motives. Public commitments alone do not support new claims about comparative responsibility.",
+      "baselineBlocks": {
+        "anthropic": 4,
+        "openai": 4,
+        "google": 4,
+        "xai": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0049",
+      "topic": "Health questions",
+      "decision": "no-add",
+      "note": "Plain language, uncertainty and the use of sources already cover documented functions. No comparative clinical reliability claim is warranted.",
+      "baselineBlocks": {
+        "claude": 4,
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0026",
+      "topic": "Benchmarks",
+      "decision": "add",
+      "note": "A result is useful only if its uncertainty and sample size distinguish models. This focuses on precision of the comparison rather than gameplay of public benchmarks or workflow fit.",
+      "baselineBlocks": {
+        "decide": 4,
+        "guide": 4,
+        "ignore": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 1
+    },
+    {
+      "id": "xsa0027",
+      "topic": "Capability gap",
+      "decision": "no-add",
+      "note": "The underlying scalar-versus-profile choice has reasons. The metric precision gap is addressed under Benchmarks to avoid duplication.",
+      "baselineBlocks": {
+        "one-best": 4,
+        "tied": 4,
+        "depends": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0028",
+      "topic": "Speed versus depth",
+      "decision": "no-add",
+      "note": "Deadline value, difficult cases and automated depth choice are present. Latency optimization illustrates the existing speed aim.",
+      "baselineBlocks": {
+        "speed": 4,
+        "depth": 4,
+        "let-model": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0029",
+      "topic": "Model loyalty",
+      "decision": "no-add",
+      "note": "Learning one model, choosing per job and following capability are distinct existing motives. A particular alternate tool is an example.",
+      "baselineBlocks": {
+        "one-loyal": 4,
+        "rotate": 4,
+        "switch-better": 4
+      },
+      "category": "Loyalty and switching",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0030",
+      "topic": "Switching cost",
+      "decision": "no-add",
+      "note": "Self-kept prompts and accumulated memory are already contrasted with proof on real tasks. An export feature would not show that memories can be reconstructed elsewhere.",
+      "baselineBlocks": {
+        "easy": 4,
+        "locked-in": 4,
+        "prove-it": 4
+      },
+      "category": "Loyalty and switching",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0031",
+      "topic": "Ecosystem lock-in",
+      "decision": "no-add",
+      "note": "Integration, answer quality and portable files are present. A migration mechanics lead belongs to the neighboring switching-cost topic.",
+      "baselineBlocks": {
+        "ecosystem": 4,
+        "model": 4,
+        "neither": 4
+      },
+      "category": "Loyalty and switching",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0032",
+      "topic": "Model personality",
+      "decision": "no-add",
+      "note": "Tone influences use, pleasantness breaks ties and charm may distract. An avatar control is not itself evidence of a preference for model personality.",
+      "baselineBlocks": {
+        "matters": 4,
+        "nice": 4,
+        "dont-care": 4
+      },
+      "category": "Loyalty and switching",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0040",
+      "topic": "Model updates",
+      "decision": "add",
+      "note": "Updates can invalidate an evaluated workflow, creating an operational cost beyond relearning prompts and habits.",
+      "baselineBlocks": {
+        "love-pace": 4,
+        "annoying": 4,
+        "dont-notice": 4
+      },
+      "category": "Loyalty and switching",
+      "candidates": 1
+    },
+    {
+      "id": "xsa0033",
+      "topic": "Tool versus companion",
+      "decision": "no-add",
+      "note": "One-off instrumental use, companionship and shared intellectual contribution are represented. A model-specific feature does not distinguish role expectations.",
+      "baselineBlocks": {
+        "tool": 4,
+        "companion": 4,
+        "collaborator": 4
+      },
+      "category": "The assistant's role",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0034",
+      "topic": "Daily reliance",
+      "decision": "no-add",
+      "note": "Habitual, bounded and occasional use have reasons. An accessibility example may cross any frequency group, so it does not entail a pole.",
+      "baselineBlocks": {
+        "all-day": 4,
+        "some-tasks": 4,
+        "occasional": 4
+      },
+      "category": "The assistant's role",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0035",
+      "topic": "What you want next",
+      "decision": "no-add",
+      "note": "Reliability, affordability, ownership and privacy already cover the leads considered. Feature-specific improvement preferences would not map clearly to any one pole.",
+      "baselineBlocks": {
+        "smarter": 4,
+        "cheaper": 4,
+        "open-local": 4,
+        "privacy": 4
+      },
+      "category": "The assistant's role",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0036",
+      "topic": "Model memory",
+      "decision": "add",
+      "note": "Selective memory creates a real condition for acceptance, distinct from generic convenience, permanence concerns and treating memory as low priority.",
+      "baselineBlocks": {
+        "essential": 4,
+        "creepy": 4,
+        "optional": 4
+      },
+      "category": "The assistant's role",
+      "candidates": 1
+    },
+    {
+      "id": "xsa0037",
+      "topic": "Agents and autonomy",
+      "decision": "no-add",
+      "note": "The scope, risk and oversight motives are already present. Outcome-based review is represented by checkable outputs under broad delegation.",
+      "baselineBlocks": {
+        "let-act": 4,
+        "supervise": 4,
+        "no-agents": 4
+      },
+      "category": "The assistant's role",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0046",
+      "topic": "The AI as companion",
+      "decision": "no-add",
+      "note": "Continuity, gentleness, humor and ambient presence already distinguish the available applications. No dependency-based or health-benefit claim inferred from companionship.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "grok": 4,
+        "claude": 4,
+        "gemini": 4
+      },
+      "category": "The assistant's role",
+      "candidates": 0
+    },
+    {
+      "id": "xsa0050",
+      "topic": "The model you'd hand to family",
+      "decision": "no-add",
+      "note": "Support burden, familiarity and guardrails are already present. A settings feature alone does not substantiate a broad family suitability ranking.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "claude": 4,
+        "grok": 4
+      },
+      "category": "The assistant's role",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xsa0007:chatgpt#CWSA1",
+      "topicId": "xsa0007",
+      "blockKey": "chatgpt",
+      "text": "I choose ChatGPT for a spoken conversation when I need to read the replies as they come in and review the gist of the conversation afterward.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/20001274-chatgpt-voice"
+      ],
+      "note": "Help documentation confirms display or captions for replies in supported modes and a transcript after voice. The transcript may differ from the speech. The chooser motive is inferred."
+    },
+    {
+      "id": "R:xsa0026:guide#CWSA2",
+      "topicId": "xsa0026",
+      "blockKey": "guide",
+      "text": "I treat a leaderboard lead as tentative if the benchmark has too few examples to tell the scores apart.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf"
+      ],
+      "note": "The NIST draft provides benchmark statistical and sample-size guidance. This candidate focuses on measurement uncertainty and does not characterize a named leaderboard."
+    },
+    {
+      "id": "R:xsa0036:optional#CWSA3",
+      "topicId": "xsa0036",
+      "blockKey": "optional",
+      "text": "I want memory available for projects where continuity helps, with a separate conversation mode for work I do not want to add to memory.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt"
+      ],
+      "note": "The documented temporary mode does not add to memory while temporary. This does not equate temporary use with zero retention or guarantee existing memory will never be referenced."
+    },
+    {
+      "id": "R:xsa0040:annoying#CWSA4",
+      "topicId": "xsa0040",
+      "blockKey": "annoying",
+      "text": "An update creates work for me even if the new model is better on average. I still have to rerun evaluations on the answers my workflow depends on.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/model-optimization"
+      ],
+      "note": "Model optimization documentation describes changed outputs between snapshots and reevaluation on representative inputs. The aversion is inferred."
+    },
+    {
+      "id": "R:xsa0047:chatgpt#CWSA5",
+      "topicId": "xsa0047",
+      "blockKey": "chatgpt",
+      "text": "Once I have learned the material, I use ChatGPT to quiz me one question at a time so I can practice recalling it without seeing the answers up front.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt"
+      ],
+      "note": "Study mode documentation explicitly suggests one-question-at-a-time quizzes. The learner preference is inferred."
+    },
+    {
+      "id": "R:xsa0048:gemini#CWSA6",
+      "topicId": "xsa0048",
+      "blockKey": "gemini",
+      "text": "I like asking Gemini to change a shared spreadsheet when I can inspect the proposed edit first and decide whether to apply it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/docs/answer/14356410?co=GENIE.Platform%3DDesktop&hl=en"
+      ],
+      "note": "Sheets documentation describes action previews for supported edits. The preference is inferred and does not imply universal availability."
+    },
+    {
+      "id": "R:xsa0052:essential#CWSA7",
+      "topicId": "xsa0052",
+      "blockKey": "essential",
+      "text": "For a model I expect other teams to build on, I require a license that permits reuse and enough information about how it was built to reproduce the work.",
+      "status": "documented",
+      "sources": [
+        "https://opensource.org/ai/open-source-ai-definition"
+      ],
+      "researchContext": [
+        "https://opensource.org/ai/open-source-ai-definition"
+      ],
+      "note": "OSI explicitly ties open-source AI to rights to use, study, modify and share and to the preferred form for modifications. This documents a standards rationale rather than a preference estimate."
+    },
+    {
+      "id": "R:xsa0054:cheapest#CWSA8",
+      "topicId": "xsa0054",
+      "blockKey": "cheapest",
+      "text": "When thousands of jobs can wait until later, I would rather pay for discounted batch processing than pay interactive rates for them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/batch"
+      ],
+      "note": "Batch API documentation describes a lower-cost asynchronous profile. The bulk-work preference is inferred and extends beyond choosing a cheaper model."
+    }
+  ]
+}
