@@ -1,7 +1,8 @@
 // Interview Me (2026-12-12, owner ruling): an "Interview me" button
 // in the Hot List that produces a copyable prompt for an LLM chat —
-// purely a guided tour of the map's questions, in Hot List order
-// (popularity of answers, most popular first), one question at a
+// purely a guided tour of the map's questions, in Guided Ladder
+// order — the order as displayed in the Hot List, phases in
+// order — one question at a
 // time with its poles listed, reasons available for clarification.
 // No predicted ratings, no paste-back: it separates the person who
 // wants to be walked through the questions from the person running
@@ -26,33 +27,47 @@
 
     function clean(x) { return String(x == null ? "" : x).replace(/\s+/g, " ").trim(); }
 
-    // The tour order: every topic on the map, most popular first —
-    // popularity of answers through the one popularity reader
-    // (SX.sxO6.popularity, the Hot List's own computation), topics
-    // with no popularity score last, alphabetical tie-break.
+    // The tour order: every topic on the map in Guided Ladder
+    // order — the Hot List's own display order (Phase 1 First
+    // archetype projection, then Core, Deeper, Full Map), from
+    // the one ladder computation the Hot List view uses
+    // (SX.SX_GUIDED_LADDER). NOT popularity order: most-answered
+    // first is not the ladder (owner correction 2026-12-12).
+    // Any catalog topic the ladder somehow omits rides at the
+    // end in catalog order, so the tour always covers the map.
     function sxInterviewMeTourOrder() {
         var catalog = (typeof window !== "undefined" && window.SX) ? window.SX.SX_SKIN_TOPICS : null;
         if (!Array.isArray(catalog) || !catalog.length) return [];
-        var pop = (window.SX.sxO6 && typeof window.SX.sxO6.popularity === "function")
-            ? window.SX.sxO6.popularity : null;
-        return catalog.map(function (t, i) {
-            var score = null;
-            if (pop) {
-                try { score = pop(t.id, t.name); } catch (e) { score = null; }
-            }
-            return {
+        var byId = {};
+        catalog.forEach(function (t, i) {
+            byId[t.id] = {
                 id: t.id,
                 name: t.name || t.id,
                 question: clean(t.question),
-                score: Number.isFinite(score) ? score : null,
                 index: i
             };
-        }).sort(function (a, b) {
-            var ha = a.score !== null, hb = b.score !== null;
-            if (ha !== hb) return ha ? -1 : 1;
-            if (ha && hb && a.score !== b.score) return b.score - a.score;
-            return String(a.name).localeCompare(String(b.name)) || a.index - b.index;
         });
+        var order = [], seen = {};
+        try {
+            var ladder = (typeof window.SX.SX_GUIDED_LADDER === "function")
+                ? window.SX.SX_GUIDED_LADDER() : null;
+            var phases = ladder && Array.isArray(ladder.phases) ? ladder.phases : [];
+            phases.forEach(function (phase) {
+                (phase.ids || []).forEach(function (id) {
+                    if (byId[id] && !seen[id]) {
+                        seen[id] = true;
+                        order.push(byId[id]);
+                    }
+                });
+            });
+        } catch (e) { order = []; seen = {}; }
+        catalog.forEach(function (t) {
+            if (!seen[t.id]) {
+                seen[t.id] = true;
+                order.push(byId[t.id]);
+            }
+        });
+        return order;
     }
 
     // The steelman rule, canonical wording: read it from the indaba
@@ -90,17 +105,18 @@
                 "You are the interviewer. I want a guided tour of this map's questions — walk me through them, one at a time, and help me understand what each question is asking and what its poles mean. This is a tour, not a test: there is no score, no right answer, and nothing I say here is recorded anywhere.",
                 "",
                 "HOW THE TOUR WORKS",
-                "- Ask one question at a time, in the tour order below (most-answered questions first). For each question: ask the question, then list its poles by their labels, so I can see the shape of the answer before I give one.",
+                "- Ask one question at a time, in the tour order below (Guided Ladder order, the order the Hot List displays them). For each question: ask the question, then list its poles by their labels, so I can see the shape of the answer before I give one.",
                 "- Then stop and let me respond. I may answer in my own words, ask for more information, or ask you to clarify the question, a pole, or a reason before answering. Clarifying is part of the tour, not a detour from it.",
                 "- The full map appendix at the end of this prompt lists every topic with its question, its poles, and the recorded reasons for each pole. Draw on it to clarify: explain what a pole means, give the reasons people hold it, and answer my questions about the topic. The reasons are research context — ways people see it — not testimony, and never my position unless I say so myself.",
                 "- " + sxInterviewMeSteelmanText() + " That rule governs how you present every pole and reason on this tour: each in its strongest form, on its own reasons, none caricatured and none flattened to a foil.",
+                "- If more than one character or voice speaks during the tour, each one introduces themselves by name at the start of every turn, every time they speak — so the speakers stay distinguishable, including when the conversation is narrated aloud.",
                 "- Follow my lead. I may skip a question, go back to an earlier one, jump to a topic that catches my eye, linger, or stop the tour at any time. The tour order is the default path, not a cage; when I wander, note where we left the path and offer to return when I am ready.",
                 "- Keep each step short: the question, its poles, and room for me to talk. Do not lecture, do not summarise my answers back at length, and do not move to the next question until I have answered, skipped, or asked to move on.",
                 "",
                 "PURELY A TOUR — NO RATINGS",
                 "Do not assign me ratings, scores, or numbers, and do not produce any ratings block, summary table, or paste-back format at the end. Nothing from this conversation is imported anywhere. If I want a position recorded, I will rate it by hand in the app myself; you may remind me of that once, plainly, if I ask how to keep something from the tour.",
                 "",
-                "TOUR ORDER — " + order.length + " QUESTIONS, MOST-ANSWERED FIRST (topic ids only; each question, its poles and its reasons are stated once in the FULL MAP appendix below — look them up there by topic id)"
+                "TOUR ORDER — " + order.length + " QUESTIONS, IN GUIDED LADDER ORDER (topic ids only; each question, its poles and its reasons are stated once in the FULL MAP appendix below — look them up there by topic id)"
             ];
             order.forEach(function (t, i) {
                 lines.push((i + 1) + ". [" + t.id + "]");
@@ -122,7 +138,7 @@
         if (promptEl) promptEl.value = text;
         if (statusEl) {
             statusEl.textContent = text
-                ? "Copy this prompt into your AI chat. It walks the questions in Hot List order, one at a time — purely a tour, nothing is recorded."
+                ? "Copy this prompt into your AI chat. It walks the questions in Guided Ladder order, one at a time — purely a tour, nothing is recorded."
                 : "The map is still loading — try again in a moment.";
         }
         if (dialog && typeof dialog.showModal === "function" && !dialog.open) {

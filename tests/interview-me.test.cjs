@@ -1,6 +1,7 @@
 // Interview Me (2026-12-12, owner ruling): guided-tour prompt from
-// the Hot List — full map appendix, questions in Hot List order
-// (popularity of answers, most popular first), one at a time with
+// the Hot List — full map appendix, questions in Guided Ladder
+// order (the Hot List display order, phases in order), one at a
+// time with
 // poles listed, clarification welcome, purely a tour: no ratings
 // block, no predicted ratings, no paste-back. Node, vm-based like
 // the other suites: the module runs against a stubbed window.SX.
@@ -25,20 +26,35 @@ function fixtureSx() {
         { id: "t-none", name: "No Score Topic", question: "None?", poles: [] },
         { id: "t-mid", name: "Mid Topic", question: "Mid?", poles: [{ key: "c", label: "C" }] }
     ];
-    const scores = { "t-low": 0.1, "t-high": 0.9, "t-mid": 0.5 };
     return {
         SX_SKIN_TOPICS: catalog,
         SX_ACTIVE_SKIN: "questcapades",
         SX_SKINS: { questcapades: { name: "Questcapades" } },
-        sxO6: { popularity: (id) => (id in scores ? scores[id] : null) },
+        // Guided Ladder phases deliberately disagree with both
+        // catalog order and popularity: Phase 1 first, then Core;
+        // t-none is omitted by the ladder and must ride last.
+        SX_GUIDED_LADDER: () => ({
+            phases: [
+                { key: "first", ids: ["t-mid", "t-high"] },
+                { key: "core", ids: ["t-low"] }
+            ],
+            totalTopics: 4
+        }),
         sxFullMapAppendixText: () => "FULL MAP — EVERY TOPIC ON THIS MAP (stub appendix)"
     };
 }
 
-test("tour order is popularity descending, unscored last", () => {
+test("tour order is Guided Ladder order, phases in order, omitted topics last", () => {
     const SX = loadInterviewMe(fixtureSx());
     const order = SX.sxInterviewMeTourOrder();
-    assert.deepEqual(JSON.parse(JSON.stringify(order.map((t) => t.id))), ["t-high", "t-mid", "t-low", "t-none"]);
+    assert.deepEqual(JSON.parse(JSON.stringify(order.map((t) => t.id))), ["t-mid", "t-high", "t-low", "t-none"]);
+});
+
+test("no most-answered wording anywhere in the prompt", () => {
+    const SX = loadInterviewMe(fixtureSx());
+    const prompt = SX.sxInterviewMePromptText();
+    assert.ok(!/most-answered/i.test(prompt));
+    assert.ok(prompt.includes("GUIDED LADDER ORDER"));
 });
 
 test("prompt carries instructions, ordered questions, and the appendix", () => {
@@ -51,8 +67,9 @@ test("prompt carries instructions, ordered questions, and the appendix", () => {
     assert.ok(prompt.includes("research context"));
     assert.ok(prompt.includes("STEELMAN — BINDING"));
     assert.ok(prompt.includes("skip a question"));
-    assert.ok(prompt.includes("1. [t-high]"), "tour order references topic ids only");
-    assert.ok(prompt.includes("2. [t-mid]"));
+    assert.ok(prompt.includes("each one introduces themselves by name at the start of every turn, every time they speak"));
+    assert.ok(prompt.includes("1. [t-mid]"), "tour order references topic ids only, ladder first");
+    assert.ok(prompt.includes("2. [t-high]"));
     assert.ok(prompt.includes("4. [t-none]"));
     assert.ok(prompt.includes("FULL MAP — EVERY TOPIC ON THIS MAP (stub appendix)"));
     assert.ok(prompt.indexOf("TOUR ORDER") < prompt.indexOf("FULL MAP"));
