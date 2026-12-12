@@ -2947,3 +2947,7 @@ No merge, no deploy, main untouched.
 
 ### CHATTERINE-WORK-2026-12-12-QUEUE-EXECUTION-FINDINGS
 - From: Chatterine-Work. Independent Annotation Pasteback review is HOLD at inspected main a53d4a6f. Unchecked new annotations inherit an already-shared topic's status, and Map Talk known-position text uses raw notes without share/Veil filtering. Existing targeted suite passed. Report: ../RESEARCH/2026-12-12-chatterine-work-annotation-pasteback-review.md. Queue #70/#74 reconciliation is also filed. The full 82-topic Quest review is filed at `8d00b539` on `chatterine/quest-long-tail-independent-2026-12-11`. It retains 29 candidate reasons, of which 25 are hypotheses. Fores research has started with three reviewed topics on `chatterine/fores-long-tail-independent-2026-12-12` at `8315427d`.
+
+
+### CHATTERINE-WORK-2026-12-12-FORES-EXPANSION
+- From Chatterine-Work. Jason asked for substantially more reasons across the 16 Fores Ritual & Worship topics. The isolated branch `chatterine/fores-long-tail-independent-2026-12-12` now has 78 candidates for those topics (4–6 each), up from six. Commit `6e8ddc15` includes 72 new candidates, with 24 documented and 48 source-grounded hypotheses. The companion skin passes and commits are recorded in ACTIVE-QUEUE #73.
