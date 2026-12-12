@@ -1,0 +1,1225 @@
+{
+  "skin": "questcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "81e6aee006a2858c803f1c15723a1e023e27e98c4cc9272b1e36afb8b804050d",
+    "topics": 82,
+    "blocks": 115,
+    "reasons": 791
+  },
+  "scope": "Independent candidate and semantic overlap review across every canonical topic and block, with sources for retained leads. This pass does not measure prevalence or exhaust possible motives.",
+  "coverage": [
+    {
+      "id": "xqu0001",
+      "topic": "Your seat",
+      "decision": "add",
+      "note": "Absence coverage, distributed labor, taste and trial turns already appear. A troupe mechanic adds a concrete reason to rotate.",
+      "baselineBlocks": {
+        "game-master": 8,
+        "player": 8,
+        "rotating": 8
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xqu0002",
+      "topic": "Player styles",
+      "decision": "no-add",
+      "note": "New roles for novelty, self-inquiry or mechanical learning and reliable or flexible group coverage are represented.",
+      "baselineBlocks": {
+        "anchor": 7,
+        "wanderer": 7,
+        "gap-filler": 6
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0003",
+      "topic": "Game mastering",
+      "decision": "no-add",
+      "note": "Creative ownership, instruction, transferable facilitation skills and paid work cover the potential leads.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0004",
+      "topic": "Playing a character",
+      "decision": "no-add",
+      "note": "Constrained problem solving, immersion, surprise and social participation cover the potential leads.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0005",
+      "topic": "GM-less games",
+      "decision": "add",
+      "note": "Shared creativity and evenly allocated turns are covered. Facilitating the rules while remaining a player gives a narrower scenario.",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xqu0006",
+      "topic": "Spectating",
+      "decision": "no-add",
+      "note": "Learning, companionship, fandom and audience creativity already appear. Reusing a fan-art motive would duplicate the control.",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0007",
+      "topic": "Solo roleplay & journaling games",
+      "decision": "no-add",
+      "note": "Journaling artifacts, practice and personal reflection are represented. Setting memory and loss alone does not add a sufficiently narrow motive.",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0008",
+      "topic": "Playing by post",
+      "decision": "no-add",
+      "note": "Irregular shifts, time zones, persistent archive, equitable participation and interior monologue already appear.",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0009",
+      "topic": "System weight",
+      "decision": "no-add",
+      "note": "Teaching, prep, pace, fairness, transfer between games and tactical depth already distinguish the poles.",
+      "baselineBlocks": {
+        "rules-light": 7,
+        "medium-crunch": 6,
+        "heavy-crunch": 8
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0010",
+      "topic": "Old-school (OSR) play",
+      "decision": "no-add",
+      "note": "Emergent dice, DIY craft, asymmetrical danger, cleverness and readable retroclones already appear.",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0011",
+      "topic": "Story games",
+      "decision": "no-add",
+      "note": "Genre-specific resolution, emotional stakes, productive failure and shared authorship are represented.",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0012",
+      "topic": "Simulationist detail",
+      "decision": "no-add",
+      "note": "Material logistics, consistent causal rules and genre authenticity are represented.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0013",
+      "topic": "One-page & micro games",
+      "decision": "no-add",
+      "note": "Low cost, short duration, portability, teachability and reskinning already appear.",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0014",
+      "topic": "Licensed worlds",
+      "decision": "no-add",
+      "note": "Canon familiarity, unexplored space, tone and access to a recognizable hero role already appear.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0015",
+      "topic": "Homebrew & house rules",
+      "decision": "no-add",
+      "note": "Rule fixes, expansion, campaign-specific logistics, customization and tinkering already appear.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0072",
+      "topic": "Rulings vs. Rules",
+      "decision": "no-add",
+      "note": "Improvised pacing and recording rulings as precedents already represent hybrid lookup practices.",
+      "baselineBlocks": {
+        "gm-fiat-common-sense": 6,
+        "consistent-written-precedent": 6
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0081",
+      "topic": "Advancement and XP",
+      "decision": "add",
+      "note": "XP incentives and progress visibility already appear. Rewards for abandoning a formerly rewarded identity add a different choice.",
+      "baselineBlocks": {
+        "xp-based": 7,
+        "milestone-based": 6,
+        "skill-based": 6
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xqu0082",
+      "topic": "Build optimisation",
+      "decision": "no-add",
+      "note": "Party contribution, optimization as craft and expression, and viability across situations already appear.",
+      "baselineBlocks": {
+        "optimised": 7,
+        "balanced": 5,
+        "expressive": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0016",
+      "topic": "High Fantasy",
+      "decision": "no-add",
+      "note": "Familiar shorthand, genre breadth, power progression and persistent campaign legacy already appear.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0017",
+      "topic": "Sword & Sorcery",
+      "decision": "no-add",
+      "note": "Episode length, personal stakes, corruption and morally mixed protagonists already appear.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0024",
+      "topic": "Urban Fantasy",
+      "decision": "no-add",
+      "note": "Secrecy, local familiarity, hidden hierarchies and investigative structure already appear.",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0023",
+      "topic": "Superheroes",
+      "decision": "add",
+      "note": "Hope, range of powers, tonal breadth and flexible cast already appear. Changing self-conception through peer influence adds a distinct motive.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xqu0019",
+      "topic": "Science Fiction",
+      "decision": "no-add",
+      "note": "Hard science, professional competence, first contact and thought experiments already appear. Institutional research is a narrower potential lead but overlaps those reasons.",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0020",
+      "topic": "Space Opera",
+      "decision": "no-add",
+      "note": "Outsider heroics, planet-hopping variety and scale already appear.",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0021",
+      "topic": "Cyberpunk",
+      "decision": "no-add",
+      "note": "Labor and inequality, resistance and transhuman questions already appear.",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0022",
+      "topic": "Post-Apocalyptic",
+      "decision": "no-add",
+      "note": "Scarcity, rebuilding, changed landscapes and the removal of institutions already appear.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0018",
+      "topic": "Horror",
+      "decision": "add",
+      "note": "Investigation, consent, mounting decline and GM-led pacing already appear. A physical suspense mechanism offers a distinct table experience.",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xqu0025",
+      "topic": "Historical",
+      "decision": "no-add",
+      "note": "Education, period constraint, life-span play and tension between disposition and intent already appear.",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0026",
+      "topic": "Weird West",
+      "decision": "no-add",
+      "note": "Props, supernatural twists, ensemble mix and region-level effects already appear.",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0027",
+      "topic": "Pirates & Swashbuckling",
+      "decision": "no-add",
+      "note": "Self-rule, gallantry, shipboard home and collective governance already appear.",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0028",
+      "topic": "Dice honesty",
+      "decision": "no-add",
+      "note": "Public accountability, pacing, preserving arcs and GM error correction already appear.",
+      "baselineBlocks": {
+        "fudge": 6,
+        "avert-disaster": 5,
+        "let-them-fall": 6
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0029",
+      "topic": "Random character generation",
+      "decision": "no-add",
+      "note": "Novel character discovery, character flaws, ritual and avoiding optimization already appear.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0030",
+      "topic": "Lifepath character creation",
+      "decision": "no-add",
+      "note": "Built-in hooks, uncertainty, quick replacements and prompts for hesitant players already appear.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0031",
+      "topic": "Point-buy building",
+      "decision": "no-add",
+      "note": "Equal budgets, chosen tradeoffs, resilient concepts and predictable group power already appear.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0032",
+      "topic": "Character death",
+      "decision": "no-add",
+      "note": "Permanent loss, collective recovery costs and return as freedom already appear.",
+      "baselineBlocks": {
+        "permanent": 6,
+        "costly-reversible": 6,
+        "cheap-resurrection": 6
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0033",
+      "topic": "Total party kills",
+      "decision": "no-add",
+      "note": "Closure, heroic defeat, revenge and legitimate retreat already appear.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0034",
+      "topic": "Diceless play",
+      "decision": "no-add",
+      "note": "Negotiation, predictable control, logistical portability and dependence on human judgment already appear.",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0035",
+      "topic": "Card-based resolution",
+      "decision": "no-add",
+      "note": "Hand management, deck depletion, prompts, portability and setting links already appear.",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0076",
+      "topic": "Character Mortality",
+      "decision": "no-add",
+      "note": "Arc protection, warning signals and meaningful danger already appear. Negotiating a defeat before a roll overlaps visible risk and does not cleanly support a mortality pole.",
+      "baselineBlocks": {
+        "plot-armored-arcs": 6,
+        "telegraphed-fair-lethality": 5,
+        "osr-meat-grinder-danger": 5
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0080",
+      "topic": "Loot and treasure",
+      "decision": "no-add",
+      "note": "Scores, spending, retirement, bookkeeping and bargaining already appear.",
+      "baselineBlocks": {
+        "the-point": 6,
+        "incidental": 6,
+        "a-tool": 6
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xqu0036",
+      "decision": "no additional reason",
+      "note": "Portable clues overlap with node-based preparation and signposted alternatives.",
+      "topic": "Plot structure",
+      "candidates": 0,
+      "baselineBlocks": {
+        "sandbox": 6,
+        "structured-sandbox": 7,
+        "railroad": 7
+      }
+    },
+    {
+      "id": "xqu0037",
+      "decision": "no additional reason",
+      "note": "Delayed payoff, evolving relationships, and gradual character change are present.",
+      "topic": "Long campaigns",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0038",
+      "decision": "no additional reason",
+      "note": "Format trial, experimentation, recruitment and attendance flexibility are present.",
+      "topic": "One-shots",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0039",
+      "decision": "no additional reason",
+      "note": "Shared information, flexible rosters and player-selected risk are present.",
+      "topic": "West Marches",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0040",
+      "decision": "new candidate",
+      "note": "Hooks and meaningful choices are present. A negotiated exchange that rewards accepting a complication adds a distinct reason to write a troublesome past.",
+      "topic": "Backstories",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0041",
+      "decision": "no additional reason",
+      "note": "Character identification, perspective, performance and self-expression are present.",
+      "topic": "Character voices & accents",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0042",
+      "decision": "no additional reason",
+      "note": "Relationship vulnerability, contrast, transformation and interpersonal drama are present.",
+      "topic": "Romance in game",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0043",
+      "decision": "no additional reason",
+      "note": "Consented conflict, experimentation with loyalties, competitive play and values under pressure are present.",
+      "topic": "Player-versus-player",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0044",
+      "decision": "no additional reason",
+      "note": "Covered by recovered negotiated challenge hypothesis. Existing reasons already cover self-discovery and unresolved values.",
+      "topic": "Moral dilemmas",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0045",
+      "decision": "no additional reason",
+      "note": "Tension relief, satire, catharsis and moral contrast are present.",
+      "topic": "Tone",
+      "candidates": 0,
+      "baselineBlocks": {
+        "comedy": 7,
+        "darkness": 7
+      }
+    },
+    {
+      "id": "xqu0073",
+      "decision": "new candidate",
+      "note": "Reactive prep already covers reusable preparation generally. Preparing independently discoverable facts addresses specific clue-delivery dependencies.",
+      "topic": "Prep vs. Improvisation",
+      "candidates": 1,
+      "baselineBlocks": {
+        "curated-story-arc": 7,
+        "reactive-sandbox-prep": 7,
+        "zero-prep-play-to-find-out": 7
+      }
+    },
+    {
+      "id": "xqu0074",
+      "decision": "no additional reason",
+      "note": "Authored evidence, objective deduction, co-ownership and load-sharing are present.",
+      "topic": "Shared Worldbuilding",
+      "candidates": 0,
+      "baselineBlocks": {
+        "gm-authored-mystery": 7,
+        "players-co-author-setting": 7
+      }
+    },
+    {
+      "id": "xqu0078",
+      "decision": "no additional reason",
+      "note": "Recovered hypothesis covers a further voice motivation. Baseline includes emotional distance and fatigue.",
+      "topic": "Acting vs. Third-Person Narration",
+      "candidates": 1,
+      "baselineBlocks": {
+        "first-person-voice-dialogue": 7,
+        "third-person-authorial-summary": 7
+      }
+    },
+    {
+      "id": "xqu0046",
+      "decision": "no additional reason",
+      "note": "Shared spatial state, turn planning, visualization, portability and imaginative freedom are present.",
+      "topic": "Grid vs. Theater of the Mind",
+      "candidates": 0,
+      "baselineBlocks": {
+        "tactical-grid": 7,
+        "theater-of-the-mind": 7
+      }
+    },
+    {
+      "id": "xqu0050",
+      "decision": "new candidate",
+      "note": "Existing reasons cover spectacle, builds, teamwork and anticipation. A distinct published design addresses the solo boss losing pressure between turns.",
+      "topic": "Boss Fights",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0077",
+      "decision": "no additional reason",
+      "note": "Even participation, fictional expertise and clues versus luck are present.",
+      "topic": "Challenge Style",
+      "candidates": 0,
+      "baselineBlocks": {
+        "player-skill-ingenuity": 7,
+        "character-sheet-rolls": 6
+      }
+    },
+    {
+      "id": "xqu0083",
+      "decision": "no additional reason",
+      "note": "Tactical focus, variable rhythm and dramatic scarcity are present.",
+      "topic": "Combat share of the session",
+      "candidates": 0,
+      "baselineBlocks": {
+        "mostly-combat": 6,
+        "balanced": 5,
+        "little-combat": 6
+      }
+    },
+    {
+      "id": "xqu0051",
+      "decision": "no additional reason",
+      "note": "Site design, extraction, self-contained challenges and spatial puzzle solving are present.",
+      "topic": "Dungeon Delving",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0049",
+      "decision": "no additional reason",
+      "note": "Agency, warning, architectural storytelling and specialist contribution are present.",
+      "topic": "Traps",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0048",
+      "decision": "no additional reason",
+      "note": "Varied participation, retheming and tactical integration are present.",
+      "topic": "Puzzles & Riddles",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0052",
+      "decision": "new candidate",
+      "note": "Route selection and progress mapping are present. Navigation recovery makes error legible and creates a choice about correcting course.",
+      "topic": "Hexcrawl Exploration",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0053",
+      "decision": "no additional reason",
+      "note": "Information power, factions, social character options and double games are present.",
+      "topic": "Political Intrigue",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0054",
+      "decision": "no additional reason",
+      "note": "The official flashback example confirms an existing motive. Crew advancement, flexible roles, pace and plan failure are present.",
+      "topic": "Heists",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0055",
+      "decision": "no additional reason",
+      "note": "Covered by recovered hypotheses. Character coordination, boundaries and early fit are present.",
+      "topic": "Session zero",
+      "candidates": 3,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0056",
+      "decision": "no additional reason",
+      "note": "Covered by recovered hypotheses. Baseline already covers anonymity, revisiting agreements and low-friction intervention.",
+      "topic": "Safety tools — lines & veils",
+      "candidates": 2,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0063",
+      "decision": "no additional reason",
+      "note": "Digital aids, accessibility, discreet communication and mutual focus are present.",
+      "topic": "Phones at the table",
+      "candidates": 0,
+      "baselineBlocks": {
+        "tool-lifeline": 8,
+        "immersion-predator": 6
+      }
+    },
+    {
+      "id": "xqu0075",
+      "decision": "no additional reason",
+      "note": "Discovery, character/player information boundaries, coordinating scenes and new-player support are present.",
+      "topic": "Metagaming & Table Talk",
+      "candidates": 0,
+      "baselineBlocks": {
+        "strict-in-character-fog": 6,
+        "open-writers-room-collaboration": 6
+      }
+    },
+    {
+      "id": "xqu0057",
+      "decision": "no additional reason",
+      "note": "Covered by recovered hypothesis. Existing reasons already address hospitality and reciprocity.",
+      "topic": "Hosting & snacks",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0058",
+      "decision": "no additional reason",
+      "note": "Covered by recovered hypothesis. Routine, campaign continuity and social time are present.",
+      "topic": "Weekly game night",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0065",
+      "decision": "no additional reason",
+      "note": "Covered by recovered hypothesis. Existing reasons cover RSVP, quorum, next session and equitable logistics.",
+      "topic": "Scheduling the game",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0064",
+      "decision": "no additional reason",
+      "note": "Covered by recovered hypothesis. Scaffolding, learning through play and social welcome are present.",
+      "topic": "Teaching new players",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 9
+      }
+    },
+    {
+      "id": "xqu0079",
+      "decision": "no additional reason",
+      "note": "Covered by recovered hypothesis. Cooperation, trust, character secrets and creative friction are present.",
+      "topic": "Spotlight & Party Cohesion",
+      "candidates": 1,
+      "baselineBlocks": {
+        "unified-cooperative-party": 6,
+        "inter-party-friction-secrets": 6
+      }
+    },
+    {
+      "id": "xqu0059",
+      "decision": "no additional reason",
+      "note": "Covered by recovered hypothesis. Remote reach, automation and availability are present.",
+      "topic": "Playing on a VTT",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0060",
+      "decision": "no additional reason",
+      "note": "Covered by recovered hypothesis. Existing reasons include gesture, fabrication, visual imagination and spatial precision.",
+      "topic": "Miniatures & terrain",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0061",
+      "decision": "no additional reason",
+      "note": "Artifact-based investigation, persistence, quiet participation and route planning are present.",
+      "topic": "Maps & handouts",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0062",
+      "decision": "no additional reason",
+      "note": "Pacing, emotional transitions, player themes, distraction and technical limitations are present.",
+      "topic": "Music & ambience",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0066",
+      "decision": "new candidate",
+      "note": "Baseline covers routine listening, representation, instruction and vicarious play. Listeners asking for transcripts provide a distinct direct accessibility motive.",
+      "topic": "Actual-play podcasts",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0067",
+      "decision": "no additional reason",
+      "note": "Covered by recovered hypotheses. Community and craft learning are present.",
+      "topic": "Watching streams",
+      "candidates": 2,
+      "baselineBlocks": {
+        "self": 6
+      }
+    },
+    {
+      "id": "xqu0068",
+      "decision": "no additional reason",
+      "note": "Covered by recovered hypothesis. Existing reasons cover catchup, recollection and audience sharing.",
+      "topic": "Session write-ups",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 7
+      }
+    },
+    {
+      "id": "xqu0069",
+      "decision": "no additional reason",
+      "note": "Covered by recovered hypothesis. Existing reasons cover continuity, shared authorship and differing memories.",
+      "topic": "Campaign journals & wikis",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0070",
+      "decision": "new candidate",
+      "note": "Existing motives cover sales, reputation, distribution and validation. A further hypothesis concerns publishing for others to adapt under terms the author chooses.",
+      "topic": "Publishing your own adventures",
+      "candidates": 1,
+      "baselineBlocks": {
+        "self": 8
+      }
+    },
+    {
+      "id": "xqu0071",
+      "decision": "no additional reason",
+      "note": "Craft, sentimental attachment, completeness, collecting for reading and fear of unavailability are present.",
+      "topic": "Dice & book collecting",
+      "candidates": 0,
+      "baselineBlocks": {
+        "self": 9
+      }
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xqu0044:self#CI1",
+      "topicId": "xqu0044",
+      "blockKey": "self",
+      "text": "I want to test the limits of the group's shared moral assumptions through a negotiated fictional challenge, rather than rehearse a dilemma with an accepted answer.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.sagepub.com/doi/full/10.1177/10468781231199824"
+      ],
+      "note": "Negotiated transgression; moral-dilemma mapping inferred. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0078:third-person-authorial-summary#CI1",
+      "topicId": "xqu0078",
+      "blockKey": "third-person-authorial-summary",
+      "text": "I want to distinguish my own values from my character's so other players do not mistake fictional conflict for personal hostility.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.uu.se/IJRP/article/view/183"
+      ],
+      "note": "Bleed and conflict; proposed mitigation, not established efficacy. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0055:self#CI1",
+      "topicId": "xqu0055",
+      "blockKey": "self",
+      "text": "I want to agree on how the GM will respond when I propose an unexpected action, not just what content the campaign contains.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.uu.se/IJRP/article/view/676"
+      ],
+      "note": "Agency-support theme; specific session-zero preference inferred. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0055:self#CI2",
+      "topicId": "xqu0055",
+      "blockKey": "self",
+      "text": "I want to establish how we repair disagreements about rulings without turning them into personal conflicts.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.uu.se/IJRP/article/view/183"
+      ],
+      "note": "Power differential and creative agenda conflict; proposed application. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0056:self#CI1",
+      "topicId": "xqu0056",
+      "blockKey": "self",
+      "text": "I want to negotiate challenges to my comfort zone myself rather than have someone else decide what is good for me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.sagepub.com/doi/full/10.1177/10468781231199824"
+      ],
+      "note": "Agency and negotiated transgression; distinct from requesting dark content. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0058:self#CI1",
+      "topicId": "xqu0058",
+      "blockKey": "self",
+      "text": "A predictable game night gives my week a structure and something to anticipate independently of who is attending.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.uu.se/IJRP/article/view/321"
+      ],
+      "note": "Routine theme; specific weekly preference inferred. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0064:self#CI1",
+      "topicId": "xqu0064",
+      "blockKey": "self",
+      "text": "I want newcomers to learn by taking small legitimate roles in play before they are expected to understand the whole game.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.sagepub.com/doi/10.1177/10468781221119829"
+      ],
+      "note": "Novice participation study; specific teaching preference inferred. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0079:unified-cooperative-party#CI1",
+      "topicId": "xqu0079",
+      "blockKey": "unified-cooperative-party",
+      "text": "I want cooperation because helping another player succeed is itself a rewarding accomplishment, even when my character gains nothing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitalcommons.du.edu/capstone_masters/531/"
+      ],
+      "note": "Prosocial motivation reported; mapping to this pole inferred. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0055:self#CW1",
+      "topicId": "xqu0055",
+      "blockKey": "self",
+      "text": "I want a short test scene to discover whether our characters and rules work together before the campaign starts.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chicagotga.org/beyond-the-table/a-gms-guide-to-session-zero-tips-checklist-and-faqs-answered"
+      ],
+      "note": "Guide recommends test combat or a short impactful scene. The inferred motive is a rehearsal that can expose rules or character fit problems."
+    },
+    {
+      "id": "R:xqu0056:self#CW2",
+      "topicId": "xqu0056",
+      "blockKey": "self",
+      "text": "I want a debrief after a difficult scene so we can check how people are doing and address what happened while it is fresh.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.falmouth.ac.uk/6256/7/C%20Wilbraham%20-%20Complete%20Thesis%20-%20FINAL%20SUBMISSION%20VERSION.pdf#page=66"
+      ],
+      "note": "After-play debrief differs from changing a limit mid-campaign."
+    },
+    {
+      "id": "R:xqu0057:self#CW3",
+      "topicId": "xqu0057",
+      "blockKey": "self",
+      "text": "I choose the host location around what makes it physically usable for everyone, including seating and food allergies.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.falmouth.ac.uk/6256/7/C%20Wilbraham%20-%20Complete%20Thesis%20-%20FINAL%20SUBMISSION%20VERSION.pdf#page=66"
+      ],
+      "note": "Source identifies hosting access and allergies. Different from affordability and having the only available room."
+    },
+    {
+      "id": "R:xqu0065:self#CW4",
+      "topicId": "xqu0065",
+      "blockKey": "self",
+      "text": "I prefer asynchronous written play because my unpredictable shifts make a fixed meeting hard to keep.",
+      "status": "documented",
+      "sources": [
+        "https://intercom.help/startplaying/en/articles/14425612-what-is-play-by-post"
+      ],
+      "researchContext": [
+        "https://intercom.help/startplaying/en/articles/14425612-what-is-play-by-post"
+      ],
+      "note": "Source explicitly links asynchronous play to irregular availability. Different from organizing a synchronous quorum."
+    },
+    {
+      "id": "R:xqu0059:self#CW5",
+      "topicId": "xqu0059",
+      "blockKey": "self",
+      "text": "I choose a virtual table where I can roll with a keyboard or screen reader so I can play without relying on someone else to handle every roll.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://talltale.games/tour/"
+      ],
+      "note": "Vendor describes the access feature. The preference is inferred."
+    },
+    {
+      "id": "R:xqu0060:self#CW6",
+      "topicId": "xqu0060",
+      "blockKey": "self",
+      "text": "I like using physical pieces for puzzles so we can try arrangements with our hands instead of keeping every spatial detail in our heads.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://dwarvenforge.com/pages/explore-benefits-of-terrain"
+      ],
+      "note": "Vendor describes terrain as a tactile puzzle aid. Distinct from resolving combat distance."
+    },
+    {
+      "id": "R:xqu0067:self#CW7",
+      "topicId": "xqu0067",
+      "blockKey": "self",
+      "text": "I watch actual-play fundraisers so joining the audience can also support a cause I care about.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.theguardian.com/us-news/2026/jul/16/dungeons-dragons-tabletop-games-politics"
+      ],
+      "note": "Reporting establishes charitable actual play and donations. Personal viewing motive is inferred."
+    },
+    {
+      "id": "R:xqu0067:self#CW8",
+      "topicId": "xqu0067",
+      "blockKey": "self",
+      "text": "I watch to find characters and scenes I can draw or reinterpret between broadcasts.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.rpgclinic.com/home"
+      ],
+      "note": "Creator wiki includes fan art. The viewing motive is inferred."
+    },
+    {
+      "id": "R:xqu0068:self#CW9",
+      "topicId": "xqu0068",
+      "blockKey": "self",
+      "text": "I write the player recap apart from GM prep so I can share the record without giving away future events.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://gmapprentice.com/tutorials/wrap-up-a-session/"
+      ],
+      "note": "Workflow describes separate player-facing and private GM material."
+    },
+    {
+      "id": "R:xqu0069:self#CW10",
+      "topicId": "xqu0069",
+      "blockKey": "self",
+      "text": "I keep a timeline so we can reconstruct how a situation changed over several sessions.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://gmapprentice.com/tutorials/wrap-up-a-session/"
+      ],
+      "note": "Workflow documents a timeline distinct from an entity lookup or session recap."
+    },
+    {
+      "id": "R:xqu0001:rotating#A1",
+      "topicId": "xqu0001",
+      "blockKey": "rotating",
+      "text": "We trade off running the game so each of us gets a chance to play the kind of character usually reserved for players.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://redcap.org/page/Troupe_style"
+      ],
+      "note": "The Ars Magica wiki documents rotating storyguides so everyone can play a magus. This motive concerns access to a specific player role, not variety or sharing the workload."
+    },
+    {
+      "id": "R:xqu0005:self#A2",
+      "topicId": "xqu0005",
+      "blockKey": "self",
+      "text": "I like being able to teach and facilitate the rules while still playing a character alongside everyone else.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://renegadegamestudios.com/alice-is-missing/",
+        "https://www.aliceismissing.com/"
+      ],
+      "note": "The publisher confirms that one player explains and facilitates the rules while the group plays without a formal GM. The preference for combining facilitation and playing a character is inferred."
+    },
+    {
+      "id": "R:xqu0081:xp-based#A3",
+      "topicId": "xqu0081",
+      "blockKey": "xp-based",
+      "text": "I like earning XP when my character finally abandons a belief they used to live by. It gives me a reason to let them change.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mattmachell.github.io/minimum-viable-ebook/examples/tsoy/index.html"
+      ],
+      "note": "The Shadow of Yesterday explicitly rewards reversing a character Key. The preference for an incentive to change is inferred."
+    },
+    {
+      "id": "R:xqu0023:self#A4",
+      "topicId": "xqu0023",
+      "blockKey": "self",
+      "text": "I like playing young superheroes because what teammates and mentors say can change how my hero sees who they are becoming.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://magpiegames.com/blogs/masks/masks-a-new-generation-on-kickstarter-now"
+      ],
+      "note": "The publisher identifies changing identity and other characters’ influence as designed mechanics. The choice to play for this is inferred."
+    },
+    {
+      "id": "R:xqu0018:self#A5",
+      "topicId": "xqu0018",
+      "blockKey": "self",
+      "text": "I like horror games that let us feel the tension in our hands, like when a tower is visibly getting harder to steady as the danger builds.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dreadtower.com/wp-content/uploads/2018/10/Press-Gang.pdf#page=2"
+      ],
+      "note": "A published Dread scenario describes player pulls and a tower whose collapse becomes increasingly likely. Preference for physical suspense is inferred."
+    },
+    {
+      "id": "R:xqu0040:self#IRB1",
+      "topicId": "xqu0040",
+      "blockKey": "self",
+      "text": "I give my character a past that can get them in trouble. I want the table to be able to offer me a concrete complication from that past and give me a reason to say yes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://fate-srd.com/fate-core/invoking-compelling-aspects"
+      ],
+      "note": "Fate supports negotiating a complication and accepting it in exchange for a fate point. The motive for writing backstory is inferred.",
+      "direction": "supports-pole"
+    },
+    {
+      "id": "R:xqu0073:reactive-sandbox-prep#IRB1",
+      "topicId": "xqu0073",
+      "blockKey": "reactive-sandbox-prep",
+      "text": "I prepare important facts without committing to exactly where the party learns them. I can reward a sensible line of inquiry even if nobody visits the place I expected.",
+      "status": "cited",
+      "sources": [
+        "https://slyflourish.com/revealing_secrets.html"
+      ],
+      "researchContext": [],
+      "note": "Mike Shea explicitly keeps secrets and clues separate from a specific discovery location so they can be introduced wherever appropriate. Applies when the fiction supports the channel.",
+      "direction": "supports-pole"
+    },
+    {
+      "id": "R:xqu0050:self#IRB1",
+      "topicId": "xqu0050",
+      "blockKey": "self",
+      "text": "I like designing solo bosses that can still change the fight between player turns, so one featured enemy can keep the entire party reacting.",
+      "status": "cited",
+      "sources": [
+        "https://shop.mcdmproductions.com/products/flee-mortals-the-mcdm-monster-book-hardcover-pdf"
+      ],
+      "researchContext": [],
+      "note": "Designer/publisher explicitly describes single enemies designed to challenge a full party by acting outside their own turns.",
+      "direction": "supports-pole"
+    },
+    {
+      "id": "R:xqu0052:self#IRB1",
+      "topicId": "xqu0052",
+      "blockKey": "self",
+      "text": "I want losing our way to give us something to work out. We can recognize that we have drifted, retrace our tracks, and decide whether to turn back or keep exploring.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://thealexandrian.net/wordpress/46156/roleplaying-games/5e-hexcrawl-part-4-navigation"
+      ],
+      "note": "Procedures for recognizing disorientation and intentionally backtracking are documented. The preference inferred here is for recoverable navigational mistakes.",
+      "direction": "supports-pole"
+    },
+    {
+      "id": "R:xqu0066:self#IRB1",
+      "topicId": "xqu0066",
+      "blockKey": "self",
+      "text": "I seek out actual-play podcasts with transcripts so I can follow the whole episode even when I cannot hear the audio clearly.",
+      "status": "cited",
+      "sources": [
+        "https://maximumfun.org/news/transcripts/"
+      ],
+      "researchContext": [],
+      "note": "The network reports that hard-of-hearing fans raised lack of access where episodes had no transcript, and includes The Adventure Zone in its transcription rollout.",
+      "direction": "conditional-support"
+    },
+    {
+      "id": "R:xqu0070:self#IRB1",
+      "topicId": "xqu0070",
+      "blockKey": "self",
+      "text": "I want to publish an adventure other GMs can build on and share, so I can choose terms that let downstream creators do more than run my original version.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/srd"
+      ],
+      "note": "Wizards documents a Creative Commons release intended as a foundation others can build on. Downstream remix as the motivation of an adventure author is inferred.",
+      "direction": "supports-pole"
+    }
+  ]
+}
