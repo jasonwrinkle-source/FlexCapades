@@ -178,6 +178,29 @@
         return "FULL MAP PROVIDED: the appendix at the end of this prompt lists every topic on this map — its question, its poles, and the recorded reasons for each pole with their reason ids — not only the topics already rated or selected. The map is stated once, in the appendix; positions elsewhere in this prompt reference its topic and reason ids rather than repeating it. The discussion may range over any topic on the map: with more than one profile, agreement is sought across the whole map; with one profile, listening may deepen the reasons for their own poles or grow receptivity to other poles. Predicted ratings may cover any topic actually discussed, including topics nobody has rated yet. A topic merely present in the appendix but not discussed gets no predicted line — presence is not a position, and silence is not a position either.";
     }
 
+    // Live rating-widget surfacing (2026-12-12, owner order): while
+    // a topic is being discussed, the AI surfaces that topic's
+    // rating widget — the hosted generic placard page seeded with
+    // the current values — and the person confirms or adjusts it
+    // there before the conversation moves on. An inferred or
+    // revised position is re-surfaced updated live, with the
+    // confirmation asked, before the next topic. Widget-confirmed
+    // values ride the existing paste-back receipt, marked
+    // confirmed by hand in the reason field — no grammar change.
+    // One wording for Scribe discussion, map talk, cartography and
+    // the Setter discussion plans; play guide and readable version
+    // never carry it.
+    function sxRatingWidgetInstructionText() {
+        var skin = activeSkinId() || "questcapades";
+        return [
+            "LIVE RATING WIDGET — surface the widget for the topic under discussion, and collect its rating before moving on:",
+            "- When the discussion takes up a topic, surface its rating widget before leaving that topic: render a frame (iframe or your surface's artifact equivalent) pointing at https://capades.io/widgets/placard.html?skin=" + skin + "&topic=<topic-id>&adv=<advocacy leaning>&rec=<receptivity leaning>&advApp=<advocacy appetite>&recApp=<receptivity appetite> — for example <iframe src=\"https://capades.io/widgets/placard.html?skin=" + skin + "&topic=xqu0076&adv=-60&rec=5&advApp=-60&recApp=5\" style=\"width:100%;height:760px;border:0\" title=\"Rating widget\"></iframe>. Seed it with the person's existing rating on that topic where one is recorded; where none is recorded, seed your inferred position, or 0 where you infer none.",
+            "- If you infer or revise a position during the discussion, re-surface the widget updated live with the inferred values BEFORE the conversation moves to the next topic, and ask the person to confirm or adjust it on the widget. Their confirmation — or the values they set by hand — is the rating you collect for that topic; do not move on with an unconfirmed inference where the person is present to confirm it.",
+            "- Collect every widget-confirmed rating and submit it at the end in the paste-back receipt block, in the same grammar as predicted ratings. Mark widget-confirmed lines in the reason field as confirmed on widget by hand, so they are distinct from pure inference; a value the person adjusted on the widget replaces your inference for that topic.",
+            "- If this chat surface cannot render frames, do not block the conversation on rendering: state the values in text, ask the person to confirm or correct them, and collect the confirmed values the same way."
+        ].join("\n");
+    }
+
     // The current skin's recorded voices: the bundled samples that
     // carry ratings (kind "archetype" and kind "sample" alike — both
     // are the map's recorded positions). Sorted by name.
@@ -609,6 +632,7 @@
         var ids = sxMapTalkLadderRatingOrder(topicIds || []);
         var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
         var multi = !!(people && people.length > 1);
+        var widgetLine = (opts && opts.widget === false) || typeof sxRatingWidgetInstructionText !== "function" ? "" : sxRatingWidgetInstructionText();
         if (!multi) {
             return [
                 "PREDICTED RATINGS — return these with the talk, in one block:",
@@ -629,8 +653,9 @@
                 "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba positions here: this block is that look-back, not a first guess and not a copy of where they started.",
                 "- Every question the person expressed an opinion on gets a line, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics that were not discussed. Nothing else goes inside the block.",
                 "- Every prediction is provisional — a suggestion only, subject to the person's confirmation before anything is recorded.",
+                widgetLine,
                 "Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): " + ids.join(", ")
-            ].join("\n");
+            ].filter(Boolean).join("\n");
         }
         // More than one person in the conversation: the block carries
         // one PROFILE section per person, so the paste-back
@@ -659,8 +684,9 @@
             "- At the end of the discussion, look back over everything each person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba positions here: this block is that look-back, not a first guess and not a copy of where they started.",
             "- Every question a person expressed an opinion on gets a line under their PROFILE section, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics that were not discussed. Nothing else goes inside the block.",
             "- Every prediction is provisional — a suggestion only, subject to that person's confirmation before anything is recorded.",
+            widgetLine,
             "Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): " + ids.join(", ")
-        ].join("\n");
+        ].filter(Boolean).join("\n");
     }
 
     // Reason topics for the map talk, in the Steward's shape:
@@ -1842,6 +1868,7 @@
     SX.sxMapTalkLadderRatingOrder = sxMapTalkLadderRatingOrder;
     SX.sxMapTalkKnownPositionsBlock = sxMapTalkKnownPositionsBlock;
     SX.sxPredictedRatingsInstruction = sxPredictedRatingsInstruction;
+    SX.sxRatingWidgetInstructionText = sxRatingWidgetInstructionText;
     SX.sxMapTalkValidTopics = sxMapTalkValidTopics;
     SX.sxParsePredictedRatings = sxParsePredictedRatings;
     SX.sxMapTalkReasonTopics = sxMapTalkReasonTopics;

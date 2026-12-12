@@ -2455,6 +2455,7 @@ sxIndabaOverlay = function sxIndabaOverlay(op, single) {
                 // rated/selected parts. Builder lives in core
                 // (05b3); guarded so a mixed-files pack degrades to
                 // today's prompt instead of throwing.
+                (typeof window !== "undefined" && window.SX && typeof window.SX.sxRatingWidgetInstructionText === "function") ? window.SX.sxRatingWidgetInstructionText() : "",
                 (typeof window !== "undefined" && window.SX && typeof window.SX.sxFullMapInstructionText === "function") ? window.SX.sxFullMapInstructionText() : "",
                 (typeof window !== "undefined" && window.SX && typeof window.SX.sxFullMapAppendixText === "function") ? window.SX.sxFullMapAppendixText() : ""
             ].filter(Boolean).join("\n\n");
@@ -3088,6 +3089,13 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION STORY GUIDE FOR
             }
             const opFraming = sxSetterOperationFraming(ids);
             if (opFraming) parts.push("", opFraming);
+            // Live rating-widget surfacing (2026-12-12, owner
+            // order): discussion plans — moderation and negotiation
+            // discussion alike — surface each topic's rating widget
+            // during the conversation and collect confirmed values
+            // for the paste-back. Play guide and readable version
+            // never carry it. Canonical wording in core (05b3).
+            if (typeof window !== "undefined" && window.SX && typeof window.SX.sxRatingWidgetInstructionText === "function") parts.push("", window.SX.sxRatingWidgetInstructionText());
             const detailsSection = setterDetailsSection();
             if (detailsSection) parts.push("", detailsSection);
             if (mod) {
@@ -3516,7 +3524,7 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                 var allTopicIds = topics.map(function (t) { return t.id; });
                 var knownBlock = (window.SX && typeof window.SX.sxMapTalkKnownPositionsBlock === "function") ? window.SX.sxMapTalkKnownPositionsBlock(allTopicIds) : "";
                 if (knownBlock) ratingParts.push(knownBlock);
-                if (window.SX && typeof window.SX.sxPredictedRatingsInstruction === "function") ratingParts.push(window.SX.sxPredictedRatingsInstruction(allTopicIds));
+                if (window.SX && typeof window.SX.sxPredictedRatingsInstruction === "function") ratingParts.push(window.SX.sxPredictedRatingsInstruction(allTopicIds, { widget: kind !== "play" }));
                 if (window.SX && typeof window.SX.sxPredictedReasonsInstruction === "function") ratingParts.push(window.SX.sxPredictedReasonsInstruction(allTopicIds));
                 if (window.SX && typeof window.SX.sxPredictedAnnotationsInstruction === "function") ratingParts.push(window.SX.sxPredictedAnnotationsInstruction(allTopicIds));
                 ratingParts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is never opened with — that governs the questioning. In the predicted ratings its recorded position is the starting point for the forecast, never a predetermined outcome.");

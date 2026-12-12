@@ -995,6 +995,7 @@
                 // rated/selected parts. Builder lives in core
                 // (05b3); guarded so a mixed-files pack degrades to
                 // today's prompt instead of throwing.
+                (typeof window !== "undefined" && window.SX && typeof window.SX.sxRatingWidgetInstructionText === "function") ? window.SX.sxRatingWidgetInstructionText() : "",
                 (typeof window !== "undefined" && window.SX && typeof window.SX.sxFullMapInstructionText === "function") ? window.SX.sxFullMapInstructionText() : "",
                 (typeof window !== "undefined" && window.SX && typeof window.SX.sxFullMapAppendixText === "function") ? window.SX.sxFullMapAppendixText() : ""
             ].filter(Boolean).join("\n\n");
