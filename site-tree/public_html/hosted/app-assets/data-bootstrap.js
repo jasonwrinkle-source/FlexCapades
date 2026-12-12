@@ -23399,6 +23399,86 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             sxStoreFlankRating(topicId, dir + "Intensity", app, !1, profileId || null);
         }
 
+        // --- Trilinear-line topics wear the cross slider too
+        // (2026-12-12, owner order). A line topic stores ONE scalar
+        // per flank -- {line, intensity} on the advocacy /
+        // receptivity placement (stance skins), or a flat "line"
+        // (classic). The puck position is that scalar (left pole
+        // -100, centre pole 0, right pole +100); the vertical arm
+        // is the placement intensity, the same number the detached
+        // vertical slider used to write. No format change: reads
+        // and writes go through the placement persister exactly as
+        // sxCommitLinePlacement did, preserving any extra keys.
+        function sxCrossLineFlankState(rec, dir) {
+            if (!rec) return null;
+            var bag = rec[dir];
+            if (bag && typeof bag === "object" && Number.isFinite(Number(bag.line))) {
+                var lean = sxCrossClamp(Math.round(Number(bag.line)), -100, 100);
+                var app = null;
+                if (rec[dir + "IntensityKnown"] && Number.isFinite(Number(rec[dir + "Intensity"]))) app = sxCrossClamp(Math.round(Number(rec[dir + "Intensity"])), -100, 100);
+                else if (Number.isFinite(Number(bag.intensity))) app = sxCrossClamp(Math.round(Number(bag.intensity)), -100, 100);
+                else app = lean;
+                return { lean: lean, app: app };
+            }
+            if (dir === "give" && rec.lineKnown && Number.isFinite(Number(rec.line))) {
+                var flatLean = sxCrossClamp(Math.round(Number(rec.line)), -100, 100);
+                var flatApp = (rec.intensityKnown && Number.isFinite(Number(rec.intensity))) ? sxCrossClamp(Math.round(Number(rec.intensity)), -100, 100) : flatLean;
+                return { lean: flatLean, app: flatApp };
+            }
+            return null;
+        }
+        function sxCrossWriteLineFlank(topicId, dir, value, profileId) {
+            if (!topicId) return;
+            var dual = typeof sxDualPlacements === "function" && sxDualPlacements(topicId);
+            if (value === null || value === undefined) {
+                if (dual && typeof sxClearAdvocacyReceptivity === "function") { sxClearAdvocacyReceptivity(topicId, dir, profileId || null); return; }
+                if (typeof sxClearTopicRating === "function") { sxClearTopicRating(topicId, "line", !1, profileId || null); sxClearTopicRating(topicId, "intensity", !1, profileId || null); }
+                return;
+            }
+            var lean = sxCrossClamp(Math.round(Number(value.lean) || 0), -100, 100);
+            var app = sxCrossClamp(Math.round(Number(value.app) || 0), -100, 100);
+            if (dual && typeof sxWritePlacement === "function") {
+                var extra = {};
+                try {
+                    var rec = typeof sxDecodeTopicStance === "function" ? sxDecodeTopicStance(topicId, profileId || null) : null;
+                    var bag = rec && rec[dir] && typeof rec[dir] === "object" ? rec[dir] : null;
+                    if (bag) Object.keys(bag).forEach(function (k) { if (k !== "line" && k !== "intensity" && k !== "known") extra[k] = bag[k]; });
+                } catch (err) { extra = {}; }
+                extra.line = lean;
+                extra.intensity = app;
+                sxWritePlacement(topicId, dir, extra, profileId || null);
+                return;
+            }
+            if (typeof sxStoreFlankRating !== "function") return;
+            sxStoreFlankRating(topicId, "line", lean, !1, profileId || null);
+            sxStoreFlankRating(topicId, "intensity", app, !1, profileId || null);
+        }
+        // Header/scale labels for a line topic: Advocacy disc +
+        // Receptivity ring spanning left pole .. right pole, centre
+        // pole named at the middle when the line has exactly three.
+        function sxCrossLineConfigFor(topicId, shape) {
+            var dual = typeof sxDualPlacements === "function" && sxDualPlacements(topicId);
+            var labels = (shape && shape.labels) || [];
+            var poleKeys = (shape && shape.poleKeys) || (shape && shape.keys) || [];
+            var last = Math.max(0, labels.length - 1);
+            return {
+                stance: dual,
+                line: true,
+                single: !dual,
+                flanks: dual ? ["advocacy", "receptivity"] : ["give", "receive"],
+                keys: [poleKeys[0] || null, poleKeys[last] || null],
+                centerKey: labels.length === 3 ? (poleKeys[1] || null) : null,
+                firstLabel: dual ? "Advocacy" : "Position",
+                secondLabel: "Receptivity",
+                leftLabel: labels[0] || "Lean out",
+                centerLabel: labels.length === 3 ? (labels[1] || "") : "",
+                rightLabel: labels[last] || "Lean in",
+                isPoles: true,
+                firstTipKey: null,
+                secondTipKey: null
+            };
+        }
+
         // Resolve header labels, track-end pole labels, and tooltip keys
         // for any pair topic across all three surfaces (Hot List row,
         // placard, Hot List widget popup). On stance skins each row is
@@ -23469,7 +23549,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                         '<div class="xs-puck" tabindex="0" role="slider"></div>' +
                     '</div>' +
                     '<div class="xs-bubble"></div>' +
-                    '<div class="xs-scale"><span class="xs-scale-left"></span><span class="xs-scale-right"></span></div>' +
+                    '<div class="xs-scale"><span class="xs-scale-left"></span><span class="xs-scale-center"></span><span class="xs-scale-right"></span></div>' +
                 '</div>';
             var stage = root.querySelector(".xs-stage");
             var track = root.querySelector(".xs-track");
@@ -23484,6 +23564,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             var scaleEl = root.querySelector(".xs-scale");
             var leftScaleEl = root.querySelector(".xs-scale-left");
             var rightScaleEl = root.querySelector(".xs-scale-right");
+            var centerScaleEl = root.querySelector(".xs-scale-center");
             function clearTipAttrs(el) {
                 if (!el) return;
                 el.removeAttribute("data-ui-tooltip");
@@ -23504,6 +23585,14 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 scaleIsPoles = !!scaleOpts.isPoles;
                 leftScaleEl.textContent = leftLabel;
                 rightScaleEl.textContent = rightLabel;
+                if (centerScaleEl) {
+                    centerScaleEl.textContent = scaleOpts.centerLabel || "";
+                    centerScaleEl.hidden = !scaleOpts.centerLabel;
+                    if (scaleOpts.centerLabel && scaleOpts.topicId && scaleOpts.centerKey && typeof sxSetPoleTip === "function") {
+                        sxSetPoleTip(centerScaleEl, scaleOpts.topicId, scaleOpts.centerKey);
+                        centerScaleEl.tabIndex = 0;
+                    } else clearTipAttrs(centerScaleEl);
+                }
                 scaleEl.classList.toggle("is-poles", scaleIsPoles);
                 if (scaleIsPoles && scaleOpts.topicId && scaleOpts.keys && scaleOpts.keys.length >= 2 && typeof sxSetPoleTip === "function") {
                     sxSetPoleTip(leftScaleEl, scaleOpts.topicId, scaleOpts.keys[0]);
@@ -23517,7 +23606,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 syncPuckAriaLabel();
             }
             labelEl.textContent = label;
-            applyScale(leftLabel, rightLabel, { isPoles: scaleIsPoles, topicId: opts.topicId, keys: opts.poleKeys });
+            applyScale(leftLabel, rightLabel, { isPoles: scaleIsPoles, topicId: opts.topicId, keys: opts.poleKeys, centerLabel: opts.centerLabel, centerKey: opts.centerKey });
             [-100, -50, 0, 50, 100].forEach(function (t) {
                 var el = document.createElement("div");
                 el.className = "xs-tick" + (t === 0 ? " zero" : "");
@@ -23529,6 +23618,65 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             labels.className = "xs-arm-labels";
             labels.innerHTML = '<span class="up">Appetite</span><span class="down">Aversion</span>';
             arm.appendChild(labels);
+
+            // --- Stable hover expansion (2026-12-12). The arm used
+            // to exist only while dragging, and the demo hover form
+            // flickered: the arm is pointer-events:none and overflows
+            // the root, so puck-hover -> arm-area -> root-leave ->
+            // close -> puck-hover retriggered in a loop, and the
+            // wheel/key timers collapsed the arm under a resting
+            // pointer. Now hover state is tracked at the root with
+            // a window watch over the union of stage + expanded arm
+            // bounds and a short close grace: opens once, stays open
+            // anywhere on puck/track/arm, closes cleanly on leave,
+            // and a live drag pins it open regardless of pointer.
+            var hoverOpen = false, hoverCloseT = null, hoverWatching = false;
+            function hoverBoundsContains(x, y) {
+                var sr = stage.getBoundingClientRect();
+                if (x >= sr.left - 6 && x <= sr.right + 6 && y >= sr.top - 6 && y <= sr.bottom + 6) return true;
+                var armLeft = sr.left + (parseFloat(arm.style.left) || sr.width / 2) - 45;
+                var cy = sr.top + sr.height / 2, armH = arm.clientHeight || 192;
+                return x >= armLeft && x <= armLeft + 90 && y >= cy - armH / 2 - 6 && y <= cy + armH / 2 + 6;
+            }
+            function hoverWatch(e) {
+                if (drag) return;
+                if (hoverBoundsContains(e.clientX, e.clientY)) { if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; } }
+                else scheduleHoverClose();
+            }
+            function openHover() {
+                if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
+                if (!get()) return; // unrated: nothing to expand
+                if (!hoverOpen) {
+                    hoverOpen = true;
+                    root.classList.add("arm-open");
+                    if (!hoverWatching) { hoverWatching = true; window.addEventListener("pointermove", hoverWatch, true); }
+                }
+            }
+            function closeHover() {
+                if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
+                hoverOpen = false;
+                root.classList.remove("arm-open");
+                if (hoverWatching) { hoverWatching = false; window.removeEventListener("pointermove", hoverWatch, true); }
+            }
+            function scheduleHoverClose() {
+                if (drag || hoverCloseT) return;
+                hoverCloseT = setTimeout(function () { hoverCloseT = null; if (!drag) closeHover(); }, 160);
+            }
+            function hoverEnter(e) {
+                if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+                openHover();
+            }
+            puck.addEventListener("pointerenter", hoverEnter);
+            track.addEventListener("pointerenter", hoverEnter);
+            root.addEventListener("pointerenter", function (e) {
+                if (hoverOpen && (!e.pointerType || e.pointerType === "mouse" || e.pointerType === "pen")) openHover();
+            });
+            root.addEventListener("pointerleave", function (e) {
+                if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+                if (!hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
+            });
+            puck.addEventListener("focus", openHover);
+            puck.addEventListener("blur", scheduleHoverClose);
 
             function render() {
                 var s = get();
@@ -23623,6 +23771,8 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 };
                 root.classList.add("dragging");
                 root.classList.remove("off-end");
+                if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
+                if (get() || drag.wasUnrated) { hoverOpen = true; root.classList.add("arm-open"); }
                 // Pointer capture is a convenience, never a load-bearing
                 // wall: some engines throw or quietly drop it for touch.
                 // The drag ALSO listens on window (capture phase) for the
@@ -23706,6 +23856,8 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 root.classList.remove("off-end");
                 puck.style.filter = "";
                 puck.style.opacity = "";
+                if (e && Number.isFinite(e.clientX) && !hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
+                else if (!hoverWatching && hoverOpen) { hoverWatching = true; window.addEventListener("pointermove", hoverWatch, true); }
                 // The app's slide-off, preserved: releasing off the end
                 // of the line clears this flank to unrated.
                 if (wasOffEnd) onChange(null);
@@ -23742,10 +23894,11 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 if (!s) return; // unrated: the wheel does not rate -- drag onto the line
                 var step = (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 1 : 5);
                 root.classList.add("dragging");
+                openHover();
                 onChange({ lean: s.lean, app: sxCrossClamp(Math.round(s.app + step), -100, 100) });
                 render();
                 clearTimeout(puck._wheelT);
-                puck._wheelT = setTimeout(function () { root.classList.remove("dragging"); render(); onRelease(get()); }, 450);
+                puck._wheelT = setTimeout(function () { root.classList.remove("dragging"); render(); onRelease(get()); if (!hoverOpen) scheduleHoverClose(); }, 450);
             }, { passive: false });
 
             puck.addEventListener("keydown", function (e) {
@@ -23761,7 +23914,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     onChange({ lean: Math.round(s.lean), app: Math.round(s.app) });
                     render();
                     clearTimeout(puck._keyT);
-                    puck._keyT = setTimeout(function () { root.classList.remove("dragging"); render(); onRelease(get()); }, 600);
+                    puck._keyT = setTimeout(function () { root.classList.remove("dragging"); render(); onRelease(get()); if (document.activeElement !== puck) scheduleHoverClose(); }, 600);
                 }
             });
 
@@ -23811,6 +23964,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     }
                     root.classList.remove("dragging");
                     root.classList.remove("off-end");
+                    closeHover();
                     puck.style.filter = "";
                     puck.style.opacity = "";
                     render();
@@ -27647,63 +27801,14 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                 give.value = rec.giveKnown ? rec.give : 0;
                 giveOut && (giveOut.textContent = rec.giveKnown ? String(Math.round(rec.give)) : "Unrated");
             } else if (widget === "trilinear-line") {
-                // 3-Pole LINE: the middle pole sits at 0. On a dual skin
-                // the give track is the advocacy position and the receive
-                // track is the receptivity position. A classic line keeps
-                // the one scalar under "line".
-                setOnlyWrap(linearRatings);
-                linearRatings && linearRatings.classList.add("is-trilinear");
-                const dualLine = typeof sxDualPlacements === "function" && sxDualPlacements(id);
-                role3Row && (role3Row.hidden = !0);
-                role4Row && (role4Row.hidden = !0);
-                role5Row && (role5Row.hidden = !0);
-                role6Row && (role6Row.hidden = !0);
-                role7Row && (role7Row.hidden = !0);
-                role8Row && (role8Row.hidden = !0);
-                if (giveLabel) {
-                    giveLabel.innerHTML = "";
-                    const poleBox = document.createElement("div");
-                    poleBox.className = "mark-trilinear-poles";
-                    // Two-pole line topics (the strict-opposites class
-                    // converted under WIDGET-001) carry exactly two
-                    // labels: they belong at the line's ends, with the
-                    // centre left blank — not centre + right.
-                    const twoPoleLine = Boolean(shape.labels && shape.labels.length === 2);
-                    const triParts = twoPoleLine
-                        ? [shape.labels[0] || "", "", shape.labels[1] || ""]
-                        : [shape.labels[0] || "", shape.labels[1] || "", shape.labels[2] || ""];
-                    const triKeys = twoPoleLine
-                        ? [(shape.poleKeys && shape.poleKeys[0]) || (shape.keys && shape.keys[0]),
-                           null,
-                           (shape.poleKeys && shape.poleKeys[1]) || (shape.keys && shape.keys[1])]
-                        : null;
-                    const poleClasses = ["tri-pole-left", "tri-pole-center", "tri-pole-right"];
-                    triParts.forEach((p, i) => {
-                        const sp = document.createElement("span");
-                        sp.className = `mark-trilinear-pole ${poleClasses[i]}`;
-                        sp.textContent = p;
-                        sxSetPoleTip(sp, id, triKeys ? triKeys[i]
-                            : ((shape.poleKeys && shape.poleKeys[i]) || (shape.keys && shape.keys[i])));
-                        poleBox.appendChild(sp);
-                    });
-                    giveLabel.appendChild(poleBox);
-                }
-                if (dualLine) {
-                    const advKnown = Boolean(rec.advocacy && Number.isFinite(Number(rec.advocacy.line)));
-                    const recKnown = Boolean(rec.receptivity && Number.isFinite(Number(rec.receptivity.line)));
-                    const advVal = advKnown ? Number(rec.advocacy.line) : 0;
-                    const recVal = recKnown ? Number(rec.receptivity.line) : 0;
-                    recvRow && (recvRow.hidden = !1);
-                    recvLabel && (recvLabel.textContent = "Receptivity");
-                    give.value = advVal;
-                    if (recv) recv.value = recVal;
-                    giveOut && (giveOut.textContent = advKnown ? String(Math.round(advVal)) : "Unrated");
-                    recvOut && (recvOut.textContent = recKnown ? String(Math.round(recVal)) : "Unrated");
-                } else {
-                    recvRow && (recvRow.hidden = !0);
-                    give.value = rec.lineKnown ? rec.line : 0;
-                    giveOut && (giveOut.textContent = rec.lineKnown ? String(Math.round(rec.line)) : "Unrated");
-                }
+                // 3-Pole LINE wears the cross sliders (2026-12-12,
+                // owner order): advocacy disc + receptivity ring on
+                // the spectrum, centre pole named at the middle,
+                // appetite on the vertical arm centred on the puck.
+                // Same {line, intensity} record as the gradient rows
+                // this replaces; marks/flags/note untouched.
+                setOnlyWrap(switchboxWrap);
+                sxSyncCrossSliderPlacard(shape);
             } else {
                 // 2-Pole Interactive Topic: Directly render designated rating widget (2D Switchbox vs Linear Sliders)
                 if (shape.widget === "linear-sliders") {
@@ -27788,13 +27893,19 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
         // when the shape carries none (classic pair topics read/write
         // flat give/receive numbers, and the object branch is skipped).
         var sxCrossPlacardKeys = null;
+        // Trilinear-line topics wear the same cross-slider pair
+        // (2026-12-12): state/write route to the line helpers, which
+        // read/write {line, intensity} per flank.
+        var sxCrossPlacardLine = false;
         function sxCrossPlacardState(dir) {
             if (!Qr) return null;
             var rec = sxDecodeTopicStance(Qr, sxActiveProfileId());
+            if (sxCrossPlacardLine) return sxCrossLineFlankState(rec, dir);
             return sxCrossFlankState(rec, dir, sxCrossPlacardKeys);
         }
         function sxCrossPlacardWrite(dir, value) {
             if (!Qr) return;
+            if (sxCrossPlacardLine) { sxCrossWriteLineFlank(Qr, dir, value, sxActiveProfileId()); return; }
             sxCrossWriteFlank(Qr, dir, value, sxActiveProfileId(), sxCrossPlacardKeys);
         }
         function sxCrossPlacardRelease() {
@@ -27820,6 +27931,8 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                         // mirror keys); the flat Fo() path would leave
                         // the placement object behind.
                         fl.forEach(k => sxClearAdvocacyReceptivity(Qr, k, sxActiveProfileId()));
+                    } else if (sxCrossPlacardLine) {
+                        sxCrossWriteLineFlank(Qr, "give", null, sxActiveProfileId());
                     } else {
                         fl.forEach(k => { sxClearTopicRating(Qr, k, !1); sxClearTopicRating(Qr, k + "Intensity", !1); });
                     }
@@ -27863,15 +27976,18 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             var swTitle = e.byId("markSwitchboxTitle");
             if (swTitle) swTitle.textContent = "Cross Slider";
             if (!sxCrossPlacard) return;
-            var cfg = sxCrossSliderConfigFor(Qr, shape);
+            var isLine = Boolean(shape && shape.widget === "trilinear-line");
+            sxCrossPlacardLine = isLine;
+            var cfg = isLine ? sxCrossLineConfigFor(Qr, shape) : sxCrossSliderConfigFor(Qr, shape);
             sxCrossPlacardKeys = cfg.keys;
+            sxCrossPlacard.second.root.hidden = Boolean(cfg.single);
             var fl = cfg.flanks;
             sxCrossPlacard.first.setDir(fl[0], () => sxCrossPlacardState(fl[0]), v => sxCrossPlacardWrite(fl[0], v));
             sxCrossPlacard.second.setDir(fl[1], () => sxCrossPlacardState(fl[1]), v => sxCrossPlacardWrite(fl[1], v));
             sxCrossPlacard.first.setLabel(cfg.firstLabel);
             sxCrossPlacard.second.setLabel(cfg.secondLabel);
-            sxCrossPlacard.first.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: Qr, keys: cfg.keys });
-            sxCrossPlacard.second.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: Qr, keys: cfg.keys });
+            sxCrossPlacard.first.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: Qr, keys: cfg.keys, centerLabel: cfg.centerLabel, centerKey: cfg.centerKey });
+            sxCrossPlacard.second.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: Qr, keys: cfg.keys, centerLabel: cfg.centerLabel, centerKey: cfg.centerKey });
             if (typeof sxSetPoleTip === "function" && Qr) {
                 sxSetPoleTip(sxCrossPlacard.first.labelEl, Qr, cfg.firstTipKey);
                 sxSetPoleTip(sxCrossPlacard.second.labelEl, Qr, cfg.secondTipKey);
@@ -29673,13 +29789,13 @@ var xs = 0;
                 r.className = "outline-rating outline-rating-trilinear";
                 const poleBar = document.createElement("div");
                 poleBar.className = "outline-trilinear-poles";
-                const triParts = [i.labels[0] || "", i.labels[1] || "", i.labels[2] || ""];
+                const triParts = i.labels.length === 2 ? [i.labels[0] || "", "", i.labels[1] || ""] : [i.labels[0] || "", i.labels[1] || "", i.labels[2] || ""];
                 const poleClasses = ["tri-pole-left", "tri-pole-center", "tri-pole-right"];
                 triParts.forEach((p, idx) => {
                     const sp = document.createElement("span");
                     sp.className = `outline-trilinear-pole ${poleClasses[idx]}`;
                     sp.textContent = p;
-                    const poleKey = (i.poleKeys && i.poleKeys[idx]) || (i.keys && i.keys[idx]);
+                    const poleKey = i.labels.length === 2 ? ((i.poleKeys && i.poleKeys[idx === 2 ? 1 : 0]) || null) : ((i.poleKeys && i.poleKeys[idx]) || (i.keys && i.keys[idx]));
                     if (typeof sxSetPoleTip === "function") sxSetPoleTip(sp, e.id, poleKey);
                     if (!sp.getAttribute("data-ui-tooltip") && p) {
                         const fallbackTip = (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, poleKey) : null) || p;
@@ -29695,47 +29811,31 @@ var xs = 0;
                     sp.tabIndex = 0;
                     poleBar.appendChild(sp);
                 });
-                const sliderRow = document.createElement("div");
-                sliderRow.className = "outline-trilinear-slider-row";
-                const sliderAria = `${e.label}: -100 ${triParts[0]}, 0 ${triParts[1]}, +100 ${triParts[2]}`;
-                sliderRow.setAttribute("data-ui-tooltip", sliderAria);
-                sliderRow.setAttribute("data-tooltip-name", e.label);
-                sliderRow.setAttribute("data-tooltip-definition", `Spectrum: ${triParts[0]} (-100) … ${triParts[1]} (0) … ${triParts[2]} (+100)`);
-                sliderRow.setAttribute("data-tooltip-tap-first", "");
-                const c = document.createElement("input");
-                c.type = "range", c.min = "-100", c.max = "100", c.step = "1", c.value = "0", c.dataset.outlineDirection = "line",
-                c.setAttribute("aria-label", sliderAria);
-                const d = document.createElement("output");
-                const dualLine = typeof sxDualPlacements === "function" && sxDualPlacements(e.id);
-                if (dualLine) {
-                    c.dataset.placement = "advocacy";
-                    c.setAttribute("aria-label", `${e.label} advocacy: -100 ${triParts[0]}, 0 ${triParts[1]}, +100 ${triParts[2]}`);
-                    const advLab = document.createElement("span");
-                    advLab.className = "outline-trilinear-side";
-                    advLab.textContent = "Adv";
-                    sliderRow.append(advLab, c, d);
-                    const recRow = document.createElement("div");
-                    recRow.className = "outline-trilinear-slider-row";
-                    const recLab = document.createElement("span");
-                    recLab.className = "outline-trilinear-side";
-                    recLab.textContent = "Rec";
-                    const recIn = document.createElement("input");
-                    recIn.type = "range";
-                    recIn.min = "-100";
-                    recIn.max = "100";
-                    recIn.step = "1";
-                    recIn.value = "0";
-                    recIn.className = "is-rec-line";
-                    recIn.dataset.outlineDirection = "line";
-                    recIn.dataset.placement = "receptivity";
-                    recIn.setAttribute("aria-label", `${e.label} receptivity: -100 ${triParts[0]}, 0 ${triParts[1]}, +100 ${triParts[2]}`);
-                    const recOut = document.createElement("output");
-                    recRow.append(recLab, recIn, recOut);
-                    r.append(poleBar, sliderRow, recRow);
-                } else {
-                    sliderRow.append(c, d);
-                    r.append(poleBar, sliderRow);
-                }
+                // Cross sliders in the row (2026-12-12, owner
+                // order): advocacy disc + receptivity ring on the
+                // spectrum under the pole bar, appetite on the
+                // vertical arm centred on the puck -- the placard
+                // component, compact. Writes {line, intensity}
+                // through the line helpers; no gradient inputs.
+                const cfg = sxCrossLineConfigFor(e.id, i);
+                const fl = cfg.flanks;
+                const host = document.createElement("div");
+                host.className = "outline-cross-host outline-line-cross-host";
+                const getFlank = (dir) => sxCrossLineFlankState(sxDecodeTopicStance(e.id, Go), dir);
+                let pair = null;
+                const renderPair = () => { if (pair) { pair.first.render(); pair.second.render(); } };
+                const writeFlank = (dir, value) => {
+                    sxCrossWriteLineFlank(e.id, dir, value, Go);
+                    renderPair();
+                };
+                const finishGesture = () => { sxSyncOutlineRow(n); };
+                const mk = (dir, label) => sxCreateCrossSlider({ dir: dir, label: label, leftLabel: cfg.leftLabel, rightLabel: cfg.rightLabel, centerLabel: cfg.centerLabel, centerKey: cfg.centerKey, isPoles: true, topicId: e.id, poleKeys: cfg.keys, compact: true, get: () => getFlank(dir), onChange: v => writeFlank(dir, v), onRelease: () => finishGesture() });
+                pair = { first: mk(fl[0], cfg.firstLabel), second: mk(fl[1], cfg.secondLabel) };
+                if (cfg.single) pair.second.root.hidden = true;
+                host.appendChild(pair.first.root);
+                host.appendChild(pair.second.root);
+                n.__sxCrossPair = pair;
+                r.append(poleBar, host);
                 h.append(r);
             } else if (!i.single && i.keys && i.keys.length === 2) {
                 // Pair topic: the placard's cross slider, in the row

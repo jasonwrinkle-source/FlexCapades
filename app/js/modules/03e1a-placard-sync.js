@@ -983,63 +983,14 @@
                 give.value = rec.giveKnown ? rec.give : 0;
                 giveOut && (giveOut.textContent = rec.giveKnown ? String(Math.round(rec.give)) : "Unrated");
             } else if (widget === "trilinear-line") {
-                // 3-Pole LINE: the middle pole sits at 0. On a dual skin
-                // the give track is the advocacy position and the receive
-                // track is the receptivity position. A classic line keeps
-                // the one scalar under "line".
-                setOnlyWrap(linearRatings);
-                linearRatings && linearRatings.classList.add("is-trilinear");
-                const dualLine = typeof sxDualPlacements === "function" && sxDualPlacements(id);
-                role3Row && (role3Row.hidden = !0);
-                role4Row && (role4Row.hidden = !0);
-                role5Row && (role5Row.hidden = !0);
-                role6Row && (role6Row.hidden = !0);
-                role7Row && (role7Row.hidden = !0);
-                role8Row && (role8Row.hidden = !0);
-                if (giveLabel) {
-                    giveLabel.innerHTML = "";
-                    const poleBox = document.createElement("div");
-                    poleBox.className = "mark-trilinear-poles";
-                    // Two-pole line topics (the strict-opposites class
-                    // converted under WIDGET-001) carry exactly two
-                    // labels: they belong at the line's ends, with the
-                    // centre left blank — not centre + right.
-                    const twoPoleLine = Boolean(shape.labels && shape.labels.length === 2);
-                    const triParts = twoPoleLine
-                        ? [shape.labels[0] || "", "", shape.labels[1] || ""]
-                        : [shape.labels[0] || "", shape.labels[1] || "", shape.labels[2] || ""];
-                    const triKeys = twoPoleLine
-                        ? [(shape.poleKeys && shape.poleKeys[0]) || (shape.keys && shape.keys[0]),
-                           null,
-                           (shape.poleKeys && shape.poleKeys[1]) || (shape.keys && shape.keys[1])]
-                        : null;
-                    const poleClasses = ["tri-pole-left", "tri-pole-center", "tri-pole-right"];
-                    triParts.forEach((p, i) => {
-                        const sp = document.createElement("span");
-                        sp.className = `mark-trilinear-pole ${poleClasses[i]}`;
-                        sp.textContent = p;
-                        sxSetPoleTip(sp, id, triKeys ? triKeys[i]
-                            : ((shape.poleKeys && shape.poleKeys[i]) || (shape.keys && shape.keys[i])));
-                        poleBox.appendChild(sp);
-                    });
-                    giveLabel.appendChild(poleBox);
-                }
-                if (dualLine) {
-                    const advKnown = Boolean(rec.advocacy && Number.isFinite(Number(rec.advocacy.line)));
-                    const recKnown = Boolean(rec.receptivity && Number.isFinite(Number(rec.receptivity.line)));
-                    const advVal = advKnown ? Number(rec.advocacy.line) : 0;
-                    const recVal = recKnown ? Number(rec.receptivity.line) : 0;
-                    recvRow && (recvRow.hidden = !1);
-                    recvLabel && (recvLabel.textContent = "Receptivity");
-                    give.value = advVal;
-                    if (recv) recv.value = recVal;
-                    giveOut && (giveOut.textContent = advKnown ? String(Math.round(advVal)) : "Unrated");
-                    recvOut && (recvOut.textContent = recKnown ? String(Math.round(recVal)) : "Unrated");
-                } else {
-                    recvRow && (recvRow.hidden = !0);
-                    give.value = rec.lineKnown ? rec.line : 0;
-                    giveOut && (giveOut.textContent = rec.lineKnown ? String(Math.round(rec.line)) : "Unrated");
-                }
+                // 3-Pole LINE wears the cross sliders (2026-12-12,
+                // owner order): advocacy disc + receptivity ring on
+                // the spectrum, centre pole named at the middle,
+                // appetite on the vertical arm centred on the puck.
+                // Same {line, intensity} record as the gradient rows
+                // this replaces; marks/flags/note untouched.
+                setOnlyWrap(switchboxWrap);
+                sxSyncCrossSliderPlacard(shape);
             } else {
                 // 2-Pole Interactive Topic: Directly render designated rating widget (2D Switchbox vs Linear Sliders)
                 if (shape.widget === "linear-sliders") {

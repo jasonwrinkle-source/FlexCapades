@@ -62,13 +62,13 @@
                 r.className = "outline-rating outline-rating-trilinear";
                 const poleBar = document.createElement("div");
                 poleBar.className = "outline-trilinear-poles";
-                const triParts = [i.labels[0] || "", i.labels[1] || "", i.labels[2] || ""];
+                const triParts = i.labels.length === 2 ? [i.labels[0] || "", "", i.labels[1] || ""] : [i.labels[0] || "", i.labels[1] || "", i.labels[2] || ""];
                 const poleClasses = ["tri-pole-left", "tri-pole-center", "tri-pole-right"];
                 triParts.forEach((p, idx) => {
                     const sp = document.createElement("span");
                     sp.className = `outline-trilinear-pole ${poleClasses[idx]}`;
                     sp.textContent = p;
-                    const poleKey = (i.poleKeys && i.poleKeys[idx]) || (i.keys && i.keys[idx]);
+                    const poleKey = i.labels.length === 2 ? ((i.poleKeys && i.poleKeys[idx === 2 ? 1 : 0]) || null) : ((i.poleKeys && i.poleKeys[idx]) || (i.keys && i.keys[idx]));
                     if (typeof sxSetPoleTip === "function") sxSetPoleTip(sp, e.id, poleKey);
                     if (!sp.getAttribute("data-ui-tooltip") && p) {
                         const fallbackTip = (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, poleKey) : null) || p;
@@ -84,47 +84,31 @@
                     sp.tabIndex = 0;
                     poleBar.appendChild(sp);
                 });
-                const sliderRow = document.createElement("div");
-                sliderRow.className = "outline-trilinear-slider-row";
-                const sliderAria = `${e.label}: -100 ${triParts[0]}, 0 ${triParts[1]}, +100 ${triParts[2]}`;
-                sliderRow.setAttribute("data-ui-tooltip", sliderAria);
-                sliderRow.setAttribute("data-tooltip-name", e.label);
-                sliderRow.setAttribute("data-tooltip-definition", `Spectrum: ${triParts[0]} (-100) … ${triParts[1]} (0) … ${triParts[2]} (+100)`);
-                sliderRow.setAttribute("data-tooltip-tap-first", "");
-                const c = document.createElement("input");
-                c.type = "range", c.min = "-100", c.max = "100", c.step = "1", c.value = "0", c.dataset.outlineDirection = "line",
-                c.setAttribute("aria-label", sliderAria);
-                const d = document.createElement("output");
-                const dualLine = typeof sxDualPlacements === "function" && sxDualPlacements(e.id);
-                if (dualLine) {
-                    c.dataset.placement = "advocacy";
-                    c.setAttribute("aria-label", `${e.label} advocacy: -100 ${triParts[0]}, 0 ${triParts[1]}, +100 ${triParts[2]}`);
-                    const advLab = document.createElement("span");
-                    advLab.className = "outline-trilinear-side";
-                    advLab.textContent = "Adv";
-                    sliderRow.append(advLab, c, d);
-                    const recRow = document.createElement("div");
-                    recRow.className = "outline-trilinear-slider-row";
-                    const recLab = document.createElement("span");
-                    recLab.className = "outline-trilinear-side";
-                    recLab.textContent = "Rec";
-                    const recIn = document.createElement("input");
-                    recIn.type = "range";
-                    recIn.min = "-100";
-                    recIn.max = "100";
-                    recIn.step = "1";
-                    recIn.value = "0";
-                    recIn.className = "is-rec-line";
-                    recIn.dataset.outlineDirection = "line";
-                    recIn.dataset.placement = "receptivity";
-                    recIn.setAttribute("aria-label", `${e.label} receptivity: -100 ${triParts[0]}, 0 ${triParts[1]}, +100 ${triParts[2]}`);
-                    const recOut = document.createElement("output");
-                    recRow.append(recLab, recIn, recOut);
-                    r.append(poleBar, sliderRow, recRow);
-                } else {
-                    sliderRow.append(c, d);
-                    r.append(poleBar, sliderRow);
-                }
+                // Cross sliders in the row (2026-12-12, owner
+                // order): advocacy disc + receptivity ring on the
+                // spectrum under the pole bar, appetite on the
+                // vertical arm centred on the puck -- the placard
+                // component, compact. Writes {line, intensity}
+                // through the line helpers; no gradient inputs.
+                const cfg = sxCrossLineConfigFor(e.id, i);
+                const fl = cfg.flanks;
+                const host = document.createElement("div");
+                host.className = "outline-cross-host outline-line-cross-host";
+                const getFlank = (dir) => sxCrossLineFlankState(sxDecodeTopicStance(e.id, Go), dir);
+                let pair = null;
+                const renderPair = () => { if (pair) { pair.first.render(); pair.second.render(); } };
+                const writeFlank = (dir, value) => {
+                    sxCrossWriteLineFlank(e.id, dir, value, Go);
+                    renderPair();
+                };
+                const finishGesture = () => { sxSyncOutlineRow(n); };
+                const mk = (dir, label) => sxCreateCrossSlider({ dir: dir, label: label, leftLabel: cfg.leftLabel, rightLabel: cfg.rightLabel, centerLabel: cfg.centerLabel, centerKey: cfg.centerKey, isPoles: true, topicId: e.id, poleKeys: cfg.keys, compact: true, get: () => getFlank(dir), onChange: v => writeFlank(dir, v), onRelease: () => finishGesture() });
+                pair = { first: mk(fl[0], cfg.firstLabel), second: mk(fl[1], cfg.secondLabel) };
+                if (cfg.single) pair.second.root.hidden = true;
+                host.appendChild(pair.first.root);
+                host.appendChild(pair.second.root);
+                n.__sxCrossPair = pair;
+                r.append(poleBar, host);
                 h.append(r);
             } else if (!i.single && i.keys && i.keys.length === 2) {
                 // Pair topic: the placard's cross slider, in the row

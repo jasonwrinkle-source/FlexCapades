@@ -5,13 +5,19 @@
         // when the shape carries none (classic pair topics read/write
         // flat give/receive numbers, and the object branch is skipped).
         var sxCrossPlacardKeys = null;
+        // Trilinear-line topics wear the same cross-slider pair
+        // (2026-12-12): state/write route to the line helpers, which
+        // read/write {line, intensity} per flank.
+        var sxCrossPlacardLine = false;
         function sxCrossPlacardState(dir) {
             if (!Qr) return null;
             var rec = sxDecodeTopicStance(Qr, sxActiveProfileId());
+            if (sxCrossPlacardLine) return sxCrossLineFlankState(rec, dir);
             return sxCrossFlankState(rec, dir, sxCrossPlacardKeys);
         }
         function sxCrossPlacardWrite(dir, value) {
             if (!Qr) return;
+            if (sxCrossPlacardLine) { sxCrossWriteLineFlank(Qr, dir, value, sxActiveProfileId()); return; }
             sxCrossWriteFlank(Qr, dir, value, sxActiveProfileId(), sxCrossPlacardKeys);
         }
         function sxCrossPlacardRelease() {
@@ -37,6 +43,8 @@
                         // mirror keys); the flat Fo() path would leave
                         // the placement object behind.
                         fl.forEach(k => sxClearAdvocacyReceptivity(Qr, k, sxActiveProfileId()));
+                    } else if (sxCrossPlacardLine) {
+                        sxCrossWriteLineFlank(Qr, "give", null, sxActiveProfileId());
                     } else {
                         fl.forEach(k => { sxClearTopicRating(Qr, k, !1); sxClearTopicRating(Qr, k + "Intensity", !1); });
                     }
@@ -80,15 +88,18 @@
             var swTitle = e.byId("markSwitchboxTitle");
             if (swTitle) swTitle.textContent = "Cross Slider";
             if (!sxCrossPlacard) return;
-            var cfg = sxCrossSliderConfigFor(Qr, shape);
+            var isLine = Boolean(shape && shape.widget === "trilinear-line");
+            sxCrossPlacardLine = isLine;
+            var cfg = isLine ? sxCrossLineConfigFor(Qr, shape) : sxCrossSliderConfigFor(Qr, shape);
             sxCrossPlacardKeys = cfg.keys;
+            sxCrossPlacard.second.root.hidden = Boolean(cfg.single);
             var fl = cfg.flanks;
             sxCrossPlacard.first.setDir(fl[0], () => sxCrossPlacardState(fl[0]), v => sxCrossPlacardWrite(fl[0], v));
             sxCrossPlacard.second.setDir(fl[1], () => sxCrossPlacardState(fl[1]), v => sxCrossPlacardWrite(fl[1], v));
             sxCrossPlacard.first.setLabel(cfg.firstLabel);
             sxCrossPlacard.second.setLabel(cfg.secondLabel);
-            sxCrossPlacard.first.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: Qr, keys: cfg.keys });
-            sxCrossPlacard.second.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: Qr, keys: cfg.keys });
+            sxCrossPlacard.first.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: Qr, keys: cfg.keys, centerLabel: cfg.centerLabel, centerKey: cfg.centerKey });
+            sxCrossPlacard.second.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: Qr, keys: cfg.keys, centerLabel: cfg.centerLabel, centerKey: cfg.centerKey });
             if (typeof sxSetPoleTip === "function" && Qr) {
                 sxSetPoleTip(sxCrossPlacard.first.labelEl, Qr, cfg.firstTipKey);
                 sxSetPoleTip(sxCrossPlacard.second.labelEl, Qr, cfg.secondTipKey);

@@ -107,6 +107,86 @@
             sxStoreFlankRating(topicId, dir + "Intensity", app, !1, profileId || null);
         }
 
+        // --- Trilinear-line topics wear the cross slider too
+        // (2026-12-12, owner order). A line topic stores ONE scalar
+        // per flank -- {line, intensity} on the advocacy /
+        // receptivity placement (stance skins), or a flat "line"
+        // (classic). The puck position is that scalar (left pole
+        // -100, centre pole 0, right pole +100); the vertical arm
+        // is the placement intensity, the same number the detached
+        // vertical slider used to write. No format change: reads
+        // and writes go through the placement persister exactly as
+        // sxCommitLinePlacement did, preserving any extra keys.
+        function sxCrossLineFlankState(rec, dir) {
+            if (!rec) return null;
+            var bag = rec[dir];
+            if (bag && typeof bag === "object" && Number.isFinite(Number(bag.line))) {
+                var lean = sxCrossClamp(Math.round(Number(bag.line)), -100, 100);
+                var app = null;
+                if (rec[dir + "IntensityKnown"] && Number.isFinite(Number(rec[dir + "Intensity"]))) app = sxCrossClamp(Math.round(Number(rec[dir + "Intensity"])), -100, 100);
+                else if (Number.isFinite(Number(bag.intensity))) app = sxCrossClamp(Math.round(Number(bag.intensity)), -100, 100);
+                else app = lean;
+                return { lean: lean, app: app };
+            }
+            if (dir === "give" && rec.lineKnown && Number.isFinite(Number(rec.line))) {
+                var flatLean = sxCrossClamp(Math.round(Number(rec.line)), -100, 100);
+                var flatApp = (rec.intensityKnown && Number.isFinite(Number(rec.intensity))) ? sxCrossClamp(Math.round(Number(rec.intensity)), -100, 100) : flatLean;
+                return { lean: flatLean, app: flatApp };
+            }
+            return null;
+        }
+        function sxCrossWriteLineFlank(topicId, dir, value, profileId) {
+            if (!topicId) return;
+            var dual = typeof sxDualPlacements === "function" && sxDualPlacements(topicId);
+            if (value === null || value === undefined) {
+                if (dual && typeof sxClearAdvocacyReceptivity === "function") { sxClearAdvocacyReceptivity(topicId, dir, profileId || null); return; }
+                if (typeof sxClearTopicRating === "function") { sxClearTopicRating(topicId, "line", !1, profileId || null); sxClearTopicRating(topicId, "intensity", !1, profileId || null); }
+                return;
+            }
+            var lean = sxCrossClamp(Math.round(Number(value.lean) || 0), -100, 100);
+            var app = sxCrossClamp(Math.round(Number(value.app) || 0), -100, 100);
+            if (dual && typeof sxWritePlacement === "function") {
+                var extra = {};
+                try {
+                    var rec = typeof sxDecodeTopicStance === "function" ? sxDecodeTopicStance(topicId, profileId || null) : null;
+                    var bag = rec && rec[dir] && typeof rec[dir] === "object" ? rec[dir] : null;
+                    if (bag) Object.keys(bag).forEach(function (k) { if (k !== "line" && k !== "intensity" && k !== "known") extra[k] = bag[k]; });
+                } catch (err) { extra = {}; }
+                extra.line = lean;
+                extra.intensity = app;
+                sxWritePlacement(topicId, dir, extra, profileId || null);
+                return;
+            }
+            if (typeof sxStoreFlankRating !== "function") return;
+            sxStoreFlankRating(topicId, "line", lean, !1, profileId || null);
+            sxStoreFlankRating(topicId, "intensity", app, !1, profileId || null);
+        }
+        // Header/scale labels for a line topic: Advocacy disc +
+        // Receptivity ring spanning left pole .. right pole, centre
+        // pole named at the middle when the line has exactly three.
+        function sxCrossLineConfigFor(topicId, shape) {
+            var dual = typeof sxDualPlacements === "function" && sxDualPlacements(topicId);
+            var labels = (shape && shape.labels) || [];
+            var poleKeys = (shape && shape.poleKeys) || (shape && shape.keys) || [];
+            var last = Math.max(0, labels.length - 1);
+            return {
+                stance: dual,
+                line: true,
+                single: !dual,
+                flanks: dual ? ["advocacy", "receptivity"] : ["give", "receive"],
+                keys: [poleKeys[0] || null, poleKeys[last] || null],
+                centerKey: labels.length === 3 ? (poleKeys[1] || null) : null,
+                firstLabel: dual ? "Advocacy" : "Position",
+                secondLabel: "Receptivity",
+                leftLabel: labels[0] || "Lean out",
+                centerLabel: labels.length === 3 ? (labels[1] || "") : "",
+                rightLabel: labels[last] || "Lean in",
+                isPoles: true,
+                firstTipKey: null,
+                secondTipKey: null
+            };
+        }
+
         // Resolve header labels, track-end pole labels, and tooltip keys
         // for any pair topic across all three surfaces (Hot List row,
         // placard, Hot List widget popup). On stance skins each row is
@@ -177,7 +257,7 @@
                         '<div class="xs-puck" tabindex="0" role="slider"></div>' +
                     '</div>' +
                     '<div class="xs-bubble"></div>' +
-                    '<div class="xs-scale"><span class="xs-scale-left"></span><span class="xs-scale-right"></span></div>' +
+                    '<div class="xs-scale"><span class="xs-scale-left"></span><span class="xs-scale-center"></span><span class="xs-scale-right"></span></div>' +
                 '</div>';
             var stage = root.querySelector(".xs-stage");
             var track = root.querySelector(".xs-track");
@@ -192,6 +272,7 @@
             var scaleEl = root.querySelector(".xs-scale");
             var leftScaleEl = root.querySelector(".xs-scale-left");
             var rightScaleEl = root.querySelector(".xs-scale-right");
+            var centerScaleEl = root.querySelector(".xs-scale-center");
             function clearTipAttrs(el) {
                 if (!el) return;
                 el.removeAttribute("data-ui-tooltip");
@@ -212,6 +293,14 @@
                 scaleIsPoles = !!scaleOpts.isPoles;
                 leftScaleEl.textContent = leftLabel;
                 rightScaleEl.textContent = rightLabel;
+                if (centerScaleEl) {
+                    centerScaleEl.textContent = scaleOpts.centerLabel || "";
+                    centerScaleEl.hidden = !scaleOpts.centerLabel;
+                    if (scaleOpts.centerLabel && scaleOpts.topicId && scaleOpts.centerKey && typeof sxSetPoleTip === "function") {
+                        sxSetPoleTip(centerScaleEl, scaleOpts.topicId, scaleOpts.centerKey);
+                        centerScaleEl.tabIndex = 0;
+                    } else clearTipAttrs(centerScaleEl);
+                }
                 scaleEl.classList.toggle("is-poles", scaleIsPoles);
                 if (scaleIsPoles && scaleOpts.topicId && scaleOpts.keys && scaleOpts.keys.length >= 2 && typeof sxSetPoleTip === "function") {
                     sxSetPoleTip(leftScaleEl, scaleOpts.topicId, scaleOpts.keys[0]);
@@ -225,7 +314,7 @@
                 syncPuckAriaLabel();
             }
             labelEl.textContent = label;
-            applyScale(leftLabel, rightLabel, { isPoles: scaleIsPoles, topicId: opts.topicId, keys: opts.poleKeys });
+            applyScale(leftLabel, rightLabel, { isPoles: scaleIsPoles, topicId: opts.topicId, keys: opts.poleKeys, centerLabel: opts.centerLabel, centerKey: opts.centerKey });
             [-100, -50, 0, 50, 100].forEach(function (t) {
                 var el = document.createElement("div");
                 el.className = "xs-tick" + (t === 0 ? " zero" : "");
@@ -237,6 +326,65 @@
             labels.className = "xs-arm-labels";
             labels.innerHTML = '<span class="up">Appetite</span><span class="down">Aversion</span>';
             arm.appendChild(labels);
+
+            // --- Stable hover expansion (2026-12-12). The arm used
+            // to exist only while dragging, and the demo hover form
+            // flickered: the arm is pointer-events:none and overflows
+            // the root, so puck-hover -> arm-area -> root-leave ->
+            // close -> puck-hover retriggered in a loop, and the
+            // wheel/key timers collapsed the arm under a resting
+            // pointer. Now hover state is tracked at the root with
+            // a window watch over the union of stage + expanded arm
+            // bounds and a short close grace: opens once, stays open
+            // anywhere on puck/track/arm, closes cleanly on leave,
+            // and a live drag pins it open regardless of pointer.
+            var hoverOpen = false, hoverCloseT = null, hoverWatching = false;
+            function hoverBoundsContains(x, y) {
+                var sr = stage.getBoundingClientRect();
+                if (x >= sr.left - 6 && x <= sr.right + 6 && y >= sr.top - 6 && y <= sr.bottom + 6) return true;
+                var armLeft = sr.left + (parseFloat(arm.style.left) || sr.width / 2) - 45;
+                var cy = sr.top + sr.height / 2, armH = arm.clientHeight || 192;
+                return x >= armLeft && x <= armLeft + 90 && y >= cy - armH / 2 - 6 && y <= cy + armH / 2 + 6;
+            }
+            function hoverWatch(e) {
+                if (drag) return;
+                if (hoverBoundsContains(e.clientX, e.clientY)) { if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; } }
+                else scheduleHoverClose();
+            }
+            function openHover() {
+                if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
+                if (!get()) return; // unrated: nothing to expand
+                if (!hoverOpen) {
+                    hoverOpen = true;
+                    root.classList.add("arm-open");
+                    if (!hoverWatching) { hoverWatching = true; window.addEventListener("pointermove", hoverWatch, true); }
+                }
+            }
+            function closeHover() {
+                if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
+                hoverOpen = false;
+                root.classList.remove("arm-open");
+                if (hoverWatching) { hoverWatching = false; window.removeEventListener("pointermove", hoverWatch, true); }
+            }
+            function scheduleHoverClose() {
+                if (drag || hoverCloseT) return;
+                hoverCloseT = setTimeout(function () { hoverCloseT = null; if (!drag) closeHover(); }, 160);
+            }
+            function hoverEnter(e) {
+                if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+                openHover();
+            }
+            puck.addEventListener("pointerenter", hoverEnter);
+            track.addEventListener("pointerenter", hoverEnter);
+            root.addEventListener("pointerenter", function (e) {
+                if (hoverOpen && (!e.pointerType || e.pointerType === "mouse" || e.pointerType === "pen")) openHover();
+            });
+            root.addEventListener("pointerleave", function (e) {
+                if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+                if (!hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
+            });
+            puck.addEventListener("focus", openHover);
+            puck.addEventListener("blur", scheduleHoverClose);
 
             function render() {
                 var s = get();
@@ -331,6 +479,8 @@
                 };
                 root.classList.add("dragging");
                 root.classList.remove("off-end");
+                if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
+                if (get() || drag.wasUnrated) { hoverOpen = true; root.classList.add("arm-open"); }
                 // Pointer capture is a convenience, never a load-bearing
                 // wall: some engines throw or quietly drop it for touch.
                 // The drag ALSO listens on window (capture phase) for the
@@ -414,6 +564,8 @@
                 root.classList.remove("off-end");
                 puck.style.filter = "";
                 puck.style.opacity = "";
+                if (e && Number.isFinite(e.clientX) && !hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
+                else if (!hoverWatching && hoverOpen) { hoverWatching = true; window.addEventListener("pointermove", hoverWatch, true); }
                 // The app's slide-off, preserved: releasing off the end
                 // of the line clears this flank to unrated.
                 if (wasOffEnd) onChange(null);
@@ -450,10 +602,11 @@
                 if (!s) return; // unrated: the wheel does not rate -- drag onto the line
                 var step = (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 1 : 5);
                 root.classList.add("dragging");
+                openHover();
                 onChange({ lean: s.lean, app: sxCrossClamp(Math.round(s.app + step), -100, 100) });
                 render();
                 clearTimeout(puck._wheelT);
-                puck._wheelT = setTimeout(function () { root.classList.remove("dragging"); render(); onRelease(get()); }, 450);
+                puck._wheelT = setTimeout(function () { root.classList.remove("dragging"); render(); onRelease(get()); if (!hoverOpen) scheduleHoverClose(); }, 450);
             }, { passive: false });
 
             puck.addEventListener("keydown", function (e) {
@@ -469,7 +622,7 @@
                     onChange({ lean: Math.round(s.lean), app: Math.round(s.app) });
                     render();
                     clearTimeout(puck._keyT);
-                    puck._keyT = setTimeout(function () { root.classList.remove("dragging"); render(); onRelease(get()); }, 600);
+                    puck._keyT = setTimeout(function () { root.classList.remove("dragging"); render(); onRelease(get()); if (document.activeElement !== puck) scheduleHoverClose(); }, 600);
                 }
             });
 
@@ -519,6 +672,7 @@
                     }
                     root.classList.remove("dragging");
                     root.classList.remove("off-end");
+                    closeHover();
                     puck.style.filter = "";
                     puck.style.opacity = "";
                     render();
