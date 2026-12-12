@@ -36695,10 +36695,15 @@ var sxShareCache = null;
     // the AI supplies only the topic identity (skin + topic id in
     // the anchor) and the seeded values, and the page itself
     // populates the form (poles, question, hovertips) from the
-    // skin data in the app's exact wording. The person confirms
-    // or adjusts it there before the conversation moves on. An
-    // inferred or revised position is re-surfaced updated live,
-    // with the confirmation asked, before the next topic.
+    // skin data in the app's exact wording. One widget per loaded
+    // profile person per topic (2026-12-12, owner order — made
+    // explicit): each seeded from that person's recorded rating,
+    // labeled with their name, confirmed or adjusted by that
+    // person before the conversation moves on. An inferred or
+    // revised position for a person is re-surfaced on their
+    // widget updated live, with the confirmation asked, before
+    // the next topic. Archetype/sample voices are not profile
+    // people and get no widget. Zero profiles: one widget.
     // Widget-confirmed values ride the existing paste-back
     // receipt, marked confirmed by hand in the reason field — no
     // grammar change. One wording for Scribe discussion, map
@@ -36707,11 +36712,11 @@ var sxShareCache = null;
     function sxRatingWidgetInstructionText() {
         var skin = activeSkinId() || "questcapades";
         return [
-            "LIVE RATING WIDGET — surface the widget for the topic under discussion, and collect its rating before moving on:",
-            "- When the discussion takes up a topic, surface its rating widget before leaving that topic, served from the widget library by reference: render a frame (iframe or your surface's artifact equivalent) pointing at https://capades.io/widgets/all.html?adv=<advocacy leaning>&rec=<receptivity leaning>&advApp=<advocacy appetite>&recApp=<receptivity appetite>#" + skin + "/<topic-id> — for example <iframe src=\"https://capades.io/widgets/all.html?adv=-60&rec=5&advApp=-60&recApp=5#" + skin + "/xqu0076\" style=\"width:100%;height:760px;border:0\" title=\"Rating widget\"></iframe>. You supply only the topic identity and the seeded values; the form fills itself — poles, question and hovertips populate from the map data, so never transcribe them. Seed it with the person's existing rating on that topic where one is recorded; where none is recorded, seed your inferred position, or 0 where you infer none.",
-            "- If you infer or revise a position during the discussion, re-surface the widget updated live with the inferred values BEFORE the conversation moves to the next topic, and ask the person to confirm or adjust it on the widget. Their confirmation — or the values they set by hand — is the rating you collect for that topic; do not move on with an unconfirmed inference where the person is present to confirm it.",
-            "- Collect every widget-confirmed rating and submit it at the end in the paste-back receipt block, in the same grammar as predicted ratings. Mark widget-confirmed lines in the reason field as confirmed on widget by hand, so they are distinct from pure inference; a value the person adjusted on the widget replaces your inference for that topic.",
-            "- If this chat surface cannot render frames, do not block the conversation on rendering: state the values in text, ask the person to confirm or correct them, and collect the confirmed values the same way."
+            "LIVE RATING WIDGET — surface one widget per loaded profile person for the topic under discussion, and collect each person's rating before moving on:",
+            "- When the discussion takes up a topic, surface that topic's rating widget before leaving the topic — one widget for EACH loaded profile person, each labeled with that person's name so the widgets are distinguishable, served from the widget library by reference: render a frame (iframe or your surface's artifact equivalent) pointing at https://capades.io/widgets/all.html?adv=<advocacy leaning>&rec=<receptivity leaning>&advApp=<advocacy appetite>&recApp=<receptivity appetite>#" + skin + "/<topic-id> — for example <iframe src=\"https://capades.io/widgets/all.html?adv=-60&rec=5&advApp=-60&recApp=5#" + skin + "/xqu0076\" style=\"width:100%;height:760px;border:0\" title=\"Rating widget\"></iframe>. You supply only the topic identity and the seeded values; the form fills itself — poles, question and hovertips populate from the map data, so never transcribe them. Seed each person's widget with THAT person's existing rating on that topic where one is recorded; where none is recorded for them, seed the position you infer for them, or 0 where you infer none. With no profile loaded, surface a single widget seeded from your inferred position, or 0. Archetype and sample voices are not profile people: surface no widget for them and collect no widget rating for them.",
+            "- If you infer or revise a position for a person during the discussion, re-surface THAT person's widget updated live with the inferred values BEFORE the conversation moves to the next topic, and ask that person to confirm or adjust it on their widget. Each person confirms or adjusts only their own widget. Their confirmation — or the values they set by hand — is the rating you collect for them on that topic; do not move on with an unconfirmed inference where the person is present to confirm it.",
+            "- Collect every person's widget-confirmed rating and submit it at the end in the paste-back receipt block, in the same grammar as predicted ratings, attributed to that person — under their own PROFILE line where the receipt carries one section per person. Mark widget-confirmed lines in the reason field as confirmed on widget by hand, so they are distinct from pure inference; a value a person adjusted on their widget replaces your inference for that person on that topic.",
+            "- If this chat surface cannot render frames, do not block the conversation on rendering: state each person's values in text under their name, ask each person to confirm or correct their own, and collect the confirmed values the same way."
         ].join("\n");
     }
 
