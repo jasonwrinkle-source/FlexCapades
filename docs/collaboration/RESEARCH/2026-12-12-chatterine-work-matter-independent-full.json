@@ -1,0 +1,986 @@
+{
+  "skin": "mattercapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "41f7dc6b9b3adeb1e97f3eeb8f6949439081cb487b8c3bce50e6f1bc04982c31",
+    "topics": 72
+  },
+  "reviewedTopicCount": 72,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xma0001",
+      "topic": "Applied goal",
+      "decision": "no-add",
+      "note": "Explanatory leverage, metric-guided inquiry and the practical demand for delivered performance are represented.",
+      "baselineBlocks": {
+        "fundamental-physical-mechanism-first": 3,
+        "mechanism-in-service-of-the-metric": 3,
+        "device-figure-of-merit-first": 3
+      },
+      "category": "The Applied Physics Philosophy & Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xma0002",
+      "topic": "Materials discovery",
+      "decision": "no-add",
+      "note": "Search cost, reciprocal model correction and empirical surprise are already distinct.",
+      "baselineBlocks": {
+        "rational-computational-design": 4,
+        "design-build-loop": 3,
+        "edisonian-empirical-synthesis": 4
+      },
+      "category": "The Applied Physics Philosophy & Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xma0071",
+      "topic": "Autonomous Self-Driving Labs vs. Artisanal Synthesis Craft",
+      "decision": "no-add",
+      "note": "Throughput, human anomaly detection and embodied craft are represented.",
+      "baselineBlocks": {
+        "closed-loop-self-driving-labs": 4,
+        "human-in-the-loop-assisted-automation": 3,
+        "artisanal-hands-on-craft": 3
+      },
+      "category": "The Applied Physics Philosophy & Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xma0003",
+      "topic": "TRL horizon",
+      "decision": "no-add",
+      "note": "Deep discovery, unsupported translation and deployment conditions already motivate the three horizons.",
+      "baselineBlocks": {
+        "low-trl-deep-physics-discovery": 3,
+        "mid-trl-translation": 3,
+        "high-trl-industrial-scalability": 3
+      },
+      "category": "The Applied Physics Philosophy & Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xma0004",
+      "topic": "Orientation",
+      "decision": "no-add",
+      "note": "The comparative durability of knowledge, productive use constraints and delivery are represented.",
+      "baselineBlocks": {
+        "fundamental": 3,
+        "use-inspired": 3,
+        "applied": 3
+      },
+      "category": "The Applied Physics Philosophy & Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xma0030",
+      "topic": "More is different",
+      "decision": "no-add",
+      "note": "Derivability, grounded autonomy and new organizing principles are represented.",
+      "baselineBlocks": {
+        "reduction": 3,
+        "grounded": 3,
+        "irreducible": 3
+      },
+      "category": "The Applied Physics Philosophy & Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xma0032",
+      "topic": "Confronting the Synthesizability & Scale-Up Gap",
+      "decision": "no-add",
+      "note": "Variability and manufacturing repeatability are already prominent.",
+      "baselineBlocks": {
+        "hero-poc-suffices": 3,
+        "report-variability-early": 4,
+        "manufacturable-cost-performance": 3
+      },
+      "category": "The Applied Physics Philosophy & Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xma0033",
+      "topic": "Anti-Hype & Extraordinary-Claim Discipline",
+      "decision": "no-add",
+      "note": "Independent replication and audit already address extraordinary-claim review.",
+      "baselineBlocks": {
+        "ruthless-skepticism": 3
+      },
+      "category": "The Applied Physics Philosophy & Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xma0034",
+      "topic": "Bridging the Hardware \"Valley of Death\"",
+      "decision": "add",
+      "note": "Cost sharing is explicit. Shared infrastructure can also let institutions without fabrication facilities participate.",
+      "baselineBlocks": {
+        "academia-hands-off-trl3": 3,
+        "public-private-pilot-foundries": 3,
+        "vertically-integrated-corporate-labs": 3
+      },
+      "category": "The Applied Physics Philosophy & Strategy",
+      "candidates": 1
+    },
+    {
+      "id": "xma0035",
+      "topic": "Lifecycle Sustainability of Materials Innovation",
+      "decision": "add",
+      "note": "Early design for replacing modules extends lifecycle co-design into avoiding premature disposal of functioning subsystems.",
+      "baselineBlocks": {
+        "performance-first-green-later": 4,
+        "co-optimize-performance-lifecycle": 3,
+        "reject-toxic-noncircular-upfront": 3
+      },
+      "category": "The Applied Physics Philosophy & Strategy",
+      "candidates": 1
+    },
+    {
+      "id": "xma0036",
+      "topic": "Independent Device Certification & Standardized Reporting",
+      "decision": "add",
+      "note": "Common reference artifacts can separate measurement disagreement between sites from actual device differences.",
+      "baselineBlocks": {
+        "flexible-exploratory-metrics": 3,
+        "standardized-reporting-checklists": 3,
+        "mandatory-independent-certification": 3
+      },
+      "category": "The Applied Physics Philosophy & Strategy",
+      "candidates": 1
+    },
+    {
+      "id": "xma0037",
+      "topic": "Critical Minerals & Material Circularity Constraint",
+      "decision": "no-add",
+      "note": "The existing reasons already cover supply risk and recycling together. End-of-life delay is an implementation constraint.",
+      "baselineBlocks": {
+        "earth-abundant-recyclable-mandate": 3
+      },
+      "category": "The Applied Physics Philosophy & Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xma0005",
+      "topic": "The Four Domains",
+      "decision": "no-add",
+      "note": "Distinct strengths of the four research domains are represented.",
+      "baselineBlocks": {
+        "condensed-matter-quantum-materials": 3,
+        "optics-photonics-lasers": 3,
+        "plasmas-high-energy-density-physics": 3,
+        "biological-soft-condensed-matter-physics": 3
+      },
+      "category": "Domains & Scale",
+      "candidates": 0
+    },
+    {
+      "id": "xma0006",
+      "topic": "Miniaturization",
+      "decision": "no-add",
+      "note": "Historical scaling, cost slowdowns and physical limits are represented.",
+      "baselineBlocks": {
+        "continue": 3,
+        "slowing-not-stopped": 3,
+        "plateau": 3
+      },
+      "category": "Domains & Scale",
+      "candidates": 0
+    },
+    {
+      "id": "xma0007",
+      "topic": "Tradeoff",
+      "decision": "no-add",
+      "note": "Field failure, application-dependent envelopes and frontier benchmarks are already explicit.",
+      "baselineBlocks": {
+        "reliability": 3,
+        "performance-within-reliability-bounds": 3,
+        "performance": 3
+      },
+      "category": "Domains & Scale",
+      "candidates": 0
+    },
+    {
+      "id": "xma0038",
+      "topic": "Metallic Plasmonics vs. Lossless All-Dielectric Metasurfaces",
+      "decision": "no-add",
+      "note": "Confinement, application splitting and propagation loss already distinguish the alternatives.",
+      "baselineBlocks": {
+        "subdiffraction-metallic-plasmonics": 3,
+        "application-split-metal-dielectric": 3,
+        "low-loss-all-dielectric": 3
+      },
+      "category": "Domains & Scale",
+      "candidates": 0
+    },
+    {
+      "id": "xma0039",
+      "topic": "Integrated Frequency Combs & Thin-Film Lithium Niobate Photonics",
+      "decision": "no-add",
+      "note": "The core case for integration is already grounded in reducing the size and instability of an instrument.",
+      "baselineBlocks": {
+        "chip-scale-nonlinear-photonics": 2
+      },
+      "category": "Domains & Scale",
+      "candidates": 0
+    },
+    {
+      "id": "xma0040",
+      "topic": "High-Power Laser Architecture: Fiber vs. Solid-State vs. Free-Electron",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish industrial, scientific and specialized facility uses. No design detail retained.",
+      "baselineBlocks": {
+        "industrial-fiber-lasers": 3,
+        "ultrafast-cpa-solid-state": 3,
+        "tunable-free-electron-lasers": 3
+      },
+      "category": "Domains & Scale",
+      "candidates": 0
+    },
+    {
+      "id": "xma0041",
+      "topic": "Topological Photonics: Practical Disorder Immunity or Fragile Demo?",
+      "decision": "no-add",
+      "note": "Manufacturing yield and the distinction between protection in selected niches and device-wide utility are covered.",
+      "baselineBlocks": {
+        "overstated-vs-standard-waveguides": 4,
+        "valuable-niche-lasers-isolators": 4,
+        "backscatter-immune-photonic-circuits": 3
+      },
+      "category": "Domains & Scale",
+      "candidates": 0
+    },
+    {
+      "id": "xma0042",
+      "topic": "On-Chip Quantum Light Sources: Spontaneous Parametric vs. Solid-State Emitters",
+      "decision": "no-add",
+      "note": "Existing sources contrast integration compatibility, hybrid selection and on-demand performance.",
+      "baselineBlocks": {
+        "cmos-nonlinear-parametric": 3,
+        "heterogeneous-hybrid-integration": 3,
+        "deterministic-quantum-dots-defects": 3
+      },
+      "category": "Domains & Scale",
+      "candidates": 0
+    },
+    {
+      "id": "xma0043",
+      "topic": "Tribology, Interfaces & Corrosion Stewardship",
+      "decision": "no-add",
+      "note": "Service-life and efficiency rationale already motivate attention to interfaces.",
+      "baselineBlocks": {
+        "elevate-tribology-corrosion": 3
+      },
+      "category": "Domains & Scale",
+      "candidates": 0
+    },
+    {
+      "id": "xma0008",
+      "topic": "Quantum Computing Hardware",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish fidelity, flexibility, foundry compatibility, networking and protective mechanisms.",
+      "baselineBlocks": {
+        "superconducting-transmons": 3,
+        "trapped-ions": 3,
+        "neutral-atom-arrays": 3,
+        "photonic-quantum-information": 3,
+        "silicon-spin-qubits": 3,
+        "topological-qubits": 3
+      },
+      "category": "Quantum Technology & Hardware",
+      "candidates": 0
+    },
+    {
+      "id": "xma0009",
+      "topic": "Quantum strategy",
+      "decision": "no-add",
+      "note": "Near-term experimentation, strategic transition and fault-tolerant overhead arguments are covered.",
+      "baselineBlocks": {
+        "near-term-nisq-optimism": 4,
+        "nisq-now-fault-tolerance-as-the-goal": 3,
+        "fault-tolerant-error-correction-purism": 4
+      },
+      "category": "Quantum Technology & Hardware",
+      "candidates": 0
+    },
+    {
+      "id": "xma0010",
+      "topic": "Quantum application",
+      "decision": "no-add",
+      "note": "Application readiness, complementary investment and new computability are represented.",
+      "baselineBlocks": {
+        "quantum-sensing-metrology-priority": 3,
+        "both-races": 3,
+        "quantum-computing-supremacy": 3
+      },
+      "category": "Quantum Technology & Hardware",
+      "candidates": 0
+    },
+    {
+      "id": "xma0011",
+      "topic": "Expectations",
+      "decision": "no-add",
+      "note": "Progress indicators, skepticism about timelines and track record are existing.",
+      "baselineBlocks": {
+        "breakthrough-near": 3,
+        "cautious-optimism": 3,
+        "oversold": 3
+      },
+      "category": "Quantum Technology & Hardware",
+      "candidates": 0
+    },
+    {
+      "id": "xma0044",
+      "topic": "Topological Qubits & Majorana Zero Modes",
+      "decision": "no-add",
+      "note": "Existing reasons contrast evidentiary standards, fundamental value and possible passive protection.",
+      "baselineBlocks": {
+        "overpromised-proven-qubits": 3,
+        "fascinating-basic-physics-only": 4,
+        "best-long-term-hardware-protection": 3
+      },
+      "category": "Quantum Technology & Hardware",
+      "candidates": 0
+    },
+    {
+      "id": "xma0045",
+      "topic": "The True Quantum-Hardware Scaling Bottleneck",
+      "decision": "no-add",
+      "note": "Material, packaging and interconnect bottlenecks already structure the topic.",
+      "baselineBlocks": {
+        "materials-defects-coherence": 3,
+        "cryo-electronics-control-packaging": 3,
+        "modular-photonic-interconnects": 3
+      },
+      "category": "Quantum Technology & Hardware",
+      "candidates": 0
+    },
+    {
+      "id": "xma0046",
+      "topic": "Electric-Field Control of Magnetism & Multiferroics",
+      "decision": "no-add",
+      "note": "The energy argument is intrinsic to the existing voltage-control position.",
+      "baselineBlocks": {
+        "voltage-controlled-ferroic-switching": 3
+      },
+      "category": "Quantum Technology & Hardware",
+      "candidates": 0
+    },
+    {
+      "id": "xma0047",
+      "topic": "Spintronics & Magnetic Memory (MRAM) vs. Charge-Based Electronics",
+      "decision": "no-add",
+      "note": "Manufacturing maturity, complementary memory and speculative logic applications are already represented.",
+      "baselineBlocks": {
+        "charge-cmos-flash-dram": 3,
+        "embedded-mram-complement": 3,
+        "all-spin-skyrmion-logic": 3
+      },
+      "category": "Quantum Technology & Hardware",
+      "candidates": 0
+    },
+    {
+      "id": "xma0048",
+      "topic": "Ferromagnets vs. Antiferromagnetic & Altermagnetic Spintronics",
+      "decision": "no-add",
+      "note": "Existing blocks contrast evidence maturity, electrical readout and claimed response speed.",
+      "baselineBlocks": {
+        "proven-ferromagnetic-mtjs": 3,
+        "altermagnetic-bridge": 3,
+        "thz-antiferromagnetic-spintronics": 3
+      },
+      "category": "Quantum Technology & Hardware",
+      "candidates": 0
+    },
+    {
+      "id": "xma0049",
+      "topic": "Superconducting Cryogenic Computing (RSFQ/AQFP) vs. Room-Temperature CMOS",
+      "decision": "no-add",
+      "note": "Existing reasons already compare system overhead against the component metric.",
+      "baselineBlocks": {
+        "room-temp-cmos-total-power": 3,
+        "cryo-logic-quantum-exascale": 3,
+        "superconducting-data-centers": 3
+      },
+      "category": "Quantum Technology & Hardware",
+      "candidates": 0
+    },
+    {
+      "id": "xma0050",
+      "topic": "Magnonics & Wave-Based Spin Computing",
+      "decision": "no-add",
+      "note": "Specialized filtering, conversion and computing benefits are already distinguished.",
+      "baselineBlocks": {
+        "niche-rf-microwave-filters": 3,
+        "hybrid-magnon-photon-transducers": 3,
+        "charge-free-magnonic-computing": 3
+      },
+      "category": "Quantum Technology & Hardware",
+      "candidates": 0
+    },
+    {
+      "id": "xma0051",
+      "topic": "Neuromorphic & Memristive Hardware Physics",
+      "decision": "no-add",
+      "note": "Precision, low-power niches and computation by physical dynamics are already contrasted.",
+      "baselineBlocks": {
+        "digital-cmos-beats-analog-noise": 4,
+        "hybrid-digital-analog-inmemory": 3,
+        "physics-native-neuromorphics": 3
+      },
+      "category": "Quantum Technology & Hardware",
+      "candidates": 0
+    },
+    {
+      "id": "xma0012",
+      "topic": "Energy",
+      "decision": "no-add",
+      "note": "The current comparison already includes dispatchability, cost, storage, and demand or transmission efficiency.",
+      "baselineBlocks": {
+        "fusion": 3,
+        "fission": 3,
+        "renewables": 3,
+        "grid-scale-storage": 3,
+        "grid-transmission-efficiency": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0013",
+      "topic": "Fusion",
+      "decision": "no-add",
+      "note": "Experimental maturity, portfolio diversity and economic uncertainty are represented. No operational lead retained.",
+      "baselineBlocks": {
+        "magnetic-confinement-fusion": 4,
+        "multi-concept-portfolio": 3,
+        "inertial-confinement-fusion": 4,
+        "compact-hts-tokamaks": 3,
+        "3d-stellarators": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0014",
+      "topic": "Baseload",
+      "decision": "no-add",
+      "note": "Grid smoothing and point-of-use siting already differentiate the system architectures.",
+      "baselineBlocks": {
+        "nuclear-fusion-source": 3,
+        "centralized-grid": 3,
+        "distributed-solar-storage": 4
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0015",
+      "topic": "Energy storage",
+      "decision": "no-add",
+      "note": "Distinct timescales, portfolio hedging and long-duration stress are already represented.",
+      "baselineBlocks": {
+        "short-duration": 3,
+        "layered-durations": 3,
+        "long-duration": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0016",
+      "topic": "Optimization",
+      "decision": "no-add",
+      "note": "Compounding efficiency, willingness to pay and deployment cost are explicit.",
+      "baselineBlocks": {
+        "efficiency": 3,
+        "efficiency-at-a-price-point": 3,
+        "cost": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0031",
+      "topic": "Nuclear waste, safety, and proliferation",
+      "decision": "no-add",
+      "note": "Long stewardship, community consent and proliferation governance already appear. No fuel-cycle detail retained.",
+      "baselineBlocks": {
+        "manageable": 3,
+        "unmanageable": 3,
+        "proliferation": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0072",
+      "topic": "Nuclear Fission Architecture: Gen-III+ vs. SMRs vs. Gen-IV Breeders",
+      "decision": "no-add",
+      "note": "Existing position arguments cover scale economies, factory construction and fuel-cycle policy. No technical extension retained.",
+      "baselineBlocks": {
+        "standardized-gen3-gigawatt-fleets": 3,
+        "factory-built-smrs": 4,
+        "gen4-fast-breeder-molten-salt": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0052",
+      "topic": "Power Electronics & Wide-Bandgap Priority",
+      "decision": "no-add",
+      "note": "System-wide conversion losses already motivate the priority.",
+      "baselineBlocks": {
+        "wide-bandgap-power-priority": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0053",
+      "topic": "Battery Chemistry Frontier",
+      "decision": "no-add",
+      "note": "The distinction among scaling incumbent production, energy density and materials availability is present.",
+      "baselineBlocks": {
+        "evolutionary-li-ion": 3,
+        "solid-state-lithium-metal": 3,
+        "earth-abundant-na-ion-flow": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0054",
+      "topic": "Photovoltaics: Silicon Scaling vs. Perovskite Tandems",
+      "decision": "no-add",
+      "note": "Field lifetime, tandem efficiency and nontraditional use cases are already represented.",
+      "baselineBlocks": {
+        "silicon-learning-curve-dominates": 3,
+        "perovskite-silicon-tandems": 3,
+        "radical-thin-film-multijunction": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0055",
+      "topic": "Hydrogen & Electrofuels vs. Direct Electrification",
+      "decision": "no-add",
+      "note": "Conversion losses, constrained-use applications and infrastructure share are already represented.",
+      "baselineBlocks": {
+        "direct-electrification-everywhere": 3,
+        "hydrogen-hard-to-abate-only": 3,
+        "broad-hydrogen-energy-carrier": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0056",
+      "topic": "Extreme-Environment & Fusion First-Wall Materials",
+      "decision": "no-add",
+      "note": "Existing reasons compare maturity and limits by materials class. No operational details retained.",
+      "baselineBlocks": {
+        "refractory-metals-ods-steels": 3,
+        "sic-ceramics-uhtcs": 3,
+        "liquid-metal-first-walls": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0057",
+      "topic": "Solid-State Cooling & Waste-Heat Recovery (Thermoelectrics & Caloric Materials)",
+      "decision": "no-add",
+      "note": "Efficiency, select use cases and possible breakthroughs are already distinct.",
+      "baselineBlocks": {
+        "vapor-compression-unbeatable": 4,
+        "niche-thermoelectrics-spot-cooling": 3,
+        "breakthrough-caloric-cooling": 4
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0058",
+      "topic": "Direct Air Capture & Separations Materials Realism",
+      "decision": "no-add",
+      "note": "Avoidance, removal of residual emissions and integration in industry are represented.",
+      "baselineBlocks": {
+        "thermodynamics-favors-prevention": 3,
+        "point-source-industrial-separations": 3,
+        "scalable-sorbent-electrochemical-dac": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xma0017",
+      "topic": "Materials",
+      "decision": "no-add",
+      "note": "Inherited natural hierarchy, transferable design principles and deliberate engineering freedom are covered.",
+      "baselineBlocks": {
+        "natural": 3,
+        "biomimicry": 3,
+        "engineered": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0018",
+      "topic": "2D materials",
+      "decision": "no-add",
+      "note": "Transition from exceptional properties to working niches is already weighed against overpromising.",
+      "baselineBlocks": {
+        "revolution": 3,
+        "useful-not-revolutionary": 3,
+        "hype": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0019",
+      "topic": "Superconductors",
+      "decision": "no-add",
+      "note": "Mechanistic understanding, physical limits and manufacturability are already distinct criteria.",
+      "baselineBlocks": {
+        "unconventional-cuprate-nickelate": 3,
+        "extreme-pressure-hydrides": 3,
+        "ambient-pressure-wire-magnet": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0020",
+      "topic": "Metamaterials",
+      "decision": "no-add",
+      "note": "Programmability, geometric shaping and the compromises of hybrid control are represented.",
+      "baselineBlocks": {
+        "active-electronic-circuits": 3,
+        "hybrid-active-metasurfaces": 3,
+        "passive-geometric-metasurfaces": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0021",
+      "topic": "Nanofabrication",
+      "decision": "no-add",
+      "note": "Existing reasons cover scale, complexity and complementary use of fabrication approaches.",
+      "baselineBlocks": {
+        "top-down-extreme-lithography": 3,
+        "combined-processes": 3,
+        "bottom-up-supramolecular-self-assembly": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0022",
+      "topic": "Semiconductors",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish transistor, device, system and packaging paths.",
+      "baselineBlocks": {
+        "dimensional-silicon-scaling": 3,
+        "scale-silicon-integrate-beyond": 3,
+        "beyond-silicon-heterogeneous-integration": 3,
+        "domain-specific-neuromorphic": 3,
+        "advanced-3d-packaging-chiplets": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0059",
+      "topic": "Strong Correlations vs. Topological Band Theory",
+      "decision": "no-add",
+      "note": "Explanatory reach of collective behavior and predictive categorical tools are already separated.",
+      "baselineBlocks": {
+        "strong-electron-correlations": 3,
+        "topological-band-symmetry": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0060",
+      "topic": "Defects & Disorder: Enemy or Functional Lever?",
+      "decision": "no-add",
+      "note": "Intrinsic behavior, controlled defects and beneficial ensembles are already considered.",
+      "baselineBlocks": {
+        "chase-ballistic-purity": 3,
+        "precision-engineered-doping": 3,
+        "embrace-disorder-high-entropy": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0061",
+      "topic": "Electrical Interconnects vs. Integrated Silicon Photonics",
+      "decision": "no-add",
+      "note": "Reach, conversion cost and system complexity already distinguish the alternatives.",
+      "baselineBlocks": {
+        "optimize-copper-packaging": 4,
+        "optical-interconnects-electronic-logic": 3,
+        "all-optical-photonic-computing": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0062",
+      "topic": "Custom University Cleanroom Craft vs. Foundry PDKs",
+      "decision": "no-add",
+      "note": "Portability, fabrication access and local capability are already represented. Shared cost is not a new reason here.",
+      "baselineBlocks": {
+        "custom-cleanroom-craft": 3,
+        "prototype-local-scale-foundry": 3,
+        "foundry-pdks-mpw-first": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0063",
+      "topic": "Materials Synthesis vs. Operando Characterization",
+      "decision": "no-add",
+      "note": "Better samples, feedback and measuring a system in use already differentiate the stances.",
+      "baselineBlocks": {
+        "better-samples-drive-everything": 3,
+        "co-evolving-synthesis-operando": 3,
+        "in-situ-operando-diagnostics-lead": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0064",
+      "topic": "Additive Manufacturing (3D-Printed Alloys) vs. Traditional Forged Metallurgy",
+      "decision": "no-add",
+      "note": "Established qualification, hybrid process and distinctive geometry are already present.",
+      "baselineBlocks": {
+        "proven-wrought-forged-metallurgy": 3,
+        "hybrid-am-hip-qualification": 3,
+        "design-for-am-microstructure": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0065",
+      "topic": "Strength vs. Toughness & Fracture-Mechanics Realism",
+      "decision": "no-add",
+      "note": "Failure mechanism, competing design requirements and theoretical limits are already represented.",
+      "baselineBlocks": {
+        "chase-ideal-strength-modulus": 3,
+        "ashby-multi-objective-tradeoffs": 3,
+        "damage-tolerance-fracture-first": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0066",
+      "topic": "Ultrafast Non-Equilibrium & Floquet Materials Engineering",
+      "decision": "no-add",
+      "note": "Transient evidence, persistent changes and confirmation of a new phase are already represented.",
+      "baselineBlocks": {
+        "equilibrium-ground-state-only": 4,
+        "metastable-quenched-strain-phases": 3,
+        "light-driven-floquet-quantum-matter": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0069",
+      "topic": "2D Twistronics vs. Bulk 3D Crystals",
+      "decision": "no-add",
+      "note": "Measurement at bulk scale and tuning specific to two dimensions already represent the tradeoffs.",
+      "baselineBlocks": {
+        "pristine-bulk-3d-crystals": 3,
+        "complementary-dimensionality": 3,
+        "2d-twistronics-moire": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 0
+    },
+    {
+      "id": "xma0023",
+      "topic": "Biophysics",
+      "decision": "no-add",
+      "note": "Transferable models and boundary between modeling levels are already represented. No new biological detail retained.",
+      "baselineBlocks": {
+        "universal-physical-laws": 3,
+        "mesoscale-bridge-models": 3,
+        "atomistic-biochemical-specificity": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xma0024",
+      "topic": "Medical physics",
+      "decision": "no-add",
+      "note": "Diagnostics access, therapeutic validation and work at the biological interface already differentiate priorities.",
+      "baselineBlocks": {
+        "therapy": 4,
+        "diagnostics": 3,
+        "bioelectronics-neural-interfaces": 3,
+        "frugal-point-of-care": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xma0025",
+      "topic": "Imaging",
+      "decision": "no-add",
+      "note": "Dose budget versus added diagnostic information is explicit. No clinical recommendation added.",
+      "baselineBlocks": {
+        "resolution": 3,
+        "resolution-at-the-dose-limit": 3,
+        "dose": 4
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xma0026",
+      "topic": "Sector",
+      "decision": "no-add",
+      "note": "Lab resources, commercial access, publication and cross-sector feedback are represented.",
+      "baselineBlocks": {
+        "industry": 3,
+        "straddling-both": 3,
+        "academia": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xma0027",
+      "topic": "Identity",
+      "decision": "no-add",
+      "note": "Mechanism, process reliability and delivery skills are covered.",
+      "baselineBlocks": {
+        "proud-applied-physicist": 3,
+        "physicist-engineer": 3,
+        "pragmatic-specialized-engineer": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xma0028",
+      "topic": "Intellectual property",
+      "decision": "no-add",
+      "note": "Disclosure, capital, public ownership and stewardship arguments are represented.",
+      "baselineBlocks": {
+        "commercial-patents-spin-out-startups": 3,
+        "patent-then-publish": 3,
+        "open-academic-publishing": 3,
+        "public-national-lab-stewardship": 3,
+        "venture-capital-speed": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xma0029",
+      "topic": "Triumph",
+      "decision": "no-add",
+      "note": "Public utility, physical demonstration and dissemination are already distinct outcomes.",
+      "baselineBlocks": {
+        "product": 3,
+        "prototype": 3,
+        "paper": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xma0067",
+      "topic": "Biomolecular Condensates & Liquid–Liquid Phase Separation (LLPS)",
+      "decision": "no-add",
+      "note": "Existing comparison separates specificity and collective behavior conceptually. No mechanistic addition retained.",
+      "baselineBlocks": {
+        "classical-specific-binding": 3,
+        "coequal-specific-phase-control": 3,
+        "soft-matter-llps-central": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xma0068",
+      "topic": "Architected Metamaterials vs. Bio-Inspired Soft Matter",
+      "decision": "no-add",
+      "note": "Existing blocks contrast designed geometric response with biological adaptability. No methods retained.",
+      "baselineBlocks": {
+        "architected-metamaterials": 3,
+        "bio-inspired-soft-active-matter": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xma0070",
+      "topic": "Applied Physics Aesthetic Ideal",
+      "decision": "no-add",
+      "note": "Four kinds of accomplishment are differentiated by their subject and evidence.",
+      "baselineBlocks": {
+        "exotic-quantum-phase": 3,
+        "room-temp-device-metric": 3,
+        "industrial-energy-scale": 3,
+        "bio-physical-integration": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xma0034:public-private-pilot-foundries#CWXMA1",
+      "topicId": "xma0034",
+      "blockKey": "public-private-pilot-foundries",
+      "text": "I would fund shared pilot facilities so a group without a fabrication line can test whether its idea survives the move from a laboratory sample to a repeatable process.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nsf.gov/eng/nnci"
+      ],
+      "note": "NSF documents shared nanotechnology research infrastructure for users from different sectors. The rationale for pilot-scale translation is inferred and access to pilot capability varies by facility."
+    },
+    {
+      "id": "R:xma0035:co-optimize-performance-lifecycle#CWXMA2",
+      "topicId": "xma0035",
+      "blockKey": "co-optimize-performance-lifecycle",
+      "text": "I want to design which parts can be replaced before fixing the device layout, so a short-lived component does not determine when the whole system is discarded.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.energy.gov/cmei/femp/life-cycle-photovoltaic-systems-operate-and-maintain-existing-photovoltaic-system"
+      ],
+      "note": "DOE describes operations, maintenance and component replacement as lifecycle considerations. The specific design preference is inferred."
+    },
+    {
+      "id": "R:xma0036:standardized-reporting-checklists#CWXMA3",
+      "topicId": "xma0036",
+      "blockKey": "standardized-reporting-checklists",
+      "text": "When results from two labs disagree, I want both to report measurements against a shared benchmark so we can tell whether we learned about the device or about our instruments.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nist.gov/publications/interlaboratory-comparisons"
+      ],
+      "note": "NIST documents interlaboratory comparison methods. Requiring a shared measurement benchmark in the reporting framework is inferred."
+    }
+  ]
+}
