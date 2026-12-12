@@ -30107,9 +30107,10 @@ var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate 
             if (typeof SX.sxMapTalkPending !== "function" || typeof SX.sxWritePredictedRating !== "function") return;
             const pending = SX.sxMapTalkPending(profileId);
             if (!pending || !pending.ratings || !pending.ratings[topicId]) return;
-            const pred = pending.ratings[topicId], poles = pred.poles || {};
+            const pred = pending.ratings[topicId], poles = pred.poles || {}, receptivity = pred.receptivity || {};
             const signed = (typeof SX.sxMapTalkSigned === "function") ? SX.sxMapTalkSigned : function (n) { return (n > 0 ? "+" : "") + String(n); };
             const recorded = (typeof SX.sxMapTalkRecordedPoles === "function") ? SX.sxMapTalkRecordedPoles(profileId, topicId) : null;
+            const recordedRec = (typeof SX.sxMapTalkRecordedReceptivity === "function") ? SX.sxMapTalkRecordedReceptivity(profileId, topicId) : null;
             const box = document.createElement("div");
             box.className = "sx-ondeck-prediction";
             box.setAttribute("data-sx-ondeck-prediction", topicId);
@@ -30117,19 +30118,33 @@ var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate 
             const text = document.createElement("span");
             text.style.cssText = "font-size:12px;color:#e2e8f0;flex:1 1 100%;";
             let label = "Confirm";
-            if (!recorded) {
-                text.textContent = "Predicted: " + Object.keys(poles).map(function (k) { return k + " " + signed(poles[k]); }).join(", ") + "." + (pred.reason ? " " + pred.reason : "");
-            } else {
-                const cmp = (typeof SX.sxMapTalkRatingChanges === "function") ? SX.sxMapTalkRatingChanges(recorded, poles) : { agree: false };
-                const bits = Object.keys(poles).map(function (k) {
-                    const from = (typeof recorded[k] === "number") ? recorded[k] : null;
-                    if (from === null) return k + ": new " + signed(poles[k]);
-                    if (from === poles[k]) return k + ": you have " + signed(from) + " (same)";
-                    return k + ": you have " + signed(from) + " → " + signed(poles[k]);
+            // Advocacy and receptivity predictions are shown
+            // distinctly, each against what is recorded on that
+            // flank — the combine rule per flank: a live-entered
+            // value is named beside its prediction, never silently
+            // overwritten. "Keep" only when every predicted value
+            // on both flanks already holds.
+            const flankBits = function (rec, predicted) {
+                return Object.keys(predicted).map(function (k) {
+                    const from = (rec && typeof rec[k] === "number") ? rec[k] : null;
+                    if (from === null) return k + ": new " + signed(predicted[k]);
+                    if (from === predicted[k]) return k + ": you have " + signed(from) + " (same)";
+                    return k + ": you have " + signed(from) + " \u2192 " + signed(predicted[k]);
                 });
-                text.textContent = "You have: " + Object.keys(recorded).map(function (k) { return k + " " + signed(recorded[k]); }).join(", ") + ". Predicted: " + bits.join(", ") + ".";
-                label = cmp.agree ? "Keep" : "Confirm change";
+            };
+            const agreeAll = (!Object.keys(poles).length || ((typeof SX.sxMapTalkRatingChanges === "function") ? SX.sxMapTalkRatingChanges(recorded, poles).agree : false))
+                && (!Object.keys(receptivity).length || ((typeof SX.sxMapTalkRatingChanges === "function") ? SX.sxMapTalkRatingChanges(recordedRec, receptivity).agree : false));
+            const parts = [];
+            if (Object.keys(poles).length) parts.push("Predicted advocacy: " + flankBits(recorded, poles).join(", ") + ".");
+            if (Object.keys(receptivity).length) parts.push("Predicted receptivity: " + flankBits(recordedRec, receptivity).join(", ") + ".");
+            if (recorded || recordedRec) {
+                const have = [];
+                if (recorded) have.push("advocacy " + Object.keys(recorded).map(function (k) { return k + " " + signed(recorded[k]); }).join(", "));
+                if (recordedRec) have.push("receptivity " + Object.keys(recordedRec).map(function (k) { return k + " " + signed(recordedRec[k]); }).join(", "));
+                parts.unshift("You have: " + have.join("; ") + ".");
+                label = agreeAll ? "Keep" : "Confirm change";
             }
+            text.textContent = parts.join(" ") + (pred.reason ? " " + pred.reason : "");
             box.appendChild(text);
             const confirm = document.createElement("button");
             confirm.type = "button";
@@ -30142,8 +30157,8 @@ var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate 
                 const cur = (typeof SX.sxMapTalkPending === "function") ? SX.sxMapTalkPending(profileId) : null;
                 if (!cur || !cur.ratings || !cur.ratings[topicId]) { box.remove(); if (typeof sxRenderHotList === "function") sxRenderHotList(); return; }
                 let skinType = "stance";
-                try { const sk = (typeof SX.sxMapTalkSkin === "function") ? SX.sxMapTalkSkin() : null; if (sk && sk.type) skinType = sk.type; } catch (e) {}
-                if (!SX.sxWritePredictedRating(profileId, topicId, cur.ratings[topicId].poles || {}, skinType)) { confirm.textContent = "Could not record — try again"; return; }
+                try { const sk = (typeof SX.sxMapTalkSkin === "function") ? SX.sxMapTalkSkin() : null; if (sk && (sk.id || sk.type)) skinType = sk.id || sk.type; } catch (e) {}
+                if (!SX.sxWritePredictedRating(profileId, topicId, cur.ratings[topicId].poles || {}, skinType, cur.ratings[topicId].receptivity || {})) { confirm.textContent = "Could not record — try again"; return; }
                 if (typeof SX.sxMapTalkClearPendingRating === "function") SX.sxMapTalkClearPendingRating(profileId, topicId);
                 confirm.disabled = true;
                 confirm.textContent = "Recorded";
@@ -36721,12 +36736,22 @@ var sxShareCache = null;
             var vals = sxMapTalkRatingValues(rating);
             if (vals.length) {
                 var parts = [];
+                // Flank objects are labelled (advocacy / receptivity,
+                // give / receive) so the forecast starts from
+                // distinguishable flanks; flat keys mirror advocacy
+                // (give), so they are skipped when that object is
+                // present rather than repeated unlabelled.
+                var hasAdvObj = rating && ((rating.advocacy && typeof rating.advocacy === "object") || (rating.give && typeof rating.give === "object"));
                 Object.keys(rating || {}).forEach(function (k) {
                     var v = rating[k];
-                    if (typeof v === "number" && Number.isFinite(v)) parts.push(k + " " + (v > 0 ? "+" : "") + v);
-                    else if (v && typeof v === "object") Object.keys(v).forEach(function (k2) {
-                        if (typeof v[k2] === "number" && Number.isFinite(v[k2])) parts.push(k2 + " " + (v[k2] > 0 ? "+" : "") + v[k2]);
-                    });
+                    if (typeof v === "number" && Number.isFinite(v)) { if (!hasAdvObj) parts.push(k + " " + (v > 0 ? "+" : "") + v); }
+                    else if (v && typeof v === "object") {
+                        var sub = [];
+                        Object.keys(v).forEach(function (k2) {
+                            if (typeof v[k2] === "number" && Number.isFinite(v[k2])) sub.push(k2 + " " + (v[k2] > 0 ? "+" : "") + v[k2]);
+                        });
+                        if (sub.length) parts.push(k + ": " + sub.join(", "));
+                    }
                 });
                 if (parts.length) bits.push("recorded rating: " + parts.join(", "));
             }
@@ -36775,7 +36800,7 @@ var sxShareCache = null;
             "- Predict, do not reproduce: forecast this person's likely position after the indaba, not a copy of the ratings they came in with. Their existing ratings are the starting point for the prediction, never a predetermined outcome.",
             "- Weigh five things: advocacy — the strength and direction of their existing convictions; receptivity — their openness to alternative perspectives, which by itself never means acceptance; discovery — the significance of the insights, connections, tensions and reframings the indaba developed; compatibility — whether a new perspective can enrich an existing conviction without displacing it; and persuasiveness — the substance and relevance of the reasoning presented, never merely which positions were advocated or received airtime.",
             "- A position does not become more persuasive merely because it was advocated, and a strongly held position is not immune to reconsideration. Predicted movement may be a strengthened conviction, weakened opposition, greater appreciation of a complementary perspective, greater uncertainty, or no change whatsoever. An indaba that changes nothing can be as valuable as one that transforms understanding: predict the potential effect of shared discovery, never manufacture agreement or reward persuasion.",
-            "- Advocacy moves only on explicit endorsement: predict a changed advocacy value only where the person explicitly endorsed that position during the discussion. Without explicit endorsement, predicted advocacy stays at their existing rating — discovery, appreciation and uncertainty do not move it. The numeric pole values in this block are advocacy values, so openness alone never moves them; forecast receptivity, appreciation and uncertainty in the reason line instead.",
+            "- Advocacy moves only on explicit endorsement: predict a changed advocacy value only where the person explicitly endorsed that position during the discussion. Without explicit endorsement, predicted advocacy stays at their existing rating — discovery, appreciation and uncertainty do not move it. The plain pole=value numbers in this block are advocacy values, so openness alone never moves them; forecast receptivity numerically as pole@receptivity=value, and name appreciation and uncertainty in the reason line.",
             "- Never manufacture a change of mind: do not report movement as fact that did not happen. A legitimate prediction is different — a provisional forecast of possible movement, grounded in the discussion, which the person confirms or rejects. Mark predicted movement as prediction in the reason, never as something they said.",
             "- Silence is not a position: a topic the person merely listened to — no opinion expressed, no pushback — gets no predicted line and no receptivity nudge; leave it for them to rate manually. The same holds for a topic never reached. Prediction applies where they expressed an opinion during the discussion; where that opinion is an explicit endorsement, advocacy may move in the prediction, and where it falls short of endorsement, forecast receptivity, appreciation, uncertainty and reason weights from what they said while advocacy stays put."
         ];
@@ -36789,16 +36814,16 @@ var sxShareCache = null;
             return [
                 "PREDICTED RATINGS — return these with the talk, in one block:",
                 "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. One line per question, in the order below, exactly:",
-                "topic-id | pole=value, pole=value | reason",
+                "topic-id | pole=value, pole@receptivity=value | reason",
                 "Ratings ONLY count if they are inside that block, in that exact form. A rating written any other way — a list, bullets, a table, a paragraph — is lost: the app cannot read it and nothing is recorded.",
                 "Example of the shape (EXAMPLE ONLY — do not copy these lines; use the real topic ids from the list below):",
                 "<<<PREDICTED_RATINGS_START>>>",
-                "xtr0000 | pole-a=50, pole-b=-20 | short reason grounded in what the person said",
+                "xtr0000 | pole-a=50, pole-b=-20, pole-a@receptivity=65 | short reason grounded in what the person said",
                 "xtr9999 | pole-a=80 | short reason grounded in what the person said",
                 "<<<PREDICTED_RATINGS_END>>>",
                 "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
-                "- pole is a pole key from that topic's recorded voices. value is an integer from -100 to 100: your prediction of this person's advocacy rating on that pole after the indaba.",
-                "- reason is one short line naming the basis of the forecast: what this person said (quote or paraphrase it), whether they explicitly endorsed the position, and any predicted change in receptivity, appreciation or uncertainty.",
+                "- pole is a pole key from that topic's recorded voices. pole=value is your prediction of this person's advocacy rating on that pole after the indaba; pole@receptivity=value is your prediction of their receptivity rating on that pole. Every value is an integer from -100 to 100. A line may carry advocacy values, receptivity values, or both — receptivity is the flank a prediction can most legitimately write after listening, so forecast it numerically wherever the discussion bears on openness, even when advocacy stays put. On an activity map whose poles are give and receive, those plain values already carry both flanks; do not add @receptivity there.",
+                "- reason is one short line naming the basis of the forecast: what this person said (quote or paraphrase it), whether they explicitly endorsed the position, and any predicted appreciation or uncertainty.",
                 ...sxPredictionPrincipleLines(),
                 "- A question this person has a firm position on (settled — visible in WHAT THIS PERSON HAS ALREADY SAID) is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless they explicitly endorse a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
                 "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba positions here: this block is that look-back, not a first guess and not a copy of where they started.",
@@ -36815,19 +36840,19 @@ var sxShareCache = null;
             "PREDICTED RATINGS — return these with the talk, in one block:",
             "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. There is more than one person in this conversation: " + names.join(", ") + ". Give each person's predictions under their own PROFILE line, in this form:",
             "PROFILE: <name>",
-            "topic-id | pole=value, pole=value | reason",
+            "topic-id | pole=value, pole@receptivity=value | reason",
             "Ratings ONLY count if they are inside that block, in that exact form. A rating written any other way — a list, bullets, a table, a paragraph — is lost: the app cannot read it and nothing is recorded.",
             "Example of the shape (EXAMPLE ONLY — do not copy these lines; use the real topic ids from the list below):",
             "<<<PREDICTED_RATINGS_START>>>",
             "PROFILE: " + names[0],
-            "xtr0000 | pole-a=50, pole-b=-20 | short reason grounded in what " + names[0] + " said",
+            "xtr0000 | pole-a=50, pole-b=-20, pole-a@receptivity=65 | short reason grounded in what " + names[0] + " said",
             "PROFILE: " + names[1],
             "xtr9999 | pole-a=80 | short reason grounded in what " + names[1] + " said",
             "<<<PREDICTED_RATINGS_END>>>",
             "- PROFILE: <name> starts that person's predictions. Use the exact names above (" + names.join(", ") + "). Every person gets their own PROFILE section. Lines before the first PROFILE line belong to no one — do not write any.",
             "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
-            "- pole is a pole key from that topic's recorded voices. value is an integer from -100 to 100: your prediction of that person's advocacy rating on that pole after the indaba.",
-            "- reason is one short line naming the basis of the forecast: what the person named in the PROFILE line said (quote or paraphrase them), whether they explicitly endorsed the position, and any predicted change in receptivity, appreciation or uncertainty. Attribute every reason to the person who said it — never to the other person.",
+            "- pole is a pole key from that topic's recorded voices. pole=value is your prediction of that person's advocacy rating on that pole after the indaba; pole@receptivity=value is your prediction of their receptivity rating on that pole. Every value is an integer from -100 to 100. A line may carry advocacy values, receptivity values, or both — receptivity is the flank a prediction can most legitimately write after listening, so forecast it numerically wherever the discussion bears on openness, even when advocacy stays put. On an activity map whose poles are give and receive, those plain values already carry both flanks; do not add @receptivity there.",
+            "- reason is one short line naming the basis of the forecast: what the person named in the PROFILE line said (quote or paraphrase them), whether they explicitly endorsed the position, and any predicted appreciation or uncertainty. Attribute every reason to the person who said it — never to the other person.",
             ...sxPredictionPrincipleLines(),
             "- A question a person has a firm position on is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless that person explicitly endorses a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
             "- At the end of the discussion, look back over everything each person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba positions here: this block is that look-back, not a first guess and not a copy of where they started.",
@@ -37225,21 +37250,36 @@ var sxShareCache = null;
             var info = validTopics && validTopics[tid];
             if (!info) { invalid = "Unknown topic in the predicted ratings: " + tid + "."; return; }
             if (!reason) { invalid = "A predicted rating is missing its reason (" + tid + ")."; return; }
-            var poles = {};
+            var poles = {}, receptivity = {};
             var bits = assign.split(",").map(function (p) { return p.trim(); }).filter(Boolean);
             if (!bits.length) { invalid = "A predicted rating has no pole values (" + tid + ")."; return; }
             for (var i = 0; i < bits.length; i++) {
                 var kv = bits[i].split("=");
                 if (kv.length !== 2) { invalid = "A pole value is not in pole=value form (" + tid + ")."; return; }
-                var key = kv[0].trim(), val = kv[1].trim();
+                var rawKey = kv[0].trim(), val = kv[1].trim();
+                // pole@receptivity=value — the numeric receptivity
+                // channel (owner ruling 2026-12-12: receptivity is
+                // the flank a prediction can most legitimately
+                // write after listening; advocacy stays
+                // endorsement-gated). Plain pole=value is advocacy,
+                // exactly as before, so every previously valid
+                // block parses identically. On an activity topic
+                // whose poles are give/receive the plain values
+                // already carry both flanks, so @receptivity there
+                // is malformed.
+                var isRec = /@receptivity$/.test(rawKey);
+                var key = isRec ? rawKey.slice(0, -"@receptivity".length).trim() : rawKey;
+                if (!isRec && rawKey.indexOf("@") >= 0) { invalid = "Unknown flank in a predicted rating (" + tid + " " + rawKey + ") — only @receptivity is allowed."; return; }
                 if ((info.poles || []).indexOf(key) < 0) { invalid = "Unknown pole for " + tid + ": " + key + "."; return; }
-                if (!/^-?\d+$/.test(val)) { invalid = "A predicted value is not a whole number (" + tid + " " + key + ")."; return; }
+                if (isRec && (key === "give" || key === "receive")) { invalid = "A give/receive pole already carries both flanks; @receptivity does not belong on it (" + tid + " " + key + ")."; return; }
+                if (!/^-?\d+$/.test(val)) { invalid = "A predicted value is not a whole number (" + tid + " " + rawKey + ")."; return; }
                 var n = parseInt(val, 10);
-                if (n < -100 || n > 100) { invalid = "A predicted value is outside -100..100 (" + tid + " " + key + ")."; return; }
-                if (key in poles) { invalid = "A pole is listed twice (" + tid + " " + key + ")."; return; }
-                poles[key] = n;
+                if (n < -100 || n > 100) { invalid = "A predicted value is outside -100..100 (" + tid + " " + rawKey + ")."; return; }
+                var bag = isRec ? receptivity : poles;
+                if (key in bag) { invalid = "A pole is listed twice (" + tid + " " + rawKey + ")."; return; }
+                bag[key] = n;
             }
-            var entry = { topicId: tid, label: info.label || tid, poles: poles, reason: reason, profileName: currentProfile };
+            var entry = { topicId: tid, label: info.label || tid, poles: poles, receptivity: receptivity, reason: reason, profileName: currentProfile };
             // A repeated topic keeps the last line, per person.
             var dupKey = (currentProfile || "") + "\0" + tid;
             if (seen[dupKey] !== undefined) predictions[seen[dupKey]] = entry; else { seen[dupKey] = predictions.length; predictions.push(entry); }
@@ -37385,7 +37425,7 @@ var sxShareCache = null;
         entry.reasons = {};
         entry.annotations = {};
         if (hasRatings) ratingsRes.predictions.forEach(function (p) {
-            entry.ratings[p.topicId] = { poles: p.poles, label: p.label, reason: p.reason };
+            entry.ratings[p.topicId] = { poles: p.poles, receptivity: p.receptivity || {}, label: p.label, reason: p.reason };
         });
         if (hasReasons) reasonsRes.weights.forEach(function (w) {
             entry.reasons[w.reasonId] = { topicId: w.topicId, weight: w.weight, basis: w.basis, text: w.text, label: w.label };
@@ -37435,32 +37475,89 @@ var sxShareCache = null;
     // Write one confirmed prediction to the standard rating store
     // (the same store the next prompt reads as inference material —
     // that is what makes the rounds deepen). Stance skins record
-    // advocacy (with intensity as the signed largest-|value| pole);
-    // activity skins record the pole values directly (give/receive).
-    function sxWritePredictedRating(profileId, topicId, poles, skinType) {
-        if (!profileId || !topicId || !poles) return false;
+    // advocacy and receptivity as flank objects (each seeded from
+    // what is already recorded — flat keys seed advocacy — so
+    // nothing drops, with intensity the signed largest-|value|
+    // pole, the shape the placard/Steward sliders write); activity
+    // skins record give/receive poles directly, and a receptivity
+    // prediction on an n-pole activity topic records the receive
+    // placement beside the give placement. A receptivity-only
+    // prediction leaves advocacy exactly as recorded; an
+    // advocacy-only prediction leaves receptivity exactly as
+    // recorded. Nothing here runs before the person confirms.
+    function sxWritePredictedRating(profileId, topicId, poles, skinType, receptivity) {
+        if (!profileId || !topicId || (!poles && !receptivity)) return false;
+        poles = poles || {}; receptivity = receptivity || {};
+        var hasPoles = Object.keys(poles).length > 0;
+        var hasRec = Object.keys(receptivity).length > 0;
+        if (!hasPoles && !hasRec) return false;
         try {
             var store = window.FlexcapadesStore;
             if (!store || typeof store.setRating !== "function") return false;
-            var valObj, k;
-            if (skinType === "activity") {
-                valObj = {};
-                for (k in poles) if (Object.prototype.hasOwnProperty.call(poles, k)) valObj[k] = poles[k];
-            } else {
-                var adv = {}, best = null, bestAbs = -1;
-                for (k in poles) if (Object.prototype.hasOwnProperty.call(poles, k)) {
-                    adv[k] = poles[k];
-                    if (Math.abs(poles[k]) > bestAbs) { bestAbs = Math.abs(poles[k]); best = poles[k]; }
+            var existing = (typeof store.getRating === "function" && store.getRating(profileId, topicId)) || {};
+            if (!existing || typeof existing !== "object") existing = {};
+            function seedFlank(obj) {
+                var out = {};
+                if (obj && typeof obj === "object") Object.keys(obj).forEach(function (k) {
+                    if (k !== "known" && typeof obj[k] === "number" && Number.isFinite(obj[k])) out[k] = obj[k];
+                });
+                return out;
+            }
+            function seedFlat(exclude) {
+                var out = {};
+                Object.keys(existing).forEach(function (k) {
+                    if (exclude.indexOf(k) >= 0) return;
+                    if (typeof existing[k] === "number" && Number.isFinite(existing[k])) out[k] = existing[k];
+                });
+                return out;
+            }
+            function finishFlank(flank, predicted) {
+                Object.keys(predicted).forEach(function (k) { flank[k] = predicted[k]; });
+                var best = null, bestAbs = -1;
+                Object.keys(flank).forEach(function (k) {
+                    if (k === "intensity" || k === "line") return;
+                    if (Math.abs(flank[k]) > bestAbs) { bestAbs = Math.abs(flank[k]); best = flank[k]; }
+                });
+                if (best !== null) flank.intensity = best;
+                return flank;
+            }
+            var valObj = {};
+            // Classic activity (Sex) stores give/receive; the other
+            // activity maps (Quest, Dance) are dual-placement skins
+            // whose flanks are advocacy/receptivity objects, exactly
+            // as the placard writes them. Callers pass the skin id
+            // when they have it; legacy "activity" means classic.
+            var classic = (skinType === "activity" || skinType === "sexcapades");
+            if (classic && !hasRec) {
+                // Exactly as before: give/receive poles directly.
+                Object.keys(poles).forEach(function (k) { valObj[k] = poles[k]; });
+            } else if (classic) {
+                // N-pole activity topic: give placement (seeded from
+                // the recorded give object or the flat mirror) and
+                // receive placement, flat keys mirroring give.
+                var give = finishFlank(Object.keys(seedFlank(existing.give)).length ? seedFlank(existing.give) : seedFlat(["give", "receive", "advocacy", "receptivity"]), poles);
+                var receive = finishFlank(seedFlank(existing.receive), receptivity);
+                if (Object.keys(give).length) {
+                    valObj.give = give;
+                    Object.keys(give).forEach(function (k) { valObj[k] = give[k]; });
                 }
-                if (best !== null) adv.intensity = best;
-                valObj = { advocacy: adv };
+                valObj.receive = receive;
+            } else {
+                if (hasPoles) {
+                    var advSeed = seedFlank(existing.advocacy);
+                    if (!Object.keys(advSeed).length) advSeed = seedFlat(["advocacy", "receptivity", "give", "receive"]);
+                    var adv = finishFlank(advSeed, poles);
+                    valObj.advocacy = adv;
+                    Object.keys(adv).forEach(function (k) { valObj[k] = adv[k]; });
+                }
+                if (hasRec) valObj.receptivity = finishFlank(seedFlank(existing.receptivity), receptivity);
             }
             store.setRating(profileId, topicId, valObj);
             // Hand-confirmed: no flank of this topic still carries a
             // seed/test source. A confirmed prediction must leave the
             // On Deck seed/unreviewed queue — the converter's sources
             // are keyed give/receive, the stance hand-rating path
-            // uses advocacy, so clear all three (clearing an absent
+            // uses advocacy, so clear all of them (clearing an absent
             // key is a no-op). Without this, a topic imported with a
             // seed rating would stay on deck after the person
             // confirmed a paste-back prediction for it.
@@ -37469,6 +37566,7 @@ var sxShareCache = null;
                     sxSetFlankSource(profileId, topicId, "give", "manual");
                     sxSetFlankSource(profileId, topicId, "receive", "manual");
                     sxSetFlankSource(profileId, topicId, "advocacy", "manual");
+                    sxSetFlankSource(profileId, topicId, "receptivity", "manual");
                 } catch (e) {}
             }
             return true;
@@ -37495,6 +37593,30 @@ var sxShareCache = null;
             var out = {}, any = false;
             Object.keys(src).forEach(function (k) {
                 if (k === "intensity") return;
+                if (typeof src[k] === "number" && Number.isFinite(src[k])) { out[k] = src[k]; any = true; }
+            });
+            return any ? out : null;
+        } catch (e) { return null; }
+    }
+
+    // Recorded receptivity pole values for a topic, flat
+    // { pole: value }, or null when none recorded. Stance skins
+    // store the receptivity flank object; n-pole activity topics
+    // store the receive placement. Intensity/line are derived,
+    // not poles.
+    function sxMapTalkRecordedReceptivity(profileId, topicId) {
+        if (!profileId || !topicId) return null;
+        try {
+            var store = window.FlexcapadesStore;
+            if (!store || typeof store.getRating !== "function") return null;
+            var r = store.getRating(profileId, topicId);
+            if (!r || typeof r !== "object") return null;
+            var src = (r.receptivity && typeof r.receptivity === "object") ? r.receptivity
+                : (r.receive && typeof r.receive === "object") ? r.receive : null;
+            if (!src) return null;
+            var out = {}, any = false;
+            Object.keys(src).forEach(function (k) {
+                if (k === "intensity" || k === "line" || k === "known") return;
                 if (typeof src[k] === "number" && Number.isFinite(src[k])) { out[k] = src[k]; any = true; }
             });
             return any ? out : null;
@@ -37857,6 +37979,7 @@ var sxShareCache = null;
     SX.sxWritePendingAnnotation = sxWritePendingAnnotation;
     SX.sxParsePredictedReasons = sxParsePredictedReasons;
     SX.sxMapTalkRecordedPoles = sxMapTalkRecordedPoles;
+    SX.sxMapTalkRecordedReceptivity = sxMapTalkRecordedReceptivity;
     SX.sxMapTalkRatingChanges = sxMapTalkRatingChanges;
     SX.sxMapTalkSigned = sxMapTalkSigned;
     SX.sxMapTalkRecordedReasonWeight = sxMapTalkRecordedReasonWeight;
@@ -38549,7 +38672,7 @@ var sxShareCache = null;
         parts.push("- Considering vs endorsed: curiosity is not willingness, and willingness is not endorsement. Advocacy moves in a prediction only on explicit endorsement: without it, predicted advocacy stays at the person's existing rating. A person who says something sounds interesting but they have never tried it is considering — forecast receptivity, appreciation or uncertainty from that if the evidence supports it, but never move their advocacy for it.");
         parts.push("- Unknown vs neutral: a missing rating means no position, never neutral (0). A pass, an \"I don't know\", a decline, a topic never reached, and a topic the person merely listened to without expressing an opinion are all unknown — leave them unset, with no predicted line and no receptivity nudge; they wait for the person to rate manually. Prediction applies where an opinion was expressed during the discussion.");
         parts.push("- Experience vs desire: what the person has done is experience; what they want is desire. Competence is not enjoyment; fantasy is not intention. A person who has done something for years but is tired of it does not get a high desire rating from their experience, and a person who has never tried something but wants to does not get an experience rating.");
-        parts.push("- Advocacy vs receptivity: a statement of support (\"I love this\") is advocacy; a statement of openness (\"I'd try it\") is receptivity. They are separate flanks — never blend them into one number, and never assume openness means acceptance. The numeric pole values in the ratings block are advocacy values and move only on explicit endorsement; forecast receptivity, appreciation and uncertainty in the reason line.");
+        parts.push("- Advocacy vs receptivity: a statement of support (\"I love this\") is advocacy; a statement of openness (\"I'd try it\") is receptivity. They are separate flanks — never blend them into one number, and never assume openness means acceptance. The plain pole=value numbers in the ratings block are advocacy values and move only on explicit endorsement; forecast receptivity numerically as pole@receptivity=value — receptivity is the flank a prediction can most legitimately write after listening — and name appreciation and uncertainty in the reason line.");
         parts.push("- Never infer sensitive traits: do not infer a sensitive trait (health, sexuality, belief, politics, or anything in that class) from the conversation, even if it seems to point that way. If a topic touches one, leave it unrated.");
         parts.push("- Never invent a preference: a topic the person expressed no opinion on gets no suggestion — it waits to be rated manually. Where the evidence is thin, say so in the reason rather than guessing; predicted movement may equally be a strengthened conviction, weakened opposition, greater appreciation, greater uncertainty, or no change whatsoever.");
         parts.push("- Starting point, not outcome: if WHAT THIS PERSON HAS ALREADY SAID (below) already records a rating on a topic, that rating is where the prediction starts, not where it must end. A predicted advocacy value may differ from it only where the person explicitly endorsed the new position during the discussion; receptivity, appreciation, uncertainty and reason weights are forecast genuinely from the indaba's discovery. Nothing is silently overwritten — the review names every predicted change, and the person confirms each one.");

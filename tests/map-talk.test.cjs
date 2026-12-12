@@ -494,7 +494,7 @@ lsStore.set("sx_you_profile_id", "you-test");
 // First Ladder order, and that suggestions are never silently recorded.
 const instr = SX.sxPredictedRatingsInstruction(["t0002", "xpo0001", "xpo0002"]);
 assert.ok(instr.includes("<<<PREDICTED_RATINGS_START>>>"), "the instruction names the block delimiters");
-assert.ok(instr.includes("topic-id | pole=value, pole=value | reason"), "the instruction states the line format");
+assert.ok(instr.includes("topic-id | pole=value, pole@receptivity=value | reason"), "the instruction states the line format");
 assert.ok(instr.includes("Questions, First Ladder order: xpo0002, xpo0001, t0002"), "the instruction lists the questions in ladder order");
 assert.ok(instr.includes("Every prediction is provisional"), "the instruction says provisional suggestions, never silent recording");
 assert.ok(instr.includes("Predict, do not reproduce"), "the instruction forecasts post-indaba positions, not copies of existing ratings");
@@ -537,15 +537,50 @@ assert.equal(dup.invalid, false);
 assert.equal(dup.predictions.length, 1, "a duplicate topic keeps one line");
 assert.equal(dup.predictions[0].poles.support, 90, "the last line wins, as in the Steward rule");
 
+// Numeric receptivity channel (owner ruling 2026-12-12): receptivity
+// is the flank a prediction can most legitimately write after
+// listening. pole@receptivity=value rides beside plain pole=value
+// (advocacy); old blocks parse identically (empty receptivity).
+assert.deepEqual(h(good.predictions[0].receptivity), {}, "an old-format line carries empty receptivity — backward compatible");
+const recPaste = [
+    "<<<PREDICTED_RATINGS_START>>>",
+    "xpo0001 | support=80, support@receptivity=65, oppose@receptivity=-10 | Endorsed support; openness to the other side grew.",
+    "xpo0002 | support@receptivity=40 | No endorsement; receptivity alone forecast.",
+    "<<<PREDICTED_RATINGS_END>>>"
+].join("\n");
+const recParsed = SX.sxParsePredictedRatings(recPaste, VALID);
+assert.equal(recParsed.invalid, false, "receptivity values parse");
+assert.deepEqual(h(recParsed.predictions[0].poles), { support: 80 });
+assert.deepEqual(h(recParsed.predictions[0].receptivity), { support: 65, oppose: -10 }, "receptivity lands in its own flank map");
+assert.deepEqual(h(recParsed.predictions[1].poles), {}, "a receptivity-only line carries no advocacy values");
+assert.deepEqual(h(recParsed.predictions[1].receptivity), { support: 40 });
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@receptivity=150 | Too big.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "a receptivity value outside -100..100 rejects the block");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | cheer@receptivity=50 | No such pole.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "an unknown receptivity pole rejects the block");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@receptivity=50, support@receptivity=60 | Twice.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "a duplicated receptivity pole rejects the block");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nt0001 | give=50, give@receptivity=60 | Both flanks already.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "@receptivity on a give/receive pole rejects — plain values already carry both flanks");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@advocacy=50 | Wrong flank name.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "an unknown @flank rejects the block");
+
 // Confirm write: stance records advocacy with intensity (the signed
 // largest-|value| pole); activity records the poles directly. Both go
 // through the standard store, so the next prompt reads them.
 capturedWrites = [];
 assert.equal(SX.sxWritePredictedRating("you-test", "xpo0001", { support: 80, oppose: -70 }, "stance"), true);
-assert.deepEqual(h(capturedWrites[0].valObj), { advocacy: { support: 80, oppose: -70, intensity: 80 } }, "stance: advocacy plus derived intensity");
+assert.deepEqual(h(capturedWrites[0].valObj), { advocacy: { support: 80, oppose: -70, intensity: 80 }, support: 80, oppose: -70, intensity: 80 }, "stance: advocacy flank plus flat mirror, derived intensity");
 capturedWrites = [];
 assert.equal(SX.sxWritePredictedRating("you-test", "t0001", { give: 90, receive: -20 }, "activity"), true);
 assert.deepEqual(h(capturedWrites[0].valObj), { give: 90, receive: -20 }, "activity: poles recorded directly");
+// Receptivity confirm write: flank object seeded from what is
+// recorded, derived intensity; advocacy untouched when the
+// prediction is receptivity-only, and vice versa.
+recordedRatings.xpo0001 = { advocacy: { support: 20, oppose: -30, intensity: -30 }, support: 20, oppose: -30, intensity: -30, receptivity: { support: 10, intensity: 10 } };
+capturedWrites = [];
+assert.equal(SX.sxWritePredictedRating("you-test", "xpo0001", {}, "stance", { support: 65, oppose: -10 }), true);
+assert.deepEqual(h(capturedWrites[0].valObj), { receptivity: { support: 65, oppose: -10, intensity: 65 } }, "receptivity-only confirm writes only the receptivity flank — advocacy untouched");
+capturedWrites = [];
+assert.equal(SX.sxWritePredictedRating("you-test", "xpo0001", { support: 80 }, "stance", {}), true);
+assert.deepEqual(h(capturedWrites[0].valObj.advocacy), { support: 80, oppose: -30, intensity: 80 }, "advocacy write seeds from the recorded flank so unlisted poles do not drop");
+assert.equal(capturedWrites[0].valObj.receptivity, undefined, "advocacy-only confirm leaves recorded receptivity untouched");
+assert.deepEqual(h(SX.sxMapTalkRecordedReceptivity("you-test", "xpo0001")), { support: 10 }, "recorded receptivity reads back flat, intensity stripped");
 // Target: the stored "You" profile when there is one; a fresh "You"
 // profile is created on first confirm when there is not, and it is
 // NOT activated — activating it would end the zero-profile state.
@@ -745,10 +780,10 @@ const flankCalls = [];
 coreCtx.sxSetFlankSource = (pid, tid, flank, src) => { flankCalls.push({ pid, tid, flank, src }); };
 capturedWrites = [];
 assert.equal(SX.sxWritePredictedRating("you-test", "xpo0001", { support: 80, oppose: -70 }, "stance"), true);
-assert.deepEqual(h(flankCalls.map(c => c.flank).sort()), ["advocacy", "give", "receive"], "a stance confirm clears advocacy and the give/receive sources the queue reads");
+assert.deepEqual(h(flankCalls.map(c => c.flank).sort()), ["advocacy", "give", "receive", "receptivity"], "a stance confirm clears advocacy and the give/receive sources the queue reads");
 assert.ok(flankCalls.every(c => c.src === "manual" && c.pid === "you-test" && c.tid === "xpo0001"), "every cleared source is manual for the written topic");
 flankCalls.length = 0;
 assert.equal(SX.sxWritePredictedRating("you-test", "t0001", { give: 90, receive: -20 }, "activity"), true);
-assert.deepEqual(h(flankCalls.map(c => c.flank).sort()), ["advocacy", "give", "receive"], "an activity confirm clears the same flanks");
+assert.deepEqual(h(flankCalls.map(c => c.flank).sort()), ["advocacy", "give", "receive", "receptivity"], "an activity confirm clears the same flanks");
 
 console.log("map-talk: all assertions passed");

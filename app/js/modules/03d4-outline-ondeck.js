@@ -213,9 +213,10 @@
             if (typeof SX.sxMapTalkPending !== "function" || typeof SX.sxWritePredictedRating !== "function") return;
             const pending = SX.sxMapTalkPending(profileId);
             if (!pending || !pending.ratings || !pending.ratings[topicId]) return;
-            const pred = pending.ratings[topicId], poles = pred.poles || {};
+            const pred = pending.ratings[topicId], poles = pred.poles || {}, receptivity = pred.receptivity || {};
             const signed = (typeof SX.sxMapTalkSigned === "function") ? SX.sxMapTalkSigned : function (n) { return (n > 0 ? "+" : "") + String(n); };
             const recorded = (typeof SX.sxMapTalkRecordedPoles === "function") ? SX.sxMapTalkRecordedPoles(profileId, topicId) : null;
+            const recordedRec = (typeof SX.sxMapTalkRecordedReceptivity === "function") ? SX.sxMapTalkRecordedReceptivity(profileId, topicId) : null;
             const box = document.createElement("div");
             box.className = "sx-ondeck-prediction";
             box.setAttribute("data-sx-ondeck-prediction", topicId);
@@ -223,19 +224,33 @@
             const text = document.createElement("span");
             text.style.cssText = "font-size:12px;color:#e2e8f0;flex:1 1 100%;";
             let label = "Confirm";
-            if (!recorded) {
-                text.textContent = "Predicted: " + Object.keys(poles).map(function (k) { return k + " " + signed(poles[k]); }).join(", ") + "." + (pred.reason ? " " + pred.reason : "");
-            } else {
-                const cmp = (typeof SX.sxMapTalkRatingChanges === "function") ? SX.sxMapTalkRatingChanges(recorded, poles) : { agree: false };
-                const bits = Object.keys(poles).map(function (k) {
-                    const from = (typeof recorded[k] === "number") ? recorded[k] : null;
-                    if (from === null) return k + ": new " + signed(poles[k]);
-                    if (from === poles[k]) return k + ": you have " + signed(from) + " (same)";
-                    return k + ": you have " + signed(from) + " → " + signed(poles[k]);
+            // Advocacy and receptivity predictions are shown
+            // distinctly, each against what is recorded on that
+            // flank — the combine rule per flank: a live-entered
+            // value is named beside its prediction, never silently
+            // overwritten. "Keep" only when every predicted value
+            // on both flanks already holds.
+            const flankBits = function (rec, predicted) {
+                return Object.keys(predicted).map(function (k) {
+                    const from = (rec && typeof rec[k] === "number") ? rec[k] : null;
+                    if (from === null) return k + ": new " + signed(predicted[k]);
+                    if (from === predicted[k]) return k + ": you have " + signed(from) + " (same)";
+                    return k + ": you have " + signed(from) + " \u2192 " + signed(predicted[k]);
                 });
-                text.textContent = "You have: " + Object.keys(recorded).map(function (k) { return k + " " + signed(recorded[k]); }).join(", ") + ". Predicted: " + bits.join(", ") + ".";
-                label = cmp.agree ? "Keep" : "Confirm change";
+            };
+            const agreeAll = (!Object.keys(poles).length || ((typeof SX.sxMapTalkRatingChanges === "function") ? SX.sxMapTalkRatingChanges(recorded, poles).agree : false))
+                && (!Object.keys(receptivity).length || ((typeof SX.sxMapTalkRatingChanges === "function") ? SX.sxMapTalkRatingChanges(recordedRec, receptivity).agree : false));
+            const parts = [];
+            if (Object.keys(poles).length) parts.push("Predicted advocacy: " + flankBits(recorded, poles).join(", ") + ".");
+            if (Object.keys(receptivity).length) parts.push("Predicted receptivity: " + flankBits(recordedRec, receptivity).join(", ") + ".");
+            if (recorded || recordedRec) {
+                const have = [];
+                if (recorded) have.push("advocacy " + Object.keys(recorded).map(function (k) { return k + " " + signed(recorded[k]); }).join(", "));
+                if (recordedRec) have.push("receptivity " + Object.keys(recordedRec).map(function (k) { return k + " " + signed(recordedRec[k]); }).join(", "));
+                parts.unshift("You have: " + have.join("; ") + ".");
+                label = agreeAll ? "Keep" : "Confirm change";
             }
+            text.textContent = parts.join(" ") + (pred.reason ? " " + pred.reason : "");
             box.appendChild(text);
             const confirm = document.createElement("button");
             confirm.type = "button";
@@ -248,8 +263,8 @@
                 const cur = (typeof SX.sxMapTalkPending === "function") ? SX.sxMapTalkPending(profileId) : null;
                 if (!cur || !cur.ratings || !cur.ratings[topicId]) { box.remove(); if (typeof sxRenderHotList === "function") sxRenderHotList(); return; }
                 let skinType = "stance";
-                try { const sk = (typeof SX.sxMapTalkSkin === "function") ? SX.sxMapTalkSkin() : null; if (sk && sk.type) skinType = sk.type; } catch (e) {}
-                if (!SX.sxWritePredictedRating(profileId, topicId, cur.ratings[topicId].poles || {}, skinType)) { confirm.textContent = "Could not record — try again"; return; }
+                try { const sk = (typeof SX.sxMapTalkSkin === "function") ? SX.sxMapTalkSkin() : null; if (sk && (sk.id || sk.type)) skinType = sk.id || sk.type; } catch (e) {}
+                if (!SX.sxWritePredictedRating(profileId, topicId, cur.ratings[topicId].poles || {}, skinType, cur.ratings[topicId].receptivity || {})) { confirm.textContent = "Could not record — try again"; return; }
                 if (typeof SX.sxMapTalkClearPendingRating === "function") SX.sxMapTalkClearPendingRating(profileId, topicId);
                 confirm.disabled = true;
                 confirm.textContent = "Recorded";
