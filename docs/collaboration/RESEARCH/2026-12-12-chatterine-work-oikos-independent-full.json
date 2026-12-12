@@ -1,0 +1,602 @@
+{
+  "skin": "oikoscapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "50b04465d7fc070aa6af4f808fcc85b6fafc7002ec5ebf91767b53f155ff1867",
+    "topics": 40
+  },
+  "reviewedTopicCount": 40,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xoi0001",
+      "topic": "Tenure",
+      "decision": "add",
+      "note": "Predictability of principal and interest on a fixed-rate mortgage is a distinct desire from equity accrual or alteration rights.",
+      "baselineBlocks": {
+        "own": 2,
+        "rent": 2
+      },
+      "category": "Shelter and place",
+      "candidates": 1
+    },
+    {
+      "id": "xoi0002",
+      "topic": "Building form",
+      "decision": "no-add",
+      "note": "The baseline already covers the privacy and maintenance motivations. Evidence about shared-wall performance varies with construction and does not establish a general preference.",
+      "baselineBlocks": {
+        "detached": 2,
+        "attached": 2
+      },
+      "category": "Shelter and place",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0003",
+      "topic": "Settlement",
+      "decision": "no-add",
+      "note": "Compact daily access and the space and quiet available in dispersed places are represented. Support for a particular daily mode belongs under Daily transport.",
+      "baselineBlocks": {
+        "compact": 2,
+        "dispersed": 2
+      },
+      "category": "Shelter and place",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0004",
+      "topic": "Home size",
+      "decision": "no-add",
+      "note": "Overhead, upkeep, hospitality and separating household uses are represented. More specific activities would mostly illustrate the last reason.",
+      "baselineBlocks": {
+        "small": 2,
+        "large": 2
+      },
+      "category": "Shelter and place",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0005",
+      "topic": "Rootedness",
+      "decision": "no-add",
+      "note": "Existing reasons cover local relationships and knowledge, as well as novelty and opportunity. Aging in a familiar community mainly instantiates the two existing stay motives.",
+      "baselineBlocks": {
+        "stay": 2,
+        "move": 2
+      },
+      "category": "Shelter and place",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0006",
+      "topic": "Household sharing",
+      "decision": "no-add",
+      "note": "The existing blocks cover control of household rhythms, retreat, cost sharing and routine companionship.",
+      "baselineBlocks": {
+        "private": 2,
+        "shared": 2
+      },
+      "category": "Household and care",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0007",
+      "topic": "Generations",
+      "decision": "no-add",
+      "note": "Adult privacy, role friction, caregiving and family learning distinguish the poles. Affordability is already covered on the adjacent household-sharing topic.",
+      "baselineBlocks": {
+        "separate": 2,
+        "together": 2
+      },
+      "category": "Household and care",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0008",
+      "topic": "Parenthood",
+      "decision": "no-add",
+      "note": "The baseline includes generation-spanning care, continuity, autonomy and caregiving outside parenthood. Subsequent reasons should preserve voluntary choice.",
+      "baselineBlocks": {
+        "raise-children": 2,
+        "childfree": 2
+      },
+      "category": "Household and care",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0009",
+      "topic": "Care provision",
+      "decision": "add",
+      "note": "The ability to keep personal assistance from redefining a family relationship adds a distinct reason for a professional role where it is acceptable to the recipient.",
+      "baselineBlocks": {
+        "family-care": 2,
+        "professional-care": 2
+      },
+      "category": "Household and care",
+      "candidates": 1
+    },
+    {
+      "id": "xoi0010",
+      "topic": "Household animals",
+      "decision": "no-add",
+      "note": "Affection, enjoyment of care, allergies and ongoing responsibility are already represented. Specialized assistive roles are beyond what this general household preference alone establishes.",
+      "baselineBlocks": {
+        "animals": 2,
+        "animal-free": 2
+      },
+      "category": "Household and care",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0011",
+      "topic": "Daily transport",
+      "decision": "add",
+      "note": "Independence for people who cannot drive adds a concrete access motive apart from cost and parking.",
+      "baselineBlocks": {
+        "car": 2,
+        "car-light": 2
+      },
+      "category": "Mobility and access",
+      "candidates": 1
+    },
+    {
+      "id": "xoi0012",
+      "topic": "Travel range",
+      "decision": "no-add",
+      "note": "Place familiarity, time, novelty and sustaining distant relationships already represent the distinctive value of each range preference.",
+      "baselineBlocks": {
+        "nearby": 2,
+        "farther": 2
+      },
+      "category": "Mobility and access",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0013",
+      "topic": "Work location",
+      "decision": "add",
+      "note": "Being able to work with a disability-related limitation can be distinct from scheduling household tasks or avoiding commuting.",
+      "baselineBlocks": {
+        "on-site": 2,
+        "flexible-location": 2
+      },
+      "category": "Mobility and access",
+      "candidates": 1
+    },
+    {
+      "id": "xoi0014",
+      "topic": "Mobility equipment",
+      "decision": "no-add",
+      "note": "Reliability and individual fitting are already explicit and further equipment examples would illustrate existing motives.",
+      "baselineBlocks": {
+        "dedicated": 2,
+        "shared": 2
+      },
+      "category": "Mobility and access",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0015",
+      "topic": "Access planning",
+      "decision": "add",
+      "note": "Being able to choose sensory conditions in advance adds a specific participation motive beyond calendar coordination and general reassurance.",
+      "baselineBlocks": {
+        "predictable": 2,
+        "spontaneous": 2
+      },
+      "category": "Mobility and access",
+      "candidates": 1
+    },
+    {
+      "id": "xoi0016",
+      "topic": "Work time",
+      "decision": "no-add",
+      "note": "Income margin, skill building, care and projects are represented. Reasons for unpaid work by necessity would describe actual circumstances.",
+      "baselineBlocks": {
+        "more-paid-work": 2,
+        "protected-free-time": 2
+      },
+      "category": "Time and livelihood",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0017",
+      "topic": "Daily rhythm",
+      "decision": "no-add",
+      "note": "Decision load, family coordination, variable energy and freedom to follow openings already distinguish the poles.",
+      "baselineBlocks": {
+        "routine": 2,
+        "flexible": 2
+      },
+      "category": "Time and livelihood",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0018",
+      "topic": "Household labor",
+      "decision": "no-add",
+      "note": "Household competence, distribution of unpleasant work, playing to strengths and reduced coordination are represented.",
+      "baselineBlocks": {
+        "specialize": 2,
+        "rotate": 2
+      },
+      "category": "Time and livelihood",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0019",
+      "topic": "Provisioning",
+      "decision": "no-add",
+      "note": "Control over inputs and quality, craft interest, outside expertise and relief from labor are already represented.",
+      "baselineBlocks": {
+        "make": 2,
+        "buy": 2
+      },
+      "category": "Time and livelihood",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0020",
+      "topic": "Rest",
+      "decision": "no-add",
+      "note": "Relief from stimulation versus renewal through company are well represented. Specific leisure activities would be examples.",
+      "baselineBlocks": {
+        "solitary": 2,
+        "social": 2
+      },
+      "category": "Time and livelihood",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0021",
+      "topic": "Possessions",
+      "decision": "no-add",
+      "note": "Space, care load, material support for activity and keeping memory are represented.",
+      "baselineBlocks": {
+        "few": 2,
+        "many": 2
+      },
+      "category": "Material life",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0022",
+      "topic": "Product lifetime",
+      "decision": "no-add",
+      "note": "Preserving an individually fitted object can be distinct from preserving raw materials, but the reviewed fitting evidence did not establish a comparative repair motive.",
+      "baselineBlocks": {
+        "repair": 2,
+        "replace": 2
+      },
+      "category": "Material life",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0023",
+      "topic": "Acquisition",
+      "decision": "no-add",
+      "note": "Budget, production impact, exact features and warranty are all covered. General product life and repairs belong in Product lifetime.",
+      "baselineBlocks": {
+        "new": 2,
+        "used": 2
+      },
+      "category": "Material life",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0024",
+      "topic": "Financial margin",
+      "decision": "no-add",
+      "note": "Protection from bad surprises, future options, present capacity and memories are represented. No new financial prediction is advanced.",
+      "baselineBlocks": {
+        "save": 2,
+        "spend": 2
+      },
+      "category": "Material life",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0025",
+      "topic": "Household finance",
+      "decision": "no-add",
+      "note": "Risk and earnings sharing, control and responsibility are represented. A safety example would substantiate separate control without necessarily adding a distinct motive.",
+      "baselineBlocks": {
+        "pool": 2,
+        "separate": 2
+      },
+      "category": "Material life",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0026",
+      "topic": "Food preparation",
+      "decision": "no-add",
+      "note": "Flavor and ingredient control, time and kitchen demands are represented. Allergen-related ingredient selection is mostly already covered.",
+      "baselineBlocks": {
+        "cook": 2,
+        "convenience": 2
+      },
+      "category": "Food and land",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0027",
+      "topic": "Food sourcing",
+      "decision": "add",
+      "note": "Freshness, seasonal learning, land requirements and purchased variety make up the existing contrasts. Physical activity can add a distinct reason to grow food.",
+      "baselineBlocks": {
+        "grow": 2,
+        "purchase": 2
+      },
+      "category": "Food and land",
+      "candidates": 1
+    },
+    {
+      "id": "xoi0028",
+      "topic": "Food pattern",
+      "decision": "no-add",
+      "note": "Enjoyment and the intent to reduce dependence on animal foods already contrast with tradition and breadth of ingredients.",
+      "baselineBlocks": {
+        "plant-centered": 2,
+        "mixed": 2
+      },
+      "category": "Food and land",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0029",
+      "topic": "Outdoor space",
+      "decision": "no-add",
+      "note": "Ecological benefit and lower maintenance are represented. Outdoor water demand belongs to Water use unless specifically linked to landscape preference.",
+      "baselineBlocks": {
+        "cultivated": 2,
+        "habitat-led": 2
+      },
+      "category": "Food and land",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0030",
+      "topic": "Water use",
+      "decision": "no-add",
+      "note": "Cost, common supply and comfort are represented. The preferred level of consumption is separate from irrigation efficiency as a technique.",
+      "baselineBlocks": {
+        "conserve": 2,
+        "ample": 2
+      },
+      "category": "Food and land",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0031",
+      "topic": "Neighbor ties",
+      "decision": "no-add",
+      "note": "Trust, practical support, privacy and the wish to avoid unchosen obligations are represented.",
+      "baselineBlocks": {
+        "close": 2,
+        "reserved": 2
+      },
+      "category": "Community and belonging",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0032",
+      "topic": "Mutual aid",
+      "decision": "no-add",
+      "note": "Quick response, reciprocal ties, formal duties and dependable expertise are already represented. Representative institutions do not necessarily add a new motive.",
+      "baselineBlocks": {
+        "reciprocity": 2,
+        "formal-services": 2
+      },
+      "category": "Community and belonging",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0033",
+      "topic": "Decision making",
+      "decision": "no-add",
+      "note": "Common-resource coordination and affected-neighbor input are represented alongside speed and household choice.",
+      "baselineBlocks": {
+        "household-autonomy": 2,
+        "collective-input": 2
+      },
+      "category": "Community and belonging",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0034",
+      "topic": "Social venue",
+      "decision": "add",
+      "note": "A public meeting space reduces the need to disclose a home address or invite newcomers into a private space. This adds a privacy motive distinct from hospitality labor.",
+      "baselineBlocks": {
+        "home": 2,
+        "public": 2
+      },
+      "category": "Community and belonging",
+      "candidates": 1
+    },
+    {
+      "id": "xoi0035",
+      "topic": "Belonging",
+      "decision": "no-add",
+      "note": "Local practical help and place-based knowledge are represented opposite maintaining distributed relationships and finding similar people.",
+      "baselineBlocks": {
+        "local": 2,
+        "distributed": 2
+      },
+      "category": "Community and belonging",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0036",
+      "topic": "Energy supply",
+      "decision": "add",
+      "note": "Access to community-sourced renewable electricity without installing private generation adds a distinct reason to use a shared supply.",
+      "baselineBlocks": {
+        "grid": 2,
+        "independent": 2
+      },
+      "category": "Infrastructure and ecology",
+      "candidates": 1
+    },
+    {
+      "id": "xoi0037",
+      "topic": "Thermal comfort",
+      "decision": "no-add",
+      "note": "The baseline covers consistency, varied needs, lower demand and seasonal participation. No clinical or engineering advice added.",
+      "baselineBlocks": {
+        "active": 2,
+        "passive-first": 2
+      },
+      "category": "Infrastructure and ecology",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0038",
+      "topic": "Waste handling",
+      "decision": "no-add",
+      "note": "Community composting illustrates local recovery already covered by the existing materials reasons. Sociability alone need not distinguish a waste-handling preference.",
+      "baselineBlocks": {
+        "convenience": 2,
+        "recovery": 2
+      },
+      "category": "Infrastructure and ecology",
+      "candidates": 0
+    },
+    {
+      "id": "xoi0039",
+      "topic": "Digital presence",
+      "decision": "add",
+      "note": "Finding peers who share a hard-to-find life experience can be a distinct connection motive beyond remote logistics and services.",
+      "baselineBlocks": {
+        "connected": 2,
+        "limited": 2
+      },
+      "category": "Infrastructure and ecology",
+      "candidates": 1
+    },
+    {
+      "id": "xoi0040",
+      "topic": "Household resilience",
+      "decision": "no-add",
+      "note": "Buffers, urgency, space and spoilage already represent the stock-versus-frequent-purchase choice.",
+      "baselineBlocks": {
+        "stock": 2,
+        "just-in-time": 2
+      },
+      "category": "Infrastructure and ecology",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xoi0001:own#CWO1",
+      "topicId": "xoi0001",
+      "blockKey": "own",
+      "text": "I want the principal and interest part of my housing payment to stay predictable over a long period.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.fdic.gov/resources/consumers/consumer-news/documents/2022/2022-06-17.pdf#page=2"
+      ],
+      "note": "FDIC explains fixed-rate mortgage payment stability for principal and interest. This inference applies only to that financing route and excludes property taxes, insurance and other costs."
+    },
+    {
+      "id": "R:xoi0009:professional-care#CWO2",
+      "topicId": "xoi0009",
+      "blockKey": "professional-care",
+      "text": "I would prefer a professional for some personal care so my family visits can still feel like family time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://acl.gov/sites/default/files/NCSC/respite-care-usaging.pdf#page=1"
+      ],
+      "note": "ACL-supported respite work documents the option to separate some duties from family care. Preserving the relationship’s character is an inferred motive."
+    },
+    {
+      "id": "R:xoi0011:car-light#CWO3",
+      "topicId": "xoi0011",
+      "blockKey": "car-light",
+      "text": "I want the people in my household who do not drive to reach things on their own instead of depending on someone for every ride.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.transportation.gov/utc/transportation-populations-disabilities"
+      ],
+      "note": "The U.S. Department of Transportation discusses the importance of adequate mobility options for people with disabilities. An individual preference for a car-light household with viable alternatives is inferred."
+    },
+    {
+      "id": "R:xoi0013:flexible-location#CWO4",
+      "topicId": "xoi0013",
+      "blockKey": "flexible-location",
+      "text": "I value the option to work away from the office because an on-site requirement can put work out of reach when my health limits what I can manage there.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.eeoc.gov/laws/guidance/work-hometelework-reasonable-accommodation"
+      ],
+      "note": "The EEOC guidance gives flexibility of work location as a possible disability accommodation. It does not imply a particular person or job qualifies."
+    },
+    {
+      "id": "R:xoi0015:predictable#CWO5",
+      "topicId": "xoi0015",
+      "blockKey": "predictable",
+      "text": "I like seeing a sensory map before visiting somewhere so I can choose a time and route I will be able to manage.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://theimasonline.org/sensory-friendly-recources/"
+      ],
+      "note": "The museum provides a planning map to support a comfortable visit, along with a visual guide. The first-person preference is inferred."
+    },
+    {
+      "id": "R:xoi0027:grow#CWO6",
+      "topicId": "xoi0027",
+      "blockKey": "grow",
+      "text": "I want to grow some food because tending it gives me a reason to move regularly outdoors.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cdc.gov/diabetes/professional-info/pdfs/toolkits/activities-guide-508.pdf#page=20"
+      ],
+      "note": "CDC’s activity guide documents gardening as outdoor exercise. The individual preference for growing food for this reason is inferred."
+    },
+    {
+      "id": "R:xoi0034:public#CWO7",
+      "topicId": "xoi0034",
+      "blockKey": "public",
+      "text": "I prefer meeting a new group at a library or other public venue so I can get to know people before sharing where I live.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://dallaslibrary.librarymarket.com/sites/default/files/content/policies/2-02-general_meeting_room_policy.pdf#page=1"
+      ],
+      "note": "Dallas Public Library documents provision of public meeting spaces. The privacy preference is inferred."
+    },
+    {
+      "id": "R:xoi0036:grid#CWO8",
+      "topicId": "xoi0036",
+      "blockKey": "grid",
+      "text": "I want to buy into a shared renewable supply because my roof is unsuitable for producing power at home.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.energy.gov/cmei/systems/equitable-access-community-solar"
+      ],
+      "note": "DOE documents community solar access for customers unable to install at their own home. Availability and participation depend on the area and program."
+    },
+    {
+      "id": "R:xoi0039:connected#CWO9",
+      "topicId": "xoi0039",
+      "blockKey": "connected",
+      "text": "I stay connected online so I can talk with people who understand a condition I rarely encounter in my immediate community.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.apa.org/monitor/2012/04/linking-patients.aspx"
+      ],
+      "note": "APA reports support and information sharing in online patient communities. The local scarcity comparison is inferred."
+    }
+  ]
+}
