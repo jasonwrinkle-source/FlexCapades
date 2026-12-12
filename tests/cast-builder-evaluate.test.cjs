@@ -20,6 +20,16 @@ assert.equal(out.recommendations[0].id,'C'); assert.equal(out.recommendations[0]
 assert.equal(out.recommendations.find(r=>r.id==='Z').qualified,false,'zero receptivity never qualifies');
 assert.equal(out.recommendations[0].canonicalScores,null,'unscoped canonical aggregate never passed through');
 assert.ok(out.recommendations[0].evidence.every(e=>e.intention==='recorded-preference'),'absence of fantasy flag never asserts actual intention');
+// Scout targets: group/roster identity rides through ranking so
+// archetype, sample, and roster-pack results present comparably
+// beside opened profiles, full names intact.
+out=ev({role:'indaba-enriching',subject,candidates:[
+ {id:'sample:the-forever-gm',name:'The Forever GM',group:'archetype',sourceClass:'archetype-reference',pair:pair([shared])},
+ {id:'sample:pack-member',name:'Pack Member',group:'roster',rosterName:'Friday Knights',sourceClass:'roster-member',pair:pair([shared])}],
+ veilAllowedById:{S:['shared'],'sample:the-forever-gm':['shared'],'sample:pack-member':['shared']}});
+assert.equal(out.recommendations.find(r=>r.id==='sample:the-forever-gm').group,'archetype');
+assert.equal(out.recommendations.find(r=>r.id==='sample:the-forever-gm').name,'The Forever GM');
+assert.equal(out.recommendations.find(r=>r.id==='sample:pack-member').rosterName,'Friday Knights');
 // Scope leakage: hidden topic changes cannot alter output.
 const hidden=rec({id:'hidden',label:'Hidden'});
 const mk=(h)=>ev({role:'indaba-enriching',subject,candidates:[{id:'C',uuid:'u-c',name:'C',pair:pair([shared,h])}],

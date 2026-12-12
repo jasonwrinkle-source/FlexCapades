@@ -230,6 +230,7 @@
             var sufficient = roleEvidence.length >= minEvidence;
             results.push({
                 id: cand.id, uuid: cand.uuid || null, name: cand.name || cand.id,
+                group: cand.group || "opened", rosterName: cand.rosterName || null,
                 sourceClass: cand.sourceClass || cand.provenance || "unclassified",
                 selectable: true, qualified: qualified, unsupported: unsupported,
                 scopeAvailable: scopeAvailable,
@@ -275,6 +276,8 @@
             "<p>Transient pair/reference recommendations for six roles over the approved objectives. Manual selection always possible; nothing is added automatically. Complete/Build are not ready.</p>" +
             "<label>Role <select id=\"castBuilderRole\"></select></label> " +
             "<label>Subject <select id=\"castBuilderSubject\"></select></label> " +
+            "<span class=\"cast-builder-targets\"><button type=\"button\" class=\"action-btn\" id=\"castBuilderTargetsBtn\" aria-haspopup=\"true\" aria-expanded=\"false\">Targets: all included \u25be</button>" +
+            "<span id=\"castBuilderTargets\" class=\"cast-builder-targets-menu\" role=\"group\" aria-label=\"Evaluation targets\" hidden></span></span> " +
             "<span class=\"cast-builder-topics\"><button type=\"button\" class=\"action-btn\" id=\"castBuilderTopicsBtn\" aria-haspopup=\"true\" aria-expanded=\"false\">Explicit topics (optional): none selected \u25be</button>" +
             "<span id=\"castBuilderTopics\" class=\"cast-builder-topics-menu\" role=\"group\" aria-label=\"Explicit topics\" hidden></span></span> " +
             "<button type=\"button\" class=\"action-btn primary\" id=\"castBuilderRun\">Evaluate</button>" +
@@ -308,6 +311,108 @@
             }
         });
         topicMenu.addEventListener("change", function () { clearResults(); syncTopicBtn(); });
+        // Targets pull-down (2026-12-12, owner ruling): opened
+        // profiles plus three include groups — archetypes, samples,
+        // roster packs — nested in the menu so particular members
+        // can be unselected individually. Group headings are
+        // tri-state: full check only when every member is selected,
+        // indeterminate when some are, empty when none; toggling a
+        // heading selects all or clears all. Default: groups
+        // included, all members selected (the primary use case is
+        // running the subject against everything). The menu is a
+        // scrollable nested section, usable at Sex scale.
+        var targetMenu = panel.querySelector("#castBuilderTargets");
+        var targetBtn = panel.querySelector("#castBuilderTargetsBtn");
+        var GROUP_LABELS = { opened: "Opened profiles", archetype: "Include archetypes",
+                             sample: "Include samples", roster: "Include roster packs" };
+        var targetSelected = {};   // key -> bool; unseen keys default selected
+        var currentTargets = [];
+        function isTargetSelected(t) { return targetSelected[t.key] !== false; }
+        function selectedTargets() { return currentTargets.filter(isTargetSelected); }
+        function syncTargetBtn() {
+            var n = selectedTargets().length, m = currentTargets.length;
+            targetBtn.textContent = "Targets: " + (m && n === m ? "all included" : n + " of " + m + " included") + " \u25be";
+        }
+        function triState(cb, members) {
+            var n = members.filter(isTargetSelected).length;
+            cb.checked = members.length > 0 && n === members.length;
+            cb.indeterminate = n > 0 && n < members.length;
+        }
+        function targetRow(t, cls) {
+            var lab = document.createElement("label");
+            if (cls) lab.className = cls;
+            var cb = document.createElement("input");
+            cb.type = "checkbox"; cb.value = t.key; cb.checked = isTargetSelected(t);
+            cb.setAttribute("data-target-key", t.key);
+            cb.addEventListener("change", function () {
+                targetSelected[t.key] = cb.checked;
+                clearResults(); renderTargets();
+            });
+            var span = document.createElement("span");
+            span.textContent = t.name;
+            lab.appendChild(cb); lab.appendChild(span);
+            return lab;
+        }
+        function headingRow(label, members, cls) {
+            var lab = document.createElement("label");
+            lab.className = cls;
+            var cb = document.createElement("input");
+            cb.type = "checkbox";
+            triState(cb, members);
+            cb.setAttribute("data-target-heading", label);
+            cb.addEventListener("change", function () {
+                members.forEach(function (t) { targetSelected[t.key] = cb.checked; });
+                clearResults(); renderTargets();
+            });
+            var span = document.createElement("span");
+            span.textContent = label + " (" + members.filter(isTargetSelected).length + "/" + members.length + ")";
+            lab.appendChild(cb); lab.appendChild(span);
+            return lab;
+        }
+        function renderTargets() {
+            var scroll = targetMenu.scrollTop || 0;
+            targetMenu.innerHTML = "";
+            ["opened", "archetype", "sample", "roster"].forEach(function (group) {
+                var members = currentTargets.filter(function (t) { return t.group === group; });
+                if (!members.length) return;
+                targetMenu.appendChild(headingRow(GROUP_LABELS[group], members, "cast-builder-target-group"));
+                if (group === "roster") {
+                    var packs = {};
+                    members.forEach(function (t) {
+                        var pk = t.rosterKey || t.rosterName || "roster";
+                        (packs[pk] = packs[pk] || { name: t.rosterName || "Roster pack", members: [] }).members.push(t);
+                    });
+                    Object.keys(packs).sort().forEach(function (pk) {
+                        targetMenu.appendChild(headingRow(packs[pk].name, packs[pk].members, "cast-builder-target-pack"));
+                        packs[pk].members.forEach(function (t) {
+                            targetMenu.appendChild(targetRow(t, "cast-builder-target-pack-members"));
+                        });
+                    });
+                } else {
+                    members.forEach(function (t) {
+                        targetMenu.appendChild(targetRow(t, "cast-builder-target-members"));
+                    });
+                }
+            });
+            if (!currentTargets.length) {
+                var empty = document.createElement("span");
+                empty.textContent = "No targets available.";
+                targetMenu.appendChild(empty);
+            }
+            targetMenu.scrollTop = scroll;
+            syncTargetBtn();
+        }
+        targetBtn.addEventListener("click", function () {
+            var open = targetMenu.hidden;
+            targetMenu.hidden = !open;
+            targetBtn.setAttribute("aria-expanded", String(open));
+        });
+        document.addEventListener("pointerdown", function (ev) {
+            if (!targetMenu.hidden && !panel.querySelector(".cast-builder-targets").contains(ev.target)) {
+                targetMenu.hidden = true;
+                targetBtn.setAttribute("aria-expanded", "false");
+            }
+        });
         var list = panel.querySelector("#castBuilderResults");
         var criteria = panel.querySelector("#castBuilderCriteria");
         Object.keys(ROLES).forEach(function (r) {
@@ -336,12 +441,21 @@
                 var ids = b && b.veilAllowedTopicIds ? (b.veilAllowedTopicIds(p.id) || []) : null;
                 return p.id + ":" + (ids ? ids.slice().sort().join(",") : "unavailable");
             }).join("|");
+            var targets = b && b.targets ? b.targets().filter(function (t) {
+                    return t.sourceClass !== "derived-group";
+                })
+                : profiles.map(function (p) {
+                    return { key: "opened:" + p.id, id: p.id, name: p.name, group: "opened",
+                             uuid: p.uuid, sourceClass: p.sourceClass };
+                });
             var sig = JSON.stringify([subjectId || null,
                 profiles.map(function (p) { return [p.id, p.name, p.sourceClass]; }),
+                targets.map(function (t) { return [t.key, t.name, t.group, t.rosterKey || ""]; }),
                 topics.map(function (t) { return [t.id, t.label || t.id]; }), veilSig]);
             if (sig === lastScopeSig && subjSel.options && subjSel.options.length === profiles.length) {
-                return { bridge: b, profiles: profiles };
+                return { bridge: b, profiles: profiles, targets: currentTargets };
             }
+            currentTargets = targets;
             if (lastScopeSig !== null) clearResults();
             lastScopeSig = sig;
             subjSel.innerHTML = ""; topicMenu.innerHTML = "";
@@ -373,9 +487,10 @@
                 topicMenu.appendChild(lab);
             });
             syncTopicBtn();
+            renderTargets();
             criteria.textContent = "Role criteria: " + ROLES[roleSel.value].categories.join(", ") +
-                " evidence in authorized Veil scope. Coverage and canonical scores: canonical pair scores unavailable (no scoped aggregate); group metrics unavailable.";
-            return { bridge: b, profiles: profiles };
+                " evidence in authorized Veil scope. Targets default to opened profiles plus all archetypes, samples, and roster packs. Coverage and canonical scores: canonical pair scores unavailable (no scoped aggregate); group metrics unavailable.";
+            return { bridge: b, profiles: profiles, targets: currentTargets };
         }
         roleSel.addEventListener("change", clearResults);
         subjSel.addEventListener("change", function () {
@@ -402,21 +517,42 @@
             var veilAllowedById = {};
             veilAllowedById[subject.id] = b.veilAllowedTopicIds(subject.id);
             var subjectScope = new Set(veilAllowedById[subject.id] || []);
-            var candidates = profiles.filter(function (p) { return p.id !== subject.id; }).map(function (p) {
-                veilAllowedById[p.id] = b.veilAllowedTopicIds(p.id);
-                var candScope = new Set(veilAllowedById[p.id] || []);
-                var allowed = Array.from(subjectScope).filter(function (tid) {
-                    return candScope.has(tid) && (!explicit.length || explicit.indexOf(tid) >= 0);
+            var subjRatedSet = b.targetRatedTopicIds
+                ? new Set(b.targetRatedTopicIds("opened:" + subject.id)) : null;
+            var candidates = selectedTargets()
+                .filter(function (t) { return t.key !== "opened:" + subject.id; })
+                .map(function (t) {
+                    veilAllowedById[t.key] = b.targetVeilTopicIds
+                        ? b.targetVeilTopicIds(t.key)
+                        : b.veilAllowedTopicIds(t.id);
+                    var candScope = new Set(veilAllowedById[t.key] || []);
+                    var allowed = Array.from(subjectScope).filter(function (tid) {
+                        return candScope.has(tid) && (!explicit.length || explicit.indexOf(tid) >= 0);
+                    });
+                    if (!explicit.length && b.targetRatedTopicIds && subjRatedSet) {
+                        // Pair evidence exists only where both sides
+                        // hold ratings; computing the whole map per
+                        // target blocks at Sex scale (38 x 382).
+                        var candRated = new Set(b.targetRatedTopicIds(t.key));
+                        allowed = allowed.filter(function (tid) {
+                            return subjRatedSet.has(tid) && candRated.has(tid);
+                        });
+                    }
+                    return { id: t.key, uuid: t.uuid || null, name: t.name,
+                             group: t.group, rosterName: t.rosterName || null,
+                             sourceClass: t.sourceClass,
+                             pair: b.scopedPairTarget ? b.scopedPairTarget(subject.id, t.key, allowed)
+                                 : b.scopedPair ? b.scopedPair(subject.id, t.id, allowed) : null };
                 });
-                return { id: p.id, uuid: p.uuid, name: p.name, sourceClass: p.sourceClass,
-                         pair: b.scopedPair ? b.scopedPair(subject.id, p.id, allowed) : null };
-            });
             var out = evaluate({ role: roleSel.value, subject: subject, candidates: candidates,
                                  explicitTopicIds: explicit.length ? explicit : null,
                                  veilAllowedById: veilAllowedById, stanceSkin: b.stanceSkin() });
+            var GROUP_RESULT = { opened: "opened profile", archetype: "archetype",
+                                 sample: "sample", roster: "roster pack" };
             out.recommendations.forEach(function (r) {
                 var li = document.createElement("li");
-                li.textContent = r.name + " (" + r.sourceClass + ")" +
+                li.textContent = r.name + " (" + (GROUP_RESULT[r.group] || r.sourceClass) +
+                    (r.rosterName ? ": " + r.rosterName : "") + ")" +
                     (r.unsupported ? " — unsupported (derived/group)" :
                      !r.scopeAvailable ? " — scope unavailable" :
                      r.qualified ? (r.insufficientEvidence ? " — eligible suggestion, evidence insufficient" : " — qualified") :
@@ -427,7 +563,7 @@
                     r.rationale.join("; ");
                 list.appendChild(li);
             });
-            if (!out.recommendations.length) list.innerHTML = "<li>No candidates loaded; manual selection remains possible.</li>";
+            if (!out.recommendations.length) list.innerHTML = "<li>No targets selected; manual selection remains possible.</li>";
         });
     }
 
