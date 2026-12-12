@@ -58,7 +58,10 @@
     roleLead: { sex: "Dom", vanilla: "Facilitator" },
     roleLeadLower: { sex: "Dom", vanilla: "facilitator" },
     roleParticipantCap: { sex: "Sub", vanilla: "Participant" },
-    roleParticipant: { sex: "sub", vanilla: "participant" }
+    roleParticipant: { sex: "sub", vanilla: "participant" },
+    /* Sentinel activity-input placeholder example (Jason, 2026-12-12):
+       Sex keeps "e.g. Flogging"; vanilla skins "e.g. Warm-up". */
+    activityExample: { sex: "Flogging", vanilla: "Warm-up" }
   };
   /* The four skin-specific questionnaire importers, wherever they are
      offered: the test-result loader dialog, the profile tab's load
@@ -94,8 +97,8 @@
   }
 
   /* Apply one (from -> to) whole-word replacement list to an element's
-     text nodes (so <strong> etc. survive) plus its title, aria-label
-     and data-ui-tooltip. A pair whose row is marked exact swaps only
+     text nodes (so <strong> etc. survive) plus its title, aria-label,
+     data-ui-tooltip and placeholder. A pair whose row is marked exact swaps only
      when a whole text value equals the form exactly — needed where the
      vanilla form is a prefix of the Sexcapades form (Get-ratings
      summary: "Hot list" inside the full feed list), so the undo pass
@@ -116,7 +119,7 @@
       if (node.nodeType === 3) node.nodeValue = swap(node.nodeValue);
       else if (node.nodeType === 1) for (var i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i]);
     })(el);
-    ["title", "aria-label", "data-ui-tooltip"].forEach(function (attr) {
+    ["title", "aria-label", "data-ui-tooltip", "placeholder"].forEach(function (attr) {
       var v = el.getAttribute(attr);
       if (v !== null) el.setAttribute(attr, swap(v));
     });
