@@ -5965,8 +5965,16 @@ window.SX.sxInit(function initSceneSetterAi() {
         return !!(flags && flags[pid]);
       } catch (_) { return false; }
     }
+    var liveRaterOverride = null;
+    function liveOpenedHumanIds() {
+      var store = window.FlexcapadesStore;
+      var all = store && typeof store.getAllProfiles === "function" ? store.getAllProfiles() : null;
+      if (!all) return [];
+      return Object.keys(all).filter(function(id) { return id && !liveIsSample(id); });
+    }
     function liveRaterId() {
       var store = window.FlexcapadesStore;
+      if (liveRaterOverride && !liveIsSample(liveRaterOverride) && store && store.getProfile(liveRaterOverride)) return liveRaterOverride;
       var active = store && typeof store.getActiveProfileId === "function" ? store.getActiveProfileId() : null;
       if (active && !liveIsSample(active)) return active;
       var parts = negGuideParticipantIds().filter(function(id) { return id && !liveIsSample(id); });
@@ -5975,6 +5983,11 @@ window.SX.sxInit(function initSceneSetterAi() {
         var you = localStorage.getItem("sx_you_profile_id");
         if (you && !liveIsSample(you) && store && store.getProfile(you)) return you;
       } catch (_) {}
+      // An opened human profile records even when a sample/archetype
+      // tab is the active one — archetypes are material, never the
+      // recorder, and their being active must not silence the form.
+      var opened = liveOpenedHumanIds();
+      if (opened.length) return opened[0];
       return null;
     }
     function livePlanSteps() {
@@ -6104,6 +6117,13 @@ window.SX.sxInit(function initSceneSetterAi() {
         q.textContent = info.question;
         box.appendChild(q);
       }
+      if (!pid) {
+        var note = document.createElement("p");
+        note.className = "steward-live-norater";
+        note.style.cssText = "font-size:12px;color:#fbbf24;margin:2px 0 6px 0";
+        note.textContent = "Not recording — load your profile above to answer this question.";
+        box.appendChild(note);
+      }
       var keys = info.poles.map(function(p) { return p.key; });
       var giveReceive = keys.indexOf("give") >= 0 && keys.indexOf("receive") >= 0;
       var flank = null;
@@ -6117,26 +6137,36 @@ window.SX.sxInit(function initSceneSetterAi() {
             ? [{ key: "give", label: "Give" }, { key: "receive", label: "Receive" }]
             : info.poles;
         if (!rows.length) rows = [{ key: "line", label: info.label }];
+        if (rows.length === 1 && rows[0].key === "line" && info.lineEnds) {
+          rows = [{ key: "line", label: info.lineEnds[0] + " ↔ " + info.lineEnds[1] }];
+        }
         rows.forEach(function(pole) {
+          // Placard slider form (xs-fine-row): circular thumb disc
+          // for advocacy/give, ring for receptivity/receive, thumb
+          // projected on the track — the same sliders as elsewhere.
           var row = document.createElement("label");
-          row.style.cssText = "display:flex;gap:8px;align-items:center;font-size:12px;color:#cbd5e1;margin:4px 0";
+          row.className = "xs-fine-row";
+          var dir = flank || (pole.key === "receive" ? "receive" : "give");
+          row.setAttribute("data-dir", dir);
+          row.style.cssText = "grid-template-columns:150px 1fr 64px;color:#cbd5e1" + (pid ? "" : ";opacity:.55");
           var name = document.createElement("span");
-          name.style.cssText = "flex:0 0 34%";
+          name.style.cssText = "font-size:12px;color:#cbd5e1";
           name.textContent = pole.label;
           var input = document.createElement("input");
           input.type = "range"; input.min = "-100"; input.max = "100"; input.step = "5";
-          input.style.cssText = "flex:1";
           input.setAttribute("data-live-slider", tid + "|" + (flank || "flat") + "|" + pole.key);
           input.setAttribute("aria-label", info.label + " — " + pole.label);
           var cur = livePoleValue(rec, flank, pole.key);
           input.value = String(cur === null ? 0 : cur);
           input.disabled = !pid;
-          var val = document.createElement("span");
-          val.style.cssText = "flex:0 0 44px;text-align:right";
-          val.textContent = cur === null ? "—" : String(Math.round(cur));
+          if (!pid) input.title = "Load your profile to record responses";
+          var val = document.createElement("output");
+          val.style.cssText = "color:#e2e8f0" + (cur === null ? ";font-size:11px;font-weight:400;color:#94a3b8" : "");
+          val.textContent = cur === null ? "not rated" : String(Math.round(cur));
           input.addEventListener("input", function() {
             var v = parseInt(input.value, 10) || 0;
             val.textContent = String(v);
+            val.style.cssText = "color:#e2e8f0";
             liveWriteRating(pid, tid, flank, pole.key, v, info.single);
           });
           row.appendChild(name); row.appendChild(input); row.appendChild(val);
@@ -6250,6 +6280,44 @@ window.SX.sxInit(function initSceneSetterAi() {
         + (topicCount ? ", " + topicCount + " questions to answer as they come up." : ".")
         + (live.pid ? " Recording as " + (raterName || "you") + "; answers save as you move them."
                     : " Load your profile to record responses.");
+      if (!live.pid) {
+        // Sliders must never look silently dead: say plainly at the
+        // form why they are off, with one-tap load/select.
+        var picker = document.createElement("div");
+        picker.className = "steward-live-norater";
+        picker.style.cssText = "border:1px solid #92400e;border-radius:8px;padding:10px;margin:8px 0;background:rgba(251,191,36,0.08);color:#fde68a;font-size:13px";
+        var opened = liveOpenedHumanIds();
+        var msg = document.createElement("p");
+        msg.style.cssText = "margin:0 0 8px 0";
+        msg.textContent = opened.length
+          ? "These sliders are off because no recording profile is selected. Record as:"
+          : "These sliders are off because no profile is loaded. Load your profile to record responses:";
+        picker.appendChild(msg);
+        opened.forEach(function(id) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "action-btn";
+          b.setAttribute("data-live-rater", id);
+          b.style.cssText = "padding:4px 12px;font-size:13px;margin:0 6px 6px 0;outline:2px solid #38bdf8";
+          b.textContent = "Record as " + ((store && store.getProfileName(id)) || "profile");
+          b.addEventListener("click", function() {
+            liveRaterOverride = id;
+            if (store && typeof store.setActiveProfileId === "function") store.setActiveProfileId(id);
+            renderLiveListening(false);
+          });
+          picker.appendChild(b);
+        });
+        var load = document.createElement("button");
+        load.type = "button"; load.className = "action-btn";
+        load.setAttribute("data-live-rater", "load");
+        load.style.cssText = "padding:4px 12px;font-size:13px;margin:0 6px 6px 0";
+        load.textContent = "Load your profile";
+        load.addEventListener("click", function() {
+          var add = document.querySelector("[data-add-profile]");
+          if (add) add.click();
+        });
+        picker.appendChild(load);
+        wrap.appendChild(picker);
+      }
       plan.steps.forEach(function(st, si) {
         var sec = document.createElement("section");
         sec.setAttribute("data-live-step", String(si));

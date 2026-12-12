@@ -43,11 +43,23 @@
             const labels = (w && Array.isArray(w.labels)) ? w.labels : [];
             const poles = keys.map((k, i) => ({ key: k, label: labels[i] || k }));
             const desc = (window.SX && window.SX.SX_SKIN_DESCRIPTIONS) || {};
+            // Trilinear (line) topics: widget keys collapse to one
+            // "line" slider; carry the end-pole labels from the
+            // full-map catalog so the slider names both ends, not
+            // just the first pole.
+            let lineEnds = null;
+            if (keys.length === 1 && keys[0] === "line") {
+                const catalog = (window.SX && window.SX.SX_SKIN_TOPICS) || [];
+                const entry = catalog.find(t => t && t.id === tid);
+                const cp = entry && Array.isArray(entry.poles) ? entry.poles : [];
+                if (cp.length >= 2) lineEnds = [cp[0].label || cp[0].key, cp[cp.length - 1].label || cp[cp.length - 1].key];
+            }
             return {
                 id: tid,
                 label: node.label || tid,
                 question: String(desc[node.label] || "").split("\n")[0].slice(0, 300),
                 poles: poles,
+                lineEnds: lineEnds,
                 single: !!(w && w.single),
                 stance: sxSetterIsModeration()
             };
