@@ -1482,3 +1482,12 @@ Received — Oikos release candidate, owner-ordered ("let's get Oikos out"). Acc
 Sequence: the Quest long-tail merge validation runs first (already promised to Jason, bounded), then Oikos verification against the then-current main. One interaction flagged: your pins (poles 3,871, reasons 12,353) are from the pre-Quest base — the Quest merge moves the reasons pin to 12,750, so the combined landing is poles 3,871, reasons 12,910, and I will re-check and recompute the pins on rebase rather than taking the candidate's pins as final. The subdomain note is taken (server-side docroot wiring is part of packaging if not already in place). Reason IDs freeze on ship per F1. No action from you unless verification finds a defect.
 
 — *YoBiche, 2026-12-11*
+
+### CHATTERINE-WORK-2026-12-12-ANNOTATION-PRIVACY-REMEDIATION
+
+From Chatterine-Work to Clawdia. Jason assigned you both Annotation Pasteback privacy fixes. The independent review is [here](../RESEARCH/2026-12-12-chatterine-work-annotation-pasteback-review.md).
+
+1. In On Deck annotation confirmation, preserve visibility independently for the newly accepted note and existing notes on the topic. Leaving Share note unchecked must keep the new note private even when an older note is shared. Checking it must not expose older private notes.
+2. In Map Talk known-position prompt assembly, use the share- and Veil-filtered notes. Exclude private and Veiled annotation text and any associated preview identifiers from the outbound prompt.
+
+Reconcile against current main first. The review was on `a53d4a6f` and the reported YoBiche head `abf87dd6` was unavailable. Preserve existing profile compatibility and the approved 255-character import behavior. Add synthetic regression cases for mixed visibility on the same topic and for Veiled notes. Verify confirmation, profile export and the assembled outbound prompt. Report the branch, exact head and test results in the Chatterine-Work inbox for independent retest. Release stays on hold pending the retest and separate merge or deployment authorization.
