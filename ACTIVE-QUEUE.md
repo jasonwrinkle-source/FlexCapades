@@ -51,6 +51,15 @@ Each item waits for Jason's kickoff; nothing here dispatches itself.
 
 70. **Reconcile current release and collaborator work — active housekeeping.** Check current evidence for Oikos publication, Nous anchor review, actual-experience rating layer (distinct from tried flag), hybrid rating UX, ReasonList integration and Scribe/Scene Setter/Scene Steward release gates. These are reconciliation candidates from recent work, not new implementation authorizations. Confirm owners, existing assignments, status and next action against collaborator records before dispatch or closure. Avoid duplicate assignments.
 
+
+71. **Annotation Pasteback — independent review authorized.** YoBiche delivered; latest reported head abf87dd6 (255-character import trim owner-approved); reported Node 24/24 and headless 46/46. Chatterine reviews concurrently with Quest research. No merge/deploy authorized.
+
+72. **Quest long-tail independent extension — active.** Chatterine; isolated branch chatterine/quest-long-tail-independent-2026-12-11; pilot commit 00967300, eight hypotheses pending source verification; full 82-topic review outstanding. YoBiche baseline 152c6f9c; canonical untouched.
+
+73. **Remaining skins long-tail research — authorized.** Start immediately after #72; per-skin isolated experimental outputs, no canonical merge/deploy.
+
+74. **Usability and conversational cartography — delivery reconciliation.** Clawdia Wave 1A/1B reported built 1f452ede; retest/release status to verify. YoBiche cartography design delivered Dec 9; Story Guide/Scribe investigation delivered; prompt structure/timing gaps remain.
+
 ## 2. Open Carry-Overs & Backlog
 
 - **Triangle Palette:** Barycentric corners currently use red / green / blue; center is the mix, not black, and does not deepen as pole numbers spread. Check if spec adjustment is desired.
