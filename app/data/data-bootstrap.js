@@ -376,12 +376,30 @@ var __sxPackBase = (function() {
 })();
 var __sxPackPromises = {};
 var __sxPackLoadedFlags = {};
+/* Build-stamped pack URLs (2026-12-12): every other app asset is
+   requested as ?v=<build> and served immutable, while packs rode
+   unstamped URLs with must-revalidate — so after a deploy the packs
+   were always the newest files on the page, free to pair with a
+   cached older bootstrap that lacks helpers the fresh pack
+   references (owner's dead Prompt button, build 2026-12-11_2043:
+   ReferenceError inside the scribe pack, zero UI feedback).
+   Stamping pack URLs with the document's build makes each pack
+   build-addressed like the rest: the service worker's cache-first
+   exact-URL match and the immutable HTTP cache then preserve
+   version coherence instead of defeating it. */
+var __sxPackBuild = (function() {
+    try {
+        var m = document.querySelector('meta[name="sexcapades-build"]');
+        var v = m && m.getAttribute("content");
+        return (v && /^[A-Za-z0-9._-]+$/.test(v)) ? v : "";
+    } catch (e) { return ""; }
+})();
 function __sxLoadPackFile(name, file) {
     if (__sxPackPromises[name]) return __sxPackPromises[name];
     __sxPackPromises[name] = new Promise(function(resolve, reject) {
         try {
             var el = document.createElement("script");
-            el.src = __sxPackBase + file;
+            el.src = __sxPackBase + file + (__sxPackBuild ? "?v=" + __sxPackBuild : "");
             el.onload = function() {
                 __sxPackLoadedFlags[name] = true;
                 try { window.dispatchEvent(new CustomEvent("sx-pack-loaded", { detail: { name: name } })); }
@@ -5053,6 +5071,7 @@ var sxProfileTimes = mt;
         // accessor — without it, a privacy check reads undefined.
         window.SX.sxIsNoteShared = sxIsNoteShared;
         window.SX.sxSetNoteShared = sxSetNoteShared;
+        window.SX.sxNoteStrings = sxNoteStrings;
         window.SX.sxSharedNoteStrings = sxSharedNoteStrings;
         window.SX.sxPrivateNoteStrings = sxPrivateNoteStrings;
         window.SX.sxNoteSharedState = sxNoteSharedState;
@@ -41053,6 +41072,14 @@ var sxExpandHold = null;
                     return;
                 }
             }
+            // Fail loud (2026-12-12): a compose throw — e.g. a fresh
+            // scribe pack running against a cached older bootstrap
+            // that lacks a helper the pack references — used to
+            // escape this async handler as an unhandled rejection:
+            // the click showed nothing at all, and Generate then
+            // said to generate a prompt first. Catch it and name
+            // the reload path in the availability line.
+            try {
             // Zero profiles (owner ruling 2026-12-09): Generate
             // builds a talk about the map itself, from the dialog's
             // own controls — no picker, no extra interface. The
@@ -41174,6 +41201,10 @@ var sxExpandHold = null;
                     try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { window.SX.sxErrLog("05-compatibility:583", _); }
                 }
             }("porn", sxScribeIsDiscussion() ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok"));
+            } catch (err) {
+                try { window.SX.sxErrLog("scribe-prompt-click", err); } catch (_) {}
+                if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "The prompt could not be generated — this page may be running mixed app files after an update. Reload the page, then click Prompt again.";
+            }
         }), e.byId("scribeExplicitness") && e.byId("scribeExplicitness").addEventListener("input", t => { const n = Math.min(5, Math.max(1, Number(t.currentTarget.value) || 4)), i = e.byId("scribeExplicitnessLabel"), lv = window.SX.SX_SCRIBE && window.SX.SX_SCRIBE.explicitness && window.SX.SX_SCRIBE.explicitness.levels ? window.SX.SX_SCRIBE.explicitness.levels : [ "Tame", "Suggestive", "Explicit", "Uninhibited", "Extreme" ]; i && (i.textContent = `${n} · ${lv[n - 1] || ""}`); }), e.byId("scribePageCount") && e.byId("scribePageCount").addEventListener("input", e => e.currentTarget.setCustomValidity("")),
         document.querySelectorAll('input[name="scribeOperation"]').forEach(r => {
             r.addEventListener("change", () => {

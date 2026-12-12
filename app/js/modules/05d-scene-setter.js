@@ -1055,8 +1055,8 @@
                     // only the explicitly shared strings are
                     // collected; private strings on the same topic
                     // are skipped and counted, never joined in.
-                    const sharedStrings = sxSharedNoteStrings(pid, tid);
-                    const privateStrings = sxPrivateNoteStrings(pid, tid);
+                    const sharedStrings = sxNoteStringsFailSafe("sxSharedNoteStrings", pid, tid);
+                    const privateStrings = sxNoteStringsFailSafe("sxPrivateNoteStrings", pid, tid);
                     if (privateStrings.length) privateSkipped++;
                     const text = sharedStrings.join(" ").trim();
                     if (!text) return;

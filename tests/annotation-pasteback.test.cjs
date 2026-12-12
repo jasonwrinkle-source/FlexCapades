@@ -278,6 +278,18 @@ const INGEST_SRC = readFileSync("app/js/modules/06c1-profile-ingest.js", "utf8")
     for (const name of ["sxNoteStrings", "sxSharedNoteStrings", "sxPrivateNoteStrings", "sxNoteSharedState", "sxIsNoteShared", "sxMirrorNoteShared", "sxWriteNoteSharedList", "sxSetNoteShared"]) {
         vm.runInContext(extractFunction(STATE_SRC, name), ictx);
     }
+    // Version-mix fail-safe (2026-12-12): ingest resolves the note
+    // helpers through window.SX via the pack-local guard in 06c1.
+    for (const name of ["sxNoteStringsFailSafe", "sxWarnMixedAppFiles"]) {
+        vm.runInContext(extractFunction(INGEST_SRC, name), ictx);
+    }
+    ictx.window = {
+        SX: {
+            sxNoteStrings: ictx.sxNoteStrings,
+            sxSharedNoteStrings: ictx.sxSharedNoteStrings,
+            sxPrivateNoteStrings: ictx.sxPrivateNoteStrings,
+        },
+    };
     vm.runInContext(extractFunction(INGEST_SRC, "ingestProfileSections"), ictx);
     const ingest = ictx.ingestProfileSections;
     const dropped = [];

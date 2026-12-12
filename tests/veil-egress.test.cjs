@@ -183,7 +183,12 @@ const ctx = vm.createContext({
 });
 
 const stateSrc = readFileSync("app/js/modules/02j-profile-state.js", "utf8");
+// Version-mix fail-safe (2026-12-12): 06c0 resolves the note
+// helpers through window.SX via the pack-local guard in 06c1.
+const ingestSrc = readFileSync("app/js/modules/06c1-profile-ingest.js", "utf8");
 vm.runInContext([
+    extractFunction(ingestSrc, "sxNoteStringsFailSafe"),
+    extractFunction(ingestSrc, "sxWarnMixedAppFiles"),
     extractFunction(stateSrc, "sxNoteStrings"),
     extractFunction(stateSrc, "sxSharedNoteStrings"),
     extractFunction(stateSrc, "sxPrivateNoteStrings"),
@@ -209,6 +214,11 @@ vm.runInContext([
     extractFunction(scribeSrc, "sxSingleProfileData"),
     extractFunction(aboutSrc, "sxBuildAnonymousSurveyPayload")
 ].join("\n\n"), ctx);
+ctx.window.SX = {
+    sxNoteStrings: ctx.sxNoteStrings,
+    sxSharedNoteStrings: ctx.sxSharedNoteStrings,
+    sxPrivateNoteStrings: ctx.sxPrivateNoteStrings
+};
 
 // 1. Sexcapades signed Veil scoring & sxRatedNodeSet
 const ratedSet = ctx.sxRatedNodeSet(pid);

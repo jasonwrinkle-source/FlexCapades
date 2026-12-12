@@ -440,6 +440,7 @@
         // accessor — without it, a privacy check reads undefined.
         window.SX.sxIsNoteShared = sxIsNoteShared;
         window.SX.sxSetNoteShared = sxSetNoteShared;
+        window.SX.sxNoteStrings = sxNoteStrings;
         window.SX.sxSharedNoteStrings = sxSharedNoteStrings;
         window.SX.sxPrivateNoteStrings = sxPrivateNoteStrings;
         window.SX.sxNoteSharedState = sxNoteSharedState;

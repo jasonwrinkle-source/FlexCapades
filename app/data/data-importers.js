@@ -1122,6 +1122,39 @@ var FetLifeImporter = (() => {
         // a best-guess label is needed for a dropped entry from that
         // file, the file's own label wins over the slug-tail guess -
         // the sender's meanings, not a reconstruction from the key.
+        // Version-mix fail-safe (2026-12-12, same guard as the
+        // scribe pack's 05b2): the per-string note helpers live in
+        // the bootstrap (02j) and are exported on window.SX. This
+        // pack revalidates at an unstamped URL, so after a deploy
+        // it can be newer than a cached bootstrap that predates
+        // the helpers — a bare reference then throws inside
+        // with(scope). Resolve through window.SX; a missing
+        // helper fails closed (no strings read as shared) and
+        // warns visibly with a reload path.
+        function sxNoteStringsFailSafe(name, pid, tid) {
+            const sx = (typeof window !== "undefined" && window.SX) ? window.SX : null;
+            const fn = (sx && typeof sx[name] === "function") ? sx[name] : null;
+            if (fn) return fn(pid, tid);
+            sxWarnMixedAppFiles();
+            return [];
+        }
+        function sxWarnMixedAppFiles() {
+            try {
+                if (document.getElementById("sxMixedFilesNotice")) return;
+                const bar = document.createElement("div");
+                bar.id = "sxMixedFilesNotice";
+                bar.setAttribute("role", "alert");
+                bar.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:2147483647;max-width:min(92vw,560px);background:#2b1608;color:#ffe9d6;border:1px solid #b96a2c;border-radius:10px;padding:12px 14px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)";
+                bar.textContent = "This page is running mixed app files after an update, so some features are limited. Reload to finish updating. ";
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = "Reload now";
+                btn.style.cssText = "margin-left:8px;padding:4px 10px;border-radius:6px;border:1px solid #b96a2c;background:#b96a2c;color:#fff;cursor:pointer;font:inherit";
+                btn.addEventListener("click", () => location.reload());
+                bar.appendChild(btn);
+                (document.body || document.documentElement).appendChild(bar);
+            } catch (_) { /* the warning must never break the feature */ }
+        }
 var importTopicNames = null;
         function importDroppedGuess(key) {
             if (importTopicNames) {
@@ -2154,8 +2187,8 @@ var importTopicNames = null;
                     shared: payloadShared === true || (Array.isArray(payloadShared) && (payloadShared.includes(v) || payloadShared.includes(v.slice(0, 255))))
                 }));
                 const filtered = pairs.map(p => p.text);
-                const existing = mergeNotes ? sxNoteStrings(c, id) : [];
-                const existingShared = mergeNotes ? sxSharedNoteStrings(c, id) : [];
+                const existing = mergeNotes ? sxNoteStringsFailSafe("sxNoteStrings", c, id) : [];
+                const existingShared = mergeNotes ? sxNoteStringsFailSafe("sxSharedNoteStrings", c, id) : [];
                 const merged = [ ...new Set(existing.concat(filtered)) ];
                 const capped = merged.slice(0, 16);
                 // R1 STRICT, caps ruled 2026-11-05: notes are trimmed /
@@ -3247,7 +3280,7 @@ yx = Object.freeze({
                         const pid = e;
                         const idk = k => ("undefined" != typeof Vw && Vw[k]) ? Vw[k] : k;
                         const veilAllowed = "function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(pid, t) : t;
-                        const a = id => !veilAllowed || veilAllowed.has(idk(id)), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => hu.has(e) ? hu.get(e) : cu.length + s.get(e), c = e => Number.isFinite(Number(e)) ? Math.round(Number(e)) : null, d = Object.entries(vt[e] || {}).filter(([e, t]) => !isCatId(e) && a(e) && t && Number.isInteger(l(e)) && (Number.isFinite(Number(t.give)) || Number.isFinite(Number(t.receive)))).map(([e, t]) => [ l(e), c(t.give), c(t.receive) ]), u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.keys(tt[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => [ l(e), sxSharedNoteStrings(pid, e).join(" ") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
+                        const a = id => !veilAllowed || veilAllowed.has(idk(id)), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => hu.has(e) ? hu.get(e) : cu.length + s.get(e), c = e => Number.isFinite(Number(e)) ? Math.round(Number(e)) : null, d = Object.entries(vt[e] || {}).filter(([e, t]) => !isCatId(e) && a(e) && t && Number.isInteger(l(e)) && (Number.isFinite(Number(t.give)) || Number.isFinite(Number(t.receive)))).map(([e, t]) => [ l(e), c(t.give), c(t.receive) ]), u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.keys(tt[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => [ l(e), sxNoteStringsFailSafe("sxSharedNoteStrings", pid, e).join(" ") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
                             a: "capades",
                             v: 7,
                             n: n ? wt[e] || "Profile" : "Shared profile",

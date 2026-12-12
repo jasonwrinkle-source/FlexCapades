@@ -44,12 +44,30 @@ var __sxPackBase = (function() {
 })();
 var __sxPackPromises = {};
 var __sxPackLoadedFlags = {};
+/* Build-stamped pack URLs (2026-12-12): every other app asset is
+   requested as ?v=<build> and served immutable, while packs rode
+   unstamped URLs with must-revalidate — so after a deploy the packs
+   were always the newest files on the page, free to pair with a
+   cached older bootstrap that lacks helpers the fresh pack
+   references (owner's dead Prompt button, build 2026-12-11_2043:
+   ReferenceError inside the scribe pack, zero UI feedback).
+   Stamping pack URLs with the document's build makes each pack
+   build-addressed like the rest: the service worker's cache-first
+   exact-URL match and the immutable HTTP cache then preserve
+   version coherence instead of defeating it. */
+var __sxPackBuild = (function() {
+    try {
+        var m = document.querySelector('meta[name="sexcapades-build"]');
+        var v = m && m.getAttribute("content");
+        return (v && /^[A-Za-z0-9._-]+$/.test(v)) ? v : "";
+    } catch (e) { return ""; }
+})();
 function __sxLoadPackFile(name, file) {
     if (__sxPackPromises[name]) return __sxPackPromises[name];
     __sxPackPromises[name] = new Promise(function(resolve, reject) {
         try {
             var el = document.createElement("script");
-            el.src = __sxPackBase + file;
+            el.src = __sxPackBase + file + (__sxPackBuild ? "?v=" + __sxPackBuild : "");
             el.onload = function() {
                 __sxPackLoadedFlags[name] = true;
                 try { window.dispatchEvent(new CustomEvent("sx-pack-loaded", { detail: { name: name } })); }

@@ -66,6 +66,13 @@ setterCtx.tt = setterCtx.sxProfileNotes;
 vm.createContext(setterCtx);
 const stateSrc = readFileSync("app/js/modules/02j-profile-state.js", "utf8");
 ["sxNoteStrings", "sxSharedNoteStrings", "sxPrivateNoteStrings"].forEach(fn => vm.runInContext(extractFunction(stateSrc, fn), setterCtx));
+// Version-mix fail-safe (2026-12-12): 05d resolves the note helpers
+// through window.SX via the pack-local guard defined in 05b2.
+const scribePromptsSrc = readFileSync("app/js/modules/05b2-scribe-prompts.js", "utf8");
+["sxNoteStringsFailSafe", "sxWarnMixedAppFiles"].forEach(fn => vm.runInContext(extractFunction(scribePromptsSrc, fn), setterCtx));
+setterCtx.window.SX.sxNoteStrings = setterCtx.sxNoteStrings;
+setterCtx.window.SX.sxSharedNoteStrings = setterCtx.sxSharedNoteStrings;
+setterCtx.window.SX.sxPrivateNoteStrings = setterCtx.sxPrivateNoteStrings;
 [
     "sxStewardCountSteps",
     "sxStewardCollectSharedNotes",

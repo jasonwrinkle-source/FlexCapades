@@ -54,6 +54,19 @@ function makeCtx(extra) {
     }, extra || {});
     vm.createContext(ctx);
     for (const name of HELPERS) vm.runInContext(extractFunction(STATE_SRC, name), ctx);
+    // Version-mix fail-safe (2026-12-12): pack code resolves the
+    // note helpers through window.SX via the pack-local guard.
+    const INGEST_GUARD_SRC = readFileSync("app/js/modules/06c1-profile-ingest.js", "utf8");
+    for (const name of ["sxNoteStringsFailSafe", "sxWarnMixedAppFiles"]) {
+        vm.runInContext(extractFunction(INGEST_GUARD_SRC, name), ctx);
+    }
+    ctx.window = {
+        SX: {
+            sxNoteStrings: ctx.sxNoteStrings,
+            sxSharedNoteStrings: ctx.sxSharedNoteStrings,
+            sxPrivateNoteStrings: ctx.sxPrivateNoteStrings,
+        },
+    };
     return ctx;
 }
 
@@ -233,7 +246,7 @@ function makeCtx(extra) {
     assert.match(shareSrc, /const shared = sxSharedNoteStrings\(e, storedKey\)/);
     assert.match(shareSrc, /notes: includePrivate \? c : sharedNotes/);
     const syncSrc = readFileSync("app/js/modules/06c0-sync-card.js", "utf8");
-    assert.match(syncSrc, /sxSharedNoteStrings\(pid, e\)\.join\(" "\)/);
+    assert.match(syncSrc, /sxNoteStringsFailSafe\("sxSharedNoteStrings", pid, e\)\.join\(" "\)/);
     const ondeckSrc = readFileSync("app/js/modules/03d4-outline-ondeck.js", "utf8");
     assert.match(ondeckSrc, /sxWritePendingAnnotation\(profileId, topicId, stored, share\.checked\)/);
     assert.doesNotMatch(ondeckSrc, /sxSetNoteShared\(profileId, topicId, true\)/);

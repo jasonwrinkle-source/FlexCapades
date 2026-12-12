@@ -805,6 +805,14 @@
                     return;
                 }
             }
+            // Fail loud (2026-12-12): a compose throw — e.g. a fresh
+            // scribe pack running against a cached older bootstrap
+            // that lacks a helper the pack references — used to
+            // escape this async handler as an unhandled rejection:
+            // the click showed nothing at all, and Generate then
+            // said to generate a prompt first. Catch it and name
+            // the reload path in the availability line.
+            try {
             // Zero profiles (owner ruling 2026-12-09): Generate
             // builds a talk about the map itself, from the dialog's
             // own controls — no picker, no extra interface. The
@@ -926,6 +934,10 @@
                     try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { window.SX.sxErrLog("05-compatibility:583", _); }
                 }
             }("porn", sxScribeIsDiscussion() ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok"));
+            } catch (err) {
+                try { window.SX.sxErrLog("scribe-prompt-click", err); } catch (_) {}
+                if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "The prompt could not be generated — this page may be running mixed app files after an update. Reload the page, then click Prompt again.";
+            }
         }), e.byId("scribeExplicitness") && e.byId("scribeExplicitness").addEventListener("input", t => { const n = Math.min(5, Math.max(1, Number(t.currentTarget.value) || 4)), i = e.byId("scribeExplicitnessLabel"), lv = window.SX.SX_SCRIBE && window.SX.SX_SCRIBE.explicitness && window.SX.SX_SCRIBE.explicitness.levels ? window.SX.SX_SCRIBE.explicitness.levels : [ "Tame", "Suggestive", "Explicit", "Uninhibited", "Extreme" ]; i && (i.textContent = `${n} · ${lv[n - 1] || ""}`); }), e.byId("scribePageCount") && e.byId("scribePageCount").addEventListener("input", e => e.currentTarget.setCustomValidity("")),
         document.querySelectorAll('input[name="scribeOperation"]').forEach(r => {
             r.addEventListener("change", () => {

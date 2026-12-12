@@ -27,6 +27,11 @@ function extractFunction(src, name) {
 const context=vm.createContext({window:{SX:{}},sxAliasProfileOneText:x=>x,sxCastNameText:x=>x,tt:{},sxNoteShared:{}});
 const stateSrc=readFileSync('app/js/modules/02j-profile-state.js','utf8');
 ['sxNoteStrings','sxSharedNoteStrings','sxPrivateNoteStrings'].forEach(fn=>vm.runInContext(extractFunction(stateSrc,fn),context));
+// Version-mix fail-safe (2026-12-12): pack code resolves the note
+// helpers through window.SX, as the bootstrap exports them.
+context.window.SX.sxNoteStrings=context.sxNoteStrings;
+context.window.SX.sxSharedNoteStrings=context.sxSharedNoteStrings;
+context.window.SX.sxPrivateNoteStrings=context.sxPrivateNoteStrings;
 vm.runInContext(src,context);
 const item=(id,score,primaryOp)=>({id,label:id,score,primaryOp});
 const a=item('a',90,'cross'), b=item('b',80,'straight'), c=item('c',70,'minus'), d=item('d',60,'minus'), f={...item('f',99,'cross'),fantasyOnly:true};

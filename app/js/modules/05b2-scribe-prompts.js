@@ -618,6 +618,41 @@
             });
             return ` [RESEARCH CONTEXT — not a participant's testimony: ${parts.join(" | ")}]`;
         }
+        // Version-mix fail-safe (2026-12-12): the per-string note
+        // helpers live in the bootstrap (02j) and are exported on
+        // window.SX. This pack is fetched at an unstamped URL and
+        // revalidates, so after a deploy it can be newer than a
+        // cached bootstrap that predates the helpers — a bare
+        // reference then throws ReferenceError inside with(scope)
+        // and the Prompt click dies with zero feedback (owner hit
+        // exactly this on build 2026-12-11_2043). Resolve through
+        // window.SX with a typeof guard (the 05b3/05b4 pattern);
+        // a missing helper fails closed — no note text quoted,
+        // never a leak — and warns visibly with a reload path.
+        function sxNoteStringsFailSafe(name, pid, tid) {
+            const sx = (typeof window !== "undefined" && window.SX) ? window.SX : null;
+            const fn = (sx && typeof sx[name] === "function") ? sx[name] : null;
+            if (fn) return fn(pid, tid);
+            sxWarnMixedAppFiles();
+            return [];
+        }
+        function sxWarnMixedAppFiles() {
+            try {
+                if (document.getElementById("sxMixedFilesNotice")) return;
+                const bar = document.createElement("div");
+                bar.id = "sxMixedFilesNotice";
+                bar.setAttribute("role", "alert");
+                bar.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:2147483647;max-width:min(92vw,560px);background:#2b1608;color:#ffe9d6;border:1px solid #b96a2c;border-radius:10px;padding:12px 14px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)";
+                bar.textContent = "This page is running mixed app files after an update, so some features are limited. Reload to finish updating. ";
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = "Reload now";
+                btn.style.cssText = "margin-left:8px;padding:4px 10px;border-radius:6px;border:1px solid #b96a2c;background:#b96a2c;color:#fff;cursor:pointer;font:inherit";
+                btn.addEventListener("click", () => location.reload());
+                bar.appendChild(btn);
+                (document.body || document.documentElement).appendChild(bar);
+            } catch (_) { /* the warning must never break the feature */ }
+        }
         // Personal notes in Scribe/Setter prompts (2026-11-30, Gap 1):
         // a participant's own written reason for a topic, quoted
         // verbatim and attributed, alongside the archetype research.
@@ -632,14 +667,14 @@
         // byte-identical to today's output and nothing is invented.
         function sxPrivateEncounterNotes(profileId, topicIds) {
             return (topicIds || []).flatMap(id => {
-                const text = sxPrivateNoteStrings(profileId, id).join(" ").trim();
+                const text = sxNoteStringsFailSafe("sxPrivateNoteStrings", profileId, id).join(" ").trim();
                 return text ? [{topicId:id, text}] : [];
             });
         }
         function sxPersonalNoteText(topicId, profileIds) {
             const parts = [];
             (profileIds || []).forEach(pid => {
-                const text = sxSharedNoteStrings(pid, topicId).join(" ").trim();
+                const text = sxNoteStringsFailSafe("sxSharedNoteStrings", pid, topicId).join(" ").trim();
                 if (!text) return;
                 const name = (typeof sxCastNameText === "function") ? sxCastNameText(pid) : "Participant";
                 parts.push(`[IN THEIR OWN WORDS — ${name}: "${text}"]`);
