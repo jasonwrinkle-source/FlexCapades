@@ -1,0 +1,428 @@
+{
+  "skin": "fastcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "d255b5b21835b6f4b9a493ca57d3fe4faffece5bf3f2183075017087e85d328c",
+    "topics": 33
+  },
+  "reviewedTopicCount": 33,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xfa0001",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish physiological, devotional, contemplative and protest aims.",
+      "category": "Purpose & meaning",
+      "topic": "Primary purpose",
+      "baselineBlocks": {
+        "metabolic-longevity-repair": 3,
+        "sacred-devotion-obedience": 3,
+        "mental-clarity-detachment": 3,
+        "moral-protest-solidarity": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0002",
+      "decision": "no-add",
+      "note": "Existing blocks already distinguish transformation through religious practices and secular maintenance.",
+      "category": "Purpose & meaning",
+      "topic": "Spiritual asceticism vs. clinical hygiene",
+      "baselineBlocks": {
+        "contemplative-soul-shaping": 3,
+        "secular-biological-maintenance": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0003",
+      "decision": "no-add",
+      "note": "Commanded obedience and freely chosen discipline are already distinct.",
+      "category": "Purpose & meaning",
+      "topic": "Duty vs. chosen discipline",
+      "baselineBlocks": {
+        "commanded-observance": 3,
+        "chosen-discipline": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0004",
+      "decision": "no-add",
+      "note": "Convenient rules and reasons to separate weight goals are already present.",
+      "category": "Purpose & meaning",
+      "topic": "Weight loss",
+      "baselineBlocks": {
+        "pragmatic-fat-loss-lever": 3,
+        "keep-weight-goals-separate": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0005",
+      "decision": "no-add",
+      "note": "The current mixed-evidence reason already compares a fasting window with other calorie restriction. The systematic review supplies corroborating context without a distinct motive.",
+      "researchContext": [
+        "https://www.bmj.com/content/389/bmj-2024-082007"
+      ],
+      "category": "Purpose & meaning",
+      "topic": "The evidence question",
+      "baselineBlocks": {
+        "clinically-proven": 3,
+        "promising-mixed": 3,
+        "mostly-tradition": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0006",
+      "decision": "no-add",
+      "note": "Bright-line observance, flexible aids and willingness to tolerate exceptions are already present. No new physiological claims retained.",
+      "category": "What counts as a fast",
+      "topic": "Purity of the fast",
+      "baselineBlocks": {
+        "strict-zero-calorie-water-only": 3,
+        "clean-non-caloric-aids": 3,
+        "pragmatic-dirty-fasting": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0007",
+      "decision": "no-add",
+      "note": "Hydration and religious-obligation rationales are already explicit. No new safety claims retained.",
+      "category": "What counts as a fast",
+      "topic": "Dry fasting",
+      "baselineBlocks": {
+        "always-hydrate-generously": 4,
+        "dawn-to-dusk-or-short-dry-fasts": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0008",
+      "decision": "no-add",
+      "note": "Routine supplementation versus no supplementation covers the proposed distinction. No dosing rationale added.",
+      "category": "What counts as a fast",
+      "topic": "Electrolytes & supplementation",
+      "baselineBlocks": {
+        "active-supplementation": 3,
+        "pure-unsupplemented-water": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0009",
+      "decision": "no-add",
+      "note": "Existing arguments distinguish full abstention, partial intake and differences of purpose.",
+      "category": "What counts as a fast",
+      "topic": "Fasting-mimicking & partial fasts",
+      "baselineBlocks": {
+        "true-zero-intake-abstention": 3,
+        "fasting-mimicking-daniel-fasts": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0028",
+      "decision": "no-add",
+      "note": "Food abstention, broader restraint and bodily criteria already distinguish the positions.",
+      "category": "What counts as a fast",
+      "topic": "Fasting beyond food",
+      "baselineBlocks": {
+        "food-and-drink": 3,
+        "anything": 3,
+        "the-body": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0030",
+      "decision": "no-add",
+      "note": "Physical intake and intention already distinguish what counts as breaking a fast.",
+      "category": "What counts as a fast",
+      "topic": "What breaks a fast?",
+      "baselineBlocks": {
+        "anything-entering": 3,
+        "intentional-eating": 3,
+        "the-spirit": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0010",
+      "decision": "no-add",
+      "note": "Common schedules and fitting a practice into daily life already appear. No further schedule recommendations retained.",
+      "category": "Rhythm & protocol",
+      "topic": "Cadence & duration",
+      "baselineBlocks": {
+        "daily-time-restricted": 3,
+        "one-meal-a-day": 3,
+        "alternate-day-36-48h": 3,
+        "multi-day-extended": 3,
+        "liturgical-seasonal-calendars": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0011",
+      "decision": "no-add",
+      "note": "Daylight timing and fitting a meal into shared social time are already distinguished.",
+      "category": "Rhythm & protocol",
+      "topic": "Circadian timing of the window",
+      "baselineBlocks": {
+        "early-daylight-eating-window": 3,
+        "evening-dinner-window": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0012",
+      "decision": "no-add",
+      "note": "Precommitment and responsiveness to circumstances are already represented.",
+      "category": "Rhythm & protocol",
+      "topic": "Rigid schedule vs. intuitive elasticity",
+      "baselineBlocks": {
+        "fixed-clock-calendar-rules": 3,
+        "flexible-appetite-led-windows": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0013",
+      "decision": "no-add",
+      "note": "No independent rationale about exact timing retained.",
+      "category": "The body & the evidence",
+      "topic": "Autophagy timing",
+      "baselineBlocks": {
+        "active-within-16-24-hours": 3,
+        "requires-48-72-hours": 3,
+        "unmeasurable-outside-lab-biopsies": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0014",
+      "decision": "no-add",
+      "note": "Existing blocks contrast lean-mass preservation and loss claims. No new physiological claims retained.",
+      "category": "The body & the evidence",
+      "topic": "Muscle & strength",
+      "baselineBlocks": {
+        "growth-hormone-ketones-spare-muscle": 3,
+        "prolonged-fasts-erode-lean-mass": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0015",
+      "decision": "no-add",
+      "note": "Existing positions prioritize performance, light movement or rest. No new regimen retained.",
+      "category": "The body & the evidence",
+      "topic": "Training while fasted",
+      "baselineBlocks": {
+        "train-hard-fasted": 3,
+        "gentle-zone-2-mobility-only": 3,
+        "rest-conserve-energy": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0016",
+      "decision": "no-add",
+      "note": "Existing positions distinguish felt alertness and stress costs. No new physiological claim retained.",
+      "category": "The body & the evidence",
+      "topic": "Sleep, cortisol & stress",
+      "baselineBlocks": {
+        "energizing-noradrenaline-focus": 3,
+        "hidden-hpa-axis-stress-cost": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0017",
+      "decision": "no-add",
+      "note": "The baseline includes differential responses and limitations of the evidence. No life-stage prescription retained.",
+      "category": "The body & the evidence",
+      "topic": "Sex, cycle & life-stage",
+      "baselineBlocks": {
+        "cycle-synced-cautious-protocols": 3,
+        "uniform-human-physiology": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0033",
+      "decision": "no-add",
+      "note": "Religious timing and incidental disturbance are already represented.",
+      "category": "The body & the evidence",
+      "topic": "Sleep and the fast",
+      "baselineBlocks": {
+        "part-of-the-fast": 3,
+        "incidental": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0018",
+      "decision": "no-add",
+      "note": "Ceremonial meals and hospitality already provide a different motive from physiological concerns.",
+      "category": "Breaking & refeeding",
+      "topic": "Breaking the fast",
+      "baselineBlocks": {
+        "small-gentle": 3,
+        "a-normal-meal": 3,
+        "the-planned-feast": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0019",
+      "decision": "no-add",
+      "note": "No additional unsupported safety threshold retained.",
+      "category": "Breaking & refeeding",
+      "topic": "Refeeding syndrome risk",
+      "baselineBlocks": {
+        "casual-at-any-length": 3,
+        "careful-past-48-hours": 3,
+        "medical-past-5-days": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0020",
+      "decision": "no-add",
+      "note": "Learning from an interrupted commitment and preserving the chosen commitment are already present.",
+      "category": "Breaking & refeeding",
+      "topic": "Breaking the fast early",
+      "baselineBlocks": {
+        "data-not-failure": 3,
+        "a-broken-fast-is-a-failed-fast": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0021",
+      "decision": "no-add",
+      "note": "Privacy, social explanation and avoiding status display are already represented.",
+      "category": "The social table",
+      "topic": "Talking about your fast",
+      "baselineBlocks": {
+        "keep-fasts-quiet-unannounced": 3,
+        "openly-share-normalize-practice": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0022",
+      "decision": "no-add",
+      "note": "Honoring a host and joining without eating are both represented.",
+      "category": "The social table",
+      "topic": "Shared meals & hospitality",
+      "baselineBlocks": {
+        "break-fast-for-sacred-hospitality": 3,
+        "hold-line-with-graceful-presence": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0023",
+      "decision": "no-add",
+      "note": "Preparing food as service and avoiding an unnecessary challenge are already represented.",
+      "category": "The social table",
+      "topic": "Cooking for others while fasting",
+      "baselineBlocks": {
+        "an-act-of-service": 3,
+        "a-needless-temptation": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0031",
+      "decision": "no-add",
+      "note": "Intercession, personal duty and substitution are already represented.",
+      "category": "The social table",
+      "topic": "Fasting for others",
+      "baselineBlocks": {
+        "cannot": 3,
+        "can-for-others": 3,
+        "substituted": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0032",
+      "decision": "no-add",
+      "note": "The reviewed Catholic source exemplifies the existing connection between abstinence and almsgiving.",
+      "category": "The social table",
+      "topic": "Giving and the fast",
+      "baselineBlocks": {
+        "part-of-the-fast": 3,
+        "separate": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0024",
+      "decision": "no-add",
+      "note": "Hunger interpreted as a teacher or a warning is already explicit.",
+      "category": "Interior life & safety",
+      "topic": "Hunger as signal vs. teacher",
+      "baselineBlocks": {
+        "passing-wave-to-observe": 3,
+        "biological-alarm-to-honor": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0025",
+      "decision": "no-add",
+      "note": "Different subjective trajectories of hunger are already represented.",
+      "category": "Interior life & safety",
+      "topic": "The shape of hunger",
+      "baselineBlocks": {
+        "white-knuckle-endurance": 3,
+        "waves-that-pass": 3,
+        "the-clarity-window": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0026",
+      "decision": "no-add",
+      "note": "Rules to protect vulnerable people and concern about restrictions on competent adults are already represented.",
+      "category": "Interior life & safety",
+      "topic": "Safety boundaries & contraindications",
+      "baselineBlocks": {
+        "strict-exclusion-gatekeeping": 3,
+        "autonomous-adult-self-experimentation": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0027",
+      "decision": "no-add",
+      "note": "Solitude and synchronized communal observance are already distinct.",
+      "category": "Interior life & safety",
+      "topic": "Retreat vs. communal fasting",
+      "baselineBlocks": {
+        "solitary-retreat": 3,
+        "communal-calendar-bound": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfa0029",
+      "decision": "no-add",
+      "note": "Secular validity, intention and prayer-dependence are already represented.",
+      "category": "Interior life & safety",
+      "topic": "Does a fast without prayer count?",
+      "baselineBlocks": {
+        "counts": 3,
+        "depends-on-intention": 3,
+        "does-not-count": 3
+      },
+      "candidates": 0
+    }
+  ],
+  "additions": []
+}
