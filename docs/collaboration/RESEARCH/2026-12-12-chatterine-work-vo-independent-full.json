@@ -1,0 +1,515 @@
+{
+  "skin": "vocapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "8a5a261779e984d8a57f035a90a1abd5d08644106d381bac9fa7164d389579a5",
+    "topics": 34
+  },
+  "reviewedTopicCount": 34,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xvo0001",
+      "topic": "Vocation",
+      "decision": "no-add",
+      "note": "Calling, career, and job already distinguish moral purpose, cumulative advancement, and transactional support for life elsewhere.",
+      "baselineBlocks": {
+        "calling": 4,
+        "career": 3,
+        "job": 3
+      },
+      "category": "Purpose & Meaning",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0002",
+      "topic": "Service",
+      "decision": "no-add",
+      "note": "Beneficiary impact, fulfillment and craft standards already distinguish the three objects of service.",
+      "baselineBlocks": {
+        "serve-others": 3,
+        "serve-yourself": 3,
+        "serve-the-work": 3
+      },
+      "category": "Purpose & Meaning",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0022",
+      "topic": "Passion vs. Market Demand",
+      "decision": "no-add",
+      "note": "Curiosity as resilience and scarcity as opportunity and financial autonomy already differentiate the poles.",
+      "baselineBlocks": {
+        "follow-intrinsic-curiosity": 3,
+        "solve-scarce-market-needs": 3
+      },
+      "category": "Purpose & Meaning",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0031",
+      "topic": "Mentoring the next generation",
+      "decision": "no-add",
+      "note": "Duties to ecosystems of learning, unequal unrecognized burdens, and mentoring as continuous craft work are represented.",
+      "baselineBlocks": {
+        "duty": 3,
+        "cost": 3,
+        "part-of-mission": 3
+      },
+      "category": "Purpose & Meaning",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0003",
+      "topic": "Effort: push or pace",
+      "decision": "no-add",
+      "note": "Effort, periodized recovery, and protecting long work capacity are all covered.",
+      "baselineBlocks": {
+        "hustle-grind": 3,
+        "bursts-recovery": 3,
+        "balance-rest": 3
+      },
+      "category": "Effort & Ambition",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0004",
+      "topic": "Drive: contentment or ambition",
+      "decision": "no-add",
+      "note": "Sufficiency, seasonal balance and ambition as a signal of opportunities already distinguish the poles.",
+      "baselineBlocks": {
+        "contentment": 3,
+        "balanced": 3,
+        "ambition": 3
+      },
+      "category": "Effort & Ambition",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0005",
+      "topic": "Career Risk",
+      "decision": "no-add",
+      "note": "Income variance, compounding stability, reversible bets and nonlinear entrepreneurial upside are already represented.",
+      "baselineBlocks": {
+        "safe-stable": 4,
+        "calculated": 3,
+        "risky-entrepreneurial": 4
+      },
+      "category": "Effort & Ambition",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0006",
+      "topic": "Breadth",
+      "decision": "no-add",
+      "note": "Boundary translation, beginner exploration, portability and hard-won expert depth already cover the strongest motives.",
+      "baselineBlocks": {
+        "polymath-generalist": 3,
+        "unformed": 3,
+        "deep-specialist": 3
+      },
+      "category": "Effort & Ambition",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0030",
+      "topic": "Sacrifice for the mission",
+      "decision": "no-add",
+      "note": "Commitment signals, overwork as an organizational substitute for strategy and sustained effort are already explicit.",
+      "baselineBlocks": {
+        "required": 3,
+        "bounded": 3,
+        "wasteful": 3
+      },
+      "category": "Effort & Ambition",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0007",
+      "topic": "Workplace",
+      "decision": "no-add",
+      "note": "Remote access, commute, office apprenticeship, and task-based hybrid design already cover this lead space.",
+      "baselineBlocks": {
+        "remote": 3,
+        "hybrid": 3,
+        "office": 4
+      },
+      "category": "Place & Mode",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0008",
+      "topic": "Working style",
+      "decision": "no-add",
+      "note": "The three styles already cover interruption cost, fit by task, complementary blind spots, capacity and acknowledgement.",
+      "baselineBlocks": {
+        "solo-independent": 3,
+        "mixed": 3,
+        "team-collaborative": 3
+      },
+      "category": "Place & Mode",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0009",
+      "topic": "Hours",
+      "decision": "no-add",
+      "note": "Coordination, personal flexibility, family predictability, audit records and boundaries against on-call expectations are covered. No retained method merely illustrates the existing fixed-schedule reasons.",
+      "baselineBlocks": {
+        "fixed-schedule": 3,
+        "core-hours": 3,
+        "flexible-async": 4
+      },
+      "category": "Place & Mode",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0027",
+      "topic": "Hands vs. Screens",
+      "decision": "no-add",
+      "note": "Direct material feedback and local demand are already contrasted with scale, work-product mobility and institutional leverage.",
+      "baselineBlocks": {
+        "physical-trades-craft": 3,
+        "abstract-knowledge-work": 3
+      },
+      "category": "Place & Mode",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0028",
+      "topic": "AI & Automation Posture",
+      "decision": "add",
+      "note": "Added sharing experienced staff’s effective practices with novices while novices still exercise judgment. The existing augmentation block notes preserving apprenticeship and accountability without discussing who can access experienced assistance.",
+      "baselineBlocks": {
+        "human-craft-protection": 3,
+        "centaur-augmentation": 3,
+        "full-workflow-automation": 3
+      },
+      "category": "Place & Mode",
+      "candidates": 1
+    },
+    {
+      "id": "xvo0033",
+      "topic": "Peers: rivals or allies",
+      "decision": "no-add",
+      "note": "Zero-sum institution design, reciprocal network return, and a mission bond independent of employer are present.",
+      "baselineBlocks": {
+        "rivals": 3,
+        "allies": 3,
+        "fellow-travellers": 3
+      },
+      "category": "Place & Mode",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0010",
+      "topic": "Structure",
+      "decision": "no-add",
+      "note": "Traceable command, local decisions under a spine, and distributed ownership with explicit roles are already contrasted.",
+      "baselineBlocks": {
+        "hierarchical": 3,
+        "hybrid": 3,
+        "flat": 3
+      },
+      "category": "Structure & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0011",
+      "topic": "Freedom",
+      "decision": "no-add",
+      "note": "The blocks address motivation through discretion, capacity through guardrails, and accountable direction for coordinated or unfamiliar tasks.",
+      "baselineBlocks": {
+        "autonomy": 3,
+        "guardrails": 3,
+        "direction": 3
+      },
+      "category": "Structure & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0012",
+      "topic": "Management Philosophy",
+      "decision": "no-add",
+      "note": "Clear accountable orders, coaching as skill development, and high-context removal of obstacles are present.",
+      "baselineBlocks": {
+        "command": 3,
+        "coach": 3,
+        "laissez-faire": 3
+      },
+      "category": "Structure & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0013",
+      "topic": "Workplace Ownership",
+      "decision": "no-add",
+      "note": "Capital access, alignment and retirement wealth, democratic legitimacy, and private stewardship of a long-term mission are present. The effect of diversified pension investments is already noted.",
+      "baselineBlocks": {
+        "corporate-capital-hierarchy": 3,
+        "shared-ownership": 3,
+        "worker-cooperative-collective": 3,
+        "founder-private": 3
+      },
+      "category": "Structure & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0014",
+      "topic": "Work Models",
+      "decision": "no-add",
+      "note": "The five blocks cover bundled stability and training, diverse clients, equity and mission authorship, portfolio variety and reduced dependency, and goods protected from market pressure.",
+      "baselineBlocks": {
+        "full-time-employee": 3,
+        "freelancer-independent": 3,
+        "founder-entrepreneur": 3,
+        "part-time-portfolio": 3,
+        "public-service-nonprofit": 3
+      },
+      "category": "Structure & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0024",
+      "topic": "Bargaining Power",
+      "decision": "no-add",
+      "note": "Merit reward and solidarity to provide protections and pay floors are covered. A single protected category would illustrate the existing weaker-bargainer reason.",
+      "baselineBlocks": {
+        "individual-merit-negotiation": 3,
+        "collective-union-solidarity": 3
+      },
+      "category": "Structure & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0026",
+      "topic": "Credentials vs. Proof of Work",
+      "decision": "add",
+      "note": "Added assessment accessibility to the support for practical tests, focusing on measuring the intended work skill when the test format would otherwise exclude it.",
+      "baselineBlocks": {
+        "formal-degrees-licenses": 3,
+        "portfolios-practical-tests": 3
+      },
+      "category": "Structure & Authority",
+      "candidates": 1
+    },
+    {
+      "id": "xvo0015",
+      "topic": "Compensation",
+      "decision": "no-add",
+      "note": "Personal cash allocation and collectively obtained protection are well distinguished. An emergency fund is one use of the cash already covered.",
+      "baselineBlocks": {
+        "high-pay": 3,
+        "good-perks-benefits": 3
+      },
+      "category": "Reward & Security",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0016",
+      "topic": "Compensation Risk",
+      "decision": "no-add",
+      "note": "Predictable income, mixed upside and alignment, and nonlinear equity returns already distinguish the blocks.",
+      "baselineBlocks": {
+        "security": 3,
+        "balanced-package": 3,
+        "upside": 3
+      },
+      "category": "Reward & Security",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0017",
+      "topic": "Recognition",
+      "decision": "add",
+      "note": "Added role-specific public attribution for otherwise hidden work, distinct from general visibility, portability, or expert esteem.",
+      "baselineBlocks": {
+        "quiet-contribution": 3,
+        "selective": 3,
+        "public-recognition": 3
+      },
+      "category": "Reward & Security",
+      "candidates": 1
+    },
+    {
+      "id": "xvo0018",
+      "topic": "Career Anchors",
+      "decision": "no-add",
+      "note": "Craft, managerial leverage, autonomy, continuity, service and challenge are represented as rewards in their own right.",
+      "baselineBlocks": {
+        "technical-craft-mastery": 3,
+        "executive-managerial-authority": 3,
+        "autonomy-creative-freedom": 3,
+        "security-institutional-stability": 3,
+        "service-dedication": 3,
+        "pure-challenge": 3
+      },
+      "category": "Reward & Security",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0023",
+      "topic": "Frugality vs. Lifestyle Enjoyment",
+      "decision": "no-add",
+      "note": "Time-cost budgeting, protection against income loss, immediacy and generosity are already present.",
+      "baselineBlocks": {
+        "high-savings-minimalism": 3,
+        "present-tense-generosity": 3
+      },
+      "category": "Reward & Security",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0025",
+      "topic": "Pay Transparency & Spread",
+      "decision": "no-add",
+      "note": "Pay spread, performance differentiation, pay secrecy and fairness are represented. Transparency practices can cross these spread poles.",
+      "baselineBlocks": {
+        "compressed-egalitarian-pay": 3,
+        "steep-performance-differentiation": 3
+      },
+      "category": "Reward & Security",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0029",
+      "topic": "Tenure and mobility",
+      "decision": "add",
+      "note": "Added benefit lock, distinct from earnings re-pricing and curiosity. A worker can remain even with better wages elsewhere if equivalent coverage is hard to replace.",
+      "baselineBlocks": {
+        "trap": 3,
+        "security": 3,
+        "responsibility": 3
+      },
+      "category": "Reward & Security",
+      "candidates": 1
+    },
+    {
+      "id": "xvo0019",
+      "topic": "Work as Identity",
+      "decision": "no-add",
+      "note": "Existing poles distinguish identity fused with work, identity apportioned across domains, and an instrument for life elsewhere.",
+      "baselineBlocks": {
+        "job-is-who-i-am": 3,
+        "part-of-me": 3,
+        "job-is-what-i-do": 3
+      },
+      "category": "Identity & Boundaries",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0020",
+      "topic": "Boundaries",
+      "decision": "no-add",
+      "note": "The blocks already address permeability as chosen integration, flexible control in the worker’s hands, and off-hours recovery.",
+      "baselineBlocks": {
+        "permeable": 3,
+        "flexible": 3,
+        "firm": 3
+      },
+      "category": "Identity & Boundaries",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0021",
+      "topic": "Retirement",
+      "decision": "add",
+      "note": "Added bridging the financial step down through a partial annuity. The existing phased pole mentions keeping income without explaining access to retirement income during part-time work.",
+      "baselineBlocks": {
+        "retire": 3,
+        "phased-encore": 3,
+        "work-for-life": 3
+      },
+      "category": "Identity & Boundaries",
+      "candidates": 1
+    },
+    {
+      "id": "xvo0032",
+      "topic": "Prestige of the field",
+      "decision": "no-add",
+      "note": "Prestige as resource, prestige as biased incentive, and independence of quality are all covered.",
+      "baselineBlocks": {
+        "matters": 3,
+        "distraction": 3,
+        "irrelevant": 4
+      },
+      "category": "Identity & Boundaries",
+      "candidates": 0
+    },
+    {
+      "id": "xvo0034",
+      "topic": "Family claims on the career",
+      "decision": "no-add",
+      "note": "Time and geography constraints, priority for dependents, and family inside the mission are all distinct and covered.",
+      "baselineBlocks": {
+        "constraint": 3,
+        "responsibility": 3,
+        "part-of-mission": 3
+      },
+      "category": "Identity & Boundaries",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xvo0017:public-recognition#CWVO1",
+      "topicId": "xvo0017",
+      "blockKey": "public-recognition",
+      "text": "I want our credits to name the people who clean the data, write the software, or verify the results, so the work the project relies on stays visible alongside the final product.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://jats.nlm.nih.gov/articleauthoring/tag-library/1.4/element/role.html"
+      ],
+      "note": "The NISO JATS documentation describes recording contributor roles, including data acquisition and visualization, and supports the CRediT taxonomy. The first-person reason about making enabling work visible is inferred."
+    },
+    {
+      "id": "R:xvo0021:phased-encore#CWVO2",
+      "topicId": "xvo0021",
+      "blockKey": "phased-encore",
+      "text": "I would rather taper my working hours if I can start drawing part of my retirement benefit during the transition, so cutting back does not require quitting outright.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.opm.gov/support/retirement/faq/phased-retirement"
+      ],
+      "note": "US federal phased retirement explicitly allows part-time pay with partial retirement benefits where approved. The motive and relevance to other employment are inferred. No general eligibility claim is made."
+    },
+    {
+      "id": "R:xvo0026:portfolios-practical-tests#CWVO3",
+      "topicId": "xvo0026",
+      "blockKey": "portfolios-practical-tests",
+      "text": "I prefer practical tests that can be adapted so a person can demonstrate the work they will actually do without being screened out by an irrelevant test format.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.eeoc.gov/laws/guidance/job-applicants-and-ada?_sp=b58b8981-2c21-48ce-a7ed-10709752b604"
+      ],
+      "note": "EEOC guidance describes modifying application-test formats when the format measures an impaired skill that is not what the test is intended to measure. The preference for practical tests of this kind is inferred."
+    },
+    {
+      "id": "R:xvo0028:centaur-augmentation#CWVO4",
+      "topicId": "xvo0028",
+      "blockKey": "centaur-augmentation",
+      "text": "I want junior workers to get useful examples from the way experienced colleagues handle difficult cases, even when the experts are unavailable, while keeping the junior worker responsible for the response.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nber.org/papers/w31161"
+      ],
+      "note": "The working paper reports larger observed benefits for newer and less-skilled customer-support workers and suggestive evidence of sharing effective practices. Application beyond that setting and preference for retained judgment are inferred."
+    },
+    {
+      "id": "R:xvo0029:trap#CWVO5",
+      "topicId": "xvo0029",
+      "blockKey": "trap",
+      "text": "I see staying as a trap when I would otherwise change jobs but cannot risk losing the health coverage my household relies on.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.gao.gov/products/gao-12-166r"
+      ],
+      "note": "The GAO summarizes evidence of employer health-benefit dependence affecting job mobility. This is historical evidence about a mechanism, not a current incidence figure or claim about a particular worker’s options."
+    }
+  ]
+}
