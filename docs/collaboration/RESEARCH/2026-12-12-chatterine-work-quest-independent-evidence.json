@@ -1,0 +1,725 @@
+{
+  "skin": "questcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "81e6aee006a2858c803f1c15723a1e023e27e98c4cc9272b1e36afb8b804050d",
+    "topics": 82,
+    "blocks": 115,
+    "reasons": 791
+  },
+  "scope": "82-topic control inventory, recovered targeted evidence pass. Full reason-by-reason independent sourcing remains in progress.",
+  "coverage": [
+    {
+      "id": "xqu0001",
+      "topic": "Your seat",
+      "blocks": 3,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0002",
+      "topic": "Player styles",
+      "blocks": 3,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0003",
+      "topic": "Game mastering",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0004",
+      "topic": "Playing a character",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0005",
+      "topic": "GM-less games",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0006",
+      "topic": "Spectating",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0007",
+      "topic": "Solo roleplay & journaling games",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0008",
+      "topic": "Playing by post",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0009",
+      "topic": "System weight",
+      "blocks": 3,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0010",
+      "topic": "Old-school (OSR) play",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0011",
+      "topic": "Story games",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0012",
+      "topic": "Simulationist detail",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0013",
+      "topic": "One-page & micro games",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0014",
+      "topic": "Licensed worlds",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0015",
+      "topic": "Homebrew & house rules",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0072",
+      "topic": "Rulings vs. Rules",
+      "blocks": 2,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0081",
+      "topic": "Advancement and XP",
+      "blocks": 3,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0082",
+      "topic": "Build optimisation",
+      "blocks": 3,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0016",
+      "topic": "High Fantasy",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0017",
+      "topic": "Sword & Sorcery",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0024",
+      "topic": "Urban Fantasy",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0023",
+      "topic": "Superheroes",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0019",
+      "topic": "Science Fiction",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0020",
+      "topic": "Space Opera",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0021",
+      "topic": "Cyberpunk",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0022",
+      "topic": "Post-Apocalyptic",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0018",
+      "topic": "Horror",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0025",
+      "topic": "Historical",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0026",
+      "topic": "Weird West",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0027",
+      "topic": "Pirates & Swashbuckling",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0028",
+      "topic": "Dice honesty",
+      "blocks": 3,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0029",
+      "topic": "Random character generation",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0030",
+      "topic": "Lifepath character creation",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0031",
+      "topic": "Point-buy building",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0032",
+      "topic": "Character death",
+      "blocks": 3,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0033",
+      "topic": "Total party kills",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0034",
+      "topic": "Diceless play",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0035",
+      "topic": "Card-based resolution",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0076",
+      "topic": "Character Mortality",
+      "blocks": 3,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0080",
+      "topic": "Loot and treasure",
+      "blocks": 3,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0036",
+      "topic": "Plot structure",
+      "blocks": 3,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0037",
+      "topic": "Long campaigns",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0038",
+      "topic": "One-shots",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0039",
+      "topic": "West Marches",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0040",
+      "topic": "Backstories",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0041",
+      "topic": "Character voices & accents",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0042",
+      "topic": "Romance in game",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0043",
+      "topic": "Player-versus-player",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0044",
+      "topic": "Moral dilemmas",
+      "blocks": 1,
+      "candidates": 1
+    },
+    {
+      "id": "xqu0045",
+      "topic": "Tone",
+      "blocks": 2,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0073",
+      "topic": "Prep vs. Improvisation",
+      "blocks": 3,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0074",
+      "topic": "Shared Worldbuilding",
+      "blocks": 2,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0078",
+      "topic": "Acting vs. Third-Person Narration",
+      "blocks": 2,
+      "candidates": 1
+    },
+    {
+      "id": "xqu0046",
+      "topic": "Grid vs. Theater of the Mind",
+      "blocks": 2,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0050",
+      "topic": "Boss Fights",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0077",
+      "topic": "Challenge Style",
+      "blocks": 2,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0083",
+      "topic": "Combat share of the session",
+      "blocks": 3,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0051",
+      "topic": "Dungeon Delving",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0049",
+      "topic": "Traps",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0048",
+      "topic": "Puzzles & Riddles",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0052",
+      "topic": "Hexcrawl Exploration",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0053",
+      "topic": "Political Intrigue",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0054",
+      "topic": "Heists",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0055",
+      "topic": "Session zero",
+      "blocks": 1,
+      "candidates": 3
+    },
+    {
+      "id": "xqu0056",
+      "topic": "Safety tools — lines & veils",
+      "blocks": 1,
+      "candidates": 2
+    },
+    {
+      "id": "xqu0063",
+      "topic": "Phones at the table",
+      "blocks": 2,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0075",
+      "topic": "Metagaming & Table Talk",
+      "blocks": 2,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0057",
+      "topic": "Hosting & snacks",
+      "blocks": 1,
+      "candidates": 1
+    },
+    {
+      "id": "xqu0058",
+      "topic": "Weekly game night",
+      "blocks": 1,
+      "candidates": 1
+    },
+    {
+      "id": "xqu0065",
+      "topic": "Scheduling the game",
+      "blocks": 1,
+      "candidates": 1
+    },
+    {
+      "id": "xqu0064",
+      "topic": "Teaching new players",
+      "blocks": 1,
+      "candidates": 1
+    },
+    {
+      "id": "xqu0079",
+      "topic": "Spotlight & Party Cohesion",
+      "blocks": 2,
+      "candidates": 1
+    },
+    {
+      "id": "xqu0059",
+      "topic": "Playing on a VTT",
+      "blocks": 1,
+      "candidates": 1
+    },
+    {
+      "id": "xqu0060",
+      "topic": "Miniatures & terrain",
+      "blocks": 1,
+      "candidates": 1
+    },
+    {
+      "id": "xqu0061",
+      "topic": "Maps & handouts",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0062",
+      "topic": "Music & ambience",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0066",
+      "topic": "Actual-play podcasts",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0067",
+      "topic": "Watching streams",
+      "blocks": 1,
+      "candidates": 2
+    },
+    {
+      "id": "xqu0068",
+      "topic": "Session write-ups",
+      "blocks": 1,
+      "candidates": 1
+    },
+    {
+      "id": "xqu0069",
+      "topic": "Campaign journals & wikis",
+      "blocks": 1,
+      "candidates": 1
+    },
+    {
+      "id": "xqu0070",
+      "topic": "Publishing your own adventures",
+      "blocks": 1,
+      "candidates": 0
+    },
+    {
+      "id": "xqu0071",
+      "topic": "Dice & book collecting",
+      "blocks": 1,
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xqu0044:self#CI1",
+      "topicId": "xqu0044",
+      "blockKey": "self",
+      "text": "I want to test the limits of the group's shared moral assumptions through a negotiated fictional challenge, rather than rehearse a dilemma with an accepted answer.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.sagepub.com/doi/full/10.1177/10468781231199824"
+      ],
+      "note": "Negotiated transgression; moral-dilemma mapping inferred. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0078:third-person-authorial-summary#CI1",
+      "topicId": "xqu0078",
+      "blockKey": "third-person-authorial-summary",
+      "text": "I want to distinguish my own values from my character's so other players do not mistake fictional conflict for personal hostility.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.uu.se/IJRP/article/view/183"
+      ],
+      "note": "Bleed and conflict; proposed mitigation, not established efficacy. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0055:self#CI1",
+      "topicId": "xqu0055",
+      "blockKey": "self",
+      "text": "I want to agree on how the GM will respond when I propose an unexpected action, not just what content the campaign contains.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.uu.se/IJRP/article/view/676"
+      ],
+      "note": "Agency-support theme; specific session-zero preference inferred. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0055:self#CI2",
+      "topicId": "xqu0055",
+      "blockKey": "self",
+      "text": "I want to establish how we repair disagreements about rulings without turning them into personal conflicts.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.uu.se/IJRP/article/view/183"
+      ],
+      "note": "Power differential and creative agenda conflict; proposed application. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0056:self#CI1",
+      "topicId": "xqu0056",
+      "blockKey": "self",
+      "text": "I want to negotiate challenges to my comfort zone myself rather than have someone else decide what is good for me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.sagepub.com/doi/full/10.1177/10468781231199824"
+      ],
+      "note": "Agency and negotiated transgression; distinct from requesting dark content. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0058:self#CI1",
+      "topicId": "xqu0058",
+      "blockKey": "self",
+      "text": "A predictable game night gives my week a structure and something to anticipate independently of who is attending.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.uu.se/IJRP/article/view/321"
+      ],
+      "note": "Routine theme; specific weekly preference inferred. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0064:self#CI1",
+      "topicId": "xqu0064",
+      "blockKey": "self",
+      "text": "I want newcomers to learn by taking small legitimate roles in play before they are expected to understand the whole game.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.sagepub.com/doi/10.1177/10468781221119829"
+      ],
+      "note": "Novice participation study; specific teaching preference inferred. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0079:unified-cooperative-party#CI1",
+      "topicId": "xqu0079",
+      "blockKey": "unified-cooperative-party",
+      "text": "I want cooperation because helping another player succeed is itself a rewarding accomplishment, even when my character gains nothing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitalcommons.du.edu/capstone_masters/531/"
+      ],
+      "note": "Prosocial motivation reported; mapping to this pole inferred. Source landing page retrieved. The application to this exact pole remains inferred."
+    },
+    {
+      "id": "R:xqu0055:self#CW1",
+      "topicId": "xqu0055",
+      "blockKey": "self",
+      "text": "I want a short test scene to discover whether our characters and rules work together before the campaign starts.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chicagotga.org/beyond-the-table/a-gms-guide-to-session-zero-tips-checklist-and-faqs-answered"
+      ],
+      "note": "Guide recommends test combat or a short impactful scene. The inferred motive is a rehearsal that can expose rules or character fit problems."
+    },
+    {
+      "id": "R:xqu0056:self#CW2",
+      "topicId": "xqu0056",
+      "blockKey": "self",
+      "text": "I want a debrief after a difficult scene so we can check how people are doing and address what happened while it is fresh.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.falmouth.ac.uk/6256/7/C%20Wilbraham%20-%20Complete%20Thesis%20-%20FINAL%20SUBMISSION%20VERSION.pdf#page=66"
+      ],
+      "note": "After-play debrief differs from changing a limit mid-campaign."
+    },
+    {
+      "id": "R:xqu0057:self#CW3",
+      "topicId": "xqu0057",
+      "blockKey": "self",
+      "text": "I choose the host location around what makes it physically usable for everyone, including seating and food allergies.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.falmouth.ac.uk/6256/7/C%20Wilbraham%20-%20Complete%20Thesis%20-%20FINAL%20SUBMISSION%20VERSION.pdf#page=66"
+      ],
+      "note": "Source identifies hosting access and allergies. Different from affordability and having the only available room."
+    },
+    {
+      "id": "R:xqu0065:self#CW4",
+      "topicId": "xqu0065",
+      "blockKey": "self",
+      "text": "I prefer asynchronous written play because my unpredictable shifts make a fixed meeting hard to keep.",
+      "status": "documented",
+      "sources": [
+        "https://intercom.help/startplaying/en/articles/14425612-what-is-play-by-post"
+      ],
+      "researchContext": [
+        "https://intercom.help/startplaying/en/articles/14425612-what-is-play-by-post"
+      ],
+      "note": "Source explicitly links asynchronous play to irregular availability. Different from organizing a synchronous quorum."
+    },
+    {
+      "id": "R:xqu0059:self#CW5",
+      "topicId": "xqu0059",
+      "blockKey": "self",
+      "text": "I choose a virtual table where I can roll with a keyboard or screen reader so I can play without relying on someone else to handle every roll.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://talltale.games/tour/"
+      ],
+      "note": "Vendor describes the access feature. The preference is inferred."
+    },
+    {
+      "id": "R:xqu0060:self#CW6",
+      "topicId": "xqu0060",
+      "blockKey": "self",
+      "text": "I like using physical pieces for puzzles so we can try arrangements with our hands instead of keeping every spatial detail in our heads.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://dwarvenforge.com/pages/explore-benefits-of-terrain"
+      ],
+      "note": "Vendor describes terrain as a tactile puzzle aid. Distinct from resolving combat distance."
+    },
+    {
+      "id": "R:xqu0067:self#CW7",
+      "topicId": "xqu0067",
+      "blockKey": "self",
+      "text": "I watch actual-play fundraisers so joining the audience can also support a cause I care about.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.theguardian.com/us-news/2026/jul/16/dungeons-dragons-tabletop-games-politics"
+      ],
+      "note": "Reporting establishes charitable actual play and donations. Personal viewing motive is inferred."
+    },
+    {
+      "id": "R:xqu0067:self#CW8",
+      "topicId": "xqu0067",
+      "blockKey": "self",
+      "text": "I watch to find characters and scenes I can draw or reinterpret between broadcasts.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.rpgclinic.com/home"
+      ],
+      "note": "Creator wiki includes fan art. The viewing motive is inferred."
+    },
+    {
+      "id": "R:xqu0068:self#CW9",
+      "topicId": "xqu0068",
+      "blockKey": "self",
+      "text": "I write the player recap apart from GM prep so I can share the record without giving away future events.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://gmapprentice.com/tutorials/wrap-up-a-session/"
+      ],
+      "note": "Workflow describes separate player-facing and private GM material."
+    },
+    {
+      "id": "R:xqu0069:self#CW10",
+      "topicId": "xqu0069",
+      "blockKey": "self",
+      "text": "I keep a timeline so we can reconstruct how a situation changed over several sessions.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://gmapprentice.com/tutorials/wrap-up-a-session/"
+      ],
+      "note": "Workflow documents a timeline distinct from an entity lookup or session recap."
+    }
+  ]
+}
