@@ -1,0 +1,103 @@
+{
+  "scope": "Polis Environmental Justice depth pass. Seven new candidates augment one prior experimental candidate. Ceiling: fifteen combined experimental candidates per topic.",
+  "control": "f358896",
+  "coverage": [
+    {
+      "id": "xpo0041",
+      "topic": "Environmental Justice",
+      "priorExperimentalCount": 1,
+      "totalExperimentalCount": 8,
+      "decision": "expanded"
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xpo0041:strict-rules-polluter-pays#CW-POLIS-DEEP-1",
+      "topicId": "xpo0041",
+      "blockKey": "strict-rules-polluter-pays",
+      "text": "I want pollution measurements from the edge of the facility to be public so our neighborhood can see what is being recorded without waiting for the company to explain it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://awsedap.epa.gov/public/extensions/Fenceline_Monitoring/welcome.html"
+      ],
+      "note": "The EPA dashboard documents public boundary measurements. The resident’s transparency motive is inferred."
+    },
+    {
+      "id": "R:xpo0041:strict-rules-polluter-pays#CW-POLIS-DEEP-2",
+      "topicId": "xpo0041",
+      "blockKey": "strict-rules-polluter-pays",
+      "text": "I want residents involved while a permit is being drafted, when conditions can still change. A hearing after the consequential choices have been made gives us less influence.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.epa.gov/sites/default/files/2015-04/documents/citizen-guide-ej.pdf#page=29"
+      ],
+      "note": "The guide connects participation with site-specific permit review. This concerns timing and influence, distinct from the cumulative-burden rationale."
+    },
+    {
+      "id": "R:xpo0041:strict-rules-polluter-pays#CW-POLIS-DEEP-3",
+      "topicId": "xpo0041",
+      "blockKey": "strict-rules-polluter-pays",
+      "text": "I want penalties to take away the financial advantage of ignoring a rule. A company that paid for compliance should not be undercut by one that skipped it.",
+      "status": "documented",
+      "sources": [
+        "https://www.epa.gov/enforcement/supplemental-environmental-projects-seps"
+      ],
+      "researchContext": [
+        "https://www.epa.gov/enforcement/supplemental-environmental-projects-seps"
+      ],
+      "note": "EPA explicitly identifies recouping the benefit of noncompliance and fair competition as penalty objectives."
+    },
+    {
+      "id": "R:xpo0041:rules-with-property-remedies#CW-POLIS-DEEP-4",
+      "topicId": "xpo0041",
+      "blockKey": "rules-with-property-remedies",
+      "text": "Alongside a penalty, I value a settlement that funds a remedy tied to the harm people in the neighborhood experienced, such as a project that reduces future exposure.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.epa.gov/enforcement/supplemental-environmental-projects-seps"
+      ],
+      "note": "The source describes voluntary projects with a direct link to the violation. Local remediation is distinct from cash compensation."
+    },
+    {
+      "id": "R:xpo0041:rules-with-property-remedies#CW-POLIS-DEEP-5",
+      "topicId": "xpo0041",
+      "blockKey": "rules-with-property-remedies",
+      "text": "I support public air standards and a separate right for residents to bring an enforcement case when the government has not acted. A rule is more credible if the agency is not its only possible enforcer.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.law.cornell.edu/uscode/text/42/7604"
+      ],
+      "note": "The Clean Air Act provides a qualified citizen-suit mechanism. Placement is conditional support for combining regulation and resident remedies, without equating citizen suits with property claims."
+    },
+    {
+      "id": "R:xpo0041:property-rights-courts-only#CW-POLIS-DEEP-6",
+      "topicId": "xpo0041",
+      "blockKey": "property-rights-courts-only",
+      "text": "I trust a court to weigh whether stopping an operation outright would be disproportionate and to set a remedy for the continuing harm in that particular case.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nycourts.gov/reporter/archives/boomer_atlantic.htm"
+      ],
+      "note": "The majority addressed a conditional injunction and permanent damages. The generalized preference for judicial tailoring is inferred."
+    },
+    {
+      "id": "R:xpo0041:property-rights-courts-only#CW-POLIS-DEEP-7",
+      "topicId": "xpo0041",
+      "blockKey": "property-rights-courts-only",
+      "text": "If a court finds an ongoing nuisance, I would rather have the court make it stop than set a one-time price for the right to keep imposing it on neighbors.",
+      "status": "documented",
+      "sources": [
+        "https://www.nycourts.gov/reporter/archives/boomer_atlantic.htm"
+      ],
+      "researchContext": [
+        "https://www.nycourts.gov/reporter/archives/boomer_atlantic.htm"
+      ],
+      "note": "The dissent gives the directly documented objection to monetizing a continuing nuisance. The source contains opposed approaches within a court-based framework."
+    }
+  ]
+}
