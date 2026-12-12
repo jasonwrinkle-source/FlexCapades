@@ -313,7 +313,7 @@ sandbox.SX = {
 vm.createContext(sandbox);
 // Extracted helpers, run into the context so they become globals
 // the other extracted functions can call.
-["sxMapTalkLadderRankMap", "sxMapTalkLadderRatingOrder", "sxPredictedRatingsInstruction"].forEach(function (name) {
+["sxMapTalkLadderRankMap", "sxMapTalkLadderRatingOrder", "sxPredictionPrincipleLines", "sxPredictedRatingsInstruction"].forEach(function (name) {
     vm.runInContext(extractFunction(mapTalkSrc, name), sandbox);
 });
 sandbox.SX.sxPredictedRatingsInstruction = sandbox.sxPredictedRatingsInstruction;
@@ -412,7 +412,7 @@ test("cartography validation: 5 synthetic users, rule-following look-back", func
         assert.ok(prompt.indexOf("Explicit vs inferred") >= 0, user.name + ": prompt must carry the explicit distinction");
         assert.ok(prompt.indexOf("Never infer sensitive traits") >= 0, user.name + ": prompt must carry the sensitive-trait rule");
         assert.ok(prompt.indexOf("Never invent a preference") >= 0, user.name + ": prompt must carry the never-invent rule");
-        assert.ok(prompt.indexOf("Never silently overwrite") >= 0, user.name + ": prompt must carry the never-overwrite rule");
+        assert.ok(prompt.indexOf("Starting point, not outcome") >= 0 && prompt.indexOf("Nothing is silently overwritten") >= 0, user.name + ": prompt must carry the starting-point / never-silently-overwrite rule");
         assert.ok(prompt.indexOf("<<<PREDICTED_RATINGS_START>>>") >= 0, user.name + ": prompt must carry the block format");
         user.topicIds.forEach(function (tid) {
             assert.ok(prompt.indexOf("[" + tid + "]") >= 0, user.name + ": prompt must list " + tid);

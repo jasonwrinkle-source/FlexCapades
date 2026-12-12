@@ -957,7 +957,7 @@ setterDetailsSection = function setterDetailsSection() {
             if (duplicate) return "";
             var opts = participants.length > 1 ? { participants: participants } : null;
             var parts = [
-                "PREDICTED RATINGS FOR THIS TALK — after the finished talk, look back over everything each person said in the conversation and derive their settled ratings in the block below. The block is separate from the talk: never interrupt the talk to ask for a rating, never end a section with a question owed to the listener, and never let the capture turn the talk into an interview.",
+                "PREDICTED RATINGS FOR THIS TALK — after the finished talk, look back over everything each person said in the conversation and forecast their likely post-indaba positions in the block below: a genuine prediction, not a reproduction of the ratings they came in with. The block is separate from the talk: never interrupt the talk to ask for a rating, never end a section with a question owed to the listener, and never let the capture turn the talk into an interview.",
                 window.SX.sxPredictedRatingsInstruction(ids, opts)
             ];
             if (typeof window.SX.sxPredictedReasonsInstruction === "function") {
@@ -1398,7 +1398,7 @@ sxPrepScribeDialog = function sxPrepScribeDialog(precomputed, resetDraft) {
                     }
                 }
             } catch (_) {}
-            parts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is pre-filled in the predicted ratings, never opened with.");
+            parts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is never opened with — that governs the questioning. In the predicted ratings its recorded position is the starting point for the forecast, never a predetermined outcome.");
             // Ask why to find the stance (2026-12-11, owner order):
             // the talk records stances; asking why is how a stance
             // is drawn out of someone fishing around. The recorded
@@ -3299,7 +3299,7 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                 if (window.SX && typeof window.SX.sxPredictedRatingsInstruction === "function") ratingParts.push(window.SX.sxPredictedRatingsInstruction(allTopicIds));
                 if (window.SX && typeof window.SX.sxPredictedReasonsInstruction === "function") ratingParts.push(window.SX.sxPredictedReasonsInstruction(allTopicIds));
                 if (window.SX && typeof window.SX.sxPredictedAnnotationsInstruction === "function") ratingParts.push(window.SX.sxPredictedAnnotationsInstruction(allTopicIds));
-                ratingParts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is pre-filled in the predicted ratings, never opened with.");
+                ratingParts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is never opened with — that governs the questioning. In the predicted ratings its recorded position is the starting point for the forecast, never a predetermined outcome.");
                 // Ask why to find the stance (2026-12-11, owner
                 // order): the talk records stances; asking why is how
                 // a stance is drawn out of someone fishing around.

@@ -496,7 +496,11 @@ const instr = SX.sxPredictedRatingsInstruction(["t0002", "xpo0001", "xpo0002"]);
 assert.ok(instr.includes("<<<PREDICTED_RATINGS_START>>>"), "the instruction names the block delimiters");
 assert.ok(instr.includes("topic-id | pole=value, pole=value | reason"), "the instruction states the line format");
 assert.ok(instr.includes("Questions, First Ladder order: xpo0002, xpo0001, t0002"), "the instruction lists the questions in ladder order");
-assert.ok(instr.includes("suggestions only"), "the instruction says suggestions, never silent recording");
+assert.ok(instr.includes("Every prediction is provisional"), "the instruction says provisional suggestions, never silent recording");
+assert.ok(instr.includes("Predict, do not reproduce"), "the instruction forecasts post-indaba positions, not copies of existing ratings");
+assert.ok(instr.includes("Advocacy moves only on explicit endorsement"), "advocacy is endorsement-gated");
+assert.ok(instr.includes("merely listened to") && instr.includes("rate manually"), "silence gets no prediction; the topic waits to be rated manually");
+assert.ok(!instr.includes("is pre-filled from that position"), "settled positions are a starting point, not a predetermined outcome");
 
 // Parser: strict, fail-closed, mirroring the Steward weights rule.
 const VALID = {

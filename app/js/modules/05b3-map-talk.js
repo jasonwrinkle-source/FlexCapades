@@ -481,7 +481,7 @@
             if (bits.length) lines.push("- " + (byId[tid] ? byId[tid].label : tid) + " [" + tid + "]: " + bits.join("; "));
         });
         if (!lines.length) return "";
-        return ["WHAT THIS PERSON HAS ALREADY SAID — inference material. Use it to judge which questions are settled for this person (a firm position, no live tension) and to predict their ratings. Never quote it as the talk, and never treat a missing entry as a position: no rating means no position, not neutral."].concat(lines).join("\n");
+        return ["WHAT THIS PERSON HAS ALREADY SAID — inference material. Use it to judge which questions are settled for this person (a firm position, no live tension) and as the starting point for predicting their post-indaba positions — a starting point, never a predetermined outcome. Never quote it as the talk, and never treat a missing entry as a position: no rating means no position, not neutral."].concat(lines).join("\n");
     }
 
     // The predicted-ratings instruction, shared by the Setter outline
@@ -489,6 +489,25 @@
     // AI's single response carries the talk PLUS this block; the app
     // parses it from the one paste-back. topicIds arrive in First
     // Ladder order (the rating order).
+    // The prediction principle (owner feedback 2026-12-12): a
+    // prediction forecasts the person's likely post-indaba
+    // position; it does not reproduce the ratings they came in
+    // with. Advocacy is endorsement-gated; receptivity,
+    // appreciation, uncertainty and reason weights are forecast
+    // genuinely from what the person expressed. Silence gets no
+    // prediction at all — the topic waits to be rated manually.
+    // Shared verbatim by the single- and multi-person forms.
+    function sxPredictionPrincipleLines() {
+        return [
+            "- Predict, do not reproduce: forecast this person's likely position after the indaba, not a copy of the ratings they came in with. Their existing ratings are the starting point for the prediction, never a predetermined outcome.",
+            "- Weigh five things: advocacy — the strength and direction of their existing convictions; receptivity — their openness to alternative perspectives, which by itself never means acceptance; discovery — the significance of the insights, connections, tensions and reframings the indaba developed; compatibility — whether a new perspective can enrich an existing conviction without displacing it; and persuasiveness — the substance and relevance of the reasoning presented, never merely which positions were advocated or received airtime.",
+            "- A position does not become more persuasive merely because it was advocated, and a strongly held position is not immune to reconsideration. Predicted movement may be a strengthened conviction, weakened opposition, greater appreciation of a complementary perspective, greater uncertainty, or no change whatsoever. An indaba that changes nothing can be as valuable as one that transforms understanding: predict the potential effect of shared discovery, never manufacture agreement or reward persuasion.",
+            "- Advocacy moves only on explicit endorsement: predict a changed advocacy value only where the person explicitly endorsed that position during the discussion. Without explicit endorsement, predicted advocacy stays at their existing rating — discovery, appreciation and uncertainty do not move it. The numeric pole values in this block are advocacy values, so openness alone never moves them; forecast receptivity, appreciation and uncertainty in the reason line instead.",
+            "- Never manufacture a change of mind: do not report movement as fact that did not happen. A legitimate prediction is different — a provisional forecast of possible movement, grounded in the discussion, which the person confirms or rejects. Mark predicted movement as prediction in the reason, never as something they said.",
+            "- Silence is not a position: a topic the person merely listened to — no opinion expressed, no pushback — gets no predicted line and no receptivity nudge; leave it for them to rate manually. The same holds for a topic never reached. Prediction applies where they expressed an opinion during the discussion; where that opinion is an explicit endorsement, advocacy may move in the prediction, and where it falls short of endorsement, forecast receptivity, appreciation, uncertainty and reason weights from what they said while advocacy stays put."
+        ];
+    }
+
     function sxPredictedRatingsInstruction(topicIds, opts) {
         var ids = sxMapTalkLadderRatingOrder(topicIds || []);
         var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
@@ -505,12 +524,13 @@
                 "xtr9999 | pole-a=80 | short reason grounded in what the person said",
                 "<<<PREDICTED_RATINGS_END>>>",
                 "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
-                "- pole is a pole key from that topic's recorded voices. value is an integer from -100 to 100: your prediction of this person's rating on that pole.",
-                "- reason is one short line grounded in what this person has already said (quote or paraphrase it), or, for a live question, what the talk drew out.",
-                "- A question this person has a firm position on (settled — visible in WHAT THIS PERSON HAS ALREADY SAID) is pre-filled from that position: predict the rating it implies, and do not open the talk with it. Every other question gets its prediction from the talk itself.",
-                "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and derive the final settled ratings here: this block is that look-back, not a first guess.",
-                "- Every question in the list gets a line. Do not skip any. Do not add topics outside the list. Nothing else goes inside the block.",
-                "- These are suggestions only — the person confirms each one before anything is recorded.",
+                "- pole is a pole key from that topic's recorded voices. value is an integer from -100 to 100: your prediction of this person's advocacy rating on that pole after the indaba.",
+                "- reason is one short line naming the basis of the forecast: what this person said (quote or paraphrase it), whether they explicitly endorsed the position, and any predicted change in receptivity, appreciation or uncertainty.",
+                ...sxPredictionPrincipleLines(),
+                "- A question this person has a firm position on (settled — visible in WHAT THIS PERSON HAS ALREADY SAID) is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless they explicitly endorse a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
+                "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba positions here: this block is that look-back, not a first guess and not a copy of where they started.",
+                "- Every question the person expressed an opinion on gets a line. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics outside the list. Nothing else goes inside the block.",
+                "- Every prediction is provisional — a suggestion only, subject to the person's confirmation before anything is recorded.",
                 "Questions, First Ladder order: " + ids.join(", ")
             ].join("\n");
         }
@@ -533,12 +553,13 @@
             "<<<PREDICTED_RATINGS_END>>>",
             "- PROFILE: <name> starts that person's predictions. Use the exact names above (" + names.join(", ") + "). Every person gets their own PROFILE section. Lines before the first PROFILE line belong to no one — do not write any.",
             "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
-            "- pole is a pole key from that topic's recorded voices. value is an integer from -100 to 100: your prediction of that person's rating on that pole.",
-            "- reason is one short line grounded in what the person named in the PROFILE line said (quote or paraphrase them), or, for a live question, what the talk drew out. Attribute every reason to the person who said it — never to the other person.",
-            "- A question a person has a firm position on is pre-filled from that position: predict the rating it implies, and do not open the talk with it. Every other question gets its prediction from the talk itself.",
-            "- At the end of the discussion, look back over everything each person said — the whole conversation, not just the last exchange — and derive the final settled ratings here: this block is that look-back, not a first guess.",
-            "- Every question each person spoke to gets a line under their PROFILE section. Do not skip any. Do not add topics outside the list. Nothing else goes inside the block.",
-            "- These are suggestions only — each person confirms their own before anything is recorded.",
+            "- pole is a pole key from that topic's recorded voices. value is an integer from -100 to 100: your prediction of that person's advocacy rating on that pole after the indaba.",
+            "- reason is one short line naming the basis of the forecast: what the person named in the PROFILE line said (quote or paraphrase them), whether they explicitly endorsed the position, and any predicted change in receptivity, appreciation or uncertainty. Attribute every reason to the person who said it — never to the other person.",
+            ...sxPredictionPrincipleLines(),
+            "- A question a person has a firm position on is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless that person explicitly endorses a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
+            "- At the end of the discussion, look back over everything each person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba positions here: this block is that look-back, not a first guess and not a copy of where they started.",
+            "- Every question a person expressed an opinion on gets a line under their PROFILE section. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics outside the list. Nothing else goes inside the block.",
+            "- Every prediction is provisional — a suggestion only, subject to that person's confirmation before anything is recorded.",
             "Questions, First Ladder order: " + ids.join(", ")
         ].join("\n");
     }
@@ -638,12 +659,12 @@
                 "After the talk, add a machine-readable block delimited by <<<REASON_WEIGHTS_START>>> and <<<REASON_WEIGHTS_END>>> on their own lines. One line per reason the talk drew out, exactly:",
                 "You | reason-id | weight | basis",
                 "- reason-id is an id from REASON IDS YOU CAN CITE below — a recorded reason from the map's reason list. Use only those ids, exactly as written; never invent one.",
-                "- weight is an integer from -100 to 100: how strongly this person holds that reason, from what they said. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold.",
-                "- basis is stated if the person said the reason in their own words, or inferred if it follows from what they said.",
+                "- weight is an integer from -100 to 100: your prediction of how strongly this person will hold that reason after the indaba. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold. Forecast it genuinely where the evidence supports it: a reason can gain or lose weight through the discovery, connections and reframings the indaba developed, and a complementary reason can gain appreciation without displacing the conviction it sits beside. Do not simply reproduce the weight they came in with, and do not reward a reason merely for being advocated or receiving airtime.",
+                "- basis is stated if the person said the reason in their own words, or inferred if the predicted weight follows from what they said and what the indaba developed. An inferred weight is a provisional forecast of possible movement, never a report that they changed their mind.",
                 "- The name is always You — this person, the one listening. There is no other name in this block.",
-                "- Only reasons the talk actually drew out. A reason the person never touched gets no line. Do not pad the block.",
-                "- These are suggestions only — the person confirms each one before anything is recorded.",
-                "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and derive the final settled reasons here, alongside the final settled ratings."
+                "- Only reasons with sufficient evidence: reasons the person expressed an opinion on, or that the discovery of the indaba genuinely bears on. A reason on a topic they merely listened to, expressing no opinion, gets no line — that topic waits for them to rate manually. Do not pad the block.",
+                "- Every predicted weight is provisional — a suggestion only, subject to the person's confirmation before anything is recorded.",
+                "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba reason weights here, alongside the predicted ratings."
             ];
         } else {
             var names = people.map(function (p) { return p.name; });
@@ -652,12 +673,12 @@
                 "After the talk, add a machine-readable block delimited by <<<REASON_WEIGHTS_START>>> and <<<REASON_WEIGHTS_END>>> on their own lines. One line per reason the talk drew out, exactly:",
                 "name | reason-id | weight | basis",
                 "- reason-id is an id from REASON IDS YOU CAN CITE below — a recorded reason from the map's reason list. Use only those ids, exactly as written; never invent one.",
-                "- weight is an integer from -100 to 100: how strongly this person holds that reason, from what they said. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold.",
-                "- basis is stated if the person said the reason in their own words, or inferred if it follows from what they said.",
+                "- weight is an integer from -100 to 100: your prediction of how strongly that person will hold that reason after the indaba. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold. Forecast it genuinely where the evidence supports it: a reason can gain or lose weight through the discovery, connections and reframings the indaba developed, and a complementary reason can gain appreciation without displacing the conviction it sits beside. Do not simply reproduce the weight they came in with, and do not reward a reason merely for being advocated or receiving airtime.",
+                "- basis is stated if the person said the reason in their own words, or inferred if the predicted weight follows from what they said and what the indaba developed. An inferred weight is a provisional forecast of possible movement, never a report that they changed their mind.",
                 "- The name is the person whose reason it is — exactly " + names.join(" or ") + ", as listed in the conversation above. Each person's reasons carry their own name. There is no 'You' in this block.",
-                "- Only reasons the talk actually drew out. A reason a person never touched gets no line. Do not pad the block.",
-                "- These are suggestions only — each person confirms their own before anything is recorded.",
-                "- At the end of the discussion, look back over everything each person said — the whole conversation, not just the last exchange — and derive the final settled reasons here, alongside the final settled ratings."
+                "- Only reasons with sufficient evidence: reasons that person expressed an opinion on, or that the discovery of the indaba genuinely bears on. A reason on a topic they merely listened to, expressing no opinion, gets no line — that topic waits for them to rate manually. Do not pad the block.",
+                "- Every predicted weight is provisional — a suggestion only, subject to that person's confirmation before anything is recorded.",
+                "- At the end of the discussion, look back over everything each person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba reason weights here, alongside the predicted ratings."
             ];
         }
         if (idsBlock) parts.push(idsBlock);
