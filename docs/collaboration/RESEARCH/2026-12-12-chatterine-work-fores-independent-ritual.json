@@ -1,0 +1,262 @@
+{
+  "skin": "forescapades",
+  "scope": "Full topic and block review of Ritual & Worship. Other Fores categories remain open.",
+  "control": {
+    "commit": "f358896",
+    "sha256": "9ff3e123a38fb9145c5208b5f8cfce91f866a2964ce704b19ec4cb930cced8a1",
+    "topics": 118
+  },
+  "coverage": [
+    {
+      "id": "xfo0052",
+      "decision": "add",
+      "note": "Accessibility through predictable repetition is distinct from received language and unity.",
+      "topic": "Worship",
+      "baselineBlocks": {
+        "set-ordered-liturgy-is-normative": 3,
+        "ordered-freedom": 3,
+        "worship-is-free-and-extemporaneous": 3
+      }
+    },
+    {
+      "id": "xfo0058",
+      "decision": "add",
+      "note": "The shared calendar already has reasons. Giving as a concrete way to observe when unable to fast adds a distinct motive.",
+      "topic": "Fasting",
+      "baselineBlocks": {
+        "prescribed-communal-fasts": 3,
+        "prescribed-seasons-voluntary-extras": 3,
+        "fasting-is-voluntary-and-private": 3
+      }
+    },
+    {
+      "id": "xfo0090",
+      "decision": "no-add",
+      "note": "The Jubilee decree documents participation from confinement. The existing optional devotion block already covers spiritual participation for sick and imprisoned people.",
+      "researchContext": [
+        "https://press.vatican.va/roman_curia/tribunals/apost_penit/documents/rc_penitenzieria-ap_20240513_norme-indulgenza-giubileo2025_en.html"
+      ],
+      "topic": "Pilgrimage",
+      "baselineBlocks": {
+        "mandatory-once-in-a-lifetime-pilgrimage": 3,
+        "strongly-commended": 3,
+        "commendable-spiritual-devotion": 3
+      }
+    },
+    {
+      "id": "xfo0035",
+      "decision": "no-add",
+      "note": "Distinct life transitions, visible institution, conscience and gospel proclamation are represented. Viaticum is a concrete instance of the existing deathbed reason.",
+      "topic": "The number of sacraments",
+      "baselineBlocks": {
+        "seven-sacraments": 3,
+        "two-sacraments-five-sacramental-rites": 3,
+        "two-sacraments-or-ordinances": 3
+      }
+    },
+    {
+      "id": "xfo0036",
+      "decision": "no-add",
+      "note": "Existing reasons cover grace before agency, covenant nurture, personal profession and the symbolism of immersion.",
+      "topic": "Baptism",
+      "baselineBlocks": {
+        "infant-baptism-regenerates": 3,
+        "infant-baptism-sign-and-seal": 3,
+        "believers-baptism-by-immersion": 3
+      }
+    },
+    {
+      "id": "xfo0037",
+      "decision": "add",
+      "note": "Reservation for the sick gives the real-presence position a practical consequence beyond the current scriptural and historical arguments.",
+      "topic": "The Lord's Supper",
+      "baselineBlocks": {
+        "truly-present-body-and-blood": 3,
+        "spiritually-present-to-faith": 3,
+        "memorial-and-symbol-only": 3,
+        "transubstantiation": 3,
+        "sacramental-union": 3
+      }
+    },
+    {
+      "id": "xfo0038",
+      "decision": "no-add",
+      "note": "Assurance, naming a wrong aloud, the seal, shared repentance, direct access and restitution are already represented.",
+      "topic": "Confession and absolution",
+      "baselineBlocks": {
+        "sacramental-confession-to-a-priest": 3,
+        "corporate-confession-and-absolution": 3,
+        "confession-to-god-directly": 3
+      }
+    },
+    {
+      "id": "xfo0065",
+      "decision": "add",
+      "note": "A regular congregation-to-homebound extension adds a participation motive alongside the existing nourishment and historical arguments.",
+      "topic": "Communion frequency",
+      "baselineBlocks": {
+        "frequent-celebration": 3
+      }
+    },
+    {
+      "id": "xfo0119",
+      "decision": "no-add",
+      "note": "Access when clergy are scarce is already explicit. Extending communion through authorized distributors cannot by itself support lay presidency.",
+      "topic": "Who may administer the Eucharist",
+      "baselineBlocks": {
+        "lay-administration": 3
+      }
+    },
+    {
+      "id": "xfo0106",
+      "decision": "add",
+      "note": "Consent from living relatives under the handbook is substantively distinct from the existing claim about agency of the deceased.",
+      "topic": "Baptism for the dead and temple ordinances",
+      "baselineBlocks": {
+        "baptism-for-the-living-only": 3,
+        "baptism-for-the-dead": 3,
+        "temple-ordinances-for-living-and-dead": 3
+      }
+    },
+    {
+      "id": "xfo0053",
+      "decision": "no-add",
+      "note": "Instruction, imagination, rules against veneration and transcendent representation already account for the proposed leads.",
+      "topic": "Icons and images in worship",
+      "baselineBlocks": {
+        "venerated-images": 3,
+        "images-permitted-not-venerated": 3,
+        "aniconism-no-images": 3
+      }
+    },
+    {
+      "id": "xfo0054",
+      "decision": "no-add",
+      "note": "The existing blocks include doctrinal memory and congregational participation. A general preference for familiar music does not distinguish the instrument-policy poles.",
+      "topic": "Music in worship",
+      "baselineBlocks": {
+        "music-is-part-of-worship": 3,
+        "voices-only-no-instruments": 3,
+        "music-is-prohibited-in-worship": 3
+      }
+    },
+    {
+      "id": "xfo0055",
+      "decision": "no-add",
+      "note": "Familiar words during grief, shared rhythm, formation, flexibility and responding to immediate needs are already represented.",
+      "topic": "Prayer",
+      "baselineBlocks": {
+        "prescribed-formal-prayers": 3,
+        "prescribed-forms-freely-prayed": 3,
+        "spontaneous-supplication": 3
+      }
+    },
+    {
+      "id": "xfo0056",
+      "decision": "no-add",
+      "note": "Existing cautious reasons cover both testing claims and resisting manipulation. A generic discernment proposal would repeat them.",
+      "topic": "Spiritual gifts and tongues",
+      "baselineBlocks": {
+        "the-miraculous-gifts-have-ceased": 3,
+        "open-but-cautious": 3,
+        "the-miraculous-gifts-continue-today": 3
+      }
+    },
+    {
+      "id": "xfo0057",
+      "decision": "no-add",
+      "note": "Embodied teaching across years and public witness are present. An example involving a particular seasonal ritual would illustrate an existing motive.",
+      "topic": "Christmas and Easter observance",
+      "baselineBlocks": {
+        "christmas-and-easter-observance": 3
+      }
+    },
+    {
+      "id": "xfo0074",
+      "decision": "add",
+      "note": "One documented observance account describes a recurring opportunity for family connection with digital interruptions set aside.",
+      "topic": "The holy day",
+      "baselineBlocks": {
+        "shabbat": 3,
+        "sunday": 3,
+        "friday": 3
+      }
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xfo0052:set-ordered-liturgy-is-normative#CWF1",
+      "topicId": "xfo0052",
+      "blockKey": "set-ordered-liturgy-is-normative",
+      "text": "I want some prayers to be the same each week so people living with memory loss can recognize them and join in.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.methodist.org.uk/safeguarding/dementia-friendly-churches/questions-about-dementia-friendly-churches/"
+      ],
+      "note": "The Methodist Church recommends repetition and familiar prayers and hymns to support participation. The existing block covers inherited words, order, and unity. This adds predictable participation as an accessibility motive."
+    },
+    {
+      "id": "R:xfo0058:prescribed-communal-fasts#CWF2",
+      "topicId": "xfo0058",
+      "blockKey": "prescribed-communal-fasts",
+      "text": "I value a shared season of fasting that makes feeding people part of our common observance, including when someone cannot do the fast.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://islamic-relief.org/fidya/"
+      ],
+      "note": "Islamic Relief describes feeding people through fidya for those unable to fast and make it up under the applicable rules. This supplies a concrete way to participate through giving. The wider motive is inferred and should not be generalized across fasting traditions."
+    },
+    {
+      "id": "R:xfo0037:truly-present-body-and-blood#CWF3",
+      "topicId": "xfo0037",
+      "blockKey": "truly-present-body-and-blood",
+      "text": "I take the real presence seriously when we carry Communion to a sick person who could not come to Mass. I believe they can receive Christ there, too.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.usccb.org/prayer-and-worship/the-mass/order-of-mass/liturgy-of-the-eucharist/holy-communion-from-the-tabernacle"
+      ],
+      "note": "The USCCB documents reserving Communion for the sick and dying. The first-person application is inferred. The rationale concerns persistence outside Mass and does not require choosing a metaphysical account."
+    },
+    {
+      "id": "R:xfo0065:frequent-celebration#CWF4",
+      "topicId": "xfo0065",
+      "blockKey": "frequent-celebration",
+      "text": "I want our congregation to celebrate Communion regularly so someone who cannot leave home can regularly share in the worship we have just held.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.umc.org/-/media/umc-media/2013/12/19/01/24/this-holy-mystery-communion.pdf#page=23"
+      ],
+      "note": "The UMC document describes extending the congregation’s communion to homebound people. The frequency preference is inferred."
+    },
+    {
+      "id": "R:xfo0106:temple-ordinances-for-living-and-dead#CWF5",
+      "topicId": "xfo0106",
+      "blockKey": "temple-ordinances-for-living-and-dead",
+      "text": "I can support doing proxy ordinances with safeguards that give close living relatives a say before work is done for someone who died recently.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.churchofjesuschrist.org/study/manual/general-handbook/28?id=p1-p2&lang=eng"
+      ],
+      "note": "The handbook describes consent or close-relative pathways for early proxy work. The safeguard-based motive is inferred and does not imply that every case requires separate permission."
+    },
+    {
+      "id": "R:xfo0074:shabbat#CWF6",
+      "topicId": "xfo0074",
+      "blockKey": "shabbat",
+      "text": "I keep Shabbat as a dependable time to be with my family without the digital interruptions of the rest of the week.",
+      "status": "documented",
+      "sources": [
+        "https://www.chabad.org/theJewishWoman/article_cdo/aid/1508934/jewish/Shabbat-Games.htm"
+      ],
+      "researchContext": [
+        "https://www.chabad.org/theJewishWoman/article_cdo/aid/1508934/jewish/Shabbat-Games.htm"
+      ],
+      "note": "A first-person account explicitly relates avoiding digital media during Shabbat to connection with family and friends. This documents one motive without a prevalence claim."
+    }
+  ]
+}
