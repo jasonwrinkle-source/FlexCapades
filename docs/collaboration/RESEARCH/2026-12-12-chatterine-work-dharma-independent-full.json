@@ -1,0 +1,641 @@
+{
+  "skin": "dharmacapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "9c3fa2a27d63404cf5991aae0dc60eba46fa8519973dc390bede7bc232040bf7",
+    "topics": 43
+  },
+  "reviewedTopicCount": 43,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xdh0001",
+      "topic": "Karma",
+      "decision": "no-add",
+      "note": "Rebirth, character formation and the refusal of unverifiable bookkeeping are represented.",
+      "baselineBlocks": {
+        "literal": 3,
+        "psychological": 4,
+        "no-karma": 4
+      },
+      "category": "Dharma & The Way",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0002",
+      "topic": "Samsara",
+      "decision": "no-add",
+      "note": "The baseline contrasts release from suffering, returning for others and householder participation.",
+      "baselineBlocks": {
+        "escape": 3,
+        "engage": 3,
+        "accept": 3
+      },
+      "category": "Dharma & The Way",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0003",
+      "topic": "Buddhism",
+      "decision": "no-add",
+      "note": "Institutional religious life, analytic inquiry and practical transformation are covered.",
+      "baselineBlocks": {
+        "religion": 3,
+        "philosophy": 3,
+        "way-of-life": 3
+      },
+      "category": "Dharma & The Way",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0004",
+      "topic": "The Four Purusharthas",
+      "decision": "no-add",
+      "note": "The reasons distinguish the ordering work of duty, capacity from wealth, embodied pleasure and release.",
+      "baselineBlocks": {
+        "dharma": 3,
+        "artha": 3,
+        "kama": 3,
+        "moksha": 2
+      },
+      "category": "Dharma & The Way",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0005",
+      "topic": "The Three Teachings / San Jiao",
+      "decision": "no-add",
+      "note": "Rite, naturalness and relief from suffering each motivate a separate pole.",
+      "baselineBlocks": {
+        "confucianism": 3,
+        "taoism": 3,
+        "buddhism": 2
+      },
+      "category": "Dharma & The Way",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0006",
+      "topic": "Archetypal energies",
+      "decision": "no-add",
+      "note": "Each archetypal figure already has a quality, application and textual grounding. Additional anecdotes would illustrate the symbolic roles.",
+      "baselineBlocks": {
+        "heaven-qian": 3,
+        "lake-dui": 3,
+        "fire-li": 3,
+        "thunder-zhen": 3,
+        "wind-xun": 3,
+        "water-kan": 3,
+        "mountain-gen": 3,
+        "earth-kun": 3
+      },
+      "category": "Dharma & The Way",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0007",
+      "topic": "The Three Gunas",
+      "decision": "no-add",
+      "note": "The baseline represents clarity and attachment to it, directed striving and recognition of inertia.",
+      "baselineBlocks": {
+        "sattva": 3,
+        "rajas": 3,
+        "tamas": 3
+      },
+      "category": "Dharma & The Way",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0008",
+      "topic": "The Five Mahabhutas",
+      "decision": "no-add",
+      "note": "The reasons link each element to its characteristic quality and practical or symbolic use. Additional applications would overlap.",
+      "baselineBlocks": {
+        "earth-prithvi": 3,
+        "water-apas": 3,
+        "fire-tejas": 4,
+        "air-vayu": 3,
+        "ether-akasha": 3
+      },
+      "category": "Dharma & The Way",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0035",
+      "topic": "Scripture and authority",
+      "decision": "no-add",
+      "note": "Personal authority, verification, revelation and layered interpretation are already discrete mechanisms.",
+      "baselineBlocks": {
+        "living-guru": 3,
+        "provisional": 2,
+        "revealed": 3,
+        "layered": 3
+      },
+      "category": "Dharma & The Way",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0036",
+      "topic": "Can the truth be spoken?",
+      "decision": "no-add",
+      "note": "Practical guidance, limits of description, levels of truth and qualified assertions already have reasons.",
+      "baselineBlocks": {
+        "speakable": 2,
+        "unspeakable": 3,
+        "layered": 3,
+        "many-sided": 3
+      },
+      "category": "Dharma & The Way",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0009",
+      "topic": "Liberation",
+      "decision": "no-add",
+      "note": "The current positions distinguish realization of Self, extinction of the fires and unforced accord.",
+      "baselineBlocks": {
+        "moksha": 3,
+        "nirvana": 3,
+        "union-with-the-dao": 4
+      },
+      "category": "Liberation & Enlightenment",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0010",
+      "topic": "Enlightenment",
+      "decision": "no-add",
+      "note": "The baseline contrasts insight, dissolution of habits and ordinary developmental steps.",
+      "baselineBlocks": {
+        "sudden": 3,
+        "sudden-awakening-gradual-cultivation": 2,
+        "gradual": 4
+      },
+      "category": "Liberation & Enlightenment",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0011",
+      "topic": "Selfhood",
+      "decision": "no-add",
+      "note": "Continuing witness, a person distinct from identity with the aggregates, and an analysis without a permanent Self each have reasons.",
+      "baselineBlocks": {
+        "atman": 3,
+        "pudgala": 2,
+        "anatta": 3
+      },
+      "category": "Liberation & Enlightenment",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0029",
+      "topic": "Innate Purity vs. Gradual Purification",
+      "decision": "no-add",
+      "note": "The baseline already contrasts uncovering existing purity with taking residue seriously enough to cleanse it.",
+      "baselineBlocks": {
+        "original-buddha-nature": 3,
+        "defiled-soul-requiring-cleansing": 3
+      },
+      "category": "Liberation & Enlightenment",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0030",
+      "topic": "Self-Power vs. Other-Power",
+      "decision": "no-add",
+      "note": "The reasons distinguish irreplaceable personal effort from entrusting and surrender. Additional recitation examples would illustrate the latter.",
+      "baselineBlocks": {
+        "self-reliant-effort": 3,
+        "surrender-to-grace": 3
+      },
+      "category": "Liberation & Enlightenment",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0038",
+      "topic": "Liberation for whom?",
+      "decision": "add",
+      "note": "The communal position already names assembly and collective decisions. Regular repair of relationships gives the community a further concrete role in liberation.",
+      "baselineBlocks": {
+        "all-beings": 3,
+        "the-individual": 3,
+        "the-soul": 3,
+        "the-community": 3
+      },
+      "category": "Liberation & Enlightenment",
+      "candidates": 1
+    },
+    {
+      "id": "xdh0040",
+      "topic": "Liberation in this life or beyond it?",
+      "decision": "no-add",
+      "note": "Present recognition, postmortem release, gradual staging and continuity across life and death are represented.",
+      "baselineBlocks": {
+        "in-this-life": 4,
+        "beyond-this-life": 2,
+        "end-of-the-path": 3,
+        "both": 2
+      },
+      "category": "Liberation & Enlightenment",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0012",
+      "topic": "Yoga: Five Dimensions",
+      "decision": "no-add",
+      "note": "Body, breathing, stillness, devotion and inquiry each already have reasons. Adapted access is represented in the separate body-topic candidate.",
+      "baselineBlocks": {
+        "physical": 4,
+        "breath": 4,
+        "meditative": 3,
+        "devotional": 3,
+        "philosophical": 3
+      },
+      "category": "Practice & Discipline",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0013",
+      "topic": "Meditation",
+      "decision": "no-add",
+      "note": "Calm as instrument or attainment and direct insight into change are represented. A new meditation object would illustrate one of those aims.",
+      "baselineBlocks": {
+        "samatha": 4,
+        "vipassana": 3
+      },
+      "category": "Practice & Discipline",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0014",
+      "topic": "Tantra",
+      "decision": "no-add",
+      "note": "Literal, symbolic and orthodox approaches have reasons addressing initiation, use of transgression and durability. No new lead retained.",
+      "baselineBlocks": {
+        "left-hand": 4,
+        "internalized-transgression": 2,
+        "right-hand": 3
+      },
+      "category": "Practice & Discipline",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0015",
+      "topic": "Kundalini",
+      "decision": "no-add",
+      "note": "The baseline already includes first-person experiences, distinct cautions and gradual preparation. Another account of distress would duplicate a recorded concern.",
+      "baselineBlocks": {
+        "awakening": 3,
+        "danger": 3
+      },
+      "category": "Practice & Discipline",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0016",
+      "topic": "The Noble Eightfold Path",
+      "decision": "add",
+      "note": "Listening is an active means of responding to someone’s suffering. Existing right-speech reasons address choice, timing and harms of utterances.",
+      "baselineBlocks": {
+        "right-view": 3,
+        "right-intention": 3,
+        "right-speech": 3,
+        "right-action": 3,
+        "right-livelihood": 2,
+        "right-effort": 3,
+        "right-mindfulness": 2,
+        "right-concentration": 2
+      },
+      "category": "Practice & Discipline",
+      "candidates": 1
+    },
+    {
+      "id": "xdh0017",
+      "topic": "Action",
+      "decision": "no-add",
+      "note": "Unforced skill, responsiveness when needed and deliberate civic work are represented.",
+      "baselineBlocks": {
+        "wu-wei": 3,
+        "act-when-needed": 2,
+        "you-wei": 3
+      },
+      "category": "Practice & Discipline",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0018",
+      "topic": "The Six Classical Yogas",
+      "decision": "no-add",
+      "note": "Each path has its own means and focus. A new exercise in an existing path would illustrate its present rationale.",
+      "baselineBlocks": {
+        "raja-yoga": 3,
+        "jnana-yoga": 2,
+        "bhakti-yoga": 4,
+        "karma-yoga": 3,
+        "hatha-yoga": 2,
+        "tantra-yoga": 2
+      },
+      "category": "Practice & Discipline",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0031",
+      "topic": "Ritual & Ancestral Efficacy",
+      "decision": "no-add",
+      "note": "The baseline includes principled ritual enactment and prioritizing ethical intention. Another offering example would overlap.",
+      "baselineBlocks": {
+        "sacred-rite-ancestral-duty": 2,
+        "interior-ethical-intention": 3
+      },
+      "category": "Practice & Discipline",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0034",
+      "topic": "Somatic & Yogic Subtle Body",
+      "decision": "no-add",
+      "note": "The baseline contrasts treating subtle experience as a practical map with treating ethical understanding as the decisive inquiry.",
+      "baselineBlocks": {
+        "asana-pranayama-kundalini": 3,
+        "purely-mental-ethical-inquiry": 2
+      },
+      "category": "Practice & Discipline",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0039",
+      "topic": "The body",
+      "decision": "add",
+      "note": "Current acceptance reasons cover the middle way in dealing with strain. Disability-inclusive forms add a concrete participation reason.",
+      "baselineBlocks": {
+        "mortify": 4,
+        "cultivate": 2,
+        "accept": 3,
+        "honour": 2
+      },
+      "category": "Practice & Discipline",
+      "candidates": 1
+    },
+    {
+      "id": "xdh0019",
+      "topic": "The Divine: Four Quadrants",
+      "decision": "no-add",
+      "note": "The existing poles distinguish devotional reciprocity, the unlimited absolute, creator-free liberation and materialist evidence.",
+      "baselineBlocks": {
+        "personal-theism": 3,
+        "impersonal-theism": 3,
+        "non-theistic-spirituality": 3,
+        "atheism-materialism": 3
+      },
+      "category": "Deity & The Divine",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0020",
+      "topic": "Brahman",
+      "decision": "no-add",
+      "note": "Attributable divinity, an integrated two-level account and negation each already have reasons.",
+      "baselineBlocks": {
+        "saguna": 4,
+        "both": 3,
+        "nirguna": 4
+      },
+      "category": "Deity & The Divine",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0021",
+      "topic": "Buddha",
+      "decision": "no-add",
+      "note": "Historical instruction, cosmic scale and awakening as uncovering an immanent nature are separated.",
+      "baselineBlocks": {
+        "historical-buddha": 2,
+        "cosmic-buddha": 3,
+        "buddha-nature": 3
+      },
+      "category": "Deity & The Divine",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0022",
+      "topic": "Ahimsa: Three Schools",
+      "decision": "no-add",
+      "note": "Strict protection, intention-sensitive practice and contextual duty are already represented.",
+      "baselineBlocks": {
+        "jain": 4,
+        "buddhist": 4,
+        "hindu": 3
+      },
+      "category": "Ethics & Conduct",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0023",
+      "topic": "Precepts",
+      "decision": "no-add",
+      "note": "The poles distinguish binding commitments, conflicts among obligations and the use of guiding directions for training.",
+      "baselineBlocks": {
+        "strict-rules": 3,
+        "firm-but-flexible": 3,
+        "flexible-guidelines": 3
+      },
+      "category": "Ethics & Conduct",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0024",
+      "topic": "Two wings",
+      "decision": "no-add",
+      "note": "The baseline recognizes both compassion as motive and insight as guidance. Another example of help would illustrate that distinction.",
+      "baselineBlocks": {
+        "karuna": 3,
+        "prajna": 3
+      },
+      "category": "Ethics & Conduct",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0032",
+      "topic": "Confucian Social Order vs. Taoist Withdrawal",
+      "decision": "no-add",
+      "note": "The baseline contrasts formation through relationships and rites with withdrawal from machinery of status.",
+      "baselineBlocks": {
+        "filial-civic-propriety": 3,
+        "rusticated-natural-simplicity": 3
+      },
+      "category": "Ethics & Conduct",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0037",
+      "topic": "When is force justified?",
+      "decision": "no-add",
+      "note": "The baseline records principled refusal and several thresholds for exception. No added reason needed to describe the distinctions.",
+      "baselineBlocks": {
+        "never": 3,
+        "defence-of-dharma": 4,
+        "only-in-extremis": 3,
+        "against-tyranny": 3
+      },
+      "category": "Ethics & Conduct",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0042",
+      "topic": "Food and non-violence",
+      "decision": "add",
+      "note": "The existing shared-meal reason covers equal seating and participation. Making ingredient information available and leaving space to decline are additional means of participation.",
+      "baselineBlocks": {
+        "strict": 3,
+        "mindful": 3,
+        "sattvic": 2,
+        "shared": 2
+      },
+      "category": "Ethics & Conduct",
+      "candidates": 1
+    },
+    {
+      "id": "xdh0043",
+      "topic": "Where does right come from?",
+      "decision": "no-add",
+      "note": "Consequences, place-based duty, harm and communal revelation are all represented.",
+      "baselineBlocks": {
+        "consequences": 4,
+        "dharma": 4,
+        "non-violence": 3,
+        "gurus-word": 3
+      },
+      "category": "Ethics & Conduct",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0025",
+      "topic": "Guru",
+      "decision": "no-add",
+      "note": "The baseline covers guidance, stages of reliance and hazards of dependence. Another anecdote of helpful teaching would overlap.",
+      "baselineBlocks": {
+        "essential": 3,
+        "helpful-not-essential": 2,
+        "optional": 4
+      },
+      "category": "Community & Lineage",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0026",
+      "topic": "Sangha",
+      "decision": "no-add",
+      "note": "Routine renunciation, periodic retreat and practicing within ordinary lay life are represented. A new outreach example would illustrate lay service without establishing a distinct comparison.",
+      "baselineBlocks": {
+        "monastic": 3,
+        "retreatant-householder": 3,
+        "lay": 2
+      },
+      "category": "Community & Lineage",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0027",
+      "topic": "Tradition",
+      "decision": "no-add",
+      "note": "Transmission, accountable borrowing and adoption across historical encounters are already represented.",
+      "baselineBlocks": {
+        "orthodox": 4,
+        "rooted-but-borrowing": 3,
+        "eclectic": 2
+      },
+      "category": "Community & Lineage",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0028",
+      "topic": "Way of life",
+      "decision": "no-add",
+      "note": "Care obligations, gradual loosening and comprehensive renunciation each have distinct reasons.",
+      "baselineBlocks": {
+        "grasthi": 3,
+        "vanaprastha": 3,
+        "sannyasa": 3
+      },
+      "category": "Community & Lineage",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0033",
+      "topic": "Caste, Birth & Spiritual Eligibility",
+      "decision": "no-add",
+      "note": "The existing reasons represent admission regardless of inherited rank and the defense of an ideal based on duty. Another same-table example would repeat the baseline.",
+      "baselineBlocks": {
+        "radical-equality-of-all-seekers": 3,
+        "traditional-varnashrama-order": 2
+      },
+      "category": "Community & Lineage",
+      "candidates": 0
+    },
+    {
+      "id": "xdh0041",
+      "topic": "Women's spiritual equality",
+      "decision": "no-add",
+      "note": "Recorded spiritual attainment, lineage restrictions and sect differences are already represented. Another ordination example alone would illustrate them.",
+      "baselineBlocks": {
+        "equal": 3,
+        "restricted": 2,
+        "sect-dependent": 3
+      },
+      "category": "Community & Lineage",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xdh0038:the-community#CWDH1",
+      "topicId": "xdh0038",
+      "blockKey": "the-community",
+      "text": "I need a community where we can point out what hurt, listen and find a way to practice together afterward. Working through those relationships is part of what I am trying to change.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plumvillage.org/mindfulness/extended-practises"
+      ],
+      "note": "Plum Village describes Beginning Anew as a periodic and relationship-specific community practice for hurt and conflict. Its link to this comparative liberation position is inferred."
+    },
+    {
+      "id": "R:xdh0016:right-speech#CWDH2",
+      "topicId": "xdh0016",
+      "blockKey": "right-speech",
+      "text": "I treat listening as part of right speech. When another person is hurting, first letting them finish and trying to understand can change what it makes sense for me to say.",
+      "status": "documented",
+      "sources": [
+        "https://plumvillage.org/articles/talk-8-cut-off-the-cycle-of-violence-compassionate-speaking-and-deep-listening"
+      ],
+      "researchContext": [
+        "https://plumvillage.org/articles/talk-8-cut-off-the-cycle-of-violence-compassionate-speaking-and-deep-listening"
+      ],
+      "note": "Plum Village explicitly pairs right speech with deep listening to understand suffering and reduce conflict. The first-person formulation expresses that rationale."
+    },
+    {
+      "id": "R:xdh0039:accept#CWDH3",
+      "topicId": "xdh0039",
+      "blockKey": "accept",
+      "text": "I want a form of practice I can adapt to the body I have today. I can stay with what I feel while using a chair or moving in a wheelchair.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://web.plumvillage.app/meditations/accessibility-to-practice"
+      ],
+      "note": "Plum Village supports access through disability-inclusive practices including wheelchair meditation. The link to the body-acceptance position is inferred."
+    },
+    {
+      "id": "R:xdh0042:shared#CWDH4",
+      "topicId": "xdh0042",
+      "blockKey": "shared",
+      "text": "I want people with dietary restrictions to be able to join the shared table. Letting guests know what is in the food and welcoming them even if they decline it makes sharing the meal possible for more people.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sikhcoalition.org/wp-content/uploads/2016/12/Gurdwara-Open-House-Toolkit-2025.pdf#page=8"
+      ],
+      "note": "The Sikh Coalition’s open-house guidance recommends attending to dietary needs and ingredient disclosure. The motivation is expressed as an inferred extension of shared-table practice."
+    }
+  ]
+}
