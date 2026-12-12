@@ -1,0 +1,1037 @@
+{
+  "skin": "dancecapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "8f15c6fd998fe8004f66fdfc3e70ea1c65706b7721132c22172332a39b8e386e",
+    "topics": 86
+  },
+  "reviewedTopicCount": 86,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xda0002",
+      "topic": "Close embrace",
+      "decision": "no-add",
+      "note": "Existing reasons explain sensitive physical communication and different advantages for both roles.",
+      "baselineBlocks": {
+        "self": 4
+      },
+      "category": "Partnering & connection",
+      "candidates": 0
+    },
+    {
+      "id": "xda0003",
+      "topic": "Open hold",
+      "decision": "no-add",
+      "note": "Visibility, turn space, steering geometry and styling are already present.",
+      "baselineBlocks": {
+        "self": 4
+      },
+      "category": "Partnering & connection",
+      "candidates": 0
+    },
+    {
+      "id": "xda0074",
+      "topic": "Embrace Distance",
+      "decision": "no-add",
+      "note": "The poles distinguish intimate signaling, an elastic exchange and purposeful visual distance including comfort.",
+      "baselineBlocks": {
+        "close-chest-to-chest": 4,
+        "elastic-conversational": 3,
+        "open-visual-frame": 3
+      },
+      "category": "Partnering & connection",
+      "candidates": 0
+    },
+    {
+      "id": "xda0075",
+      "topic": "Tone & Resistance",
+      "decision": "no-add",
+      "note": "The block contrast addresses precision and gentleness versus rebound, speed and timing.",
+      "baselineBlocks": {
+        "feather-light-sensitivity": 3,
+        "grounded-elastic-tension": 3
+      },
+      "category": "Partnering & connection",
+      "candidates": 0
+    },
+    {
+      "id": "xda0077",
+      "topic": "Grounding & Posture",
+      "decision": "no-add",
+      "note": "Pulse and rhythmic grounding are distinguished from gliding suspension and extended lines.",
+      "baselineBlocks": {
+        "earthy-downward-pulse": 3,
+        "buoyant-lifted-suspension": 3
+      },
+      "category": "Partnering & connection",
+      "candidates": 0
+    },
+    {
+      "id": "xda0001",
+      "topic": "Partnering role",
+      "decision": "no-add",
+      "note": "Coordination and floor responsibility, interpretive following and role flexibility already distinguish the poles.",
+      "baselineBlocks": {
+        "lead": 3,
+        "follow": 3,
+        "switch": 3
+      },
+      "category": "Partnering & connection",
+      "candidates": 0
+    },
+    {
+      "id": "xda0076",
+      "topic": "Role Dialogue",
+      "decision": "no-add",
+      "note": "Clarity, openings for initiative and explicit negotiation of exchange are covered.",
+      "baselineBlocks": {
+        "crisp-clear-direction": 3,
+        "co-created-conversation": 3,
+        "frequent-role-switching": 3
+      },
+      "category": "Partnering & connection",
+      "candidates": 0
+    },
+    {
+      "id": "xda0078",
+      "topic": "Eye Contact & Gaze",
+      "decision": "no-add",
+      "note": "Presence, outward awareness, check-ins and opening attention to touch are already represented.",
+      "baselineBlocks": {
+        "sustained-warm-gaze": 3,
+        "intermittent-check-ins": 3,
+        "inward-kinesthetic-focus": 3
+      },
+      "category": "Partnering & connection",
+      "candidates": 0
+    },
+    {
+      "id": "xda0004",
+      "topic": "Solo shine",
+      "decision": "no-add",
+      "note": "Solo expression, individual musical choices and rejoining as a reciprocal exchange are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Partnering & connection",
+      "candidates": 0
+    },
+    {
+      "id": "xda0005",
+      "topic": "Dancing with strangers",
+      "decision": "no-add",
+      "note": "Access to unfamiliar scenes, novelty and finding future regular partners are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Partnering & connection",
+      "candidates": 0
+    },
+    {
+      "id": "xda0006",
+      "topic": "One regular partner",
+      "decision": "no-add",
+      "note": "Shared vocabulary and access to repeated practice or competition are already covered.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Partnering & connection",
+      "candidates": 0
+    },
+    {
+      "id": "xda0007",
+      "topic": "Dancing in a circle",
+      "decision": "no-add",
+      "note": "Community inclusion, collective energy and teaching existing dances are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Partnering & connection",
+      "candidates": 0
+    },
+    {
+      "id": "xda0008",
+      "topic": "Dancing alone",
+      "decision": "no-add",
+      "note": "Own-time experimentation, no coordination requirement and independent technical practice are covered.",
+      "baselineBlocks": {
+        "self": 4
+      },
+      "category": "Partnering & connection",
+      "candidates": 0
+    },
+    {
+      "id": "xda0009",
+      "topic": "Waltz",
+      "decision": "no-add",
+      "note": "Existing reasons capture rotation, partnership and use of traveling space within waltz.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Ballroom",
+      "candidates": 0
+    },
+    {
+      "id": "xda0010",
+      "topic": "Viennese Waltz",
+      "decision": "no-add",
+      "note": "Sustained rotation, high speed and coordinated partnership are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Ballroom",
+      "candidates": 0
+    },
+    {
+      "id": "xda0011",
+      "topic": "Tango",
+      "decision": "no-add",
+      "note": "Staccato drama, contrasting dynamics and characteristic walks or pivots already explain the preference.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Ballroom",
+      "candidates": 0
+    },
+    {
+      "id": "xda0012",
+      "topic": "Foxtrot",
+      "decision": "no-add",
+      "note": "Continuity, gliding and technically precise patterns already distinguish this preference.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Ballroom",
+      "candidates": 0
+    },
+    {
+      "id": "xda0013",
+      "topic": "Quickstep",
+      "decision": "no-add",
+      "note": "Lightness, hopping figures and the challenge of tempo are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Ballroom",
+      "candidates": 0
+    },
+    {
+      "id": "xda0014",
+      "topic": "Slow dancing",
+      "decision": "no-add",
+      "note": "Intimacy and freedom from formal training or counting are already explicit.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Ballroom",
+      "candidates": 0
+    },
+    {
+      "id": "xda0015",
+      "topic": "Cha Cha",
+      "decision": "no-add",
+      "note": "Playful affect, rhythm and bodily timing are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Ballroom",
+      "candidates": 0
+    },
+    {
+      "id": "xda0016",
+      "topic": "Rumba",
+      "decision": "no-add",
+      "note": "Delayed transfer, slow expressiveness and relational drama are covered.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Ballroom",
+      "candidates": 0
+    },
+    {
+      "id": "xda0017",
+      "topic": "Samba",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish bounce mechanics, pattern vocabulary and travel.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Ballroom",
+      "candidates": 0
+    },
+    {
+      "id": "xda0018",
+      "topic": "Jive",
+      "decision": "no-add",
+      "note": "Rock-step genealogy, musical energy and athletic stamina are present.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Ballroom",
+      "candidates": 0
+    },
+    {
+      "id": "xda0019",
+      "topic": "Bolero",
+      "decision": "no-add",
+      "note": "Existing reasons address sweeping motion, blended Waltz lines and slow expressive pacing.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Ballroom",
+      "candidates": 0
+    },
+    {
+      "id": "xda0020",
+      "topic": "Mambo",
+      "decision": "no-add",
+      "note": "Syncopated break timing and the historical performance idiom are covered.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Ballroom",
+      "candidates": 0
+    },
+    {
+      "id": "xda0021",
+      "topic": "East Coast Swing",
+      "decision": "no-add",
+      "note": "Existing reasons include an approachable basic and ability to use it across several types of music.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Swing & blues",
+      "candidates": 0
+    },
+    {
+      "id": "xda0022",
+      "topic": "Lindy Hop",
+      "decision": "no-add",
+      "note": "Existing reasons foreground Harlem lineage, historical integration and expressive swing movement.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Swing & blues",
+      "candidates": 0
+    },
+    {
+      "id": "xda0023",
+      "topic": "Charleston",
+      "decision": "no-add",
+      "note": "Solo flexibility, distinctive movement and historic identity cover the proposed leads.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Swing & blues",
+      "candidates": 0
+    },
+    {
+      "id": "xda0024",
+      "topic": "Balboa",
+      "decision": "no-add",
+      "note": "The archival history of managing crowded floors confirms a motive already stated explicitly.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Swing & blues",
+      "candidates": 0
+    },
+    {
+      "id": "xda0027",
+      "topic": "Collegiate Shag",
+      "decision": "no-add",
+      "note": "Energetic fast movement, distinctive music fit and a dedicated community are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Swing & blues",
+      "candidates": 0
+    },
+    {
+      "id": "xda0025",
+      "topic": "West Coast Swing",
+      "decision": "no-add",
+      "note": "Existing reasons cover elastic conversation, slot structure and practice with drawn partners.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Swing & blues",
+      "candidates": 0
+    },
+    {
+      "id": "xda0026",
+      "topic": "Blues Dancing",
+      "decision": "no-add",
+      "note": "Grounded pulse, lineage and close sensitivity across slow tempo are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Swing & blues",
+      "candidates": 0
+    },
+    {
+      "id": "xda0034",
+      "topic": "Reggaeton",
+      "decision": "no-add",
+      "note": "Existing reasons address shared rhythmic structure and perreo-influenced movement.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Salsa & club",
+      "candidates": 0
+    },
+    {
+      "id": "xda0028",
+      "topic": "Salsa",
+      "decision": "no-add",
+      "note": "Musical anchor, partner-pattern vocabulary and geographic variation are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Salsa & club",
+      "candidates": 0
+    },
+    {
+      "id": "xda0029",
+      "topic": "Bachata",
+      "decision": "no-add",
+      "note": "Existing reasons cover accessibility to a beginner, intimate movement and Dominican footwork.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Salsa & club",
+      "candidates": 0
+    },
+    {
+      "id": "xda0030",
+      "topic": "Merengue",
+      "decision": "no-add",
+      "note": "Simple shared entry and the opportunity to develop craft within an obvious beat are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Salsa & club",
+      "candidates": 0
+    },
+    {
+      "id": "xda0033",
+      "topic": "Cumbia",
+      "decision": "no-add",
+      "note": "Regional varieties, sweeping movements and unhurried enjoyment are covered.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Salsa & club",
+      "candidates": 0
+    },
+    {
+      "id": "xda0032",
+      "topic": "Brazilian Zouk",
+      "decision": "no-add",
+      "note": "Existing reasons describe responsive flow and the shapes and kinetic relationships it permits.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Salsa & club",
+      "candidates": 0
+    },
+    {
+      "id": "xda0031",
+      "topic": "Kizomba",
+      "decision": "no-add",
+      "note": "Close walking, a small movement vocabulary and Angolan musical lineage are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Salsa & club",
+      "candidates": 0
+    },
+    {
+      "id": "xda0035",
+      "topic": "Argentine Tango",
+      "decision": "no-add",
+      "note": "Main motives already include negotiated walking, improvised feeling over figures and preferred ensembles or recordings.",
+      "baselineBlocks": {
+        "self": 4
+      },
+      "category": "Argentine tango",
+      "candidates": 0
+    },
+    {
+      "id": "xda0036",
+      "topic": "Milonga",
+      "decision": "no-add",
+      "note": "Lightness, quicker pulse and the dance's different rhythmic inheritance are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Argentine tango",
+      "candidates": 0
+    },
+    {
+      "id": "xda0037",
+      "topic": "Tango Vals",
+      "decision": "no-add",
+      "note": "Three-beat flow and the role of the form in a tango evening are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Argentine tango",
+      "candidates": 0
+    },
+    {
+      "id": "xda0038",
+      "topic": "Dancing a full tanda",
+      "decision": "no-add",
+      "note": "Existing reasons cover trust, sequence depth and a conventional clean break.",
+      "baselineBlocks": {
+        "self": 4
+      },
+      "category": "Argentine tango",
+      "candidates": 0
+    },
+    {
+      "id": "xda0039",
+      "topic": "The cabeceo",
+      "decision": "no-add",
+      "note": "Face-saving rejection and necessary sightlines are represented. A verbal equivalent would be a distinct accessibility practice but would not be a reason for the existing nonverbal convention.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Argentine tango",
+      "candidates": 0
+    },
+    {
+      "id": "xda0040",
+      "topic": "Practicas",
+      "decision": "no-add",
+      "note": "Testing, learning and discussion among dancers are already represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Argentine tango",
+      "candidates": 0
+    },
+    {
+      "id": "xda0041",
+      "topic": "Two-Step",
+      "decision": "no-add",
+      "note": "Existing reasons cover travel around the floor and the music and spaces that support it.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Country & folk",
+      "candidates": 0
+    },
+    {
+      "id": "xda0042",
+      "topic": "Country Waltz",
+      "decision": "no-add",
+      "note": "Accessibility of the form without ballroom presentation and its role during the evening are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Country & folk",
+      "candidates": 0
+    },
+    {
+      "id": "xda0043",
+      "topic": "Line Dancing",
+      "decision": "no-add",
+      "note": "Independent entry, easy participation and the pleasure of coordinated movement are already present.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Country & folk",
+      "candidates": 0
+    },
+    {
+      "id": "xda0044",
+      "topic": "Square Dancing",
+      "decision": "no-add",
+      "note": "Called problem solving, collective coordination and organized learning levels are already represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Country & folk",
+      "candidates": 0
+    },
+    {
+      "id": "xda0045",
+      "topic": "Contra Dancing",
+      "decision": "add",
+      "note": "Position-based calling adds a specific memory and access motive alongside generic walk-throughs or friendly partners.",
+      "baselineBlocks": {
+        "self": 2
+      },
+      "category": "Country & folk",
+      "candidates": 1
+    },
+    {
+      "id": "xda0046",
+      "topic": "Polka",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish earnest physical enjoyment, stamina and the settings where the form persists.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Country & folk",
+      "candidates": 0
+    },
+    {
+      "id": "xda0047",
+      "topic": "Zydeco & Cajun",
+      "decision": "no-add",
+      "note": "Regional identity, instruments and broad age participation are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Country & folk",
+      "candidates": 0
+    },
+    {
+      "id": "xda0048",
+      "topic": "Asking someone to dance",
+      "decision": "no-add",
+      "note": "Existing reasons include invitation as a social skill and the forms its emotional rewards take.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0049",
+      "topic": "Declining a dance",
+      "decision": "no-add",
+      "note": "Ability to refuse without a penalty, rest and preserving the relationship are already represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0050",
+      "topic": "Rotating partners",
+      "decision": "no-add",
+      "note": "Learning across different partners, spreading knowledge and strengthening a scene's community are represented.",
+      "baselineBlocks": {
+        "self": 4
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0057",
+      "topic": "Sitting out & watching",
+      "decision": "no-add",
+      "note": "Studying movement, participating by observation and taking a break without leaving are covered.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0051",
+      "topic": "Dancing with beginners",
+      "decision": "no-add",
+      "note": "Existing reasons address reciprocity generations of dancers rely on and helping someone return.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0052",
+      "topic": "Dancing with experts",
+      "decision": "no-add",
+      "note": "Challenge, recalibration and fast feedback through a dance with a skilled partner are already represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0053",
+      "topic": "Teaching on the floor",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish a correction about comfort from a lesson imposed without invitation.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0082",
+      "topic": "Feedback on the Floor",
+      "decision": "no-add",
+      "note": "The reasons cover both protecting a social experience from unsolicited coaching and asking for a small change needed to keep dancing comfortably.",
+      "baselineBlocks": {
+        "zero-unsolicited-teaching": 3,
+        "welcoming-real-time-tweaks": 3
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0086",
+      "topic": "Practice and drilling",
+      "decision": "no-add",
+      "note": "Mechanical recall, situated judgment and testing musical possibilities in a permissive setting are already distinguished.",
+      "baselineBlocks": {
+        "drilling": 3,
+        "social": 3,
+        "improvisation": 3
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0054",
+      "topic": "Floorcraft",
+      "decision": "no-add",
+      "note": "Traffic awareness and shared enjoyment in tight space are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0055",
+      "topic": "Dips",
+      "decision": "no-add",
+      "note": "The present reasons already address trust, visible affect and partner agreement; no added technique is required.",
+      "baselineBlocks": {
+        "self": 4
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0056",
+      "topic": "Lifts & aerials",
+      "decision": "no-add",
+      "note": "The current reasons distinguish performance settings and mutual safety checks. No additional preference was retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0083",
+      "topic": "Tradition vs. Fusion",
+      "decision": "no-add",
+      "note": "Lineage, fit to a tradition's music and new forms from exchange are already represented.",
+      "baselineBlocks": {
+        "rooted-cultural-lineage": 3,
+        "borderless-hybrid-fusion": 3
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0084",
+      "topic": "Floorcraft form",
+      "decision": "no-add",
+      "note": "Traffic flow, shared turns and the teaching or judging uses of lanes are represented.",
+      "baselineBlocks": {
+        "ronda": 3,
+        "jam-circle": 3,
+        "lanes": 3
+      },
+      "category": "The social floor",
+      "candidates": 0
+    },
+    {
+      "id": "xda0058",
+      "topic": "Musicality",
+      "decision": "no-add",
+      "note": "Fitting phrasing rather than merely the count, social recognition and transfer across dances appear in the current block.",
+      "baselineBlocks": {
+        "self": 4
+      },
+      "category": "Music & movement",
+      "candidates": 0
+    },
+    {
+      "id": "xda0061",
+      "topic": "Preferred tempo",
+      "decision": "no-add",
+      "note": "Tempo already distinguishes room for connection, teachable flow and intensity that constrains thought.",
+      "baselineBlocks": {
+        "slow-and-spacious": 3,
+        "mid-tempo": 3,
+        "fast-and-driving": 3
+      },
+      "category": "Music & movement",
+      "candidates": 0
+    },
+    {
+      "id": "xda0079",
+      "topic": "Rhythmic Anchor",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish pulse, off-beat play, vocal line and dramatic breaks.",
+      "baselineBlocks": {
+        "strict-on-beat-pocket": 3,
+        "syncopated-off-beat-play": 3,
+        "lyrical-melody-vocals": 3,
+        "dramatic-hits-breaks": 3
+      },
+      "category": "Music & movement",
+      "candidates": 0
+    },
+    {
+      "id": "xda0059",
+      "topic": "Improvising",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish spontaneous composition, technical preparation and the ephemeral character of improvised dances.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Music & movement",
+      "candidates": 0
+    },
+    {
+      "id": "xda0080",
+      "topic": "Styling & Embellishment",
+      "decision": "no-add",
+      "note": "The reasons already cover intelligibility and partner attention alongside individual decoration and identity.",
+      "baselineBlocks": {
+        "clean-minimalist-lines": 4,
+        "expressive-solo-flair": 3
+      },
+      "category": "Music & movement",
+      "candidates": 0
+    },
+    {
+      "id": "xda0081",
+      "topic": "Playfulness & Humor",
+      "decision": "no-add",
+      "note": "Serious absorption, music-based jokes and taking others into a playful interaction are represented.",
+      "baselineBlocks": {
+        "earnest-romantic-focus": 3,
+        "cheeky-mischief-sabotage": 3
+      },
+      "category": "Music & movement",
+      "candidates": 0
+    },
+    {
+      "id": "xda0062",
+      "topic": "Dancing to live music",
+      "decision": "no-add",
+      "note": "Band responsiveness and variations that challenge the dancers are existing motives.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Music & movement",
+      "candidates": 0
+    },
+    {
+      "id": "xda0060",
+      "topic": "Choreographed routines",
+      "decision": "add",
+      "note": "Teaching a work to dancers who never rehearsed with its creators is a distinct transfer aim, though preservation by filming is already covered.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Music & movement",
+      "candidates": 1
+    },
+    {
+      "id": "xda0063",
+      "topic": "Performing",
+      "decision": "add",
+      "note": "Changing what audiences assume about who can dance adds a witnessed first-person motive beyond the existing grounds for performing.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Music & movement",
+      "candidates": 1
+    },
+    {
+      "id": "xda0064",
+      "topic": "Competing",
+      "decision": "no-add",
+      "note": "External evaluation, social identity and the challenge of adapting to a random partner are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Music & movement",
+      "candidates": 0
+    },
+    {
+      "id": "xda0065",
+      "topic": "The weekly social",
+      "decision": "no-add",
+      "note": "Existing reasons address relationships maintained through recurrence and opportunities for a local scene.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 0
+    },
+    {
+      "id": "xda0066",
+      "topic": "Balls & formals",
+      "decision": "no-add",
+      "note": "Presentation, repertory and participation in a formal tradition are already represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 0
+    },
+    {
+      "id": "xda0067",
+      "topic": "Clubs",
+      "decision": "no-add",
+      "note": "Existing reasons account for intensity, after-hours community and adopting new music.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 0
+    },
+    {
+      "id": "xda0068",
+      "topic": "Weddings",
+      "decision": "no-add",
+      "note": "Multigenerational participation, a dance floor shared by nonregulars and music matched to that audience are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 0
+    },
+    {
+      "id": "xda0069",
+      "topic": "Dance weekends & exchanges",
+      "decision": "no-add",
+      "note": "Immersion, broadened community and older exchange norms are already covered.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 0
+    },
+    {
+      "id": "xda0070",
+      "topic": "Group classes",
+      "decision": "no-add",
+      "note": "The control already includes learning social customs with other learners and entering a scene at lower personal cost.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 0
+    },
+    {
+      "id": "xda0071",
+      "topic": "Private lessons",
+      "decision": "no-add",
+      "note": "Adjustment for individual needs, privacy and concentrated instruction already differentiate solo instruction from group practice.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 0
+    },
+    {
+      "id": "xda0072",
+      "topic": "Dancing outdoors",
+      "decision": "no-add",
+      "note": "Public visibility, lower entry barriers and shared community venues are represented.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 0
+    },
+    {
+      "id": "xda0073",
+      "topic": "Dancing at home",
+      "decision": "add",
+      "note": "Guided at-home instruction addresses lack of an accessible in-person class beyond the current emphasis on informal practice and privacy.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 1
+    },
+    {
+      "id": "xda0085",
+      "topic": "Costume and dress",
+      "decision": "no-add",
+      "note": "Material effects on movement, resistance to exclusionary norms and dress as a social signal are all represented.",
+      "baselineBlocks": {
+        "part-of-the-dance": 3,
+        "irrelevant": 3,
+        "identity": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xda0045:self#CWDA1",
+      "topicId": "xda0045",
+      "blockKey": "self",
+      "text": "I like contra when the caller tells us where to move from the position we are in. I can remember the next figure by how we got there instead of tracking a role name.",
+      "status": "documented",
+      "sources": [
+        "https://cdss.org/wp-content/uploads/publications/cdss-news-magazine/CDSS-News-Winter-2022.pdf#page=18"
+      ],
+      "researchContext": [
+        "https://cdss.org/wp-content/uploads/publications/cdss-news-magazine/CDSS-News-Winter-2022.pdf#page=18"
+      ],
+      "note": "Louise Siddons states this rationale for positional calling from experience. This paraphrases the expressed teaching preference without asserting that every contra caller uses it."
+    },
+    {
+      "id": "R:xda0060:self#CWDA2",
+      "topicId": "xda0060",
+      "blockKey": "self",
+      "text": "I like making a set routine that can be written down and taught to another group even when none of us who made it are there to demonstrate.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dancenotation.org/labanotation-services/"
+      ],
+      "note": "The Dance Notation Bureau documents preparation of scores used for future stagings. Preference for choreography on account of that transfer is inferred."
+    },
+    {
+      "id": "R:xda0063:self#CWDA3",
+      "topicId": "xda0063",
+      "blockKey": "self",
+      "text": "I want to perform with an inclusive dance company because what we do onstage can change what people assume disabled dancers and dance itself can be.",
+      "status": "documented",
+      "sources": [
+        "https://candoco.co.uk/wp-content/uploads/2019/10/FINAL_Candoco_Student_Resource_Pack.pdf#page=47"
+      ],
+      "researchContext": [
+        "https://candoco.co.uk/wp-content/uploads/2019/10/FINAL_Candoco_Student_Resource_Pack.pdf#page=47"
+      ],
+      "note": "A Candoco performer explicitly describes the importance of addressing audience preconceptions through the stage work. The first-person text is a synthesis of the account."
+    },
+    {
+      "id": "R:xda0073:self#CWDA4",
+      "topicId": "xda0073",
+      "blockKey": "self",
+      "text": "I choose a guided dance class I can join from home on days when getting to a studio or finding a suitable local class would keep me from dancing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://danceforparkinsons.org/take-a-class/dance-at-home/"
+      ],
+      "note": "The program provides remote and on-demand instruction to people who cannot access a suitable in-person class. The participant preference is inferred. The proposal makes no claim about health outcomes."
+    }
+  ]
+}
