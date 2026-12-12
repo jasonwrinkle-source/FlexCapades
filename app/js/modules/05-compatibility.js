@@ -186,12 +186,6 @@
                 if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castText;
             }
             scribePartnerId = 2 === t.length ? t[1] : null;
-            // Counterpoint (2026-12-02, owner ruling; unhidden on Sex
-            // 2026-12-02): reset to off on open, show the checkbox
-            // only for a two-profile cast, and rewrite the cast line
-            // with the role label when on. The sync overwrites the
-            // plain cast text above.
-            if (typeof sxSyncCounterpointField === "function") sxSyncCounterpointField(!0);
             const a = t.filter(e => vt[e]).length > 1, l = e.byId("generateScribePrompt"), c = e.byId("scribeLengthUnit");
             const opField = e.byId("scribeOperationField");
             // The default operation radio is set for a multi-profile
@@ -375,7 +369,7 @@
         function sxEnterScribeCast(e) {
             // Pack gate (2026-12-11): the Scribe panel prep reads
             // pack functions synchronously (cast names, discussion
-            // genre, counterpoint). Before the lazy Scribe pack
+            // genre). Before the lazy Scribe pack
             // lands those names are load-and-reinvoke stubs that
             // return Promises, so a first entry against a slow pack
             // opened a half-prepped panel and the Prompt button

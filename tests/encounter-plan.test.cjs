@@ -48,7 +48,7 @@ console.log('Encounter selection, full-arc pruning, protected IDs, custom brief 
 context.sxDecodeTopicStance=(topic,id)=>({shape:{keys:['left','right']},advocacy:{left:80},receptivity:id==='A'?{right:50}:null,leftKnown:true,left:80});
 context.sxWidgetConfig=()=>({keys:['left','right'],labels:['Left','Right']});
 context.window.SX.SX_RESEARCH_FOR_TOPIC=()=>({left:{reasons:'possible reason',statistic:'No reliable statistic found.',move:'new evidence'}});
-context.scribeOperation='minus';context.scribeRigor=5;context.scribeLengthValue='5';context.scribeLengthUnit='paragraphs';context.scribeDetailLevel='balanced';context.scribeCounterpoint=false;
+context.scribeOperation='minus';context.scribeRigor=5;context.scribeLengthValue='5';context.scribeLengthUnit='paragraphs';context.scribeDetailLevel='balanced';
 const data=context.sxEncounterPlan(['A','B'],'minus',{match:{established:[a],curious:[]},length:5});
 const prompt=context.sxComposeScribeDiscussion({castIds:['A','B'],isSingle:false,castNameList:'A and B',leadName:'A',promptMatchData:data,sections:{M:data.established,I:[],_:'none',j:'paragraphs'}});
 assert.match(prompt,/receptivity \[\["right",50\]\]/);assert.match(prompt,/receptivity unrecorded/);assert.match(prompt,/possible reason/);assert.match(prompt,/new evidence/);assert.doesNotMatch(prompt,/secret|legacy|No reliable statistic found/);assert.match(prompt,/Equal standing|equal standing/);

@@ -224,7 +224,7 @@ PACK_SHARED_FUNCTIONS = {
         "sxScribeIsDiscussion", "sxSetterIsModeration", "sxCastNameText",
         "sxPronounText", "sxSingleProfileData", "sxCastMatchData",
         "sxMultiMatchData", "sxHardLimitLines", "sxResolveScribeMode",
-        "sxOperationExpectationText", "sxSyncCounterpointField",
+        "sxOperationExpectationText",
         "sxScribeMatchData", "setterPhaseSection", "sxWirePhaseToggles",
         "setterDetailsSection", "sxBuildScribePrompt", "sxPrepScribeDialog",
         "sxRatingProseText", "sxGuideBriefText", "unitWord",

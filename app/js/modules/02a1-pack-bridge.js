@@ -63,7 +63,6 @@
         var sxHardLimitLines = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return sxHardLimitLines; });
         var sxResolveScribeMode = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return sxResolveScribeMode; });
         var sxOperationExpectationText = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return sxOperationExpectationText; });
-        var sxSyncCounterpointField = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return sxSyncCounterpointField; });
         var sxScribeMatchData = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return sxScribeMatchData; });
         var setterPhaseSection = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return setterPhaseSection; });
         /* Boot-time wiring calls must not pull a pack in: the pack

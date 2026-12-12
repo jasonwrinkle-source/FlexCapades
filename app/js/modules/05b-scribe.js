@@ -589,7 +589,7 @@
         let sxNovelAiFields = null;
         let scribeMode = "porn";
         let scribeTarget = "grok";
-        let scribeCastKey = "", scribeCounterpoint = !1;
+        let scribeCastKey = "";
         let scribeLengthDisplay = "~5";
         let scribeLengthUnit = "paragraphs";
         let scribeDetailLevel = "balanced";
@@ -701,48 +701,6 @@
                 minus: `${minusName} (⊖) — built from the sharpest differences: each side in its strongest form, working toward understanding.`,
                 full_arc: "Full arc (⋈⊙⊖) — all three movements in sequence: connection, common ground, then the differences."
             }[op] || "";
-        }
-        // Counterpoint (2026-12-02, owner ruling): when on, the
-        // second cast member is the explicitly chosen counter-profile.
-        // The role rides the name wherever the cast is listed (dialog
-        // cast line, brief, prompt CAST line) so it is visible, not
-        // implied. It is a label only — Counterpoint is not a fifth
-        // operation; the four operations are unchanged.
-        function sxCounterpointSuffix(id) {
-            return scribeCounterpoint && scribePartnerId && id === scribePartnerId ? " (counter-profile)" : "";
-        }
-        function sxCounterpointCastText(ids) {
-            return ids.filter(e => vt[e]).map(e => sxCastNameText(e) + sxCounterpointSuffix(e)).join(" + ");
-        }
-        // Show the Counterpoint checkbox only for a two-profile
-        // cast (the only cast a counter-profile indaba can run on),
-        // on any skin — discussion and Sex alike (2026-12-02, owner
-        // ruling: unhide on Sex); otherwise hide it and switch the
-        // mode off. When reset is passed (dialog open) the box
-        // starts unchecked.
-        // Also rewrites the dialog cast line with the role label and
-        // wires the checkbox (property assignment, so re-wiring is
-        // idempotent and never stacks handlers).
-        function sxSyncCounterpointField(reset) {
-            const field = e.byId("scribeCounterpointField"), box = e.byId("scribeCounterpoint");
-            const ids = (scribeCastIds || []).filter(e => vt[e]);
-            const show = 2 === ids.length;
-            if (!show) scribeCounterpoint = !1;
-            if (field) field.hidden = !show;
-            if (box) {
-                if (reset) box.checked = !1;
-                if (reset) scribeCounterpoint = !1;
-                box.onchange = () => {
-                    scribeCounterpoint = !!box.checked;
-                    sxSyncCounterpointField(!1);
-                };
-            }
-            const text = sxCounterpointCastText(ids.length ? ids : [ scribeLeadId ]);
-            // Zero profiles: the counterpoint text is empty, so say
-            // so plainly instead of blanking the cast line.
-            const castLine = text || "No profiles selected";
-            if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castLine;
-            if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castLine;
         }
         function sxScribeTargetInfo(target) {
             return sxScribeTargets[target] || sxScribeTargets.grok;
@@ -1019,7 +977,7 @@
             }
             scribePrivateScope = isSingle && isStory && sxScribeIsDiscussion() ? {profileId:castIds[0], topicIds:promptMatchData.established.concat(promptMatchData.curious).map(x=>x.id)} : null;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
-            const establishedKindLabel = isSingle ? "favorite / interest" : "compatible interest", castSummary = castIds.map(e => `${sxCastNameText(e)} · ${sxGenderLabelsText(rt[e]) || "gender unspecified"} · ${sxOrientationLabelsText(ot[e]) || "orientation unspecified"}`).join(" + "), castNames = castIds.map(e => sxCastNameText(e) + sxCounterpointSuffix(e)), castNameList = castNames.length < 2 ? castNames[0] : 2 === castNames.length ? castNames.join(" and ") : `${castNames.slice(0, -1).join(", ")}, and ${castNames[castNames.length - 1]}`, targetInfo = sxScribeTargetInfo(scribeTarget), targetDisplayName = targetInfo.displayName;
+            const establishedKindLabel = isSingle ? "favorite / interest" : "compatible interest", castSummary = castIds.map(e => `${sxCastNameText(e)} · ${sxGenderLabelsText(rt[e]) || "gender unspecified"} · ${sxOrientationLabelsText(ot[e]) || "orientation unspecified"}`).join(" + "), castNames = castIds.map(e => sxCastNameText(e)), castNameList = castNames.length < 2 ? castNames[0] : 2 === castNames.length ? castNames.join(" and ") : `${castNames.slice(0, -1).join(", ")}, and ${castNames[castNames.length - 1]}`, targetInfo = sxScribeTargetInfo(scribeTarget), targetDisplayName = targetInfo.displayName;
             const promptCtx = { castIds, isSingle, isStory, leadName, castNames, castNameList, castSummary, establishedKindLabel, targetInfo, targetDisplayName, roleDynamics, roleDynamicText, fantasyTopics, triedTopics, promptMatchData, sections: null };
             sxRenderScribeBrief(promptCtx);
             promptCtx.sections = sxScribeSharedSections(castIds, isSingle, isStory, roleDynamics, promptMatchData, fantasyTopics, triedTopics);
@@ -1112,10 +1070,6 @@
             }
 
             const counts = sxScribeCounts(precomputed, n, i);
-            // Counterpoint: keep the checkbox visible only for a
-            // two-profile discussion cast; no reset here (the refresh
-            // path must not wipe a choice the user already made).
-            if (typeof sxSyncCounterpointField === "function") sxSyncCounterpointField(!1);
             if (typeof window.SX.sxSyncScribePresentation === "function") window.SX.sxSyncScribePresentation(!1);
             if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = counts.availability;
             if (e.byId("sceneBrief")) e.byId("sceneBrief").hidden = !0;
@@ -1425,11 +1379,10 @@
         }
         // Zero-profile dialog prep: the heading and the availability
         // line say this is a talk about the map, not a personal
-        // Scribe. The operation and counterpoint controls belong to
-        // the personal dialog — a zero-profile talk has no
-        // counter-profile, and the operation comes from the dialog's
-        // own radios at Generate time — so they are hidden here and
-        // restored when the dialog closes. The dialog's single
+        // Scribe. The operation control belongs to the personal
+        // dialog — the operation comes from the dialog's own radios
+        // at Generate time — so it is hidden here and restored when
+        // the dialog closes. The dialog's single
         // Generate button serves both paths (its handler branches
         // on zero profiles).
         function sxPrepZeroProfileScribeDialog() {
@@ -1450,8 +1403,6 @@
             scribePromptCache = "";
             var opField = e.byId("scribeOperationField");
             if (opField) opField.hidden = true;
-            var cpField = e.byId("scribeCounterpointField");
-            if (cpField) cpField.hidden = true;
             // No "Change topics & voices" button (2026-12-09, owner
             // ruling): the picker it opened is gone. The dialog's
             // own scope controls the topics from here on.
@@ -1469,8 +1420,6 @@
         function sxRestoreScribeChrome() {
             var opField = e.byId("scribeOperationField");
             if (opField) opField.hidden = false;
-            var cpField = e.byId("scribeCounterpointField");
-            if (cpField) cpField.hidden = false;
         }
         // Open the standard Scribe dialog with no profile loaded.
         // Awaits the pack (the Option B gate pattern) so the prep is
