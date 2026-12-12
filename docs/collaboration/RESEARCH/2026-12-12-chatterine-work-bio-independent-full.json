@@ -1,0 +1,609 @@
+{
+  "skin": "biocapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "50e90dd7de29b13c0747cd1465a581e54d221db3ff43725f23c9e1c52b276a93",
+    "topics": 46
+  },
+  "reviewedTopicCount": 46,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xbi0001",
+      "decision": "no-add",
+      "note": "Replication, metabolic autonomy and dissipation already distinguish the proposed definitions.",
+      "category": "What counts as alive",
+      "topic": "Essence of being alive",
+      "baselineBlocks": {
+        "self-replicating-information": 4,
+        "metabolic-autopoiesis": 4,
+        "thermodynamic-dissipation": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0002",
+      "decision": "no-add",
+      "note": "Geochemical plausibility, transfer and rare historical bottlenecks are separate reasons.",
+      "category": "What counts as alive",
+      "topic": "Origin of life",
+      "baselineBlocks": {
+        "inevitable-chemistry": 4,
+        "panspermia-seeding": 4,
+        "rare-bottleneck": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0003",
+      "decision": "no-add",
+      "note": "Evolutionary agency versus host-independent metabolism is already explicit.",
+      "category": "What counts as alive",
+      "topic": "Viruses & borderline entities",
+      "baselineBlocks": {
+        "fully-alive-agents": 4,
+        "non-living-parasites": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0004",
+      "decision": "no-add",
+      "note": "Known boundary revisions support resilience. No distinct extension in this pass.",
+      "category": "What counts as alive",
+      "topic": "Extremophiles",
+      "baselineBlocks": {
+        "life-is-tougher": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0005",
+      "decision": "no-add",
+      "note": "Function and continuity of provenance already distinguish the views.",
+      "category": "What counts as alive",
+      "topic": "Synthetic life",
+      "baselineBlocks": {
+        "life-when-it-works": 4,
+        "engineering-not-life": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0006",
+      "decision": "no-add",
+      "note": "Heritable units, expressed phenotypes and competition between groups are already differentiated.",
+      "category": "Evolution's engine",
+      "topic": "Primary unit of selection",
+      "baselineBlocks": {
+        "selfish-gene-eye": 4,
+        "whole-organism-fitness": 4,
+        "multi-level-selection": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0007",
+      "decision": "no-add",
+      "note": "Adaptive function versus incidental or constrained form is already represented.",
+      "category": "Evolution's engine",
+      "topic": "Adaptationism vs. structural constraint",
+      "baselineBlocks": {
+        "pan-selectionist": 4,
+        "bauplan-constraints": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0008",
+      "decision": "no-add",
+      "note": "Existing reasons debate whether environmental modification changes explanation or extends it within the synthesis.",
+      "category": "Evolution's engine",
+      "topic": "Extended evolutionary synthesis",
+      "baselineBlocks": {
+        "synthesis-sufficient": 4,
+        "plasticity-central": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0009",
+      "decision": "no-add",
+      "note": "Repeated convergences and path dependence already form the issue's alternatives.",
+      "category": "Evolution's engine",
+      "topic": "Contingency vs. convergence",
+      "baselineBlocks": {
+        "tape-yields-aliens": 4,
+        "convergent-attractors": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0010",
+      "decision": "no-add",
+      "note": "Constant and interrupted rates already have separate explanatory arguments.",
+      "category": "Evolution's engine",
+      "topic": "The pace of change",
+      "baselineBlocks": {
+        "gradual": 4,
+        "it-depends": 4,
+        "punctuated": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0011",
+      "decision": "no-add",
+      "note": "The existing case distinguishes sampling effects from adaptive accounts.",
+      "category": "Evolution's engine",
+      "topic": "Genetic drift",
+      "baselineBlocks": {
+        "drift-matters": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0012",
+      "decision": "no-add",
+      "note": "Mating advantage and ordinary reproductive fitness already distinguish the views.",
+      "category": "Evolution's engine",
+      "topic": "Sexual selection",
+      "baselineBlocks": {
+        "a-second-engine": 4,
+        "selection-by-another-name": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0043",
+      "decision": "no-add",
+      "note": "Historical effect, ongoing system contribution and assigned purpose already separate the accounts.",
+      "category": "Evolution's engine",
+      "topic": "What is a biological function?",
+      "baselineBlocks": {
+        "selected-effect": 4,
+        "organizational": 4,
+        "designable": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0044",
+      "decision": "no-add",
+      "note": "Reproductive process, ecological difference, lineage and use-dependent classification already appear.",
+      "category": "Evolution's engine",
+      "topic": "What is a species?",
+      "baselineBlocks": {
+        "reproductive-isolation": 4,
+        "ecological-niche": 4,
+        "phylogenetic-lineage": 4,
+        "operational": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0046",
+      "decision": "no-add",
+      "note": "No target, cumulative transitions and purposeful steering already represent distinct direction concepts.",
+      "category": "Evolution's engine",
+      "topic": "Is evolution going anywhere?",
+      "baselineBlocks": {
+        "no-direction": 4,
+        "increasing-complexity": 4,
+        "steerable": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0013",
+      "decision": "no-add",
+      "note": "Variation and environmental expression are represented independently.",
+      "category": "Genes & inheritance",
+      "topic": "Nature & nurture",
+      "baselineBlocks": {
+        "genetic-architecture": 4,
+        "developmental-plasticity": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0014",
+      "decision": "no-add",
+      "note": "Somatic response versus transport across generations is already differentiated.",
+      "category": "Genes & inheritance",
+      "topic": "Epigenetics",
+      "baselineBlocks": {
+        "a-real-inheritance": 4,
+        "mostly-marketing": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0015",
+      "decision": "add",
+      "note": "State guidance expressly distinguishes ancestry evidence from a tribe’s own eligibility criteria. This is about political membership independent of panel reliability.",
+      "category": "Genes & inheritance",
+      "topic": "Ancestry testing",
+      "baselineBlocks": {
+        "real-knowledge": 4,
+        "astrology-with-data": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xbi0016",
+      "decision": "no-add",
+      "note": "Cultural transmission already competes with evolved modules as explanatory machinery.",
+      "category": "Genes & inheritance",
+      "topic": "Sociobiology & evolutionary psychology",
+      "baselineBlocks": {
+        "evolved-modules": 4,
+        "cultural-learning": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0017",
+      "decision": "add",
+      "note": "The declaration supports welfare consideration under uncertainty. This is a decision rule, not another behavioral sign or a prevalence estimate.",
+      "category": "Minds & behavior",
+      "topic": "Animal consciousness",
+      "baselineBlocks": {
+        "widespread": 4,
+        "rare-and-recent": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xbi0018",
+      "decision": "no-add",
+      "note": "Inborn behavior, prepared learning and flexible learning are differentiated.",
+      "category": "Minds & behavior",
+      "topic": "Instinct & learning",
+      "baselineBlocks": {
+        "instinct-leads": 4,
+        "instincts-to-learn": 4,
+        "learning-leads": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0019",
+      "decision": "no-add",
+      "note": "Relatedness and reciprocity already support distinct explanatory models.",
+      "category": "Minds & behavior",
+      "topic": "Altruism in nature",
+      "baselineBlocks": {
+        "kinship-explains-it": 4,
+        "more-than-kinship": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0020",
+      "decision": "no-add",
+      "note": "Signal transmission and the inference of cooperative intent already have separate treatment.",
+      "category": "Minds & behavior",
+      "topic": "Plant signaling",
+      "baselineBlocks": {
+        "a-wood-wide-web": 4,
+        "chemistry-not-conversation": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0021",
+      "decision": "no-add",
+      "note": "The two existing accounts distinguish lineage-level selection from tissue organization.",
+      "category": "The cell, the body & aging",
+      "topic": "Cancer",
+      "baselineBlocks": {
+        "evolution-in-miniature": 4,
+        "a-systems-failure": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0022",
+      "decision": "no-add",
+      "note": "Regenerative capacity and the costs of losing mature identity already support different priorities.",
+      "category": "The cell, the body & aging",
+      "topic": "Stem cells & regeneration",
+      "baselineBlocks": {
+        "the-body-remembers": 4,
+        "locked-for-good-reason": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0023",
+      "decision": "no-add",
+      "note": "Variation and repair already have distinct process-level explanations.",
+      "category": "The cell, the body & aging",
+      "topic": "Why sex exists",
+      "baselineBlocks": {
+        "sex-is-for-variation": 4,
+        "sex-is-for-repair": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0024",
+      "decision": "no-add",
+      "note": "Boundary maintenance and functional dependence already provide independent reasons.",
+      "category": "The cell, the body & aging",
+      "topic": "Microbiome & holobiont identity",
+      "baselineBlocks": {
+        "discrete-individual": 4,
+        "holobiont-ecosystem": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0025",
+      "decision": "no-add",
+      "note": "Accumulating disorder and changes in rate already support distinct explanations.",
+      "category": "The cell, the body & aging",
+      "topic": "Nature of aging",
+      "baselineBlocks": {
+        "entropy-accumulation": 4,
+        "plastic-pathway": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0026",
+      "decision": "no-add",
+      "note": "Health burden and social turnover already motivate opposing priorities.",
+      "category": "The cell, the body & aging",
+      "topic": "Desirability of radical longevity",
+      "baselineBlocks": {
+        "conquer-senescence": 4,
+        "generational-turnover": 5
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0027",
+      "decision": "no-add",
+      "note": "Existing governance, future consent and disease-only positions were screened. No new engineering content.",
+      "category": "Editing life",
+      "topic": "Germline gene editing",
+      "baselineBlocks": {
+        "strict-ban": 4,
+        "disease-prevention-only": 4,
+        "open-enhancement": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0028",
+      "decision": "no-add",
+      "note": "Existing governance positions were screened. No operational organism-design content.",
+      "category": "Editing life",
+      "topic": "Synthetic biology & mirror life",
+      "baselineBlocks": {
+        "bold-engineering": 4,
+        "strict-containment": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0029",
+      "decision": "no-add",
+      "note": "Existing ethical and cross-border policy positions were screened. No operational release content.",
+      "category": "Editing life",
+      "topic": "Gene drives & wild vector control",
+      "baselineBlocks": {
+        "deploy-drives": 6,
+        "never-release": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0030",
+      "decision": "no-add",
+      "note": "Continuity of technique and difference in intervention category are already live.",
+      "category": "Editing life",
+      "topic": "GMOs",
+      "baselineBlocks": {
+        "a-continuum-with-breeding": 4,
+        "a-difference-in-kind": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0031",
+      "decision": "no-add",
+      "note": "Historical viability, reproductive expectations and welfare costs are already distinguished.",
+      "category": "Editing life",
+      "topic": "Cloning",
+      "baselineBlocks": {
+        "a-reproductive-tool": 4,
+        "a-line": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0032",
+      "decision": "add",
+      "note": "IUCN explicitly lists individual and surrogate welfare. This differs from resource diversion and whether a proxy is the original species.",
+      "category": "Editing life",
+      "topic": "De-extinction",
+      "baselineBlocks": {
+        "bring-them-back": 4,
+        "let-the-dead-rest": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xbi0033",
+      "decision": "no-add",
+      "note": "Scientific contamination and obligations to future explorers already cover the verification-oriented lead.",
+      "category": "Editing life",
+      "topic": "Directed panspermia",
+      "baselineBlocks": {
+        "seed-worlds": 4,
+        "planetary-protection": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0034",
+      "decision": "no-add",
+      "note": "Loss of existing diversity and later radiations are already distinguished by time scale.",
+      "category": "Deep time & ecology",
+      "topic": "Mass extinctions",
+      "baselineBlocks": {
+        "the-great-filters": 4,
+        "the-great-opportunities": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0035",
+      "decision": "no-add",
+      "note": "Measured ecological harm and problems with origin-based assumptions are already opposed.",
+      "category": "Deep time & ecology",
+      "topic": "Invasive species",
+      "baselineBlocks": {
+        "ecological-harm": 4,
+        "xenophobia-in-green": 5
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0036",
+      "decision": "no-add",
+      "note": "Existing reasons center on disproportionate causal influence. No distinct extension in this pass.",
+      "category": "Deep time & ecology",
+      "topic": "Keystone species",
+      "baselineBlocks": {
+        "keystones-are-real": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0037",
+      "decision": "no-add",
+      "note": "Feedback, purposeful coordination and non-teleological interpretations are differentiated.",
+      "category": "Deep time & ecology",
+      "topic": "The Gaia hypothesis",
+      "baselineBlocks": {
+        "blind-coincidence": 4,
+        "homeostatic-feedback": 4,
+        "teleological-organism": 5
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0042",
+      "decision": "no-add",
+      "note": "Market, inherent and potential-material value already have distinct standing.",
+      "category": "Deep time & ecology",
+      "topic": "Why biodiversity matters",
+      "baselineBlocks": {
+        "instrumental": 4,
+        "intrinsic": 4,
+        "material": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0045",
+      "decision": "no-add",
+      "note": "Genetic diversity as adaptive insurance is already represented and independently echoed by CBD Target 4.",
+      "category": "Deep time & ecology",
+      "topic": "What should conservation protect?",
+      "baselineBlocks": {
+        "genes": 4,
+        "ecosystems": 4,
+        "capacities": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0038",
+      "decision": "no-add",
+      "note": "Observer selection and competing sample interpretations already distinguish the alternatives.",
+      "category": "Life elsewhere & everywhere",
+      "topic": "Life's probability",
+      "baselineBlocks": {
+        "inevitable": 4,
+        "a-fluke": 4,
+        "too-early-to-say": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0039",
+      "decision": "no-add",
+      "note": "Short coverage and scarcity of evidence already distinguish explanations for silence.",
+      "category": "Life elsewhere & everywhere",
+      "topic": "The Fermi question",
+      "baselineBlocks": {
+        "they-are-not-there": 4,
+        "we-are-not-looking-right": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0040",
+      "decision": "no-add",
+      "note": "Known solvent and element constraints versus a sample of one already separate the positions.",
+      "category": "Life elsewhere & everywhere",
+      "topic": "Alternative biochemistries",
+      "baselineBlocks": {
+        "carbon-and-water-only": 4,
+        "many-chemistries": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xbi0041",
+      "decision": "no-add",
+      "note": "The scientific consequence of independent origins already motivates this pole.",
+      "category": "Life elsewhere & everywhere",
+      "topic": "Finding life changes us",
+      "baselineBlocks": {
+        "everything-changes": 4
+      },
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xbi0015:astrology-with-data#CW-BIO-CS-1",
+      "topicId": "xbi0015",
+      "blockKey": "astrology-with-data",
+      "text": "I will not use a consumer ancestry percentage to claim citizenship in a tribal nation. The community establishes its membership criteria.",
+      "status": "documented",
+      "note": "State guidance expressly distinguishes ancestry evidence from a tribe’s own eligibility criteria. This is about political membership independent of panel reliability.",
+      "sources": [
+        "https://www.michigan.gov/mdhhs/faq/native-american-affairs"
+      ]
+    },
+    {
+      "id": "R:xbi0017:widespread#CW-BIO-CS-2",
+      "topicId": "xbi0017",
+      "blockKey": "widespread",
+      "text": "I include a wider range of animals in welfare decisions when there is credible evidence of experience. Waiting for agreement on the exact boundary risks allowing preventable suffering.",
+      "status": "documented",
+      "note": "The declaration supports welfare consideration under uncertainty. This is a decision rule, not another behavioral sign or a prevalence estimate.",
+      "sources": [
+        "https://sites.google.com/nyu.edu/nydeclaration/declaration"
+      ]
+    },
+    {
+      "id": "R:xbi0032:let-the-dead-rest#CW-BIO-CS-3",
+      "topicId": "xbi0032",
+      "blockKey": "let-the-dead-rest",
+      "text": "I give weight to what a de-extinction project asks of the animals it would create and the surrogates it would use. An ecological goal does not make those individual welfare costs disappear.",
+      "status": "documented",
+      "note": "IUCN explicitly lists individual and surrogate welfare. This differs from resource diversion and whether a proxy is the original species.",
+      "sources": [
+        "https://portals.iucn.org/library/efiles/documents/Rep-2016-009.pdf#page=12"
+      ]
+    }
+  ]
+}
