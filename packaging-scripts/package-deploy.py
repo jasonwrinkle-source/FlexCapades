@@ -453,6 +453,9 @@ def verify_all_tarball(tar_path, build_num):
             "capades.io/public_html/hosted/guide-assets/guide.js",
             "capades.io/public_html/hosted/flyer.html",
             "capades.io/public_html/widgets/index.html",
+            "capades.io/public_html/widgets/all.html",
+            "capades.io/public_html/widgets/placard-widget.js",
+            "capades.io/public_html/widgets/placard-widget.css",
             "capades.io/public_html/widgets/character-mortality.html",
             "capades.io/public_html/widgets/placard.html",
         ]
