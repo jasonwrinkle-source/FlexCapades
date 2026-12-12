@@ -14,8 +14,9 @@
 <span class="safety-status" id="gwBleStatus" role="status">Watch link: not connected — GGWave chirps active.</span>
 </div>
 <p class="safety-hint" id="gwBleSpec">GibberLink BLE service: <code>0000FFF0-0000-1000-8000-00805F9B34FB</code></p>
+<details class="sentinel-disclosure" id="gwSetupDisclosure">
+<summary id="gwSetupTitle">GibberWear setup</summary>
 <div aria-labelledby="gwSetupTitle" class="gw-setup">
-<strong id="gwSetupTitle">Watch setup &amp; check-in — GibberLink</strong>
 <div class="safety-row">
 <label class="safety-field"><span>Profile key</span><input aria-label="Profile key for the watch" autocomplete="off" id="gwCfgKey" placeholder="e.g. adam" spellcheck="false" type="text"/></label>
 <label class="safety-field"><span>Reminder interval</span><select id="gwCfgTimer"><option value="0">0 — none (reactive only)</option><option value="60">60s — 1 minute</option><option selected="" value="300">300s — 5 minutes</option><option value="600">600s — 10 minutes</option><option value="900">900s — 15 minutes</option></select></label>
@@ -32,6 +33,7 @@
 <ul class="gw-link-log" id="gwLinkLog"></ul>
 <p class="safety-empty" id="gwLinkLogEmpty">No GibberLink messages yet this session.</p>
 </div>
+</details>
 <div aria-label="Live two-way view" class="gw-live">
 <div class="gw-live-side">
 <span class="gw-live-label">Sub — latest tap</span>
@@ -119,6 +121,8 @@
 </section>
 <section aria-labelledby="gwGuideTitle" class="safety-card gw-guide-card">
 <h3 id="gwGuideTitle">Story guide — paste back (Way B)</h3>
+<details class="sentinel-disclosure" id="sentinelGuideSetupDisclosure">
+<summary>Story guide setup</summary>
 <label class="gw-guide-label" for="gwGuideInput">Story guide text</label>
 <textarea id="gwGuideInput" placeholder="[00:00-05:00] Warm-up — …
 [05:00-20:00] Impact play — …
@@ -135,14 +139,73 @@
 <button class="action-btn primary" id="gwGuideQueueBtn" type="button">Queue story guide</button>
 <button class="action-btn" id="gwGuideClearBtn" type="button">Clear guide</button>
 </div>
+</details>
 <div class="safety-row steward-row">
-<button class="action-btn" id="gwOpenStewardRoom" type="button">Open Scene Steward room</button>
+<button class="action-btn" id="gwOpenStewardRoom" type="button">Open room</button>
 <button class="action-btn" id="gwCopyStewardBtn" type="button">Copy Scene Steward prompt</button>
 <button class="action-btn" id="gwImportStewardBtn" type="button">Import revised guide…</button>
 </div>
 <p class="steward-disclosure" hidden="" id="gwStewardDisclosure" role="status"></p>
 <p class="safety-status" id="gwGuideStatus" role="status">No story guide queued.</p>
 <div class="gw-guide-steps" hidden="" id="gwGuideSteps"></div>
+</section>
+<section aria-labelledby="stewardRoomTitle" class="safety-card" id="stewardRoom">
+<h3 id="stewardRoomTitle">Room — facilitation &amp; response form</h3>
+<p id="stewardRoomDisclosure"></p>
+<button type="button" class="action-btn" id="stewardRoomPrepareGuide">Prepare a guide in Scene Setter</button>
+<details class="sentinel-disclosure" id="stewardLiveDisclosure">
+<summary>Live listening — response form</summary>
+<div id="stewardLiveListening" style="margin:12px 0;border:1px solid #1e293b;border-radius:8px;padding:10px;background:#0b1120">
+<p id="stewardLiveStatus" role="status" style="font-size:12px;color:#94a3b8;margin:0 0 8px 0">The response form appears here when a timed plan is made in Scene Setter or queued in Scene Sentinel.</p>
+<div id="stewardLiveControls" hidden style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+<button type="button" class="action-btn" id="stewardLiveStartPause">Start timer</button>
+<button type="button" class="action-btn" id="stewardLivePrev">← Previous</button>
+<button type="button" class="action-btn" id="stewardLiveNext">Next →</button>
+<span id="stewardLiveClock" style="font-size:12px;color:#cbd5e1"></span>
+</div>
+<div id="stewardLiveWidgets"></div>
+</div>
+</details>
+<details class="sentinel-disclosure" id="stewardRoomSectionDisclosure">
+<summary>Room — transcript &amp; facilitation</summary>
+<p>Selected AI provider receives the guide and explicitly submitted turns. Provider records may persist. This device keeps the conversation in memory; when everyone named agrees to keep it, it is also saved on this device so the room can be reopened later. Speaker selection is self-attribution, not authentication.</p>
+<p id="stewardRoomProvider"></p>
+<label><input type="checkbox" id="stewardRoomConsent"> Everyone named has agreed to this encounter and provider disclosure.</label>
+<label for="stewardRoomIllustration" style="display:block;margin-top:10px;">Scribe illustration (optional)</label>
+<textarea id="stewardRoomIllustration" rows="4" placeholder="Paste the talk the Scribe prepared. The Steward will introduce and summarize it for anyone who has not read it." style="width:100%;box-sizing:border-box;"></textarea>
+<p style="font-size:11px;color:#94a3b8;">Set before starting; changing it requires reopening the room.</p>
+<button type="button" class="action-btn" id="stewardRoomStart">Start room</button>
+<button type="button" class="action-btn" id="stewardRoomCopyRoomPrompt" disabled>Copy room prompt</button>
+<textarea id="stewardRoomCopyFallback" hidden readonly rows="8" style="width:100%" aria-label="Room prompt for manual copy"></textarea>
+<div id="stewardRoomActive" hidden>
+<label for="stewardRoomSpeaker">Speaking as</label><select id="stewardRoomSpeaker"></select>
+<div id="stewardRoomTranscript" role="log" aria-live="polite" style="max-height:260px;overflow:auto;white-space:pre-wrap"></div>
+<label for="stewardRoomTurn">Your contribution</label>
+<textarea id="stewardRoomTurn" maxlength="4000" rows="3"></textarea>
+<button type="button" class="action-btn" id="stewardRoomSend">Add contribution</button>
+<button type="button" class="action-btn" id="stewardRoomPass">Pass</button>
+<button type="button" class="action-btn" id="stewardRoomAsk">Invite Steward</button>
+<button type="button" class="action-btn" id="stewardRoomSynthesize">Synthesize</button>
+<fieldset id="stewardRoomConfirmations" hidden><legend>Confirm this exact proposed revision</legend></fieldset>
+<fieldset id="stewardRoomReasonWeights" hidden><legend>Reason read-back — correct and confirm only your own</legend></fieldset>
+<button type="button" class="action-btn" id="stewardRoomApplyReasons" disabled>Apply confirmed reason weights</button>
+<div id="stewardRoomPersist" hidden>
+<p>Keep this conversation on this device. It is saved only when everyone named agrees; if anyone disagrees it stays in memory only.</p>
+<div id="stewardRoomPersistBoxes"></div>
+</div>
+<button type="button" class="action-btn" id="stewardRoomReview" disabled>Review revised guide</button>
+<label for="stewardRoomSummary">Optional group-reviewed recap of earlier contributions (not consent)</label>
+<textarea id="stewardRoomSummary" maxlength="4000" rows="2"></textarea>
+<small>Only the latest 12 turns plus this optional recap are sent. Earlier turns remain visible locally. No recap is treated as approval.</small>
+<button type="button" class="action-btn" id="stewardRoomVoice">Dictate contribution</button>
+<button type="button" class="action-btn" id="stewardRoomRead">Read latest reply aloud</button>
+<button type="button" class="action-btn" id="stewardRoomSilence">Stop audio</button>
+<button type="button" class="action-btn" id="stewardRoomRetract">Clear local conversation and close room</button>
+</div>
+<p id="stewardRoomStatus" role="status"></p>
+<button type="button" class="action-btn" id="stewardRoomClose">Close room, keep saved conversation</button>
+<button type="button" class="action-btn" id="stewardRoomStop">Stop / end room</button>
+</details>
 </section>
 <section aria-labelledby="safetySignalTitle" class="safety-card">
 <h3 id="safetySignalTitle">Safe signal</h3>
@@ -422,7 +485,7 @@
 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
 <button type="button" class="action-btn primary" id="setterPlayGuidePlayBtn" style="padding: 6px 12px; font-size: 12px; background: #059669; font-weight: 600;">▶ Play in Scene Sentinel</button>
 <button type="button" class="action-btn" id="setterCopyPlayGuideBtn" style="padding: 6px 12px; font-size: 12px;">Copy story guide</button>
-<button type="button" class="action-btn" id="setterOpenStewardRoom">Open Scene Steward room</button>
+<button type="button" class="action-btn" id="setterOpenStewardRoom">Open room in Scene Sentinel</button>
 <button type="button" class="action-btn" id="setterCopyStewardBtn" style="padding: 6px 12px; font-size: 12px;">Copy Scene Steward prompt</button>
 <button type="button" class="action-btn" id="setterImportStewardBtn" style="padding: 6px 12px; font-size: 12px;">Import revised guide…</button>
 <button type="button" class="action-btn" id="setterDownloadPlayGuideBtn" style="padding: 6px 12px; font-size: 12px;">Download .txt</button>
@@ -521,7 +584,7 @@
 <fieldset class="scribe-length-field"><legend>Target length</legend><div class="scribe-length-controls"><label><span class="sr-only">Length amount</span><input aria-describedby="scribePageCountHelp" autocomplete="off" id="scribePageCount" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Length unit</span><select aria-label="Length unit" id="scribeLengthUnit"><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="minutes">minutes</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Detail level</span><select aria-label="Detail level" id="scribeDetailLevel"><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div><small id="scribePageCountHelp">Stories and story guides can target a word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs.</small></fieldset>
 <fieldset class="scribe-length-field scribe-phases-field"><legend id="scribePhasesLegend">Scene phases</legend><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseWarmupOn"><input checked="" id="scribePhaseWarmupOn" type="checkbox"/><span id="scribePhaseWarmupLabel">Warm-up</span></label><label><span class="sr-only">Warm-up intensity</span><select aria-label="Warm-up intensity" id="scribePhaseWarmupIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Warm-up duration</span><select aria-label="Warm-up duration" id="scribePhaseWarmupDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseMainOn"><input checked="" id="scribePhaseMainOn" type="checkbox"/><span id="scribePhaseMainLabel">Main phase</span></label><label><span class="sr-only">Main phase intensity</span><select aria-label="Main phase intensity" id="scribePhaseMainIntensity"><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Main phase duration</span><select aria-label="Main phase duration" id="scribePhaseMainDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option><option value="marathon">marathon · largest portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseCooldownOn"><input checked="" id="scribePhaseCooldownOn" type="checkbox"/><span id="scribePhaseCooldownLabel">Cool-down / aftercare</span></label><label><span class="sr-only">Cool-down / aftercare style</span><select aria-label="Cool-down / aftercare style" id="scribePhaseCooldownStyle"><option selected="" value="tender aftercare">tender aftercare</option><option value="quiet rest">quiet rest</option><option value="playful wind-down">playful wind-down</option></select></label><label><span class="sr-only">Cool-down / aftercare duration</span><select aria-label="Cool-down / aftercare duration" id="scribePhaseCooldownDuration"><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><small id="scribePhasesHelp">Enabled phases are added to the generated prompt as a Scene structure section, in warm-up, main, cool-down order. Turn a phase off to leave it out.</small></fieldset>
 <fieldset class="scribe-explicitness"><legend id="scribeExplicitnessLegend">Explicitness</legend><div class="scribe-explicitness-controls"><div class="scribe-explicitness-slider-col"><input aria-label="Explicitness level" id="scribeExplicitness" max="5" min="1" step="1" type="range" value="4"/><div class="scribe-explicitness-levels" id="scribeExplicitnessLevels"><span>1 · Tame</span><span>2 · Suggestive</span><span>3 · Explicit</span><span>4 · Uninhibited</span><span>5 · Extreme</span></div></div><output id="scribeExplicitnessLabel">4 · Uninhibited</output></div><small id="scribeExplicitnessHelp">Level 1 (Tame) is for strict AIs such as Gemini or ChatGPT. Limits are always hard-excluded.</small></fieldset>
-<div class="action-row scribe-compact-row" style="position: sticky; bottom: 0; background: rgba(2, 6, 23, 0.92); padding: 8px 0; z-index: 5;"><button class="action-btn primary" id="generateScribePrompt" type="button">Prompt</button><button class="action-btn primary" id="scribeGenerateBtn" type="button">Pick your AI</button><button class="action-btn" id="scribePlayBtn" type="button">▶ Play</button><button class="action-btn" id="scribeOpenStewardRoom" type="button">Open Scene Steward room</button></div>
+<div class="action-row scribe-compact-row" style="position: sticky; bottom: 0; background: rgba(2, 6, 23, 0.92); padding: 8px 0; z-index: 5;"><button class="action-btn primary" id="generateScribePrompt" type="button">Prompt</button><button class="action-btn primary" id="scribeGenerateBtn" type="button">Pick your AI</button><button class="action-btn" id="scribePlayBtn" type="button">▶ Play</button><button class="action-btn" id="scribeOpenStewardRoom" type="button">Open room in Scene Sentinel</button></div>
 </div>
 <section aria-labelledby="sceneBriefTitle" class="scribe-section scene-generator" id="sceneGeneratorSection" style="margin-top: 16px;">
 <div class="scene-generator-head">
@@ -589,7 +652,7 @@
     <div style="display: flex; gap: 8px;">
       <button type="button" class="action-btn" id="scribeCopyStoryBtn" style="padding: 6px 12px; font-size: 12px;">Copy story</button>
       <button type="button" class="action-btn" id="scribeDownloadStoryBtn" style="padding: 6px 12px; font-size: 12px;">Download .txt</button>
-      <button type="button" class="action-btn" id="scribeSendToStewardBtn" style="padding: 6px 12px; font-size: 12px;">Send to Steward</button>
+      <button type="button" class="action-btn" id="scribeSendToStewardBtn" style="padding: 6px 12px; font-size: 12px;">Send to room</button>
     </div>
   </div>
   <textarea id="scribeStoryText" rows="14" placeholder="Your generated story will stream here in real time…" style="width: 100%; box-sizing: border-box; padding: 14px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-family: Georgia, Cambria, serif; font-size: 14px; line-height: 1.6; resize: vertical;"></textarea>
@@ -904,60 +967,6 @@
 <div class="fetlife-broad-actions"><button class="action-btn primary" id="dismissImportResult" type="button">OK</button></div>
 </div>
 </dialog>
-<section class="sx-app-view" id="stewardRoom" aria-labelledby="stewardRoomTitle" hidden>
-<div class="dialog-head"><h2 id="stewardRoomTitle">Scene Steward — shared-device room</h2></div>
-<div class="dialog-body">
-<p id="stewardRoomDisclosure"></p>
-<button type="button" class="action-btn" id="stewardRoomPrepareGuide">Prepare a guide in Scene Setter</button>
-<div id="stewardLiveListening" style="margin:12px 0;border:1px solid #1e293b;border-radius:8px;padding:10px;background:#0b1120">
-<h3 style="margin:0 0 6px 0;font-size:15px">Live listening — response form</h3>
-<p id="stewardLiveStatus" role="status" style="font-size:12px;color:#94a3b8;margin:0 0 8px 0">The response form appears here when a timed plan is made in Scene Setter or queued in Scene Sentinel.</p>
-<div id="stewardLiveControls" hidden style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
-<button type="button" class="action-btn" id="stewardLiveStartPause">Start timer</button>
-<button type="button" class="action-btn" id="stewardLivePrev">← Previous</button>
-<button type="button" class="action-btn" id="stewardLiveNext">Next →</button>
-<span id="stewardLiveClock" style="font-size:12px;color:#cbd5e1"></span>
-</div>
-<div id="stewardLiveWidgets"></div>
-</div>
-<p>Selected AI provider receives the guide and explicitly submitted turns. Provider records may persist. This device keeps the conversation in memory; when everyone named agrees to keep it, it is also saved on this device so the room can be reopened later. Speaker selection is self-attribution, not authentication.</p>
-<p id="stewardRoomProvider"></p>
-<label><input type="checkbox" id="stewardRoomConsent"> Everyone named has agreed to this encounter and provider disclosure.</label>
-<label for="stewardRoomIllustration" style="display:block;margin-top:10px;">Scribe illustration (optional)</label>
-<textarea id="stewardRoomIllustration" rows="4" placeholder="Paste the talk the Scribe prepared. The Steward will introduce and summarize it for anyone who has not read it." style="width:100%;box-sizing:border-box;"></textarea>
-<p style="font-size:11px;color:#94a3b8;">Set before starting; changing it requires reopening the room.</p>
-<button type="button" class="action-btn" id="stewardRoomStart">Start room</button>
-<button type="button" class="action-btn" id="stewardRoomCopyRoomPrompt" disabled>Copy room prompt</button>
-<textarea id="stewardRoomCopyFallback" hidden readonly rows="8" style="width:100%" aria-label="Room prompt for manual copy"></textarea>
-<div id="stewardRoomActive" hidden>
-<label for="stewardRoomSpeaker">Speaking as</label><select id="stewardRoomSpeaker"></select>
-<div id="stewardRoomTranscript" role="log" aria-live="polite" style="max-height:260px;overflow:auto;white-space:pre-wrap"></div>
-<label for="stewardRoomTurn">Your contribution</label>
-<textarea id="stewardRoomTurn" maxlength="4000" rows="3"></textarea>
-<button type="button" class="action-btn" id="stewardRoomSend">Add contribution</button>
-<button type="button" class="action-btn" id="stewardRoomPass">Pass</button>
-<button type="button" class="action-btn" id="stewardRoomAsk">Invite Steward</button>
-<button type="button" class="action-btn" id="stewardRoomSynthesize">Synthesize</button>
-<fieldset id="stewardRoomConfirmations" hidden><legend>Confirm this exact proposed revision</legend></fieldset>
-<fieldset id="stewardRoomReasonWeights" hidden><legend>Reason read-back — correct and confirm only your own</legend></fieldset>
-<button type="button" class="action-btn" id="stewardRoomApplyReasons" disabled>Apply confirmed reason weights</button>
-<div id="stewardRoomPersist" hidden>
-<p>Keep this conversation on this device. It is saved only when everyone named agrees; if anyone disagrees it stays in memory only.</p>
-<div id="stewardRoomPersistBoxes"></div>
-</div>
-<button type="button" class="action-btn" id="stewardRoomReview" disabled>Review revised guide</button>
-<label for="stewardRoomSummary">Optional group-reviewed recap of earlier contributions (not consent)</label>
-<textarea id="stewardRoomSummary" maxlength="4000" rows="2"></textarea>
-<small>Only the latest 12 turns plus this optional recap are sent. Earlier turns remain visible locally. No recap is treated as approval.</small>
-<button type="button" class="action-btn" id="stewardRoomVoice">Dictate contribution</button>
-<button type="button" class="action-btn" id="stewardRoomRead">Read latest reply aloud</button>
-<button type="button" class="action-btn" id="stewardRoomSilence">Stop audio</button>
-<button type="button" class="action-btn" id="stewardRoomRetract">Clear local conversation and close room</button>
-</div>
-<p id="stewardRoomStatus" role="status"></p>
-<button type="button" class="action-btn" id="stewardRoomClose">Close room, keep saved conversation</button>
-<button type="button" class="action-btn" id="stewardRoomStop">Stop / end room</button>
-</div></section>
 <dialog aria-labelledby="stewardImportTitle" id="stewardImportDialog">
 <div class="dialog-head">
 <div><h2 id="stewardImportTitle">Scene Steward — Import revised guide</h2><p>Paste the Muse / ChatGPT reply (delimited <code>&lt;&lt;&lt;SENTINEL_GUIDE_START&gt;&gt;&gt;</code> block or timed guide). Review the diff before applying.</p></div>

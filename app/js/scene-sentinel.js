@@ -1802,11 +1802,13 @@ window.SX.sxInit(function () {
     var result = guideHotSwap(rawText, { preserveElapsed: false });
     if (!result.ok && gwGuideStatus) gwGuideStatus.textContent = (guideIsMapTalk() ? "Outline not queued: " : "Guide not queued: ") + (result.diff && result.diff.blockReason || result.reason);
     /* sentinel-density-1108-1545: no scrollIntoView here — queuing a guide must not yank the dialog's scroll position. */
+    if (typeof window.SX.sxRenderStewardLiveListening === "function") window.SX.sxRenderStewardLiveListening();
   });
   if (gwGuideClearBtn) gwGuideClearBtn.addEventListener("click", function () {
     state.guide = { text: "", steps: [], pulseMin: state.guide.pulseMin || 5, queuedAt: 0, revision: 0, amendments: [], mapTalk: false };
     guidePlay.on = false; guidePlay.paused = false; guidePlay.stepIdx = -1; guidePlay.pulses = 0;
     save(); renderGuide();
+    if (typeof window.SX.sxRenderStewardLiveListening === "function") window.SX.sxRenderStewardLiveListening();
   });
   if (gwGuidePulseSel) gwGuidePulseSel.addEventListener("change", function () {
     state.guide.pulseMin = +gwGuidePulseSel.value || 5;
@@ -1824,6 +1826,7 @@ window.SX.sxInit(function () {
       guideFirePulse(guideIsMapTalk() ? "talk start" : "scene start");
     }
     renderGuidePlayback();
+    if (typeof window.SX.sxRenderStewardLiveListening === "function") window.SX.sxRenderStewardLiveListening();
   });
   if (gwPauseBtn) gwPauseBtn.addEventListener("click", function () {
     if (!guidePlay.on || guidePlay.paused) return;

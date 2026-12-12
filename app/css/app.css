@@ -2475,6 +2475,8 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .gw-domrate{display:grid;gap:8px}
 .gw-rate-row{display:flex;flex-wrap:wrap;gap:8px}
 .gw-rate-btn[aria-pressed="true"]{background:var(--focus);color:#102022;border-color:var(--focus)}
+.sentinel-disclosure>summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);padding:4px 0}
+#stewardRoom{grid-column:1/-1}
 .gw-setup{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--panel)}
 .gw-setup>strong{font-size:15px}
 .gw-linklog-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}

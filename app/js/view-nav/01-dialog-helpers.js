@@ -32,8 +32,7 @@ window.SX.sxDialog = (function () {
     sceneScoutDialog: "scout",
     negotiationDialog: "setter",
     scribeChoiceDialog: "scribe",
-    scribeDialog: "scribe",
-    stewardRoom: "steward"
+    scribeDialog: "scribe"
   };
   function isViewEl(d) {
     return !!(d && d.id && VIEW_IDS[d.id]);
@@ -53,7 +52,7 @@ window.SX.sxDialog = (function () {
   }
   function syncActiveViewAttr() {
     var active = "map";
-    var order = ["sceneScoutDialog", "negotiationDialog", "scribeChoiceDialog", "scribeDialog", "safetyDialog", "outlineDialog", "stewardRoom"];
+    var order = ["sceneScoutDialog", "negotiationDialog", "scribeChoiceDialog", "scribeDialog", "safetyDialog", "outlineDialog"];
     for (var i = 0; i < order.length; i++) {
       var el = document.getElementById(order[i]);
       if (el) {

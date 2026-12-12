@@ -7,8 +7,9 @@ const nodes = new Map();
 function node(id) {
   if (!nodes.has(id)) {
     const el = {value:'',checked:false,disabled:false,hidden:false,selectedIndex:-1,children:[],listeners:{},attrs:{},showModalCalls:0,replaceChildren(){this.children=[];},appendChild(x){this.children.push(x);},addEventListener(k,v){this.listeners[k]=v;},setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},hasAttribute(k){return k in this.attrs;},click(){if(typeof this.onclick==='function')this.onclick();}};
-    // #stewardRoom is a <section class="sx-app-view">, NOT a <dialog>, so it
-    // must NOT expose showModal()/close() in the mock either.
+    // #stewardRoom is a card inside Scene Sentinel (merged
+    // 2026-12-12), NOT a <dialog> or view, so it must NOT expose
+    // showModal()/close() in the mock either.
     if (id !== 'stewardRoom') {
       el.showModal = function(){this.open=true;this.showModalCalls++;};
       el.close = function(){this.open=false;};
@@ -93,8 +94,8 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  assert.equal(importDialogOpens,0);
 
  // Happy-path Review revised guide: unchanged context + all confirmations
- // closes the <section id="stewardRoom"> view via closeRoomView() (never
- // dlg.close()) and hands the proposal to Sentinel import.
+ // collapses the room disclosure inside Sentinel via closeRoomView()
+ // and hands the proposal to Sentinel import.
  current=freshData();startRoom();
  ctx.core.streamTextGeneration=async()=>({totalText:'<<<SENTINEL_CHANGELOG_END>>>',hitTokenLimit:false});
  e('Ask').onclick();await settle();
@@ -108,16 +109,15 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  assert.equal(e('Review').disabled,true);
  assert.equal(e('Transcript').textContent,'');
  assert.equal(e('Confirmations').children.length,0);
- assert.equal(e('').open,false);
- assert.equal(e('').hidden,true);
- assert.equal(e('').hasAttribute('open'),false);
+ assert.equal(node('safetyDialog').hasAttribute('open'),true);
+ assert.equal(node('stewardRoomSectionDisclosure').open,false);
  assert.equal(node('stewardImportInput').value,'<<<SENTINEL_CHANGELOG_END>>>');
  assert.equal(importDialogOpens,1);
  node('stewardImportInput').value='';
 
  // Preparation exceptions must leave a visible, safe dialog without stale disclosure.
  ctx.window.SX.sxSceneStewardPromptData=()=>{throw Error('private implementation detail');};
- assert.doesNotThrow(()=>node('setterOpenStewardRoom').onclick());assert.equal(e('').open,true);
+ assert.doesNotThrow(()=>node('setterOpenStewardRoom').onclick());assert.equal(node('safetyDialog').hasAttribute('open'),true);assert.equal(node('stewardRoomSectionDisclosure').open,true);
  assertCleared();assert.match(e('Status').textContent,/Could not prepare the room/);
  assert.doesNotMatch(e('Status').textContent,/private implementation detail/);
  current=freshData();ctx.window.SX.sxSceneStewardPromptData=()=>current;startRoom();
@@ -130,19 +130,17 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  const html=fs.readFileSync('app/html/03-views.html','utf8');
  assert.match(html,/id="stewardRoomRetract">Clear local conversation and close room</);
 
- // The room is a view now: open/close go through the shared dialog
- // helper, never showModal/close on the element.
+ // The room merged into Sentinel: opening lands in Sentinel with
+ // the room disclosure open; Stop collapses the room and stays.
  const roomEl = e('');
  const showModalBefore = roomEl.showModalCalls;
  node('setterOpenStewardRoom').onclick();
- assert.equal(roomEl.open, true);
- assert.equal(roomEl.hidden, false);
- assert.equal(roomEl.hasAttribute('open'), true);
- assert.equal(roomEl.showModalCalls, showModalBefore); // view path, not showModal
+ assert.equal(node('safetyDialog').hasAttribute('open'), true);
+ assert.equal(node('stewardRoomSectionDisclosure').open, true);
+ assert.equal(roomEl.showModalCalls, showModalBefore);
  e('Stop').onclick();
- assert.equal(roomEl.open, false);
- assert.equal(roomEl.hidden, true);
- assert.equal(roomEl.hasAttribute('open'), false);
+ assert.equal(node('stewardRoomSectionDisclosure').open, false);
+ assert.equal(node('safetyDialog').hasAttribute('open'), true);
 
  // No guide anywhere: Start stays disabled and the status names the
  // missing guide; the view still opens (it never silently runs).
@@ -153,22 +151,22 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  node('setterOpenStewardRoom').onclick();
  assert.equal(e('Start').disabled, true);
  assert.match(e('Status').textContent, /a guide/);
- assert.equal(e('').open, true);
+ assert.equal(node('safetyDialog').hasAttribute('open'), true);
  ctx.guideText.value = savedGuide;
 
- // The standalone-view entry opens the room (prefers a queued guide).
+ // The room entry opens Sentinel + room (prefers a queued guide).
  assert.equal(typeof ctx.window.SX.sxOpenStewardRoom, 'function');
  ctx.window.SX.sxOpenStewardRoom();
- assert.equal(e('').open, true);
- assert.equal(e('').hidden, false);
+ assert.equal(node('safetyDialog').hasAttribute('open'), true);
+ assert.equal(node('stewardRoomSectionDisclosure').open, true);
 
- // The Prepare-a-guide button leaves the Steward view for the Setter.
+ // The Prepare-a-guide button leaves Sentinel for the Setter.
  assert.equal(typeof node('stewardRoomPrepareGuide').onclick, 'function');
  let setterClicked = false;
  node('openNegotiation').onclick = () => { setterClicked = true; };
  node('stewardRoomPrepareGuide').onclick();
- assert.equal(e('').open, false);
- assert.equal(e('').hidden, true);
+ assert.equal(node('safetyDialog').hasAttribute('open'), false);
+ assert.equal(node('stewardRoomSectionDisclosure').open, false);
  assert.equal(setterClicked, true);
 
  // A single participant is enough for the Steward room: it opens,
@@ -180,7 +178,7 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  ctx.core.streamTextGeneration = async () => { soloCalls++; return {totalText:'A useful question', hitTokenLimit:false}; };
  node('setterOpenStewardRoom').onclick();
  assert.equal(e('Start').disabled, false);
- assert.equal(e('').open, true);
+ assert.equal(node('safetyDialog').hasAttribute('open'), true);
  e('Consent').checked = true;
  e('Start').onclick();
  assert.equal(e('Active').hidden, false);
@@ -192,30 +190,33 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  current = freshData();
  ctx.window.SX.sxSceneStewardPromptData = () => current;
 
- // Static: the header menu carries the Steward, and the room is a
- // view section (not a dialog).
+ // Static: Steward merged into Sentinel (2026-12-12) — no Steward
+ // menu item; the room is a card inside the Sentinel view.
  const tailHtml = fs.readFileSync('app/html/09-tail.html', 'utf8');
- assert.match(tailHtml, /data-view-target="steward"/);
- assert.match(tailHtml, /Scene Steward/);
+ assert.doesNotMatch(tailHtml, /data-view-target="steward"/);
+ assert.match(tailHtml, /data-view-target="safety"/);
  // The view selector lists Scribe as "Scene Scribe" (label only — the
  // view id, functions, and files are still "scribe").
  assert.match(tailHtml, /data-tooltip-name="Scene Scribe"/);
  assert.match(tailHtml, />Scene Scribe<\/strong>/); // W1B-3: view menu items carry name in <strong> + subtitle <small>
  assert.doesNotMatch(tailHtml, /data-tooltip-name="Scribe"/);
- assert.match(html, /<section class="sx-app-view" id="stewardRoom"/);
+ assert.match(html, /<section aria-labelledby="stewardRoomTitle" class="safety-card" id="stewardRoom">/);
  assert.doesNotMatch(html, /<dialog id="stewardRoom"/);
+ assert.ok(html.indexOf('id="safetyDialog"') < html.indexOf('id="stewardRoom"') && html.indexOf('id="stewardRoom"') < html.indexOf('id="sceneScoutDialog"'), 'room card lives inside Sentinel');
+ assert.match(html, /id="gwSetupDisclosure"/);
+ assert.match(html, /id="stewardLiveDisclosure"/);
  const viewNav = fs.readFileSync('app/js/view-nav.js', 'utf8');
- assert.match(viewNav, /stewardRoom: "steward"/);
+ assert.doesNotMatch(viewNav, /stewardRoom: "steward"/);
  assert.match(viewNav, /sxOpenSteward = goSteward/);
  // view-nav.js is BUILT from app/js/view-nav/*.js chunks (build-bundle.py
  // regenerates it): the feature must live in the source chunks, not only
  // in the built file, or the next build wipes it.
  const viewNavHelpers = fs.readFileSync('app/js/view-nav/01-dialog-helpers.js', 'utf8');
- assert.match(viewNavHelpers, /stewardRoom: "steward"/);
+ assert.doesNotMatch(viewNavHelpers, /stewardRoom: "steward"/);
  const viewNavMenu = fs.readFileSync('app/js/view-nav/02-view-menu.js', 'utf8');
  assert.match(viewNavMenu, /sxOpenSteward = goSteward/);
  assert.match(viewNavMenu, /async function goSteward/);
- // One profile is enough for all four scene views — Steward, Setter,
+ // One profile is enough for all scene views — Setter,
  // Scribe, and Scene Sentinel — with no special case by count; zero
  // profiles is enough too (reworked 2026-12-07: the views talk about
  // the map itself, with no per-view profile-count gate at all). The

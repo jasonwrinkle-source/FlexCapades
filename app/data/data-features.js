@@ -6182,7 +6182,10 @@ window.SX.sxInit(function initSceneSetterAi() {
         sec.style.outline = on ? "2px solid #38bdf8" : "";
         sec.style.background = on ? "rgba(56,189,248,0.08)" : "";
         if (on) sec.setAttribute("aria-current", "step"); else sec.removeAttribute("aria-current");
-        if (on && scroll && typeof sec.scrollIntoView === "function") sec.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        // Auto-scroll follows the highlight only while the widget
+        // disclosure is open — never yank scroll when tucked away.
+        var liveDisc = document.getElementById("stewardLiveDisclosure");
+        if (on && scroll && (!liveDisc || liveDisc.open) && typeof sec.scrollIntoView === "function") sec.scrollIntoView({ block: "nearest", behavior: "smooth" });
       });
       var clock = document.getElementById("stewardLiveClock");
       if (clock && live.steps.length) {
@@ -6215,7 +6218,8 @@ window.SX.sxInit(function initSceneSetterAi() {
       if (live.timer) { clearInterval(live.timer); live.timer = null; }
       liveHighlight(false);
     }
-    function renderLiveListening() {
+    var liveRenderedOnce = false;
+    function renderLiveListening(forceOpen) {
       var statusEl = document.getElementById("stewardLiveStatus");
       var controls = document.getElementById("stewardLiveControls");
       var wrap = document.getElementById("stewardLiveWidgets");
@@ -6224,12 +6228,19 @@ window.SX.sxInit(function initSceneSetterAi() {
       live = { steps: [], idx: 0, running: false, startedAt: 0, accum: 0, timer: null, pid: liveRaterId() };
       wrap.replaceChildren();
       var plan = livePlanSteps();
+      var liveDisc = document.getElementById("stewardLiveDisclosure");
       if (!plan.steps.length) {
+        if (liveDisc) liveDisc.open = false;
         controls.hidden = true;
         statusEl.textContent = "The response form appears here when a timed plan is made in Scene Setter or queued in Scene Sentinel.";
         return;
       }
       live.steps = plan.steps;
+      // Widget disclosure defaults open when a timed plan populates
+      // the form; a later re-render keeps the person's tuck-away
+      // choice unless the room was explicitly opened (forceOpen).
+      if (liveDisc && (forceOpen || !liveRenderedOnce)) liveDisc.open = true;
+      liveRenderedOnce = true;
       var byStep = liveTopicsByStep(plan.steps, live.pid);
       var topicCount = byStep.reduce(function(n, a) { return n + a.length; }, 0);
       controls.hidden = false;
@@ -6261,16 +6272,17 @@ window.SX.sxInit(function initSceneSetterAi() {
       });
       // Mirror Scene Sentinel playback when it is already running;
       // otherwise wait at the first step for Start timer / Next.
-      if (plan.play && plan.play.on && !plan.play.paused) {
+      if (plan.play && plan.play.on) {
         live.accum = plan.play.elapsedSec || 0;
-        live.running = true;
+        live.running = !plan.play.paused;
         live.startedAt = Date.now();
-        live.timer = setInterval(liveTick, 500);
+        if (live.running) live.timer = setInterval(liveTick, 500);
         var idx = plan.steps.findIndex(function(st) { return live.accum >= st.start && live.accum < st.end; });
         live.idx = idx < 0 ? 0 : idx;
       }
       liveHighlight(false);
     }
+    window.SX.sxRenderStewardLiveListening = function() { renderLiveListening(false); };
     (function bindLiveControls() {
       var sp = document.getElementById("stewardLiveStartPause");
       var prev = document.getElementById("stewardLivePrev");
@@ -6472,26 +6484,32 @@ window.SX.sxInit(function initSceneSetterAi() {
       var illEl = el("Illustration"); if (illEl) illEl.disabled=false;
       el("Active").hidden=true; el("Start").disabled=false; render();
     }
-    // The room is a view now (stewardRoom is a .sx-app-view section),
-    // not a modal <dialog>: open/close go through the shared dialog
-    // helpers so the view label, body dataset, and view registry stay
-    // in sync. Fall back to showModal/close (or the open attribute)
-    // if the helper is absent.
+    // The room merged into Scene Sentinel (2026-12-12): it is a
+    // card inside the Sentinel view, behind its own disclosure
+    // triangle. Opening the room lands in Sentinel with the room
+    // disclosure open; closing collapses the room and stays in
+    // Sentinel. Leaving Sentinel clears the live room (observer
+    // below), as leaving the old Steward view did.
     function openRoomView() {
-      if (window.SX.sxDialog && typeof window.SX.sxDialog.open === "function") window.SX.sxDialog.open(dlg);
-      else if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
-      else { dlg.hidden = false; dlg.setAttribute("open", ""); }
+      var safety = document.getElementById("safetyDialog");
+      if (safety && !safety.hasAttribute("open")) {
+        if (window.SX.sxDialog && typeof window.SX.sxDialog.open === "function") window.SX.sxDialog.open(safety);
+        else { safety.hidden = false; safety.setAttribute("open", ""); }
+        if (window.SX.sxSentinelRenderAll) window.SX.sxSentinelRenderAll();
+      }
+      var disc = document.getElementById("stewardRoomSectionDisclosure");
+      if (disc) disc.open = true;
+      if (dlg && typeof dlg.scrollIntoView === "function") dlg.scrollIntoView({ block: "start", behavior: "smooth" });
     }
     function closeRoomView() {
-      if (window.SX.sxDialog && typeof window.SX.sxDialog.close === "function") window.SX.sxDialog.close(dlg);
-      else if (typeof dlg.close === "function" && dlg.open) dlg.close();
-      else { dlg.removeAttribute("open"); dlg.hidden = true; }
+      var disc = document.getElementById("stewardRoomSectionDisclosure");
+      if (disc) disc.open = false;
     }
-    // Opening the Steward is an explicit mode switch (owner rule 3):
-    // leave every other view so the room is the one view open.
+    // Opening the room is an explicit mode switch: leave every
+    // other view so Sentinel is the one view open.
     function closeOtherViews() {
       if (!window.SX.sxDialog || typeof window.SX.sxDialog.closeById !== "function") return;
-      ["sceneScoutDialog", "negotiationDialog", "scribeDialog", "scribeChoiceDialog", "safetyDialog", "outlineDialog"].forEach(function(id) {
+      ["sceneScoutDialog", "negotiationDialog", "scribeDialog", "scribeChoiceDialog", "outlineDialog"].forEach(function(id) {
         try { window.SX.sxDialog.closeById(id); } catch (_) {}
       });
     }
@@ -6518,7 +6536,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     }
     function open(fromSentinel, fromScribe) {
       clear();
-      renderLiveListening();
+      renderLiveListening(true);
       closeOtherViews();
       // Pre-fill the illustration field from the session store (whatever the
       // Scribe staged — BYOK result via Send to Steward, or a paste-back).
@@ -6561,7 +6579,7 @@ window.SX.sxInit(function initSceneSetterAi() {
           var mtProvider = fromScribe ? core.getActiveProvider(document.getElementById("scribeAiProvider")) : getActiveProvider();
           var mtModel = fromScribe ? document.getElementById("scribeGeminiModel")?.value : modelSelect && modelSelect.value;
           var mtMissing = [];
-          if (!mtData.illustration.trim()) mtMissing.push("a Scribe illustration — generate one in Scene Scribe and send it to the Steward first");
+          if (!mtData.illustration.trim()) mtMissing.push("a Scribe illustration — generate one in Scene Scribe and send it to the room first");
           if (!mtData.operation) mtMissing.push("an operation");
           if (!mtModel) mtMissing.push("an AI model");
           if (mtData.names.length !== mtCtx.archetypeIds.length || new Set(mtData.names).size !== mtCtx.archetypeIds.length) mtMissing.push("a distinct name for every voice");
@@ -6784,36 +6802,33 @@ window.SX.sxInit(function initSceneSetterAi() {
     el("Silence").onclick=stopAudio;
     el("Retract").onclick=function(){stop();window.alert("Local conversation cleared. Provider records may remain. Binding limits are unchanged.");};
     el("Stop").onclick=stop;el("Close").onclick=closeKeep;
-    // A view section has no cancel/close events: watch the open
-    // attribute instead, and clear the live room when the view closes
-    // by any path (navigation, another view opening). clear() is
-    // idempotent and never touches the open attribute, so no loop.
-    // (Escape does not close a view — consistent with the other views;
-    // Close/Stop remain the explicit close paths.)
-    if (typeof MutationObserver === "function" && dlg) {
+    // Leaving Sentinel clears the live room and stops the form
+    // timer, as leaving the old Steward view did: watch the
+    // Sentinel view's open attribute. clear() never touches it.
+    var safetyEl = document.getElementById("safetyDialog");
+    if (typeof MutationObserver === "function" && safetyEl) {
       try {
         new MutationObserver(function(records) {
           for (var i = 0; i < records.length; i++) {
             if (records[i].attributeName !== "open") continue;
-            if (!dlg.hasAttribute("open")) {
-              clear(); break;
-            }
+            if (!safetyEl.hasAttribute("open")) { liveStopTimer(); clear(); break; }
           }
-        }).observe(dlg, { attributes: true, attributeFilter: ["open"] });
+        }).observe(safetyEl, { attributes: true, attributeFilter: ["open"] });
       } catch (_) { window.SX.sxErrLog("steward-room-close-watch", _); }
     }
     var a=document.getElementById("setterOpenStewardRoom"),b=document.getElementById("gwOpenStewardRoom");
     if(a)a.onclick=function(){open(false);};if(b)b.onclick=function(){open(true);};
     var c=document.getElementById("scribeOpenStewardRoom");if(c)c.onclick=function(){open(false,true);};
-    // Standalone-view entry: the header menu opens the room directly
-    // (goSteward in view-nav.js). Prefers a guide queued in Scene
-    // Sentinel, falls back to the Scene Setter's guide text.
+    // Room entry: former Steward entry points land here, in
+    // Sentinel. Prefers a guide queued in Scene Sentinel, falls
+    // back to the Scene Setter's guide text.
     window.SX.sxOpenStewardRoom = function() { open(true); };
-    // No-guide path: leave the Steward view for the Setter. The
-    // Setter entry (openNegotiation) carries its own pack gate.
+    // No-guide path: leave Sentinel for the Setter. The Setter
+    // entry (openNegotiation) carries its own pack gate.
     var pg = document.getElementById("stewardRoomPrepareGuide");
     if (pg) pg.onclick = function() {
       closeRoomView();
+      if (window.SX.sxDialog) { try { window.SX.sxDialog.closeById("safetyDialog"); } catch (_) {} }
       var nb = document.getElementById("openNegotiation");
       if (nb) nb.click();
       else if (window.SX.sxDialog) { try { window.SX.sxDialog.openById("negotiationDialog"); } catch (_) {} }
