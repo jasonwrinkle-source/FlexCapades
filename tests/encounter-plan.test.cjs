@@ -1,7 +1,32 @@
 const {readFileSync}=require('node:fs');
 const vm=require('node:vm'); const assert=require('node:assert/strict');
 const src=readFileSync('app/js/modules/05b2-scribe-prompts.js','utf8');
-const context=vm.createContext({window:{SX:{}},sxAliasProfileOneText:x=>x,sxCastNameText:x=>x});
+
+function extractFunction(src, name) {
+    const marker = `function ${name}(`;
+    const start = src.indexOf(marker);
+    assert.ok(start >= 0, `Could not find ${marker}`);
+    let i = src.indexOf("{", src.indexOf(")", start));
+    let depth = 0, inStr = null, esc = false;
+    for (; i < src.length; i++) {
+        const ch = src[i];
+        if (inStr) {
+            if (esc) { esc = false; continue; }
+            if (ch === "\\") { esc = true; continue; }
+            if (ch === inStr) inStr = null;
+            continue;
+        }
+        if (ch === '"' || ch === "'" || ch === "`") { inStr = ch; continue; }
+        if (ch === "/" && src[i + 1] === "/") { i = src.indexOf("\n", i); if (i < 0) break; continue; }
+        if (ch === "/" && src[i + 1] === "*") { i = src.indexOf("*/", i + 2) + 1; if (i <= 0) break; continue; }
+        if (ch === "{") depth++;
+        else if (ch === "}") { depth--; if (depth === 0) return src.slice(start, i + 1); }
+    }
+    throw new Error(`Unterminated function ${name}`);
+}
+const context=vm.createContext({window:{SX:{}},sxAliasProfileOneText:x=>x,sxCastNameText:x=>x,tt:{},sxNoteShared:{}});
+const stateSrc=readFileSync('app/js/modules/02j-profile-state.js','utf8');
+['sxNoteStrings','sxSharedNoteStrings','sxPrivateNoteStrings'].forEach(fn=>vm.runInContext(extractFunction(stateSrc,fn),context));
 vm.runInContext(src,context);
 const item=(id,score,primaryOp)=>({id,label:id,score,primaryOp});
 const a=item('a',90,'cross'), b=item('b',80,'straight'), c=item('c',70,'minus'), d=item('d',60,'minus'), f={...item('f',99,'cross'),fantasyOnly:true};
@@ -12,7 +37,7 @@ p=context.sxEncounterPlan(['A','B'],'full_arc',{match:raw,length:1,selectedIds:[
 assert.equal(p.established.length,2);assert.equal(p.recommendLonger,true);
 p=context.sxEncounterPlan(['A','B'],'full_arc',{match:raw,length:1,customizedBrief:true});
 assert.equal(p.established.length,4);assert.equal(p.recommendLonger,true);
-context.sxProfileNotes={A:{a:{text:'secret',shared:false}},B:{a:{text:'allowed',shared:true}},C:{a:['legacy']}};
+context.sxProfileNotes={A:{a:{text:'secret'}},B:{a:{text:'allowed'}},C:{a:['legacy']}}; context.tt=context.sxProfileNotes; context.sxNoteShared={A:{a:false},B:{a:true}};
 const note=context.sxPersonalNoteText('a',['A','B','C']);assert.match(note,/allowed/);assert.doesNotMatch(note,/secret|legacy/);
 console.log('Encounter selection, full-arc pruning, protected IDs, custom brief scope and explicit note sharing passed.');
 context.sxDecodeTopicStance=(topic,id)=>({shape:{keys:['left','right']},advocacy:{left:80},receptivity:id==='A'?{right:50}:null,leftKnown:true,left:80});
@@ -27,7 +52,7 @@ p=context.sxEncounterPlan(['A','B'],'full_arc',{match:raw,length:10,unit:'paragr
 assert.deepEqual(Array.from(p.established,x=>x.id),['b']);
 p=context.sxEncounterPlan(['A','B'],'full_arc',{match:raw,selectedIds:['f'],exactScope:true});
 assert.deepEqual(Array.from(p.unavailableSelected),['f']);
-context.sxProfileNotes={A:{a:['private'],b:['shared'],c:['legacy']},B:{a:['other']}}; context.sxNoteShared={A:{a:false,b:true}};
+context.sxProfileNotes={A:{a:['private'],b:['shared'],c:['legacy']},B:{a:['other']}}; context.tt=context.sxProfileNotes; context.sxNoteShared={A:{a:false,b:true}};
 assert.match(context.sxPersonalNoteText('b',['A']),/shared/);
 assert.equal(context.sxPersonalNoteText('a',['A']),'');
 assert.equal(context.sxPersonalNoteText('c',['A']),'');

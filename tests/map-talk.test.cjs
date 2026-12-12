@@ -459,6 +459,15 @@ coreCtx.window.FlexcapadesStore = {
     saveProfile: (id, data) => { capturedWrites.push({ saveProfile: id, data: h(data) }); },
     setActiveProfileId: (id) => { capturedWrites.push({ setActive: id }); }
 };
+// Privacy fix 2026-12-11: the person record is share- and
+// Veil-filtered, so the fixture note is explicitly shared and the
+// Veil predicate passes; a private/Veiled note would settle nothing.
+coreCtx.tt = { "you-test": { t0001: [recordedNotes.t0001] } };
+coreCtx.sxNoteShared = { "you-test": { t0001: true } };
+const stateSrc = readFileSync("app/js/modules/02j-profile-state.js", "utf8");
+["sxNoteStrings", "sxSharedNoteStrings"].forEach(fn => vm.runInContext(extractFunction(stateSrc, fn), coreCtx));
+coreCtx.window.SX.sxSharedNoteStrings = coreCtx.sxSharedNoteStrings;
+coreCtx.window.__sxTopicPassesVeil = () => true;
 const settled = SX.sxMapTalkSettledTopicIds();
 assert.equal(settled.has("xpo0002"), true, "a firm rating (|80|) settles the question");
 assert.equal(settled.has("xpo0001"), false, "a mild rating (|20|) does not settle it");

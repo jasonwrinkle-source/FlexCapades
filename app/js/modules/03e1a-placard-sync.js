@@ -158,10 +158,20 @@
             if (!Qr) return;
             const e = sxActiveProfileId(), t = Zr.value.trim();
             // Gap 2 (2026-11-30): the share toggle records the choice.
-            // Shared by default for a new note (checkbox defaults checked);
-            // an existing note keeps the toggle's current value. Clearing
-            // the text deletes the note and its flag.
+            // Per-string sharing (privacy fix 2026-12-11): this editor
+            // joins the topic's strings, so an unchanged close must be
+            // a no-op — otherwise merely opening a mixed topic would
+            // collapse its strings into one and rewrite their
+            // statuses. Changed text takes the toggle's status;
+            // a changed toggle alone is the explicit whole-topic
+            // share/unshare. Clearing the text deletes the notes and
+            // their sharing record.
             const _noteShared = document.getElementById("markNoteShared");
+            try {
+                const snap = JSON.parse(Zr.dataset.sxNoteSnapshot || "null");
+                if (snap && snap.profileId === e && snap.topicId === Qr && snap.text === t && snap.shared === (_noteShared ? _noteShared.checked : false)) return;
+            } catch (_) {}
+            tt[e] || (tt[e] = {});
             if (t) {
                 tt[e][Qr] = [ t ];
                 sxSetNoteShared(e, Qr, _noteShared ? _noteShared.checked : false);

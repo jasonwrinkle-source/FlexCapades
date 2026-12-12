@@ -97,7 +97,6 @@ const ctx = vm.createContext({
     sxIsLimitOrUninterested: (id, p) => ctx.Qe[p]?.[id] === "limit" || ctx.Qe[p]?.[id] === "notinterested",
     sxListImportedChildIds: () => [],
     sxHasNoRatedCategory: () => false,
-    sxIsNoteShared: (p, id) => ctx.noteSharedFlags[p]?.[id] === true,
     sxDecodeTopicStance: (id, p) => {
         const r = ctx.vt[p]?.[id];
         if (!r) return { giveKnown: false, receiveKnown: false };
@@ -159,7 +158,7 @@ const ctx = vm.createContext({
     Je: { [pid]: { tCanaryHidden: true, tVisible: false } },
     et: { [pid]: { tCanaryHidden: true, tVisible: true } },
     tt: { [pid]: { tVisible: ["PUBLIC_NOTE"], tCanaryHidden: ["CANARY_SECRET_NOTE"] } },
-    noteSharedFlags: { [pid]: { tVisible: true, tCanaryHidden: true } },
+    sxNoteShared: { [pid]: { tVisible: true, tCanaryHidden: true } },
     at: { [pid]: {} },
     ft: {},
     gt: {},
@@ -183,7 +182,13 @@ const ctx = vm.createContext({
     droppedKeyRecords: { [pid]: ["CANARY_DROPPED_KEY"] }
 });
 
+const stateSrc = readFileSync("app/js/modules/02j-profile-state.js", "utf8");
 vm.runInContext([
+    extractFunction(stateSrc, "sxNoteStrings"),
+    extractFunction(stateSrc, "sxSharedNoteStrings"),
+    extractFunction(stateSrc, "sxPrivateNoteStrings"),
+    extractFunction(stateSrc, "sxNoteSharedState"),
+    extractFunction(stateSrc, "sxIsNoteShared"),
     extractFunction(ratingsSrc, "sxMaxBranchTopicScore"),
     extractFunction(ratingsSrc, "sxClampVeilThreshold"),
     extractFunction(ratingsSrc, "sxScoreTopicForVeil"),

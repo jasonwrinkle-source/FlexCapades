@@ -184,20 +184,28 @@
     }
 
     // Settled topics for one participant, from their own record: a
-    // firm rating (any pole at |value| >= 50) or a note on the topic.
-    // Mirrors the map-talk settled rule (sxMapTalkSettledTopicIds)
-    // but for an explicit profile id, so a multi-person scope can
-    // intersect across participants.
+    // firm rating (any pole at |value| >= 50) or a shared note on the
+    // topic. Mirrors the map-talk settled rule
+    // (sxMapTalkSettledTopicIds) but for an explicit profile id, so a
+    // multi-person scope can intersect across participants. Share-
+    // and Veil-filtered like the map-talk record (privacy fix
+    // 2026-12-11): settled ordering rides into prompts, so a private
+    // note or a Veiled rating must not settle a topic here either.
+    // Fail-closed without the Veil predicate / shared-string reader.
     function sxCartographySettledTopicIdsFor(profileId) {
         var settled = new Set();
         try {
             var store = window.FlexcapadesStore;
             if (!store || !profileId) return settled;
+            var passesVeil = (typeof window !== "undefined") ? window.__sxTopicPassesVeil : null;
+            var sharedStrings = (window.SX && typeof window.SX.sxSharedNoteStrings === "function") ? window.SX.sxSharedNoteStrings : null;
+            if (typeof passesVeil !== "function" || !sharedStrings) return settled;
             var ratings = {};
             var st = (window.SX && window.SX.State) || null;
             if (st && typeof st.getRatings === "function") ratings = st.getRatings(profileId) || {};
             else if (typeof store.getRatings === "function") ratings = store.getRatings(profileId) || {};
             Object.keys(ratings).forEach(function (tid) {
+                if (!passesVeil(tid, profileId)) return;
                 var rec = ratings[tid];
                 if (!rec || typeof rec !== "object") return;
                 var vals = [];
@@ -212,14 +220,14 @@
             });
             var notes = {};
             // Notes live on SX.State (st is set above, beside ratings);
-            // the Store read never worked. Notes are arrays of strings.
+            // the Store read never worked. Only explicitly shared
+            // strings on Veil-passing topics settle here.
             if (st && typeof st.getNotes === "function") notes = st.getNotes(profileId) || {};
             else if (typeof store.getNotes === "function") notes = store.getNotes(profileId) || {};
             Object.keys(notes).forEach(function (tid) {
-                var note = notes[tid];
-                if (typeof note === "string" && note.trim()) settled.add(tid);
-                else if (Array.isArray(note) && note.some(function (n) { return typeof n === "string" && n.trim(); })) settled.add(tid);
-                else if (note && typeof note === "object" && String(note.text || "").trim()) settled.add(tid);
+                if (!passesVeil(tid, profileId)) return;
+                var shared = sharedStrings(profileId, tid);
+                if (shared && shared.some(function (n) { return typeof n === "string" && n.trim(); })) settled.add(tid);
             });
         } catch (e) {}
         return settled;

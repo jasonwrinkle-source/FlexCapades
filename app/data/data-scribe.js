@@ -2122,39 +2122,24 @@ sxTopicResearchText = function sxTopicResearchText(topicId, profileIds) {
         // a participant's own written reason for a topic, quoted
         // verbatim and attributed, alongside the archetype research.
         // Owner ruling 2026-12-03 supersedes the old shared-by-default
-        // behavior: an explicit sharing flag is required. Notes are stored as
-        // tt[profileId][topicId] = [text] (02j/03e1a), so the value
-        // is an array; a string or a {text, shared} object is also
-        // accepted. Returns "" when no cast profile has a readable
-        // note on the topic, so a topic with no note is byte-identical
-        // to today's output and nothing is invented.
+        // behavior: explicit sharing is required. Sharing is per note
+        // string (privacy fix 2026-12-11): the shared reader below
+        // quotes only the explicitly shared strings, and the private
+        // encounter reader returns only the private strings — a mixed
+        // topic contributes each string to exactly one of them, never
+        // both. Returns "" when no cast profile has a readable shared
+        // note on the topic, so a topic with no shared note is
+        // byte-identical to today's output and nothing is invented.
 sxPrivateEncounterNotes = function sxPrivateEncounterNotes(profileId, topicIds) {
-            const per = sxProfileNotes[profileId] || {};
-            return topicIds.flatMap(id => {
-                const v = per[id];
-                if (v == null) return [];
-                const flags = sxNoteShared[profileId] || {};
-                if (flags[id] === true || (!Object.prototype.hasOwnProperty.call(flags,id) && v.shared === true)) return [];
-                const text = Array.isArray(v) ? v.filter(x=>typeof x === "string").join(" ") : typeof v === "string" ? v : v.text;
-                return typeof text === "string" && text.trim() ? [{topicId:id, text:text.trim()}] : [];
+            return (topicIds || []).flatMap(id => {
+                const text = sxPrivateNoteStrings(profileId, id).join(" ").trim();
+                return text ? [{topicId:id, text}] : [];
             });
         }
 sxPersonalNoteText = function sxPersonalNoteText(topicId, profileIds) {
-            const notes = (typeof sxProfileNotes !== "undefined" && sxProfileNotes) || null;
-            if (!notes || "object" !== typeof notes) return "";
             const parts = [];
             (profileIds || []).forEach(pid => {
-                const per = notes[pid];
-                if (!per || "object" !== typeof per) return;
-                const v = per[topicId];
-                if (null == v) return;
-                const flags = typeof sxNoteShared !== "undefined" && sxNoteShared[pid];
-                const shared = flags && Object.prototype.hasOwnProperty.call(flags, topicId) ? flags[topicId] === true : v.shared === true;
-                if (!shared) return;
-                let text = "";
-                if (Array.isArray(v)) text = v.filter(x => typeof x === "string").join(" ").trim();
-                else if ("string" === typeof v) text = v.trim();
-                else if ("object" === typeof v && "string" === typeof v.text) text = v.text.trim();
+                const text = sxSharedNoteStrings(pid, topicId).join(" ").trim();
                 if (!text) return;
                 const name = (typeof sxCastNameText === "function") ? sxCastNameText(pid) : "Participant";
                 parts.push(`[IN THEIR OWN WORDS — ${name}: "${text}"]`);
@@ -3426,8 +3411,8 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
            Zero-backend, model-agnostic facilitation prompt builder for Muse / ChatGPT.
            Naming: "Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates."
            Privacy: strictly reuses Package B Phase 1 Veil egress filtering (sxTopicPassesVeil +
-           sxIsNoteShared === true) BEFORE prompt assembly; Veiled ratings and private notes
-           never enter the prompt. Option A closed-world default: omits individual HARD-EXCLUDED
+           per-string shared-note selection) BEFORE prompt assembly; Veiled ratings and private
+           note strings never enter the prompt. Option A closed-world default: omits individual HARD-EXCLUDED
            topic names unless the participant explicitly opts in after mutual review. */
         function sxStewardCountSteps(guideText) {
             // One step grammar everywhere: the Steward disclosure must
@@ -3472,17 +3457,15 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                 if (!per || "object" !== typeof per) return;
                 const name = (typeof sxCastNameText === "function") ? sxCastNameText(pid) : String(pid);
                 Object.keys(per).forEach(tid => {
-                    const v = per[tid];
-                    if (null == v) return;
-                    let text = "";
-                    if (Array.isArray(v)) text = v.filter(x => "string" === typeof x).join(" ").trim();
-                    else if ("string" === typeof v) text = v.trim();
-                    else if ("object" === typeof v && "string" === typeof v.text) text = v.text.trim();
+                    // Per-string sharing (privacy fix 2026-12-11):
+                    // only the explicitly shared strings are
+                    // collected; private strings on the same topic
+                    // are skipped and counted, never joined in.
+                    const sharedStrings = sxSharedNoteStrings(pid, tid);
+                    const privateStrings = sxPrivateNoteStrings(pid, tid);
+                    if (privateStrings.length) privateSkipped++;
+                    const text = sharedStrings.join(" ").trim();
                     if (!text) return;
-                    const shared = (typeof sxIsNoteShared === "function")
-                        ? sxIsNoteShared(pid, tid)
-                        : Boolean(v && v.shared === true);
-                    if (!shared) { privateSkipped++; return; }
                     if (typeof sxTopicPassesVeil !== "function" || !sxTopicPassesVeil(tid, pid)) {
                         veiledSkipped++;
                         return;

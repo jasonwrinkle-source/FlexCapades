@@ -265,14 +265,17 @@
             m.textContent = `Note about ${e.label}`;
             const f = document.createElement("textarea");
             f.rows = 2, f.maxLength = 255, f.title = "Notes are limited to 255 characters", f.dataset.outlineNoteInput = "", f.placeholder = "Add context, preferences, or anything you want to remember…";
-            // Gap 2 (2026-11-30): per-note share toggle. Shared by default
-            // (checked); uncheck to keep the note private on this device.
+            // Gap 2 (2026-11-30): share toggle, unchecked (private) by
+            // default. Sharing is per string (privacy fix 2026-12-11);
+            // this editor joins the topic's strings, so the toggle is
+            // the explicit whole-topic choice and reads checked only
+            // when every string on the topic is shared.
             const sh = document.createElement("span");
             sh.className = "outline-note-share";
             const cb = document.createElement("input");
-            cb.type = "checkbox", cb.checked = !1, cb.dataset.outlineNoteShared = "", cb.setAttribute("aria-label", "Share this note");
+            cb.type = "checkbox", cb.checked = !1, cb.dataset.outlineNoteShared = "", cb.setAttribute("aria-label", "Share notes on this topic"), cb.title = "Share every note on this topic (off keeps them private on this device)";
             const cl = document.createElement("span");
-            cl.textContent = "Share this note";
+            cl.textContent = "Share notes on this topic";
             sh.append(cb, cl);
             return g.append(m, f, sh), n.append(g), sxSyncOutlineRow(n), n;
         }

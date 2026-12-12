@@ -19,7 +19,10 @@
         // (ct), photos (dt), contact (ut), about (nt), terms (it), veil
         // (vpt), veil-enabled (vht), imported children (at), loader state
         // (gt), completion times (mt), annotations (Qe), fantasy-only
-        // (Je), already-tried (et), notes (tt), per-profile colors (tn),
+        // (Je), already-tried (et), notes (tt), note sharing
+        // (sxNoteShared - per-string shared lists; without it here a
+        // restore re-key silently dropped every sharing choice),
+        // per-profile colors (tn),
         // comparisons (ft), dirty flags (yt), skin (profileSkins - the
         // skin a profile belongs to; Jw() shows a tab only for the
         // current skin, and close/move enumerate it like any other list).
@@ -31,12 +34,12 @@
         // import create writes them itself and close/move carry them as
         // documented path extras; and curveBends (bt), whose keys are
         // map-node ids, not profile ids.
-        const SX_PROFILE_FIELDS = [ Ye, Ze, Xe, profileUuids, sampleProfileFlags, rt, pz, ot, st, lt, ct, dt, ut, nt, it, vpt, vht, at, gt, mt, Qe, Je, et, tt, tn, ft, yt, profileSkins ];
+        const SX_PROFILE_FIELDS = [ Ye, Ze, Xe, profileUuids, sampleProfileFlags, rt, pz, ot, st, lt, ct, dt, ut, nt, it, vpt, vht, at, gt, mt, Qe, Je, et, tt, sxNoteShared, tn, ft, yt, profileSkins ];
         // The object-valued subset of SX_PROFILE_FIELDS that the create
         // paths initialize to {} for a fresh profile: ratings, rating
         // sources, annotations, fantasy-only, already-tried, notes,
-        // imported children, loader state, completion times.
-        const SX_PROFILE_RECORD_LISTS = [ Ye, Ze, Qe, Je, et, tt, at, gt, mt ];
+        // note sharing, imported children, loader state, completion times.
+        const SX_PROFILE_RECORD_LISTS = [ Ye, Ze, Qe, Je, et, tt, sxNoteShared, at, gt, mt ];
         // SOLVER-METRICS REFACTOR (F2): the layout dials are SINGLE-
         // SOURCED. The shell's early script builds the live dials
         // (window.SX.SEXCAPADES_LAYOUT) from its baked defaults plus

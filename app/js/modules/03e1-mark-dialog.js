@@ -457,11 +457,17 @@
             }()), Vr.hidden = !zr.innerHTML;            const h = tt[sxActiveProfileId()]?.[e] || [], aftercareNote = "Connection & aftercare" === r.branch;
             Zr.maxLength = aftercareNote ? 1600 : 800, Zr.placeholder = aftercareNote ? "Describe your aftercare needs: touch or space, reassurance, water or food, cleanup, medication or accessibility needs, check-in timing, and anything to avoid…" : "Add a note for this topic…", __sxClosestAction(Zr, "markNoteField")?.classList.toggle("is-aftercare-note", aftercareNote);
             Zr.value = h.join(" ");
-            // Gap 2 (2026-11-30): per-note share toggle. An existing note
-            // shows its flag; a new note defaults to shared (checked).
-            // A pre-split note (no flag) shows unchecked (private).
+            // Gap 2 (2026-11-30): per-note share toggle. Sharing is
+            // per string (privacy fix 2026-12-11); this editor joins
+            // the topic's strings into one, so the toggle shows
+            // checked only when EVERY string is shared (a mixed topic
+            // reads unchecked — fail closed) and toggling it is an
+            // explicit whole-topic choice. Snapshot the open state so
+            // closing without touching anything is a no-op and never
+            // collapses a mixed topic's per-string statuses.
             const _noteShared = document.getElementById("markNoteShared");
             if (_noteShared) _noteShared.checked = h.length ? sxIsNoteShared(sxActiveProfileId(), e) : false;
+            Zr.dataset.sxNoteSnapshot = JSON.stringify({ profileId: sxActiveProfileId(), topicId: e, text: Zr.value.trim(), shared: _noteShared ? _noteShared.checked : false });
             Yr.hidden = !0;
             n(Xr, "");
             Pr.querySelectorAll("[data-mark]").forEach(e => e.setAttribute("aria-checked", String(e.dataset.mark === (s || "neutral"))));

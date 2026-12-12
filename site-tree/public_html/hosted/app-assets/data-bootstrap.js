@@ -4112,7 +4112,6 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             get Je() { return Je; }, set Je(v) { Je = v; },
             get et() { return et; }, set et(v) { et = v; },
             get tt() { return tt; }, set tt(v) { tt = v; },
-            get sxNoteShared() { return sxNoteShared; }, set sxNoteShared(v) { sxNoteShared = v; },
             get nt() { return nt; }, set nt(v) { nt = v; },
             get it() { return it; }, set it(v) { it = v; },
             get at() { return at; }, set at(v) { at = v; },
@@ -4145,7 +4144,10 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             get It() { return It; }, set It(v) { It = v; },
             get sxProfileNames() { return sxProfileNames; }, set sxProfileNames(v) { sxProfileNames = v; },
             get sxProfileNotes() { return sxProfileNotes; }, set sxProfileNotes(v) { sxProfileNotes = v; },
-            get sxIsNoteShared() { return sxIsNoteShared; }, set sxIsNoteShared(v) { sxIsNoteShared = v; },
+            get sxNoteStrings() { return sxNoteStrings; }, set sxNoteStrings(v) { sxNoteStrings = v; },
+            get sxSharedNoteStrings() { return sxSharedNoteStrings; }, set sxSharedNoteStrings(v) { sxSharedNoteStrings = v; },
+            get sxPrivateNoteStrings() { return sxPrivateNoteStrings; }, set sxPrivateNoteStrings(v) { sxPrivateNoteStrings = v; },
+            get sxWriteNoteSharedList() { return sxWriteNoteSharedList; }, set sxWriteNoteSharedList(v) { sxWriteNoteSharedList = v; },
             get sxGetReasonWeights() { return sxGetReasonWeights; }, set sxGetReasonWeights(v) { sxGetReasonWeights = v; },
             get sxTouchProfile() { return sxTouchProfile; }, set sxTouchProfile(v) { sxTouchProfile = v; },
             get sxClearProfileDirty() { return sxClearProfileDirty; }, set sxClearProfileDirty(v) { sxClearProfileDirty = v; },
@@ -4705,31 +4707,155 @@ var sxProfileVeils = vpt;
 var sxProfileVeilEnabled = vht;
 var sxProfileTimes = mt;
         // Gap 2 (2026-11-30): per-note private/shared split. `sxNoteShared`
-        // is the durable flag map, profileNoteShared[profileId][topicId] =
-        // true (shared) / false (private). It is a plain object so it
-        // survives JSON persistence (local save / import / clone), unlike
-        // a property on the note array itself. The array's `.shared`
-        // property is a legacy mirror; the durable flag is authoritative.
+        // is the durable sharing map. Privacy fix (2026-12-11): sharing
+        // belongs to each exact note STRING, not to the whole topic —
+        // profileNoteShared[profileId][topicId] is the array of that
+        // topic's shared strings. A topic can therefore hold a shared
+        // string and a private string at once: confirming an annotation
+        // without Share keeps that string private no matter what else is
+        // on the topic, and confirming with Share shares only that
+        // string. Legacy values still read correctly: true means every
+        // string that existed under the old topic-level flag was shared,
+        // false / missing means none was. The first write through these
+        // helpers normalizes a legacy value into the explicit string
+        // list BEFORE any new string lands, so a new private string can
+        // never inherit a legacy topic flag. Export keeps the compact
+        // legacy spelling when it is exact (true = all shared, false =
+        // none shared) and writes the string array only for a mixed
+        // topic; import accepts all three. It is a plain object/array
+        // so it survives JSON persistence (local save / import / clone),
+        // unlike a property on the note array itself. The array's
+        // `.shared` property is a legacy mirror (true only when every
+        // string is shared); the durable map is authoritative.
         // Owner ruling 2026-12-03: sharing requires affirmative permission.
         // A missing flag is not permission; local saves still keep notes.
-        function sxIsNoteShared(pid, tid) {
-            const per = sxNoteShared && sxNoteShared[pid];
-            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return false;
-            return per[tid] === true;
+        function sxNoteStrings(pid, tid) {
+            const v = tt && tt[pid] && tt[pid][tid];
+            if (Array.isArray(v)) return v.filter(x => typeof x === "string");
+            if (typeof v === "string") return v ? [ v ] : [];
+            if (v && typeof v === "object" && typeof v.text === "string" && v.text) return [ v.text ];
+            return [];
         }
-        function sxSetNoteShared(pid, tid, shared) {
-            if (!pid || !tid) return;
-            if (shared === undefined || shared === null) {
-                // Note deleted: drop the flag so a future note on this
-                // topic starts clean (private by default for new notes).
-                sxNoteShared[pid] && delete sxNoteShared[pid][tid];
-                return;
+        function sxSharedNoteStrings(pid, tid) {
+            const strings = sxNoteStrings(pid, tid);
+            const per = sxNoteShared && sxNoteShared[pid];
+            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return [];
+            const raw = per[tid];
+            if (raw === true) return strings.slice();
+            if (Array.isArray(raw)) return strings.filter(x => raw.indexOf(x) >= 0);
+            return [];
+        }
+        function sxPrivateNoteStrings(pid, tid) {
+            const shared = sxSharedNoteStrings(pid, tid);
+            return sxNoteStrings(pid, tid).filter(x => shared.indexOf(x) < 0);
+        }
+        // The export spelling of a topic's sharing: true when every
+        // string is shared, false when none is, else the shared-string
+        // array itself (mixed topic).
+        function sxNoteSharedState(pid, tid) {
+            const strings = sxNoteStrings(pid, tid);
+            const shared = sxSharedNoteStrings(pid, tid);
+            if (!shared.length) return false;
+            if (shared.length === strings.length) return true;
+            return shared.slice();
+        }
+        // With a text argument: is that exact string shared? Without:
+        // are ALL of the topic's strings shared (the whole-topic editor
+        // checkbox meaning — a mixed topic reads unchecked, fail-closed,
+        // so saving the combined editor text never exposes the private
+        // strings by default)?
+        function sxIsNoteShared(pid, tid, text) {
+            if (text !== undefined) {
+                const t = String(text == null ? "" : text).trim();
+                return !!t && sxSharedNoteStrings(pid, tid).indexOf(t) >= 0;
             }
-            sxNoteShared[pid] || (sxNoteShared[pid] = {});
-            sxNoteShared[pid][tid] = shared === true;
-            // Mirror onto the note array for Gap 1's reader.
+            const strings = sxNoteStrings(pid, tid);
+            return strings.length > 0 && sxSharedNoteStrings(pid, tid).length === strings.length;
+        }
+        function sxMirrorNoteShared(pid, tid) {
             const arr = tt && tt[pid] && tt[pid][tid];
-            if (Array.isArray(arr)) arr.shared = sxNoteShared[pid][tid];
+            if (Array.isArray(arr)) arr.shared = sxIsNoteShared(pid, tid);
+        }
+        function sxWriteNoteSharedList(pid, tid, list) {
+            sxNoteShared[pid] || (sxNoteShared[pid] = {});
+            const strings = sxNoteStrings(pid, tid);
+            const clean = [];
+            (list || []).forEach(x => {
+                if (typeof x === "string" && strings.indexOf(x) >= 0 && clean.indexOf(x) < 0) clean.push(x);
+            });
+            sxNoteShared[pid][tid] = clean;
+            sxMirrorNoteShared(pid, tid);
+            return clean;
+        }
+        // shared === undefined/null: drop the topic's sharing record
+        // (note deleted; a future note starts private). With a text
+        // argument, set that one string's status only — an absent
+        // string is never pre-shared. Without text, the explicit
+        // whole-topic editor toggle: share or unshare every string
+        // currently on the topic.
+        function sxSetNoteShared(pid, tid, shared, text) {
+            if (!pid || !tid) return false;
+            if (shared === undefined || shared === null) {
+                sxNoteShared[pid] && delete sxNoteShared[pid][tid];
+                sxMirrorNoteShared(pid, tid);
+                return true;
+            }
+            if (text !== undefined) {
+                const t = String(text == null ? "" : text).trim();
+                const list = sxSharedNoteStrings(pid, tid);
+                if (shared === true) {
+                    if (sxNoteStrings(pid, tid).indexOf(t) < 0) {
+                        // Normalize a legacy flag, but never pre-share a
+                        // string that is not on the topic yet.
+                        sxWriteNoteSharedList(pid, tid, list);
+                        return false;
+                    }
+                    if (list.indexOf(t) < 0) list.push(t);
+                } else {
+                    const at = list.indexOf(t);
+                    if (at >= 0) list.splice(at, 1);
+                }
+                sxWriteNoteSharedList(pid, tid, list);
+                return true;
+            }
+            sxWriteNoteSharedList(pid, tid, shared === true ? sxNoteStrings(pid, tid) : []);
+            return true;
+        }
+        // Append one note string and apply ITS sharing choice in the
+        // same operation, so there is no interval where the new string
+        // sits under a legacy topic flag. An exact duplicate is not
+        // duplicated; the Share choice still applies to that string
+        // (unchecked makes it private, checked shares only it). A new
+        // string that cannot land (16-per-topic cap) changes nothing
+        // and returns false — it never reports success for a note that
+        // was silently truncated away.
+        function sxAppendNoteWithSharing(pid, tid, text, shared) {
+            if (!pid || !tid || !vt[pid]) return false;
+            const t = String(text == null ? "" : text).trim();
+            if (!t || t.length > 255) return false;
+            tt[pid] || (tt[pid] = {});
+            let arr = tt[pid][tid];
+            if (!Array.isArray(arr)) arr = tt[pid][tid] = sxNoteStrings(pid, tid);
+            const beforeShared = sxSharedNoteStrings(pid, tid);
+            const exists = arr.indexOf(t) >= 0;
+            if (!exists && arr.length >= 16) {
+                sxWriteNoteSharedList(pid, tid, beforeShared);
+                return false;
+            }
+            let changed = false;
+            if (!exists) { arr.push(t); changed = true; }
+            const list = beforeShared.slice();
+            if (shared === true) {
+                if (list.indexOf(t) < 0) { list.push(t); changed = true; }
+            } else {
+                const at = list.indexOf(t);
+                if (at >= 0) { list.splice(at, 1); changed = true; }
+            }
+            const per = sxNoteShared && sxNoteShared[pid];
+            const wasExplicitList = !!(per && Array.isArray(per[tid]));
+            sxWriteNoteSharedList(pid, tid, list);
+            if (changed || !wasExplicitList) sxTouchProfile(pid);
+            return true;
         }
 
         // Reason weights (Steward voice-driven weighting, 2026-12-07):
@@ -4899,23 +5025,12 @@ var sxProfileTimes = mt;
             // (owner ruling 2026-12-11): overlength text is rejected
             // (false), never silently truncated. Existing longer notes
             // are never touched by this call — no destructive migration.
+            // The fourth argument is THIS string's sharing choice
+            // (default private), applied atomically with the append so
+            // the string never inherits another string's status.
             // Returns true when the note is stored (or already there),
             // false when it cannot be stored.
-            appendNote: (profileId, topicId, text) => {
-                if (!profileId || !topicId) return false;
-                var t = String(text == null ? "" : text).trim();
-                if (!t || t.length > 255) return false;
-                if (!vt[profileId]) return false;
-                tt[profileId] || (tt[profileId] = {});
-                var arr = tt[profileId][topicId];
-                if (!Array.isArray(arr)) arr = tt[profileId][topicId] = [];
-                if (arr.indexOf(t) < 0) {
-                    arr.push(t);
-                    if (arr.length > 16) arr.length = 16;
-                    sxTouchProfile(profileId);
-                }
-                return true;
-            },
+            appendNote: (profileId, topicId, text, shared) => sxAppendNoteWithSharing(profileId, topicId, text, shared === true),
             raw: {
                 ratings: vt,
                 names: wt,
@@ -4938,6 +5053,9 @@ var sxProfileTimes = mt;
         // accessor — without it, a privacy check reads undefined.
         window.SX.sxIsNoteShared = sxIsNoteShared;
         window.SX.sxSetNoteShared = sxSetNoteShared;
+        window.SX.sxSharedNoteStrings = sxSharedNoteStrings;
+        window.SX.sxPrivateNoteStrings = sxPrivateNoteStrings;
+        window.SX.sxNoteSharedState = sxNoteSharedState;
         function sxDirtyProfileId() {
             return Mt && yt[Mt] ? Mt : Object.keys(yt).find(e => vt[e] && yt[e]) || null;
         }
@@ -5016,7 +5134,10 @@ var an = !1;
         // (ct), photos (dt), contact (ut), about (nt), terms (it), veil
         // (vpt), veil-enabled (vht), imported children (at), loader state
         // (gt), completion times (mt), annotations (Qe), fantasy-only
-        // (Je), already-tried (et), notes (tt), per-profile colors (tn),
+        // (Je), already-tried (et), notes (tt), note sharing
+        // (sxNoteShared - per-string shared lists; without it here a
+        // restore re-key silently dropped every sharing choice),
+        // per-profile colors (tn),
         // comparisons (ft), dirty flags (yt), skin (profileSkins - the
         // skin a profile belongs to; Jw() shows a tab only for the
         // current skin, and close/move enumerate it like any other list).
@@ -5028,12 +5149,12 @@ var an = !1;
         // import create writes them itself and close/move carry them as
         // documented path extras; and curveBends (bt), whose keys are
         // map-node ids, not profile ids.
-var SX_PROFILE_FIELDS = [ Ye, Ze, Xe, profileUuids, sampleProfileFlags, rt, pz, ot, st, lt, ct, dt, ut, nt, it, vpt, vht, at, gt, mt, Qe, Je, et, tt, tn, ft, yt, profileSkins ];
+var SX_PROFILE_FIELDS = [ Ye, Ze, Xe, profileUuids, sampleProfileFlags, rt, pz, ot, st, lt, ct, dt, ut, nt, it, vpt, vht, at, gt, mt, Qe, Je, et, tt, sxNoteShared, tn, ft, yt, profileSkins ];
         // The object-valued subset of SX_PROFILE_FIELDS that the create
         // paths initialize to {} for a fresh profile: ratings, rating
         // sources, annotations, fantasy-only, already-tried, notes,
-        // imported children, loader state, completion times.
-var SX_PROFILE_RECORD_LISTS = [ Ye, Ze, Qe, Je, et, tt, at, gt, mt ];
+        // note sharing, imported children, loader state, completion times.
+var SX_PROFILE_RECORD_LISTS = [ Ye, Ze, Qe, Je, et, tt, sxNoteShared, at, gt, mt ];
         // SOLVER-METRICS REFACTOR (F2): the layout dials are SINGLE-
         // SOURCED. The shell's early script builds the live dials
         // (window.SX.SEXCAPADES_LAYOUT) from its baked defaults plus
@@ -26677,10 +26798,20 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             if (!Qr) return;
             const e = sxActiveProfileId(), t = Zr.value.trim();
             // Gap 2 (2026-11-30): the share toggle records the choice.
-            // Shared by default for a new note (checkbox defaults checked);
-            // an existing note keeps the toggle's current value. Clearing
-            // the text deletes the note and its flag.
+            // Per-string sharing (privacy fix 2026-12-11): this editor
+            // joins the topic's strings, so an unchanged close must be
+            // a no-op — otherwise merely opening a mixed topic would
+            // collapse its strings into one and rewrite their
+            // statuses. Changed text takes the toggle's status;
+            // a changed toggle alone is the explicit whole-topic
+            // share/unshare. Clearing the text deletes the notes and
+            // their sharing record.
             const _noteShared = document.getElementById("markNoteShared");
+            try {
+                const snap = JSON.parse(Zr.dataset.sxNoteSnapshot || "null");
+                if (snap && snap.profileId === e && snap.topicId === Qr && snap.text === t && snap.shared === (_noteShared ? _noteShared.checked : false)) return;
+            } catch (_) {}
+            tt[e] || (tt[e] = {});
             if (t) {
                 tt[e][Qr] = [ t ];
                 sxSetNoteShared(e, Qr, _noteShared ? _noteShared.checked : false);
@@ -28085,11 +28216,17 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             }()), Vr.hidden = !zr.innerHTML;            const h = tt[sxActiveProfileId()]?.[e] || [], aftercareNote = "Connection & aftercare" === r.branch;
             Zr.maxLength = aftercareNote ? 1600 : 800, Zr.placeholder = aftercareNote ? "Describe your aftercare needs: touch or space, reassurance, water or food, cleanup, medication or accessibility needs, check-in timing, and anything to avoid…" : "Add a note for this topic…", __sxClosestAction(Zr, "markNoteField")?.classList.toggle("is-aftercare-note", aftercareNote);
             Zr.value = h.join(" ");
-            // Gap 2 (2026-11-30): per-note share toggle. An existing note
-            // shows its flag; a new note defaults to shared (checked).
-            // A pre-split note (no flag) shows unchecked (private).
+            // Gap 2 (2026-11-30): per-note share toggle. Sharing is
+            // per string (privacy fix 2026-12-11); this editor joins
+            // the topic's strings into one, so the toggle shows
+            // checked only when EVERY string is shared (a mixed topic
+            // reads unchecked — fail closed) and toggling it is an
+            // explicit whole-topic choice. Snapshot the open state so
+            // closing without touching anything is a no-op and never
+            // collapses a mixed topic's per-string statuses.
             const _noteShared = document.getElementById("markNoteShared");
             if (_noteShared) _noteShared.checked = h.length ? sxIsNoteShared(sxActiveProfileId(), e) : false;
+            Zr.dataset.sxNoteSnapshot = JSON.stringify({ profileId: sxActiveProfileId(), topicId: e, text: Zr.value.trim(), shared: _noteShared ? _noteShared.checked : false });
             Yr.hidden = !0;
             n(Xr, "");
             Pr.querySelectorAll("[data-mark]").forEach(e => e.setAttribute("aria-checked", String(e.dataset.mark === (s || "neutral"))));
@@ -29715,14 +29852,17 @@ var xs = 0;
             m.textContent = `Note about ${e.label}`;
             const f = document.createElement("textarea");
             f.rows = 2, f.maxLength = 255, f.title = "Notes are limited to 255 characters", f.dataset.outlineNoteInput = "", f.placeholder = "Add context, preferences, or anything you want to remember…";
-            // Gap 2 (2026-11-30): per-note share toggle. Shared by default
-            // (checked); uncheck to keep the note private on this device.
+            // Gap 2 (2026-11-30): share toggle, unchecked (private) by
+            // default. Sharing is per string (privacy fix 2026-12-11);
+            // this editor joins the topic's strings, so the toggle is
+            // the explicit whole-topic choice and reads checked only
+            // when every string on the topic is shared.
             const sh = document.createElement("span");
             sh.className = "outline-note-share";
             const cb = document.createElement("input");
-            cb.type = "checkbox", cb.checked = !1, cb.dataset.outlineNoteShared = "", cb.setAttribute("aria-label", "Share this note");
+            cb.type = "checkbox", cb.checked = !1, cb.dataset.outlineNoteShared = "", cb.setAttribute("aria-label", "Share notes on this topic"), cb.title = "Share every note on this topic (off keeps them private on this device)";
             const cl = document.createElement("span");
-            cl.textContent = "Share this note";
+            cl.textContent = "Share notes on this topic";
             sh.append(cb, cl);
             return g.append(m, f, sh), n.append(g), sxSyncOutlineRow(n), n;
         }
@@ -30131,7 +30271,7 @@ var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate 
                 const share = document.createElement("input");
                 share.type = "checkbox";
                 share.setAttribute("data-sx-ondeck-annotation-share", scopeKey);
-                share.title = "Share this topic's notes with the group (off means private)";
+                share.title = "Share only this note with the group (off means this note stays private; other notes on the topic keep their own status)";
                 shareWrap.appendChild(share);
                 shareWrap.appendChild(document.createTextNode("Share note"));
                 box.appendChild(shareWrap);
@@ -30148,10 +30288,13 @@ var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate 
                     if (!value) { confirm.textContent = "Write something first"; return; }
                     const stored = storedText(entry.scope, entry.target, value);
                     if (stored.length > 255) { confirm.textContent = "Too long — 255 characters max"; return; }
-                    if (typeof SX.sxWritePendingAnnotation !== "function" || !SX.sxWritePendingAnnotation(profileId, topicId, stored)) { confirm.textContent = "Could not record — try again"; return; }
-                    if (share.checked && typeof sxSetNoteShared === "function") {
-                        try { sxSetNoteShared(profileId, topicId, true); } catch (e) {}
-                    }
+                    // The Share choice travels WITH the write and
+                    // applies to this exact string only (privacy fix
+                    // 2026-12-11): unchecked stays private even when
+                    // another string on the topic is shared, and
+                    // checked shares only this string, never the
+                    // topic's other strings.
+                    if (typeof SX.sxWritePendingAnnotation !== "function" || !SX.sxWritePendingAnnotation(profileId, topicId, stored, share.checked)) { confirm.textContent = "Could not record — try again"; return; }
                     if (typeof SX.sxMapTalkClearPendingAnnotation === "function") SX.sxMapTalkClearPendingAnnotation(profileId, scopeKey);
                     confirm.disabled = true;
                     confirm.textContent = "Recorded";
@@ -30246,13 +30389,12 @@ var __sxParkedSectionNames = {
             if (!profileId || !vt[profileId] || !rec || !topicLabelById[topicId]) return !1;
             const value = rec.value, clone = v => v && "object" == typeof v ? JSON.parse(JSON.stringify(v)) : v;
             if ("ratings" === rec.section) vt[profileId][topicId] = clone(value); else if ("alreadyTried" === rec.section) (et[profileId] || (et[profileId] = {}))[topicId] = !0; else if ("annotations" === rec.section) (Qe[profileId] || (Qe[profileId] = {}))[topicId] = value; else if ("fantasyOnly" === rec.section) (Je[profileId] || (Je[profileId] = {}))[topicId] = value; else if ("ratingSources" === rec.section) Object.entries(clone(value) || {}).forEach(([flank, src]) => sxSetFlankSource(profileId, topicId, flank, src)); else if ("notes" === rec.section) {
-                // Gap 2 (2026-11-30): the JSON clone drops the array's
-                // `.shared` mirror, so re-attach it via sxIsNoteShared
-                // (the flag map is authoritative, untouched by the
-                // clone; no flag means shared by default, 2026-12-02).
+                // A parked note record carries no sharing state, so
+                // placement fails closed: the placed strings start
+                // private and never inherit whatever sharing the
+                // target topic already had (privacy fix 2026-12-11).
                 (tt[profileId] || (tt[profileId] = {}))[topicId] = clone(value);
-                const _arr = tt[profileId][topicId];
-                if (Array.isArray(_arr)) _arr.shared = sxIsNoteShared(profileId, topicId);
+                if (typeof sxSetNoteShared === "function") sxSetNoteShared(profileId, topicId, false);
             } else if ("importAttention" === rec.section) (cn[profileId] || (cn[profileId] = new Set)).add(topicId); else return !1;
             const store = droppedKeyRecords[profileId] || [];
             return droppedKeyRecords[profileId] = store.filter(e => e !== rec), sxTouchProfile(profileId), !0;
@@ -31647,9 +31789,11 @@ var Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             if (t && Go) {
                 const e = getOutlineRow(t), n = e.dataset.outlineId, i = t.value.trim();
                 tt[Go] || (tt[Go] = {});
-                // Gap 2: the note inherits the toggle's current value
-                // (shared by default). Clearing the text deletes the note
-                // and its flag.
+                // Gap 2: the joined note takes the toggle's current
+                // value (unchecked/private unless every string was
+                // shared or the person explicitly checks the
+                // whole-topic toggle). Clearing the text deletes the
+                // notes and their sharing record.
                 const sh2 = e.querySelector("[data-outline-note-shared]");
                 if (i) {
                     tt[Go][n] = [ i ];
@@ -36398,8 +36542,18 @@ var sxShareCache = null;
         } catch (e) {}
     }
 
-    // The person's active profile ratings + notes (the standard
-    // store). Guarded: no store, no "You" profile, or a "You" id
+    // The person's profile ratings + notes, as a SHARE- AND
+    // VEIL-FILTERED view (privacy fix 2026-12-11). This record feeds
+    // prompt assembly (the known-position block) and talk ordering
+    // (settled topics), both of which leave the device in a prompt,
+    // so it must never carry raw profile data: ratings only for
+    // topics that pass the person's Veil, notes only the explicitly
+    // shared strings on Veil-passing topics. A private string, a
+    // Veiled rating, and a Veiled topic's label/id therefore never
+    // reach a prompt, and private/Veiled existence cannot leak
+    // through settled ordering either. Fail-closed: without the
+    // Veil predicate or the shared-string reader, nothing is
+    // carried. Guarded: no store, no "You" profile, or a "You" id
     // with no record reads as nothing recorded.
     function sxMapTalkPersonRecord() {
         var out = { profileId: null, ratings: {}, notes: {} };
@@ -36413,20 +36567,34 @@ var sxShareCache = null;
             else if (typeof store.getRatings === "function") has = !!store.getRatings(pid);
             if (!has) return out;
             out.profileId = pid;
+            var passesVeil = (typeof window !== "undefined") ? window.__sxTopicPassesVeil : null;
+            var sharedStrings = (window.SX && typeof window.SX.sxSharedNoteStrings === "function") ? window.SX.sxSharedNoteStrings : null;
+            if (typeof passesVeil !== "function" || !sharedStrings) return out;
             var st = (window.SX && window.SX.State) || null;
-            if (st && typeof st.getRatings === "function") out.ratings = st.getRatings(pid) || {};
-            else if (typeof store.getRatings === "function") out.ratings = store.getRatings(pid) || {};
+            var rawRatings = {};
+            if (st && typeof st.getRatings === "function") rawRatings = st.getRatings(pid) || {};
+            else if (typeof store.getRatings === "function") rawRatings = store.getRatings(pid) || {};
             else if (typeof store.getRating === "function") {
                 sxMapTalkTopics().forEach(function (t) {
                     var r = store.getRating(pid, t.id);
-                    if (r) out.ratings[t.id] = r;
+                    if (r) rawRatings[t.id] = r;
                 });
             }
+            Object.keys(rawRatings || {}).forEach(function (tid) {
+                if (passesVeil(tid, pid)) out.ratings[tid] = rawRatings[tid];
+            });
             // Notes live on SX.State; the Store read never worked.
-            // (st is set above, beside the ratings read.)
-            if (st && typeof st.getNotes === "function") out.notes = st.getNotes(pid) || {};
-            else if (typeof store.getNotes === "function") out.notes = store.getNotes(pid) || {};
-        } catch (e) {}
+            // Only the shared strings travel, and only on topics
+            // that pass the Veil.
+            var rawNotes = {};
+            if (st && typeof st.getNotes === "function") rawNotes = st.getNotes(pid) || {};
+            else if (typeof store.getNotes === "function") rawNotes = store.getNotes(pid) || {};
+            Object.keys(rawNotes || {}).forEach(function (tid) {
+                if (!passesVeil(tid, pid)) return;
+                var shared = sharedStrings(pid, tid);
+                if (shared && shared.length) out.notes[tid] = shared;
+            });
+        } catch (e) { out.ratings = {}; out.notes = {}; }
         return out;
     }
 
@@ -36505,18 +36673,24 @@ var sxShareCache = null;
 
     // What this person has already said — the inference material the
     // AI uses to judge which questions are settled and to predict
-    // ratings. Ratings and notes from the active profile only, in
-    // First Ladder order; nothing invented. Returns "" when there is
-    // nothing (a fresh visitor): the AI then predicts from the talk
-    // alone and marks its confidence in the reason.
+    // ratings. Built only from the share- and Veil-filtered person
+    // record (sxMapTalkPersonRecord), in First Ladder order; nothing
+    // invented. A Veiled topic gets no line at all — no rating, no
+    // note text, no reason weights, and no label/id preview. Returns
+    // "" when there is nothing (a fresh visitor): the AI then
+    // predicts from the talk alone and marks its confidence in the
+    // reason.
     function sxMapTalkKnownPositionsBlock(topicIds) {
         var rec = sxMapTalkPersonRecord();
         if (!rec.profileId) return "";
+        var passesVeil = (typeof window !== "undefined") ? window.__sxTopicPassesVeil : null;
+        if (typeof passesVeil !== "function") return "";
         var topics = sxMapTalkTopics();
         var byId = {};
         topics.forEach(function (t) { byId[t.id] = t; });
         var lines = [];
         sxMapTalkLadderRatingOrder(topicIds || []).forEach(function (tid) {
+            if (!passesVeil(tid, rec.profileId)) return;
             var rating = (rec.ratings || {})[tid];
             var note = (rec.notes || {})[tid];
             var bits = [];
@@ -37339,13 +37513,14 @@ var sxShareCache = null;
     // text carries the scope tag for pole/reason annotations, so the
     // scope survives in the plain-string notes. Appends — never
     // replaces — so notes already on the topic are preserved; an
-    // exact duplicate is a no-op. Private by default: the share flag
-    // is only set when the person ticks Share at confirm time, so an
-    // annotation is never shared without affirmative permission.
+    // exact duplicate is not duplicated. The Share choice applies to
+    // THIS string only and travels with the write (privacy fix
+    // 2026-12-11): private unless the person ticks Share at confirm
+    // time, and ticking it never exposes the topic's other strings.
     // The note store caps new notes at 255 characters (owner ruling
     // 2026-12-11); the parser already enforces it, and this is the
     // second gate — an overlength write is refused, never truncated.
-    function sxWritePendingAnnotation(profileId, topicId, storedText) {
+    function sxWritePendingAnnotation(profileId, topicId, storedText, shared) {
         if (!profileId || !topicId) return false;
         try {
             // Notes live on SX.State (SexcapadesEngine.State), not on
@@ -37353,10 +37528,10 @@ var sxShareCache = null;
             // getNotes/appendNote) — the Store path never worked, so a
             // confirmed annotation silently failed to record.
             var st = (window.SX && window.SX.State) || null;
-            if (st && typeof st.appendNote === "function") return !!st.appendNote(profileId, topicId, storedText);
+            if (st && typeof st.appendNote === "function") return !!st.appendNote(profileId, topicId, storedText, shared === true);
             var store = window.FlexcapadesStore;
             if (!store || typeof store.appendNote !== "function") return false;
-            return !!store.appendNote(profileId, topicId, storedText);
+            return !!store.appendNote(profileId, topicId, storedText, shared === true);
         } catch (e) { return false; }
     }
 
@@ -37844,20 +38019,28 @@ var sxShareCache = null;
     }
 
     // Settled topics for one participant, from their own record: a
-    // firm rating (any pole at |value| >= 50) or a note on the topic.
-    // Mirrors the map-talk settled rule (sxMapTalkSettledTopicIds)
-    // but for an explicit profile id, so a multi-person scope can
-    // intersect across participants.
+    // firm rating (any pole at |value| >= 50) or a shared note on the
+    // topic. Mirrors the map-talk settled rule
+    // (sxMapTalkSettledTopicIds) but for an explicit profile id, so a
+    // multi-person scope can intersect across participants. Share-
+    // and Veil-filtered like the map-talk record (privacy fix
+    // 2026-12-11): settled ordering rides into prompts, so a private
+    // note or a Veiled rating must not settle a topic here either.
+    // Fail-closed without the Veil predicate / shared-string reader.
     function sxCartographySettledTopicIdsFor(profileId) {
         var settled = new Set();
         try {
             var store = window.FlexcapadesStore;
             if (!store || !profileId) return settled;
+            var passesVeil = (typeof window !== "undefined") ? window.__sxTopicPassesVeil : null;
+            var sharedStrings = (window.SX && typeof window.SX.sxSharedNoteStrings === "function") ? window.SX.sxSharedNoteStrings : null;
+            if (typeof passesVeil !== "function" || !sharedStrings) return settled;
             var ratings = {};
             var st = (window.SX && window.SX.State) || null;
             if (st && typeof st.getRatings === "function") ratings = st.getRatings(profileId) || {};
             else if (typeof store.getRatings === "function") ratings = store.getRatings(profileId) || {};
             Object.keys(ratings).forEach(function (tid) {
+                if (!passesVeil(tid, profileId)) return;
                 var rec = ratings[tid];
                 if (!rec || typeof rec !== "object") return;
                 var vals = [];
@@ -37872,14 +38055,14 @@ var sxShareCache = null;
             });
             var notes = {};
             // Notes live on SX.State (st is set above, beside ratings);
-            // the Store read never worked. Notes are arrays of strings.
+            // the Store read never worked. Only explicitly shared
+            // strings on Veil-passing topics settle here.
             if (st && typeof st.getNotes === "function") notes = st.getNotes(profileId) || {};
             else if (typeof store.getNotes === "function") notes = store.getNotes(profileId) || {};
             Object.keys(notes).forEach(function (tid) {
-                var note = notes[tid];
-                if (typeof note === "string" && note.trim()) settled.add(tid);
-                else if (Array.isArray(note) && note.some(function (n) { return typeof n === "string" && n.trim(); })) settled.add(tid);
-                else if (note && typeof note === "object" && String(note.text || "").trim()) settled.add(tid);
+                if (!passesVeil(tid, profileId)) return;
+                var shared = sharedStrings(profileId, tid);
+                if (shared && shared.some(function (n) { return typeof n === "string" && n.trim(); })) settled.add(tid);
             });
         } catch (e) {}
         return settled;
@@ -41687,12 +41870,14 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             // so filtering here unconditionally would DELETE private notes
             // on the next reload. `includePrivate` separates the two
             // uses: local saves pass true (all ratings, Veil-hidden topics,
-            // and all notes + noteShared flags, so nothing is lost); every
-            // share/export/QR/sync-card path passes false (Veiled topics
-            // stripped at egress per 2026-12-04 ruling; only explicitly
-            // shared notes with `sxIsNoteShared(e, k) === true` travel).
-            // A note is private by default (owner's ruling); only an
-            // explicit true includes a note on shared surfaces.
+            // and all notes + per-string noteShared state, so nothing is
+            // lost); every share/export/QR/sync-card path passes false
+            // (Veiled topics stripped at egress per 2026-12-04 ruling;
+            // only explicitly shared note STRINGS travel — privacy fix
+            // 2026-12-11, sharing is per string, so a private string on
+            // a topic with a shared string never rides along). A note
+            // string is private by default (owner's ruling); only an
+            // explicit share includes it on shared surfaces.
             const effAllowed = includePrivate ? t : ("function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(e, t) : t);
             const idk = k => Vw[k] || k, i = e => Object.fromEntries(Object.entries(e || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => effAllowed.has(e))), a = Object.fromEntries(Object.entries(vt[e] || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => effAllowed.has(e))), r = function(e, t = null) {
                 const n = {}, i = Ze[e] || {};
@@ -41705,13 +41890,28 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                         s && "manual" !== s && ((n[k] || (n[k] = {}))[t] = s);
                     });
                 }), n;
-            }(e, effAllowed), o = i(Qe[e]), s = i(Je[e]), l = i(et[e]), c = i(tt[e]), d = i(at[e]), u = [], p = [], h = [], g = [], m = [], f = [];
-            // Gap 2: the shared flags for the notes in `c` (keyed by
-            // canonical topic id, matching `c`). `sharedNotes` is the
-            // share-safe subset; a local save keeps all of `c`.
-            const sharedFlags = {};
-            Object.keys(c).forEach(k => { sharedFlags[k] = sxIsNoteShared(e, k); });
-            const sharedNotes = Object.fromEntries(Object.entries(c).filter(([k]) => sharedFlags[k] === true));
+            }(e, effAllowed), o = i(Qe[e]), s = i(Je[e]), l = i(et[e]), d = i(at[e]), u = [], p = [], h = [], g = [], m = [], f = [];
+            // Notes, merged by canonical topic id (a slug-spelled key
+            // and its canonical key are the same topic; neither may
+            // overwrite the other). `c` is every string (local save);
+            // `sharedNotes` is only the explicitly shared strings
+            // (share/export); `sharedFlags` is the per-topic export
+            // spelling — true (all shared), false (none), or the
+            // shared-string array (mixed).
+            const c = {}, sharedNotes = {}, sharedFlags = {};
+            Object.keys(tt[e] || {}).forEach(storedKey => {
+                const k = idk(storedKey);
+                if (!effAllowed.has(k)) return;
+                const strings = sxNoteStrings(e, storedKey);
+                if (!strings.length) return;
+                c[k] = [ ...new Set([ ...(c[k] || []), ...strings ]) ];
+                const shared = sxSharedNoteStrings(e, storedKey);
+                if (shared.length) sharedNotes[k] = [ ...new Set([ ...(sharedNotes[k] || []), ...shared ]) ];
+            });
+            Object.keys(c).forEach(k => {
+                const shared = sharedNotes[k] || [];
+                sharedFlags[k] = !shared.length ? false : shared.length === c[k].length ? true : shared.slice();
+            });
             const out = (effAllowed.forEach(t => {
                 if (!(sxNodeRegistry[t] || sxNodeById(t) || (at[e] || {})[t])) return;
                 const n = sxDecodeTopicStance(t, e), i = o[t];
@@ -48999,7 +49199,22 @@ var BURIED_TOPIC_IDS = Object.freeze({
                 if (a(e.ratings, n), a(e.ratingSources, (e, t) => void 0 === t ? e : Object.assign({}, e, t)), 
                 a(e.annotations), a(e.fantasyOnly), a(e.alreadyTried), e.notes && "object" == typeof e.notes && Object.prototype.hasOwnProperty.call(e.notes, t)) {
                     const n = Array.isArray(e.notes[t]) ? e.notes[t] : [], a = Array.isArray(e.notes[i]) ? e.notes[i] : [];
+                    // Per-string sharing merges with the notes
+                    // (privacy fix 2026-12-11): each side contributes
+                    // exactly its own shared strings (true = all of
+                    // that side's, array = those strings, else none),
+                    // so a private string under the slug key never
+                    // inherits the canonical key's sharing.
+                    const sharedOf = (key, strings) => {
+                        const flag = e.noteShared && Object.prototype.hasOwnProperty.call(e.noteShared, key) ? e.noteShared[key] : false;
+                        return flag === true ? strings.slice() : Array.isArray(flag) ? strings.filter(s => flag.includes(s)) : [];
+                    };
+                    const shared = [ ...new Set([ ...sharedOf(i, a), ...sharedOf(t, n) ]) ];
                     e.notes[i] = [ ...new Set([ ...a, ...n ]) ], delete e.notes[t];
+                    if (e.noteShared && "object" == typeof e.noteShared) {
+                        e.noteShared[i] = !shared.length ? false : shared.length === e.notes[i].length ? true : shared;
+                        delete e.noteShared[t];
+                    }
                 }
                 e.importAttention && "object" == typeof e.importAttention && [ "nodes", "newest" ].forEach(n => {
                     Array.isArray(e.importAttention[n]) && (e.importAttention[n] = [ ...new Set(e.importAttention[n].map(e => e === t ? i : e)) ]);

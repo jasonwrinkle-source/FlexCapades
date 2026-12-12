@@ -2141,8 +2141,22 @@ var importTopicNames = null;
                 // "trimmed"), never silently shortened. Cap raised
                 // 64 -> 255 by owner ruling 2026-12-11 ("lift it") so
                 // 255-char annotations survive export/import round trip.
-                const filtered = value.filter(v => "string" == typeof v).map(v => v.trim()).filter(Boolean).map(v => v.length > 255 ? (noteDropped(id, "notes", v, "trimmed"), v.slice(0, 255)) : v);
-                const merged = mergeNotes ? [ ...new Set((tt[c][id] || []).concat(filtered)) ] : [ ...new Set(filtered) ];
+                // Per-string sharing (privacy fix 2026-12-11): the
+                // payload's noteShared entry is true (every string
+                // shared, legacy spelling), false/missing (none —
+                // fail closed, Gap 2 / D020), or an array of the
+                // exact shared strings (mixed topic). Track each
+                // string's payload status through the 255 trim so a
+                // trimmed shared string stays shared.
+                const payloadShared = e.noteShared && Object.prototype.hasOwnProperty.call(e.noteShared, id) ? e.noteShared[id] : false;
+                const pairs = value.filter(v => "string" == typeof v).map(v => v.trim()).filter(Boolean).map(v => ({
+                    text: v.length > 255 ? (noteDropped(id, "notes", v, "trimmed"), v.slice(0, 255)) : v,
+                    shared: payloadShared === true || (Array.isArray(payloadShared) && (payloadShared.includes(v) || payloadShared.includes(v.slice(0, 255))))
+                }));
+                const filtered = pairs.map(p => p.text);
+                const existing = mergeNotes ? sxNoteStrings(c, id) : [];
+                const existingShared = mergeNotes ? sxSharedNoteStrings(c, id) : [];
+                const merged = [ ...new Set(existing.concat(filtered)) ];
                 const capped = merged.slice(0, 16);
                 // R1 STRICT, caps ruled 2026-11-05: notes are trimmed /
                 // deduped / capped at 16 per topic; the excess over the
@@ -2150,17 +2164,19 @@ var importTopicNames = null;
                 // "value") - the topic is current, only the extra
                 // values are refused. Per-note character trim is 255
                 // (raised from 64 by owner ruling 2026-12-11).
-                merged.length > 16 && noteDropped(id, "notes", merged.slice(16), "value"), capped.length && (tt[c][id] = capped);
-                // Gap 2 / D020 (2026-12-04): restore explicit shared flags on
-                // imported notes; fail closed (false) when no explicit flag
-                // exists in the payload (legacy backups & external converters).
+                merged.length > 16 && noteDropped(id, "notes", merged.slice(16), "value");
                 if (capped.length) {
-                    const per = sxNoteShared[c] || (sxNoteShared[c] = {});
-                    if (!Object.prototype.hasOwnProperty.call(per, id)) {
-                        const fromPayload = e.noteShared && Object.prototype.hasOwnProperty.call(e.noteShared, id) ? e.noteShared[id] : false;
-                        per[id] = fromPayload === true;
-                    }
-                    tt[c][id].shared = per[id];
+                    tt[c][id] = capped;
+                    // Merge rule: strings already here keep their
+                    // local status (an imported shared copy never
+                    // exposes a local private string, and an imported
+                    // private string never inherits a local shared
+                    // topic); the payload status applies only to
+                    // strings this import actually adds.
+                    const finalShared = capped.filter(text => existing.includes(text)
+                        ? existingShared.includes(text)
+                        : pairs.some(p => p.text === text && p.shared));
+                    sxWriteNoteSharedList(c, id, finalShared);
                 }
             });
         }
@@ -3231,7 +3247,7 @@ yx = Object.freeze({
                         const pid = e;
                         const idk = k => ("undefined" != typeof Vw && Vw[k]) ? Vw[k] : k;
                         const veilAllowed = "function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(pid, t) : t;
-                        const a = id => !veilAllowed || veilAllowed.has(idk(id)), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => hu.has(e) ? hu.get(e) : cu.length + s.get(e), c = e => Number.isFinite(Number(e)) ? Math.round(Number(e)) : null, d = Object.entries(vt[e] || {}).filter(([e, t]) => !isCatId(e) && a(e) && t && Number.isInteger(l(e)) && (Number.isFinite(Number(t.give)) || Number.isFinite(Number(t.receive)))).map(([e, t]) => [ l(e), c(t.give), c(t.receive) ]), u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.entries(tt[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e)) && sxIsNoteShared(pid, e)).map(([e, t]) => [ l(e), Array.isArray(t) ? t.join(" ") : String(t || "") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
+                        const a = id => !veilAllowed || veilAllowed.has(idk(id)), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => hu.has(e) ? hu.get(e) : cu.length + s.get(e), c = e => Number.isFinite(Number(e)) ? Math.round(Number(e)) : null, d = Object.entries(vt[e] || {}).filter(([e, t]) => !isCatId(e) && a(e) && t && Number.isInteger(l(e)) && (Number.isFinite(Number(t.give)) || Number.isFinite(Number(t.receive)))).map(([e, t]) => [ l(e), c(t.give), c(t.receive) ]), u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.keys(tt[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => [ l(e), sxSharedNoteStrings(pid, e).join(" ") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
                             a: "capades",
                             v: 7,
                             n: n ? wt[e] || "Profile" : "Shared profile",

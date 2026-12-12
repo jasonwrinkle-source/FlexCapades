@@ -272,6 +272,12 @@ const INGEST_SRC = readFileSync("app/js/modules/06c1-profile-ingest.js", "utf8")
         sxNoteShared: {},
     };
     vm.createContext(ictx);
+    // Ingest now resolves per-string sharing through the real 02j
+    // helpers (privacy fix 2026-12-11).
+    const STATE_SRC = readFileSync("app/js/modules/02j-profile-state.js", "utf8");
+    for (const name of ["sxNoteStrings", "sxSharedNoteStrings", "sxPrivateNoteStrings", "sxNoteSharedState", "sxIsNoteShared", "sxMirrorNoteShared", "sxWriteNoteSharedList", "sxSetNoteShared"]) {
+        vm.runInContext(extractFunction(STATE_SRC, name), ictx);
+    }
     vm.runInContext(extractFunction(INGEST_SRC, "ingestProfileSections"), ictx);
     const ingest = ictx.ingestProfileSections;
     const dropped = [];

@@ -51,7 +51,7 @@ const setterCtx = {
             tAftercare: ["Water and blanket ready"]
         }
     },
-    sxIsNoteShared: (pid, tid) => (pid === "alice" && (tid === "tWarmup" || tid === "tVeiled")) || (pid === "bob" && tid === "tAftercare"),
+    sxNoteShared: { alice: { tWarmup: true, tVeiled: true, tPrivate: false }, bob: { tAftercare: true } },
     sxVeilFor: pid => (pid === "alice" ? 40 : 0),
     sxTopicPassesVeil: (tid, pid) => !(pid === "alice" && tid === "tVeiled"),
     sxCastNameText: pid => ({ alice: "Alice", bob: "Bob", cara: "Cara", dave: "Dave" }[pid] || pid),
@@ -62,7 +62,10 @@ const setterCtx = {
     sxSetterOperation: () => "cross",
     sxSkinDownloadPrefix: () => "Sexcapades"
 };
+setterCtx.tt = setterCtx.sxProfileNotes;
 vm.createContext(setterCtx);
+const stateSrc = readFileSync("app/js/modules/02j-profile-state.js", "utf8");
+["sxNoteStrings", "sxSharedNoteStrings", "sxPrivateNoteStrings"].forEach(fn => vm.runInContext(extractFunction(stateSrc, fn), setterCtx));
 [
     "sxStewardCountSteps",
     "sxStewardCollectSharedNotes",

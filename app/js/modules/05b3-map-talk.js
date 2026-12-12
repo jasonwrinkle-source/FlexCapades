@@ -293,8 +293,18 @@
         } catch (e) {}
     }
 
-    // The person's active profile ratings + notes (the standard
-    // store). Guarded: no store, no "You" profile, or a "You" id
+    // The person's profile ratings + notes, as a SHARE- AND
+    // VEIL-FILTERED view (privacy fix 2026-12-11). This record feeds
+    // prompt assembly (the known-position block) and talk ordering
+    // (settled topics), both of which leave the device in a prompt,
+    // so it must never carry raw profile data: ratings only for
+    // topics that pass the person's Veil, notes only the explicitly
+    // shared strings on Veil-passing topics. A private string, a
+    // Veiled rating, and a Veiled topic's label/id therefore never
+    // reach a prompt, and private/Veiled existence cannot leak
+    // through settled ordering either. Fail-closed: without the
+    // Veil predicate or the shared-string reader, nothing is
+    // carried. Guarded: no store, no "You" profile, or a "You" id
     // with no record reads as nothing recorded.
     function sxMapTalkPersonRecord() {
         var out = { profileId: null, ratings: {}, notes: {} };
@@ -308,20 +318,34 @@
             else if (typeof store.getRatings === "function") has = !!store.getRatings(pid);
             if (!has) return out;
             out.profileId = pid;
+            var passesVeil = (typeof window !== "undefined") ? window.__sxTopicPassesVeil : null;
+            var sharedStrings = (window.SX && typeof window.SX.sxSharedNoteStrings === "function") ? window.SX.sxSharedNoteStrings : null;
+            if (typeof passesVeil !== "function" || !sharedStrings) return out;
             var st = (window.SX && window.SX.State) || null;
-            if (st && typeof st.getRatings === "function") out.ratings = st.getRatings(pid) || {};
-            else if (typeof store.getRatings === "function") out.ratings = store.getRatings(pid) || {};
+            var rawRatings = {};
+            if (st && typeof st.getRatings === "function") rawRatings = st.getRatings(pid) || {};
+            else if (typeof store.getRatings === "function") rawRatings = store.getRatings(pid) || {};
             else if (typeof store.getRating === "function") {
                 sxMapTalkTopics().forEach(function (t) {
                     var r = store.getRating(pid, t.id);
-                    if (r) out.ratings[t.id] = r;
+                    if (r) rawRatings[t.id] = r;
                 });
             }
+            Object.keys(rawRatings || {}).forEach(function (tid) {
+                if (passesVeil(tid, pid)) out.ratings[tid] = rawRatings[tid];
+            });
             // Notes live on SX.State; the Store read never worked.
-            // (st is set above, beside the ratings read.)
-            if (st && typeof st.getNotes === "function") out.notes = st.getNotes(pid) || {};
-            else if (typeof store.getNotes === "function") out.notes = store.getNotes(pid) || {};
-        } catch (e) {}
+            // Only the shared strings travel, and only on topics
+            // that pass the Veil.
+            var rawNotes = {};
+            if (st && typeof st.getNotes === "function") rawNotes = st.getNotes(pid) || {};
+            else if (typeof store.getNotes === "function") rawNotes = store.getNotes(pid) || {};
+            Object.keys(rawNotes || {}).forEach(function (tid) {
+                if (!passesVeil(tid, pid)) return;
+                var shared = sharedStrings(pid, tid);
+                if (shared && shared.length) out.notes[tid] = shared;
+            });
+        } catch (e) { out.ratings = {}; out.notes = {}; }
         return out;
     }
 
@@ -400,18 +424,24 @@
 
     // What this person has already said — the inference material the
     // AI uses to judge which questions are settled and to predict
-    // ratings. Ratings and notes from the active profile only, in
-    // First Ladder order; nothing invented. Returns "" when there is
-    // nothing (a fresh visitor): the AI then predicts from the talk
-    // alone and marks its confidence in the reason.
+    // ratings. Built only from the share- and Veil-filtered person
+    // record (sxMapTalkPersonRecord), in First Ladder order; nothing
+    // invented. A Veiled topic gets no line at all — no rating, no
+    // note text, no reason weights, and no label/id preview. Returns
+    // "" when there is nothing (a fresh visitor): the AI then
+    // predicts from the talk alone and marks its confidence in the
+    // reason.
     function sxMapTalkKnownPositionsBlock(topicIds) {
         var rec = sxMapTalkPersonRecord();
         if (!rec.profileId) return "";
+        var passesVeil = (typeof window !== "undefined") ? window.__sxTopicPassesVeil : null;
+        if (typeof passesVeil !== "function") return "";
         var topics = sxMapTalkTopics();
         var byId = {};
         topics.forEach(function (t) { byId[t.id] = t; });
         var lines = [];
         sxMapTalkLadderRatingOrder(topicIds || []).forEach(function (tid) {
+            if (!passesVeil(tid, rec.profileId)) return;
             var rating = (rec.ratings || {})[tid];
             var note = (rec.notes || {})[tid];
             var bits = [];
@@ -1234,13 +1264,14 @@
     // text carries the scope tag for pole/reason annotations, so the
     // scope survives in the plain-string notes. Appends — never
     // replaces — so notes already on the topic are preserved; an
-    // exact duplicate is a no-op. Private by default: the share flag
-    // is only set when the person ticks Share at confirm time, so an
-    // annotation is never shared without affirmative permission.
+    // exact duplicate is not duplicated. The Share choice applies to
+    // THIS string only and travels with the write (privacy fix
+    // 2026-12-11): private unless the person ticks Share at confirm
+    // time, and ticking it never exposes the topic's other strings.
     // The note store caps new notes at 255 characters (owner ruling
     // 2026-12-11); the parser already enforces it, and this is the
     // second gate — an overlength write is refused, never truncated.
-    function sxWritePendingAnnotation(profileId, topicId, storedText) {
+    function sxWritePendingAnnotation(profileId, topicId, storedText, shared) {
         if (!profileId || !topicId) return false;
         try {
             // Notes live on SX.State (SexcapadesEngine.State), not on
@@ -1248,10 +1279,10 @@
             // getNotes/appendNote) — the Store path never worked, so a
             // confirmed annotation silently failed to record.
             var st = (window.SX && window.SX.State) || null;
-            if (st && typeof st.appendNote === "function") return !!st.appendNote(profileId, topicId, storedText);
+            if (st && typeof st.appendNote === "function") return !!st.appendNote(profileId, topicId, storedText, shared === true);
             var store = window.FlexcapadesStore;
             if (!store || typeof store.appendNote !== "function") return false;
-            return !!store.appendNote(profileId, topicId, storedText);
+            return !!store.appendNote(profileId, topicId, storedText, shared === true);
         } catch (e) { return false; }
     }
 

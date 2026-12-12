@@ -307,9 +307,11 @@
             if (t && Go) {
                 const e = getOutlineRow(t), n = e.dataset.outlineId, i = t.value.trim();
                 tt[Go] || (tt[Go] = {});
-                // Gap 2: the note inherits the toggle's current value
-                // (shared by default). Clearing the text deletes the note
-                // and its flag.
+                // Gap 2: the joined note takes the toggle's current
+                // value (unchecked/private unless every string was
+                // shared or the person explicitly checks the
+                // whole-topic toggle). Clearing the text deletes the
+                // notes and their sharing record.
                 const sh2 = e.querySelector("[data-outline-note-shared]");
                 if (i) {
                     tt[Go][n] = [ i ];

@@ -1027,8 +1027,22 @@
                 // "trimmed"), never silently shortened. Cap raised
                 // 64 -> 255 by owner ruling 2026-12-11 ("lift it") so
                 // 255-char annotations survive export/import round trip.
-                const filtered = value.filter(v => "string" == typeof v).map(v => v.trim()).filter(Boolean).map(v => v.length > 255 ? (noteDropped(id, "notes", v, "trimmed"), v.slice(0, 255)) : v);
-                const merged = mergeNotes ? [ ...new Set((tt[c][id] || []).concat(filtered)) ] : [ ...new Set(filtered) ];
+                // Per-string sharing (privacy fix 2026-12-11): the
+                // payload's noteShared entry is true (every string
+                // shared, legacy spelling), false/missing (none —
+                // fail closed, Gap 2 / D020), or an array of the
+                // exact shared strings (mixed topic). Track each
+                // string's payload status through the 255 trim so a
+                // trimmed shared string stays shared.
+                const payloadShared = e.noteShared && Object.prototype.hasOwnProperty.call(e.noteShared, id) ? e.noteShared[id] : false;
+                const pairs = value.filter(v => "string" == typeof v).map(v => v.trim()).filter(Boolean).map(v => ({
+                    text: v.length > 255 ? (noteDropped(id, "notes", v, "trimmed"), v.slice(0, 255)) : v,
+                    shared: payloadShared === true || (Array.isArray(payloadShared) && (payloadShared.includes(v) || payloadShared.includes(v.slice(0, 255))))
+                }));
+                const filtered = pairs.map(p => p.text);
+                const existing = mergeNotes ? sxNoteStrings(c, id) : [];
+                const existingShared = mergeNotes ? sxSharedNoteStrings(c, id) : [];
+                const merged = [ ...new Set(existing.concat(filtered)) ];
                 const capped = merged.slice(0, 16);
                 // R1 STRICT, caps ruled 2026-11-05: notes are trimmed /
                 // deduped / capped at 16 per topic; the excess over the
@@ -1036,17 +1050,19 @@
                 // "value") - the topic is current, only the extra
                 // values are refused. Per-note character trim is 255
                 // (raised from 64 by owner ruling 2026-12-11).
-                merged.length > 16 && noteDropped(id, "notes", merged.slice(16), "value"), capped.length && (tt[c][id] = capped);
-                // Gap 2 / D020 (2026-12-04): restore explicit shared flags on
-                // imported notes; fail closed (false) when no explicit flag
-                // exists in the payload (legacy backups & external converters).
+                merged.length > 16 && noteDropped(id, "notes", merged.slice(16), "value");
                 if (capped.length) {
-                    const per = sxNoteShared[c] || (sxNoteShared[c] = {});
-                    if (!Object.prototype.hasOwnProperty.call(per, id)) {
-                        const fromPayload = e.noteShared && Object.prototype.hasOwnProperty.call(e.noteShared, id) ? e.noteShared[id] : false;
-                        per[id] = fromPayload === true;
-                    }
-                    tt[c][id].shared = per[id];
+                    tt[c][id] = capped;
+                    // Merge rule: strings already here keep their
+                    // local status (an imported shared copy never
+                    // exposes a local private string, and an imported
+                    // private string never inherits a local shared
+                    // topic); the payload status applies only to
+                    // strings this import actually adds.
+                    const finalShared = capped.filter(text => existing.includes(text)
+                        ? existingShared.includes(text)
+                        : pairs.some(p => p.text === text && p.shared));
+                    sxWriteNoteSharedList(c, id, finalShared);
                 }
             });
         }

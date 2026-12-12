@@ -94,31 +94,155 @@
         const sxProfileVeilEnabled = vht;
         const sxProfileTimes = mt;
         // Gap 2 (2026-11-30): per-note private/shared split. `sxNoteShared`
-        // is the durable flag map, profileNoteShared[profileId][topicId] =
-        // true (shared) / false (private). It is a plain object so it
-        // survives JSON persistence (local save / import / clone), unlike
-        // a property on the note array itself. The array's `.shared`
-        // property is a legacy mirror; the durable flag is authoritative.
+        // is the durable sharing map. Privacy fix (2026-12-11): sharing
+        // belongs to each exact note STRING, not to the whole topic —
+        // profileNoteShared[profileId][topicId] is the array of that
+        // topic's shared strings. A topic can therefore hold a shared
+        // string and a private string at once: confirming an annotation
+        // without Share keeps that string private no matter what else is
+        // on the topic, and confirming with Share shares only that
+        // string. Legacy values still read correctly: true means every
+        // string that existed under the old topic-level flag was shared,
+        // false / missing means none was. The first write through these
+        // helpers normalizes a legacy value into the explicit string
+        // list BEFORE any new string lands, so a new private string can
+        // never inherit a legacy topic flag. Export keeps the compact
+        // legacy spelling when it is exact (true = all shared, false =
+        // none shared) and writes the string array only for a mixed
+        // topic; import accepts all three. It is a plain object/array
+        // so it survives JSON persistence (local save / import / clone),
+        // unlike a property on the note array itself. The array's
+        // `.shared` property is a legacy mirror (true only when every
+        // string is shared); the durable map is authoritative.
         // Owner ruling 2026-12-03: sharing requires affirmative permission.
         // A missing flag is not permission; local saves still keep notes.
-        function sxIsNoteShared(pid, tid) {
-            const per = sxNoteShared && sxNoteShared[pid];
-            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return false;
-            return per[tid] === true;
+        function sxNoteStrings(pid, tid) {
+            const v = tt && tt[pid] && tt[pid][tid];
+            if (Array.isArray(v)) return v.filter(x => typeof x === "string");
+            if (typeof v === "string") return v ? [ v ] : [];
+            if (v && typeof v === "object" && typeof v.text === "string" && v.text) return [ v.text ];
+            return [];
         }
-        function sxSetNoteShared(pid, tid, shared) {
-            if (!pid || !tid) return;
-            if (shared === undefined || shared === null) {
-                // Note deleted: drop the flag so a future note on this
-                // topic starts clean (private by default for new notes).
-                sxNoteShared[pid] && delete sxNoteShared[pid][tid];
-                return;
+        function sxSharedNoteStrings(pid, tid) {
+            const strings = sxNoteStrings(pid, tid);
+            const per = sxNoteShared && sxNoteShared[pid];
+            if (!per || !Object.prototype.hasOwnProperty.call(per, tid)) return [];
+            const raw = per[tid];
+            if (raw === true) return strings.slice();
+            if (Array.isArray(raw)) return strings.filter(x => raw.indexOf(x) >= 0);
+            return [];
+        }
+        function sxPrivateNoteStrings(pid, tid) {
+            const shared = sxSharedNoteStrings(pid, tid);
+            return sxNoteStrings(pid, tid).filter(x => shared.indexOf(x) < 0);
+        }
+        // The export spelling of a topic's sharing: true when every
+        // string is shared, false when none is, else the shared-string
+        // array itself (mixed topic).
+        function sxNoteSharedState(pid, tid) {
+            const strings = sxNoteStrings(pid, tid);
+            const shared = sxSharedNoteStrings(pid, tid);
+            if (!shared.length) return false;
+            if (shared.length === strings.length) return true;
+            return shared.slice();
+        }
+        // With a text argument: is that exact string shared? Without:
+        // are ALL of the topic's strings shared (the whole-topic editor
+        // checkbox meaning — a mixed topic reads unchecked, fail-closed,
+        // so saving the combined editor text never exposes the private
+        // strings by default)?
+        function sxIsNoteShared(pid, tid, text) {
+            if (text !== undefined) {
+                const t = String(text == null ? "" : text).trim();
+                return !!t && sxSharedNoteStrings(pid, tid).indexOf(t) >= 0;
             }
-            sxNoteShared[pid] || (sxNoteShared[pid] = {});
-            sxNoteShared[pid][tid] = shared === true;
-            // Mirror onto the note array for Gap 1's reader.
+            const strings = sxNoteStrings(pid, tid);
+            return strings.length > 0 && sxSharedNoteStrings(pid, tid).length === strings.length;
+        }
+        function sxMirrorNoteShared(pid, tid) {
             const arr = tt && tt[pid] && tt[pid][tid];
-            if (Array.isArray(arr)) arr.shared = sxNoteShared[pid][tid];
+            if (Array.isArray(arr)) arr.shared = sxIsNoteShared(pid, tid);
+        }
+        function sxWriteNoteSharedList(pid, tid, list) {
+            sxNoteShared[pid] || (sxNoteShared[pid] = {});
+            const strings = sxNoteStrings(pid, tid);
+            const clean = [];
+            (list || []).forEach(x => {
+                if (typeof x === "string" && strings.indexOf(x) >= 0 && clean.indexOf(x) < 0) clean.push(x);
+            });
+            sxNoteShared[pid][tid] = clean;
+            sxMirrorNoteShared(pid, tid);
+            return clean;
+        }
+        // shared === undefined/null: drop the topic's sharing record
+        // (note deleted; a future note starts private). With a text
+        // argument, set that one string's status only — an absent
+        // string is never pre-shared. Without text, the explicit
+        // whole-topic editor toggle: share or unshare every string
+        // currently on the topic.
+        function sxSetNoteShared(pid, tid, shared, text) {
+            if (!pid || !tid) return false;
+            if (shared === undefined || shared === null) {
+                sxNoteShared[pid] && delete sxNoteShared[pid][tid];
+                sxMirrorNoteShared(pid, tid);
+                return true;
+            }
+            if (text !== undefined) {
+                const t = String(text == null ? "" : text).trim();
+                const list = sxSharedNoteStrings(pid, tid);
+                if (shared === true) {
+                    if (sxNoteStrings(pid, tid).indexOf(t) < 0) {
+                        // Normalize a legacy flag, but never pre-share a
+                        // string that is not on the topic yet.
+                        sxWriteNoteSharedList(pid, tid, list);
+                        return false;
+                    }
+                    if (list.indexOf(t) < 0) list.push(t);
+                } else {
+                    const at = list.indexOf(t);
+                    if (at >= 0) list.splice(at, 1);
+                }
+                sxWriteNoteSharedList(pid, tid, list);
+                return true;
+            }
+            sxWriteNoteSharedList(pid, tid, shared === true ? sxNoteStrings(pid, tid) : []);
+            return true;
+        }
+        // Append one note string and apply ITS sharing choice in the
+        // same operation, so there is no interval where the new string
+        // sits under a legacy topic flag. An exact duplicate is not
+        // duplicated; the Share choice still applies to that string
+        // (unchecked makes it private, checked shares only it). A new
+        // string that cannot land (16-per-topic cap) changes nothing
+        // and returns false — it never reports success for a note that
+        // was silently truncated away.
+        function sxAppendNoteWithSharing(pid, tid, text, shared) {
+            if (!pid || !tid || !vt[pid]) return false;
+            const t = String(text == null ? "" : text).trim();
+            if (!t || t.length > 255) return false;
+            tt[pid] || (tt[pid] = {});
+            let arr = tt[pid][tid];
+            if (!Array.isArray(arr)) arr = tt[pid][tid] = sxNoteStrings(pid, tid);
+            const beforeShared = sxSharedNoteStrings(pid, tid);
+            const exists = arr.indexOf(t) >= 0;
+            if (!exists && arr.length >= 16) {
+                sxWriteNoteSharedList(pid, tid, beforeShared);
+                return false;
+            }
+            let changed = false;
+            if (!exists) { arr.push(t); changed = true; }
+            const list = beforeShared.slice();
+            if (shared === true) {
+                if (list.indexOf(t) < 0) { list.push(t); changed = true; }
+            } else {
+                const at = list.indexOf(t);
+                if (at >= 0) { list.splice(at, 1); changed = true; }
+            }
+            const per = sxNoteShared && sxNoteShared[pid];
+            const wasExplicitList = !!(per && Array.isArray(per[tid]));
+            sxWriteNoteSharedList(pid, tid, list);
+            if (changed || !wasExplicitList) sxTouchProfile(pid);
+            return true;
         }
 
         // Reason weights (Steward voice-driven weighting, 2026-12-07):
@@ -288,23 +412,12 @@
             // (owner ruling 2026-12-11): overlength text is rejected
             // (false), never silently truncated. Existing longer notes
             // are never touched by this call — no destructive migration.
+            // The fourth argument is THIS string's sharing choice
+            // (default private), applied atomically with the append so
+            // the string never inherits another string's status.
             // Returns true when the note is stored (or already there),
             // false when it cannot be stored.
-            appendNote: (profileId, topicId, text) => {
-                if (!profileId || !topicId) return false;
-                var t = String(text == null ? "" : text).trim();
-                if (!t || t.length > 255) return false;
-                if (!vt[profileId]) return false;
-                tt[profileId] || (tt[profileId] = {});
-                var arr = tt[profileId][topicId];
-                if (!Array.isArray(arr)) arr = tt[profileId][topicId] = [];
-                if (arr.indexOf(t) < 0) {
-                    arr.push(t);
-                    if (arr.length > 16) arr.length = 16;
-                    sxTouchProfile(profileId);
-                }
-                return true;
-            },
+            appendNote: (profileId, topicId, text, shared) => sxAppendNoteWithSharing(profileId, topicId, text, shared === true),
             raw: {
                 ratings: vt,
                 names: wt,
@@ -327,6 +440,9 @@
         // accessor — without it, a privacy check reads undefined.
         window.SX.sxIsNoteShared = sxIsNoteShared;
         window.SX.sxSetNoteShared = sxSetNoteShared;
+        window.SX.sxSharedNoteStrings = sxSharedNoteStrings;
+        window.SX.sxPrivateNoteStrings = sxPrivateNoteStrings;
+        window.SX.sxNoteSharedState = sxNoteSharedState;
         function sxDirtyProfileId() {
             return Mt && yt[Mt] ? Mt : Object.keys(yt).find(e => vt[e] && yt[e]) || null;
         }

@@ -401,7 +401,7 @@
                 const share = document.createElement("input");
                 share.type = "checkbox";
                 share.setAttribute("data-sx-ondeck-annotation-share", scopeKey);
-                share.title = "Share this topic's notes with the group (off means private)";
+                share.title = "Share only this note with the group (off means this note stays private; other notes on the topic keep their own status)";
                 shareWrap.appendChild(share);
                 shareWrap.appendChild(document.createTextNode("Share note"));
                 box.appendChild(shareWrap);
@@ -418,10 +418,13 @@
                     if (!value) { confirm.textContent = "Write something first"; return; }
                     const stored = storedText(entry.scope, entry.target, value);
                     if (stored.length > 255) { confirm.textContent = "Too long — 255 characters max"; return; }
-                    if (typeof SX.sxWritePendingAnnotation !== "function" || !SX.sxWritePendingAnnotation(profileId, topicId, stored)) { confirm.textContent = "Could not record — try again"; return; }
-                    if (share.checked && typeof sxSetNoteShared === "function") {
-                        try { sxSetNoteShared(profileId, topicId, true); } catch (e) {}
-                    }
+                    // The Share choice travels WITH the write and
+                    // applies to this exact string only (privacy fix
+                    // 2026-12-11): unchecked stays private even when
+                    // another string on the topic is shared, and
+                    // checked shares only this string, never the
+                    // topic's other strings.
+                    if (typeof SX.sxWritePendingAnnotation !== "function" || !SX.sxWritePendingAnnotation(profileId, topicId, stored, share.checked)) { confirm.textContent = "Could not record — try again"; return; }
                     if (typeof SX.sxMapTalkClearPendingAnnotation === "function") SX.sxMapTalkClearPendingAnnotation(profileId, scopeKey);
                     confirm.disabled = true;
                     confirm.textContent = "Recorded";
@@ -516,13 +519,12 @@
             if (!profileId || !vt[profileId] || !rec || !topicLabelById[topicId]) return !1;
             const value = rec.value, clone = v => v && "object" == typeof v ? JSON.parse(JSON.stringify(v)) : v;
             if ("ratings" === rec.section) vt[profileId][topicId] = clone(value); else if ("alreadyTried" === rec.section) (et[profileId] || (et[profileId] = {}))[topicId] = !0; else if ("annotations" === rec.section) (Qe[profileId] || (Qe[profileId] = {}))[topicId] = value; else if ("fantasyOnly" === rec.section) (Je[profileId] || (Je[profileId] = {}))[topicId] = value; else if ("ratingSources" === rec.section) Object.entries(clone(value) || {}).forEach(([flank, src]) => sxSetFlankSource(profileId, topicId, flank, src)); else if ("notes" === rec.section) {
-                // Gap 2 (2026-11-30): the JSON clone drops the array's
-                // `.shared` mirror, so re-attach it via sxIsNoteShared
-                // (the flag map is authoritative, untouched by the
-                // clone; no flag means shared by default, 2026-12-02).
+                // A parked note record carries no sharing state, so
+                // placement fails closed: the placed strings start
+                // private and never inherit whatever sharing the
+                // target topic already had (privacy fix 2026-12-11).
                 (tt[profileId] || (tt[profileId] = {}))[topicId] = clone(value);
-                const _arr = tt[profileId][topicId];
-                if (Array.isArray(_arr)) _arr.shared = sxIsNoteShared(profileId, topicId);
+                if (typeof sxSetNoteShared === "function") sxSetNoteShared(profileId, topicId, false);
             } else if ("importAttention" === rec.section) (cn[profileId] || (cn[profileId] = new Set)).add(topicId); else return !1;
             const store = droppedKeyRecords[profileId] || [];
             return droppedKeyRecords[profileId] = store.filter(e => e !== rec), sxTouchProfile(profileId), !0;

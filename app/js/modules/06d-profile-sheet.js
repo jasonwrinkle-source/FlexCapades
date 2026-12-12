@@ -708,7 +708,22 @@
                 if (a(e.ratings, n), a(e.ratingSources, (e, t) => void 0 === t ? e : Object.assign({}, e, t)), 
                 a(e.annotations), a(e.fantasyOnly), a(e.alreadyTried), e.notes && "object" == typeof e.notes && Object.prototype.hasOwnProperty.call(e.notes, t)) {
                     const n = Array.isArray(e.notes[t]) ? e.notes[t] : [], a = Array.isArray(e.notes[i]) ? e.notes[i] : [];
+                    // Per-string sharing merges with the notes
+                    // (privacy fix 2026-12-11): each side contributes
+                    // exactly its own shared strings (true = all of
+                    // that side's, array = those strings, else none),
+                    // so a private string under the slug key never
+                    // inherits the canonical key's sharing.
+                    const sharedOf = (key, strings) => {
+                        const flag = e.noteShared && Object.prototype.hasOwnProperty.call(e.noteShared, key) ? e.noteShared[key] : false;
+                        return flag === true ? strings.slice() : Array.isArray(flag) ? strings.filter(s => flag.includes(s)) : [];
+                    };
+                    const shared = [ ...new Set([ ...sharedOf(i, a), ...sharedOf(t, n) ]) ];
                     e.notes[i] = [ ...new Set([ ...a, ...n ]) ], delete e.notes[t];
+                    if (e.noteShared && "object" == typeof e.noteShared) {
+                        e.noteShared[i] = !shared.length ? false : shared.length === e.notes[i].length ? true : shared;
+                        delete e.noteShared[t];
+                    }
                 }
                 e.importAttention && "object" == typeof e.importAttention && [ "nodes", "newest" ].forEach(n => {
                     Array.isArray(e.importAttention[n]) && (e.importAttention[n] = [ ...new Set(e.importAttention[n].map(e => e === t ? i : e)) ]);

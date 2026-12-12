@@ -622,39 +622,24 @@
         // a participant's own written reason for a topic, quoted
         // verbatim and attributed, alongside the archetype research.
         // Owner ruling 2026-12-03 supersedes the old shared-by-default
-        // behavior: an explicit sharing flag is required. Notes are stored as
-        // tt[profileId][topicId] = [text] (02j/03e1a), so the value
-        // is an array; a string or a {text, shared} object is also
-        // accepted. Returns "" when no cast profile has a readable
-        // note on the topic, so a topic with no note is byte-identical
-        // to today's output and nothing is invented.
+        // behavior: explicit sharing is required. Sharing is per note
+        // string (privacy fix 2026-12-11): the shared reader below
+        // quotes only the explicitly shared strings, and the private
+        // encounter reader returns only the private strings — a mixed
+        // topic contributes each string to exactly one of them, never
+        // both. Returns "" when no cast profile has a readable shared
+        // note on the topic, so a topic with no shared note is
+        // byte-identical to today's output and nothing is invented.
         function sxPrivateEncounterNotes(profileId, topicIds) {
-            const per = sxProfileNotes[profileId] || {};
-            return topicIds.flatMap(id => {
-                const v = per[id];
-                if (v == null) return [];
-                const flags = sxNoteShared[profileId] || {};
-                if (flags[id] === true || (!Object.prototype.hasOwnProperty.call(flags,id) && v.shared === true)) return [];
-                const text = Array.isArray(v) ? v.filter(x=>typeof x === "string").join(" ") : typeof v === "string" ? v : v.text;
-                return typeof text === "string" && text.trim() ? [{topicId:id, text:text.trim()}] : [];
+            return (topicIds || []).flatMap(id => {
+                const text = sxPrivateNoteStrings(profileId, id).join(" ").trim();
+                return text ? [{topicId:id, text}] : [];
             });
         }
         function sxPersonalNoteText(topicId, profileIds) {
-            const notes = (typeof sxProfileNotes !== "undefined" && sxProfileNotes) || null;
-            if (!notes || "object" !== typeof notes) return "";
             const parts = [];
             (profileIds || []).forEach(pid => {
-                const per = notes[pid];
-                if (!per || "object" !== typeof per) return;
-                const v = per[topicId];
-                if (null == v) return;
-                const flags = typeof sxNoteShared !== "undefined" && sxNoteShared[pid];
-                const shared = flags && Object.prototype.hasOwnProperty.call(flags, topicId) ? flags[topicId] === true : v.shared === true;
-                if (!shared) return;
-                let text = "";
-                if (Array.isArray(v)) text = v.filter(x => typeof x === "string").join(" ").trim();
-                else if ("string" === typeof v) text = v.trim();
-                else if ("object" === typeof v && "string" === typeof v.text) text = v.text.trim();
+                const text = sxSharedNoteStrings(pid, topicId).join(" ").trim();
                 if (!text) return;
                 const name = (typeof sxCastNameText === "function") ? sxCastNameText(pid) : "Participant";
                 parts.push(`[IN THEIR OWN WORDS — ${name}: "${text}"]`);
