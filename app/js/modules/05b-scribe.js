@@ -956,10 +956,24 @@
             }
             const allowedPromptIds = new Set([ ...promptMatchData.established.map(e => e.id), ...promptMatchData.curious.map(e => e.id) ]);
             const fantasyTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.fantasyOnly && allowedPromptIds.has(e.id)), triedTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.alreadyTried && (isStory || !e.fantasyOnly) && allowedPromptIds.has(e.id));
-            if (!(promptMatchData.established.length + promptMatchData.curious.length)) return e.byId("sceneAvailability").textContent = sxScribeIsDiscussion() ? "No strong or mild stances are recorded yet." : !isStory && fantasyTopics.length ? "Only fantasy-only topics are available. Add a real-world interest before creating a practical story guide." : "No favorites, positive interests, or curious ratings are available yet.",
-            e.byId("scenePromptText").value = "", scribePromptCache = "", scribePrivateScope = null,
-            (typeof window.SX.sxSyncPrivateIndabaButton === "function" && window.SX.sxSyncPrivateIndabaButton()),
-            void (e.byId("sceneBrief").hidden = !0);
+            if (!(promptMatchData.established.length + promptMatchData.curious.length)) {
+                // No recorded stances for this cast. A selected cast is
+                // still a personal talk (2026-12-11 fix): a profile with
+                // no ratings yet gets a prompt that elicits positions,
+                // not an empty field. The zero-profile (map talk) case
+                // never reaches here — it is routed to the map-talk
+                // builder above. Only the fantasy-only case keeps the
+                // old empty-prompt behavior: those topics are
+                // deliberately excluded from a practical guide.
+                if (!isStory && fantasyTopics.length) return e.byId("sceneAvailability").textContent = "Only fantasy-only topics are available. Add a real-world interest before creating a practical story guide.",
+                e.byId("scenePromptText").value = "", scribePromptCache = "", scribePrivateScope = null,
+                (typeof window.SX.sxSyncPrivateIndabaButton === "function" && window.SX.sxSyncPrivateIndabaButton()),
+                void (e.byId("sceneBrief").hidden = !0);
+                e.byId("sceneAvailability").textContent = sxScribeIsDiscussion() ? "No strong or mild stances are recorded yet." : "No favorites, positive interests, or curious ratings are available yet.";
+                // Fall through: compose with the empty match data. The
+                // composers render "None recorded." sections and the
+                // SCOPE line frames the talk as eliciting positions.
+            }
             scribePrivateScope = isSingle && isStory && sxScribeIsDiscussion() ? {profileId:castIds[0], topicIds:promptMatchData.established.concat(promptMatchData.curious).map(x=>x.id)} : null;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
             const establishedKindLabel = isSingle ? "favorite / interest" : "compatible interest", castSummary = castIds.map(e => `${sxCastNameText(e)} · ${sxGenderLabelsText(rt[e]) || "gender unspecified"} · ${sxOrientationLabelsText(ot[e]) || "orientation unspecified"}`).join(" + "), castNames = castIds.map(e => sxCastNameText(e) + sxCounterpointSuffix(e)), castNameList = castNames.length < 2 ? castNames[0] : 2 === castNames.length ? castNames.join(" and ") : `${castNames.slice(0, -1).join(", ")}, and ${castNames[castNames.length - 1]}`, targetInfo = sxScribeTargetInfo(scribeTarget), targetDisplayName = targetInfo.displayName;

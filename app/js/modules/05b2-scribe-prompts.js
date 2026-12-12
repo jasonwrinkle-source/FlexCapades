@@ -783,6 +783,12 @@
                 scribeCounterpoint && !single && ids.length===2 && !isMapTalk ? "Counterpoint: "+sxCastNameText(ids[1])+" is a selected alternative, not an opponent." : "",
                 window.SX.SX_INDABA_COPY.form,
                 window.SX.SX_INDABA_COPY.example,
+                // Zero selected topics means the cast has no recorded
+                // stances yet (2026-12-11 fix: a selected profile with no
+                // ratings still gets a personal prompt). Do not claim
+                // "0 selected topics" — frame the talk as eliciting
+                // positions the cast has not recorded yet.
+                0 === count ? "SCOPE: no recorded stances yet for this cast — explore the map's topics to draw out positions. Do not invent positions, and do not treat the absence of a recorded stance as a stance." :
                 "SCOPE: "+count+" selected topics; cover them all, do not add others or recompute the comparison. Mild stances are tentative. "+(f.budgeted ? "Other automatically ranked topics were omitted for depth. " : "")+(f.recommendLonger ? "Use more space rather than omit a selected topic. " : ""),
                 "HARD-EXCLUDED LIMITS: "+_+" Never reintroduce excluded material.",
                 "TARGET: approximately "+scribeLengthValue+" "+j+". "+(scribeDetailLevel==="concise"?"Be concise without dropping voices.":scribeDetailLevel==="detailed"?"Develop implications in depth.":"Give useful discoveries room.")+(scribeRigor===5?" Examine underlying assumptions and implications rigorously.":"")+" Stop naturally; do not pad.",
