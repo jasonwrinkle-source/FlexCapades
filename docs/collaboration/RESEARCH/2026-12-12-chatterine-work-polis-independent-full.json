@@ -1,0 +1,1823 @@
+{
+  "skin": "poliscapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "0cf0534ff61e1d123b5cb570e6e69a75249774770f254e6c0b624a285c87dd6a",
+    "topics": 111
+  },
+  "reviewedTopicCount": 111,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xpo0001",
+      "topic": "Economic Structure",
+      "decision": "no-add",
+      "note": "Public access to essentials, decentralized price information, and local commons stewardship already distinguish the three institutions. Mixed provision is not a separate reason for one of these poles.",
+      "baselineBlocks": {
+        "the-state-command-redistribution": 4,
+        "the-market-capital-price-discovery": 4,
+        "the-commons-civil-society-mutual-aid": 4
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0003",
+      "topic": "Theories of Distributive Justice Triad",
+      "decision": "no-add",
+      "note": "Need, earned contribution, and unchosen starting advantages already capture the leads examined. Procedural fairness alone does not establish a preferred distribution rule.",
+      "baselineBlocks": {
+        "need-marxian-welfare": 4,
+        "merit-contribution-productivist": 4,
+        "strict-equality-egalitarian": 4
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0006",
+      "topic": "Macroeconomic Policy",
+      "decision": "add",
+      "note": "Automatic fiscal stabilizers introduce the timing advantage of responding without a fresh vote, distinct from the existing general demand and multiplier claims.",
+      "baselineBlocks": {
+        "modern-monetary-theory-mmt": 5,
+        "keynesian-counter-cyclical-intervention": 4,
+        "sound-money-monetarism": 4,
+        "fiscal-austerity-balanced-budget": 4
+      },
+      "category": "The Economy",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0007",
+      "topic": "Civic Resource Allocation Pentad",
+      "decision": "no-add",
+      "note": "The blocks already address preconditions, shared infrastructure, long-horizon innovation, deterrence, and irreversible ecosystem loss. Budget evaluation criteria that apply to every sector do not establish a priority.",
+      "baselineBlocks": {
+        "healthcare-social-welfare": 4,
+        "infrastructure-clean-energy": 4,
+        "education-science-frontier-rd": 5,
+        "defense-border-security-resilience": 4,
+        "ecology-climate-biodiversity": 4
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0008",
+      "topic": "Who owns what",
+      "decision": "no-add",
+      "note": "Community land-trust resale affordability is assigned to housing policy. It is not a generic argument for all common-pool resource ownership and should not be duplicated across both topics.",
+      "baselineBlocks": {
+        "private-absolute-allodial-capitalist": 4,
+        "state-owned-nationalized-public": 4,
+        "common-pool-resource-ostromian-commons": 4,
+        "usufruct-possession-by-use": 4,
+        "open-access-copyleft-digital-commons": 4
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0015",
+      "topic": "Income tax rates",
+      "decision": "no-add",
+      "note": "Simplicity, work incentives, public benefits and ability to pay are already represented. Tax-base reform by itself does not distinguish marginal rate preferences.",
+      "baselineBlocks": {
+        "higher-taxes-on-the-wealthy": 4,
+        "moderate-flatter-rates": 4,
+        "lower-taxes-across-the-board": 4
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0016",
+      "topic": "Corporate Taxes",
+      "decision": "no-add",
+      "note": "International mobility, loopholes, public costs, incidence and double taxation are already present. A global minimum tax also changes the cross-border tax regime, so it is not a clean inference about the preferred domestic headline rate.",
+      "baselineBlocks": {
+        "close-loopholes-tax-more": 4,
+        "competitive-rate-fewer-loopholes": 4,
+        "cut-corporate-taxes": 4
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0017",
+      "topic": "Federal Spending",
+      "decision": "no-add",
+      "note": "Existing reasons cover long-run costs, borrowing discipline and public investment returns. Automatic recession response is recorded under macroeconomic policy rather than duplicated here.",
+      "baselineBlocks": {
+        "invest-generously": 5,
+        "spend-but-bend-the-curve": 4,
+        "cut-spending-to-balance": 4
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0018",
+      "topic": "National debt",
+      "decision": "no-add",
+      "note": "Interest-growth dynamics, tax-versus-cut choices and intergenerational burdens are already covered. Maturity and refinancing strategy can fit either pole.",
+      "baselineBlocks": {
+        "manage-through-growth-fair-tax": 5,
+        "balance-by-cutting-spending": 4
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0019",
+      "topic": "Wealth Distribution",
+      "decision": "no-add",
+      "note": "Political power, persistence across generations and minimum living standards are present. A wealth-transfer instrument is not an additional motive for one of these poles.",
+      "baselineBlocks": {
+        "reduce-inequality": 5,
+        "ease-inequality-at-the-margins": 4,
+        "market-outcome": 5
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0098",
+      "topic": "The income tax",
+      "decision": "no-add",
+      "note": "Tax fairness, savings incentives, compliance and privacy are present. A hybrid carbon or land tax is an instrument choice that does not resolve whether to keep income taxation.",
+      "baselineBlocks": {
+        "keep-raise-rates-on-wealthy": 4,
+        "keep-replace-flat-or-consumption-tax": 4,
+        "abolish-it-entirely": 6
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0020",
+      "topic": "Trade Policy",
+      "decision": "no-add",
+      "note": "Consumer prices, labor and environmental standards, strategic resilience and bargaining are present. A particular tariff target adds a case rather than a distinct motive.",
+      "baselineBlocks": {
+        "free-trade": 5,
+        "fair-trade": 4,
+        "protective-tariffs": 4
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0021",
+      "topic": "Manufacturing",
+      "decision": "no-add",
+      "note": "Security, bottlenecks, subsidy capture and global specialization are distinct existing reasons. Manufacturing supports with worker-training conditions can accompany several poles.",
+      "baselineBlocks": {
+        "industrial-policy-reshoring": 4,
+        "targeted-support": 5,
+        "leave-it-to-the-market": 6
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0022",
+      "topic": "Economic rivalry",
+      "decision": "no-add",
+      "note": "Managed guardrails, severing strategic supply exposure and financing a rival are already represented. A specific export-control transaction does not add a stance motive.",
+      "baselineBlocks": {
+        "managed-competition": 4,
+        "selective-decoupling": 4,
+        "economic-decoupling": 4
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0023",
+      "topic": "Monetary Policy",
+      "decision": "no-add",
+      "note": "Election insulation, accountability and different monetary issuers are covered. Publishing decisions or minutes can be supported under either of the first two poles.",
+      "baselineBlocks": {
+        "independent-central-bank": 4,
+        "constrain-the-fed": 5,
+        "abolish-the-fed": 4
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0024",
+      "topic": "Digital Currency",
+      "decision": "add",
+      "note": "A public offline-payment option addresses outages, a different use case from cheaper or quicker electronic transactions.",
+      "baselineBlocks": {
+        "private-crypto": 4,
+        "government-coin": 4
+      },
+      "category": "The Economy",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0025",
+      "topic": "Inflation",
+      "decision": "no-add",
+      "note": "Cost exposure, currency defense, price-signal effects and shortages are covered. A particular household rebate is an example of targeted relief already in the active-policy pole.",
+      "baselineBlocks": {
+        "act-to-bring-prices-down": 5,
+        "guard-the-currency-hands-off-prices": 4,
+        "leave-prices-to-the-market": 5
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0102",
+      "topic": "The monetary standard",
+      "decision": "no-add",
+      "note": "Flexible response during crises, commodity discipline and private issuer competition are present. Historical examples do not independently supply a new reason without additional analysis.",
+      "baselineBlocks": {
+        "fiat-money-central-bank": 4,
+        "gold-or-commodity-standard": 6,
+        "free-banking-competing-currencies": 5
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0013",
+      "topic": "Minimum wage",
+      "decision": "no-add",
+      "note": "Purchasing power, regional variation, exploitation prevention and hiring barriers are represented. Wage indexation is a design question compatible with more than one rate level.",
+      "baselineBlocks": {
+        "higher-federal-floor": 5,
+        "a-modest-federal-floor": 4,
+        "no-federal-floor": 5
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0014",
+      "topic": "Labor Rights",
+      "decision": "add",
+      "note": "Procedural accompaniment in potential discipline is distinct from pay, workplace safety and the choice whether to join.",
+      "baselineBlocks": {
+        "strong-labor-protections": 4,
+        "basic-protections-voluntary-association": 4,
+        "voluntary-association-only": 4
+      },
+      "category": "The Economy",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0026",
+      "topic": "Social Security",
+      "decision": "add",
+      "note": "Caregiving earnings credits address benefit adequacy after unpaid work, distinct from generic expansion or solvency.",
+      "baselineBlocks": {
+        "protect-and-expand": 7,
+        "preserve-with-reforms": 6,
+        "phase-it-out": 5
+      },
+      "category": "The Economy",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0027",
+      "topic": "Welfare",
+      "decision": "no-add",
+      "note": "Insurance, conditional help and community ties already distinguish the choices. Income volatility informs all three approaches and does not itself define the desired federal role.",
+      "baselineBlocks": {
+        "strong-safety-net": 5,
+        "a-limited-safety-net": 4,
+        "no-federal-welfare": 5
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0028",
+      "topic": "Housing affordability",
+      "decision": "add",
+      "note": "Preserving affordability for repeat buyers adds a durable-subsidy rationale distinct from initial affordability or eviction prevention.",
+      "baselineBlocks": {
+        "build-and-subsidize-more": 4,
+        "deregulate-build-yimby": 4,
+        "leave-it-to-the-market": 4
+      },
+      "category": "The Economy",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0100",
+      "topic": "Universal basic income",
+      "decision": "no-add",
+      "note": "Stigma, benefit cliffs, automation, cost and work incentives are already present. A specific cash-payment pilot is evidence about operation and does not on its own settle universality.",
+      "baselineBlocks": {
+        "universal-payment-every-adult": 6,
+        "targeted-guaranteed-income": 4,
+        "no-guaranteed-income": 5
+      },
+      "category": "The Economy",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0029",
+      "topic": "Health insurance system",
+      "decision": "no-add",
+      "note": "No add. Temporary protection after a provider leaves a network is distinct from job lock but can exist under private financing. It does not distinguish either existing pole without assumptions about network design.",
+      "baselineBlocks": {
+        "private-financing": 2,
+        "guaranteed-coverage": 3
+      },
+      "category": "Health & Care",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0030",
+      "topic": "Prescription drug prices",
+      "decision": "no-add",
+      "note": "No add. Selection by high spending and lack of a competitor provides an implementation example, but the underlying argument for selective negotiation of monopoly outliers is covered.",
+      "baselineBlocks": {
+        "negotiate-and-cap-prices": 4,
+        "negotiate-the-worst-excesses": 3,
+        "leave-prices-to-the-market": 3
+      },
+      "category": "Health & Care",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0031",
+      "topic": "Medicare",
+      "decision": "no-add",
+      "note": "No add. Some private Medicare Advantage plans offer benefits Original Medicare omits, but a publicly financed option does not directly support replacing Medicare with private financing. The existing market pole also covers plan choice.",
+      "baselineBlocks": {
+        "protect-and-expand": 2,
+        "replace-with-universal": 3,
+        "leave-to-the-market": 3
+      },
+      "category": "Health & Care",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0035",
+      "topic": "Vaccines",
+      "decision": "no-add",
+      "note": "No add. Medical exemptions, protection of others and coercion concerns already cover the leads considered here.",
+      "baselineBlocks": {
+        "mandates-legitimate": 3,
+        "mandates-with-exemptions": 3,
+        "mandates-violate-autonomy": 3
+      },
+      "category": "Health & Care",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0032",
+      "topic": "Behavioral Health",
+      "decision": "add",
+      "note": "Add. The existing crisis-care investment claim is about outcomes at population level. A health-first mobile response adds a concrete reason about what help a person or family can summon during a crisis.",
+      "baselineBlocks": {
+        "treatment-and-investment": 3,
+        "enforcement-and-interdiction": 3
+      },
+      "category": "Health & Care",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0033",
+      "topic": "Child care",
+      "decision": "add",
+      "note": "Add. Provider diversity and family values are already present. Support for an eligible relative who can cover irregular or weekend shifts supplies a separate operational fit motive.",
+      "baselineBlocks": {
+        "guaranteed-affordable-care": 4,
+        "subsidize-don-t-guarantee": 3,
+        "families-pay-themselves": 3
+      },
+      "category": "Health & Care",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0034",
+      "topic": "Paid Leave",
+      "decision": "add",
+      "note": "Add. A public paid-leave program can let self-employed workers buy into coverage, adding an access reason beyond income replacement and generic pooling.",
+      "baselineBlocks": {
+        "national-paid-leave-program": 3,
+        "incentivize-employer-leave": 3,
+        "leave-it-to-employers": 3
+      },
+      "category": "Health & Care",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0036",
+      "decision": "no-add",
+      "note": "Timing, path dependence, cost and adaptation already distinguish the poles.",
+      "category": "Climate, Energy & Environment",
+      "topic": "Climate Change",
+      "baselineBlocks": {
+        "urgent-action": 5,
+        "gradual-market-led-action": 3,
+        "no-government-action": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xpo0037",
+      "decision": "add",
+      "note": "Contingent production policy can explicitly address end-of-life liabilities independently of bridge reliability.",
+      "category": "Climate, Energy & Environment",
+      "topic": "Fossil fuels",
+      "baselineBlocks": {
+        "drill-and-expand": 4,
+        "all-of-the-above-in-transition": 2,
+        "phase-out": 3
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xpo0038",
+      "decision": "no-add",
+      "note": "Firm generation, cost, construction risk and waste cover the reviewed leads. Firmness examples do not add a different reason.",
+      "category": "Climate, Energy & Environment",
+      "topic": "Nuclear power",
+      "baselineBlocks": {
+        "keep-and-expand": 4,
+        "keep-the-fleet-build-selectively": 3,
+        "phase-it-out": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xpo0039",
+      "decision": "no-add",
+      "note": "The canonical arguments already cover public infrastructure, technological neutrality, learning, and subsidy capture.",
+      "category": "Climate, Energy & Environment",
+      "topic": "Renewable energy",
+      "baselineBlocks": {
+        "massive-public-investment": 3,
+        "incentives-not-mandates": 3,
+        "let-the-market-decide": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xpo0040",
+      "decision": "add",
+      "note": "Bidirectional use introduces a public fleet benefit distinct from emissions and consumer choice.",
+      "category": "Climate, Energy & Environment",
+      "topic": "Electric vehicles",
+      "baselineBlocks": {
+        "incentivize-and-mandate-evs": 3,
+        "incentives-no-mandates": 3,
+        "cancel-ev-mandates": 3
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xpo0097",
+      "decision": "no-add",
+      "note": "Technology-enabled abundance, decoupling, austerity and sufficiency cover this pass’s leads.",
+      "category": "Climate, Energy & Environment",
+      "topic": "Growth vs. Limits",
+      "baselineBlocks": {
+        "abundance-acceleration": 3,
+        "green-decoupling": 3,
+        "post-growth-sufficiency": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xpo0041",
+      "decision": "add",
+      "note": "Evaluating the combined burden of individually permitted sources adds a distinct mechanism.",
+      "category": "Climate, Energy & Environment",
+      "topic": "Environmental Justice",
+      "baselineBlocks": {
+        "strict-rules-polluter-pays": 3,
+        "rules-with-property-remedies": 3,
+        "property-rights-courts-only": 3
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xpo0042",
+      "decision": "add",
+      "note": "The case for sharing authority includes a legal relationship grounded in reserved rights, beyond incorporating local knowledge.",
+      "category": "Climate, Energy & Environment",
+      "topic": "Land stewardship",
+      "baselineBlocks": {
+        "federal-conservation": 3,
+        "shared-stewardship": 3,
+        "return-to-states-private": 3
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xpo0043",
+      "decision": "no-add",
+      "note": "Catastrophic insurance, farm viability, ecological incentives and subsidy distortions are already represented.",
+      "category": "Climate, Energy & Environment",
+      "topic": "Agriculture",
+      "baselineBlocks": {
+        "support-farmers-reform": 4,
+        "a-safety-net-market-led": 3,
+        "leave-it-to-the-market": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xpo0044",
+      "topic": "Border Enforcement",
+      "decision": "no-add",
+      "note": "Port inspection, difficult terrain, deterrence, legal pathways, and sovereignty were reviewed. Vehicle scanners offer a concrete example of the existing technology case.",
+      "baselineBlocks": {
+        "wall-and-hard-enforcement": 4,
+        "technology-agents-pathways": 3
+      },
+      "category": "Immigration & Borders",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0045",
+      "topic": "Deportation",
+      "decision": "no-add",
+      "note": "Reviewed severity and recency priorities, legal regularity, procedural safeguards, and erroneous removal. The additional access-to-hearing lead was reserved for the more specific asylum-interview context.",
+      "baselineBlocks": {
+        "mass-deportation": 4,
+        "prioritized-removal": 3,
+        "removal-after-fair-process": 3
+      },
+      "category": "Immigration & Borders",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0050",
+      "topic": "Sanctuary cities",
+      "decision": "no-add",
+      "note": "Existing reasons cover local discretion, trust and witness cooperation, serious-offense coordination, and funding conditions. Different witness examples illustrate the same trust mechanism.",
+      "baselineBlocks": {
+        "let-cities-decide": 4,
+        "cooperate-on-serious-crimes": 2,
+        "cut-federal-funding": 3
+      },
+      "category": "Immigration & Borders",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0046",
+      "topic": "Legal Immigration",
+      "decision": "add",
+      "note": "Added reducing long separations for close relatives as a family-based motive beyond labor demand, demographics, contribution or reducing unauthorized entry.",
+      "baselineBlocks": {
+        "expand-admissions": 3,
+        "merit-selection": 3
+      },
+      "category": "Immigration & Borders",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0047",
+      "topic": "Safe haven",
+      "decision": "add",
+      "note": "Added accurate interpretation as an input to an accurate decision. The existing reasons cover humane duty, broad cost, public consent, screening and deterrence, without the interpreter mechanism.",
+      "baselineBlocks": {
+        "fair-humane-process": 3,
+        "orderly-screened-asylum": 3,
+        "strict-vetting-deterrence": 3
+      },
+      "category": "Immigration & Borders",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0048",
+      "topic": "Immigration legalization",
+      "decision": "no-add",
+      "note": "Representation, participation, exploitation and work rights, queue fairness, and enforcement credibility already cover the reviewed leads.",
+      "baselineBlocks": {
+        "path-to-citizenship": 3,
+        "legal-status-without-citizenship": 2,
+        "enforcement-only-no-amnesty": 3
+      },
+      "category": "Immigration & Borders",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0049",
+      "topic": "Birthright citizenship",
+      "decision": "no-add",
+      "note": "Bright-line administration, equality at birth, integration, perceived inducements, and restrictions tied to parental status already cover the reviewed leads.",
+      "baselineBlocks": {
+        "keep-birthright-citizenship": 3,
+        "restrict-it-at-the-edges": 3,
+        "end-it": 3
+      },
+      "category": "Immigration & Borders",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0004",
+      "topic": "The Classic Political Compass Tetrad",
+      "decision": "no-add",
+      "note": "Existing reasons articulate four distinct approaches to concentrated power, coordination, security and participation. Another political example would illustrate an existing rationale.",
+      "baselineBlocks": {
+        "authoritarian-left-state-socialism": 4,
+        "authoritarian-right-traditionalist-fascist": 3,
+        "libertarian-right-anarcho-capitalism-minarchism": 4,
+        "libertarian-left-democratic-confederalism-anarcho-syndicalism": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0005",
+      "topic": "Decision Ecology",
+      "decision": "add",
+      "note": "Citizen recommendations accompanied by a public explanation and implementation record provide a test of consequential participation beyond equal legitimacy or sorting citizens by lot.",
+      "baselineBlocks": {
+        "executive-mandate-decisive-sovereign": 3,
+        "technocratic-meritocracy-rule-by-expertise": 3,
+        "direct-deliberative-democracy-assembly": 4,
+        "consensus-federation-veto-unanimity": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0009",
+      "topic": "Macro Political Matrix Hexad",
+      "decision": "no-add",
+      "note": "Broad economic and political coordination grounds are already present for each regime. Proposed institutional details fit more specific topics and would not distinguish the hexad.",
+      "baselineBlocks": {
+        "free-market-capitalism": 3,
+        "technocratic-meritocracy": 2,
+        "authoritarian-order": 2,
+        "democratic-socialism": 3,
+        "communitarian-localism": 3,
+        "libertarian-voluntaryism": 2
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0011",
+      "topic": "Seven Theories of Political Legitimacy",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish sacred order, consent, equal votes, outputs, expertise, revolutionary sacrifice and voluntary association.",
+      "baselineBlocks": {
+        "divine-right-cosmic-order": 3,
+        "social-contract-hobbes-locke-rousseau": 2,
+        "democratic-majoritarianism": 3,
+        "institutional-functionalism-output-legitimacy": 2,
+        "technocratic-epistocracy": 3,
+        "revolutionary-vanguard": 3,
+        "anarchist-voluntaryism": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0106",
+      "topic": "The nature of the Union",
+      "decision": "no-add",
+      "note": "Existing reasons cover rights, authority to exit and peaceful negotiated separation. Any additional legal example would illustrate one of these.",
+      "baselineBlocks": {
+        "union-is-indissoluble": 4,
+        "states-leave-by-mutual-agreement": 3,
+        "states-secede-unilaterally": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0051",
+      "topic": "Voting Access",
+      "decision": "add",
+      "note": "A reasonable-impediment declaration provides a separate access mechanism from simply issuing IDs free of charge.",
+      "baselineBlocks": {
+        "expand-access-no-id": 3,
+        "easy-voting-with-id": 2,
+        "require-id-same-day-voting": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0052",
+      "topic": "Campaign finance",
+      "decision": "no-add",
+      "note": "Existing reasons already contrast donor influence, transparency without limits and freedom to spend on advocacy.",
+      "baselineBlocks": {
+        "limit-and-publicly-fund": 3,
+        "disclosure-without-caps": 2,
+        "unrestricted-private-financing": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0053",
+      "topic": "The Electoral College",
+      "decision": "no-add",
+      "note": "Swing-state bias, legitimacy, practical routes for reform, federalism and recount management are already represented. A different recount example would repeat existing grounds.",
+      "baselineBlocks": {
+        "abolish-the-college": 4,
+        "reform-the-college": 3,
+        "keep-the-electoral-college": 5
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0111",
+      "topic": "Proportional representation",
+      "decision": "no-add",
+      "note": "The existing blocks cover manufactured majorities, minority representation, wasted votes, coalition-building and clear mandates. The control includes state-specific phrasing, so a broader example would require scope clarification.",
+      "baselineBlocks": {
+        "winner-take-all": 5,
+        "proportional-representation": 4
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0054",
+      "topic": "Voting Systems",
+      "decision": "no-add",
+      "note": "Spoilers, breadth of support, independent participation, familiarity and identifiable representatives are covered.",
+      "baselineBlocks": {
+        "reform-the-ballot": 5,
+        "modest-reforms": 4,
+        "keep-the-current-system": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0055",
+      "topic": "Redistricting",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish conflicts of interest, accountable authority, enforceable standards and state discretion.",
+      "baselineBlocks": {
+        "independent-fair-maps": 3,
+        "legislatures-with-fairness-rules": 2,
+        "leave-to-state-legislatures": 4
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0056",
+      "topic": "Political status",
+      "decision": "no-add",
+      "note": "Federal representation, preservation of a separate political community, self-determination and a clear threshold are already represented.",
+      "baselineBlocks": {
+        "statehood-self-determination": 3,
+        "free-association": 2,
+        "keep-current-status": 2
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0105",
+      "topic": "Choosing Senators",
+      "decision": "no-add",
+      "note": "Direct accountability, state influence within federal government and insulation or exposure to statehouse bargaining are already present.",
+      "baselineBlocks": {
+        "popular-election-of-senators": 2,
+        "state-legislatures-choose-senators": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0057",
+      "topic": "Supreme Court",
+      "decision": "no-add",
+      "note": "Historical size, strategic retirement, predictable appointment timing and threats to judicial independence are represented.",
+      "baselineBlocks": {
+        "change-the-size": 3,
+        "term-limits": 5,
+        "keep-the-court-as-is": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0058",
+      "topic": "Judicial appointments",
+      "decision": "no-add",
+      "note": "Rights protection, policy restraint and fidelity to text already cover the identified grounds.",
+      "baselineBlocks": {
+        "protect-rights-and-freedoms": 3,
+        "judicial-restraint": 3,
+        "apply-the-law-as-written": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0059",
+      "topic": "Levels of government",
+      "decision": "no-add",
+      "note": "Existing reasons address interstate rights, national floors plus experimentation, and local responsiveness.",
+      "baselineBlocks": {
+        "strong-federal-standards": 3,
+        "federal-floors-state-freedom": 3,
+        "powers-to-the-states": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0060",
+      "topic": "Government Size",
+      "decision": "no-add",
+      "note": "Large-scale problem solving, competent focus and objections to coercive scope distinguish the positions.",
+      "baselineBlocks": {
+        "active-federal-government": 3,
+        "lean-but-capable": 3,
+        "minimal-government": 2
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0061",
+      "topic": "Regulation",
+      "decision": "no-add",
+      "note": "Existing reasons cover individual inability to address systemic harms, cost and review, and compliance barriers that favor incumbents.",
+      "baselineBlocks": {
+        "regulate-to-protect": 3,
+        "smarter-regulation": 2,
+        "deregulate": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0094",
+      "topic": "Administrative State",
+      "decision": "no-add",
+      "note": "Independence from short-term politics, subject-matter expertise and institutional accountability to voters already distinguish the positions.",
+      "baselineBlocks": {
+        "expert-agency-autonomy": 3,
+        "elected-executive-control": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0107",
+      "topic": "Term limits for Congress",
+      "decision": "no-add",
+      "note": "Rotation, electoral freedom, permanent-staff influence and direct action against incumbency advantages are covered.",
+      "baselineBlocks": {
+        "necessary": 5,
+        "harmful": 3,
+        "unnecessary": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0062",
+      "topic": "Privacy",
+      "decision": "no-add",
+      "note": "Protection against secondary use, a judge's scrutiny and government prevention needs are already represented.",
+      "baselineBlocks": {
+        "strong-privacy-protections": 4,
+        "warrants-and-oversight": 3,
+        "security-first": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0063",
+      "topic": "Free Speech",
+      "decision": "no-add",
+      "note": "The proposed grounds of state misuse, legal precedent and public decency are directly covered by the existing reasons.",
+      "baselineBlocks": {
+        "no-government-censorship": 3,
+        "protect-speech-narrow-limits": 2,
+        "act-against-obscenity": 4
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0064",
+      "topic": "Artificial intelligence",
+      "decision": "add",
+      "note": "A right to learn how AI shaped an individual decision offers a concrete way for an affected person to question the decision, distinct from general calls for external oversight.",
+      "baselineBlocks": {
+        "regulate-ai": 4,
+        "light-touch-guardrails": 2,
+        "minimal-regulation": 4
+      },
+      "category": "Democracy & Government",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0095",
+      "topic": "Constitutional Design",
+      "decision": "no-add",
+      "note": "Stable rights under temporary majorities and fidelity to current popular mandates are already the explicit reasons.",
+      "baselineBlocks": {
+        "counter-majoritarian-checks": 3,
+        "direct-popular-mandate": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0099",
+      "topic": "Section 230 and platform liability",
+      "decision": "no-add",
+      "note": "Publisher-like control, transparent moderation and litigation pressure are already present. An additional transparency mechanism would illustrate the reform pole's existing motive.",
+      "baselineBlocks": {
+        "repeal-platforms-liable": 3,
+        "reform-condition-immunity": 2,
+        "keep-platforms-set-own-rules": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0109",
+      "topic": "Net neutrality",
+      "decision": "no-add",
+      "note": "Existing reasons cover discriminatory prioritization, investment risks, possible price controls and the case for existing alternatives.",
+      "baselineBlocks": {
+        "essential": 3,
+        "harmful": 3,
+        "unnecessary": 3
+      },
+      "category": "Democracy & Government",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0065",
+      "topic": "Abortion",
+      "decision": "no-add",
+      "note": "The existing poles already distinguish bodily autonomy, fetal status, viability, income and travel constraints, democratic compromise, and federalism. A generic affordability or autonomy reason would overlap.",
+      "baselineBlocks": {
+        "pro-choice": 4,
+        "legal-with-limits": 4,
+        "pro-life": 5,
+        "leave-it-to-the-states": 4
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0066",
+      "topic": "Reproductive Care",
+      "decision": "no-add",
+      "note": "Access regardless of insurer values, referral safeguards, reproductive autonomy, and objections to embryo destruction and public funding are represented. Another generic insurance example would repeat an existing reason.",
+      "baselineBlocks": {
+        "guaranteed-access": 5,
+        "protected-with-conscience-carve-outs": 3,
+        "restricted-or-unprotected": 3
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0069",
+      "topic": "Religious liberty",
+      "decision": "add",
+      "note": "Institutional access to worship space adds a distinct avenue for exercise. Existing reasons focus on personal conduct, equal accommodations and government endorsement or funding.",
+      "baselineBlocks": {
+        "freedom-to-worship-act": 3,
+        "accommodation-in-a-neutral-square": 3,
+        "strict-separation": 3
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0096",
+      "topic": "Neutrality vs. Common Good",
+      "decision": "no-add",
+      "note": "Pluralist legitimacy and unavoidable moral formation from both government and markets are covered. Additional examples of curriculum choices alone would illustrate the baseline.",
+      "baselineBlocks": {
+        "procedural-state-neutrality": 3,
+        "substantive-moral-formation": 3
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0110",
+      "topic": "Federal funding of abortion",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish de facto access from coerced subsidy and working compromise. The shifted-position pole intentionally records movement, rather than an independent funding position.",
+      "baselineBlocks": {
+        "allowed": 3,
+        "banned": 3,
+        "shifted": 2
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0067",
+      "topic": "Marriage & Family",
+      "decision": "no-add",
+      "note": "Equal legal status, the legal bundle and reliance on contracts are already represented. A list of incidents of marriage would illustrate the existing bundled-rights reason.",
+      "baselineBlocks": {
+        "marriage-equality": 3,
+        "government-out": 3
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0068",
+      "topic": "LGBTQ+ rights",
+      "decision": "no-add",
+      "note": "Current reasons cover enforceability, areas of case-specific controversy and competing rights. Another example of an employer or landlord denying access would overlap.",
+      "baselineBlocks": {
+        "full-equality-and-protection": 3,
+        "equal-treatment-limited-mandates": 2,
+        "restrictions": 2
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0076",
+      "topic": "Civil Rights",
+      "decision": "no-add",
+      "note": "Structural repair, need-based help, coalition effects and objections to official racial categories are covered. Generic affordability examples would not distinguish the poles.",
+      "baselineBlocks": {
+        "active-equity-programs": 3,
+        "equal-treatment-targeted-help": 2,
+        "equal-treatment-only": 3
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0077",
+      "topic": "Disability rights",
+      "decision": "add",
+      "note": "Living in a community with needed services rather than being segregated in an institution adds an independent concern beyond accessibility of places and support payments.",
+      "baselineBlocks": {
+        "disability-rights": 3
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0078",
+      "topic": "Women's equality",
+      "decision": "add",
+      "note": "Pregnancy accommodations add a concrete mechanism distinct from general guarantees of equality, pay, representation and protection from violence.",
+      "baselineBlocks": {
+        "womens-equality": 2
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0079",
+      "topic": "Tribal nations",
+      "decision": "add",
+      "note": "The general sovereignty and treaty reasons do not represent tribal court authority to address a gap in protection in certain cases involving non-Indians.",
+      "baselineBlocks": {
+        "tribal-nations": 3
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0101",
+      "topic": "Reparations for slavery",
+      "decision": "no-add",
+      "note": "The current poles cover a governmental debt, the transmission and study of harms, intergenerational responsibility and distributional objections. A general historical example would repeat those arguments.",
+      "baselineBlocks": {
+        "full-monetary-reparations": 3,
+        "commission-to-study-reparations": 3,
+        "no-reparations": 3
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0070",
+      "topic": "Guns",
+      "decision": "no-add",
+      "note": "The baseline represents lethality, suicide, safe storage, background checks, registration and rights objections. An additional general injury-prevention reason would overlap.",
+      "baselineBlocks": {
+        "strict-regulation": 4,
+        "background-checks-broadly-legal": 2,
+        "no-regulation-at-all": 3
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0071",
+      "topic": "Policing",
+      "decision": "no-add",
+      "note": "Clearance, staff retention, responsiveness, misconduct and legitimacy are covered. Giving another example of cameras or officer discipline would illustrate existing reasons.",
+      "baselineBlocks": {
+        "fund-and-protect-police": 3,
+        "reform-and-accountability": 3
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0072",
+      "topic": "Criminal Justice",
+      "decision": "add",
+      "note": "Effects of detention before a conviction are distinct from the current reasons about sentencing and prison, and supply a mechanism for arbitrary outcomes at the plea stage.",
+      "baselineBlocks": {
+        "reform-reduce-incarceration": 4,
+        "firm-and-fair": 3,
+        "tougher-enforcement-sentencing": 3
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0073",
+      "topic": "Death penalty",
+      "decision": "no-add",
+      "note": "Existing reasons cover irreversible error, uneven application, proportionality and retribution. Another generic argument about criminal-deterrence evidence would not establish a distinct candidate in these poles.",
+      "baselineBlocks": {
+        "abolish-it": 3,
+        "keep-it-narrowly": 3,
+        "keep-it": 3
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0074",
+      "topic": "Drug Policy",
+      "decision": "no-add",
+      "note": "Existing reasons address adulteration, treatment access as a model, barriers from convictions, and opposing deterrence and signaling claims. Generic examples of harmful substances or possession penalties would overlap.",
+      "baselineBlocks": {
+        "legalize-treat-as-health": 3,
+        "decriminalize-use-fight-supply": 3,
+        "keep-criminal-enforce-hard": 4
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0075",
+      "topic": "Crime",
+      "decision": "add",
+      "note": "Maintaining neglected public land changes the physical conditions of a block. Existing prevention reasons emphasize personal opportunities and social circumstances.",
+      "baselineBlocks": {
+        "crack-down": 3,
+        "prevent-root-causes": 2
+      },
+      "category": "Rights & Freedoms",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0080",
+      "topic": "School Choice",
+      "decision": "no-add",
+      "note": "Existing reasons address parent choice, address-based assignment, replication and closure, public access, and effects on district funding. Particular specialized charter models fit the existing replication rationale.",
+      "baselineBlocks": {
+        "universal-choice-vouchers": 4,
+        "charter-schools": 3,
+        "invest-in-public-schools": 4
+      },
+      "category": "Education & Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0081",
+      "topic": "Curriculum",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish inclusion, honest history and basic skills, and civic loyalty. Additional examples of omitted groups would broaden illustration without adding a motive.",
+      "baselineBlocks": {
+        "honest-inclusive-curriculum": 3,
+        "fundamentals-honestly-taught": 4,
+        "fundamentals-patriotic-civics": 3
+      },
+      "category": "Education & Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0082",
+      "topic": "Federal role in education",
+      "decision": "add",
+      "note": "Added continuity following an interstate move as a specific coordination rationale distinct from redistributing funding or overriding discrimination by local majorities.",
+      "baselineBlocks": {
+        "active-federal-role": 3,
+        "shrink-the-department": 3,
+        "close-the-department": 3
+      },
+      "category": "Education & Culture",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0083",
+      "topic": "College Affordability",
+      "decision": "add",
+      "note": "Added course-credit portability as a concrete affordability mechanism. Completion and institutional price discipline already occur in the same block without addressing paying to take equivalent courses again.",
+      "baselineBlocks": {
+        "free-college-debt-cancellation": 3,
+        "cheaper-not-free": 3,
+        "market-priced-no-forgiveness": 4
+      },
+      "category": "Education & Culture",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0084",
+      "topic": "Arts Funding",
+      "decision": "add",
+      "note": "Added a bounded disaster-recovery rationale for modest support. Current reasons focus on ordinary collections, broadcasting, access, creative independence and general public-good value.",
+      "baselineBlocks": {
+        "fund-them": 3,
+        "modest-public-funding": 2,
+        "leave-to-private-support": 3
+      },
+      "category": "Education & Culture",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0108",
+      "topic": "English as official language",
+      "decision": "no-add",
+      "note": "Current reasons already distinguish benefits of a shared language, targeted translations for rights and safety, and the risk of symbolic exclusion. Emergency translations are a concrete case covered by the accommodation pole.",
+      "baselineBlocks": {
+        "official": 4,
+        "accommodation": 2,
+        "not-official": 4
+      },
+      "category": "Education & Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0002",
+      "topic": "Rodrik's Trilemma",
+      "decision": "no-add",
+      "note": "The blocks cover integration gains, mutual dependence, domestic authority, treaty continuity, and democratic revisability. A corporate tax agreement illustrates shared rules without settling which trilemma commitment should have priority.",
+      "baselineBlocks": {
+        "hyperglobalization": 3,
+        "national-sovereignty": 3,
+        "democratic-politics": 3
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0010",
+      "topic": "Grand Strategy",
+      "decision": "no-add",
+      "note": "Existing rationales distinguish power, institutional legitimacy, bloc identification, solidarity, restraint and cross-border obligations. Cases of allied disaster cooperation are better scoped to the alliances topic.",
+      "baselineBlocks": {
+        "realpolitik-hegemony": 3,
+        "liberal-internationalism": 3,
+        "civilizational-realignment": 2,
+        "anti-imperialist-solidarity": 3,
+        "strategic-neo-isolationism": 4,
+        "cosmopolitan-borderless-globalism": 3
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0012",
+      "topic": "Civilizational Resilience",
+      "decision": "no-add",
+      "note": "The reviewed blocks cover cascading continuity, food and water dependence, workforce and culture, industrial capabilities, ecological conditions, social trust, and institutional defense. An example of community mutual aid fits the existing trust mechanism.",
+      "baselineBlocks": {
+        "energy-density-grid-security": 3,
+        "food-water-sovereignty": 3,
+        "demographic-vitality-family-support": 3,
+        "technological-innovation-industrial-capacity": 3,
+        "ecological-stability-planetary-boundaries": 3,
+        "social-trust-civic-cohesion": 3,
+        "strategic-deterrence-institutional-defense": 2
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0085",
+      "topic": "Defense Spending",
+      "decision": "no-add",
+      "note": "Existing reasons encompass deterrence, competing budget needs, reforms and auditing, constraint as a way to prioritize, and avoiding excessive reliance on force.",
+      "baselineBlocks": {
+        "bigger-stronger-military": 4,
+        "hold-the-line": 3,
+        "cut-the-defense-budget": 4
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0086",
+      "topic": "Compelled service",
+      "decision": "no-add",
+      "note": "Equal burden, civilian checks, insurance, autonomy and unequal implementation are represented. A concrete example of uneven deferments would illustrate the existing class bias argument.",
+      "baselineBlocks": {
+        "keep-the-draft": 4,
+        "dormant-draft": 3,
+        "abolish-it": 4
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0087",
+      "topic": "Veterans",
+      "decision": "add",
+      "note": "Added the role of caregiver support in making care at home sustainable. Current reasons recognize a debt to veterans and recruitment consequences without considering those providing daily care.",
+      "baselineBlocks": {
+        "veterans": 3
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0092",
+      "topic": "Nuclear Weapons",
+      "decision": "no-add",
+      "note": "Existing blocks address maintenance, scale, deterrence, catastrophic human harm, accidents and miscalculation. Victim assistance alone can be supported without taking a position on arsenal policy, so it was left as an adjacent issue.",
+      "baselineBlocks": {
+        "modernize-the-deterrent": 3,
+        "minimum-deterrent": 3,
+        "disarm": 5
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0088",
+      "topic": "Alliances",
+      "decision": "add",
+      "note": "Added standing civil disaster-response coordination as an additional alignment motive beyond military deterrence and pooling military burdens.",
+      "baselineBlocks": {
+        "strengthen-alliances": 5,
+        "alliances-with-limits": 2,
+        "avoid-entangling-alliances": 3
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0089",
+      "topic": "China",
+      "decision": "no-add",
+      "note": "The reviewed positions already address guardrails and miscalculation, mutual benefit from trade, both sides having a stake in peace, and the potential use of dependence as leverage.",
+      "baselineBlocks": {
+        "managed-competition": 3,
+        "compete-without-decoupling": 4,
+        "confrontation-decoupling": 4
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0090",
+      "topic": "The Middle East",
+      "decision": "no-add",
+      "note": "Existing reasons articulate reliability of US commitments, protection and recognition of each polity through negotiation, and Palestinian rights and statelessness. Additional instances of injustice or insecurity were treated as illustrations of existing reasons.",
+      "baselineBlocks": {
+        "stand-with-israel": 3,
+        "two-state-negotiated-settlement": 5,
+        "palestinian-self-determination": 3
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0091",
+      "topic": "Foreign Aid",
+      "decision": "add",
+      "note": "Added local continuity and decision ownership as a conditional reason for supporting civilian assistance. Current reasons center on humanitarian obligations, immediate effects, goodwill and prevention costs.",
+      "baselineBlocks": {
+        "foreign-aid": 3,
+        "military-intervention": 3,
+        "non-intervention": 4
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0093",
+      "topic": "Iran",
+      "decision": "no-add",
+      "note": "The three positions distinguish coercive leverage, an exit channel, and verified negotiated limits. General humanitarian exceptions are relevant across positions and were scoped to international institutions, where a documented shared rule directly supports the new rationale.",
+      "baselineBlocks": {
+        "confront-and-pressure": 4,
+        "pressure-with-an-open-channel": 3,
+        "engage-and-negotiate": 4
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 0
+    },
+    {
+      "id": "xpo0103",
+      "topic": "International institutions",
+      "decision": "add",
+      "note": "Added the ability of an institution to coordinate humanitarian safeguards across sanctions regimes as a concrete reason for participation. The baseline reasons address strategic influence and general rule benefits without this distributional consideration.",
+      "baselineBlocks": {
+        "full-participation-un-nato-wto": 3,
+        "participate-limits-burden-sharing": 3,
+        "withdraw-from-them": 4
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 1
+    },
+    {
+      "id": "xpo0104",
+      "topic": "Military aid to allies",
+      "decision": "no-add",
+      "note": "Existing reasons address allied self-defense, influence and system alignment, conditions and accountability, as well as arms-race and proxy-conflict objections. Applying human rights conditions to an example would duplicate the baseline mechanism.",
+      "baselineBlocks": {
+        "provide-military-aid-freely": 5,
+        "condition-military-aid-human-rights": 3,
+        "end-military-aid": 4
+      },
+      "category": "Foreign Policy & Defense",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xpo0037:all-of-the-above-in-transition#CW-POLIS-CLIMATE-1",
+      "topicId": "xpo0037",
+      "blockKey": "all-of-the-above-in-transition",
+      "text": "I can support continued production during a transition if operators put up enough money to close and reclaim the wells they leave behind.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.gao.gov/products/gao-19-615"
+      ],
+      "note": "GAO documents inadequate bonds and recommended better coverage. This is conditional support for continued production, not support for expansion."
+    },
+    {
+      "id": "R:xpo0040:incentives-no-mandates#CW-POLIS-CLIMATE-2",
+      "topicId": "xpo0040",
+      "blockKey": "incentives-no-mandates",
+      "text": "I would help school districts buy electric buses when they can also feed power back to the grid. That gives us a public benefit without making every household switch cars.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://afdc.energy.gov/laws/12909"
+      ],
+      "note": "DOE documents a Maryland vehicle-to-grid pilot requirement. The comparison with household mandates is inferred."
+    },
+    {
+      "id": "R:xpo0041:strict-rules-polluter-pays#CW-POLIS-CLIMATE-3",
+      "topicId": "xpo0041",
+      "blockKey": "strict-rules-polluter-pays",
+      "text": "I want permits to consider the pollution a neighborhood already receives. Another source can add a burden that a review of that source alone would miss.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.epa.gov/system/files/documents/2024-11/epa-interim-cumulative-impacts-framework-november-2024.pdf#page=18"
+      ],
+      "note": "The framework documents considering co-located sources. The proposal is a policy preference and makes no claim about binding requirements."
+    },
+    {
+      "id": "R:xpo0042:shared-stewardship#CW-POLIS-CLIMATE-4",
+      "topicId": "xpo0042",
+      "blockKey": "shared-stewardship",
+      "text": "I want tribes with treaty-reserved hunting, fishing, or gathering rights to help make decisions about the lands where they exercise those rights.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.fs.usda.gov/spf/tribalrelations/documents/publications/tribal-cultural-heritage-cooperation-authority-guide.pdf#page=19"
+      ],
+      "note": "The Forest Service guide discusses reserved rights and cooperation. The exact preference about the decision-making role is inferred."
+    },
+    {
+      "id": "R:xpo0032:treatment-and-investment#CWPH1",
+      "topicId": "xpo0032",
+      "blockKey": "treatment-and-investment",
+      "text": "I want a crisis team that can come to us and connect us to follow-up care. My family should have a health-first option when someone is in distress and there is no need for police.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.samhsa.gov/mental-health/988/faqs"
+      ],
+      "note": "SAMHSA describes mobile response, de-escalation and follow-up linkage, including circumstances where other first responders are needed. The stated constituency motive is inferred."
+    },
+    {
+      "id": "R:xpo0033:subsidize-don-t-guarantee#CWPH2",
+      "topicId": "xpo0033",
+      "blockKey": "subsidize-don-t-guarantee",
+      "text": "My shifts fall outside regular daycare hours, so I want help paying a relative who can actually cover them.",
+      "status": "documented",
+      "sources": [
+        "https://www.urban.org/research/publication/state-approaches-relative-child-care-child-care-and-development-fund"
+      ],
+      "researchContext": [
+        "https://www.urban.org/research/publication/state-approaches-relative-child-care-child-care-and-development-fund"
+      ],
+      "note": "The researchers explicitly identify nontraditional work schedules as a reason families choose relative care and document subsidy eligibility in the CCDF. The source supports that motive and mechanism, without establishing opposition to guaranteed care."
+    },
+    {
+      "id": "R:xpo0034:national-paid-leave-program#CWPH3",
+      "topicId": "xpo0034",
+      "blockKey": "national-paid-leave-program",
+      "text": "I buy my own insurance and work for myself. I would support a public paid-leave program that also lets me pay in and qualify for leave.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://paidleave.wa.gov/elective-coverage/"
+      ],
+      "note": "Washington state demonstrates elective coverage for self-employed workers. The preference for national availability is inferred."
+    },
+    {
+      "id": "R:xpo0046:expand-admissions#CWPE1",
+      "topicId": "xpo0046",
+      "blockKey": "expand-admissions",
+      "text": "I want more lawful places for close relatives so families can live together sooner when their sponsorship has already been approved.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dhs.gov/sites/default/files/2024-02/24_0223_priv_pia-cbp-073-ata-appendix-update.pdf#page=29"
+      ],
+      "note": "DHS explicitly named family reunification as a purpose of the 2023 parole processes for eligible petition beneficiaries. That temporary pathway provides context for the inferred preference for more permanent admissions. The source is historical and supplies no claim about present program availability."
+    },
+    {
+      "id": "R:xpo0047:fair-humane-process#CWPE2",
+      "topicId": "xpo0047",
+      "blockKey": "fair-humane-process",
+      "text": "I want trained interpreters at asylum interviews so a decision on persecution rests on what the applicant actually said.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unhcr.org/uk/sites/uk/files/2026-03/asylum_interviews_in_the_uk_-_unhcr_audit_findings_and_recommendations.pdf#page=36"
+      ],
+      "note": "The UNHCR UK audit identifies accurate interpretation as essential to a fair and thorough assessment and reports observed problems. The finding concerns interviews in that audit and the first-person policy preference is inferred."
+    },
+    {
+      "id": "R:xpo0082:active-federal-role#CWPE3",
+      "topicId": "xpo0082",
+      "blockKey": "active-federal-role",
+      "text": "I want a federal baseline so a child with a disability can keep comparable school services when their family moves across a state line during the school year.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://sites.ed.gov/idea/regs/b/d/300.323/f"
+      ],
+      "note": "IDEA rules explicitly require the receiving public agency to provide comparable services during a qualifying interstate transfer while it evaluates or develops an appropriate new IEP. Support for the federal role on this ground is inferred."
+    },
+    {
+      "id": "R:xpo0083:cheaper-not-free#CWPE4",
+      "topicId": "xpo0083",
+      "blockKey": "cheaper-not-free",
+      "text": "I want colleges to make transfer credits predictable and usable so students who start at an affordable college do not have to pay to learn the same material twice.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.gao.gov/products/gao-17-574"
+      ],
+      "note": "GAO documents how credit loss can affect degree time and cost. The report uses historical transfer cohorts. The first-person preference and its assignment to this policy pole are inferred."
+    },
+    {
+      "id": "R:xpo0084:modest-public-funding#CWPE5",
+      "topicId": "xpo0084",
+      "blockKey": "modest-public-funding",
+      "text": "I would put a limited amount of public money toward helping local arts organizations reopen after a disaster, when the whole community is trying to recover at once.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.arts.gov/impact/disaster-readiness-recovery-for-the-arts-and-culture-sector"
+      ],
+      "note": "The NEA describes targeted arts disaster preparedness, response and recovery support and gives examples. The preference for limiting public support to bounded uses is inferred."
+    },
+    {
+      "id": "R:xpo0006:keynesian-counter-cyclical-intervention#CWPE1",
+      "topicId": "xpo0006",
+      "blockKey": "keynesian-counter-cyclical-intervention",
+      "text": "I want unemployment support to expand when layoffs spread without waiting for lawmakers to negotiate a new bill while people are losing income.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cbo.gov/publication/62568"
+      ],
+      "note": "CBO documents that automatic changes in existing benefits and taxes support private spending without new legislation. The timing preference is inferred."
+    },
+    {
+      "id": "R:xpo0024:government-coin#CWPE2",
+      "topicId": "xpo0024",
+      "blockKey": "government-coin",
+      "text": "I would support public digital money if it gave people another way to make small purchases during a network outage.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.bis.org/project-polaris"
+      ],
+      "note": "BIS identifies offline CBDC payments as a possible resilience strategy. The candidate is conditional on an actual offline design and does not assume that digital currencies inherently work offline."
+    },
+    {
+      "id": "R:xpo0014:strong-labor-protections#CWPE3",
+      "topicId": "xpo0014",
+      "blockKey": "strong-labor-protections",
+      "text": "I want the right to have a union representative with me if management questions me and my answers could get me disciplined.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.govinfo.gov/content/pkg/USREPORTS-420/pdf/USREPORTS-420-251.pdf"
+      ],
+      "note": "The ruling documents a defined representational right in covered investigatory interviews. The first-person reason for preferring labor protections is inferred."
+    },
+    {
+      "id": "R:xpo0026:protect-and-expand#CWPE4",
+      "topicId": "xpo0026",
+      "blockKey": "protect-and-expand",
+      "text": "I want Social Security to count some years spent caring for family so stepping away from paid work does not leave the same hole in my retirement record.",
+      "status": "documented",
+      "sources": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr8490ih/xhtml/BILLS-119hr8490ih.html"
+      ],
+      "researchContext": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr8490ih/xhtml/BILLS-119hr8490ih.html"
+      ],
+      "note": "The introduced bill explicitly links caregiver credits with retirement security for unpaid caregivers. It documents an advocated rationale, without claiming the proposal was enacted or characterizing all caregivers’ preferences."
+    },
+    {
+      "id": "R:xpo0028:build-and-subsidize-more#CWPE5",
+      "topicId": "xpo0028",
+      "blockKey": "build-and-subsidize-more",
+      "text": "I would support public money for homes that stay affordable at resale, so the same investment can help the next eligible buyer too.",
+      "status": "documented",
+      "sources": [
+        "https://uscode.house.gov/us/usc/119-124/t42/s12745/"
+      ],
+      "researchContext": [
+        "https://uscode.house.gov/us/usc/119-124/t42/s12745/"
+      ],
+      "note": "The statute explicitly identifies shared-equity or community-land-trust mechanisms to preserve long-term affordability for future eligible buyers. The candidate paraphrases the design purpose."
+    },
+    {
+      "id": "R:xpo0005:direct-deliberative-democracy-assembly#CWPODG1",
+      "topicId": "xpo0005",
+      "blockKey": "direct-deliberative-democracy-assembly",
+      "text": "I would trust a citizens’ assembly more if officials had to explain in public which recommendations they would act on and report what they actually did.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "The OECD recommends a public response and implementation reporting. The condition for a participant’s trust is inferred. This is support for a deliberative assembly with a public follow-through mechanism, without assuming its recommendations are legally binding."
+    },
+    {
+      "id": "R:xpo0051:easy-voting-with-id#CWPODG2",
+      "topicId": "xpo0051",
+      "blockKey": "easy-voting-with-id",
+      "text": "I can support checking ID if an eligible voter who genuinely cannot bring it can declare why at the polling place and still submit a ballot for review.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ncleg.net/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_163/Article_14A.html"
+      ],
+      "note": "North Carolina’s statute provides a reasonable-impediment declaration and provisional ballot review. This is an institutional example of the inferred preference, not voting guidance."
+    },
+    {
+      "id": "R:xpo0064:light-touch-guardrails#CWPODG3",
+      "topicId": "xpo0064",
+      "blockKey": "light-touch-guardrails",
+      "text": "If an AI system helped make a decision with serious consequences for me, I want the responsible organization to explain what role it played so I can decide whether to challenge the decision.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689"
+      ],
+      "note": "Article 86 provides an explanation right for certain consequential decisions based on specified high-risk AI systems, subject to exceptions. The inferred rationale favors a targeted remedy."
+    },
+    {
+      "id": "R:xpo0069:freedom-to-worship-act#CWPR1",
+      "topicId": "xpo0069",
+      "blockKey": "freedom-to-worship-act",
+      "text": "I want local governments to protect a congregation’s ability to find a place to meet. A town can make group worship inaccessible through its zoning decisions even when people are free to worship at home.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.justice.gov/crt/religious-land-use-and-institutionalized-persons-act-2000"
+      ],
+      "note": "The federal statute includes land-use protections against substantial burdens and discrimination. It supports the institutional mechanism. The user motive is inferred."
+    },
+    {
+      "id": "R:xpo0077:disability-rights#CWPR2",
+      "topicId": "xpo0077",
+      "blockKey": "disability-rights",
+      "text": "I want people who need daily support to be able to choose to live in the community when that support can be provided there. Being eligible for care should not mean giving up where and with whom you live.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ada.gov/topics/community-integration/"
+      ],
+      "note": "DOJ guidance discusses integrated service settings and informed choices under Olmstead. This is a policy preference, with the source supporting a qualified community-service obligation."
+    },
+    {
+      "id": "R:xpo0078:womens-equality#CWPR3",
+      "topicId": "xpo0078",
+      "blockKey": "womens-equality",
+      "text": "I want enforceable pregnancy accommodations because a temporary change in work duties can let someone keep a job they can still do. A promise of equal treatment alone may leave the job designed around someone who never needs that change.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.eeoc.gov/wysk/what-you-should-know-about-pregnant-workers-fairness-act"
+      ],
+      "note": "The EEOC explains reasonable accommodations and undue hardship. Using accommodations to reduce involuntary job loss is the inferred motive."
+    },
+    {
+      "id": "R:xpo0079:tribal-nations#CWPR4",
+      "topicId": "xpo0079",
+      "blockKey": "tribal-nations",
+      "text": "I support tribal authority to handle covered domestic violence cases in tribal courts. Otherwise a participating tribe may be unable to prosecute a case because the person accused is non-Indian.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.justice.gov/tribal/2013-and-2022-reauthorizations-violence-against-women-act-vawa"
+      ],
+      "note": "DOJ documents special tribal criminal jurisdiction, voluntary participation and limits. This is about tribal prosecution authority, not an assertion that other courts lack jurisdiction."
+    },
+    {
+      "id": "R:xpo0072:firm-and-fair#CWPR5",
+      "topicId": "xpo0072",
+      "blockKey": "firm-and-fair",
+      "text": "I want bail decisions to turn on demonstrated risk. If two people face the same charge, keeping one in jail until trial can change the pressure they face to accept a plea.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aeaweb.org/articles?id=10.1257/aer.20161503"
+      ],
+      "note": "Dobbie, Goldin and Yang report a rise in convictions through guilty pleas in the settings they studied. The risk-based policy preference is inferred."
+    },
+    {
+      "id": "R:xpo0075:prevent-root-causes#CWPR6",
+      "topicId": "xpo0075",
+      "blockKey": "prevent-root-causes",
+      "text": "I want cities to repair and maintain neglected spaces as part of preventing crime. Cleaning up the vacant land on a block can give neighbors more reason to use the space and improve conditions before anyone needs to call police.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/29483246/"
+      ],
+      "note": "A Philadelphia randomized trial reports changes in residents’ use of outdoor spaces and reductions in several forms of crime in neighborhoods below the poverty line. General preference is inferred and the findings do not establish one causal pathway."
+    },
+    {
+      "id": "R:xpo0087:veterans#CWPF1",
+      "topicId": "xpo0087",
+      "blockKey": "veterans",
+      "text": "I want veterans policy to support the people providing daily care at home, so an injured veteran can stay with family without the caregiver having to carry the whole burden alone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/"
+      ],
+      "note": "The VA recognizes family caregivers as supporting veteran health and documents stipends, respite and training for eligible caregivers. The first-person position is inferred."
+    },
+    {
+      "id": "R:xpo0088:strengthen-alliances#CWPF2",
+      "topicId": "xpo0088",
+      "blockKey": "strengthen-alliances",
+      "text": "I value alliances that have already built a way to coordinate civilian disaster assistance, so members can ask for help through a standing network when an emergency hits.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://nato.int/en/about-us/organization/nato-structure/euro-atlantic-disaster-response-coordination-centre--eadrcc-/about-eadrcc"
+      ],
+      "note": "NATO documents its civil emergency coordination mechanism, including preparedness, matching offers to requests, and voluntary offers by allies and partners. The preference is inferred."
+    },
+    {
+      "id": "R:xpo0091:foreign-aid#CWPF3",
+      "topicId": "xpo0091",
+      "blockKey": "foreign-aid",
+      "text": "I support aid that gives local organizations real control over priorities because they will be the ones sustaining the work after outside funding ends.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/05/practical-guidelines-for-supporting-locally-led-development_2fee4540/eaecf72b-en.pdf#page=30"
+      ],
+      "note": "OECD guidance ties partner-country leadership and ownership to shaping priorities and sustaining reform. The preference is inferred, and no guarantee of outcomes is asserted."
+    },
+    {
+      "id": "R:xpo0103:full-participation-un-nato-wto#CWPF4",
+      "topicId": "xpo0103",
+      "blockKey": "full-participation-un-nato-wto",
+      "text": "I value the UN as a place where countries can agree on humanitarian safeguards so that an asset freeze does not unnecessarily prevent relief organizations from helping civilians.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://main.un.org/securitycouncil/en/content/sres2664-2022"
+      ],
+      "note": "The UN Security Council describes the humanitarian exemption introduced by Resolution 2664 for covered providers under its asset freezes. The institutional preference is inferred."
+    }
+  ]
+}
