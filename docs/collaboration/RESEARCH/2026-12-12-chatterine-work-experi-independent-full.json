@@ -1,0 +1,999 @@
+{
+  "skin": "expericapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "643c2136c96d7608495be7df1d7dec71b7635f9e604f2f3c4843e1a3cb2a34fa",
+    "topics": 73
+  },
+  "reviewedTopicCount": 73,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xex0001",
+      "topic": "Discovery strategy",
+      "decision": "no-add",
+      "note": "Hypothesis specificity, model-guided exploration and protection from expectation-driven omission are covered.",
+      "baselineBlocks": {
+        "theory-driven-testing": 2,
+        "test-then-explore": 2,
+        "discovery-driven-exploration": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0002",
+      "topic": "Measurement",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish precision compounded in later measurement, exploration's breadth and resource selection.",
+      "baselineBlocks": {
+        "precision": 2,
+        "balanced-programme": 2,
+        "exploration": 3
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0003",
+      "topic": "Scale",
+      "decision": "no-add",
+      "note": "An apparatus's minimum scale, training capacity, dedicated infrastructure and agility are already represented.",
+      "baselineBlocks": {
+        "big-science": 2,
+        "medium-scale": 2,
+        "tabletop-precision": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0004",
+      "topic": "The Four Frontiers of Empirical Physics",
+      "decision": "no-add",
+      "note": "Direct creation, virtual effects, rare processes and natural accelerators already motivate different frontiers.",
+      "baselineBlocks": {
+        "the-energy-frontier": 2,
+        "the-intensity-precision-frontier": 2,
+        "the-intensity-frontier": 2,
+        "the-cosmic-astrophysical-frontier": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0005",
+      "topic": "Reproducibility",
+      "decision": "add",
+      "note": "Existing reasons cover exposed failures and confidence in correction. Accepting a study without knowing its result adds a distinct incentive safeguard aimed at which studies become visible.",
+      "baselineBlocks": {
+        "crisis": 2,
+        "moderate-concern": 2,
+        "confidence": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 1
+    },
+    {
+      "id": "xex0032",
+      "topic": "Big Science funding",
+      "decision": "no-add",
+      "note": "Indivisible infrastructure and national leadership, portfolio risk and shared cost or governance are represented.",
+      "baselineBlocks": {
+        "generously": 2,
+        "sparingly": 2,
+        "differently": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0033",
+      "topic": "Image Tradition vs. Logic Tradition",
+      "decision": "no-add",
+      "note": "A human-auditable image and systematic capture at event scale already distinguish the poles.",
+      "baselineBlocks": {
+        "golden-event-direct-image": 2,
+        "hybrid-event-display-and-cuts": 2,
+        "high-rate-statistical-logic": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0034",
+      "topic": "How Experiments End (Closure Criterion)",
+      "decision": "no-add",
+      "note": "Independent apparatuses, controlled systematics and practical scientific consensus are represented.",
+      "baselineBlocks": {
+        "independent-method-consilience": 2,
+        "exhaustive-systematic-closure": 2,
+        "pragmatic-community-consensus": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0035",
+      "topic": "Uncharted Discovery vs. Independent Replication",
+      "decision": "no-add",
+      "note": "Discovery's option value and reproducing fragile claims for less cost are represented.",
+      "baselineBlocks": {
+        "chasing-uncharted-anomalies": 2,
+        "rigorous-independent-verification": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0036",
+      "topic": "Absolute Metrology vs. Differential / Lock-In Measurement",
+      "decision": "no-add",
+      "note": "Interlaboratory comparability, drift rejection and designing independent cross-checks are already explicit.",
+      "baselineBlocks": {
+        "absolute-si-traceable-calibration": 2,
+        "dual-cross-checked-strategy": 2,
+        "differential-null-and-lock-in-mastery": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0037",
+      "topic": "Quantum-Enhanced Sensing Beyond the Standard Quantum Limit",
+      "decision": "no-add",
+      "note": "The two current reasons establish demonstrated advantage and a condition under which classical shot noise becomes limiting.",
+      "baselineBlocks": {
+        "commitment-to-squeezed-and-entangled-metrology": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0038",
+      "topic": "Metrological Traceability & Fundamental Constants",
+      "decision": "no-add",
+      "note": "Calibration error budgeting, auditability and constant-based traceability already distinguish the approaches.",
+      "baselineBlocks": {
+        "pragmatic-lab-calibrations": 2,
+        "periodic-audit-standards": 2,
+        "fundamental-constant-redefinition-ideal": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0055",
+      "topic": "Ground-Based Flagships vs. Space-Based Observatories",
+      "decision": "no-add",
+      "note": "Aperture and serviceability, coordinated use of complementary bands, and irreducible effects of atmosphere are represented.",
+      "baselineBlocks": {
+        "adaptive-ground-based-giants": 2,
+        "coordinated-ground-space-synergy": 2,
+        "space-based-cryo-and-zero-atmosphere-purity": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0056",
+      "topic": "Multi-Messenger Cosmic Probe Allegiance",
+      "decision": "no-add",
+      "note": "Existing grounds distinguish localization and spectral detail, unobscured gravitational signals, directional neutrinos and composition-bearing cosmic rays.",
+      "baselineBlocks": {
+        "electromagnetic-photons-radio-to-gamma": 2,
+        "gravitational-wave-interferometry": 2,
+        "high-energy-neutrino-telescopes": 2,
+        "ultra-high-energy-cosmic-rays": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0057",
+      "topic": "Deep Pointed Stares vs. Wide-Field Synoptic Surveys",
+      "decision": "no-add",
+      "note": "Object detail, triggering targeted observations and comparative population coverage are already explicit.",
+      "baselineBlocks": {
+        "deep-targeted-object-physics": 2,
+        "survey-trigger-deep-follow-up": 2,
+        "all-sky-time-domain-surveys-first": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0058",
+      "topic": "Suborbital Balloons & Sounding Rockets vs. Flagship Satellites",
+      "decision": "no-add",
+      "note": "Build and training cycles, maturation before orbital work and long stable exposure are represented.",
+      "baselineBlocks": {
+        "fast-high-risk-suborbital-campaigns": 2,
+        "balloon-pathfinders-to-space-flagships": 2,
+        "class-a-full-sky-space-missions": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0059",
+      "topic": "Dark Matter Search Complementarity Strategy",
+      "decision": "no-add",
+      "note": "Existing grounds distinguish recoil, wave-like signals, astrophysical signatures and production rather than observation alone.",
+      "baselineBlocks": {
+        "underground-direct-recoil-xe-cryo": 2,
+        "axion-haloscopes-and-wave-detectors": 3,
+        "indirect-astrophysical-annihilation": 2,
+        "collider-missing-energy-production": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0060",
+      "topic": "Real-Time Low-Latency Alerts vs. Offline Reprocessed Catalogs",
+      "decision": "add",
+      "note": "A machine-readable retraction offers a concrete way for partners to stop allocating observation time after a fast alert. Existing reasons acknowledge retractions and follow-up cost but do not discuss operational coordination.",
+      "baselineBlocks": {
+        "seconds-scale-public-transient-alerts": 2,
+        "tiered-alert-audited-catalog": 2,
+        "carefully-calibrated-offline-releases": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 1
+    },
+    {
+      "id": "xex0067",
+      "topic": "Next Flagship Collider: Precision Lepton vs. Discovery Hadron vs. Muon",
+      "decision": "no-add",
+      "note": "Known initial state, direct high-energy reach, compact collider potential and research portfolio size are already represented.",
+      "baselineBlocks": {
+        "clean-e-e-higgs-factory": 2,
+        "100-tev-hadron-discovery-machine": 2,
+        "compact-high-energy-muon-collider": 2,
+        "no-new-flagship-invest-in-small-science": 1
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 0
+    },
+    {
+      "id": "xex0006",
+      "topic": "Instruments",
+      "decision": "no-add",
+      "note": "Instrument authorship, adaptation when needed and vendor reliability or support are represented.",
+      "baselineBlocks": {
+        "bespoke-artisan-engineering": 2,
+        "customised-commercial-kit": 3,
+        "turnkey-commercial-integration": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0007",
+      "topic": "Probing",
+      "decision": "no-add",
+      "note": "Access through driven response, controlled disturbance and observation of naturally rare events are covered.",
+      "baselineBlocks": {
+        "active-interrogation-drive": 2,
+        "drive-gently": 2,
+        "passive-quiet-sensing": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0008",
+      "topic": "The Four Detection Modalities",
+      "decision": "no-add",
+      "note": "Each block already identifies both the distinctive signal and situations where the chosen modality pays off.",
+      "baselineBlocks": {
+        "photonics-optical-interferometry": 2,
+        "superconducting-cryogenic-sensors": 2,
+        "ionization-particle-tracking": 2,
+        "quantum-resonances-scattering": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0009",
+      "topic": "Detector design",
+      "decision": "no-add",
+      "note": "Productive breadth, specialization within a shared frame and maximal performance at one task already distinguish the poles.",
+      "baselineBlocks": {
+        "general": 2,
+        "hybrid": 2,
+        "specialized": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0010",
+      "topic": "Signal-to-background",
+      "decision": "no-add",
+      "note": "Sensitivity to weak events and belief in a clean detection already make the relevant trade-off explicit.",
+      "baselineBlocks": {
+        "sensitivity": 2,
+        "background": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0011",
+      "topic": "Calibration",
+      "decision": "no-add",
+      "note": "Real-use conditions and transferable calibrated beam precision already distinguish the positions.",
+      "baselineBlocks": {
+        "in-situ": 2,
+        "test-beam": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0012",
+      "topic": "Detector future",
+      "decision": "no-add",
+      "note": "Preserving an existing installation, sequencing risk and avoiding hard architectural limits are represented.",
+      "baselineBlocks": {
+        "upgrade": 2,
+        "phased-upgrade": 2,
+        "new-build": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0039",
+      "topic": "Analog Front-End Craft vs. Digitize-Early FPGA Processing",
+      "decision": "no-add",
+      "note": "First-stage signal loss, hybrid partitioning and keeping downstream choices programmable already distinguish the poles.",
+      "baselineBlocks": {
+        "ultra-low-noise-analog-purity": 2,
+        "balanced-analog-and-dsp": 2,
+        "digitize-immediately-in-fpga": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0040",
+      "topic": "Detector Design Priority Compass",
+      "decision": "no-add",
+      "note": "Existing blocks account for detection threshold, operating life, resolution and cost of scale.",
+      "baselineBlocks": {
+        "ultimate-sensitivity-and-low-noise": 2,
+        "environmental-and-radiation-hardness": 2,
+        "timing-and-spatial-resolution": 2,
+        "scalable-cost-effectiveness": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0041",
+      "topic": "Hardware Builders vs. Data Analysts Prestige",
+      "decision": "no-add",
+      "note": "Creation of new observable phenomena, shared prestige and emphasis on interpretation are already covered.",
+      "baselineBlocks": {
+        "instrument-builders-are-the-soul": 2,
+        "co-equal-partnership": 2,
+        "physics-analysis-leads-the-field": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0042",
+      "topic": "Local In-House Labs vs. National User Facilities",
+      "decision": "no-add",
+      "note": "Always-on access for iteration, working locally before scarce facility time and unmatched national capability are represented.",
+      "baselineBlocks": {
+        "always-on-local-laboratory": 2,
+        "hybrid-lab-plus-beamtime": 2,
+        "shared-flagship-user-facilities": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0051",
+      "topic": "Commissioning Risk & Schedule Philosophy",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish discovery of real conditions, explicit decision gates and the cost of irreversible failures.",
+      "baselineBlocks": {
+        "ship-early-and-iterate-live": 2,
+        "staged-commissioning-gates": 3,
+        "exhaustive-pre-run-qualification": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0061",
+      "topic": "Tabletop Quantum Simulator Platform Preference",
+      "decision": "no-add",
+      "note": "The blocks already support site-resolved imaging, identical individually controlled ions and programmable geometry.",
+      "baselineBlocks": {
+        "ultracold-atoms-in-optical-lattices": 2,
+        "trapped-ion-spin-chains": 2,
+        "programmable-rydberg-optical-tweezers": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0062",
+      "topic": "Continuous-Wave Precision Spectroscopy vs. Ultrafast Attosecond Pulses",
+      "decision": "no-add",
+      "note": "Spectral discrimination, a common frequency/time instrument and observing short-lived dynamics are represented.",
+      "baselineBlocks": {
+        "ultra-narrow-cw-frequency-combs": 2,
+        "dual-frequency-time-comb-mastery": 2,
+        "femtosecond-and-attosecond-pump-probe": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0063",
+      "topic": "Cavity QED & Collective Strong Coupling vs. Free-Space Isolation",
+      "decision": "no-add",
+      "note": "Controlled isolation, purposeful enhancement and behavior produced by collective coupling are represented.",
+      "baselineBlocks": {
+        "clean-free-space-atom-photon-beams": 2,
+        "controlled-cavity-enhancement": 2,
+        "deep-strong-coupling-and-cavity-engineering": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0064",
+      "topic": "Single-Shot Quantum Trajectory Readout vs. High-Flux Ensemble Averaging",
+      "decision": "no-add",
+      "note": "Ensemble signal gain, independent agreement and following individual trajectories are represented.",
+      "baselineBlocks": {
+        "high-snr-macroscopic-ensembles": 2,
+        "cross-checked-single-and-ensemble": 2,
+        "single-quantum-projective-and-trajectory-control": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0065",
+      "topic": "Laser-Plasma Wakefield vs. Conventional RF Acceleration",
+      "decision": "no-add",
+      "note": "Existing arguments address continuous beam quality, staged complementarity and using a smaller accelerator footprint.",
+      "baselineBlocks": {
+        "proven-superconducting-rf-cavities": 2,
+        "hybrid-plasma-booster-staging": 2,
+        "tabletop-laser-plasma-wakefield-revolution": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0066",
+      "topic": "Cold-Atom Matter-Wave Interferometry vs. Optical Interferometry",
+      "decision": "no-add",
+      "note": "Existing reasons contrast established optical instrumentation and the natural reference, frequency range and gravimetric role of atoms.",
+      "baselineBlocks": {
+        "laser-optical-interferometry": 2,
+        "atom-matter-wave-interferometry": 3
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0068",
+      "topic": "Real-Space Scanning Probes vs. Reciprocal-Space Scattering",
+      "decision": "no-add",
+      "note": "Local disorder, connection between real-space phenomena and reciprocal signatures, and suitability for bulk questions are already present.",
+      "baselineBlocks": {
+        "atomic-real-space-stm-stem": 2,
+        "complementary-real-k-space-fusion": 2,
+        "bulk-reciprocal-space-arpes-neutron-x-ray": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0070",
+      "topic": "Synchrotron X-Rays vs. Neutron Scattering vs. Cryo-EM",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish brilliance, sensitivity to light elements and magnetism, and reconstructing local structure.",
+      "baselineBlocks": {
+        "high-brilliance-synchrotron-xfel-x-rays": 2,
+        "magnetic-and-light-atom-neutron-beams": 2,
+        "direct-real-space-cryo-em-and-4d-stem": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 0
+    },
+    {
+      "id": "xex0013",
+      "topic": "Discovery standard",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish tail-probability thresholds, multiple criteria, posterior evidence and early publication of tensions.",
+      "baselineBlocks": {
+        "strict-5-sigma-dogma": 2,
+        "hybrid-standard": 2,
+        "bayesian-evidential-weight": 2,
+        "report-2-3-sigma-tensions-early": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xex0014",
+      "topic": "Null Results",
+      "decision": "no-add",
+      "note": "Restricting proposed physics, supplying ordinary likelihood evidence and frustration with an unproductive program are represented. Publication gate reform is a better fit to reproducibility.",
+      "baselineBlocks": {
+        "null-as-scientific-triumph": 2,
+        "null-as-information": 2,
+        "null-as-frustrating-stagnation": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xex0015",
+      "topic": "Blind Analysis",
+      "decision": "no-add",
+      "note": "Bias prevention, testing controls before unveiling the result and visual discovery of apparatus errors are represented.",
+      "baselineBlocks": {
+        "strict-double-blind-analysis": 2,
+        "partial-blinding": 2,
+        "interactive-visual-exploration": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xex0016",
+      "topic": "Error",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish statistical gain, simultaneous control and uncorrectable bias.",
+      "baselineBlocks": {
+        "maximize-raw-statistics-first": 2,
+        "matched-stat-syst-balance": 2,
+        "systematic-control-obsession": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xex0017",
+      "topic": "Anomaly status",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish checks passed, uncertainty preserved and low base rate after instrumental errors.",
+      "baselineBlocks": {
+        "signal": 2,
+        "undecided": 3,
+        "systematics": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xex0018",
+      "topic": "Anomaly reaction",
+      "decision": "no-add",
+      "note": "Existing reasons address plausible apparatus failures, continuing tests without a verdict and neglected discovery value.",
+      "baselineBlocks": {
+        "assume-loose-cable-hidden-systematic": 2,
+        "disciplined-agnosticism": 2,
+        "treat-as-new-physics-lead": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xex0043",
+      "topic": "Statistical Inference Paradigm in Experimental Physics",
+      "decision": "no-add",
+      "note": "Error guarantees, auditable priors and stable transition between reporting conventions are represented.",
+      "baselineBlocks": {
+        "frequentist-profile-likelihood-and-cls": 3,
+        "bayesian-posteriors-and-priors": 2,
+        "feldman-cousins-unified-intervals": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xex0044",
+      "topic": "Data-Driven Backgrounds vs. Full Detector Monte Carlo",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish empirical coverage of unexpected contributions, calibrated simulation and simulation-based system design.",
+      "baselineBlocks": {
+        "pure-data-driven-sidebands": 2,
+        "control-region-tuned-mc": 3,
+        "full-first-principles-detector-mc": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xex0052",
+      "topic": "Independent Duplicate Analysis Pipelines",
+      "decision": "no-add",
+      "note": "Re-implementation from scratch is already explicit. Recommending a different language would illustrate the existing independence motive.",
+      "baselineBlocks": {
+        "mandatory-two-team-independent-analysis": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xex0069",
+      "topic": "Proving an Exotic Condensed-Matter Phase: Transport vs. Thermodynamics",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish early transport observations, cross-probe agreement and a bulk thermodynamic standard.",
+      "baselineBlocks": {
+        "electrical-and-thermal-transport-leads": 2,
+        "multi-probe-consilience-required": 2,
+        "bulk-thermodynamics-and-meissner-proof-only": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xex0073",
+      "topic": "Machine Learning in Triggers & Event Reconstruction",
+      "decision": "no-add",
+      "note": "Existing poles already distinguish transparency, validated performance and avoiding designer-imposed feature choices.",
+      "baselineBlocks": {
+        "physics-explicit-cut-based": 2,
+        "interpretable-validated-bdts-ml": 2,
+        "end-to-end-deep-learning-on-raw-hits": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xex0019",
+      "topic": "Laboratory Extremes",
+      "decision": "no-add",
+      "note": "Existing reasons link each laboratory condition with measurements made possible or with physical disturbances controlled.",
+      "baselineBlocks": {
+        "ultra-low-temperatures": 2,
+        "ultra-high-vacuum-uhv": 2,
+        "ultra-high-magnetic-fields": 2,
+        "ultra-high-electric-fields": 2,
+        "ultra-deep-underground-cosmic-shielding": 2,
+        "seismic-and-vibration-isolation": 2
+      },
+      "category": "Environment & Extremes",
+      "candidates": 0
+    },
+    {
+      "id": "xex0020",
+      "topic": "Deployment",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish controlled precision, stable field use and freedom to work in naturally difficult settings.",
+      "baselineBlocks": {
+        "hermetic-cleanroom-isolation": 2,
+        "hardened-lab-kit": 2,
+        "harsh-field-deployability": 2
+      },
+      "category": "Environment & Extremes",
+      "candidates": 0
+    },
+    {
+      "id": "xex0071",
+      "topic": "Steady-State DC High Fields vs. Destructive Pulsed Mega-Fields",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish time for stable averaging, repeatability and brief access to otherwise unavailable regimes.",
+      "baselineBlocks": {
+        "quiet-continuous-dc-magnets-45-t": 2,
+        "non-destructive-millisecond-pulses-60-100-t": 2,
+        "single-shot-destructive-flux-compression-100-t": 2
+      },
+      "category": "Environment & Extremes",
+      "candidates": 0
+    },
+    {
+      "id": "xex0072",
+      "topic": "High-Pressure Extreme Matter: Diamond Anvil Cells vs. Dynamic Shock Compression",
+      "decision": "no-add",
+      "note": "Existing reasons cover equilibrium, connections across loading methods and transient regimes.",
+      "baselineBlocks": {
+        "static-equilibrium-diamond-anvil-cells": 2,
+        "laser-heated-and-ramp-compressed-bridge": 2,
+        "ultra-high-pressure-laser-z-pinch-shocks": 2
+      },
+      "category": "Environment & Extremes",
+      "candidates": 0
+    },
+    {
+      "id": "xex0021",
+      "topic": "Open Data",
+      "decision": "add",
+      "note": "Ready-to-use public data can democratize training with real observations. The existing case emphasizes scientific oversight and ownership of publicly funded output.",
+      "baselineBlocks": {
+        "immediate-open-data-calibration-release": 2,
+        "embargoed-release": 2,
+        "protected-collaboration-priority": 2
+      },
+      "category": "Data, Analysis & Openness",
+      "candidates": 1
+    },
+    {
+      "id": "xex0022",
+      "topic": "Analysis",
+      "decision": "no-add",
+      "note": "Testing alternatives fairly through a blind search, targeted selection and avoiding model assumptions are represented.",
+      "baselineBlocks": {
+        "model-dependent": 2,
+        "blind-search-model-fit": 2,
+        "model-independent": 2
+      },
+      "category": "Data, Analysis & Openness",
+      "candidates": 0
+    },
+    {
+      "id": "xex0023",
+      "topic": "Machine learning",
+      "decision": "no-add",
+      "note": "Existing reasons cover validated predictive gain, limited use and checking feature-based failure.",
+      "baselineBlocks": {
+        "trust": 3,
+        "selective-verification": 2,
+        "verify": 2
+      },
+      "category": "Data, Analysis & Openness",
+      "candidates": 0
+    },
+    {
+      "id": "xex0024",
+      "topic": "Authorship",
+      "decision": "no-add",
+      "note": "Distributed labor credit, personal awareness of a larger system and whole-apparatus training are represented.",
+      "baselineBlocks": {
+        "megacollaboration-authorship": 2,
+        "mid-size-collaboration": 2,
+        "small-team-authorship": 2
+      },
+      "category": "Data, Analysis & Openness",
+      "candidates": 0
+    },
+    {
+      "id": "xex0025",
+      "topic": "Collaboration",
+      "decision": "no-add",
+      "note": "Existing motives already include urgency, reducing duplicated labor and maintaining competition over shared infrastructure.",
+      "baselineBlocks": {
+        "competition": 2,
+        "collaboration": 2,
+        "coopetition": 2
+      },
+      "category": "Data, Analysis & Openness",
+      "candidates": 0
+    },
+    {
+      "id": "xex0050",
+      "topic": "Authorship & Credit in Large Collaborations",
+      "decision": "no-add",
+      "note": "Named granular roles, visible lead positions and recognition of enabling work are already explicit.",
+      "baselineBlocks": {
+        "strict-alphabetical-equal-credit": 2,
+        "granular-credit-and-role-attribution": 2,
+        "small-team-earned-lead-authorship": 2
+      },
+      "category": "Data, Analysis & Openness",
+      "candidates": 0
+    },
+    {
+      "id": "xex0026",
+      "topic": "Credit",
+      "decision": "no-add",
+      "note": "Priority, portable credit for junior researchers and the distribution of causally necessary work are represented.",
+      "baselineBlocks": {
+        "first": 2,
+        "named-leads-team-credit": 2,
+        "team": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xex0027",
+      "topic": "Lab role",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish physical maintenance, joining parts through generalist control and offline statistical craft.",
+      "baselineBlocks": {
+        "hardware-artisan-hardware-monkey": 2,
+        "full-stack-experimentalist": 2,
+        "offline-data-wizard": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xex0028",
+      "topic": "Theorist relationship",
+      "decision": "no-add",
+      "note": "Design collaboration, independent questions and deliberately testing assumptions are already covered.",
+      "baselineBlocks": {
+        "theorist-guided-symbiosis": 2,
+        "polite-independence": 2,
+        "theoretical-antagonism": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xex0029",
+      "topic": "Workplace",
+      "decision": "no-add",
+      "note": "Control, crossing between laboratory and field, and access to in-place phenomena are represented.",
+      "baselineBlocks": {
+        "lab": 2,
+        "split-appointment": 2,
+        "field": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xex0030",
+      "topic": "Presence",
+      "decision": "no-add",
+      "note": "Detection of local cues, retention of practical knowledge and reducing geographic barriers are explicit already.",
+      "baselineBlocks": {
+        "hands-on": 2,
+        "hybrid-rotation": 2,
+        "remote": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xex0031",
+      "topic": "Shift Work",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish quiet autonomy during shifts, tolerance as a practical assignment and harm to readiness.",
+      "baselineBlocks": {
+        "love-it": 2,
+        "tolerate-it": 2,
+        "hate-it": 3
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xex0045",
+      "topic": "Experimental Troubleshooting Ethos",
+      "decision": "no-add",
+      "note": "Existing reasons cover causal diagnosis, component isolation and value of another observer.",
+      "baselineBlocks": {
+        "first-principles-or-swap-and-isolate": 2,
+        "solo-or-collaborative-debugging": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xex0046",
+      "topic": "Hands-On Alignment vs. Closed-Loop Automation",
+      "decision": "no-add",
+      "note": "Tactile training, division of routine stabilization from learning and long duration stability are represented.",
+      "baselineBlocks": {
+        "tactile-manual-mastery": 2,
+        "semi-automated-assist": 2,
+        "autonomous-feedback-control": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xex0047",
+      "topic": "Laboratory Documentation & Reproducibility Discipline",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish durability, complementary documentation media and capturing full instrument or software state.",
+      "baselineBlocks": {
+        "ink-on-paper-lab-notebook": 2,
+        "hybrid-notebook-and-git-logs": 2,
+        "full-digital-eln-and-auto-metadata": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xex0048",
+      "topic": "Sample & Target Preparation Ownership",
+      "decision": "no-add",
+      "note": "Existing reasons cover craftsmanship of a separate expert, design exchange and process control within a laboratory.",
+      "baselineBlocks": {
+        "acquire-from-dedicated-growers": 2,
+        "tight-co-design-partnership": 2,
+        "fabricate-every-sample-in-house": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xex0049",
+      "topic": "Noise & Grounding Hygiene (\"Know Thy Ground Loops\")",
+      "decision": "no-add",
+      "note": "Existing motives already foreground the recoverable quality of signal when interference is controlled at the instrument.",
+      "baselineBlocks": {
+        "obsessive-front-end-noise-and-grounding-discipline": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xex0053",
+      "topic": "Experimental Aesthetic Ideal",
+      "decision": "no-add",
+      "note": "The existing blocks address clean falsification, coordinated scale, recognizable structure and discovery on first use.",
+      "baselineBlocks": {
+        "elegant-null-test-simplicity": 2,
+        "monumental-engineering-triumph": 2,
+        "razor-sharp-spectral-peak": 2,
+        "serendipitous-first-light": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 0
+    },
+    {
+      "id": "xex0054",
+      "topic": "Generalist Experimentalist vs. Hyper-Specialist",
+      "decision": "no-add",
+      "note": "Keeping a whole system in view, being able to translate across specialties and technical depth are already represented.",
+      "baselineBlocks": {
+        "full-stack-renaissance-experimentalist": 2,
+        "t-shaped-specialist": 2,
+        "dedicated-subsystem-master": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xex0005:moderate-concern#CWEX1",
+      "topicId": "xex0005",
+      "blockKey": "moderate-concern",
+      "text": "I worry less about a field’s shortage of positive findings than about how many well-designed studies never become visible. Reviewing the design before results are known would make me more willing to trust the body of evidence.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/services/open-research-initiatives/registered-reports"
+      ],
+      "note": "Registered Reports can condition publication on an acceptable design and execution instead of a positive result. The inference concerns publication bias and confidence in a literature, without claiming that this journal practice fixes all replication failures."
+    },
+    {
+      "id": "R:xex0060:seconds-scale-public-transient-alerts#CWEX2",
+      "topicId": "xex0060",
+      "blockKey": "seconds-scale-public-transient-alerts",
+      "text": "I can work with fast preliminary notices if retractions arrive through the same system, so my team can stop committing telescope time when an event turns out to be spurious.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://rtd.igwn.org/_/downloads/userguide/en/latest/pdf/#page=28"
+      ],
+      "note": "The IGWN guide documents machine-readable notices and follow-up coordination. Candidate vetting documentation describes confirmation or retraction decisions. The first-person willingness to use preliminary notices under this condition is inferred."
+    },
+    {
+      "id": "R:xex0021:immediate-open-data-calibration-release#CWEX3",
+      "topicId": "xex0021",
+      "blockKey": "immediate-open-data-calibration-release",
+      "text": "I want usable event data and calibration context released together as soon as they are ready so students without a detector or a collaboration membership can practice analysis on real observations.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://opendata.cern/docs/cms-guide-for-education"
+      ],
+      "note": "The CMS guide documents collision data and graded educational activities for public use. It demonstrates a training use of usable open data without claiming CERN follows the immediate-release timing of this pole."
+    }
+  ]
+}
