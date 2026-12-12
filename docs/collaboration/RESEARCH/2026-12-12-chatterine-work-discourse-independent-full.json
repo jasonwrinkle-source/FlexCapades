@@ -1,0 +1,713 @@
+{
+  "skin": "discoursecapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "40362054e53faaf8c9f2aa6a5b9aebdc1ecc54b9bcb4519b710344d5e78b0ae0",
+    "topics": 51
+  },
+  "reviewedTopicCount": 51,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xdi0001",
+      "topic": "Truth and understanding",
+      "decision": "no-add",
+      "note": "Evidence before remedy and mutual interpretation before adjudication already distinguish the poles. Agreement on a glossary illustrates the second mechanism.",
+      "baselineBlocks": {
+        "truth": 3,
+        "understanding": 3
+      },
+      "category": "Purpose",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0002",
+      "topic": "Agreement",
+      "decision": "no-add",
+      "note": "Existing reasons cover joint action and testing reasons as well as honest continued membership. Adding a sample shared decision would illustrate coordination rather than extend it.",
+      "baselineBlocks": {
+        "convergence": 3,
+        "coexistence": 3
+      },
+      "category": "Purpose",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0003",
+      "topic": "Persuasion",
+      "decision": "no-add",
+      "note": "Explicit persuasion and exposing reasons to opposing arguments are covered. Inquiry without a target already includes an incentive for admitting uncertainty.",
+      "baselineBlocks": {
+        "advocacy": 3,
+        "exploration": 3
+      },
+      "category": "Purpose",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0004",
+      "topic": "Practical learning",
+      "decision": "no-add",
+      "note": "The blocks distinguish explicit reasons, tacit learning through practice, and reflection that turns experience into judgment. After-action reviews instantiate the last without a separate reason.",
+      "baselineBlocks": {
+        "argument": 3,
+        "practice": 3,
+        "reflection": 3
+      },
+      "category": "Purpose",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0005",
+      "topic": "Negative critique",
+      "decision": "add",
+      "note": "Retained protecting early reporting of near misses from a requirement that the reporter prescribe an institutional fix. Existing reasons focus on demonstrated defects, separate diagnosis skills, and evasion of critique after it has been offered.",
+      "baselineBlocks": {
+        "constructive-burden": 4,
+        "independent-critique": 3
+      },
+      "category": "Purpose",
+      "candidates": 1
+    },
+    {
+      "id": "xdi0006",
+      "topic": "Success criteria",
+      "decision": "no-add",
+      "note": "The blocks address quality of justification and the ability to deliberate again. A before-and-after reasoning rubric is a measure of the existing criterion.",
+      "baselineBlocks": {
+        "improved-justification": 3,
+        "relationship-improvement": 4
+      },
+      "category": "Purpose",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0007",
+      "topic": "Peer disagreement",
+      "decision": "no-add",
+      "note": "Existing reasons address uncertainty due to informed opposition, confidence adjustment, access to first-person grounds, and the cost of flattening judgment diversity.",
+      "baselineBlocks": {
+        "conciliation": 3,
+        "steadfastness": 3
+      },
+      "category": "Knowledge",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0008",
+      "topic": "Testimony",
+      "decision": "no-add",
+      "note": "Prior evidence of reliability belongs to credibility and is already represented there. The testimony poles already distinguish the costs of initial verification and later retraction.",
+      "baselineBlocks": {
+        "presumptive-trust": 3,
+        "positive-grounds": 3
+      },
+      "category": "Knowledge",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0009",
+      "topic": "Expertise",
+      "decision": "no-add",
+      "note": "Expert training and cognitive division of labor are present, along with scrutiny for capture and clearer explanations. Expertise on a narrower question illustrates those boundaries.",
+      "baselineBlocks": {
+        "technical-deference": 3,
+        "public-scrutiny": 3
+      },
+      "category": "Knowledge",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0010",
+      "topic": "Perspective",
+      "decision": "no-add",
+      "note": "Situated testimony and shared, transferable tests already capture the main motives. A specific disagreement about whose data count would exemplify the same contrast.",
+      "baselineBlocks": {
+        "contextual-insight": 3,
+        "common-adjudication": 3
+      },
+      "category": "Knowledge",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0011",
+      "topic": "Tradition",
+      "decision": "no-add",
+      "note": "Continuity already covers tacit knowledge, survival and disruption cost. Review already challenges the survivor-bias and unjustified-authority assumptions.",
+      "baselineBlocks": {
+        "presumption-of-continuity": 3,
+        "presumption-of-review": 3
+      },
+      "category": "Knowledge",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0012",
+      "topic": "Proof burden",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish stability, scarce attention, and already-tested rules from unaccountable incumbency. A sunset clause is an implementation of reopening justification, not a new motive.",
+      "baselineBlocks": {
+        "reformer": 4,
+        "defender": 4
+      },
+      "category": "Knowledge",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0013",
+      "topic": "Communicative forms",
+      "decision": "no-add",
+      "note": "Narrative sequence, motive, and situational experience are represented. Formal inference already makes disagreement inspectable apart from a speaker’s fluency.",
+      "baselineBlocks": {
+        "narrative": 3,
+        "formal-argument": 3
+      },
+      "category": "Expression",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0014",
+      "topic": "Interpretation",
+      "decision": "no-add",
+      "note": "Existing reasons cover strongest plausible reading, ambiguous phrasing, public wording, and effects on an audience. A later clarification does not add a distinct rationale.",
+      "baselineBlocks": {
+        "charitable-reconstruction": 3,
+        "literal-accountability": 4
+      },
+      "category": "Expression",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0015",
+      "topic": "Emotion",
+      "decision": "no-add",
+      "note": "Emotional evidence about experienced harms and emotional motivation to act are both articulated. Specific emotions are examples, not separate mechanisms.",
+      "baselineBlocks": {
+        "evidence-of-experience": 3,
+        "motivation": 3
+      },
+      "category": "Expression",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0016",
+      "topic": "Civility",
+      "decision": "no-add",
+      "note": "Tone as a condition for attendance and unequal exposure to abrasiveness are covered. Candor already protects truthful criticism against offense-based vetoes.",
+      "baselineBlocks": {
+        "restraint": 5,
+        "candor": 4
+      },
+      "category": "Expression",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0017",
+      "topic": "Silence",
+      "decision": "no-add",
+      "note": "The poles already distinguish refusal to disclose conscience from accountability for public claims. A pause to think is not a claim for indefinite refusal or forced answer.",
+      "baselineBlocks": {
+        "refusal": 4,
+        "challenge": 3
+      },
+      "category": "Expression",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0018",
+      "topic": "Language standards",
+      "decision": "no-add",
+      "note": "Institution-funded translation and the precision of learned terms already cover the main motives. Providing a shared glossary illustrates institutional responsibility.",
+      "baselineBlocks": {
+        "participants": 4,
+        "institution": 3
+      },
+      "category": "Expression",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0019",
+      "topic": "Speaking opportunity",
+      "decision": "add",
+      "note": "Retained material access through expenses or care support, a distinct barrier before speaking time, recognition and interruptions occur.",
+      "baselineBlocks": {
+        "equal-allocation": 3,
+        "corrective-allocation": 3
+      },
+      "category": "Power",
+      "candidates": 1
+    },
+    {
+      "id": "xdi0020",
+      "topic": "Facilitation",
+      "decision": "no-add",
+      "note": "Skilled procedural work and accountability of the chair are represented. Self-facilitation already answers inadvertent concentration of procedure and influence.",
+      "baselineBlocks": {
+        "facilitator": 4,
+        "assembly": 3
+      },
+      "category": "Power",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0021",
+      "topic": "Credibility",
+      "decision": "add",
+      "note": "Retained a first-pass review that withholds status signals, reducing the need for evaluators to detect their own bias. Baseline identifies the distortion without including this preventive mechanism.",
+      "baselineBlocks": {
+        "track-record": 3,
+        "bias-correction": 3
+      },
+      "category": "Power",
+      "candidates": 1
+    },
+    {
+      "id": "xdi0022",
+      "topic": "Agenda",
+      "decision": "no-add",
+      "note": "Member control of which issues receive a hearing and organizer responsibility for coherently prepared meetings are covered.",
+      "baselineBlocks": {
+        "members": 3,
+        "mandated-leadership": 3
+      },
+      "category": "Power",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0023",
+      "topic": "Transparency",
+      "decision": "no-add",
+      "note": "Public record and protections from retaliation are already articulated. Anonymous findings or redaction combine existing rationales rather than add an independent motive.",
+      "baselineBlocks": {
+        "public-accountability": 3,
+        "confidentiality": 3
+      },
+      "category": "Power",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0024",
+      "topic": "Dissent protection",
+      "decision": "add",
+      "note": "Added an institutional record of dissent that can be recovered after a decision goes into effect. This preserves the record rather than assuming dissent will change the present decision.",
+      "baselineBlocks": {
+        "contestability": 3,
+        "mandate-stability": 3
+      },
+      "category": "Power",
+      "candidates": 1
+    },
+    {
+      "id": "xdi0025",
+      "topic": "Decision rule",
+      "decision": "no-add",
+      "note": "Majority termination, consensus objection-handling, and specialized decision authority are distinct and covered. W3C-style escalation is useful context for dissent records rather than an extra reason for one decision rule.",
+      "baselineBlocks": {
+        "majority": 3,
+        "consensus": 3,
+        "delegation": 3
+      },
+      "category": "Decisions",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0026",
+      "topic": "Justification",
+      "decision": "no-add",
+      "note": "The two sets already distinguish universally accessible justifications from overlapping but different grounds. A religious or secular example repeats that distinction.",
+      "baselineBlocks": {
+        "common-reasons": 3,
+        "overlapping-reasons": 3
+      },
+      "category": "Decisions",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0027",
+      "topic": "Local autonomy",
+      "decision": "no-add",
+      "note": "Local terrain and proximity to consequences are covered, as are portable expectations and the risk of favoritism. An interstate example adds no motive.",
+      "baselineBlocks": {
+        "local-discretion": 3,
+        "uniform-rule": 3
+      },
+      "category": "Decisions",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0028",
+      "topic": "Experimentation",
+      "decision": "no-add",
+      "note": "Pilot reversibility and evidence are covered. Uniform adoption already includes reforms that only work if everyone moves together and concern about delays.",
+      "baselineBlocks": {
+        "pilot": 3,
+        "uniform-adoption": 3
+      },
+      "category": "Decisions",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0029",
+      "topic": "Minority veto",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish intensity, accommodation leverage, revisability, and blockage costs. A specific high-stakes minority claim would exemplify the existing veto reason.",
+      "baselineBlocks": {
+        "veto": 3,
+        "override": 3
+      },
+      "category": "Decisions",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0030",
+      "topic": "Binding decisions",
+      "decision": "no-add",
+      "note": "Behavioral compliance without a loyalty declaration and coherent representation to outsiders are both articulated. Formal spokesperson roles would be a different policy choice.",
+      "baselineBlocks": {
+        "behavioral-compliance": 3,
+        "public-endorsement": 3
+      },
+      "category": "Decisions",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0031",
+      "topic": "Admission",
+      "decision": "no-add",
+      "note": "Openness already distinguishes admitting unexpected contributors from screening for conformity. Mission eligibility covers scarce places and protected internal disagreement.",
+      "baselineBlocks": {
+        "open-eligibility": 3,
+        "mission-eligibility": 3
+      },
+      "category": "Membership",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0032",
+      "topic": "Toleration",
+      "decision": "no-add",
+      "note": "The poles already distinguish material noninterference from standing as an equal and discuss the obligation to express approval.",
+      "baselineBlocks": {
+        "noninterference": 3,
+        "recognition": 3
+      },
+      "category": "Membership",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0033",
+      "topic": "Boundaries",
+      "decision": "no-add",
+      "note": "Existing reasons address freedom of association, unpopular communities, power over nonmembers and responsibility for effects without control over mission.",
+      "baselineBlocks": {
+        "associational-autonomy": 4,
+        "external-accountability": 3
+      },
+      "category": "Membership",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0034",
+      "topic": "Exit",
+      "decision": "add",
+      "note": "Added a practical barrier to leaving: loss of access to one’s own previous contributions. Existing text discusses exit as discipline and obligations after membership without addressing switching costs through portability.",
+      "baselineBlocks": {
+        "freedom-to-leave": 3,
+        "loyalty": 3
+      },
+      "category": "Membership",
+      "candidates": 1
+    },
+    {
+      "id": "xdi0035",
+      "topic": "Plural institutions",
+      "decision": "no-add",
+      "note": "Negotiation across practices and the learning value of contact are covered. Institutions being unable to share premises without changing themselves is already the basis of parallel operation.",
+      "baselineBlocks": {
+        "common-institution": 3,
+        "parallel-institutions": 3
+      },
+      "category": "Membership",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0036",
+      "topic": "Knowledge access",
+      "decision": "add",
+      "note": "Added preserving downstream use conditions with knowledge when it leaves the original community. Existing reasons concern deciding who authorizes an initial publication and the duties of current holders.",
+      "baselineBlocks": {
+        "individual-discretion": 3,
+        "collective-authorization": 3
+      },
+      "category": "Membership",
+      "candidates": 1
+    },
+    {
+      "id": "xdi0037",
+      "topic": "Obligation basis",
+      "decision": "no-add",
+      "note": "Individual undertaking and duties arising from roles or shared history are already explicit. Consent withdrawal from research is a special procedure and does not change the obligation-basis distinction.",
+      "baselineBlocks": {
+        "consent": 4,
+        "relationship": 3
+      },
+      "category": "Relationships",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0038",
+      "topic": "Care",
+      "decision": "no-add",
+      "note": "Specific moral claims from closeness and protection of publicly allocated resources through common criteria are both articulated.",
+      "baselineBlocks": {
+        "partiality": 3,
+        "impartiality": 3
+      },
+      "category": "Relationships",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0039",
+      "topic": "Reciprocity",
+      "decision": "no-add",
+      "note": "Existing reasons address dignity, sustainability, and evidence of mutuality versus immediate need and help without return. Delayed return illustrates reasonable reciprocity.",
+      "baselineBlocks": {
+        "mutuality": 3,
+        "unconditional-aid": 4
+      },
+      "category": "Relationships",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0040",
+      "topic": "Trust",
+      "decision": "no-add",
+      "note": "The blocks already discuss the costs of suspicion, initial ordinary trust, graduation of stakes, and revisability.",
+      "baselineBlocks": {
+        "extended-trust": 4,
+        "earned-trust": 3
+      },
+      "category": "Relationships",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0041",
+      "topic": "Solidarity",
+      "decision": "no-add",
+      "note": "Common commitments and resilience through disagreement are present, as are freedom from demonstrations of belonging and independent judgment as a credibility check.",
+      "baselineBlocks": {
+        "shared-identity": 3,
+        "individual-independence": 4
+      },
+      "category": "Relationships",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0042",
+      "topic": "Responsibility",
+      "decision": "no-add",
+      "note": "Institutional durability and accountability for defaults are covered. The individual pole clearly distinguishes responsibility for each action and silence.",
+      "baselineBlocks": {
+        "institutions": 3,
+        "individuals": 4
+      },
+      "category": "Relationships",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0043",
+      "topic": "Continued engagement",
+      "decision": "no-add",
+      "note": "The benefits of accumulated trust and the cost of attention already cover deciding whether to continue a fully mapped disagreement.",
+      "baselineBlocks": {
+        "further-engagement": 4,
+        "disengagement": 3
+      },
+      "category": "Conflict",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0044",
+      "topic": "Repair",
+      "decision": "no-add",
+      "note": "Consent, concrete harm rather than rule breach, reintegration, consequences, and protection during repair are already covered. A restitution example illustrates an existing reason.",
+      "baselineBlocks": {
+        "restorative-response": 4,
+        "sanctions": 3
+      },
+      "category": "Conflict",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0045",
+      "topic": "Reconciliation",
+      "decision": "no-add",
+      "note": "Existing reasons cover making amends credible and allowing settlement without renewed closeness. Specific restrictions on contact repeat a protected-distance rationale.",
+      "baselineBlocks": {
+        "renewed-relationship": 3,
+        "protected-distance": 3
+      },
+      "category": "Conflict",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0046",
+      "topic": "Mediation",
+      "decision": "add",
+      "note": "Added independence and communicative access for a party who needs an interpreter. This is a concrete condition for meaningful participation before discussing either terms or understanding.",
+      "baselineBlocks": {
+        "settlement": 3,
+        "understanding": 3,
+        "procedural-fairness": 3
+      },
+      "category": "Conflict",
+      "candidates": 1
+    },
+    {
+      "id": "xdi0047",
+      "topic": "Exclusion",
+      "decision": "no-add",
+      "note": "Conditional retention already includes protective restrictions and a continued stake in repair. Removal covers repeated violations after warning and the group’s ability to function.",
+      "baselineBlocks": {
+        "conditional-retention": 3,
+        "removal": 3
+      },
+      "category": "Conflict",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0048",
+      "topic": "Public opposition",
+      "decision": "no-add",
+      "note": "Both responses already distinguish effectiveness of internal repair and accountability when internal channels fail. Naming another audience would not add a motive.",
+      "baselineBlocks": {
+        "internal-voice": 3,
+        "external-voice": 3
+      },
+      "category": "Conflict",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0049",
+      "topic": "When dialogue should stop",
+      "decision": "no-add",
+      "note": "The reviewed reasons already ask whether stopping protects people or entrenches comfort and whether persistence rewards harmful participation. A pause and a final close are distinct interventions, not additional motives for either pole.",
+      "baselineBlocks": {
+        "end": 4,
+        "persist": 3
+      },
+      "category": "Conflict",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0050",
+      "topic": "Bad faith",
+      "decision": "no-add",
+      "note": "Existing reasons cover evidentiary risks of dismissal, speaking to bystanders, admitting cooperative standards, and protecting participant time.",
+      "baselineBlocks": {
+        "engage": 3,
+        "exclude": 3
+      },
+      "category": "Conflict",
+      "candidates": 0
+    },
+    {
+      "id": "xdi0051",
+      "topic": "Exit",
+      "decision": "no-add",
+      "note": "The conflict-specific exit blocks already treat a departure as diagnostic or as evidence of failed dialogue. Belonging and practical switching costs are separately handled in the membership exit topic.",
+      "baselineBlocks": {
+        "verdict": 3,
+        "failure": 2
+      },
+      "category": "Conflict",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xdi0005:independent-critique#CWDI1",
+      "topicId": "xdi0005",
+      "blockKey": "independent-critique",
+      "text": "I want people to report close calls while they are still fresh, even when the person who spotted the trouble has no way to propose a fix.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nasa.gov/human-systems-integration-division/aviation-safety-reporting-system-overview/"
+      ],
+      "note": "NASA’s voluntary reporting system receives close-call observations and analysts use them to identify hazards. The inference concerns timeliness and early warning. The source does not isolate the effect of an alternative-required policy."
+    },
+    {
+      "id": "R:xdi0019:corrective-allocation#CWDI2",
+      "topicId": "xdi0019",
+      "blockKey": "corrective-allocation",
+      "text": "I want the group to cover costs such as childcare or transport when those are what keep someone from getting to the discussion in the first place.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en/full-report/component-8.html"
+      ],
+      "note": "The OECD identifies compensation and other support as means of making attendance possible across differences in current resources. The motive extends corrective speaking opportunity upstream to attendance itself."
+    },
+    {
+      "id": "R:xdi0021:bias-correction#CWDI3",
+      "topicId": "xdi0021",
+      "blockKey": "bias-correction",
+      "text": "I want proposals assessed without names on the first pass where that is practical, so reviewers can focus on the actual reasoning before a prestigious affiliation has a chance to sway them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/29138317/"
+      ],
+      "note": "One controlled paper-review experiment found higher odds of favorable recommendations to prominent authors or affiliations when identity was available. Application to civic proposals is inferred. The original result concerns a conference, not all groups."
+    },
+    {
+      "id": "R:xdi0024:contestability#CWDI4",
+      "topicId": "xdi0024",
+      "blockKey": "contestability",
+      "text": "I want a formal objection to stay in the record even if the group goes ahead, so the next group can revisit that objection without having to reconstruct it from memory.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/guide/council/council-steps.html"
+      ],
+      "note": "The W3C guide requires a public record of formal objections about public documents and describes escalation. The later-group review motive is inferred and is independent of whether a decision proceeds."
+    },
+    {
+      "id": "R:xdi0034:freedom-to-leave#CWDI5",
+      "topicId": "xdi0034",
+      "blockKey": "freedom-to-leave",
+      "text": "I want to be able to take a usable copy of my own contributions when I leave, so I do not have to stay just to keep access to my past work.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/dealing-requests-individuals_en"
+      ],
+      "note": "The Commission uses a service-switching example to explain portability of supplied personal data in particular circumstances. Application as a voluntary association policy is inferred and makes no legal entitlement or claim over other members’ material."
+    },
+    {
+      "id": "R:xdi0036:collective-authorization#CWDI6",
+      "topicId": "xdi0036",
+      "blockKey": "collective-authorization",
+      "text": "I want the originating community to be able to attach its conditions to shared knowledge so later readers understand what they are being invited to do with it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://localcontexts.org/labels/traditional-knowledge-labels/"
+      ],
+      "note": "Local Contexts documents community-defined protocols for knowledge and cultural material circulating apart from its source context. This concerns downstream intelligibility of permissions, not a general legal claim."
+    },
+    {
+      "id": "R:xdi0046:procedural-fairness#CWDI7",
+      "topicId": "xdi0046",
+      "blockKey": "procedural-fairness",
+      "text": "I care that a participant has access to an interpreter independent of the other party, so they can put their own understanding of the dispute into words before any agreement is considered.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.mass.gov/info-details/standards-and-procedures-of-the-office-of-language-access-section-800-requesting-interpreter-services"
+      ],
+      "note": "Massachusetts Trial Court procedures explicitly provide for requesting interpreters in onsite mediation and conciliation. General application beyond these programs is inferred."
+    }
+  ]
+}
