@@ -1,0 +1,999 @@
+{
+  "skin": "theoricapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "d4461b79893387d65b779bacfac5233a5c5122224ceda2fecb8978669a8da140",
+    "topics": 74
+  },
+  "reviewedTopicCount": 74,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xth0001",
+      "decision": "no-add",
+      "note": "Existing schools separately address existence, checkability, construction and structure.",
+      "category": "Foundations & Ontology",
+      "topic": "Foundations of Mathematics: schools",
+      "baselineBlocks": {
+        "platonism": 4,
+        "formalism": 4,
+        "intuitionism": 4,
+        "logicism": 4,
+        "structuralism": 4,
+        "quine-putnam-indispensability": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0002",
+      "decision": "no-add",
+      "note": "Membership, relations and equivalence already have distinct foundational grounds.",
+      "category": "Foundations & Ontology",
+      "topic": "Foundations: formal frameworks",
+      "baselineBlocks": {
+        "zfc-set-theory": 4,
+        "category-theory-topoi": 4,
+        "homotopy-type-theory-hott": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0003",
+      "decision": "no-add",
+      "note": "The existence of usable witnesses and the value of classical methods already differentiate the positions.",
+      "category": "Foundations & Ontology",
+      "topic": "Excluded middle",
+      "baselineBlocks": {
+        "classical-logic": 4,
+        "classical-constructively-careful": 4,
+        "constructive-logic": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0004",
+      "decision": "no-add",
+      "note": "Independent convergence and choice of framework already motivate separate accounts.",
+      "category": "Foundations & Ontology",
+      "topic": "Mathematics: discovered or invented",
+      "baselineBlocks": {
+        "discovered": 4,
+        "invented-then-discovered": 3,
+        "invented": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0005",
+      "decision": "no-add",
+      "note": "Representational fit and mind dependence are already distinct.",
+      "category": "Foundations & Ontology",
+      "topic": "Mathematical universe: reality or mind",
+      "baselineBlocks": {
+        "radical-mathematical-realism": 4,
+        "structural-realism": 4,
+        "epistemic-anti-realism": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0006",
+      "decision": "no-add",
+      "note": "Working utility and ontological commitment already differ.",
+      "category": "Foundations & Ontology",
+      "topic": "Infinity",
+      "baselineBlocks": {
+        "actual-infinity": 4,
+        "working-actual-infinity": 4,
+        "potential-infinity": 4,
+        "finitism-and-ultrafinitism": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0032",
+      "decision": "no-add",
+      "note": "Changes of axioms, representation and invariance already distinguish positions.",
+      "category": "Foundations & Ontology",
+      "topic": "Can mathematics be revised?",
+      "baselineBlocks": {
+        "revisable": 4,
+        "revisable-in-form": 3,
+        "not-revisable": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0033",
+      "decision": "no-add",
+      "note": "Construction, proof and recognition already supply separate epistemic routes.",
+      "category": "Foundations & Ontology",
+      "topic": "How do we know mathematical truths?",
+      "baselineBlocks": {
+        "intuition": 4,
+        "proof": 4,
+        "pattern-recognition": 4,
+        "construction": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0034",
+      "decision": "no-add",
+      "note": "Plural frameworks and structural unification are already separated.",
+      "category": "Foundations & Ontology",
+      "topic": "One true mathematics or many?",
+      "baselineBlocks": {
+        "one-mathematics": 4,
+        "many-mathematics": 3,
+        "one-structure": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0035",
+      "decision": "no-add",
+      "note": "Model use and interpretations of competing universes are already distinguished.",
+      "category": "Foundations & Ontology",
+      "topic": "Set-Theoretic Universe vs. Multiverse",
+      "baselineBlocks": {
+        "unique-true-universe-v": 4,
+        "pragmatic-working-pluralism": 4,
+        "full-set-theoretic-multiverse": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0036",
+      "decision": "no-add",
+      "note": "Selection effects, scientific indispensability and autonomous mathematical fit already have separate reasons.",
+      "category": "Foundations & Ontology",
+      "topic": "Unreasonable Effectiveness & Indispensability",
+      "baselineBlocks": {
+        "quine-putnam-physical-indispensability": 4,
+        "cognitive-and-structural-filtering": 4,
+        "autonomous-platonic-harmony": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0037",
+      "decision": "no-add",
+      "note": "Continuity, intrinsic acceptability and fruitfulness already motivate the alternatives.",
+      "category": "Foundations & Ontology",
+      "topic": "Adopting New Axioms Beyond ZFC",
+      "baselineBlocks": {
+        "freeze-core-foundations-at-zfc": 4,
+        "intrinsic-conceptual-justification-only": 4,
+        "extrinsic-fruitfulness-justifies-large-cardinals": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0071",
+      "decision": "no-add",
+      "note": "Fixed-system limitations and interpretations of mathematical truth already differ.",
+      "category": "Foundations & Ontology",
+      "topic": "What Do Gödel's Incompleteness Theorems Mean?",
+      "baselineBlocks": {
+        "truth-outruns-proof": 4,
+        "technical-limit-work-goes-on": 4,
+        "truth-is-provability-with-witness": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0038",
+      "decision": "no-add",
+      "note": "Minimal assumptions as information about the theorem are already the core motivation.",
+      "category": "Foundations & Ontology",
+      "topic": "Reverse Mathematics & Axiom Economy",
+      "baselineBlocks": {
+        "value-of-finding-exact-minimal-axioms": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0007",
+      "decision": "no-add",
+      "note": "Theory-building and direct pursuit already distinguish problem-solving motives.",
+      "category": "Method & Style",
+      "topic": "Method",
+      "baselineBlocks": {
+        "the-rising-sea": 4,
+        "the-hammer-chisel": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0008",
+      "decision": "no-add",
+      "note": "General patterns and unusual concrete objects have separate rationales.",
+      "category": "Method & Style",
+      "topic": "Abstraction style",
+      "baselineBlocks": {
+        "extreme-structural-abstraction": 4,
+        "exceptional-concrete-jewels": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0009",
+      "decision": "no-add",
+      "note": "Economy, problem fit and case-grounding are already explicit.",
+      "category": "Method & Style",
+      "topic": "Abstraction level",
+      "baselineBlocks": {
+        "high-abstraction": 4,
+        "problem-pitched": 4,
+        "low-abstraction": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0010",
+      "decision": "no-add",
+      "note": "Existing aesthetics span accessibility, compression, surprise and structural connection.",
+      "category": "Method & Style",
+      "topic": "Erdős's \"The Book\": Proof Aesthetics",
+      "baselineBlocks": {
+        "brevity-and-economy": 4,
+        "shocking-twist-of-insight": 4,
+        "effortless-inevitability": 3,
+        "elementary-accessibility": 4,
+        "deep-structural-unity": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0011",
+      "decision": "add",
+      "note": "Section 508 guidance explains the accessibility benefit of structured math markup. This is a participation reason beyond symbolic scalability and translation.",
+      "category": "Method & Style",
+      "topic": "Thinking",
+      "baselineBlocks": {
+        "visual": 4,
+        "symbolic": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xth0012",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish discovery aid, scrutiny and documented intuition failure.",
+      "category": "Method & Style",
+      "topic": "Intuition",
+      "baselineBlocks": {
+        "trust": 4,
+        "trust-but-verify": 4,
+        "distrust": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0043",
+      "decision": "no-add",
+      "note": "Concrete discovery and transfer across cases are already distinct motivations.",
+      "category": "Method & Style",
+      "topic": "Examples vs. Axioms & Computation vs. Functoriality",
+      "baselineBlocks": {
+        "concrete-examples-or-general-axioms": 3,
+        "explicit-computation-or-functorial-abstraction": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0044",
+      "decision": "no-add",
+      "note": "Expressive self-containment and productive imports already motivate alternatives.",
+      "category": "Method & Style",
+      "topic": "Purity of Methods",
+      "baselineBlocks": {
+        "elementary-self-contained-purity": 4,
+        "value-both-elementary-and-transcendental": 4,
+        "celebrate-cross-field-heavy-machinery": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0045",
+      "decision": "no-add",
+      "note": "Recovering a model and stating invariant characterization already have separate grounds.",
+      "category": "Method & Style",
+      "topic": "Concrete Classification vs. Universal Properties",
+      "baselineBlocks": {
+        "explicit-canonical-models": 4,
+        "bridge-models-and-universal-maps": 4,
+        "pure-universal-property-definitions": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0046",
+      "decision": "no-add",
+      "note": "Computation as a filter and computation as a generator are already differentiated.",
+      "category": "Method & Style",
+      "topic": "Experimental Mathematics & Symbolic Pattern-Hunting",
+      "baselineBlocks": {
+        "pure-deductive-thought-first": 4,
+        "computation-inspires-conjectures-only": 4,
+        "full-experimental-math-discovery-engine": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0072",
+      "decision": "no-add",
+      "note": "Clarity, fertility, beauty and contact with other fields already motivate different problem selection.",
+      "category": "Method & Style",
+      "topic": "What Makes a Problem Worth Working On?",
+      "baselineBlocks": {
+        "crisp-and-elementary": 4,
+        "fertile-and-theory-forcing": 4,
+        "beautiful-and-serious": 4,
+        "physically-and-geometrically-grounded": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0013",
+      "decision": "no-add",
+      "note": "Each area already has a characteristic object and rationale.",
+      "category": "Branches & Territory",
+      "topic": "The Quadrivium of Pure Mathematics",
+      "baselineBlocks": {
+        "algebra-symmetry": 4,
+        "geometry-topology": 4,
+        "analysis-continua": 4,
+        "number-theory-arithmetic": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0014",
+      "decision": "no-add",
+      "note": "The existing pole gives distinct motives grounded in finite depth and discrete structure.",
+      "category": "Branches & Territory",
+      "topic": "Combinatorics",
+      "baselineBlocks": {
+        "affinity-for-discrete-mathematics-combinatorics": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0015",
+      "decision": "no-add",
+      "note": "Operations on discrete objects and analytic treatment of continua are already distinguished.",
+      "category": "Branches & Territory",
+      "topic": "Continuity",
+      "baselineBlocks": {
+        "discrete": 4,
+        "continuous": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0016",
+      "decision": "no-add",
+      "note": "Pure, application-ready and use-oriented purposes already differ.",
+      "category": "Branches & Territory",
+      "topic": "Purpose",
+      "baselineBlocks": {
+        "pure": 4,
+        "use-inspired-basic-research-pasteur-s-quadrant": 4,
+        "applied": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0054",
+      "decision": "no-add",
+      "note": "Changing technique and seeking arithmetic meaning already distinguish research emphases.",
+      "category": "Branches & Territory",
+      "topic": "Analytic vs. Algebraic Number Theory",
+      "baselineBlocks": {
+        "analytic-sieves-l-functions-and-estimates": 4,
+        "arithmetic-geometric-synthesis": 4,
+        "algebraic-galois-cohomology-and-motives": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0055",
+      "decision": "no-add",
+      "note": "Classical analytic methods, cross-place comparisons and non-archimedean structure are distinct.",
+      "category": "Branches & Territory",
+      "topic": "Archimedean Real/Complex vs. p-Adic & Non-Archimedean Worlds",
+      "baselineBlocks": {
+        "classical-archimedean-continuum": 4,
+        "adelic-local-global-balance": 4,
+        "p-adic-and-perfectoid-ultrametric-beauty": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0056",
+      "decision": "no-add",
+      "note": "The payoff and overhead of retaining higher structure already motivate alternatives.",
+      "category": "Branches & Territory",
+      "topic": "Classical Algebraic Varieties vs. Derived & ∞-Categorical Geometry",
+      "baselineBlocks": {
+        "concrete-classical-varieties-and-schemes": 4,
+        "pragmatic-derived-categories-when-needed": 4,
+        "full-higher-stacks-and-infinity-category-paradigm": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0057",
+      "decision": "no-add",
+      "note": "Knowing a bound and proving finiteness already carry distinct epistemic benefits.",
+      "category": "Branches & Territory",
+      "topic": "Effective Diophantine Algorithms vs. Ineffective Finiteness Theorems",
+      "baselineBlocks": {
+        "explicit-computable-bounds-only": 4,
+        "finiteness-first-effectivize-later": 4,
+        "celebrate-pure-structural-finiteness": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0058",
+      "decision": "no-add",
+      "note": "Finite classification, continuous group structure and metric geometry already motivate the alternatives.",
+      "category": "Branches & Territory",
+      "topic": "Group Theory Ethos: Finite Classification vs. Geometric Group Theory",
+      "baselineBlocks": {
+        "finite-simple-groups-and-representation-tables": 4,
+        "lie-and-algebraic-group-symmetry": 4,
+        "infinite-geometric-and-hyperbolic-groups": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0059",
+      "decision": "no-add",
+      "note": "Local-to-global obstruction already anchors the baseline reasons.",
+      "category": "Branches & Territory",
+      "topic": "Homological Algebra & Cohomology as Universal Lens",
+      "baselineBlocks": {
+        "centrality-of-cohomological-and-homological-machinery": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0060",
+      "decision": "no-add",
+      "note": "Structural and quantitative styles already have separate methodological advantages.",
+      "category": "Branches & Territory",
+      "topic": "Soft Functional Analysis vs. Hard Harmonic & PDE Analysis",
+      "baselineBlocks": {
+        "soft-banach-hilbert-and-operator-algebras": 4,
+        "dual-soft-hard-synthesis": 4,
+        "hard-oscillatory-integrals-and-quantitative-pdes": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0061",
+      "decision": "no-add",
+      "note": "Dimension-specific phenomena and transfer across dimensions are already represented.",
+      "category": "Branches & Territory",
+      "topic": "Low-Dimensional Geometric Topology vs. High-Dimensional Surgery & Homotopy",
+      "baselineBlocks": {
+        "wild-3-and-4-manifold-geometry-thurston-donaldson": 4,
+        "cross-dimensional-gauge-and-floer-bridges": 4,
+        "high-dim-surgery-and-stable-homotopy": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0062",
+      "decision": "no-add",
+      "note": "Curvature, invariants and links between fields already motivate choices.",
+      "category": "Branches & Territory",
+      "topic": "Metric/Riemannian Geometry vs. Symplectic & Complex Geometry",
+      "baselineBlocks": {
+        "riemannian-curvature-and-geometric-flows": 4,
+        "symplectic-flexibility-and-pseudoholomorphic-curves": 4,
+        "complex-kahler-and-calabi-yau-rigidity": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0063",
+      "decision": "no-add",
+      "note": "Handling singular limits versus smooth baselines and different spectral structures already appears.",
+      "category": "Branches & Territory",
+      "topic": "Classical Manifolds vs. Noncommutative & Synthetic Metric Spaces",
+      "baselineBlocks": {
+        "smooth-classical-manifolds-first": 4,
+        "singular-limits-and-alexandrov-rcd-spaces": 4,
+        "noncommutative-spectral-triples-connes": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0064",
+      "decision": "no-add",
+      "note": "Finding an explicit witness and learning typical behavior already motivate alternatives.",
+      "category": "Branches & Territory",
+      "topic": "Probabilistic Method & Random Structures vs. Explicit Deterministic Constructions",
+      "baselineBlocks": {
+        "explicit-deterministic-constructions-only": 4,
+        "probabilistic-existence-then-derandomize": 4,
+        "random-objects-reveal-typical-truth": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0065",
+      "decision": "no-add",
+      "note": "Time evolution and invariant description are already independently valued.",
+      "category": "Branches & Territory",
+      "topic": "Dynamical Systems & Ergodic Theory vs. Static Structure",
+      "baselineBlocks": {
+        "time-evolution-and-ergodic-dynamics": 4,
+        "static-algebraic-and-topological-invariants": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0066",
+      "decision": "no-add",
+      "note": "Effective possibility versus feasibility at scale already forms the relevant divide.",
+      "category": "Branches & Territory",
+      "topic": "Computability vs. Computational Complexity as Mathematical Foundation",
+      "baselineBlocks": {
+        "classical-turing-computability-and-degrees": 4,
+        "bridging-logic-and-complexity": 4,
+        "feasible-complexity-p-vs-np-is-primary": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0067",
+      "decision": "no-add",
+      "note": "Reuse of existing geometry and model-theoretic explanatory transfer are already distinguished.",
+      "category": "Branches & Territory",
+      "topic": "Model Theory & O-Minimality vs. Classical Algebraic Geometry",
+      "baselineBlocks": {
+        "classical-core-algebra-and-geometry": 4,
+        "model-theoretic-tame-bridge": 4,
+        "model-theory-and-stability-organize-all-math": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0068",
+      "decision": "no-add",
+      "note": "Complexity of rule sets and pragmatic settings already represent different aims.",
+      "category": "Branches & Territory",
+      "topic": "Descriptive Set Theory & Determinacy vs. General Topology",
+      "baselineBlocks": {
+        "classical-point-set-and-algebraic-topology": 4,
+        "borel-equivalence-and-polish-pragmatism": 4,
+        "descriptive-set-theory-and-determinacy-paradigm": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0069",
+      "decision": "no-add",
+      "note": "Sharp bounds and structural inference already have separate values.",
+      "category": "Branches & Territory",
+      "topic": "Extremal/Ramsey Combinatorics vs. Structural Graph Theory",
+      "baselineBlocks": {
+        "sharp-extremal-and-ramsey-thresholds": 4,
+        "regularity-and-pseudorandomness-bridge": 4,
+        "structural-minors-and-decomposition-theory": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0070",
+      "decision": "no-add",
+      "note": "The baseline already explains the stronger structure recovered by lifting an invariant.",
+      "category": "Branches & Territory",
+      "topic": "Category-Theoretic Categorification & Higher Algebra",
+      "baselineBlocks": {
+        "commitment-to-categorification-numbers-vector-spaces-categories": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0017",
+      "decision": "add",
+      "note": "ACM’s evaluation program distinguishes executable and reusable artifacts. Applying that design to mathematics proof confidence is inferred.",
+      "category": "Proof & Verification",
+      "topic": "Computer Proof",
+      "baselineBlocks": {
+        "accept": 4,
+        "accept-with-audit": 4,
+        "reject": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xth0018",
+      "decision": "no-add",
+      "note": "Reusable libraries and time cost are already in the baseline. The Mathlib site corroborates without adding this motive.",
+      "category": "Proof & Verification",
+      "topic": "Proof verification",
+      "baselineBlocks": {
+        "distraction-from-creative-discovery": 4,
+        "targeted-tool-for-complex-landmarks": 4,
+        "future-standard-for-all-research-proofs": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0019",
+      "decision": "no-add",
+      "note": "Utility, selective acceptance and constructive objections are independently represented.",
+      "category": "Proof & Verification",
+      "topic": "Axiom of Choice (AC) Stance",
+      "baselineBlocks": {
+        "unconditional-acceptance-zfc": 4,
+        "skeptical-restriction-zf-dependent-choice": 4,
+        "defiant-rejection-constructive-determinacy": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0020",
+      "decision": "no-add",
+      "note": "Questions focused on named milestones versus infrastructure and open conceptual worlds already motivate alternatives.",
+      "category": "Proof & Verification",
+      "topic": "Conjecture orientation",
+      "baselineBlocks": {
+        "conjecture-solver": 4,
+        "solve-by-building": 4,
+        "theory-builder": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0021",
+      "decision": "no-add",
+      "note": "Existing motives separate assurance, insight and guided rigor.",
+      "category": "Proof & Verification",
+      "topic": "Proof",
+      "baselineBlocks": {
+        "rigor": 4,
+        "intuition-guided-rigor": 4,
+        "intuition": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0039",
+      "decision": "no-add",
+      "note": "Explanatory reach, formal warrant and opening new methods already differ.",
+      "category": "Proof & Verification",
+      "topic": "Primary Purpose of a Mathematical Proof",
+      "baselineBlocks": {
+        "ironclad-logical-certitude": 4,
+        "human-conceptual-understanding": 4,
+        "generating-new-methods-and-concepts": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0040",
+      "decision": "no-add",
+      "note": "Expository economy and independently checkable gaps are already represented.",
+      "category": "Proof & Verification",
+      "topic": "Informal Conceptual Rigor vs. Bourbaki Precision",
+      "baselineBlocks": {
+        "high-level-intuitive-fluency": 3,
+        "standard-peer-reviewed-rigor": 4,
+        "airtight-axiomatic-completeness": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0041",
+      "decision": "no-add",
+      "note": "Flagging uncertainty, proof-before-credit and the value of conjecture are already distinct.",
+      "category": "Proof & Verification",
+      "topic": "Speculative \"Theoretical Mathematics\" & Heuristics",
+      "baselineBlocks": {
+        "publish-only-complete-proofs": 4,
+        "clearly-flagged-conjectural-program": 4,
+        "bold-speculative-synthesis-leads-the-way": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0042",
+      "decision": "no-add",
+      "note": "Existing case centers on verification by independent readers. No new rationale retained.",
+      "category": "Proof & Verification",
+      "topic": "Refereeing Duty & Verification of Ultra-Long Proofs",
+      "baselineBlocks": {
+        "strict-line-by-line-public-verifiability-before-acceptance": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0074",
+      "decision": "no-add",
+      "note": "Baseline motivations already distinguish routine trust, prioritizing landmark audits and formal verification.",
+      "category": "Proof & Verification",
+      "topic": "Do You Trust the Published Literature?",
+      "baselineBlocks": {
+        "broadly-reliable-refereed-canon": 4,
+        "trust-but-audit-landmarks": 4,
+        "systematically-unreliable-until-formalized": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0022",
+      "decision": "no-add",
+      "note": "Transferable beauty and expanding what can be proved are already differentiated.",
+      "category": "Beauty & Reality",
+      "topic": "Values",
+      "baselineBlocks": {
+        "elegance": 4,
+        "power": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0023",
+      "decision": "no-add",
+      "note": "Portability versus structural depth already distinguish values.",
+      "category": "Beauty & Reality",
+      "topic": "Results",
+      "baselineBlocks": {
+        "simplicity": 4,
+        "depth": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0024",
+      "decision": "no-add",
+      "note": "Beauty as evidence, heuristic and pleasure already reflects the issue.",
+      "category": "Beauty & Reality",
+      "topic": "Beauty",
+      "baselineBlocks": {
+        "essential": 4,
+        "beauty-as-a-clue": 4,
+        "incidental": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0025",
+      "decision": "no-add",
+      "note": "Independence of utility and surprising future applicability are already differentiated.",
+      "category": "Beauty & Reality",
+      "topic": "Hardy's stance",
+      "baselineBlocks": {
+        "proud-inutility-hardy-s-apology": 4,
+        "pleased-when-it-applies": 4,
+        "unreasonable-effectiveness-wigner": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0026",
+      "decision": "no-add",
+      "note": "Internal goals and reciprocity with physics already motivate separate positions.",
+      "category": "Beauty & Reality",
+      "topic": "Math-physics boundary",
+      "baselineBlocks": {
+        "autonomous-self-reference": 4,
+        "autonomous-physically-nourished": 4,
+        "physical-symbiosis": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0047",
+      "decision": "no-add",
+      "note": "Unity, local correspondences and specialization are already distinguished.",
+      "category": "Beauty & Reality",
+      "topic": "Grand Unity vs. Healthy Archipelago",
+      "baselineBlocks": {
+        "grand-unification-langlands-ideal": 4,
+        "web-of-local-analogies": 4,
+        "irreducible-archipelago-of-subfields": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0048",
+      "decision": "no-add",
+      "note": "Pedagogical costs and common-language gains are already represented.",
+      "category": "Beauty & Reality",
+      "topic": "Assessing Bourbaki's Historical Legacy",
+      "baselineBlocks": {
+        "sterile-over-abstraction": 4,
+        "essential-cleanup-that-overshot": 4,
+        "monumental-structural-triumph": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0049",
+      "decision": "no-add",
+      "note": "Need for boundary examples and the generative role of anomalies are already distinct.",
+      "category": "Beauty & Reality",
+      "topic": "Counterexamples & Mathematical \"Monsters\"",
+      "baselineBlocks": {
+        "distracting-pathologies": 4,
+        "necessary-boundary-fences": 4,
+        "vital-teachers-of-structure": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0027",
+      "decision": "no-add",
+      "note": "Large open collaboration and autonomy in focus are already independently motivated.",
+      "category": "The Mathematical Life",
+      "topic": "Social mode",
+      "baselineBlocks": {
+        "hyper-collaborative-itinerant-erdos-mode": 4,
+        "collaborative-with-retreats": 4,
+        "ascetic-monastic-solitude-perelman-grothendieck-mode": 4,
+        "massively-open-polymath": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0073",
+      "decision": "no-add",
+      "note": "AMS's statement about alphabetical order corroborates the baseline convention without adding a distinct reason.",
+      "category": "The Mathematical Life",
+      "topic": "Authorship & Credit in Collaboration",
+      "baselineBlocks": {
+        "alphabetical-and-egalitarian": 4,
+        "contribution-tracked": 4,
+        "single-author-ownership": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0028",
+      "decision": "no-add",
+      "note": "Live interaction and sharable computational output are already distinct reasons.",
+      "category": "The Mathematical Life",
+      "topic": "Instrument",
+      "baselineBlocks": {
+        "traditional-chalkboard": 4,
+        "digital-computational-experimentation": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0029",
+      "decision": "no-add",
+      "note": "Private insight and institutional legacy already motivate alternatives.",
+      "category": "The Mathematical Life",
+      "topic": "Reward",
+      "baselineBlocks": {
+        "private-aesthetic-epiphany": 4,
+        "institutional-immortality": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0030",
+      "decision": "no-add",
+      "note": "Priority, revision and durable exposition are already represented.",
+      "category": "The Mathematical Life",
+      "topic": "Output",
+      "baselineBlocks": {
+        "publish-quickly": 4,
+        "publish-then-perfect": 4,
+        "polish-forever": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0031",
+      "decision": "no-add",
+      "note": "Training, inquiry and time scarcity are already separate evaluative reasons.",
+      "category": "The Mathematical Life",
+      "topic": "Academic life",
+      "baselineBlocks": {
+        "teaching": 4,
+        "research-led-teaching": 4,
+        "research": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0050",
+      "decision": "no-add",
+      "note": "Assistance, joint production and concerns about comprehension already differ.",
+      "category": "The Mathematical Life",
+      "topic": "AI & Automated Theorem Proving in Pure Math",
+      "baselineBlocks": {
+        "threat-to-human-understanding": 4,
+        "conjecture-and-formalization-copilot": 4,
+        "co-creative-discovery-partner": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0051",
+      "decision": "add",
+      "note": "The Action Plan explicitly values common infrastructure alongside linguistic and disciplinary diversity. This goes beyond ownership and price.",
+      "category": "The Mathematical Life",
+      "topic": "Legacy Prestige Journals vs. Open Overlay Publishing",
+      "baselineBlocks": {
+        "flagship-journals-anchor-quality": 4,
+        "hybrid-arxiv-and-traditional-review": 3,
+        "diamond-open-overlay-journals": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xth0052",
+      "decision": "no-add",
+      "note": "Repeated levels of exposure, initial rigor and coherent pictures already motivate different pedagogy.",
+      "category": "The Mathematical Life",
+      "topic": "Mathematical Pedagogy: Intuition First vs. Axioms First",
+      "baselineBlocks": {
+        "concrete-and-geometric-intuition-first": 4,
+        "spiral-from-intuition-to-rigor": 4,
+        "clean-axiomatic-rigor-from-day-one": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xth0053",
+      "decision": "no-add",
+      "note": "Continuity of discovery, clarity and systematic naming already motivate the options.",
+      "category": "The Mathematical Life",
+      "topic": "Stewardship of Mathematical Terminology & Notation",
+      "baselineBlocks": {
+        "preserve-classical-historical-names": 4,
+        "pragmatic-clarifying-tweaks": 4,
+        "systematic-structural-refactoring": 4
+      },
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xth0011:symbolic#CW-THEORI-CS-1",
+      "topicId": "xth0011",
+      "blockKey": "symbolic",
+      "text": "I favor structured symbolic notation for shared work that people need to read through assistive technology. A formula in accessible markup can expose its structure directly instead of leaving the reader with an image.",
+      "status": "documented",
+      "note": "Section 508 guidance explains the accessibility benefit of structured math markup. This is a participation reason beyond symbolic scalability and translation.",
+      "sources": [
+        "https://www.section508.gov/create/accessible-equations-formulas/"
+      ]
+    },
+    {
+      "id": "R:xth0017:accept-with-audit#CW-THEORI-CS-2",
+      "topicId": "xth0017",
+      "blockKey": "accept-with-audit",
+      "text": "I distinguish a calculation that a referee can rerun once from an artifact that later researchers can inspect, maintain, and adapt. Making that distinction visible helps me judge what kind of reliance the proof can bear.",
+      "status": "hypothesis",
+      "note": "ACM’s evaluation program distinguishes executable and reusable artifacts. Applying that design to mathematics proof confidence is inferred.",
+      "researchContext": [
+        "https://icfp26.sigplan.org/track/icfp-2026-artifact-evaluation"
+      ]
+    },
+    {
+      "id": "R:xth0051:diamond-open-overlay-journals#CW-THEORI-CS-3",
+      "topicId": "xth0051",
+      "blockKey": "diamond-open-overlay-journals",
+      "text": "I support community-run journals because they can share infrastructure while keeping room for specialist and multilingual publications. Economies of scale should not require giving every journal the same editorial identity.",
+      "status": "documented",
+      "note": "The Action Plan explicitly values common infrastructure alongside linguistic and disciplinary diversity. This goes beyond ownership and price.",
+      "sources": [
+        "https://www.coalition-s.org/action-plan-for-diamond-open-access/"
+      ]
+    }
+  ]
+}
