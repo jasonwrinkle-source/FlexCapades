@@ -619,21 +619,34 @@
                 perPerson: ids.map(id => sxSingleProfileData(id))
             };
         }
+        // Compact topic material by reference (2026-12-12 ruling):
+        // voice positions reference the FULL MAP appendix instead of
+        // repeating topic names, pole labels and research text per
+        // topic. Falls back to the old per-topic rendering when the
+        // appendix is unavailable, so references never dangle.
+        function sxCompactTopicsText(ids, items, label) {
+            const compact = (typeof window !== "undefined" && window.SX && typeof window.SX.sxCompactVoicePositionsText === "function")
+                ? window.SX.sxCompactVoicePositionsText(ids, [{ label: label || "ENCOUNTER CORE", items: items || [] }]) : "";
+            if (compact) return compact;
+            return (items || []).map(t => sxEncounterTopicText(t, ids)).join("\n\n");
+        }
         function sxGroundRulesBlock(mod) {
             const spec = window.SX.SX_SETTER || null,
                 rules = (spec && Array.isArray(spec.groundRules)) ? spec.groundRules : [],
-                // Research WHY appended after the detail, exactly as
-                // the Scribe discussion composer does - the moderator
-                // and the on-screen panel both see the reasons.
-                fmt = e => `- ${e.label} (${Math.round(e.score)}%${null != e.agreement ? `; agreement ${Math.round(e.agreement * 100)}%` : ""}): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`,
-                lines = [ `GROUND RULES — BINDING — ${mod.names.join(" + ")}` ];
+                // By reference (2026-12-12): topic id, score and
+                // agreement only — names, poles, reasons and the
+                // voices' values live once in the FULL MAP appendix
+                // and the compact voice block. Personal notes stay
+                // quoted verbatim.
+                fmt = e => `- [${e.id}] score=${Math.round(e.score)}${null != e.agreement ? ` agreement=${Math.round(e.agreement * 100)}%` : ""}${sxPersonalNoteText(e.id, mod.ids)}`,
+                lines = [ `GROUND RULES — BINDING — ${mod.names.join(" + ")} (topic ids reference the FULL MAP appendix in this prompt)` ];
             // Each side's anchor stances: the strongest recorded
             // positions per profile, so the moderator knows what each
             // side stands on. Capped at five per profile - the shared
             // ground below carries the full overlap.
             mod.perPerson.forEach((p, i) => {
                 const top = (p.established || []).slice().sort((a, b) => Math.abs(b.score) - Math.abs(a.score)).slice(0, 5);
-                lines.push("", `${mod.names[i]} — STRONGEST RECORDED STANCES`, ...(top.length ? top.map(e => `- ${e.label} (${Math.round(e.score)}%): ${e.detail || ""}${sxTopicResearchText(e.id, mod.ids)}${sxPersonalNoteText(e.id, mod.ids)}`) : [ "- No established stance recorded." ]));
+                lines.push("", `${mod.names[i]} — STRONGEST RECORDED STANCES`, ...(top.length ? top.map(e => `- [${e.id}] score=${Math.round(e.score)}${sxPersonalNoteText(e.id, mod.ids)}`) : [ "- No established stance recorded." ]));
             });
             lines.push("", "WHERE THEY AGREE", ...(mod.agree.length ? mod.agree.map(fmt) : [ "- No shared established stance." ]));
             lines.push("", "WHERE THEY PART", ...(mod.part.length ? mod.part.map(fmt) : [ "- No shared established stance where they part." ]));
@@ -663,7 +676,7 @@
                 `CAST: ${mod.names.join(" + ")}. Target ${prefs.length} ${prefs.lengthUnit}; detail ${prefs.detail}.`,
                 "Start with a particular question that makes these perspectives worth bringing together. Invite participants to explain their reasons before challenge. Offer concrete follow-up questions, possible connections and an honest place to pause. Never prescribe an answer, concession or emotional reaction. Distinguish research possibilities from personal testimony; do not infer receptivity from advocacy. Missing reasons are invitations, not blanks to fill.",
                 plan.budgeted ? `Scope: ${topics.length} selected of ${plan.totalEstablished+plan.totalCurious} eligible topics form the core of this encounter; the FULL MAP appendix carries the rest of the map.` : "",
-                ...topics.map(t => sxEncounterTopicText(t, ids)),
+                sxCompactTopicsText(ids, topics, "ENCOUNTER CORE"),
                 "Honor all recorded exclusions; do not name or introduce excluded topics.",
                 sxTermsBlock(mod.ids, mod.names),
                 "Close with a question worth carrying away. Preserve the required machine-readable timing and activity labels for Scene Sentinel; check-ins invite adjustment, not compliance.",
@@ -918,7 +931,7 @@
                 // instruction) — this tells the guide to use them as
                 // material, never as if they were already the
                 // person's own.
-                ratingParts.push("ASK WHY TO FIND THE STANCE. The purpose of this talk is to record stances — what this person holds on each question. The way to draw a stance out is to ask why. When the person is unsure, fishing around, or has no firm position yet, do not press for a rating. Ask what appeals to them about it, or what puts them off. One plain question, in their own terms. The answer reveals the stance — record that.\n\nThe recorded reasons listed below (REASON IDS YOU CAN CITE) are real reasons the map holds for these questions. Use them as material for the why-question: name one in plain words and ask whether it rings true, or ask what their own reason is. Never present a listed reason as if it were already theirs — it is a question, not their answer. If their reason is none of the listed ones, take their words as the reason; do not force it onto a listed id.\n\nWhen the person gives a reason, that is the stance showing itself. Record the stance it implies, and move to the next question. Do not linger on the reason for its own sake, and do not collect reasons instead of ratings.");
+                ratingParts.push("ASK WHY TO FIND THE STANCE. The purpose of this talk is to record stances — what this person holds on each question. The way to draw a stance out is to ask why. When the person is unsure, fishing around, or has no firm position yet, do not press for a rating. Ask what appeals to them about it, or what puts them off. One plain question, in their own terms. The answer reveals the stance — record that.\n\nThe recorded reasons in the FULL MAP appendix (REASON IDS YOU CAN CITE) are real reasons the map holds for these questions. Use them as material for the why-question: name one in plain words and ask whether it rings true, or ask what their own reason is. Never present a listed reason as if it were already theirs — it is a question, not their answer. If their reason is none of the listed ones, take their words as the reason; do not force it onto a listed id.\n\nWhen the person gives a reason, that is the stance showing itself. Record the stance it implies, and move to the next question. Do not linger on the reason for its own sake, and do not collect reasons instead of ratings.");
             } catch (e) {}
             var prefs = sxSceneCastPrefs(archetypeIds);
             var target = (prefs.length || "5") + " " + unitWord(prefs.length || "5", prefs.lengthUnit || "paragraphs");
@@ -932,10 +945,17 @@
                     sxIndabaOverlay(plan.operation, archetypeIds.length === 1),
                     castLine,
                     plan.budgeted ? "Scope: the discussion draws on " + ((plan.totalEstablished || 0) + (plan.totalCurious || 0)) + " of " + (topicIds || []).length + " selected topics with a recorded stance; every selected topic is listed below for rating." : "",
-                    ...topics.map(function (t) { return sxEncounterTopicText(t, archetypeIds); }),
+                    sxCompactTopicsText(archetypeIds, topics, "ENCOUNTER CORE"),
                     "Honor all recorded exclusions; do not name or introduce excluded topics.",
                     ...ratingParts,
-                    "Close with a question worth carrying away — one of the big questions this map raises that no recorded position settles — and name the topics this talk leaves open, inviting the listener to write their own topics, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map. Preserve the required machine-readable timing and activity labels for Scene Sentinel; check-ins are progress checks on the talk, not welfare checks."
+                    "Close with a question worth carrying away — one of the big questions this map raises that no recorded position settles — and name the topics this talk leaves open, inviting the listener to write their own topics, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map. Preserve the required machine-readable timing and activity labels for Scene Sentinel; check-ins are progress checks on the talk, not welfare checks.",
+                    // Appendix as reference only (2026-12-12): the
+                    // compact voice lines reference its topic and
+                    // reason ids; the play talk's scope stays inside
+                    // the selected topics, as ruled.
+                    ...((typeof window !== "undefined" && window.SX && typeof window.SX.sxFullMapAppendixText === "function" && window.SX.sxFullMapAppendixText())
+                        ? ["FULL MAP PROVIDED AS REFERENCE: the appendix below lists every topic on this map — its question, its poles, and the recorded reasons for each pole with their reason ids — so the compact voice lines above can reference it instead of repeating the map. It is reference material for lookup; this talk stays inside the selected topics.",
+                           window.SX.sxFullMapAppendixText()] : [])
                 ].filter(Boolean).join("\n\n");
             }
             return [
@@ -948,7 +968,7 @@
                 castLine,
                 "Start with a particular question that makes these perspectives worth bringing together. Invite each voice to explain its reasons before challenge. Offer concrete follow-up questions, possible connections and an honest place to pause. Never prescribe an answer, concession or emotional reaction. Distinguish research possibilities from recorded positions; do not infer receptivity from advocacy. Missing reasons are invitations, not blanks to fill.",
                 plan.budgeted ? "Scope: the discussion draws on " + ((plan.totalEstablished || 0) + (plan.totalCurious || 0)) + " of " + (topicIds || []).length + " selected topics with a recorded stance; every selected topic is listed below for rating, and the FULL MAP appendix carries the rest of the map." : "",
-                ...topics.map(function (t) { return sxEncounterTopicText(t, archetypeIds); }),
+                sxCompactTopicsText(archetypeIds, topics, "ENCOUNTER CORE"),
                 sxGroundRulesBlock(mod),
                 "Honor all recorded exclusions; do not name or introduce excluded topics.",
                 ...ratingParts,

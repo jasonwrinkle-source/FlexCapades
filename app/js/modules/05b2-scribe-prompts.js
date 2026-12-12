@@ -220,6 +220,154 @@
                 ...voices, sxTopicResearchText(item.id, ids) || "RESEARCH CONTEXT: unavailable.",
                 sxPersonalNoteText(item.id, ids) || "PERSONAL REASONS: none authorized for this prompt."].join("\n");
         }
+        // Compact voice positions by reference (2026-12-12, owner
+        // ruling: the map is not repeated per voice — reference the
+        // appendix instead). The old per-topic blocks repeated topic
+        // names, pole labels, research reason text and every voice's
+        // name on every topic: the zero-profile Sex prompt reached
+        // 5.2M chars with 38 voices. Now the map is stated once, in
+        // the FULL MAP appendix, and each voice is named once with
+        // one compact line per rated core topic referencing the
+        // appendix topic id. Reason selections ride by reason id,
+        // personal notes stay quoted verbatim (personal, never
+        // compacted away), markers ride as tags. Returns "" when
+        // the appendix is unavailable (mixed files), so callers fall
+        // back to the old per-topic rendering rather than emitting
+        // references that dangle.
+        function sxCompactVoiceInstructionText() {
+            return "VOICE POSITIONS BY REFERENCE: each voice is named once below, followed by one compact line per rated topic in the encounter core, in the form topic-id | pole@advocacy=value, pole@receptivity=value (give=value and receive=value on give/receive topics; line@advocacy=value and line@receptivity=value on line topics; on an activity map's named-pole topics, @advocacy is the give placement and @receptivity the receive placement). Look up each topic's name, question, pole labels and recorded reasons — with their reason ids — in the FULL MAP appendix in this prompt; the map is stated once there and is not repeated per voice. A core topic with no line for a voice is unrecorded for that voice, not neutral. Research reasons in the appendix are context, not a voice's own reason, unless a reason weight (reason-id =weight, stated or inferred) or a quoted note on the voice's line says so. Intensity is derived, not stated: the signed largest-magnitude pole value on that flank. Marker tags on a line: favorite; fantasy-only (an idea, not a real-world position or willingness); already-tried (past experience may be referenced without inventing details).";
+        }
+        function sxCompactAssignments(topicId, pid) {
+            let stance;
+            try { stance = sxDecodeTopicStance(topicId, pid); } catch (_) { return []; }
+            if (!stance) return [];
+            const shape = stance.shape || {};
+            const keys = Array.isArray(shape.keys) ? shape.keys : [];
+            const poleKeys = (Array.isArray(shape.poleKeys) && shape.poleKeys.length ? shape.poleKeys : keys)
+                .filter(k => "give" !== k && "receive" !== k && "line" !== k);
+            const adv = stance.advocacy, rec = stance.receptivity;
+            const num = (obj, k) => obj && typeof obj[k] === "number" && Number.isFinite(obj[k]);
+            const out = [];
+            poleKeys.forEach(k => {
+                if (num(adv, k)) out.push(`${k}@advocacy=${Math.round(adv[k])}`);
+                else if (stance[k + "Known"] && typeof stance[k] === "number") out.push(`${k}@advocacy=${Math.round(stance[k])}`);
+                if (num(rec, k)) out.push(`${k}@receptivity=${Math.round(rec[k])}`);
+            });
+            // Intensity is not carried: it is derived (the signed
+            // largest-magnitude pole value on that flank), and the
+            // instruction line says so.
+            if (!out.length) {
+                if (num(adv, "line")) out.push(`line@advocacy=${Math.round(adv.line)}`);
+                else if (stance.lineKnown && typeof stance.line === "number") out.push(`line@advocacy=${Math.round(stance.line)}`);
+                if (num(rec, "line")) out.push(`line@receptivity=${Math.round(rec.line)}`);
+            }
+            if (!poleKeys.length) {
+                if (stance.giveKnown && typeof stance.give === "number") out.push(`give=${Math.round(stance.give)}`);
+                else if (num(adv, "give")) out.push(`give=${Math.round(adv.give)}`);
+                if (stance.receiveKnown && typeof stance.receive === "number") out.push(`receive=${Math.round(stance.receive)}`);
+                else if (num(rec, "receive")) out.push(`receive=${Math.round(rec.receive)}`);
+            }
+            if (out.length) return out;
+            // Rated but nothing compact could be rendered: signal
+            // null so the caller preserves the engine detail once.
+            // Merely unrated is [] — no line, no detail.
+            const rated = stance.advocacyKnown || stance.receptivityKnown || stance.giveKnown
+                || stance.receiveKnown || stance.lineKnown || stance.polesKnown
+                || keys.some(k => stance[k + "Known"]);
+            return rated ? null : [];
+        }
+        function sxCompactVoicePositionsText(ids, groups) {
+            const appendix = (typeof window !== "undefined" && window.SX && typeof window.SX.sxFullMapAppendixText === "function")
+                ? window.SX.sxFullMapAppendixText() : "";
+            if (!appendix || !ids || !ids.length) return "";
+            const clean = x => String(x == null ? "" : x).replace(/\s+/g, " ").trim();
+            const seen = new Set(), scope = [];
+            const assignmentCache = new Map();
+            const assignmentsFor = (topicId, pid) => {
+                const key = pid + "\0" + topicId;
+                if (!assignmentCache.has(key)) assignmentCache.set(key, sxCompactAssignments(topicId, pid));
+                return assignmentCache.get(key);
+            };
+            const groupLines = [];
+            (groups || []).forEach(g => {
+                const items = (g.items || []).filter(Boolean);
+                if (!items.length) return;
+                if (g.label) groupLines.push(g.label);
+                items.forEach(item => {
+                    if (!seen.has(item.id)) { seen.add(item.id); scope.push(item); }
+                    const bits = [`[${item.id}]`];
+                    if (typeof item.score === "number" && Number.isFinite(item.score)) bits.push(`score=${Math.round(item.score)}`);
+                    if (typeof item.agreement === "number" && Number.isFinite(item.agreement)) bits.push(`agreement=${Math.round(item.agreement * 100)}%`);
+                    if (item.kind) bits.push(`kind=${item.kind}`);
+                    if (item.fantasyOnly) bits.push("fantasy-only");
+                    // Directed routes are derivable from the voice
+                    // lines below (endpoints + values) and the
+                    // appendix labels; enumerating every pair here
+                    // was megabytes with dozens of voices. The count
+                    // rides; a single pair route keeps its text.
+                    try {
+                        if (item.route && typeof sxDirectedPairText === "function") bits.push(`route: ${sxDirectedPairText(item.route, true)}`);
+                        else if (item.routes && item.routes.length) bits.push(`routes=${item.routes.length}`);
+                    } catch (_) {}
+                    if (item.matchLabel) bits.push(clean(item.matchLabel));
+                    const researchLine = sxTopicResearchText(item.id, ids, true).trim();
+                    if (researchLine) bits.push(researchLine);
+                    // No silent loss: if some voice's stance cannot
+                    // be rendered compactly, the engine detail that
+                    // carried it rides once on the core line.
+                    const incomplete = ids.some(pid => null === assignmentsFor(item.id, pid));
+                    if (incomplete && item.detail) {
+                        bits.push("engine detail: " + clean(sxAliasProfileOneText(item.detail || ""))
+                            .replace(/Curious about — discuss before deciding, with an easy opt-out\./gi, "Tentative relationship.")
+                            .replace(/Want to do/gi, "support"));
+                    }
+                    groupLines.push(bits.join(" "));
+                });
+            });
+            if (!scope.length) return "";
+            const samples = (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES) || {};
+            const getW = (typeof window !== "undefined" && typeof window.__sxGetReasonWeights === "function")
+                ? window.__sxGetReasonWeights : null;
+            const voiceLines = [sxCompactVoiceInstructionText(), "", "ENCOUNTER CORE — topic order and engine relation (names, questions, poles and reasons in the FULL MAP appendix):", ...groupLines, "", "RECORDED VOICES BY VOICE:"];
+            ids.forEach(pid => {
+                const about = samples[pid] && samples[pid].about ? clean(samples[pid].about) : "";
+                voiceLines.push("", `${sxCastNameText(pid)}${about ? " — " + about : ""}`);
+                let any = false;
+                scope.forEach(item => {
+                    const assignments = assignmentsFor(item.id, pid) || [];
+                    const tags = [];
+                    try { if (typeof sxAnnotationState === "function" && "favorite" === sxAnnotationState(item.id, pid)) tags.push("favorite"); } catch (_) {}
+                    try { if (typeof sxIsFantasyOnly === "function" && sxIsFantasyOnly(item.id, pid)) tags.push("fantasy-only"); } catch (_) {}
+                    try { if (typeof sxHasAlreadyTried === "function" && sxHasAlreadyTried(item.id, pid)) tags.push("already-tried"); } catch (_) {}
+                    const weights = [];
+                    if (getW) {
+                        try {
+                            const wm = getW(pid, item.id) || {};
+                            Object.keys(wm).forEach(rid => {
+                                const w = wm[rid];
+                                if (w && typeof w.weight === "number") weights.push(`${rid} ${w.weight > 0 ? "+" : ""}${Math.round(w.weight)} (${w.source === "steward-stated" ? "stated" : "inferred"})`);
+                            });
+                        } catch (_) {}
+                    }
+                    let note = "";
+                    try { note = sxNoteStringsFailSafe("sxSharedNoteStrings", pid, item.id).join(" ").trim(); } catch (_) { note = ""; }
+                    if (!assignments.length && !tags.length && !weights.length && !note) return;
+                    any = true;
+                    const parts = [item.id];
+                    if (assignments.length) parts.push(assignments.join(", "));
+                    if (tags.length) parts.push(`[${tags.join(", ")}]`);
+                    if (weights.length) parts.push(`reason weights: ${weights.join("; ")}`);
+                    if (note) parts.push(`note in their own words: "${note}"`);
+                    voiceLines.push(parts.join(" | "));
+                });
+                if (!any) voiceLines.push("- no recorded position on the core topics.");
+            });
+            return voiceLines.join("\n");
+        }
+        if (typeof window !== "undefined" && window.SX) {
+            window.SX.sxCompactVoicePositionsText = sxCompactVoicePositionsText;
+            window.SX.sxCompactVoiceInstructionText = sxCompactVoiceInstructionText;
+        }
         function sxBudgetPromptMatchData(data) {
             if (!data) return data;
             const budget = sxGetScribeTopicBudget();
@@ -562,7 +710,7 @@
         // in those cases and nothing is invented. For a trilinear-line
         // topic the line scalar points at one of the three poles
         // (right / center / left); that pole's research is used.
-        function sxTopicResearchText(topicId, profileIds) {
+        function sxTopicResearchText(topicId, profileIds, statMoveOnly) {
             const research = (typeof window !== "undefined" && typeof window.SX.SX_RESEARCH_FOR_TOPIC === "function") ? window.SX.SX_RESEARCH_FOR_TOPIC(topicId) : null;
             if (!research || "object" !== typeof research) return "";
             const w = (typeof sxWidgetConfig === "function") ? sxWidgetConfig(topicId) : null;
@@ -601,13 +749,20 @@
                     : "mixed" === polarity[k]
                     ? "Context for a pole one voice affirms and another rejects, not either voice's own reason"
                     : "Possible explanations, not a participant's own reason";
-                let text = `${frame}: "${label}" — Reasons: ${r.reasons || "not supplied"}`;
                 const stat = r.statistic ? String(r.statistic).trim() : "";
-                if (stat && "No reliable statistic found." !== stat && !/^No reliable statistic/i.test(stat)) text += ` Statistic: ${stat}`;
-                if (r.source) text += ` Source as supplied: ${JSON.stringify(r.source)}`;
-                if (r.move) text += ` What would move a holder: ${r.move}`;
-                return text;
-            });
+                const statText = (stat && "No reliable statistic found." !== stat && !/^No reliable statistic/i.test(stat)) ? ` Statistic: ${stat}` : "";
+                const sourceText = r.source ? ` Source as supplied: ${JSON.stringify(r.source)}` : "";
+                const moveText = r.move ? ` What would move a holder: ${r.move}` : "";
+                if (statMoveOnly) {
+                    // Reasons live once in the appendix, under their
+                    // reason ids; only statistic/source/move ride
+                    // here, once per core topic.
+                    const body = (statText + sourceText + moveText).trim();
+                    return body ? `${frame}: ${k} — ${body}` : "";
+                }
+                return `${frame}: "${label}" — Reasons: ${r.reasons || "not supplied"}${statText}${sourceText}${moveText}`;
+            }).filter(Boolean);
+            if (!parts.length) return "";
             return ` [RESEARCH CONTEXT — not a participant's testimony: ${parts.join(" | ")}]`;
         }
         // Version-mix fail-safe (2026-12-12): the per-string note
@@ -777,11 +932,22 @@
             const op = single ? "single" : scribeOperation || "cross";
             const render = items => items.map(item => sxEncounterTopicText(item,ids)).join("\n\n") || "None recorded.";
             const movements = f.movements || {};
-            const data = op === "full_arc" ? [
+            // Compact by reference when the appendix rides along;
+            // old per-topic rendering only as the mixed-files
+            // fallback (references must never dangle).
+            const compactGroups = op === "full_arc" ? [
+                { label: "COMMUNION", items: movements.communion || [] },
+                { label: "COMMON GROUND", items: movements.commonGround || [] },
+                { label: "CIRCLE MINUS", items: movements.dialectic || [] }
+            ] : [
+                { label: "ESTABLISHED", items: M },
+                { label: "MILD / TENTATIVE", items: I }
+            ];
+            const data = sxCompactVoicePositionsText(ids, compactGroups) || (op === "full_arc" ? [
                 "COMMUNION\n"+render(movements.communion || []),
                 "COMMON GROUND\n"+render(movements.commonGround || []),
                 "CIRCLE MINUS\n"+render(movements.dialectic || [])
-            ].join("\n\n") : "ESTABLISHED\n"+render(M)+"\n\nMILD / TENTATIVE\n"+render(I);
+            ].join("\n\n") : "ESTABLISHED\n"+render(M)+"\n\nMILD / TENTATIVE\n"+render(I));
             const count = M.length+I.length;
             return [
                 window.SX.SX_INDABA_COPY.system,

@@ -479,7 +479,8 @@ assert.deepEqual(h(SX.sxMapTalkOrderItems([{ id: "xpo0002" }, { id: "xpo0001" },
 // Known positions: the inference material, in ladder order.
 const known = SX.sxMapTalkKnownPositionsBlock(["t0002", "xpo0001", "xpo0002", "t0001"]);
 assert.ok(known.includes("WHAT THIS PERSON HAS ALREADY SAID"), "the block names itself as inference material");
-assert.ok(known.indexOf("Electoral Systems") < known.indexOf("Impact Play"), "known positions run in ladder order");
+assert.ok(known.indexOf("[xpo0002]") < known.indexOf("[t0001]"), "known positions run in ladder order, by topic-id reference");
+assert.ok(!known.includes("Electoral Systems"), "known positions do not repeat topic names (appendix carries them)");
 assert.ok(known.includes("support +80"), "the firm rating is carried");
 assert.ok(known.includes("We tried this once"), "the note is carried");
 assert.ok(!known.includes("Bondage"), "a topic with nothing recorded is not listed");
@@ -752,7 +753,8 @@ assert.equal(SX.sxMapTalkRecordedReasonWeight("you-test", "xpo0001", "R:xpo0001:
 // round's prompt deepens on reasons too.
 const knownR = SX.sxMapTalkKnownPositionsBlock(["xpo0001"]);
 assert.ok(knownR.includes("reason weights:"), "the known-positions block lists reason weights");
-assert.ok(knownR.includes("warming fast"), "the reason text is carried");
+assert.ok(knownR.includes("R:xpo0001:climate-urgent#1"), "the reason is carried by id reference, text lives in the appendix");
+assert.ok(!knownR.includes("warming fast"), "reason text is not repeated in known positions");
 assert.ok(knownR.includes("+75"), "the weight is carried");
 
 

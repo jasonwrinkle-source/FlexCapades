@@ -4313,11 +4313,13 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             get nm() { return nm; }, set nm(v) { nm = v; },
             get im() { return im; }, set im(v) { im = v; },
             get sm() { return sm; }, set sm(v) { sm = v; },
+            get wm() { return wm; }, set wm(v) { wm = v; },
             get of() { return of; }, set of(v) { of = v; },
             get If() { return If; }, set If(v) { If = v; },
             get Tf() { return Tf; }, set Tf(v) { Tf = v; },
             get my() { return my; }, set my(v) { my = v; },
             get by() { return by; }, set by(v) { by = v; },
+            get By() { return By; }, set By(v) { By = v; },
             get zy() { return zy; }, set zy(v) { zy = v; },
             get Xy() { return Xy; }, set Xy(v) { Xy = v; },
             get sxPairLoadInto() { return sxPairLoadInto; }, set sxPairLoadInto(v) { sxPairLoadInto = v; },
@@ -36528,7 +36530,7 @@ var sxShareCache = null;
             var cacheKey = skinId + "|" + catalog.length + "|" + (research ? Object.keys(research).length : 0);
             if (sxFullMapCache.key === cacheKey && sxFullMapCache.text) return sxFullMapCache.text;
             var clean = function (x) { return String(x == null ? "" : x).replace(/\s+/g, " ").trim(); };
-            var lines = ["FULL MAP — EVERY TOPIC ON THIS MAP (name, question, poles, and the recorded reasons for each pole; research context, not any participant's testimony):"];
+            var lines = ["FULL MAP — EVERY TOPIC ON THIS MAP (name, question, poles, and the recorded reasons for each pole, each reason carrying its stable reason id in brackets; research context, not any participant's testimony. The map is stated once here — voice positions elsewhere in this prompt reference these topic and reason ids instead of repeating the map):"];
             var lastBranch = null;
             catalog.forEach(function (t) {
                 if (t.branch && t.branch !== lastBranch) { lines.push("## " + t.branch); lastBranch = t.branch; }
@@ -36553,10 +36555,19 @@ var sxShareCache = null;
                     var r = res[row.key] || {};
                     var reasons = [];
                     if (Array.isArray(r.reasonList)) {
-                        r.reasonList.forEach(function (x) { if (x && x.text) reasons.push(clean(x.text)); });
+                        r.reasonList.forEach(function (x) {
+                            if (x && x.text) reasons.push((x.id ? "[" + x.id + "] " : "") + clean(x.text));
+                        });
                     }
                     if (!reasons.length && r.reasons) reasons.push(clean(r.reasons));
-                    lines.push("  - " + row.key + " (" + row.label + ")" + (reasons.length ? ": " + reasons.join("; ") : ""));
+                    // Statistic / movement condition are NOT here:
+                    // they ride once per encounter-core topic in the
+                    // compact voice block's research line, at the
+                    // scope they had before (held/rejected poles of
+                    // core topics), so the appendix stays the lean
+                    // map stated once.
+                    var body = reasons.join("; ");
+                    lines.push("  - " + row.key + " (" + row.label + ")" + (body ? ": " + body : ""));
                 });
             });
             var text = lines.join("\n");
@@ -36571,7 +36582,7 @@ var sxShareCache = null;
     // The standing instruction that travels with the appendix, one
     // wording for every surface that carries the full map.
     function sxFullMapInstructionText() {
-        return "FULL MAP PROVIDED: the appendix at the end of this prompt lists every topic on this map — its question, its poles, and the recorded reasons for each pole — not only the topics already rated or selected. The discussion may range over any topic on the map: with more than one profile, agreement is sought across the whole map; with one profile, listening may deepen the reasons for their own poles or grow receptivity to other poles. Predicted ratings may cover any topic actually discussed, including topics nobody has rated yet. A topic merely present in the appendix but not discussed gets no predicted line — presence is not a position, and silence is not a position either.";
+        return "FULL MAP PROVIDED: the appendix at the end of this prompt lists every topic on this map — its question, its poles, and the recorded reasons for each pole with their reason ids — not only the topics already rated or selected. The map is stated once, in the appendix; positions elsewhere in this prompt reference its topic and reason ids rather than repeating it. The discussion may range over any topic on the map: with more than one profile, agreement is sought across the whole map; with one profile, listening may deepen the reasons for their own poles or grow receptivity to other poles. Predicted ratings may cover any topic actually discussed, including topics nobody has rated yet. A topic merely present in the appendix but not discussed gets no predicted line — presence is not a position, and silence is not a position either.";
     }
 
     // The current skin's recorded voices: the bundled samples that
@@ -36959,14 +36970,19 @@ var sxShareCache = null;
                     Object.keys(wm).forEach(function (rid) {
                         var w = wm[rid];
                         if (!w || typeof w.weight !== "number") return;
+                        // By reference (2026-12-12): the reason text
+                        // lives once in the FULL MAP appendix under
+                        // this id; repeating it here per weight is
+                        // the map repeated. Unknown ids (no appendix
+                        // entry) keep their text so nothing is lost.
                         var info = lookup[rid];
-                        var wtext = info ? info.text : rid;
-                        wbits.push("\"" + String(wtext).replace(/\s+/g, " ").trim().slice(0, 120) + "\" " + (w.weight > 0 ? "+" : "") + w.weight + " (" + (w.source === "steward-stated" ? "stated" : "inferred") + ")");
+                        var label = info ? rid : "\"" + String(rid).replace(/\s+/g, " ").trim().slice(0, 120) + "\"";
+                        wbits.push(label + " " + (w.weight > 0 ? "+" : "") + w.weight + " (" + (w.source === "steward-stated" ? "stated" : "inferred") + ")");
                     });
                     if (wbits.length) bits.push("reason weights: " + wbits.join("; "));
                 }
             } catch (e) {}
-            if (bits.length) lines.push("- " + (byId[tid] ? byId[tid].label : tid) + " [" + tid + "]: " + bits.join("; "));
+            if (bits.length) lines.push("- [" + tid + "]: " + bits.join("; "));
         });
         if (!lines.length) return "";
         return ["WHAT THIS PERSON HAS ALREADY SAID — inference material. Use it to judge which questions are settled for this person (a firm position, no live tension) and as the starting point for predicting their post-indaba positions — a starting point, never a predetermined outcome. Never quote it as the talk, and never treat a missing entry as a position: no rating means no position, not neutral."].concat(lines).join("\n");
@@ -37110,6 +37126,18 @@ var sxShareCache = null;
     function sxMapTalkReasonIdsBlock(topicIds) {
         var rts = sxMapTalkReasonTopics(topicIds);
         if (!rts.length) return "";
+        // By reference (2026-12-12 ruling: the map is not repeated):
+        // when the FULL MAP appendix rides in the prompt, every
+        // reason already appears there once, under its stable id.
+        // Listing id + shortened text again here repeated the map
+        // (213K chars on Sex). Cite the appendix instead. Without
+        // an appendix (catalog unavailable), the full list below is
+        // the only copy and stays.
+        var appendix = "";
+        try { appendix = sxFullMapAppendixText() || ""; } catch (e) { appendix = ""; }
+        if (appendix) {
+            return "REASON IDS YOU CAN CITE — every recorded reason appears once in the FULL MAP appendix in this prompt, under its stable reason id in brackets (for example [R:xtr0000:pole-a#1]). Cite only those ids, exactly as written there; never invent one. Look the reason text up in the appendix by its id.";
+        }
         var lines = ["REASON IDS YOU CAN CITE — recorded reasons from the map's reason lists, one per line. Cite only these ids, exactly as written; never invent one. The text is shortened; the id names the reason."];
         rts.forEach(function (t) {
             lines.push(t.label + " [" + t.topicId + "]:");
@@ -39312,10 +39340,10 @@ var sxShareCache = null;
                 "PURELY A TOUR — NO RATINGS",
                 "Do not assign me ratings, scores, or numbers, and do not produce any ratings block, summary table, or paste-back format at the end. Nothing from this conversation is imported anywhere. If I want a position recorded, I will rate it by hand in the app myself; you may remind me of that once, plainly, if I ask how to keep something from the tour.",
                 "",
-                "TOUR ORDER — " + order.length + " QUESTIONS, MOST-ANSWERED FIRST"
+                "TOUR ORDER — " + order.length + " QUESTIONS, MOST-ANSWERED FIRST (topic ids only; each question, its poles and its reasons are stated once in the FULL MAP appendix below — look them up there by topic id)"
             ];
             order.forEach(function (t, i) {
-                lines.push((i + 1) + ". " + t.name + " [" + t.id + "]" + (t.question ? ": " + t.question : ""));
+                lines.push((i + 1) + ". [" + t.id + "]");
             });
             lines.push("", "Begin with question 1. Ask it, list its poles, and wait for me.");
             if (appendix) lines.push("", appendix);

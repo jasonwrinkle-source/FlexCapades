@@ -1345,7 +1345,10 @@
                         try { restTopics = window.SX.sxMapTalkOrderItems(restTopics); } catch (e) {}
                     }
                     if (restTopics.length) {
-                        parts.push(["FURTHER QUESTIONS — the rest of this map, in First Ladder order. The voices hold no strong or mild stance on these, so there is no recorded position to discuss — but they are questions the map raises, and the listener is asked to rate them.", ...restTopics.map(function (t) { return sxEncounterTopicText(t, ids); })].join("\n\n"));
+                        var restCompact = (window.SX && typeof window.SX.sxCompactVoicePositionsText === "function")
+                            ? window.SX.sxCompactVoicePositionsText(ids, [{ label: "FURTHER QUESTIONS", items: restTopics }]) : "";
+                        parts.push(["FURTHER QUESTIONS — the rest of this map, in First Ladder order. The voices hold no strong or mild stance on these, so there is no recorded position to discuss — but they are questions the map raises, and the listener is asked to rate them.",
+                            restCompact || restTopics.map(function (t) { return sxEncounterTopicText(t, ids); }).join("\n\n")].join("\n\n"));
                     }
                 }
             } catch (_) {}
@@ -1353,11 +1356,11 @@
             // Ask why to find the stance (2026-12-11, owner order):
             // the talk records stances; asking why is how a stance
             // is drawn out of someone fishing around. The recorded
-            // reasons are already in this prompt as the REASON IDS
-            // list (via the predicted-reasons instruction) — this
+            // reasons are already in this prompt in the FULL MAP
+            // appendix, under their reason ids — this
             // tells the guide to use them as material, never as if
             // they were already the person's own.
-            parts.push("ASK WHY TO FIND THE STANCE. The purpose of this talk is to record stances — what this person holds on each question. The way to draw a stance out is to ask why. When the person is unsure, fishing around, or has no firm position yet, do not press for a rating. Ask what appeals to them about it, or what puts them off. One plain question, in their own terms. The answer reveals the stance — record that.\n\nThe recorded reasons listed below (REASON IDS YOU CAN CITE) are real reasons the map holds for these questions. Use them as material for the why-question: name one in plain words and ask whether it rings true, or ask what their own reason is. Never present a listed reason as if it were already theirs — it is a question, not their answer. If their reason is none of the listed ones, take their words as the reason; do not force it onto a listed id.\n\nWhen the person gives a reason, that is the stance showing itself. Record the stance it implies, and move to the next question. Do not linger on the reason for its own sake, and do not collect reasons instead of ratings.");
+            parts.push("ASK WHY TO FIND THE STANCE. The purpose of this talk is to record stances — what this person holds on each question. The way to draw a stance out is to ask why. When the person is unsure, fishing around, or has no firm position yet, do not press for a rating. Ask what appeals to them about it, or what puts them off. One plain question, in their own terms. The answer reveals the stance — record that.\n\nThe recorded reasons in the FULL MAP appendix (REASON IDS YOU CAN CITE) are real reasons the map holds for these questions. Use them as material for the why-question: name one in plain words and ask whether it rings true, or ask what their own reason is. Never present a listed reason as if it were already theirs — it is a question, not their answer. If their reason is none of the listed ones, take their words as the reason; do not force it onto a listed id.\n\nWhen the person gives a reason, that is the stance showing itself. Record the stance it implies, and move to the next question. Do not linger on the reason for its own sake, and do not collect reasons instead of ratings.");
             if (window.SX.SX_INDABA_COPY && window.SX.SX_INDABA_COPY.nonflat) parts.push(window.SX.SX_INDABA_COPY.nonflat);
             var finalPrompt = parts.filter(Boolean).join("\n\n");
             scribePromptCache = finalPrompt;

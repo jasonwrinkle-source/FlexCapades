@@ -51,9 +51,9 @@ test("prompt carries instructions, ordered questions, and the appendix", () => {
     assert.ok(prompt.includes("research context"));
     assert.ok(prompt.includes("STEELMAN — BINDING"));
     assert.ok(prompt.includes("skip a question"));
-    assert.ok(prompt.includes("1. High Topic [t-high]: High?"));
-    assert.ok(prompt.includes("2. Mid Topic [t-mid]: Mid?"));
-    assert.ok(prompt.includes("4. No Score Topic [t-none]: None?"));
+    assert.ok(prompt.includes("1. [t-high]"), "tour order references topic ids only");
+    assert.ok(prompt.includes("2. [t-mid]"));
+    assert.ok(prompt.includes("4. [t-none]"));
     assert.ok(prompt.includes("FULL MAP — EVERY TOPIC ON THIS MAP (stub appendix)"));
     assert.ok(prompt.indexOf("TOUR ORDER") < prompt.indexOf("FULL MAP"));
 });

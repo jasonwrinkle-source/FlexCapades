@@ -100,10 +100,10 @@
                 "PURELY A TOUR — NO RATINGS",
                 "Do not assign me ratings, scores, or numbers, and do not produce any ratings block, summary table, or paste-back format at the end. Nothing from this conversation is imported anywhere. If I want a position recorded, I will rate it by hand in the app myself; you may remind me of that once, plainly, if I ask how to keep something from the tour.",
                 "",
-                "TOUR ORDER — " + order.length + " QUESTIONS, MOST-ANSWERED FIRST"
+                "TOUR ORDER — " + order.length + " QUESTIONS, MOST-ANSWERED FIRST (topic ids only; each question, its poles and its reasons are stated once in the FULL MAP appendix below — look them up there by topic id)"
             ];
             order.forEach(function (t, i) {
-                lines.push((i + 1) + ". " + t.name + " [" + t.id + "]" + (t.question ? ": " + t.question : ""));
+                lines.push((i + 1) + ". [" + t.id + "]");
             });
             lines.push("", "Begin with question 1. Ask it, list its poles, and wait for me.");
             if (appendix) lines.push("", appendix);
