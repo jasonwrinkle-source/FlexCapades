@@ -1,0 +1,814 @@
+{
+  "skin": "nouscapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "9571d2feb37cd52c1ed8028ebe62bc7a71725cb9e160185d379096e9f6466bae",
+    "topics": 55
+  },
+  "reviewedTopicCount": 55,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xno0001",
+      "topic": "Cognition without a brain",
+      "decision": "no-add",
+      "note": "Anatomical necessity, functional integration, and problem-solving as substrate-neutral are already represented.",
+      "baselineBlocks": {
+        "needs-a-brain": 4,
+        "brain-like-organization": 3,
+        "needs-only-a-problem": 3
+      },
+      "category": "What is a mind?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0002",
+      "topic": "Cognitive light cone: reach of concern",
+      "decision": "add",
+      "note": "A temporal horizon must distinguish how far ahead a system can plan from whether its environment makes waiting worthwhile.",
+      "baselineBlocks": {
+        "reach-in-space": 3,
+        "reach-in-time": 3
+      },
+      "category": "What is a mind?",
+      "candidates": 1
+    },
+    {
+      "id": "xno0003",
+      "topic": "Intelligence in any space",
+      "decision": "no-add",
+      "note": "The existing blocks contrast kinds of state space and methodological clarity. No new reason adds an independent stance here.",
+      "baselineBlocks": {
+        "body-plan-space": 3,
+        "physiological-space": 3,
+        "gene-expression-space": 3,
+        "ordinary-3d-space": 3
+      },
+      "category": "What is a mind?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0004",
+      "topic": "Memory without neurons",
+      "decision": "no-add",
+      "note": "Storage versus recollection, trace-mediated behavior and functional retention are represented. Human nondeclarative memory illustrates the distinction without adjudicating non-neural memory.",
+      "baselineBlocks": {
+        "storage-only": 3,
+        "proto-memory": 3,
+        "real-memory": 3
+      },
+      "category": "What is a mind?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0005",
+      "topic": "Cognition all the way down",
+      "decision": "no-add",
+      "note": "Conceptual restraint, bounded cellular organization and the continuity of cognition below cells already capture the plausible additions.",
+      "baselineBlocks": {
+        "stops-at-brains": 4,
+        "bottoms-out-at-cells": 3,
+        "all-the-way-down": 4
+      },
+      "category": "What is a mind?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0042",
+      "topic": "Plants & Fungal Networks",
+      "decision": "no-add",
+      "note": "Inference beyond adaptive signaling and the risk of making neurons a privileged criterion are represented. No new plant-awareness claim retained.",
+      "baselineBlocks": {
+        "non-conscious-signaling": 3,
+        "slow-vegetative-awareness": 3
+      },
+      "category": "What is a mind?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0046",
+      "topic": "Cognitive light cone: continuity and threshold",
+      "decision": "no-add",
+      "note": "A continuum of goals and the possible discontinuity of subjecthood are both represented. Mere additional borderline cases would not distinguish the positions.",
+      "baselineBlocks": {
+        "continuous-scale-of-selves": 3,
+        "sharp-neural-threshold": 4
+      },
+      "category": "What is a mind?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0047",
+      "topic": "Platonic Space of Patterns",
+      "decision": "no-add",
+      "note": "The existing poles already contrast cross-instance pattern priority with the predictive sufficiency of physical regularities.",
+      "baselineBlocks": {
+        "non-physical-form-attractors": 3,
+        "purely-emergent-physical-dynamics": 4
+      },
+      "category": "What is a mind?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0052",
+      "topic": "Qualia, real or illusion?",
+      "decision": "no-add",
+      "note": "First-person knowledge, functional explanation, embodied valuation and causal inertness already appear.",
+      "baselineBlocks": {
+        "real-irreducible": 4,
+        "real-embodied": 3,
+        "epiphenomenal": 3
+      },
+      "category": "What is a mind?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0053",
+      "topic": "Does cognition need feeling?",
+      "decision": "no-add",
+      "note": "Feeling as the basis of stakes, separable functional activity and causal inertness are explicit. Access consciousness is an adjacent distinction and does not adjudicate this topic by itself.",
+      "baselineBlocks": {
+        "feeling-required": 3,
+        "cognition-separate": 3,
+        "feeling-epiphenomenal": 3
+      },
+      "category": "What is a mind?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0054",
+      "topic": "The combination problem",
+      "decision": "no-add",
+      "note": "Unified experience versus functional coordination, the atomistic assumption and the objection from composition are already present.",
+      "baselineBlocks": {
+        "combination-real": 3,
+        "combination-hard": 3,
+        "combination-nonissue": 3
+      },
+      "category": "What is a mind?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0006",
+      "topic": "Selfhood is a spectrum",
+      "decision": "no-add",
+      "note": "Categories, thresholds and a continuous measure already cover the proposed conceptual differences.",
+      "baselineBlocks": {
+        "a-switch": 3,
+        "a-few-kinds": 3,
+        "a-spectrum": 4
+      },
+      "category": "What is a self?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0007",
+      "topic": "Nested selves",
+      "decision": "no-add",
+      "note": "The existing arguments already distinguish unified experience, selective integration and distributed agency.",
+      "baselineBlocks": {
+        "one-real-level": 3,
+        "some-levels-real": 3,
+        "every-level-real": 3
+      },
+      "category": "What is a self?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0008",
+      "topic": "Where a self ends",
+      "decision": "no-add",
+      "note": "The extended-mind argument would support a functional boundary for cognitive processes, which is distinct from a narrative identity boundary. The existing poles do not cleanly support the candidate.",
+      "baselineBlocks": {
+        "the-skin": 4,
+        "the-bioelectric-boundary": 3,
+        "the-story": 3
+      },
+      "category": "What is a self?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0009",
+      "topic": "The worm cut in half",
+      "decision": "add",
+      "note": "The practical basis for caring about successors after fission adds a different motive for declining the identity verdict.",
+      "baselineBlocks": {
+        "neither-is-the-original": 3,
+        "both-are": 3,
+        "the-question-is-broken": 3
+      },
+      "category": "What is a self?",
+      "candidates": 1
+    },
+    {
+      "id": "xno0010",
+      "topic": "The size of a self's goals",
+      "decision": "no-add",
+      "note": "Body, niche, and goal-scale arguments are all present. An example about planning under uncertainty belongs with temporal reach.",
+      "baselineBlocks": {
+        "fixed-by-the-body": 3,
+        "set-by-its-niche": 3,
+        "as-big-as-its-goals": 3
+      },
+      "category": "What is a self?",
+      "candidates": 0
+    },
+    {
+      "id": "xno0011",
+      "topic": "What makes something alive?",
+      "decision": "no-add",
+      "note": "Individual persistence, dispositions and reproduction at the lineage level are already explicit.",
+      "baselineBlocks": {
+        "self-maintenance": 3,
+        "responsiveness": 3,
+        "goal-pursuit": 3,
+        "a-pattern-that-persists": 3,
+        "reproduction": 3
+      },
+      "category": "The new beings",
+      "candidates": 0
+    },
+    {
+      "id": "xno0012",
+      "topic": "Anthrobots: a third kind of thing",
+      "decision": "no-add",
+      "note": "Intrinsic organization, external design and a hybrid category are represented. No compatible independent conceptual lead retained.",
+      "baselineBlocks": {
+        "organism": 3,
+        "machine": 3,
+        "a-third-kind": 3
+      },
+      "category": "The new beings",
+      "candidates": 0
+    },
+    {
+      "id": "xno0013",
+      "topic": "Beings with no evolutionary past",
+      "decision": "no-add",
+      "note": "Inheritance, recombination and discontinuity in kind are represented.",
+      "baselineBlocks": {
+        "nature-is-inherited": 3,
+        "new-combinations": 3,
+        "genuinely-new": 3
+      },
+      "category": "The new beings",
+      "candidates": 0
+    },
+    {
+      "id": "xno0014",
+      "topic": "What we owe a being we made by accident",
+      "decision": "no-add",
+      "note": "Covering long-term welfare or uncertainty about status would largely repeat the existing stewardship position unless the taxonomy invited an institutional duty.",
+      "baselineBlocks": {
+        "nothing-special": 3,
+        "stewardship": 3,
+        "full-standing": 3
+      },
+      "category": "The new beings",
+      "candidates": 0
+    },
+    {
+      "id": "xno0015",
+      "topic": "Who answers for a novel being",
+      "decision": "add",
+      "note": "The possibility of blame landing on a visible actor without real control adds a practical reason to apportion responsibility by actual power.",
+      "baselineBlocks": {
+        "its-makers-entirely": 3,
+        "shared": 3,
+        "it-answers-for-itself": 3
+      },
+      "category": "The new beings",
+      "candidates": 1
+    },
+    {
+      "id": "xno0040",
+      "topic": "Large Language Models",
+      "decision": "no-add",
+      "note": "The core arguments already cover ungrounded mimicry, internal models and asymmetric moral uncertainty. A governance proposal would implement the third stance without adding a reason for it.",
+      "baselineBlocks": {
+        "stochastic-parrots": 3,
+        "proto-cognitive-world-models": 3,
+        "glimmers-of-moral-patiency": 3
+      },
+      "category": "The new beings",
+      "candidates": 0
+    },
+    {
+      "id": "xno0051",
+      "topic": "Ethics of Synthetic Morphology",
+      "decision": "no-add",
+      "note": "The blocks cover exploratory benefit, protective restrictions and a reversible pause. No new abstract ethics lead retained.",
+      "baselineBlocks": {
+        "bold-morphospace-exploration": 3,
+        "strict-developmental-containment": 3,
+        "developmental-moratorium": 3
+      },
+      "category": "The new beings",
+      "candidates": 0
+    },
+    {
+      "id": "xno0016",
+      "topic": "Cells talking in voltage",
+      "decision": "no-add",
+      "note": "The blocks already distinguish competing claims about what counts as a carrier or a code. No additional detail retained.",
+      "baselineBlocks": {
+        "chemistry-is-the-signal": 3,
+        "both-carry-the-signal": 3,
+        "voltage-is-a-code": 3
+      },
+      "category": "The bioelectric pattern",
+      "candidates": 0
+    },
+    {
+      "id": "xno0017",
+      "topic": "The body remembers its shape",
+      "decision": "no-add",
+      "note": "Inherited specification, state carried by the system and error correction toward a target are represented at the conceptual level.",
+      "baselineBlocks": {
+        "read-off-the-genes": 3,
+        "written-in-both": 3,
+        "held-as-a-memory": 3
+      },
+      "category": "The bioelectric pattern",
+      "candidates": 0
+    },
+    {
+      "id": "xno0018",
+      "topic": "Cancer as defection",
+      "decision": "no-add",
+      "note": "Mechanism alone, mechanism plus agency, and a changed boundary of agency cover the proposed readings. No new biological mechanism retained.",
+      "baselineBlocks": {
+        "broken-machinery": 3,
+        "machinery-a-self-exploits": 3,
+        "a-smaller-self": 3
+      },
+      "category": "The bioelectric pattern",
+      "candidates": 0
+    },
+    {
+      "id": "xno0019",
+      "topic": "Rewrite the pattern, not the genes",
+      "decision": "no-add",
+      "note": "The relative merits and complementarity of intervention at two levels are already represented conceptually. No operational lead retained.",
+      "baselineBlocks": {
+        "fix-the-hardware": 3,
+        "both-doors": 3,
+        "persuade-the-software": 3
+      },
+      "category": "The bioelectric pattern",
+      "candidates": 0
+    },
+    {
+      "id": "xno0020",
+      "topic": "Regeneration as persuasion",
+      "decision": "no-add",
+      "note": "Explicit specification, monitored delegation and trust in emergent behavior already distinguish the poles. No operational lead retained.",
+      "baselineBlocks": {
+        "micromanage": 3,
+        "guide-and-check": 3,
+        "brief-and-trust": 3
+      },
+      "category": "The bioelectric pattern",
+      "candidates": 0
+    },
+    {
+      "id": "xno0048",
+      "topic": "Target Morphology & Anatomical Homeostasis",
+      "decision": "no-add",
+      "note": "The core disagreement concerns implicit patterns versus the need for a distinct target. No further biological detail retained.",
+      "baselineBlocks": {
+        "stored-anatomical-set-point": 3,
+        "local-neighbor-rules-only": 3
+      },
+      "category": "The bioelectric pattern",
+      "candidates": 0
+    },
+    {
+      "id": "xno0049",
+      "topic": "Evolutionary Innovation via Bioelectric Shift",
+      "decision": "no-add",
+      "note": "Plasticity and inheritance are both present, including their possible sequence. No further biological detail retained.",
+      "baselineBlocks": {
+        "plasticity-leads-genetic-fixation": 3,
+        "random-mutation-remains-primary": 3
+      },
+      "category": "The bioelectric pattern",
+      "candidates": 0
+    },
+    {
+      "id": "xno0021",
+      "decision": "no-add",
+      "note": "Mechanistic shorthand, predictive utility and feedback as goal pursuit are already separate reasons.",
+      "category": "Agency at every scale",
+      "topic": "Goals without a brain",
+      "baselineBlocks": {
+        "metaphor": 3,
+        "as-if-goals": 3,
+        "literal-goals": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0022",
+      "decision": "no-add",
+      "note": "The baseline includes experimental sorting of competencies by level and competency in different problem spaces.",
+      "category": "Agency at every scale",
+      "topic": "Competency at every level",
+      "baselineBlocks": {
+        "only-the-whole-animal": 3,
+        "some-levels": 3,
+        "every-level": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0023",
+      "decision": "no-add",
+      "note": "Operational commitment and the distinction between bias and deliberation are already covered.",
+      "category": "Agency at every scale",
+      "topic": "Does a cell choose?",
+      "baselineBlocks": {
+        "choice-needs-a-mind": 3,
+        "a-bias-not-a-choice": 3,
+        "a-tiny-real-choice": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0024",
+      "decision": "no-add",
+      "note": "Chemistry, cumulative load, local goals and narrowed scope cover the proposed leads. Clinical implications would require independent evidence.",
+      "category": "Agency at every scale",
+      "topic": "Stress and the grip of the self",
+      "baselineBlocks": {
+        "just-chemistry": 3,
+        "chemistry-that-loosens-grip": 3,
+        "a-self-losing-grip": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0025",
+      "decision": "no-add",
+      "note": "The existing middle pole already makes standing depend on the processes concentrated at a scale.",
+      "category": "Agency at every scale",
+      "topic": "No privileged scale",
+      "baselineBlocks": {
+        "the-human-scale-is-real": 3,
+        "some-scales-earn-it": 3,
+        "no-scale-is-privileged": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0055",
+      "decision": "add",
+      "note": "Reasons-responsive control adds a counterfactual criterion beyond deliberation and responsibility despite determinism.",
+      "category": "Agency at every scale",
+      "topic": "Free will",
+      "baselineBlocks": {
+        "grounded-in-indeterminacy": 3,
+        "compatible-with-determinism": 4,
+        "an-illusion": 3
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xno0026",
+      "decision": "no-add",
+      "note": "The control already distinguishes the organism-level cutoff from loss of local viability. A different clock alone repeats an existing reason.",
+      "category": "Death and continuity",
+      "topic": "Wholes and parts die at different times",
+      "baselineBlocks": {
+        "one-event": 3,
+        "a-main-death-and-stragglers": 3,
+        "many-deaths": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0027",
+      "decision": "no-add",
+      "note": "The existing poles cover activity, dependence on the original body and autonomous agency. Further specimens would mostly duplicate the distinction.",
+      "category": "Death and continuity",
+      "topic": "Parts that outlive the whole",
+      "baselineBlocks": {
+        "leftovers": 3,
+        "selves-on-parole": 3,
+        "selves-in-their-own-right": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0028",
+      "decision": "add",
+      "note": "Simultaneous branching presents a problem for singular personal identity even if copying is perfectly faithful.",
+      "category": "Death and continuity",
+      "topic": "Continuity through replacement",
+      "baselineBlocks": {
+        "the-pattern-is-the-self": 3,
+        "pattern-with-wear": 3,
+        "replace-the-parts-lose-the-self": 3
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xno0029",
+      "decision": "no-add",
+      "note": "The existing examples distinguish structural, material and goal-based criteria of ending.",
+      "category": "Death and continuity",
+      "topic": "When a self ends",
+      "baselineBlocks": {
+        "the-pattern-stops": 3,
+        "the-parts-scatter": 3,
+        "the-goals-go-unpursued": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0043",
+      "decision": "no-add",
+      "note": "Continuity, copying, embodiment and possible unobserved suffering are already recorded. Branching fits the dedicated continuity topic.",
+      "category": "Death and continuity",
+      "topic": "Mind Uploading & Digital Afterlives",
+      "baselineBlocks": {
+        "desirable-digital-continuance": 3,
+        "uncanny-copy-trap": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0030",
+      "decision": "add",
+      "note": "A realistic possibility can motivate reversible protections before sentience is established. This is a decision threshold in addition to an evidence criterion.",
+      "category": "Who counts?",
+      "topic": "The expanding moral circle",
+      "baselineBlocks": {
+        "the-circle-is-finished": 3,
+        "expanding-with-edges": 3,
+        "it-keeps-expanding": 3
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xno0031",
+      "decision": "no-add",
+      "note": "Nociception, phenomenology and degrees of distress are present. There is no evidentiary basis in this pass for attributing experience to cells.",
+      "category": "Who counts?",
+      "topic": "Suffering at small scales",
+      "baselineBlocks": {
+        "needs-a-brain-like-ours": 3,
+        "a-dim-analogue": 3,
+        "scales-with-the-self": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0032",
+      "decision": "no-add",
+      "note": "Plural criteria, greater stakes and equal consideration already distinguish the positions.",
+      "category": "Who counts?",
+      "topic": "Status follows the light cone",
+      "baselineBlocks": {
+        "track-the-minds-size": 3,
+        "one-factor-among-several": 3,
+        "size-is-irrelevant": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0033",
+      "decision": "no-add",
+      "note": "Biological self-maintenance, organization and functional self-modeling are each already represented.",
+      "category": "Who counts?",
+      "topic": "Minds in other materials",
+      "baselineBlocks": {
+        "mind-needs-living-tissue": 3,
+        "the-right-organization": 3,
+        "any-substrate-that-models-itself": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0034",
+      "decision": "no-add",
+      "note": "Differences of kind and degree, revision of comparative ranking, and cumulative culture are present.",
+      "category": "Who counts?",
+      "topic": "Human exceptionalism",
+      "baselineBlocks": {
+        "a-different-kind-of-thing": 3,
+        "first-among-selves": 3,
+        "one-self-among-many": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0041",
+      "decision": "no-add",
+      "note": "The declaration’s welfare-risk principle concerns action under uncertainty. It fits the moral-circle question better than an evidentiary claim about a taxon.",
+      "category": "Who counts?",
+      "topic": "Animal Consciousness Frontier",
+      "baselineBlocks": {
+        "vertebrate-cephalopod-core": 3,
+        "insects-arthropods-included": 3,
+        "basal-cellular-sentience": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0035",
+      "decision": "no-add",
+      "note": "The baseline includes contact, causal effects and moral concern for unreachable beings. More examples would not change the boundaries.",
+      "category": "The human case",
+      "topic": "Your own light cone",
+      "baselineBlocks": {
+        "people-i-will-meet": 3,
+        "beings-i-affect": 3,
+        "beings-i-will-never-see": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0036",
+      "decision": "no-add",
+      "note": "Discovery, co-creation and generation of meaning already distinguish the positions.",
+      "category": "The human case",
+      "topic": "Meaning is something selves do",
+      "baselineBlocks": {
+        "meaning-is-found": 3,
+        "found-and-made": 3,
+        "meaning-is-made": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0037",
+      "decision": "no-add",
+      "note": "External mandate, local revision and multiple sources of purpose are already explicit.",
+      "category": "The human case",
+      "topic": "Purpose among nested agents",
+      "baselineBlocks": {
+        "purpose-comes-from-above": 3,
+        "set-above-tuned-below": 3,
+        "purpose-is-generated-at-every-scale": 2
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0038",
+      "decision": "no-add",
+      "note": "The current reasons already distinguish common ownership, executive coordination and autonomous lower-level drives.",
+      "category": "The human case",
+      "topic": "One self, or a committee?",
+      "baselineBlocks": {
+        "one-unified-self": 2,
+        "a-chair-and-a-committee": 3,
+        "a-committee-that-mostly-agrees": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0039",
+      "decision": "no-add",
+      "note": "The baseline addresses explanatory gaps, graded experience and revision of the concept of subject.",
+      "category": "The human case",
+      "topic": "The hard problem, reframed",
+      "baselineBlocks": {
+        "a-mystery-that-survives": 3,
+        "what-selfhood-feels-like-from-inside": 3,
+        "a-confusion-that-dissolves": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0044",
+      "decision": "no-add",
+      "note": "Clinical or neural observations do not by themselves establish the metaphysical status of reported awareness. The two types of inference are already represented.",
+      "category": "The human case",
+      "topic": "Meditation & Pure Awareness",
+      "baselineBlocks": {
+        "brain-state-without-content": 3,
+        "window-into-ground-of-being": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0045",
+      "decision": "no-add",
+      "note": "Acute significance and possible durable practical value are already represented. Added clinical examples would not establish truth of insights.",
+      "category": "The human case",
+      "topic": "Psychedelics & Ego Dissolution",
+      "baselineBlocks": {
+        "cognitive-perturbation": 3,
+        "epistemic-insight-tool": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xno0050",
+      "decision": "add",
+      "note": "Freedom to refuse and protection from coercion add an individual-autonomy motive distinct from accountability for collective acts.",
+      "category": "The human case",
+      "topic": "Redrawing the Human Cognitive Light Cone",
+      "baselineBlocks": {
+        "embrace-hybrid-collective-minds": 3,
+        "guard-individual-biological-boundaries": 3
+      },
+      "candidates": 1
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xno0002:reach-in-time#CWNF1",
+      "topicId": "xno0002",
+      "blockKey": "reach-in-time",
+      "text": "I would judge a mind’s reach in time partly by the future it can plan for. I would not read someone’s choice to take a reward now as proof of a short horizon when waiting has repeatedly let them down.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/23063236/"
+      ],
+      "note": "Kidd and colleagues found that observed delay choices depend on experienced environmental reliability. Its application to the cognitive light cone is inferred."
+    },
+    {
+      "id": "R:xno0009:the-question-is-broken#CWNF2",
+      "topicId": "xno0009",
+      "blockKey": "the-question-is-broken",
+      "text": "If either successor can carry my projects and commitments forward, I can have a reason to care about both even when I cannot call either one the original.",
+      "status": "documented",
+      "sources": [
+        "https://plato.stanford.edu/archives/fall2024/entries/identity-personal/"
+      ],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2024/entries/identity-personal/"
+      ],
+      "note": "The personal identity entry directly discusses prudential concern for fission successors independent of numerical identity. The phrasing translates the argument into a first-person stance."
+    },
+    {
+      "id": "R:xno0015:shared#CWNF3",
+      "topicId": "xno0015",
+      "blockKey": "shared",
+      "text": "I would trace who could have changed the outcome before assigning responsibility. The person closest to a failure can get most of the blame even when someone less visible had more control.",
+      "status": "documented",
+      "sources": [
+        "https://robots.law.miami.edu/2016/wp-content/uploads/2015/07/ELISH_WEROBOT_cautionary-tales_03212016.pdf#page=1"
+      ],
+      "researchContext": [
+        "https://robots.law.miami.edu/2016/wp-content/uploads/2015/07/ELISH_WEROBOT_cautionary-tales_03212016.pdf#page=1"
+      ],
+      "note": "Elish’s moral crumple zone analysis documents misplaced accountability when control is distributed. The case is evidence for the rationale in human-automation systems, not for moral agency in any particular novel being."
+    },
+    {
+      "id": "R:xno0055:compatible-with-determinism#CW-NOUS-LAST-1",
+      "topicId": "xno0055",
+      "blockKey": "compatible-with-determinism",
+      "text": "I call an action free when my way of deciding would respond to a good reason to do otherwise, even if what I actually did had causes.",
+      "status": "documented",
+      "sources": [
+        "https://plato.stanford.edu/archives/spr2026/entries/compatibilism/"
+      ],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/compatibilism/"
+      ],
+      "note": "The entry describes reasons-responsive compatibilism. Counterfactual responsiveness is distinct from the fact of deliberating in the observed case."
+    },
+    {
+      "id": "R:xno0028:replace-the-parts-lose-the-self#CW-NOUS-LAST-2",
+      "topicId": "xno0028",
+      "blockKey": "replace-the-parts-lose-the-self",
+      "text": "If the same pattern can continue in two successors at once, I cannot identify both of them with the one original person just because both copies are faithful.",
+      "status": "documented",
+      "sources": [
+        "https://plato.stanford.edu/entries/identity-ethics/index.html"
+      ],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/identity-ethics/index.html"
+      ],
+      "note": "The branching problem motivates nonbranching conditions. This limits pattern sufficiency without assuming a material-only account."
+    },
+    {
+      "id": "R:xno0030:expanding-with-edges#CW-NOUS-LAST-3",
+      "topicId": "xno0030",
+      "blockKey": "expanding-with-edges",
+      "text": "I would take reasonable welfare precautions when there is credible evidence a being might have experiences, even while the evidence is too uncertain for a firm classification.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://sites.google.com/nyu.edu/nydeclaration/declaration"
+      ],
+      "note": "The signatories give this decision principle for animals. The candidate generalizes the decision criterion without asserting consciousness in other systems."
+    },
+    {
+      "id": "R:xno0050:guard-individual-biological-boundaries#CW-NOUS-LAST-4",
+      "topicId": "xno0050",
+      "blockKey": "guard-individual-biological-boundaries",
+      "text": "I want the person to be able to refuse a cognitive interface without losing access to school, work, or a service. Otherwise a nominally voluntary extension can become a condition of belonging.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/en/legal-affairs/recommendation-ethics-neurotechnology"
+      ],
+      "note": "Sections 45–52 call for meaningful refusal without coercion or discrimination. This supports a boundary safeguard without requiring rejection of all interfaces."
+    }
+  ]
+}
