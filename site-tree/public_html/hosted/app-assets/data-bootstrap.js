@@ -39636,9 +39636,9 @@ var sxShareCache = null;
             return "straight" === pairOp ? " ⊙ " : "minus" === pairOp ? " ⊖ " : " ⋈ ";
         }
         function sxMatchKindMeta(kind) {
-            if ("circledot" === kind) return { label: "Straight Talk", glyph: "⊙", term: "" };
-            if ("circleminus" === kind) return { label: "Circle minus", glyph: "⊖", term: "" };
-            return { label: sxTerm("krossmatch"), glyph: "⋈", term: "krossmatch" };
+            if ("circledot" === kind) return { label: "Straight Talk", glyph: "⊙", term: "", meaning: "Common ground: where the selected profiles agree, holding the same side of a question." };
+            if ("circleminus" === kind) return { label: "Circle Minus", glyph: "⊖", term: "", meaning: "The differences: where the selected profiles pull apart, priced by how deep the split runs — indaba material." };
+            return { label: sxTerm("krossmatch"), glyph: "⋈", term: "krossmatch", meaning: "Complementarity: where what one profile offers meets what another welcomes." };
         }
         // Blocker stage (owner rulings, 2026-10-27): a recompute reads
         // the LIVE source profiles, never the frozen mint-time copies -
@@ -40114,9 +40114,20 @@ var sxBuzzFired = new Set;
         }
         function sxMatchIconsHtml() {
             if (!sxMatchIconsVisible()) return "";
+            /* Legend of operations lives in the hover tip (owner,
+               2026-12-12): the 44px icon buttons carry the glyph only.
+               Full label text at 20px overflowed the button and mashed
+               into "StraightCrossCircle" with the second line clipped.
+               Name + one-line meaning ride the shared ui-tooltip
+               (hover, focus, and touch-down; the tap still opens). */
+            const reg = sxTabsReg(), activeTab = reg.stageOn && reg.active ? reg.tabs.get(reg.active) : null,
+                grp = sxActiveGroupRecord(),
+                activeKind = activeTab ? activeTab.kind : grp ? "straight" === grp.pairOp ? "circledot" : "minus" === grp.pairOp ? "circleminus" : "bowtie" : "";
             return [ "circledot", "bowtie", "circleminus" ].map(kind => {
-                const m = sxMatchKindMeta(kind), term = m.term ? ` data-sx-term="${m.term}"` : "";
-                return `<button type="button" class="profile-match-btn" data-sx-match-open="${kind}" aria-label="Open ${m.label} for the selected profiles" title="${m.label}"${term}><span aria-hidden="true">${m.glyph}</span> ${m.label}</button>`;
+                const m = sxMatchKindMeta(kind), term = m.term ? ` data-sx-term="${m.term}"` : "",
+                    active = kind === activeKind,
+                    tip = typeof sxTooltipAttrs === "function" ? sxTooltipAttrs(`${m.glyph} ${m.label}`, m.meaning, "", { hoverOnly: !1 }) : ` data-ui-tooltip="${sxEscapeHtmlText(m.meaning)}" data-tooltip-name="${sxEscapeHtmlText(m.glyph + " " + m.label)}" data-tooltip-definition="${sxEscapeHtmlText(m.meaning)}"`;
+                return `<button type="button" class="profile-match-btn${active ? " is-active" : ""}" data-sx-match-open="${kind}" aria-label="Open ${sxEscapeHtmlText(m.label)} for the selected profiles" aria-pressed="${active}"${term}${tip}><span aria-hidden="true">${m.glyph}</span></button>`;
             }).join("");
         }
         function sxMatchTabsHtml() {
