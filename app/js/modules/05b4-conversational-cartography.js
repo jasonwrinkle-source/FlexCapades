@@ -653,6 +653,11 @@
         parts.push("THE DISTINCTIONS — these are rules, not suggestions. A suggestion that violates one is rejected, not softened:");
         parts.push("- Discovery vs inference: the conversation and this rating proposal are separate passes. Infer only from what was said above; never record anything here — these are suggestions the person reviews.");
         parts.push("- Explicit vs inferred: mark each suggestion by its basis. Explicit means the person stated it in their own words; inferred means it follows from what they said. Inferred is the weaker claim and is always labelled as such (the reason must say so).");
+        // Say the reason why (2026-12-11, owner order): the
+        // look-back states the person's reason in plain words in
+        // its output — it does not merely point at the transcript
+        // and leave the meaning to be inferred from it.
+        parts.push("- State the reason why: for every topic you infer a rating for, say the person's reason in plain words — the reason they gave during the talk, as they said it. Do not merely point at the transcript and infer a rating from it; the reason itself is part of the output. Prefer a reason the person stated over a reason merely listed in the prompt. If the person never gave a reason for a topic, say so plainly rather than borrowing one from the list.");
         parts.push("- Considering vs endorsed: curiosity is not willingness, and willingness is not endorsement. A person who says something sounds interesting but they have never tried it is considering — leave that topic unrated, never suggest a rating for it.");
         parts.push("- Unknown vs neutral: a missing rating means no position, never neutral (0). A pass, an \"I don't know\", a decline, and a topic never reached are all unknown — leave them unset.");
         parts.push("- Experience vs desire: what the person has done is experience; what they want is desire. Competence is not enjoyment; fantasy is not intention. A person who has done something for years but is tired of it does not get a high desire rating from their experience, and a person who has never tried something but wants to does not get an experience rating.");

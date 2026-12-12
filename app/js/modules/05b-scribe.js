@@ -272,9 +272,50 @@
         // kinds; the group kind lists every member's direction line; the
         // pairwise kind is the shared-ground line used by the Scribe
         // prompt's pairwise block.
+        // Comparison Why line (2026-12-11, owner order): the
+        // subordinate line under a comparison detail line, drawn
+        // from each compared profile's confirmed reason weights —
+        // one strongest held reason per profile. The stance is the
+        // comparison; the reason rides along under it. Returns ""
+        // when no profile holds a reason on the topic, when the
+        // weights or the reason list are unavailable, or when the
+        // topic carries no reasonList — the detail is then
+        // byte-identical to today.
+        function sxMatchWhyLine(x) {
+            try {
+                if (!x || !x.id || !Array.isArray(x.ids) || !x.ids.length) return "";
+                var getW = (typeof window !== "undefined" && typeof window.__sxGetReasonWeights === "function") ? window.__sxGetReasonWeights : null;
+                if (!getW) return "";
+                var rlFn = (typeof window !== "undefined" && window.SX && typeof window.SX.sxTopicReasonList === "function") ? window.SX.sxTopicReasonList : null;
+                var byId = {};
+                if (rlFn) {
+                    var rl = null;
+                    try { rl = rlFn(x.id); } catch (_) { rl = null; }
+                    if (rl) Object.keys(rl).forEach(function (pk) {
+                        (rl[pk] || []).forEach(function (r) { if (r && r.id && r.text) byId[r.id] = r.text; });
+                    });
+                }
+                if (!Object.keys(byId).length) return "";
+                var bits = [];
+                x.ids.forEach(function (pid) {
+                    var w = {};
+                    try { w = getW(pid, x.id) || {}; } catch (_) { w = {}; }
+                    var bestId = null, best = 0;
+                    Object.keys(w).forEach(function (rid) {
+                        var v = w[rid] && Number(w[rid].weight);
+                        if (!isFinite(v)) return;
+                        if (v > best && byId[rid]) { best = v; bestId = rid; }
+                    });
+                    if (!bestId) return;
+                    bits.push(sxCastNameText(pid) + " — \"" + byId[bestId] + "\" (+" + Math.round(best) + ")");
+                });
+                return bits.length ? "Why: " + bits.join("; ") : "";
+            } catch (_) { return ""; }
+        }
         function sxMatchDetail(kind, x) {
-            if ("strong" === kind) return `Combined match ${Math.round(x.score)}%. Matched direction: ${x.route ? sxDirectedPairText(x.route, !0) : "recorded both ways"}. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])}${sxMarkerCaveatText(x.markers)}`;
-            if ("curious" === kind) return `Combined match ${Math.round(x.score)}%. Curious about — discuss before deciding, with an easy opt-out. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])} Preferred possible route: ${x.route ? sxDirectedPairText(x.route, !0) : "recorded both ways"}.${sxMarkerCaveatText(x.markers)}`;
+            var base;
+            if ("strong" === kind) base = `Combined match ${Math.round(x.score)}%. Matched direction: ${x.route ? sxDirectedPairText(x.route, !0) : "recorded both ways"}. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])}${sxMarkerCaveatText(x.markers)}`;
+            else if ("curious" === kind) base = `Combined match ${Math.round(x.score)}%. Curious about — discuss before deciding, with an easy opt-out. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])} Preferred possible route: ${x.route ? sxDirectedPairText(x.route, !0) : "recorded both ways"}.${sxMarkerCaveatText(x.markers)}`;
             // Multi-pole pair detail (2026-11-16): the agreement is the
             // ruled per-pole comparison and the score is the Depth Factor
             // intensity (geometric mean of each member's strongest
@@ -283,10 +324,12 @@
             // gate - what counts as a "match" for the matches/curious
             // lists is still an open ruling (see the multi-pole
             // follow-up); Scribe lists the shared stance either way.
-            if ("pole-strong" === kind) return `Shared stance — agreement ${Math.round((x.agreement || 0) * 100)}%, Depth Factor intensity ${Math.round(x.score)}%. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])}${sxMarkerCaveatText(x.markers)}`;
-            if ("pole-curious" === kind) return `Mild shared stance — agreement ${Math.round((x.agreement || 0) * 100)}%, Depth Factor intensity ${Math.round(x.score)}%. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])} A mild stance is not a settled position.${sxMarkerCaveatText(x.markers)}`;
-            if ("group" === kind) return `Combined group match ${Math.round(x.score)}%. Matched directions: ${x.routes.map(e => sxDirectedPairText(e, !0)).join("; ")}. ` + x.ids.map(id => `${sxCastNameText(id)} — ${sxRatingProseText(sxDecodeTopicStance(x.id, id), x.id) || "no positive direction recorded"}`).join("; ") + ".";
-            return `${x.label} (${Math.round(x.score)}%${x.route ? `; ${sxDirectedPairText(x.route, !0)}` : ""}) — ${sxMarkerSummaryText(x.id, x.ids)}`;
+            else if ("pole-strong" === kind) base = `Shared stance — agreement ${Math.round((x.agreement || 0) * 100)}%, Depth Factor intensity ${Math.round(x.score)}%. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])}${sxMarkerCaveatText(x.markers)}`;
+            else if ("pole-curious" === kind) base = `Mild shared stance — agreement ${Math.round((x.agreement || 0) * 100)}%, Depth Factor intensity ${Math.round(x.score)}%. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])} A mild stance is not a settled position.${sxMarkerCaveatText(x.markers)}`;
+            else if ("group" === kind) base = `Combined group match ${Math.round(x.score)}%. Matched directions: ${x.routes.map(e => sxDirectedPairText(e, !0)).join("; ")}. ` + x.ids.map(id => `${sxCastNameText(id)} — ${sxRatingProseText(sxDecodeTopicStance(x.id, id), x.id) || "no positive direction recorded"}`).join("; ") + ".";
+            else base = `${x.label} (${Math.round(x.score)}%${x.route ? `; ${sxDirectedPairText(x.route, !0)}` : ""}) — ${sxMarkerSummaryText(x.id, x.ids)}`;
+            var why = sxMatchWhyLine(x);
+            return why ? base + "\n" + why : base;
         }
         function gdPairReport(e, t, sxSettings) {
                 // Scribe's pair percentage comes from the sync engine v1.1:
@@ -1346,6 +1389,14 @@
                 }
             } catch (_) {}
             parts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is pre-filled in the predicted ratings, never opened with.");
+            // Ask why to find the stance (2026-12-11, owner order):
+            // the talk records stances; asking why is how a stance
+            // is drawn out of someone fishing around. The recorded
+            // reasons are already in this prompt as the REASON IDS
+            // list (via the predicted-reasons instruction) — this
+            // tells the guide to use them as material, never as if
+            // they were already the person's own.
+            parts.push("ASK WHY TO FIND THE STANCE. The purpose of this talk is to record stances — what this person holds on each question. The way to draw a stance out is to ask why. When the person is unsure, fishing around, or has no firm position yet, do not press for a rating. Ask what appeals to them about it, or what puts them off. One plain question, in their own terms. The answer reveals the stance — record that.\n\nThe recorded reasons listed below (REASON IDS YOU CAN CITE) are real reasons the map holds for these questions. Use them as material for the why-question: name one in plain words and ask whether it rings true, or ask what their own reason is. Never present a listed reason as if it were already theirs — it is a question, not their answer. If their reason is none of the listed ones, take their words as the reason; do not force it onto a listed id.\n\nWhen the person gives a reason, that is the stance showing itself. Record the stance it implies, and move to the next question. Do not linger on the reason for its own sake, and do not collect reasons instead of ratings.");
             if (window.SX.SX_INDABA_COPY && window.SX.SX_INDABA_COPY.nonflat) parts.push(window.SX.SX_INDABA_COPY.nonflat);
             var finalPrompt = parts.filter(Boolean).join("\n\n");
             scribePromptCache = finalPrompt;

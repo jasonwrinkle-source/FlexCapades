@@ -275,9 +275,50 @@ sxSingleProfileData = function sxSingleProfileData(e) {
         // kinds; the group kind lists every member's direction line; the
         // pairwise kind is the shared-ground line used by the Scribe
         // prompt's pairwise block.
+        // Comparison Why line (2026-12-11, owner order): the
+        // subordinate line under a comparison detail line, drawn
+        // from each compared profile's confirmed reason weights —
+        // one strongest held reason per profile. The stance is the
+        // comparison; the reason rides along under it. Returns ""
+        // when no profile holds a reason on the topic, when the
+        // weights or the reason list are unavailable, or when the
+        // topic carries no reasonList — the detail is then
+        // byte-identical to today.
+        function sxMatchWhyLine(x) {
+            try {
+                if (!x || !x.id || !Array.isArray(x.ids) || !x.ids.length) return "";
+                var getW = (typeof window !== "undefined" && typeof window.__sxGetReasonWeights === "function") ? window.__sxGetReasonWeights : null;
+                if (!getW) return "";
+                var rlFn = (typeof window !== "undefined" && window.SX && typeof window.SX.sxTopicReasonList === "function") ? window.SX.sxTopicReasonList : null;
+                var byId = {};
+                if (rlFn) {
+                    var rl = null;
+                    try { rl = rlFn(x.id); } catch (_) { rl = null; }
+                    if (rl) Object.keys(rl).forEach(function (pk) {
+                        (rl[pk] || []).forEach(function (r) { if (r && r.id && r.text) byId[r.id] = r.text; });
+                    });
+                }
+                if (!Object.keys(byId).length) return "";
+                var bits = [];
+                x.ids.forEach(function (pid) {
+                    var w = {};
+                    try { w = getW(pid, x.id) || {}; } catch (_) { w = {}; }
+                    var bestId = null, best = 0;
+                    Object.keys(w).forEach(function (rid) {
+                        var v = w[rid] && Number(w[rid].weight);
+                        if (!isFinite(v)) return;
+                        if (v > best && byId[rid]) { best = v; bestId = rid; }
+                    });
+                    if (!bestId) return;
+                    bits.push(sxCastNameText(pid) + " — \"" + byId[bestId] + "\" (+" + Math.round(best) + ")");
+                });
+                return bits.length ? "Why: " + bits.join("; ") : "";
+            } catch (_) { return ""; }
+        }
         function sxMatchDetail(kind, x) {
-            if ("strong" === kind) return `Combined match ${Math.round(x.score)}%. Matched direction: ${x.route ? sxDirectedPairText(x.route, !0) : "recorded both ways"}. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])}${sxMarkerCaveatText(x.markers)}`;
-            if ("curious" === kind) return `Combined match ${Math.round(x.score)}%. Curious about — discuss before deciding, with an easy opt-out. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])} Preferred possible route: ${x.route ? sxDirectedPairText(x.route, !0) : "recorded both ways"}.${sxMarkerCaveatText(x.markers)}`;
+            var base;
+            if ("strong" === kind) base = `Combined match ${Math.round(x.score)}%. Matched direction: ${x.route ? sxDirectedPairText(x.route, !0) : "recorded both ways"}. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])}${sxMarkerCaveatText(x.markers)}`;
+            else if ("curious" === kind) base = `Combined match ${Math.round(x.score)}%. Curious about — discuss before deciding, with an easy opt-out. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])} Preferred possible route: ${x.route ? sxDirectedPairText(x.route, !0) : "recorded both ways"}.${sxMarkerCaveatText(x.markers)}`;
             // Multi-pole pair detail (2026-11-16): the agreement is the
             // ruled per-pole comparison and the score is the Depth Factor
             // intensity (geometric mean of each member's strongest
@@ -286,10 +327,12 @@ sxSingleProfileData = function sxSingleProfileData(e) {
             // gate - what counts as a "match" for the matches/curious
             // lists is still an open ruling (see the multi-pole
             // follow-up); Scribe lists the shared stance either way.
-            if ("pole-strong" === kind) return `Shared stance — agreement ${Math.round((x.agreement || 0) * 100)}%, Depth Factor intensity ${Math.round(x.score)}%. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])}${sxMarkerCaveatText(x.markers)}`;
-            if ("pole-curious" === kind) return `Mild shared stance — agreement ${Math.round((x.agreement || 0) * 100)}%, Depth Factor intensity ${Math.round(x.score)}%. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])} A mild stance is not a settled position.${sxMarkerCaveatText(x.markers)}`;
-            if ("group" === kind) return `Combined group match ${Math.round(x.score)}%. Matched directions: ${x.routes.map(e => sxDirectedPairText(e, !0)).join("; ")}. ` + x.ids.map(id => `${sxCastNameText(id)} — ${sxRatingProseText(sxDecodeTopicStance(x.id, id), x.id) || "no positive direction recorded"}`).join("; ") + ".";
-            return `${x.label} (${Math.round(x.score)}%${x.route ? `; ${sxDirectedPairText(x.route, !0)}` : ""}) — ${sxMarkerSummaryText(x.id, x.ids)}`;
+            else if ("pole-strong" === kind) base = `Shared stance — agreement ${Math.round((x.agreement || 0) * 100)}%, Depth Factor intensity ${Math.round(x.score)}%. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])}${sxMarkerCaveatText(x.markers)}`;
+            else if ("pole-curious" === kind) base = `Mild shared stance — agreement ${Math.round((x.agreement || 0) * 100)}%, Depth Factor intensity ${Math.round(x.score)}%. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])} A mild stance is not a settled position.${sxMarkerCaveatText(x.markers)}`;
+            else if ("group" === kind) base = `Combined group match ${Math.round(x.score)}%. Matched directions: ${x.routes.map(e => sxDirectedPairText(e, !0)).join("; ")}. ` + x.ids.map(id => `${sxCastNameText(id)} — ${sxRatingProseText(sxDecodeTopicStance(x.id, id), x.id) || "no positive direction recorded"}`).join("; ") + ".";
+            else base = `${x.label} (${Math.round(x.score)}%${x.route ? `; ${sxDirectedPairText(x.route, !0)}` : ""}) — ${sxMarkerSummaryText(x.id, x.ids)}`;
+            var why = sxMatchWhyLine(x);
+            return why ? base + "\n" + why : base;
         }
         function gdPairReport(e, t, sxSettings) {
                 // Scribe's pair percentage comes from the sync engine v1.1:
@@ -1349,6 +1392,14 @@ sxPrepScribeDialog = function sxPrepScribeDialog(precomputed, resetDraft) {
                 }
             } catch (_) {}
             parts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is pre-filled in the predicted ratings, never opened with.");
+            // Ask why to find the stance (2026-12-11, owner order):
+            // the talk records stances; asking why is how a stance
+            // is drawn out of someone fishing around. The recorded
+            // reasons are already in this prompt as the REASON IDS
+            // list (via the predicted-reasons instruction) — this
+            // tells the guide to use them as material, never as if
+            // they were already the person's own.
+            parts.push("ASK WHY TO FIND THE STANCE. The purpose of this talk is to record stances — what this person holds on each question. The way to draw a stance out is to ask why. When the person is unsure, fishing around, or has no firm position yet, do not press for a rating. Ask what appeals to them about it, or what puts them off. One plain question, in their own terms. The answer reveals the stance — record that.\n\nThe recorded reasons listed below (REASON IDS YOU CAN CITE) are real reasons the map holds for these questions. Use them as material for the why-question: name one in plain words and ask whether it rings true, or ask what their own reason is. Never present a listed reason as if it were already theirs — it is a question, not their answer. If their reason is none of the listed ones, take their words as the reason; do not force it onto a listed id.\n\nWhen the person gives a reason, that is the stance showing itself. Record the stance it implies, and move to the next question. Do not linger on the reason for its own sake, and do not collect reasons instead of ratings.");
             if (window.SX.SX_INDABA_COPY && window.SX.SX_INDABA_COPY.nonflat) parts.push(window.SX.SX_INDABA_COPY.nonflat);
             var finalPrompt = parts.filter(Boolean).join("\n\n");
             scribePromptCache = finalPrompt;
@@ -2175,7 +2226,7 @@ sxPersonalNoteText = function sxPersonalNoteText(topicId, profileIds) {
         window.SX.SX_INDABA_COPY = {
             purpose: "PURPOSE OF AN INDABA — Cultivate curiosity and enrich our lives through shared discovery. An indaba is an encounter in which distinct perspectives become resources for discovery rather than obstacles to agreement. Similarity can reveal recognition and companionship; complementarity can reveal possibilities neither perspective offers alone; disagreement can expose assumptions, values and vulnerabilities. All three have equal standing. Discovery may be self-discovery, understanding another person, or understanding made possible together. Every person deserves equal standing and fair hearing, not necessarily equal airtime or equal validity for every claim. Remaining unconvinced is a complete and respectable outcome. Give extra care to those living with the consequences of a question others can discuss at a distance. The aim is not agreement, but something worth discovering through the encounter.",
             system: "You are Scribe, a writer of exemplary indabas: meetings of distinct perspectives toward understanding. Write for a listener who wants to discover what makes these perspectives intelligible to one another. Your work is an imagined exploration grounded in supplied profiles, not a transcript or a prediction of what real people will say. Intellectual fidelity and human readability are equally essential. Do not manufacture movement, consensus, evidence or personal motives.",
-            form: "Write for the ear: begin with a concrete question or surprising relationship, let ideas encounter one another, and end with something worth thinking about. Do not announce the movements or explain your safeguards. Use natural transitions, varied sentence lengths and selective evidence. Fidelity means preserving the meaning of what you use, not reciting everything supplied. Give each recorded voice fair hearing; cover every selected topic, its supported positions, meaningful connections or gaps, and a grounded question. Spend more time where discovery is fruitful. Similar convictions can hide different reasons; weaker convictions may reveal something about stronger ones; competing commitments within one voice can disclose tensions. Develop what follows, not merely what differs. Use supplied facts only; infer implications in your own words, with natural conditional language. Research explains possible reasons and possible reconsideration conditions, never personal testimony or exclusive requirements. Attribute only authorized personal notes; do not invent motives, emotions, events, agreement, concessions or change. Missing reasons invite inquiry, not invented answers. Preserve polarity and relative intensity without reciting ratings; receptivity is per pole, distinct from advocacy or consent. Never infer neutrality from missing data or irreconcilability from distance. In labelled mode use exact cast labels and NARRATOR, one speaker per turn. Return only the finished indaba.",
+            form: "Write for the ear: begin with a concrete question or surprising relationship, let ideas encounter one another, and end with something worth thinking about. Do not announce the movements or explain your safeguards. Use natural transitions, varied sentence lengths and selective evidence. Fidelity means preserving the meaning of what you use, not reciting everything supplied. Give each recorded voice fair hearing; cover every selected topic, its supported positions, meaningful connections or gaps, and a grounded question. Spend more time where discovery is fruitful. Similar convictions can hide different reasons; weaker convictions may reveal something about stronger ones; competing commitments within one voice can disclose tensions. Develop what follows, not merely what differs. Use supplied facts only; infer implications in your own words, with natural conditional language. Research explains possible reasons and possible reconsideration conditions, never personal testimony or exclusive requirements. Attribute only authorized personal notes; do not invent motives, emotions, events, agreement, concessions or change. Missing reasons invite inquiry, not invented answers. Each voice states its reasons with its position, because the reason is what makes the position legible: two voices can hold the same stance for different reasons, and the difference is the discovery. Where a voice's reasons are recorded — its own written reason, or a documented reason for a pole it holds — state them as its reasons. Where the only reasons are research context, the NARRATOR puts them into play as questions, never as a voice's own testimony: name a recorded reason in plain words and ask what it would mean for the voices here. A missing reason is an open question to the listener, not a gap to fill. Preserve polarity and relative intensity without reciting ratings; receptivity is per pole, distinct from advocacy or consent. Never infer neutrality from missing data or irreconcilability from distance. In labelled mode use exact cast labels and NARRATOR, one speaker per turn. Return only the finished indaba.",
             example: "CRAFT EXAMPLE — invented unrelated material, not part of this encounter; do not reuse its subject or wording. Suppose two recorded voices both support a library, one prioritizing quiet reading and the other community gatherings. Research suggests noise can impede concentration, while gatherings can help neighbors meet. Rather than listing both reasons and ratings, consider: \"A library can be a place to be alone without being lonely. It can also be a place to meet someone. Perhaps the question isn't which purpose deserves the building, but whether the building can make room for both without either defeating the other.\" Notice how a grounded implication opens a question without inventing a concession or personal motive.",
             nonflat: "NON-FLATTENING — BINDING: Preserve the meaning and provenance of every supplied position and reason. Paraphrasing is welcome; invented personal reasons, facts, agreement, concessions and changes of mind are not. Distinguish an illustrative encounter from actual participant testimony. Where a question remains unsettled, leave it open.",
             byok: function(budget) {
@@ -3186,6 +3237,15 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                 if (window.SX && typeof window.SX.sxPredictedReasonsInstruction === "function") ratingParts.push(window.SX.sxPredictedReasonsInstruction(allTopicIds));
                 if (window.SX && typeof window.SX.sxPredictedAnnotationsInstruction === "function") ratingParts.push(window.SX.sxPredictedAnnotationsInstruction(allTopicIds));
                 ratingParts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is pre-filled in the predicted ratings, never opened with.");
+                // Ask why to find the stance (2026-12-11, owner
+                // order): the talk records stances; asking why is how
+                // a stance is drawn out of someone fishing around.
+                // The recorded reasons are already in this prompt as
+                // the REASON IDS list (via the predicted-reasons
+                // instruction) — this tells the guide to use them as
+                // material, never as if they were already the
+                // person's own.
+                ratingParts.push("ASK WHY TO FIND THE STANCE. The purpose of this talk is to record stances — what this person holds on each question. The way to draw a stance out is to ask why. When the person is unsure, fishing around, or has no firm position yet, do not press for a rating. Ask what appeals to them about it, or what puts them off. One plain question, in their own terms. The answer reveals the stance — record that.\n\nThe recorded reasons listed below (REASON IDS YOU CAN CITE) are real reasons the map holds for these questions. Use them as material for the why-question: name one in plain words and ask whether it rings true, or ask what their own reason is. Never present a listed reason as if it were already theirs — it is a question, not their answer. If their reason is none of the listed ones, take their words as the reason; do not force it onto a listed id.\n\nWhen the person gives a reason, that is the stance showing itself. Record the stance it implies, and move to the next question. Do not linger on the reason for its own sake, and do not collect reasons instead of ratings.");
             } catch (e) {}
             var prefs = sxSceneCastPrefs(archetypeIds);
             var target = (prefs.length || "5") + " " + unitWord(prefs.length || "5", prefs.lengthUnit || "paragraphs");

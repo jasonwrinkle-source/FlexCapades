@@ -816,6 +816,15 @@
                 if (window.SX && typeof window.SX.sxPredictedReasonsInstruction === "function") ratingParts.push(window.SX.sxPredictedReasonsInstruction(allTopicIds));
                 if (window.SX && typeof window.SX.sxPredictedAnnotationsInstruction === "function") ratingParts.push(window.SX.sxPredictedAnnotationsInstruction(allTopicIds));
                 ratingParts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is pre-filled in the predicted ratings, never opened with.");
+                // Ask why to find the stance (2026-12-11, owner
+                // order): the talk records stances; asking why is how
+                // a stance is drawn out of someone fishing around.
+                // The recorded reasons are already in this prompt as
+                // the REASON IDS list (via the predicted-reasons
+                // instruction) — this tells the guide to use them as
+                // material, never as if they were already the
+                // person's own.
+                ratingParts.push("ASK WHY TO FIND THE STANCE. The purpose of this talk is to record stances — what this person holds on each question. The way to draw a stance out is to ask why. When the person is unsure, fishing around, or has no firm position yet, do not press for a rating. Ask what appeals to them about it, or what puts them off. One plain question, in their own terms. The answer reveals the stance — record that.\n\nThe recorded reasons listed below (REASON IDS YOU CAN CITE) are real reasons the map holds for these questions. Use them as material for the why-question: name one in plain words and ask whether it rings true, or ask what their own reason is. Never present a listed reason as if it were already theirs — it is a question, not their answer. If their reason is none of the listed ones, take their words as the reason; do not force it onto a listed id.\n\nWhen the person gives a reason, that is the stance showing itself. Record the stance it implies, and move to the next question. Do not linger on the reason for its own sake, and do not collect reasons instead of ratings.");
             } catch (e) {}
             var prefs = sxSceneCastPrefs(archetypeIds);
             var target = (prefs.length || "5") + " " + unitWord(prefs.length || "5", prefs.lengthUnit || "paragraphs");
