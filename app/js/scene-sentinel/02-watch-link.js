@@ -13,6 +13,14 @@
      Every chirp becomes a journal entry: sub tap + timestamp, then the Dom
      prompt (Way A) attaches the spoken activity and the Dom's own rating.
      No audio is stored; speech transcription uses the Web Speech API. */
+  /* Live role terms (Jason, 2026-12-12): Sex Dom/sub, other skins
+     Facilitator/Participant — resolved by the skin loader into
+     SX_TERMS (roleLead / roleParticipantCap / roleParticipant). */
+  function gwRole(key) {
+    var T = (typeof window !== "undefined" && window.SX && window.SX.SX_TERMS) || null;
+    if (T && typeof T[key] === "string" && T[key]) return T[key];
+    return { roleLead: "Dom", roleLeadLower: "Dom", roleParticipantCap: "Sub", roleParticipant: "sub" }[key] || key;
+  }
   var GW_SUB = {
     TAP: { level: 2, label: "Enjoying", detail: "Tap — enjoying, all good" },
     DBL: { level: 1, label: "Kind of / mixed", detail: "Double-tap — only kind of enjoying it" },
@@ -72,7 +80,7 @@
   }
   function gwAlignment(entry) {
     if (gwIsRevision(entry)) return { tone: "aligned", label: "Guide revised (Scene Steward)" };
-    if (!entry || entry.domEnjoy === null || entry.domEnjoy === undefined) return { tone: "pending", label: "Waiting on Dom rating" };
+    if (!entry || entry.domEnjoy === null || entry.domEnjoy === undefined) return { tone: "pending", label: "Waiting on " + gwRole("roleLead") + " rating" };
     if (gwIsMismatch(entry)) return { tone: "mismatch", label: "Mismatch — should have stopped" };
     var sub = gwSubLevel(entry);
     if ((sub === 2 && entry.domEnjoy >= 2) || (sub === 1 && entry.domEnjoy === 2)) return { tone: "aligned", label: "Aligned" };
@@ -106,7 +114,7 @@
     vibrate(code === "HLD" ? [120, 50, 120] : [70, 40, 70]);
     gwBeep();
     renderJournal();
-    if (gwSpeechStatus) gwSpeechStatus.textContent = "Heard " + code + " at " + fmtCT(entry.t) + " — Dom, name the activity.";
+    if (gwSpeechStatus) gwSpeechStatus.textContent = "Heard " + code + " at " + fmtCT(entry.t) + " — " + gwRole("roleLead") + ", name the activity.";
     if (gwActivityInput) gwActivityInput.focus();
   }
   function gwOnMetric(parsed, rawCode, source, profileId) {
@@ -232,11 +240,11 @@
     }
     var showMismatch = !!(latest && gwIsMismatch(latest));
     if (gwMismatchBanner) gwMismatchBanner.hidden = !showMismatch;
-    if (showMismatch && gwMismatchText) gwMismatchText.textContent = "Latest check-in: sub tapped \u201C" + gwSubMeta(latest).label + "\u201D and the Dom rated it \u201C" + GW_DOM_LABELS[latest.domEnjoy] + "\u201D" + (latest.activity ? " during " + latest.activity : "") + ". This activity should stop — check in with each other.";
+    if (showMismatch && gwMismatchText) gwMismatchText.textContent = "Latest check-in: " + gwRole("roleParticipant") + " tapped \u201C" + gwSubMeta(latest).label + "\u201D and the " + gwRole("roleLeadLower") + " rated it \u201C" + GW_DOM_LABELS[latest.domEnjoy] + "\u201D" + (latest.activity ? " during " + latest.activity : "") + ". This activity should stop — check in with each other.";
     var promptEntry = gwPromptEntryId ? gwEntryById(gwPromptEntryId) : latest;
     if (gwPrompt) gwPrompt.hidden = !promptEntry;
     if (gwDomRateBox) gwDomRateBox.hidden = !promptEntry;
-    if (promptEntry && gwPromptTitle) gwPromptTitle.textContent = "Dom — what activity is this? (" + gwSubMeta(promptEntry).detail + ", " + fmtCT(promptEntry.t) + ")";
+    if (promptEntry && gwPromptTitle) gwPromptTitle.textContent = gwRole("roleLead") + " — what activity is this? (" + gwSubMeta(promptEntry).detail + ", " + fmtCT(promptEntry.t) + ")";
     if (promptEntry && gwActivityInput && document.activeElement !== gwActivityInput) gwActivityInput.value = promptEntry.activity || "";
     if (gwDomRateBox && promptEntry) {
       var btns = gwDomRateBox.querySelectorAll("[data-dom-rate]");
@@ -253,12 +261,12 @@
       head.appendChild(title); head.appendChild(tm); card.appendChild(head);
       var cols = document.createElement("div"); cols.className = "gw-cols";
       var subCol = document.createElement("div"); subCol.className = "gw-col";
-      var subLab = document.createElement("span"); subLab.className = "gw-col-label"; subLab.textContent = "Sub (watch)";
+      var subLab = document.createElement("span"); subLab.className = "gw-col-label"; subLab.textContent = gwRole("roleParticipantCap") + " (watch)";
       var subVal = document.createElement("span"); subVal.textContent = gwEntrySubText(entry);
       subCol.appendChild(subLab); subCol.appendChild(subVal);
       if (entry.sched && entry.sched !== entry.activity) { var schedVal = document.createElement("span"); schedVal.textContent = "Scheduled then: " + entry.sched; subCol.appendChild(schedVal); }
       var domCol = document.createElement("div"); domCol.className = "gw-col";
-      var domLab = document.createElement("span"); domLab.className = "gw-col-label"; domLab.textContent = "Dom";
+      var domLab = document.createElement("span"); domLab.className = "gw-col-label"; domLab.textContent = gwRole("roleLead");
       var domVal = document.createElement("span"); domVal.textContent = (entry.domEnjoy === null || entry.domEnjoy === undefined) ? "Not rated yet" : ("Enjoyment: " + GW_DOM_LABELS[entry.domEnjoy]);
       domCol.appendChild(domLab); domCol.appendChild(domVal);
       cols.appendChild(subCol); cols.appendChild(domCol); card.appendChild(cols);
@@ -309,7 +317,7 @@
       gwRecognition.onerror = function (ev) { if (gwSpeechStatus) gwSpeechStatus.textContent = "Speech did not come through (" + (ev.error || "error") + ") — type the activity instead."; };
       gwRecognition.onend = function () { gwRecognition = null; };
       gwRecognition.start();
-      if (gwSpeechStatus) gwSpeechStatus.textContent = "Listening — Dom, say the activity now. (Audio goes to Google for transcription; it is not stored.)";
+      if (gwSpeechStatus) gwSpeechStatus.textContent = "Listening — " + gwRole("roleLead") + ", say the activity now. (Audio goes to Google for transcription; it is not stored.)";
     } catch (e) { window.SX.sxErrLog("gw-speech", e); if (gwSpeechStatus) gwSpeechStatus.textContent = "Speech could not start — type the activity instead."; }
   });
   var gwExportBtn = SexcapadesRuntime.DOM.byId("gwExportBtn"), gwClearBtn = SexcapadesRuntime.DOM.byId("gwClearBtn");
@@ -318,7 +326,7 @@
     if (state.guide && state.guide.steps && state.guide.steps.length) { lines.push("STORY GUIDE (Way B) — scheduled steps:"); state.guide.steps.forEach(function (st) { lines.push(guideFmtClock(st.start) + "-" + guideFmtClock(st.end) + " | " + st.activity + (st.note ? " — " + st.note : "")); }); lines.push(""); }
     state.journal.slice().reverse().forEach(function (entry) {
       var align = gwAlignment(entry);
-      lines.push(fmtCT(entry.t) + " | Sub: " + gwEntrySubText(entry) + " | Activity: " + (entry.activity || "(not named)") + (entry.sched ? " | Scheduled: " + entry.sched : "") + " | Dom: " + ((entry.domEnjoy === null || entry.domEnjoy === undefined) ? "not rated" : GW_DOM_LABELS[entry.domEnjoy]) + " | " + align.label);
+      lines.push(fmtCT(entry.t) + " | " + gwRole("roleParticipantCap") + ": " + gwEntrySubText(entry) + " | Activity: " + (entry.activity || "(not named)") + (entry.sched ? " | Scheduled: " + entry.sched : "") + " | " + gwRole("roleLead") + ": " + ((entry.domEnjoy === null || entry.domEnjoy === undefined) ? "not rated" : GW_DOM_LABELS[entry.domEnjoy]) + " | " + align.label);
     });
     if (!state.journal.length) lines.push("No check-ins recorded.");
     try {

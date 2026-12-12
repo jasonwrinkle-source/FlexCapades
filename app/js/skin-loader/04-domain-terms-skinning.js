@@ -51,7 +51,14 @@
     debateKF: { sex: "Difference Factor", vanilla: "Difference Factor" },
     getRatings: { sex: "Hot list · KinkTest · BDSMtest · Yes / No / Maybe · FetLife", vanilla: "Hot list", exact: true },
     heatMax: { sex: "Horndog", vanilla: "Burning" },
-    heatMin: { sex: "Turned off", vanilla: "Withdrawn" }
+    heatMin: { sex: "Turned off", vanilla: "Withdrawn" },
+    /* Sentinel live roles (Jason, 2026-12-12): Sex keeps Dom/sub;
+       every other skin Facilitator/Participant. Three keys for case:
+       "Dom" / "Sub" capitalized, "sub" mid-sentence. */
+    roleLead: { sex: "Dom", vanilla: "Facilitator" },
+    roleLeadLower: { sex: "Dom", vanilla: "facilitator" },
+    roleParticipantCap: { sex: "Sub", vanilla: "Participant" },
+    roleParticipant: { sex: "sub", vanilla: "participant" }
   };
   /* The four skin-specific questionnaire importers, wherever they are
      offered: the test-result loader dialog, the profile tab's load

@@ -402,17 +402,17 @@
 </details>
 <div aria-label="Live two-way view" class="gw-live">
 <div class="gw-live-side">
-<span class="gw-live-label">Sub — latest tap</span>
+<span class="gw-live-label" data-sx-term="roleParticipantCap">Sub — latest tap</span>
 <strong class="gw-live-value" id="gwLiveSub">No taps yet</strong>
 <span class="gw-live-time" id="gwLiveSubTime"></span>
 </div>
 <div class="gw-live-side">
-<span class="gw-live-label">Dom — latest rating</span>
+<span class="gw-live-label" data-sx-term="roleLead">Dom — latest rating</span>
 <strong class="gw-live-value" id="gwLiveDom">Not rated yet</strong>
 <span class="gw-live-time" id="gwLiveDomTime"></span>
 </div>
 </div>
-<div aria-label="Sub latest metric values" class="gw-live gw-live-metrics">
+<div aria-label="Sub latest metric values" data-sx-term="roleParticipantCap" class="gw-live gw-live-metrics">
 <div class="gw-live-side">
 <span class="gw-live-label">Enjoyment (E)</span>
 <strong class="gw-live-value" id="gwMetricE">—</strong>
@@ -436,9 +436,9 @@
 <span class="gw-live-time" id="gwBroadcastTime">Unkeyed signals from any watch in the room land here.</span>
 </div>
 </div>
-<div class="gw-mismatch" hidden="" id="gwMismatchBanner" role="alert"><strong>Mismatch — pause and check in.</strong> <span id="gwMismatchText">The sub is only kind of enjoying this and the Dom is not enjoying it. This activity should stop.</span></div>
+<div class="gw-mismatch" hidden="" id="gwMismatchBanner" role="alert"><strong>Mismatch — pause and check in.</strong> <span data-sx-term="roleParticipant,roleLeadLower" id="gwMismatchText">The sub is only kind of enjoying this and the Dom is not enjoying it. This activity should stop.</span></div>
 <div class="gw-prompt" hidden="" id="gwDomPrompt">
-<strong id="gwDomPromptTitle">Dom — what activity is this?</strong>
+<strong data-sx-term="roleLead" id="gwDomPromptTitle">Dom — what activity is this?</strong>
 <p class="safety-hint">Type the activity and tap Attach — that is the default and nothing leaves this device. Speaking it instead is opt-in: only if you tick the box below does the Web Speech API send your voice to <strong>Google</strong> for transcription. The audio itself is never stored here.</p>
 <label class="safety-pre-item" style="grid-template-columns:26px 1fr"><input id="gwSpeechOptIn" type="checkbox"/><span class="safety-pre-label">Send my voice to Google for transcription (Web Speech API)</span></label>
 <div class="safety-row">
@@ -449,8 +449,8 @@
 <p class="safety-status" id="gwSpeechStatus" role="status"></p>
 </div>
 <div class="gw-domrate" hidden="" id="gwDomRateBox">
-<strong>Dom — how are you enjoying this one?</strong>
-<div aria-label="Dom enjoyment rating" class="gw-rate-row" role="group">
+<strong data-sx-term="roleLead">Dom — how are you enjoying this one?</strong>
+<div aria-label="Dom enjoyment rating" data-sx-term="roleLead" class="gw-rate-row" role="group">
 <button class="action-btn gw-rate-btn" data-dom-rate="3" type="button">Loving it</button>
 <button class="action-btn gw-rate-btn" data-dom-rate="2" type="button">Enjoying</button>
 <button class="action-btn gw-rate-btn" data-dom-rate="1" type="button">Mixed</button>
@@ -459,7 +459,7 @@
 </div>
 </section>
 <section aria-labelledby="gwDomPanelTitle" class="safety-card gw-dom-panel" hidden="" id="gwDomPanel">
-<h3 id="gwDomPanelTitle">Dom — play-by-play</h3>
+<h3 data-sx-term="roleLead" id="gwDomPanelTitle">Dom — play-by-play</h3>
 <div class="gw-dom-grid">
 <div class="gw-dom-now">
 <span class="gw-live-label">Now</span>

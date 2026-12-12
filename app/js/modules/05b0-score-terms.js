@@ -11,7 +11,7 @@
             var T = (typeof window !== "undefined" && window.SX.SX_TERMS) || null;
             var v = T && T[key];
             if (typeof v === "string" && v) return v;
-            var fallback = { krossmatch: "Cross Match", kinkFactor: "Kink Factor", playMode: "Play", parlayMode: "Parlay", conversationMode: "Conversation", playMS: "Play MS", playKF: "Play KF", parlayMS: "Parlay MS", parlayKF: "Parlay KF", debateMS: "Difference Score", debateKF: "Difference Factor", getRatings: "Hot list · KinkTest · BDSMtest · Yes / No / Maybe · FetLife", heatMax: "Horndog", heatMin: "Turned off" };
+            var fallback = { krossmatch: "Cross Match", kinkFactor: "Kink Factor", playMode: "Play", parlayMode: "Parlay", conversationMode: "Conversation", playMS: "Play MS", playKF: "Play KF", parlayMS: "Parlay MS", parlayKF: "Parlay KF", debateMS: "Difference Score", debateKF: "Difference Factor", getRatings: "Hot list · KinkTest · BDSMtest · Yes / No / Maybe · FetLife", heatMax: "Horndog", heatMin: "Turned off", roleLead: "Dom", roleLeadLower: "Dom", roleParticipantCap: "Sub", roleParticipant: "sub" };
             return fallback[key] || key;
         }
         window.sxTerm = sxTerm;
