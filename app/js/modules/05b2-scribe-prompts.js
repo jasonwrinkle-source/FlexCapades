@@ -806,10 +806,17 @@
                 // "0 selected topics" — frame the talk as eliciting
                 // positions the cast has not recorded yet.
                 0 === count ? "SCOPE: no recorded stances yet for this cast — explore the map's topics to draw out positions. Do not invent positions, and do not treat the absence of a recorded stance as a stance." :
-                "SCOPE: "+count+" selected topics; cover them all, do not add others or recompute the comparison. Mild stances are tentative. "+(f.budgeted ? "Other automatically ranked topics were omitted for depth. " : "")+(f.recommendLonger ? "Use more space rather than omit a selected topic. " : ""),
+                "SCOPE: "+count+" selected topics form the core of the encounter; cover them all and do not recompute the comparison. The discussion may also range over any other topic in the FULL MAP appendix where discovery leads there. Mild stances are tentative. "+(f.budgeted ? "Other automatically ranked topics were omitted from the core for depth; they remain in the appendix. " : "")+(f.recommendLonger ? "Use more space rather than omit a selected topic. " : ""),
                 "HARD-EXCLUDED LIMITS: "+_+" Never reintroduce excluded material.",
                 "TARGET: approximately "+scribeLengthValue+" "+j+". "+(scribeDetailLevel==="concise"?"Be concise without dropping voices.":scribeDetailLevel==="detailed"?"Develop implications in depth.":"Give useful discoveries room.")+(scribeRigor===5?" Examine underlying assumptions and implications rigorously.":"")+" Stop naturally; do not pad.",
-                "SELECTED MATERIAL — not a script:\n"+data
+                "SELECTED MATERIAL — not a script:\n"+data,
+                // Full map every time (2026-12-12, owner ruling):
+                // the whole map rides in the prompt, not only the
+                // rated/selected parts. Builder lives in core
+                // (05b3); guarded so a mixed-files pack degrades to
+                // today's prompt instead of throwing.
+                (typeof window !== "undefined" && window.SX && typeof window.SX.sxFullMapInstructionText === "function") ? window.SX.sxFullMapInstructionText() : "",
+                (typeof window !== "undefined" && window.SX && typeof window.SX.sxFullMapAppendixText === "function") ? window.SX.sxFullMapAppendixText() : ""
             ].filter(Boolean).join("\n\n");
         }
         // One phase-lines builder (writers refactor): the single and

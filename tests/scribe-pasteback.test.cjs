@@ -39,10 +39,11 @@ const SX = ctx.window.SX;
 
 // 1. Valid topics for a personal cast: pole keys come from the
 // cast member's recorded stance, with the widget config as the
-// fallback for an unrated topic. Without cast ids there is no
-// archetype reference, so no valid poles (fail-closed, as before).
-assert.deepEqual(h(SX.sxMapTalkValidTopics(["xpo0001"]).xpo0001.poles), [],
-    "no cast, no reference -> no valid poles");
+// fallback for an unrated topic. Full map (2026-12-12): the widget
+// fallback applies with no cast too — a discussed-but-unrated topic
+// is predictable from its own pole keys.
+assert.deepEqual(h(SX.sxMapTalkValidTopics(["xpo0001"]).xpo0001.poles).sort(), ["oppose", "support"],
+    "no cast: poles from the topic's own widget config (full map)");
 const valid = SX.sxMapTalkValidTopics(["xpo0001", "xpo0002"], ["jason"]);
 assert.deepEqual(h(valid.xpo0001.poles).sort(), ["oppose", "support"],
     "rated topic: poles from the cast stance");

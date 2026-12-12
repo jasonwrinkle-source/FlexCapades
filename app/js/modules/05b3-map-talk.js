@@ -96,6 +96,76 @@
         return out;
     }
 
+    // Full map in the discussion prompt (2026-12-12, owner ruling):
+    // every topic on the map rides in the prompt every time — name,
+    // question, poles, reasons — not only the rated or selected
+    // parts. With more than one profile the indaba seeks agreement
+    // across the whole map; with one profile, listening can deepen
+    // the reasons for their own poles or grow receptivity to other
+    // poles; rating through discussion needs the unrated territory
+    // present. Compact lines only: no layout geometry, no sample
+    // ratings, no sources or statistics bulk. One canonical builder,
+    // shared by the Scribe discussion composer and the cartography
+    // look-back. Returns "" when the skin catalog is unavailable, so
+    // a prompt without it is unchanged rather than broken. Cached
+    // per skin: the appendix is the largest block in the prompt and
+    // rebuilding it per compose is waste.
+    var sxFullMapCache = { key: "", text: "" };
+    function sxFullMapAppendixText() {
+        try {
+            var catalog = (typeof window !== "undefined" && window.SX) ? window.SX.SX_SKIN_TOPICS : null;
+            if (!Array.isArray(catalog) || !catalog.length) return "";
+            var research = (typeof window !== "undefined" && window.SX) ? window.SX.SX_TOPIC_RESEARCH : null;
+            var skinId = activeSkinId();
+            var cacheKey = skinId + "|" + catalog.length + "|" + (research ? Object.keys(research).length : 0);
+            if (sxFullMapCache.key === cacheKey && sxFullMapCache.text) return sxFullMapCache.text;
+            var clean = function (x) { return String(x == null ? "" : x).replace(/\s+/g, " ").trim(); };
+            var lines = ["FULL MAP — EVERY TOPIC ON THIS MAP (name, question, poles, and the recorded reasons for each pole; research context, not any participant's testimony):"];
+            var lastBranch = null;
+            catalog.forEach(function (t) {
+                if (t.branch && t.branch !== lastBranch) { lines.push("## " + t.branch); lastBranch = t.branch; }
+                var q = clean(t.question);
+                lines.push("- " + t.name + " [" + t.id + "]" + (q ? ": " + q : ""));
+                var res = (research && research[t.id]) || {};
+                var poleRows = [];
+                if (Array.isArray(t.poles) && t.poles.length) {
+                    t.poles.forEach(function (pl) { poleRows.push({ key: pl.key, label: pl.label || pl.key }); });
+                } else if (t.type === "give_receive" || res.give || res.receive) {
+                    poleRows.push({ key: "give", label: t.giveLabel || "give" });
+                    poleRows.push({ key: "receive", label: t.receiveLabel || "receive" });
+                } else if (res.self) {
+                    poleRows.push({ key: "self", label: "why this appeals" });
+                }
+                // Any research pole the catalog did not name still
+                // carries reasons the discussion may need.
+                Object.keys(res).forEach(function (k) {
+                    if (!poleRows.some(function (r) { return r.key === k; })) poleRows.push({ key: k, label: k });
+                });
+                poleRows.forEach(function (row) {
+                    var r = res[row.key] || {};
+                    var reasons = [];
+                    if (Array.isArray(r.reasonList)) {
+                        r.reasonList.forEach(function (x) { if (x && x.text) reasons.push(clean(x.text)); });
+                    }
+                    if (!reasons.length && r.reasons) reasons.push(clean(r.reasons));
+                    lines.push("  - " + row.key + " (" + row.label + ")" + (reasons.length ? ": " + reasons.join("; ") : ""));
+                });
+            });
+            var text = lines.join("\n");
+            sxFullMapCache = { key: cacheKey, text: text };
+            return text;
+        } catch (e) {
+            if (window.SX && window.SX.sxErrLog) window.SX.sxErrLog("full-map-appendix", e);
+            return "";
+        }
+    }
+
+    // The standing instruction that travels with the appendix, one
+    // wording for every surface that carries the full map.
+    function sxFullMapInstructionText() {
+        return "FULL MAP PROVIDED: the appendix at the end of this prompt lists every topic on this map — its question, its poles, and the recorded reasons for each pole — not only the topics already rated or selected. The discussion may range over any topic on the map: with more than one profile, agreement is sought across the whole map; with one profile, listening may deepen the reasons for their own poles or grow receptivity to other poles. Predicted ratings may cover any topic actually discussed, including topics nobody has rated yet. A topic merely present in the appendix but not discussed gets no predicted line — presence is not a position, and silence is not a position either.";
+    }
+
     // The current skin's recorded voices: the bundled samples that
     // carry ratings (kind "archetype" and kind "sample" alike — both
     // are the map's recorded positions). Sorted by name.
@@ -539,9 +609,9 @@
                 ...sxPredictionPrincipleLines(),
                 "- A question this person has a firm position on (settled — visible in WHAT THIS PERSON HAS ALREADY SAID) is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless they explicitly endorse a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
                 "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba positions here: this block is that look-back, not a first guess and not a copy of where they started.",
-                "- Every question the person expressed an opinion on gets a line. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics outside the list. Nothing else goes inside the block.",
+                "- Every question the person expressed an opinion on gets a line, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics that were not discussed. Nothing else goes inside the block.",
                 "- Every prediction is provisional — a suggestion only, subject to the person's confirmation before anything is recorded.",
-                "Questions, First Ladder order: " + ids.join(", ")
+                "Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): " + ids.join(", ")
             ].join("\n");
         }
         // More than one person in the conversation: the block carries
@@ -568,9 +638,9 @@
             ...sxPredictionPrincipleLines(),
             "- A question a person has a firm position on is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless that person explicitly endorses a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
             "- At the end of the discussion, look back over everything each person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba positions here: this block is that look-back, not a first guess and not a copy of where they started.",
-            "- Every question a person expressed an opinion on gets a line under their PROFILE section. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics outside the list. Nothing else goes inside the block.",
+            "- Every question a person expressed an opinion on gets a line under their PROFILE section, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics that were not discussed. Nothing else goes inside the block.",
             "- Every prediction is provisional — a suggestion only, subject to that person's confirmation before anything is recorded.",
-            "Questions, First Ladder order: " + ids.join(", ")
+            "Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): " + ids.join(", ")
         ].join("\n");
     }
 
@@ -889,15 +959,25 @@
             // stance shapes supply the valid pole keys too. The
             // widget config is the fallback for a topic a cast member
             // has not rated yet — its pole keys are the topic's own.
-            (extraProfileIds || []).forEach(function (pid) {
-                collectFrom(pid);
-                try {
-                    if (typeof sxWidgetConfig === "function") {
-                        var cfg = sxWidgetConfig(tid, pid);
-                        ((cfg && cfg.poleKeys) || []).forEach(function (k) { if (k) poleSet[k] = true; });
-                    }
-                } catch (e) {}
-            });
+            (extraProfileIds || []).forEach(function (pid) { collectFrom(pid); });
+            // Full map (2026-12-12): a topic nobody has rated still
+            // has its own pole keys in the widget config — that is
+            // what makes a discussed-but-unrated topic predictable.
+            try {
+                if (typeof sxWidgetConfig === "function") {
+                    var cfg = sxWidgetConfig(tid);
+                    var cfgKeys = (cfg && cfg.poleKeys && cfg.poleKeys.length) ? cfg.poleKeys : ((cfg && cfg.keys) || []);
+                    cfgKeys.forEach(function (k) { if (k && k !== "line") poleSet[k] = true; });
+                }
+            } catch (e) {}
+            // Activity topics carry no widget config; give/receive
+            // are their pole keys (the catalog says so).
+            if (!Object.keys(poleSet).length) {
+                var catalog = (typeof window !== "undefined" && window.SX) ? window.SX.SX_SKIN_TOPICS : null;
+                var entry = Array.isArray(catalog) ? catalog.filter(function (x) { return x.id === tid; })[0] : null;
+                if (entry && entry.type === "give_receive") { poleSet.give = true; poleSet.receive = true; }
+                else if (entry && Array.isArray(entry.poles)) entry.poles.forEach(function (pl) { if (pl.key) poleSet[pl.key] = true; });
+            }
             out[tid] = { label: t.label, poles: Object.keys(poleSet) };
         });
         return out;
@@ -1541,9 +1621,15 @@
         var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
         var multi = !!(people && people.length > 1);
         var validNames = multi ? people.map(function (p) { return p.name; }) : null;
-        var valid = sxMapTalkValidTopics(topicIds || [], people ? people.map(function (p) { return p.id; }) : null);
+        // Full map (2026-12-12): the discussion may range over any
+        // topic on the map, so a predicted line for a discussed
+        // topic outside the talk's opening list is valid — the
+        // valid set is the whole map, not only the listed topics.
+        var allTopicIds = sxMapTalkTopics().map(function (t) { return t.id; });
+        var validIds = (topicIds || []).concat(allTopicIds.filter(function (id) { return (topicIds || []).indexOf(id) < 0; }));
+        var valid = sxMapTalkValidTopics(validIds, people ? people.map(function (p) { return p.id; }) : null);
         var res = sxParsePredictedRatings(rawText, valid, validNames);
-        var lookup = sxMapTalkReasonLookup(topicIds || []);
+        var lookup = sxMapTalkReasonLookup(validIds);
         var res2 = sxParsePredictedReasons(rawText, lookup, validNames);
         var res3 = sxParsePredictedAnnotations(rawText, valid, lookup, validNames);
         // The paste-back's predictions become the On Deck pending
@@ -1667,6 +1753,8 @@
     SX.sxMapTalkContext = null;
     SX.sxMapTalkSkin = sxMapTalkSkin;
     SX.sxMapTalkTopics = sxMapTalkTopics;
+    SX.sxFullMapAppendixText = sxFullMapAppendixText;
+    SX.sxFullMapInstructionText = sxFullMapInstructionText;
     SX.sxMapTalkArchetypes = sxMapTalkArchetypes;
     SX.sxMapTalkSetReference = sxMapTalkSetReference;
     SX.sxMapTalkClearReference = sxMapTalkClearReference;

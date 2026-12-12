@@ -696,6 +696,19 @@
             parts.push("- " + info.label + " [" + tid + "]: " + info.question + (poleBits.length ? " Poles: " + poleBits.join(", ") + "." : ""));
         });
         parts.push("");
+        // Full map every time (2026-12-12, owner ruling): the
+        // look-back may predict any topic the conversation actually
+        // reached, including unrated territory — so the whole map
+        // (topics, poles, reasons) rides in the prompt, not only
+        // the First Ladder questions above.
+        try {
+            if (SX && typeof SX.sxFullMapInstructionText === "function") parts.push(SX.sxFullMapInstructionText());
+            if (SX && typeof SX.sxFullMapAppendixText === "function") {
+                var appendix = SX.sxFullMapAppendixText();
+                if (appendix) parts.push(appendix);
+            }
+        } catch (e) {}
+        parts.push("");
         var instrOpts = multi ? { participants: people } : null;
         try {
             if (SX && typeof SX.sxPredictedRatingsInstruction === "function") parts.push(SX.sxPredictedRatingsInstruction(topicIds, instrOpts));

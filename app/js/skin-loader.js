@@ -796,15 +796,33 @@ if (typeof window.SX.sxAttachTopicToString !== "function") {
     var popularity = {};
     var readings = {};
     var research = {};
+    var topicCatalog = [];
     var topicGlyphs = {};
     var roleLabels = {};
     var count = 0;
     data.categories.forEach(function (cat) {
-      var all = (cat.topics || []).concat(cat.parentTopics || []);
+      var all = (cat.topics || []).concat(cat.parentTopics || []).map(function (t) { return { t: t, branch: cat.name || "" }; });
       (cat.subcategories || []).forEach(function (sub) {
-        all = all.concat(sub.topics || [], sub.parentTopics || []);
+        all = all.concat((sub.topics || []).concat(sub.parentTopics || []).map(function (t) {
+          return { t: t, branch: (cat.name || "") + (sub.name ? " / " + sub.name : "") };
+        }));
       });
-      all.forEach(function (t) {
+      all.forEach(function (entry) {
+        var t = entry.t;
+        /* Full-map catalog (2026-12-12, owner ruling): every topic's
+           name, question, branch and poles in map order, published
+           for the discussion prompts' full-map appendix. Compact by
+           design — no glyphs, layout, samples or ratings. */
+        if (t.id) topicCatalog.push({
+          id: t.id,
+          name: t.name || t.id,
+          question: t.question || (t.hovertip && t.hovertip.issue) || "",
+          branch: entry.branch,
+          type: t.type || "",
+          poles: (t.poles || []).map(function (pl) { return { key: pl.key, label: pl.label || pl.key }; }),
+          giveLabel: t.give_label || "",
+          receiveLabel: t.receive_label || ""
+        });
         var wc = widgetConfig(t);
         if (wc) widgets[t.id] = wc;
         /* Role labels (2026-12-02, FIX 2): give_receive topics carry
@@ -867,6 +885,7 @@ if (typeof window.SX.sxAttachTopicToString !== "function") {
     window.SX.SX_SKIN_POPULARITY = popularity;
     window.SX.SX_POLE_READINGS = readings;
     window.SX.SX_TOPIC_RESEARCH = research;
+    window.SX.SX_SKIN_TOPICS = topicCatalog;
     window.SX.SX_SKIN_TOPIC_GLYPHS = topicGlyphs;
     return count;
   }
