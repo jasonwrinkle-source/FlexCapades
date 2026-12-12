@@ -497,6 +497,8 @@ const instr = SX.sxPredictedRatingsInstruction(["t0002", "xpo0001", "xpo0002"]);
 assert.ok(instr.includes("<<<PREDICTED_RATINGS_START>>>"), "the instruction names the block delimiters");
 assert.ok(instr.includes("topic-id | pole@advocacy=value, pole@receptivity=value | reason"), "the instruction states the explicit symmetric line format");
 assert.ok(!instr.includes("pole=value"), "the instruction carries no plain advocacy shorthand");
+assert.ok(instr.includes("xtr1111 | line@advocacy=-60, line@receptivity=5"), "the instruction examples the line-topic form");
+assert.ok(instr.includes("never a named spectrum pole"), "the instruction forbids named spectrum poles as line assignment keys");
 assert.ok(instr.includes("Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): xpo0002, xpo0001, t0002"), "the instruction lists the questions in ladder order");
 assert.ok(instr.includes("including any topic from the FULL MAP appendix the discussion actually reached"), "predicted ratings may cover any discussed full-map topic");
 assert.ok(!instr.includes("Do not add topics outside the list"), "no list-only restriction remains");
@@ -591,6 +593,57 @@ assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 
 assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | cheer@advocacy=50 | No such pole.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "an unknown @advocacy pole rejects the block");
 assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nt0001 | give@advocacy=50 | Both flanks already.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "@advocacy on a give/receive pole rejects — plain values already carry both flanks");
 
+// Regression (Jason screenshot, 2026-12-12): compact voice lines
+// taught line@advocacy / line@receptivity for trilinear topics, but
+// valid-topic construction supplied only named spectrum poles, so a
+// correctly instructed reply was rejected whole. Line is the sole
+// assignment key on a line topic; named spectrum poles reject there,
+// and line rejects on a named-pole topic.
+const QUEST_VALID = {
+    xqu0001: { label: "Your seat", widget: "triangle", poles: ["game-master", "player", "rotating"] },
+    xqu0076: { label: "Character Mortality", widget: "trilinear-line", poles: ["line"] },
+    xqu0028: { label: "Dice honesty", widget: "trilinear-line", poles: ["line"] }
+};
+const jasonPaste = [
+    "<<<PREDICTED_RATINGS_START>>>",
+    "xqu0001 | player@advocacy=100, player@receptivity=57 | You described the player seat as wanting effective participation, which fits your existing lean; no new endorsement, so no change forecast",
+    "xqu0076 | line@advocacy=-60, line@receptivity=5 | You said plot armour is about not stranding other players' threads, not shielding your own character, and you accepted a costly revival as a middle path; prediction of slightly greater openness to telegraphed or fair lethality",
+    "xqu0028 | line@advocacy=29, line@receptivity=-40 | You said the dice and the story pull against each other and settled on handling it afterwards with a costly revive rather than fudging; prediction that the settled handling holds",
+    "<<<PREDICTED_RATINGS_END>>>"
+].join("\n");
+const jasonParsed = SX.sxParsePredictedRatings(jasonPaste, QUEST_VALID);
+assert.equal(jasonParsed.invalid, false, "Jason's three lines parse: " + (jasonParsed.error || ""));
+assert.deepEqual(h(jasonParsed.predictions.map(x => [x.topicId, x.poles, x.receptivity])), [
+    ["xqu0001", { player: 100 }, { player: 57 }],
+    ["xqu0076", { line: -60 }, { line: 5 }],
+    ["xqu0028", { line: 29 }, { line: -40 }]
+], "named-pole and line assignments keep their flanks");
+const jasonPending = SX.sxMapTalkPendingSet("you-test", ["xqu0001", "xqu0076", "xqu0028"], jasonParsed, { delimited: false });
+assert.deepEqual(h(Object.keys(jasonPending.ratings)), ["xqu0001", "xqu0076", "xqu0028"], "Jason's lines land pending on deck");
+assert.deepEqual(h(jasonPending.ratings.xqu0076), {
+    poles: { line: -60 }, receptivity: { line: 5 }, label: "Character Mortality",
+    reason: "You said plot armour is about not stranding other players' threads, not shielding your own character, and you accepted a costly revival as a middle path; prediction of slightly greater openness to telegraphed or fair lethality"
+}, "the pending trilinear prediction carries line advocacy and receptivity");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxqu0076 | plot-armored-arcs@advocacy=60 | Named spectrum pole.\n<<<PREDICTED_RATINGS_END>>>", QUEST_VALID).invalid, true,
+    "a named spectrum pole rejects on a line topic");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxqu0001 | line@advocacy=60 | Line on named poles.\n<<<PREDICTED_RATINGS_END>>>", QUEST_VALID).invalid, true,
+    "line rejects on a named-pole topic");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxqu0076 | line=-60 | Bare line.\n<<<PREDICTED_RATINGS_END>>>", QUEST_VALID).invalid, true,
+    "bare line=value is still shorthand and rejects");
+// Appendix marks the shape where the LLM reads the named rows.
+coreCtx.window.SX.SX_SKIN_TOPICS = [{
+    id: "xqu0076", name: "Character Mortality", question: "How easily can a beloved character die?",
+    branch: "Dice & death", type: "", widget: "trilinear-line",
+    poles: [{ key: "plot-armored-arcs", label: "Plot-Armored Arcs" }, { key: "telegraphed-fair-lethality", label: "Telegraphed Fair Lethality" }, { key: "osr-meat-grinder-danger", label: "OSR Meat-Grinder Danger" }]
+}];
+coreCtx.window.SX.SX_TOPIC_RESEARCH = { xqu0076: { "plot-armored-arcs": { reasonList: [{ id: "R:xqu0076:plot-armored-arcs#LT3", text: "A reason." }] } } };
+const lineAppendix = SX.sxFullMapAppendixText();
+assert.ok(lineAppendix.includes("Character Mortality [xqu0076] (line topic"), "appendix marks trilinear topics as line topics");
+assert.ok(lineAppendix.includes("line@advocacy=value and/or line@receptivity=value, never the named spectrum poles below"), "appendix states the line assignment grammar");
+delete coreCtx.window.SX.SX_SKIN_TOPICS;
+delete coreCtx.window.SX.SX_TOPIC_RESEARCH;
+SX.sxMapTalkPendingSet("you-test", [], { delimited: false }, { delimited: false });
+
 // Confirm write: stance records advocacy with intensity (the signed
 // largest-|value| pole); activity records the poles directly. Both go
 // through the standard store, so the next prompt reads them.
@@ -612,6 +665,29 @@ assert.equal(SX.sxWritePredictedRating("you-test", "xpo0001", { support: 80 }, "
 assert.deepEqual(h(capturedWrites[0].valObj.advocacy), { support: 80, oppose: -30, intensity: 80 }, "advocacy write seeds from the recorded flank so unlisted poles do not drop");
 assert.equal(capturedWrites[0].valObj.receptivity, undefined, "advocacy-only confirm leaves recorded receptivity untouched");
 assert.deepEqual(h(SX.sxMapTalkRecordedReceptivity("you-test", "xpo0001")), { support: 10 }, "recorded receptivity reads back flat, intensity stripped");
+// Trilinear confirm: line is the whole flank position on both
+// flanks; intensity is preserved/seeded as the placard line commit
+// does, and recorded comparison reads line alone.
+recordedRatings.xqu0076 = {
+    advocacy: { "plot-armored-arcs": 80, line: -20, intensity: 55 },
+    "plot-armored-arcs": 80, line: -20, intensity: 55,
+    receptivity: { "plot-armored-arcs": 30, line: -5, intensity: 30 }
+};
+assert.deepEqual(h(SX.sxMapTalkRecordedPoles("you-test", "xqu0076")), { line: -20 }, "recorded line advocacy compares as line alone");
+assert.deepEqual(h(SX.sxMapTalkRecordedReceptivity("you-test", "xqu0076")), { line: -5 }, "recorded line receptivity compares as line alone");
+capturedWrites = [];
+assert.equal(SX.sxWritePredictedRating("you-test", "xqu0076", { line: -60 }, "questcapades", { line: 5 }), true);
+assert.deepEqual(h(capturedWrites[0].valObj), {
+    advocacy: { line: -60, intensity: 55 }, line: -60, intensity: 55,
+    receptivity: { line: 5, intensity: 30 }
+}, "confirm writes line advocacy/receptivity with placard intensity semantics");
+recordedRatings.xqu0028 = {};
+capturedWrites = [];
+assert.equal(SX.sxWritePredictedRating("you-test", "xqu0028", { line: 29 }, "questcapades", { line: -40 }), true);
+assert.deepEqual(h(capturedWrites[0].valObj), {
+    advocacy: { line: 29, intensity: 40 }, line: 29, intensity: 40,
+    receptivity: { line: -40, intensity: 40 }
+}, "line intensity seeds at max(40, |line|) when none is recorded");
 // Target: the stored "You" profile when there is one; a fresh "You"
 // profile is created on first confirm when there is not, and it is
 // NOT activated — activating it would end the zero-profile state.
@@ -692,6 +768,8 @@ assert.equal(SX.sxMapTalkReasonIdsBlock(["t0001"]), "", "a topic without a reaso
 const rInstr = SX.sxPredictedReasonsInstruction(["xpo0001", "xpo0002"]);
 assert.ok(rInstr.includes("<<<REASON_WEIGHTS_START>>>"), "the instruction names the block delimiters");
 assert.ok(rInstr.includes("You | reason-id | weight | basis"), "the instruction states the line format");
+assert.ok(rInstr.includes("You | R:xtr0000:pole-a#1 | 75 | stated"), "the instruction examples a complete reason line");
+assert.ok(rInstr.includes("basis is the fourth and final field and must be exactly the one word stated or exactly the one word inferred"), "the instruction makes the basis marker unmistakable");
 assert.ok(rInstr.includes("The name is always You"), "the name is fixed to You");
 assert.ok(rInstr.includes("look back over everything the person said"), "the look-back is in the instruction");
 assert.ok(rInstr.includes("R:xpo0001:climate-urgent#1"), "the reason ids ride with the instruction");

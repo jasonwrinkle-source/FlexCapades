@@ -20,10 +20,11 @@ const ctx = {
         },
         SEXCAPADES_SAMPLE_PROFILES: {}
     },
-    sxAllTopicIds: () => ["xpo0001", "xpo0002"],
+    sxAllTopicIds: () => ["xpo0001", "xpo0002", "xqu0076"],
     sxNodeRegistry: {
         xpo0001: { label: "Climate Change", branch: "Environment" },
-        xpo0002: { label: "Electoral Systems", branch: "Government" }
+        xpo0002: { label: "Electoral Systems", branch: "Government" },
+        xqu0076: { label: "Character Mortality", branch: "Dice & death" }
     },
     // Personal cast stances: Jason rated xpo0001, not xpo0002.
     sxDecodeTopicStance: (tid, pid) => (pid === "jason" && tid === "xpo0001")
@@ -31,7 +32,9 @@ const ctx = {
         : { shape: { poleKeys: [] } },
     // Widget config supplies a topic's own pole keys when the cast
     // member has not rated it yet.
-    sxWidgetConfig: (tid) => ({ poleKeys: ["support", "oppose"] })
+    sxWidgetConfig: (tid) => tid === "xqu0076"
+        ? { widget: "trilinear-line", keys: ["line"], poleKeys: ["plot-armored-arcs", "telegraphed-fair-lethality", "osr-meat-grinder-danger"] }
+        : { poleKeys: ["support", "oppose"] }
 };
 vm.createContext(ctx);
 vm.runInContext(readFileSync("app/js/modules/05b3-map-talk.js", "utf8"), ctx);
@@ -49,6 +52,9 @@ assert.deepEqual(h(valid.xpo0001.poles).sort(), ["oppose", "support"],
     "rated topic: poles from the cast stance");
 assert.deepEqual(h(valid.xpo0002.poles).sort(), ["oppose", "support"],
     "unrated topic: poles from the widget config");
+assert.deepEqual(h(SX.sxMapTalkValidTopics(["xqu0076"]).xqu0076), {
+    label: "Character Mortality", poles: ["line"], widget: "trilinear-line"
+}, "trilinear topic: line is the only valid assignment key, named spectrum poles are not");
 
 // 2. One named person: the one-person block files under that
 // profile, not the "You" pending key, and the status names them.

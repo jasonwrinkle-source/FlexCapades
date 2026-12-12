@@ -819,6 +819,7 @@ if (typeof window.SX.sxAttachTopicToString !== "function") {
           question: t.question || (t.hovertip && t.hovertip.issue) || "",
           branch: entry.branch,
           type: t.type || "",
+          widget: t.widget || "",
           poles: (t.poles || []).map(function (pl) { return { key: pl.key, label: pl.label || pl.key }; }),
           giveLabel: t.give_label || "",
           receiveLabel: t.receive_label || ""

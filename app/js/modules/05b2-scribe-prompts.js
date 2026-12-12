@@ -248,6 +248,20 @@
             const adv = stance.advocacy, rec = stance.receptivity;
             const num = (obj, k) => obj && typeof obj[k] === "number" && Number.isFinite(obj[k]);
             const out = [];
+            // A trilinear-line topic has one scalar position per
+            // flank. Its named poles are spectrum labels/reasons,
+            // never assignment keys — even when a legacy record also
+            // carries named affinities, the compact line teaches and
+            // uses only line@advocacy / line@receptivity, exactly as
+            // the predicted-ratings parser accepts.
+            if (shape.widget === "trilinear-line") {
+                if (num(adv, "line")) out.push(`line@advocacy=${Math.round(adv.line)}`);
+                else if (stance.lineKnown && typeof stance.line === "number") out.push(`line@advocacy=${Math.round(stance.line)}`);
+                if (num(rec, "line")) out.push(`line@receptivity=${Math.round(rec.line)}`);
+                if (out.length) return out;
+                const ratedLine = stance.advocacyKnown || stance.receptivityKnown || stance.lineKnown;
+                return ratedLine ? null : [];
+            }
             poleKeys.forEach(k => {
                 if (num(adv, k)) out.push(`${k}@advocacy=${Math.round(adv[k])}`);
                 else if (stance[k + "Known"] && typeof stance[k] === "number") out.push(`${k}@advocacy=${Math.round(stance[k])}`);
