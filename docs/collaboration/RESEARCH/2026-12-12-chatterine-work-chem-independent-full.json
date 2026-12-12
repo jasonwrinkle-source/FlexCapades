@@ -1,0 +1,1052 @@
+{
+  "skin": "chemcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "1c64c83bf0b33b01661334d6e39b941a3019e6dc8b744b67ed43430b495b2e55",
+    "topics": 76
+  },
+  "reviewedTopicCount": 76,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xch0001",
+      "decision": "no-add",
+      "note": "Stoichiometric accounting already supplies the central argument within this scale.",
+      "category": "Ontology & Metaphysics of the Chemical World",
+      "topic": "Conservation of Matter",
+      "baselineBlocks": {
+        "unconditional-mass-atom-conservation": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0002",
+      "decision": "no-add",
+      "note": "Stable, observable pattern versus dispositional modeling are already distinct.",
+      "category": "Ontology & Metaphysics of the Chemical World",
+      "topic": "The Reality of the Chemical Bond",
+      "baselineBlocks": {
+        "strict-physical-realist": 4,
+        "pattern-realist": 4,
+        "pure-instrumentalist": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0003",
+      "decision": "no-add",
+      "note": "Utility, model dependence and interpretation of imaging are already addressed.",
+      "category": "Ontology & Metaphysics of the Chemical World",
+      "topic": "Orbitals",
+      "baselineBlocks": {
+        "mathematical-constructs": 4,
+        "working-realism": 4,
+        "quasi-physical-experiential-entities": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0004",
+      "decision": "no-add",
+      "note": "Explanatory autonomy and upward reduction already have different grounds.",
+      "category": "Ontology & Metaphysics of the Chemical World",
+      "topic": "Chemistry's status",
+      "baselineBlocks": {
+        "strong-reductionism": 4,
+        "epistemological-anti-reductionism": 4,
+        "ontological-emergence": 4,
+        "downward-causation-contextuality": 4,
+        "pluralism": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0005",
+      "decision": "no-add",
+      "note": "Predictive geometry and quantum context already distinguish the model choices.",
+      "category": "Ontology & Metaphysics of the Chemical World",
+      "topic": "Molecular Structure",
+      "baselineBlocks": {
+        "classical-geometric-primacy": 4,
+        "geometry-with-quantum-give": 4,
+        "quantum-holistic-indeterminacy": 4,
+        "instrumentalist-diagram": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0006",
+      "decision": "no-add",
+      "note": "Isolation, boundary ambiguity and stable organization already motivate each view.",
+      "category": "Ontology & Metaphysics of the Chemical World",
+      "topic": "What Is a Molecule?",
+      "baselineBlocks": {
+        "real-entity": 4,
+        "useful-model": 4,
+        "emergent-pattern": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0042",
+      "decision": "no-add",
+      "note": "Distinguishing a kind from an isolated instance is already the axis.",
+      "category": "Ontology & Metaphysics of the Chemical World",
+      "topic": "What Is a Chemical Element?",
+      "baselineBlocks": {
+        "abstract-substance-basic": 4,
+        "paneth-dual-concept": 4,
+        "isolated-simple-body": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0043",
+      "decision": "no-add",
+      "note": "Local picture, global electronic account and observable density are already distinct motives.",
+      "category": "Ontology & Metaphysics of the Chemical World",
+      "topic": "Preferred Chemical Bonding Picture",
+      "baselineBlocks": {
+        "valence-bond-and-resonance": 4,
+        "molecular-orbital-theory": 4,
+        "real-space-electron-density-qtaim": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0061",
+      "decision": "no-add",
+      "note": "Operational bookkeeping and accounting for distributed contributions are subtly distinct and already represented.",
+      "category": "Ontology & Metaphysics of the Chemical World",
+      "topic": "Formal Oxidation States vs. Redox Non-Innocent Ligands",
+      "baselineBlocks": {
+        "classical-electron-counting-clarity": 4,
+        "spectroscopic-oxidation-state-honesty": 4,
+        "delocalized-metal-ligand-cooperativity": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0007",
+      "decision": "no-add",
+      "note": "Table geometry, historical use, ordering and chemical behavior already provide multiple criteria.",
+      "category": "The Periodic System & Classification",
+      "topic": "The Periodic Table",
+      "baselineBlocks": {
+        "medium-long-form": 4,
+        "left-step-table": 4,
+        "long-form": 5,
+        "three-dimensional-spiral-helical": 4,
+        "property-cluster-data-driven": 4,
+        "chemical-behavior-pragmatism": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0008",
+      "decision": "no-add",
+      "note": "Historical continuity and configuration-based ordering already compete directly.",
+      "category": "The Periodic System & Classification",
+      "topic": "Group 3 Membership",
+      "baselineBlocks": {
+        "sc-y-la-ac": 4,
+        "sc-y-lu-lr": 4,
+        "bifurcated-indeterminate": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0009",
+      "decision": "no-add",
+      "note": "Competing constraints on extension and physical interpretation already populate the poles.",
+      "category": "The Periodic System & Classification",
+      "topic": "The End of the Periodic Table",
+      "baselineBlocks": {
+        "nuclear-limit-termination": 4,
+        "superheavy-island-of-stability": 4,
+        "relativistic-breakdown": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0063",
+      "decision": "no-add",
+      "note": "Relativistic understanding is already the central conceptual rationale within the existing pole.",
+      "category": "The Periodic System & Classification",
+      "topic": "Heavy-Element, f-Block & Relativistic Chemistry",
+      "baselineBlocks": {
+        "investing-in-actinide-lanthanide-and-relativistic-fronti": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0010",
+      "decision": "no-add",
+      "note": "Qualitative model, calibrated heuristic and detailed representation form separate use cases.",
+      "category": "Epistemology, Explanation & Modeling",
+      "topic": "Mechanisms",
+      "baselineBlocks": {
+        "arrow-pushing-intuition": 4,
+        "calibrated-heuristic": 4,
+        "wavefunction-and-orbital-analysis": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0011",
+      "decision": "no-add",
+      "note": "Prediction, corroboration and autonomy already have distinct motivations.",
+      "category": "Epistemology, Explanation & Modeling",
+      "topic": "Experimentation",
+      "baselineBlocks": {
+        "bench-supremacy": 5,
+        "computational-vanguard": 4,
+        "synergistic-co-equal-loop": 4,
+        "autonomous-self-driving-labs": 4,
+        "post-hoc-verification-only": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0012",
+      "decision": "no-add",
+      "note": "Independent confirmation and differences in what a specimen can show are already represented.",
+      "category": "Epistemology, Explanation & Modeling",
+      "topic": "Structure proof",
+      "baselineBlocks": {
+        "diffraction-absoluteness": 4,
+        "solution-state-spectroscopic-realism": 4,
+        "total-synthesis-verification": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0013",
+      "decision": "no-add",
+      "note": "Interpretability, pattern exposure and intuition already motivate each approach.",
+      "category": "Epistemology, Explanation & Modeling",
+      "topic": "Discovery method",
+      "baselineBlocks": {
+        "artisanal-chemical-intuition": 4,
+        "explainable-cheminformatics": 4,
+        "black-box-high-throughput-empiricism": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0014",
+      "decision": "no-add",
+      "note": "Training, accident and prior objectives already distinguish discovery modes.",
+      "category": "Epistemology, Explanation & Modeling",
+      "topic": "Discovery source",
+      "baselineBlocks": {
+        "serendipity": 4,
+        "prepared-mind-balance": 4,
+        "design": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0044",
+      "decision": "no-add",
+      "note": "Predictive power and cross-criterion conflicts already distinguish aromaticity uses.",
+      "category": "Epistemology, Explanation & Modeling",
+      "topic": "Aromaticity: Cornerstone or Overstretched Metaphor?",
+      "baselineBlocks": {
+        "unifying-cornerstone": 4,
+        "bounded-multi-criteria-tool": 4,
+        "ill-defined-catch-all": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0045",
+      "decision": "no-add",
+      "note": "The existing case turns on measurable distinctions among mechanisms. No new protocol added.",
+      "category": "Epistemology, Explanation & Modeling",
+      "topic": "Commitment to Physical-Organic Formalism",
+      "baselineBlocks": {
+        "hammett-kie-mechanistic-rigor": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0055",
+      "decision": "no-add",
+      "note": "Decision adequacy, comparability and hidden quality risks are already present.",
+      "category": "Epistemology, Explanation & Modeling",
+      "topic": "Purification & Analytical Stringency",
+      "baselineBlocks": {
+        "fit-for-purpose-pragmatism": 4,
+        "standard-journal-threshold": 4,
+        "obsessive-quantitative-rigor": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0070",
+      "decision": "no-add",
+      "note": "Timing of a process and performance under an averaged state are already differentiated.",
+      "category": "Epistemology, Explanation & Modeling",
+      "topic": "Ultrafast Femto/Attosecond Dynamics vs. Steady-State Thermodynamics",
+      "baselineBlocks": {
+        "equilibrium-thermodynamics-and-steady-spectra": 4,
+        "bridging-ultrafast-and-thermal-regimes": 4,
+        "real-time-femto-attosecond-filming": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0071",
+      "decision": "no-add",
+      "note": "Population-level comparability and heterogeneity already motivate different methods.",
+      "category": "Epistemology, Explanation & Modeling",
+      "topic": "Single-Molecule Chemistry vs. Ensemble Averaging",
+      "baselineBlocks": {
+        "statistical-ensemble-rigor": 4,
+        "dual-single-molecule-bulk-cross-check": 4,
+        "single-molecule-heterogeneity-first": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0072",
+      "decision": "no-add",
+      "note": "Simplification, independent cross-check and in-context validity are already distinct.",
+      "category": "Epistemology, Explanation & Modeling",
+      "topic": "Cryogenic Matrix Isolation vs. Ambient Operando Spectroscopy",
+      "baselineBlocks": {
+        "cryogenic-matrix-and-gas-phase-purity": 4,
+        "correlating-idealized-and-working-states": 3,
+        "ambient-liquid-and-operando-reality": 5
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0073",
+      "decision": "no-add",
+      "note": "Confirmation and discovery aims are already differentiated independently of data scale.",
+      "category": "Epistemology, Explanation & Modeling",
+      "topic": "Targeted Separation Science vs. Untargeted Mass-Spec Omics",
+      "baselineBlocks": {
+        "gold-standard-targeted-quantification": 4,
+        "discovery-omics-targeted-validation": 4,
+        "high-resolution-untargeted-omics-and-imaging": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0075",
+      "decision": "no-add",
+      "note": "Craft, control and hypothesis generation are already represented.",
+      "category": "Epistemology, Explanation & Modeling",
+      "topic": "Human Craftsmanship vs. Automated & ML-Driven Labs",
+      "baselineBlocks": {
+        "human-bench-craft-or-robotic-automation": 3,
+        "mechanistic-hypothesis-or-ml-bayesian-optimization": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0015",
+      "decision": "no-add",
+      "note": "Service, creation and bridge identity are separately motivated.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Chemistry's identity",
+      "baselineBlocks": {
+        "the-central-science": 4,
+        "the-creative-inventive-science": 3,
+        "a-service-enabling-discipline": 4,
+        "dissolving-boundaries": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0076",
+      "decision": "no-add",
+      "note": "Invention, explanation, observation and scaling are independently represented.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "The Core Mission of Chemistry",
+      "baselineBlocks": {
+        "creating-new-matter": 4,
+        "explaining-structure-and-reactivity": 4,
+        "measuring-composition": 4,
+        "scaling-industrial-transformation": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0016",
+      "decision": "no-add",
+      "note": "Field emphasis and explanatory or practical priorities are already represented.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "The Branches of Chemistry",
+      "baselineBlocks": {
+        "organic-chemistry": 5,
+        "inorganic-chemistry": 4,
+        "physical-chemistry": 4,
+        "analytical-chemistry": 4,
+        "biochemistry-chemical-biology": 4,
+        "green-chemistry": 4,
+        "supramolecular-chemistry": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0017",
+      "decision": "no-add",
+      "note": "Tool stress-testing, brevity and end-function goals already distinguish the approaches.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Total synthesis",
+      "baselineBlocks": {
+        "the-mount-everest-of-chemistry": 4,
+        "step-economy-ideality": 4,
+        "function-oriented-synthesis": 5,
+        "biosynthetic-biocatalytic-shift": 4,
+        "method-stress-test-vehicle": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0018",
+      "decision": "no-add",
+      "note": "Discovery quality and viability at scale already motivate separate priorities.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Good chemistry",
+      "baselineBlocks": {
+        "academic-discovery-ethos": 4,
+        "discovery-that-scales": 4,
+        "process-scale-up-realism": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0019",
+      "decision": "no-add",
+      "note": "Pure explanation and questions energized by use are already distinct from application.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Chemistry's purpose",
+      "baselineBlocks": {
+        "pure": 4,
+        "use-inspired": 4,
+        "applied": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0046",
+      "decision": "no-add",
+      "note": "Local convenience and total process burden already form the main contrast.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Protecting Groups vs. Protecting-Group-Free Ideality",
+      "baselineBlocks": {
+        "pragmatic-protection": 4,
+        "minimalist-ideality": 4,
+        "strict-protecting-group-free": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0047",
+      "decision": "no-add",
+      "note": "The current case already considers workflow traceability and biomimetic insight.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Retrosynthetic Design Philosophy",
+      "baselineBlocks": {
+        "linear-stepwise-or-convergent": 4,
+        "biomimetic-or-abiotic": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0048",
+      "decision": "no-add",
+      "note": "Economies and predictability already distinguish when each approach is favored.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "C-H Activation vs. Classical Functional-Group Interconversion",
+      "baselineBlocks": {
+        "classical-reliable-fgi": 4,
+        "strategic-hybrid-use": 4,
+        "direct-c-h-functionalization-paradigm": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0049",
+      "decision": "no-add",
+      "note": "Existing reasons include differences in handling, control and scaling. No operational additions.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Batch Glassware vs. Continuous Flow Chemistry",
+      "baselineBlocks": {
+        "classical-batch-flasks": 4,
+        "hybrid-batch-flow": 4,
+        "continuous-flow-paradigm": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0050",
+      "decision": "no-add",
+      "note": "Modular reuse and task-specific complexity already motivate the alternatives.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Modular Click Chemistry vs. Bespoke Skeletal Complexity",
+      "baselineBlocks": {
+        "bespoke-skeletal-innovation": 4,
+        "balanced-synthetic-toolbox": 4,
+        "click-modularity-first": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0051",
+      "decision": "no-add",
+      "note": "Performance, availability and lifecycle costs already distinguish the priorities.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Precious Metals vs. Earth-Abundant Catalysis",
+      "baselineBlocks": {
+        "noble-metal-performance-first": 4,
+        "lifecycle-balanced-choice": 5,
+        "base-metal-and-metal-free-mandate": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0052",
+      "decision": "no-add",
+      "note": "Explanatory priors and unexplored spaces already distinguish discovery styles.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Catalyst Discovery Mode",
+      "baselineBlocks": {
+        "rational-mechanistic-design": 4,
+        "mechanism-guided-screening": 4,
+        "high-throughput-and-combinatorial": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0053",
+      "decision": "no-add",
+      "note": "Conceptual activation rationales are already represented. No reaction design added.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Thermal vs. Photoredox & Electrochemical Activation",
+      "baselineBlocks": {
+        "classical-thermal-reactivity": 4,
+        "photoredox-catalysis": 4,
+        "synthetic-electrochemistry": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0059",
+      "decision": "no-add",
+      "note": "Surprise, concision, form and function are already distinct aesthetic values.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Chemical Aesthetic Values",
+      "baselineBlocks": {
+        "structural-symmetry-and-beauty": 4,
+        "synthetic-conciseness": 4,
+        "mechanistic-surprise": 4,
+        "real-world-utility": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0060",
+      "decision": "no-add",
+      "note": "Compatibility and dominance arguments already differentiate broad bonding pictures.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Main-Group Mimics vs. Transition-Metal Dominance",
+      "baselineBlocks": {
+        "transition-metal-d-orbital-supremacy": 4,
+        "hybrid-main-group-metal-synergy": 4,
+        "main-group-and-flp-bond-activation": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0064",
+      "decision": "no-add",
+      "note": "Complexity and cooperative effects already appear under the relevant positions.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Metal-Metal Multiple Bonding & Cluster Architectures",
+      "baselineBlocks": {
+        "single-center-coordination-purity": 4,
+        "bimetallic-cooperative-pairs": 4,
+        "polynuclear-clusters-and-metal-metal-bonds": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0020",
+      "decision": "no-add",
+      "note": "Design prevention, practical transition and frontier freedom are already distinguished.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Sustainability",
+      "baselineBlocks": {
+        "strict-green-by-design": 4,
+        "pragmatic-sustainability": 4,
+        "techno-optimist-remediation": 4,
+        "unfettered-fundamental-inquiry": 5
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0021",
+      "decision": "add",
+      "note": "ACS explicitly discusses accessibility and lab safety together. The timing and institutional preference are inferred. The rationale differs from generic PPE, accident learning, and documentation.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Lab risk",
+      "baselineBlocks": {
+        "zero-harm-institutional-compliance": 4,
+        "competence-based-risk-management": 4,
+        "frontier-risk-acceptance": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xch0022",
+      "decision": "no-add",
+      "note": "Benefits, harms and background invisibility are independent frames already represented.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Chemistry in the Public Eye",
+      "baselineBlocks": {
+        "dangerous": 4,
+        "useful": 4,
+        "invisible": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0023",
+      "decision": "no-add",
+      "note": "Existing reasons cover accountability, dialogue, literacy and positive engagement.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Chemophobia",
+      "baselineBlocks": {
+        "empathetic-public-literacy": 4,
+        "industrial-accountability-first": 4,
+        "focus-on-the-science": 5,
+        "proudly-defend-synthetic-chemistry": 4,
+        "transparent-risk-benefit-dialogue": 4,
+        "rebrand-around-green-and-bio-inspired-identity": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0024",
+      "decision": "no-add",
+      "note": "Existing public governance positions were screened. No capabilities or evasions added.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Dual-Use Responsibility",
+      "baselineBlocks": {
+        "restrict-publication": 4,
+        "guardrail-ai": 4,
+        "keep-open": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0057",
+      "decision": "no-add",
+      "note": "Waste, input selection, safety and end-of-life are already independently valued.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Green Chemistry Priority Profile",
+      "baselineBlocks": {
+        "atom-economy": 4,
+        "solvent-and-waste-minimization-e-factor": 4,
+        "renewable-feedstocks": 4,
+        "inherently-safer-design": 4,
+        "degradability-and-circularity": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0058",
+      "decision": "no-add",
+      "note": "Shared infrastructure, commercial rights and redundant effort already distinguish positions.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Open Chemical Data vs. Industrial IP",
+      "baselineBlocks": {
+        "open-reaction-and-molecule-data": 4,
+        "pre-competitive-sharing": 4,
+        "proprietary-ip-and-trade-secrets": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0025",
+      "decision": "no-add",
+      "note": "Equilibrium explanation and persistent pathways already occupy separate roles.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Control",
+      "baselineBlocks": {
+        "thermodynamic-equilibrium-primacy": 4,
+        "case-by-case": 4,
+        "kinetic-metastable-primacy": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0026",
+      "decision": "no-add",
+      "note": "The existing poles already classify overlapping roles by distinct electron interactions.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Reactivity roles",
+      "baselineBlocks": {
+        "give": 4,
+        "receive": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0027",
+      "decision": "no-add",
+      "note": "Systems behavior and analyzable constituents already motivate different explanations.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Systems Chemistry",
+      "baselineBlocks": {
+        "pure-compound-isolationism": 4,
+        "dynamic-combinatorial-systems-chemistry": 4,
+        "prebiotic-geochemical-realism": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0028",
+      "decision": "no-add",
+      "note": "Existing reasons specify distinct selectivity, bearing and scalability priorities at a conceptual level.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Catalysis",
+      "baselineBlocks": {
+        "homogeneous-molecular-catalysis": 4,
+        "heterogeneous-surface-catalysis": 4,
+        "enzymatic-biocatalysis": 4,
+        "asymmetric-organocatalysis": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0029",
+      "decision": "no-add",
+      "note": "Existing motives distinguish durable structure from reversible organization.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Assembly",
+      "baselineBlocks": {
+        "covalent-architecture": 4,
+        "scaffolds-that-self-assemble": 4,
+        "non-covalent-self-assembly": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0054",
+      "decision": "no-add",
+      "note": "Idealized identity and in-use changes are already distinct questions.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Active-Site Identity: Single-Site vs. Dynamic Cocktail",
+      "baselineBlocks": {
+        "well-defined-molecular-site": 4,
+        "speciation-aware-pragmatism": 4,
+        "dynamic-cluster-and-cocktail-reality": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0074",
+      "decision": "no-add",
+      "note": "Rate model accuracy and nonstandard trajectories are already separate explanatory concerns.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Chemical Kinetics: Transition-State Theory vs. Non-Statistical Dynamics",
+      "baselineBlocks": {
+        "statistical-eyring-tst-and-rrkm-suffice": 4,
+        "tst-with-tunneling-and-variational-corrections": 4,
+        "post-ts-bifurcations-and-dynamic-trajectories": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0030",
+      "decision": "no-add",
+      "note": "IUPAC's linkage rationale substantially overlaps the existing arguments for canonical machine-readable identification.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Nomenclature",
+      "baselineBlocks": {
+        "strict-iupac-standardization": 4,
+        "pragmatic-trivial-common-usage": 4,
+        "machine-readable-identifiers": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0031",
+      "decision": "no-add",
+      "note": "Real problems, visible experience and multiple representational levels already guide the pedagogy choices.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Pedagogy",
+      "baselineBlocks": {
+        "traditional-macroscopic-first": 4,
+        "atoms-first-approach": 4,
+        "conceptual-qualitative-reasoning": 4,
+        "context-problem-based-learning": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0032",
+      "decision": "no-add",
+      "note": "Scope, explanation and communal verification are already separate aims.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Publication culture",
+      "baselineBlocks": {
+        "high-throughput-methodology-substrate-scope": 4,
+        "deep-physical-organic-mechanistic-rigor": 4,
+        "open-preprints-raw-data-reproducibility": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0033",
+      "decision": "no-add",
+      "note": "Existing reasons already connect teaching to renewal and research to discovery.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Academic life",
+      "baselineBlocks": {
+        "teaching-first": 4,
+        "teacher-scholar": 5,
+        "research-first": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0034",
+      "decision": "no-add",
+      "note": "Focus and division of expertise already motivate alternatives.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Working style",
+      "baselineBlocks": {
+        "solitude": 4,
+        "solo-within-a-team": 4,
+        "collaboration": 5
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0035",
+      "decision": "no-add",
+      "note": "Commercial translation and communal accumulation already motivate the dissemination positions.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Dissemination",
+      "baselineBlocks": {
+        "publish": 4,
+        "patent-then-publish": 4,
+        "patent": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0036",
+      "decision": "no-add",
+      "note": "Craft and repeatability are already contrasted. No additional operational workflow supplied.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Lab method",
+      "baselineBlocks": {
+        "hands-on": 4,
+        "hybrid-workflow": 4,
+        "automated": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0056",
+      "decision": "add",
+      "note": "Registered Reports document design-stage review as a response to publication bias. This introduces a publication commitment before a result exists, distinct from logging failures afterward.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Reporting Failed Reactions & Reproducibility Checks",
+      "baselineBlocks": {
+        "mandatory-negative-data-and-independent-checking": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xch0037",
+      "decision": "no-add",
+      "note": "System-specific applications and resource constraints already differentiate technology orientations.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Chemical Energy Storage",
+      "baselineBlocks": {
+        "electrochemical-battery-dominance": 5,
+        "green-hydrogen-ammonia-carriers": 5,
+        "electrosynthesis-photoredox-revolution": 4,
+        "artificial-photosynthesis-solar-fuels": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0038",
+      "decision": "no-add",
+      "note": "Framework control, commodity practicality and robust environment performance already differentiate aims.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Materials",
+      "baselineBlocks": {
+        "reticular-design": 4,
+        "classical-polymers-composites": 4,
+        "hybrid-soft-matter-biomimetic-materials": 4,
+        "robust-inorganic-zeolites-and-oxides": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0039",
+      "decision": "no-add",
+      "note": "Existing research priorities were screened. No compound selection or operational detail added.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Drug discovery",
+      "baselineBlocks": {
+        "structure-based-medicinal-chemistry": 4,
+        "phenotypic-chemical-genetic-screening": 4,
+        "dna-encoded-libraries-ultra-large-virtual-screening": 4,
+        "new-modalities": 4,
+        "integrated-target-phenotypic-loop": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0040",
+      "decision": "no-add",
+      "note": "Historical hypotheses already invoke information, compartments and gradients independently.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Origins of Life Paradigm",
+      "baselineBlocks": {
+        "rna-world-and-systems-cyano-synthesis": 4,
+        "metabolism-first-and-hydrothermal-vents": 4,
+        "compartment-lipid-world-co-evolution": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0041",
+      "decision": "no-add",
+      "note": "Demand, processing and concentration risks already distinguish motives.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Critical elements",
+      "baselineBlocks": {
+        "design": 4,
+        "supply": 5,
+        "geopolitical": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0062",
+      "decision": "no-add",
+      "note": "Definable units and collective properties already divide the rationales.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Molecular Complexes vs. Extended Solid-State Networks",
+      "baselineBlocks": {
+        "discrete-molecular-precision": 4,
+        "extended-solid-state-band-and-lattice-chemistry": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0065",
+      "decision": "no-add",
+      "note": "Existing design-priority poles screened. No compound selection added.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Lipinski's Rule of 5 vs. Beyond-Rule-of-5 Modalities",
+      "baselineBlocks": {
+        "classic-small-molecule-ro5-discipline": 4,
+        "expanded-drug-like-chemical-space": 4,
+        "protacs-macrocycles-and-molecular-glues": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0066",
+      "decision": "no-add",
+      "note": "Existing design-priority poles screened. No hazardous implementation added.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Reversible Non-Covalent vs. Targeted Covalent Inhibitors",
+      "baselineBlocks": {
+        "avoid-reactive-warheads-reversible-only": 4,
+        "reversible-covalent-tuning": 4,
+        "embrace-targeted-covalent-warheads": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0067",
+      "decision": "no-add",
+      "note": "Conceptual distinction between changing a system and studying its response is already represented.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Chemical Probes vs. Genetic Perturbation (CRISPR)",
+      "baselineBlocks": {
+        "genetic-knockouts-are-cleaner": 4,
+        "orthogonal-chemical-genetic-validation": 4,
+        "small-molecule-chemical-biology-leads": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0068",
+      "decision": "no-add",
+      "note": "Precision, translation and volume already provide separate priorities.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Living/Precision Polymerization vs. Commodity Macromolecules",
+      "baselineBlocks": {
+        "precision-sequence-and-architecture-control": 4,
+        "scalable-controlled-polymerization": 4,
+        "bulk-commodity-process-engineering": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xch0069",
+      "decision": "add",
+      "note": "EPA guidance establishes the need for a compatible local collection and processing path. The preference is inferred. This is a use-case condition, not a general claim of environmental breakdown.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Solving the Plastics Crisis: Biodegradable vs. Chemical Circularity",
+      "baselineBlocks": {
+        "drop-in-bio-based-and-compostable-polymers": 4,
+        "closed-loop-chemical-depolymerization": 4,
+        "mechanical-recycling-and-demand-reduction": 4
+      },
+      "candidates": 1
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xch0021:zero-harm-institutional-compliance#CW-CHEM-CS-1",
+      "topicId": "xch0021",
+      "blockKey": "zero-harm-institutional-compliance",
+      "text": "I want our lab to make accessible emergency arrangements part of its safety plan before each student enters. Safe participation should not depend on negotiating accommodations in the middle of an emergency.",
+      "status": "hypothesis",
+      "note": "ACS explicitly discusses accessibility and lab safety together. The timing and institutional preference are inferred. The rationale differs from generic PPE, accident learning, and documentation.",
+      "researchContext": [
+        "https://acs.digitellinc.com/p/s/safety-considerations-in-the-lab-for-students-with-disabilities-lab-design-and-overview-of-accommodations-602159"
+      ]
+    },
+    {
+      "id": "R:xch0056:mandatory-negative-data-and-independent-checking#CW-CHEM-CS-2",
+      "topicId": "xch0056",
+      "blockKey": "mandatory-negative-data-and-independent-checking",
+      "text": "I would commit to publishing a well-designed check before knowing what it finds. A failed prediction deserves the same publication opportunity as a successful one.",
+      "status": "documented",
+      "note": "Registered Reports document design-stage review as a response to publication bias. This introduces a publication commitment before a result exists, distinct from logging failures afterward.",
+      "sources": [
+        "https://www.cambridge.org/core/services/open-research-initiatives/registered-reports"
+      ]
+    },
+    {
+      "id": "R:xch0069:drop-in-bio-based-and-compostable-polymers#CW-CHEM-CS-3",
+      "topicId": "xch0069",
+      "blockKey": "drop-in-bio-based-and-compostable-polymers",
+      "text": "I would choose certified compostable packaging for a place that already collects food scraps and has a facility willing to take the packaging. That gives it a defined route with the food waste.",
+      "status": "hypothesis",
+      "note": "EPA guidance establishes the need for a compatible local collection and processing path. The preference is inferred. This is a use-case condition, not a general claim of environmental breakdown.",
+      "researchContext": [
+        "https://www.epa.gov/trash-free-waters/frequently-asked-questions-about-plastic-recycling-and-composting"
+      ]
+    }
+  ]
+}
