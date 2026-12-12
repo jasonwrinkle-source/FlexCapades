@@ -245,6 +245,7 @@ assert.equal((compactOut.h || []).includes(idxHidden), false, "Compact QR must s
 assert.equal((compactOut.i || []).includes(idxHidden), false, "Compact QR must strip Veiled alreadyTried");
 
 // 3. Local full save (includePrivate = true) MUST preserve Veiled data & private notes
+ctx.sxActualAttach = (payload) => payload; // actual-specific adapter tested separately
 const localFull = ctx.sxBuildProfileRecord(pid, true);
 assert.ok(localFull.ratings.tCanaryHidden, "Local save must retain Veiled ratings");
 assert.ok(localFull.ratings.tNegSex, "Local save must retain negative ratings");

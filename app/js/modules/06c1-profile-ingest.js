@@ -1190,6 +1190,7 @@
             importProfileRatings(c, e), ingestProfileSections(c, e, noteDropped, !1), e.ratingSources && "object" == typeof e.ratingSources && Object.keys(e.ratingSources).forEach(k => {
                 r.has(k) || noteDropped(k, "ratingSources", e.ratingSources[k]);
             });
+            sxActualRestore(c, e, reveal);
             const u = reveal ? sxBlindFilter(c, revealIds, revealOp) : null;
             if (reveal) { gt[c] = {}; mt[c] = {}; delete ft[c]; importTopicNames = null; }
             sxCloseModalDialog(Sg);

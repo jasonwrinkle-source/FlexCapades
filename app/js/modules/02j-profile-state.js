@@ -42,6 +42,7 @@
             kinktest: "KinkTest.co.uk",
             checklist: "Yes / No / Maybe"
         };
+        const sxActualRatings = Ve.actualRatings || (Ve.actualRatings = Object.create(null));
         function sxClockText(e) {
             const t = Math.max(0, Math.floor(Number(e) || 0)), n = Math.floor(t / 60), i = t % 60;
             return `${String(n).padStart(2, "0")}:${String(i).padStart(2, "0")}`;

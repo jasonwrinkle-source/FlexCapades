@@ -4148,6 +4148,7 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             get sxGetReasonWeights() { return sxGetReasonWeights; }, set sxGetReasonWeights(v) { sxGetReasonWeights = v; },
             get sxTouchProfile() { return sxTouchProfile; }, set sxTouchProfile(v) { sxTouchProfile = v; },
             get sxClearProfileDirty() { return sxClearProfileDirty; }, set sxClearProfileDirty(v) { sxClearProfileDirty = v; },
+            get sxActualRestore() { return sxActualRestore; }, set sxActualRestore(v) { sxActualRestore = v; },
             get sxWriterLeniency() { return sxWriterLeniency; }, set sxWriterLeniency(v) { sxWriterLeniency = v; },
             get en() { return en; }, set en(v) { en = v; },
             get tn() { return tn; }, set tn(v) { tn = v; },
@@ -4606,6 +4607,137 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             }
         }));
 
+/* --- Module: ../actual-experience/layer.js --- */
+/* Actual experience is a separate, optional placement, never a Tried flag
+ * or a desired/advocacy rating. This module has no ambient profile, network,
+ * taxonomy mutation, or persistence side effects. Callers supply the
+ * canonical, independently reviewed topic anchors and authorized scope. */
+"use strict";
+(function(root, factory) {
+    const api = factory();
+    if (typeof module === "object" && module.exports) module.exports = api;
+    else root.SXActualExperience = api;
+})(typeof window === "object" ? window : globalThis, function() {
+    const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+    const record = x => !!x && typeof x === "object" && !Array.isArray(x);
+    const valid = x => typeof x === "number" && Number.isFinite(x) && x >= -100 && x <= 100;
+    const topicId = x => typeof x === "string" && /^[a-z][a-z0-9]{1,31}$/.test(x);
+    // No production topics are enabled by this module. The canonical skin
+    // owner must supply an actual anchor independent of desired advocacy.
+    function eligible(catalog, id) {
+        if (!topicId(id) || !record(catalog) || !own(catalog,id)) return null;
+var t = catalog[id];
+        if (!record(t) || t.actualEnabled !== true || typeof t.anchorVersion !== "string" ||
+            !t.anchorVersion || !["line","poles"].includes(t.geometry) ||
+            !Array.isArray(t.axes) || t.axes.length !== (t.geometry === "line" ? 1 : 2)) return null;
+        if (t.geometry === "line" && t.axes[0] !== "line") return null;
+        if (new Set(t.axes).size !== t.axes.length || t.axes.some(k => !topicId(k) && !/^[a-z][a-z0-9-]{1,60}$/.test(k))) return null;
+        if (t.axes.some(k => ["__proto__","constructor","prototype"].includes(k))) return null;
+        return t;
+    }
+    function normalizePlacement(value, spec) {
+        if (!record(value) || !spec || value.anchorVersion !== spec.anchorVersion ||
+            !record(value.position)) return null;
+var keys = Object.keys(value.position);
+        if (!keys.length || keys.some(k => !spec.axes.includes(k) || !valid(value.position[k]))) return null;
+        // Explicit zero is a known coordinate only where the actual anchor
+        // defines it; absence never silently becomes zero.
+        if (keys.some(k => Array.isArray(spec.choices?.[k]) && !spec.choices[k].some(c=>c.value===value.position[k]))) return null;
+        if (keys.some(k => value.position[k] === 0 && !(spec.zeroMeaningful || []).includes(k))) return null;
+        return { anchorVersion: spec.anchorVersion, position: Object.fromEntries(keys.map(k => [k,value.position[k]])) };
+    }
+    function normalizeMap(input, catalog) {
+var out = {};
+        if (record(input)) for (const [id,value] of Object.entries(input)) {
+            const v = normalizePlacement(value, eligible(catalog,id));
+            if (v) out[id] = v;
+        }
+        return out;
+    }
+    function edit(profile, id, value, catalog) {
+        if (!record(profile) || profile.archetype || profile.sampleKind === "archetype" || profile.pairKind || profile.blind) throw Error("Actual experience requires an individual, non-archetype profile");
+var spec = eligible(catalog,id);
+        if (!spec) throw Error("Topic has no approved actual-experience anchors");
+var map = normalizeMap(profile.actualRatings,catalog);
+        if (value === null) delete map[id];
+        else {
+            const v = normalizePlacement(value,spec);
+            if (!v) throw Error("Invalid actual-experience placement");
+            map[id] = v;
+        }
+        return {...profile, actualRatings:map};
+    }
+    // Explicit export mode required. Ordinary full profile sharing defaults
+    // to inclusion, but only within the caller's existing authorized Veil
+    // scope. AI, surveys, telemetry, QR, Reveal and portable receipts are
+    // fail-closed until their individual transport contracts are validated.
+    function serialize(profile, catalog, options = {}) {
+var actual = normalizeMap(profile?.actualRatings,catalog);
+        if (profile?.archetype || profile?.sampleKind === "archetype" || profile?.pairKind || profile?.blind) return {};
+        if (options.mode === "local-backup") return actual;
+        if (options.mode !== "ordinary-profile" || options.includeActual === false ||
+            !(options.allowedIds instanceof Set) || typeof options.passesVeil !== "function") return {};
+var out = {};
+        for (const [id,value] of Object.entries(actual)) {
+            try { if (options.allowedIds.has(id) && options.passesVeil(id) === true) out[id] = value; } catch (_) {}
+        }
+        return out;
+    }
+    function profilePayload(profile, catalog, options = {}) {
+var out = {...profile};
+        delete out.actualRatings;
+var actual = serialize(profile,catalog,options);
+        if (Object.keys(actual).length) out.actualRatings = actual;
+        return out;
+    }
+    function disclosure(profile,catalog,options = {}) {
+var included = Object.keys(serialize(profile,catalog,{...options,mode:"ordinary-profile"})).length;
+        return included ? "Actual experience included (" + included + " topics)" : "No actual experience included";
+    }
+    function importLayer(payload, catalog, options = {}) {
+        if (!record(payload) || payload.blind || payload.pairKind || payload.archetype ||
+            payload.sampleKind === "archetype" || options.mergeIntoGroup) return {};
+        return normalizeMap(payload.actualRatings,catalog);
+    }
+    // Caller must supply only authorized actual and desired values. A
+    // numeric gap requires separately validated shared coordinate meaning.
+    function compare(actual, desired, spec, authorized = false) {
+        if (authorized !== true || !spec || spec.comparable !== true ||
+            !spec.actualEnabled || !record(desired) || desired.anchorVersion !== spec.anchorVersion) return null;
+var a = normalizePlacement(actual,spec), d = desired.position;
+        if (!a || !record(d) || spec.axes.some(k => !own(a.position,k) || !own(d,k) || !valid(d[k])) ||
+            Object.keys(d).some(k => !spec.axes.includes(k))) return null;
+var gaps = Object.fromEntries(spec.axes.map(k => [k,d[k]-a.position[k]]));
+        return { distance:Object.values(gaps).reduce((s,v)=>s+Math.abs(v),0)/(200*spec.axes.length), gaps };
+    }
+    return Object.freeze({eligible,normalizePlacement,normalizeMap,edit,serialize,profilePayload,disclosure,importLayer,compare});
+});
+
+/* --- Module: ../actual-experience/anchors.js --- */
+/* Actual-only pilot: separate semantic anchors, not numeric equivalence
+ * to endorsement. Canonical topic IDs from Oikos and Nous; no taxonomy
+ * wording, rating or comparison engine mutation. */
+(function(root){
+"use strict";
+var line=(skin,prompt,labels,choices)=>Object.freeze({skin,actualEnabled:true,anchorVersion:"actual-v1",geometry:"line",axes:["line"],zeroMeaningful:choices.some(c=>c.value===0)?["line"]:[],comparable:false,prompt,labels:{line:labels},choices:{line:choices}});
+var choices=(...labels)=>labels.length===2?[{value:-100,label:labels[0]},{value:100,label:labels[1]}]:labels.map((label,i)=>({value:(i-1)*100,label}));
+var catalog=Object.freeze({
+ xoi0002:line("oikoscapades","What kind of building do you currently live in?","Building form",choices("Detached home","Attached home")),
+ xoi0006:line("oikoscapades","How is your present household arranged?","Household sharing",choices("Separate household","Shared household")),
+ xoi0007:line("oikoscapades","If multiple adult generations are relevant to your household, how do you currently live?","Generations",choices("Separate homes","Multigenerational household")),
+ xoi0010:line("oikoscapades","Are companion animals part of your current household?","Household animals",choices("Animals present","Animal-free")),
+ xoi0011:line("oikoscapades","In your typical recent everyday trips, how do you travel?","Transport practice",choices("Mainly private car","Mixed reliance","Mainly shared or active travel")),
+ xoi0028:line("oikoscapades","What is your typical recent food pattern?","Food pattern",choices("Predominantly plants","Regular plant and animal foods")),
+ xno0035:line("nouscapades","In your ordinary recent life, how far does your felt concern extend?","Experienced reach of concern",choices("Mainly people I encounter","Beings I affect","Beings I may never encounter")),
+ xno0038:line("nouscapades","In ordinary recent life, how does your sense of self feel to you?","Felt sense of self",choices("Mostly unified","Coordinating different parts","Mostly plural or many-sided")),
+ xno0044:line("nouscapades","During meditation experiences you choose to describe, what was your experienced mental content like?","Experienced mental content",choices("Ordinary mental content","Markedly reduced content","Experienced contentless awareness")),
+ xno0045:line("nouscapades","During a past psychedelic experience you choose to describe, how did your sense of self feel?","Experienced self-boundaries",choices("Ordinary boundaries","Softened boundaries","Experienced dissolution"))
+});
+function forSkin(skin){return Object.fromEntries(Object.entries(catalog).filter(([,v])=>v.skin===skin));}
+var api=Object.freeze({catalog,forSkin});
+if(typeof module==="object"&&module.exports)module.exports=api;else root.SXActualAnchors=api;
+})(typeof window==="object"?window:globalThis);
+
 /* --- Module: 02j-profile-state.js --- */
 var Ke = new Set;
         function sxBlockDeleteProxy(e, t) {
@@ -4651,6 +4783,7 @@ var Ve = window.SX.SEXCAPADES_PROFILE_SESSION__ || (window.SX.SEXCAPADES_PROFILE
             kinktest: "KinkTest.co.uk",
             checklist: "Yes / No / Maybe"
         };
+var sxActualRatings = Ve.actualRatings || (Ve.actualRatings = Object.create(null));
         function sxClockText(e) {
             const t = Math.max(0, Math.floor(Number(e) || 0)), n = Math.floor(t / 60), i = t % 60;
             return `${String(n).padStart(2, "0")}:${String(i).padStart(2, "0")}`;
@@ -4961,6 +5094,112 @@ var draftRatings = Object.create(null), draftSaveTimers = Object.create(null);
             try { window.SexcapadesEngine?.Map?.invalidateVault(e); } catch (_) { window.SX.sxErrLog("02j-profile-state:222", _); }
         }
 
+/* --- Module: 02j1-actual-experience.js --- */
+        // Actual placements are never stored in vt, nor part of desired completion.
+var sxActualMode = "desired";
+        function sxActualSkin(pid) {
+            return String(profileSkins[pid] || window.SX.SX_ACTIVE_SKIN || "").toLowerCase();
+        }
+        function sxActualCatalog(pid) {
+            return window.SXActualAnchors.forSkin(sxActualSkin(pid));
+        }
+        function sxActualIndividual(pid) {
+            return Boolean(pid && pid !== Et && vt[pid] && !sampleProfileFlags[pid] && !ft[pid]);
+        }
+        function sxActualProfile(pid) {
+            return {actualRatings:sxActualRatings[pid] || {},archetype:!sxActualIndividual(pid)};
+        }
+        function sxActualAttach(payload,pid,options) {
+            const map=window.SXActualExperience.serialize(sxActualProfile(pid),sxActualCatalog(pid),options);
+            if(Object.keys(map).length)payload.actualRatings=map;
+            return payload;
+        }
+        function sxActualRestore(pid,payload,reveal) {
+            if(!reveal && sxActualIndividual(pid))
+                sxActualRatings[pid]=window.SXActualExperience.importLayer(payload,sxActualCatalog(pid));
+        }
+        function sxActualEligible(pid,id) {
+            return !sxComparisonActive() && sxActualIndividual(pid) && sxActualSkin(pid)===String(window.SX.SX_ACTIVE_SKIN || "").toLowerCase() &&
+                Ke.has(id) && window.SXActualExperience.eligible(sxActualCatalog(pid),id);
+        }
+        function sxActualEdit(pid,id,value) {
+            if(pid!==sxActiveProfileId() || id!==Qr || !sxActualEligible(pid,id))return false;
+            const spec=sxActualEligible(pid,id);
+            if(value!==null && !spec.choices.line.some(c=>c.value===value))return false;
+            const next=window.SXActualExperience.edit(sxActualProfile(pid),id,value===null?null:{anchorVersion:spec.anchorVersion,position:{line:value}},sxActualCatalog(pid));
+            sxActualRatings[pid]=next.actualRatings;
+            sxTouchProfile(pid);
+            return true;
+        }
+        // A single switch in the placard. The original desired widget stays
+        // untouched and is hidden only while editing the actual layer.
+        function sxActualPlacard(id,wraps) {
+            const menu=document.getElementById("markMenu"), pid=sxActiveProfileId();
+            if(!menu)return false;
+            let area=document.getElementById("sxActualLayer");
+            if(!area){
+                area=document.createElement("section");area.id="sxActualLayer";
+                const before=document.getElementById("markTriangleWrap");
+                if(!before)return false;
+                before.parentNode.insertBefore(area,before);
+            }
+            area.replaceChildren();
+            const spec=sxActualEligible(pid,id);
+            area.hidden=!spec;
+            if(!spec)return false;
+            const buttons=document.createElement("div");buttons.className="topic-flag-toggles";
+            for(const mode of ["desired","actual"]){
+                const b=document.createElement("button");b.type="button";b.textContent=mode==="desired"?"Desired":"Actual";
+                b.setAttribute("aria-pressed",String(sxActualMode===mode));
+                b.title=mode==="actual"?"What you experience, not what you endorse or desire.":"Your existing advocacy and receptivity.";
+                b.onclick=()=>{if(pid!==sxActiveProfileId()||id!==Qr)return;sxActualMode=mode;sxSyncMarkRatings(id);};
+                buttons.append(b);
+            }
+            area.append(buttons);
+            // Numeric overlay is allowed ONLY after a topic has certified
+            // common anchor meaning. Current pilot topics are actual-only.
+            if(spec.comparable===true) {
+                const placement=sxDecodeTopicStance(id,pid);
+                const desired=placement.advocacy?.line ?? (placement.lineKnown?placement.line:null);
+                const actual=sxActualRatings[pid]?.[id]?.position?.line;
+                const shared=document.createElement("div");
+                shared.className="mark-description";
+                const track=document.createElement("div");track.style.cssText="position:relative;height:2.5em;margin:0 8px;border-bottom:1px solid currentColor";
+                for(const [mode,value,mark] of [["desired",desired,"●"],["actual",actual,"◆"]]){
+                    if(typeof value!=="number" || !Number.isFinite(value) || value < -100 || value > 100)continue;
+                    const item=document.createElement("span");item.textContent=mark+" "+(mode==="desired"?"Desired":"Actual");
+                    item.style.cssText="position:absolute;left:"+((value+100)/2)+"%;top:"+(mode==="desired"?"0":"1.2em")+";transform:translateX(-50%);white-space:nowrap;pointer-events:none";
+                    item.setAttribute("aria-label",mode+" "+value);track.append(item);
+                }
+                shared.append(track);area.append(shared);
+            }
+            if(sxActualMode!=="actual")return false;
+            wraps.forEach(w=>{if(w)w.hidden=true;});
+            const intensity=document.getElementById("markLinearIntensityBox");if(intensity)intensity.hidden=true;
+            const prompt=document.createElement("p");prompt.className="mark-description";prompt.textContent=spec.prompt;area.append(prompt);
+            const row=document.createElement("div");row.className="mark-rating";
+            const choices=spec.choices.line;
+            const value=sxActualRatings[pid]?.[id]?.position?.line;
+            const selected=choices.find(c=>c.value===value);
+            const label=document.createElement("span");label.textContent=spec.labels.line;row.append(label);
+            // An unselected radio button is genuinely unknown; no false
+            // midpoint marker. Discrete/binary anchors do not invent a
+            // numeric intermediate. Same slot as existing widget.
+            const group=document.createElement("div");group.setAttribute("role","group");group.setAttribute("aria-label",spec.labels.line);
+            for(const choice of choices){
+                const b=document.createElement("button");b.type="button";b.textContent=choice.label;b.className="action-btn compact";
+                b.setAttribute("aria-pressed",String(selected===choice));
+                b.onclick=()=>{if(sxActualEdit(pid,id,choice.value))sxSyncMarkRatings(id);};
+                group.append(b);
+            }
+            row.append(group);
+            const out=document.createElement("output");out.textContent=selected?selected.label:"Unrated / not applicable";row.append(out);
+            const clear=document.createElement("button");clear.type="button";clear.textContent="Clear";clear.onclick=()=>{if(sxActualEdit(pid,id,null))sxSyncMarkRatings(id);};row.append(clear);
+            area.append(row);
+            const help=document.createElement("small");help.textContent="Optional lived experience. Already tried is separate. No numerical comparison with desired ratings.";area.append(help);
+            return true;
+        }
+
 /* --- Module: 02k-compare-dials.js --- */
 var sxGroupLeniency = 50, sxWriterLeniency = 50, sxCompareIds = [], Qt = null, Jt = () => {};
         // Last PURE pair computation per group id (blocker stage,
@@ -4995,12 +5234,12 @@ var an = !1;
         // import create writes them itself and close/move carry them as
         // documented path extras; and curveBends (bt), whose keys are
         // map-node ids, not profile ids.
-var SX_PROFILE_FIELDS = [ Ye, Ze, Xe, profileUuids, sampleProfileFlags, rt, pz, ot, st, lt, ct, dt, ut, nt, it, vpt, vht, at, gt, mt, Qe, Je, et, tt, tn, ft, yt, profileSkins ];
+var SX_PROFILE_FIELDS = [ Ye, Ze, Xe, profileUuids, sampleProfileFlags, rt, pz, ot, st, lt, ct, dt, ut, nt, it, vpt, vht, at, gt, mt, Qe, Je, et, tt, tn, ft, yt, profileSkins, sxActualRatings ];
         // The object-valued subset of SX_PROFILE_FIELDS that the create
         // paths initialize to {} for a fresh profile: ratings, rating
         // sources, annotations, fantasy-only, already-tried, notes,
         // imported children, loader state, completion times.
-var SX_PROFILE_RECORD_LISTS = [ Ye, Ze, Qe, Je, et, tt, at, gt, mt ];
+var SX_PROFILE_RECORD_LISTS = [ Ye, Ze, Qe, Je, et, tt, at, gt, mt, sxActualRatings ];
         // SOLVER-METRICS REFACTOR (F2): the layout dials are SINGLE-
         // SOURCED. The shell's early script builds the live dials
         // (window.SX.SEXCAPADES_LAYOUT) from its baked defaults plus
@@ -26953,6 +27192,7 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                 sxSetMeterLine(activeWrap, id);
             };
 
+            if (sxActualPlacard(id, allWraps)) return;
             if (!give || !id) {
                 setOnlyWrap(null);
                 return;
@@ -42340,6 +42580,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             try {
                 if (await sxFlushExportProgress(job, 25, "Serializing profile", "Writing visible ratings and profile data to JSON…"), job !== vf) return;
                 const payload = sxSerializeExportPayload(e, allowedIds, includeInfo, "", blind);
+                if (!blind && t.includeActual === true) sxActualAttach(payload,e,{mode:"ordinary-profile",allowedIds,passesVeil:id=>sxTopicPassesVeil(id,e)});
                 const blob = new Blob([ JSON.stringify(payload, null, 2) + "\n" ], {
                     type: "application/json;charset=utf-8"
                 });
@@ -44804,6 +45045,8 @@ var SX_EXPORT_FORMATS = {
             }
         };
         function sxSyncExportFormatUi() {
+            const actualRow=document.getElementById("actualExportRow");
+            if(actualRow)actualRow.hidden=!(kf && exportFormatSelect?.value==="hypermap" && !$f && Object.keys(sxActualRatings[kf]||{}).some(id=>xf.has(id) && sxTopicPassesVeil(id,kf)));
             const key = exportFormatSelect && SX_EXPORT_FORMATS[exportFormatSelect.value] ? exportFormatSelect.value : "hypermap", meta = SX_EXPORT_FORMATS[key];
             exportFormatDesc && (exportFormatDesc.textContent = meta.description),
             runProfileExportBtn && (runProfileExportBtn.textContent = meta.buttonLabel),
@@ -44877,7 +45120,8 @@ var exportDisclosureSummary = e.byId("exportDisclosureSummary"), exportDisclosur
             const t = (dt[e] || []).length;
             exportPhotoSelection = new Set(Array.from({ length: t }, (e, t) => t));
             const veilOn = "function" == typeof sxIsVeilEnabled && sxIsVeilEnabled(e);
-            $m.textContent = `Exports what's currently visible on your map. Every format limits embedded profile data to those same visible topics${veilOn ? " and strips all Veiled topics" : ""}${t ? ` and can include ${t} attached ${1 === t ? "photo" : "photos"} when profile info is included` : ""}.`,
+            $m.textContent = `Exports what's currently visible on your map. Every format limits embedded profile data to those same visible topics${veilOn ? " and strips all Veiled topics" : ""}${t ? ` and can include ${t} attached ${1 === t ? "photo" : "photos"} when profile info is included` : ""}.`;
+            const actualToggle=document.getElementById("includeActualExperience"); if(actualToggle)actualToggle.checked=true;
             sxRenderExportDisclosure(e, xf);
             const isCompExport = Boolean((ft[e] && "group" === ft[e].kind) || ("function" == typeof sxComparisonActive && sxComparisonActive()));
             exportComparisonConsentNote && (exportComparisonConsentNote.hidden = !isCompExport);
@@ -44885,8 +45129,10 @@ var exportDisclosureSummary = e.byId("exportDisclosureSummary"), exportDisclosur
         }
         function sxRunSelectedProfileExport(a) {
             const n = kf, i = new Set(xf), r = Boolean(Sf), o = Boolean($f), s = (km.querySelector("input[name=exportBackground]:checked") || {}).value || "black", l = "a4" === (e.byId("syncCardPaperSize") || {}).value ? "a4" : "letter", c = selectedExportPhotos();
+            const includeActual=document.getElementById("includeActualExperience")?.checked===true;
             sxCloseExportChooser(), n && sxProfileRatings[n] && (r && (nt[n] = String(Mm.value || "").trim().slice(0, 975)),
             "hypermap" === a ? sxExportProfileHypermap(n, {
+                includeActual,
                 includeProfileInfo: r,
                 blind: o,
                 allowedIds: i
@@ -44925,7 +45171,7 @@ var exportDisclosureSummary = e.byId("exportDisclosureSummary"), exportDisclosur
         }), km.addEventListener("cancel", e => {
             e.preventDefault(), sxCloseExportChooser();
         }), Em.addEventListener("change", sxSyncProfileInfoToggle), Cm.addEventListener("change", () => {
-            $f = Boolean(Cm.checked);
+            $f = Boolean(Cm.checked); sxSyncExportFormatUi();
         }), Mm.addEventListener("input", sxRefreshExportAboutCount),
         exportFormatSelect && exportFormatSelect.addEventListener("change", sxSyncExportFormatUi),
         runProfileExportBtn && runProfileExportBtn.addEventListener("click", () => {
@@ -48134,6 +48380,7 @@ var jw = e.byId("outlinePayoffDialog");
             // private notes + their flags survive a reload; every share
             // path uses the default (shared notes only).
             const t = sxSerializeProfileOut(e, sxCollectExportTopicIds(e), "", includePrivate);
+            if (includePrivate) sxActualAttach(t, e, {mode:"local-backup"});
             return gt[e] && Object.keys(gt[e]).length && (t.loaderState = gt[e]), t;
         }
         function sxIsProfilePayload(e) {
