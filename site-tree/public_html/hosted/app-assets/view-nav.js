@@ -550,6 +550,9 @@ window.SX.sxInit(function () {
   }
   function choose(it) {
     if (!it || !itemEnabled(it)) return;
+    // Mo6 (usability Wave 1A): dismiss any hover tooltip anchored to the
+    // menu item so it cannot stay stuck over the destination heading.
+    if (window.SX && typeof window.SX.SX_TIP_HIDE === "function") window.SX.SX_TIP_HIDE();
     var btn = menuBtn;
     var v = it.getAttribute("data-view-target");
     if (v === "map") goMap();

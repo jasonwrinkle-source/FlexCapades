@@ -817,6 +817,7 @@ var __sxActionSelectors = {
             centerHit: ".center-hit",
             outlineDescTrigger: ".outline-description-trigger",
             addProfile: "[data-add-profile]",
+            profileCompareBtn: "#profileCompareBtn",
             genderValue: "[data-gender-value]",
             sexualityValue: "[data-sexuality-value]",
             roleValue: "[data-role-value]",
@@ -4254,6 +4255,7 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             get sxVeilFor() { return sxVeilFor; }, set sxVeilFor(v) { sxVeilFor = v; },
             get sxHeatZone() { return sxHeatZone; }, set sxHeatZone(v) { sxHeatZone = v; },
             get sxTabsReg() { return sxTabsReg; }, set sxTabsReg(v) { sxTabsReg = v; },
+            get sxCollisionAwareCastText() { return sxCollisionAwareCastText; }, set sxCollisionAwareCastText(v) { sxCollisionAwareCastText = v; },
             get sxRatedNodeSet() { return sxRatedNodeSet; }, set sxRatedNodeSet(v) { sxRatedNodeSet = v; },
             get sxChecksumCrc32() { return sxChecksumCrc32; }, set sxChecksumCrc32(v) { sxChecksumCrc32 = v; },
             get sxPngChunkCrc() { return sxPngChunkCrc; }, set sxPngChunkCrc(v) { sxPngChunkCrc = v; },
@@ -19927,6 +19929,14 @@ var SX_POLE_LABEL_OFFSET = 13;
             slider.min = String(-lim);
             slider.max = String(lim);
             slider.value = String(Math.round(Number(value) || 0));
+            // W1B-3 (usability Wave 1B, fix 2026-12-09): keep the ARIA
+            // value attributes in sync with the value. Native range
+            // inputs do not expose aria-valuenow via getAttribute
+            // unless it is set explicitly, and the gate requires
+            // valuenow/min/max on every placard range input.
+            slider.setAttribute("aria-valuemin", String(-lim));
+            slider.setAttribute("aria-valuemax", String(lim));
+            slider.setAttribute("aria-valuenow", String(Math.round(Number(value) || 0)));
         }
         // Brightness ramps with |intensity| up to full at ±100. Zero is
         // the dim don't-care floor. Negative uses each channel's complement.
@@ -23325,6 +23335,8 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             var track = root.querySelector(".xs-track");
             var fill = root.querySelector(".xs-fill");
             var puck = root.querySelector(".xs-puck");
+            puck.setAttribute("aria-valuemin", "-100");
+            puck.setAttribute("aria-valuemax", "100");
             var arm = root.querySelector(".xs-arm");
             var bubble = root.querySelector(".xs-bubble");
             var vals = root.querySelector(".xs-vals");
@@ -23403,6 +23415,13 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     arm.style.left = parkX + "px";
                     bubble.style.left = parkX + "px";
                     bubble.style.top = (stageH / 2) + "px";
+                    // W1B-3 (usability Wave 1B, fix 2026-12-09): keep
+                    // aria-valuenow present even when unrated. The puck
+                    // rests at the centre (0) and aria-valuetext carries
+                    // the "Unrated" state, so a screen reader announces
+                    // the state, not a missing value; the gate requires
+                    // valuenow/min/max on every .xs-puck.
+                    puck.setAttribute("aria-valuenow", "0");
                     puck.setAttribute("aria-valuetext", "Unrated. Drag along the line to rate.");
                     vals.textContent = "Unrated";
                     return;
@@ -23416,6 +23435,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 var leanText = scaleIsPoles
                     ? (lean < 0 ? (Math.abs(Math.round(lean)) + " toward " + leftLabel) : lean > 0 ? (Math.round(lean) + " toward " + rightLabel) : ("Balanced between " + leftLabel + " and " + rightLabel))
                     : ("Leaning " + Math.round(lean) + " of 100");
+                puck.setAttribute("aria-valuenow", String(Math.round(lean)));
                 puck.setAttribute("aria-valuetext", leanText + ", appetite " + (app > 0 ? "+" : "") + Math.round(app));
                 var puckX = inset + (pct / 100) * Math.max(40, stageW - inset * 2);
                 arm.style.left = puckX + "px";
@@ -26749,7 +26769,7 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             return n?.topics || [];
         }
         function popularitySourceStats(e, t) {
-            const n = "Category" === e.kind ? h.find(t => t.name === e.branch)?.topics || [] : "Subcategory" === e.kind ? sxSubcategoryTopics(e) : [ e.label ], i = "Category" === e.kind || "Subcategory" === e.kind, a = Math.max(1, n.length), r = [], o = n.map(sxPeakPopularity).filter(Number.isFinite), s = o.map(E), l = o.length ? o.reduce((e, t) => e + t, 0) / o.length : null, c = sxPopulationStdev(o);
+            const n = "Category" === e.kind ? h.find(t => t.name === e.branch)?.topics || [] : "Subcategory" === e.kind ? sxSubcategoryTopics(e) : [ e.label ], i = "Category" === e.kind || "Subcategory" === e.kind, a = Math.max(1, n.length), r = [], o = (sxFetlifeAllowed() ? n.map(sxPeakPopularity) : []).filter(Number.isFinite), s = o.map(E), l = o.length ? o.reduce((e, t) => e + t, 0) / o.length : null, c = sxPopulationStdev(o);
             /* Skin popularity (vanilla): a Polis topic carrying a scored
                popularity object contributes Gallup and/or Pew rows,
                weighted by sample size (Gallup 0.235, Pew 0.765) — the
@@ -26775,14 +26795,14 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             }
                 r.push({
                     name: "FetLife",
-                    value: Number.isFinite(l) ? i ? `${Math.round(l).toLocaleString()} average kinksters across ${o.length} kinks` : `${Math.round(l).toLocaleString()} kinksters` : "No matched count",
-                    uncertainty: null === c ? "Single matched-topic count; spread unavailable" : `Average ±2σ: ${Math.round(l).toLocaleString()} ± ${Math.round(2 * c).toLocaleString()} kinksters across matched kinks`,
+                    value: Number.isFinite(l) ? i ? `${Math.round(l).toLocaleString()} average kinksters across ${o.length} ${sxKinkNoun(o.length)}` : `${Math.round(l).toLocaleString()} kinksters` : "No matched count",
+                    uncertainty: null === c ? "Single matched-topic count; spread unavailable" : `Average ±2σ: ${Math.round(l).toLocaleString()} ± ${Math.round(2 * c).toLocaleString()} kinksters across matched ${sxKinkNoun(o.length)}`,
                     weight: s.reduce((e, t) => e + t, 0) / a
                 }), [ "joyal", "lehmiller" ].forEach(e => {
                     const t = n.map(t => sxStudySourceRow(t, e)).filter(Boolean), o = t.map(e => Number(e.pct)), s = S[e], l = o.length ? o.reduce((e, t) => e + t, 0) / o.length : null, c = sxPopulationStdev(o), d = "joyal" === e ? "Joyal et al. 2015 (n=1,516)" : "Lehmiller 2018 (n=4,175)";
                     r.push({
                         name: d,
-                        value: Number.isFinite(l) ? i ? `${l.toFixed(1)}% average across ${o.length} kinks` : `${l.toFixed(1)}% prevalence` : "No matched estimate",
+                        value: Number.isFinite(l) ? i ? `${l.toFixed(1)}% average across ${o.length} ${sxKinkNoun(o.length)}` : `${l.toFixed(1)}% prevalence` : "No matched estimate",
                         uncertainty: null !== c ? `Average ±2σ: ${l.toFixed(1)}% ± ${(2 * c).toFixed(1)} percentage points across matched kinks` : "Single matched-topic estimate; spread unavailable",
                         weight: t.length ? t.length * $(s) / a : 0
                     });
@@ -26791,7 +26811,7 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                 r.push({
                     name: "Community ratings",
                     value: `${Math.round(p).toLocaleString()} submitted${Number.isFinite(f) ? `; ${f.toFixed(1)} average` : ""}`,
-                    uncertainty: null !== m ? `Average ±2σ: ${f.toFixed(1)} ± ${(2 * m).toFixed(1)} rating points across matched kinks` : g.length ? "Single matched-topic average; spread unavailable" : "Submission count only; average and spread unavailable",
+                    uncertainty: null !== m ? `Average ±2σ: ${f.toFixed(1)} ± ${(2 * m).toFixed(1)} rating points across matched ${sxKinkNoun(g.length)}` : g.length ? "Single matched-topic average; spread unavailable" : "Submission count only; average and spread unavailable",
                     weight: $(p)
                 });
                 const available = r.filter(e => Number.isFinite(e.weight) && e.weight > 0 && !/^No matched|^0 submitted/.test(e.value));
@@ -26819,6 +26839,12 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                 });
             return available;
         }
+        // Mo5 (usability Wave 1A): FetLife kinkster counts are Sexcapades
+        // domain data — never render them on Quest or stance skins.
+        function sxFetlifeAllowed() {
+            return "sexcapades" === (window.SX && window.SX.SX_ACTIVE_SKIN);
+        }
+        function sxKinkNoun(n) { return 1 === n ? "kink" : "kinks"; }
         function sxFillPopularitySources(e, t) {
             const i = popularitySourceStats(e, t);
             n(Or, i.map(e => `<li><b>${sxEscapeHtmlText(e.name)}</b><span>${sxEscapeHtmlText(e.value)}</span><small>${sxEscapeHtmlText(e.uncertainty)}</small></li>`).join(""));
@@ -27558,6 +27584,38 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                 }
             }
             sxSyncLinearIntensities(id, rec, shape);
+            // W1B-3 (usability Wave 1B, fix 2026-12-09): keep the ARIA
+            // value attributes in sync on every placard range input.
+            // Native range inputs do not expose aria-valuenow via
+            // getAttribute unless it is set explicitly, and the gate
+            // requires valuenow/min/max on every placard slider.
+            sxSyncPlacardRangeAria();
+        }
+        function sxSyncPlacardRangeAria() {
+            const menu = e.byId("markMenu");
+            if (!menu) return;
+            menu.querySelectorAll('input[type="range"]').forEach(function (input) {
+                const v = Math.round(Number(input.value) || 0);
+                input.setAttribute("aria-valuemin", input.min || "-100");
+                input.setAttribute("aria-valuemax", input.max || "100");
+                input.setAttribute("aria-valuenow", String(v));
+            });
+        }
+        // Live drags: a delegated input listener keeps aria-valuenow
+        // current while the user drags a placard range input. Registered
+        // once (guarded) — programmatic sets are covered by the sync
+        // above, which runs on every placard sync.
+        if (typeof window !== "undefined" && !window.__sxPlacardRangeAriaWired) {
+            window.__sxPlacardRangeAriaWired = true;
+            document.addEventListener("input", function (ev) {
+                const t = ev && ev.target;
+                if (!t || t.tagName !== "INPUT" || t.type !== "range") return;
+                const menu = t.closest && t.closest("#markMenu");
+                if (!menu) return;
+                t.setAttribute("aria-valuenow", String(Math.round(Number(t.value) || 0)));
+                if (t.min) t.setAttribute("aria-valuemin", t.min);
+                if (t.max) t.setAttribute("aria-valuemax", t.max);
+            });
         }
         /* Cross slider on the placard (2026-11-24): the pair-topic
            control is two lines with one puck per flank, not the old
@@ -27898,7 +27956,7 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                 const n = "Subcategory" === e.kind, i = n ? sxHubIcon(e.label, e.branch) : sxTopicIcon(e.label, e.branch);
                 return `<span>${t}${sxEscapeHtmlText(e.label)}</span><svg class="mark-title-icon topic-icon${n ? " subcategory-icon" : sxTitleDisc ? "" : "noCode" === i.hankyKey ? " no-hanky-code-icon" : ""}" viewBox="0 0 48 48" aria-hidden="true" style="--icon-family:${sxTitleDisc ? sxTitleDisc.ring : i.color};color:${sxTitleDisc ? sxTitleDisc.ring : i.color}"><circle class="icon-ring-outline icon-ring-outline-outer" cx="24" cy="24" r="23.5"/>${sxTitleDisc ? sxTitleDiscSvg(sxTitleDisc) : '<circle class="icon-disc" cx="24" cy="24" r="22"/>'}<circle class="icon-ring-outline icon-ring-outline-inner" cx="24" cy="24" r="20.5"/><svg viewBox="${i.viewBox || "0 0 24 24"}" width="29.76" height="29.76" x="9.12" y="9.12" overflow="visible">${i.glyph}${i.accent}</svg></svg><sup class="mark-menu-title-note">(${sxEscapeHtmlText(sxLabelFromKey(i.key))})</sup>`;
             }(r)), Tr.textContent = sxPlacardAboutText(r);
-            const l = sxChildPrevalenceStats(r), c = l ? null : sxTopPrevalenceRow(r.label), d = l ? null : sxPeakPopularity(r.label);
+            const l = sxChildPrevalenceStats(r), c = l ? null : sxTopPrevalenceRow(r.label), d = l ? null : ("sexcapades" === (window.SX && window.SX.SX_ACTIVE_SKIN)) ? sxPeakPopularity(r.label) : null;
             if (Fr.hidden = !l && !c && !Number.isFinite(d), l) {
                 const e = "category" === l.kind ? "Topics in this category" : "Child topics";
                 Nr.textContent = `${e} range from ${sxNumberAsText(l.min)}% to ${sxNumberAsText(l.max)}% common; average ${sxNumberAsText(l.average)}% across ${l.count} with study data.`, 
@@ -27953,19 +28011,37 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                         if (!byNet[k]) { byNet[k] = []; order.push(k); }
                         byNet[k].push(c);
                     });
+                    // W1A-4 (Jason's ruling, 2026-12-09): FetLife presence
+                    // is Sex-only. On a vanilla (non-Sex) skin, drop any
+                    // FetLife network from the community triggers even if
+                    // the skin's data ever lists one, so no "Discuss on
+                    // FetLife" link can render off the Sex skin.
+                    const gatedOrder = isVanilla ? order.filter(k => "fetlife" !== k) : order;
                     const displayName = { reddit: "Reddit", stackexchange: "Stack Exchange", discord: "Discord", fetlife: "FetLife" };
                     const triggers = [ jr, qr, Hr ];
                     triggers.forEach(a => { a.hidden = !0; });
-                    order.slice(0, 3).forEach((k, idx) => {
+                    gatedOrder.slice(0, 3).forEach((k, idx) => {
                         const a = triggers[idx];
                         a.style.removeProperty("display"), a.hidden = !1, a.dataset.network = k,
                         a.dataset.topic = e, a.dataset.skinTopicId = r.id,
                         a.textContent = "guide" === k ? "Read the guide" : "Discuss on " + (displayName[k] || k),
                         a.setAttribute("aria-expanded", "false"), t = !0;
                     });
+                    // Clear any stale FetLife text on the unused trigger
+                    // slots (e.g. left over from a Sex placard before a
+                    // skin switch), so the DOM carries no FetLife link
+                    // on a non-Sex skin.
+                    if (isVanilla) triggers.forEach(a => { if (a.hidden) a.textContent = ""; });
                     Wr.hidden = !0, Wr.textContent = "";
                 } else if (isVanilla) {
                     [ jr, qr, Hr ].forEach(a => { a.hidden = !0; });
+                    // W1A-4 (Jason's ruling, 2026-12-09): FetLife presence
+                    // is Sex-only. Clear the FetLife trigger's text when
+                    // hiding it on a vanilla skin — the trigger element
+                    // is reused across skins, and its "Discuss on
+                    // FetLife" text from a Sex placard would otherwise
+                    // linger in the DOM after a skin switch.
+                    jr.textContent = "";
                     Wr.hidden = !0, Wr.textContent = "";
                 } else {
                     [ {
@@ -28056,6 +28132,16 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             })();
             Pr.hidden = !1;
             sxSyncMarkRatings(e);
+            // W1A-4 (Jason's ruling, 2026-12-09): FetLife presence is
+            // Sex-only. This runs last on every placard open, after the
+            // community triggers above, so no "Discuss on FetLife" link
+            // or FetLife fallback text can survive onto a non-Sex skin
+            // — even if the skin's data or a stale static default left
+            // one behind. On Sexcapades this is a no-op.
+            if (typeof window !== "undefined" && window.SX && window.SX.SX_SKIN_PREFIX && "sex" !== window.SX.SX_SKIN_PREFIX) {
+                if (typeof jr !== "undefined" && jr) { jr.hidden = !0; jr.textContent = ""; }
+                if (typeof Wr !== "undefined" && Wr) { Wr.hidden = !0; Wr.textContent = ""; }
+            }
             if (innerWidth <= 620) Pr.style.removeProperty("left"), Pr.style.removeProperty("top"); else {
                 const e = Pr.getBoundingClientRect(), n = 12;
                 Pr.style.left = Math.max(8, Math.min(innerWidth - e.width - 8, t - e.width / 2)) + "px", 
@@ -30386,6 +30472,35 @@ var __sxParkedSectionNames = {
                         });
                         banner.append(nextBtn);
                     }
+                    if (phase.key === "first") {
+                        // W1B-2 (usability Wave 1B): wire the First
+                        // Ladder's promised payoff — archetype projection
+                        // and one-tap compare, not just Phase 2.
+                        const archBtn = document.createElement("button");
+                        archBtn.type = "button";
+                        archBtn.className = "action-btn outline-phase-next-btn";
+                        archBtn.textContent = "See my Archetype";
+                        archBtn.addEventListener("click", ev => {
+                            ev.preventDefault();
+                            ev.stopPropagation();
+                            sxOpenProfileDetails(sxActiveProfileId(), { mode: "about" });
+                            setTimeout(() => {
+                                document.getElementById("profileArchetypeBtn")?.click();
+                                document.getElementById("profileArchetypeSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                            }, 120);
+                        });
+                        banner.append(archBtn);
+                        const cmpBtn = document.createElement("button");
+                        cmpBtn.type = "button";
+                        cmpBtn.className = "action-btn outline-phase-next-btn";
+                        cmpBtn.textContent = "Compare with a Sample / Partner";
+                        cmpBtn.addEventListener("click", ev => {
+                            ev.preventDefault();
+                            ev.stopPropagation();
+                            if (window.SX && typeof window.SX.sxStartCompare === "function") window.SX.sxStartCompare();
+                        });
+                        banner.append(cmpBtn);
+                    }
                     rowsWrap.append(banner);
                 }
 
@@ -32016,7 +32131,26 @@ var ml = null, fl = null, yl = !1, bl = null, vl = 0;
                 sxCancelTabHold(), n || (vl = Date.now(), sxSuppressTabClick(), sxToggleCompareProfile(t.dataset.view));
             });
             let sxLastTabTapTime = 0, sxLastTabTapId = null;
+            // W1B-2 (usability Wave 1B): one-tap Compare — put the active
+            // profile into the comparison selection and guide the user
+            // to add a sample/partner, instead of hiding compare behind
+            // long-press / Ctrl+click alone.
+            function sxStartCompare() {
+                const pid = sxActiveProfileId();
+                if (!pid || !vt[pid]) return;
+                const others = Object.keys(vt).filter(id => id !== pid);
+                if (!others.length) {
+                    const i = tl.querySelector("[data-add-profile]");
+                    i && sxToggleAddProfileMenu(i);
+                    sxShowStatusToast("Add a sample or import a partner profile, then tap Compare.");
+                    return;
+                }
+                sxSel(null, "clear"), sxToggleCompareProfile(pid);
+                sxShowStatusToast("Comparing: hold another profile tab — or Ctrl+click — to add them.");
+            }
+            window.SX.sxStartCompare = sxStartCompare;
             tl.addEventListener("click", t => {
+                if (__sxClosestAction(t.target, "profileCompareBtn")) return void sxStartCompare();
                 const n = __sxClosestAction(t.target, "profileVeil");
                 if (n) {
                     const e = n.dataset.profileVeil;
@@ -32571,6 +32705,13 @@ var _previewAddedBranches = new Set, _previewAddedParents = new Set;
             window.SX.SX_WHEN_SKIN_READY(rebuildTopicPickerData);
         }
         window.sxRebuildTopicPicker = rebuildTopicPickerData;
+        // Mo2 (usability Wave 1A): SX_WHEN_SKIN_READY callbacks are
+        // one-shot, so the picker went stale after an in-place skin
+        // switch. Rebuild picker data + button on every skin-ready.
+        document.addEventListener("sx-skin-ready", function () {
+            rebuildTopicPickerData();
+            if (typeof sxRefreshPickerButton === "function") sxRefreshPickerButton();
+        });
 var ec = sxCreateTopicPicker({
             root: __sxClosestAction(Bl, "searchLabel"),
             trigger: Bl,
@@ -32697,7 +32838,7 @@ var tc = sxCreateTopicPicker({
         });
         function sxRefreshPickerButton() {
             const e = Xl.get(ql.value);
-            if (n(Hl, e ? sxPracticeIconMarkup(e.icon, e.isBranch) + `<span class="topic-picker-label">${sxEscapeHtmlText(e.label)}</span>` : '<span class="topic-picker-label">Choose a topic…</span>'), 
+            if (n(Hl, e ? sxPracticeIconMarkup(e.icon, e.isBranch) + `<span class="topic-picker-label">${sxEscapeHtmlText(e.displayLabel || e.label)}</span>` : '<span class="topic-picker-label">Choose a topic…</span>'), 
             !Wl.hidden) {
                 tc.reveal(ql.value);
                 const e = tc.getItems().findIndex(e => e.value === ql.value);
@@ -39191,7 +39332,7 @@ var sxBuzzFired = new Set;
             if (!sxMatchIconsVisible()) return "";
             return [ "circledot", "bowtie", "circleminus" ].map(kind => {
                 const m = sxMatchKindMeta(kind), term = m.term ? ` data-sx-term="${m.term}"` : "";
-                return `<button type="button" class="profile-match-btn" data-sx-match-open="${kind}" aria-label="Open ${m.label} for the selected profiles" title="${m.label}"${term}>${m.glyph}</button>`;
+                return `<button type="button" class="profile-match-btn" data-sx-match-open="${kind}" aria-label="Open ${m.label} for the selected profiles" title="${m.label}"${term}><span aria-hidden="true">${m.glyph}</span> ${m.label}</button>`;
             }).join("");
         }
         function sxMatchTabsHtml() {
@@ -40064,6 +40205,20 @@ var sxExpandHold = null;
             const discBtn = e.byId("scribeBriefDisconnectBtn");
             if (discBtn) discBtn.hidden = true;
         }
+        // M2 (usability Wave 1A): join cast names with " + ", expanding any
+        // first-word name that collides within the cast to the full name.
+        function sxCollisionAwareCastText(ids) {
+            var short = ids.map(e => sxCastNameText(e));
+            var counts = {};
+            short.forEach(n => { counts[n] = (counts[n] || 0) + 1; });
+            return ids.map((e, i) => {
+                if (counts[short[i]] < 2) return short[i];
+                var full = String(wt[e] || "").trim();
+                if (/^profile\s*1$/i.test(full)) full = "Jason";
+                return full || short[i];
+            }).join(" + ");
+        }
+
         function sxOpenScribeChoice(t, handoff = null) {
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
@@ -40091,7 +40246,7 @@ var sxExpandHold = null;
                 if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = "No profiles selected";
             } else {
                 scribeCastIds = t.slice(), scribeLeadId = i;
-                const castText = valid.map(e => sxCastNameText(e)).join(" + ");
+                const castText = sxCollisionAwareCastText(valid);
                 if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castText;
                 if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castText;
             }
@@ -40785,7 +40940,7 @@ var sxExpandHold = null;
                     sxCloseModalDialog(Bc);
                     return sxOpenModalDialog(jc), void requestAnimationFrame(() => jc.querySelector("[data-copy-novelai]")?.focus());
                 }
-                const castNamesText = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]).map(e => sxCastNameText(e)).join(" + ");
+                const castNamesText = sxCollisionAwareCastText((scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]));
                 if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castNamesText;
                 if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castNamesText;
                 const genBtn = e.byId("generateScribePrompt");
@@ -42582,7 +42737,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     // (po / co / B / uo / popularitySourceStats) the dialog uses.
                     const node = sxNodeRegistry[e.getAttribute("data-layout-key")], about = [];
                     if (node) try {
-                        const l = sxChildPrevalenceStats(node), c = l ? null : sxTopPrevalenceRow(node.label), d = l ? null : sxPeakPopularity(node.label);
+                        const l = sxChildPrevalenceStats(node), c = l ? null : sxTopPrevalenceRow(node.label), d = l ? null : ("sexcapades" === (window.SX && window.SX.SX_ACTIVE_SKIN)) ? sxPeakPopularity(node.label) : null;
                         if (l) {
                             about.push(`${"category" === l.kind ? "Topics in this category" : "Child topics"} range from ${sxNumberAsText(l.min)}% to ${sxNumberAsText(l.max)}% common; average ${sxNumberAsText(l.average)}% across ${l.count} with study data.`);
                             about.push(`Simple average of available child-topic prevalence estimates${l.missing ? `; ${l.missing} without study data skipped` : ""}.`);
@@ -48901,7 +49056,7 @@ var sxTabLabelSeen = {};
                 if (Xw && Xw.id === e) return sxDupTabLabel(e, wt[e]), sxRenameInputMarkup(0, wt[e], `Rename ${wt[e]}`);
                 const t = i.includes(e), n = sxProfileColor(e), o = sxDupTabLabel(e, wt[e]), s = Mt === e, l = Boolean(ft[e]), c = sxClampVeilLevel(vpt[e]), d = Boolean(vht[e]), u = sxInterestColor(2 * (c - 50)), h = yt[e] ? '<sup class="profile-tab-dirty" aria-hidden="true">*</sup>' : "", g = `<button type="button" class="profile-tab-veil${d ? " is-enabled" : ""}" data-profile-veil="${sxEscapeHtmlText(e)}" aria-controls="veilPopover" aria-expanded="false" aria-pressed="${d}" aria-label="${sxEscapeHtmlText(wt[e])} Veil ${d ? "on" : "off"}, level ${c}. Open Veil settings." title="Veil ${d ? "on" : "off"} · ${c}" style="--veil-color:${u}"><svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path class="veil-icon-cloth" d="M12 2.4C9.1 2.4 6.7 2.9 4.9 3.8C5.4 7 5.2 10.2 3.5 13.6C5.4 12.6 7.2 12.3 9 13.4C10 12.6 11 12 12 11.7C13 12 14 12.6 15 13.4C16.8 12.3 18.6 12.6 20.5 13.6C18.8 10.2 18.6 7 19.1 3.8C17.3 2.9 14.9 2.4 12 2.4Z"/><path class="veil-icon-fold" d="M8.2 3.9C8.5 6.8 8.4 9.7 7.5 12.6M15.8 3.9C15.5 6.8 15.6 9.7 16.5 12.6M12 4.2V11.4"/></svg></button>`, heatBtn = `<button type="button" class="profile-tab-heat" data-profile-heat="${sxEscapeHtmlText(e)}" data-sx-term="heatMax,heatMin" aria-controls="heatPopover" aria-expanded="false" aria-label="${sxEscapeHtmlText(wt[e])} ${l ? "Group Heat" : "Heat"} ${sxEscapeHtmlText(sxHeatZone(sxHeatDisplayFor(e)))}. Open Heat settings." title="${l ? "Group Heat" : "Heat"} · ${sxEscapeHtmlText(sxHeatZone(sxHeatDisplayFor(e)))}"><svg class="sx-heat-flame" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M8 14c-4-2-4-6-1-9 0 3 2 2 2-3 4 4 5 8-1 12Zm0 0c-2-1-2-3 0-5 2 2 2 4 0 5"/></svg><span class="sx-heat-zone">${sxEscapeHtmlText(sxHeatZone(sxHeatDisplayFor(e)))}</span><svg class="sx-heat-flame" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M8 14c-4-2-4-6-1-9 0 3 2 2 2-3 4 4 5 8-1 12Zm0 0c-2-1-2-3 0-5 2 2 2 4 0 5"/></svg></button>`, loadBtn = `<button type="button" class="profile-tab-load" data-profile-load="${sxEscapeHtmlText(e)}" aria-haspopup="menu" aria-expanded="false" aria-label="Load or import data for ${sxEscapeHtmlText(wt[e])}" title="Load or import data for ${sxEscapeHtmlText(wt[e])}" data-ui-tooltip="Take a test or import profile data." data-tooltip-tap-first><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v10"/><path d="m7 9 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>`;
                 return `<span class="profile-tab" style="--profile-color:${n}"><button type="button" class="profile-tab-save" data-save-profile="${sxEscapeHtmlText(e)}" aria-label="Export ${sxEscapeHtmlText(wt[e])}" data-ui-tooltip="Export this profile map." data-tooltip-tap-first><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5 10 4h4l1.5 2.5H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h3.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></button>${g}${heatBtn}${loadBtn}<button type="button" role="tab" data-view="${sxEscapeHtmlText(e)}" class="profile-tab-button has-profile-color ${s ? "is-active " : ""}${t ? "is-selected is-multiselected " : ""}${d ? "has-veil" : ""}" style="--profile-color:${n};--veil-color:${u}" aria-selected="${s}" aria-pressed="${s}" data-ui-tooltip="Switch to this profile. Ctrl+click (Cmd+click on Mac) adds it to the group comparison." data-tooltip-name="${sxEscapeHtmlText(o)}" aria-label="${sxEscapeHtmlText(o)} profile, ${sxEscapeHtmlText(sxIdentityPlacardText(e))}${yt[e] ? ", unsaved changes" : ""}${t ? ", selected for grouping" : ""}${d ? `, Veil on at ${c}` : ""}"><span data-profile-label data-full-label="${sxEscapeHtmlText(o)}">${sxEscapeHtmlText(o)}</span>${h}</button><button type="button" class="profile-tab-close" data-close-profile="${sxEscapeHtmlText(e)}" aria-label="Close ${sxEscapeHtmlText(wt[e])} profile">×</button></span>`;
-            }), u = Xw && null === Xw.id ? sxRenameInputMarkup(0, "", "Name new profile") : "", p = `<span class="profile-add-stack"><button type="button" class="profile-add" data-add-profile aria-label="Add or import a profile" aria-haspopup="menu" aria-expanded="false" title="Add or import a profile">+</button>${sxMatchIconsHtml()}</span>`, h = d.pop() || "", g = e.byId("profileTabs"); const sxMtHtml = sxMatchTabsHtml();
+            }), u = Xw && null === Xw.id ? sxRenameInputMarkup(0, "", "Name new profile") : "", p = `<span class="profile-add-stack"><button type="button" class="profile-add" data-add-profile aria-label="Add or import a profile" aria-haspopup="menu" aria-expanded="false" title="Add or import a profile">+</button><button type="button" class="profile-compare-btn" id="profileCompareBtn" title="Compare this profile with a sample or partner profile">Compare</button>${sxMatchIconsHtml()}</span>`, h = d.pop() || "", g = e.byId("profileTabs"); const sxMtHtml = sxMatchTabsHtml();
             g.classList.remove("is-empty"), e.one(".toolbar").classList.toggle("has-no-profiles", !t.length);
             const m = e.byId("firstVisitCta"), fvcDismissed = new URLSearchParams(location.search).get("hide-start-cta") === "1", fvcRestore = e.byId("showFirstVisitCta");
             m && (m.hidden = Boolean(t.length) || fvcDismissed), fvcRestore && (fvcRestore.hidden = Boolean(t.length) || !fvcDismissed), t.length ? n(g, d.join("") + (h ? `<span class="profile-tab-tail">${h}${p}</span>` : u + p) + (h ? u : "") + sxMtHtml) : n(g, u + p + sxMtHtml), 
@@ -51723,8 +51878,10 @@ window.SX.sxInit(function () {
 
   function writeRememberFlag(on) {
     try {
+      // "0" records an explicit opt-out so a first-run default (below)
+      // never overrides a user who deliberately turned remembering off.
       if (on) localStorage.setItem(rememberFlagKey, "1");
-      else localStorage.removeItem(rememberFlagKey);
+      else localStorage.setItem(rememberFlagKey, "0");
     } catch (error) {
       if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
     }
@@ -52183,7 +52340,17 @@ window.SX.sxInit(function () {
     });
     suppressRememberChange = true;
     control.checked = false;
-    if (readRememberFlag()) {
+    var storedRememberFlag = null;
+    try { storedRememberFlag = localStorage.getItem(rememberFlagKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
+    if (storedRememberFlag === null) {
+      // M1 (usability Wave 1A): first run on this device — remember by
+      // default so anonymous and sample-profile ratings survive a reload
+      // instead of vanishing silently. Storage stays local-only; the
+      // checkbox remains the opt-out and flushes stored profiles.
+      control.checked = true;
+      rememberEnabled = true;
+      writeRememberFlag(true);
+    } else if (readRememberFlag()) {
       control.checked = true;
       rememberEnabled = true;
     }
