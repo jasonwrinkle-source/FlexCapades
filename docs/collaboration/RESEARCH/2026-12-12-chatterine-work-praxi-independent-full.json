@@ -1,0 +1,1025 @@
+{
+  "skin": "praxicapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "b1c9060b114c60e7f0b19ecfe8796c241f0ccca679c9e644ae3bb273d5cb5e26",
+    "topics": 75
+  },
+  "reviewedTopicCount": 75,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xpr0001",
+      "topic": "Levins' Grand Model Trilemma",
+      "decision": "no-add",
+      "note": "The trade-offs between general claims, binding mechanisms and decisions that need actual numbers are already present.",
+      "baselineBlocks": {
+        "generality": 2,
+        "realism": 3,
+        "precision": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0002",
+      "topic": "Predictability",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish definable governing structure, a noise contribution and distributions as the observable goal.",
+      "baselineBlocks": {
+        "deterministic": 2,
+        "laws-with-noise": 2,
+        "stochastic": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0003",
+      "topic": "Models",
+      "decision": "no-add",
+      "note": "Existing poles distinguish persistent flows, interacting events and systems with both.",
+      "baselineBlocks": {
+        "continuous": 2,
+        "hybrid-models": 2,
+        "discrete": 3
+      },
+      "category": "The Art of Modeling",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0004",
+      "topic": "Modeling philosophy",
+      "decision": "no-add",
+      "note": "Conserved constraints, learned residuals and cases where a useful forecast outranks explanation are represented.",
+      "baselineBlocks": {
+        "deductive-first-principles": 2,
+        "physics-informed-hybrid": 3,
+        "inductive-data-driven-surrogates": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0005",
+      "topic": "Linearity",
+      "decision": "no-add",
+      "note": "Existing reasons cover tractable superposition, checking validity and dynamics invisible to a linear version.",
+      "baselineBlocks": {
+        "linear-approximations": 3,
+        "linearize-then-check": 3,
+        "nonlinear-reality": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0028",
+      "topic": "Breiman's Two Cultures: Generative Models vs. Algorithmic Prediction",
+      "decision": "no-add",
+      "note": "Interpretability, independent predictive checks and held-out accuracy are already differentiated.",
+      "baselineBlocks": {
+        "generative-stochastic-models": 2,
+        "hybrid-interpretable-predictive": 3,
+        "algorithmic-blackbox-prediction": 3
+      },
+      "category": "The Art of Modeling",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0029",
+      "topic": "Purpose of Modeling Compass",
+      "decision": "no-add",
+      "note": "Predicting observations, finding mechanisms, deriving useful decisions and evaluating the downside of scenarios are represented.",
+      "baselineBlocks": {
+        "out-of-sample-forecast": 2,
+        "mechanistic-insight-explanation": 2,
+        "optimal-decision-control": 3,
+        "stress-testing-scenarios": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0030",
+      "topic": "Asymptotics & Scaling Laws vs. Exact Numerical Precision",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish scale insight, numeric verification and regimes with no safe approximation.",
+      "baselineBlocks": {
+        "back-of-envelope-asymptotics": 3,
+        "asymptotics-validated-numerically": 2,
+        "exact-full-scale-numerical": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0031",
+      "topic": "Deterministic Chaos vs. Stochastic Modeling",
+      "decision": "no-add",
+      "note": "Existence of low-dimensional structure, joint dynamics and noise, and accounting for uncertainty are represented.",
+      "baselineBlocks": {
+        "low-dim-deterministic-attractors": 3,
+        "stochastic-perturbations-on-skeleton": 3,
+        "fundamentally-stochastic-processes": 3
+      },
+      "category": "The Art of Modeling",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0032",
+      "topic": "Mean-Field & Continuum Equations vs. Network & Agent Complexity",
+      "decision": "no-add",
+      "note": "The existing arguments distinguish interpretable large-scale limits, topology and heterogeneous adaptive behavior.",
+      "baselineBlocks": {
+        "analytic-mean-field-pdes": 3,
+        "degree-heterogeneous-network-theory": 3,
+        "detailed-heterogeneous-agents": 3
+      },
+      "category": "The Art of Modeling",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0033",
+      "topic": "Information Theory & MDL as Universal Organizing Principle",
+      "decision": "no-add",
+      "note": "Compression, explicit complexity cost and information as a common measure are already the core motives.",
+      "baselineBlocks": {
+        "mdl-entropy-north-star": 4
+      },
+      "category": "The Art of Modeling",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0034",
+      "topic": "Sparsity & Compressed Sensing Worldview",
+      "decision": "no-add",
+      "note": "Existing reasons express observational sparsity and low-rank structure supporting inference with limited measurements.",
+      "baselineBlocks": {
+        "underlying-low-dim-sparsity": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0035",
+      "topic": "High-Dimensional Signal Processing: Wavelets & Harmonic Dictionaries vs. Learned Representations",
+      "decision": "no-add",
+      "note": "Analytic guarantees, explicit symmetry and learned features from real inputs are represented.",
+      "baselineBlocks": {
+        "analytic-wavelets-scattering": 3,
+        "physics-structured-dictionaries": 3,
+        "end-to-end-deep-representations": 3
+      },
+      "category": "The Art of Modeling",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0006",
+      "topic": "The Computational Architecture Quartet",
+      "decision": "no-add",
+      "note": "Existing reasons link method choice to continuum physics, interacting particles, system topology and amortized solution operators.",
+      "baselineBlocks": {
+        "grid-mesh-pde-solvers": 3,
+        "particle-monte-carlo-methods": 3,
+        "discrete-networks-agent-simulators": 3,
+        "neural-operators-ai-surrogates": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0007",
+      "topic": "Solution method",
+      "decision": "no-add",
+      "note": "Existing reasons separate generality of explanatory structure, practical selection and numerical reach.",
+      "baselineBlocks": {
+        "analytic": 2,
+        "analytic-where-possible": 3,
+        "numerical": 2
+      },
+      "category": "Computation & Method",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0008",
+      "topic": "Approach",
+      "decision": "no-add",
+      "note": "Computational discovery, theoretical arbitration and the quantifiers addressed by proof are already covered.",
+      "baselineBlocks": {
+        "simulation": 2,
+        "each-arbitrates-the-other": 3,
+        "theory": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0009",
+      "topic": "Optimization",
+      "decision": "no-add",
+      "note": "Guarantees and known compromise under engineering cost are represented as separate preferences.",
+      "baselineBlocks": {
+        "exact": 3,
+        "heuristic-verified": 3,
+        "heuristic": 2
+      },
+      "category": "Computation & Method",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0036",
+      "topic": "Convex Guarantees vs. Non-Convex Empirical Power",
+      "decision": "no-add",
+      "note": "Existing blocks distinguish guarantees, bounds plus refinement and richer nonconvex hypotheses.",
+      "baselineBlocks": {
+        "formulate-convex-only": 3,
+        "convex-relaxations-local-refinement": 3,
+        "embrace-nonconvex-sgd": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0037",
+      "topic": "Solving Ill-Posed Inverse Problems",
+      "decision": "no-add",
+      "note": "Existing motives include controlled regularization, reporting uncertainty and rich data-learned prior information.",
+      "baselineBlocks": {
+        "variational-tikhonov-tv": 2,
+        "bayesian-inverse-posterior": 3,
+        "learned-plug-and-play-diffusion": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0038",
+      "topic": "Classical Optimal Control & MPC vs. Reinforcement Learning",
+      "decision": "no-add",
+      "note": "The control distinguishes model transparency, a certified fallback and policy improvement where a usable model is scarce.",
+      "baselineBlocks": {
+        "model-based-optimal-control": 2,
+        "learning-augmented-mpc": 3,
+        "model-free-deep-rl": 2
+      },
+      "category": "Computation & Method",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0039",
+      "topic": "Worst-Case Minimax Robustness vs. Average-Case Expected Utility",
+      "decision": "no-add",
+      "note": "Expected performance, plausible distributional shifts and unacceptable individual failures are already represented.",
+      "baselineBlocks": {
+        "optimize-average-expected": 3,
+        "distributionally-robust-dro": 3,
+        "strict-minimax-worst-case": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0040",
+      "topic": "Optimal Transport & Geometric Data Analysis",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish geometry of distributions and persistence of structure in point clouds.",
+      "baselineBlocks": {
+        "optimal-transport-wasserstein": 2,
+        "topological-data-analysis": 2
+      },
+      "category": "Computation & Method",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0041",
+      "topic": "Exact Discrete Optimization (MIP/Branch-and-Bound) vs. Metaheuristics",
+      "decision": "no-add",
+      "note": "Existing reasons cover bounds on solution quality, certified subproblems and useful answers at larger scale.",
+      "baselineBlocks": {
+        "exact-mip-optimality-gaps": 3,
+        "matheuristics-hybrid": 2,
+        "fast-metaheuristics": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0042",
+      "topic": "Queueing Theory & Stochastic Networks vs. Fluid & Diffusion Limits",
+      "decision": "no-add",
+      "note": "Exact distributions, tractable approached limits and simulation of real policy rules are represented.",
+      "baselineBlocks": {
+        "exact-discrete-queueing": 3,
+        "heavy-traffic-fluid-diffusion": 2,
+        "discrete-event-simulation-first": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0043",
+      "topic": "Multi-Objective Pareto Frontiers vs. Scalarized Utility Functions",
+      "decision": "no-add",
+      "note": "Existing reasons cover decision simplicity, hard guardrails and showing every value trade-off explicitly.",
+      "baselineBlocks": {
+        "explicit-scalar-utility": 2,
+        "constrained-primary-guardrails": 3,
+        "full-pareto-exploration": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0010",
+      "topic": "The Applied Domain Star",
+      "decision": "no-add",
+      "note": "Existing reasons describe physical continuity, biological dynamics, incentive structure, engineered feedback and information complexity.",
+      "baselineBlocks": {
+        "physical-continua-geophysical-fluids": 3,
+        "biological-ecological-epidemic-dynamics": 2,
+        "economic-financial-game-theoretic-flows": 3,
+        "engineering-control-cybernetics": 3,
+        "information-tensors-machine-intelligence": 2
+      },
+      "category": "Domains & Arenas",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0011",
+      "topic": "Purpose",
+      "decision": "no-add",
+      "note": "Existing motives distinguish long-run intellectual capital, selecting basic questions from use and judging by deployment.",
+      "baselineBlocks": {
+        "pure": 3,
+        "use-inspired": 2,
+        "applied": 2
+      },
+      "category": "Domains & Arenas",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0012",
+      "topic": "Breadth",
+      "decision": "no-add",
+      "note": "Cross-domain transfer, ability to communicate from one specialty and local domain judgment are represented.",
+      "baselineBlocks": {
+        "interdisciplinary": 3,
+        "t-shaped": 2,
+        "domain-specific": 2
+      },
+      "category": "Domains & Arenas",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0044",
+      "topic": "Rational Nash Equilibrium vs. Behavioral & Bounded-Rationality Modeling",
+      "decision": "no-add",
+      "note": "Exact incentives, learning in repeated play and measured cognitive limits are already represented.",
+      "baselineBlocks": {
+        "exact-nash-bayesian-equilibrium": 2,
+        "evolutionary-learning-dynamics": 2,
+        "behavioral-bounded-rationality": 3
+      },
+      "category": "Domains & Arenas",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0075",
+      "topic": "Fixed Plant Dynamics vs. Strategic Adaptive Agents (Lucas Critique)",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish a stable plant, shifted environments and people reacting strategically to policy.",
+      "baselineBlocks": {
+        "fixed-physical-dynamics-stability": 3,
+        "adversarial-distribution-shift-robustness": 2,
+        "strategic-incentive-compatibility": 2
+      },
+      "category": "Domains & Arenas",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0045",
+      "topic": "Mechanism Design & Social Choice Paradoxes",
+      "decision": "no-add",
+      "note": "The power to learn from impossibility constraints and design around them is already represented.",
+      "baselineBlocks": {
+        "impossibility-incentive-compatibility": 2
+      },
+      "category": "Domains & Arenas",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0046",
+      "topic": "Time-Series Forecasting: Classical State-Space / ARIMA vs. Deep Sequence Models",
+      "decision": "no-add",
+      "note": "Interpretability, learning with structure and sharing predictive information across series are represented.",
+      "baselineBlocks": {
+        "interpretable-arima-statespace": 3,
+        "hybrid-decomp-gbdt": 2,
+        "deep-transformers-foundation-ts": 2
+      },
+      "category": "Domains & Arenas",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0047",
+      "topic": "Spatial Statistics & Geostatistics: Kriging/GPs vs. SPDE Mesh Models",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish exact covariance, scalable neighborhood approximation and the mesh representation.",
+      "baselineBlocks": {
+        "exact-gp-kriging": 2,
+        "sparse-vecchia-nngp": 2,
+        "spde-inla-meshes": 2
+      },
+      "category": "Domains & Arenas",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0048",
+      "topic": "Quantitative Finance: No-Arbitrage Stochastic Calculus vs. Econophysics & Agent Markets",
+      "decision": "no-add",
+      "note": "The control already contrasts pricing consistency, relaxing volatility assumptions and examining actual market behavior.",
+      "baselineBlocks": {
+        "no-arbitrage-martingale-pricing": 2,
+        "rough-volatility-regime-finance": 3,
+        "econophysics-microstructure-agents": 3
+      },
+      "category": "Domains & Arenas",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0049",
+      "topic": "Causal Inference Framework Allegiance",
+      "decision": "no-add",
+      "note": "Design-based credibility, explicit identification assumptions and dynamic policy response are represented.",
+      "baselineBlocks": {
+        "potential-outcomes-rubin": 2,
+        "structural-causal-dags-pearl": 2,
+        "dynamical-structural-econometrics": 2
+      },
+      "category": "Domains & Arenas",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0050",
+      "topic": "Reduced-Form Identification vs. Structural Modeling",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish credible local estimates, a reduced bridge to decisions and counterfactuals requiring richer structure.",
+      "baselineBlocks": {
+        "design-based-reduced-form": 2,
+        "sufficient-statistics-bridge": 2,
+        "full-structural-counterfactuals": 4
+      },
+      "category": "Domains & Arenas",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0013",
+      "topic": "The Epistemic Uncertainty Quartet",
+      "decision": "no-add",
+      "note": "The existing blocks already distinguish randomness, unknown values, model class and unassigned probabilities.",
+      "baselineBlocks": {
+        "aleatoric-uncertainty": 2,
+        "epistemic-parameter-uncertainty": 2,
+        "structural-model-misspecification": 3,
+        "knightian-ambiguity-extreme-regimes": 2
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0014",
+      "topic": "The Inverse Problem",
+      "decision": "no-add",
+      "note": "Existing motives cover prediction or validation, tracking state with incoming data and solving for hidden parameters.",
+      "baselineBlocks": {
+        "forward-simulation": 2,
+        "real-time-data-assimilation": 2,
+        "inverse-problem-parameter-identification": 2
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0015",
+      "topic": "Statistics",
+      "decision": "no-add",
+      "note": "The existing blocks distinguish posterior belief, error guarantees, likelihood evidence and trade-offs across tools.",
+      "baselineBlocks": {
+        "bayesian-updating": 2,
+        "both-toolkits": 3,
+        "frequentist-objective-likelihood": 2,
+        "pure-likelihood": 3
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0016",
+      "topic": "Data",
+      "decision": "no-add",
+      "note": "Existing reasons include volume benefits, matching collection to design and information per carefully designed observation.",
+      "baselineBlocks": {
+        "big-data": 2,
+        "right-sized-data": 2,
+        "small-data": 3
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0027",
+      "topic": "Significance testing",
+      "decision": "no-add",
+      "note": "Existing reasons cover decision gates, selective reporting, context around p-values and several alternative summaries.",
+      "baselineBlocks": {
+        "the-standard": 3,
+        "broken": 3,
+        "limited": 3,
+        "tighten-threshold": 2,
+        "bayes-factors-posteriors": 2,
+        "effect-sizes-estimation-intervals": 2
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0073",
+      "topic": "Multiple Testing & Selective Inference Discipline",
+      "decision": "no-add",
+      "note": "Confirmatory errors, expected discovery errors, pooled concentration of evidence and prospective validation are represented.",
+      "baselineBlocks": {
+        "strict-fwer-control": 3,
+        "fdr-and-selective-inference": 2,
+        "hierarchical-bayesian-partial-pooling": 2,
+        "held-out-validation-predictive-error": 3
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0051",
+      "topic": "Bayesian Prior Philosophy",
+      "decision": "no-add",
+      "note": "Objectivity, weak stabilization and inclusion of substantive prior expertise are already distinct.",
+      "baselineBlocks": {
+        "objective-reference-priors": 2,
+        "weakly-informative-regularizing": 2,
+        "elicited-subjective-domain-priors": 2
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0074",
+      "topic": "Intractable Posteriors: MCMC vs. Variational/Laplace vs. Simulation-Based Inference",
+      "decision": "no-add",
+      "note": "Fidelity to posterior, speed, and inference without a tractable likelihood are represented.",
+      "baselineBlocks": {
+        "asymptotically-exact-mcmc": 3,
+        "variational-laplace-inla": 3,
+        "likelihood-free-sbi-abc": 3
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0052",
+      "topic": "High-Dimensional Regime (p ≫ n): Non-Asymptotic vs. Classical Asymptotics",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish fixed dimension, effects of proportional dimensions and guarantees at actual finite sample sizes.",
+      "baselineBlocks": {
+        "classical-fixed-p-asymptotics": 3,
+        "proportional-high-dim-limits": 2,
+        "strict-finite-sample-bounds": 3
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0053",
+      "topic": "Parametric Structure vs. Nonparametric & Distribution-Free Guarantees",
+      "decision": "no-add",
+      "note": "Structural efficiency, flexible nuisance estimation and broad coverage guarantees already distinguish the poles.",
+      "baselineBlocks": {
+        "structured-parametric-models": 3,
+        "semiparametric-targeted-efficiency": 2,
+        "distribution-free-conformal": 3
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0054",
+      "topic": "Gaussian Thin-Tail Convenience vs. Heavy-Tail Extreme Risk",
+      "decision": "no-add",
+      "note": "Existing reasons address central behavior, checking tail diagnostics and interest in rare extremes.",
+      "baselineBlocks": {
+        "clt-gaussian-default": 2,
+        "robust-heavy-tail-diagnostics": 2,
+        "extremistan-power-law-evt": 2
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0055",
+      "topic": "Design-Based vs. Model-Based Survey & Sampling Inference",
+      "decision": "no-add",
+      "note": "Existing grounds distinguish random selection, adjustment for incongruent samples and model-based estimation without a useful probability frame.",
+      "baselineBlocks": {
+        "strict-probability-sampling": 3,
+        "model-assisted-calibration-mrp": 3,
+        "superpopulation-model-based": 3
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0056",
+      "topic": "The \"Big Data Paradox\": Sample Size vs. Data Quality",
+      "decision": "no-add",
+      "note": "The existing block explicitly covers trust in provenance and sensitivity to a systematically distorted sampling process.",
+      "baselineBlocks": {
+        "unbiased-small-over-biased-big": 3
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0057",
+      "topic": "Missing Data & Censoring Philosophy",
+      "decision": "no-add",
+      "note": "Preventing missingness, propagating imputation uncertainty and finding the limits of assumptions are already represented.",
+      "baselineBlocks": {
+        "complete-case-design-prevention": 3,
+        "multiple-imputation-mar": 2,
+        "mnar-sensitivity-tipping-bounds": 2
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0058",
+      "topic": "Non-Stationarity & Structural Breaks vs. Stationary Ergodicity",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish stable transformed structure, detectable transition points and continuing change.",
+      "baselineBlocks": {
+        "transform-stationary-core": 3,
+        "online-changepoint-regime-switching": 2,
+        "perpetual-nonstationary-drift": 2
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0059",
+      "topic": "Forecast Evaluation: Proper Scoring Rules vs. Point-Error Metrics",
+      "decision": "no-add",
+      "note": "Business relevance, prediction intervals and incentives for probabilistic honesty are already covered.",
+      "baselineBlocks": {
+        "business-point-errors": 2,
+        "quantile-interval-coverage": 2,
+        "strictly-proper-probabilistic-scoring": 3
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0060",
+      "topic": "Handling Model Misspecification (\"All Models Are Wrong\")",
+      "decision": "no-add",
+      "note": "Existing reasons cover iterating predictive checks, uncertainty resilient to wrong specification and pooling predictions across models.",
+      "baselineBlocks": {
+        "iterative-posterior-predictive-checking": 2,
+        "sandwich-misspecification-robust": 2,
+        "model-averaging-stacking": 2
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0061",
+      "topic": "Statistical Data Visualization: Minimalist Integrity vs. Exploratory Interactivity",
+      "decision": "add",
+      "note": "Making an interactive report exploratory for a screen-reader or keyboard-only user adds an accessibility motive to the existing reasons about zoom, linked views and stakeholder control.",
+      "baselineBlocks": {
+        "tufte-cleveland-minimalist": 2,
+        "layered-grammar-of-graphics": 2,
+        "interactive-exploratory-dashboards": 2
+      },
+      "category": "Uncertainty & Data",
+      "candidates": 1
+    },
+    {
+      "id": "xpr0017",
+      "topic": "Modeling values",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish applicable proof, adequacy for a decision and operational performance.",
+      "baselineBlocks": {
+        "pure-rigor-analysis-of-pdes": 2,
+        "rigorous-enough-to-trust": 2,
+        "pragmatic-engineering-utility": 2
+      },
+      "category": "Rigor & Validation",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0018",
+      "topic": "Values",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish compact representation, parsimony that predicts well and results independent of aesthetics.",
+      "baselineBlocks": {
+        "elegance": 2,
+        "elegant-because-effective": 2,
+        "effectiveness": 2
+      },
+      "category": "Rigor & Validation",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0019",
+      "topic": "Scope",
+      "decision": "no-add",
+      "note": "Reusability, tailored application and respect for context already distinguish scope choices.",
+      "baselineBlocks": {
+        "general": 2,
+        "general-method-bespoke-fit": 2,
+        "specific": 2
+      },
+      "category": "Rigor & Validation",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0020",
+      "topic": "Model complexity",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish small conceptual prototypes, fitting relevant complexity, complete coupled systems and large models that generalize.",
+      "baselineBlocks": {
+        "occam-s-minimalist-toy-model": 3,
+        "as-complex-as-needed": 1,
+        "multi-physics-high-fidelity-ensemble": 2,
+        "overparameterized-double-descent": 2
+      },
+      "category": "Rigor & Validation",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0021",
+      "topic": "Modeling goal",
+      "decision": "no-add",
+      "note": "Existing motives distinguish causal understanding, predictive challenge to the mechanism and predicting as the deliverable.",
+      "baselineBlocks": {
+        "mechanistic-understanding": 2,
+        "understanding-through-prediction": 2,
+        "predictive-supremacy": 2
+      },
+      "category": "Rigor & Validation",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0062",
+      "topic": "Randomized Experiments vs. Observational Causal Identification",
+      "decision": "no-add",
+      "note": "Existing reasons address confounding, credible natural comparisons and sensitivity of observational estimates.",
+      "baselineBlocks": {
+        "rct-gold-standard": 4,
+        "quasi-experimental-pluralism": 2,
+        "observational-adjustment-sensitivity": 2
+      },
+      "category": "Rigor & Validation",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0063",
+      "topic": "Preregistration & Multiverse Analysis vs. Exploratory Data Analysis (EDA)",
+      "decision": "add",
+      "note": "Reviewing a test plan before outcomes are known creates a publication incentive for a meaningful study even if confirmation fails. Existing reasons address bias within an analysis more than which studies get published.",
+      "baselineBlocks": {
+        "tukeyan-open-eda": 2,
+        "strict-exploratory-confirmatory-split": 2,
+        "mandatory-preregistration-multiverse": 3
+      },
+      "category": "Rigor & Validation",
+      "candidates": 1
+    },
+    {
+      "id": "xpr0064",
+      "topic": "Classical Factorial DoE vs. Adaptive Bayesian Optimization & Bandits",
+      "decision": "no-add",
+      "note": "Orthogonal effect estimation, adaptive focus after planned exploration and gathering information about a maximum are already represented.",
+      "baselineBlocks": {
+        "classical-orthogonal-doe": 2,
+        "batch-sequential-hybrid": 2,
+        "online-bandits-bayes-opt": 2
+      },
+      "category": "Rigor & Validation",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0065",
+      "topic": "Fixed-Horizon Clinical Trials vs. Adaptive Platform & Sequential Designs",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish protection of inference, budgeted early assessment and sharing infrastructure across trial questions.",
+      "baselineBlocks": {
+        "classic-fixed-sample-rct": 2,
+        "group-sequential-alpha-spending": 2,
+        "bayesian-adaptive-platform-trials": 2
+      },
+      "category": "Rigor & Validation",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0066",
+      "topic": "Anytime-Valid Inference (e-Values) vs. Classical Fixed-Horizon Testing",
+      "decision": "no-add",
+      "note": "Existing motives distinguish a fixed design contract, compensating for monitoring and permitting continued optional monitoring.",
+      "baselineBlocks": {
+        "fixed-horizon-classical-testing": 2,
+        "pragmatic-sequential-corrections": 2,
+        "game-theoretic-evalues": 2
+      },
+      "category": "Rigor & Validation",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0067",
+      "topic": "Reproducibility, Data Hygiene & Computational Workflows",
+      "decision": "add",
+      "note": "A scripted record can save the original team from reconstructing its own commands when a result must be revisited. Existing reasons frame scripting chiefly as an external reproducibility requirement.",
+      "baselineBlocks": {
+        "end-to-end-scripted-pipelines": 2
+      },
+      "category": "Rigor & Validation",
+      "candidates": 1
+    },
+    {
+      "id": "xpr0068",
+      "topic": "Open Benchmark Competitions vs. Real-World Deployment Validation",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish comparability at scale, defenses against exploiting a benchmark and actual local outcomes.",
+      "baselineBlocks": {
+        "standardized-benchmarks-drive-progress": 3,
+        "rotating-blind-real-world-audits": 2,
+        "live-deployment-outcomes-only": 2
+      },
+      "category": "Rigor & Validation",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0022",
+      "topic": "Habitat",
+      "decision": "no-add",
+      "note": "Access to high-impact data or facilities, cross-appointment opportunity and protected academic time are represented.",
+      "baselineBlocks": {
+        "industry-national-labs-tech-giants": 2,
+        "between-lab-and-campus": 2,
+        "university-academia": 2
+      },
+      "category": "The Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0023",
+      "topic": "Social Working Style",
+      "decision": "no-add",
+      "note": "Existing working patterns already cover domain collaboration, isolated depth with coordinated interfaces and sustained solitude.",
+      "baselineBlocks": {
+        "collaboration": 2,
+        "solo-stretches-in-a-team": 2,
+        "solitude": 2
+      },
+      "category": "The Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0024",
+      "topic": "Computational craft",
+      "decision": "no-add",
+      "note": "Existing motives include performance as correctness, validating intent before optimization and cheap fast experimentation.",
+      "baselineBlocks": {
+        "high-performance-systems-craft": 2,
+        "prototype-then-port": 3,
+        "rapid-high-level-prototyping": 2
+      },
+      "category": "The Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0025",
+      "topic": "Interdisciplinary role",
+      "decision": "no-add",
+      "note": "Embedded translation, extending a strong core and transferability of general methods are represented.",
+      "baselineBlocks": {
+        "the-interdisciplinary-bridge": 2,
+        "bridge-from-the-core": 2,
+        "methodological-core": 2
+      },
+      "category": "The Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0026",
+      "topic": "Outcome",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish direct change from a discoverable scholarly record and mathematics accessible to successors.",
+      "baselineBlocks": {
+        "impact": 3,
+        "publication": 2
+      },
+      "category": "The Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0069",
+      "topic": "Cognitive Working Style",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish conceptual simplification, discovering a problem in unprocessed measurements and working from computational prototypes.",
+      "baselineBlocks": {
+        "idealization-vs-raw-data-wrangling": 1,
+        "pen-and-paper-vs-computational-prototyping": 2
+      },
+      "category": "The Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0070",
+      "topic": "Algorithmic Fairness, Accountability & \"Weapons of Math Destruction\"",
+      "decision": "no-add",
+      "note": "Existing reasons capture accuracy roles, quantifying openly chosen trade-offs and refusing unaccountable high-stakes applications.",
+      "baselineBlocks": {
+        "purely-technical-accuracy-mandate": 2,
+        "transparent-fairness-accuracy-tradeoffs": 2,
+        "ethical-impact-refusal-duty": 2
+      },
+      "category": "The Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0071",
+      "topic": "Communicating Deep Uncertainty to Decision-Makers",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish timely usable guidance, calibrated scenarios and disclosure of unknown unknowns.",
+      "baselineBlocks": {
+        "crisp-actionable-point-advice": 2,
+        "calibrated-probs-plain-scenarios": 1,
+        "foreground-full-uncertainty-ignorance": 2
+      },
+      "category": "The Applied Life",
+      "candidates": 0
+    },
+    {
+      "id": "xpr0072",
+      "topic": "Applied Mathematical Aesthetic Profile",
+      "decision": "no-add",
+      "note": "Existing reasons connect aesthetics to simplicity, guarantees, identification, observed calibration and improved material outcomes.",
+      "baselineBlocks": {
+        "elegant-closed-form-scaling": 2,
+        "sharp-minimax-optimality": 2,
+        "causal-identification-clarity": 2,
+        "decisive-out-of-sample-calibration": 1,
+        "societal-engineering-impact": 2
+      },
+      "category": "The Applied Life",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xpr0061:interactive-exploratory-dashboards#CWPR1",
+      "topicId": "xpr0061",
+      "blockKey": "interactive-exploratory-dashboards",
+      "text": "I want a dashboard I can explore with a keyboard or screen reader, so I can check the details I care about myself instead of asking someone else to describe every view.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.sas.com/accessibility/reporting/sas-visual-analytics/sdk/"
+      ],
+      "note": "SAS documents keyboard-only operation of interactive controls and visualizations and access through assistive technology for particular visualizations. The independent-exploration motive is inferred and applies only to implementations that support it."
+    },
+    {
+      "id": "R:xpr0063:strict-exploratory-confirmatory-split#CWPR2",
+      "topicId": "xpr0063",
+      "blockKey": "strict-exploratory-confirmatory-split",
+      "text": "I want the planned test judged while the confirming outcomes are still unknown, so a serious piece of work can enter the record even if the test fails to confirm what we suspected.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/services/open-research-initiatives/registered-reports"
+      ],
+      "note": "Registered Reports are reviewed for design before the outcomes are known and aim to reduce publication bias against null results. The timing is compatible with earlier exploration and subsequent confirmation on separate data. No assumption that this publication format requires every element of this pole."
+    },
+    {
+      "id": "R:xpr0067:end-to-end-scripted-pipelines#CWPR3",
+      "topicId": "xpr0067",
+      "blockKey": "end-to-end-scripted-pipelines",
+      "text": "I want the full analysis to run from scripts because when an old result comes back to my desk, I can see exactly which commands produced it instead of reconstructing my own work from memory.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4940747/"
+      ],
+      "note": "The reproducibility review explicitly points to scripts documenting execution for both future rerunners and the person who did the original analysis. The first-person reason is a synthesized preference."
+    }
+  ]
+}
