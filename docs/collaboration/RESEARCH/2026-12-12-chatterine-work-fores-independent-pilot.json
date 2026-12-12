@@ -1,0 +1,55 @@
+{
+  "skin": "forescapades",
+  "scope": "Opening three-topic pilot in Ritual & Worship. Motives are inferred from documented practices.",
+  "control": {
+    "commit": "f358896",
+    "sha256": "9ff3e123a38fb9145c5208b5f8cfce91f866a2964ce704b19ec4cb930cced8a1",
+    "topics": 118
+  },
+  "coverage": [
+    {
+      "id": "xfo0052",
+      "decision": "add",
+      "note": "Accessibility through predictable repetition is distinct from received language and unity."
+    },
+    {
+      "id": "xfo0058",
+      "decision": "add",
+      "note": "The shared calendar already has reasons. Giving as a concrete way to observe when unable to fast adds a distinct motive."
+    },
+    {
+      "id": "xfo0090",
+      "decision": "no-add",
+      "note": "The Jubilee decree documents participation from confinement. The existing optional devotion block already covers spiritual participation for sick and imprisoned people.",
+      "researchContext": [
+        "https://press.vatican.va/roman_curia/tribunals/apost_penit/documents/rc_penitenzieria-ap_20240513_norme-indulgenza-giubileo2025_en.html"
+      ]
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xfo0052:set-ordered-liturgy-is-normative#CWF1",
+      "topicId": "xfo0052",
+      "blockKey": "set-ordered-liturgy-is-normative",
+      "text": "I want some prayers to be the same each week so people living with memory loss can recognize them and join in.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.methodist.org.uk/safeguarding/dementia-friendly-churches/questions-about-dementia-friendly-churches/"
+      ],
+      "note": "The Methodist Church recommends repetition and familiar prayers and hymns to support participation. The existing block covers inherited words, order, and unity. This adds predictable participation as an accessibility motive."
+    },
+    {
+      "id": "R:xfo0058:prescribed-communal-fasts#CWF2",
+      "topicId": "xfo0058",
+      "blockKey": "prescribed-communal-fasts",
+      "text": "I value a shared season of fasting that makes feeding people part of our common observance, including when someone cannot do the fast.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://islamic-relief.org/fidya/"
+      ],
+      "note": "Islamic Relief describes feeding people through fidya for those unable to fast and make it up under the applicable rules. This supplies a concrete way to participate through giving. The wider motive is inferred and should not be generalized across fasting traditions."
+    }
+  ]
+}
