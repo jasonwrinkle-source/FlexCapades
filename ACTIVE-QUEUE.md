@@ -56,7 +56,7 @@ Each item waits for Jason's kickoff; nothing here dispatches itself.
 
 72. **Quest long-tail independent extension — review delivered.** Isolated branch `chatterine/quest-long-tail-independent-2026-12-11`, commit `8d00b539`. Topic-by-topic decisions cover all 82 topics, 115 blocks and 791 canonical reasons. The evidence file includes 29 candidates: 4 directly supported and 25 hypotheses. Canonical taxonomy untouched.
 
-73. **Remaining skins long-tail research — started.** Fores pilot on isolated branch `chatterine/fores-long-tail-independent-2026-12-12`, commit `8315427d`. Three of 118 topics reviewed. Two hypotheses retained and one overlapping lead declined. Further Fores coverage and other skins remain open.
+73. **Remaining skins long-tail research — in progress.** Fores Ritual & Worship complete on `chatterine/fores-long-tail-independent-2026-12-12` at `2a4a6242`. Review covers 16 of 118 Fores topics, with six candidates (one documented and five hypotheses). Other Fores categories and skins remain open.
 
 74. **Usability and conversational cartography — delivery reconciliation.** Clawdia Wave 1A/1B reported built 1f452ede; retest/release status to verify. YoBiche cartography design delivered Dec 9; Story Guide/Scribe investigation delivered; prompt structure/timing gaps remain. Reconciliation filed with #70. Corrected usability branch cb5690a7 supersedes the earlier HOLD. Merge and deployment remain unverified. Cartography and handoff studies delivered, with timing and phase adherence still open.
 
