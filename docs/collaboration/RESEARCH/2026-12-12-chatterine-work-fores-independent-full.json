@@ -1,0 +1,1771 @@
+{
+  "skin": "forescapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "9ff3e123a38fb9145c5208b5f8cfce91f866a2964ce704b19ec4cb930cced8a1",
+    "topics": 118
+  },
+  "reviewedTopicCount": 118,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xfo0007",
+      "topic": "The Trinity",
+      "decision": "no-add",
+      "note": "Existing poles already address worship, unity, interpersonal love, embodiment and scenes with distinct divine agents.",
+      "baselineBlocks": {
+        "one-god-indivisible": 3,
+        "modalism": 3,
+        "one-god-in-three-persons": 3,
+        "three-separate-embodied-beings": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0008",
+      "topic": "The Holy Spirit and the filioque",
+      "decision": "no-add",
+      "note": "The ecumenical value of a bridge formula overlaps the existing reason about letting both churches hear their traditions. The dialogue statement does not itself settle the procession formula.",
+      "baselineBlocks": {
+        "filioque-father-and-son": 3,
+        "through-the-son": 3,
+        "father-alone": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0064",
+      "topic": "Knowledge of God and revelation",
+      "decision": "no-add",
+      "note": "The distinction between knowing God exists and knowing saving events is already explicit, with revelation examples and corruption of reasoning.",
+      "baselineBlocks": {
+        "knowledge-of-god-and-revelation": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0083",
+      "topic": "Anthropomorphism and divine attributes",
+      "decision": "no-add",
+      "note": "Existing blocks cover linguistic accommodation, contradiction, literal affirmation without modality and limits on reinterpretation.",
+      "baselineBlocks": {
+        "purely-allegorical": 3,
+        "real-attributes-meaning-deferred": 3,
+        "affirmed-literally-bila-kayfa": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0094",
+      "topic": "Transcendence vs. Immanence",
+      "decision": "no-add",
+      "note": "Belonging to a person rather than comprehending the divine is already reflected in the intimacy argument. Creator-creature distinction and non-domestication are already represented.",
+      "baselineBlocks": {
+        "utterly-wholly-other": 3,
+        "indwelling-presence": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0100",
+      "topic": "Mysticism vs. Rationalism",
+      "decision": "no-add",
+      "note": "Private experience, transformation, public accountability and testing visions exhaust the proposed leads.",
+      "baselineBlocks": {
+        "apophatic-ecstatic-mysticism": 3,
+        "philosophical-theology": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0108",
+      "topic": "One God or many gods",
+      "decision": "no-add",
+      "note": "Unity of understanding, undivided devotion, diverse encounters and divided divine responsibility are already represented.",
+      "baselineBlocks": {
+        "one-god": 3,
+        "many-gods": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0009",
+      "topic": "The person of Christ",
+      "decision": "no-add",
+      "note": "The existing poles account for ritual devotion, mediation, scriptural titles, messianic expectations and protection of monotheism.",
+      "baselineBlocks": {
+        "true-god-and-true-man": 3,
+        "prophet-and-messiah-not-divine": 3,
+        "jewish-teacher-not-messiah": 3,
+        "archangel-michael-first-created": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0010",
+      "topic": "The virgin birth",
+      "decision": "no-add",
+      "note": "Narrative evidence, consent, centrality to fellowship and interpretive challenges already distinguish the proposed motives.",
+      "baselineBlocks": {
+        "conceived-by-the-holy-spirit": 3,
+        "affirmed-not-essential": 3,
+        "not-born-of-a-virgin": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0011",
+      "topic": "The resurrection of Christ",
+      "decision": "no-add",
+      "note": "Bodily continuity, continuing community, narrative development and historical testimony are existing distinctions. A transformed community example would repeat an existing reason.",
+      "baselineBlocks": {
+        "christ-truly-rose-bodily": 3,
+        "spiritual-resurrection": 3,
+        "jesus-did-not-rise": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0012",
+      "topic": "Creation",
+      "decision": "no-add",
+      "note": "Creation genre, Sabbath pattern, scientific reconciliation and the scope of the creeds already explain the major leads.",
+      "baselineBlocks": {
+        "created-in-six-days": 3,
+        "day-age": 3,
+        "god-creates-manner-not-defined": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0013",
+      "topic": "Providence and evil",
+      "decision": "no-add",
+      "note": "The single block distinguishes causal permission from authorship, the scope of sovereignty and the cross as a test case.",
+      "baselineBlocks": {
+        "providence-and-evil": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0014",
+      "topic": "Human nature and the Fall",
+      "decision": "no-add",
+      "note": "Inherited guilt, inherited mortality and inherited conditions without guilt are represented, including each position's pastoral implications.",
+      "baselineBlocks": {
+        "original-sin-inherited": 3,
+        "ancestral-sin-inherited": 3,
+        "no-inherited-sin": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0097",
+      "topic": "Problem of Evil",
+      "decision": "add",
+      "note": "Public mourning gives protest a practical communal function beyond its scriptural warrant, its refusal to justify evil and its compatibility with faith.",
+      "baselineBlocks": {
+        "free-will-soul-making": 3,
+        "inscrutable-divine-wisdom": 3,
+        "protest-wrestling": 3
+      },
+      "category": "God",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0112",
+      "topic": "Pre-existence of souls",
+      "decision": "no-add",
+      "note": "Prior existence is already supported by recollection and scripture, and new and eternal souls already have distinct accounts of God's relationship to the person.",
+      "baselineBlocks": {
+        "pre-exist": 3,
+        "created": 3,
+        "eternal-uncreated": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0116",
+      "topic": "Human origins",
+      "decision": "no-add",
+      "note": "The control distinguishes evidential convergence, divine ensoulment and historically special creation. A new fossil example would illustrate an existing rationale.",
+      "baselineBlocks": {
+        "accept": 3,
+        "soul-added": 3,
+        "specially-created": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0066",
+      "topic": "The Messiah",
+      "decision": "no-add",
+      "note": "Unfinished public criteria and the return of Jesus are already represented, alongside prophetic and divine accounts of Messiahship.",
+      "baselineBlocks": {
+        "messiah-not-yet-come": 3,
+        "jesus-the-messiah-prophet": 3,
+        "jesus-the-messiah-god-incarnate": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0067",
+      "topic": "The covenant",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish the fidelity of an enduring promise, a widened covenant and renewal by final revelation.",
+      "baselineBlocks": {
+        "covenant-with-israel-eternal": 3,
+        "fulfilled-in-the-new-covenant": 3,
+        "covenant-renewed-in-islam": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0078",
+      "topic": "Circumcision",
+      "decision": "no-add",
+      "note": "Covenant belonging prior to choice, prophetic example and objections to imposing the rite on gentiles are already represented.",
+      "baselineBlocks": {
+        "required-covenant-sign": 3,
+        "required-or-recommended-practice": 3,
+        "not-required": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0087",
+      "topic": "Covenantal Chosenness",
+      "decision": "no-add",
+      "note": "Heredity, particular election for others' benefit and universal access are already distinguished. A service example would elaborate existing collective purpose.",
+      "baselineBlocks": {
+        "particular-hereditary-covenant": 3,
+        "chosen-to-bless-all-nations": 3,
+        "universal-covenant-accessible-to-all": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0088",
+      "topic": "Supersession of prior covenants",
+      "decision": "no-add",
+      "note": "Already covers enduring promise, continued use of prior Scripture and claims of later revelation as decisive.",
+      "baselineBlocks": {
+        "prior-covenants-remain-perpetually-valid": 3,
+        "fulfilled-not-abrogated": 3,
+        "new-revelation-completely-supersedes": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0091",
+      "topic": "Holy land",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish covenant geography, holiness apart from title and portable worship. Another shared sacred site would illustrate an existing motive.",
+      "baselineBlocks": {
+        "eternal-theological-sanctity": 3,
+        "holy-but-no-entitlement": 3,
+        "universal-spiritualization": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0001",
+      "topic": "The Abrahamic Trinity of Faiths",
+      "decision": "no-add",
+      "note": "The three faiths are already distinguished by locus of authority and covenant fulfillment. Comparing additional practices would move to narrower neighboring topics.",
+      "baselineBlocks": {
+        "judaism-yahwism-covenant-of-the-torah": 3,
+        "christianity-christology-incarnate-logos": 3,
+        "islam-tawhid-final-prophethood": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0004",
+      "topic": "The Six Pillars of Iman",
+      "decision": "no-add",
+      "note": "The existing six sets include practical ramifications as well as definitions. Another example of repentance or courage would illustrate existing reasons.",
+      "baselineBlocks": {
+        "belief-in-allah-tawhid": 3,
+        "belief-in-the-angels-malaikah": 3,
+        "belief-in-the-holy-books-kutub": 3,
+        "belief-in-the-prophets-anbiya": 3,
+        "belief-in-the-last-day-qiyamah": 3,
+        "belief-in-divine-predestination-qadar": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0005",
+      "topic": "The Seven Spheres",
+      "decision": "no-add",
+      "note": "Existing angelic and symbolic grounds recur by sphere. No separately evidenced adherent motive for this exact sevenfold scheme was established in this pass.",
+      "baselineBlocks": {
+        "sun-sol": 3,
+        "venus": 3,
+        "mars": 3,
+        "jupiter": 3,
+        "saturn": 3,
+        "moon-luna": 3,
+        "mercury": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0006",
+      "topic": "The Abrahamic Covenant",
+      "decision": "no-add",
+      "note": "Representation of initiatory, legal, mystical, doctrinal and sacramental anchors is already present. Further claims about a tradition would duplicate narrower topics.",
+      "baselineBlocks": {
+        "brit-milah-the-flesh-covenant-foreskin": 3,
+        "halakha-the-way-mitzvot": 3,
+        "kabbalah-the-secret-chariot-ein-sof": 3,
+        "gospel-of-grace-pauline-faith": 3,
+        "eucharistic-mystery-sacramental-real-presence": 3,
+        "orthodox-christology-the-incarnate-word": 3,
+        "tawhid-absolute-uncompromising-monotheism": 3,
+        "tasawwuf-sufi-mystic-fana": 3
+      },
+      "category": "God",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0015",
+      "topic": "The authority of Scripture",
+      "decision": "no-add",
+      "note": "Canon recognition, historical teaching, final norm and accountability to the written text are covered.",
+      "baselineBlocks": {
+        "text-with-authoritative-tradition": 3,
+        "prima-scriptura": 3,
+        "written-text-alone": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0016",
+      "topic": "The canon",
+      "decision": "no-add",
+      "note": "Existing blocks cover recipients, recognition and finality. Further examples from canon formation would mostly repeat those grounds.",
+      "baselineBlocks": {
+        "the-canon-is-the-tanakh": 3,
+        "the-canon-is-the-christian-bible": 3,
+        "the-canon-is-the-quran": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0017",
+      "topic": "Scriptural inerrancy",
+      "decision": "no-add",
+      "note": "The blocks already distinguish divine truth, intended teaching, genre and the perceived consequences of discrepancies.",
+      "baselineBlocks": {
+        "scripture-is-without-error": 3,
+        "without-error-in-what-it-teaches": 3,
+        "scripture-is-authoritative-for-salvation": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0018",
+      "topic": "Interpreting Scripture",
+      "decision": "no-add",
+      "note": "An interpretive majority's ability to resist an asserted miracle would be distinctive, but the Talmud source concerns rabbinic legal ruling and fits Halakha more precisely.",
+      "baselineBlocks": {
+        "the-authoritative-teachers-interpret": 3,
+        "the-whole-community-interprets": 3,
+        "the-text-interprets-itself": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0019",
+      "topic": "Tradition as authority",
+      "decision": "no-add",
+      "note": "Living transmission and one deposit already cover the proposed Dei Verbum lead, and the lower-authority poles already articulate safeguards.",
+      "baselineBlocks": {
+        "sacred-tradition-is-equally-authoritative": 3,
+        "a-weighty-witness": 3,
+        "tradition-is-a-subordinate-witness": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0003",
+      "topic": "Biblical Hermeneutics",
+      "decision": "no-add",
+      "note": "Historical sense, typology, lived application and contemplation are already represented. A new example of one method would not add a motive.",
+      "baselineBlocks": {
+        "peshat-literal": 3,
+        "remez-allegorical": 3,
+        "derash-moral-tropological": 3,
+        "sod-anagogical-mystical": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0093",
+      "topic": "Tradition vs. Reform",
+      "decision": "no-add",
+      "note": "Existing reasons cover accumulated judgment, burden of proof, self-correction and internal precedent for reform.",
+      "baselineBlocks": {
+        "binding-precedent": 3,
+        "continual-reformation": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0104",
+      "topic": "Additional scripture",
+      "decision": "no-add",
+      "note": "The existing blocks distinguish closed authority, continuing guidance under Scripture and additional canon. A historical reception example would repeat fruit or testimony.",
+      "baselineBlocks": {
+        "canon-closed-bible-alone": 3,
+        "bible-sufficient-prophets-writings-carry-authority": 3,
+        "bible-plus-further-scripture-book-of-mormon": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0068",
+      "topic": "The Torah",
+      "decision": "no-add",
+      "note": "The existing reasons cover reciprocal written and oral transmission, continued moral demand and Islamic evaluation by later revelation.",
+      "baselineBlocks": {
+        "written-and-oral-torah-eternal": 3,
+        "torah-fulfilled-in-christ": 3,
+        "torah-altered-quran-supersedes": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0069",
+      "topic": "The Qur'an",
+      "decision": "no-add",
+      "note": "Existing grounds include oral preservation, divine authorship, the prophet's mediation and historical-critical alternatives.",
+      "baselineBlocks": {
+        "gods-literal-word": 3,
+        "a-sacred-text-humanly-mediated": 3,
+        "not-divine-revelation": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0071",
+      "topic": "Halakha (Jewish law)",
+      "decision": "add",
+      "note": "An enforceable decision rule that can resist a claimed heavenly intervention is a concrete reason for preferring Halakha as binding public law.",
+      "baselineBlocks": {
+        "binding-law": 3,
+        "binding-but-evolves": 3,
+        "guide-interpreted-by-conscience": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0072",
+      "topic": "Sharia (Islamic law)",
+      "decision": "no-add",
+      "note": "The block already distinguishes ideal guidance from human jurisprudence. Polling examples cannot establish an individual's motive.",
+      "baselineBlocks": {
+        "sharia-islamic-law": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0020",
+      "topic": "The papacy",
+      "decision": "add",
+      "note": "The existing reasons address institution, final appeal and practice. Scope for adapting the exercise of primacy introduces a separate ecumenical motive.",
+      "baselineBlocks": {
+        "papal-primacy-of-jurisdiction": 3,
+        "primacy-of-honor": 3,
+        "no-papal-jurisdiction": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0021",
+      "topic": "Ecumenical councils",
+      "decision": "no-add",
+      "note": "Papal confirmation, undivided reception and councils' fallibility under Scripture are already represented.",
+      "baselineBlocks": {
+        "twenty-one-councils": 3,
+        "seven-councils-only": 3,
+        "councils-may-err": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0022",
+      "topic": "Apostolic succession",
+      "decision": "no-add",
+      "note": "Control includes historical credentials, sacramental validity, teaching and joint tests. Additional disputed ordinations would illustrate an existing rationale.",
+      "baselineBlocks": {
+        "unbroken-chain-of-ordination": 3,
+        "both-chain-and-fidelity": 3,
+        "succession-is-fidelity-to-doctrine": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0023",
+      "topic": "Ordination and the priesthood",
+      "decision": "no-add",
+      "note": "Sacramental character, functional commissioning and direct access already distinguish the positions, including practical risks of clerical gatekeeping.",
+      "baselineBlocks": {
+        "sacramental-priesthood": 3,
+        "ordained-ministry-of-word": 3,
+        "no-priesthood": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0080",
+      "topic": "Imamate (Shia)",
+      "decision": "no-add",
+      "note": "Designation, infallibility, publicly testable qualifications and consultation already explain the three positions.",
+      "baselineBlocks": {
+        "imamate-is-a-principle-of-faith": 3,
+        "imamate-without-infallibility-zaydi": 3,
+        "no-imamate": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0101",
+      "topic": "The Great Apostasy and restoration",
+      "decision": "no-add",
+      "note": "Institutional promise, authority restored after loss and fidelity preserved at the margins are already distinguished.",
+      "baselineBlocks": {
+        "unbroken-continuity-from-the-apostles": 3,
+        "church-fell-away-restored-through-a-prophet": 3,
+        "church-fell-away-a-remnant-remains": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0107",
+      "topic": "The papacy and the Antichrist",
+      "decision": "no-add",
+      "note": "The control includes historicist chronology, institutional emergence and ordinary grounds for accepting or rejecting a papal office.",
+      "baselineBlocks": {
+        "papacy-is-a-legitimate-office": 3,
+        "papacy-is-a-human-institution-neither-divine-nor-demonic": 3,
+        "papacy-is-the-antichrist-beast-of-revelation": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0114",
+      "topic": "Clerical celibacy",
+      "decision": "no-add",
+      "note": "Pastoral availability, shared family experience and theological signs are already represented. Another family-life example would overlap.",
+      "baselineBlocks": {
+        "mandatory": 3,
+        "may-before": 3,
+        "may-or-should": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0118",
+      "topic": "Priesthood and race",
+      "decision": "no-add",
+      "note": "Existing reasons cover communal revelatory process, social timing and the distinction between experience and causal interpretation.",
+      "baselineBlocks": {
+        "revelation": 3,
+        "social-pressure": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0070",
+      "topic": "Prophecy and the final prophet",
+      "decision": "no-add",
+      "note": "Hebrew closure, Christ as definitive self-disclosure and Muhammad as final prophet are differentiated, including tests for subsequent claims.",
+      "baselineBlocks": {
+        "prophecy-ended-with-hebrew-prophets": 3,
+        "jesus-the-final-revelation": 3,
+        "muhammad-the-final-prophet": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0084",
+      "topic": "Prophetic Infallibility",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish protection of transmission, correction of limited human lapses and exemplary repentance.",
+      "baselineBlocks": {
+        "complete-sinlessness-and-infallibility": 3,
+        "protected-from-major-sins-only": 3,
+        "prophets-are-righteous-human-beings": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0102",
+      "topic": "A living prophet",
+      "decision": "no-add",
+      "note": "Closed norm, local edification and binding guidance in novel situations are already represented.",
+      "baselineBlocks": {
+        "prophecy-ended-canon-closed": 3,
+        "gifts-continue-no-new-authoritative-prophet": 3,
+        "a-living-prophet-speaks-with-authority-today": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0031",
+      "topic": "The nature of the religious community",
+      "decision": "add",
+      "note": "The existing ecumenical pole treats visible unity as a calling. A rule that cooperation should be the ordinary course adds an actionable criterion for shared work.",
+      "baselineBlocks": {
+        "one-visible-communion": 3,
+        "one-church-across-many-bodies": 3,
+        "people-of-god-in-congregations": 3
+      },
+      "category": "Community & Leadership",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0032",
+      "topic": "Religious governance",
+      "decision": "add",
+      "note": "The current parity reason emphasizes peer accountability. Giving non-pastoral ruling elders equal votes adds a distinct concern about representation of congregational experience.",
+      "baselineBlocks": {
+        "episcopal": 3,
+        "presbyterian": 3,
+        "congregational": 3
+      },
+      "category": "Community & Leadership",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0033",
+      "topic": "Women in religious leadership",
+      "decision": "no-add",
+      "note": "Existing reasons cover the calling and gifts of women, biblical examples, historic ordination and distinctions among offices. Additional denominational examples would illustrate existing arguments.",
+      "baselineBlocks": {
+        "women-lead-and-are-ordained": 3,
+        "women-as-deacons-not-priests": 3,
+        "leadership-reserved-to-men": 3
+      },
+      "category": "Community & Leadership",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0085",
+      "topic": "Succession",
+      "decision": "no-add",
+      "note": "Existing reasons cover authority by designation, reception by pledge, consultation and correction. Examples of historic transition map onto those reasons.",
+      "baselineBlocks": {
+        "divine-appointment-through-explicit-designation": 3,
+        "designation-ratified-by-consultation": 3,
+        "communal-consensus-and-consultation": 3
+      },
+      "category": "Community & Leadership",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0034",
+      "topic": "Discipline and membership",
+      "decision": "add",
+      "note": "The existing block covers restoration, protection and evidentiary process. A temporary safeguarding measure pending findings adds a distinct rationale for a two-track process.",
+      "baselineBlocks": {
+        "discipline-and-membership": 3
+      },
+      "category": "Community & Leadership",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0081",
+      "topic": "Conversion and religious identity",
+      "decision": "no-add",
+      "note": "The existing poles account for inherited and conferred status, visible initiation and practice. Additional examples of conversion requirements duplicate those mechanisms.",
+      "baselineBlocks": {
+        "matrilineal-descent-or-formal-conversion": 3,
+        "baptism-faith-in-christ": 3,
+        "shahada-and-practice": 3
+      },
+      "category": "Community & Leadership",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0079",
+      "topic": "Apostasy and leaving the faith",
+      "decision": "no-add",
+      "note": "Spiritual sanction, individual liberty, continued membership and the historical severity pole have reasons. No additional distinct lead was identified.",
+      "baselineBlocks": {
+        "still-a-member": 3,
+        "excluded-not-punished-civilly": 3,
+        "excluded-penalty-severe": 3
+      },
+      "category": "Community & Leadership",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0098",
+      "topic": "Boundaries of the Fold",
+      "decision": "no-add",
+      "note": "The existing poles distinguish informed commitment, transmission, and time to change through participation. A generic welcome claim duplicates the broad-tent reasons.",
+      "baselineBlocks": {
+        "high-boundary-orthodoxy": 3,
+        "broad-hospitable-tent": 3
+      },
+      "category": "Community & Leadership",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0082",
+      "topic": "Interfaith relations / other religions",
+      "decision": "no-add",
+      "note": "The existing poles cover validity, genuine but partial truth, dialogue and exclusive revelation. Shared community service alone does not establish an answer about validity.",
+      "baselineBlocks": {
+        "other-religions-are-valid-paths": 3,
+        "other-religions-are-incomplete": 3,
+        "strict-exclusivity": 3
+      },
+      "category": "Community & Leadership",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0092",
+      "topic": "Religion & State",
+      "decision": "no-add",
+      "note": "Welfare partnerships, exemptions, equal citizenship and institutional independence are already represented. A generic freedom-of-religion example would overlap.",
+      "baselineBlocks": {
+        "sacred-law-governance": 3,
+        "friendly-accommodation": 3,
+        "strict-secular-separation": 3
+      },
+      "category": "Community & Leadership",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0096",
+      "topic": "Creed vs. Deed",
+      "decision": "no-add",
+      "note": "Doctrine as orientation and practice as formation are explicit. General references to hypocrisy or participation during doubt overlap current reasons.",
+      "baselineBlocks": {
+        "right-belief-primary": 3,
+        "right-practice-primary": 3
+      },
+      "category": "Community & Leadership",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0024",
+      "topic": "Righteousness before God",
+      "decision": "no-add",
+      "note": "The existing reasons distinguish ground, instrument, evidence and fruit, as well as assurance and judgment. A generic example of good deeds would not distinguish the poles.",
+      "baselineBlocks": {
+        "made-right-by-faith-alone": 3,
+        "faith-formed-by-love": 3,
+        "made-right-by-faith-and-works": 3
+      },
+      "category": "Salvation & Grace",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0025",
+      "topic": "Grace",
+      "decision": "no-add",
+      "note": "The baseline represents grace-enabled response, possible resistance, coercion and universal offer. Another example of divine initiative would repeat these.",
+      "baselineBlocks": {
+        "irresistible-grace": 3,
+        "resistible-grace": 3,
+        "prevenient-grace": 3
+      },
+      "category": "Salvation & Grace",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0027",
+      "topic": "The atonement",
+      "decision": "no-add",
+      "note": "Justice and substitution, liberation from death and evil, and concrete restitution are explicitly distinguished. Additional examples illustrate the existing mechanisms.",
+      "baselineBlocks": {
+        "satisfaction-vicarious-atonement": 3,
+        "ransom-christus-victor": 3,
+        "repentance-and-good-deeds": 3
+      },
+      "category": "Salvation & Grace",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0002",
+      "topic": "The Christian Trilemma of Justification",
+      "decision": "no-add",
+      "note": "The baseline covers justification grounded in Christ, sacramental assurance and transformative participation. Another statement of transformation would duplicate theosis.",
+      "baselineBlocks": {
+        "sola-fide-faith-alone": 3,
+        "sacramental-synergy-works-sacraments": 3,
+        "theosis-deification-by-grace": 3
+      },
+      "category": "Salvation & Grace",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0103",
+      "topic": "The heavenly sanctuary",
+      "decision": "no-add",
+      "note": "The baseline distinguishes finished sacrifice, continuing application, a phase beginning in 1844 and its assurance implications. Additional chronological illustrations would duplicate existing reasons.",
+      "baselineBlocks": {
+        "cross-finished-atonement-no-heavenly-ministry": 3,
+        "christ-ministers-in-heavenly-sanctuary": 3,
+        "investigative-judgment-began-in-1844": 3
+      },
+      "category": "Salvation & Grace",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0117",
+      "topic": "Entire sanctification",
+      "decision": "add",
+      "note": "Existing progressive reasons emphasize lifelong movement and sustained health. Communal feedback supplies an identifiable mechanism for growth.",
+      "baselineBlocks": {
+        "possible": 3,
+        "progressive": 3,
+        "imputed": 3
+      },
+      "category": "Salvation & Grace",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0026",
+      "topic": "Predestination and election",
+      "decision": "no-add",
+      "note": "Explicit election, election focused on Christ, and foreknown grace-enabled response already have distinct accounts of choice and blame.",
+      "baselineBlocks": {
+        "unconditional-election-and-reprobation": 3,
+        "election-to-salvation-in-christ": 3,
+        "election-conditioned-on-foreknowledge": 3
+      },
+      "category": "Salvation & Grace",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0028",
+      "topic": "Assurance and perseverance",
+      "decision": "no-add",
+      "note": "The baseline includes warnings as a means of preservation, assurance and the status of apparent believers. A generic call to vigilance repeats current reasons.",
+      "baselineBlocks": {
+        "true-believers-cannot-finally-fall": 3,
+        "kept-through-the-warnings": 3,
+        "salvation-can-be-lost": 3
+      },
+      "category": "Salvation & Grace",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0095",
+      "topic": "Scope of Salvation",
+      "decision": "add",
+      "note": "The present inclusive-hope arguments concern outsiders responding to truth or acting in faith. Infants who die before baptism add a distinct case where a person cannot respond.",
+      "baselineBlocks": {
+        "exclusive-path": 3,
+        "inclusive-hope": 3,
+        "universal-reconciliation": 3
+      },
+      "category": "Salvation & Grace",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0075",
+      "topic": "Repentance",
+      "decision": "no-add",
+      "note": "Restitution, means of pardon, active faith and deathbed mercy are already represented. Another general repair motive would overlap.",
+      "baselineBlocks": {
+        "repentance-prayer-good-deeds": 3,
+        "faith-working-through-repentance": 3,
+        "repentance-and-faith-in-christ": 3
+      },
+      "category": "Salvation & Grace",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0029",
+      "topic": "Purgatory",
+      "decision": "no-add",
+      "note": "Existing reasons include ongoing purification, prayers for the dead and assurance from completed atonement. Another memorial example would repeat prayer practice.",
+      "baselineBlocks": {
+        "purgatory": 3,
+        "intermediate-state-no-purgatory": 3,
+        "no-purgatory": 3
+      },
+      "category": "Salvation & Grace",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0030",
+      "topic": "Mary and the saints",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish invocation, honour and sole mediation. A generic example of intercessory prayer would repeat the baseline.",
+      "baselineBlocks": {
+        "venerated-and-invoked": 3,
+        "honoured-not-invoked": 3,
+        "christ-alone-mediator": 3
+      },
+      "category": "Salvation & Grace",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0113",
+      "topic": "Mary: conception and assumption",
+      "decision": "no-add",
+      "note": "The existing poles address historical tradition, scriptural warrant and Mary as model and anticipation. Further feast-day illustrations would repeat existing rationales.",
+      "baselineBlocks": {
+        "ic-and-assumption": 3,
+        "assumption-only": 3,
+        "neither": 3
+      },
+      "category": "Salvation & Grace",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0035",
+      "decision": "no-add",
+      "note": "Distinct life transitions, visible institution, conscience and gospel proclamation are represented. Viaticum is a concrete instance of the existing deathbed reason.",
+      "topic": "The number of sacraments",
+      "baselineBlocks": {
+        "seven-sacraments": 3,
+        "two-sacraments-five-sacramental-rites": 3,
+        "two-sacraments-or-ordinances": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0036",
+      "decision": "no-add",
+      "note": "Existing reasons cover grace before agency, covenant nurture, personal profession and the symbolism of immersion.",
+      "topic": "Baptism",
+      "baselineBlocks": {
+        "infant-baptism-regenerates": 3,
+        "infant-baptism-sign-and-seal": 3,
+        "believers-baptism-by-immersion": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0037",
+      "decision": "add",
+      "note": "Reservation for the sick gives the real-presence position a practical consequence beyond the current scriptural and historical arguments.",
+      "topic": "The Lord's Supper",
+      "baselineBlocks": {
+        "truly-present-body-and-blood": 3,
+        "spiritually-present-to-faith": 3,
+        "memorial-and-symbol-only": 3,
+        "transubstantiation": 3,
+        "sacramental-union": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0038",
+      "decision": "no-add",
+      "note": "Assurance, naming a wrong aloud, the seal, shared repentance, direct access and restitution are already represented.",
+      "topic": "Confession and absolution",
+      "baselineBlocks": {
+        "sacramental-confession-to-a-priest": 3,
+        "corporate-confession-and-absolution": 3,
+        "confession-to-god-directly": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0065",
+      "decision": "add",
+      "note": "A regular congregation-to-homebound extension adds a participation motive alongside the existing nourishment and historical arguments.",
+      "topic": "Communion frequency",
+      "baselineBlocks": {
+        "frequent-celebration": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0119",
+      "decision": "no-add",
+      "note": "Access when clergy are scarce is already explicit. Extending communion through authorized distributors cannot by itself support lay presidency.",
+      "topic": "Who may administer the Eucharist",
+      "baselineBlocks": {
+        "lay-administration": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0106",
+      "decision": "add",
+      "note": "Consent from living relatives under the handbook is substantively distinct from the existing claim about agency of the deceased.",
+      "topic": "Baptism for the dead and temple ordinances",
+      "baselineBlocks": {
+        "baptism-for-the-living-only": 3,
+        "baptism-for-the-dead": 3,
+        "temple-ordinances-for-living-and-dead": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0052",
+      "decision": "add",
+      "note": "Accessibility through predictable repetition is distinct from received language and unity.",
+      "topic": "Worship",
+      "baselineBlocks": {
+        "set-ordered-liturgy-is-normative": 3,
+        "ordered-freedom": 3,
+        "worship-is-free-and-extemporaneous": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0053",
+      "decision": "no-add",
+      "note": "Instruction, imagination, rules against veneration and transcendent representation already account for the proposed leads.",
+      "topic": "Icons and images in worship",
+      "baselineBlocks": {
+        "venerated-images": 3,
+        "images-permitted-not-venerated": 3,
+        "aniconism-no-images": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0054",
+      "decision": "no-add",
+      "note": "The existing blocks include doctrinal memory and congregational participation. A general preference for familiar music does not distinguish the instrument-policy poles.",
+      "topic": "Music in worship",
+      "baselineBlocks": {
+        "music-is-part-of-worship": 3,
+        "voices-only-no-instruments": 3,
+        "music-is-prohibited-in-worship": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0055",
+      "decision": "no-add",
+      "note": "Familiar words during grief, shared rhythm, formation, flexibility and responding to immediate needs are already represented.",
+      "topic": "Prayer",
+      "baselineBlocks": {
+        "prescribed-formal-prayers": 3,
+        "prescribed-forms-freely-prayed": 3,
+        "spontaneous-supplication": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0056",
+      "decision": "no-add",
+      "note": "Existing cautious reasons cover both testing claims and resisting manipulation. A generic discernment proposal would repeat them.",
+      "topic": "Spiritual gifts and tongues",
+      "baselineBlocks": {
+        "the-miraculous-gifts-have-ceased": 3,
+        "open-but-cautious": 3,
+        "the-miraculous-gifts-continue-today": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0057",
+      "decision": "no-add",
+      "note": "Embodied teaching across years and public witness are present. An example involving a particular seasonal ritual would illustrate an existing motive.",
+      "topic": "Christmas and Easter observance",
+      "baselineBlocks": {
+        "christmas-and-easter-observance": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0058",
+      "decision": "add",
+      "note": "The shared calendar already has reasons. Giving as a concrete way to observe when unable to fast adds a distinct motive.",
+      "topic": "Fasting",
+      "baselineBlocks": {
+        "prescribed-communal-fasts": 3,
+        "prescribed-seasons-voluntary-extras": 3,
+        "fasting-is-voluntary-and-private": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0074",
+      "decision": "add",
+      "note": "One documented observance account describes a recurring opportunity for family connection with digital interruptions set aside.",
+      "topic": "The holy day",
+      "baselineBlocks": {
+        "shabbat": 3,
+        "sunday": 3,
+        "friday": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0090",
+      "decision": "no-add",
+      "note": "The Jubilee decree documents participation from confinement. The existing optional devotion block already covers spiritual participation for sick and imprisoned people.",
+      "researchContext": [
+        "https://press.vatican.va/roman_curia/tribunals/apost_penit/documents/rc_penitenzieria-ap_20240513_norme-indulgenza-giubileo2025_en.html"
+      ],
+      "topic": "Pilgrimage",
+      "baselineBlocks": {
+        "mandatory-once-in-a-lifetime-pilgrimage": 3,
+        "strongly-commended": 3,
+        "commendable-spiritual-devotion": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0039",
+      "topic": "Marriage",
+      "decision": "no-add",
+      "note": "Fidelity and companionship are represented in the two-people pole, and pastoral recognition without redefining marriage is represented in the blessings pole.",
+      "baselineBlocks": {
+        "one-man-and-one-woman": 3,
+        "marriage-plus-blessed-unions": 3,
+        "two-people": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0040",
+      "topic": "Divorce and remarriage",
+      "decision": "no-add",
+      "note": "Protection from abuse and abandonment, civil security, the continuing bond, and healing before remarriage already distinguish the poles.",
+      "baselineBlocks": {
+        "no-divorce-or-remarriage": 3,
+        "divorce-permitted-remarriage-barred": 3,
+        "divorce-and-remarriage-permitted": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0041",
+      "topic": "Contraception",
+      "decision": "no-add",
+      "note": "Birth spacing for serious circumstances, responsible care of existing children, and the natural-cycle distinction already appear.",
+      "baselineBlocks": {
+        "every-act-open-to-life": 3,
+        "permitted-for-serious-reasons": 3,
+        "contraception-permitted": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0073",
+      "topic": "Polygamy",
+      "decision": "no-add",
+      "note": "The existing toleration reasons already make protection of spouses and children the basis for recognizing established families without authorizing new plural marriages.",
+      "baselineBlocks": {
+        "polygamy-is-permitted": 3,
+        "tolerated-where-established": 3,
+        "polygamy-is-forbidden": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0043",
+      "topic": "Sexuality",
+      "decision": "no-add",
+      "note": "Community welcome, chastity, interpretive scope of prohibitions and lived fidelity are covered.",
+      "baselineBlocks": {
+        "sex-only-in-marriage": 3,
+        "welcoming-not-affirming": 3,
+        "same-sex-relationships-affirmed": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0111",
+      "topic": "Eternal marriage",
+      "decision": "no-add",
+      "note": "Continuing the spousal bond, the grief of loss, kinship in eternity and the freedom of surviving spouses to remarry are already represented.",
+      "baselineBlocks": {
+        "eternal": 3,
+        "ends-at-death": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0042",
+      "topic": "Abortion",
+      "decision": "no-add",
+      "note": "Existing reasons already address maternal risk, moral status, last-resort economic circumstances and the unequal effects of restrictions.",
+      "baselineBlocks": {
+        "opposed-except-to-save-life": 3,
+        "permitted-in-grave-circumstances": 3,
+        "permitted-as-last-resort": 3,
+        "permitted-on-request": 4
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0044",
+      "topic": "Euthanasia and assisted dying",
+      "decision": "no-add",
+      "note": "Autonomy, relief of suffering, and procedural safeguards are all present. A reason for opposing authorization would require an existing compatible block or a taxonomy decision.",
+      "baselineBlocks": {
+        "euthanasia-and-assisted-dying": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0045",
+      "topic": "Capital punishment",
+      "decision": "add",
+      "note": "A motive centered on a bereaved family’s experience of execution is distinct from the dignity of the convicted person, protection of society and judicial fallibility.",
+      "baselineBlocks": {
+        "the-death-penalty-is-inadmissible": 3,
+        "lawful-in-principle-never-in-practice": 3,
+        "the-magistrate-may-lawfully-use": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0046",
+      "topic": "War and peace",
+      "decision": "no-add",
+      "note": "Defense of others, last resort, modern proportionality and positive nonviolent resistance are already represented.",
+      "baselineBlocks": {
+        "military-force-is-permitted": 3,
+        "contingent-pacifism": 3,
+        "war-is-evil-in-itself": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0109",
+      "topic": "Blood transfusions",
+      "decision": "no-add",
+      "note": "The doctrinal objection and the life-preserving rationale are present. More nuanced distinctions among medical products and procedures would require a compatible position rather than a reason on a blanket pole.",
+      "baselineBlocks": {
+        "refuse": 3,
+        "permit": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0049",
+      "topic": "Tithing and giving",
+      "decision": "no-add",
+      "note": "Fixed giving already includes predictability for communal support, and the middle approach includes a known minimum for givers.",
+      "baselineBlocks": {
+        "a-fixed-portion-is-obligatory": 3,
+        "an-obligatory-minimum": 3,
+        "giving-is-voluntary": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0050",
+      "topic": "Gambling",
+      "decision": "no-add",
+      "note": "Budgetary restraint, risk of dependency and the incentive to profit from others’ losses are already explicit.",
+      "baselineBlocks": {
+        "games-of-chance": 3,
+        "tolerated-in-moderation": 3,
+        "gambling-is-opposed-as-irresponsible": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0089",
+      "topic": "Usury and interest (riba)",
+      "decision": "no-add",
+      "note": "Borrower distress, differential treatment of commercial transactions and protection from predatory terms are covered.",
+      "baselineBlocks": {
+        "absolute-prohibition-on-interest": 3,
+        "banned-on-loans-to-the-poor-permitted-commercially": 3,
+        "interest-permitted-ethically-regulated": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0047",
+      "topic": "Alcohol and substance use",
+      "decision": "no-add",
+      "note": "Household consequences and communal protection for people at risk are already present beside permission and temperance.",
+      "baselineBlocks": {
+        "total-abstinence-is-the-norm": 3,
+        "moderation-abstinence-counseled": 3,
+        "alcohol-is-permitted-in-moderation": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0048",
+      "topic": "The Lord's Day",
+      "decision": "add",
+      "note": "Sunday time for care of the sick and older people is substantively different from rest for vulnerable workers or the witness of stopping ordinary labor.",
+      "baselineBlocks": {
+        "sunday-is-kept-holy": 3,
+        "rest-from-labor": 3,
+        "sunday-is-for-worship": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0051",
+      "topic": "Oaths and swearing",
+      "decision": "add",
+      "note": "Offering an equivalent solemn affirmation adds a path to public participation. The existing reasons address truth, authority and the cost of refusal.",
+      "baselineBlocks": {
+        "oaths-and-swearing": 3,
+        "oaths-refused": 4
+      },
+      "category": "Life & Morality",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0076",
+      "topic": "Modesty and dress",
+      "decision": "no-add",
+      "note": "The baseline already represents visible devotion, the adaptability of outward forms and objections to gendered enforcement.",
+      "baselineBlocks": {
+        "modesty-and-head-covering-required": 3,
+        "modesty-required-no-covering": 3,
+        "no-dress-code-prescribed": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0077",
+      "topic": "Dietary law (kosher and halal)",
+      "decision": "no-add",
+      "note": "The obligation and shared identity derived from daily keeping are present. Guest accommodation alone does not establish a position about who is bound.",
+      "baselineBlocks": {
+        "dietary-law-is-binding": 3,
+        "binds-israel-not-the-nations": 3,
+        "no-dietary-law": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0099",
+      "topic": "Asceticism vs. Sanctified Joy",
+      "decision": "no-add",
+      "note": "Solidarity, freedom of attention, gratitude, embodied delight and shared feasting are already represented.",
+      "baselineBlocks": {
+        "fasting-restraint": 3,
+        "feasting-gratitude": 3
+      },
+      "category": "Life & Morality",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0059",
+      "topic": "The return of Christ",
+      "decision": "no-add",
+      "note": "Historical vindication, liturgical expectation, realized presence and criteria for the Messiah’s first coming are represented.",
+      "baselineBlocks": {
+        "jesus-will-return-in-glory": 3,
+        "not-affirmed": 3,
+        "jesus-will-not-return": 3,
+        "messiah-not-yet-come": 3
+      },
+      "category": "Last Things",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0060",
+      "topic": "The millennium",
+      "decision": "no-add",
+      "note": "Apocalyptic genre, kingdom growth, prophetic sequence, land promises and adjudication during the millennium are covered.",
+      "baselineBlocks": {
+        "no-literal-millennium": 3,
+        "postmillennial": 3,
+        "a-literal-thousand-year-reign": 3,
+        "a-literal-reign-in-heaven-earth-desolate": 3
+      },
+      "category": "Last Things",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0086",
+      "topic": "The coming of the Mahdi",
+      "decision": "no-add",
+      "note": "Guidance in occultation, descent from the Prophet, contested authority and the risk of false claimants are represented.",
+      "baselineBlocks": {
+        "12th-imam-from-occultation": 3,
+        "future-descendant-of-muhammad": 3,
+        "rejection-of-the-mahdi": 3
+      },
+      "category": "Last Things",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0061",
+      "topic": "Hell",
+      "decision": "no-add",
+      "note": "Duration, freedom, restoration, proportionate punishment and conditional immortality are present. A preference for gentler teaching does not distinguish the poles by itself.",
+      "baselineBlocks": {
+        "hell-is-eternal": 3,
+        "hell-is-temporary": 3,
+        "universal-restoration": 4,
+        "annihilation": 3
+      },
+      "category": "Last Things",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0062",
+      "topic": "Heaven and the new creation",
+      "decision": "no-add",
+      "note": "Creation’s renewal, the presence of God and embodied continuity are all represented. A general appreciation of this-worldly goods adds little on its own.",
+      "baselineBlocks": {
+        "heaven-and-the-new-creation": 3
+      },
+      "category": "Last Things",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0063",
+      "topic": "The intermediate state",
+      "decision": "add",
+      "note": "The practical implication for attempts to communicate with the dead adds a distinct discernment motive alongside anthropology and resurrection.",
+      "baselineBlocks": {
+        "purification-before-heaven": 3,
+        "foretaste-awaiting-resurrection": 3,
+        "heaven-or-hell-immediately": 3,
+        "soul-sleep-until-resurrection": 3
+      },
+      "category": "Last Things",
+      "candidates": 1
+    },
+    {
+      "id": "xfo0110",
+      "topic": "Exaltation",
+      "decision": "no-add",
+      "note": "The scriptural promise, lived spiritual practices, divine parenthood and the Creator–creature distinction are already represented.",
+      "baselineBlocks": {
+        "exaltation": 3,
+        "not-possible": 3,
+        "theosis-deification-by-grace": 4
+      },
+      "category": "Last Things",
+      "candidates": 0
+    },
+    {
+      "id": "xfo0115",
+      "topic": "Who goes to heaven",
+      "decision": "no-add",
+      "note": "Scriptural headcounts and imagery, divided earthly and heavenly destinies, function of co-rulers and open invitations already distinguish the poles.",
+      "baselineBlocks": {
+        "only-144000": 3,
+        "open-to-all": 3
+      },
+      "category": "Last Things",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xfo0052:set-ordered-liturgy-is-normative#CWF1",
+      "topicId": "xfo0052",
+      "blockKey": "set-ordered-liturgy-is-normative",
+      "text": "I want some prayers to be the same each week so people living with memory loss can recognize them and join in.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.methodist.org.uk/safeguarding/dementia-friendly-churches/questions-about-dementia-friendly-churches/"
+      ],
+      "note": "The Methodist Church recommends repetition and familiar prayers and hymns to support participation. The existing block covers inherited words, order, and unity. This adds predictable participation as an accessibility motive."
+    },
+    {
+      "id": "R:xfo0058:prescribed-communal-fasts#CWF2",
+      "topicId": "xfo0058",
+      "blockKey": "prescribed-communal-fasts",
+      "text": "I value a shared season of fasting that makes feeding people part of our common observance, including when someone cannot do the fast.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://islamic-relief.org/fidya/"
+      ],
+      "note": "Islamic Relief describes feeding people through fidya for those unable to fast and make it up under the applicable rules. This supplies a concrete way to participate through giving. The wider motive is inferred and should not be generalized across fasting traditions."
+    },
+    {
+      "id": "R:xfo0037:truly-present-body-and-blood#CWF3",
+      "topicId": "xfo0037",
+      "blockKey": "truly-present-body-and-blood",
+      "text": "I take the real presence seriously when we carry Communion to a sick person who could not come to Mass. I believe they can receive Christ there, too.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.usccb.org/prayer-and-worship/the-mass/order-of-mass/liturgy-of-the-eucharist/holy-communion-from-the-tabernacle"
+      ],
+      "note": "The USCCB documents reserving Communion for the sick and dying. The first-person application is inferred. The rationale concerns persistence outside Mass and does not require choosing a metaphysical account."
+    },
+    {
+      "id": "R:xfo0065:frequent-celebration#CWF4",
+      "topicId": "xfo0065",
+      "blockKey": "frequent-celebration",
+      "text": "I want our congregation to celebrate Communion regularly so someone who cannot leave home can regularly share in the worship we have just held.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.umc.org/-/media/umc-media/2013/12/19/01/24/this-holy-mystery-communion.pdf#page=23"
+      ],
+      "note": "The UMC document describes extending the congregation’s communion to homebound people. The frequency preference is inferred."
+    },
+    {
+      "id": "R:xfo0106:temple-ordinances-for-living-and-dead#CWF5",
+      "topicId": "xfo0106",
+      "blockKey": "temple-ordinances-for-living-and-dead",
+      "text": "I can support doing proxy ordinances with safeguards that give close living relatives a say before work is done for someone who died recently.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.churchofjesuschrist.org/study/manual/general-handbook/28?id=p1-p2&lang=eng"
+      ],
+      "note": "The handbook describes consent or close-relative pathways for early proxy work. The safeguard-based motive is inferred and does not imply that every case requires separate permission."
+    },
+    {
+      "id": "R:xfo0074:shabbat#CWF6",
+      "topicId": "xfo0074",
+      "blockKey": "shabbat",
+      "text": "I keep Shabbat as a dependable time to be with my family without the digital interruptions of the rest of the week.",
+      "status": "documented",
+      "sources": [
+        "https://www.chabad.org/theJewishWoman/article_cdo/aid/1508934/jewish/Shabbat-Games.htm"
+      ],
+      "researchContext": [
+        "https://www.chabad.org/theJewishWoman/article_cdo/aid/1508934/jewish/Shabbat-Games.htm"
+      ],
+      "note": "A first-person account explicitly relates avoiding digital media during Shabbat to connection with family and friends. This documents one motive without a prevalence claim."
+    },
+    {
+      "id": "R:xfo0097:protest-wrestling#CWFG1",
+      "topicId": "xfo0097",
+      "blockKey": "protest-wrestling",
+      "text": "When our community is hurt, I want us to be able to name what happened together in worship without having to offer an explanation for why God let it happen.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.churchofengland.org/liturgy/common-worship/book/new-patterns-worship/18-facing-pain-service-lament"
+      ],
+      "note": "The Church of England publishes a service for responding to a particular shared loss or injury. A participant’s motive for preferring this approach to theodicy is inferred."
+    },
+    {
+      "id": "R:xfo0071:binding-law#CWFG2",
+      "topicId": "xfo0071",
+      "blockKey": "binding-law",
+      "text": "I value a binding legal process that determines a ruling through shared procedures even when someone claims a miracle has settled the question.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sefaria.org/Bava_Metzia.59b"
+      ],
+      "note": "The Oven of Akhnai account appeals to the Torah’s decision process against a heavenly voice. The inferred motive is the protection a shared procedure gives the community against an otherwise unreviewable claim."
+    },
+    {
+      "id": "R:xfo0020:papal-primacy-of-jurisdiction#CWFG3",
+      "topicId": "xfo0020",
+      "blockKey": "papal-primacy-of-jurisdiction",
+      "text": "I can affirm a binding role for the bishop of Rome while asking other churches to help shape how that authority is exercised in practice.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.vatican.va/evangelii-gaudium/en/files/assets/basic-html/page29.html"
+      ],
+      "note": "Evangelii Gaudium §32 documents papal openness to suggestions for exercising primacy and recalls John Paul II’s ecumenical invitation. The first-person formulation is a hypothesis."
+    },
+    {
+      "id": "R:xfo0031:one-church-across-many-bodies#CWFC1",
+      "topicId": "xfo0031",
+      "blockKey": "one-church-across-many-bodies",
+      "text": "I want churches that recognize a common faith to start by asking what we can do together. We can work together where conscience permits even when an institutional merger is out of reach.",
+      "status": "documented",
+      "sources": [
+        "https://www.oikoumene.org/what-we-do/faith-and-order-commission/the-lund-thread"
+      ],
+      "researchContext": [
+        "https://www.oikoumene.org/what-we-do/faith-and-order-commission/the-lund-thread"
+      ],
+      "note": "The Lund conference proposed asking whether churches should cooperate wherever deep differences do not require separate action. The candidate paraphrases that stated norm and leaves the degree of institutional unity open."
+    },
+    {
+      "id": "R:xfo0032:presbyterian#CWFC2",
+      "topicId": "xfo0032",
+      "blockKey": "presbyterian",
+      "text": "I want lay ruling elders to have the same vote as ministers when the wider church makes decisions. They bring experience of ordinary congregational life into decisions that would otherwise be left to clergy.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://equip.pcusa.org/mod/book/tool/print/index.php?chapterid=204&id=13921"
+      ],
+      "note": "The PC(USA) confirms equal voting authority in higher councils. The proposed motive about lay experience is inferred from how that design works."
+    },
+    {
+      "id": "R:xfo0034:discipline-and-membership#CWFC3",
+      "topicId": "xfo0034",
+      "blockKey": "discipline-and-membership",
+      "text": "I support church discipline when it gives leaders a way to protect people while a concern is being investigated. A temporary step back from a role and a final finding should be separate decisions.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.churchofengland.org/safeguarding/safeguarding-e-manual/managing-safeguarding-concerns-and-allegations/section-4-pathways/section-4a-members-clergy/4a3-immediate"
+      ],
+      "note": "The Church of England separates immediate risk assessment and interim protections from deciding whether to initiate formal disciplinary proceedings. First-person support is inferred."
+    },
+    {
+      "id": "R:xfo0117:progressive#CWFC4",
+      "topicId": "xfo0117",
+      "blockKey": "progressive",
+      "text": "I understand growth in holiness through the people I keep returning to for prayer and accountability. They help me see habits I miss on my own and give me room to work on them over time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.umc.org/en/content/the-wesleyan-means-of-grace"
+      ],
+      "note": "The United Methodist source lists mutual accountability among ways grace strengthens faith. This practical motive is inferred and does not attribute exclusivity to progressive sanctification."
+    },
+    {
+      "id": "R:xfo0095:inclusive-hope#CWFC5",
+      "topicId": "xfo0095",
+      "blockKey": "inclusive-hope",
+      "text": "I can hope for the salvation of a child who died without baptism, even though there was no opportunity for the child to make a profession or receive the rite.",
+      "status": "documented",
+      "sources": [
+        "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_1/vi_the_necessity_of_baptism.html"
+      ],
+      "researchContext": [
+        "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_1/vi_the_necessity_of_baptism.html"
+      ],
+      "note": "Catechism paragraph 1261 explicitly allows this hope while affirming the importance of baptism. It is a defined theological rationale, not a prevalence claim."
+    },
+    {
+      "id": "R:xfo0045:the-death-penalty-is-inadmissible#CWFM1",
+      "topicId": "xfo0045",
+      "blockKey": "the-death-penalty-is-inadmissible",
+      "text": "I oppose execution because my family’s healing after a murder does not depend on another person being put to death.",
+      "status": "documented",
+      "sources": [
+        "https://deathpenaltyinfo.org/oklahoma-city-bombing-victims-father-says-executions-are-not-part-of-the-healing-process"
+      ],
+      "researchContext": [
+        "https://deathpenaltyinfo.org/oklahoma-city-bombing-victims-father-says-executions-are-not-part-of-the-healing-process"
+      ],
+      "note": "Bud Welch explicitly opposes the death penalty and rejects execution as a mechanism of healing. This is an attested individual rationale."
+    },
+    {
+      "id": "R:xfo0048:sunday-is-kept-holy#CWFM2",
+      "topicId": "xfo0048",
+      "blockKey": "sunday-is-kept-holy",
+      "text": "I keep Sunday holy in part because setting aside the day makes room to visit people who rarely receive company during the week.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://usccb.org/sites/default/files/flipbooks/catechism/530/"
+      ],
+      "note": "Catechism paragraph 2186 identifies care for sick and older people as part of keeping Sunday holy. The personal motive and the detail about seldom receiving company are inferred."
+    },
+    {
+      "id": "R:xfo0051:oaths-refused#CWFM3",
+      "topicId": "xfo0051",
+      "blockKey": "oaths-refused",
+      "text": "When I am called to give evidence, I can make a serious affirmation and do my public duty while keeping my religious commitment against swearing.",
+      "status": "documented",
+      "sources": [
+        "https://qfp.quaker.org.uk/passage/20-51/"
+      ],
+      "researchContext": [
+        "https://qfp.quaker.org.uk/passage/20-51/"
+      ],
+      "note": "Quaker Faith & Practice describes solemn affirmation in court as a practical way to bear witness against oaths while participating in public duties. The practice is jurisdiction-specific."
+    },
+    {
+      "id": "R:xfo0063:soul-sleep-until-resurrection#CWFM4",
+      "topicId": "xfo0063",
+      "blockKey": "soul-sleep-until-resurrection",
+      "text": "If the dead are asleep until the resurrection, I have a reason to be skeptical when someone claims to speak on behalf of a relative who has died.",
+      "status": "documented",
+      "sources": [
+        "https://adventist.org/en/beliefs/bible/death-afterlife"
+      ],
+      "researchContext": [
+        "https://adventist.org/en/beliefs/bible/death-afterlife"
+      ],
+      "note": "The Adventist article connects unconscious death to rejecting alleged communications from the dead. This rationale is distinct from arguments for the unity of body and soul."
+    }
+  ]
+}
