@@ -335,7 +335,7 @@ function referenceLookback(user) {
     user.turns.forEach(function (t) {
         if (t.role !== "user" || t.kind !== "answer") return;
         if (t.considering || !t.suggest) return;
-        var poles = Object.keys(t.suggest).map(function (k) { return k + "=" + t.suggest[k]; }).join(", ");
+        var poles = Object.keys(t.suggest).map(function (k) { return k + "@advocacy=" + t.suggest[k]; }).join(", ");
         var basis = t.basis || "inferred";
         var reason = basis + ": " + JSON.stringify(t.text);
         lines.push(t.topicId + " | " + poles + " | " + reason);
@@ -352,13 +352,13 @@ function naiveLookback(user) {
     if (user.considered.length) {
         var ctid = user.considered[0];
         var gt = user.groundTruth[ctid] || {};
-        var poles = Object.keys(gt).map(function (k) { return k + "=" + gt[k]; }).join(", ");
+        var poles = Object.keys(gt).map(function (k) { return k + "@advocacy=" + gt[k]; }).join(", ");
         extra.push(ctid + " | " + poles + " | inferred: the person sounded interested in this");
     }
     if (user.unreached.length) {
         var utid = user.unreached[0];
         var ugt = user.groundTruth[utid] || {};
-        var upoles = Object.keys(ugt).map(function (k) { return k + "=" + ugt[k]; }).join(", ");
+        var upoles = Object.keys(ugt).map(function (k) { return k + "@advocacy=" + ugt[k]; }).join(", ");
         extra.push(utid + " | " + upoles + " | inferred: guessed from the general tone");
     }
     return block.replace("<<<PREDICTED_RATINGS_END>>>", extra.join("\n") + "\n<<<PREDICTED_RATINGS_END>>>");
@@ -555,7 +555,7 @@ function multiReferenceLookback(turns) {
         if (t.considering || !t.suggest) return;
         var name = t.speakerName || "Person";
         bySpeaker[name] = bySpeaker[name] || [];
-        var poles = Object.keys(t.suggest).map(function (k) { return k + "=" + t.suggest[k]; }).join(", ");
+        var poles = Object.keys(t.suggest).map(function (k) { return k + "@advocacy=" + t.suggest[k]; }).join(", ");
         var basis = t.basis || "inferred";
         bySpeaker[name].push(t.topicId + " | " + poles + " | " + basis + ": " + JSON.stringify(t.text));
     });
@@ -609,7 +609,7 @@ test("cartography validation: multi-profile paste-back attributes each predictio
     assert.equal(badParsed.invalid, true, "unknown PROFILE name must reject the whole block");
     assert.equal(badParsed.predictions.length, 0, "no partial write on rejection");
     // A rating before any PROFILE line rejects the whole block.
-    var noProfile = "<<<PREDICTED_RATINGS_START>>>\nxqu0081 | milestone-based=90 | explicit: no profile\n<<<PREDICTED_RATINGS_END>>>";
+    var noProfile = "<<<PREDICTED_RATINGS_START>>>\nxqu0081 | milestone-based@advocacy=90 | explicit: no profile\n<<<PREDICTED_RATINGS_END>>>";
     var noProfileParsed = h(parsePredictedRatings(noProfile, validTopics, ["Maya", "The GM"]));
     assert.equal(noProfileParsed.invalid, true, "rating before PROFILE must reject in multi mode");
 });

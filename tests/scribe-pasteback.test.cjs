@@ -66,7 +66,7 @@ ctx.document = {
 const reply = [
     "The talk itself.",
     "<<<PREDICTED_RATINGS_START>>>",
-    "xpo0001 | support=70, oppose=-40 | said the evidence is settled",
+    "xpo0001 | support@advocacy=70, oppose@advocacy=-40 | said the evidence is settled",
     "<<<PREDICTED_RATINGS_END>>>"
 ].join("\n");
 const res = SX.sxHandleRatingPaste(reply, ["xpo0001", "xpo0002"], container, statusEl,
@@ -84,7 +84,7 @@ assert.equal(container.children.length, 1);
 
 // 3. A malformed block records nothing and says so.
 const bad = SX.sxHandleRatingPaste(
-    "<<<PREDICTED_RATINGS_START>>>\nxpo9999 | support=10 | invented topic\n<<<PREDICTED_RATINGS_END>>>",
+    "<<<PREDICTED_RATINGS_START>>>\nxpo9999 | support@advocacy=10 | invented topic\n<<<PREDICTED_RATINGS_END>>>",
     ["xpo0001"], container, statusEl, { participants: [{ id: "jason", name: "Jason" }] });
 assert.equal(bad.ratings.invalid, true, "unknown topic rejects the whole block");
 assert.ok(statusEl.textContent.includes("not used"), "the rejection is surfaced");

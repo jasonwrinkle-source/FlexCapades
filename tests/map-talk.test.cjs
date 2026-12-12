@@ -494,7 +494,8 @@ lsStore.set("sx_you_profile_id", "you-test");
 // First Ladder order, and that suggestions are never silently recorded.
 const instr = SX.sxPredictedRatingsInstruction(["t0002", "xpo0001", "xpo0002"]);
 assert.ok(instr.includes("<<<PREDICTED_RATINGS_START>>>"), "the instruction names the block delimiters");
-assert.ok(instr.includes("topic-id | pole=value (or pole@advocacy=value), pole@receptivity=value | reason"), "the instruction states the symmetric line format, plain advocacy as shorthand");
+assert.ok(instr.includes("topic-id | pole@advocacy=value, pole@receptivity=value | reason"), "the instruction states the explicit symmetric line format");
+assert.ok(!instr.includes("pole=value"), "the instruction carries no plain advocacy shorthand");
 assert.ok(instr.includes("Questions, First Ladder order: xpo0002, xpo0001, t0002"), "the instruction lists the questions in ladder order");
 assert.ok(instr.includes("Every prediction is provisional"), "the instruction says provisional suggestions, never silent recording");
 assert.ok(instr.includes("Predict, do not reproduce"), "the instruction forecasts post-indaba positions, not copies of existing ratings");
@@ -511,8 +512,8 @@ const VALID = {
 const goodPaste = [
     "Here is the talk about the map. The voices part sharply on the question of how we choose.",
     "<<<PREDICTED_RATINGS_START>>>",
-    "xpo0002 | support=75, oppose=-60 | You said the current system entrenches the loudest voices.",
-    "xpo0001 | support=80, oppose=-70 | You talked about the subject as if the science is settled.",
+    "xpo0002 | support@advocacy=75, oppose@advocacy=-60 | You said the current system entrenches the loudest voices.",
+    "xpo0001 | support@advocacy=80, oppose@advocacy=-70 | You talked about the subject as if the science is settled.",
     "<<<PREDICTED_RATINGS_END>>>",
     "That is the talk."
 ].join("\n");
@@ -524,27 +525,26 @@ assert.deepEqual(h(good.predictions[0].poles), { support: 75, oppose: -60 });
 assert.equal(good.predictions[1].topicId, "xpo0001");
 assert.ok(good.predictions[1].reason.includes("science is settled"), "the reason is carried");
 assert.equal(SX.sxParsePredictedRatings("just a talk, no block", VALID).delimited, false, "no block is not an error");
-const badTopic = SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo9999 | support=50 | No such topic.\n<<<PREDICTED_RATINGS_END>>>", VALID);
+const badTopic = SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo9999 | support@advocacy=50 | No such topic.\n<<<PREDICTED_RATINGS_END>>>", VALID);
 assert.equal(badTopic.invalid, true, "an unknown topic rejects the whole block");
 assert.equal(badTopic.predictions.length, 0, "nothing survives a rejected block");
-assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support=150 | Too big.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "a value outside -100..100 rejects the block");
-assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | cheer=50 | No such pole.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "an unknown pole rejects the block");
-assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support=50\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "a line without a reason rejects the block");
-assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support=50 | Fine.\n", VALID).invalid, true, "an unclosed block rejects");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@advocacy=150 | Too big.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "a value outside -100..100 rejects the block");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | cheer@advocacy=50 | No such pole.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "an unknown pole rejects the block");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@advocacy=50\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "a line without a reason rejects the block");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@advocacy=50 | Fine.\n", VALID).invalid, true, "an unclosed block rejects");
 assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "an empty block rejects");
-const dup = SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support=10 | First.\nxpo0001 | support=90 | Second wins.\n<<<PREDICTED_RATINGS_END>>>", VALID);
+const dup = SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@advocacy=10 | First.\nxpo0001 | support@advocacy=90 | Second wins.\n<<<PREDICTED_RATINGS_END>>>", VALID);
 assert.equal(dup.invalid, false);
 assert.equal(dup.predictions.length, 1, "a duplicate topic keeps one line");
 assert.equal(dup.predictions[0].poles.support, 90, "the last line wins, as in the Steward rule");
 
 // Numeric receptivity channel (owner ruling 2026-12-12): receptivity
 // is the flank a prediction can most legitimately write after
-// listening. pole@receptivity=value rides beside plain pole=value
-// (advocacy); old blocks parse identically (empty receptivity).
-assert.deepEqual(h(good.predictions[0].receptivity), {}, "an old-format line carries empty receptivity — backward compatible");
+// listening. pole@receptivity=value rides beside pole@advocacy=value.
+assert.deepEqual(h(good.predictions[0].receptivity), {}, "an advocacy-only line carries empty receptivity");
 const recPaste = [
     "<<<PREDICTED_RATINGS_START>>>",
-    "xpo0001 | support=80, support@receptivity=65, oppose@receptivity=-10 | Endorsed support; openness to the other side grew.",
+    "xpo0001 | support@advocacy=80, support@receptivity=65, oppose@receptivity=-10 | Endorsed support; openness to the other side grew.",
     "xpo0002 | support@receptivity=40 | No endorsement; receptivity alone forecast.",
     "<<<PREDICTED_RATINGS_END>>>"
 ].join("\n");
@@ -559,23 +559,30 @@ assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 
 assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@receptivity=50, support@receptivity=60 | Twice.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "a duplicated receptivity pole rejects the block");
 assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nt0001 | give=50, give@receptivity=60 | Both flanks already.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "@receptivity on a give/receive pole rejects — plain values already carry both flanks");
 assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@openness=50 | Wrong flank name.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "an unknown @flank rejects the block");
-// Symmetric explicit advocacy (owner ruling 2026-12-12):
-// pole@advocacy=value means exactly plain pole=value, which remains
-// valid shorthand. Duplicate detection spans both spellings.
+// Explicit forms only (owner rulings 2026-12-12): advocacy is
+// pole@advocacy=value, receptivity is pole@receptivity=value, and a
+// bare pole=value on an advocacy/receptivity topic is malformed.
+// Give/receive poles keep give=value / receive=value.
 const advPaste = [
     "<<<PREDICTED_RATINGS_START>>>",
-    "xpo0001 | support@advocacy=80, oppose=-70, support@receptivity=65 | Explicit advocacy beside plain shorthand and receptivity.",
+    "xpo0001 | support@advocacy=80, oppose@advocacy=-70, support@receptivity=65 | Explicit advocacy beside receptivity.",
     "xpo0002 | support@advocacy=40 | Explicit advocacy alone.",
     "<<<PREDICTED_RATINGS_END>>>"
 ].join("\n");
 const advParsed = SX.sxParsePredictedRatings(advPaste, VALID);
 assert.equal(advParsed.invalid, false, "@advocacy values parse");
-assert.deepEqual(h(advParsed.predictions[0].poles), { support: 80, oppose: -70 }, "@advocacy lands in the advocacy map, identical to plain form");
-assert.deepEqual(h(advParsed.predictions[0].receptivity), { support: 65 }, "mixed explicit advocacy, plain advocacy and receptivity keep their flanks");
+assert.deepEqual(h(advParsed.predictions[0].poles), { support: 80, oppose: -70 }, "@advocacy lands in the advocacy map");
+assert.deepEqual(h(advParsed.predictions[0].receptivity), { support: 65 }, "explicit advocacy and receptivity keep their flanks");
 assert.deepEqual(h(advParsed.predictions[1].poles), { support: 40 }, "an @advocacy-only line carries advocacy values");
 assert.deepEqual(h(advParsed.predictions[1].receptivity), {}, "an @advocacy-only line carries no receptivity values");
-assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support=10, support@advocacy=20 | Same pole, both spellings.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "plain + @advocacy for one pole is a duplicate and rejects the block");
-assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@advocacy=10, support=20 | Same pole, both spellings reversed.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "@advocacy + plain for one pole is a duplicate and rejects the block");
+const bareAdvocacy = SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support=80 | Bare advocacy.\n<<<PREDICTED_RATINGS_END>>>", VALID);
+assert.equal(bareAdvocacy.invalid, true, "bare pole=value on an advocacy/receptivity topic rejects the block");
+assert.equal(bareAdvocacy.predictions.length, 0, "nothing survives a bare-shorthand rejection");
+assert.ok(bareAdvocacy.error.includes("pole@advocacy=value"), "the rejection names the explicit advocacy form");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@advocacy=10, support=20 | Explicit beside bare.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "a bare assignment anywhere rejects the whole block");
+const giveReceive = SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nt0001 | give=50, receive=-20 | Give and receive are the pole keys.\n<<<PREDICTED_RATINGS_END>>>", VALID);
+assert.equal(giveReceive.invalid, false, "give=value / receive=value still parse");
+assert.deepEqual(h(giveReceive.predictions[0].poles), { give: 50, receive: -20 }, "give/receive plain values land as the pole values");
 assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@advocacy=10, support@advocacy=20 | Twice.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "a duplicated @advocacy pole rejects the block");
 assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@advocacy=150 | Too big.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "an @advocacy value outside -100..100 rejects the block");
 assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | cheer@advocacy=50 | No such pole.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true, "an unknown @advocacy pole rejects the block");

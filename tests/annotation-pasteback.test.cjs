@@ -218,11 +218,11 @@ const block = (body) => "<<<ANNOTATIONS_START>>>\n" + body + "\n<<<ANNOTATIONS_E
 {
     // A bad annotations block never voids a good ratings block, or
     // the reverse: the parsers are independent.
-    const text = "<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support=80, oppose=20 | the person said so\n<<<PREDICTED_RATINGS_END>>>\n" + block("xpo0001 | pole:nope | stated | bad");
+    const text = "<<<PREDICTED_RATINGS_START>>>\nxpo0001 | support@advocacy=80, oppose@advocacy=20 | the person said so\n<<<PREDICTED_RATINGS_END>>>\n" + block("xpo0001 | pole:nope | stated | bad");
     assert.equal(parseRatings(text, VALID).invalid, false);
     assert.equal(parseRatings(text, VALID).predictions.length, 1);
     assert.equal(parse(text, VALID, LOOKUP).invalid, true);
-    const text2 = block("xpo0001 | stated | good annotation") + "\n<<<PREDICTED_RATINGS_START>>>\nxpo9999 | support=80 | reason text\n<<<PREDICTED_RATINGS_END>>>";
+    const text2 = block("xpo0001 | stated | good annotation") + "\n<<<PREDICTED_RATINGS_START>>>\nxpo9999 | support@advocacy=80 | reason text\n<<<PREDICTED_RATINGS_END>>>";
     assert.equal(parse(text2, VALID, LOOKUP).invalid, false);
     assert.equal(parseRatings(text2, VALID).invalid, true);
 }
