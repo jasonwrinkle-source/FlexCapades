@@ -1,0 +1,17 @@
+{
+  "name": "flexcapades-ble-stage1-android-shell",
+  "version": "0.1.0-prototype",
+  "private": true,
+  "description": "D022 Stage 1 Android-first Capacitor thin native BLE shell prototype (NOT for production deploy)",
+  "scripts": {
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
