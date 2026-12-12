@@ -1,0 +1,452 @@
+{
+  "skin": "flexcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "f1c8a9566e9b4d3c2f8971226f5848a9c06c225363b73e341dc0f325d87cedae",
+    "topics": 32
+  },
+  "reviewedTopicCount": 32,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xfl0001",
+      "decision": "add",
+      "note": "A topic sheet can offer a predictable keyboard sequence independent of the map layout.",
+      "category": "Rating",
+      "topic": "Where you rate",
+      "baselineBlocks": {
+        "placard-first": 4,
+        "map-first": 4,
+        "hot-list-first": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xfl0002",
+      "decision": "no-add",
+      "note": "Durability, situational fluctuation and completeness are represented already.",
+      "category": "Rating",
+      "topic": "Leaning and appetite",
+      "baselineBlocks": {
+        "leaning-is-the-rating": 4,
+        "both-every-time": 4,
+        "appetite-is-the-rating": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0003",
+      "decision": "no-add",
+      "note": "Expressiveness and completion burden are represented. A no-drag alternative would serve either pole.",
+      "category": "Rating",
+      "topic": "The cross slider",
+      "baselineBlocks": {
+        "two-lines-one-puck-each": 4,
+        "one-number-is-enough": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0004",
+      "decision": "no-add",
+      "note": "The existing reasons already distinguish strength from preference, selective salience and redundancy.",
+      "category": "Rating",
+      "topic": "Intensity",
+      "baselineBlocks": {
+        "every-time": 4,
+        "when-it-matters": 4,
+        "never": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0030",
+      "decision": "no-add",
+      "note": "Hub defaults, deliberate leaf ratings and priority protection for limits are explicit.",
+      "category": "Rating",
+      "topic": "Branch ratings and limits",
+      "baselineBlocks": {
+        "branch-first": 4,
+        "leaf-by-leaf": 4,
+        "branch-limits-gate": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0005",
+      "decision": "no-add",
+      "note": "Each view’s opening purpose is explicit. Adding a different sequence requires a new comparison or duplicates these openings.",
+      "category": "Comparing",
+      "topic": "The pair views",
+      "baselineBlocks": {
+        "cross-play": 4,
+        "straight-talk": 4,
+        "circle-minus-indaba": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0006",
+      "decision": "no-add",
+      "note": "Group-level aggregation, pairs for consent and non-use as a scope choice are explicit.",
+      "category": "Comparing",
+      "topic": "Groups of three or more",
+      "baselineBlocks": {
+        "whole-room": 4,
+        "pairs-only": 4,
+        "dont-compare": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0007",
+      "decision": "no-add",
+      "note": "The floor and enthusiasm interpretations are already represented.",
+      "category": "Comparing",
+      "topic": "Shared appetite",
+      "baselineBlocks": {
+        "lower-wins": 4,
+        "higher-wins": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0008",
+      "decision": "no-add",
+      "note": "Existing reasons cover preparation around conflict, agenda formation and avoiding premature framing.",
+      "category": "Comparing",
+      "topic": "What Minus is for",
+      "baselineBlocks": {
+        "finding-the-fight": 4,
+        "finding-the-talking-points": 4,
+        "dont-open-minus": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0009",
+      "decision": "no-add",
+      "note": "Coverage, speed, habitual use versus occasional triage and popularity bias are represented.",
+      "category": "Planning the night",
+      "topic": "The hot list",
+      "baselineBlocks": {
+        "every-time": 4,
+        "special-nights": 4,
+        "dont-use": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0010",
+      "decision": "no-add",
+      "note": "Full timing, loose scaffolding and spontaneity cover the proposed leads. Keep a plan distinct from live consent.",
+      "category": "Planning the night",
+      "topic": "Scene Setter",
+      "baselineBlocks": {
+        "whole-night": 4,
+        "loose-order": 4,
+        "just-go": 5
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0011",
+      "decision": "no-add",
+      "note": "Signal adjustment, attention costs and not reporting are already represented.",
+      "category": "Planning the night",
+      "topic": "Heat",
+      "baselineBlocks": {
+        "follows-the-night": 4,
+        "set-once": 4,
+        "dont-touch": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0012",
+      "decision": "no-add",
+      "note": "Memory consolidation, rehearsal and preserving rough edges are already represented.",
+      "category": "Planning the night",
+      "topic": "Scribe",
+      "baselineBlocks": {
+        "after": 4,
+        "before": 4,
+        "dont-write": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0031",
+      "decision": "no-add",
+      "note": "Timekeeping, low-interruption signaling and screen-free presence are explicit.",
+      "category": "Planning the night",
+      "topic": "Scene Sentinel",
+      "baselineBlocks": {
+        "live-timer-and-guide": 4,
+        "signals-only": 4,
+        "off-screen": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0013",
+      "decision": "no-add",
+      "note": "The existing alternatives cover updating, room-specific candor and no durable record.",
+      "category": "Keeping it",
+      "topic": "Profiles",
+      "baselineBlocks": {
+        "one-current": 4,
+        "many-rooms": 4,
+        "dont-keep": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0014",
+      "decision": "no-add",
+      "note": "Change over time and protection from holding someone to obsolete ratings are explicit.",
+      "category": "Keeping it",
+      "topic": "Palimpsest",
+      "baselineBlocks": {
+        "layers-over-time": 4,
+        "current-only": 4,
+        "dont-look-back": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0015",
+      "decision": "no-add",
+      "note": "Roster efficiency, one-at-a-time awareness and avoiding custody are already distinct.",
+      "category": "Keeping it",
+      "topic": "Roster packs",
+      "baselineBlocks": {
+        "whole-room": 4,
+        "one-by-one": 4,
+        "dont-load": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0016",
+      "decision": "no-add",
+      "note": "Physical exchange, asynchronous review and no export already address the proposed leads.",
+      "category": "Keeping it",
+      "topic": "Sync cards",
+      "baselineBlocks": {
+        "qr-at-door": 4,
+        "file-later": 4,
+        "dont-sync": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0017",
+      "decision": "no-add",
+      "note": "A topic rule’s persistence and a person rule’s contextual fit are already explicit.",
+      "category": "Guarding it",
+      "topic": "The veil",
+      "baselineBlocks": {
+        "by-topic": 4,
+        "by-person": 4,
+        "all-open": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0018",
+      "decision": "no-add",
+      "note": "Actively shared context, deliberate publication and safe first use cover the candidate leads.",
+      "category": "Guarding it",
+      "topic": "Privacy",
+      "baselineBlocks": {
+        "private-by-default": 4,
+        "shared-with-room": 4,
+        "public-by-choice": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0019",
+      "decision": "add",
+      "note": "Releases with no names can still reveal information across repeated outputs. This supplies a limitation distinct from future expansion of collection.",
+      "category": "Guarding it",
+      "topic": "Analytics",
+      "baselineBlocks": {
+        "count-every-visit": 4,
+        "count-nothing": 4,
+        "no-opinion": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xfl0020",
+      "decision": "no-add",
+      "note": "Orientation, consent context and avoiding repeated interruption are already represented.",
+      "category": "Learning it",
+      "topic": "The gate",
+      "baselineBlocks": {
+        "gate-first": 3,
+        "straight-to-map": 4,
+        "skip-gate": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0021",
+      "decision": "no-add",
+      "note": "Practice, vocabulary, and discoverability are explicitly distinguished.",
+      "category": "Learning it",
+      "topic": "The quickstart",
+      "baselineBlocks": {
+        "three-steps": 4,
+        "guide-first": 4,
+        "figure-it-out": 5
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0022",
+      "decision": "no-add",
+      "note": "Full orientation, reference by need and self-explaining interfaces are already covered.",
+      "category": "Learning it",
+      "topic": "The guide",
+      "baselineBlocks": {
+        "cover-to-cover": 4,
+        "look-it-up": 4,
+        "never-open": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0032",
+      "decision": "no-add",
+      "note": "Solo practice, browsing an exemplar and comparing with a real person are already represented.",
+      "category": "Learning it",
+      "topic": "Sample archetypes",
+      "baselineBlocks": {
+        "compare-right-away": 4,
+        "browse-to-learn": 4,
+        "only-real-people": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0023",
+      "decision": "no-add",
+      "note": "Control of roster custody, central discoverability and stable access are explicit.",
+      "category": "Shaping it",
+      "topic": "Roster hosting",
+      "baselineBlocks": {
+        "hosted-here": 4,
+        "own-server": 4,
+        "dont-care": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0024",
+      "decision": "no-add",
+      "note": "Stability, current text and version-agnostic accuracy cover the choices.",
+      "category": "Shaping it",
+      "topic": "The guide's version",
+      "baselineBlocks": {
+        "five-oh": 5,
+        "five-one": 4,
+        "versions-dont-matter": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0025",
+      "decision": "no-add",
+      "note": "Room-level aggregation, existing tools and opting out of DJ-specific features are explicit.",
+      "category": "Shaping it",
+      "topic": "The DJ view",
+      "baselineBlocks": {
+        "build-room-view": 4,
+        "straight-is-enough": 4,
+        "not-for-me": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0026",
+      "decision": "no-add",
+      "note": "Coverage, local legitimacy and depth within scope are represented.",
+      "category": "Shaping it",
+      "topic": "Eastern stacks",
+      "baselineBlocks": {
+        "add-eastern": 4,
+        "keep-abrahamic": 4,
+        "not-my-question": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0027",
+      "decision": "no-add",
+      "note": "Meaningful comparison versus oversimplification and wanting to see the proposal are explicit.",
+      "category": "Shaping it",
+      "topic": "The civilizational octad",
+      "baselineBlocks": {
+        "home-it": 4,
+        "leave-it-out": 4,
+        "havent-followed": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0028",
+      "decision": "no-add",
+      "note": "Visibility detail, misconfiguration and broader sharing are represented.",
+      "category": "Shaping it",
+      "topic": "Who sees what",
+      "baselineBlocks": {
+        "more-control": 4,
+        "as-it-is": 5,
+        "more-open": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xfl0029",
+      "decision": "no-add",
+      "note": "Stance and play utility and maintaining existing skins are already distinct.",
+      "category": "Shaping it",
+      "topic": "The next skin",
+      "baselineBlocks": {
+        "another-stance": 4,
+        "another-play": 4,
+        "enough-skins": 4
+      },
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xfl0001:placard-first#CW-FLEX-1",
+      "topicId": "xfl0001",
+      "blockKey": "placard-first",
+      "text": "I prefer a topic sheet if it gives me one predictable keyboard path through the rating controls. I can keep my place without navigating the spatial map each time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/ARIA/apg/patterns/slider/"
+      ],
+      "note": "W3C documents keyboard interaction for sliders. The sheet preference is conditional on accessible implementation and is not a claim about which current view meets it."
+    },
+    {
+      "id": "R:xfl0019:count-nothing#CW-FLEX-2",
+      "topicId": "xfl0019",
+      "blockKey": "count-nothing",
+      "text": "I would rather collect nothing if repeated releases of aggregate numbers can disclose more about participants over time than any one release suggests.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://csrc.nist.gov/pubs/sp/800/226/final"
+      ],
+      "note": "NIST addresses privacy loss across releases. The preference for zero collection is inferred and makes no claim about present Flex analytics."
+    }
+  ]
+}
