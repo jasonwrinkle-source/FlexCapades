@@ -36690,21 +36690,25 @@ var sxShareCache = null;
 
     // Live rating-widget surfacing (2026-12-12, owner order): while
     // a topic is being discussed, the AI surfaces that topic's
-    // rating widget — the hosted generic placard page seeded with
-    // the current values — and the person confirms or adjusts it
-    // there before the conversation moves on. An inferred or
-    // revised position is re-surfaced updated live, with the
-    // confirmation asked, before the next topic. Widget-confirmed
-    // values ride the existing paste-back receipt, marked
-    // confirmed by hand in the reason field — no grammar change.
-    // One wording for Scribe discussion, map talk, cartography and
-    // the Setter discussion plans; play guide and readable version
-    // never carry it.
+    // rating widget from the server-side widget library — one copy
+    // of every widget at widgets/all.html, served by reference:
+    // the AI supplies only the topic identity (skin + topic id in
+    // the anchor) and the seeded values, and the page itself
+    // populates the form (poles, question, hovertips) from the
+    // skin data in the app's exact wording. The person confirms
+    // or adjusts it there before the conversation moves on. An
+    // inferred or revised position is re-surfaced updated live,
+    // with the confirmation asked, before the next topic.
+    // Widget-confirmed values ride the existing paste-back
+    // receipt, marked confirmed by hand in the reason field — no
+    // grammar change. One wording for Scribe discussion, map
+    // talk, cartography and the Setter discussion plans; play
+    // guide and readable version never carry it.
     function sxRatingWidgetInstructionText() {
         var skin = activeSkinId() || "questcapades";
         return [
             "LIVE RATING WIDGET — surface the widget for the topic under discussion, and collect its rating before moving on:",
-            "- When the discussion takes up a topic, surface its rating widget before leaving that topic: render a frame (iframe or your surface's artifact equivalent) pointing at https://capades.io/widgets/placard.html?skin=" + skin + "&topic=<topic-id>&adv=<advocacy leaning>&rec=<receptivity leaning>&advApp=<advocacy appetite>&recApp=<receptivity appetite> — for example <iframe src=\"https://capades.io/widgets/placard.html?skin=" + skin + "&topic=xqu0076&adv=-60&rec=5&advApp=-60&recApp=5\" style=\"width:100%;height:760px;border:0\" title=\"Rating widget\"></iframe>. Seed it with the person's existing rating on that topic where one is recorded; where none is recorded, seed your inferred position, or 0 where you infer none.",
+            "- When the discussion takes up a topic, surface its rating widget before leaving that topic, served from the widget library by reference: render a frame (iframe or your surface's artifact equivalent) pointing at https://capades.io/widgets/all.html?adv=<advocacy leaning>&rec=<receptivity leaning>&advApp=<advocacy appetite>&recApp=<receptivity appetite>#" + skin + "/<topic-id> — for example <iframe src=\"https://capades.io/widgets/all.html?adv=-60&rec=5&advApp=-60&recApp=5#" + skin + "/xqu0076\" style=\"width:100%;height:760px;border:0\" title=\"Rating widget\"></iframe>. You supply only the topic identity and the seeded values; the form fills itself — poles, question and hovertips populate from the map data, so never transcribe them. Seed it with the person's existing rating on that topic where one is recorded; where none is recorded, seed your inferred position, or 0 where you infer none.",
             "- If you infer or revise a position during the discussion, re-surface the widget updated live with the inferred values BEFORE the conversation moves to the next topic, and ask the person to confirm or adjust it on the widget. Their confirmation — or the values they set by hand — is the rating you collect for that topic; do not move on with an unconfirmed inference where the person is present to confirm it.",
             "- Collect every widget-confirmed rating and submit it at the end in the paste-back receipt block, in the same grammar as predicted ratings. Mark widget-confirmed lines in the reason field as confirmed on widget by hand, so they are distinct from pure inference; a value the person adjusted on the widget replaces your inference for that topic.",
             "- If this chat surface cannot render frames, do not block the conversation on rendering: state the values in text, ask the person to confirm or correct them, and collect the confirmed values the same way."
