@@ -512,7 +512,7 @@
             "- Predict, do not reproduce: forecast this person's likely position after the indaba, not a copy of the ratings they came in with. Their existing ratings are the starting point for the prediction, never a predetermined outcome.",
             "- Weigh five things: advocacy — the strength and direction of their existing convictions; receptivity — their openness to alternative perspectives, which by itself never means acceptance; discovery — the significance of the insights, connections, tensions and reframings the indaba developed; compatibility — whether a new perspective can enrich an existing conviction without displacing it; and persuasiveness — the substance and relevance of the reasoning presented, never merely which positions were advocated or received airtime.",
             "- A position does not become more persuasive merely because it was advocated, and a strongly held position is not immune to reconsideration. Predicted movement may be a strengthened conviction, weakened opposition, greater appreciation of a complementary perspective, greater uncertainty, or no change whatsoever. An indaba that changes nothing can be as valuable as one that transforms understanding: predict the potential effect of shared discovery, never manufacture agreement or reward persuasion.",
-            "- Advocacy moves only on explicit endorsement: predict a changed advocacy value only where the person explicitly endorsed that position during the discussion. Without explicit endorsement, predicted advocacy stays at their existing rating — discovery, appreciation and uncertainty do not move it. The plain pole=value numbers in this block are advocacy values, so openness alone never moves them; forecast receptivity numerically as pole@receptivity=value, and name appreciation and uncertainty in the reason line.",
+            "- Advocacy moves only on explicit endorsement: predict a changed advocacy value only where the person explicitly endorsed that position during the discussion. Without explicit endorsement, predicted advocacy stays at their existing rating — discovery, appreciation and uncertainty do not move it. Advocacy values may be written plainly as pole=value or explicitly as pole@advocacy=value, so openness alone never moves them; forecast receptivity numerically as pole@receptivity=value, and name appreciation and uncertainty in the reason line.",
             "- Never manufacture a change of mind: do not report movement as fact that did not happen. A legitimate prediction is different — a provisional forecast of possible movement, grounded in the discussion, which the person confirms or rejects. Mark predicted movement as prediction in the reason, never as something they said.",
             "- Silence is not a position: a topic the person merely listened to — no opinion expressed, no pushback — gets no predicted line and no receptivity nudge; leave it for them to rate manually. The same holds for a topic never reached. Prediction applies where they expressed an opinion during the discussion; where that opinion is an explicit endorsement, advocacy may move in the prediction, and where it falls short of endorsement, forecast receptivity, appreciation, uncertainty and reason weights from what they said while advocacy stays put."
         ];
@@ -526,15 +526,15 @@
             return [
                 "PREDICTED RATINGS — return these with the talk, in one block:",
                 "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. One line per question, in the order below, exactly:",
-                "topic-id | pole=value, pole@receptivity=value | reason",
+                "topic-id | pole=value (or pole@advocacy=value), pole@receptivity=value | reason",
                 "Ratings ONLY count if they are inside that block, in that exact form. A rating written any other way — a list, bullets, a table, a paragraph — is lost: the app cannot read it and nothing is recorded.",
                 "Example of the shape (EXAMPLE ONLY — do not copy these lines; use the real topic ids from the list below):",
                 "<<<PREDICTED_RATINGS_START>>>",
-                "xtr0000 | pole-a=50, pole-b=-20, pole-a@receptivity=65 | short reason grounded in what the person said",
+                "xtr0000 | pole-a@advocacy=50, pole-b=-20, pole-a@receptivity=65 | short reason grounded in what the person said",
                 "xtr9999 | pole-a=80 | short reason grounded in what the person said",
                 "<<<PREDICTED_RATINGS_END>>>",
                 "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
-                "- pole is a pole key from that topic's recorded voices. pole=value is your prediction of this person's advocacy rating on that pole after the indaba; pole@receptivity=value is your prediction of their receptivity rating on that pole. Every value is an integer from -100 to 100. A line may carry advocacy values, receptivity values, or both — receptivity is the flank a prediction can most legitimately write after listening, so forecast it numerically wherever the discussion bears on openness, even when advocacy stays put. On an activity map whose poles are give and receive, those plain values already carry both flanks; do not add @receptivity there.",
+                "- pole is a pole key from that topic's recorded voices. pole=value and pole@advocacy=value are both your prediction of this person's advocacy rating on that pole after the indaba — the plain form is shorthand for the explicit @advocacy form; pole@receptivity=value is your prediction of their receptivity rating on that pole. Every value is an integer from -100 to 100. A line may carry advocacy values, receptivity values, or both — receptivity is the flank a prediction can most legitimately write after listening, so forecast it numerically wherever the discussion bears on openness, even when advocacy stays put. On an activity map whose poles are give and receive, those plain values already carry both flanks; do not add @advocacy or @receptivity there.",
                 "- reason is one short line naming the basis of the forecast: what this person said (quote or paraphrase it), whether they explicitly endorsed the position, and any predicted appreciation or uncertainty.",
                 ...sxPredictionPrincipleLines(),
                 "- A question this person has a firm position on (settled — visible in WHAT THIS PERSON HAS ALREADY SAID) is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless they explicitly endorse a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
@@ -552,18 +552,18 @@
             "PREDICTED RATINGS — return these with the talk, in one block:",
             "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. There is more than one person in this conversation: " + names.join(", ") + ". Give each person's predictions under their own PROFILE line, in this form:",
             "PROFILE: <name>",
-            "topic-id | pole=value, pole@receptivity=value | reason",
+            "topic-id | pole=value (or pole@advocacy=value), pole@receptivity=value | reason",
             "Ratings ONLY count if they are inside that block, in that exact form. A rating written any other way — a list, bullets, a table, a paragraph — is lost: the app cannot read it and nothing is recorded.",
             "Example of the shape (EXAMPLE ONLY — do not copy these lines; use the real topic ids from the list below):",
             "<<<PREDICTED_RATINGS_START>>>",
             "PROFILE: " + names[0],
-            "xtr0000 | pole-a=50, pole-b=-20, pole-a@receptivity=65 | short reason grounded in what " + names[0] + " said",
+            "xtr0000 | pole-a@advocacy=50, pole-b=-20, pole-a@receptivity=65 | short reason grounded in what " + names[0] + " said",
             "PROFILE: " + names[1],
             "xtr9999 | pole-a=80 | short reason grounded in what " + names[1] + " said",
             "<<<PREDICTED_RATINGS_END>>>",
             "- PROFILE: <name> starts that person's predictions. Use the exact names above (" + names.join(", ") + "). Every person gets their own PROFILE section. Lines before the first PROFILE line belong to no one — do not write any.",
             "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
-            "- pole is a pole key from that topic's recorded voices. pole=value is your prediction of that person's advocacy rating on that pole after the indaba; pole@receptivity=value is your prediction of their receptivity rating on that pole. Every value is an integer from -100 to 100. A line may carry advocacy values, receptivity values, or both — receptivity is the flank a prediction can most legitimately write after listening, so forecast it numerically wherever the discussion bears on openness, even when advocacy stays put. On an activity map whose poles are give and receive, those plain values already carry both flanks; do not add @receptivity there.",
+            "- pole is a pole key from that topic's recorded voices. pole=value and pole@advocacy=value are both your prediction of that person's advocacy rating on that pole after the indaba — the plain form is shorthand for the explicit @advocacy form; pole@receptivity=value is your prediction of their receptivity rating on that pole. Every value is an integer from -100 to 100. A line may carry advocacy values, receptivity values, or both — receptivity is the flank a prediction can most legitimately write after listening, so forecast it numerically wherever the discussion bears on openness, even when advocacy stays put. On an activity map whose poles are give and receive, those plain values already carry both flanks; do not add @advocacy or @receptivity there.",
             "- reason is one short line naming the basis of the forecast: what the person named in the PROFILE line said (quote or paraphrase them), whether they explicitly endorsed the position, and any predicted appreciation or uncertainty. Attribute every reason to the person who said it — never to the other person.",
             ...sxPredictionPrincipleLines(),
             "- A question a person has a firm position on is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless that person explicitly endorses a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
@@ -973,17 +973,22 @@
                 // channel (owner ruling 2026-12-12: receptivity is
                 // the flank a prediction can most legitimately
                 // write after listening; advocacy stays
-                // endorsement-gated). Plain pole=value is advocacy,
-                // exactly as before, so every previously valid
-                // block parses identically. On an activity topic
-                // whose poles are give/receive the plain values
-                // already carry both flanks, so @receptivity there
-                // is malformed.
-                var isRec = /@receptivity$/.test(rawKey);
-                var key = isRec ? rawKey.slice(0, -"@receptivity".length).trim() : rawKey;
-                if (!isRec && rawKey.indexOf("@") >= 0) { invalid = "Unknown flank in a predicted rating (" + tid + " " + rawKey + ") — only @receptivity is allowed."; return; }
+                // endorsement-gated). pole@advocacy=value is the
+                // symmetric explicit advocacy form; plain
+                // pole=value remains its shorthand, exactly as
+                // before, so every previously valid block parses
+                // identically. Both advocacy spellings land in the
+                // same bag, so mixing them for one pole is a
+                // duplicate. On an activity topic whose poles are
+                // give/receive the plain values already carry both
+                // flanks, so either flank tag there is malformed.
+                var flankMatch = rawKey.match(/@(advocacy|receptivity)$/);
+                var flank = flankMatch ? flankMatch[1] : null;
+                var isRec = flank === "receptivity";
+                var key = flank ? rawKey.slice(0, -("@" + flank).length).trim() : rawKey;
+                if (!flank && rawKey.indexOf("@") >= 0) { invalid = "Unknown flank in a predicted rating (" + tid + " " + rawKey + ") — only @advocacy and @receptivity are allowed."; return; }
                 if ((info.poles || []).indexOf(key) < 0) { invalid = "Unknown pole for " + tid + ": " + key + "."; return; }
-                if (isRec && (key === "give" || key === "receive")) { invalid = "A give/receive pole already carries both flanks; @receptivity does not belong on it (" + tid + " " + key + ")."; return; }
+                if (flank && (key === "give" || key === "receive")) { invalid = "A give/receive pole already carries both flanks; @" + flank + " does not belong on it (" + tid + " " + key + ")."; return; }
                 if (!/^-?\d+$/.test(val)) { invalid = "A predicted value is not a whole number (" + tid + " " + rawKey + ")."; return; }
                 var n = parseInt(val, 10);
                 if (n < -100 || n > 100) { invalid = "A predicted value is outside -100..100 (" + tid + " " + rawKey + ")."; return; }
