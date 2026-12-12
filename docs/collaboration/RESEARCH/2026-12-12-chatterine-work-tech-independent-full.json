@@ -1,0 +1,589 @@
+{
+  "skin": "techcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "f9d3060b279628604f26b6a01b674f36f924a422d10ce638cb30a20bb6020a41",
+    "topics": 40
+  },
+  "reviewedTopicCount": 40,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xte0001",
+      "topic": "AI Impact",
+      "decision": "no-add",
+      "note": "Productivity, concentrated ownership, lost skill practice, misaligned delegation and contested evidence are represented.",
+      "baselineBlocks": {
+        "post-scarcity-flourishing": 4,
+        "corporate-algorithmic-feudalism": 4,
+        "labor-cognitive-atrophy": 4,
+        "existential-misalignment": 4,
+        "epistemic-fragmentation": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 0
+    },
+    {
+      "id": "xte0002",
+      "topic": "AI autonomy",
+      "decision": "no-add",
+      "note": "Accountability, bounded discretion, exceptional review, and high work volume are distinct existing motives.",
+      "baselineBlocks": {
+        "tool": 4,
+        "supervised-agent": 4,
+        "agent": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 0
+    },
+    {
+      "id": "xte0003",
+      "topic": "Model access",
+      "decision": "no-add",
+      "note": "External scrutiny, revocable gated access and irreversible distribution are represented. No operational facilitation.",
+      "baselineBlocks": {
+        "open-source-decentralized": 4,
+        "structured-access": 4,
+        "guarded-moats-frontier-containment": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 0
+    },
+    {
+      "id": "xte0023",
+      "topic": "AI Capability Horizon",
+      "decision": "no-add",
+      "note": "Cross-domain transfer, weak distributional robustness and recursive progress already frame the horizon.",
+      "baselineBlocks": {
+        "narrow-statistical-tools": 4,
+        "transformative-general-partners": 4,
+        "recursive-superintelligence": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 0
+    },
+    {
+      "id": "xte0024",
+      "topic": "AI Governance & Safety",
+      "decision": "no-add",
+      "note": "Open scrutiny, licensing thresholds and coordination across borders are present. No operational containment evasion.",
+      "baselineBlocks": {
+        "open-weight-proliferation": 4,
+        "compute-lab-licensing": 4,
+        "international-containment": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 0
+    },
+    {
+      "id": "xte0025",
+      "topic": "Creative & Intellectual Labor",
+      "decision": "no-add",
+      "note": "Royalties, documentation, entry barriers and freedom to learn from visible works already frame the choice.",
+      "baselineBlocks": {
+        "human-provenance-copyright": 4,
+        "open-training-synthesis": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 0
+    },
+    {
+      "id": "xte0034",
+      "topic": "Energy and climate cost of compute",
+      "decision": "no-add",
+      "note": "Ownership concentration, local costs and compute benefits are present. Comparative footprint claims require specific grid and workload controls.",
+      "baselineBlocks": {
+        "safety-issue": 4,
+        "justice-issue": 4,
+        "price-worth-paying": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 0
+    },
+    {
+      "id": "xte0038",
+      "topic": "AI weapons and military use",
+      "decision": "no-add",
+      "note": "Retention of human decision-making, humanitarian oversight and proliferation concerns are represented. No weapons use or development material selected.",
+      "baselineBlocks": {
+        "ban": 4,
+        "commons-problem": 4,
+        "inevitable": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 0
+    },
+    {
+      "id": "xte0004",
+      "topic": "Data tradeoff",
+      "decision": "no-add",
+      "note": "Minimization and selective location sharing are already represented. A device permission is an implementation of the same motive.",
+      "baselineBlocks": {
+        "privacy": 4,
+        "selective-sharing": 4,
+        "convenience": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 0
+    },
+    {
+      "id": "xte0005",
+      "topic": "Big Tech trust",
+      "decision": "no-add",
+      "note": "Differences in incentives, audit history, ability to leave and comparative institutional resources are represented.",
+      "baselineBlocks": {
+        "trust": 4,
+        "company-by-company": 4,
+        "distrust": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 0
+    },
+    {
+      "id": "xte0006",
+      "topic": "Safety vs. Freedom",
+      "decision": "no-add",
+      "note": "Protecting victims, chilling effects, judicial review and scope creep already distinguish the choices.",
+      "baselineBlocks": {
+        "safety": 4,
+        "proportionality": 4,
+        "freedom": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 0
+    },
+    {
+      "id": "xte0007",
+      "topic": "Computing Sovereignty",
+      "decision": "no-add",
+      "note": "Continuity, critical-service triage and professional backup are covered. A specific backup implementation does not distinguish the preferred ownership model.",
+      "baselineBlocks": {
+        "sovereign-computing": 4,
+        "self-host-the-critical-parts": 4,
+        "managed-cloud": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 0
+    },
+    {
+      "id": "xte0026",
+      "topic": "Software & Protocol Architecture",
+      "decision": "no-add",
+      "note": "Auditable code, protocol-level exit and integrated vendor accountability are represented.",
+      "baselineBlocks": {
+        "free-open-source": 4,
+        "federated-open-protocols": 4,
+        "integrated-proprietary-suites": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 0
+    },
+    {
+      "id": "xte0027",
+      "topic": "Right to Repair & Hackability",
+      "decision": "add",
+      "note": "Post-sale access to repair has a competition rationale independent of personal root access and environmental waste.",
+      "baselineBlocks": {
+        "user-serviceable-rootable": 4,
+        "sealed-appliance-security": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 1
+    },
+    {
+      "id": "xte0037",
+      "topic": "Government backdoors",
+      "decision": "no-add",
+      "note": "Shared security, due process and the tension of exceptional access are represented at policy level. No mechanisms or evasion explored.",
+      "baselineBlocks": {
+        "commons-threat": 4,
+        "safety-tool": 4,
+        "technically-impossible": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 0
+    },
+    {
+      "id": "xte0008",
+      "topic": "Screen time",
+      "decision": "no-add",
+      "note": "Overall time, deliberate allocation and online participation are covered. A particular occupation supplies a use case rather than a universal time preference.",
+      "baselineBlocks": {
+        "screen-light": 4,
+        "screen-deliberate": 4,
+        "screen-heavy": 4
+      },
+      "category": "Screens & Attention",
+      "candidates": 0
+    },
+    {
+      "id": "xte0009",
+      "topic": "Notifications",
+      "decision": "add",
+      "note": "A batch default with bounded immediate exceptions combines attentional control with deliberate urgent reachability. This differs from treating all digested notices as merely delayed.",
+      "baselineBlocks": {
+        "all-on": 4,
+        "digest": 4,
+        "all-off": 4
+      },
+      "category": "Screens & Attention",
+      "candidates": 1
+    },
+    {
+      "id": "xte0010",
+      "topic": "Digital Detox",
+      "decision": "no-add",
+      "note": "Habit diagnosis, occasional demand and reworking daily conditions are already represented.",
+      "baselineBlocks": {
+        "detox-regularly": 4,
+        "detox-occasionally": 4,
+        "never-detox": 4
+      },
+      "category": "Screens & Attention",
+      "candidates": 0
+    },
+    {
+      "id": "xte0029",
+      "topic": "Smartphones & Childhood",
+      "decision": "no-add",
+      "note": "Delay, mentoring and familiar exposure are represented. Disability or safety exceptions do not independently choose an age gate.",
+      "baselineBlocks": {
+        "age-gated-delay-bans": 4,
+        "guided-early-digital-literacy": 4
+      },
+      "category": "Screens & Attention",
+      "candidates": 0
+    },
+    {
+      "id": "xte0030",
+      "topic": "Quantified Self & Biometrics",
+      "decision": "no-add",
+      "note": "Pattern learning and anxiety from metric feedback are represented. A particular wearable is an implementation choice.",
+      "baselineBlocks": {
+        "continuous-sensor-tracking": 4,
+        "unmeasured-somatic-intuition": 4
+      },
+      "category": "Screens & Attention",
+      "candidates": 0
+    },
+    {
+      "id": "xte0031",
+      "topic": "Spatial & Immersive Computing",
+      "decision": "no-add",
+      "note": "Distant shared presence and physical co-presence are represented. Named devices do not establish a preference.",
+      "baselineBlocks": {
+        "ar-vr-spatial-worlds": 4,
+        "screen-light-physical-presence": 4
+      },
+      "category": "Screens & Attention",
+      "candidates": 0
+    },
+    {
+      "id": "xte0011",
+      "topic": "Social Media",
+      "decision": "no-add",
+      "note": "Relationship and livelihood benefits coexist with attention and abusive ranking costs in the existing reasons.",
+      "baselineBlocks": {
+        "love": 4,
+        "tolerate": 4,
+        "hate": 4
+      },
+      "category": "Connection & Social Media",
+      "candidates": 0
+    },
+    {
+      "id": "xte0012",
+      "topic": "Connection",
+      "decision": "no-add",
+      "note": "Accessible distant relationships, online coordination of in-person encounters, and bodily cues are represented.",
+      "baselineBlocks": {
+        "online-connection": 4,
+        "hybrid-social-life": 4,
+        "in-person-connection": 4
+      },
+      "category": "Connection & Social Media",
+      "candidates": 0
+    },
+    {
+      "id": "xte0013",
+      "topic": "Participation",
+      "decision": "no-add",
+      "note": "Speaking to develop views, selective expertise, and learning a community through observation are represented.",
+      "baselineBlocks": {
+        "poster": 4,
+        "occasional-contributor": 4,
+        "lurker": 4
+      },
+      "category": "Connection & Social Media",
+      "candidates": 0
+    },
+    {
+      "id": "xte0014",
+      "topic": "AI Companionship",
+      "decision": "no-add",
+      "note": "Responsive conversation, continuity, and the boundary with reciprocal intimacy are represented. Clinical claims are beyond this comparison.",
+      "baselineBlocks": {
+        "embrace-synthetic-bonds": 4,
+        "companionship-without-intimacy": 4,
+        "human-exclusivity": 4
+      },
+      "category": "Connection & Social Media",
+      "candidates": 0
+    },
+    {
+      "id": "xte0028",
+      "topic": "Digital Public Square",
+      "decision": "no-add",
+      "note": "Agency, discovery and accountable small communities are represented. Hybrid ranking choices do not uniquely support one pole.",
+      "baselineBlocks": {
+        "chronological-user-feeds": 4,
+        "algorithmic-discovery": 4,
+        "curated-small-communities": 4
+      },
+      "category": "Connection & Social Media",
+      "candidates": 0
+    },
+    {
+      "id": "xte0036",
+      "topic": "Speech and moderation",
+      "decision": "add",
+      "note": "Giving users specific reasons and recourse adds procedural legitimacy beyond deciding which material should be moderated.",
+      "baselineBlocks": {
+        "for-the-commons": 4,
+        "do-not-moderate": 4,
+        "for-safety": 4
+      },
+      "category": "Connection & Social Media",
+      "candidates": 1
+    },
+    {
+      "id": "xte0040",
+      "topic": "Platform power and antitrust",
+      "decision": "no-add",
+      "note": "Structural conflicts, customer adoption and concentrated infrastructure control are represented. Interoperability already appears among remedies.",
+      "baselineBlocks": {
+        "break-up": 4,
+        "earned": 4,
+        "concentration-danger": 4
+      },
+      "category": "Connection & Social Media",
+      "candidates": 0
+    },
+    {
+      "id": "xte0015",
+      "topic": "Identity",
+      "decision": "no-add",
+      "note": "Privacy, accumulated reputation and enforceable commitments cover the rationale for the available identity modes.",
+      "baselineBlocks": {
+        "anonymous": 4,
+        "persistent-pseudonym": 4,
+        "real-identity": 4
+      },
+      "category": "Digital Identity & Self",
+      "candidates": 0
+    },
+    {
+      "id": "xte0016",
+      "topic": "Self-presentation",
+      "decision": "no-add",
+      "note": "Authored selection, audience consideration and comparison pressure are represented.",
+      "baselineBlocks": {
+        "curated": 4,
+        "lightly-edited-honesty": 4,
+        "authentic": 4
+      },
+      "category": "Digital Identity & Self",
+      "candidates": 0
+    },
+    {
+      "id": "xte0017",
+      "topic": "Digital legacy",
+      "decision": "add",
+      "note": "A selective handoff can protect account secrets while giving a chosen person concrete personal records. This is an access-scope rationale beyond archive versus erase.",
+      "baselineBlocks": {
+        "erase": 4,
+        "curated-legacy": 4,
+        "archive": 4
+      },
+      "category": "Digital Identity & Self",
+      "candidates": 1
+    },
+    {
+      "id": "xte0018",
+      "topic": "Automation",
+      "decision": "no-add",
+      "note": "Worker displacement and transition costs, local training and time dividends are represented.",
+      "baselineBlocks": {
+        "job-loss": 4,
+        "displacement-with-transition": 4,
+        "liberation": 4
+      },
+      "category": "The Machine Future",
+      "candidates": 0
+    },
+    {
+      "id": "xte0019",
+      "topic": "Transhumanism",
+      "decision": "no-add",
+      "note": "Self-authorship, reversibility and entrenched advantage are represented. No experimental biological methods selected.",
+      "baselineBlocks": {
+        "embrace-enhancement": 4,
+        "cautious-augmentation": 4,
+        "reject-enhancement": 4
+      },
+      "category": "The Machine Future",
+      "candidates": 0
+    },
+    {
+      "id": "xte0020",
+      "topic": "Pace",
+      "decision": "no-add",
+      "note": "Benefits of speed, differentiated treatment of domains and irreversibility are already represented.",
+      "baselineBlocks": {
+        "accelerate": 4,
+        "differential-pace": 4,
+        "decelerate": 4
+      },
+      "category": "The Machine Future",
+      "candidates": 0
+    },
+    {
+      "id": "xte0021",
+      "topic": "Technological Determinism vs. Agency",
+      "decision": "no-add",
+      "note": "Built-in incentives, institutional variability and responsibility are addressed.",
+      "baselineBlocks": {
+        "tools-carry-built-in-logic": 4,
+        "humans-shape-every-outcome": 4
+      },
+      "category": "The Machine Future",
+      "candidates": 0
+    },
+    {
+      "id": "xte0022",
+      "topic": "Hard Atoms vs. Digital Bits",
+      "decision": "no-add",
+      "note": "Physical bottlenecks and the coordinating leverage of software are present.",
+      "baselineBlocks": {
+        "physical-infrastructure-energy": 4,
+        "software-information-layers": 4
+      },
+      "category": "The Machine Future",
+      "candidates": 0
+    },
+    {
+      "id": "xte0032",
+      "topic": "Grid & Resilience Strategy",
+      "decision": "no-add",
+      "note": "Scale economics, expertise, islanding and redundancy already account for the main leads.",
+      "baselineBlocks": {
+        "centralized-mega-scale": 4,
+        "distributed-micro-resilience": 4
+      },
+      "category": "The Machine Future",
+      "candidates": 0
+    },
+    {
+      "id": "xte0033",
+      "topic": "Crypto & Programmable Money",
+      "decision": "no-add",
+      "note": "Uncensorable ownership and institutional recourse are represented. Purchasing advice and evasion mechanics are outside the research scope.",
+      "baselineBlocks": {
+        "censorship-resistant-ledgers": 4,
+        "regulated-sovereign-money": 4
+      },
+      "category": "The Machine Future",
+      "candidates": 0
+    },
+    {
+      "id": "xte0035",
+      "topic": "Moral status of machine minds",
+      "decision": "no-add",
+      "note": "Suffering, relationships and human-conflict priorities cover the available ethical arguments.",
+      "baselineBlocks": {
+        "conscious-counts": 4,
+        "relations-matter": 4,
+        "tools": 4
+      },
+      "category": "The Machine Future",
+      "candidates": 0
+    },
+    {
+      "id": "xte0039",
+      "topic": "Algorithmic management at work",
+      "decision": "add",
+      "note": "Being able to carry ratings to another workplace is distinct from seeing, contesting or co-governing current workplace decisions.",
+      "baselineBlocks": {
+        "exploitation": 4,
+        "efficiency": 4,
+        "power-problem": 4
+      },
+      "category": "The Machine Future",
+      "candidates": 1
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xte0009:digest#CWTE1",
+      "topicId": "xte0009",
+      "blockKey": "digest",
+      "text": "I want routine notifications to arrive in a batch. I still need the ability to make a deliberate exception when an immediate response is genuinely part of my job.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developer.apple.com/design/human-interface-guidelines/managing-notifications"
+      ],
+      "note": "Apple explains scheduled delivery and time-sensitive interruptions. Whether a specific worker chooses that balance is inferred."
+    },
+    {
+      "id": "R:xte0017:curated-legacy#CWTE2",
+      "topicId": "xte0017",
+      "blockKey": "curated-legacy",
+      "text": "I want a person I choose to retrieve my family photos and records after I die without giving them access to the passwords and payment details I used while alive.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.apple.com/en-us/102631"
+      ],
+      "note": "Apple documents eligible data and keychain exclusions. This is a candidate reason about limiting what a legacy contact receives."
+    },
+    {
+      "id": "R:xte0027:user-serviceable-rootable#CWTE3",
+      "topicId": "xte0027",
+      "blockKey": "user-serviceable-rootable",
+      "text": "I want repair parts available to independent shops long enough that the manufacturer is not the only realistic place to get an older phone fixed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1670"
+      ],
+      "note": "The EU rule establishes availability requirements for specified professional-repair parts. The user preference for long-term competition is inferred."
+    },
+    {
+      "id": "R:xte0036:for-the-commons#CWTE4",
+      "topicId": "xte0036",
+      "blockKey": "for-the-commons",
+      "text": "I can accept moderation in a shared space when the platform tells people why it took action and gives them a real way to challenge mistakes.",
+      "status": "documented",
+      "sources": [
+        "https://www.europarl.europa.eu/doceo/document/E-10-2025-003513-ASW_EN.pdf"
+      ],
+      "researchContext": [
+        "https://www.europarl.europa.eu/doceo/document/E-10-2025-003513-ASW_EN.pdf"
+      ],
+      "note": "The Commission identifies specific reasons and redress as mechanisms to protect expression within moderation. This paraphrases the institutional rationale."
+    },
+    {
+      "id": "R:xte0039:power-problem#CWTE5",
+      "topicId": "xte0039",
+      "blockKey": "power-problem",
+      "text": "I want the ratings I earned on one platform to go with me when I change platforms. Otherwise my work history becomes part of what the current platform can hold over me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://eur-lex.europa.eu/eli/dir/2024/2831"
+      ],
+      "note": "The Platform Work Directive includes portability of specified personal data, including ratings and reviews, with protections for other people. The leverage motive is inferred."
+    }
+  ]
+}
