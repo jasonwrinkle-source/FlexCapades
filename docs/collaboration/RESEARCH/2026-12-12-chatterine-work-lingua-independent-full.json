@@ -1,0 +1,580 @@
+{
+  "skin": "linguacapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "ffa339160c2d95cf13b4446e047efbf229454cb71c89847591c0cfcfaf562dfc",
+    "topics": 40
+  },
+  "reviewedTopicCount": 40,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xli0001",
+      "topic": "Prescriptivism",
+      "decision": "no-add",
+      "note": "Existing reasons account for interoperability, transparent instruction, situational register and recorded usage. Generic examples of formal consistency or language change overlap.",
+      "baselineBlocks": {
+        "standard": 4,
+        "register": 4,
+        "descriptivism": 4
+      },
+      "category": "Rules & standards",
+      "candidates": 0
+    },
+    {
+      "id": "xli0002",
+      "topic": "Who decides correctness?",
+      "decision": "no-add",
+      "note": "The baseline already distinguishes public codification, observed edited usage and community speech. New examples of decrees or influential speakers would illustrate existing routes to authority.",
+      "baselineBlocks": {
+        "academies": 4,
+        "educated-usage": 4,
+        "every-speaker": 4
+      },
+      "category": "Rules & standards",
+      "candidates": 0
+    },
+    {
+      "id": "xli0003",
+      "topic": "Grammar in school",
+      "decision": "no-add",
+      "note": "The current reasons cover access to assessed registers, explicit terminology, weak transfer from drills and implicit learning. Another broad study of diagramming would overlap.",
+      "baselineBlocks": {
+        "teach-the-rules": 4,
+        "teach-the-ear": 4
+      },
+      "category": "Rules & standards",
+      "candidates": 0
+    },
+    {
+      "id": "xli0004",
+      "topic": "Spelling reform",
+      "decision": "no-add",
+      "note": "The baseline balances spelling across accents, archival continuity, morphology and decoding difficulty. Another example of a deep orthography would illustrate a recorded mechanism.",
+      "baselineBlocks": {
+        "historical": 4,
+        "phonemic": 4
+      },
+      "category": "Rules & standards",
+      "candidates": 0
+    },
+    {
+      "id": "xli0005",
+      "topic": "Loanwords & purism",
+      "decision": "no-add",
+      "note": "The current poles cover distinction-making, linguistic innovation through contact, accessibility of local compounds, and cultural identification. Another borrowed technical word would duplicate these.",
+      "baselineBlocks": {
+        "borrowing": 4,
+        "purism": 4
+      },
+      "category": "Rules & standards",
+      "candidates": 0
+    },
+    {
+      "id": "xli0035",
+      "topic": "Where does grammar live?",
+      "decision": "no-add",
+      "note": "Idiolect variation, community coordination and persistence in texts are represented. The fact that new software can parse text does not by itself identify where competence lives.",
+      "baselineBlocks": {
+        "in-the-mind": 4,
+        "in-the-community": 4,
+        "in-the-text": 5
+      },
+      "category": "Rules & standards",
+      "candidates": 0
+    },
+    {
+      "id": "xli0039",
+      "topic": "Can a native speaker be wrong?",
+      "decision": "no-add",
+      "note": "Performance slips, standard conventions and listener prejudice are distinct in the baseline. An example of stuttering, spelling or an accent judgment would overlap.",
+      "baselineBlocks": {
+        "cannot-be-wrong": 4,
+        "can-be-wrong": 4,
+        "wrong-is-social": 4
+      },
+      "category": "Rules & standards",
+      "candidates": 0
+    },
+    {
+      "id": "xli0006",
+      "topic": "Dialects & prestige",
+      "decision": "no-add",
+      "note": "The baseline covers shared intelligibility, social mobility, teaching the standard as an additional variety and accent discrimination. Additional professions would illustrate established motives.",
+      "baselineBlocks": {
+        "norm": 4,
+        "vernacular": 4
+      },
+      "category": "Dialect & identity",
+      "candidates": 0
+    },
+    {
+      "id": "xli0007",
+      "topic": "African American English",
+      "decision": "no-add",
+      "note": "The baseline covers grammatical systemhood, testing bias, exposure to the assessed standard and finite instructional time. Another example of a distinct syntactic construction would repeat systemhood.",
+      "baselineBlocks": {
+        "a-full-system": 4,
+        "the-standard-first": 4
+      },
+      "category": "Dialect & identity",
+      "candidates": 0
+    },
+    {
+      "id": "xli0008",
+      "topic": "Code-switching",
+      "decision": "no-add",
+      "note": "The existing poles cover learning within one language and pragmatic/content benefits of crossing languages. Generic evidence of fluent bilingual switching would overlap.",
+      "baselineBlocks": {
+        "distinct": 4,
+        "translanguaging": 4
+      },
+      "category": "Dialect & identity",
+      "candidates": 0
+    },
+    {
+      "id": "xli0009",
+      "topic": "Slang",
+      "decision": "no-add",
+      "note": "Coining useful concepts, identity marking, play and rapid obsolescence are already covered. Additional coinages would illustrate rather than extend those reasons.",
+      "baselineBlocks": {
+        "the-growing-edge": 4,
+        "noise": 4
+      },
+      "category": "Dialect & identity",
+      "candidates": 0
+    },
+    {
+      "id": "xli0010",
+      "topic": "Sapir-Whorf",
+      "decision": "no-add",
+      "note": "The baseline distinguishes prelinguistic thought, task-specific framing and stronger determinism. Another isolated experiment about classification would repeat framing.",
+      "baselineBlocks": {
+        "mentalese": 4,
+        "framing": 4,
+        "determinism": 4
+      },
+      "category": "Language & thought",
+      "candidates": 0
+    },
+    {
+      "id": "xli0011",
+      "topic": "Origin of grammar",
+      "decision": "no-add",
+      "note": "Existing reasons cover novelty, learning from sparse input, statistical learning and analogy. Another artificial grammar experiment would illustrate an existing mechanism.",
+      "baselineBlocks": {
+        "innate": 4,
+        "usage": 4
+      },
+      "category": "Language & thought",
+      "candidates": 0
+    },
+    {
+      "id": "xli0012",
+      "topic": "Untranslatable words",
+      "decision": "no-add",
+      "note": "The current poles already distinguish loss of compact cultural salience from inability to communicate the concept. A new example of a hard word would repeat that contrast.",
+      "baselineBlocks": {
+        "windows": 4,
+        "party-tricks": 4
+      },
+      "category": "Language & thought",
+      "candidates": 0
+    },
+    {
+      "id": "xli0013",
+      "topic": "Bilingual minds",
+      "decision": "no-add",
+      "note": "The baseline includes feature-level cognition, modality effects on emotion, potential task switching costs and disputed executive-function findings. Another instance of a language-dependent choice would overlap.",
+      "baselineBlocks": {
+        "a-different-mind": 4,
+        "two-toolkits": 4
+      },
+      "category": "Language & thought",
+      "candidates": 0
+    },
+    {
+      "id": "xli0036",
+      "topic": "Are there true universals?",
+      "decision": "no-add",
+      "note": "Structural claims, constrained tendencies and recurring functions are represented. Another counterexample would illustrate the comparative issue and should not be mistaken for an independent reason.",
+      "baselineBlocks": {
+        "true-universals": 4,
+        "no-universals": 4,
+        "stylistic-universals": 4
+      },
+      "category": "Language & thought",
+      "candidates": 0
+    },
+    {
+      "id": "xli0014",
+      "topic": "Endangered languages",
+      "decision": "add",
+      "note": "Community-determined conditions of access provide a concrete argument for a managed archive. The current archival reasons address future reuse, cost and consent to schooling but omit permissions on the materials themselves.",
+      "baselineBlocks": {
+        "revitalization": 4,
+        "archival": 4,
+        "darwinism": 4
+      },
+      "category": "The world's tongues",
+      "candidates": 1
+    },
+    {
+      "id": "xli0015",
+      "topic": "Revival",
+      "decision": "no-add",
+      "note": "Rebuilding access to cultural forms and the possibility that revived usage diverges from earlier usage are covered. Another celebrated revival would illustrate an existing mechanism.",
+      "baselineBlocks": {
+        "worth-the-cost": 4,
+        "a-loving-fiction": 4
+      },
+      "category": "The world's tongues",
+      "candidates": 0
+    },
+    {
+      "id": "xli0016",
+      "topic": "Global lingua franca",
+      "decision": "no-add",
+      "note": "The current reasons include existing international networks, fairness, preservation of multiple languages and machine-mediated transactions. Another use case for immediate translation would repeat them.",
+      "baselineBlocks": {
+        "english": 4,
+        "auxiliary": 4,
+        "machine": 4
+      },
+      "category": "The world's tongues",
+      "candidates": 0
+    },
+    {
+      "id": "xli0017",
+      "topic": "Heritage languages",
+      "decision": "no-add",
+      "note": "Family continuity, transmission, autonomy and returning to a language later are already represented. Another family-stories example would overlap.",
+      "baselineBlocks": {
+        "keep-them-alive": 4,
+        "let-children-choose": 4
+      },
+      "category": "The world's tongues",
+      "candidates": 0
+    },
+    {
+      "id": "xli0018",
+      "topic": "Childhood bilingualism & education",
+      "decision": "no-add",
+      "note": "Majority-language access, academic attainment, literacy transfer and participation of family members are covered. Another dual-language program case would illustrate the existing comparisons.",
+      "baselineBlocks": {
+        "immersion": 4,
+        "heritage-maintenance": 4
+      },
+      "category": "The world's tongues",
+      "candidates": 0
+    },
+    {
+      "id": "xli0019",
+      "topic": "Dead languages",
+      "decision": "no-add",
+      "note": "The reasons already distinguish access to source texts, analytical training, digital alternatives and educational opportunity costs. Another canonical text would illustrate a recorded reason.",
+      "baselineBlocks": {
+        "worth-learning": 4,
+        "a-beautiful-luxury": 4
+      },
+      "category": "The world's tongues",
+      "candidates": 0
+    },
+    {
+      "id": "xli0038",
+      "topic": "What counts as a language?",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish self-recognition, institutional infrastructure and the individual grammar. Software language codes may be useful, but a coding decision does not settle language status.",
+      "baselineBlocks": {
+        "community-speaks": 4,
+        "has-a-standard": 4,
+        "mind-knows": 4
+      },
+      "category": "The world's tongues",
+      "candidates": 0
+    },
+    {
+      "id": "xli0040",
+      "topic": "Creoles",
+      "decision": "no-add",
+      "note": "Structure, native acquisition and the histories and power relations of contact are covered. Examples of official or school use would illustrate a current systemhood argument.",
+      "baselineBlocks": {
+        "full-languages": 4,
+        "ecological": 4
+      },
+      "category": "The world's tongues",
+      "candidates": 0
+    },
+    {
+      "id": "xli0020",
+      "topic": "Scripts & identity",
+      "decision": "add",
+      "note": "The baseline frames script as a marker of political and historical belonging. The ability to use it in everyday digital addresses adds an independent means of participation.",
+      "baselineBlocks": {
+        "script-is-identity": 4
+      },
+      "category": "Writing & script",
+      "candidates": 1
+    },
+    {
+      "id": "xli0021",
+      "topic": "Texting & writing",
+      "decision": "no-add",
+      "note": "The baseline already covers spillover into formal writing, changing punctuation, short form attention and increased writing practice. Another texting convention would overlap.",
+      "baselineBlocks": {
+        "ruining-writing": 5,
+        "a-new-register": 4
+      },
+      "category": "Writing & script",
+      "candidates": 0
+    },
+    {
+      "id": "xli0022",
+      "topic": "Emoji",
+      "decision": "add",
+      "note": "Existing reasons account for communicative gesture, conventional use and proprietary images. Recipient-side rendering adds uncertainty about which practical message the symbol carries.",
+      "baselineBlocks": {
+        "a-paralanguage": 4,
+        "decoration": 4
+      },
+      "category": "Writing & script",
+      "candidates": 1
+    },
+    {
+      "id": "xli0023",
+      "topic": "Prose style",
+      "decision": "add",
+      "note": "The current reasons favor clarity on grounds of honesty, economy and quality of explanation. Accessibility to readers with language and learning disabilities is a distinct goal.",
+      "baselineBlocks": {
+        "plain": 4,
+        "baroque": 4
+      },
+      "category": "Writing & script",
+      "candidates": 1
+    },
+    {
+      "id": "xli0037",
+      "topic": "Speech or writing?",
+      "decision": "no-add",
+      "note": "The baseline already contrasts acquisition, permanence, literate institutions and multimodality. Another example of a durable transcript or written table would illustrate an existing reason.",
+      "baselineBlocks": {
+        "speech-primary": 5,
+        "writing-primary": 4,
+        "both-realisations": 4
+      },
+      "category": "Writing & script",
+      "candidates": 0
+    },
+    {
+      "id": "xli0024",
+      "topic": "Semantic drift",
+      "decision": "no-add",
+      "note": "The current blocks account for contemporary relevance, contextual interpretation and the loss of distinctions. A different example of ambiguous modern meaning would overlap.",
+      "baselineBlocks": {
+        "trust-the-drift": 4,
+        "hold-the-line": 4
+      },
+      "category": "Words in motion",
+      "candidates": 0
+    },
+    {
+      "id": "xli0025",
+      "topic": "Neologisms",
+      "decision": "no-add",
+      "note": "The existing reasons already discuss decisions driven by descriptive evidence, recognition, durability and institutional scope. Another new term would illustrate a reason.",
+      "baselineBlocks": {
+        "adopt-early": 4,
+        "make-them-earn-it": 4
+      },
+      "category": "Words in motion",
+      "candidates": 0
+    },
+    {
+      "id": "xli0026",
+      "topic": "Taboo words",
+      "decision": "no-add",
+      "note": "Reclamation, scholarly quotation, intent, physiological response and the listener burden are represented. Another example of a contested term without a distinct mechanism would overlap.",
+      "baselineBlocks": {
+        "context": 4,
+        "inherent": 4
+      },
+      "category": "Words in motion",
+      "candidates": 0
+    },
+    {
+      "id": "xli0027",
+      "topic": "Deliberate language reform",
+      "decision": "no-add",
+      "note": "The baseline represents uptake, backlash, historic standardization, inclusive intent and measurable effects of wording. Another biased wording case would illustrate a current reason.",
+      "baselineBlocks": {
+        "organic": 4,
+        "reform": 4
+      },
+      "category": "Words in motion",
+      "candidates": 0
+    },
+    {
+      "id": "xli0028",
+      "topic": "Etymology",
+      "decision": "no-add",
+      "note": "The baseline distinguishes interpretive hints, technical morphology and authority of current usage. Another famous etymological fallacy would illustrate an existing distinction.",
+      "baselineBlocks": {
+        "the-true-meaning": 4,
+        "a-good-story": 4
+      },
+      "category": "Words in motion",
+      "candidates": 0
+    },
+    {
+      "id": "xli0029",
+      "topic": "Immersion vs grammar-first",
+      "decision": "no-add",
+      "note": "The baseline already compares communicative practice, explicit rule compression, plateau and complementary methods. A new class design with the same components would overlap.",
+      "baselineBlocks": {
+        "immersion": 4,
+        "grammar-first": 4,
+        "both-in-turn": 4
+      },
+      "category": "Learning & machines",
+      "candidates": 0
+    },
+    {
+      "id": "xli0030",
+      "topic": "The critical period",
+      "decision": "no-add",
+      "note": "The current reasons distinguish first and later exposure, potential breakpoints, adult initial pace and environmental confounds. Another learner anecdote would not add a distinct explanation.",
+      "baselineBlocks": {
+        "a-real-window": 4,
+        "a-soft-slope": 4
+      },
+      "category": "Learning & machines",
+      "candidates": 0
+    },
+    {
+      "id": "xli0031",
+      "topic": "Translation philosophy",
+      "decision": "no-add",
+      "note": "Reader experience, fluency, preserving meaningful differences and stylistic consequences are represented. Another proper-name or honorific dilemma would illustrate them.",
+      "baselineBlocks": {
+        "foreignizing": 4,
+        "domesticating": 4
+      },
+      "category": "Learning & machines",
+      "candidates": 0
+    },
+    {
+      "id": "xli0032",
+      "topic": "Machine translation",
+      "decision": "add",
+      "note": "Current reasons include affordability and stylistic, linguistic and genre loss. A fluent translation can also silently reverse the required action, which is distinct from aesthetic flattening.",
+      "baselineBlocks": {
+        "good-enough": 5,
+        "a-flattening": 4
+      },
+      "category": "Learning & machines",
+      "candidates": 1
+    },
+    {
+      "id": "xli0033",
+      "topic": "Animal & AI language",
+      "decision": "no-add",
+      "note": "The current reasons compare communicative functions and model behavior/representations. Another instance of fluent behavior alone would not distinguish mechanism from apparent competence.",
+      "baselineBlocks": {
+        "continuity": 5,
+        "llm": 4
+      },
+      "category": "Learning & machines",
+      "candidates": 0
+    },
+    {
+      "id": "xli0034",
+      "topic": "Sign languages",
+      "decision": "add",
+      "note": "Existing reasons for full language status emphasize expressive structure and language milestones. Access to incidental household conversation supplies a distinct practical reason for treating sign as a shared family language.",
+      "baselineBlocks": {
+        "full-languages": 4,
+        "a-different-kind": 5
+      },
+      "category": "Learning & machines",
+      "candidates": 1
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xli0014:archival#CWLI1",
+      "topicId": "xli0014",
+      "blockKey": "archival",
+      "text": "I support recording a threatened language in an archive that lets the community set conditions for how the recordings can be used. A recording of a seasonal story should carry the rules about when people are invited to hear it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://localcontexts.org/label/tk-seasonal/"
+      ],
+      "note": "Local Contexts documents community-customizable seasonal conditions for circulating cultural material. The specific language-archive preference is inferred and does not replace community choices about whether to record."
+    },
+    {
+      "id": "R:xli0020:script-is-identity#CWLI2",
+      "topicId": "xli0020",
+      "blockKey": "script-is-identity",
+      "text": "I want to use my own script in an email address. That is a place where the script can be part of how I show up every day, including when I am dealing with people outside my language community.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.icann.org/resources/pages/icann-account-eai-support-faqs-2025-07-02-en"
+      ],
+      "note": "ICANN explains support for script diversity through internationalized email addresses and its inclusion rationale. The first-person identity motive is inferred."
+    },
+    {
+      "id": "R:xli0022:decoration#CWLI3",
+      "topicId": "xli0022",
+      "blockKey": "decoration",
+      "text": "I use emoji to decorate or soften a message, but I spell out anything I need the recipient to act on. The same emoji can look and feel different on their device.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://grouplens.org/blog/investigating-the-potential-for-miscommunication-using-emoji/"
+      ],
+      "note": "Miller and colleagues report variation in appearance and interpretation across platform renderings, as well as variation within renderings. Marrying that result to a lower-stakes usage preference is inferred."
+    },
+    {
+      "id": "R:xli0023:plain#CWLI4",
+      "topicId": "xli0023",
+      "blockKey": "plain",
+      "text": "I use familiar words and short sentences in public instructions so readers with language or learning disabilities can use them independently.",
+      "status": "documented",
+      "sources": [
+        "https://www.w3.org/TR/coga-usable/design_guide.html"
+      ],
+      "researchContext": [
+        "https://www.w3.org/TR/coga-usable/design_guide.html"
+      ],
+      "note": "W3C guidance explicitly recommends familiar words and simple sentences because complex language can make content inaccessible to some users. The entry paraphrases that accessibility rationale."
+    },
+    {
+      "id": "R:xli0032:a-flattening#CWLI5",
+      "topicId": "xli0032",
+      "blockKey": "a-flattening",
+      "text": "I want a qualified person to check a machine translation that tells someone what to do. A fluent sentence is a poor safety check if the translated action is the opposite of the original one.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2725080"
+      ],
+      "note": "A study of emergency-department discharge instructions reports examples of clinically important meaning changes in its tested system. This is a conditional review preference, not a claim about all systems or language pairs."
+    },
+    {
+      "id": "R:xli0034:full-languages#CWLI6",
+      "topicId": "xli0034",
+      "blockKey": "full-languages",
+      "text": "I want families of deaf children to learn a shared sign language. A child should also be able to follow a joke at dinner or pick up what siblings are talking about without waiting for a summary.",
+      "status": "documented",
+      "sources": [
+        "https://wfdeaf.org/resources/position-paper-on-access-to-national-sign-languages-as-a-health-need/"
+      ],
+      "researchContext": [
+        "https://wfdeaf.org/resources/position-paper-on-access-to-national-sign-languages-as-a-health-need/"
+      ],
+      "note": "WFD explicitly identifies exclusion from indirect family communication and incidental learning as a problem. Its companion family position supports sign language opportunities. Dinner examples illustrate the documented motive."
+    }
+  ]
+}
