@@ -1,0 +1,702 @@
+{
+  "skin": "aesthcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "5e9456ccb5247e9a19ac34d513fdc30ae3da31dad7a670b0d2aabb0738ce12da",
+    "topics": 50
+  },
+  "reviewedTopicCount": 50,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xae0001",
+      "topic": "Depiction",
+      "decision": "no-add",
+      "note": "Fidelity, legibility, compression and attention to form without recognition are already present.",
+      "baselineBlocks": {
+        "representational": 4,
+        "stylized": 4,
+        "abstract": 4
+      },
+      "category": "Visual Art",
+      "candidates": 0
+    },
+    {
+      "id": "xae0002",
+      "topic": "Era",
+      "decision": "no-add",
+      "note": "Historical endurance, apprenticeship and use of contemporary forms or subjects are explicitly covered.",
+      "baselineBlocks": {
+        "classical": 4,
+        "contemporary": 4
+      },
+      "category": "Visual Art",
+      "candidates": 0
+    },
+    {
+      "id": "xae0003",
+      "topic": "Photo purpose",
+      "decision": "no-add",
+      "note": "Evidentiary witness, composed prints and snapshots as unofficial social history are already distinguished.",
+      "baselineBlocks": {
+        "documentary": 4,
+        "fine-art": 4,
+        "vernacular": 4
+      },
+      "category": "Visual Art",
+      "candidates": 0
+    },
+    {
+      "id": "xae0004",
+      "topic": "Materiality",
+      "decision": "add",
+      "note": "Actual permission to explore a work or exemplar by touch adds an access motive to arguments about visible tools, facture of the maker and optical precision.",
+      "baselineBlocks": {
+        "tactile": 4,
+        "subtle-texture": 4,
+        "flat": 5
+      },
+      "category": "Visual Art",
+      "candidates": 1
+    },
+    {
+      "id": "xae0038",
+      "topic": "Truth to Materials",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish expression of material limits, honest aging, transport and a deliberately convincing effect.",
+      "baselineBlocks": {
+        "honest-materiality": 4,
+        "illusionistic-magic": 4
+      },
+      "category": "Visual Art",
+      "candidates": 0
+    },
+    {
+      "id": "xae0039",
+      "topic": "Original Aura vs. Remix",
+      "decision": "add",
+      "note": "Open remixing can furnish a usable route into archival discovery for a maker, beyond the existing arguments for transformation, dialogue with canonical works and cultural succession.",
+      "baselineBlocks": {
+        "singular-physical-aura": 4,
+        "open-remix-collage": 5,
+        "generative-co-creation": 4
+      },
+      "category": "Visual Art",
+      "candidates": 1
+    },
+    {
+      "id": "xae0005",
+      "topic": "Song focus",
+      "decision": "no-add",
+      "note": "Existing reasons cover narrative language, fit of syllable to melody and timbre or rhythm that travel across languages.",
+      "baselineBlocks": {
+        "words": 4,
+        "both-carry-it": 4,
+        "music": 4
+      },
+      "category": "Music & Sound",
+      "candidates": 0
+    },
+    {
+      "id": "xae0006",
+      "topic": "Performance",
+      "decision": "add",
+      "note": "The ability to choose a language track while following the performed story adds a specific access motive beyond general replayability or studio control.",
+      "baselineBlocks": {
+        "live": 4,
+        "recorded": 4
+      },
+      "category": "Music & Sound",
+      "candidates": 1
+    },
+    {
+      "id": "xae0007",
+      "topic": "Music taste",
+      "decision": "no-add",
+      "note": "Immediacy, widespread recognition, innovation and lasting interpretive variety are already present.",
+      "baselineBlocks": {
+        "popular": 4,
+        "art": 4,
+        "classical": 4
+      },
+      "category": "Music & Sound",
+      "candidates": 0
+    },
+    {
+      "id": "xae0037",
+      "topic": "Virtuosity vs. Rawness",
+      "decision": "no-add",
+      "note": "Skill as an expressive vocabulary and imperfect timing or voice as evidence of urgency are represented.",
+      "baselineBlocks": {
+        "disciplined-mastery": 4,
+        "outsider-raw-authenticity": 4
+      },
+      "category": "Music & Sound",
+      "candidates": 0
+    },
+    {
+      "id": "xae0008",
+      "topic": "Fiction",
+      "decision": "no-add",
+      "note": "Existing reasons cover propulsion, literary craft within familiar genres and close attention to consciousness and language.",
+      "baselineBlocks": {
+        "genre": 4,
+        "literary-genre": 4,
+        "literary": 4
+      },
+      "category": "Story & Word",
+      "candidates": 0
+    },
+    {
+      "id": "xae0009",
+      "topic": "Story focus",
+      "decision": "no-add",
+      "note": "Outcome, causal characterization and sustained interest in people apart from events are already distinguished.",
+      "baselineBlocks": {
+        "plot": 4,
+        "plot-through-character": 4,
+        "character": 4
+      },
+      "category": "Story & Word",
+      "candidates": 0
+    },
+    {
+      "id": "xae0010",
+      "topic": "Story medium",
+      "decision": "no-add",
+      "note": "Audiovisual grammar, private pace and imagination, and events presented from within a mind already cover the main leads.",
+      "baselineBlocks": {
+        "film": 4,
+        "literature": 4
+      },
+      "category": "Story & Word",
+      "candidates": 0
+    },
+    {
+      "id": "xae0040",
+      "topic": "Plot vs. Atmosphere",
+      "decision": "no-add",
+      "note": "Suspense and payoff, atmospheric information and experiencing duration without synthesis are represented.",
+      "baselineBlocks": {
+        "tight-narrative-engine": 4,
+        "lingering-mood-drift": 4
+      },
+      "category": "Story & Word",
+      "candidates": 0
+    },
+    {
+      "id": "xae0041",
+      "topic": "Ambiguity vs. Closure",
+      "decision": "no-add",
+      "note": "Continuing interpretation, fidelity to irresolution and a conclusion that changes the meaning of prior details already distinguish the poles.",
+      "baselineBlocks": {
+        "haunting-open-ending": 4,
+        "earned-cathartic-closure": 4
+      },
+      "category": "Story & Word",
+      "candidates": 0
+    },
+    {
+      "id": "xae0042",
+      "topic": "Realism vs. Speculation",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish ordinary particularity, defamiliarization, speculative room for social questions and wonder.",
+      "baselineBlocks": {
+        "psychological-realism": 4,
+        "mythic-speculative-worlds": 4
+      },
+      "category": "Story & Word",
+      "candidates": 0
+    },
+    {
+      "id": "xae0049",
+      "topic": "Tragedy",
+      "decision": "no-add",
+      "note": "Shared discharge, facing terror without consolation and the need for a shared tragic order are represented.",
+      "baselineBlocks": {
+        "catharsis": 4,
+        "affirmation": 4,
+        "impossible-now": 4
+      },
+      "category": "Story & Word",
+      "candidates": 0
+    },
+    {
+      "id": "xae0050",
+      "topic": "Comedy and the comic",
+      "decision": "no-add",
+      "note": "Social norms, surprise without a target and release of accumulated tension are already distinguished.",
+      "baselineBlocks": {
+        "superiority": 4,
+        "incongruity": 4,
+        "relief": 4
+      },
+      "category": "Story & Word",
+      "candidates": 0
+    },
+    {
+      "id": "xae0011",
+      "topic": "Enhancement",
+      "decision": "no-add",
+      "note": "Self-acceptance, subtle everyday presentation and deliberate theatrical self-creation are already represented.",
+      "baselineBlocks": {
+        "natural": 4,
+        "subtly-enhanced": 4,
+        "enhanced": 4
+      },
+      "category": "Beauty & Adornment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0012",
+      "topic": "Style",
+      "decision": "no-add",
+      "note": "Existing reasons account for lower visual noise, a distanced accent and expressive richness or ceremonial tradition.",
+      "baselineBlocks": {
+        "minimal": 4,
+        "edited-boldness": 4,
+        "maximal": 4
+      },
+      "category": "Beauty & Adornment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0013",
+      "topic": "Fashion",
+      "decision": "no-add",
+      "note": "The reasons already explain distinctive expression, recognition within coded groups and deference to an occasion.",
+      "baselineBlocks": {
+        "self-expression": 4,
+        "coded-expression": 4,
+        "conformity": 4
+      },
+      "category": "Beauty & Adornment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0014",
+      "topic": "Architecture",
+      "decision": "add",
+      "note": "Working new requirements into an existing building while retaining its character adds an adaptive reuse motive. The present transitional block mainly describes carrying inherited forms forward in new materials.",
+      "baselineBlocks": {
+        "modern": 4,
+        "transitional": 4,
+        "traditional": 4
+      },
+      "category": "Space & Place",
+      "candidates": 1
+    },
+    {
+      "id": "xae0015",
+      "topic": "Interiors",
+      "decision": "no-add",
+      "note": "Ease of upkeep, warmth through a few materials and a room that invites people to stay are already represented.",
+      "baselineBlocks": {
+        "minimal": 4,
+        "warm-minimal": 4,
+        "cozy": 4
+      },
+      "category": "Space & Place",
+      "candidates": 0
+    },
+    {
+      "id": "xae0016",
+      "topic": "Landscape",
+      "decision": "no-add",
+      "note": "Existing reasons cover the visible work of human cooperation, chances to meet and natural forms that reset judgments of human scale.",
+      "baselineBlocks": {
+        "urban": 4,
+        "natural": 4
+      },
+      "category": "Space & Place",
+      "candidates": 0
+    },
+    {
+      "id": "xae0017",
+      "topic": "Culture",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish accumulated attention, popular aesthetic education and unsanctioned appetites or pleasures.",
+      "baselineBlocks": {
+        "high": 4,
+        "popular": 4,
+        "low": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0018",
+      "topic": "Taste authority",
+      "decision": "no-add",
+      "note": "Using the canon as a point of comparison without ceding judgment is already an explicit motive.",
+      "baselineBlocks": {
+        "trust-the-canon": 4,
+        "canon-as-counsel": 4,
+        "trust-your-own-taste": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0019",
+      "topic": "Amount",
+      "decision": "no-add",
+      "note": "Every piece earning its place, space for eye and mind, and density that provides surprise already appear.",
+      "baselineBlocks": {
+        "minimalism": 4,
+        "curated-plenty": 5,
+        "maximalism": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0020",
+      "topic": "Kitsch & Camp",
+      "decision": "no-add",
+      "note": "Direct emotion, a doubled playful response and resistance to ready-made sentiment are already present.",
+      "baselineBlocks": {
+        "sincere-enjoyment": 4,
+        "ironic-appreciation": 4,
+        "rejection": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0021",
+      "topic": "Theories of Beauty",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish durable proportion, unmanageable scale, roughness and the honest admission of ugliness.",
+      "baselineBlocks": {
+        "classical-harmony": 4,
+        "sublime": 4,
+        "picturesque": 4,
+        "grotesque": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0045",
+      "topic": "What counts as art?",
+      "decision": "no-add",
+      "note": "Institutional recognition, audience experience, the maker's intent and the work's function already distinguish the accounts.",
+      "baselineBlocks": {
+        "institutional": 4,
+        "aesthetic": 4,
+        "intentional": 4,
+        "functional": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0048",
+      "topic": "Can taste be learned?",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish variation independent of instruction, acquisition and the effects of social sorting or schooling.",
+      "baselineBlocks": {
+        "innate": 4,
+        "learned": 4,
+        "constructed": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0022",
+      "topic": "Imperfection",
+      "decision": "no-add",
+      "note": "Visible repairs, care that preserves wear and formal exactness are represented. A repair example would illustrate a known motive.",
+      "baselineBlocks": {
+        "wabi-sabi": 4,
+        "lived-in-polish": 4,
+        "pristine": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0032",
+      "topic": "Objectivity of Beauty",
+      "decision": "no-add",
+      "note": "Disagreement with objective answers, qualified convergence and stubborn individual differences across identical conditions are represented.",
+      "baselineBlocks": {
+        "realist-standards": 4,
+        "intersubjective-sensus": 4,
+        "pure-subjective-preference": 5
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0036",
+      "topic": "Surface vs. Depth",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish immediate sensory response and attention rewarded by revisits.",
+      "baselineBlocks": {
+        "visceral-sensory-surface": 4,
+        "conceptual-symbolic-depth": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0043",
+      "topic": "Difficulty & Effort",
+      "decision": "no-add",
+      "note": "Difficulty as part of the reward, social prestige from difficulty and early access for newer audiences are already present.",
+      "baselineBlocks": {
+        "demanding-slow-burn": 4,
+        "immediate-generous-delight": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0046",
+      "topic": "What art knows",
+      "decision": "no-add",
+      "note": "Existing reasons cover particular experience, emotional perspective and the boundary between vividness and evidence.",
+      "baselineBlocks": {
+        "gives-knowledge": 4,
+        "emotional-knowledge": 3,
+        "no-knowledge": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0033",
+      "topic": "Autonomy vs. Engagement",
+      "decision": "no-add",
+      "note": "Freedom from programmatic pressure, accountability for real influence and artistic effects on public life are represented.",
+      "baselineBlocks": {
+        "art-for-arts-sake": 4,
+        "moral-political-duty": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0034",
+      "topic": "Artist vs. Text",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish intent as historical evidence and readers' ability to recognize meanings available beyond original intent.",
+      "baselineBlocks": {
+        "authorial-intent": 4,
+        "death-of-the-author": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0035",
+      "topic": "Separating Art from Artist",
+      "decision": "no-add",
+      "note": "Revenue or social influence for the maker and effects on uninvolved collaborators are already represented.",
+      "baselineBlocks": {
+        "autonomous-work": 5,
+        "moral-taint": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0044",
+      "topic": "Solitary Absorption vs. Communal Ritual",
+      "decision": "no-add",
+      "note": "Control of pace, freedom from being watched and a temporary community created by sharing a performance are represented.",
+      "baselineBlocks": {
+        "private-contemplation": 4,
+        "live-collective-effervescence": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0047",
+      "topic": "Craft and the useful arts",
+      "decision": "no-add",
+      "note": "The existing reasons cover excellence relative to use, art in material skill and historical contingency in the art-craft distinction.",
+      "baselineBlocks": {
+        "separate": 4,
+        "art-is-craft": 4,
+        "historical": 4
+      },
+      "category": "Taste & Judgment",
+      "candidates": 0
+    },
+    {
+      "id": "xae0023",
+      "topic": "Eating",
+      "decision": "no-add",
+      "note": "The adventure pole already includes social invitations, and trying one unfamiliar dish in a trusted setting fits the existing conditional motive.",
+      "baselineBlocks": {
+        "adventurous": 4,
+        "cautiously-adventurous": 4,
+        "cautious": 4
+      },
+      "category": "Food & Flavor",
+      "candidates": 0
+    },
+    {
+      "id": "xae0024",
+      "topic": "Heat",
+      "decision": "no-add",
+      "note": "Foregrounding ingredient flavor, adjustment to other diners and the social or sensory intensity of extreme heat are already present.",
+      "baselineBlocks": {
+        "mild": 4,
+        "warm": 4,
+        "fiery": 4
+      },
+      "category": "Food & Flavor",
+      "candidates": 0
+    },
+    {
+      "id": "xae0025",
+      "topic": "Dining",
+      "decision": "no-add",
+      "note": "Familiar care, easy accessible company and careful service or menu sequence are represented.",
+      "baselineBlocks": {
+        "comfort": 4,
+        "casual": 5,
+        "fine": 4
+      },
+      "category": "Food & Flavor",
+      "candidates": 0
+    },
+    {
+      "id": "xae0026",
+      "topic": "Five Tastes",
+      "decision": "no-add",
+      "note": "Existing motives cover the way each taste acts in dishes, acquired preference and its culinary or cultural traditions.",
+      "baselineBlocks": {
+        "sweet": 4,
+        "salty": 4,
+        "sour": 4,
+        "bitter": 4,
+        "umami": 4
+      },
+      "category": "Food & Flavor",
+      "candidates": 0
+    },
+    {
+      "id": "xae0027",
+      "topic": "Dietary Identity",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish explicit ethical or cultural constraints, practical consistency and breadth. A new health-motive claim would require careful evidence and overlap with the existing constraint reasons.",
+      "baselineBlocks": {
+        "carnivore": 4,
+        "omnivore": 4,
+        "pescatarian": 4,
+        "ovo-vegetarian": 4,
+        "lacto-ovo-vegetarian": 3,
+        "vegan": 4,
+        "fruitarian": 4
+      },
+      "category": "Food & Flavor",
+      "candidates": 0
+    },
+    {
+      "id": "xae0028",
+      "topic": "Keto",
+      "decision": "no-add",
+      "note": "Clinical origin, subjective appetite reasons and simplifying decisions are already represented. The control's clinical motive does not license a treatment recommendation.",
+      "baselineBlocks": {
+        "keto": 3
+      },
+      "category": "Food & Flavor",
+      "candidates": 0
+    },
+    {
+      "id": "xae0029",
+      "topic": "Meals",
+      "decision": "no-add",
+      "note": "Existing reasons cover control, care, budget, learning, relief from work and supporting local restaurants.",
+      "baselineBlocks": {
+        "cook": 4,
+        "eat-out": 4
+      },
+      "category": "Food & Flavor",
+      "candidates": 0
+    },
+    {
+      "id": "xae0030",
+      "topic": "Food",
+      "decision": "no-add",
+      "note": "Existing reasons already distinguish efficiency, alternating celebration with routine, and the social meaning of feasting.",
+      "baselineBlocks": {
+        "fuel": 4,
+        "weekday-fuel-weekend-feast": 4,
+        "feast": 4
+      },
+      "category": "Food & Flavor",
+      "candidates": 0
+    },
+    {
+      "id": "xae0031",
+      "topic": "Culinary philosophy",
+      "decision": "no-add",
+      "note": "Existing reasons cover protecting regional knowledge, borrowing with knowledge of both traditions and discovery through experimentation.",
+      "baselineBlocks": {
+        "authentic-purism": 5,
+        "rooted-fusion": 4,
+        "experimental-fusion": 4
+      },
+      "category": "Food & Flavor",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xae0004:tactile#CWAE1",
+      "topicId": "xae0004",
+      "blockKey": "tactile",
+      "text": "I look for tactile work I can explore by touch, because feeling how its surface changes gives me access to details I might miss by looking alone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sifacilities.si.edu/sites/default/files/Files/Accessibility/accessible-exhibition-design1.pdf#page=17"
+      ],
+      "note": "Smithsonian exhibition guidance describes the role of touchable originals or reproductions. The aesthetic preference is inferred. The candidate applies only where touch is invited."
+    },
+    {
+      "id": "R:xae0039:open-remix-collage#CWAE2",
+      "topicId": "xae0039",
+      "blockKey": "open-remix-collage",
+      "text": "I like making remixes from open sound archives because searching for samples gets me to listen closely to recordings I might otherwise never discover.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://citizen-dj.labs.loc.gov/"
+      ],
+      "note": "Library of Congress Citizen DJ provides public-domain sounds to browse and remix. The creator’s discovery motive is inferred. The existing reasons foreground transformation and making new cultural responses, so this lead specifically concerns finding and listening to neglected source recordings."
+    },
+    {
+      "id": "R:xae0006:recorded#CWAE3",
+      "topicId": "xae0006",
+      "blockKey": "recorded",
+      "text": "I choose a recorded opera when I can turn on subtitles in a language I understand and follow the story as it is sung.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.metopera.org/season/on-demand/met-opera-on-demand-faq"
+      ],
+      "note": "The Met documents selectable subtitles in its on-demand video catalog, including multiple languages for many HD additions. The audience preference is inferred. It does not imply live productions never offer translated text."
+    },
+    {
+      "id": "R:xae0014:transitional#CWAE4",
+      "topicId": "xae0014",
+      "blockKey": "transitional",
+      "text": "I like adapting a historic building with modern systems when it lets us keep the character of the old structure and avoid replacing it just to meet new needs.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://historicengland.org.uk/images-books/publications/adapting-historic-buildings-energy-carbon-efficiency-advice-note-18/"
+      ],
+      "note": "Historic England describes adapting existing historic buildings while retaining heritage and improving energy performance. The reason is the inferred aesthetic and practical preference for adaptive reuse."
+    }
+  ]
+}
