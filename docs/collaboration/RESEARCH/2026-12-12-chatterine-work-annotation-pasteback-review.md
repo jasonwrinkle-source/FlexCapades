@@ -1,0 +1,8 @@
+# Annotation Pasteback independent review
+
+**HOLD for privacy.** Reviewed main at a53d4a6f7796c5e643b3f36c6b1075770e424363. The reported abf87dd6 ref could not be retrieved. The reviewed main has the 255-character import contract. `node tests/annotation-pasteback.test.cjs` passed.
+
+1. **Unchecked Share note can inherit shared status.** The On Deck confirmation handler in `03d4-outline-ondeck.js` appends to the topic note array, then calls `sxSetNoteShared` only when Share note is checked. `sxWritePendingAnnotation` in `05b3-map-talk.js` delegates to the existing topic-level append operation. An existing shared note therefore leaves the topic share bit true and causes the new string to travel with shared notes. Confirming with Share checked can also expose other strings already on that topic. Require a storage model that keeps a new private string private while retaining the existing public string, or a UI/write contract that makes the whole-topic sharing change explicit.
+2. **Map Talk prompt bypasses note sharing and Veil.** `sxMapTalkPersonRecord` reads the raw topic notes through State. The known-position prompt builder reads `rec.notes[tid]` directly. Carry a share- and Veil-filtered note view into prompt assembly and verify that neither natural-language text nor preview identifiers leak.
+
+Use synthetic fixtures with distinct existing shared and new private strings, plus a Veiled topic, across confirmation, profile export and prompt generation. The review gates release. No runtime modifications were made.
