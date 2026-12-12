@@ -1,0 +1,447 @@
+{
+  "skin": "philoscapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "239ae3e8ac990f013d6e199a6579fac23a8895f23739957c691e293318692269",
+    "topics": 29
+  },
+  "reviewedTopicCount": 29,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xph0001",
+      "topic": "The Agrippan Trilemma",
+      "decision": "no-add",
+      "note": "Basic warrants, mutual support and indefinitely extendable inquiry each have a distinct mechanism. Further regress examples would illustrate those arguments.",
+      "baselineBlocks": {
+        "foundationalism": 3,
+        "coherentism": 3,
+        "infinitism": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 0
+    },
+    {
+      "id": "xph0002",
+      "topic": "Epistemic Grounds",
+      "decision": "no-add",
+      "note": "A priori structure, public verification, practical inquiry and withholding assent are represented.",
+      "baselineBlocks": {
+        "pure-rationalism": 3,
+        "radical-empiricism": 4,
+        "pragmatism": 3,
+        "skepticism": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 0
+    },
+    {
+      "id": "xph0014",
+      "topic": "Theories of Truth",
+      "decision": "no-add",
+      "note": "The existing deflationary block expressly names generalization alongside disquotation. A new sentence endorsing unspecified claims would illustrate that existing rationale.",
+      "baselineBlocks": {
+        "correspondence": 3,
+        "coherence": 3,
+        "pragmatic": 3,
+        "deflationary": 3,
+        "semantic": 4,
+        "epistemic": 3,
+        "phenomenological": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 0
+    },
+    {
+      "id": "xph0015",
+      "topic": "The Epistemological Octad",
+      "decision": "no-add",
+      "note": "The baseline compares experience, reason, practice, embodiment, interpretation, suspension, acquaintance and contradiction. Individual intellectual traditions already illustrate each.",
+      "baselineBlocks": {
+        "empiricism": 3,
+        "rationalism": 3,
+        "pragmatism": 3,
+        "phenomenology": 3,
+        "hermeneutics": 3,
+        "skepticism": 3,
+        "mysticism": 3,
+        "dialectics": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 0
+    },
+    {
+      "id": "xph0018",
+      "topic": "Meaning & Reference",
+      "decision": "no-add",
+      "note": "Twin cases, expert deference and causal reference cover the major contrast. Another community-dependent example would overlap.",
+      "baselineBlocks": {
+        "internalist-mental-content": 3,
+        "externalist-world-hooked": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 0
+    },
+    {
+      "id": "xph0019",
+      "topic": "Logic & Paradox",
+      "decision": "add",
+      "note": "Handling databases with disputed records supplies a practical reason for a paraconsistent consequence relation. The baseline focuses its rationale on logical paradox and constructive proof.",
+      "baselineBlocks": {
+        "classical-bivalence": 3,
+        "paraconsistent-intuitionist": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 1
+    },
+    {
+      "id": "xph0021",
+      "topic": "Relation to Science",
+      "decision": "no-add",
+      "note": "Empirical continuity, conceptual work and prior normative commitments already have distinct reasons.",
+      "baselineBlocks": {
+        "naturalized-continuity": 3,
+        "autonomous-first-philosophy": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 0
+    },
+    {
+      "id": "xph0027",
+      "topic": "Scientific realism",
+      "decision": "no-add",
+      "note": "The baseline already distinguishes successful reference, preserved structure and predictive adequacy. Further instances of theory transition would repeat these.",
+      "baselineBlocks": {
+        "realist": 3,
+        "structural-realist": 3,
+        "instrumentalist": 4
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 0
+    },
+    {
+      "id": "xph0004",
+      "topic": "The Mind-Body Ontology Matrix",
+      "decision": "no-add",
+      "note": "Physical intervention, the priority of experience and neutral descriptions are each represented.",
+      "baselineBlocks": {
+        "matter-fundamental": 4,
+        "mind-fundamental": 3,
+        "neutral-monism": 3
+      },
+      "category": "Metaphysics & Ontology",
+      "candidates": 0
+    },
+    {
+      "id": "xph0005",
+      "topic": "Free Will & Agency",
+      "decision": "no-add",
+      "note": "Deterministic luck, freedom without coercion and agency that forms choices are already separated. Additional blame cases would illustrate the existing positions.",
+      "baselineBlocks": {
+        "hard-determinism": 3,
+        "compatibilism": 3,
+        "libertarian-agency": 3
+      },
+      "category": "Metaphysics & Ontology",
+      "candidates": 0
+    },
+    {
+      "id": "xph0006",
+      "topic": "The Ontology of Universals",
+      "decision": "no-add",
+      "note": "The baseline covers shared predication, conceptual grouping, resemblance and different ontologies of abstraction.",
+      "baselineBlocks": {
+        "platonic-realism": 4,
+        "conceptualism": 3,
+        "nominalism": 3
+      },
+      "category": "Metaphysics & Ontology",
+      "candidates": 0
+    },
+    {
+      "id": "xph0007",
+      "topic": "The Metaphysics of Time",
+      "decision": "no-add",
+      "note": "The poles already address the experienced present, truthmakers about the past and relativistic simultaneity.",
+      "baselineBlocks": {
+        "presentism": 3,
+        "growing-block": 3,
+        "eternalism": 3
+      },
+      "category": "Metaphysics & Ontology",
+      "candidates": 0
+    },
+    {
+      "id": "xph0024",
+      "topic": "God and the supernatural",
+      "decision": "no-add",
+      "note": "Order, religious experience, hiddenness, suffering, suspension, divinity as nature and nonintervention all have explicit reasons.",
+      "baselineBlocks": {
+        "theist": 3,
+        "atheist": 3,
+        "agnostic": 3,
+        "pantheist": 3,
+        "deist": 3
+      },
+      "category": "Metaphysics & Ontology",
+      "candidates": 0
+    },
+    {
+      "id": "xph0025",
+      "topic": "Causation",
+      "decision": "no-add",
+      "note": "Repeated associations, powers, interventions and confounding already have distinct reasons. A new randomized experiment would illustrate an existing mechanism.",
+      "baselineBlocks": {
+        "regular-succession": 3,
+        "real-powers": 3,
+        "manipulability": 3
+      },
+      "category": "Metaphysics & Ontology",
+      "candidates": 0
+    },
+    {
+      "id": "xph0026",
+      "topic": "Personal identity",
+      "decision": "no-add",
+      "note": "The baseline includes psychological persistence, organism continuity, fission and the practical reduction of identity.",
+      "baselineBlocks": {
+        "psychological": 3,
+        "bodily": 3,
+        "no-self": 3
+      },
+      "category": "Metaphysics & Ontology",
+      "candidates": 0
+    },
+    {
+      "id": "xph0030",
+      "topic": "Modal realism",
+      "decision": "no-add",
+      "note": "The existing poles distinguish concrete counterparts, ontological economy and abstract stand-ins. A new possibility example would illustrate an existing distinction.",
+      "baselineBlocks": {
+        "concrete-worlds": 3,
+        "only-actual": 3,
+        "ersatz": 3
+      },
+      "category": "Metaphysics & Ontology",
+      "candidates": 0
+    },
+    {
+      "id": "xph0008",
+      "topic": "The Grand Normative Ethical Quartet",
+      "decision": "no-add",
+      "note": "Obligation, welfare, disposition and care relationships each support distinct arguments. Another trolley example would illustrate the current choices.",
+      "baselineBlocks": {
+        "deontology": 3,
+        "consequentialism": 3,
+        "virtue-ethics": 3,
+        "care-ethics": 3
+      },
+      "category": "Axiology & Normative Ethics",
+      "candidates": 0
+    },
+    {
+      "id": "xph0009",
+      "topic": "Meta-Ethics Compass",
+      "decision": "no-add",
+      "note": "Disagreement, tolerance, unexplained objectivity, motivational use and evolutionary objections are represented.",
+      "baselineBlocks": {
+        "moral-realism": 3,
+        "moral-relativism": 3,
+        "error-theory": 3,
+        "expressivism": 3
+      },
+      "category": "Axiology & Normative Ethics",
+      "candidates": 0
+    },
+    {
+      "id": "xph0010",
+      "topic": "Intrinsic Value",
+      "decision": "no-add",
+      "note": "Pleasure, life-wide flourishing, informed preference and independently valuable goods already have distinct reasons.",
+      "baselineBlocks": {
+        "hedonism": 3,
+        "eudaimonism": 4,
+        "desire-satisfaction": 3,
+        "objective-list": 3
+      },
+      "category": "Axiology & Normative Ethics",
+      "candidates": 0
+    },
+    {
+      "id": "xph0016",
+      "topic": "Scope of Moral Circle",
+      "decision": "no-add",
+      "note": "Relationship-based obligation, equal consideration of suffering and ecological wholes are each covered.",
+      "baselineBlocks": {
+        "partial-loyalties-first": 3,
+        "impartial-sentientism": 3,
+        "ecocentric-holism": 4
+      },
+      "category": "Axiology & Normative Ethics",
+      "candidates": 0
+    },
+    {
+      "id": "xph0017",
+      "topic": "Population & Future Ethics",
+      "decision": "no-add",
+      "note": "Nonidentity, harm to actual people, aggregate future welfare and extinction already appear. Another example of a future large population would overlap.",
+      "baselineBlocks": {
+        "person-affecting-focus": 3,
+        "longtermist-aggregation": 3
+      },
+      "category": "Axiology & Normative Ethics",
+      "candidates": 0
+    },
+    {
+      "id": "xph0011",
+      "topic": "The Consciousness Spectrum",
+      "decision": "no-add",
+      "note": "The baseline distinguishes substrate, causation, introspective reporting and forms of fundamental consciousness.",
+      "baselineBlocks": {
+        "illusionism": 3,
+        "computational-functionalism": 4,
+        "biological-emergence": 3,
+        "panpsychism": 3,
+        "cosmopsychism": 3
+      },
+      "category": "Philosophy of Mind & Consciousness",
+      "candidates": 0
+    },
+    {
+      "id": "xph0022",
+      "topic": "Leading Neural Theory",
+      "decision": "no-add",
+      "note": "Comparative testing has produced new evidence, but the Cogitate experiment is not an unqualified rationale favoring either tested pole. Testability is already in the baseline.",
+      "baselineBlocks": {
+        "global-workspace-broadcast": 3,
+        "integrated-information": 3,
+        "predictive-processing": 3,
+        "higher-order-thought": 3
+      },
+      "category": "Philosophy of Mind & Consciousness",
+      "candidates": 0
+    },
+    {
+      "id": "xph0023",
+      "topic": "Causal Power of Qualia",
+      "decision": "no-add",
+      "note": "Causal closure, evolved sensitivity and experienced motivation cover the key positions.",
+      "baselineBlocks": {
+        "epiphenomenal-passenger": 3,
+        "downward-mental-causation": 3
+      },
+      "category": "Philosophy of Mind & Consciousness",
+      "candidates": 0
+    },
+    {
+      "id": "xph0012",
+      "topic": "Responses to the Absurd",
+      "decision": "no-add",
+      "note": "Lucidity, faith, freedom, transvaluation, acceptance, technological change and dissolution already have independent rationales.",
+      "baselineBlocks": {
+        "camusian-revolt": 3,
+        "kierkegaardian-leap": 2,
+        "sartrean-freedom": 3,
+        "nietzschean-overcoming": 3,
+        "stoic-acceptance": 3,
+        "transhumanist-overcoming": 3,
+        "absurd-not-real": 3
+      },
+      "category": "Existentialism & The Human Condition",
+      "candidates": 0
+    },
+    {
+      "id": "xph0020",
+      "topic": "Death & Annihilation",
+      "decision": "no-add",
+      "note": "The baseline distinguishes nonexperience, tranquility and grief over irretrievable relationships. Another example of mourning would illustrate the latter.",
+      "baselineBlocks": {
+        "epicurean-tranquility": 3,
+        "fierce-refusal-grief": 3
+      },
+      "category": "Existentialism & The Human Condition",
+      "candidates": 0
+    },
+    {
+      "id": "xph0028",
+      "topic": "Meaning of a life",
+      "decision": "no-add",
+      "note": "The existing poles compare objective worth, commitment-created meaning and the view that life does not require a further meaning.",
+      "baselineBlocks": {
+        "objective": 3,
+        "created": 3,
+        "no-meaning": 3
+      },
+      "category": "Existentialism & The Human Condition",
+      "candidates": 0
+    },
+    {
+      "id": "xph0013",
+      "topic": "The Four Theories of Justice",
+      "decision": "add",
+      "note": "Voluntary and revocable participation protects the harmed person’s agency and adds a rationale distinct from relationship repair and satisfaction outcomes.",
+      "baselineBlocks": {
+        "distributive": 3,
+        "retributive": 3,
+        "restorative": 3,
+        "procedural": 3
+      },
+      "category": "Political Philosophy & Justice",
+      "candidates": 1
+    },
+    {
+      "id": "xph0029",
+      "topic": "Political legitimacy",
+      "decision": "add",
+      "note": "Concrete support for participation can turn procedural equality into feasible access. The baseline emphasizes fair process and equal treatment without this material mechanism.",
+      "baselineBlocks": {
+        "consent": 3,
+        "outcomes": 4,
+        "procedures": 3,
+        "no-state": 3
+      },
+      "category": "Political Philosophy & Justice",
+      "candidates": 1
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xph0019:paraconsistent-intuitionist#CWPH1",
+      "topicId": "xph0019",
+      "blockKey": "paraconsistent-intuitionist",
+      "text": "I want an inference system that can keep answering questions when different records disagree. It should let me investigate the conflicting records without allowing that conflict to justify unrelated conclusions.",
+      "status": "documented",
+      "sources": [
+        "https://plato.stanford.edu/entries/logic-paraconsistent/"
+      ],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/logic-paraconsistent/"
+      ],
+      "note": "The SEP discusses deriving useful conclusions from inconsistent databases as an explicit motivation for paraconsistent logic. This applies to the paraconsistent side of the compound pole and is not a claim about intuitionism."
+    },
+    {
+      "id": "R:xph0013:restorative#CWPH2",
+      "topicId": "xph0013",
+      "blockKey": "restorative",
+      "text": "I favor giving the person harmed a choice about taking part in a restorative process and the power to leave it. A process about repairing harm should not require them to participate on someone else’s terms.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitallibrary.un.org/nanna/record/617572/files/HandbookRestorativeJusticeProgrammes.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=67"
+      ],
+      "note": "UN guidance treats freely given and revocable consent as a safeguard. The argument that this makes a restorative option preferable is inferred."
+    },
+    {
+      "id": "R:xph0029:procedures#CWPH3",
+      "topicId": "xph0029",
+      "blockKey": "procedures",
+      "text": "I find a public decision easier to accept when ordinary residents can take part in making it. Paying travel costs and arranging care can open participation to people who could not otherwise afford to be there.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD guidance recommends inclusive support including expenses and care as part of representative deliberation. The first-person legitimacy judgment is inferred."
+    }
+  ]
+}
