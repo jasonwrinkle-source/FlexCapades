@@ -1,0 +1,549 @@
+{
+  "skin": "tripcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "33bff5b4a4f78969b97ab93244dc0625f4b4cd6366d941fad5cf62d49acb8ce3",
+    "topics": 40
+  },
+  "reviewedTopicCount": 40,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xtr0001",
+      "decision": "no-add",
+      "note": "The witness, the absence of a witness and the loss of narrative self are each represented.",
+      "category": "Self",
+      "topic": "Do I exist?",
+      "baselineBlocks": {
+        "a-witness-remains": 4,
+        "nothing-remains": 4,
+        "self-not-as-thought": 4
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0002",
+      "decision": "no-add",
+      "note": "The control distinguishes release, destabilization and dependence on context.",
+      "category": "Self",
+      "topic": "Ego dissolution: loss or liberation?",
+      "baselineBlocks": {
+        "liberation": 4,
+        "loss": 4,
+        "depends-on-the-self": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0003",
+      "decision": "no-add",
+      "note": "Continuity, change in kind and process accounts are already explicit.",
+      "category": "Self",
+      "topic": "Who comes back?",
+      "baselineBlocks": {
+        "same-person-changed": 3,
+        "someone-new": 3,
+        "persons-are-processes": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0004",
+      "decision": "no-add",
+      "note": "Retrospective reconstruction, stable observation and intermittence are already represented.",
+      "category": "Self",
+      "topic": "The observing self under DMTx",
+      "baselineBlocks": {
+        "stable-traveler": 3,
+        "observer-dissolves": 3,
+        "intermittent-observer": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0005",
+      "decision": "no-add",
+      "note": "Autonomy of reported agents, perceptual generation and uncertainty are already represented.",
+      "category": "Entities",
+      "topic": "Encountered beings: discovered or generated?",
+      "baselineBlocks": {
+        "really-there": 4,
+        "brain-generated": 4,
+        "question-premature": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0006",
+      "decision": "no-add",
+      "note": "Common biology, shared prior culture and the possibility of a common place cover the proposed leads.",
+      "category": "Entities",
+      "topic": "Why do strangers meet the same beings?",
+      "baselineBlocks": {
+        "shared-place": 3,
+        "shared-brain": 3,
+        "cultural-priming": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0007",
+      "decision": "no-add",
+      "note": "The baseline already distinguishes pattern detection, proposed independent tests and the current evidence gap.",
+      "category": "Entities",
+      "topic": "The laser code",
+      "baselineBlocks": {
+        "real-structure": 3,
+        "pattern-hunger": 3,
+        "unverified-claim": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0008",
+      "decision": "no-add",
+      "note": "Recognition reports and source-monitoring alternatives are already present.",
+      "category": "Entities",
+      "topic": "Do they remember you?",
+      "baselineBlocks": {
+        "they-remember": 4,
+        "generated-fresh": 3,
+        "soon-testable": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0009",
+      "decision": "no-add",
+      "note": "Felt reality as contact, fallible signal or personal significance are already represented.",
+      "category": "Reality",
+      "topic": "\"Realer than real\": what does the feeling certify?",
+      "baselineBlocks": {
+        "certifies-contact": 3,
+        "certifies-nothing": 3,
+        "certifies-significance": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0010",
+      "decision": "no-add",
+      "note": "Repeatability of reported places, spatial construction and lack of external measurement are explicit.",
+      "category": "Reality",
+      "topic": "Hyperspace: place or state?",
+      "baselineBlocks": {
+        "a-place": 3,
+        "a-state": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0011",
+      "decision": "no-add",
+      "note": "Receiver and generator accounts and the metaphorical alternative are represented.",
+      "category": "Reality",
+      "topic": "The filter model: is the brain a receiver?",
+      "baselineBlocks": {
+        "filter-model": 3,
+        "generator-model": 3,
+        "live-metaphor": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0012",
+      "decision": "no-add",
+      "note": "First-person report as data, source-monitoring doubts and self-directed evidence are distinct already.",
+      "category": "Knowledge",
+      "topic": "Can an experience be evidence?",
+      "baselineBlocks": {
+        "experience-is-evidence": 3,
+        "compromised-witness": 3,
+        "evidence-about-self": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0013",
+      "decision": "no-add",
+      "note": "The control covers felt certainty, phenomenology and contradictory convictions.",
+      "category": "Knowledge",
+      "topic": "The noetic feeling",
+      "baselineBlocks": {
+        "noetic-perception": 3,
+        "noetic-symptom": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0014",
+      "decision": "no-add",
+      "note": "Personal relevance, projected content and downstream consequences are already present.",
+      "category": "Knowledge",
+      "topic": "What the entities tell you",
+      "baselineBlocks": {
+        "messages-matter": 3,
+        "mind-in-costume": 3,
+        "judge-by-fruits": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0015",
+      "decision": "no-add",
+      "note": "Subjective amplification, performance loss and distinct regimes are already represented.",
+      "category": "Consciousness",
+      "topic": "Expanded or degraded signal?",
+      "baselineBlocks": {
+        "expanded": 3,
+        "degraded": 3,
+        "different-regime": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0016",
+      "decision": "no-add",
+      "note": "The baseline already distinguishes detection from function and animal evidence from human inference.",
+      "category": "Consciousness",
+      "topic": "Endogenous DMT: relevant, or trace irrelevance?",
+      "baselineBlocks": {
+        "endogenous-relevant": 3,
+        "trace-irrelevance": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0017",
+      "decision": "no-add",
+      "note": "Prediction, correlation and explanation of different levels are present.",
+      "category": "Consciousness",
+      "topic": "The neural story: explains, correlates, or answers a different question?",
+      "baselineBlocks": {
+        "neural-explains": 3,
+        "neural-correlates": 3,
+        "different-question": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0018",
+      "decision": "no-add",
+      "note": "Memory and attention versus perceived absence of time already distinguish the options.",
+      "category": "Time",
+      "topic": "Why does five minutes hold an eternity?",
+      "baselineBlocks": {
+        "constructed-clock": 3,
+        "outside-time": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0019",
+      "decision": "no-add",
+      "note": "The distinction between temporal metaphysics and loss of temporal tracking is already explicit.",
+      "category": "Time",
+      "topic": "The eternal now",
+      "baselineBlocks": {
+        "discovery-about-time": 3,
+        "symptom-of-clock": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0020",
+      "decision": "no-add",
+      "note": "Rehearsal of the event, of one’s fear and denial of applicability are already represented.",
+      "category": "Death",
+      "topic": "Is ego death a rehearsal for dying?",
+      "baselineBlocks": {
+        "rehearsal": 3,
+        "not-death": 3,
+        "rehearses-the-idea": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0021",
+      "decision": "no-add",
+      "note": "Moral interpretation, dreamlike construction and reliability are covered.",
+      "category": "Death",
+      "topic": "Ibogaine's life review",
+      "baselineBlocks": {
+        "genuine-reckoning": 3,
+        "pharmacological-replay": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0022",
+      "decision": "no-add",
+      "note": "The existing evidence debate already covers durability, selection and blinding. No new clinical conclusions retained.",
+      "category": "Death",
+      "topic": "Do psychedelics reduce fear of death?",
+      "baselineBlocks": {
+        "measured-effect": 3,
+        "thinner-evidence": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0023",
+      "decision": "no-add",
+      "note": "Content from biography and surprising reception already distinguish the proposed leads.",
+      "category": "Revelation",
+      "topic": "Revelation or projection?",
+      "baselineBlocks": {
+        "revelation": 3,
+        "projection": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0024",
+      "decision": "no-add",
+      "note": "Phenomenological, community and institutional criteria are represented.",
+      "category": "Revelation",
+      "topic": "Should a trip count as a religious experience?",
+      "baselineBlocks": {
+        "counts-as-religious": 3,
+        "not-religious": 3,
+        "classification-is-political": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0025",
+      "decision": "no-add",
+      "note": "External encounter, belief mechanisms and existential interpretation are already represented.",
+      "category": "Revelation",
+      "topic": "Why do atheists come back believers?",
+      "baselineBlocks": {
+        "met-something": 3,
+        "belief-machinery": 3,
+        "existential-need": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0026",
+      "decision": "no-add",
+      "note": "The role of integration is represented. Separating supportive intervention from assignment effects would be a testing refinement rather than a new motive.",
+      "category": "Healing",
+      "topic": "Where is the medicine: molecule, experience, or integration?",
+      "baselineBlocks": {
+        "the-molecule": 3,
+        "the-experience": 3,
+        "the-integration": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0027",
+      "decision": "no-add",
+      "note": "Short-lived observed change, weak evidence and unsafe promises are already distinguished.",
+      "category": "Healing",
+      "topic": "Addiction interruption: ibogaine",
+      "baselineBlocks": {
+        "genuine-interruption": 3,
+        "dangerous-promise": 3,
+        "a-window": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0028",
+      "decision": "no-add",
+      "note": "Trial design and uncertainty are already present. No additional treatment claim retained.",
+      "category": "Healing",
+      "topic": "Psilocybin for depression: breakthrough or hype cycle?",
+      "baselineBlocks": {
+        "breakthrough": 3,
+        "hype-cycle": 3,
+        "real-effect-unknown-size": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0029",
+      "decision": "no-add",
+      "note": "Expectancy, ritual and physiological claims already distinguish the poles.",
+      "category": "Healing",
+      "topic": "Microdosing",
+      "baselineBlocks": {
+        "microdosing-genuine": 3,
+        "microdosing-placebo": 3,
+        "microdosing-ritual": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0030",
+      "decision": "no-add",
+      "note": "The canonical comparison already includes outcome, population and denominator. No new relative-safety claim retained.",
+      "category": "Harm",
+      "topic": "How dangerous are these substances, really?",
+      "baselineBlocks": {
+        "least-harmful": 3,
+        "danger-is-contextual": 3,
+        "compared-to-what": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0031",
+      "decision": "no-add",
+      "note": "The aggregate and subgroup distinction is already explicit. No additional prediction retained.",
+      "category": "Harm",
+      "topic": "Psychosis risk",
+      "baselineBlocks": {
+        "population-acquits": 3,
+        "individual-catastrophe": 3,
+        "concentrated-manageable": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0032",
+      "decision": "no-add",
+      "note": "The control already differentiates chronic impairment, transient reports and underdetermined prevalence.",
+      "category": "Harm",
+      "topic": "HPPD: the trip that doesn't end",
+      "baselineBlocks": {
+        "real-injury": 3,
+        "rare-and-inflated": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0033",
+      "decision": "no-add",
+      "note": "Both harm and possible later value are represented, with support as a moderating factor.",
+      "category": "Harm",
+      "topic": "Bad trips: harm or hard lesson?",
+      "baselineBlocks": {
+        "terror-not-tuition": 3,
+        "hard-lesson": 3,
+        "depends-on-support": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0034",
+      "decision": "add",
+      "note": "Training and office already appear. Independent review of a complaint adds a governance reason for licensed guidance.",
+      "category": "Authority",
+      "topic": "Who should guide?",
+      "baselineBlocks": {
+        "traditional-holder": 3,
+        "the-clinician": 3,
+        "peers-or-no-one": 3
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xtr0035",
+      "decision": "add",
+      "note": "Consent to uses of cultural knowledge adds a control distinct from compensating a community after use.",
+      "category": "Authority",
+      "topic": "Whose tradition is it?",
+      "baselineBlocks": {
+        "traditions-own": 3,
+        "belongs-to-no-one": 3,
+        "reciprocity-without-ownership": 3
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xtr0036",
+      "decision": "no-add",
+      "note": "Tradeoffs of evidence types and domain-specific authority are already represented.",
+      "category": "Authority",
+      "topic": "The lab or the jungle: where is the real knowledge held?",
+      "baselineBlocks": {
+        "jungle-knows": 3,
+        "lab-knows": 3,
+        "different-knowledge": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0037",
+      "decision": "no-add",
+      "note": "Liberty of thought, limits on particular acts and bounded autonomy already distinguish the positions.",
+      "category": "Permission",
+      "topic": "Cognitive liberty",
+      "baselineBlocks": {
+        "fundamental-right": 3,
+        "no-such-right": 3,
+        "right-with-limits": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0038",
+      "decision": "no-add",
+      "note": "Legislative history, institutions and inconsistent harm comparisons are explicit.",
+      "category": "Permission",
+      "topic": "Why is alcohol legal and DMT not?",
+      "baselineBlocks": {
+        "politics-not-pharmacology": 3,
+        "difference-is-real": 3,
+        "unstable-asymmetry": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0039",
+      "decision": "no-add",
+      "note": "Existing reasons already distinguish principle from containment.",
+      "category": "Permission",
+      "topic": "The sacrament exception",
+      "baselineBlocks": {
+        "exception-is-principle": 3,
+        "anomaly-contained": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xtr0040",
+      "decision": "no-add",
+      "note": "Existing positions distinguish personal penalties, medical evidence and broad adult access.",
+      "category": "Permission",
+      "topic": "Decriminalize, medicalize, legalize — or keep the ban?",
+      "baselineBlocks": {
+        "keep-prohibition": 3,
+        "medicalize": 3,
+        "decriminalize": 3,
+        "legalize": 3
+      },
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xtr0034:the-clinician#CW-TRIP-1",
+      "topicId": "xtr0034",
+      "blockKey": "the-clinician",
+      "text": "I want to be able to raise a concern with someone outside the treatment room who has the authority to review what happened.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/psychedelic-drugs-considerations-clinical-investigations"
+      ],
+      "note": "FDA guidance treats independent oversight as a safeguard in investigations. This candidate extrapolates an accountability motive and does not assert that every clinical setting supplies such a channel."
+    },
+    {
+      "id": "R:xtr0035:traditions-own#CW-TRIP-2",
+      "topicId": "xtr0035",
+      "blockKey": "traditions-own",
+      "text": "A community should get to decide whether sacred knowledge is used in a commercial training program at all. Offering a share of the proceeds does not answer the permission question.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S2667193X22002277"
+      ],
+      "note": "The Indigenous consensus paper emphasizes Indigenous authority and leadership. This concrete commercialization case is a hypothesis."
+    }
+  ]
+}
