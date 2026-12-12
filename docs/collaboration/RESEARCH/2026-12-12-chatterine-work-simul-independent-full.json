@@ -1,0 +1,1101 @@
+{
+  "skin": "simulcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "853d0a57d65688a89c9e6f1bcdafc581b0bc9d8348ce0925ae9c0770902dd27e",
+    "topics": 80
+  },
+  "reviewedTopicCount": 80,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xsi0001",
+      "topic": "The Three Pillars: What Is a Simulation?",
+      "decision": "no-add",
+      "note": "Intervention, consequences of equations and distinctive epistemic limits already distinguish the three framings.",
+      "baselineBlocks": {
+        "virtual-experiment": 3,
+        "extended-theory-numerical-calculation": 3,
+        "distinct-third-pillar-of-science": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0002",
+      "topic": "Purpose",
+      "decision": "no-add",
+      "note": "Unexpected findings and validation against benchmarks cover the competing objectives. Both may be goals of a single workflow.",
+      "baselineBlocks": {
+        "discovery": 3,
+        "verification": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0003",
+      "topic": "Computational experiment",
+      "decision": "no-add",
+      "note": "Manipulation of conditions, dependence on a model and absence of material intervention are already covered.",
+      "baselineBlocks": {
+        "real": 3,
+        "quasi-experiment": 2,
+        "metaphor": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0004",
+      "topic": "Tradeoff",
+      "decision": "no-add",
+      "note": "Approximation risk, localized sensitivity and parameter-space throughput are already represented.",
+      "baselineBlocks": {
+        "maximum-physical-fidelity": 3,
+        "fidelity-where-it-matters": 3,
+        "high-throughput-speed-scalability": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0005",
+      "topic": "Validation",
+      "decision": "no-add",
+      "note": "Comparison with a physical observation and checking the implemented equations are represented. Independent evidence is part of the former rationale.",
+      "baselineBlocks": {
+        "empirical-validation-first": 3,
+        "internal-code-verification-first": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0006",
+      "topic": "Simulation Trust",
+      "decision": "no-add",
+      "note": "Confidence from precedent, confidence calibrated to domain and unmodeled influences are represented.",
+      "baselineBlocks": {
+        "bold-simulation-confidence": 3,
+        "calibrated-trust": 3,
+        "permanent-self-skepticism": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0030",
+      "topic": "Are we living in a computer simulation?",
+      "decision": "no-add",
+      "note": "Population of simulations, information-first views, parsimony and unfalsifiability are present.",
+      "baselineBlocks": {
+        "ancestor-simulation": 3,
+        "it-from-bit": 3,
+        "base-reality": 3,
+        "agnostic-metaphysically-irrelevant": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0031",
+      "topic": "Is the universe a computation?",
+      "decision": "no-add",
+      "note": "Computation as law, as description and as physically embodied information are represented.",
+      "baselineBlocks": {
+        "computation-is-fundamental": 3,
+        "description-only": 3,
+        "matter-is-fundamental": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0032",
+      "topic": "Can a simulated mind be conscious?",
+      "decision": "no-add",
+      "note": "Functional organization, epistemic uncertainty and the possible necessity of a biological substrate are represented.",
+      "baselineBlocks": {
+        "yes-computation": 3,
+        "maybe-unknown": 3,
+        "no-biology": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0033",
+      "topic": "Looking for glitches",
+      "decision": "no-add",
+      "note": "Dedicated tests, incidental precision constraints and hypothesis flexibility are already represented.",
+      "baselineBlocks": {
+        "hunt": 3,
+        "byproduct": 3,
+        "untestable": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0034",
+      "topic": "Ethics of simulated minds",
+      "decision": "no-add",
+      "note": "Parity of suffering, precaution under uncertainty and representation-only views are covered.",
+      "baselineBlocks": {
+        "full-regard": 3,
+        "caution": 3,
+        "no-duty": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0035",
+      "topic": "Determinism underneath",
+      "decision": "no-add",
+      "note": "Hidden-variable, layered and intrinsic-randomness arguments are represented.",
+      "baselineBlocks": {
+        "fully-deterministic": 3,
+        "random-on-top": 2,
+        "random-at-bottom": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0036",
+      "topic": "Prediction Fidelity vs. Conceptual Understanding",
+      "decision": "no-add",
+      "note": "Isolation of mechanisms, comparison across model tiers and decision-grade accuracy already distinguish the poles.",
+      "baselineBlocks": {
+        "minimal-models-for-insight": 3,
+        "hierarchical-model-ladder": 3,
+        "high-fidelity-quantitative-prediction": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0037",
+      "topic": "Subgrid Tuning & Parameterization Honesty",
+      "decision": "no-add",
+      "note": "Explicit process resolution, disclosed tuning and verified skill already frame the choices.",
+      "baselineBlocks": {
+        "reject-ad-hoc-tuning-resolve-physics": 3,
+        "transparent-documented-calibration": 3,
+        "pragmatic-tuning-for-system-skill": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0038",
+      "topic": "Trusting Simulations in Unobserved Regimes",
+      "decision": "no-add",
+      "note": "Empirical envelope, constrained extrapolation and generality of physical law are represented.",
+      "baselineBlocks": {
+        "never-trust-beyond-validated-data": 3,
+        "physics-bounded-extrapolation-with-uq": 3,
+        "first-principles-laws-guarantee-reach": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0039",
+      "topic": "Physics-Based \"Digital Twins\": Genuine Paradigm or Buzzword Hype?",
+      "decision": "no-add",
+      "note": "Rebranding, qualified live coupling and the potential for feedback to change operations are represented.",
+      "baselineBlocks": {
+        "rebranded-old-simulation-buzzword": 3,
+        "valuable-when-closed-loop-and-uq-calibrated": 2,
+        "transformative-live-bidirectional-paradigm": 3
+      },
+      "category": "The Epistemology of Simulation",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0007",
+      "topic": "Computational Methods",
+      "decision": "no-add",
+      "note": "Microscopic, continuum, sampling and discrete event regimes are represented. A named implementation does not add a motive by itself.",
+      "baselineBlocks": {
+        "electronic-structure-ab-initio-quantum": 3,
+        "classical-molecular-dynamics": 3,
+        "mesh-continuum-solvers": 2,
+        "statistical-stochastic-monte-carlo": 3,
+        "discrete-event-and-agent-based": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0008",
+      "topic": "Forces",
+      "decision": "no-add",
+      "note": "Parameter independence, derivation from higher fidelity and empirical speed are already present. No sensitive application selected.",
+      "baselineBlocks": {
+        "ab-initio-quantum-purity": 3,
+        "bottom-up-systematic-coarse-graining": 3,
+        "empirical-classical-potentials": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0009",
+      "topic": "Simulators",
+      "decision": "no-add",
+      "note": "Classical scale, hybrid allocation and physically natural quantum representations are represented.",
+      "baselineBlocks": {
+        "classical-supercomputing-algorithms": 3,
+        "hybrid-credence": 3,
+        "quantum-hardware-analog-simulators": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0010",
+      "topic": "Continuity",
+      "decision": "no-add",
+      "note": "Continuum equations, emergence from microscopic models and inherently discrete systems are represented.",
+      "baselineBlocks": {
+        "continuum": 3,
+        "continuum-from-discrete": 3,
+        "discrete": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0011",
+      "topic": "Predictability",
+      "decision": "no-add",
+      "note": "Determinism for debugging, intrinsic noise and sampling objectivity are represented.",
+      "baselineBlocks": {
+        "deterministic": 3,
+        "laws-with-noise": 3,
+        "stochastic": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0040",
+      "topic": "Turbulence & Nonlinear Cascade Strategy",
+      "decision": "no-add",
+      "note": "Resolving the full cascade, modeling subgrid motion and economical engineering closure are covered.",
+      "baselineBlocks": {
+        "direct-numerical-simulation-dns": 3,
+        "large-eddy-simulation-les": 3,
+        "reynolds-averaged-closures-rans": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0041",
+      "topic": "Rare Events & Conformational Sampling",
+      "decision": "no-add",
+      "note": "Preserving kinetics, avoiding barriers via bias and representing path ensembles are covered. No sensitive molecular design selected.",
+      "baselineBlocks": {
+        "brute-force-long-unbiased-trajectories": 3,
+        "enhanced-biasing-metadynamics-umbrella": 3,
+        "path-sampling-and-markov-state-models": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0042",
+      "topic": "Quantum Many-Body Simulation Frontier",
+      "decision": "no-add",
+      "note": "Sampling methods, entanglement structure and controllable quantum systems are represented.",
+      "baselineBlocks": {
+        "quantum-monte-carlo-and-lattice-qft": 3,
+        "tensor-networks-dmrg-peps": 3,
+        "analog-and-digital-quantum-simulators": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0043",
+      "topic": "Single Hero Run vs. Large Statistical Ensembles",
+      "decision": "no-add",
+      "note": "Resolution thresholds, uncertainty from independent trajectories and allocation compromise are already present.",
+      "baselineBlocks": {
+        "one-ultra-high-resolution-hero-run": 3,
+        "resolution-ensemble-compromise": 3,
+        "massive-lower-res-probabilistic-ensembles": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0044",
+      "topic": "Hydrodynamics Paradigm: Eulerian Grid vs. Lagrangian SPH vs. Moving Mesh",
+      "decision": "no-add",
+      "note": "Shock fidelity, following material interfaces and preserving mesh quality cover the listed choices.",
+      "baselineBlocks": {
+        "eulerian-fixed-amr-grids": 3,
+        "lagrangian-smoothed-particle-hydrodynamics": 3,
+        "ale-moving-voronoi-mesh": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0045",
+      "topic": "Kinetic Plasma Simulation: Particle-in-Cell (PIC) vs. Continuum Vlasov",
+      "decision": "no-add",
+      "note": "Particle method scale, phase-space compression and reduced sampling noise are represented.",
+      "baselineBlocks": {
+        "macroparticle-pic-and-hybrid-pic": 3,
+        "sparse-grid-and-low-rank-vlasov": 3,
+        "noise-free-continuum-vlasov-fokker-planck": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0046",
+      "topic": "Atomistic Evolution Beyond Nanoseconds: Kinetic Monte Carlo vs. Accelerated MD",
+      "decision": "no-add",
+      "note": "Unknown event pathways, adapting a catalog and transparency of a known event model are present.",
+      "baselineBlocks": {
+        "accelerated-temperature-driven-md": 3,
+        "on-the-fly-adaptive-kmc": 3,
+        "cataloged-lattice-kinetic-monte-carlo": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0047",
+      "topic": "High-Dimensional Sampling: Hamiltonian MCMC vs. Sequential & Nested Sampling",
+      "decision": "no-add",
+      "note": "Efficient gradient exploration, populations in difficult posteriors and evidence estimation are present.",
+      "baselineBlocks": {
+        "gradient-based-hamiltonian-mc": 3,
+        "tempering-and-sequential-monte-carlo": 4,
+        "nested-sampling-for-multimodal-evidence": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0048",
+      "topic": "Radiation & Neutrino Transport: Monte Carlo vs. Deterministic Moment Closures",
+      "decision": "no-add",
+      "note": "Full transport treatment, stiff coupling and smooth moment-based outputs are covered. No sensitive application selected.",
+      "baselineBlocks": {
+        "stochastic-monte-carlo-transport": 3,
+        "hybrid-implicit-mc-discrete-ordinates": 3,
+        "deterministic-moment-closures-m1-fld": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0049",
+      "topic": "Free-Energy Calculation Strategy in Molecular Simulation",
+      "decision": "no-add",
+      "note": "Endpoint differences, mechanism profiles and interpretation of pulling data are represented. No biological optimization selected.",
+      "baselineBlocks": {
+        "alchemical-perturbation-and-ti": 3,
+        "collective-variable-pmf-metadynamics": 3,
+        "non-equilibrium-jarzynski-crooks-pulling": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0050",
+      "topic": "Data Assimilation Paradigm: Variational 4D-Var vs. Ensemble Kalman Filters",
+      "decision": "no-add",
+      "note": "Spatiotemporal observations, covariance structure and avoiding an adjoint are present.",
+      "baselineBlocks": {
+        "adjoint-variational-4d-var": 3,
+        "hybrid-ensemble-variational-4denvar": 3,
+        "ensemble-kalman-and-particle-filters": 2
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0080",
+      "topic": "Forward Exploration vs. Adjoint Inverse Design",
+      "decision": "no-add",
+      "note": "Discovery through forward runs, wrapping vetted solvers and using gradients for inverse problems are already distinct.",
+      "baselineBlocks": {
+        "forward-high-fidelity-exploration": 3,
+        "outer-loop-ensemble-uq": 3,
+        "end-to-end-adjoint-inverse-design": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0051",
+      "topic": "Reduced-Order Modeling (ROM): Linear POD/Galerkin vs. Nonlinear Neural Manifolds",
+      "decision": "no-add",
+      "note": "Provable linear projection, constrained learned dynamics and curved latent representations are covered.",
+      "baselineBlocks": {
+        "intrusive-projection-pod-reduced-basis": 3,
+        "operator-inference-physics-preserving-rom": 3,
+        "nonlinear-autoencoder-latent-dynamics": 3
+      },
+      "category": "Methods",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0012",
+      "topic": "Multi-scale bridging",
+      "decision": "no-add",
+      "note": "Strong cross-scale feedback, uncertainty hand-offs and single-scale tractability cover the competing motives.",
+      "baselineBlocks": {
+        "direct-concurrent-multi-scale": 3,
+        "hierarchical-parameter-hand-off": 3,
+        "autonomous-single-scale-effective-models": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0013",
+      "topic": "Integration",
+      "decision": "no-add",
+      "note": "Long-term geometric behavior and local control of time error are represented. Neither integrator family dominates without a model class.",
+      "baselineBlocks": {
+        "symplectic-integrators": 3,
+        "high-order-adaptive-steppers": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0014",
+      "topic": "Spatial discretization",
+      "decision": "add",
+      "note": "Boundary cut cells can retain a structured bulk mesh for a domain that does not fit a rectangle. This concrete geometry motive differs from the existing assumption of a compatible geometry.",
+      "baselineBlocks": {
+        "structured-uniform-grids-spectral-methods": 3,
+        "unstructured-adaptive-meshes": 3,
+        "mesh-free-particle-methods": 3,
+        "conservative-finite-volumes-fv": 3,
+        "finite-elements-and-discontinuous-galerkin": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 1
+    },
+    {
+      "id": "xsi0015",
+      "topic": "Scope",
+      "decision": "no-add",
+      "note": "Small scales, targeted resolution and domain-size effects are already covered.",
+      "baselineBlocks": {
+        "resolution": 3,
+        "resolve-the-region-that-matters": 3,
+        "domain-size": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0016",
+      "topic": "Convergence",
+      "decision": "no-add",
+      "note": "Evidence of convergence, tolerance against practical outputs and competing compute needs are covered.",
+      "baselineBlocks": {
+        "strict": 3,
+        "converged-enough-checked": 3,
+        "pragmatic": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0052",
+      "topic": "Adaptive Mesh Refinement (AMR) vs. Uniform Grids",
+      "decision": "no-add",
+      "note": "Targeting resolution and the implementation advantages of regular meshes are represented. Embedded boundaries are addressed only under spatial discretization to avoid duplication.",
+      "baselineBlocks": {
+        "clean-uniform-structured-grids": 3,
+        "static-nested-unstructured-meshes": 3,
+        "dynamic-adaptive-mesh-refinement": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0053",
+      "topic": "Explicit Scalability vs. Implicit Stiff Solvers",
+      "decision": "no-add",
+      "note": "The dominant stiffness source and communication or solve overhead distinguish the existing options.",
+      "baselineBlocks": {
+        "explicit-local-time-stepping": 3,
+        "imex-operator-splitting": 3,
+        "fully-implicit-newton-krylov": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0054",
+      "topic": "Floating-Point Precision Discipline",
+      "decision": "no-add",
+      "note": "Numerical guarantees, refinement and speed from accelerators are present.",
+      "baselineBlocks": {
+        "strict-fp64-everywhere": 3,
+        "mixed-precision-with-fp64-accumulation": 3,
+        "embrace-low-precision-tensor-cores": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0055",
+      "topic": "Direct Sparse Factorizations vs. Iterative Krylov Solvers",
+      "decision": "no-add",
+      "note": "Repeated right-hand sides, preconditioning and matrix storage are represented.",
+      "baselineBlocks": {
+        "bulletproof-direct-sparse-lu-cholesky": 2,
+        "preconditioned-hybrid-solvers": 3,
+        "matrix-free-iterative-krylov-methods": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0056",
+      "topic": "Geometric Multigrid vs. Algebraic Multigrid (AMG)",
+      "decision": "no-add",
+      "note": "Known geometry, anisotropy accommodation and black-box assembly are represented.",
+      "baselineBlocks": {
+        "hand-crafted-geometric-multigrid": 3,
+        "semi-algebraic-hybrid-coarsening": 3,
+        "black-box-algebraic-multigrid": 2
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0057",
+      "topic": "Fast Multipole & Hierarchical H-Matrices vs. FFT / Particle-Mesh",
+      "decision": "no-add",
+      "note": "Boundary conditions, particle clustering and controlled error are covered.",
+      "baselineBlocks": {
+        "fft-and-particle-mesh-ewald": 3,
+        "tree-code-and-hybrid-particle-mesh": 3,
+        "fast-multipole-fmm-and-h-matrices": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0058",
+      "topic": "Randomized Numerical Linear Algebra vs. Classical Deterministic Decompositions",
+      "decision": "no-add",
+      "note": "Deterministic reproducibility, sketch checks and computational feasibility are covered.",
+      "baselineBlocks": {
+        "classical-deterministic-svd-qr-only": 3,
+        "randomized-sketch-plus-deterministic-check": 3,
+        "randomized-linear-algebra-first": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0059",
+      "topic": "Synchronous Parallelism vs. Communication-Avoiding & Asynchronous Solvers",
+      "decision": "no-add",
+      "note": "Reasoning about communication, hiding latency and using asynchronous tasks are present. Failure recovery in MPI is not a uniquely synchronous advantage.",
+      "baselineBlocks": {
+        "clean-synchronous-bulk-parallel-mpi": 3,
+        "overlap-compute-and-non-blocking-comms": 3,
+        "task-based-and-asynchronous-execution": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0017",
+      "topic": "Hardware",
+      "decision": "no-add",
+      "note": "Access to leadership-class memory and immediate use of a controlled machine are represented. Fault recovery applies at both scales.",
+      "baselineBlocks": {
+        "leadership-scale": 3,
+        "hardware-you-control": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0018",
+      "topic": "Processor",
+      "decision": "no-add",
+      "note": "Irregular workloads, dense acceleration and native quantum workloads are already distinguished.",
+      "baselineBlocks": {
+        "massive-cpu-cores": 3,
+        "dense-gpu-tensor-accelerators": 3,
+        "quantum-processors": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0019",
+      "topic": "Language",
+      "decision": "no-add",
+      "note": "Verification inheritance, composition, unified language and memory safety are covered.",
+      "baselineBlocks": {
+        "battle-tested-fortran-c-codebases": 3,
+        "modern-composable-high-level-stacks": 3,
+        "julia-unified-language": 3,
+        "rust-and-modern-systems-safety": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0020",
+      "topic": "Solvers",
+      "decision": "no-add",
+      "note": "Surrogate speed, mixed workflows and preservation of numerical guarantees are present. Surrogate confidence is addressed in the guardrail topic.",
+      "baselineBlocks": {
+        "ai-neural-operators": 2,
+        "hybrid-solvers": 3,
+        "traditional-numerical-analysis": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0021",
+      "topic": "MLIPs",
+      "decision": "no-add",
+      "note": "Accuracy and force-field coverage are represented along with validation by regime. No biological design application selected.",
+      "baselineBlocks": {
+        "mlip-enthusiast": 3,
+        "cautious-adopter": 3,
+        "mlip-skeptic": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0060",
+      "topic": "Physics-Informed Neural Networks (PINNs): Promise or Hype?",
+      "decision": "no-add",
+      "note": "Forward solver performance, inverse data and dimensionality are already distinguished.",
+      "baselineBlocks": {
+        "overhyped-vs-classical-fem-fv": 3,
+        "strong-for-inverse-and-noisy-assimilation": 3,
+        "transformative-for-high-dimensional-pdes": 2
+      },
+      "category": "The Machine & The Code",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0061",
+      "topic": "Differentiable Physics & Automatic Differentiation",
+      "decision": "no-add",
+      "note": "Optimization, parameter gradients and differentiable solvers are represented. No new chemistry or biology pathway selected.",
+      "baselineBlocks": {
+        "priority-of-end-to-end-differentiable-simulators": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0062",
+      "topic": "Hard Symmetry Constraints vs. Soft Scale-Driven Learning in SciML",
+      "decision": "no-add",
+      "note": "Exact symmetries, selecting inductive bias and growing training scale already model the disagreement.",
+      "baselineBlocks": {
+        "hard-equivariance-and-exact-conservation": 3,
+        "pragmatic-inductive-biases": 3,
+        "bitter-lesson-scale-learns-symmetries-softly": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0079",
+      "topic": "ML Surrogate Out-of-Distribution Guardrails",
+      "decision": "no-add",
+      "note": "Retuning, fallback, stop criteria and rejection outside a domain are already distinguished.",
+      "baselineBlocks": {
+        "active-learning-on-the-fly-retraining": 3,
+        "automatic-fallback-exact-physics": 3,
+        "hard-conservation-conformal-uq-stop": 3,
+        "reject-black-box-surrogates-oos": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0063",
+      "topic": "AlphaFold & Scientific Foundation Models",
+      "decision": "no-add",
+      "note": "Prediction limitations, physical integration and foundation-model reuse are covered at a conceptual level. No biological design application selected.",
+      "baselineBlocks": {
+        "black-box-pattern-matcher-missing-physics": 3,
+        "powerful-catalyst-needing-physical-integration": 3,
+        "new-blueprint-for-computational-science": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0064",
+      "topic": "Algorithmic Innovation vs. Hardware/GPU Scaling",
+      "decision": "no-add",
+      "note": "Algorithmic order, co-design and available hardware scale are represented.",
+      "baselineBlocks": {
+        "algorithms-beat-hardware-every-time": 3,
+        "algorithm-hardware-co-design": 3,
+        "ride-the-exascale-gpu-wave": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0065",
+      "topic": "Automatic Code Generation & DSLs vs. Hand-Tuned Kernels",
+      "decision": "no-add",
+      "note": "Manual performance, portability and growing abstraction are represented.",
+      "baselineBlocks": {
+        "hand-tuned-architecture-specific-kernels": 3,
+        "performance-portable-abstractions": 3,
+        "high-level-symbolic-dsls": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0066",
+      "topic": "Real-Time Coupling of Experiments & HPC Steering",
+      "decision": "no-add",
+      "note": "Offline verification, between-run response and live coupling are already represented. Timing guarantees are implementation constraints rather than a new stance.",
+      "baselineBlocks": {
+        "decoupled-offline-post-run-simulation": 3,
+        "fast-turnaround-between-shot-guidance": 3,
+        "live-closed-loop-edge-to-hpc-steering": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0022",
+      "topic": "Error bars",
+      "decision": "add",
+      "note": "A reported error bar can be miscalibrated by treating dependent measurements as independent even if every source of error is listed. The coverage motive differs from the existing editorial honesty argument.",
+      "baselineBlocks": {
+        "honest": 2,
+        "mostly-honest": 3,
+        "optimistic": 2
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 1
+    },
+    {
+      "id": "xsi0023",
+      "topic": "Reproducibility",
+      "decision": "no-add",
+      "note": "Artifacts, seeds and independent codes are represented. Step-by-step provenance is assigned to the archival topic for a distinct data-format rationale.",
+      "baselineBlocks": {
+        "code": 3,
+        "results": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0024",
+      "topic": "Black box",
+      "decision": "no-add",
+      "note": "Library track record, targeted tests and full inspection already distinguish the choices.",
+      "baselineBlocks": {
+        "trust": 3,
+        "verify-the-load-bearing-parts": 3,
+        "verify": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0025",
+      "topic": "Code Openness",
+      "decision": "no-add",
+      "note": "Immediate, post-publication and restricted release are covered. The evidence considered about software credit belongs under Role.",
+      "baselineBlocks": {
+        "radical-open-source-science": 3,
+        "open-on-publication": 3,
+        "protected-competitive-advantage": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0067",
+      "topic": "Formal Code Verification Discipline",
+      "decision": "no-add",
+      "note": "Known limits, regression and convergence and manufactured solutions are covered.",
+      "baselineBlocks": {
+        "physical-sanity-checks-suffice": 3,
+        "unit-tests-and-mesh-convergence": 3,
+        "method-of-manufactured-solutions-mms": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0068",
+      "topic": "Validation Philosophy: What Does \"Validated\" Mean?",
+      "decision": "no-add",
+      "note": "Intended use and quantified acceptance are already present. NASA’s standard confirms rather than extends those motives.",
+      "baselineBlocks": {
+        "models-never-validated-only-falsifiable": 3,
+        "fit-for-purpose-over-declared-domain": 2,
+        "quantitative-predictive-certification": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0069",
+      "topic": "Uncertainty Quantification (UQ) Rigor",
+      "decision": "no-add",
+      "note": "Parameter effects, correlations and model discrepancy relate to existing UQ practices. The coverage interpretation example is preserved under Error bars.",
+      "baselineBlocks": {
+        "deterministic-best-estimate-point-runs": 3,
+        "parametric-sensitivity-sweeps": 3,
+        "full-bayesian-and-model-discrepancy-uq": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0070",
+      "topic": "Bitwise Determinism vs. Statistical Reproducibility",
+      "decision": "no-add",
+      "note": "Aggregated statistics, replay on a known stack and forensic bitwise evidence are already represented.",
+      "baselineBlocks": {
+        "statistical-equivalence-is-enough": 3,
+        "seeded-same-stack-reproducibility": 3,
+        "strict-bitwise-and-containerized-replay": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0071",
+      "topic": "Blind Multi-Code Intercomparisons",
+      "decision": "no-add",
+      "note": "Independent implementations and coverage of model uncertainty are already represented. A named intercomparison is an example.",
+      "baselineBlocks": {
+        "mandatory-multi-code-benchmark-intercomparisons": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0072",
+      "topic": "Multifidelity Uncertainty Quantification & Control Variates",
+      "decision": "no-add",
+      "note": "Variance reduction with inexpensive correlated levels is already explicitly represented.",
+      "baselineBlocks": {
+        "exploiting-cheap-low-fidelity-models-for-uq": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0073",
+      "topic": "Scientific Data Formats, Provenance & Archival Longevity",
+      "decision": "add",
+      "note": "Package provenance at execution-step granularity adds an investigative use case beyond self-description and broad FAIR reuse.",
+      "baselineBlocks": {
+        "lightweight-custom-binary-flat-files": 3,
+        "self-describing-standard-formats": 3,
+        "full-fair-provenance-cloud-native-data": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 1
+    },
+    {
+      "id": "xsi0026",
+      "topic": "Legacy code",
+      "decision": "no-add",
+      "note": "Validated reference behavior, staged migration and legibility after a rewrite are represented.",
+      "baselineBlocks": {
+        "maintain": 3,
+        "incremental-refactor-strangler": 3,
+        "rewrite": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0027",
+      "topic": "Breadth",
+      "decision": "no-add",
+      "note": "Deep expertise, connecting specialties and flexible coverage of small teams are present.",
+      "baselineBlocks": {
+        "specialist": 3,
+        "t-shaped": 3,
+        "generalist": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0028",
+      "topic": "Starting point",
+      "decision": "no-add",
+      "note": "Equation correctness, quick reconnaissance and profiling-driven scope are present.",
+      "baselineBlocks": {
+        "theory": 3,
+        "start-where-it-is-cheaper": 3,
+        "implementation": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0029",
+      "topic": "Role",
+      "decision": "no-add",
+      "note": "Software credit and RSE employment are explicitly represented. A citation principle supports the existing credit reason.",
+      "baselineBlocks": {
+        "physicist-first": 3,
+        "physicist-who-ships-software": 3,
+        "research-software-engineer": 3,
+        "software-as-first-class-academic-output": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0074",
+      "topic": "Flagship Community Codes vs. Bespoke Research Scripts",
+      "decision": "no-add",
+      "note": "Inherited review, bespoke fit and prototypes becoming production systems are present.",
+      "baselineBlocks": {
+        "community-flagship-vs-bespoke-from-scratch": 2,
+        "production-engineering-vs-exploratory-prototyping": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0078",
+      "topic": "Software Ecosystem: Commercial Certified Suites vs. Open Community Flagships vs. Bespoke Codes",
+      "decision": "no-add",
+      "note": "Vendor support, community maintenance and exact fit to new physics are represented.",
+      "baselineBlocks": {
+        "certified-commercial-suites": 3,
+        "open-source-community-flagships": 3,
+        "custom-in-house-research-solvers": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0075",
+      "topic": "Visual Diagnostics vs. Pure Quantitative Metrics",
+      "decision": "no-add",
+      "note": "Regression-friendly norms, visual sanity checks and localization of field artifacts are covered.",
+      "baselineBlocks": {
+        "quantitative-norms-and-residuals-only": 3,
+        "metrics-anchored-by-visual-sanity-checks": 3,
+        "rich-field-visualization-catches-bugs-first": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 0
+    },
+    {
+      "id": "xsi0076",
+      "topic": "Energy & Carbon Ethics of Exascale Computing",
+      "decision": "add",
+      "note": "Changing when a flexible run executes can lower emissions attributable to power generation at constant algorithmic efficiency. That adds a carbon-budgeting distinction from FLOPS per watt.",
+      "baselineBlocks": {
+        "scientific-breakthrough-justifies-compute": 3,
+        "pragmatic-flops-per-watt-efficiency": 3,
+        "strict-compute-carbon-budgeting": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 1
+    },
+    {
+      "id": "xsi0077",
+      "topic": "Aesthetic Ideal of Computational Craft",
+      "decision": "no-add",
+      "note": "Conservation, visually recognizable behavior, high throughput and economical explanations are distinguished.",
+      "baselineBlocks": {
+        "exact-conservation-and-clean-convergence": 3,
+        "breathtaking-emergent-realism": 3,
+        "blazing-exascale-throughput": 3,
+        "minimal-toy-code-capturing-essence": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xsi0014:structured-uniform-grids-spectral-methods#CWSI1",
+      "topicId": "xsi0014",
+      "blockKey": "structured-uniform-grids-spectral-methods",
+      "text": "I prefer a structured bulk grid when an embedded boundary can represent the irregular geometry. I can keep the regular mesh through most of the domain without assuming the boundary is rectangular.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://amrex-codes.github.io/amrex/docs_html/EB_Chapter.html"
+      ],
+      "note": "AMReX documents a uniform block-structured base mesh with cut and covered cells. This motivates the structured-grid portion of the combined pole and does not assert that the cited discretization is spectral."
+    },
+    {
+      "id": "R:xsi0022:honest#CWSI2",
+      "topicId": "xsi0022",
+      "blockKey": "honest",
+      "text": "I want reported uncertainty to account for shared sources of error. If two inputs were measured with the same instrument, treating their uncertainties as independent can give readers the wrong coverage.",
+      "status": "documented",
+      "sources": [
+        "https://www.bipm.org/documents/20126/2071204/JCGM_GUM-1.pdf/74e7aa56-2403-7037-f975-cd6b555b80e6#page=13"
+      ],
+      "researchContext": [
+        "https://www.bipm.org/documents/20126/2071204/JCGM_GUM-1.pdf/74e7aa56-2403-7037-f975-cd6b555b80e6#page=13"
+      ],
+      "note": "The JCGM guide explicitly requires joint distributions when propagating uncertainty for correlated inputs. The candidate paraphrases the measurement rationale without claiming correlations always act in the same direction."
+    },
+    {
+      "id": "R:xsi0073:full-fair-provenance-cloud-native-data#CWSI3",
+      "topicId": "xsi0073",
+      "blockKey": "full-fair-provenance-cloud-native-data",
+      "text": "I want the archive to show which input and software version produced each stage of a result. If two outputs disagree, I need to be able to trace where the workflows first diverged.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.researchobject.org/workflow-run-crate/"
+      ],
+      "note": "Workflow Run RO-Crate packages execution provenance and products at configurable levels of granularity. The discrepancy diagnosis preference is inferred."
+    },
+    {
+      "id": "R:xsi0076:strict-compute-carbon-budgeting#CWSI4",
+      "topicId": "xsi0076",
+      "blockKey": "strict-compute-carbon-budgeting",
+      "text": "For a large run with a flexible deadline, I want the electricity emissions budget to influence when it starts, even if the algorithm uses the same amount of energy at any hour.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ieeexplore.ieee.org/abstract/document/9770383"
+      ],
+      "note": "The datacenter study documents shifting time-flexible workloads in response to grid carbon intensity. Application to an HPC allocation is hypothetical and depends on the grid and run constraints."
+    }
+  ]
+}
