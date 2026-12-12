@@ -1,0 +1,746 @@
+{
+  "skin": "metaindabacapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "87f06af64a235f88db159fc029bdf7e5442721416f6f182bcf3d9ec1d7ae0727",
+    "topics": 57
+  },
+  "reviewedTopicCount": 57,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xmi0001",
+      "topic": "Difference",
+      "decision": "no-add",
+      "note": "Unfamiliarity as a source of assumptions, concepts and low-stakes practice is present, as are scarce attention and depth.",
+      "baselineBlocks": {
+        "discovery-through-difference": 3,
+        "selective-engagement": 3
+      },
+      "category": "Experience of difference",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0002",
+      "topic": "Threat",
+      "decision": "no-add",
+      "note": "Manageable intensity and agency-preserving distance already distinguish the positions. A pacing example would implement an existing reason.",
+      "baselineBlocks": {
+        "supported-exposure": 3,
+        "protective-distance": 3
+      },
+      "category": "Experience of difference",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0003",
+      "topic": "Affinity",
+      "decision": "no-add",
+      "note": "Disagreement as a shared history and independent shared work as a secure base are represented.",
+      "baselineBlocks": {
+        "engagement-with-difference": 3,
+        "independent-common-ground": 3
+      },
+      "category": "Experience of difference",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0004",
+      "topic": "Understanding",
+      "decision": "no-add",
+      "note": "Biography and stakes help explain significance, while precise testable content permits a response. Added no new account of why either matters.",
+      "baselineBlocks": {
+        "personal-significance": 3,
+        "propositional-content": 3
+      },
+      "category": "Recognition",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0005",
+      "topic": "Sequence",
+      "decision": "no-add",
+      "note": "Recognition as a condition of hearing and the credibility of direct criticism are already distinguished, including ritual fatigue.",
+      "baselineBlocks": {
+        "recognition-first": 3,
+        "no-fixed-sequence": 3
+      },
+      "category": "Recognition",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0006",
+      "topic": "Acknowledgment",
+      "decision": "no-add",
+      "note": "Accurate restatement and timely disagreement already distinguish actual comprehension from assent.",
+      "baselineBlocks": {
+        "accurate-comprehension": 3,
+        "evaluative-response": 3
+      },
+      "category": "Recognition",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0007",
+      "topic": "Legibility",
+      "decision": "no-add",
+      "note": "Reasonable reciprocal effort and privacy under unequal disclosure costs are covered. A rule requiring biography would fall under the existing distinction.",
+      "baselineBlocks": {
+        "reciprocal-explanation": 3,
+        "discretion": 3
+      },
+      "category": "Recognition",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0008",
+      "topic": "Self",
+      "decision": "no-add",
+      "note": "Identity and inherited origins are already contrasted with the truth and confabulation concerns of justification.",
+      "baselineBlocks": {
+        "origins-and-significance": 3,
+        "justification": 3
+      },
+      "category": "Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0009",
+      "topic": "Interpersonal",
+      "decision": "no-add",
+      "note": "The blocks distinguish grasping personal meaning from reliable behavior predictions and recognize opacity.",
+      "baselineBlocks": {
+        "interpretive-understanding": 3,
+        "predictive-understanding": 3
+      },
+      "category": "Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0010",
+      "topic": "Collective",
+      "decision": "no-add",
+      "note": "Emergent ideas and the social bias of co-creation are covered, including validity independent of source.",
+      "baselineBlocks": {
+        "joint-generation": 3,
+        "independent-assessment": 4
+      },
+      "category": "Discovery",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0011",
+      "topic": "Membership",
+      "decision": "no-add",
+      "note": "Continuing shared work and durable belonging are contrasted with the anchoring function of substantive commitments.",
+      "baselineBlocks": {
+        "shared-inquiry": 3,
+        "shared-commitments": 3
+      },
+      "category": "Identity and belonging",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0012",
+      "topic": "Evolution",
+      "decision": "no-add",
+      "note": "Continuity protects honest growth while renegotiation respects original terms. No further distinct motive retained.",
+      "baselineBlocks": {
+        "continuity": 3,
+        "renegotiation": 3
+      },
+      "category": "Identity and belonging",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0013",
+      "topic": "Conviction",
+      "decision": "no-add",
+      "note": "Identity-stakes and a revisable self-description already cover the costs of fusing selfhood and belief.",
+      "baselineBlocks": {
+        "constitutive-commitments": 3,
+        "revisable-self-description": 3
+      },
+      "category": "Identity and belonging",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0014",
+      "topic": "Separation",
+      "decision": "no-add",
+      "note": "Valuing scarce relationships and protecting integrity and clean exit are present. An example would illustrate an existing reason.",
+      "baselineBlocks": {
+        "attempt-renegotiation": 3,
+        "permit-separation": 3
+      },
+      "category": "Identity and belonging",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0015",
+      "topic": "Admiration",
+      "decision": "no-add",
+      "note": "Engagement quality versus endorsement of error is already distinct. Praise directed to a specific virtue falls under the existing quality block.",
+      "baselineBlocks": {
+        "quality-of-engagement": 3,
+        "substantive-judgment": 3
+      },
+      "category": "Intellectual affection",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0016",
+      "topic": "Curiosity",
+      "decision": "no-add",
+      "note": "The blocks already cover unexpected intellectual yield, depth and scarcity of attention.",
+      "baselineBlocks": {
+        "exploratory-attention": 3,
+        "selective-attention": 3
+      },
+      "category": "Intellectual affection",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0017",
+      "topic": "Cultivation",
+      "decision": "no-add",
+      "note": "Shared activity as a condition for affection and the pressure of compulsory affinity are present.",
+      "baselineBlocks": {
+        "cultivate-conditions": 3,
+        "avoid-affective-expectations": 3
+      },
+      "category": "Intellectual affection",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0018",
+      "topic": "Peer disagreement",
+      "decision": "no-add",
+      "note": "Evidence from informed disagreement and correlated blind spots are both covered.",
+      "baselineBlocks": {
+        "conciliation": 3,
+        "steadfast-evaluation": 3
+      },
+      "category": "Openness and conviction",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0019",
+      "topic": "Uncertainty",
+      "decision": "no-add",
+      "note": "Avoiding anchoring and generating new evidence through provisional action are represented. A sunset condition would implement the latter.",
+      "baselineBlocks": {
+        "suspend-judgment": 3,
+        "provisional-commitment": 3
+      },
+      "category": "Openness and conviction",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0020",
+      "topic": "Revision disclosure",
+      "decision": "no-add",
+      "note": "Revision disclosed as community learning and revision kept private because it is tentative, surveilled or sensitive are both covered.",
+      "baselineBlocks": {
+        "voluntary-public-explanation-encouraged": 3,
+        "private-revision-respected": 3
+      },
+      "category": "Openness and conviction",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0021",
+      "topic": "Unchanged views",
+      "decision": "no-add",
+      "note": "Accurate comprehension and reason-testing are already separate from conversion as a metric.",
+      "baselineBlocks": {
+        "understanding-sufficient": 3,
+        "epistemic-testing-necessary": 3
+      },
+      "category": "Openness and conviction",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0022",
+      "topic": "Compatibility",
+      "decision": "no-add",
+      "note": "Discovery of shared enjoyment, pressure to retry enduring dislikes, and taking preferences seriously are already articulated.",
+      "baselineBlocks": {
+        "cultivation": 3,
+        "selection": 3
+      },
+      "category": "Shared possibilities",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0023",
+      "topic": "Personalization",
+      "decision": "no-add",
+      "note": "Exploration near existing preferences and fulfillment as a trust condition are present. A recommendation detail would not add a motive.",
+      "baselineBlocks": {
+        "exploration": 3,
+        "fulfillment": 3
+      },
+      "category": "Shared possibilities",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0024",
+      "topic": "Accommodation",
+      "decision": "no-add",
+      "note": "Voluntary accommodation and preserving honest refusals already acknowledge asymmetry and pressure.",
+      "baselineBlocks": {
+        "voluntary-accommodation": 3,
+        "preference-integrity": 3
+      },
+      "category": "Shared possibilities",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0025",
+      "topic": "Consent",
+      "decision": "no-add",
+      "note": "Invitation as a refusable act and ongoing explicit authorization for specific activity are fully distinguished.",
+      "baselineBlocks": {
+        "invitation-permitted": 3,
+        "explicit-authorization-required": 3
+      },
+      "category": "Shared possibilities",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0026",
+      "topic": "Purpose",
+      "decision": "no-add",
+      "note": "Honest declared advocacy and inquiry without feeling targeted are both present. A debate example would not add a mechanism.",
+      "baselineBlocks": {
+        "understanding": 3,
+        "persuasion": 3
+      },
+      "category": "Dialogue ethics",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0027",
+      "topic": "Truth and care",
+      "decision": "no-add",
+      "note": "Truthfulness as respect and timing as an enabling condition for hearing are already represented.",
+      "baselineBlocks": {
+        "candor-priority": 3,
+        "care-priority": 3
+      },
+      "category": "Dialogue ethics",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0028",
+      "topic": "Inquiry style",
+      "decision": "no-add",
+      "note": "Co-building claims and assigning criticism to counter group politeness are well distinguished.",
+      "baselineBlocks": {
+        "cooperative-exploration": 3,
+        "adversarial-testing": 3
+      },
+      "category": "Dialogue ethics",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0029",
+      "topic": "Silence",
+      "decision": "no-add",
+      "note": "Optional silent presence and the need for shared material are both covered. Asynchronous contribution is another mode, not a motive for requiring speech.",
+      "baselineBlocks": {
+        "listening-counts": 3,
+        "reciprocal-contribution": 3
+      },
+      "category": "Dialogue ethics",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0030",
+      "topic": "Norms",
+      "decision": "no-add",
+      "note": "Opt-in clarity, appeal and unfamiliar exceptions distinguish published and modeled norms.",
+      "baselineBlocks": {
+        "explicit-covenant": 3,
+        "cultural-modeling": 3
+      },
+      "category": "Covenant",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0031",
+      "topic": "Enforcement",
+      "decision": "no-add",
+      "note": "Repair and predictability are covered. A concern about consistent access to an appeal would exemplify existing fairness motives.",
+      "baselineBlocks": {
+        "invitation-and-repair": 4,
+        "predictable-enforcement": 3
+      },
+      "category": "Covenant",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0032",
+      "topic": "Fairness",
+      "decision": "no-add",
+      "note": "The blocks already cover defensible opportunity, least favoritism, relevance, and different time needs when barriers differ.",
+      "baselineBlocks": {
+        "equal-opportunity": 3,
+        "contextual-allocation": 3
+      },
+      "category": "Covenant",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0033",
+      "topic": "Challenge",
+      "decision": "no-add",
+      "note": "Ordinary feedback against rare formal challenge is already weighed against uninterrupted operation and a prepared record.",
+      "baselineBlocks": {
+        "continuous-contestability": 3,
+        "designated-review": 3
+      },
+      "category": "Covenant",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0052",
+      "topic": "The promise",
+      "decision": "no-add",
+      "note": "Welcome before any proof and belonging through reciprocal contribution are both distinct and explicit.",
+      "baselineBlocks": {
+        "welcome-as-you-are": 3,
+        "belonging-is-earned": 3
+      },
+      "category": "Covenant",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0034",
+      "topic": "Criticism",
+      "decision": "no-add",
+      "note": "Both targeting by content or manner and practical loss of equal standing are explicit.",
+      "baselineBlocks": {
+        "content-and-manner-distinction": 3,
+        "contextual-impact": 3
+      },
+      "category": "Boundaries and stakes",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0035",
+      "topic": "Unequal stakes",
+      "decision": "no-add",
+      "note": "Those living with consequences already contrast with consistent evidentiary standards. A specific choice about which person speaks first would be procedural.",
+      "baselineBlocks": {
+        "additional-care": 3,
+        "common-standards": 3
+      },
+      "category": "Boundaries and stakes",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0036",
+      "topic": "Tolerance",
+      "decision": "no-add",
+      "note": "Substantive dissent and defense of constitutive equal standing are already distinct.",
+      "baselineBlocks": {
+        "viewpoint-latitude": 3,
+        "standing-protection": 3
+      },
+      "category": "Boundaries and stakes",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0037",
+      "topic": "Disengagement",
+      "decision": "no-add",
+      "note": "Support makes continuation a genuine choice; easy departure protects agency. A specific alternative setting would instantiate the existing supported path.",
+      "baselineBlocks": {
+        "offer-supported-continuation": 3,
+        "facilitate-exit": 3
+      },
+      "category": "Boundaries and stakes",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0038",
+      "topic": "Authority",
+      "decision": "no-add",
+      "note": "Named responsibility and coherence already contrast with participant authority and nonrevocable standing.",
+      "baselineBlocks": {
+        "founder-accountability": 4,
+        "shared-authority": 3
+      },
+      "category": "Founding authorship",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0039",
+      "topic": "Criticism",
+      "decision": "no-add",
+      "note": "Meaningful public reasons and identifiable routes to actual influence already cover the governance stakes.",
+      "baselineBlocks": {
+        "reasoned-responsiveness": 3,
+        "effective-influence": 3
+      },
+      "category": "Founding authorship",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0040",
+      "topic": "Transparency",
+      "decision": "no-add",
+      "note": "Disclosure of governing premises and the boundary against personality politics are both present.",
+      "baselineBlocks": {
+        "explicit-commitments": 4,
+        "role-limited-disclosure": 3
+      },
+      "category": "Founding authorship",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0056",
+      "topic": "The name",
+      "decision": "no-add",
+      "note": "Linguistic accountability, real consultation and honest changed usage are already directly discussed.",
+      "baselineBlocks": {
+        "answer-to-its-tradition": 3,
+        "make-it-our-own": 4
+      },
+      "category": "Founding authorship",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0041",
+      "topic": "Taxonomy",
+      "decision": "add",
+      "note": "Added legibility of old profiles under changed categories, using explicit versions so a stable reference is possible without freezing the taxonomy.",
+      "baselineBlocks": {
+        "revision-channels": 3,
+        "stable-common-vocabulary": 3
+      },
+      "category": "Technology",
+      "candidates": 1
+    },
+    {
+      "id": "xmi0042",
+      "topic": "Numbers",
+      "decision": "add",
+      "note": "Added the difference between equal numeric coordinates and equal interpretations of scale anchors. Baseline addresses broad overcomparison without naming respondents’ interpretation of the same words.",
+      "baselineBlocks": {
+        "expressive-shorthand": 3,
+        "limited-measurement": 3
+      },
+      "category": "Technology",
+      "candidates": 1
+    },
+    {
+      "id": "xmi0043",
+      "topic": "Reasons",
+      "decision": "no-add",
+      "note": "Optional explanatory narrative and a complete rating without expressive labor are covered.",
+      "baselineBlocks": {
+        "optional-narrative": 3,
+        "rating-only-option": 3
+      },
+      "category": "Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0044",
+      "topic": "AI",
+      "decision": "no-add",
+      "note": "Suggested hypothetical prompts and dangers of replacing firsthand testimony are already explicit. Voice or speed differences would be implementation considerations.",
+      "baselineBlocks": {
+        "exploratory-aid": 3,
+        "human-first-inquiry": 3
+      },
+      "category": "Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0045",
+      "topic": "Archetypes",
+      "decision": "no-add",
+      "note": "Orientation and the invisible flattening of a real person onto an ideal type are covered.",
+      "baselineBlocks": {
+        "orientation": 3,
+        "minimal-reliance": 3
+      },
+      "category": "Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0046",
+      "topic": "Longitudinal records",
+      "decision": "no-add",
+      "note": "Existing reasons distinguish changed positions, experimentation and retrospective meaning. Taxonomy drift was handled separately in taxonomy, where categories themselves change.",
+      "baselineBlocks": {
+        "participant-interpretation": 3,
+        "analytical-restraint": 3
+      },
+      "category": "Technology",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0047",
+      "topic": "Privacy",
+      "decision": "add",
+      "note": "Added controlling what aggregate results can reveal when another party has context, distinct from visible profile circulation and agreed direct sharing.",
+      "baselineBlocks": {
+        "participant-controlled-disclosure": 3,
+        "agreed-collective-access": 3
+      },
+      "category": "Technology",
+      "candidates": 1
+    },
+    {
+      "id": "xmi0048",
+      "topic": "Success",
+      "decision": "no-add",
+      "note": "Both experienced connection and improved quality of reasons are represented. A method of measuring either would illustrate the existing rationale.",
+      "baselineBlocks": {
+        "experienced-connection": 3,
+        "intellectual-quality": 3
+      },
+      "category": "Community examination",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0049",
+      "topic": "Failure",
+      "decision": "no-add",
+      "note": "Procedural revision and retaining an ethical commitment despite negative evidence already distinguish feasibility from value.",
+      "baselineBlocks": {
+        "revise-practices-and-hypotheses": 3,
+        "retain-normative-commitment": 3
+      },
+      "category": "Community examination",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0050",
+      "topic": "Continuity",
+      "decision": "no-add",
+      "note": "A preserved core as a reference for continuity and making founding commitments challengeable are already explicit.",
+      "baselineBlocks": {
+        "stable-core": 3,
+        "constitutional-openness": 3
+      },
+      "category": "Community examination",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0051",
+      "topic": "Cultural accountability",
+      "decision": "no-add",
+      "note": "Consultation that can change outcomes and contextual evaluation without a forced result are already represented.",
+      "baselineBlocks": {
+        "consultation-led-reconsideration": 3,
+        "contextual-justification": 3
+      },
+      "category": "Community examination",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0053",
+      "topic": "Broadcast",
+      "decision": "add",
+      "note": "Added control over the released edit rather than only a blanket recording decision. A final excerpt can create a distinct context from the original encounter.",
+      "baselineBlocks": {
+        "make-it-public": 3,
+        "keep-it-in-the-room": 3
+      },
+      "category": "Community examination",
+      "candidates": 1
+    },
+    {
+      "id": "xmi0054",
+      "topic": "The audience",
+      "decision": "no-add",
+      "note": "Active influence through feedback and meaningful witnessing without steering are already distinct.",
+      "baselineBlocks": {
+        "co-creators": 3,
+        "witnesses": 3
+      },
+      "category": "Community examination",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0055",
+      "topic": "Surprised by itself",
+      "decision": "no-add",
+      "note": "Emergent community ownership and the need to examine drift are already represented.",
+      "baselineBlocks": {
+        "it-is-alive": 3,
+        "it-has-drifted": 4
+      },
+      "category": "Community examination",
+      "candidates": 0
+    },
+    {
+      "id": "xmi0057",
+      "topic": "The map itself",
+      "decision": "no-add",
+      "note": "Contestable categories and the cost of perpetual redesign are both present. Version continuity was retained under Taxonomy to avoid duplicating that proposal.",
+      "baselineBlocks": {
+        "contest-and-revise": 3,
+        "trust-the-map": 3
+      },
+      "category": "Community examination",
+      "candidates": 0
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xmi0041:stable-common-vocabulary#CWMI1",
+      "topicId": "xmi0041",
+      "blockKey": "stable-common-vocabulary",
+      "text": "I want a profile to carry the version of the map it used, so an old rating keeps its original meaning even when later participants get a better vocabulary.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/dwbp/"
+      ],
+      "note": "W3C data versioning guidance identifies comparison, repeatability, and avoiding ambiguity when datasets change. The application to retaining an old profile’s categorical meaning is inferred."
+    },
+    {
+      "id": "R:xmi0042:limited-measurement#CWMI2",
+      "topicId": "xmi0042",
+      "blockKey": "limited-measurement",
+      "text": "I hesitate to compare two identical ratings until I know whether people apply the scale words to the same examples.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://cdn.who.int/media/docs/default-source/immunization/sage/survey-manual-%28qxq-guide%29-pdf-2.34mb.pdf#page=165"
+      ],
+      "note": "WHO SAGE uses shared scenarios that respondents rate alongside their own experience. Treating this as a reason to limit comparisons in an encounter map is inferred."
+    },
+    {
+      "id": "R:xmi0047:participant-controlled-disclosure#CWMI3",
+      "topicId": "xmi0047",
+      "blockKey": "participant-controlled-disclosure",
+      "text": "I want a say in group-level summaries if someone who already knows our circle could work out my answer from what the summary reveals.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://csrc.nist.gov/pubs/sp/800/188/final"
+      ],
+      "note": "NIST addresses evaluating individual disclosure risk even when released data undergo de-identification. The specific preference for control of inferential disclosure is inferred."
+    },
+    {
+      "id": "R:xmi0053:keep-it-in-the-room#CWMI4",
+      "topicId": "xmi0053",
+      "blockKey": "keep-it-in-the-room",
+      "text": "I would keep the original encounter private unless the people recorded can review the exact excerpt before publication and see what context will go with it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://oralhistory.org/wp-content/uploads/2025/10/2025-OHA-Principles-and-Best-Practices-Complete.pdf#page=12"
+      ],
+      "note": "Oral History Association guidance recommends narrator review and approval before release, and discusses how excerpts may lose context. Application to community broadcasts is inferred."
+    }
+  ]
+}
