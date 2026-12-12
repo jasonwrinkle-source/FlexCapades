@@ -105,7 +105,7 @@ categories: [
 ### 2.3 A topic
 
 Every topic is an object. The required fields are `id`, `name`, `question`, `poles`,
-`widget`, `risk`. The rest are strongly recommended.
+`widget`, `risk`, `research`. The rest are strongly recommended.
 
 ```json
 {
@@ -124,6 +124,19 @@ Every topic is an object. The required fields are `id`, `name`, `question`, `pol
       {"label": "The Market", "text": "Private ownership, free enterprise, and price discovery."},
       {"label": "The Commons", "text": "Peer-to-peer resource pools, cooperatives, and mutual aid."}
     ]
+  },
+  "research": {
+    "the-state-command-redistribution": {
+      "reasons": "only the state can redistribute at the scale inequality requires; markets left alone concentrate wealth, and then political power with it; public provision treats essentials as rights rather than purchases.",
+      "statistic": "A real number, its source name, and its year (§3.3) — or exactly: No reliable statistic found.",
+      "move": "a case where state provision visibly failed the people it was meant to serve while a decentralised alternative served them.",
+      "reasonList": [
+        {"id": "R:xpo0001:the-state-command-redistribution#1", "text": "only the state can redistribute at the scale inequality requires", "source": "research"},
+        {"id": "R:xpo0001:the-state-command-redistribution#2", "text": "markets left alone concentrate wealth, and then political power with it", "source": "research"},
+        {"id": "R:xpo0001:the-state-command-redistribution#3", "text": "public provision treats essentials as rights rather than purchases", "source": "research"}
+      ]
+    }
+    // …one entry per pole, keyed by pole key — see §2.6…
   },
   "glyph": "M3 6h18v12H3V6zm0 4h18m-9-4v12",
   "glyphLabel": "economic order matrix",
@@ -169,6 +182,9 @@ Field notes:
 - `communities`: 0–4 links where people discuss this topic (network, name, url).
   Real links only; omit the field if you have none.
 - `archetype`: the id of the archetype that best embodies this topic, or `null`.
+- `research`: the per-pole research object, keyed by pole key (§2.6). **Required.**
+  This is the research the app and the Scribe actually read. The research document
+  (§3) is its human-readable companion; the two carry the same items and must agree.
 
 ### 2.4 Samples and archetypes
 
@@ -255,6 +271,48 @@ Field notes:
 Do not write the Scribe's output yourself. You are writing the *template* the app
 composes into a prompt. The Scribe is indaba (§5).
 
+### 2.6 The per-topic `research` object (the separated reasons)
+
+Every topic carries a `research` object, keyed by **pole key**. Each pole's entry
+has four fields:
+
+| Field | What it is |
+|---|---|
+| `reasons` | The pole's reasons as one string: the individual reasons joined by `"; "`, ending with a full stop. |
+| `statistic` | The pole's statistic — the number, its source name, and its year — or exactly `No reliable statistic found.` |
+| `move` | One sentence: what would move a holder of this pole. |
+| `reasonList` | The same reasons as separate items: `{"id": "R:<topic-id>:<pole-key>#<n>", "text": "<the reason>", "source": "research"}`, numbered from 1 in order. |
+
+**Author the reasons as separate items from the start.** Do not write a flowing
+paragraph of reasons and chop it up afterwards. For each pole, write as many
+reasons as the position genuinely has — at least 2, typically 3–5, and more when
+the position makes more distinct claims; there is **no fixed maximum**. Each one
+is a single claim, steelmanned in its holders' own terms, that reads correctly
+on its own — because the app and the Scribe use the items separately, not only as a
+paragraph. And never pad: every reason must be a distinct claim a holder would
+actually make. Do not split one claim in two, and do not invent filler, to reach
+a number. The `reasons` string and the `reasonList` are two renderings of those
+same items, produced in one act of authoring: the string is the items joined by
+`"; "`, the list is the items one by one. They must agree exactly — same items,
+same order, same words (the string's joining punctuation and final full stop aside).
+The research document's §3.3 carries the same items again; all three renderings agree.
+
+**What never becomes a reason.** A reason is a claim a holder of the pole would
+actually make. Statistics are not reasons (they live in `statistic`). Definitions
+are not reasons (they live in the hovertip and the research document). Commentary
+about the topic — including the topic's own description or hovertip text — is not a
+reason. When a later rework documents material of those kinds that it kept out of a
+list, it records it as an **excluded span**: the text kept verbatim where it belongs,
+named in the rework record as deliberately not a reason.
+
+**Reason ids and later rework (the F1 rule).** Each reason's id
+(`R:<topic-id>:<pole-key>#<n>`) is its address. While a skin is still unshipped, a
+rework may subdivide, merge, or exclude reasons, and ids may shift; the rework must
+then leave **tombstones** — a record of each superseded (id, text) pair — so the
+lineage of every reason can be traced. Once a reasonList has **shipped** (merged and
+deployed), its ids are frozen: never reassign an id to a different reason, and never
+reuse a retired id.
+
 ---
 
 ## 3. The FULL research (what it must contain)
@@ -263,9 +321,12 @@ Deliver one research document per skin, named `<prefix>-research.md`
 (e.g. `polis-research.md`), alongside the skin JSON. This is the research the Scribe
 draws on. It must be **grounded** — real reasons and real numbers, not invented ones.
 
-A skin's research runs roughly **13–18 KB of text** (about 4,000 tokens). That is small
-on purpose: it is the *backing*, not an encyclopedia. If your draft is far larger,
-you are writing too much; if it is far smaller, you are writing too little.
+A skin's research often runs roughly **13–18 KB of text** (about 4,000 tokens), but
+size is not the target — **complete coverage is**. Cover every topic and every pole
+properly, even when that makes the document much larger; a complete document that
+runs long is right, and a short one that skips poles is wrong. Size is only a smell:
+if the document is large because §3.2 or §3.4 is padded, trim the padding — never
+the coverage.
 
 The research document must contain, in order:
 
@@ -284,14 +345,51 @@ For **every** topic in the skin, one short paragraph that says:
 
 ### 3.3 Reasons and statistics backing each position (the load-bearing part)
 For **every** topic, for **each pole** on it, list:
-- **Reasons:** 2–4 plain reasons someone holds this position (the argument, in its
-  holders' terms — steelmanned, not caricatured).
+- **Reasons:** the plain reasons someone holds this position (the argument, in its
+  holders' terms — steelmanned, not caricatured) — as many as the position
+  genuinely has: at least 2, typically 3–5, more when there are more distinct
+  claims, and **no fixed maximum**. **Write each reason as its own
+  separate claim from the start** — one claim per reason, readable on its own. These
+  same items, in the same words, are the topic's `reasonList` in the skin file, and
+  the `reasons` string is their joined rendering (§2.6). Do not write a paragraph
+  and split it later, do not bundle two claims into one reason, and never pad —
+  no split claims and no filler added to reach a count.
 - **Statistics:** any real numbers that back it (polls, studies, counts, rates).
-  Give the number **and** where it came from (source name + year). If you have no
-  reliable statistic for a pole, say so plainly (`No reliable statistic found.`) —
-  do **not** invent a number. An invented statistic is worse than none.
+  Give the number **and** where it came from (source name + year). **Verify every
+  statistic against its named source while you write** — the number in the source
+  must be the number you write, for the population and the year you claim. If you
+  have no reliable statistic for a pole, say so plainly
+  (`No reliable statistic found.`) — do **not** invent a number. An invented
+  statistic is worse than none. You may use that marker only after **two distinct
+  searches** for a statistic have failed; record the searches you tried (in §3.5 or
+  §3.6), so a checker can see the marker was earned, not assumed.
 - **What would move a holder:** one sentence on what evidence or argument could move
   someone holding this position (this is what lets an indaba work).
+
+**Authoring pitfalls — the ways reasons go wrong at creation.** Each of these was
+found, at scale, in real skins. Write so a checker never finds them in yours:
+
+- *A semicolon doing a colon's job.* Semicolons join your separate reasons; they do
+  not glue two halves of one item together. If the text after a semicolon merely
+  explains or renames the text before it, you have written one item in two pieces —
+  write it as one reason, or as two real claims.
+- *Padding with the topic's own words.* A reason that restates the topic's
+  description, question, or hovertip text is not a reason — it is the topic
+  describing itself. Reasons say *why* a holder holds the pole, never what the
+  topic is.
+- *Two claims bundled with ", and".* If a reason contains two claims joined by
+  ", and", it is two reasons. Separate them at creation, not in a later rework.
+- *Padding to a count.* There is no target number of reasons per pole. A claim
+  split in two, or filler that adds no distinct claim, is padding — a checker
+  fails it. Write the claims the position has, and stop.
+- *Template reasons.* Reasons generated from a pattern instead of written for the
+  pole are placeholders, not research. In one skin (Fores) all 343 poles carried
+  synthetic template reasons, and every one had to be authored from scratch. If a
+  reason could be pasted onto any other pole unchanged, it is a template — rewrite
+  it for this pole.
+- *A statistic that does not match its source.* A number with a real source's name
+  attached is still invented if the source does not say it. Verify (above); do not
+  decorate.
 
 This is the part the Scribe uses. Without it, the Scribe can only list positions.
 With it, the Scribe can list the *backing* — the reasons and the numbers — which is
@@ -315,8 +413,9 @@ For **every** archetype, one short section that says:
 - Every reason's grounding (the text, author, or tradition it comes from).
 - Do not cite a source you did not actually draw on.
 
-**Sizing:** §3.3 is the bulk. §3.1 and §3.5 are short. If the document is much over
-25 KB, trim §3.2 and §3.4 (they support; §3.3 carries).
+**Sizing:** §3.3 is the bulk. §3.1 and §3.5 are short. Let the size follow the
+coverage: a skin with many topics and poles will run well over 25 KB, and that is
+fine. Trim only padding (§3.2 and §3.4 support; §3.3 carries) — never coverage.
 
 ---
 
@@ -444,7 +543,9 @@ The Scribe has four operations (Cross/Communion, Straight/Common ground,
 Minus/Dialectic-Polylectic, Full arc). You do not implement these. You provide the
 research so all four can use it. All four take the same input (topic label +
 conviction % + the profile's short receipt), so all four need the reasons/statistics
-to come from your research document — they cannot invent them.
+to come from your research — the per-topic `research` objects embedded in the skin
+(§2.6), which carry the same items as the research document (§3.3). They cannot
+invent them.
 
 ---
 
@@ -474,8 +575,17 @@ separate step, done by the project owner.
 - [ ] I did **not** open, read, or copy from any existing skin file or research doc.
   (Clean-room, §0.)
 - [ ] The skin JSON parses as valid JSON, and has only the top-level keys in §2.1.
-- [ ] Every topic has `id`, `name`, `question`, `poles`, `widget`, `risk`, and a
-  `source` pointing at §3.
+- [ ] Every topic has `id`, `name`, `question`, `poles`, `widget`, `risk`,
+  `research`, and a `source` pointing at §3.
+- [ ] Every topic's `research` object (§2.6) has an entry for every pole, and each
+  entry's `reasons` string and `reasonList` agree exactly — same items, same order,
+  same words.
+- [ ] Every reason is a single standalone claim a holder would make — no statistic,
+  definition, topic description, or template text is sitting in the reasons
+  (§2.6, §3.3).
+- [ ] Every statistic was verified against its named source (number, population,
+  year), and every `No reliable statistic found.` is backed by two recorded failed
+  searches.
 - [ ] Every topic has 2, 3, or 4 poles, and the `widget` matches the pole count.
 - [ ] Every archetype and every sample has ratings on **every** topic (§4.4).
 - [ ] No rating sets `receptivity` or `intensity` by hand — both are derived (§4.1),
@@ -485,7 +595,8 @@ separate step, done by the project owner.
 - [ ] The research document covers **every** topic (§3.2) and gives reasons +
   statistics (or an explicit "No reliable statistic found.") for **every** pole (§3.3).
 - [ ] No statistic is invented. Every number has a source (§3.6).
-- [ ] The research is ~13–25 KB. If it is far larger, trim; if far smaller, fill the gaps.
+- [ ] The research covers every topic and pole completely. Its size follows from
+  that coverage; I trimmed padding, not coverage.
 - [ ] The Scribe prompt template (§2.5) asks for reasons/statistics, attribution,
   meeting points, gaps, and the open question — and does **not** ask for a debate,
   a dialectic, or a winner.

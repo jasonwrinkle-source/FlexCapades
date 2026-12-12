@@ -46,11 +46,27 @@ found.") — do not delete the section.
 - Grouped by the skin's categories, in the skin's category order.
 
 ### 1.3 §3 Reasons and statistics backing each position (the load-bearing section)
-- For **every** topic, for **each pole**: 2–4 plain reasons (steelmanned, in the
-  holders' terms), plus any real statistics (number + source name + year), plus
-  one sentence on what would move a holder.
+- For **every** topic, for **each pole**: plain reasons (steelmanned, in the
+  holders' terms) — as many as the position genuinely has: at least 2, typically
+  3–5, more when there are more distinct claims, and **no fixed maximum** — plus
+  any real statistics (number + source name + year), plus one sentence on what
+  would move a holder. Never pad: no split claims and no filler to reach a count.
 - If no reliable statistic exists for a pole, write `No reliable statistic found.`
   Do **not** invent a number.
+- The reasons are **individual items, authored separately from the start**: at
+  least 2 per pole, typically 3–5, and as many more as the position genuinely
+  has — there is **no fixed maximum** — each a single claim in the holders' terms
+  that reads correctly on its own — never a flowing paragraph to be chopped up
+  later, and never two claims bundled into one item. The skin file carries the same items in its per-topic `research`
+  object — the `reasons` string (the items joined by `"; "`) and the itemised
+  `reasonList` — and §3 and the embedded object must agree item for item (see the
+  whole-cloth guide §2.6).
+- A statistic, a definition, or commentary about the topic is **never a reason**.
+  Statistics live in the statistic line; definitions in the topic's own text. A
+  reason is a claim a holder would actually make.
+- Verify every statistic against its named source (number, population, year) as
+  you write. Write `No reliable statistic found.` only after two distinct searches
+  have failed, and record the searches tried (in §5 or §6).
 
 ### 1.4 §4 Archetype research (one short section per archetype)
 - Who/what the archetype is and what it stands for.
@@ -68,8 +84,9 @@ found.") — do not delete the section.
 - Every reason's grounding (text, author, or tradition).
 - Do not cite a source you did not actually draw on.
 
-**Sizing:** a skin's research runs roughly **13–18 KB** (about 4,000 tokens); up to
-~25 KB is acceptable. §3 is the bulk. §1 and §5 are short.
+**Sizing:** a skin's research often runs roughly **13–18 KB** (about 4,000 tokens),
+but complete coverage outranks size: a document that covers every topic and pole
+may run far longer, and that is correct. §3 is the bulk. §1 and §5 are short.
 
 **Clean-room note for CREATE:** you **must** read the skin you are researching
 (its topics, poles, archetypes, and ratings) — you cannot write research for a skin
@@ -102,16 +119,32 @@ verdict without evidence.
 - [ ] §5 exists and names gaps (or explicitly says "No gaps found.").
 
 ### 2.3 Reasons and statistics check (§3 — the load-bearing section)
-- [ ] Every pole has 2–4 reasons, written in the holders' terms (steelmanned, not
-  caricatured). Flag any reason that is a straw man or a dismissal.
+- [ ] Every pole has at least 2 reasons, written in the holders' terms
+  (steelmanned, not caricatured). There is **no maximum count** — do not fail a
+  pole for having more than 4 reasons. Fail on padding instead: a claim split in
+  two, filler that adds no distinct claim, or a near-duplicate of another reason
+  on the same pole. Flag any reason that is a straw man or a dismissal.
+- [ ] Each reason is a single standalone claim. Flag any reason that bundles two
+  claims into one item (watch for two claims joined by ", and"), any reason that
+  is really a statistic, a definition, or the topic's own description or hovertip
+  text restated, and any template reason that could be pasted onto another pole
+  unchanged.
+- [ ] Where the skin carries the embedded `research` object, its `reasons` string
+  and `reasonList` agree with §3 item for item — same items, same order, same
+  words — and every reason id follows `R:<topic-id>:<pole-key>#<n>`.
 - [ ] Every statistic has a number **and** a source (name + year). Flag any number
   with no source, or a source with no number.
-- [ ] No statistic is invented. Spot-check at least three statistics against their
-  cited source (or note that you could not verify them, and why). An invented
+- [ ] No statistic is invented. Verify **every** statistic against its cited
+  source — the number, the population it describes, and the year — wherever
+  verification is feasible; where it is not feasible for all, verify as many as
+  you can, spot-check at least three, and note which you could not verify and
+  why. A statistic that does not match its source counts as invented. An invented
   statistic is a **fail** of the whole document, not a minor note.
 - [ ] Every pole has a "what would move a holder" sentence. Flag any pole missing it.
 - [ ] Poles with no reliable statistic say so explicitly (`No reliable statistic
-  found.`) rather than leaving the statistic blank or inventing one.
+  found.`) rather than leaving the statistic blank or inventing one — and the
+  marker is backed by two distinct recorded searches. An unrecorded marker is a
+  partial, not a pass.
 
 ### 2.4 Archetype check (§4)
 - [ ] Each archetype's "why it holds its positions" ties back to §3 (it cites the
@@ -126,8 +159,10 @@ verdict without evidence.
 - [ ] No source is cited that the author did not use.
 
 ### 2.6 Sizing check
-- [ ] The document is roughly 13–25 KB. If it is far larger, flag bloat (usually
-  §2 or §4 overwritten). If far smaller, flag thinness (usually §3 under-filled).
+- [ ] The document's size follows its coverage. If it is far smaller than the
+  skin's topic and pole count requires, flag thinness (usually §3 under-filled).
+  Do not flag size alone as bloat when coverage is complete; flag padding only
+  where §2 or §4 repeats material without adding coverage.
 
 ### 2.7 The check report (what to deliver)
 Deliver a short report (not a rewrite) with:
@@ -162,10 +197,16 @@ the structure in §1. Write the research document for that skin.
 - **§2 next.** One short paragraph per topic, in the skin's category order. Keep each
   paragraph to 3–5 sentences. Do not write §2 as a list of definitions; say why the
   topic is on the map.
-- **§3 next (the bulk).** For each topic, for each pole: the reasons (2–4, in the
-  holders' terms), the statistics (real numbers with sources, or an explicit "No
-  reliable statistic found."), and what would move a holder. Work topic by topic,
-  pole by pole. Do not skip a pole because it is unpopular.
+- **§3 next (the bulk).** For each topic, for each pole: the reasons (at least 2,
+  typically 3–5, more when the position has more distinct claims — **no fixed
+  maximum**, and never padded), the statistics (real numbers with sources, or an
+  explicit "No reliable statistic found."), and what would move a holder. Work topic by topic,
+  pole by pole. Do not skip a pole because it is unpopular. Write each reason as
+  its own standalone claim — one claim, readable alone; never bundle two claims
+  into one reason, and never pad a reason with the topic's own description or
+  hovertip text. Verify each statistic against its source as you write it; the
+  no-statistic marker is allowed only after two distinct searches have failed,
+  and you record those searches in §5 or §6.
 - **§4 next.** One short section per archetype. Tie every "why it holds this
   position" back to §3. Name receptivity and closedness, with whys.
 - **§5 next.** Name the gaps honestly. If a position has no archetype, say so. If
@@ -180,11 +221,21 @@ the structure in §1. Write the research document for that skin.
   not understand it — go read more before you write it.
 - **Attribute.** Every reason belongs to a holder. Do not write unattributed
   "some people think" — name whose position it is (the pole, the archetype).
-- **Scribe-usable.** The Scribe lists reasons and statistics per position. So write
-  §3 so it can be lifted directly: reasons as a short list, statistics as
-  number + source. Do not bury the reasons in flowing prose the Scribe cannot lift.
-- **Sizing.** Aim for 13–18 KB. If you are over 25 KB, you are overwriting §2 or §4.
-  Trim there, not in §3.
+- **Scribe-usable.** The Scribe lists reasons and statistics per position, item by
+  item. So write §3's reasons as a short list of separate items — one claim each —
+  and statistics as number + source. The same items go into the skin's embedded
+  `reasonList` (§3.5); §3 written as liftable items is what makes that possible.
+  Do not bury the reasons in flowing prose the Scribe cannot lift.
+- **What never becomes a reason.** A statistic, a definition, or commentary about
+  the topic (including its own description or hovertip text) is not a reason and
+  must not appear as one. A reason is a claim a holder of the pole would actually
+  make.
+- **Verify as you write.** Every statistic is checked against its named source —
+  number, population, year — during creation, not left for a checker to catch.
+  `No reliable statistic found.` requires two distinct failed searches, recorded
+  in §5 or §6.
+- **Sizing.** Coverage first: cover every topic and pole even if the document runs
+  well past 25 KB. If it grows, trim padding in §2 or §4 — never §3 coverage.
 - **Sources.** Every number has a source (name + year). Every source was actually used.
 
 ### 3.4 What to deliver
@@ -192,6 +243,22 @@ the structure in §1. Write the research document for that skin.
 - Nothing else. Do not deliver a rewritten skin JSON, and do not edit the app's files.
   (If the check found the skin JSON itself is wrong — a missing topic, a wrong pole —
   report that in the check report; do not silently fix the skin while writing research.)
+- **The embedding pass is a separate, later operation.** The research you deliver
+  here is later embedded into the skin JSON as the per-topic `research` object
+  (`reasons`, `statistic`, `move`, `reasonList`) — by the project, under the same
+  rules, not by this research sweep. Do not rewrite the skin JSON yourself. When
+  that pass, or any later rework, subdivides, merges, or excludes reasons, the F1
+  lineage rule governs the ids (§3.5).
+
+### 3.5 Reason ids and later rework (the F1 rule)
+
+Each item in a `reasonList` carries an id: `R:<topic-id>:<pole-key>#<n>`. While a
+skin is still unshipped, a rework may subdivide, merge, or exclude reasons and ids
+may shift — but the rework must leave **tombstones**, a record of each superseded
+(id, text) pair, and must record any statistic, definition, or commentary kept out
+of the list as an **excluded span** (kept verbatim where it belongs). Once a
+reasonList has shipped (merged and deployed), its ids are **frozen**: an id is
+never reassigned to a different reason, and a retired id is never reused.
 
 ---
 
@@ -213,12 +280,20 @@ Keep filenames exactly as shown — no dates, no version suffixes.
 - [ ] The document has all six sections, in order (§1).
 - [ ] §2 covers every topic; §3 covers every topic and every pole; §4 covers every
   archetype.
-- [ ] Every pole has 2–4 steelmanned reasons and a "what would move a holder" sentence.
+- [ ] Every pole has at least 2 steelmanned reasons (typically 3–5; more is right
+  when the position has more distinct claims — no maximum, and no padding) and a
+  "what would move a holder" sentence.
 - [ ] Every statistic has a number and a source; no statistic is invented; poles with
   no statistic say so explicitly.
+- [ ] Every pole's reasons are separate standalone items (one claim each), matching
+  the skin's `reasonList` item for item where the embedded object exists.
+- [ ] No reason is a statistic, a definition, topic commentary, or template text.
+- [ ] Every statistic was verified against its named source during creation; every
+  `No reliable statistic found.` follows two recorded failed searches.
 - [ ] §4 ties each archetype's "why" back to §3 and names receptivity and closedness.
 - [ ] §6 lists every source actually used, and no source that was not used.
-- [ ] The document is ~13–25 KB.
+- [ ] The document covers the skin completely; its size follows from that coverage
+  (padding trimmed, coverage never).
 - [ ] I did not copy from another skin's research document.
 
 If a box is unchecked, fix it before delivering.
