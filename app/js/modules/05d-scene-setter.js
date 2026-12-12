@@ -26,9 +26,49 @@
             }), n;
         }
         function sxSceneNodeLabel(e, t) {
-            const n = sxNodeRegistry[e] || sxNodeById(e) || t.map(t => (at[t] || {})[e]).find(Boolean);
+            const n = sxNodeRegistry[e] || sxNodeById(e) || (t || []).map(t => (at[t] || {})[e]).find(Boolean);
             return n ? n.label : e;
         }
+        // Live-listening response form (2026-12-12, owner-ordered):
+        // topic metadata for the Scene Steward widgets. The Steward
+        // room rides in the features pack and reaches bundle locals
+        // only through window.SX, so label/question/poles are
+        // resolved here where the registry lives.
+        function sxStewardLiveTopicInfo(tid) {
+            if (!tid) return null;
+            const node = sxNodeRegistry[tid] || sxNodeById(tid);
+            if (!node || node.kind !== "Topic") return null;
+            const w = (typeof sxWidgetConfig === "function") ? sxWidgetConfig(tid) : null;
+            const keys = (w && Array.isArray(w.keys)) ? w.keys : [];
+            const labels = (w && Array.isArray(w.labels)) ? w.labels : [];
+            const poles = keys.map((k, i) => ({ key: k, label: labels[i] || k }));
+            const desc = (window.SX && window.SX.SX_SKIN_DESCRIPTIONS) || {};
+            return {
+                id: tid,
+                label: node.label || tid,
+                question: String(desc[node.label] || "").split("\n")[0].slice(0, 300),
+                poles: poles,
+                single: !!(w && w.single),
+                stance: sxSetterIsModeration()
+            };
+        }
+        window.SX.sxStewardLiveTopicInfo = sxStewardLiveTopicInfo;
+        // Topics named in a plan step's text, in mention order — the
+        // fallback topic source when no encounter plan topic list is
+        // stored (e.g. a guide queued straight into Scene Sentinel).
+        function sxStewardLiveMatchTopics(text) {
+            const hay = " " + String(text || "").toLowerCase() + " ";
+            const hits = [];
+            (typeof sxAllTopicIds === "function" ? sxAllTopicIds() : []).forEach(tid => {
+                const info = sxStewardLiveTopicInfo(tid);
+                if (!info || !info.label || info.label.length < 4) return;
+                const atIdx = hay.indexOf(info.label.toLowerCase());
+                if (atIdx >= 0) hits.push({ id: tid, at: atIdx });
+            });
+            hits.sort((a, b) => a.at - b.at);
+            return hits.map(h => h.id);
+        }
+        window.SX.sxStewardLiveMatchTopics = sxStewardLiveMatchTopics;
         /* Sex research "why" (2026-11-28): the reasons behind an
            activity, from the skin topic's `research` field, for the
            negotiation document. Mirrors the Scribe's

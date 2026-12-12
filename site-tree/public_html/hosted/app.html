@@ -1274,6 +1274,17 @@
 <div class="dialog-body">
 <p id="stewardRoomDisclosure"></p>
 <button type="button" class="action-btn" id="stewardRoomPrepareGuide">Prepare a guide in Scene Setter</button>
+<div id="stewardLiveListening" style="margin:12px 0;border:1px solid #1e293b;border-radius:8px;padding:10px;background:#0b1120">
+<h3 style="margin:0 0 6px 0;font-size:15px">Live listening — response form</h3>
+<p id="stewardLiveStatus" role="status" style="font-size:12px;color:#94a3b8;margin:0 0 8px 0">The response form appears here when a timed plan is made in Scene Setter or queued in Scene Sentinel.</p>
+<div id="stewardLiveControls" hidden style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+<button type="button" class="action-btn" id="stewardLiveStartPause">Start timer</button>
+<button type="button" class="action-btn" id="stewardLivePrev">← Previous</button>
+<button type="button" class="action-btn" id="stewardLiveNext">Next →</button>
+<span id="stewardLiveClock" style="font-size:12px;color:#cbd5e1"></span>
+</div>
+<div id="stewardLiveWidgets"></div>
+</div>
 <p>Selected AI provider receives the guide and explicitly submitted turns. Provider records may persist. This device keeps the conversation in memory; when everyone named agrees to keep it, it is also saved on this device so the room can be reopened later. Speaker selection is self-attribution, not authentication.</p>
 <p id="stewardRoomProvider"></p>
 <label><input type="checkbox" id="stewardRoomConsent"> Everyone named has agreed to this encounter and provider disclosure.</label>

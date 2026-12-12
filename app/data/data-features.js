@@ -5945,6 +5945,349 @@ window.SX.sxInit(function initSceneSetterAi() {
       el("CopyRoomPrompt").disabled = !room;
       ["Send","Pass","Ask","Synthesize"].forEach(function(k){el(k).disabled=!!pending;});
     }
+    // Live listening (2026-12-12, owner-ordered): when a timed plan
+    // exists, the Steward view carries a response form in hand —
+    // widgets for the topics scheduled to be talked about, in plan
+    // order, with the current step highlighted as the timing
+    // advances. Timer + manual advance/retreat only; no auditory
+    // triggering in this build. Entries write through the normal
+    // profile record path as they move (no Save button), so a
+    // live-entered rating is the person's own record.
+    var live = { steps: [], idx: 0, running: false, startedAt: 0, accum: 0, timer: null, pid: null };
+    function liveFmt(sec) {
+      sec = Math.max(0, Math.round(sec || 0));
+      var m = Math.floor(sec / 60), r = sec % 60;
+      return m + ":" + (r < 10 ? "0" : "") + r;
+    }
+    function liveIsSample(pid) {
+      try {
+        var flags = window.SX && window.SX.State && window.SX.State.getSampleFlags();
+        return !!(flags && flags[pid]);
+      } catch (_) { return false; }
+    }
+    function liveRaterId() {
+      var store = window.FlexcapadesStore;
+      var active = store && typeof store.getActiveProfileId === "function" ? store.getActiveProfileId() : null;
+      if (active && !liveIsSample(active)) return active;
+      var parts = negGuideParticipantIds().filter(function(id) { return id && !liveIsSample(id); });
+      if (parts.length) return parts[0];
+      try {
+        var you = localStorage.getItem("sx_you_profile_id");
+        if (you && !liveIsSample(you) && store && store.getProfile(you)) return you;
+      } catch (_) {}
+      return null;
+    }
+    function livePlanSteps() {
+      // Plan source, smallest sensible default: the guide queued in
+      // Scene Sentinel first (the same plan Sentinel plays), else
+      // the generated guide text in the Scene Setter output.
+      var play = (typeof window.SX.sxGetGuidePlayState === "function") ? window.SX.sxGetGuidePlayState() : null;
+      if (play && Array.isArray(play.steps) && play.steps.length) {
+        return { steps: play.steps, source: "Scene Sentinel", play: play };
+      }
+      if (guideText && guideText.value && typeof window.SX.sxParsePlayGuide === "function") {
+        var parsed = window.SX.sxParsePlayGuide(guideText.value);
+        if (parsed && parsed.steps && parsed.steps.length) return { steps: parsed.steps, source: "Scene Setter", play: play };
+      }
+      return { steps: [], source: "", play: play };
+    }
+    function liveTopicIds() {
+      var enc = (typeof window.SX.sxSetterEncounterPlan === "function") ? window.SX.sxSetterEncounterPlan() : null;
+      if (enc && Array.isArray(enc.topicIds) && enc.topicIds.length) return enc.topicIds.slice();
+      var mt = window.SX && window.SX.sxMapTalkContext;
+      if (mt && Array.isArray(mt.topicIds) && mt.topicIds.length) return mt.topicIds.slice();
+      return [];
+    }
+    function livePassesVeil(tid, pid) {
+      if (!pid || typeof window.__sxTopicPassesVeil !== "function") return true;
+      try { return window.__sxTopicPassesVeil(tid, pid) !== false; } catch (_) { return true; }
+    }
+    function liveTopicsByStep(steps, pid) {
+      var byStep = steps.map(function() { return []; });
+      var ids = liveTopicIds().filter(function(tid) { return livePassesVeil(tid, pid); });
+      if (ids.length) {
+        // Encounter-plan topics in plan order, spread across the
+        // steps by elapsed-time share so each widget's time is the
+        // step it sits in.
+        var total = steps[steps.length - 1].end || 1;
+        ids.forEach(function(tid, i) {
+          var at = ((i + 0.5) / ids.length) * total;
+          var si = steps.findIndex(function(st) { return at >= st.start && at < st.end; });
+          if (si < 0) si = at < steps[0].start ? 0 : steps.length - 1;
+          if (byStep[si].indexOf(tid) < 0) byStep[si].push(tid);
+        });
+        // Topics named in a step's own text join that step too, so a
+        // question the plan explicitly schedules is never missing
+        // from the form just because the encounter list omitted it.
+        if (typeof window.SX.sxStewardLiveMatchTopics === "function") {
+          var placed = {};
+          byStep.forEach(function(a) { a.forEach(function(tid) { placed[tid] = true; }); });
+          steps.forEach(function(st, si) {
+            window.SX.sxStewardLiveMatchTopics(st.activity + " — " + (st.note || ""))
+              .filter(function(tid) { return livePassesVeil(tid, pid) && !placed[tid]; })
+              .forEach(function(tid) { placed[tid] = true; byStep[si].push(tid); });
+          });
+        }
+        return byStep;
+      }
+      // No stored topic list: topics named in each step's own text.
+      if (typeof window.SX.sxStewardLiveMatchTopics === "function") {
+        steps.forEach(function(st, si) {
+          byStep[si] = window.SX.sxStewardLiveMatchTopics(st.activity + " — " + (st.note || ""))
+            .filter(function(tid) { return livePassesVeil(tid, pid); });
+        });
+      }
+      return byStep;
+    }
+    function liveRecorded(pid, tid) {
+      var store = window.FlexcapadesStore;
+      var r = (pid && store && typeof store.getRating === "function") ? store.getRating(pid, tid) : null;
+      return (r && (typeof r === "object" || typeof r === "number")) ? r : {};
+    }
+    function livePoleValue(rec, flank, key) {
+      if (typeof rec === "number") return rec;
+      var src = flank && rec[flank] && typeof rec[flank] === "object" ? rec[flank] : rec;
+      var v = src ? src[key] : null;
+      return (typeof v === "number" && isFinite(v)) ? v : null;
+    }
+    function liveWriteRating(pid, tid, flank, key, value, single) {
+      var store = window.FlexcapadesStore;
+      if (!pid || !store || typeof store.setRating !== "function") return false;
+      var ratings = window.SX && window.SX.State && typeof window.SX.State.getRatings === "function"
+        ? window.SX.State.getRatings(pid) : null;
+      if (single) {
+        // Single topics record one scalar; setRating's object-assign
+        // cannot write it, so write the record slot directly and
+        // mark dirty (the same touch/autosave path setRating uses).
+        if (!ratings) return false;
+        ratings[tid] = value;
+        if (typeof store.markDirty === "function") store.markDirty(pid);
+        return true;
+      }
+      if (ratings && typeof ratings[tid] === "number") ratings[tid] = {};
+      var rec = liveRecorded(pid, tid);
+      if (flank === "advocacy" || flank === "receptivity") {
+        var next = Object.assign({}, (rec[flank] && typeof rec[flank] === "object") ? rec[flank] : {});
+        // Seed from flat pole values on first flank write so an
+        // existing flat rating is carried, not dropped.
+        if (!Object.keys(next).length) {
+          Object.keys(rec).forEach(function(k) { if (typeof rec[k] === "number") next[k] = rec[k]; });
+        }
+        next[key] = value;
+        var best = null, bestAbs = -1;
+        Object.keys(next).forEach(function(k) {
+          if (k !== "intensity" && typeof next[k] === "number" && Math.abs(next[k]) > bestAbs) { bestAbs = Math.abs(next[k]); best = next[k]; }
+        });
+        if (best !== null) next.intensity = best;
+        var valObj = {}; valObj[flank] = next;
+        store.setRating(pid, tid, valObj);
+      } else {
+        var flat = {}; flat[key] = value;
+        store.setRating(pid, tid, flat);
+      }
+      return true;
+    }
+    function liveTopicWidget(tid, pid) {
+      var info = (typeof window.SX.sxStewardLiveTopicInfo === "function") ? window.SX.sxStewardLiveTopicInfo(tid) : null;
+      if (!info) return null;
+      var box = document.createElement("div");
+      box.className = "steward-live-topic";
+      box.setAttribute("data-live-topic", tid);
+      box.style.cssText = "border:1px solid #1e293b;border-radius:6px;padding:8px;margin:6px 0;background:#020617";
+      var head = document.createElement("div");
+      head.style.cssText = "font-size:13px;color:#e2e8f0;font-weight:600";
+      head.textContent = info.label;
+      box.appendChild(head);
+      if (info.question && info.question !== info.label) {
+        var q = document.createElement("p");
+        q.style.cssText = "font-size:12px;color:#94a3b8;margin:2px 0 6px 0";
+        q.textContent = info.question;
+        box.appendChild(q);
+      }
+      var keys = info.poles.map(function(p) { return p.key; });
+      var giveReceive = keys.indexOf("give") >= 0 && keys.indexOf("receive") >= 0;
+      var flank = null;
+      var slidersBox = document.createElement("div");
+      function buildSliders() {
+        slidersBox.replaceChildren();
+        var rec = liveRecorded(pid, tid);
+        var rows = info.single
+          ? [{ key: "give", label: info.stance ? "Advocacy" : "Give" }]
+          : giveReceive
+            ? [{ key: "give", label: "Give" }, { key: "receive", label: "Receive" }]
+            : info.poles;
+        if (!rows.length) rows = [{ key: "line", label: info.label }];
+        rows.forEach(function(pole) {
+          var row = document.createElement("label");
+          row.style.cssText = "display:flex;gap:8px;align-items:center;font-size:12px;color:#cbd5e1;margin:4px 0";
+          var name = document.createElement("span");
+          name.style.cssText = "flex:0 0 34%";
+          name.textContent = pole.label;
+          var input = document.createElement("input");
+          input.type = "range"; input.min = "-100"; input.max = "100"; input.step = "5";
+          input.style.cssText = "flex:1";
+          input.setAttribute("data-live-slider", tid + "|" + (flank || "flat") + "|" + pole.key);
+          input.setAttribute("aria-label", info.label + " — " + pole.label);
+          var cur = livePoleValue(rec, flank, pole.key);
+          input.value = String(cur === null ? 0 : cur);
+          input.disabled = !pid;
+          var val = document.createElement("span");
+          val.style.cssText = "flex:0 0 44px;text-align:right";
+          val.textContent = cur === null ? "—" : String(Math.round(cur));
+          input.addEventListener("input", function() {
+            var v = parseInt(input.value, 10) || 0;
+            val.textContent = String(v);
+            liveWriteRating(pid, tid, flank, pole.key, v, info.single);
+          });
+          row.appendChild(name); row.appendChild(input); row.appendChild(val);
+          slidersBox.appendChild(row);
+        });
+      }
+      if (info.stance && !giveReceive && !info.single) {
+        flank = "advocacy";
+        var toggle = document.createElement("div");
+        toggle.style.cssText = "display:flex;gap:6px;margin:4px 0";
+        ["advocacy", "receptivity"].forEach(function(f) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "action-btn";
+          b.textContent = f === "advocacy" ? "Advocacy" : "Receptivity";
+          b.setAttribute("data-live-flank", f);
+          b.setAttribute("aria-pressed", f === flank ? "true" : "false");
+          b.style.cssText = "padding:2px 10px;font-size:12px" + (f === flank ? ";outline:2px solid #38bdf8" : "");
+          b.addEventListener("click", function() {
+            flank = f;
+            toggle.querySelectorAll("[data-live-flank]").forEach(function(x) {
+              var on = x.getAttribute("data-live-flank") === flank;
+              x.setAttribute("aria-pressed", on ? "true" : "false");
+              x.style.outline = on ? "2px solid #38bdf8" : "";
+            });
+            buildSliders();
+          });
+          toggle.appendChild(b);
+        });
+        box.appendChild(toggle);
+      }
+      box.appendChild(slidersBox);
+      buildSliders();
+      return box;
+    }
+    function liveElapsed() {
+      return live.accum + (live.running ? (Date.now() - live.startedAt) / 1000 : 0);
+    }
+    function liveHighlight(scroll) {
+      var wrap = document.getElementById("stewardLiveWidgets");
+      if (!wrap || typeof wrap.querySelectorAll !== "function") return;
+      wrap.querySelectorAll("[data-live-step]").forEach(function(sec, i) {
+        var on = i === live.idx;
+        sec.style.outline = on ? "2px solid #38bdf8" : "";
+        sec.style.background = on ? "rgba(56,189,248,0.08)" : "";
+        if (on) sec.setAttribute("aria-current", "step"); else sec.removeAttribute("aria-current");
+        if (on && scroll && typeof sec.scrollIntoView === "function") sec.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      });
+      var clock = document.getElementById("stewardLiveClock");
+      if (clock && live.steps.length) {
+        var st = live.steps[live.idx];
+        clock.textContent = liveFmt(liveElapsed()) + " / " + liveFmt(live.steps[live.steps.length - 1].end)
+          + " · step " + (live.idx + 1) + " of " + live.steps.length + (st ? " · " + st.activity : "");
+      }
+      var sp = document.getElementById("stewardLiveStartPause");
+      if (sp) sp.textContent = live.running ? "Pause timer" : "Start timer";
+    }
+    function liveSetIdx(i, scroll) {
+      if (!live.steps.length) return;
+      live.idx = Math.max(0, Math.min(live.steps.length - 1, i));
+      live.accum = live.steps[live.idx].start;
+      if (live.running) live.startedAt = Date.now();
+      liveHighlight(scroll !== false);
+    }
+    function liveTick() {
+      if (!live.running || !live.steps.length) return;
+      var at = liveElapsed();
+      var idx = live.steps.findIndex(function(st) { return at >= st.start && at < st.end; });
+      if (idx < 0) idx = at < live.steps[0].start ? 0 : live.steps.length - 1;
+      if (idx !== live.idx) { live.idx = idx; liveHighlight(true); }
+      else liveHighlight(false);
+      if (at >= live.steps[live.steps.length - 1].end) liveStopTimer();
+    }
+    function liveStopTimer() {
+      live.accum = liveElapsed();
+      live.running = false;
+      if (live.timer) { clearInterval(live.timer); live.timer = null; }
+      liveHighlight(false);
+    }
+    function renderLiveListening() {
+      var statusEl = document.getElementById("stewardLiveStatus");
+      var controls = document.getElementById("stewardLiveControls");
+      var wrap = document.getElementById("stewardLiveWidgets");
+      if (!statusEl || !controls || !wrap) return;
+      if (live.timer) { clearInterval(live.timer); live.timer = null; }
+      live = { steps: [], idx: 0, running: false, startedAt: 0, accum: 0, timer: null, pid: liveRaterId() };
+      wrap.replaceChildren();
+      var plan = livePlanSteps();
+      if (!plan.steps.length) {
+        controls.hidden = true;
+        statusEl.textContent = "The response form appears here when a timed plan is made in Scene Setter or queued in Scene Sentinel.";
+        return;
+      }
+      live.steps = plan.steps;
+      var byStep = liveTopicsByStep(plan.steps, live.pid);
+      var topicCount = byStep.reduce(function(n, a) { return n + a.length; }, 0);
+      controls.hidden = false;
+      var store = window.FlexcapadesStore;
+      var raterName = live.pid && store && typeof store.getProfileName === "function" ? store.getProfileName(live.pid) : "";
+      statusEl.textContent = "Timed plan from " + plan.source + " — " + plan.steps.length + " steps"
+        + (topicCount ? ", " + topicCount + " questions to answer as they come up." : ".")
+        + (live.pid ? " Recording as " + (raterName || "you") + "; answers save as you move them."
+                    : " Load your profile to record responses.");
+      plan.steps.forEach(function(st, si) {
+        var sec = document.createElement("section");
+        sec.setAttribute("data-live-step", String(si));
+        sec.style.cssText = "border:1px solid #1e293b;border-radius:8px;padding:8px;margin:8px 0";
+        var head = document.createElement("div");
+        head.style.cssText = "font-size:13px;color:#e2e8f0;font-weight:600";
+        head.textContent = "[" + liveFmt(st.start) + "–" + liveFmt(st.end) + "] " + st.activity;
+        sec.appendChild(head);
+        if (st.note) {
+          var note = document.createElement("p");
+          note.style.cssText = "font-size:12px;color:#94a3b8;margin:2px 0 4px 0";
+          note.textContent = st.note;
+          sec.appendChild(note);
+        }
+        byStep[si].forEach(function(tid) {
+          var w = liveTopicWidget(tid, live.pid);
+          if (w) sec.appendChild(w);
+        });
+        wrap.appendChild(sec);
+      });
+      // Mirror Scene Sentinel playback when it is already running;
+      // otherwise wait at the first step for Start timer / Next.
+      if (plan.play && plan.play.on && !plan.play.paused) {
+        live.accum = plan.play.elapsedSec || 0;
+        live.running = true;
+        live.startedAt = Date.now();
+        live.timer = setInterval(liveTick, 500);
+        var idx = plan.steps.findIndex(function(st) { return live.accum >= st.start && live.accum < st.end; });
+        live.idx = idx < 0 ? 0 : idx;
+      }
+      liveHighlight(false);
+    }
+    (function bindLiveControls() {
+      var sp = document.getElementById("stewardLiveStartPause");
+      var prev = document.getElementById("stewardLivePrev");
+      var next = document.getElementById("stewardLiveNext");
+      if (sp) sp.addEventListener("click", function() {
+        if (live.running) { liveStopTimer(); return; }
+        if (!live.steps.length) return;
+        if (liveElapsed() >= live.steps[live.steps.length - 1].end) { live.accum = 0; live.idx = 0; }
+        live.running = true;
+        live.startedAt = Date.now();
+        if (live.timer) clearInterval(live.timer);
+        live.timer = setInterval(liveTick, 500);
+        liveHighlight(false);
+      });
+      if (prev) prev.addEventListener("click", function() { liveSetIdx(live.idx - 1); });
+      if (next) next.addEventListener("click", function() { liveSetIdx(live.idx + 1); });
+    })();
     function resetConfirmations() {
       var box=el("Confirmations"); box.replaceChildren(); box.hidden=true;
       if(!room)return;
@@ -6164,15 +6507,18 @@ window.SX.sxInit(function initSceneSetterAi() {
       }
     });
     function stop() {
+      liveStopTimer();
       if(typeof window.SX.sxPauseGuideIfRunning==="function") window.SX.sxPauseGuideIfRunning();
       clearStored(); clear(); closeRoomView();
     }
     function closeKeep() {
+      liveStopTimer();
       if(typeof window.SX.sxPauseGuideIfRunning==="function") window.SX.sxPauseGuideIfRunning();
       clear(); closeRoomView();
     }
     function open(fromSentinel, fromScribe) {
       clear();
+      renderLiveListening();
       closeOtherViews();
       // Pre-fill the illustration field from the session store (whatever the
       // Scribe staged — BYOK result via Send to Steward, or a paste-back).
