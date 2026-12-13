@@ -333,6 +333,7 @@
                     const entry = cur.reasons[reasonId];
                     if (typeof SX.sxWritePredictedReason !== "function" || !SX.sxWritePredictedReason(profileId, { topicId: topicId, reasonId: reasonId, weight: entry.weight, basis: entry.basis })) { confirm.textContent = "Could not record — try again"; return; }
                     if (typeof SX.sxMapTalkClearPendingReason === "function") SX.sxMapTalkClearPendingReason(profileId, reasonId);
+                    if (typeof SX.sxRenderPlacardReasons === "function") SX.sxRenderPlacardReasons(topicId);
                     confirm.disabled = true;
                     confirm.textContent = "Recorded";
                     if (typeof sxRenderHotList === "function") sxRenderHotList();

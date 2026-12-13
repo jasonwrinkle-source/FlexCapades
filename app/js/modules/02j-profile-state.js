@@ -316,19 +316,23 @@
             Object.keys(stored).forEach(function (id) { if (live[id]) out[id] = stored[id]; });
             return out;
         }
-        function sxSetReasonWeight(pid, tid, reasonId, weight, source, flank) {
+        function sxSetReasonWeight(pid, tid, reasonId, weight, source, flank, opts) {
             if (!pid || !tid || !reasonId) return false;
             var w = Math.max(-100, Math.min(100, Math.round(Number(weight) || 0)));
-            // "manual" = the person clicked the reason themselves in the
-            // pole hovertip multi-select (2026-12-13); it overrides any
-            // inferred weight and is never silently overwritten by one.
+            // "manual" = the person selected the reason themselves (the
+            // retired hovertip multi-select, 2026-12-13); it overrides
+            // any inferred weight and is never silently overwritten by
+            // one. An explicit On Deck confirm (opts.confirmed) is the
+            // person's own act, so it does replace a manual weight —
+            // without it, confirming a predicted reason over a manual
+            // one failed forever with no way through.
             if (source !== "steward-stated" && source !== "steward-inferred" && source !== "manual") source = "steward-inferred";
             var m = sxReasonWeightsMap();
             if (!m) return false;
             m[pid] || (m[pid] = {});
             m[pid][tid] || (m[pid][tid] = {});
             var prev = m[pid][tid][reasonId];
-            if (prev && prev.source === "manual" && source !== "manual") return false;
+            if (prev && prev.source === "manual" && source !== "manual" && !(opts && opts.confirmed)) return false;
             m[pid][tid][reasonId] = { weight: w, source: source, flank: flank || (prev && prev.flank) || null, updatedAt: new Date().toISOString() };
             try { sxTouchProfile(pid); } catch (_) {}
             return true;

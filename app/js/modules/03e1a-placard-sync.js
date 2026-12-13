@@ -211,6 +211,67 @@
             }(e);
             return i ? `${i} ${n}` : n;
         }
+        /* Your reasons on the placard (Jason 2026-12-13): the reasons
+           recorded for the active profile on this topic — matched in
+           LLM conversation and confirmed On Deck (steward-stated /
+           steward-inferred), or selected by hand earlier (manual).
+           The pole hovertip no longer carries a multi-select; this
+           list is where a person's reasons live, with a remove button
+           per reason. Weight sign is kept honest: a negative weight
+           is a reason the person rejects, shown muted. */
+        function sxRenderPlacardReasons(id) {
+            const wrap = document.getElementById("markReasons");
+            const list = document.getElementById("markReasonsList");
+            if (!wrap || !list) return;
+            const pid = typeof sxActiveProfileId === "function" ? sxActiveProfileId() : null;
+            const weights = (pid && id && window.__sxGetReasonWeights) ? window.__sxGetReasonWeights(pid, id) : {};
+            const ids = Object.keys(weights).filter(rid => weights[rid] && weights[rid].weight !== 0);
+            if (!ids.length) { wrap.hidden = !0; list.replaceChildren(); return; }
+            // Reason text + pole, from the topic's recorded reason lists.
+            const byId = {};
+            try {
+                const fn = (window.SX && window.SX.SX_RESEARCH_FOR_TOPIC) || window.__SX_RESEARCH_FOR_TOPIC;
+                const research = fn ? fn(id) : null;
+                if (research && typeof research === "object") Object.keys(research).forEach(pk => {
+                    const rl = research[pk] && research[pk].reasonList;
+                    if (Array.isArray(rl)) rl.forEach(r => { if (r && r.id && !byId[r.id]) byId[r.id] = { text: r.text, poleKey: pk }; });
+                });
+            } catch (_) {}
+            const sourceLabel = src => src === "manual" ? "selected by you" : src === "steward-stated" ? "you said it" : "inferred from your words";
+            const flankLabel = f => f ? f.charAt(0).toUpperCase() + f.slice(1) : null;
+            list.replaceChildren();
+            ids.sort((a, b) => Math.abs(weights[b].weight) - Math.abs(weights[a].weight)).forEach(rid => {
+                const w = weights[rid], info = byId[rid] || {};
+                const li = document.createElement("li");
+                li.className = "mark-reason" + (w.weight < 0 ? " rejected" : "");
+                li.setAttribute("data-mark-reason", rid);
+                const body = document.createElement("span");
+                body.className = "mark-reason-text";
+                body.textContent = info.text || rid;
+                const meta = document.createElement("small");
+                meta.className = "mark-reason-meta";
+                let poleLabel = null;
+                if (info.poleKey && info.poleKey !== "self" && typeof sxPoleLine === "function") {
+                    const line = sxPoleLine(id, info.poleKey);
+                    if (line) poleLabel = line.split(" — ")[0].trim();
+                }
+                meta.textContent = [poleLabel, flankLabel(w.flank), sourceLabel(w.source), (w.weight > 0 ? "+" : "") + w.weight].filter(Boolean).join(" · ");
+                const rm = document.createElement("button");
+                rm.type = "button";
+                rm.className = "mark-reason-remove";
+                rm.textContent = "×";
+                rm.setAttribute("aria-label", "Remove this reason: " + (info.text || rid));
+                rm.title = "Remove this reason";
+                rm.addEventListener("click", () => {
+                    if (window.__sxClearReasonWeight) window.__sxClearReasonWeight(pid, id, rid);
+                    sxRenderPlacardReasons(id);
+                });
+                li.append(body, meta, rm);
+                list.appendChild(li);
+            });
+            wrap.hidden = !1;
+        }
+        if (typeof window !== "undefined") { window.SX = window.SX || {}; window.SX.sxRenderPlacardReasons = sxRenderPlacardReasons; }
         function sxTopPrevalenceRow(e) {
             const t = [ e, ...I[e] || [] ].map(e => w[e]).filter(e => e && Number.isFinite(Number(e.pct)) && String(e.label || "").trim() && String(e.source || "").trim()).sort((e, t) => Number(t.pct) - Number(e.pct))[0];
             return t ? {
@@ -390,6 +451,7 @@
         // extracted to 03f-polygon-widgets.js
 
         function sxSyncMarkRatings(id) {
+            sxRenderPlacardReasons(id);
             sxSeedProfileIntensities(sxActiveProfileId());
             const give = e.byId("markGive"), recv = e.byId("markReceive"), giveOut = e.byId("markGiveOut"), recvOut = e.byId("markReceiveOut"), giveLabel = e.byId("markGiveLabel"), recvLabel = e.byId("markReceiveLabel"), recvRow = e.byId("markReceiveRow");
             const role3 = e.byId("markRole3"), role3Out = e.byId("markRole3Out"), role3Label = e.byId("markRole3Label"), role3Row = e.byId("markRole3Row");

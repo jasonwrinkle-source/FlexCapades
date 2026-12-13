@@ -2856,7 +2856,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         var numEl=box.querySelector('input[data-rw-index="'+i+'"]');
         var val=w.weight;
         if (numEl) { var n=parseInt(numEl.value, 10); if (Number.isFinite(n)) val=Math.max(-100, Math.min(100, n)); }
-        if (setFn(w.profileId, w.topicId, w.reasonId, val, "steward-" + w.basis)) applied++;
+        if (setFn(w.profileId, w.topicId, w.reasonId, val, "steward-" + w.basis, null, { confirmed: true })) applied++; // read-back checkbox is the person's explicit confirm
       });
       var names=Object.keys(confirmed);
       clearReasonReadback();

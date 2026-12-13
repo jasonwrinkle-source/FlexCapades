@@ -5078,19 +5078,23 @@ var sxProfileTimes = mt;
             Object.keys(stored).forEach(function (id) { if (live[id]) out[id] = stored[id]; });
             return out;
         }
-        function sxSetReasonWeight(pid, tid, reasonId, weight, source, flank) {
+        function sxSetReasonWeight(pid, tid, reasonId, weight, source, flank, opts) {
             if (!pid || !tid || !reasonId) return false;
             var w = Math.max(-100, Math.min(100, Math.round(Number(weight) || 0)));
-            // "manual" = the person clicked the reason themselves in the
-            // pole hovertip multi-select (2026-12-13); it overrides any
-            // inferred weight and is never silently overwritten by one.
+            // "manual" = the person selected the reason themselves (the
+            // retired hovertip multi-select, 2026-12-13); it overrides
+            // any inferred weight and is never silently overwritten by
+            // one. An explicit On Deck confirm (opts.confirmed) is the
+            // person's own act, so it does replace a manual weight —
+            // without it, confirming a predicted reason over a manual
+            // one failed forever with no way through.
             if (source !== "steward-stated" && source !== "steward-inferred" && source !== "manual") source = "steward-inferred";
             var m = sxReasonWeightsMap();
             if (!m) return false;
             m[pid] || (m[pid] = {});
             m[pid][tid] || (m[pid][tid] = {});
             var prev = m[pid][tid][reasonId];
-            if (prev && prev.source === "manual" && source !== "manual") return false;
+            if (prev && prev.source === "manual" && source !== "manual" && !(opts && opts.confirmed)) return false;
             m[pid][tid][reasonId] = { weight: w, source: source, flank: flank || (prev && prev.flank) || null, updatedAt: new Date().toISOString() };
             try { sxTouchProfile(pid); } catch (_) {}
             return true;
@@ -23801,6 +23805,13 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             };
         }
 
+        // ONE arm open at a time, globally (owner hard rule
+        // 2026-12-13: both cross sliders opening at once caused
+        // numerous problems). Every instance registers its closer;
+        // openHover -- the single entry for hover, drag, wheel,
+        // keyboard and focus -- closes every other registered arm
+        // immediately, pair peer or another row/widget alike.
+        var sxCrossArmClosers = new Set();
         function sxCreateCrossSlider(opts) {
             opts = opts || {};
             var dir = (typeof opts.dir === "string" && opts.dir) ? opts.dir : "give";
@@ -23818,6 +23829,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             var leftLabel = opts.leftLabel || "Lean out";
             var rightLabel = opts.rightLabel || "Lean in";
             var scaleIsPoles = !!opts.isPoles;
+            var centerLabel = opts.centerLabel || "";
             var inset = compact ? 34 : 38;
             var overW = compact ? 24 : 28; // overshoot allowance past the track end (px) — no visible run-off is drawn; the drag past the end is what unrates.
             var root = document.createElement("div");
@@ -23829,7 +23841,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     '<span class="xs-vals"></span>' +
                 '</div>' +
                 '<div class="xs-stage">' +
-                    '<div class="xs-arm"><div class="rail"></div></div>' +
+                    '<div class="xs-arm"><div class="rail"></div><div class="xs-arm-marker"></div></div>' +
                     '<div class="xs-track"><div class="xs-fill"></div><div class="xs-mid"></div>' +
                         '<div class="xs-puck" tabindex="0" role="slider"></div>' +
                     '</div>' +
@@ -23844,6 +23856,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             puck.setAttribute("aria-valuemax", "100");
             var arm = root.querySelector(".xs-arm");
             var bubble = root.querySelector(".xs-bubble");
+            var armMarker = root.querySelector(".xs-arm-marker");
             var vals = root.querySelector(".xs-vals");
             var labelEl = root.querySelector(".xs-label");
             // Compact inline legend abbreviates Advocacy/Receptivity
@@ -23890,7 +23903,8 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 leftScaleEl.textContent = leftLabel;
                 rightScaleEl.textContent = rightLabel;
                 if (centerScaleEl) {
-                    centerScaleEl.textContent = scaleOpts.centerLabel || "";
+                    centerLabel = scaleOpts.centerLabel || "";
+                    centerScaleEl.textContent = centerLabel;
                     centerScaleEl.hidden = !scaleOpts.centerLabel;
                     if (scaleOpts.centerLabel && scaleOpts.topicId && scaleOpts.centerKey && typeof sxSetPoleTip === "function") {
                         sxSetPoleTip(centerScaleEl, scaleOpts.topicId, scaleOpts.centerKey);
@@ -23981,16 +23995,51 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 bubble.style.left = x + "px";
                 return x;
             }
+            // Nearest-flank arbitration (2026-12-13, Character Death
+            // report): both stages share one grid cell, so root /
+            // stage / puck pointerenter each used to open their OWN
+            // flank and the two arms fought -- hovering the line
+            // activated BOTH cross sliders. Every hover entry point
+            // now runs the same nearest-puck decision, so the triple
+            // firing is idempotent and only the nearest flank opens.
+            function puckCentreDist(el, x, y) {
+                var r = el.getBoundingClientRect();
+                return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
+            }
+            function openNearestHover(e) {
+                if (pairPeer && pairPeer.puck && pairPeer.openHover && !pairPeer.root.hidden &&
+                    puckCentreDist(pairPeer.puck, e.clientX, e.clientY) < puckCentreDist(puck, e.clientX, e.clientY)) {
+                    pairPeer.openHover();
+                    return;
+                }
+                openHover();
+            }
             function hoverWatch(e) {
                 if (drag) return;
+                // Hand off while sliding along the line: crossing the
+                // midpoint toward the peer puck switches the open arm
+                // to that flank (4px hysteresis, no midpoint flicker).
+                // Only inside the stage band -- hovering a head keeps
+                // that head's flank.
+                if (hoverOpen && pairPeer && pairPeer.puck && pairPeer.openHover && !pairPeer.root.hidden) {
+                    var sr = stage.getBoundingClientRect();
+                    if (e.clientX >= sr.left && e.clientX <= sr.right && e.clientY >= sr.top && e.clientY <= sr.bottom &&
+                        puckCentreDist(pairPeer.puck, e.clientX, e.clientY) + 4 < puckCentreDist(puck, e.clientX, e.clientY)) {
+                        pairPeer.openHover();
+                        return;
+                    }
+                }
                 if (hoverOpen) anchorArm();
                 if (hoverBoundsContains(e.clientX, e.clientY)) { if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; } }
                 else scheduleHoverClose();
             }
             function openHover() {
                 if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
-                // One line, two pucks: opening one flank's arm closes
-                // the other's (the settled library form).
+                sxCrossArmClosers.forEach(function (entry) {
+                    if (entry.root === root) return;
+                    if (!entry.root.isConnected) { sxCrossArmClosers.delete(entry); return; }
+                    entry.close();
+                });
                 if (pairPeer && pairPeer.closeHover) pairPeer.closeHover();
                 if (!hoverOpen) {
                     hoverOpen = true;
@@ -24005,13 +24054,14 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 root.classList.remove("arm-open");
                 if (hoverWatching) { hoverWatching = false; window.removeEventListener("pointermove", hoverWatch, true); }
             }
+            sxCrossArmClosers.add({ root: root, close: closeHover });
             function scheduleHoverClose() {
                 if (drag || hoverCloseT) return;
                 hoverCloseT = setTimeout(function () { hoverCloseT = null; if (!drag) closeHover(); }, 160);
             }
             function hoverEnter(e) {
                 if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-                openHover();
+                openNearestHover(e);
             }
             puck.addEventListener("pointerenter", hoverEnter);
             // Hovering anywhere on the stage opens the arm
@@ -24021,18 +24071,18 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             // opens the wrong flank.
             stage.addEventListener("pointerenter", function (e) {
                 if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-                if (pairPeer && pairPeer.puck && !pairPeer.root.hidden && pairPeer.openHover) {
-                    var mine = puck.getBoundingClientRect(), theirs = pairPeer.puck.getBoundingClientRect();
-                    if (Math.abs(e.clientX - (theirs.left + theirs.width / 2)) < Math.abs(e.clientX - (mine.left + mine.width / 2))) { pairPeer.openHover(); return; }
-                }
-                openHover();
+                openNearestHover(e);
             });
             stage.addEventListener("pointermove", function (e) {
                 if (drag || (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen")) return;
-                if (!hoverOpen) stage.dispatchEvent(new PointerEvent("pointerenter", e));
+                openNearestHover(e);
             });
             root.addEventListener("pointerenter", function (e) {
-                if (!e.pointerType || e.pointerType === "mouse" || e.pointerType === "pen") openHover();
+                if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+                // A head hover names its flank outright; anywhere on
+                // the shared line the nearest puck wins.
+                if (e.target && e.target.closest && e.target.closest(".xs-head")) openHover();
+                else openNearestHover(e);
             });
             root.addEventListener("pointerleave", function (e) {
                 if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
@@ -24064,6 +24114,8 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     fill.style.width = "0%";
                     var parkX = inset + Math.max(40, stageW - inset * 2) / 2;
                     if (anchorArm() == null) { arm.style.left = parkX + "px"; bubble.style.left = parkX + "px"; }
+                    bubble.textContent = label + " \u00b7 unrated \u2014 drag along the line";
+                    if (armMarker) armMarker.style.top = (pad + inner / 2) + "px";
                     bubble.style.top = (stageH / 2) + "px";
                     // W1B-3 (usability Wave 1B, fix 2026-12-09): keep
                     // aria-valuenow present even when unrated. The puck
@@ -24095,20 +24147,24 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     puck.style.filter = "";
                     puck.style.opacity = "";
                 }
-                var dragging = root.classList.contains("dragging") && !root.classList.contains("off-end");
-                // The puck stays ON the line during a lean drag
-                // (2026-11-26): --puck-dy is 0 unless the appetite
-                // arm is deliberately engaged. A pointer drag with
-                // the arm closed keeps dy 0; wheel/keydown nudges
-                // (no pointer drag object) keep the old displaced
-                // look so their appetite feedback still reads.
-                var dy = 0;
-                if (dragging) dy = drag ? (drag.armEngaged ? -app * (inner / 200) : 0) : -app * (inner / 200);
-                puck.style.setProperty("--puck-dy", dy + "px");
-                bubble.textContent = app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion"; // word only, no number (owner 2026-12-12)
+                // The puck centre stays ON the line at all times
+                // (2026-12-13, Character Death report: the puck left
+                // the line while moving and the hand lost the
+                // setting). --puck-dy is always 0; appetite reads
+                // from the marker riding the arm rail, the puck
+                // colour, and the bubble naming flank + appetite
+                // word + lean (words only, no numbers -- owner
+                // 2026-12-12).
+                puck.style.setProperty("--puck-dy", "0px");
+                if (armMarker) armMarker.style.top = (pad + (1 - (app + 100) / 200) * inner) + "px";
+                var appWord = app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion";
+                var leanWord = scaleIsPoles
+                    ? (lean <= -34 ? "toward " + leftLabel : lean >= 34 ? "toward " + rightLabel : (centerLabel || ("between " + leftLabel + " and " + rightLabel)))
+                    : (lean <= -34 ? "leaning out" : lean >= 34 ? "leaning in" : "balanced");
+                bubble.textContent = label + " \u00b7 " + appWord + " \u00b7 " + leanWord;
                 bubble.style.left = puckX + "px";
-                bubble.style.top = (stageH / 2 + dy) + "px";
-                bubble.style.transform = puckX > stageW - 130 ? "translate(calc(-100% - 26px), -50%)" : "translate(26px, -50%)";
+                bubble.style.top = (stageH / 2) + "px";
+                bubble.style.transform = puckX > stageW - (bubble.offsetWidth || 130) - 40 ? "translate(calc(-100% - 26px), -50%)" : "translate(26px, -50%)";
                 if (root.classList.contains("off-end")) vals.textContent = "Release to unrate";
                 else vals.textContent = ""; // numbers not reported on widgets (owner 2026-12-12); aria/hovertip keep them
             }
@@ -24139,7 +24195,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 root.classList.add("dragging");
                 root.classList.remove("off-end");
                 if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
-                if (get() || drag.wasUnrated) { hoverOpen = true; root.classList.add("arm-open"); anchorArm(); }
+                openHover(); // closes the peer arm: one flank active while dragging
                 // Pointer capture is a convenience, never a load-bearing
                 // wall: some engines throw or quietly drop it for touch.
                 // The drag ALSO listens on window (capture phase) for the
@@ -24212,7 +24268,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     puck.style.left = sxCrossClamp(rawPct, -rp, 100 + rp) + "%";
                     puck.style.filter = "grayscale(" + t + ")";
                     puck.style.opacity = String(1 - 0.55 * t);
-                    puck.style.setProperty("--puck-dy", (drag.armEngaged ? (-app * (armInner() / 200)) : 0) + "px");
+                    puck.style.setProperty("--puck-dy", "0px"); // centre stays on the line even past the end
                     if (anchorArm() == null) arm.style.left = (inset + (sxCrossClamp(rawPct, -rp, 100 + rp) / 100) * rect.width) + "px";
                     vals.textContent = "Release to unrate";
                     return;
@@ -24336,6 +24392,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 else handled = false;
                 if (handled) {
                     if (e.preventDefault) e.preventDefault();
+                    openHover(); // keyboard: this arm only, closes every other
                     onChange({ lean: Math.round(s.lean), app: Math.round(s.app), appKnown: s.appKnown !== false });
                     render();
                     clearTimeout(puck._keyT);
@@ -27486,6 +27543,67 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             }(e);
             return i ? `${i} ${n}` : n;
         }
+        /* Your reasons on the placard (Jason 2026-12-13): the reasons
+           recorded for the active profile on this topic — matched in
+           LLM conversation and confirmed On Deck (steward-stated /
+           steward-inferred), or selected by hand earlier (manual).
+           The pole hovertip no longer carries a multi-select; this
+           list is where a person's reasons live, with a remove button
+           per reason. Weight sign is kept honest: a negative weight
+           is a reason the person rejects, shown muted. */
+        function sxRenderPlacardReasons(id) {
+            const wrap = document.getElementById("markReasons");
+            const list = document.getElementById("markReasonsList");
+            if (!wrap || !list) return;
+            const pid = typeof sxActiveProfileId === "function" ? sxActiveProfileId() : null;
+            const weights = (pid && id && window.__sxGetReasonWeights) ? window.__sxGetReasonWeights(pid, id) : {};
+            const ids = Object.keys(weights).filter(rid => weights[rid] && weights[rid].weight !== 0);
+            if (!ids.length) { wrap.hidden = !0; list.replaceChildren(); return; }
+            // Reason text + pole, from the topic's recorded reason lists.
+            const byId = {};
+            try {
+                const fn = (window.SX && window.SX.SX_RESEARCH_FOR_TOPIC) || window.__SX_RESEARCH_FOR_TOPIC;
+                const research = fn ? fn(id) : null;
+                if (research && typeof research === "object") Object.keys(research).forEach(pk => {
+                    const rl = research[pk] && research[pk].reasonList;
+                    if (Array.isArray(rl)) rl.forEach(r => { if (r && r.id && !byId[r.id]) byId[r.id] = { text: r.text, poleKey: pk }; });
+                });
+            } catch (_) {}
+            const sourceLabel = src => src === "manual" ? "selected by you" : src === "steward-stated" ? "you said it" : "inferred from your words";
+            const flankLabel = f => f ? f.charAt(0).toUpperCase() + f.slice(1) : null;
+            list.replaceChildren();
+            ids.sort((a, b) => Math.abs(weights[b].weight) - Math.abs(weights[a].weight)).forEach(rid => {
+                const w = weights[rid], info = byId[rid] || {};
+                const li = document.createElement("li");
+                li.className = "mark-reason" + (w.weight < 0 ? " rejected" : "");
+                li.setAttribute("data-mark-reason", rid);
+                const body = document.createElement("span");
+                body.className = "mark-reason-text";
+                body.textContent = info.text || rid;
+                const meta = document.createElement("small");
+                meta.className = "mark-reason-meta";
+                let poleLabel = null;
+                if (info.poleKey && info.poleKey !== "self" && typeof sxPoleLine === "function") {
+                    const line = sxPoleLine(id, info.poleKey);
+                    if (line) poleLabel = line.split(" — ")[0].trim();
+                }
+                meta.textContent = [poleLabel, flankLabel(w.flank), sourceLabel(w.source), (w.weight > 0 ? "+" : "") + w.weight].filter(Boolean).join(" · ");
+                const rm = document.createElement("button");
+                rm.type = "button";
+                rm.className = "mark-reason-remove";
+                rm.textContent = "×";
+                rm.setAttribute("aria-label", "Remove this reason: " + (info.text || rid));
+                rm.title = "Remove this reason";
+                rm.addEventListener("click", () => {
+                    if (window.__sxClearReasonWeight) window.__sxClearReasonWeight(pid, id, rid);
+                    sxRenderPlacardReasons(id);
+                });
+                li.append(body, meta, rm);
+                list.appendChild(li);
+            });
+            wrap.hidden = !1;
+        }
+        if (typeof window !== "undefined") { window.SX = window.SX || {}; window.SX.sxRenderPlacardReasons = sxRenderPlacardReasons; }
         function sxTopPrevalenceRow(e) {
             const t = [ e, ...I[e] || [] ].map(e => w[e]).filter(e => e && Number.isFinite(Number(e.pct)) && String(e.label || "").trim() && String(e.source || "").trim()).sort((e, t) => Number(t.pct) - Number(e.pct))[0];
             return t ? {
@@ -27665,6 +27783,7 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
         // extracted to 03f-polygon-widgets.js
 
         function sxSyncMarkRatings(id) {
+            sxRenderPlacardReasons(id);
             sxSeedProfileIntensities(sxActiveProfileId());
             const give = e.byId("markGive"), recv = e.byId("markReceive"), giveOut = e.byId("markGiveOut"), recvOut = e.byId("markReceiveOut"), giveLabel = e.byId("markGiveLabel"), recvLabel = e.byId("markReceiveLabel"), recvRow = e.byId("markReceiveRow");
             const role3 = e.byId("markRole3"), role3Out = e.byId("markRole3Out"), role3Label = e.byId("markRole3Label"), role3Row = e.byId("markRole3Row");
@@ -31009,6 +31128,7 @@ var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate 
                     const entry = cur.reasons[reasonId];
                     if (typeof SX.sxWritePredictedReason !== "function" || !SX.sxWritePredictedReason(profileId, { topicId: topicId, reasonId: reasonId, weight: entry.weight, basis: entry.basis })) { confirm.textContent = "Could not record — try again"; return; }
                     if (typeof SX.sxMapTalkClearPendingReason === "function") SX.sxMapTalkClearPendingReason(profileId, reasonId);
+                    if (typeof SX.sxRenderPlacardReasons === "function") SX.sxRenderPlacardReasons(topicId);
                     confirm.disabled = true;
                     confirm.textContent = "Recorded";
                     if (typeof sxRenderHotList === "function") sxRenderHotList();
@@ -32070,15 +32190,14 @@ var sxOutlineScrollTop = 0, sxOutlineScrollLeft = 0, sxOutlinePausedByViewSwitch
             } catch (err) { window.SX.sxErrLog("pole-mentions", err); }
         }
         window.SX.sxColorPoleMentionsIn = sxColorPoleMentionsIn;
-        // Pole hovertip reasons multi-select (Jason 2026-12-13): pole
-        // hovertips give the reasons people often hold that pole for,
-        // and each reason is a toggle persisted with the profile's
-        // reason weights. Header names the flank the selection belongs
-        // to — give/receive pole labels are their own flank; stance
-        // poles take the last-moved puck's flank, fresh topics default
-        // advocacy (give on classic skins). Manual clicks override
-        // inferred weights; inference never overwrites a manual choice
-        // (guarded in sxSetReasonWeight).
+        // Pole hovertip reasons, concise (Jason 2026-12-13, superseding
+        // the same-day multi-select hovertip: too complicated, too much
+        // reading, poor real estate). The hovertip is plain text only —
+        // pole label + brief (set by the caller) plus at most the top
+        // three recorded reasons in small type. Nothing to click here:
+        // a person's own reasons are matched in LLM conversation, ride
+        // the receipt to On Deck for confirm, and are listed on the
+        // topic placard ("Your reasons").
         function sxPoleReasonsFor(topicId, poleKey) {
             try {
                 const fn = (window.SX && window.SX.SX_RESEARCH_FOR_TOPIC) || window.__SX_RESEARCH_FOR_TOPIC;
@@ -32087,66 +32206,34 @@ var sxOutlineScrollTop = 0, sxOutlineScrollLeft = 0, sxOutlinePausedByViewSwitch
                 const entry = research[poleKey] || research.self || null;
                 const list = entry && Array.isArray(entry.reasonList) ? entry.reasonList : [];
                 const out = list.filter(r => r && r.id && r.text);
-                // Audit 2026-12-13: some topics (all Quest/Dance
-                // give-receive) carry ONE topic-level list under
-                // research.self, shown under both poles. Label it
-                // honestly as topic reasons, not pole reasons.
+                // Some topics (all Quest/Dance give-receive) carry ONE
+                // topic-level list under research.self, shown under both
+                // poles. Label it honestly as topic reasons.
                 out.topicLevel = !research[poleKey] && Boolean(research.self) && poleKey !== "self";
                 return out;
             } catch (_) { return []; }
         }
-        function sxRenderPoleReasons(tipEl, defEl, anchor, opts) {
-            tipEl.classList.remove("ui-tooltip--reasons");
+        function sxRenderPoleReasonsBrief(defEl, anchor, opts) {
             const topicId = (opts && opts.topicId) || anchor?.dataset?.tooltipTopicId || null;
             const poleKey = (opts && opts.poleKey) || anchor?.dataset?.tooltipPoleKey || null;
             if (!topicId || !poleKey) return;
-            const reasons = sxPoleReasonsFor(topicId, poleKey);
+            const reasons = sxPoleReasonsFor(topicId, poleKey).slice(0, 3);
             if (!reasons.length) return;
-            let flank, flankLabel;
-            if (poleKey === "give" || poleKey === "receive") {
-                flank = poleKey; flankLabel = poleKey === "give" ? "Give" : "Receive";
-            } else {
-                const stance = typeof sxDualPlacements === "function" && sxDualPlacements(topicId);
-                const last = (window.__sxLastFlank || {})[topicId] || (window.__sxLastFlank || {})["*"];
-                const pair = stance ? ["advocacy", "receptivity"] : ["give", "receive"];
-                flank = pair.includes(last) ? last : pair[0];
-                flankLabel = flank.charAt(0).toUpperCase() + flank.slice(1);
-            }
-            const pid = typeof sxActiveProfileId === "function" ? sxActiveProfileId() : null;
-            const weights = (pid && window.__sxGetReasonWeights) ? window.__sxGetReasonWeights(pid, topicId) : {};
             const wrap = document.createElement("div");
-            wrap.className = "ui-tooltip-reasons";
+            wrap.className = "ui-tooltip-reasons-brief";
             const head = document.createElement("div");
-            head.className = "ui-tooltip-reasons-head";
-            head.textContent = (reasons.topicLevel ? "Reasons people give for this topic — " : "Reasons people hold this pole — ") + flankLabel + (pid ? " · click to select yours" : " · load a profile to select yours");
+            head.className = "ui-tooltip-reasons-brief-head";
+            head.textContent = reasons.topicLevel ? "Reasons people give:" : "Often held because:";
             wrap.appendChild(head);
-            const list = document.createElement("div");
-            list.className = "ui-tooltip-reasons-list";
             reasons.forEach(r => {
-                const w = weights[r.id];
-                const selected = Boolean(w && w.weight > 0 && (!w.flank || w.flank === flank));
-                const b = document.createElement("button");
-                b.type = "button";
-                b.className = "ui-tooltip-reason" + (selected ? " selected" : "") + (selected && w.source !== "manual" ? " inferred" : "");
-                b.setAttribute("aria-pressed", String(selected));
-                b.dataset.reasonId = r.id;
-                b.textContent = (selected ? "✓ " : "") + r.text;
-                b.disabled = !pid;
-                b.addEventListener("click", ev => {
-                    ev.preventDefault(); ev.stopPropagation();
-                    const now = b.classList.contains("selected");
-                    if (window.__sxSetReasonWeight) window.__sxSetReasonWeight(pid, topicId, r.id, now ? 0 : 100, "manual", flank);
-                    b.classList.toggle("selected", !now);
-                    b.classList.remove("inferred");
-                    b.setAttribute("aria-pressed", String(!now));
-                    b.textContent = (!now ? "✓ " : "") + r.text;
-                });
-                list.appendChild(b);
+                const line = document.createElement("div");
+                line.className = "ui-tooltip-reasons-brief-line";
+                const text = String(r.text).replace(/\s+/g, " ").trim();
+                line.textContent = "· " + (text.length > 110 ? text.slice(0, 107) + "…" : text);
+                wrap.appendChild(line);
             });
-            wrap.appendChild(list);
             defEl.appendChild(wrap);
             defEl.hidden = false;
-            tipEl.classList.add("ui-tooltip--reasons");
         }
 
 var Fs = (() => {
@@ -32154,82 +32241,11 @@ var Fs = (() => {
             let o = null, s = null, l = 0;
             function sxHideUiTooltip() {
                 t.clear(l), l = 0, o?.isConnected && "uiTooltip" === o.getAttribute("aria-describedby") && o.removeAttribute("aria-describedby"),
-                o = null, s = null, n.classList.remove("ui-tooltip--panel", "ui-tooltip--reasons"), n.hidden = !0, i.textContent = "", i.style.color = "", a.textContent = "", r.textContent = "",
+                o = null, s = null, n.classList.remove("ui-tooltip--panel"), n.hidden = !0, i.textContent = "", i.style.color = "", a.textContent = "", r.textContent = "",
                 n.parentNode !== document.body && document.body.appendChild(n);
             }
-            /* Reasons hovertip placement v2 (Jason 2026-12-13): v1
-               parked the tip over the question column to spare the
-               controls, which hid the question instead. Only the
-               directed topic must stay visible — covering OTHER rows
-               is fine. Candidates are below/above the row spanning
-               the controls side (never beside it over the question),
-               scored by overlap with the OWN row's question, topic
-               and pole labels, sliders, pucks and marks only; other
-               rows are ignored. Below wins unless clamping would
-               pull it back over the row, then above. */
-            function sxPlaceReasonsTooltip(point, anchor) {
-                const tipRect = n.getBoundingClientRect();
-                const w = tipRect.width, h = tipRect.height, gap = 8, edge = 8;
-                if (!w || !h || !anchor || !anchor.isConnected) return false;
-                const a = anchor.getBoundingClientRect();
-                const row = anchor.closest ? anchor.closest(".outline-row, [data-outline-id]") : null;
-                const rowRect = row ? row.getBoundingClientRect() : null;
-                const avoid = [];
-                const scope = row || document;
-                scope.querySelectorAll('.outline-topic-label, .outline-topic-question, .outline-rating-label, input[type="range"], .outline-mark, .xs-stage, .xs-puck').forEach(el => {
-                    if (n.contains(el)) return;
-                    const r = el.getBoundingClientRect();
-                    if (r.width > 0 && r.height > 0) avoid.push(r);
-                });
-                if (!row) avoid.push(a);
-                const px = point && Number.isFinite(point.x) ? point.x : a.left + a.width / 2;
-                const py = point && Number.isFinite(point.y) ? point.y : a.top + a.height / 2;
-                const candidates = [];
-                const add = (left, top, pref) => {
-                    if (!Number.isFinite(left) || !Number.isFinite(top)) return;
-                    left = Math.max(edge, Math.min(Math.max(edge, innerWidth - w - edge), left));
-                    top = Math.max(edge, Math.min(Math.max(edge, innerHeight - h - edge), top));
-                    candidates.push({ left, top, pref: pref || 0 });
-                };
-                if (rowRect) {
-                    const controls = avoid.filter(r => r.left > rowRect.left + rowRect.width * 0.35);
-                    const controlsLeft = controls.length ? Math.min(...controls.map(r => r.left)) : rowRect.left;
-                    // Below the row, spanning from the controls side;
-                    // above the row as the flip. Neither covers the
-                    // row's question column or its controls.
-                    add(controlsLeft, rowRect.bottom + gap, 0);
-                    add(rowRect.right - w, rowRect.bottom + gap, 10);
-                    add(a.left, rowRect.bottom + gap, 20);
-                    add(controlsLeft, rowRect.top - h - gap, 40);
-                    add(rowRect.right - w, rowRect.top - h - gap, 50);
-                    add(a.left, rowRect.top - h - gap, 60);
-                }
-                add(px - w / 2, a.bottom + gap, 80);
-                add(px - w / 2, a.top - h - gap, 100);
-                add(a.left, a.bottom + gap, 90);
-                add(a.left, a.top - h - gap, 110);
-                let best = null;
-                candidates.forEach(c => {
-                    let overlap = 0;
-                    avoid.forEach(r => {
-                        const ox = Math.min(c.left + w, r.right) - Math.max(c.left, r.left);
-                        const oy = Math.min(c.top + h, r.bottom) - Math.max(c.top, r.top);
-                        if (ox > 0 && oy > 0) overlap += ox * oy;
-                    });
-                    const dx = px < c.left ? c.left - px : px > c.left + w ? px - (c.left + w) : 0;
-                    const dy = py < c.top ? c.top - py : py > c.top + h ? py - (c.top + h) : 0;
-                    const score = overlap * 20 + Math.hypot(dx, dy) + c.pref;
-                    if (!best || score < best.score) best = { left: c.left, top: c.top, score };
-                });
-                if (!best) return false;
-                n.style.left = `${best.left}px`, n.style.top = `${best.top}px`;
-                n.dataset.sxPlacedFor = (anchor.dataset?.tooltipPoleKey || "") + "|" + (anchor.dataset?.tooltipTopicId || "");
-                return true;
-            }
             function sxPlaceUiTooltip(e = s, t = o) {
-                if (n.classList.contains("ui-tooltip--reasons") && !n.hidden && o && n.dataset.sxPlacedFor === (o.dataset?.tooltipPoleKey || "") + "|" + (o.dataset?.tooltipTopicId || "")) return;
                 s = e;
-                if (n.classList.contains("ui-tooltip--reasons") && t && t.isConnected && !n.hidden && sxPlaceReasonsTooltip(s, t)) return;
                 t && t.isConnected && !n.hidden && function(e, t, n) {
                     if (!e || e.hidden) return;
                     const i = e.getBoundingClientRect(), a = 12, r = Math.max(8, innerWidth - i.width - 8), o = Math.max(8, innerHeight - i.height - 8);
@@ -32243,7 +32259,7 @@ var Fs = (() => {
                             s = e.left + e.width / 2 - i.width / 2, l = e.bottom + 7, l + i.height > innerHeight - 8 && (l = e.top - i.height - 7);
                         }
                     }
-                    e.style.left = `${Math.max(8, Math.min(r, s))}px`, e.style.top = `${Math.max(8, Math.min(o, l))}px`, e.dataset.sxPlacedFor = (n?.dataset?.tooltipPoleKey || "") + "|" + (n?.dataset?.tooltipTopicId || "");
+                    e.style.left = `${Math.max(8, Math.min(r, s))}px`, e.style.top = `${Math.max(8, Math.min(o, l))}px`;
                 }(n, s, t);
             }
             return {
@@ -32269,20 +32285,15 @@ var Fs = (() => {
                     if (!p.name && !p.definition && !p.value) return void sxHideUiTooltip();
                     t.clear(l), o && o !== e && o.isConnected && "uiTooltip" === o.getAttribute("aria-describedby") && o.removeAttribute("aria-describedby"),
                     o = e, s = u.point ?? null, n.classList.toggle("ui-tooltip--panel", Boolean(e.closest && e.closest(".layout-editor"))), i.textContent = p.name, i.style.color = p.nameColor || "", a.textContent = p.definition, sxColorPoleMentionsIn(a, u.topicId || e.dataset?.tooltipTopicId || e.closest?.("[data-outline-id]")?.dataset.outlineId || e.closest?.("[data-layout-key]")?.dataset.layoutKey || null),
-                    a.hidden = !p.definition, r.textContent = p.value, sxRenderPoleReasons(n, a, e, u);
+                    a.hidden = !p.definition, r.textContent = p.value, sxRenderPoleReasonsBrief(a, e, u);
                     const h = (e.closest ? e.closest("dialog") : null) || document.body;
                     n.parentNode !== h && h.appendChild(n), n.hidden = !1, e.setAttribute("aria-describedby", "uiTooltip"),
-                    delete n.dataset.sxPlacedFor,
                     sxPlaceUiTooltip(s, e), u.autoHide && (l = t.setTimeout(() => {
                         o === e && sxHideUiTooltip();
                     }, Number(u.duration) || 3200));
                 },
                 hide: sxHideUiTooltip,
-                hideSoon: function () {
-                    // Reasons tooltip: grace to travel anchor -> tooltip.
-                    if (!n.classList.contains("ui-tooltip--reasons")) return sxHideUiTooltip();
-                    t.clear(l); l = t.setTimeout(() => { if (!n.matches(":hover")) sxHideUiTooltip(); }, 450);
-                },
+                hideSoon: sxHideUiTooltip,
                 position: sxPlaceUiTooltip,
                 visibleFor: function(e) {
                     return !n.hidden && o === e;
@@ -32329,12 +32340,6 @@ var sxOutlineClickTimer = 0, sxOutlineClickTarget = null;
             });
         };
         window.SX.SX_TIP_HIDE = function () { Fs.hide(); };
-        // Interactive reasons: pointer may travel anchor -> tooltip and
-        // click toggles; leaving the tooltip hides it.
-        Fs.element.addEventListener("pointerenter", () => { /* cancel grace hide via show-state */ });
-        Fs.element.addEventListener("pointerleave", () => {
-            if (Fs.element.classList.contains("ui-tooltip--reasons")) Fs.hide();
-        });
 var Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             matches: !0
         };
@@ -38294,6 +38299,7 @@ var sxShareCache = null;
                 "You | R:xtr0000:pole-a#1 | 75 | stated",
                 "<<<REASON_WEIGHTS_END>>>",
                 "- reason-id is an id from REASON IDS YOU CAN CITE below — a recorded reason from the map's reason list. Use only those ids, exactly as written; never invent one.",
+                "- Match reasons to what this person actually said in the conversation: a reason earns a line only where their own words point to it, never merely because it appears in the appendix or beside a pole they lean toward.",
                 "- weight is an integer from -100 to 100: your prediction of how strongly this person will hold that reason after the indaba. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold. Forecast it genuinely where the evidence supports it: a reason can gain or lose weight through the discovery, connections and reframings the indaba developed, and a complementary reason can gain appreciation without displacing the conviction it sits beside. Do not simply reproduce the weight they came in with, and do not reward a reason merely for being advocated or receiving airtime.",
                 "- basis is the fourth and final field and must be exactly the one word stated or exactly the one word inferred — nothing before it, after it, or instead of it. Write stated if the person said the reason in their own words, or inferred if the predicted weight follows from what they said and what the indaba developed. An inferred weight is a provisional forecast of possible movement, never a report that they changed their mind.",
                 "- The name is always You — this person, the one listening. There is no other name in this block.",
@@ -38312,6 +38318,7 @@ var sxShareCache = null;
                 names[0] + " | R:xtr0000:pole-a#1 | 75 | inferred",
                 "<<<REASON_WEIGHTS_END>>>",
                 "- reason-id is an id from REASON IDS YOU CAN CITE below — a recorded reason from the map's reason list. Use only those ids, exactly as written; never invent one.",
+                "- Match reasons to what that person actually said in the conversation: a reason earns a line only where their own words point to it, never merely because it appears in the appendix or beside a pole they lean toward.",
                 "- weight is an integer from -100 to 100: your prediction of how strongly that person will hold that reason after the indaba. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold. Forecast it genuinely where the evidence supports it: a reason can gain or lose weight through the discovery, connections and reframings the indaba developed, and a complementary reason can gain appreciation without displacing the conviction it sits beside. Do not simply reproduce the weight they came in with, and do not reward a reason merely for being advocated or receiving airtime.",
                 "- basis is the fourth and final field and must be exactly the one word stated or exactly the one word inferred — nothing before it, after it, or instead of it. Write stated if the person said the reason in their own words, or inferred if the predicted weight follows from what they said and what the indaba developed. An inferred weight is a provisional forecast of possible movement, never a report that they changed their mind.",
                 "- The name is the person whose reason it is — exactly " + names.join(" or ") + ", as listed in the conversation above. Each person's reasons carry their own name. There is no 'You' in this block.",
@@ -39212,7 +39219,7 @@ var sxShareCache = null;
         try {
             var setFn = (typeof window !== "undefined") ? window.__sxSetReasonWeight : null;
             if (typeof setFn !== "function") return false;
-            return !!setFn(profileId, entry.topicId, entry.reasonId, entry.weight, "steward-" + (entry.basis === "stated" ? "stated" : "inferred"));
+            return !!setFn(profileId, entry.topicId, entry.reasonId, entry.weight, "steward-" + (entry.basis === "stated" ? "stated" : "inferred"), entry.flank || null, { confirmed: true });
         } catch (e) { return false; }
     }
 
@@ -40959,6 +40966,12 @@ var sxShareCache = null;
             var instrOpts = participants.length > 1 ? { participants: participants } : null;
             if (typeof window.SX.sxPredictedRatingsInstruction === "function") {
                 lines.push("", window.SX.sxPredictedRatingsInstruction(order.map(function (t) { return t.id; }), instrOpts));
+                // Reasons matched in the interview ride the same receipt
+                // to On Deck confirm (2026-12-13) — the paste-back parser
+                // already reads the block; the prompt must ask for it.
+                if (typeof window.SX.sxPredictedReasonsInstruction === "function") {
+                    lines.push("", window.SX.sxPredictedReasonsInstruction(order.map(function (t) { return t.id; }), instrOpts));
+                }
             } else if (typeof window.SX.sxRatingWidgetInstructionText === "function") {
                 lines.push("", window.SX.sxRatingWidgetInstructionText());
             }

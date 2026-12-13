@@ -2128,14 +2128,20 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .outline-rating-single input[type=range]{grid-area:slider;width:calc(100% - 68px);margin:0 34px}
 .outline-rating-single output{display:none}
 
-.ui-tooltip--reasons{pointer-events:auto;width:min(480px,calc(100vw - 24px));max-width:min(480px,calc(100vw - 24px))}
-.ui-tooltip-reasons{margin-top:7px;border-top:1px solid var(--line-strong);padding-top:6px}
-.ui-tooltip-reasons-head{font-weight:800;font-size:11px;letter-spacing:.02em;margin-bottom:5px}
-.ui-tooltip-reasons-list{display:grid;gap:4px;max-height:min(30vh,240px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:2px}
-.ui-tooltip-reason{display:block;width:100%;text-align:left;padding:5px 8px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:12px;line-height:1.35;cursor:pointer}
-.ui-tooltip-reason:hover{border-color:var(--focus)}
-.ui-tooltip-reason.selected{background:var(--focus);color:#10131a;font-weight:650}
-.ui-tooltip-reason.inferred{opacity:.75;font-style:italic}
-.ui-tooltip-reason:disabled{cursor:default;opacity:.6}
-
-#uiTooltip.ui-tooltip--reasons{pointer-events:auto}
+/* Pole hovertip reasons, concise plain text (2026-12-13): top reasons
+   in small type, nothing clickable — selection lives in conversation
+   + On Deck confirm, listing on the placard. */
+.ui-tooltip-reasons-brief{margin-top:6px;border-top:1px solid var(--line-strong);padding-top:5px;font-size:11px;line-height:1.35;opacity:.85}
+.ui-tooltip-reasons-brief-head{font-weight:700;margin-bottom:2px}
+/* Your reasons on the topic placard (2026-12-13). */
+.mark-reasons{display:grid;gap:5px;padding:9px 10px;border-radius:7px;background:color-mix(in srgb,var(--paper) 9%,transparent);font-size:13px;line-height:1.35}
+.mark-reasons[hidden]{display:none}
+.mark-reasons strong{font-family:"Source Sans 3",sans-serif;font-size:12px;color:var(--paper)}
+.mark-reasons>small{color:color-mix(in srgb,var(--paper) 56%,transparent);font-size:10px}
+.mark-reasons-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.mark-reason{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;align-items:start}
+.mark-reason-text{color:color-mix(in srgb,var(--paper) 88%,transparent)}
+.mark-reason.rejected .mark-reason-text{opacity:.55;text-decoration:line-through}
+.mark-reason-meta{grid-column:1;color:color-mix(in srgb,var(--paper) 56%,transparent);font-size:10px}
+.mark-reason-remove{grid-row:1/span 2;background:transparent;border:1px solid color-mix(in srgb,var(--paper) 35%,transparent);border-radius:6px;color:color-mix(in srgb,var(--paper) 80%,transparent);cursor:pointer;font:inherit;line-height:1;padding:2px 7px}
+.mark-reason-remove:hover{border-color:var(--focus);color:var(--paper)}

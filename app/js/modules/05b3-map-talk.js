@@ -863,6 +863,7 @@
                 "You | R:xtr0000:pole-a#1 | 75 | stated",
                 "<<<REASON_WEIGHTS_END>>>",
                 "- reason-id is an id from REASON IDS YOU CAN CITE below — a recorded reason from the map's reason list. Use only those ids, exactly as written; never invent one.",
+                "- Match reasons to what this person actually said in the conversation: a reason earns a line only where their own words point to it, never merely because it appears in the appendix or beside a pole they lean toward.",
                 "- weight is an integer from -100 to 100: your prediction of how strongly this person will hold that reason after the indaba. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold. Forecast it genuinely where the evidence supports it: a reason can gain or lose weight through the discovery, connections and reframings the indaba developed, and a complementary reason can gain appreciation without displacing the conviction it sits beside. Do not simply reproduce the weight they came in with, and do not reward a reason merely for being advocated or receiving airtime.",
                 "- basis is the fourth and final field and must be exactly the one word stated or exactly the one word inferred — nothing before it, after it, or instead of it. Write stated if the person said the reason in their own words, or inferred if the predicted weight follows from what they said and what the indaba developed. An inferred weight is a provisional forecast of possible movement, never a report that they changed their mind.",
                 "- The name is always You — this person, the one listening. There is no other name in this block.",
@@ -881,6 +882,7 @@
                 names[0] + " | R:xtr0000:pole-a#1 | 75 | inferred",
                 "<<<REASON_WEIGHTS_END>>>",
                 "- reason-id is an id from REASON IDS YOU CAN CITE below — a recorded reason from the map's reason list. Use only those ids, exactly as written; never invent one.",
+                "- Match reasons to what that person actually said in the conversation: a reason earns a line only where their own words point to it, never merely because it appears in the appendix or beside a pole they lean toward.",
                 "- weight is an integer from -100 to 100: your prediction of how strongly that person will hold that reason after the indaba. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold. Forecast it genuinely where the evidence supports it: a reason can gain or lose weight through the discovery, connections and reframings the indaba developed, and a complementary reason can gain appreciation without displacing the conviction it sits beside. Do not simply reproduce the weight they came in with, and do not reward a reason merely for being advocated or receiving airtime.",
                 "- basis is the fourth and final field and must be exactly the one word stated or exactly the one word inferred — nothing before it, after it, or instead of it. Write stated if the person said the reason in their own words, or inferred if the predicted weight follows from what they said and what the indaba developed. An inferred weight is a provisional forecast of possible movement, never a report that they changed their mind.",
                 "- The name is the person whose reason it is — exactly " + names.join(" or ") + ", as listed in the conversation above. Each person's reasons carry their own name. There is no 'You' in this block.",
@@ -1781,7 +1783,7 @@
         try {
             var setFn = (typeof window !== "undefined") ? window.__sxSetReasonWeight : null;
             if (typeof setFn !== "function") return false;
-            return !!setFn(profileId, entry.topicId, entry.reasonId, entry.weight, "steward-" + (entry.basis === "stated" ? "stated" : "inferred"));
+            return !!setFn(profileId, entry.topicId, entry.reasonId, entry.weight, "steward-" + (entry.basis === "stated" ? "stated" : "inferred"), entry.flank || null, { confirmed: true });
         } catch (e) { return false; }
     }
 

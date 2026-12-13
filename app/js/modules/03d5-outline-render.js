@@ -725,15 +725,14 @@
             } catch (err) { window.SX.sxErrLog("pole-mentions", err); }
         }
         window.SX.sxColorPoleMentionsIn = sxColorPoleMentionsIn;
-        // Pole hovertip reasons multi-select (Jason 2026-12-13): pole
-        // hovertips give the reasons people often hold that pole for,
-        // and each reason is a toggle persisted with the profile's
-        // reason weights. Header names the flank the selection belongs
-        // to — give/receive pole labels are their own flank; stance
-        // poles take the last-moved puck's flank, fresh topics default
-        // advocacy (give on classic skins). Manual clicks override
-        // inferred weights; inference never overwrites a manual choice
-        // (guarded in sxSetReasonWeight).
+        // Pole hovertip reasons, concise (Jason 2026-12-13, superseding
+        // the same-day multi-select hovertip: too complicated, too much
+        // reading, poor real estate). The hovertip is plain text only —
+        // pole label + brief (set by the caller) plus at most the top
+        // three recorded reasons in small type. Nothing to click here:
+        // a person's own reasons are matched in LLM conversation, ride
+        // the receipt to On Deck for confirm, and are listed on the
+        // topic placard ("Your reasons").
         function sxPoleReasonsFor(topicId, poleKey) {
             try {
                 const fn = (window.SX && window.SX.SX_RESEARCH_FOR_TOPIC) || window.__SX_RESEARCH_FOR_TOPIC;
@@ -742,66 +741,34 @@
                 const entry = research[poleKey] || research.self || null;
                 const list = entry && Array.isArray(entry.reasonList) ? entry.reasonList : [];
                 const out = list.filter(r => r && r.id && r.text);
-                // Audit 2026-12-13: some topics (all Quest/Dance
-                // give-receive) carry ONE topic-level list under
-                // research.self, shown under both poles. Label it
-                // honestly as topic reasons, not pole reasons.
+                // Some topics (all Quest/Dance give-receive) carry ONE
+                // topic-level list under research.self, shown under both
+                // poles. Label it honestly as topic reasons.
                 out.topicLevel = !research[poleKey] && Boolean(research.self) && poleKey !== "self";
                 return out;
             } catch (_) { return []; }
         }
-        function sxRenderPoleReasons(tipEl, defEl, anchor, opts) {
-            tipEl.classList.remove("ui-tooltip--reasons");
+        function sxRenderPoleReasonsBrief(defEl, anchor, opts) {
             const topicId = (opts && opts.topicId) || anchor?.dataset?.tooltipTopicId || null;
             const poleKey = (opts && opts.poleKey) || anchor?.dataset?.tooltipPoleKey || null;
             if (!topicId || !poleKey) return;
-            const reasons = sxPoleReasonsFor(topicId, poleKey);
+            const reasons = sxPoleReasonsFor(topicId, poleKey).slice(0, 3);
             if (!reasons.length) return;
-            let flank, flankLabel;
-            if (poleKey === "give" || poleKey === "receive") {
-                flank = poleKey; flankLabel = poleKey === "give" ? "Give" : "Receive";
-            } else {
-                const stance = typeof sxDualPlacements === "function" && sxDualPlacements(topicId);
-                const last = (window.__sxLastFlank || {})[topicId] || (window.__sxLastFlank || {})["*"];
-                const pair = stance ? ["advocacy", "receptivity"] : ["give", "receive"];
-                flank = pair.includes(last) ? last : pair[0];
-                flankLabel = flank.charAt(0).toUpperCase() + flank.slice(1);
-            }
-            const pid = typeof sxActiveProfileId === "function" ? sxActiveProfileId() : null;
-            const weights = (pid && window.__sxGetReasonWeights) ? window.__sxGetReasonWeights(pid, topicId) : {};
             const wrap = document.createElement("div");
-            wrap.className = "ui-tooltip-reasons";
+            wrap.className = "ui-tooltip-reasons-brief";
             const head = document.createElement("div");
-            head.className = "ui-tooltip-reasons-head";
-            head.textContent = (reasons.topicLevel ? "Reasons people give for this topic — " : "Reasons people hold this pole — ") + flankLabel + (pid ? " · click to select yours" : " · load a profile to select yours");
+            head.className = "ui-tooltip-reasons-brief-head";
+            head.textContent = reasons.topicLevel ? "Reasons people give:" : "Often held because:";
             wrap.appendChild(head);
-            const list = document.createElement("div");
-            list.className = "ui-tooltip-reasons-list";
             reasons.forEach(r => {
-                const w = weights[r.id];
-                const selected = Boolean(w && w.weight > 0 && (!w.flank || w.flank === flank));
-                const b = document.createElement("button");
-                b.type = "button";
-                b.className = "ui-tooltip-reason" + (selected ? " selected" : "") + (selected && w.source !== "manual" ? " inferred" : "");
-                b.setAttribute("aria-pressed", String(selected));
-                b.dataset.reasonId = r.id;
-                b.textContent = (selected ? "✓ " : "") + r.text;
-                b.disabled = !pid;
-                b.addEventListener("click", ev => {
-                    ev.preventDefault(); ev.stopPropagation();
-                    const now = b.classList.contains("selected");
-                    if (window.__sxSetReasonWeight) window.__sxSetReasonWeight(pid, topicId, r.id, now ? 0 : 100, "manual", flank);
-                    b.classList.toggle("selected", !now);
-                    b.classList.remove("inferred");
-                    b.setAttribute("aria-pressed", String(!now));
-                    b.textContent = (!now ? "✓ " : "") + r.text;
-                });
-                list.appendChild(b);
+                const line = document.createElement("div");
+                line.className = "ui-tooltip-reasons-brief-line";
+                const text = String(r.text).replace(/\s+/g, " ").trim();
+                line.textContent = "· " + (text.length > 110 ? text.slice(0, 107) + "…" : text);
+                wrap.appendChild(line);
             });
-            wrap.appendChild(list);
             defEl.appendChild(wrap);
             defEl.hidden = false;
-            tipEl.classList.add("ui-tooltip--reasons");
         }
 
         const Fs = (() => {
@@ -809,82 +776,11 @@
             let o = null, s = null, l = 0;
             function sxHideUiTooltip() {
                 t.clear(l), l = 0, o?.isConnected && "uiTooltip" === o.getAttribute("aria-describedby") && o.removeAttribute("aria-describedby"),
-                o = null, s = null, n.classList.remove("ui-tooltip--panel", "ui-tooltip--reasons"), n.hidden = !0, i.textContent = "", i.style.color = "", a.textContent = "", r.textContent = "",
+                o = null, s = null, n.classList.remove("ui-tooltip--panel"), n.hidden = !0, i.textContent = "", i.style.color = "", a.textContent = "", r.textContent = "",
                 n.parentNode !== document.body && document.body.appendChild(n);
             }
-            /* Reasons hovertip placement v2 (Jason 2026-12-13): v1
-               parked the tip over the question column to spare the
-               controls, which hid the question instead. Only the
-               directed topic must stay visible — covering OTHER rows
-               is fine. Candidates are below/above the row spanning
-               the controls side (never beside it over the question),
-               scored by overlap with the OWN row's question, topic
-               and pole labels, sliders, pucks and marks only; other
-               rows are ignored. Below wins unless clamping would
-               pull it back over the row, then above. */
-            function sxPlaceReasonsTooltip(point, anchor) {
-                const tipRect = n.getBoundingClientRect();
-                const w = tipRect.width, h = tipRect.height, gap = 8, edge = 8;
-                if (!w || !h || !anchor || !anchor.isConnected) return false;
-                const a = anchor.getBoundingClientRect();
-                const row = anchor.closest ? anchor.closest(".outline-row, [data-outline-id]") : null;
-                const rowRect = row ? row.getBoundingClientRect() : null;
-                const avoid = [];
-                const scope = row || document;
-                scope.querySelectorAll('.outline-topic-label, .outline-topic-question, .outline-rating-label, input[type="range"], .outline-mark, .xs-stage, .xs-puck').forEach(el => {
-                    if (n.contains(el)) return;
-                    const r = el.getBoundingClientRect();
-                    if (r.width > 0 && r.height > 0) avoid.push(r);
-                });
-                if (!row) avoid.push(a);
-                const px = point && Number.isFinite(point.x) ? point.x : a.left + a.width / 2;
-                const py = point && Number.isFinite(point.y) ? point.y : a.top + a.height / 2;
-                const candidates = [];
-                const add = (left, top, pref) => {
-                    if (!Number.isFinite(left) || !Number.isFinite(top)) return;
-                    left = Math.max(edge, Math.min(Math.max(edge, innerWidth - w - edge), left));
-                    top = Math.max(edge, Math.min(Math.max(edge, innerHeight - h - edge), top));
-                    candidates.push({ left, top, pref: pref || 0 });
-                };
-                if (rowRect) {
-                    const controls = avoid.filter(r => r.left > rowRect.left + rowRect.width * 0.35);
-                    const controlsLeft = controls.length ? Math.min(...controls.map(r => r.left)) : rowRect.left;
-                    // Below the row, spanning from the controls side;
-                    // above the row as the flip. Neither covers the
-                    // row's question column or its controls.
-                    add(controlsLeft, rowRect.bottom + gap, 0);
-                    add(rowRect.right - w, rowRect.bottom + gap, 10);
-                    add(a.left, rowRect.bottom + gap, 20);
-                    add(controlsLeft, rowRect.top - h - gap, 40);
-                    add(rowRect.right - w, rowRect.top - h - gap, 50);
-                    add(a.left, rowRect.top - h - gap, 60);
-                }
-                add(px - w / 2, a.bottom + gap, 80);
-                add(px - w / 2, a.top - h - gap, 100);
-                add(a.left, a.bottom + gap, 90);
-                add(a.left, a.top - h - gap, 110);
-                let best = null;
-                candidates.forEach(c => {
-                    let overlap = 0;
-                    avoid.forEach(r => {
-                        const ox = Math.min(c.left + w, r.right) - Math.max(c.left, r.left);
-                        const oy = Math.min(c.top + h, r.bottom) - Math.max(c.top, r.top);
-                        if (ox > 0 && oy > 0) overlap += ox * oy;
-                    });
-                    const dx = px < c.left ? c.left - px : px > c.left + w ? px - (c.left + w) : 0;
-                    const dy = py < c.top ? c.top - py : py > c.top + h ? py - (c.top + h) : 0;
-                    const score = overlap * 20 + Math.hypot(dx, dy) + c.pref;
-                    if (!best || score < best.score) best = { left: c.left, top: c.top, score };
-                });
-                if (!best) return false;
-                n.style.left = `${best.left}px`, n.style.top = `${best.top}px`;
-                n.dataset.sxPlacedFor = (anchor.dataset?.tooltipPoleKey || "") + "|" + (anchor.dataset?.tooltipTopicId || "");
-                return true;
-            }
             function sxPlaceUiTooltip(e = s, t = o) {
-                if (n.classList.contains("ui-tooltip--reasons") && !n.hidden && o && n.dataset.sxPlacedFor === (o.dataset?.tooltipPoleKey || "") + "|" + (o.dataset?.tooltipTopicId || "")) return;
                 s = e;
-                if (n.classList.contains("ui-tooltip--reasons") && t && t.isConnected && !n.hidden && sxPlaceReasonsTooltip(s, t)) return;
                 t && t.isConnected && !n.hidden && function(e, t, n) {
                     if (!e || e.hidden) return;
                     const i = e.getBoundingClientRect(), a = 12, r = Math.max(8, innerWidth - i.width - 8), o = Math.max(8, innerHeight - i.height - 8);
@@ -898,7 +794,7 @@
                             s = e.left + e.width / 2 - i.width / 2, l = e.bottom + 7, l + i.height > innerHeight - 8 && (l = e.top - i.height - 7);
                         }
                     }
-                    e.style.left = `${Math.max(8, Math.min(r, s))}px`, e.style.top = `${Math.max(8, Math.min(o, l))}px`, e.dataset.sxPlacedFor = (n?.dataset?.tooltipPoleKey || "") + "|" + (n?.dataset?.tooltipTopicId || "");
+                    e.style.left = `${Math.max(8, Math.min(r, s))}px`, e.style.top = `${Math.max(8, Math.min(o, l))}px`;
                 }(n, s, t);
             }
             return {
@@ -924,20 +820,15 @@
                     if (!p.name && !p.definition && !p.value) return void sxHideUiTooltip();
                     t.clear(l), o && o !== e && o.isConnected && "uiTooltip" === o.getAttribute("aria-describedby") && o.removeAttribute("aria-describedby"),
                     o = e, s = u.point ?? null, n.classList.toggle("ui-tooltip--panel", Boolean(e.closest && e.closest(".layout-editor"))), i.textContent = p.name, i.style.color = p.nameColor || "", a.textContent = p.definition, sxColorPoleMentionsIn(a, u.topicId || e.dataset?.tooltipTopicId || e.closest?.("[data-outline-id]")?.dataset.outlineId || e.closest?.("[data-layout-key]")?.dataset.layoutKey || null),
-                    a.hidden = !p.definition, r.textContent = p.value, sxRenderPoleReasons(n, a, e, u);
+                    a.hidden = !p.definition, r.textContent = p.value, sxRenderPoleReasonsBrief(a, e, u);
                     const h = (e.closest ? e.closest("dialog") : null) || document.body;
                     n.parentNode !== h && h.appendChild(n), n.hidden = !1, e.setAttribute("aria-describedby", "uiTooltip"),
-                    delete n.dataset.sxPlacedFor,
                     sxPlaceUiTooltip(s, e), u.autoHide && (l = t.setTimeout(() => {
                         o === e && sxHideUiTooltip();
                     }, Number(u.duration) || 3200));
                 },
                 hide: sxHideUiTooltip,
-                hideSoon: function () {
-                    // Reasons tooltip: grace to travel anchor -> tooltip.
-                    if (!n.classList.contains("ui-tooltip--reasons")) return sxHideUiTooltip();
-                    t.clear(l); l = t.setTimeout(() => { if (!n.matches(":hover")) sxHideUiTooltip(); }, 450);
-                },
+                hideSoon: sxHideUiTooltip,
                 position: sxPlaceUiTooltip,
                 visibleFor: function(e) {
                     return !n.hidden && o === e;
@@ -984,12 +875,6 @@
             });
         };
         window.SX.SX_TIP_HIDE = function () { Fs.hide(); };
-        // Interactive reasons: pointer may travel anchor -> tooltip and
-        // click toggles; leaving the tooltip hides it.
-        Fs.element.addEventListener("pointerenter", () => { /* cancel grace hide via show-state */ });
-        Fs.element.addEventListener("pointerleave", () => {
-            if (Fs.element.classList.contains("ui-tooltip--reasons")) Fs.hide();
-        });
         const Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             matches: !0
         };

@@ -244,6 +244,13 @@
             };
         }
 
+        // ONE arm open at a time, globally (owner hard rule
+        // 2026-12-13: both cross sliders opening at once caused
+        // numerous problems). Every instance registers its closer;
+        // openHover -- the single entry for hover, drag, wheel,
+        // keyboard and focus -- closes every other registered arm
+        // immediately, pair peer or another row/widget alike.
+        var sxCrossArmClosers = new Set();
         function sxCreateCrossSlider(opts) {
             opts = opts || {};
             var dir = (typeof opts.dir === "string" && opts.dir) ? opts.dir : "give";
@@ -261,6 +268,7 @@
             var leftLabel = opts.leftLabel || "Lean out";
             var rightLabel = opts.rightLabel || "Lean in";
             var scaleIsPoles = !!opts.isPoles;
+            var centerLabel = opts.centerLabel || "";
             var inset = compact ? 34 : 38;
             var overW = compact ? 24 : 28; // overshoot allowance past the track end (px) — no visible run-off is drawn; the drag past the end is what unrates.
             var root = document.createElement("div");
@@ -272,7 +280,7 @@
                     '<span class="xs-vals"></span>' +
                 '</div>' +
                 '<div class="xs-stage">' +
-                    '<div class="xs-arm"><div class="rail"></div></div>' +
+                    '<div class="xs-arm"><div class="rail"></div><div class="xs-arm-marker"></div></div>' +
                     '<div class="xs-track"><div class="xs-fill"></div><div class="xs-mid"></div>' +
                         '<div class="xs-puck" tabindex="0" role="slider"></div>' +
                     '</div>' +
@@ -287,6 +295,7 @@
             puck.setAttribute("aria-valuemax", "100");
             var arm = root.querySelector(".xs-arm");
             var bubble = root.querySelector(".xs-bubble");
+            var armMarker = root.querySelector(".xs-arm-marker");
             var vals = root.querySelector(".xs-vals");
             var labelEl = root.querySelector(".xs-label");
             // Compact inline legend abbreviates Advocacy/Receptivity
@@ -333,7 +342,8 @@
                 leftScaleEl.textContent = leftLabel;
                 rightScaleEl.textContent = rightLabel;
                 if (centerScaleEl) {
-                    centerScaleEl.textContent = scaleOpts.centerLabel || "";
+                    centerLabel = scaleOpts.centerLabel || "";
+                    centerScaleEl.textContent = centerLabel;
                     centerScaleEl.hidden = !scaleOpts.centerLabel;
                     if (scaleOpts.centerLabel && scaleOpts.topicId && scaleOpts.centerKey && typeof sxSetPoleTip === "function") {
                         sxSetPoleTip(centerScaleEl, scaleOpts.topicId, scaleOpts.centerKey);
@@ -424,16 +434,51 @@
                 bubble.style.left = x + "px";
                 return x;
             }
+            // Nearest-flank arbitration (2026-12-13, Character Death
+            // report): both stages share one grid cell, so root /
+            // stage / puck pointerenter each used to open their OWN
+            // flank and the two arms fought -- hovering the line
+            // activated BOTH cross sliders. Every hover entry point
+            // now runs the same nearest-puck decision, so the triple
+            // firing is idempotent and only the nearest flank opens.
+            function puckCentreDist(el, x, y) {
+                var r = el.getBoundingClientRect();
+                return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
+            }
+            function openNearestHover(e) {
+                if (pairPeer && pairPeer.puck && pairPeer.openHover && !pairPeer.root.hidden &&
+                    puckCentreDist(pairPeer.puck, e.clientX, e.clientY) < puckCentreDist(puck, e.clientX, e.clientY)) {
+                    pairPeer.openHover();
+                    return;
+                }
+                openHover();
+            }
             function hoverWatch(e) {
                 if (drag) return;
+                // Hand off while sliding along the line: crossing the
+                // midpoint toward the peer puck switches the open arm
+                // to that flank (4px hysteresis, no midpoint flicker).
+                // Only inside the stage band -- hovering a head keeps
+                // that head's flank.
+                if (hoverOpen && pairPeer && pairPeer.puck && pairPeer.openHover && !pairPeer.root.hidden) {
+                    var sr = stage.getBoundingClientRect();
+                    if (e.clientX >= sr.left && e.clientX <= sr.right && e.clientY >= sr.top && e.clientY <= sr.bottom &&
+                        puckCentreDist(pairPeer.puck, e.clientX, e.clientY) + 4 < puckCentreDist(puck, e.clientX, e.clientY)) {
+                        pairPeer.openHover();
+                        return;
+                    }
+                }
                 if (hoverOpen) anchorArm();
                 if (hoverBoundsContains(e.clientX, e.clientY)) { if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; } }
                 else scheduleHoverClose();
             }
             function openHover() {
                 if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
-                // One line, two pucks: opening one flank's arm closes
-                // the other's (the settled library form).
+                sxCrossArmClosers.forEach(function (entry) {
+                    if (entry.root === root) return;
+                    if (!entry.root.isConnected) { sxCrossArmClosers.delete(entry); return; }
+                    entry.close();
+                });
                 if (pairPeer && pairPeer.closeHover) pairPeer.closeHover();
                 if (!hoverOpen) {
                     hoverOpen = true;
@@ -448,13 +493,14 @@
                 root.classList.remove("arm-open");
                 if (hoverWatching) { hoverWatching = false; window.removeEventListener("pointermove", hoverWatch, true); }
             }
+            sxCrossArmClosers.add({ root: root, close: closeHover });
             function scheduleHoverClose() {
                 if (drag || hoverCloseT) return;
                 hoverCloseT = setTimeout(function () { hoverCloseT = null; if (!drag) closeHover(); }, 160);
             }
             function hoverEnter(e) {
                 if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-                openHover();
+                openNearestHover(e);
             }
             puck.addEventListener("pointerenter", hoverEnter);
             // Hovering anywhere on the stage opens the arm
@@ -464,18 +510,18 @@
             // opens the wrong flank.
             stage.addEventListener("pointerenter", function (e) {
                 if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-                if (pairPeer && pairPeer.puck && !pairPeer.root.hidden && pairPeer.openHover) {
-                    var mine = puck.getBoundingClientRect(), theirs = pairPeer.puck.getBoundingClientRect();
-                    if (Math.abs(e.clientX - (theirs.left + theirs.width / 2)) < Math.abs(e.clientX - (mine.left + mine.width / 2))) { pairPeer.openHover(); return; }
-                }
-                openHover();
+                openNearestHover(e);
             });
             stage.addEventListener("pointermove", function (e) {
                 if (drag || (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen")) return;
-                if (!hoverOpen) stage.dispatchEvent(new PointerEvent("pointerenter", e));
+                openNearestHover(e);
             });
             root.addEventListener("pointerenter", function (e) {
-                if (!e.pointerType || e.pointerType === "mouse" || e.pointerType === "pen") openHover();
+                if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+                // A head hover names its flank outright; anywhere on
+                // the shared line the nearest puck wins.
+                if (e.target && e.target.closest && e.target.closest(".xs-head")) openHover();
+                else openNearestHover(e);
             });
             root.addEventListener("pointerleave", function (e) {
                 if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
@@ -507,6 +553,8 @@
                     fill.style.width = "0%";
                     var parkX = inset + Math.max(40, stageW - inset * 2) / 2;
                     if (anchorArm() == null) { arm.style.left = parkX + "px"; bubble.style.left = parkX + "px"; }
+                    bubble.textContent = label + " \u00b7 unrated \u2014 drag along the line";
+                    if (armMarker) armMarker.style.top = (pad + inner / 2) + "px";
                     bubble.style.top = (stageH / 2) + "px";
                     // W1B-3 (usability Wave 1B, fix 2026-12-09): keep
                     // aria-valuenow present even when unrated. The puck
@@ -538,20 +586,24 @@
                     puck.style.filter = "";
                     puck.style.opacity = "";
                 }
-                var dragging = root.classList.contains("dragging") && !root.classList.contains("off-end");
-                // The puck stays ON the line during a lean drag
-                // (2026-11-26): --puck-dy is 0 unless the appetite
-                // arm is deliberately engaged. A pointer drag with
-                // the arm closed keeps dy 0; wheel/keydown nudges
-                // (no pointer drag object) keep the old displaced
-                // look so their appetite feedback still reads.
-                var dy = 0;
-                if (dragging) dy = drag ? (drag.armEngaged ? -app * (inner / 200) : 0) : -app * (inner / 200);
-                puck.style.setProperty("--puck-dy", dy + "px");
-                bubble.textContent = app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion"; // word only, no number (owner 2026-12-12)
+                // The puck centre stays ON the line at all times
+                // (2026-12-13, Character Death report: the puck left
+                // the line while moving and the hand lost the
+                // setting). --puck-dy is always 0; appetite reads
+                // from the marker riding the arm rail, the puck
+                // colour, and the bubble naming flank + appetite
+                // word + lean (words only, no numbers -- owner
+                // 2026-12-12).
+                puck.style.setProperty("--puck-dy", "0px");
+                if (armMarker) armMarker.style.top = (pad + (1 - (app + 100) / 200) * inner) + "px";
+                var appWord = app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion";
+                var leanWord = scaleIsPoles
+                    ? (lean <= -34 ? "toward " + leftLabel : lean >= 34 ? "toward " + rightLabel : (centerLabel || ("between " + leftLabel + " and " + rightLabel)))
+                    : (lean <= -34 ? "leaning out" : lean >= 34 ? "leaning in" : "balanced");
+                bubble.textContent = label + " \u00b7 " + appWord + " \u00b7 " + leanWord;
                 bubble.style.left = puckX + "px";
-                bubble.style.top = (stageH / 2 + dy) + "px";
-                bubble.style.transform = puckX > stageW - 130 ? "translate(calc(-100% - 26px), -50%)" : "translate(26px, -50%)";
+                bubble.style.top = (stageH / 2) + "px";
+                bubble.style.transform = puckX > stageW - (bubble.offsetWidth || 130) - 40 ? "translate(calc(-100% - 26px), -50%)" : "translate(26px, -50%)";
                 if (root.classList.contains("off-end")) vals.textContent = "Release to unrate";
                 else vals.textContent = ""; // numbers not reported on widgets (owner 2026-12-12); aria/hovertip keep them
             }
@@ -582,7 +634,7 @@
                 root.classList.add("dragging");
                 root.classList.remove("off-end");
                 if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
-                if (get() || drag.wasUnrated) { hoverOpen = true; root.classList.add("arm-open"); anchorArm(); }
+                openHover(); // closes the peer arm: one flank active while dragging
                 // Pointer capture is a convenience, never a load-bearing
                 // wall: some engines throw or quietly drop it for touch.
                 // The drag ALSO listens on window (capture phase) for the
@@ -655,7 +707,7 @@
                     puck.style.left = sxCrossClamp(rawPct, -rp, 100 + rp) + "%";
                     puck.style.filter = "grayscale(" + t + ")";
                     puck.style.opacity = String(1 - 0.55 * t);
-                    puck.style.setProperty("--puck-dy", (drag.armEngaged ? (-app * (armInner() / 200)) : 0) + "px");
+                    puck.style.setProperty("--puck-dy", "0px"); // centre stays on the line even past the end
                     if (anchorArm() == null) arm.style.left = (inset + (sxCrossClamp(rawPct, -rp, 100 + rp) / 100) * rect.width) + "px";
                     vals.textContent = "Release to unrate";
                     return;
@@ -779,6 +831,7 @@
                 else handled = false;
                 if (handled) {
                     if (e.preventDefault) e.preventDefault();
+                    openHover(); // keyboard: this arm only, closes every other
                     onChange({ lean: Math.round(s.lean), app: Math.round(s.app), appKnown: s.appKnown !== false });
                     render();
                     clearTimeout(puck._keyT);

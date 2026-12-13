@@ -392,6 +392,12 @@
             var instrOpts = participants.length > 1 ? { participants: participants } : null;
             if (typeof window.SX.sxPredictedRatingsInstruction === "function") {
                 lines.push("", window.SX.sxPredictedRatingsInstruction(order.map(function (t) { return t.id; }), instrOpts));
+                // Reasons matched in the interview ride the same receipt
+                // to On Deck confirm (2026-12-13) — the paste-back parser
+                // already reads the block; the prompt must ask for it.
+                if (typeof window.SX.sxPredictedReasonsInstruction === "function") {
+                    lines.push("", window.SX.sxPredictedReasonsInstruction(order.map(function (t) { return t.id; }), instrOpts));
+                }
             } else if (typeof window.SX.sxRatingWidgetInstructionText === "function") {
                 lines.push("", window.SX.sxRatingWidgetInstructionText());
             }
