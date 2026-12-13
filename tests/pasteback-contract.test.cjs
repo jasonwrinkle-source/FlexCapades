@@ -1,0 +1,21 @@
+const {readFileSync}=require("node:fs");const vm=require("node:vm");const assert=require("node:assert/strict");
+const src=readFileSync("app/js/modules/05b3-map-talk.js","utf8");
+function extract(name){const m=`function ${name}(`;let s=src.indexOf(m);assert.ok(s>=0,name);let i=src.indexOf("{",s),d=0,str=null,esc=false;for(;i<src.length;i++){const c=src[i];if(str){if(esc)esc=false;else if(c==="\\")esc=true;else if(c===str)str=null;continue;}if(c==='"'||c==="'"||c==="`"){str=c;continue;}if(c==="/"&&src[i+1]==="/"){i=src.indexOf("\n",i);continue;}if(c==="{")d++;else if(c==="}"){d--;if(!d)return src.slice(s,i+1);}}throw new Error(name);}
+const ctx={console};vm.createContext(ctx);
+vm.runInContext('function activeSkinId(){return "questcapades";}',ctx);
+for(const n of ["sxPastebackContractInstruction","sxParsePredictedRatings","sxParsePredictedReasons","sxParsePredictedAnnotations"])vm.runInContext(extract(n),ctx);
+const contract=ctx.sxPastebackContractInstruction({participants:[{name:"Jason"},{name:"Shel"}]});
+for(const needle of ["MAP: questcapades","PROFILE: <name>","explicit:","inferred:","uncertain:","never zero","never infer receptivity merely from advocacy","personal reason:","would move if:","Veil","story guide","FULL MAP"])assert.ok(contract.includes(needle),needle);
+const VALID={xqu0016:{label:"High Fantasy",poles:["give","receive"]},xpo0001:{label:"Support",poles:["support","oppose"]},xqu0076:{label:"Character Mortality",poles:["line"],widget:"trilinear-line"},xqu0030:{label:"Solo",poles:["self"],single:true,widget:"monopole-slider"}};
+const receipt=`guide text\n<<<PREDICTED_RATINGS_START>>>\nMAP: questcapades\nPROFILE: Jason\nxqu0016 | give=75, receive=90, appetite@give=60 | explicit: run and play\nxqu0076 | line@advocacy=-60, line@receptivity=5 | inferred: costly reversible\nPROFILE: Shel\nxpo0001 | support@advocacy=50, support@receptivity=65 | explicit: endorsed\nxqu0030 | this-appeals@advocacy=38 | uncertain: no strength\n<<<PREDICTED_RATINGS_END>>>`;
+const r=ctx.sxParsePredictedRatings(receipt,VALID,["Jason","Shel"]);
+assert.equal(r.invalid,false,JSON.stringify(r.rejections));assert.equal(r.predictions.length,4);
+assert.equal(r.predictions[0].basis,"explicit");assert.equal(r.predictions[1].basis,"inferred");assert.equal(r.predictions[3].profileName,"Shel");
+assert.deepEqual(JSON.parse(JSON.stringify(r.predictions)),JSON.parse(JSON.stringify(r.predictions)));
+const wrong=ctx.sxParsePredictedRatings(receipt.replace("MAP: questcapades","MAP: poliscapades"),VALID,["Jason","Shel"]);
+assert.ok(wrong.rejections.some(x=>/wrong map/.test(x.error)));
+const reasons=ctx.sxParsePredictedReasons("<<<REASON_WEIGHTS_START>>>\nJason | R:xqu0016:give#1 | 75 | stated\n<<<REASON_WEIGHTS_END>>>",{"R:xqu0016:give#1":{topicId:"xqu0016",label:"High Fantasy",text:"toybox"}},["Jason","Shel"]);
+assert.equal(reasons.invalid,false);
+const ann=ctx.sxParsePredictedAnnotations("<<<ANNOTATIONS_START>>>\nPROFILE: Jason\nxqu0016 | pole:give | stated | personal reason: building the world\nxqu0076 | stated | would move if: resurrection cost\n<<<ANNOTATIONS_END>>>",VALID,{},["Jason","Shel"]);
+assert.equal(ann.invalid,false,JSON.stringify(ann));
+console.log("pasteback-contract ok");

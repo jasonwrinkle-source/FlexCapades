@@ -37713,7 +37713,62 @@ var sxShareCache = null;
     }
 
     function sxMapTalkClearReference() {
-        SX.sxMapTalkReference = null;
+    
+    // Universal paste-back door (owner addition 2026-12-13): one
+    // destination regardless of which prompt generated the receipt.
+    // View-nav button opens a dialog; any receipt pasted there goes
+    // through sxHandleRatingPaste (whole map) to On Deck confirm.
+    // Additive: the pasted text stays in the box, nothing is
+    // recorded before On Deck confirmation, contextual doors remain.
+    function sxOpenUniversalPasteback() {
+        var dlg = document.getElementById("sxUniversalPastebackDialog");
+        if (!dlg) {
+            dlg = document.createElement("dialog");
+            dlg.id = "sxUniversalPastebackDialog";
+            dlg.innerHTML = '<div class="dialog-head"><div><h2>Paste back a receipt</h2></div>' +
+                '<button aria-label="Close paste-back" class="close-btn" type="button">×</button></div>' +
+                '<div class="dialog-body"><p class="dialog-lead">Paste any Flexcapades receipt here — from Scene Setter, Scene Scribe, Scene Sentinel, Interview Me, cartography, or map talk. It lands on On Deck for confirmation; nothing is recorded until you confirm there, and your pasted text stays here untouched.</p>' +
+                '<textarea id="sxUniversalPastebackText" rows="12" style="width:100%" placeholder="Paste the whole reply, receipt blocks included"></textarea>' +
+                '<p id="sxUniversalPastebackStatus" role="status"></p><div id="sxUniversalPastebackGo"></div></div>';
+            document.body.appendChild(dlg);
+            dlg.querySelector(".close-btn").addEventListener("click", function () { dlg.close(); });
+            dlg.querySelector("#sxUniversalPastebackText").addEventListener("input", function () {
+                var text = this.value;
+                var names = [];
+                text.replace(/^PROFILE\s*:\s*(.+)$/gim, function (m, n) { if (names.indexOf(n.trim()) < 0) names.push(n.trim()); return m; });
+                var participants = null;
+                try {
+                    var store = window.FlexcapadesStore;
+                    var all = store && store.getAllProfiles ? store.getAllProfiles() : {};
+                    var matched = names.map(function (n) {
+                        var hit = Object.keys(all).filter(function (id) { return String(store.getProfileName(id) || "").toLowerCase() === n.toLowerCase(); });
+                        return hit.length === 1 ? { id: hit[0], name: store.getProfileName(hit[0]) } : null;
+                    }).filter(Boolean);
+                    if (matched.length > 1) participants = matched;
+                    else if (matched.length === 1 && names.length <= 1) participants = matched;
+                } catch (e) {}
+                sxHandleRatingPaste(text, [], dlg.querySelector("#sxUniversalPastebackGo"),
+                    dlg.querySelector("#sxUniversalPastebackStatus"),
+                    participants ? { participants: participants } : null);
+            });
+        }
+        if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
+    }
+    function sxInstallUniversalPastebackDoor() {
+        var menu = document.getElementById("viewNavMenu");
+        if (!menu || document.getElementById("sxUniversalPastebackItem")) return;
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.id = "sxUniversalPastebackItem"; btn.className = "view-nav-item";
+        btn.innerHTML = '<span class="view-nav-text"><strong>Paste back a receipt</strong><small>Any encounter receipt → On Deck</small></span>';
+        btn.addEventListener("click", function () { menu.hidden = true; sxOpenUniversalPasteback(); });
+        menu.appendChild(btn);
+    }
+    if (typeof document !== "undefined") {
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sxInstallUniversalPastebackDoor);
+        else sxInstallUniversalPastebackDoor();
+    }
+
+    SX.sxMapTalkReference = null;
     }
 
     function sxMapTalkHasContext() {
@@ -38122,6 +38177,51 @@ var sxShareCache = null;
             "- A topic that was never reached, or only sat in the prompt's topic list or the FULL MAP appendix, is NOT mentioned — do not list it. A topic with a predicted-ratings line is not listed here either. If nothing qualifies, write the two delimiter lines with nothing between them."
         ];
     }
+
+    // Canonical pasteback contract (owner maintenance request
+    // 2026-12-13): ONE text, generated here beside the parsers that
+    // are its authoritative schema, prepended to every encounter
+    // prompt that carries the ratings instruction (Setter, Scribe,
+    // Sentinel/Steward, cartography, Interview Me, map talk).
+    // Delimiters and grammar below are exactly what
+    // sxParsePredictedRatings / sxParsePredictedReasons /
+    // sxParsePredictedAnnotations / sxParseMentionedTopics accept.
+    function sxPastebackContractInstruction(opts) {
+        var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
+        var names = people ? people.map(function (p) { return p.name; }) : [];
+        var skinId = "";
+        try { skinId = activeSkinId() || ""; } catch (e) {}
+        return [
+            "PASTEBACK CONTRACT — how discoveries return to Flexcapades (read before the encounter; produce this whenever a participant asks for a pasteback receipt, and at the end):",
+            "- Map identification: the first line inside the ratings block is MAP: " + (skinId || "<skin-id from this prompt>") + " — exactly that skin id. A receipt naming a different map is rejected, never applied to the wrong map.",
+            "- Profile identification: " + (names.length > 1 ? "each participant gets their own PROFILE: <name> section (" + names.join(", ") + ") in every block, so each person can review and import only their own discoveries; lines before the first PROFILE line belong to no one." : "one person here; ratings lines carry no name, reason-weight lines carry the name You, annotation lines carry no name.") + " Never attribute one person's discovery to another.",
+            "- Blocks, each exactly once, delimiters on their own lines: <<<PREDICTED_RATINGS_START>>>...<<<PREDICTED_RATINGS_END>>> (ratings), <<<REASON_WEIGHTS_START>>>...<<<REASON_WEIGHTS_END>>> (existing reason weights), <<<ANNOTATIONS_START>>>...<<<ANNOTATIONS_END>>> (new personal reasons, notes, movement conditions), <<<MENTIONED_START>>>...<<<MENTIONED_END>>> (discussed, no opinion). Nothing else goes inside a block. The blocks coexist with any story guide in the same reply: keep them outside the guide's own structure, after it, so Scene Sentinel parses the guide and the receipt independently.",
+            "- Ratings line: topic-id | assignments | basis: reason. Basis is exactly one of explicit: (the person stated the value or position in their own words), inferred: (your reasonable inference from their testimony — permitted, they need not set numbers by hand), set by hand (they set it on the widget/Hot List), or uncertain: (evidence is thin — say what is missing; an uncertain line is a question for confirmation, not a rating to apply blindly).",
+            "- Assignments, integers -100..100, advocacy and receptivity independent — never infer receptivity merely from advocacy: named poles pole@advocacy=value and/or pole@receptivity=value; line topics only line@advocacy=value and/or line@receptivity=value; single topics this-appeals@advocacy=value and/or this-appeals@receptivity=value (or the named sole pole key); give/receive topics give=value and/or receive=value with no @advocacy/@receptivity. Appetite rides in the grammar: appetite@advocacy=value, appetite@receptivity=value, or appetite@give=value / appetite@receive=value — only where actually set or clearly testified.",
+            "- Omitted means unchanged, never zero: leave out any value, topic, or flank the encounter did not establish; missing values must not become zeroes, and existing profile data is preserved unless your line proposes a supported update. Unchanged ratings need no line. A topic discussed with no opinion goes in MENTIONED, not ratings.",
+            "- Existing reasons: name | R:<topic-id>:<pole-key>#<n> | weight | stated-or-inferred, weight integer -100..100 (+100 holds fully, -100 rejects, 0 leaves cold). Cite only reason ids from this prompt; never invent one, and never attribute a research reason without supporting testimony from that person.",
+            "- New personal reasons (their own words, not in the map's list): an annotation line scoped to the pole it belongs to — topic-id | pole:<pole-key> | stated | personal reason: <their reason> — or topic scope topic-id | stated | personal reason: <their reason> where it belongs to the topic itself. Personal notes use the same forms without the prefix; movement conditions write would move if: <condition> as the annotation text. 255 characters or fewer per annotation.",
+            "- Topics outside the encounter core: any topic in the FULL MAP appendix the discussion actually reached may carry lines in any block, same grammar; topics never reached get no lines.",
+            "- Privacy and Veil: values a participant has veiled or not shared are not yours to disclose to other participants or in a shared receipt — a person's section contains only what they said or confirmed in this encounter; when in doubt, put it only in that person's own section and mark it uncertain:. Everything is provisional until that person confirms it on import (On Deck); nothing you write records itself.",
+            "- Worked example (EXAMPLE ONLY — real ids/values from the encounter replace these):",
+            "<<<PREDICTED_RATINGS_START>>>",
+            "MAP: " + (skinId || "questcapades"),
+            (names.length > 1 ? "PROFILE: " + names[0] : null),
+            "xqu0016 | give=75, receive=90, appetite@give=60, appetite@receive=85 | explicit: wants to run and play high fantasy",
+            "xpo0001 | support@advocacy=50, support@receptivity=65 | inferred: endorsed support, listened openly to critics",
+            "xqu0076 | line@advocacy=-60, line@receptivity=5 | explicit: death should be costly but reversible",
+            "xqu0030 | this-appeals@advocacy=38 | uncertain: liked the idea, no strength given",
+            "<<<PREDICTED_RATINGS_END>>>",
+            "<<<REASON_WEIGHTS_START>>>",
+            (names.length > 1 ? names[0] : "You") + " | R:xqu0016:give#1 | 75 | stated",
+            "<<<REASON_WEIGHTS_END>>>",
+            "<<<ANNOTATIONS_START>>>",
+            "xqu0016 | pole:give | stated | personal reason: building the world is the game for me",
+            "xqu0076 | stated | would move if: resurrection had a real cost",
+            "<<<ANNOTATIONS_END>>>"
+        ].filter(Boolean).join("\n");
+    }
+
     function sxPredictedRatingsInstruction(topicIds, opts) {
         var ids = sxMapTalkLadderRatingOrder(topicIds || []);
         var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
@@ -38129,6 +38229,7 @@ var sxShareCache = null;
         var widgetLine = (opts && opts.widget === false) || typeof sxRatingWidgetInstructionText !== "function" ? "" : sxRatingWidgetInstructionText("ondeck");
         if (!multi) {
             return [
+                (typeof sxPastebackContractInstruction === "function" ? sxPastebackContractInstruction(opts) : ""),
                 "PREDICTED RATINGS — return these with the talk, in one block:",
                 "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. One line per question, in the order below, exactly:",
                 "topic-id | pole@advocacy=value, pole@receptivity=value | reason",
@@ -38159,6 +38260,7 @@ var sxShareCache = null;
         // attributes each prediction to the person who said it.
         var names = people.map(function (p) { return p.name; });
         return [
+            (typeof sxPastebackContractInstruction === "function" ? sxPastebackContractInstruction(opts) : ""),
             "PREDICTED RATINGS — return these with the talk, in one block:",
             "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. There is more than one person in this conversation: " + names.join(", ") + ". Give each person's predictions under their own PROFILE line, in this form:",
             "PROFILE: <name>",
@@ -38634,6 +38736,13 @@ var sxShareCache = null;
             var line = rawLine.trim();
             if (!line) return;
             function reject(msg) { rejections.push({ line: line, error: msg }); }
+            var mm = line.match(/^MAP\s*:\s*(\S+)\s*$/i);
+            if (mm) {
+                var expected = "";
+                try { expected = activeSkinId() || ""; } catch (e) {}
+                if (expected && mm[1].toLowerCase() !== String(expected).toLowerCase()) reject("Receipt names map " + mm[1] + " but this is " + expected + " — not applied to the wrong map.");
+                return;
+            }
             // PROFILE: <name> — starts that person's predictions.
             var pm = line.match(/^PROFILE\s*:\s*(.+)$/i);
             if (pm) {
@@ -38733,7 +38842,8 @@ var sxShareCache = null;
             if (!Object.keys(poles).length && !Object.keys(receptivity).length && !Object.keys(appetites).length) {
                 reject("A predicted rating has no pole values (" + tid + ")."); return;
             }
-            var entry = { topicId: tid, label: info.label || tid, poles: poles, receptivity: receptivity, appetites: appetites, reason: reason, profileName: currentProfile };
+            var basisM = reason.match(/^(explicit|inferred|uncertain)\s*:/i);
+            var entry = { topicId: tid, label: info.label || tid, poles: poles, receptivity: receptivity, appetites: appetites, reason: reason, basis: basisM ? basisM[1].toLowerCase() : (/set by hand/i.test(reason) ? "set-by-hand" : null), profileName: currentProfile };
             // A repeated topic keeps the last line, per person.
             var dupKey = (currentProfile || "") + "\0" + tid;
             if (seen[dupKey] !== undefined) predictions[seen[dupKey]] = entry; else { seen[dupKey] = predictions.length; predictions.push(entry); }
@@ -39534,6 +39644,7 @@ var sxShareCache = null;
     SX.sxMapTalkLadderRatingOrder = sxMapTalkLadderRatingOrder;
     SX.sxMapTalkKnownPositionsBlock = sxMapTalkKnownPositionsBlock;
     SX.sxPredictedRatingsInstruction = sxPredictedRatingsInstruction;
+    if (typeof sxPastebackContractInstruction === "function") SX.sxPastebackContractInstruction = sxPastebackContractInstruction;
     SX.sxRatingWidgetInstructionText = sxRatingWidgetInstructionText;
     SX.sxMapTalkValidTopics = sxMapTalkValidTopics;
     SX.sxParsePredictedRatings = sxParsePredictedRatings;
@@ -39567,6 +39678,7 @@ var sxShareCache = null;
     SX.sxMapTalkClearPendingAnnotation = sxMapTalkClearPendingAnnotation;
     SX.sxMapTalkPendingAdopt = sxMapTalkPendingAdopt;
     SX.sxHandleRatingPaste = sxHandleRatingPaste;
+    if (typeof sxOpenUniversalPasteback === "function") SX.sxOpenUniversalPasteback = sxOpenUniversalPasteback;
     SX.sxGoToHotListOnDeck = sxGoToHotListOnDeck;
 })();
 
