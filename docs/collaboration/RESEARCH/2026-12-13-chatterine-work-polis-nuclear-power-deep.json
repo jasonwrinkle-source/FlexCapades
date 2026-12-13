@@ -1,0 +1,114 @@
+{
+  "control": "f358896",
+  "coverage": [
+    {
+      "id": "xpo0038",
+      "topic": "Nuclear power",
+      "candidates": 8
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xpo0038:keep-and-expand#CWPO-NUC-1",
+      "topicId": "xpo0038",
+      "blockKey": "keep-and-expand",
+      "text": "I favor new nuclear plants because the construction and operating jobs would matter to the places that host them.",
+      "status": "documented",
+      "sources": [
+        "https://www.gov.uk/government/statistics/desnz-public-attitudes-tracker-spring-2026/desnz-public-attitudes-tracker-energy-infrastructure-and-energy-security-spring-2026-uk"
+      ],
+      "researchContext": [
+        "https://www.gov.uk/government/statistics/desnz-public-attitudes-tracker-spring-2026/desnz-public-attitudes-tracker-energy-infrastructure-and-energy-security-spring-2026-uk"
+      ],
+      "note": "UK local-construction supporters selected jobs as a motive. This is evidence of a stated local motive, without a claim about net jobs."
+    },
+    {
+      "id": "R:xpo0038:keep-and-expand#CWPO-NUC-2",
+      "topicId": "xpo0038",
+      "blockKey": "keep-and-expand",
+      "text": "I want more electricity made at home so we depend less on energy imported from other countries.",
+      "status": "documented",
+      "sources": [
+        "https://www.gov.uk/government/statistics/desnz-public-attitudes-tracker-spring-2026/desnz-public-attitudes-tracker-energy-infrastructure-and-energy-security-spring-2026-uk"
+      ],
+      "researchContext": [
+        "https://www.gov.uk/government/statistics/desnz-public-attitudes-tracker-spring-2026/desnz-public-attitudes-tracker-energy-infrastructure-and-energy-security-spring-2026-uk"
+      ],
+      "note": "UK local-construction supporters selected reduced dependence on foreign energy. The candidate expresses their motive, without assuming complete fuel independence."
+    },
+    {
+      "id": "R:xpo0038:keep-and-expand#CWPO-NUC-3",
+      "topicId": "xpo0038",
+      "blockKey": "keep-and-expand",
+      "text": "I favor adding nuclear so the electricity system is less dependent on any one source. A mix matters to me even when each source is reliable on its own.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/10/SR_25.10.16_nuclear_topline.pdf"
+      ],
+      "researchContext": [
+        "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/10/SR_25.10.16_nuclear_topline.pdf"
+      ],
+      "note": "Pew codes diversification and growth in demand together. The diversification rationale is documented, but the topline cannot isolate its frequency."
+    },
+    {
+      "id": "R:xpo0038:keep-the-fleet-build-selectively#CWPO-NUC-4",
+      "topicId": "xpo0038",
+      "blockKey": "keep-the-fleet-build-selectively",
+      "text": "I could accept a new plant where the oversight and staffing give me confidence it will be run safely. I would want that demonstrated for the specific project.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/10/SR_25.10.16_nuclear_topline.pdf"
+      ],
+      "note": "Pew records respondents citing good management and regulation. Translating that into site-by-site conditional expansion is inferred."
+    },
+    {
+      "id": "R:xpo0038:keep-the-fleet-build-selectively#CWPO-NUC-5",
+      "topicId": "xpo0038",
+      "blockKey": "keep-the-fleet-build-selectively",
+      "text": "I want decisions about keeping a plant open to be separate from decisions about building one where it could damage important habitat.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.gov.uk/government/statistics/desnz-public-attitudes-tracker-spring-2026/desnz-public-attitudes-tracker-energy-infrastructure-and-energy-security-spring-2026-uk"
+      ],
+      "note": "The survey records local biodiversity concerns. The combination of continued operation and a conditional siting objection is inferred."
+    },
+    {
+      "id": "R:xpo0038:phase-it-out#CWPO-NUC-6",
+      "topicId": "xpo0038",
+      "blockKey": "phase-it-out",
+      "text": "I would move away from nuclear because I don’t trust the institutions responsible for policing safety to keep it a priority year after year.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/10/SR_25.10.16_nuclear_topline.pdf"
+      ],
+      "note": "Pew codes distrust of management or regulation as a reason for opposing expansion. Translating that distrust into a phaseout preference is inferred."
+    },
+    {
+      "id": "R:xpo0038:phase-it-out#CWPO-NUC-7",
+      "topicId": "xpo0038",
+      "blockKey": "phase-it-out",
+      "text": "I want an energy system that puts less pressure on the land and wildlife around power stations. Those local losses matter to me even during normal operation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.gov.uk/government/statistics/desnz-public-attitudes-tracker-spring-2026/desnz-public-attitudes-tracker-energy-infrastructure-and-energy-security-spring-2026-uk"
+      ],
+      "note": "UK local-construction opponents cite impacts on plant and animal life. A phaseout preference is inferred rather than attributed to the surveyed respondents."
+    },
+    {
+      "id": "R:xpo0038:keep-the-fleet-build-selectively#CWPO-NUC-8",
+      "topicId": "xpo0038",
+      "blockKey": "keep-the-fleet-build-selectively",
+      "text": "I would avoid new projects where the impact on nearby home values could leave the host community paying a cost it never agreed to bear.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.gov.uk/government/statistics/desnz-public-attitudes-tracker-spring-2026/desnz-public-attitudes-tracker-energy-infrastructure-and-energy-security-spring-2026-uk"
+      ],
+      "note": "UK respondents report home values as a reason to oppose a local plant. The selective-build framing and fairness interpretation are inferred."
+    }
+  ]
+}
