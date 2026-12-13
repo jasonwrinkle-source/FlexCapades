@@ -5,14 +5,8 @@
     "sha256": "4602ba4e42256b6fedfffe10e64543cc8b53eee35904316bac64d0af2c9bec85",
     "topics": 54
   },
-  "reviewedTopicCount": 12,
+  "reviewedTopicCount": 18,
   "remainingTopicIds": [
-    "xsa0008",
-    "xsa0009",
-    "xsa0010",
-    "xsa0011",
-    "xsa0039",
-    "xsa0054",
     "xsa0012",
     "xsa0013",
     "xsa0014",
@@ -218,6 +212,84 @@
         "claude": 4,
         "copilot": 4
       }
+    },
+    {
+      "id": "xsa0008",
+      "topic": "Paying for a model",
+      "decision": "add",
+      "note": "Includes 2 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "pay": 4,
+        "stay-free": 4
+      },
+      "category": "Paying and access",
+      "candidates": 2
+    },
+    {
+      "id": "xsa0009",
+      "topic": "The right price",
+      "decision": "add",
+      "note": "Includes 2 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "free-only": 4,
+        "twenty": 4,
+        "hundred": 4,
+        "per-use": 4
+      },
+      "category": "Paying and access",
+      "candidates": 2
+    },
+    {
+      "id": "xsa0010",
+      "topic": "Free-tier limits",
+      "decision": "add",
+      "note": "Includes 2 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "generous": 4,
+        "tight": 4,
+        "unlimited": 4
+      },
+      "category": "Paying and access",
+      "candidates": 2
+    },
+    {
+      "id": "xsa0011",
+      "topic": "Stacking subscriptions",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "one": 4,
+        "several": 5,
+        "per-use": 4
+      },
+      "category": "Paying and access",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0039",
+      "topic": "The top tier",
+      "decision": "add",
+      "note": "Includes 2 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "worth-it": 4,
+        "never": 4,
+        "work-only": 4
+      },
+      "category": "Paying and access",
+      "candidates": 2
+    },
+    {
+      "id": "xsa0054",
+      "topic": "The cost of running at scale",
+      "decision": "add",
+      "note": "Includes 2 new hypotheses and 1 earlier candidates.",
+      "baselineBlocks": {
+        "cheapest": 4,
+        "best": 4,
+        "own": 4
+      },
+      "category": "Paying and access",
+      "candidates": 3
     }
   ],
   "additions": [
@@ -652,6 +724,174 @@
         "https://support.microsoft.com/en-us/excel/copilot/import-data-from-the-web-and-internal-sources-with-copilot-in-excel"
       ],
       "note": "Microsoft documents importing outside and internal source data to Excel through Copilot. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0008:stay-free#CWSD1",
+      "topicId": "xsa0008",
+      "blockKey": "stay-free",
+      "text": "My real expense is running scripts. Paying for chat would leave that bill untouched.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0008:pay#CWSD2",
+      "topicId": "xsa0008",
+      "blockKey": "pay",
+      "text": "I would pay if the same allowance followed me from chat into my coding tools. I dislike managing a second balance.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0009:per-use#CWSD1",
+      "topicId": "xsa0009",
+      "blockKey": "per-use",
+      "text": "If I reuse the same long brief all week, I want the price to reflect how much of it the service can reuse.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/pricing?pricing=batch"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0009:twenty#CWSD2",
+      "topicId": "xsa0009",
+      "blockKey": "twenty",
+      "text": "Twenty dollars seems fair if it covers the tools I already use across apps. I would resent paying that much for each interface separately.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0010:tight#CWSD1",
+      "topicId": "xsa0010",
+      "blockKey": "tight",
+      "text": "A generous text allowance means little to me if I run out of uploads before I finish comparing two documents.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0010:generous#CWSD2",
+      "topicId": "xsa0010",
+      "blockKey": "generous",
+      "text": "I think separate allowances are fair if someone generating images all day can still ask an ordinary text question afterward.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0011:one#CWSD1",
+      "topicId": "xsa0011",
+      "blockKey": "one",
+      "text": "I can use one allowance across several tools, so the number of apps on my desktop no longer determines how many plans I buy.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0011:several#CWSD2",
+      "topicId": "xsa0011",
+      "blockKey": "several",
+      "text": "I pay for a backup so a busy afternoon at one provider cannot shut down a live workshop.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0011:per-use#CWSD3",
+      "topicId": "xsa0011",
+      "blockKey": "per-use",
+      "text": "I need to assign costs to individual client jobs. Splitting a flat monthly bill among them would be guesswork.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/pricing?pricing=batch"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0039:never#CWSD1",
+      "topicId": "xsa0039",
+      "blockKey": "never",
+      "text": "If I have a choice between two high usage plans, I want to see what the last hundred dollars buys over the first hundred.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0039:worth-it#CWSD2",
+      "topicId": "xsa0039",
+      "blockKey": "worth-it",
+      "text": "I would buy a month for a single intensive project if it lets me finish before my collaborators scatter. I would cancel afterward.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0054:cheapest#CWSA8",
+      "topicId": "xsa0054",
+      "blockKey": "cheapest",
+      "text": "When thousands of jobs can wait until later, I would rather pay for discounted batch processing than pay interactive rates for them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/batch"
+      ],
+      "note": "Batch API documentation describes a lower-cost asynchronous profile. The bulk-work preference is inferred and extends beyond choosing a cheaper model."
+    },
+    {
+      "id": "R:xsa0054:cheapest#CWSD1",
+      "topicId": "xsa0054",
+      "blockKey": "cheapest",
+      "text": "I compare prices by replaying our traffic. Repeated instructions can change which supplier is cheapest once cached reads count.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/pricing?pricing=batch"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0054:best#CWSD2",
+      "topicId": "xsa0054",
+      "blockKey": "best",
+      "text": "I can afford the stronger model if I reorganize requests around a reusable prefix. I would spend the savings on better answers.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/pricing?pricing=batch"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
     }
   ]
 }
