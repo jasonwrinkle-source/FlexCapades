@@ -127,7 +127,7 @@ test("state handoff: phases, rated/unrated, next unrated start, settled confirm-
     assert.ok(prompt.includes("1. [t-mid] Mid Topic (settled)"));
     assert.ok(prompt.includes("2. [t-high] High Topic (rated)"));
     assert.ok(prompt.includes("3. [t-low] Low Topic (unrated)"));
-    assert.ok(prompt.includes("Begin at question 3, Low Topic"));
+    assert.ok(prompt.includes("Current position could not be determined"));
     assert.ok(!prompt.includes("Begin with question 1"));
     assert.ok(prompt.includes("confirm-only"));
     assert.ok(prompt.indexOf("WHERE WE STAND") < prompt.indexOf("TOUR ORDER") || prompt.includes("WHERE WE STAND"));
@@ -142,7 +142,35 @@ test("all rated: tour complete, no restart at question 1", () => {
     assert.ok(!prompt.includes("Begin with question 1"));
 });
 
-test("no profile loaded: state unknown, ask where they stand", () => {
+test("no profile, no position: ask what they are looking at, never invent", () => {
     const prompt = loadInterviewMe(fixtureSx()).sxInterviewMePromptText();
-    assert.ok(prompt.includes("No profile is loaded, so rated state is unknown"));
+    assert.ok(prompt.includes("Current position could not be determined"));
+    assert.ok(prompt.includes("ask me what topic I am looking at"));
+    assert.ok(!prompt.includes("Begin with question 1"));
+    assert.ok(!/rated state is unknown: ask me where I stand/.test(prompt));
+});
+
+test("current position pickup: Political Intrigue xqu0053 row 36 Phase 3 is first", () => {
+    const catalog = [];
+    for (let i = 1; i <= 35; i++) catalog.push({ id: "xqu" + String(i).padStart(4, "0"), name: "Topic " + i, question: "Q" + i + "?", poles: [] });
+    catalog.push({ id: "xqu0053", name: "Political Intrigue", question: "Scheme?", poles: [] });
+    const sx = fixtureSx();
+    sx.SX_SKIN_TOPICS = catalog;
+    sx.SX_GUIDED_LADDER = () => ({ phases: [
+        { index: 1, title: "First archetype projection", ids: catalog.slice(0, 10).map(t => t.id) },
+        { index: 2, title: "Accurate projection & core map", ids: catalog.slice(10, 24).map(t => t.id) },
+        { index: 3, title: "Deeper resolution", ids: catalog.slice(24).map(t => t.id) }
+    ], totalTopics: 36 });
+    sx.sxCartographyUserProfiles = () => [{ id: "jason", name: "Jason" }];
+    const ratings = {};
+    catalog.slice(0, 31).forEach(t => { ratings[t.id] = { give: 50 }; });
+    sx.State = { getRatings: () => ratings, getNotes: () => ({}) };
+    const prompt = loadInterviewMe(sx).sxInterviewMePromptText({ id: "xqu0053", how: "at the centre/top of the Hot List viewport" });
+    assert.ok(prompt.includes("Current position: I am looking at Political Intrigue [xqu0053], row 36, Phase 3 · Deeper resolution — not yet rated"));
+    assert.ok(prompt.includes("Begin at the current topic: question 36, Political Intrigue [xqu0053] (Phase 3 · Deeper resolution)"));
+    assert.ok(prompt.includes("Earlier topics already rated (do not re-ask these): 1. Topic 1"));
+    assert.ok(prompt.includes("31. Topic 31"));
+    assert.ok(!prompt.includes("Begin with question 1"));
+    assert.ok(!prompt.includes("ask me where I stand"));
+    assert.ok(prompt.includes("skipping topics already rated unless I ask to revisit one"));
 });

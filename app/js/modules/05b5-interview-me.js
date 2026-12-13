@@ -28,6 +28,17 @@
 // values themselves are not injected, only rated/unrated state,
 // Veil-filtered like the settled rule.
 //
+// Current-position pickup (owner order 2026-12-13): the prompt
+// states the topic the person is looking at in the Hot List —
+// focused/expanded row, else last touched row, else the row at
+// the centre/top of the viewport — with exact name, topic id,
+// row number, phase, and rated state, plus earlier rated topics.
+// The interviewer starts at that current topic and continues in
+// Hot List order skipping rated topics. Only when position truly
+// cannot be determined does the prompt say so and have the
+// interviewer ask what the person is looking at — never invent
+// a position, never begin at question 1 by default.
+//
 // This module is core (data-bootstrap.js) so the Hot List button
 // and dialog work from any view, like conversational cartography.
 
@@ -177,11 +188,83 @@
         };
     }
 
+    // ---- Current Hot List position --------------------------------
+    // Last row the person touched (rating, mark, note, focus),
+    // tracked from document events so Interview Me can pick up
+    // where they are looking even after focus moves to the button.
+    var __sxInterviewLastTouchedId = null;
+    // Viewport position snapshot, updated when scrolling settles.
+    // Clicking Interview Me can itself scroll the list (focus /
+    // scroll-into-view); the settled snapshot preserves where the
+    // person was actually looking before that click.
+    var __sxInterviewViewportId = null;
+    var __sxInterviewScrollTimer = null;
+    function sxInterviewMeRowIdOf(el) {
+        try {
+            var row = el && el.closest ? el.closest(".outline-row[data-outline-id]") : null;
+            return row ? row.getAttribute("data-outline-id") : null;
+        } catch (e) { return null; }
+    }
+    function sxInterviewMeTrackTouch(ev) {
+        var id = sxInterviewMeRowIdOf(ev && ev.target);
+        if (id) __sxInterviewLastTouchedId = id;
+    }
+    // Detect current position: focused row, expanded row, last
+    // touched row, then row at viewport centre (nearest visible
+    // row to centre, preferring one containing centre, else the
+    // first row below the top of the viewport). Returns
+    // {id, how} or null when truly undeterminable.
+    function sxInterviewMeViewportRowId() {
+        try {
+            var rows = Array.prototype.slice.call(
+                document.querySelectorAll(".outline-row[data-outline-id]"));
+            var vh = (typeof window !== "undefined" && window.innerHeight) || 0;
+            if (!rows.length || !vh) return null;
+            var centre = vh / 2, best = null, bestDist = Infinity, firstBelowTop = null;
+            rows.forEach(function (row) {
+                var r = row.getBoundingClientRect();
+                if (!r || r.height === 0 || r.bottom < 0 || r.top > vh) return;
+                if (r.top <= centre && r.bottom >= centre) { best = row; bestDist = -1; return; }
+                var dist = Math.abs((r.top + r.bottom) / 2 - centre);
+                if (bestDist !== -1 && dist < bestDist) { bestDist = dist; best = row; }
+                if (!firstBelowTop && r.bottom > 0) firstBelowTop = row;
+            });
+            var pick = best || firstBelowTop;
+            return pick ? pick.getAttribute("data-outline-id") : null;
+        } catch (e) { return null; }
+    }
+    function sxInterviewMeSnapshotViewport() {
+        var id = sxInterviewMeViewportRowId();
+        if (id) __sxInterviewViewportId = id;
+    }
+    function sxInterviewMeCurrentPositionId() {
+        try {
+            if (typeof document === "undefined") return null;
+            var focused = sxInterviewMeRowIdOf(document.activeElement);
+            if (focused) return { id: focused, how: "focused in the Hot List" };
+            var expanded = document.querySelector(
+                '.outline-topic-label[data-outline-expandable="true"][aria-expanded="true"]');
+            var expandedId = sxInterviewMeRowIdOf(expanded);
+            if (expandedId) return { id: expandedId, how: "expanded in the Hot List" };
+            if (__sxInterviewLastTouchedId &&
+                document.querySelector('.outline-row[data-outline-id="' + __sxInterviewLastTouchedId + '"]')) {
+                return { id: __sxInterviewLastTouchedId, how: "last touched in the Hot List" };
+            }
+            if (__sxInterviewViewportId &&
+                document.querySelector('.outline-row[data-outline-id="' + __sxInterviewViewportId + '"]')) {
+                return { id: __sxInterviewViewportId, how: "at the centre/top of the Hot List viewport" };
+            }
+            var viewportId = sxInterviewMeViewportRowId();
+            if (viewportId) return { id: viewportId, how: "at the centre/top of the Hot List viewport" };
+            return null;
+        } catch (e) { return null; }
+    }
+
     // The Interview Me prompt: instructions, the ordered question
     // list, then the full map appendix. Returns "" when the skin
     // catalog is unavailable, so the dialog can say so plainly
     // instead of offering a broken prompt.
-    function sxInterviewMePromptText() {
+    function sxInterviewMePromptText(positionOverride) {
         try {
             var order = sxInterviewMeTourOrder();
             if (!order.length) return "";
@@ -212,18 +295,58 @@
             var states = participants.map(function (person) {
                 return sxInterviewMePersonState(person, order);
             });
-            // Start point: earliest topic unrated for at least one
-            // loaded person; question 1 only when nothing is rated
-            // (or no profile is loaded and state is unknown).
-            var start = null;
+            // Current position: where the person is looking in the
+            // Hot List right now. Start there — never question 1 by
+            // default, never ask where they stand when position is
+            // known, never guess when it is not.
+            var position = null;
+            var posId = null, posHow = null;
+            if (positionOverride && typeof positionOverride === "object") {
+                posId = positionOverride.id || null; posHow = positionOverride.how || "current Hot List position";
+            } else if (typeof positionOverride === "string") {
+                posId = positionOverride; posHow = "current Hot List position";
+            } else {
+                var detected = sxInterviewMeCurrentPositionId();
+                if (detected) { posId = detected.id; posHow = detected.how; }
+            }
             order.forEach(function (t, i) {
-                if (start) return;
-                var who = states.filter(function (st) { return !st.rated[t.id]; });
-                if (states.length && who.length) start = { topic: t, number: i + 1, who: who };
+                if (posId && t.id === posId) position = { topic: t, number: i + 1, how: posHow };
             });
+            var start = position;
             lines.push("", "WHERE WE STAND — READ THIS BEFORE ASKING ANYTHING");
+            if (position) {
+                var posRated = states.length
+                    ? states.map(function (st) {
+                        return (states.length > 1 ? st.person.name + ": " : "") +
+                            (st.settled[position.topic.id] ? "already rated (settled)"
+                                : st.rated[position.topic.id] ? "already rated" : "not yet rated");
+                    }).join("; ")
+                    : "rated state unavailable (no profile loaded)";
+                lines.push("Current position: I am looking at " + position.topic.name +
+                    " [" + position.topic.id + "], row " + position.number +
+                    ", " + (position.topic.phase || "Full map") +
+                    " — " + posRated + " (detected: " + position.how + "). " +
+                    "Start at this current topic. Do not ask where I stand, do not begin at question 1" +
+                    (position.number === 1 ? " — this is question 1" : "") +
+                    ", and do not guess a different position from memory. Continue from here in Hot List order, skipping topics already rated unless I ask to revisit one.");
+                // Earlier rated topics, explicitly, so they are not re-asked.
+                states.forEach(function (st) {
+                    var earlier = [];
+                    order.forEach(function (t, i) {
+                        if (i + 1 < position.number && st.rated[t.id]) {
+                            earlier.push((i + 1) + ". " + t.name + " [" + t.id + "]");
+                        }
+                    });
+                    lines.push("Earlier topics already rated" +
+                        (states.length > 1 ? " for " + st.person.name : "") +
+                        " (do not re-ask these): " +
+                        (earlier.length ? earlier.join("; ") : "none") + ".");
+                });
+            } else {
+                lines.push("Current position could not be determined from the Hot List. Do not invent a position and do not begin at question 1 by default: ask me what topic I am looking at, and start there once I tell you.");
+            }
             if (!states.length) {
-                lines.push("No profile is loaded, so rated state is unknown: ask me where I stand in the Hot List (which phase, how far) before assuming we start at question 1, and follow my answer.");
+                if (position) lines.push("Earlier topics already rated: unavailable (no profile loaded) — do not re-ask any topic I tell you I have already rated. The current position above still stands — start there.");
             } else {
                 states.forEach(function (st) {
                     var phaseBits = st.phases.map(function (ph) {
@@ -253,15 +376,18 @@
                     (marks.length ? " (" + marks.join("; ") + ")" : "") +
                     (t.question ? " — " + t.question : ""));
             });
-            if (states.length && !start) {
-                lines.push("", "Every topic is already rated. Do not restart at question 1 as if nothing were done: say the tour is complete, and offer to revisit any settled topic confirm-only, or stop here.");
-            } else if (start && start.number > 1) {
-                lines.push("", "Begin at question " + start.number + ", " + start.topic.name +
-                    " (" + (start.topic.phase || "Full map") + ") — the next unrated topic" +
-                    (states.length > 1 ? " (unrated for " + start.who.map(function (st) { return st.person.name; }).join(", ") + ")" : "") +
-                    ". Earlier questions are already rated; do not begin at question 1. Ask it, list its poles, name the topic exactly as the Hot List names it so I can find it in my Hot List tab, and wait for me. From there follow the tour order through the unrated topics.");
+            if (position) {
+                var curRatedAll = states.length && states.every(function (st) { return st.rated[position.topic.id]; });
+                lines.push("", "Begin at the current topic: question " + position.number + ", " +
+                    position.topic.name + " [" + position.topic.id + "] (" +
+                    (position.topic.phase || "Full map") + "). " +
+                    (curRatedAll
+                        ? "It is already rated, so this first step is confirm-only unless I ask to revisit it in full; then continue in Hot List order through the unrated topics, skipping rated ones."
+                        : "Ask it, list its poles, name the topic exactly as the Hot List names it so I can find it in my Hot List tab, and wait for me. From there continue in Hot List order, skipping topics already rated unless I ask to revisit one."));
+            } else if (states.length && states.every(function (st) { return !st.nextUnrated; })) {
+                lines.push("", "Every topic is already rated and current position could not be determined. Do not restart at question 1 as if nothing were done: ask me what I am looking at, and offer to revisit that topic confirm-only, or stop here.");
             } else {
-                lines.push("", "Begin with question 1. Ask it, list its poles, name the topic exactly as the Hot List names it so I can find it in my Hot List tab, and wait for me.");
+                lines.push("", "Current position could not be determined, so there is no begin instruction yet: ask me what topic I am looking at in the Hot List, then begin at that topic and continue in Hot List order, skipping rated topics unless I ask to revisit one. Never begin at question 1 by default.");
             }
             var instrOpts = participants.length > 1 ? { participants: participants } : null;
             if (typeof window.SX.sxPredictedRatingsInstruction === "function") {
@@ -316,8 +442,17 @@
         if (__sxInterviewMeWired) return;
         if (typeof document === "undefined") return;
         __sxInterviewMeWired = true;
+        ["pointerdown", "input", "change", "focusin"].forEach(function (type) {
+            document.addEventListener(type, sxInterviewMeTrackTouch, true);
+        });
+        document.addEventListener("scroll", function () {
+            if (__sxInterviewScrollTimer) clearTimeout(__sxInterviewScrollTimer);
+            __sxInterviewScrollTimer = setTimeout(sxInterviewMeSnapshotViewport, 250);
+        }, true);
         var btn = byId("interviewMeButton");
-        if (btn) btn.addEventListener("click", sxInterviewMeOpen);
+        if (btn) {
+            btn.addEventListener("click", sxInterviewMeOpen);
+        }
         var copyBtn = byId("interviewMeCopy");
         if (copyBtn) copyBtn.addEventListener("click", sxInterviewMeCopy);
         var pasteEl = byId("interviewMePaste");
@@ -347,5 +482,6 @@
     SX.sxInterviewMePromptText = sxInterviewMePromptText;
     SX.sxInterviewMeTourOrder = sxInterviewMeTourOrder;
     SX.sxInterviewMeOpen = sxInterviewMeOpen;
+    SX.sxInterviewMeCurrentPositionId = sxInterviewMeCurrentPositionId;
     SX.sxInterviewMeWire = sxInterviewMeWire;
 })();
