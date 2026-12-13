@@ -53,8 +53,20 @@ assert.deepEqual(h(valid.xpo0001.poles).sort(), ["oppose", "support"],
 assert.deepEqual(h(valid.xpo0002.poles).sort(), ["oppose", "support"],
     "unrated topic: poles from the widget config");
 assert.deepEqual(h(SX.sxMapTalkValidTopics(["xqu0076"]).xqu0076), {
-    label: "Character Mortality", poles: ["line"], widget: "trilinear-line"
+    label: "Character Mortality", poles: ["line"], widget: "trilinear-line", single: false
 }, "trilinear topic: line is the only valid assignment key, named spectrum poles are not");
+// Single topic (2026-12-12): the catalog shape is authoritative —
+// one pole, self, never the give/receive fallback a bare widget
+// config supplies.
+ctx.sxAllTopicIds = () => ["xpo0001", "xpo0002", "xqu0076", "xqu0060"];
+ctx.sxNodeRegistry.xqu0060 = { label: "Miniatures & terrain", branch: "Table" };
+ctx.window.SX.SX_SKIN_TOPICS = [{ id: "xqu0060", name: "Miniatures & terrain", type: "single", widget: "", poles: [] }];
+const origWidgetConfig = ctx.sxWidgetConfig;
+ctx.sxWidgetConfig = (tid) => tid === "xqu0060" ? { widget: "xy-switchbox", keys: ["give", "receive"] } : origWidgetConfig(tid);
+assert.deepEqual(h(SX.sxMapTalkValidTopics(["xqu0060"]).xqu0060), {
+    label: "Miniatures & terrain", poles: ["self"], widget: "monopole-slider", single: true
+}, "single topic: self is the only valid pole, no give/receive fallback");
+delete ctx.window.SX.SX_SKIN_TOPICS;
 
 // 2. One named person: the one-person block files under that
 // profile, not the "You" pending key, and the status names them.

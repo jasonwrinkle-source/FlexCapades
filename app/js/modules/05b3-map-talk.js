@@ -127,6 +127,8 @@
                 var q = clean(t.question);
                 var lineMark = t.widget === "trilinear-line"
                     ? " (line topic — one spectrum position; predict with line@advocacy=value and/or line@receptivity=value, never the named spectrum poles below)"
+                    : (t.type === "single" || t.widget === "monopole-slider")
+                    ? " (single topic — one pole, \"" + ((t.poles && t.poles[0] && t.poles[0].key) || "self") + "\", labelled \"this appeals\" at the end of its line; predict with " + ((t.poles && t.poles[0] && t.poles[0].key) || "self") + "@advocacy=value and/or " + ((t.poles && t.poles[0] && t.poles[0].key) || "self") + "@receptivity=value — leaning toward the pole means this appeals more; never give/receive on a single topic)"
                     : "";
                 lines.push("- " + t.name + " [" + t.id + "]" + lineMark + (q ? ": " + q : ""));
                 var res = (research && research[t.id]) || {};
@@ -137,7 +139,7 @@
                     poleRows.push({ key: "give", label: t.giveLabel || "give" });
                     poleRows.push({ key: "receive", label: t.receiveLabel || "receive" });
                 } else if (res.self) {
-                    poleRows.push({ key: "self", label: "why this appeals" });
+                    poleRows.push({ key: "self", label: "this appeals" });
                 }
                 // Any research pole the catalog did not name still
                 // carries reasons the discussion may need.
@@ -205,7 +207,8 @@
             "LIVE RATING WIDGET — surface one widget per loaded profile person for the topic under discussion, and collect each person's rating before moving on:",
             "- When the discussion takes up a topic, surface that topic's rating widget before leaving the topic — one widget for EACH loaded profile person, each labeled with that person's name so the widgets are distinguishable, served from the widget library by reference: render a frame (iframe or your surface's artifact equivalent) pointing at https://capades.io/widgets/all.html?adv=<advocacy leaning>&rec=<receptivity leaning>&advApp=<advocacy appetite>&recApp=<receptivity appetite>#" + skin + "/<topic-id> — for example <iframe src=\"https://capades.io/widgets/all.html?adv=-60&rec=5&advApp=-60&recApp=5#" + skin + "/xqu0076\" style=\"width:100%;height:760px;border:0\" title=\"Rating widget\"></iframe>. You supply only the topic identity and the seeded values; the form fills itself — poles, question and hovertips populate from the map data, so never transcribe them. Seed each person's widget with THAT person's existing rating on that topic where one is recorded; where none is recorded for them, seed the position you infer for them, or 0 where you infer none. With no profile loaded, surface a single widget seeded from your inferred position, or 0. Archetype and sample voices are not profile people: surface no widget for them and collect no widget rating for them.",
             "- If you infer or revise a position for a person during the discussion, re-surface THAT person's widget updated live with the inferred values BEFORE the conversation moves to the next topic, and ask that person to confirm or adjust it on their widget. Each person confirms or adjusts only their own widget. Their confirmation — or the values they set by hand — is the rating you collect for them on that topic; do not move on with an unconfirmed inference where the person is present to confirm it.",
-            "- Collect every person's widget-confirmed rating and submit it at the end in the paste-back receipt block, in the same grammar as predicted ratings, attributed to that person — under their own PROFILE line where the receipt carries one section per person. Mark widget-confirmed lines in the reason field as confirmed on widget by hand, so they are distinct from pure inference; a value a person adjusted on their widget replaces your inference for that person on that topic.",
+            "- Collect every person's widget-confirmed rating and submit it at the end in the paste-back receipt block, in the same grammar as predicted ratings, attributed to that person — under their own PROFILE line where the receipt carries one section per person. Mark widget-confirmed lines in the reason field as confirmed on widget by hand, so they are distinct from pure inference; a value a person adjusted on their widget replaces your inference for that person on that topic. The widget's appetites ride in the grammar itself, never in the reason text: appetite@advocacy=value and appetite@receptivity=value beside the leaning assignments (appetite@give=value and appetite@receive=value on a give/receive topic). On a single topic the one pole is self — self@advocacy=value and self@receptivity=value, the pole labelled \"this appeals\" — never give/receive.",
+            "- Confirmation picks up immediately: have the next topic and question pre-queued before you surface each widget, and the moment the person confirms, proceed straight to that next topic or question in the same breath — no dead air, no re-asking what they just confirmed, no recap standing between the confirmation and the next question.",
             "- If this chat surface cannot render frames, do not block the conversation on rendering: state each person's values in text under their name, ask each person to confirm or correct their own, and collect the confirmed values the same way."
         ].join("\n");
     }
@@ -652,10 +655,12 @@
                 "<<<PREDICTED_RATINGS_START>>>",
                 "xtr0000 | pole-a@advocacy=50, pole-b@advocacy=-20, pole-a@receptivity=65 | short reason grounded in what the person said",
                 "xtr9999 | pole-a@advocacy=80 | short reason grounded in what the person said",
-                "xtr1111 | line@advocacy=-60, line@receptivity=5 | short reason grounded in what the person said",
+                "xtr1111 | line@advocacy=-60, line@receptivity=5, appetite@advocacy=-60, appetite@receptivity=5 | short reason grounded in what the person said",
+                "xtr2222 | self@advocacy=38, self@receptivity=77, appetite@advocacy=42, appetite@receptivity=8 | confirmed on widget by hand",
+                "xtr3333 | give=75, receive=90, appetite@give=-19, appetite@receive=9 | confirmed on widget by hand",
                 "<<<PREDICTED_RATINGS_END>>>",
                 "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
-                "- pole is an assignment key for that topic's shape. On a named-pole topic, use each pole key exactly as shown in the appendix and recorded voices: pole@advocacy=value is your prediction of this person's advocacy rating on that pole after the indaba, and pole@receptivity=value is your prediction of their receptivity rating on that pole. On a topic the appendix marks as a line topic, the named rows are spectrum positions and reasons, not assignment keys: write only line@advocacy=value and/or line@receptivity=value for the one spectrum position on each flank, never a named spectrum pole. Every value is an integer from -100 to 100. A line may carry advocacy values, receptivity values, or both — receptivity is the flank a prediction can most legitimately write after listening, so forecast it numerically wherever the discussion bears on openness, even when advocacy stays put. On an activity map whose poles are give and receive, write give=value and receive=value; do not add @advocacy or @receptivity there.",
+                "- pole is an assignment key for that topic's shape. On a named-pole topic, use each pole key exactly as shown in the appendix and recorded voices: pole@advocacy=value is your prediction of this person's advocacy rating on that pole after the indaba, and pole@receptivity=value is your prediction of their receptivity rating on that pole. On a topic the appendix marks as a line topic, the named rows are spectrum positions and reasons, not assignment keys: write only line@advocacy=value and/or line@receptivity=value for the one spectrum position on each flank, never a named spectrum pole. Every value is an integer from -100 to 100. A line may carry advocacy values, receptivity values, or both — receptivity is the flank a prediction can most legitimately write after listening, so forecast it numerically wherever the discussion bears on openness, even when advocacy stays put. On an activity map whose poles are give and receive, write give=value and receive=value; do not add @advocacy or @receptivity there. On a single topic there is one pole only, named in the appendix (self where the appendix shows self, the pole labelled \"this appeals\"): write self@advocacy=value and/or self@receptivity=value — leaning toward the pole means this appeals more — and never give/receive on a single topic; where the appendix names that one pole differently, use its exact key in the same form, pole@advocacy=value.\n- appetite is each flank's intensity, carried in the grammar itself, never in the reason text: appetite@advocacy=value beside the advocacy assignments and appetite@receptivity=value beside the receptivity assignments, each an integer from -100 to 100; on a give/receive topic write appetite@give=value and appetite@receive=value. Write an appetite only where the widget or the discussion actually set one — an omitted appetite is derived, an invented one is a false rating.",
                 "- reason is one short line naming the basis of the forecast: what this person said (quote or paraphrase it), whether they explicitly endorsed the position, and any predicted appreciation or uncertainty.",
                 ...sxPredictionPrincipleLines(),
                 "- A question this person has a firm position on (settled — visible in WHAT THIS PERSON HAS ALREADY SAID) is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless they explicitly endorse a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
@@ -682,11 +687,12 @@
             "xtr0000 | pole-a@advocacy=50, pole-b@advocacy=-20, pole-a@receptivity=65 | short reason grounded in what " + names[0] + " said",
             "PROFILE: " + names[1],
             "xtr9999 | pole-a@advocacy=80 | short reason grounded in what " + names[1] + " said",
-            "xtr1111 | line@advocacy=-60, line@receptivity=5 | short reason grounded in what " + names[1] + " said",
+            "xtr1111 | line@advocacy=-60, line@receptivity=5, appetite@advocacy=-60, appetite@receptivity=5 | short reason grounded in what " + names[1] + " said",
+            "xtr2222 | self@advocacy=38, self@receptivity=77, appetite@advocacy=42, appetite@receptivity=8 | confirmed on widget by hand",
             "<<<PREDICTED_RATINGS_END>>>",
             "- PROFILE: <name> starts that person's predictions. Use the exact names above (" + names.join(", ") + "). Every person gets their own PROFILE section. Lines before the first PROFILE line belong to no one — do not write any.",
             "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
-            "- pole is an assignment key for that topic's shape. On a named-pole topic, use each pole key exactly as shown in the appendix and recorded voices: pole@advocacy=value is your prediction of that person's advocacy rating on that pole after the indaba, and pole@receptivity=value is your prediction of their receptivity rating on that pole. On a topic the appendix marks as a line topic, the named rows are spectrum positions and reasons, not assignment keys: write only line@advocacy=value and/or line@receptivity=value for the one spectrum position on each flank, never a named spectrum pole. Every value is an integer from -100 to 100. A line may carry advocacy values, receptivity values, or both — receptivity is the flank a prediction can most legitimately write after listening, so forecast it numerically wherever the discussion bears on openness, even when advocacy stays put. On an activity map whose poles are give and receive, write give=value and receive=value; do not add @advocacy or @receptivity there.",
+            "- pole is an assignment key for that topic's shape. On a named-pole topic, use each pole key exactly as shown in the appendix and recorded voices: pole@advocacy=value is your prediction of that person's advocacy rating on that pole after the indaba, and pole@receptivity=value is your prediction of their receptivity rating on that pole. On a topic the appendix marks as a line topic, the named rows are spectrum positions and reasons, not assignment keys: write only line@advocacy=value and/or line@receptivity=value for the one spectrum position on each flank, never a named spectrum pole. Every value is an integer from -100 to 100. A line may carry advocacy values, receptivity values, or both — receptivity is the flank a prediction can most legitimately write after listening, so forecast it numerically wherever the discussion bears on openness, even when advocacy stays put. On an activity map whose poles are give and receive, write give=value and receive=value; do not add @advocacy or @receptivity there. On a single topic there is one pole only, named in the appendix (self where the appendix shows self, the pole labelled \"this appeals\"): write self@advocacy=value and/or self@receptivity=value — leaning toward the pole means this appeals more — and never give/receive on a single topic; where the appendix names that one pole differently, use its exact key in the same form, pole@advocacy=value.\n- appetite is each flank's intensity, carried in the grammar itself, never in the reason text: appetite@advocacy=value beside the advocacy assignments and appetite@receptivity=value beside the receptivity assignments, each an integer from -100 to 100; on a give/receive topic write appetite@give=value and appetite@receive=value. Write an appetite only where the widget or the discussion actually set one — an omitted appetite is derived, an invented one is a false rating.",
             "- reason is one short line naming the basis of the forecast: what the person named in the PROFILE line said (quote or paraphrase them), whether they explicitly endorsed the position, and any predicted appreciation or uncertainty. Attribute every reason to the person who said it — never to the other person.",
             ...sxPredictionPrincipleLines(),
             "- A question a person has a firm position on is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless that person explicitly endorses a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
@@ -1027,8 +1033,22 @@
             try { if (typeof sxWidgetConfig === "function") cfg = sxWidgetConfig(tid); } catch (e) {}
             var widget = (cfg && cfg.widget) || (entry && entry.widget) || "";
             var poleSet = {};
+            // Single topics (2026-12-12): one pole only — "self"
+            // where the catalog names no pole (Quest/Dance/Sex
+            // singles, research pole self, labelled "this
+            // appeals"), else that one named pole. The shape is
+            // authoritative: the give/receive fallback a bare
+            // widget config supplies for these topics is wrong
+            // and must never reach the grammar or the parser.
+            var isSingle = widget !== "trilinear-line" &&
+                (widget === "monopole-slider" || (!!entry && (entry.type === "single" || entry.widget === "monopole-slider")));
             if (widget === "trilinear-line") {
                 poleSet.line = true;
+            } else if (isSingle) {
+                widget = "monopole-slider";
+                var soleKey = (entry && entry.poles && entry.poles[0] && entry.poles[0].key) ||
+                    (cfg && cfg.poleKeys && cfg.poleKeys[0]) || "self";
+                poleSet[soleKey] = true;
             } else {
                 var collectFrom = function (pid) {
                     try {
@@ -1040,7 +1060,9 @@
                             return;
                         }
                         if (widget === "trilinear-line") return;
-                        var keys = (stance && stance.shape && stance.shape.poleKeys) || (stance && stance.shape && stance.shape.keys) || [];
+                        var keys = (stance && stance.shape && stance.shape.poleKeys && stance.shape.poleKeys.length)
+                            ? stance.shape.poleKeys
+                            : ((stance && stance.shape && stance.shape.keys) || []);
                         keys.forEach(function (k) { if (k && k !== "line") poleSet[k] = true; });
                     } catch (e) {}
                 };
@@ -1073,30 +1095,29 @@
                     else if (Array.isArray(entry.poles)) entry.poles.forEach(function (pl) { if (pl.key) poleSet[pl.key] = true; });
                 }
             }
-            out[tid] = { label: t.label, poles: Object.keys(poleSet), widget: widget };
+            out[tid] = { label: t.label, poles: Object.keys(poleSet), widget: widget, single: !!isSingle };
         });
         return out;
     }
 
-    // Predicted-ratings parser — strict, fail-closed, mirroring the
-    // Steward reason-weights block rule: balanced markers, every
-    // topic id known, every pole key valid for that topic, every
-    // value an integer in [-100, 100], every reason non-empty. A
-    // malformed block or an unknown id rejects the WHOLE block —
-    // never a partial write. Returns { delimited, invalid,
-    // predictions, error }. predictions: [{ topicId, label, poles,
-    // reason }]. A duplicate topic line keeps the last one (same as
-    // the Steward rule). A missing topic is not malformed — it just
-    // has no suggestion.
     // Predicted-ratings parser — the <<<PREDICTED_RATINGS_START>>> /
     // <<<PREDICTED_RATINGS_END>>> block, one line per topic,
-    // "topic-id | pole@advocacy=value, pole@receptivity=value | reason"
+    // "topic-id | pole@advocacy=value, pole@receptivity=value,
+    // appetite@advocacy=value, appetite@receptivity=value | reason"
     // (line@advocacy=value / line@receptivity=value on line topics;
-    // give=value / receive=value on give/receive topics). Strict, fail-closed:
-    // a malformed block or an unknown id rejects the WHOLE block —
-    // never a partial write. Returns { delimited, invalid,
-    // predictions, error }. predictions: [{ topicId, label, poles,
-    // reason, profileName }]. A duplicate topic keeps the last one.
+    // self@advocacy=value / self@receptivity=value on single topics,
+    // whose one pole is self, labelled "this appeals" — never
+    // give/receive; give=value, receive=value,
+    // appetite@give=value, appetite@receive=value on give/receive
+    // topics). Appetite is each flank's intensity, in the grammar;
+    // reason-field "appetites adv +42 rec +8" from older receipts
+    // is still parsed into the same appetites. Partial acceptance
+    // (2026-12-12): a bad line rejects that line only, named in
+    // rejections; valid lines still land on deck. invalid means
+    // nothing usable survived. Returns { delimited, invalid,
+    // predictions, rejections, error }. predictions: [{ topicId,
+    // label, poles, receptivity, appetites, reason, profileName }].
+    // A duplicate topic keeps the last one.
     // validProfiles (optional): when more than one user is in the
     // conversation, the block may carry PROFILE: <name> section
     // lines; each prediction is filed under that name
@@ -1109,76 +1130,131 @@
         var openTag = "<<<PREDICTED_RATINGS_START>>>";
         var closeTag = "<<<PREDICTED_RATINGS_END>>>";
         var starts = src.split(openTag).length - 1, ends = src.split(closeTag).length - 1;
-        if (!starts && !ends) return { delimited: false, invalid: false, predictions: [], error: null };
-        if (starts !== 1 || ends !== 1) return { delimited: true, invalid: true, predictions: [], error: "The predicted-ratings block must appear exactly once." };
+        if (!starts && !ends) return { delimited: false, invalid: false, predictions: [], rejections: [], error: null };
+        if (starts !== 1 || ends !== 1) return { delimited: true, invalid: true, predictions: [], rejections: [], error: "The predicted-ratings block must appear exactly once." };
         var sIdx = src.indexOf(openTag), eIdx = src.indexOf(closeTag);
-        if (sIdx < 0 || eIdx < 0 || eIdx <= sIdx) return { delimited: true, invalid: true, predictions: [], error: "The predicted-ratings block is not properly closed." };
+        if (sIdx < 0 || eIdx < 0 || eIdx <= sIdx) return { delimited: true, invalid: true, predictions: [], rejections: [], error: "The predicted-ratings block is not properly closed." };
         var body = src.slice(sIdx + openTag.length, eIdx).trim();
-        if (!body) return { delimited: true, invalid: true, predictions: [], error: "The predicted-ratings block is empty." };
-        var predictions = [], invalid = null, seen = {};
+        if (!body) return { delimited: true, invalid: true, predictions: [], rejections: [], error: "The predicted-ratings block is empty." };
+        // Partial acceptance (2026-12-12): one bad line rejects
+        // that line only, named in rejections — the valid lines
+        // still land on deck. invalid means nothing usable
+        // survived (or the block structure itself is broken).
+        var predictions = [], rejections = [], seen = {};
         var multi = !!(validProfiles && validProfiles.length > 1);
-        var currentProfile = null;
-        body.split(/\r?\n/).forEach(function (line) {
-            if (invalid) return;
-            line = line.trim();
+        var currentProfile = null, profileBroken = false;
+        body.split(/\r?\n/).forEach(function (rawLine) {
+            var line = rawLine.trim();
             if (!line) return;
+            function reject(msg) { rejections.push({ line: line, error: msg }); }
             // PROFILE: <name> — starts that person's predictions.
             var pm = line.match(/^PROFILE\s*:\s*(.+)$/i);
             if (pm) {
-                if (!multi) { invalid = "A PROFILE line appears in a one-person talk — there is only one person here."; return; }
+                if (!multi) { reject("A PROFILE line appears in a one-person talk — there is only one person here."); profileBroken = true; currentProfile = null; return; }
                 var pname = pm[1].trim();
                 var hits = validProfiles.filter(function (n) { return String(n).toLowerCase() === pname.toLowerCase(); });
-                if (hits.length !== 1) { invalid = "Unknown person in the predicted ratings: " + pname + "."; return; }
-                currentProfile = hits[0];
+                if (hits.length !== 1) { reject("Unknown person in the predicted ratings: " + pname + "."); profileBroken = true; currentProfile = null; return; }
+                currentProfile = hits[0]; profileBroken = false;
                 return;
             }
-            if (multi && !currentProfile) { invalid = "A predicted rating appears before any PROFILE line — each rating must sit under the person who said it."; return; }
+            if (multi && !currentProfile) { reject(profileBroken
+                ? "A predicted rating sits under an unknown PROFILE line — it belongs to no one here."
+                : "A predicted rating appears before any PROFILE line — each rating must sit under the person who said it."); return; }
             var parts = line.split("|").map(function (p) { return p.trim(); });
-            if (parts.length !== 3) { invalid = "Each predicted-rating line must have three parts: topic-id | assignments | reason."; return; }
+            if (parts.length !== 3) { reject("Each predicted-rating line must have three parts: topic-id | assignments | reason."); return; }
             var tid = parts[0], assign = parts[1], reason = parts[2];
             var info = validTopics && validTopics[tid];
-            if (!info) { invalid = "Unknown topic in the predicted ratings: " + tid + "."; return; }
-            if (!reason) { invalid = "A predicted rating is missing its reason (" + tid + ")."; return; }
-            var poles = {}, receptivity = {};
+            if (!info) { reject("Unknown topic in the predicted ratings: " + tid + "."); return; }
+            if (!reason) { reject("A predicted rating is missing its reason (" + tid + ")."); return; }
+            var poles = {}, receptivity = {}, appetites = {}, bad = null;
+            var infoPoles = info.poles || [];
+            var isGiveReceive = infoPoles.indexOf("give") >= 0 && infoPoles.indexOf("receive") >= 0 && !info.single;
+            var isSingleTopic = !!info.single || info.widget === "monopole-slider" ||
+                (infoPoles.length === 1 && infoPoles[0] === "self");
+            function appetiteKey(name) {
+                // Canonical: appetite@advocacy / appetite@receptivity
+                // on flank topics, appetite@give / appetite@receive
+                // on give/receive topics. The flank names on a
+                // give/receive topic map adv->give, rec->receive
+                // (the widget's two sliders), never dropped.
+                if (isGiveReceive) {
+                    if (name === "give" || name === "advocacy") return "give";
+                    if (name === "receive" || name === "receptivity") return "receive";
+                    return null;
+                }
+                if (name === "advocacy" || name === "receptivity") return name;
+                return null;
+            }
             var bits = assign.split(",").map(function (p) { return p.trim(); }).filter(Boolean);
-            if (!bits.length) { invalid = "A predicted rating has no pole values (" + tid + ")."; return; }
-            for (var i = 0; i < bits.length; i++) {
+            if (!bits.length) { reject("A predicted rating has no pole values (" + tid + ")."); return; }
+            for (var i = 0; i < bits.length && !bad; i++) {
                 var kv = bits[i].split("=");
-                if (kv.length !== 2) { invalid = "A pole assignment is not in pole@advocacy=value or pole@receptivity=value form (" + tid + " " + bits[i] + ")."; return; }
+                if (kv.length !== 2) { bad = "A pole assignment is not in pole@advocacy=value or pole@receptivity=value form (" + tid + " " + bits[i] + ")."; break; }
                 var rawKey = kv[0].trim(), val = kv[1].trim();
+                if (!/^[+-]?\d+$/.test(val)) { bad = "A predicted value is not a whole number (" + tid + " " + rawKey + ")."; break; }
+                var n = parseInt(val, 10);
+                if (n < -100 || n > 100) { bad = "A predicted value is outside -100..100 (" + tid + " " + rawKey + ")."; break; }
+                var appMatch = rawKey.match(/^appetite@(advocacy|receptivity|give|receive)$/);
+                if (appMatch) {
+                    var aKey = appetiteKey(appMatch[1]);
+                    if (!aKey) { bad = "An appetite does not belong on this topic's shape (" + tid + " " + rawKey + ") — use appetite@advocacy/appetite@receptivity, or appetite@give/appetite@receive on a give/receive topic."; break; }
+                    if (aKey in appetites) { bad = "An appetite is listed twice (" + tid + " " + rawKey + ")."; break; }
+                    appetites[aKey] = n;
+                    continue;
+                }
+                if (/^appetite@/.test(rawKey)) { bad = "Unknown appetite in a predicted rating (" + tid + " " + rawKey + ") — only appetite@advocacy, appetite@receptivity, appetite@give and appetite@receive are allowed."; break; }
                 // Explicit flank forms only (owner rulings
                 // 2026-12-12): pole@advocacy=value and
-                // pole@receptivity=value. Receptivity is the flank
-                // a prediction can most legitimately write after
-                // listening; advocacy stays endorsement-gated.
-                // Give/receive poles are the exception: give and
-                // receive are the pole keys themselves and already
-                // carry both flanks, so give=value / receive=value
-                // is the form there and either flank tag on them
-                // is malformed.
+                // pole@receptivity=value. Give/receive poles are
+                // the exception: give=value / receive=value.
                 var flankMatch = rawKey.match(/@(advocacy|receptivity)$/);
                 var flank = flankMatch ? flankMatch[1] : null;
                 var isRec = flank === "receptivity";
                 var key = flank ? rawKey.slice(0, -("@" + flank).length).trim() : rawKey;
-                if (!flank && rawKey.indexOf("@") >= 0) { invalid = "Unknown flank in a predicted rating (" + tid + " " + rawKey + ") — only @advocacy and @receptivity are allowed."; return; }
-                if ((info.poles || []).indexOf(key) < 0 || (info.widget === "trilinear-line" && key !== "line") || (info.widget && info.widget !== "trilinear-line" && key === "line")) { invalid = "Unknown pole for " + tid + ": " + key + "."; return; }
-                if (flank && (key === "give" || key === "receive")) { invalid = "A give/receive pole already carries both flanks; @" + flank + " does not belong on it (" + tid + " " + key + ")."; return; }
-                if (!flank && key !== "give" && key !== "receive") { invalid = "A pole assignment is not in pole@advocacy=value or pole@receptivity=value form (" + tid + " " + rawKey + ")."; return; }
-                if (!/^-?\d+$/.test(val)) { invalid = "A predicted value is not a whole number (" + tid + " " + rawKey + ")."; return; }
-                var n = parseInt(val, 10);
-                if (n < -100 || n > 100) { invalid = "A predicted value is outside -100..100 (" + tid + " " + rawKey + ")."; return; }
+                if (!flank && rawKey.indexOf("@") >= 0) { bad = "Unknown flank in a predicted rating (" + tid + " " + rawKey + ") — only @advocacy and @receptivity are allowed."; break; }
+                // Single topics: the taught pole name is the sole
+                // pole ("self", labelled "this appeals", or the
+                // appendix's named sole pole). "self" also maps
+                // onto a named sole pole's stored key. Give and
+                // receive are never a single topic's poles.
+                if (isSingleTopic && key === "self" && infoPoles.length === 1) key = infoPoles[0];
+                if (infoPoles.indexOf(key) < 0 || (info.widget === "trilinear-line" && key !== "line") || (info.widget && info.widget !== "trilinear-line" && key === "line")) { bad = "Unknown pole for " + tid + ": " + key + "."; break; }
+                if (flank && (key === "give" || key === "receive")) { bad = "A give/receive pole already carries both flanks; @" + flank + " does not belong on it (" + tid + " " + key + ")."; break; }
+                if (!flank && key !== "give" && key !== "receive") { bad = "A pole assignment is not in pole@advocacy=value or pole@receptivity=value form (" + tid + " " + rawKey + ")."; break; }
                 var bag = isRec ? receptivity : poles;
-                if (key in bag) { invalid = "A pole is listed twice (" + tid + " " + rawKey + ")."; return; }
+                if (key in bag) { bad = "A pole is listed twice (" + tid + " " + rawKey + ")."; break; }
                 bag[key] = n;
             }
-            var entry = { topicId: tid, label: info.label || tid, poles: poles, receptivity: receptivity, reason: reason, profileName: currentProfile };
+            if (bad) { reject(bad); return; }
+            // Reason-field appetites (receipts already in the
+            // wild, e.g. "confirmed on widget by hand; appetites
+            // adv +42 rec +8"): parsed into the same appetites,
+            // never silently lost. Grammar appetites are the
+            // canonical home; a conflict rejects the line by
+            // name rather than dropping either value.
+            var reasonApp = reason.match(/appetites?\s+adv(?:ocacy)?\s*[:=]?\s*([+-]?\d+)\s+rec(?:eptivity)?\s*[:=]?\s*([+-]?\d+)/i);
+            if (reasonApp) {
+                var advK = appetiteKey("advocacy"), recK = appetiteKey("receptivity");
+                var advV = parseInt(reasonApp[1], 10), recV = parseInt(reasonApp[2], 10);
+                if (advV < -100 || advV > 100 || recV < -100 || recV > 100) { reject("An appetite in the reason is outside -100..100 (" + tid + ")."); return; }
+                if ((advK in appetites && appetites[advK] !== advV) || (recK in appetites && appetites[recK] !== recV)) {
+                    reject("Appetites disagree between the assignments and the reason (" + tid + ") — write them once, in the grammar."); return;
+                }
+                appetites[advK] = advV; appetites[recK] = recV;
+            }
+            if (!Object.keys(poles).length && !Object.keys(receptivity).length && !Object.keys(appetites).length) {
+                reject("A predicted rating has no pole values (" + tid + ")."); return;
+            }
+            var entry = { topicId: tid, label: info.label || tid, poles: poles, receptivity: receptivity, appetites: appetites, reason: reason, profileName: currentProfile };
             // A repeated topic keeps the last line, per person.
             var dupKey = (currentProfile || "") + "\0" + tid;
             if (seen[dupKey] !== undefined) predictions[seen[dupKey]] = entry; else { seen[dupKey] = predictions.length; predictions.push(entry); }
         });
-        if (invalid) return { delimited: true, invalid: true, predictions: [], error: invalid };
-        if (!predictions.length) return { delimited: true, invalid: true, predictions: [], error: "The predicted-ratings block has no usable lines." };
-        return { delimited: true, invalid: false, predictions: predictions, error: null };
+        if (!predictions.length) {
+            return { delimited: true, invalid: true, predictions: [], rejections: rejections,
+                error: rejections.length ? rejections[0].error : "The predicted-ratings block has no usable lines." };
+        }
+        return { delimited: true, invalid: false, predictions: predictions, rejections: rejections, error: null };
     }
 
     // Predicted-reasons parser — the Steward reason-weights block,
@@ -1317,7 +1393,7 @@
         entry.reasons = {};
         entry.annotations = {};
         if (hasRatings) ratingsRes.predictions.forEach(function (p) {
-            entry.ratings[p.topicId] = { poles: p.poles, receptivity: p.receptivity || {}, label: p.label, reason: p.reason };
+            entry.ratings[p.topicId] = { poles: p.poles, receptivity: p.receptivity || {}, appetites: p.appetites || {}, label: p.label, reason: p.reason };
         });
         if (hasReasons) reasonsRes.weights.forEach(function (w) {
             entry.reasons[w.reasonId] = { topicId: w.topicId, weight: w.weight, basis: w.basis, text: w.text, label: w.label };
@@ -1377,11 +1453,21 @@
     // prediction leaves advocacy exactly as recorded; an
     // advocacy-only prediction leaves receptivity exactly as
     // recorded. Nothing here runs before the person confirms.
-    function sxWritePredictedRating(profileId, topicId, poles, skinType, receptivity) {
+    function sxWritePredictedRating(profileId, topicId, poles, skinType, receptivity, appetites) {
         if (!profileId || !topicId || (!poles && !receptivity)) return false;
-        poles = poles || {}; receptivity = receptivity || {};
-        var hasPoles = Object.keys(poles).length > 0;
-        var hasRec = Object.keys(receptivity).length > 0;
+        poles = poles || {}; receptivity = receptivity || {}; appetites = appetites || {};
+        // Appetite is the flank's stored intensity. On a
+        // give/receive topic the advocacy appetite is the give
+        // intensity and the receptivity appetite the receive
+        // intensity (giveIntensity / receiveIntensity, where the
+        // cross slider writes them); on flank topics each
+        // appetite is its flank object's intensity.
+        var advApp = (typeof appetites.advocacy === "number") ? appetites.advocacy
+            : (typeof appetites.give === "number" ? appetites.give : null);
+        var recApp = (typeof appetites.receptivity === "number") ? appetites.receptivity
+            : (typeof appetites.receive === "number" ? appetites.receive : null);
+        var hasPoles = Object.keys(poles).length > 0 || advApp !== null;
+        var hasRec = Object.keys(receptivity).length > 0 || recApp !== null;
         if (!hasPoles && !hasRec) return false;
         try {
             var store = window.FlexcapadesStore;
@@ -1403,17 +1489,20 @@
                 });
                 return out;
             }
-            function finishFlank(flank, predicted) {
+            function finishFlank(flank, predicted, appetite) {
                 // A line topic's scalar is the whole flank position:
                 // named spectrum affinities are not a second authority
-                // beside it. Preserve a recorded intensity, or seed it
-                // exactly as the placard line commit does.
+                // beside it. A stated appetite is the intensity;
+                // otherwise preserve a recorded intensity, or seed
+                // it exactly as the placard line commit does.
                 if (typeof predicted.line === "number" && Number.isFinite(predicted.line)) {
-                    var lineIntensity = (typeof flank.intensity === "number" && Number.isFinite(flank.intensity))
+                    var lineIntensity = (typeof appetite === "number" && Number.isFinite(appetite)) ? appetite
+                        : (typeof flank.intensity === "number" && Number.isFinite(flank.intensity))
                         ? flank.intensity : Math.max(40, Math.abs(predicted.line));
                     return { line: predicted.line, intensity: lineIntensity };
                 }
                 Object.keys(predicted).forEach(function (k) { flank[k] = predicted[k]; });
+                if (typeof appetite === "number" && Number.isFinite(appetite)) { flank.intensity = appetite; return flank; }
                 var best = null, bestAbs = -1;
                 Object.keys(flank).forEach(function (k) {
                     if (k === "intensity" || k === "line") return;
@@ -1429,15 +1518,18 @@
             // as the placard writes them. Callers pass the skin id
             // when they have it; legacy "activity" means classic.
             var classic = (skinType === "activity" || skinType === "sexcapades");
-            if (classic && !hasRec) {
-                // Exactly as before: give/receive poles directly.
+            if (classic && !Object.keys(receptivity).length && typeof poles.give === "number") {
+                // Exactly as before: give/receive poles directly,
+                // appetites as the per-direction intensities.
                 Object.keys(poles).forEach(function (k) { valObj[k] = poles[k]; });
-            } else if (classic) {
+                if (advApp !== null) valObj.giveIntensity = advApp;
+                if (recApp !== null) valObj.receiveIntensity = recApp;
+            } else if (classic && typeof poles.give === "number") {
                 // N-pole activity topic: give placement (seeded from
                 // the recorded give object or the flat mirror) and
                 // receive placement, flat keys mirroring give.
-                var give = finishFlank(Object.keys(seedFlank(existing.give)).length ? seedFlank(existing.give) : seedFlat(["give", "receive", "advocacy", "receptivity"]), poles);
-                var receive = finishFlank(seedFlank(existing.receive), receptivity);
+                var give = finishFlank(Object.keys(seedFlank(existing.give)).length ? seedFlank(existing.give) : seedFlat(["give", "receive", "advocacy", "receptivity", "giveIntensity", "receiveIntensity", "intensity"]), poles, advApp);
+                var receive = finishFlank(seedFlank(existing.receive), receptivity, recApp);
                 if (Object.keys(give).length) {
                     valObj.give = give;
                     Object.keys(give).forEach(function (k) { valObj[k] = give[k]; });
@@ -1446,12 +1538,21 @@
             } else {
                 if (hasPoles) {
                     var advSeed = seedFlank(existing.advocacy);
-                    if (!Object.keys(advSeed).length) advSeed = seedFlat(["advocacy", "receptivity", "give", "receive"]);
-                    var adv = finishFlank(advSeed, poles);
+                    if (!Object.keys(advSeed).length) advSeed = seedFlat(["advocacy", "receptivity", "give", "receive", "giveIntensity", "receiveIntensity", "intensity"]);
+                    var adv = finishFlank(advSeed, poles, advApp);
                     valObj.advocacy = adv;
                     Object.keys(adv).forEach(function (k) { valObj[k] = adv[k]; });
                 }
-                if (hasRec) valObj.receptivity = finishFlank(seedFlank(existing.receptivity), receptivity);
+                if (hasRec && Object.keys(receptivity).length) valObj.receptivity = finishFlank(seedFlank(existing.receptivity), receptivity, recApp);
+                // Give/receive topic on a dual-placement skin: the
+                // appetites also land as giveIntensity /
+                // receiveIntensity, the per-direction homes the
+                // cross slider reads — the receptivity appetite
+                // has no receptivity flank to ride on here.
+                if (typeof poles.give === "number" || typeof poles.receive === "number") {
+                    if (advApp !== null) valObj.giveIntensity = advApp;
+                    if (recApp !== null) valObj.receiveIntensity = recApp;
+                }
             }
             store.setRating(profileId, topicId, valObj);
             // Hand-confirmed: no flank of this topic still carries a
@@ -1803,9 +1904,11 @@
         if (statusEl) {
             var msgs = [];
             if (res.delimited && res.invalid) msgs.push("Predicted ratings not used: " + (res.error || "the block could not be read."));
+            else if (res.delimited && res.rejections && res.rejections.length) msgs.push("Some predicted-rating lines were not used: " + res.rejections.map(function (r) { return r.error; }).join(" "));
             if (res2.delimited && res2.invalid) msgs.push("Predicted reasons not used: " + (res2.error || "the block could not be read."));
             if (res3.delimited && res3.invalid) msgs.push("Annotations not used: " + (res3.error || "the block could not be read."));
-            if (msgs.length) statusEl.textContent = msgs.join(" ");
+            var hasWaiting = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length) || (!res3.invalid && res3.annotations.length);
+            if (msgs.length && !hasWaiting) statusEl.textContent = msgs.join(" ");
             else if (!res.delimited && !res2.delimited && !res3.delimited) statusEl.textContent = "";
             else {
                 var bits = [];
@@ -1821,7 +1924,7 @@
                         if (bk.annotations.length) bits.push(bk.annotations.length + " annotation" + (bk.annotations.length === 1 ? "" : "s") + " for " + bk.name);
                     });
                 }
-                statusEl.textContent = bits.join(" and ") + " are waiting on the Hot List — go there to confirm them.";
+                statusEl.textContent = (msgs.length ? msgs.join(" ") + " " : "") + bits.join(" and ") + " are waiting on the Hot List — go there to confirm them.";
             }
         }
         if (container) {

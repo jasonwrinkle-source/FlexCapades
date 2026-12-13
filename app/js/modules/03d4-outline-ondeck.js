@@ -213,7 +213,7 @@
             if (typeof SX.sxMapTalkPending !== "function" || typeof SX.sxWritePredictedRating !== "function") return;
             const pending = SX.sxMapTalkPending(profileId);
             if (!pending || !pending.ratings || !pending.ratings[topicId]) return;
-            const pred = pending.ratings[topicId], poles = pred.poles || {}, receptivity = pred.receptivity || {};
+            const pred = pending.ratings[topicId], poles = pred.poles || {}, receptivity = pred.receptivity || {}, appetites = pred.appetites || {};
             const signed = (typeof SX.sxMapTalkSigned === "function") ? SX.sxMapTalkSigned : function (n) { return (n > 0 ? "+" : "") + String(n); };
             const recorded = (typeof SX.sxMapTalkRecordedPoles === "function") ? SX.sxMapTalkRecordedPoles(profileId, topicId) : null;
             const recordedRec = (typeof SX.sxMapTalkRecordedReceptivity === "function") ? SX.sxMapTalkRecordedReceptivity(profileId, topicId) : null;
@@ -243,6 +243,7 @@
             const parts = [];
             if (Object.keys(poles).length) parts.push("Predicted advocacy: " + flankBits(recorded, poles).join(", ") + ".");
             if (Object.keys(receptivity).length) parts.push("Predicted receptivity: " + flankBits(recordedRec, receptivity).join(", ") + ".");
+            if (Object.keys(appetites).length) parts.push("Appetites: " + Object.keys(appetites).map(function (k) { return k + " " + signed(appetites[k]); }).join(", ") + ".");
             if (recorded || recordedRec) {
                 const have = [];
                 if (recorded) have.push("advocacy " + Object.keys(recorded).map(function (k) { return k + " " + signed(recorded[k]); }).join(", "));
@@ -264,7 +265,7 @@
                 if (!cur || !cur.ratings || !cur.ratings[topicId]) { box.remove(); if (typeof sxRenderHotList === "function") sxRenderHotList(); return; }
                 let skinType = "stance";
                 try { const sk = (typeof SX.sxMapTalkSkin === "function") ? SX.sxMapTalkSkin() : null; if (sk && (sk.id || sk.type)) skinType = sk.id || sk.type; } catch (e) {}
-                if (!SX.sxWritePredictedRating(profileId, topicId, cur.ratings[topicId].poles || {}, skinType, cur.ratings[topicId].receptivity || {})) { confirm.textContent = "Could not record — try again"; return; }
+                if (!SX.sxWritePredictedRating(profileId, topicId, cur.ratings[topicId].poles || {}, skinType, cur.ratings[topicId].receptivity || {}, cur.ratings[topicId].appetites || {})) { confirm.textContent = "Could not record — try again"; return; }
                 if (typeof SX.sxMapTalkClearPendingRating === "function") SX.sxMapTalkClearPendingRating(profileId, topicId);
                 confirm.disabled = true;
                 confirm.textContent = "Recorded";

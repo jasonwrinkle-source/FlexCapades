@@ -603,11 +603,17 @@ test("cartography validation: multi-profile paste-back attributes each predictio
     assert.equal(byTopic["xqu0032"].poles["permanent"], 40, "The GM's permanent value");
     // Agreement and disagreement are both visible in the parsed data.
     assert.ok(byTopic["xqu0081"].poles["milestone-based"] > 0, "both lean milestone (agreement)");
-    // A multi block with an unknown PROFILE name rejects the whole block.
+    // Partial acceptance (2026-12-12): an unknown PROFILE name
+    // rejects that person's section only, named — the known
+    // person's valid lines still land, and nothing is ever
+    // attributed to the unknown name.
     var bad = block.replace("PROFILE: The GM", "PROFILE: Nobody");
     var badParsed = h(parsePredictedRatings(bad, validTopics, ["Maya", "The GM"]));
-    assert.equal(badParsed.invalid, true, "unknown PROFILE name must reject the whole block");
-    assert.equal(badParsed.predictions.length, 0, "no partial write on rejection");
+    assert.equal(badParsed.invalid, false, "one bad section does not void the receipt");
+    assert.deepEqual(badParsed.predictions.map(function (p) { return p.profileName; }), ["Maya"],
+        "only Maya's lines survive; Nobody's are dropped, never attributed");
+    assert.ok(badParsed.rejections.some(function (r) { return r.error.includes("Unknown person"); }),
+        "the unknown PROFILE is a named rejection");
     // A rating before any PROFILE line rejects the whole block.
     var noProfile = "<<<PREDICTED_RATINGS_START>>>\nxqu0081 | milestone-based@advocacy=90 | explicit: no profile\n<<<PREDICTED_RATINGS_END>>>";
     var noProfileParsed = h(parsePredictedRatings(noProfile, validTopics, ["Maya", "The GM"]));

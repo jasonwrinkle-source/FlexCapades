@@ -621,7 +621,7 @@ assert.deepEqual(h(jasonParsed.predictions.map(x => [x.topicId, x.poles, x.recep
 const jasonPending = SX.sxMapTalkPendingSet("you-test", ["xqu0001", "xqu0076", "xqu0028"], jasonParsed, { delimited: false });
 assert.deepEqual(h(Object.keys(jasonPending.ratings)), ["xqu0001", "xqu0076", "xqu0028"], "Jason's lines land pending on deck");
 assert.deepEqual(h(jasonPending.ratings.xqu0076), {
-    poles: { line: -60 }, receptivity: { line: 5 }, label: "Character Mortality",
+    poles: { line: -60 }, receptivity: { line: 5 }, appetites: {}, label: "Character Mortality",
     reason: "You said plot armour is about not stranding other players' threads, not shielding your own character, and you accepted a costly revival as a middle path; prediction of slightly greater openness to telegraphed or fair lethality"
 }, "the pending trilinear prediction carries line advocacy and receptivity");
 assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxqu0076 | plot-armored-arcs@advocacy=60 | Named spectrum pole.\n<<<PREDICTED_RATINGS_END>>>", QUEST_VALID).invalid, true,
@@ -895,5 +895,127 @@ assert.ok(flankCalls.every(c => c.src === "manual" && c.pid === "you-test" && c.
 flankCalls.length = 0;
 assert.equal(SX.sxWritePredictedRating("you-test", "t0001", { give: 90, receive: -20 }, "activity"), true);
 assert.deepEqual(h(flankCalls.map(c => c.flank).sort()), ["advocacy", "give", "receive", "receptivity"], "an activity confirm clears the same flanks");
+
+// ---------------------------------------------------------------- section 16
+// Regression (Jason screenshot, 2026-12-12 19:21 CST): hand-confirmed
+// widget lines for single topics were rejected whole —
+// "Unknown pole for xqu0060: self" — and their appetites, written
+// in the reason field, would have been lost. Single topics have
+// one pole, self (labelled "this appeals"), never give/receive;
+// appetites ride in the grammar (appetite@advocacy /
+// appetite@receptivity, appetite@give / appetite@receive) and
+// reason-field appetites from older receipts still parse. One bad
+// line rejects that line only, named; valid lines land on deck.
+const QUEST_SINGLE_VALID = {
+    xqu0060: { label: "Miniatures & terrain", widget: "monopole-slider", single: true, poles: ["self"] },
+    xqu0069: { label: "Campaign journals & wikis", widget: "monopole-slider", single: true, poles: ["self"] },
+    xqu0018: { label: "Horror", poles: ["give", "receive"] }
+};
+const jasonFixture = [
+    "<<<PREDICTED_RATINGS_START>>>",
+    "xqu0060 | self@advocacy=38, self@receptivity=77 | confirmed on widget by hand; appetites adv +42 rec +8",
+    "xqu0069 | self@advocacy=70, self@receptivity=92 | confirmed on widget by hand; appetites adv +16 rec +8",
+    "xqu0018 | give=75, receive=90 | confirmed on widget by hand; appetites adv -19 rec +9",
+    "<<<PREDICTED_RATINGS_END>>>"
+].join("\n");
+const fixtureParsed = SX.sxParsePredictedRatings(jasonFixture, QUEST_SINGLE_VALID);
+assert.equal(fixtureParsed.invalid, false, "Jason's three exact lines parse: " + (fixtureParsed.error || ""));
+assert.deepEqual(h(fixtureParsed.rejections), [], "no line is rejected");
+assert.deepEqual(h(fixtureParsed.predictions.map(x => [x.topicId, x.poles, x.receptivity, x.appetites])), [
+    ["xqu0060", { self: 38 }, { self: 77 }, { advocacy: 42, receptivity: 8 }],
+    ["xqu0069", { self: 70 }, { self: 92 }, { advocacy: 16, receptivity: 8 }],
+    ["xqu0018", { give: 75, receive: 90 }, {}, { give: -19, receive: 9 }]
+], "self flanks and appetites intact; give/receive appetites map adv->give, rec->receive");
+const fixturePending = SX.sxMapTalkPendingSet("you-test", ["xqu0060", "xqu0069", "xqu0018"], fixtureParsed, { delimited: false });
+assert.deepEqual(h(Object.keys(fixturePending.ratings)), ["xqu0060", "xqu0069", "xqu0018"], "all three land pending on deck");
+assert.deepEqual(h(fixturePending.ratings.xqu0060.appetites), { advocacy: 42, receptivity: 8 }, "pending carries the appetites");
+assert.deepEqual(h(fixturePending.ratings.xqu0018.appetites), { give: -19, receive: 9 }, "pending carries give/receive appetites");
+// Confirm writes: appetite is the flank intensity, not derived.
+recordedRatings.xqu0060 = {};
+capturedWrites = [];
+assert.equal(SX.sxWritePredictedRating("you-test", "xqu0060", { self: 38 }, "questcapades", { self: 77 }, { advocacy: 42, receptivity: 8 }), true);
+assert.deepEqual(h(capturedWrites[0].valObj), {
+    advocacy: { self: 38, intensity: 42 }, self: 38, intensity: 42,
+    receptivity: { self: 77, intensity: 8 }
+}, "single confirm stores self per flank with appetite intensities");
+recordedRatings.xqu0018 = {};
+capturedWrites = [];
+assert.equal(SX.sxWritePredictedRating("you-test", "xqu0018", { give: 75, receive: 90 }, "questcapades", {}, { give: -19, receive: 9 }), true);
+assert.equal(capturedWrites[0].valObj.giveIntensity, -19, "adv appetite lands as give intensity");
+assert.equal(capturedWrites[0].valObj.receiveIntensity, 9, "rec appetite lands as receive intensity");
+assert.equal(capturedWrites[0].valObj.advocacy.intensity, -19, "advocacy flank intensity is the give appetite");
+capturedWrites = [];
+assert.equal(SX.sxWritePredictedRating("you-test", "t0001", { give: 75, receive: 90 }, "activity", {}, { give: -19, receive: 9 }), true);
+assert.deepEqual(h(capturedWrites[0].valObj), { give: 75, receive: 90, giveIntensity: -19, receiveIntensity: 9 },
+    "classic give/receive confirm stores poles plus per-direction intensities");
+// Grammar appetites (canonical) parse the same as reason-field ones.
+const grammarApp = SX.sxParsePredictedRatings([
+    "<<<PREDICTED_RATINGS_START>>>",
+    "xqu0060 | self@advocacy=38, self@receptivity=77, appetite@advocacy=42, appetite@receptivity=8 | confirmed on widget by hand",
+    "xqu0018 | give=75, receive=90, appetite@give=-19, appetite@receive=9 | confirmed on widget by hand",
+    "<<<PREDICTED_RATINGS_END>>>"
+].join("\n"), QUEST_SINGLE_VALID);
+assert.equal(grammarApp.invalid, false, "grammar appetites parse");
+assert.deepEqual(h(grammarApp.predictions.map(x => x.appetites)), [{ advocacy: 42, receptivity: 8 }, { give: -19, receive: 9 }]);
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxqu0060 | self@advocacy=38, appetite@advocacy=42 | confirmed on widget by hand; appetites adv +40 rec +8\n<<<PREDICTED_RATINGS_END>>>", QUEST_SINGLE_VALID).invalid, true,
+    "grammar/reason appetite conflict rejects by name, nothing silently dropped");
+// Give/receive is never a single topic's grammar; self is never a
+// named-pole topic's.
+const grOnSingle = SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxqu0060 | give=38, receive=77 | Wrong shape.\n<<<PREDICTED_RATINGS_END>>>", QUEST_SINGLE_VALID);
+assert.equal(grOnSingle.invalid, true, "give/receive on a single topic rejects");
+assert.ok(grOnSingle.error.includes("Unknown pole for xqu0060: give"), "the rejection names the wrong pole");
+assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxpo0001 | self@advocacy=38 | Not single.\n<<<PREDICTED_RATINGS_END>>>", VALID).invalid, true,
+    "self on a named-pole topic rejects");
+// A named sole pole: taught key parses, self maps onto its stored key.
+const NAMED_MONO = { xae0001: { label: "Keto", widget: "monopole-slider", single: true, poles: ["keto"] } };
+const namedMono = SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxae0001 | keto@advocacy=55, self@receptivity=60 | Named sole pole.\n<<<PREDICTED_RATINGS_END>>>", NAMED_MONO);
+assert.equal(namedMono.invalid, false, "named sole pole and self alias parse");
+assert.deepEqual(h([namedMono.predictions[0].poles, namedMono.predictions[0].receptivity]), [{ keto: 55 }, { keto: 60 }],
+    "self maps onto the named sole pole's stored key");
+// Partial acceptance: one unknown pole rejects that line only.
+const partial = SX.sxParsePredictedRatings([
+    "<<<PREDICTED_RATINGS_START>>>",
+    "xqu0060 | self@advocacy=38, self@receptivity=77, appetite@advocacy=42, appetite@receptivity=8 | confirmed on widget by hand",
+    "xqu0069 | cheer@advocacy=70 | No such pole.",
+    "xqu0018 | give=75, receive=90, appetite@give=-19, appetite@receive=9 | confirmed on widget by hand",
+    "<<<PREDICTED_RATINGS_END>>>"
+].join("\n"), QUEST_SINGLE_VALID);
+assert.equal(partial.invalid, false, "one bad line does not void the receipt");
+assert.deepEqual(h(partial.predictions.map(x => x.topicId)), ["xqu0060", "xqu0018"], "valid lines survive");
+assert.equal(partial.rejections.length, 1, "one named rejection");
+assert.ok(partial.rejections[0].error.includes("Unknown pole for xqu0069: cheer"), "the rejection names topic and pole");
+const partialPending = SX.sxMapTalkPendingSet("you-test", ["xqu0060", "xqu0069", "xqu0018"], partial, { delimited: false });
+assert.deepEqual(h(Object.keys(partialPending.ratings)), ["xqu0060", "xqu0018"], "valid lines land on deck despite the bad line");
+SX.sxMapTalkPendingSet("you-test", [], { delimited: false }, { delimited: false });
+// Prompt grammar teaches every shape, appetites in the grammar.
+const grammarInstr = SX.sxPredictedRatingsInstruction(["xqu0060"]);
+for (const form of ["self@advocacy=value", "self@receptivity=value", "appetite@advocacy=value", "appetite@receptivity=value",
+    "appetite@give=value", "appetite@receive=value", "line@advocacy=value", "give=value", "this appeals",
+    "never give/receive on a single topic", "never in the reason text"]) {
+    assert.ok(grammarInstr.includes(form), "instruction teaches " + form);
+}
+const widgetInstr = SX.sxRatingWidgetInstructionText();
+assert.ok(widgetInstr.includes("appetite@advocacy=value"), "widget instruction carries appetite grammar");
+assert.ok(widgetInstr.includes("self@advocacy=value"), "widget instruction carries the self form");
+assert.ok(widgetInstr.includes("Confirmation picks up immediately"), "widget instruction: confirmation picks up immediately");
+assert.ok(widgetInstr.includes("pre-queued"), "widget instruction: next question pre-queued");
+assert.ok(widgetInstr.includes("no dead air"), "widget instruction: no dead air");
+// Appendix marks single topics with the self grammar and label.
+coreCtx.window.SX.SX_SKIN_TOPICS = [{
+    id: "xqu0060", name: "Miniatures & terrain", question: "The painted horde.",
+    branch: "Table", type: "single", widget: "", poles: []
+}, {
+    id: "xqu0018", name: "Horror", question: "Dread at the table.",
+    branch: "Table", type: "give_receive", widget: "", poles: [], giveLabel: "run it", receiveLabel: "play in it"
+}];
+coreCtx.window.SX.SX_TOPIC_RESEARCH = { xqu0060: { self: { reasonList: [{ id: "R:xqu0060:self#1", text: "A reason." }] } } };
+const singleAppendix = SX.sxFullMapAppendixText();
+assert.ok(singleAppendix.includes("Miniatures & terrain [xqu0060] (single topic"), "appendix marks single topics");
+assert.ok(singleAppendix.includes("self@advocacy=value"), "appendix states the self grammar");
+assert.ok(singleAppendix.includes("this appeals"), "appendix labels the pole this appeals");
+assert.ok(singleAppendix.includes("never give/receive on a single topic"), "appendix forbids give/receive on singles");
+delete coreCtx.window.SX.SX_SKIN_TOPICS;
+delete coreCtx.window.SX.SX_TOPIC_RESEARCH;
+
 
 console.log("map-talk: all assertions passed");
