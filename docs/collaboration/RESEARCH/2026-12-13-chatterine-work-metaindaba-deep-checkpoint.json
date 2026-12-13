@@ -1,0 +1,1247 @@
+{
+  "skin": "metaindabacapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "87f06af64a235f88db159fc029bdf7e5442721416f6f182bcf3d9ec1d7ae0727",
+    "topics": 57
+  },
+  "coverage": [
+    {
+      "id": "xmi0001",
+      "topic": "Difference",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "discovery-through-difference": 3,
+        "selective-engagement": 3
+      },
+      "category": "Experience of difference",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0002",
+      "topic": "Threat",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "supported-exposure": 3,
+        "protective-distance": 3
+      },
+      "category": "Experience of difference",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0003",
+      "topic": "Affinity",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "engagement-with-difference": 3,
+        "independent-common-ground": 3
+      },
+      "category": "Experience of difference",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0004",
+      "topic": "Understanding",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "personal-significance": 3,
+        "propositional-content": 3
+      },
+      "category": "Recognition",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0005",
+      "topic": "Sequence",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "recognition-first": 3,
+        "no-fixed-sequence": 3
+      },
+      "category": "Recognition",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0006",
+      "topic": "Acknowledgment",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "accurate-comprehension": 3,
+        "evaluative-response": 3
+      },
+      "category": "Recognition",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0007",
+      "topic": "Legibility",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "reciprocal-explanation": 3,
+        "discretion": 3
+      },
+      "category": "Recognition",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0008",
+      "topic": "Self",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "origins-and-significance": 3,
+        "justification": 3
+      },
+      "category": "Discovery",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0009",
+      "topic": "Interpersonal",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "interpretive-understanding": 3,
+        "predictive-understanding": 3
+      },
+      "category": "Discovery",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0010",
+      "topic": "Collective",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "joint-generation": 3,
+        "independent-assessment": 4
+      },
+      "category": "Discovery",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0011",
+      "topic": "Membership",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "shared-inquiry": 3,
+        "shared-commitments": 3
+      },
+      "category": "Identity and belonging",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0012",
+      "topic": "Evolution",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "continuity": 3,
+        "renegotiation": 3
+      },
+      "category": "Identity and belonging",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0013",
+      "topic": "Conviction",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "constitutive-commitments": 3,
+        "revisable-self-description": 3
+      },
+      "category": "Identity and belonging",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0014",
+      "topic": "Separation",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "attempt-renegotiation": 3,
+        "permit-separation": 3
+      },
+      "category": "Identity and belonging",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0015",
+      "topic": "Admiration",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "quality-of-engagement": 3,
+        "substantive-judgment": 3
+      },
+      "category": "Intellectual affection",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0016",
+      "topic": "Curiosity",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "exploratory-attention": 3,
+        "selective-attention": 3
+      },
+      "category": "Intellectual affection",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0017",
+      "topic": "Cultivation",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "cultivate-conditions": 3,
+        "avoid-affective-expectations": 3
+      },
+      "category": "Intellectual affection",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0018",
+      "topic": "Peer disagreement",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "conciliation": 3,
+        "steadfast-evaluation": 3
+      },
+      "category": "Openness and conviction",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0019",
+      "topic": "Uncertainty",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "suspend-judgment": 3,
+        "provisional-commitment": 3
+      },
+      "category": "Openness and conviction",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0020",
+      "topic": "Revision disclosure",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "voluntary-public-explanation-encouraged": 3,
+        "private-revision-respected": 3
+      },
+      "category": "Openness and conviction",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0021",
+      "topic": "Unchanged views",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "understanding-sufficient": 3,
+        "epistemic-testing-necessary": 3
+      },
+      "category": "Openness and conviction",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0022",
+      "topic": "Compatibility",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "cultivation": 3,
+        "selection": 3
+      },
+      "category": "Shared possibilities",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0023",
+      "topic": "Personalization",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "exploration": 3,
+        "fulfillment": 3
+      },
+      "category": "Shared possibilities",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0024",
+      "topic": "Accommodation",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "voluntary-accommodation": 3,
+        "preference-integrity": 3
+      },
+      "category": "Shared possibilities",
+      "candidates": 3
+    },
+    {
+      "id": "xmi0025",
+      "topic": "Consent",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "invitation-permitted": 3,
+        "explicit-authorization-required": 3
+      },
+      "category": "Shared possibilities",
+      "candidates": 3
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xmi0001:discovery-through-difference#CWDEEP1",
+      "topicId": "xmi0001",
+      "blockKey": "discovery-through-difference",
+      "text": "I sometimes discover an assumption only when someone else sincerely asks why I took it for granted.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://livingroomconversations.org/wp-content/uploads/2023/09/conversation-agreements.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from conversation agreements. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0001:selective-engagement#CWDEEP2",
+      "topicId": "xmi0001",
+      "blockKey": "selective-engagement",
+      "text": "A familiar dispute can crowd out a question neither of us has ever had the chance to ask.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://betterarguments.org/wp-content/uploads/2021/04/Better-Arguments-MONUMENTS-FINAL.pdf#page=4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from HOSTING A BETTER. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0001:discovery-through-difference#CWDEEP3",
+      "topicId": "xmi0001",
+      "blockKey": "discovery-through-difference",
+      "text": "I want to learn which part of an argument a thoughtful person can reject while accepting almost everything else I believe.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/disagreement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Disagreement (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0002:supported-exposure#CWDEEP1",
+      "topicId": "xmi0002",
+      "blockKey": "supported-exposure",
+      "text": "I could return if I knew someone would stop the exchange when either of us asked and help us find a different question.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://scotpen.org/wp-content/uploads/2025/07/Public-Dialogue-and-Deliberation.pdf#page=49"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Oliver Escobar. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0002:protective-distance#CWDEEP2",
+      "topicId": "xmi0002",
+      "blockKey": "protective-distance",
+      "text": "When I expect to spend the whole conversation establishing that my experience happened, I have little attention left for discovery.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/feminist-social-epistemology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Feminist Social Epistemology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0002:protective-distance#CWDEEP3",
+      "topicId": "xmi0002",
+      "blockKey": "protective-distance",
+      "text": "Agreeing to one difficult conversation should leave me free to decide that I have learned enough from it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/informed-consent/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Informed Consent. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0003:independent-common-ground#CWDEEP1",
+      "topicId": "xmi0003",
+      "blockKey": "independent-common-ground",
+      "text": "I want a friendship to contain something worth doing together even if we never discuss the disagreement again.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/friendship/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Friendship. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0003:engagement-with-difference#CWDEEP2",
+      "topicId": "xmi0003",
+      "blockKey": "engagement-with-difference",
+      "text": "I learn whether I can rely on someone by seeing what they do when I tell them something they would rather not hear.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/friendship/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Friendship. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0003:independent-common-ground#CWDEEP3",
+      "topicId": "xmi0003",
+      "blockKey": "independent-common-ground",
+      "text": "A task we both care about can teach us how to work together long before we understand each other’s politics.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Shared Agency. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0004:personal-significance#CWDEEP1",
+      "topicId": "xmi0004",
+      "blockKey": "personal-significance",
+      "text": "I want to know which consequence the speaker fears I will overlook if I summarize only their conclusion.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://livingroomconversations.org/wp-content/uploads/2023/09/conversation-agreements.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from conversation agreements. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0004:propositional-content#CWDEEP2",
+      "topicId": "xmi0004",
+      "blockKey": "propositional-content",
+      "text": "Before I ask for a personal story, I want to make sure we are even talking about the same claim.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2020/entries/logic-informal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Informal Logic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0004:personal-significance#CWDEEP3",
+      "topicId": "xmi0004",
+      "blockKey": "personal-significance",
+      "text": "If I know why a person chose this moment to speak, I can respond to the part that was hardest to say.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/feminist-social-epistemology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Feminist Social Epistemology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0005:recognition-first#CWDEEP1",
+      "topicId": "xmi0005",
+      "blockKey": "recognition-first",
+      "text": "A brief sign of recognition gives the speaker a chance to correct my misunderstanding before I build a whole objection on it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://livingroomconversations.org/wp-content/uploads/2023/09/conversation-agreements.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from conversation agreements. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0005:no-fixed-sequence#CWDEEP2",
+      "topicId": "xmi0005",
+      "blockKey": "no-fixed-sequence",
+      "text": "When someone asks for a direct answer, making them sit through a reflection first can feel like another way of dodging it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://betterarguments.org/wp-content/uploads/2021/04/Better-Arguments-MONUMENTS-FINAL.pdf#page=4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from HOSTING A BETTER. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0005:no-fixed-sequence#CWDEEP3",
+      "topicId": "xmi0005",
+      "blockKey": "no-fixed-sequence",
+      "text": "Someone correcting a public falsehood should be able to do that before attending to the feelings of the person who repeated it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/feminist-social-epistemology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Feminist Social Epistemology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0006:accurate-comprehension#CWDEEP1",
+      "topicId": "xmi0006",
+      "blockKey": "accurate-comprehension",
+      "text": "I want a sentence both of us can stand behind even if somebody quotes it later without the surrounding discussion.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/respect/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Respect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0006:evaluative-response#CWDEEP2",
+      "topicId": "xmi0006",
+      "blockKey": "evaluative-response",
+      "text": "I want to know whether the point I made counted for anything in the other person’s reasoning.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2020/entries/logic-informal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Informal Logic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0006:accurate-comprehension#CWDEEP3",
+      "topicId": "xmi0006",
+      "blockKey": "accurate-comprehension",
+      "text": "I can acknowledge a distinction someone drew even when I have not had time to decide whether I accept it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://livingroomconversations.org/wp-content/uploads/2023/09/conversation-agreements.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from conversation agreements. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0007:reciprocal-explanation#CWDEEP1",
+      "topicId": "xmi0007",
+      "blockKey": "reciprocal-explanation",
+      "text": "I want us both to know enough about the other’s reasoning to carry on the conversation when one of us is absent.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Shared Agency. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0007:discretion#CWDEEP2",
+      "topicId": "xmi0007",
+      "blockKey": "discretion",
+      "text": "Explaining my position fully would sometimes require telling someone else’s story without their permission.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://oralhistory.org/wp-content/uploads/2022/08/OHA-Principles-and-Best-Practice-Print-Version-Updated-2022.pdf#page=8"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0007:discretion#CWDEEP3",
+      "topicId": "xmi0007",
+      "blockKey": "discretion",
+      "text": "I do not want an unusually articulate participant to set the price of admission for everyone else.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/feminist-social-epistemology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Feminist Social Epistemology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0008:origins-and-significance#CWDEEP1",
+      "topicId": "xmi0008",
+      "blockKey": "origins-and-significance",
+      "text": "I want to notice which commitments I still describe in the words of someone whose approval I once needed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/Identity-personal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Personal Identity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0008:justification#CWDEEP2",
+      "topicId": "xmi0008",
+      "blockKey": "justification",
+      "text": "Knowing where I learned a belief tells me little about whether I would have a good reason to teach it to someone else.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2020/entries/logic-informal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Informal Logic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0008:origins-and-significance#CWDEEP3",
+      "topicId": "xmi0008",
+      "blockKey": "origins-and-significance",
+      "text": "Understanding what a conviction has cost me can explain why even a modest revision feels like a loss.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/friendship/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Friendship. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0009:interpretive-understanding#CWDEEP1",
+      "topicId": "xmi0009",
+      "blockKey": "interpretive-understanding",
+      "text": "I want to know which of two outwardly identical choices would feel like a betrayal to the person making it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://livingroomconversations.org/wp-content/uploads/2023/09/conversation-agreements.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from conversation agreements. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0009:predictive-understanding#CWDEEP2",
+      "topicId": "xmi0009",
+      "blockKey": "predictive-understanding",
+      "text": "I know I have learned something useful when I can anticipate which part of a joint plan someone will want to revisit.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Shared Agency. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0009:predictive-understanding#CWDEEP3",
+      "topicId": "xmi0009",
+      "blockKey": "predictive-understanding",
+      "text": "A prediction I write down before asking is a good check on how easily I tell myself afterward that I understood all along.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/disagreement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Disagreement (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0010:joint-generation#CWDEEP1",
+      "topicId": "xmi0010",
+      "blockKey": "joint-generation",
+      "text": "I care about an idea that neither person could have formulated until the other supplied a missing distinction.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Shared Agency. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0010:independent-assessment#CWDEEP2",
+      "topicId": "xmi0010",
+      "blockKey": "independent-assessment",
+      "text": "I want to see whether the idea still holds up when someone who missed the excitement of the conversation examines it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2020/entries/logic-informal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Informal Logic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0010:joint-generation#CWDEEP3",
+      "topicId": "xmi0010",
+      "blockKey": "joint-generation",
+      "text": "I want both people to recognize their contribution in the question we end up asking.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://livingroomconversations.org/wp-content/uploads/2023/09/conversation-agreements.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from conversation agreements. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0011:shared-inquiry#CWDEEP1",
+      "topicId": "xmi0011",
+      "blockKey": "shared-inquiry",
+      "text": "I want a place to bring a doubt before I know which side of it I will end up on.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/disagreement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Disagreement (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0011:shared-commitments#CWDEEP2",
+      "topicId": "xmi0011",
+      "blockKey": "shared-commitments",
+      "text": "I need to know which commitments will still protect me when a popular member argues for an exception.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://opensource.guide/building-community/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Building Welcoming Communities | Open Source Guides. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0011:shared-inquiry#CWDEEP3",
+      "topicId": "xmi0011",
+      "blockKey": "shared-inquiry",
+      "text": "A question we keep returning to gives me a reason to stay in touch after our original agreement disappears.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/friendship/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Friendship. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0012:continuity#CWDEEP1",
+      "topicId": "xmi0012",
+      "blockKey": "continuity",
+      "text": "I want to be able to admit a change of mind without losing the people who best understand how I got there.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/Identity-personal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Personal Identity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0012:renegotiation#CWDEEP2",
+      "topicId": "xmi0012",
+      "blockKey": "renegotiation",
+      "text": "A shift in conviction can change what the rest of us are being asked to endorse when our names appear together.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Shared Agency. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0012:continuity#CWDEEP3",
+      "topicId": "xmi0012",
+      "blockKey": "continuity",
+      "text": "Longstanding members can help me distinguish a genuinely new view from something I have struggled to express for years.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/friendship/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Friendship. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0013:constitutive-commitments#CWDEEP1",
+      "topicId": "xmi0013",
+      "blockKey": "constitutive-commitments",
+      "text": "Some of my promises make sense only in light of the convictions I held when I made them. I need to account for that history.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/Identity-personal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Personal Identity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0013:revisable-self-description#CWDEEP2",
+      "topicId": "xmi0013",
+      "blockKey": "revisable-self-description",
+      "text": "I want a description I wrote during a crisis to be something I can correct when I understand myself better.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/Identity-personal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Personal Identity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0013:revisable-self-description#CWDEEP3",
+      "topicId": "xmi0013",
+      "blockKey": "revisable-self-description",
+      "text": "I want a friend to be able to ask what I think today without having to contradict a label I once gave myself.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/friendship/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Friendship. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0014:attempt-renegotiation#CWDEEP1",
+      "topicId": "xmi0014",
+      "blockKey": "attempt-renegotiation",
+      "text": "I would like to find out whether it is the relationship or one unspoken rule about what we discuss that has become constraining.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/friendship/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Friendship. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0014:permit-separation#CWDEEP2",
+      "topicId": "xmi0014",
+      "blockKey": "permit-separation",
+      "text": "I want to be able to leave without first persuading the other person that my reasons are adequate.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/informed-consent/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Informed Consent. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0014:permit-separation#CWDEEP3",
+      "topicId": "xmi0014",
+      "blockKey": "permit-separation",
+      "text": "Requiring one more attempt can give the person least affected by the problem control over how long it continues.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/feminist-social-epistemology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Feminist Social Epistemology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0015:quality-of-engagement#CWDEEP1",
+      "topicId": "xmi0015",
+      "blockKey": "quality-of-engagement",
+      "text": "I admire someone who notices that an objection to their opponent would also undermine their own favorite argument and says so aloud.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/respect/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Respect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0015:substantive-judgment#CWDEEP2",
+      "topicId": "xmi0015",
+      "blockKey": "substantive-judgment",
+      "text": "I hesitate to reward a polished exchange when someone outside the room will bear the cost of a careless conclusion.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/respect/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Respect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0015:quality-of-engagement#CWDEEP3",
+      "topicId": "xmi0015",
+      "blockKey": "quality-of-engagement",
+      "text": "I value the person who can state exactly what remains unresolved after everyone else thinks the issue is settled.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2020/entries/logic-informal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Informal Logic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0016:exploratory-attention#CWDEEP1",
+      "topicId": "xmi0016",
+      "blockKey": "exploratory-attention",
+      "text": "I want to hear the reasoning of someone whose conclusion sounds so familiar that I am tempted to finish their sentence.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://livingroomconversations.org/wp-content/uploads/2023/09/conversation-agreements.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from conversation agreements. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0016:selective-attention#CWDEEP2",
+      "topicId": "xmi0016",
+      "blockKey": "selective-attention",
+      "text": "I want to save some of my curiosity for people whose ideas are routinely passed over while the loudest disagreement gets another hour.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/feminist-social-epistemology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Feminist Social Epistemology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0016:selective-attention#CWDEEP3",
+      "topicId": "xmi0016",
+      "blockKey": "selective-attention",
+      "text": "I am more willing to invest time when I can say what I would learn from discovering I was wrong.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/disagreement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Disagreement (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0017:cultivate-conditions#CWDEEP1",
+      "topicId": "xmi0017",
+      "blockKey": "cultivate-conditions",
+      "text": "I like repeated low-pressure opportunities to do something useful together before anyone asks us to discuss our hardest disagreement.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/friendship/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Friendship. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0017:avoid-affective-expectations#CWDEEP2",
+      "topicId": "xmi0017",
+      "blockKey": "avoid-affective-expectations",
+      "text": "I want my careful treatment of someone to count even if I never grow fond of them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/respect/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Respect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0017:avoid-affective-expectations#CWDEEP3",
+      "topicId": "xmi0017",
+      "blockKey": "avoid-affective-expectations",
+      "text": "I worry that the person who was hurt will be expected to display warmth so the group can congratulate itself.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/feminist-social-epistemology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Feminist Social Epistemology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0018:conciliation#CWDEEP1",
+      "topicId": "xmi0018",
+      "blockKey": "conciliation",
+      "text": "If I would lower my confidence on discovering a second calculation disagreed with mine, I want a reason to treat a thoughtful colleague differently.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/disagreement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Disagreement (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0018:steadfast-evaluation#CWDEEP2",
+      "topicId": "xmi0018",
+      "blockKey": "steadfast-evaluation",
+      "text": "Before I count another person’s verdict as fresh evidence, I want to know how much of it comes from the same source I used.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/disagreement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Disagreement (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0018:conciliation#CWDEEP3",
+      "topicId": "xmi0018",
+      "blockKey": "conciliation",
+      "text": "I give extra weight to a disagreement I could not have predicted from what I knew about our prior views.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/disagreement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Disagreement (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0019:suspend-judgment#CWDEEP1",
+      "topicId": "xmi0019",
+      "blockKey": "suspend-judgment",
+      "text": "I want to preserve the distinction between being undecided and believing the truth lies halfway between two answers.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/disagreement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Disagreement (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0019:provisional-commitment#CWDEEP2",
+      "topicId": "xmi0019",
+      "blockKey": "provisional-commitment",
+      "text": "A tentative choice forces me to say which piece of evidence would make me abandon it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2020/entries/logic-informal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Informal Logic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0019:suspend-judgment#CWDEEP3",
+      "topicId": "xmi0019",
+      "blockKey": "suspend-judgment",
+      "text": "I do not want a guess I entered to finish a questionnaire to become evidence of a conviction I never held.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Writing Survey Questions | Pew Research Center. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0020:voluntary-public-explanation-encouraged#CWDEEP1",
+      "topicId": "xmi0020",
+      "blockKey": "voluntary-public-explanation-encouraged",
+      "text": "I would like people who relied on my earlier argument to know which part I no longer defend.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://livingroomconversations.org/wp-content/uploads/2023/09/conversation-agreements.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from conversation agreements. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0020:private-revision-respected#CWDEEP2",
+      "topicId": "xmi0020",
+      "blockKey": "private-revision-respected",
+      "text": "Explaining a change publicly can expose the person whose private experience changed my mind.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://oralhistory.org/wp-content/uploads/2022/08/OHA-Principles-and-Best-Practice-Print-Version-Updated-2022.pdf#page=8"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0020:private-revision-respected#CWDEEP3",
+      "topicId": "xmi0020",
+      "blockKey": "private-revision-respected",
+      "text": "I want room to live with a new view before I am asked to defend it as confidently as I defended the old one.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/informed-consent/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Informed Consent. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0021:understanding-sufficient#CWDEEP1",
+      "topicId": "xmi0021",
+      "blockKey": "understanding-sufficient",
+      "text": "If I can now explain why a proposal would feel costly to the other person, I can design a better one without adopting their conclusion.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://livingroomconversations.org/wp-content/uploads/2023/09/conversation-agreements.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from conversation agreements. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0021:epistemic-testing-necessary#CWDEEP2",
+      "topicId": "xmi0021",
+      "blockKey": "epistemic-testing-necessary",
+      "text": "I want to know whether either of us actually encountered a consideration our original position had trouble answering.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/disagreement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Disagreement (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0021:understanding-sufficient#CWDEEP3",
+      "topicId": "xmi0021",
+      "blockKey": "understanding-sufficient",
+      "text": "I count it as progress when I stop attributing a motive the other person never had.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/respect/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Respect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0022:cultivation#CWDEEP1",
+      "topicId": "xmi0022",
+      "blockKey": "cultivation",
+      "text": "I have seen preferences change after people learn enough about one another to invent an option neither listed at first.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/friendship/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Friendship. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0022:selection#CWDEEP2",
+      "topicId": "xmi0022",
+      "blockKey": "selection",
+      "text": "I would rather choose someone who already enjoys an activity than spend our time together wondering whether they are enduring it for me.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/informed-consent/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Informed Consent. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0022:cultivation#CWDEEP3",
+      "topicId": "xmi0022",
+      "blockKey": "cultivation",
+      "text": "I want to know whether our differences let us take turns doing the parts of a project each of us enjoys.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Shared Agency. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0023:exploration#CWDEEP1",
+      "topicId": "xmi0023",
+      "blockKey": "exploration",
+      "text": "I want the map to offer an occasional question outside my usual pattern so I can tell whether my profile has gone stale.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Writing Survey Questions | Pew Research Center. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0023:fulfillment#CWDEEP2",
+      "topicId": "xmi0023",
+      "blockKey": "fulfillment",
+      "text": "If I am coming back for comfort after a difficult day, I want the purpose I state today to outweigh an older expression of curiosity.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/informed-consent/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Informed Consent. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0023:exploration#CWDEEP3",
+      "topicId": "xmi0023",
+      "blockKey": "exploration",
+      "text": "I want to notice what a recommendation system has quietly stopped showing me because of my past choices.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf#page=9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from cleaned due to increased automation from GAI; improper supplier vetting across the AI lifecycle;. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0024:voluntary-accommodation#CWDEEP1",
+      "topicId": "xmi0024",
+      "blockKey": "voluntary-accommodation",
+      "text": "I can enjoy making space for something important to a friend when I know exactly what it would mean to them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/friendship/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Friendship. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0024:preference-integrity#CWDEEP2",
+      "topicId": "xmi0024",
+      "blockKey": "preference-integrity",
+      "text": "I need to be able to say that a small inconvenience repeated every week has become a real cost.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/informed-consent/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Informed Consent. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0024:preference-integrity#CWDEEP3",
+      "topicId": "xmi0024",
+      "blockKey": "preference-integrity",
+      "text": "I want to know what both people actually prefer before a habit of accommodation gets mistaken for a shared taste.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Shared Agency. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0025:invitation-permitted#CWDEEP1",
+      "topicId": "xmi0025",
+      "blockKey": "invitation-permitted",
+      "text": "A low-pressure question lets me find out whether an old expression of curiosity is still current without assuming the answer.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://livingroomconversations.org/wp-content/uploads/2023/09/conversation-agreements.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from conversation agreements. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0025:explicit-authorization-required#CWDEEP2",
+      "topicId": "xmi0025",
+      "blockKey": "explicit-authorization-required",
+      "text": "I may welcome reading about a subject and still want to choose who can approach me about it personally.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/informed-consent/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Informed Consent. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xmi0025:explicit-authorization-required#CWDEEP3",
+      "topicId": "xmi0025",
+      "blockKey": "explicit-authorization-required",
+      "text": "Asking about a private rating in a group can disclose it before I have had a chance to answer.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/how-do-we-ensure-anonymisation-is-effective/?search=photos"
+      ],
+      "sources": [],
+      "note": "Editorial inference from How do we ensure anonymisation is effective?. Context only. No claim of prevalence or direct testimony."
+    }
+  ],
+  "reviewedTopicCount": 25,
+  "remainingTopicIds": [
+    "xmi0026",
+    "xmi0027",
+    "xmi0028",
+    "xmi0029",
+    "xmi0030",
+    "xmi0031",
+    "xmi0032",
+    "xmi0033",
+    "xmi0052",
+    "xmi0034",
+    "xmi0035",
+    "xmi0036",
+    "xmi0037",
+    "xmi0038",
+    "xmi0039",
+    "xmi0040",
+    "xmi0056",
+    "xmi0041",
+    "xmi0042",
+    "xmi0043",
+    "xmi0044",
+    "xmi0045",
+    "xmi0046",
+    "xmi0047",
+    "xmi0048",
+    "xmi0049",
+    "xmi0050",
+    "xmi0051",
+    "xmi0053",
+    "xmi0054",
+    "xmi0055",
+    "xmi0057"
+  ]
+}
