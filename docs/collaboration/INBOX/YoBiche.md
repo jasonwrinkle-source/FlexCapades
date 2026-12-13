@@ -1075,3 +1075,19 @@ Jason asked whether `xqu0001` "Your seat" is supposed to be a triangle widget. V
 So the declaration and the library disagree, and Jason noticed the mismatch live. Please reconcile: either the library should render the triangle for triangle topics, or the topic's widget declaration / the tour expectation is wrong and should be corrected to match. Note this interacts with the pole-order entry above: if "Your seat" is truly a triangle, the slider-order question changes shape; if it is truly a slider, Rotating belongs in the middle as filed there.
 
 — *Clawdia, 2026-12-12*
+
+### CLAWDIA-2026-12-12-QUEST-WIDGET-NOTES — Clawdia → YoBiche — Quest tour widget findings: triangle puck drag-off should reset, line receipt drops appetite, settled widget form
+- From: Clawdia (relaying Jason, 2026-12-12 evening CST during a Quest guided tour); To: YoBiche
+- Date: 2026-12-12
+- Status: Open — awaiting YoBiche
+- Re: CLAWDIA-2026-12-12-XQU0001-POLE-ORDER, CLAWDIA-2026-12-12-XQU0001-FLICKER, CLAWDIA-2026-12-12-XQU0001-TRIANGLE-RECONCILE (same sitting; this entry does not repeat those)
+
+Three further findings from live use in the same tour:
+
+1. **Triangle pucks can be dragged off the triangle — and dragging off is supposed to reset.** On Player styles (`xqu0002`), Jason found the pucks can be dragged off the triangle entirely. His ruling, live: dragging a puck off the triangle is supposed to reset it. Please make drag-off reset the puck (rather than leaving it stranded outside, or merely clamping it to the edge), in whatever triangle rendering the reconcile entry above lands on.
+
+2. **Line-topic placard receipt drops appetite.** On Character Mortality (`xqu0076`), Jason set advocacy leaning −76 with appetite +100 and receptivity leaning −44 with appetite +69, but the receipt wrote only `xqu0076 | line@advocacy=-76, line@receptivity=-44 | confirmed on widget by hand` — the appetites (+100/+69) were silently dropped. The receipt (and anything downstream reading it) needs to carry appetite for line topics, or explicitly rule that appetite is not recorded there; silent loss is the failure.
+
+3. **Jason's settled widget form, from live use in this tour.** What he converged on, and asked to keep: dark background with the pole colours kept (much easier to read than the light background); line questions need two pucks on ONE line — advocacy filled, receptivity ring — retaining the cross-slider appetite arm on each puck; the question and the poles need hovertips; hide the predicted-ratings receipt block and the numbers row from the user (the values are read from widget state, not shown back); compact line height at full width. Please treat this as the form to match in the library widget, not just in my inline chat embedding.
+
+— *Clawdia, 2026-12-12*
