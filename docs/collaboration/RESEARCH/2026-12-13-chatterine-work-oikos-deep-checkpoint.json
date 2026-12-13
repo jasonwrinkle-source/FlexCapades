@@ -1,0 +1,525 @@
+{
+  "skin": "oikoscapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "50b04465d7fc070aa6af4f808fcc85b6fafc7002ec5ebf91767b53f155ff1867",
+    "topics": 40
+  },
+  "reviewedTopicCount": 10,
+  "remainingTopicIds": [
+    "xoi0011",
+    "xoi0012",
+    "xoi0013",
+    "xoi0014",
+    "xoi0015",
+    "xoi0016",
+    "xoi0017",
+    "xoi0018",
+    "xoi0019",
+    "xoi0020",
+    "xoi0021",
+    "xoi0022",
+    "xoi0023",
+    "xoi0024",
+    "xoi0025",
+    "xoi0026",
+    "xoi0027",
+    "xoi0028",
+    "xoi0029",
+    "xoi0030",
+    "xoi0031",
+    "xoi0032",
+    "xoi0033",
+    "xoi0034",
+    "xoi0035",
+    "xoi0036",
+    "xoi0037",
+    "xoi0038",
+    "xoi0039",
+    "xoi0040"
+  ],
+  "coverage": [
+    {
+      "id": "xoi0001",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Shelter and place",
+      "topic": "Tenure",
+      "baselineBlocks": {
+        "own": 2,
+        "rent": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0002",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Shelter and place",
+      "topic": "Building form",
+      "baselineBlocks": {
+        "detached": 2,
+        "attached": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0003",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Shelter and place",
+      "topic": "Settlement",
+      "baselineBlocks": {
+        "compact": 2,
+        "dispersed": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0004",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Shelter and place",
+      "topic": "Home size",
+      "baselineBlocks": {
+        "small": 2,
+        "large": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0005",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Shelter and place",
+      "topic": "Rootedness",
+      "baselineBlocks": {
+        "stay": 2,
+        "move": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0006",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Household and care",
+      "topic": "Household sharing",
+      "baselineBlocks": {
+        "private": 2,
+        "shared": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0007",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Household and care",
+      "topic": "Generations",
+      "baselineBlocks": {
+        "separate": 2,
+        "together": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0008",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Household and care",
+      "topic": "Parenthood",
+      "baselineBlocks": {
+        "raise-children": 2,
+        "childfree": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0009",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Household and care",
+      "topic": "Care provision",
+      "baselineBlocks": {
+        "family-care": 2,
+        "professional-care": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0010",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Household and care",
+      "topic": "Household animals",
+      "baselineBlocks": {
+        "animals": 2,
+        "animal-free": 2
+      },
+      "candidates": 3
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xoi0001:rent#CWOD1",
+      "topicId": "xoi0001",
+      "blockKey": "rent",
+      "text": "I would rent to preserve cash for another priority instead of putting it into a down payment.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.federalreserve.gov/publications/2025-supplemental-appendixes-report-economic-well-being-us-households-2024-appendix-b.htm"
+      ],
+      "note": "The survey documents upfront cost as a reason for current tenure. The allocation preference is inferred."
+    },
+    {
+      "id": "R:xoi0001:own#CWOD2",
+      "topicId": "xoi0001",
+      "blockKey": "own",
+      "text": "I want a home I can keep through retirement without needing someone else to renew a lease.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/livable-communities/housing/2024-home-community-preferences/"
+      ],
+      "note": "The survey documents interest in staying in one's home. The tenure mechanism is inferred."
+    },
+    {
+      "id": "R:xoi0001:rent#CWOD3",
+      "topicId": "xoi0001",
+      "blockKey": "rent",
+      "text": "I would rent in a neighborhood where buying would leave me with too few suitable homes to choose from.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.federalreserve.gov/publications/2025-supplemental-appendixes-report-economic-well-being-us-households-2024-appendix-b.htm"
+      ],
+      "note": "The survey discusses barriers to buying. The location-specific tradeoff is inferred."
+    },
+    {
+      "id": "R:xoi0002:attached#CWOD1",
+      "topicId": "xoi0002",
+      "blockKey": "attached",
+      "text": "I would choose a townhome to keep a private entrance and spend less on the building itself.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nahb.org/news-and-economics/press-releases/2025/02/affordability-headwinds-driving-home-buyers-interest-in-smaller-more-personalized-homes-in-2025"
+      ],
+      "note": "The builder survey documents townhome affordability. The combined appeal is inferred."
+    },
+    {
+      "id": "R:xoi0002:attached#CWOD2",
+      "topicId": "xoi0002",
+      "blockKey": "attached",
+      "text": "An attached home appeals to me if it allows an indoor route to a shared room when the weather is bad.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "note": "The cohousing research documents shared space and community. The connected-route motive is inferred."
+    },
+    {
+      "id": "R:xoi0002:detached#CWOD3",
+      "topicId": "xoi0002",
+      "blockKey": "detached",
+      "text": "I want daylight from more than the front and back of my home, including in the rooms in the middle.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nahb.org/news-and-economics/press-releases/2025/02/affordability-headwinds-driving-home-buyers-interest-in-smaller-more-personalized-homes-in-2025"
+      ],
+      "note": "The builder survey compares home forms. The daylight tradeoff is inferred."
+    },
+    {
+      "id": "R:xoi0003:compact#CWOD1",
+      "topicId": "xoi0003",
+      "blockKey": "compact",
+      "text": "I would choose a home where I can walk routinely rather than plan every outing around a vehicle.",
+      "status": "documented",
+      "sources": [
+        "https://www.nar.realtor/sites/default/files/documents/2023-community-and-transportation-preferences-survey-slides-06-20-2023.pdf#page=5"
+      ],
+      "researchContext": [],
+      "note": "The community-preference survey directly asks about walkable neighborhoods."
+    },
+    {
+      "id": "R:xoi0003:dispersed#CWOD2",
+      "topicId": "xoi0003",
+      "blockKey": "dispersed",
+      "text": "I would trade a longer trip to the store for a road where there is less traffic immediately outside my door.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nar.realtor/sites/default/files/documents/2023-community-and-transportation-preferences-survey-slides-06-20-2023.pdf#page=5"
+      ],
+      "note": "The survey contrasts home form and accessibility. The traffic rationale is inferred."
+    },
+    {
+      "id": "R:xoi0003:compact#CWOD3",
+      "topicId": "xoi0003",
+      "blockKey": "compact",
+      "text": "I would choose a place where I can remain independent even if I someday stop driving.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/livable-communities/housing/2024-home-community-preferences/"
+      ],
+      "note": "The study documents transportation and aging-in-place priorities. The compact settlement preference is inferred."
+    },
+    {
+      "id": "R:xoi0004:small#CWOD1",
+      "topicId": "xoi0004",
+      "blockKey": "small",
+      "text": "I would trade some floor area for better features at the same purchase price.",
+      "status": "documented",
+      "sources": [
+        "https://www.nahb.org/news-and-economics/press-releases/2025/04/millennial-buyers-prefer-better-not-bigger-homes"
+      ],
+      "researchContext": [],
+      "note": "The survey directly compares a smaller feature-rich home at the same price."
+    },
+    {
+      "id": "R:xoi0004:large#CWOD2",
+      "topicId": "xoi0004",
+      "blockKey": "large",
+      "text": "I want enough floor area for familiar furniture I intend to keep through the move.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nahb.org/news-and-economics/press-releases/2025/04/millennial-buyers-prefer-better-not-bigger-homes"
+      ],
+      "note": "The report documents choices over size and features. Bringing existing furniture is inferred."
+    },
+    {
+      "id": "R:xoi0004:small#CWOD3",
+      "topicId": "xoi0004",
+      "blockKey": "small",
+      "text": "I would use a compact floor plan to fit fewer stairs and keep the rooms I use within easy reach.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nahb.org/news-and-economics/press-releases/2025/04/millennial-buyers-prefer-better-not-bigger-homes"
+      ],
+      "note": "The report documents interest in feature-rich compact homes. The accessible layout motive is inferred."
+    },
+    {
+      "id": "R:xoi0005:move#CWOD1",
+      "topicId": "xoi0005",
+      "blockKey": "move",
+      "text": "I would move if my present housing costs were likely to crowd out other things I need in retirement.",
+      "status": "documented",
+      "sources": [
+        "https://www.aarp.org/pri/topics/livable-communities/housing/2024-home-community-preferences/"
+      ],
+      "researchContext": [],
+      "note": "Respondents cite housing cost, maintenance, and taxes as reasons to consider moving."
+    },
+    {
+      "id": "R:xoi0005:stay#CWOD2",
+      "topicId": "xoi0005",
+      "blockKey": "stay",
+      "text": "I want to keep using the shops, bus stops, and services I already know how to reach.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/livable-communities/housing/2024-home-community-preferences/"
+      ],
+      "note": "The survey documents community and aging in place. Retaining established routes is inferred."
+    },
+    {
+      "id": "R:xoi0005:move#CWOD3",
+      "topicId": "xoi0005",
+      "blockKey": "move",
+      "text": "I would move before I needed help in order to choose a home better suited to my future needs myself.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/livable-communities/housing/2024-home-community-preferences/"
+      ],
+      "note": "The survey documents possible relocation and home modifications. Choosing the timing is inferred."
+    },
+    {
+      "id": "R:xoi0006:shared#CWOD1",
+      "topicId": "xoi0006",
+      "blockKey": "shared",
+      "text": "I would share a household where we can keep a well-equipped common room that none of us would maintain on our own.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "note": "The cohousing research examines shared settings. The equipment and maintenance decision is inferred."
+    },
+    {
+      "id": "R:xoi0006:private#CWOD2",
+      "topicId": "xoi0006",
+      "blockKey": "private",
+      "text": "I would rather invite people over intentionally than have guests arrive under house rules I did not help set.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "note": "The study discusses communal living and social support. Visitor authority is inferred."
+    },
+    {
+      "id": "R:xoi0006:shared#CWOD3",
+      "topicId": "xoi0006",
+      "blockKey": "shared",
+      "text": "I like sharing a home where everyday work gets noticed and acknowledged by the people it helps.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "note": "The source examines social support in cohousing. Recognition of work is inferred."
+    },
+    {
+      "id": "R:xoi0007:together#CWOD1",
+      "topicId": "xoi0007",
+      "blockKey": "together",
+      "text": "I would consider living with another generation to reduce what family members need to spend on separate homes.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/social-trends/2022/03/24/the-experiences-of-adults-in-multigenerational-households/"
+      ],
+      "researchContext": [],
+      "note": "The Pew survey documents financial reasons."
+    },
+    {
+      "id": "R:xoi0007:together#CWOD2",
+      "topicId": "xoi0007",
+      "blockKey": "together",
+      "text": "I would live with another generation for their company, even if nobody in the household needed daily care.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/social-trends/2022/03/24/the-experiences-of-adults-in-multigenerational-households/"
+      ],
+      "researchContext": [],
+      "note": "The Pew survey identifies companionship separately from caregiving."
+    },
+    {
+      "id": "R:xoi0007:separate#CWOD3",
+      "topicId": "xoi0007",
+      "blockKey": "separate",
+      "text": "I would keep a separate home so I can stay close as a relative without becoming the default person on call.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/social-trends/2022/03/24/the-experiences-of-adults-in-multigenerational-households/"
+      ],
+      "note": "The report distinguishes co-residence from caregiving. The boundary preference is inferred."
+    },
+    {
+      "id": "R:xoi0008:childfree#CWOD1",
+      "topicId": "xoi0008",
+      "blockKey": "childfree",
+      "text": "I do not feel a desire to become a parent, even if I can make room for children in other parts of my life.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/social-trends/2024/07/25/reasons-adults-give-for-not-having-children/"
+      ],
+      "researchContext": [],
+      "note": "The survey records lack of desire as a reason. The wording does not claim respondents had the same relationships with children."
+    },
+    {
+      "id": "R:xoi0008:childfree#CWOD2",
+      "topicId": "xoi0008",
+      "blockKey": "childfree",
+      "text": "I would rather devote more of my working life to developing the career I care about.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/social-trends/2024/07/25/reasons-adults-give-for-not-having-children/"
+      ],
+      "researchContext": [],
+      "note": "The survey reports focusing on other things such as career among reasons."
+    },
+    {
+      "id": "R:xoi0008:childfree#CWOD3",
+      "topicId": "xoi0008",
+      "blockKey": "childfree",
+      "text": "I would prefer to remain childfree if my partner and I did not both want to take on parenting.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/social-trends/2024/07/25/reasons-adults-give-for-not-having-children/"
+      ],
+      "note": "The source documents relationship and partner factors. The shared-intention preference is inferred."
+    },
+    {
+      "id": "R:xoi0009:professional-care#CWOD1",
+      "topicId": "xoi0009",
+      "blockKey": "professional-care",
+      "text": "I would use trained relief care so I can plan a dependable block of time for appointments or other responsibilities.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/ltss/family-caregiving/caregivers-respite-care/"
+      ],
+      "note": "The survey covers caregiver experience of respite. The scheduling example is inferred."
+    },
+    {
+      "id": "R:xoi0009:family-care#CWOD2",
+      "topicId": "xoi0009",
+      "blockKey": "family-care",
+      "text": "I would take on personal care myself when an important part of what I can offer is speaking the same home language.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/social-trends/2022/03/24/the-experiences-of-adults-in-multigenerational-households/"
+      ],
+      "note": "The survey documents family care. The shared-language motive is inferred."
+    },
+    {
+      "id": "R:xoi0009:professional-care#CWOD3",
+      "topicId": "xoi0009",
+      "blockKey": "professional-care",
+      "text": "I want some of the care to come from outside the family so the person receiving it can talk to someone outside our usual dynamics.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/ltss/family-caregiving/caregivers-respite-care/"
+      ],
+      "note": "Respite research documents outside support. The relationship motive is inferred."
+    },
+    {
+      "id": "R:xoi0010:animals#CWOD1",
+      "topicId": "xoi0010",
+      "blockKey": "animals",
+      "text": "I value having an animal in my household as a member of the family.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/short-reads/2023/07/07/about-half-us-of-pet-owners-say-their-pets-are-as-much-a-part-of-their-family-as-a-human-member/"
+      ],
+      "researchContext": [],
+      "note": "The survey directly measures pet owners' family-membership view."
+    },
+    {
+      "id": "R:xoi0010:animals#CWOD2",
+      "topicId": "xoi0010",
+      "blockKey": "animals",
+      "text": "I would choose a household with an animal in part because the care gives people something concrete to do together.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/short-reads/2023/07/07/about-half-us-of-pet-owners-say-their-pets-are-as-much-a-part-of-their-family-as-a-human-member/"
+      ],
+      "note": "The survey documents household attachment. The shared task motive is inferred."
+    },
+    {
+      "id": "R:xoi0010:animal-free#CWOD3",
+      "topicId": "xoi0010",
+      "blockKey": "animal-free",
+      "text": "I prefer an animal-free home so my decision about where to live does not also have to work for an animal.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/short-reads/2023/07/07/about-half-us-of-pet-owners-say-their-pets-are-as-much-a-part-of-their-family-as-a-human-member/"
+      ],
+      "note": "The source describes the family responsibilities people attribute to pets. The housing constraint is inferred."
+    }
+  ]
+}
