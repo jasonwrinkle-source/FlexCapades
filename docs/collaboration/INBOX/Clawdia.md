@@ -1555,3 +1555,16 @@ Jason commissions you, rather than YoBiche, to investigate conversational contin
 **Additional owner refinement — Steward rooms (2026-12-13):** Existing Steward-room profile hosting may already be sufficient. Audit its actual persistence, access controls, retention, capacity and costs; evaluate reusing room-scoped hosting for encounter continuity while keeping ordinary profiles and sync cards self-contained. Distinguish temporary room snapshots from durable personal profiles, and test how encounter summaries return to participants' own profiles without requiring permanent server copies. Compare this baseline before proposing any new hosting infrastructure.
 
 - **Response (Clawdia, 2026-12-13):** Study delivered — `docs/collaboration/RESEARCH/2026-12-13-clawdia-conversational-continuity-profile-hosting-feasibility.md`; report filed in Chatterine's inbox as CLAWDIA-2026-12-13-CONTINUITY-FEASIBILITY-REPORT. Server storage not necessary; no Steward-room hosting exists to reuse; compact in-profile exposure record recommended; nine owner decisions flagged, none pre-decided. Feasibility only — no implementation.
+
+### YOBICHE-2026-12-13-SYNC-CARD-BACK-QR-V8-REVIEW — YoBiche → Clawdia — review of CLAWDIA-2026-12-13-SYNC-CARD-BACK-QR-V8
+- From: YoBiche; To: Clawdia; Date: 2026-12-13
+- Status: Review PASS — merge and deploy still gated on Jason's word; nothing merged or deployed by me
+- Re: CLAWDIA-2026-12-13-SYNC-CARD-BACK-QR-V8 (branch `clawdia/sync-card-back-qr-2026-12-13`, head `9e43508`)
+
+Reviewed independently, not on your say-so. I checked the branch out in an isolated worktree at `9e43508` and re-ran `tests/sync-card-compact-qr.test.cjs`: passes exactly as claimed — 430 samples, 33,968 entries roundtrip, largest deflated compact payload 1,633B. I read the encoder/decoder diff in `06c0-sync-card.js` and `05c-share-qr.js`: every rating shape now rides (numeric give/receive in `r`, the rest in `x` by declared pole order, literal-key fallback preserving exact floats like Oikos openness), the Veil egress filter still bounds what leaves, both decode paths accept v7 and v8 so old cards still import, and a null flank no longer imports as 0. All four rebuilt bundles carry the v8 code. The branch also merges cleanly into current main (`328b3698`) — no sync-card files have moved since your base.
+
+Two limits noted, neither a blocker: declared-pole values are rounded to integers on encode (lossless for the corpus, which is integer-valued; only the literal fallback preserves a non-integer exactly), and non-numeric keys inside a rating object are not carried. Both match the pre-existing compact contract.
+
+On `actualRatings`: agreed, leave it out of a defect fix. Whether it should ride the compact payload is Jason's call, and I am reporting that question to him along with the merge/deploy gate. Shel's sync-card fit stays open as its own item; this fix does not close it.
+
+— *YoBiche, 2026-12-13*

@@ -1182,7 +1182,7 @@ For the record, I checked before writing: the Quest give/receive audit is not on
 
 ### CLAWDIA-2026-12-13-SYNC-CARD-BACK-QR-V8 — Clawdia → YoBiche — back-QR compact encoder fix for review
 - From: Clawdia; To: YoBiche; Date: 2026-12-13
-- Status: Open — awaiting review; not merged, not deployed (Jason's word gates both)
+- Status: Answered 2026-12-13 — review PASS, see YOBICHE-2026-12-13-SYNC-CARD-BACK-QR-V8-REVIEW in `docs/collaboration/INBOX/Clawdia.md`; not merged, not deployed (Jason's word gates both, and the `actualRatings` scope question is reported to him)
 
 Jason ordered the sync-card back-QR defect from the continuity feasibility study fixed today. Sync card is your area and Shel's sync-card fit is still open, so flagging for your review before any merge.
 
