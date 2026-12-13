@@ -11,7 +11,7 @@
     {
       "id": "xfa0001",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Purpose & meaning",
       "topic": "Primary purpose",
       "baselineBlocks": {
@@ -25,7 +25,7 @@
     {
       "id": "xfa0002",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Purpose & meaning",
       "topic": "Spiritual asceticism vs. clinical hygiene",
       "baselineBlocks": {
@@ -37,7 +37,7 @@
     {
       "id": "xfa0003",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Purpose & meaning",
       "topic": "Duty vs. chosen discipline",
       "baselineBlocks": {
@@ -49,7 +49,7 @@
     {
       "id": "xfa0004",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Purpose & meaning",
       "topic": "Weight loss",
       "baselineBlocks": {
@@ -61,7 +61,7 @@
     {
       "id": "xfa0005",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "researchContext": [
         "https://www.bmj.com/content/389/bmj-2024-082007"
       ],
@@ -77,7 +77,7 @@
     {
       "id": "xfa0006",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "What counts as a fast",
       "topic": "Purity of the fast",
       "baselineBlocks": {
@@ -90,7 +90,7 @@
     {
       "id": "xfa0007",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "What counts as a fast",
       "topic": "Dry fasting",
       "baselineBlocks": {
@@ -102,7 +102,7 @@
     {
       "id": "xfa0008",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "What counts as a fast",
       "topic": "Electrolytes & supplementation",
       "baselineBlocks": {
@@ -114,7 +114,7 @@
     {
       "id": "xfa0009",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "What counts as a fast",
       "topic": "Fasting-mimicking & partial fasts",
       "baselineBlocks": {
@@ -126,7 +126,7 @@
     {
       "id": "xfa0028",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "What counts as a fast",
       "topic": "Fasting beyond food",
       "baselineBlocks": {
@@ -139,7 +139,7 @@
     {
       "id": "xfa0030",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "What counts as a fast",
       "topic": "What breaks a fast?",
       "baselineBlocks": {
@@ -152,7 +152,7 @@
     {
       "id": "xfa0010",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Rhythm & protocol",
       "topic": "Cadence & duration",
       "baselineBlocks": {
@@ -167,7 +167,7 @@
     {
       "id": "xfa0011",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Rhythm & protocol",
       "topic": "Circadian timing of the window",
       "baselineBlocks": {
@@ -179,7 +179,7 @@
     {
       "id": "xfa0012",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Rhythm & protocol",
       "topic": "Rigid schedule vs. intuitive elasticity",
       "baselineBlocks": {
@@ -191,7 +191,7 @@
     {
       "id": "xfa0013",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "The body & the evidence",
       "topic": "Autophagy timing",
       "baselineBlocks": {
@@ -204,7 +204,7 @@
     {
       "id": "xfa0014",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "The body & the evidence",
       "topic": "Muscle & strength",
       "baselineBlocks": {
@@ -216,7 +216,7 @@
     {
       "id": "xfa0015",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "The body & the evidence",
       "topic": "Training while fasted",
       "baselineBlocks": {
@@ -229,7 +229,7 @@
     {
       "id": "xfa0016",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "The body & the evidence",
       "topic": "Sleep, cortisol & stress",
       "baselineBlocks": {
@@ -241,7 +241,7 @@
     {
       "id": "xfa0017",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "The body & the evidence",
       "topic": "Sex, cycle & life-stage",
       "baselineBlocks": {
@@ -253,7 +253,7 @@
     {
       "id": "xfa0033",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "The body & the evidence",
       "topic": "Sleep and the fast",
       "baselineBlocks": {
@@ -265,7 +265,7 @@
     {
       "id": "xfa0018",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Breaking & refeeding",
       "topic": "Breaking the fast",
       "baselineBlocks": {
@@ -278,7 +278,7 @@
     {
       "id": "xfa0019",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Breaking & refeeding",
       "topic": "Refeeding syndrome risk",
       "baselineBlocks": {
@@ -291,7 +291,7 @@
     {
       "id": "xfa0020",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Breaking & refeeding",
       "topic": "Breaking the fast early",
       "baselineBlocks": {
@@ -303,7 +303,7 @@
     {
       "id": "xfa0021",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "The social table",
       "topic": "Talking about your fast",
       "baselineBlocks": {
@@ -315,7 +315,7 @@
     {
       "id": "xfa0022",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "The social table",
       "topic": "Shared meals & hospitality",
       "baselineBlocks": {
@@ -327,7 +327,7 @@
     {
       "id": "xfa0023",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "The social table",
       "topic": "Cooking for others while fasting",
       "baselineBlocks": {
@@ -339,7 +339,7 @@
     {
       "id": "xfa0031",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "The social table",
       "topic": "Fasting for others",
       "baselineBlocks": {
@@ -352,7 +352,7 @@
     {
       "id": "xfa0032",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "The social table",
       "topic": "Giving and the fast",
       "baselineBlocks": {
@@ -364,7 +364,7 @@
     {
       "id": "xfa0024",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Interior life & safety",
       "topic": "Hunger as signal vs. teacher",
       "baselineBlocks": {
@@ -376,7 +376,7 @@
     {
       "id": "xfa0025",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Interior life & safety",
       "topic": "The shape of hunger",
       "baselineBlocks": {
@@ -389,7 +389,7 @@
     {
       "id": "xfa0026",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Interior life & safety",
       "topic": "Safety boundaries & contraindications",
       "baselineBlocks": {
@@ -401,7 +401,7 @@
     {
       "id": "xfa0027",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Interior life & safety",
       "topic": "Retreat vs. communal fasting",
       "baselineBlocks": {
@@ -413,7 +413,7 @@
     {
       "id": "xfa0029",
       "decision": "add",
-      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "note": "Position-specific hypotheses for review. No endorsement of medical thresholds.",
       "category": "Interior life & safety",
       "topic": "Does a fast without prayer count?",
       "baselineBlocks": {
@@ -945,7 +945,7 @@
       "id": "R:xfa0014:prolonged-fasts-erode-lean-mass#CWFD1",
       "topicId": "xfa0014",
       "blockKey": "prolonged-fasts-erode-lean-mass",
-      "text": "I want to know how much of a reported change in lean mass is water before I judge what happened to muscle.",
+      "text": "I take the loss of active lean tissue seriously even after accounting for the water that can explain part of a change on the scale.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
@@ -957,7 +957,7 @@
       "id": "R:xfa0014:prolonged-fasts-erode-lean-mass#CWFD2",
       "topicId": "xfa0014",
       "blockKey": "prolonged-fasts-erode-lean-mass",
-      "text": "I care about the ability to regain strength afterward. A measurement taken only at the end of the fast leaves that question open.",
+      "text": "I would not treat preserved strength during a short study as proof that no lean tissue was lost. I care about both outcomes.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
@@ -1005,7 +1005,7 @@
       "id": "R:xfa0016:hidden-hpa-axis-stress-cost#CWFD1",
       "topicId": "xfa0016",
       "blockKey": "hidden-hpa-axis-stress-cost",
-      "text": "I can feel wide awake at work and still be losing sleep. I care about how rested I am over the whole week.",
+      "text": "I hesitate to call an alert feeling a benefit when it coincides with shorter sleep and leaves me less rested over the week.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
@@ -1017,7 +1017,7 @@
       "id": "R:xfa0016:hidden-hpa-axis-stress-cost#CWFD2",
       "topicId": "xfa0016",
       "blockKey": "hidden-hpa-axis-stress-cost",
-      "text": "I take irritability noticed by people around me seriously even when I think I am concentrating well.",
+      "text": "I worry about a hidden cost when people around me notice irritability on days I describe as especially productive.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
@@ -1029,7 +1029,7 @@
       "id": "R:xfa0017:cycle-synced-cautious-protocols#CWFD1",
       "topicId": "xfa0017",
       "blockKey": "cycle-synced-cautious-protocols",
-      "text": "I want to know which life stages were actually represented in a study before treating its average as relevant to me.",
+      "text": "I favor caution when the studies behind a standard schedule barely represent my stage of reproductive life.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
@@ -1041,7 +1041,7 @@
       "id": "R:xfa0017:cycle-synced-cautious-protocols#CWFD2",
       "topicId": "xfa0017",
       "blockKey": "cycle-synced-cautious-protocols",
-      "text": "I want to be able to revisit a routine when my reproductive circumstances change without treating past success as a guarantee.",
+      "text": "I would reconsider a familiar routine when my reproductive circumstances change rather than relying on what worked in the past.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
@@ -1053,7 +1053,7 @@
       "id": "R:xfa0017:cycle-synced-cautious-protocols#CWFD3",
       "topicId": "xfa0017",
       "blockKey": "cycle-synced-cautious-protocols",
-      "text": "I would want individual observations taken seriously without assuming a calendar app can predict my response.",
+      "text": "I want room to pause in response to my own cycle without assuming a calendar app can predict how I will feel.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
