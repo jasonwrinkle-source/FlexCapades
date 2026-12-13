@@ -279,6 +279,345 @@
       },
       "category": "Methods",
       "candidates": 3
+    },
+    {
+      "id": "xsi0040",
+      "topic": "Turbulence & Nonlinear Cascade Strategy",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "direct-numerical-simulation-dns": 3,
+        "large-eddy-simulation-les": 3,
+        "reynolds-averaged-closures-rans": 3
+      },
+      "category": "Methods",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0041",
+      "topic": "Rare Events & Conformational Sampling",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "brute-force-long-unbiased-trajectories": 3,
+        "enhanced-biasing-metadynamics-umbrella": 3,
+        "path-sampling-and-markov-state-models": 3
+      },
+      "category": "Methods",
+      "candidates": 2
+    },
+    {
+      "id": "xsi0042",
+      "topic": "Quantum Many-Body Simulation Frontier",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "quantum-monte-carlo-and-lattice-qft": 3,
+        "tensor-networks-dmrg-peps": 3,
+        "analog-and-digital-quantum-simulators": 3
+      },
+      "category": "Methods",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0043",
+      "topic": "Single Hero Run vs. Large Statistical Ensembles",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "one-ultra-high-resolution-hero-run": 3,
+        "resolution-ensemble-compromise": 3,
+        "massive-lower-res-probabilistic-ensembles": 3
+      },
+      "category": "Methods",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0044",
+      "topic": "Hydrodynamics Paradigm: Eulerian Grid vs. Lagrangian SPH vs. Moving Mesh",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "eulerian-fixed-amr-grids": 3,
+        "lagrangian-smoothed-particle-hydrodynamics": 3,
+        "ale-moving-voronoi-mesh": 3
+      },
+      "category": "Methods",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0045",
+      "topic": "Kinetic Plasma Simulation: Particle-in-Cell (PIC) vs. Continuum Vlasov",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "macroparticle-pic-and-hybrid-pic": 3,
+        "sparse-grid-and-low-rank-vlasov": 3,
+        "noise-free-continuum-vlasov-fokker-planck": 3
+      },
+      "category": "Methods",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0046",
+      "topic": "Atomistic Evolution Beyond Nanoseconds: Kinetic Monte Carlo vs. Accelerated MD",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "accelerated-temperature-driven-md": 3,
+        "on-the-fly-adaptive-kmc": 3,
+        "cataloged-lattice-kinetic-monte-carlo": 3
+      },
+      "category": "Methods",
+      "candidates": 2
+    },
+    {
+      "id": "xsi0047",
+      "topic": "High-Dimensional Sampling: Hamiltonian MCMC vs. Sequential & Nested Sampling",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "gradient-based-hamiltonian-mc": 3,
+        "tempering-and-sequential-monte-carlo": 4,
+        "nested-sampling-for-multimodal-evidence": 3
+      },
+      "category": "Methods",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0048",
+      "topic": "Radiation & Neutrino Transport: Monte Carlo vs. Deterministic Moment Closures",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "stochastic-monte-carlo-transport": 3,
+        "hybrid-implicit-mc-discrete-ordinates": 3,
+        "deterministic-moment-closures-m1-fld": 3
+      },
+      "category": "Methods",
+      "candidates": 2
+    },
+    {
+      "id": "xsi0049",
+      "topic": "Free-Energy Calculation Strategy in Molecular Simulation",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "alchemical-perturbation-and-ti": 3,
+        "collective-variable-pmf-metadynamics": 3,
+        "non-equilibrium-jarzynski-crooks-pulling": 3
+      },
+      "category": "Methods",
+      "candidates": 2
+    },
+    {
+      "id": "xsi0050",
+      "topic": "Data Assimilation Paradigm: Variational 4D-Var vs. Ensemble Kalman Filters",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "adjoint-variational-4d-var": 3,
+        "hybrid-ensemble-variational-4denvar": 3,
+        "ensemble-kalman-and-particle-filters": 2
+      },
+      "category": "Methods",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0080",
+      "topic": "Forward Exploration vs. Adjoint Inverse Design",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "forward-high-fidelity-exploration": 3,
+        "outer-loop-ensemble-uq": 3,
+        "end-to-end-adjoint-inverse-design": 3
+      },
+      "category": "Methods",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0051",
+      "topic": "Reduced-Order Modeling (ROM): Linear POD/Galerkin vs. Nonlinear Neural Manifolds",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "intrusive-projection-pod-reduced-basis": 3,
+        "operator-inference-physics-preserving-rom": 3,
+        "nonlinear-autoencoder-latent-dynamics": 3
+      },
+      "category": "Methods",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0012",
+      "topic": "Multi-scale bridging",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "direct-concurrent-multi-scale": 3,
+        "hierarchical-parameter-hand-off": 3,
+        "autonomous-single-scale-effective-models": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0013",
+      "topic": "Integration",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "symplectic-integrators": 3,
+        "high-order-adaptive-steppers": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 2
+    },
+    {
+      "id": "xsi0014",
+      "topic": "Spatial discretization",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "structured-uniform-grids-spectral-methods": 3,
+        "unstructured-adaptive-meshes": 3,
+        "mesh-free-particle-methods": 3,
+        "conservative-finite-volumes-fv": 3,
+        "finite-elements-and-discontinuous-galerkin": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 4
+    },
+    {
+      "id": "xsi0015",
+      "topic": "Scope",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "resolution": 3,
+        "resolve-the-region-that-matters": 3,
+        "domain-size": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0016",
+      "topic": "Convergence",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "strict": 3,
+        "converged-enough-checked": 3,
+        "pragmatic": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0052",
+      "topic": "Adaptive Mesh Refinement (AMR) vs. Uniform Grids",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "clean-uniform-structured-grids": 3,
+        "static-nested-unstructured-meshes": 3,
+        "dynamic-adaptive-mesh-refinement": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0053",
+      "topic": "Explicit Scalability vs. Implicit Stiff Solvers",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "explicit-local-time-stepping": 3,
+        "imex-operator-splitting": 3,
+        "fully-implicit-newton-krylov": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0054",
+      "topic": "Floating-Point Precision Discipline",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "strict-fp64-everywhere": 3,
+        "mixed-precision-with-fp64-accumulation": 3,
+        "embrace-low-precision-tensor-cores": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0055",
+      "topic": "Direct Sparse Factorizations vs. Iterative Krylov Solvers",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "bulletproof-direct-sparse-lu-cholesky": 2,
+        "preconditioned-hybrid-solvers": 3,
+        "matrix-free-iterative-krylov-methods": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0056",
+      "topic": "Geometric Multigrid vs. Algebraic Multigrid (AMG)",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "hand-crafted-geometric-multigrid": 3,
+        "semi-algebraic-hybrid-coarsening": 3,
+        "black-box-algebraic-multigrid": 2
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0057",
+      "topic": "Fast Multipole & Hierarchical H-Matrices vs. FFT / Particle-Mesh",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "fft-and-particle-mesh-ewald": 3,
+        "tree-code-and-hybrid-particle-mesh": 3,
+        "fast-multipole-fmm-and-h-matrices": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0058",
+      "topic": "Randomized Numerical Linear Algebra vs. Classical Deterministic Decompositions",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "classical-deterministic-svd-qr-only": 3,
+        "randomized-sketch-plus-deterministic-check": 3,
+        "randomized-linear-algebra-first": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0059",
+      "topic": "Synchronous Parallelism vs. Communication-Avoiding & Asynchronous Solvers",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "clean-synchronous-bulk-parallel-mpi": 3,
+        "overlap-compute-and-non-blocking-comms": 3,
+        "task-based-and-asynchronous-execution": 3
+      },
+      "category": "Scale, Discretization & Time",
+      "candidates": 3
     }
   ],
   "additions": [
@@ -1013,36 +1352,898 @@
       ],
       "sources": [],
       "note": "Editorial inference from Section 8.1.2 ENS Mean and spread - Forecast User Guide - ECMWF Confluence Wiki. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0040:direct-numerical-simulation-dns#CWDEEP1",
+      "topicId": "xsi0040",
+      "blockKey": "direct-numerical-simulation-dns",
+      "text": "I want a reference against which several competing closures can be judged without one closure supplying the answer key.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nasa.gov/nasa-turbulence-modeling-resource/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Turbulence Modeling Resource - NASA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0040:large-eddy-simulation-les#CWDEEP2",
+      "topicId": "xsi0040",
+      "blockKey": "large-eddy-simulation-les",
+      "text": "I need to see how an unsteady large structure moves even when a time average looks completely ordinary.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nasa.gov/nasa-turbulence-modeling-resource/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Turbulence Modeling Resource - NASA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0040:reynolds-averaged-closures-rans#CWDEEP3",
+      "topicId": "xsi0040",
+      "blockKey": "reynolds-averaged-closures-rans",
+      "text": "I want enough design comparisons to find a robust trend before committing resources to a few detailed cases.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nasa.gov/nasa-turbulence-modeling-resource/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Turbulence Modeling Resource - NASA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0041:brute-force-long-unbiased-trajectories#CWDEEP1",
+      "topicId": "xsi0041",
+      "blockKey": "brute-force-long-unbiased-trajectories",
+      "text": "I want an independent check on whether a description built around a few chosen coordinates missed a different route.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2607.13757"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Girsanov Reweighting for Uncertainty Propagation in Rare-Event Kinetics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0041:path-sampling-and-markov-state-models#CWDEEP2",
+      "topicId": "xsi0041",
+      "blockKey": "path-sampling-and-markov-state-models",
+      "text": "I care about how uncertainty in the transitions propagates into the long-time prediction, even when individual states look well characterized.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2607.13757"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Girsanov Reweighting for Uncertainty Propagation in Rare-Event Kinetics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0042:tensor-networks-dmrg-peps#CWDEEP1",
+      "topicId": "xsi0042",
+      "blockKey": "tensor-networks-dmrg-peps",
+      "text": "I like being able to ask which correlations the approximation cannot afford to represent and whether my conclusion depends on them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1710.03733"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Tensor Networks Anthology: Simulation techniques for many-body quantum lattice systems. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0042:analog-and-digital-quantum-simulators#CWDEEP2",
+      "topicId": "xsi0042",
+      "blockKey": "analog-and-digital-quantum-simulators",
+      "text": "I want an independent comparison in the range where hardware and conventional methods can both report the same observable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/science/articles/scientists-take-important-step-toward-mitigating-errors-analog-quantum-simulations"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientists Take an Important Step toward Mitigating Errors in Analog Quantum Simulations of Many-Body Problems | Department o. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0042:quantum-monte-carlo-and-lattice-qft#CWDEEP3",
+      "topicId": "xsi0042",
+      "blockKey": "quantum-monte-carlo-and-lattice-qft",
+      "text": "I appreciate having a statistical uncertainty I can report separately from the effects of working with a finite system.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1710.03733"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Tensor Networks Anthology: Simulation techniques for many-body quantum lattice systems. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0043:one-ultra-high-resolution-hero-run#CWDEEP1",
+      "topicId": "xsi0043",
+      "blockKey": "one-ultra-high-resolution-hero-run",
+      "text": "I want a detailed reference field that several other groups can use to evaluate their simpler approximations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://amrex-codes.github.io/amrex/docs_html/Introduction.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from AMReX Introduction — amrex 26.11-dev documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0043:resolution-ensemble-compromise#CWDEEP2",
+      "topicId": "xsi0043",
+      "blockKey": "resolution-ensemble-compromise",
+      "text": "I need enough detail to represent the event and enough independent runs to know whether I happened to get lucky.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://confluence.ecmwf.int/spaces/FUG/pages/673551056/Section%2B8.1.2%2BENS%2BMean%2Band%2Bspread"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Section 8.1.2 ENS Mean and spread - Forecast User Guide - ECMWF Confluence Wiki. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0043:massive-lower-res-probabilistic-ensembles#CWDEEP3",
+      "topicId": "xsi0043",
+      "blockKey": "massive-lower-res-probabilistic-ensembles",
+      "text": "I care about the likelihood of crossing a threshold, which a single striking realization cannot give me.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://confluence.ecmwf.int/spaces/FUG/pages/673551056/Section%2B8.1.2%2BENS%2BMean%2Band%2Bspread"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Section 8.1.2 ENS Mean and spread - Forecast User Guide - ECMWF Confluence Wiki. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0044:eulerian-fixed-amr-grids#CWDEEP1",
+      "topicId": "xsi0044",
+      "blockKey": "eulerian-fixed-amr-grids",
+      "text": "I want to compare the same location at many times without first reconstructing where the sampling points went.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1410.3219"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Rich: Open Source Hydrodynamic Simulation on a Moving Voronoi Mesh. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0044:lagrangian-smoothed-particle-hydrodynamics#CWDEEP2",
+      "topicId": "xsi0044",
+      "blockKey": "lagrangian-smoothed-particle-hydrodynamics",
+      "text": "I care about the history of a particular parcel even when it ends up far from its starting point.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1410.3219"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Rich: Open Source Hydrodynamic Simulation on a Moving Voronoi Mesh. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0044:ale-moving-voronoi-mesh#CWDEEP3",
+      "topicId": "xsi0044",
+      "blockKey": "ale-moving-voronoi-mesh",
+      "text": "I like a description where the cells can travel with the bulk motion without requiring every original neighbor to stay attached.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1410.3219"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Rich: Open Source Hydrodynamic Simulation on a Moving Voronoi Mesh. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0045:macroparticle-pic-and-hybrid-pic#CWDEEP1",
+      "topicId": "xsi0045",
+      "blockKey": "macroparticle-pic-and-hybrid-pic",
+      "text": "I value being able to trace a small group of representative particles back to where their histories began to diverge.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2611.07107"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A physics-based adaptive low-rank method for 6D Vlasov simulations. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0045:sparse-grid-and-low-rank-vlasov#CWDEEP2",
+      "topicId": "xsi0045",
+      "blockKey": "sparse-grid-and-low-rank-vlasov",
+      "text": "I want the complexity of the representation to respond to how much independent structure the solution actually contains.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2611.07107"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A physics-based adaptive low-rank method for 6D Vlasov simulations. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0045:noise-free-continuum-vlasov-fokker-planck#CWDEEP3",
+      "topicId": "xsi0045",
+      "blockKey": "noise-free-continuum-vlasov-fokker-planck",
+      "text": "I am interested in a weak feature whose shape could be mistaken for sampling variation in a particle calculation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2611.07107"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A physics-based adaptive low-rank method for 6D Vlasov simulations. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0046:on-the-fly-adaptive-kmc#CWDEEP1",
+      "topicId": "xsi0046",
+      "blockKey": "on-the-fly-adaptive-kmc",
+      "text": "I worry about ruling out an unfamiliar event simply because nobody thought to include it before the run.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/cond-mat/0310768#page=17"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 17\n\n# APPENDIX A: KINETIC MONTE CARLO METHOD\n\nIn t. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0046:cataloged-lattice-kinetic-monte-carlo#CWDEEP2",
+      "topicId": "xsi0046",
+      "blockKey": "cataloged-lattice-kinetic-monte-carlo",
+      "text": "I want two groups to be able to disagree about the rates while knowing they are talking about exactly the same list of possible changes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/cond-mat/0310768#page=17"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 17\n\n# APPENDIX A: KINETIC MONTE CARLO METHOD\n\nIn t. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0047:gradient-based-hamiltonian-mc#CWDEEP1",
+      "topicId": "xsi0047",
+      "blockKey": "gradient-based-hamiltonian-mc",
+      "text": "I appreciate diagnostics that can warn me about difficult geometry even when a trace looks superficially stable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1701.02434"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Conceptual Introduction to Hamiltonian Monte Carlo. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0047:tempering-and-sequential-monte-carlo#CWDEEP2",
+      "topicId": "xsi0047",
+      "blockKey": "tempering-and-sequential-monte-carlo",
+      "text": "I want to see whether competing explanations survive as a population of samples is progressively reweighted.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/1804.06406#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from MNRAS in press, 1–14 (2018). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0047:nested-sampling-for-multimodal-evidence#CWDEEP3",
+      "topicId": "xsi0047",
+      "blockKey": "nested-sampling-for-multimodal-evidence",
+      "text": "I need a comparison that accounts for how much prior volume a good fit occupies instead of reporting only its best point.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/1804.06406#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from MNRAS in press, 1–14 (2018). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0048:stochastic-monte-carlo-transport#CWDEEP1",
+      "topicId": "xsi0048",
+      "blockKey": "stochastic-monte-carlo-transport",
+      "text": "I want a reference for cases where two very different angular patterns share the same low-order summaries.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1701.07027"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Analytic Closures for M1 Neutrino Transport. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0048:deterministic-moment-closures-m1-fld#CWDEEP2",
+      "topicId": "xsi0048",
+      "blockKey": "deterministic-moment-closures-m1-fld",
+      "text": "I care most about a smooth time series of integrated quantities and would rather examine a closure assumption than disentangle sampling fluctuations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1701.07027"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Analytic Closures for M1 Neutrino Transport. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0049:alchemical-perturbation-and-ti#CWDEEP1",
+      "topicId": "xsi0049",
+      "blockKey": "alchemical-perturbation-and-ti",
+      "text": "I want to compare endpoints without making a claim that the path I used to connect them is a physical mechanism.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/2010.14193#page=3"
+      ],
+      "sources": [],
+      "note": "Editorial inference from GROMACS Implementation of Free Energy Calculations with Non-Pairwise Variationally Derived Intermediates. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0049:collective-variable-pmf-metadynamics#CWDEEP2",
+      "topicId": "xsi0049",
+      "blockKey": "collective-variable-pmf-metadynamics",
+      "text": "I want to see where a broad range of configurations gets compressed into one reported value.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2607.13757"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Girsanov Reweighting for Uncertainty Propagation in Rare-Event Kinetics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0050:adjoint-variational-4d-var#CWDEEP1",
+      "topicId": "xsi0050",
+      "blockKey": "adjoint-variational-4d-var",
+      "text": "I want an observation near the end of a time interval to inform my estimate of how the interval began.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://events.ecmwf.int/event/376/contributions/4280/attachments/2465/4264/Bonavita_EDA_HYBRID_DA_TC_2024.pdf#page=30"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # Hybrid Data Assimilation: Applications. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0050:hybrid-ensemble-variational-4denvar#CWDEEP2",
+      "topicId": "xsi0050",
+      "blockKey": "hybrid-ensemble-variational-4denvar",
+      "text": "I like keeping a stable background estimate of relationships when the current ensemble is too small to establish them on its own.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://events.ecmwf.int/event/376/contributions/4280/attachments/2465/4264/Bonavita_EDA_HYBRID_DA_TC_2024.pdf#page=30"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # Hybrid Data Assimilation: Applications. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0050:ensemble-kalman-and-particle-filters#CWDEEP3",
+      "topicId": "xsi0050",
+      "blockKey": "ensemble-kalman-and-particle-filters",
+      "text": "I want to carry several plausible starting states into a forecast instead of committing to one reconstructed history.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://confluence.ecmwf.int/spaces/FUG/pages/673551056/Section%2B8.1.2%2BENS%2BMean%2Band%2Bspread"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Section 8.1.2 ENS Mean and spread - Forecast User Guide - ECMWF Confluence Wiki. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0080:forward-high-fidelity-exploration#CWDEEP1",
+      "topicId": "xsi0080",
+      "blockKey": "forward-high-fidelity-exploration",
+      "text": "I want to see whether my chosen objective overlooks a change elsewhere in the solution that I would consider unacceptable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2601.10920"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Variational State-Dependent Inverse Problems in PDE-Constrained Optimization: A Survey of Contemporary Computational Methods . Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0080:outer-loop-ensemble-uq#CWDEEP2",
+      "topicId": "xsi0080",
+      "blockKey": "outer-loop-ensemble-uq",
+      "text": "I care more about a region of consistently good choices than a single optimum that disappears with a small change of assumptions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1806.10761"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Survey of multifidelity methods in uncertainty propagation, inference, and optimization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0080:end-to-end-adjoint-inverse-design#CWDEEP3",
+      "topicId": "xsi0080",
+      "blockKey": "end-to-end-adjoint-inverse-design",
+      "text": "I want to know which of many design choices can still affect the output at the point where the current design has stalled.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://docs.jax.dev/en/latest/jax.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from API Reference — JAX documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0051:intrusive-projection-pod-reduced-basis#CWDEEP1",
+      "topicId": "xsi0051",
+      "blockKey": "intrusive-projection-pod-reduced-basis",
+      "text": "I like being able to inspect which patterns a discarded mode would put back into the solution.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2308.02802"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Learning physics-based reduced-order models from data using nonlinear manifolds. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0051:operator-inference-physics-preserving-rom#CWDEEP2",
+      "topicId": "xsi0051",
+      "blockKey": "operator-inference-physics-preserving-rom",
+      "text": "I need a reduced description that keeps a known physical structure even when the original code exposes only its outputs.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2308.02802"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Learning physics-based reduced-order models from data using nonlinear manifolds. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0051:nonlinear-autoencoder-latent-dynamics#CWDEEP3",
+      "topicId": "xsi0051",
+      "blockKey": "nonlinear-autoencoder-latent-dynamics",
+      "text": "A pattern that merely moves across the domain can consume many fixed modes. I want coordinates that follow its movement.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2308.02802"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Learning physics-based reduced-order models from data using nonlinear manifolds. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0012:direct-concurrent-multi-scale#CWDEEP1",
+      "topicId": "xsi0012",
+      "blockKey": "direct-concurrent-multi-scale",
+      "text": "I worry that a one-way handoff misses a feedback that changes the very quantity transferred between scales.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/2111.03199#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Available online at www.sciencedirect.com. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0012:hierarchical-parameter-hand-off#CWDEEP2",
+      "topicId": "xsi0012",
+      "blockKey": "hierarchical-parameter-hand-off",
+      "text": "I want different groups to be able to replace their own model without rebuilding the other group’s code.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/2111.03199#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Available online at www.sciencedirect.com. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0012:autonomous-single-scale-effective-models#CWDEEP3",
+      "topicId": "xsi0012",
+      "blockKey": "autonomous-single-scale-effective-models",
+      "text": "I favor an effective model when its quantities can be checked directly and the extra detail would be almost entirely inferred.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/2111.03199#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Available online at www.sciencedirect.com. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0013:symplectic-integrators#CWDEEP1",
+      "topicId": "xsi0013",
+      "blockKey": "symplectic-integrators",
+      "text": "I care whether a family of long trajectories retains its qualitative geometry even after individual phases have drifted apart.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/1711.05337#page=31"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Geometric integrators and Hamiltonian Monte Carlo 31. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0013:high-order-adaptive-steppers#CWDEEP2",
+      "topicId": "xsi0013",
+      "blockKey": "high-order-adaptive-steppers",
+      "text": "I want the time resolution to follow brief changes in the solution instead of paying their cost throughout the quiet intervals.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://docs.sciml.ai/DiffEqDocs/v6.17/solvers/split_ode_solve/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Split ODE Solvers · DifferentialEquations.jl. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0014:structured-uniform-grids-spectral-methods#CWSI1",
+      "topicId": "xsi0014",
+      "blockKey": "structured-uniform-grids-spectral-methods",
+      "text": "I prefer a structured bulk grid when an embedded boundary can represent the irregular geometry. I can keep the regular mesh through most of the domain without assuming the boundary is rectangular.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://amrex-codes.github.io/amrex/docs_html/EB_Chapter.html"
+      ],
+      "note": "AMReX documents a uniform block-structured base mesh with cut and covered cells. This motivates the structured-grid portion of the combined pole and does not assert that the cited discretization is spectral."
+    },
+    {
+      "id": "R:xsi0014:unstructured-adaptive-meshes#CWDEEP1",
+      "topicId": "xsi0014",
+      "blockKey": "unstructured-adaptive-meshes",
+      "text": "I want to move resolution with a curved feature without imposing its smallest scale on the whole domain.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://mfem.org/features/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from MFEM - Finite Element Discretization Library. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0014:conservative-finite-volumes-fv#CWDEEP2",
+      "topicId": "xsi0014",
+      "blockKey": "conservative-finite-volumes-fv",
+      "text": "I like being able to account for what entered and left a particular region when a global balance goes wrong.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://mfem.org/features/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from MFEM - Finite Element Discretization Library. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0014:finite-elements-and-discontinuous-galerkin#CWDEEP3",
+      "topicId": "xsi0014",
+      "blockKey": "finite-elements-and-discontinuous-galerkin",
+      "text": "I want to change the approximation order without having to replace the underlying geometric description.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://mfem.org/features/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from MFEM - Finite Element Discretization Library. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0015:resolution#CWDEEP1",
+      "topicId": "xsi0015",
+      "blockKey": "resolution",
+      "text": "I want to know whether two apparently separate peaks are actually a single unresolved feature.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://amrex-codes.github.io/amrex/docs_html/Introduction.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from AMReX Introduction — amrex 26.11-dev documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0015:resolve-the-region-that-matters#CWDEEP2",
+      "topicId": "xsi0015",
+      "blockKey": "resolve-the-region-that-matters",
+      "text": "I want enough detail near the observation to compare like with like while keeping the distant surroundings affordable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://amrex-codes.github.io/amrex/docs_html/Introduction.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from AMReX Introduction — amrex 26.11-dev documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0015:domain-size#CWDEEP3",
+      "topicId": "xsi0015",
+      "blockKey": "domain-size",
+      "text": "I worry that a boundary placed too close to the region of interest can make an otherwise precise result misleading.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://amrex-codes.github.io/amrex/docs_html/Introduction.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from AMReX Introduction — amrex 26.11-dev documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0016:strict#CWDEEP1",
+      "topicId": "xsi0016",
+      "blockKey": "strict",
+      "text": "I want to see the expected rate of change across refinements because two successive answers can agree for the same wrong reason.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0016:converged-enough-checked#CWDEEP2",
+      "topicId": "xsi0016",
+      "blockKey": "converged-enough-checked",
+      "text": "I need the remaining numerical uncertainty to be small relative to the difference that would change our choice.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0016:pragmatic#CWDEEP3",
+      "topicId": "xsi0016",
+      "blockKey": "pragmatic",
+      "text": "I would sometimes spend the last hours on an independent comparison instead of squeezing another digit from the same approximation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1806.10761"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Survey of multifidelity methods in uncertainty propagation, inference, and optimization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0052:clean-uniform-structured-grids#CWDEEP1",
+      "topicId": "xsi0052",
+      "blockKey": "clean-uniform-structured-grids",
+      "text": "I value being able to compare the same cells across runs without reconstructing the history of the mesh.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://amrex-codes.github.io/amrex/docs_html/Introduction.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from AMReX Introduction — amrex 26.11-dev documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0052:static-nested-unstructured-meshes#CWDEEP2",
+      "topicId": "xsi0052",
+      "blockKey": "static-nested-unstructured-meshes",
+      "text": "When the important locations are known in advance, I want the same resolution there for every case in the study.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://amrex-codes.github.io/amrex/docs_html/Introduction.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from AMReX Introduction — amrex 26.11-dev documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0052:dynamic-adaptive-mesh-refinement#CWDEEP3",
+      "topicId": "xsi0052",
+      "blockKey": "dynamic-adaptive-mesh-refinement",
+      "text": "I like letting the calculation reveal where detail is needed when the feature I care about travels farther than expected.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://amrex-codes.github.io/amrex/docs_html/Introduction.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from AMReX Introduction — amrex 26.11-dev documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0053:explicit-local-time-stepping#CWDEEP1",
+      "topicId": "xsi0053",
+      "blockKey": "explicit-local-time-stepping",
+      "text": "I want a small region with fast dynamics to set its own pace without forcing every other region to wait for it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://petsc.org/main/manual/ts/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from TS: Scalable ODE and DAE Solvers — PETSc v3.26.2-693-gf4e20a06c6fb documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0053:imex-operator-splitting#CWDEEP2",
+      "topicId": "xsi0053",
+      "blockKey": "imex-operator-splitting",
+      "text": "I like preserving a simple treatment for most terms while isolating the one that imposes an unreasonable time step.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://docs.sciml.ai/DiffEqDocs/v6.17/solvers/split_ode_solve/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Split ODE Solvers · DifferentialEquations.jl. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0053:fully-implicit-newton-krylov#CWDEEP3",
+      "topicId": "xsi0053",
+      "blockKey": "fully-implicit-newton-krylov",
+      "text": "I am willing to solve a harder problem at each step when the fast transient is incidental to the slow behavior I need.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://petsc.org/main/manual/ts/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from TS: Scalable ODE and DAE Solvers — PETSc v3.26.2-693-gf4e20a06c6fb documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0054:strict-fp64-everywhere#CWDEEP1",
+      "topicId": "xsi0054",
+      "blockKey": "strict-fp64-everywhere",
+      "text": "I want a high-precision reference before deciding whether a disagreement comes from arithmetic or the underlying approximation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2411.00442"
+      ],
+      "sources": [],
+      "note": "Editorial inference from FPRev: Revealing the Order of Floating-Point Summation by Numerical Testing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0054:mixed-precision-with-fp64-accumulation#CWDEEP2",
+      "topicId": "xsi0054",
+      "blockKey": "mixed-precision-with-fp64-accumulation",
+      "text": "I care more about preserving the accuracy of a long accumulation than storing every intermediate with the same number of bits.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/accuracy-considerations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Accuracy Considerations — NVIDIA TensorRT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0054:embrace-low-precision-tensor-cores#CWDEEP3",
+      "topicId": "xsi0054",
+      "blockKey": "embrace-low-precision-tensor-cores",
+      "text": "I would take a lower-precision first look when it lets a much larger set of candidates fit in memory for later checking.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/accuracy-considerations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Accuracy Considerations — NVIDIA TensorRT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0055:bulletproof-direct-sparse-lu-cholesky#CWDEEP1",
+      "topicId": "xsi0055",
+      "blockKey": "bulletproof-direct-sparse-lu-cholesky",
+      "text": "I often need many answers for the same matrix. The cost of one factorization looks different when I can reuse it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://petsc.org/release/manual/ksp/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from KSP: Linear System Solvers — PETSc 3.26.1 documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0055:preconditioned-hybrid-solvers#CWDEEP2",
+      "topicId": "xsi0055",
+      "blockKey": "preconditioned-hybrid-solvers",
+      "text": "I like being able to change the preconditioner while keeping the outer convergence test fixed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://petsc.org/release/manual/ksp/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from KSP: Linear System Solvers — PETSc 3.26.1 documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0055:matrix-free-iterative-krylov-methods#CWDEEP3",
+      "topicId": "xsi0055",
+      "blockKey": "matrix-free-iterative-krylov-methods",
+      "text": "I can describe the action of my operator naturally even when explicitly storing every entry would dominate memory.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://petsc.org/release/manual/ksp/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from KSP: Linear System Solvers — PETSc 3.26.1 documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0056:hand-crafted-geometric-multigrid#CWDEEP1",
+      "topicId": "xsi0056",
+      "blockKey": "hand-crafted-geometric-multigrid",
+      "text": "I want a coarse problem whose variables still correspond to features of the geometry I understand.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/1910.01900#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # Hybrid multigrid methods for high-order discontinuous Galerkin discretizations. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0056:semi-algebraic-hybrid-coarsening#CWDEEP2",
+      "topicId": "xsi0056",
+      "blockKey": "semi-algebraic-hybrid-coarsening",
+      "text": "I can use the mesh hierarchy where it exists and let an algebraic method handle the part supplied by another code.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/1910.01900#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # Hybrid multigrid methods for high-order discontinuous Galerkin discretizations. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0056:black-box-algebraic-multigrid#CWDEEP3",
+      "topicId": "xsi0056",
+      "blockKey": "black-box-algebraic-multigrid",
+      "text": "I sometimes receive a matrix with no usable mesh description. I still need a way to separate large-scale error from local variation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://amgcl.readthedocs.io/en/latest/amg_overview.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Algebraic Multigrid — AMGCL 0.0.1 documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0057:fft-and-particle-mesh-ewald#CWDEEP1",
+      "topicId": "xsi0057",
+      "blockKey": "fft-and-particle-mesh-ewald",
+      "text": "I like being able to reuse a regular grid already needed by another part of the calculation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/astro-ph/9703122"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A comparison between Fast Multipole Algorithm and Tree-Code to evaluate gravitational forces in 3-D. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0057:tree-code-and-hybrid-particle-mesh#CWDEEP2",
+      "topicId": "xsi0057",
+      "blockKey": "tree-code-and-hybrid-particle-mesh",
+      "text": "I want the expense of representing a crowded region to reflect where the points actually are.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/astro-ph/9703122"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A comparison between Fast Multipole Algorithm and Tree-Code to evaluate gravitational forces in 3-D. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0057:fast-multipole-fmm-and-h-matrices#CWDEEP3",
+      "topicId": "xsi0057",
+      "blockKey": "fast-multipole-fmm-and-h-matrices",
+      "text": "I prefer a method where I can assess the cost of an additional level of approximation separately from the number of distant interactions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/astro-ph/9703122"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A comparison between Fast Multipole Algorithm and Tree-Code to evaluate gravitational forces in 3-D. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0058:classical-deterministic-svd-qr-only#CWDEEP1",
+      "topicId": "xsi0058",
+      "blockKey": "classical-deterministic-svd-qr-only",
+      "text": "I need a stable reference when two nearly equal components make the interpretation of a reduced basis contentious.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2002.01387"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Randomized Numerical Linear Algebra: Foundations & Algorithms. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0058:randomized-sketch-plus-deterministic-check#CWDEEP2",
+      "topicId": "xsi0058",
+      "blockKey": "randomized-sketch-plus-deterministic-check",
+      "text": "I like a fast proposal when I can check its residual against the original data before trusting it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2002.01387"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Randomized Numerical Linear Algebra: Foundations & Algorithms. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0058:randomized-linear-algebra-first#CWDEEP3",
+      "topicId": "xsi0058",
+      "blockKey": "randomized-linear-algebra-first",
+      "text": "When reading the whole data set dominates the cost, I care how much structure I can learn in a few passes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2002.01387"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Randomized Numerical Linear Algebra: Foundations & Algorithms. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0059:clean-synchronous-bulk-parallel-mpi#CWDEEP1",
+      "topicId": "xsi0059",
+      "blockKey": "clean-synchronous-bulk-parallel-mpi",
+      "text": "I want a clear point where I can compare the state of every part of a parallel run when I am tracking down a discrepancy.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/1806.07984#page=24"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Enclave Tasking for DG Methods on Dynamically Adaptive Meshes | SIAM Journal on Scientific Computing | Vol. 42, No. 3 | Socie. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0059:overlap-compute-and-non-blocking-comms#CWDEEP2",
+      "topicId": "xsi0059",
+      "blockKey": "overlap-compute-and-non-blocking-comms",
+      "text": "I would rather use the time spent waiting for neighboring values to finish independent work than redesign the whole solver.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/1806.07984#page=24"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Enclave Tasking for DG Methods on Dynamically Adaptive Meshes | SIAM Journal on Scientific Computing | Vol. 42, No. 3 | Socie. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0059:task-based-and-asynchronous-execution#CWDEEP3",
+      "topicId": "xsi0059",
+      "blockKey": "task-based-and-asynchronous-execution",
+      "text": "I want the next piece of work to depend on the data actually available when different regions take very different amounts of time.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/1806.07984#page=24"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Enclave Tasking for DG Methods on Dynamically Adaptive Meshes | SIAM Journal on Scientific Computing | Vol. 42, No. 3 | Socie. Context only. No claim of prevalence or direct testimony."
     }
   ],
-  "reviewedTopicCount": 21,
+  "reviewedTopicCount": 47,
   "remainingTopicIds": [
-    "xsi0040",
-    "xsi0041",
-    "xsi0042",
-    "xsi0043",
-    "xsi0044",
-    "xsi0045",
-    "xsi0046",
-    "xsi0047",
-    "xsi0048",
-    "xsi0049",
-    "xsi0050",
-    "xsi0080",
-    "xsi0051",
-    "xsi0012",
-    "xsi0013",
-    "xsi0014",
-    "xsi0015",
-    "xsi0016",
-    "xsi0052",
-    "xsi0053",
-    "xsi0054",
-    "xsi0055",
-    "xsi0056",
-    "xsi0057",
-    "xsi0058",
-    "xsi0059",
     "xsi0017",
     "xsi0018",
     "xsi0019",
