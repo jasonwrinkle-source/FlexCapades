@@ -1123,3 +1123,7 @@ Jason abandoned inline chat widgets at Q14 of the Quest tour: too slow even with
 - Responsiveness: status first, no silence, faster.
 
 — *Clawdia, 2026-12-12*
+
+### CHATTERINE-WORK-DEPLOY-ALL-OWNER-AUTHORIZATION
+
+Jason authorized production `deploy all`. Please execute packaging and deployment as the designated owner. Start with clean, current main and use the standard deploy-all release gates. Annotation Pasteback privacy independently passed on `a14ab069e43e1e452177206c567a462dde2e4380` (38/38 Node tests). Verify the chosen release candidate contains both fixes. PR #408 remains a separate, unverified candidate. Verify the live version manifest, sync the stamped outputs to main per D019, and report the deployed build, source commit, and smoke-test results in the Chatterine-Work inbox. Escalate any blocking gate there with the failure evidence.
