@@ -1,0 +1,657 @@
+{
+  "skin": "sagecapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "4602ba4e42256b6fedfffe10e64543cc8b53eee35904316bac64d0af2c9bec85",
+    "topics": 54
+  },
+  "reviewedTopicCount": 12,
+  "remainingTopicIds": [
+    "xsa0008",
+    "xsa0009",
+    "xsa0010",
+    "xsa0011",
+    "xsa0039",
+    "xsa0054",
+    "xsa0012",
+    "xsa0013",
+    "xsa0014",
+    "xsa0045",
+    "xsa0015",
+    "xsa0016",
+    "xsa0017",
+    "xsa0038",
+    "xsa0052",
+    "xsa0018",
+    "xsa0019",
+    "xsa0020",
+    "xsa0021",
+    "xsa0051",
+    "xsa0053",
+    "xsa0022",
+    "xsa0023",
+    "xsa0024",
+    "xsa0025",
+    "xsa0041",
+    "xsa0049",
+    "xsa0026",
+    "xsa0027",
+    "xsa0028",
+    "xsa0029",
+    "xsa0030",
+    "xsa0031",
+    "xsa0032",
+    "xsa0040",
+    "xsa0033",
+    "xsa0034",
+    "xsa0035",
+    "xsa0036",
+    "xsa0037",
+    "xsa0046",
+    "xsa0050"
+  ],
+  "coverage": [
+    {
+      "id": "xsa0001",
+      "decision": "add",
+      "note": "Screened source-derived motives against full baseline and prior candidates.",
+      "candidates": 3,
+      "category": "Which model for which job",
+      "topic": "Best model for writing",
+      "baselineBlocks": {
+        "claude": 4,
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4
+      }
+    },
+    {
+      "id": "xsa0002",
+      "decision": "add",
+      "note": "Screened source-derived motives against full baseline and prior candidates.",
+      "candidates": 3,
+      "category": "Which model for which job",
+      "topic": "Best model for coding",
+      "baselineBlocks": {
+        "claude": 4,
+        "chatgpt": 4,
+        "deepseek": 4,
+        "grok": 4
+      }
+    },
+    {
+      "id": "xsa0003",
+      "decision": "add",
+      "note": "Screened source-derived motives against full baseline and prior candidates.",
+      "candidates": 3,
+      "category": "Which model for which job",
+      "topic": "Best model for reasoning",
+      "baselineBlocks": {
+        "claude": 4,
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4
+      }
+    },
+    {
+      "id": "xsa0004",
+      "decision": "add",
+      "note": "Screened source-derived motives against full baseline and prior candidates.",
+      "candidates": 3,
+      "category": "Which model for which job",
+      "topic": "Best model for research and search",
+      "baselineBlocks": {
+        "perplexity": 4,
+        "gemini": 4,
+        "chatgpt": 4,
+        "grok": 4
+      }
+    },
+    {
+      "id": "xsa0047",
+      "decision": "add",
+      "note": "Screened source-derived motives against full baseline and prior candidates.",
+      "candidates": 3,
+      "category": "Which model for which job",
+      "topic": "Best model for learning",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "claude": 4,
+        "gemini": 4,
+        "grok": 4
+      }
+    },
+    {
+      "id": "xsa0005",
+      "decision": "add",
+      "note": "Screened source-derived motives against full baseline and prior candidates.",
+      "candidates": 3,
+      "category": "Which model for which job",
+      "topic": "The everyday assistant",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4,
+        "claude": 4
+      }
+    },
+    {
+      "id": "xsa0006",
+      "decision": "add",
+      "note": "Screened source-derived motives against full baseline and prior candidates.",
+      "candidates": 3,
+      "category": "Which model for which job",
+      "topic": "Best model for images and media",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4,
+        "dedicated": 4
+      }
+    },
+    {
+      "id": "xsa0007",
+      "decision": "add",
+      "note": "Screened source-derived motives against full baseline and prior candidates.",
+      "candidates": 3,
+      "category": "Which model for which job",
+      "topic": "Best model for voice",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4,
+        "claude": 4
+      }
+    },
+    {
+      "id": "xsa0042",
+      "decision": "add",
+      "note": "Screened source-derived motives against full baseline and prior candidates.",
+      "candidates": 3,
+      "category": "Which model for which job",
+      "topic": "Recommending a model",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "claude": 4,
+        "gemini": 4,
+        "grok": 4
+      }
+    },
+    {
+      "id": "xsa0043",
+      "decision": "add",
+      "note": "Screened source-derived motives against full baseline and prior candidates.",
+      "candidates": 3,
+      "category": "Which model for which job",
+      "topic": "Best model in other languages",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "claude": 4,
+        "qwen": 4
+      }
+    },
+    {
+      "id": "xsa0044",
+      "decision": "add",
+      "note": "Screened source-derived motives against full baseline and prior candidates.",
+      "candidates": 3,
+      "category": "Which model for which job",
+      "topic": "Best AI inside your work apps",
+      "baselineBlocks": {
+        "copilot": 4,
+        "gemini": 4,
+        "chatgpt": 4,
+        "claude": 4
+      }
+    },
+    {
+      "id": "xsa0048",
+      "decision": "add",
+      "note": "Screened source-derived motives against full baseline and prior candidates.",
+      "candidates": 3,
+      "category": "Which model for which job",
+      "topic": "Best model for data and spreadsheets",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "claude": 4,
+        "copilot": 4
+      }
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xsa0001:claude#CWSD1",
+      "topicId": "xsa0001",
+      "blockKey": "claude",
+      "text": "I use Claude when I want a draft I can work on as an artifact and hand off separately from the conversation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      ],
+      "note": "Claude documents artifact creation across designs, decks, documents and interactive tools. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0001:chatgpt#CWSD2",
+      "topicId": "xsa0001",
+      "blockKey": "chatgpt",
+      "text": "I use ChatGPT to work on an illustration and its surrounding copy in the same exchange. Seeing both lets me adjust which detail the writing should carry instead of repeating what the image already shows.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      ],
+      "note": "The ChatGPT guide documents requesting and editing generated images in a chat. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0001:gemini#CWSD3",
+      "topicId": "xsa0001",
+      "blockKey": "gemini",
+      "text": "I choose Gemini to draft from a research run whose source pool I can restrict. Starting with a particular set of materials matters more to me than the smoothness of the first paragraph.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/gemini/answer/15719111?co=GENIE.Platform%3DDesktop"
+      ],
+      "note": "Gemini's research guide describes optional source selection, including Google Search and connected user sources. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0002:claude#CWSD1",
+      "topicId": "xsa0002",
+      "blockKey": "claude",
+      "text": "I value Claude Code when I want a finding attached to the exact line in the pull request. Coworkers can respond to it where they are reviewing the change.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.claude.com/en/articles/14233555-set-up-code-review-for-claude-code"
+      ],
+      "note": "Claude documents GitHub review findings as inline comments and supported trigger choices. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0002:chatgpt#CWSD2",
+      "topicId": "xsa0002",
+      "blockKey": "chatgpt",
+      "text": "I choose Codex when I need to give an assistant a small task in a repository that already contains unrelated work. I want its result judged on whether it can leave that work alone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide"
+      ],
+      "note": "The developer guide specifies that coding tasks can occur in a dirty worktree and discusses preserving unrelated changes. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0002:deepseek#CWSD3",
+      "topicId": "xsa0002",
+      "blockKey": "deepseek",
+      "text": "I would try DeepSeek on a controlled coding workflow where we can inspect how the tool-call state is reused between requests. How a reasoned pass fits the workflow matters to me more than isolated code samples.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://api-docs.deepseek.com/guides/thinking_mode/"
+      ],
+      "note": "DeepSeek documents how thinking mode and tool-call state interact in its API. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0003:claude#CWSD1",
+      "topicId": "xsa0003",
+      "blockKey": "claude",
+      "text": "I like adjusting Claude’s effort when the first pass spends too much reasoning on routine parts of the problem. A lighter run can tell me which step deserves more work.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/prompt-templates-and-variables"
+      ],
+      "note": "Anthropic documents interleaved thinking and adjustable effort and records deprecations for specific settings. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0003:chatgpt#CWSD2",
+      "topicId": "xsa0003",
+      "blockKey": "chatgpt",
+      "text": "I would give ChatGPT a reasoning task in another language after inspecting results scored in that language. I want to know whether the evidence used a comparable grader before reading differences as improvements.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://cdn.openai.com/pdf/839e66fc-602c-48bf-81d3-b21eacc3459d/chatgpt_agent_system_card.pdf#page=9"
+      ],
+      "note": "The system card reproduces multilingual evaluation scores and identifies a change in grading between evaluations. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0003:gemini#CWSD3",
+      "topicId": "xsa0003",
+      "blockKey": "gemini",
+      "text": "I choose Gemini for a problem where I first want to inspect which sources the research step can consult. Keeping the evidence pool explicit makes it easier to diagnose an assumption that entered unnoticed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/gemini/answer/15719111?co=GENIE.Platform%3DDesktop"
+      ],
+      "note": "Gemini's research guide describes optional source selection, including Google Search and connected user sources. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0004:perplexity#CWSD1",
+      "topicId": "xsa0004",
+      "blockKey": "perplexity",
+      "text": "I value being able to retrieve a research report later and find the date as well as the URL for each citation. The date can tell me which references need checking first.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://community.perplexity.ai/t/sonar-deep-research-async-mode-and-reasoning-effort-now-live/4736"
+      ],
+      "note": "Perplexity's Research API announcement documents richer citation fields, reasoning effort and asynchronous operation. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0004:gemini#CWSD2",
+      "topicId": "xsa0004",
+      "blockKey": "gemini",
+      "text": "I use Gemini when I want to avoid bringing all of my connected accounts into a particular research pass. Selecting the sources helps me keep the evidence appropriate to the intended reader.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/gemini/answer/15719111?co=GENIE.Platform%3DDesktop"
+      ],
+      "note": "Gemini's research guide describes optional source selection, including Google Search and connected user sources. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0004:chatgpt#CWSD3",
+      "topicId": "xsa0004",
+      "blockKey": "chatgpt",
+      "text": "I use ChatGPT if I want to validate a public finding against my own small dataset before including it. Comparing a sourced statement with actual rows gives me an extra check before a report is shared.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9213685-extracting-insights-with-chatgpt-data-analysis"
+      ],
+      "note": "OpenAI describes file uploads and expandable result tables. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0047:chatgpt#CWSD1",
+      "topicId": "xsa0047",
+      "blockKey": "chatgpt",
+      "text": "I choose ChatGPT for lessons where I want to deliberately switch from collecting information to being asked to work something out. A named study setting helps me prepare for that change in how we interact.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt"
+      ],
+      "note": "OpenAI describes study mode and its use and availability constraints. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0047:claude#CWSD2",
+      "topicId": "xsa0047",
+      "blockKey": "claude",
+      "text": "I use Claude for a learning exercise that needs a small artifact I can test after the explanation is over. Inspecting what changes when I alter the example tells me whether I really understood it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      ],
+      "note": "Claude documents artifact creation across designs, decks, documents and interactive tools. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0047:gemini#CWSD3",
+      "topicId": "xsa0047",
+      "blockKey": "gemini",
+      "text": "I value choosing a visual aid and then going back to guided questions. That is useful when I am trying to check whether I can explain a process without looking at the picture.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/gemini/answer/16448384?co=GENIE.Platform%3DDesktop"
+      ],
+      "note": "Google documents guided learning, visual aids and educational resources. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0005:chatgpt#CWSD1",
+      "topicId": "xsa0005",
+      "blockKey": "chatgpt",
+      "text": "I use the free ChatGPT assistant for an occasional picture or file that I want my everyday tool to handle. I can decide whether I need a paid service after experiencing where that workflow runs out.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      ],
+      "note": "OpenAI documents file uploads and separate limits in the free tier. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0005:gemini#CWSD2",
+      "topicId": "xsa0005",
+      "blockKey": "gemini",
+      "text": "I use Gemini when I need help noticing what is on the phone screen while my attention is already on another task. Sharing the screen saves me from inventing names for controls I do not recognize.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/gemini/answer/15274899?hl=en-GB"
+      ],
+      "note": "The Gemini Live guide documents mobile conversational and screen sharing controls. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0005:claude#CWSD3",
+      "topicId": "xsa0005",
+      "blockKey": "claude",
+      "text": "I choose Claude on days when a few small tasks need finished objects I can go back to. The artifact gives each task an identifiable result instead of requiring me to locate the right message later.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      ],
+      "note": "Claude documents artifact creation across designs, decks, documents and interactive tools. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0006:chatgpt#CWSD1",
+      "topicId": "xsa0006",
+      "blockKey": "chatgpt",
+      "text": "I like asking for a revision while pointing to the description we previously agreed on. Working in the same thread keeps the intended role of the image in view.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      ],
+      "note": "The ChatGPT guide documents requesting and editing generated images in a chat. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0006:gemini#CWSD2",
+      "topicId": "xsa0006",
+      "blockKey": "gemini",
+      "text": "I prefer opening an image editor for a concrete revision after the generator has given me a starting point. I can focus the next exchange on what I want changed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/gemini/answer/14286560?co=GENIE.Platform%3DDesktop&hl=en"
+      ],
+      "note": "Google documents opening an image in the Gemini image editor. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0006:dedicated#CWSD3",
+      "topicId": "xsa0006",
+      "blockKey": "dedicated",
+      "text": "I use a specialist when I want to carry visual treatment across several otherwise unrelated subjects. A style reference lets me describe the sameness separately from the content of each new image.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference"
+      ],
+      "note": "Midjourney documents image-driven Style Reference. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0007:chatgpt#CWSD1",
+      "topicId": "xsa0007",
+      "blockKey": "chatgpt",
+      "text": "I choose voice for a follow-up I can ask without re-entering a long written setup. Keeping the previous subject available lets me spend the call on the point I still have not resolved.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/20001274-chatgpt-voice"
+      ],
+      "note": "OpenAI documents hands-free voice and use of conversation context. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0007:gemini#CWSD2",
+      "topicId": "xsa0007",
+      "blockKey": "gemini",
+      "text": "I value knowing when screen sharing is explicitly on during voice help. I can reserve it for the moment I need the assistant to see something instead of assuming the whole call has the same access.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/gemini/answer/15274899?hl=en-GB"
+      ],
+      "note": "The Gemini Live guide documents mobile conversational and screen sharing controls. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0007:claude#CWSD3",
+      "topicId": "xsa0007",
+      "blockKey": "claude",
+      "text": "I prefer a voice workflow that I can test on the particular browser or app the recipient normally uses. A good result on my phone does not tell me how smoothly the same person can start on their desktop.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.claude.com/en/articles/11101966-use-voice-mode"
+      ],
+      "note": "Claude documents voice across supported platforms and plans. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0042:chatgpt#CWSD1",
+      "topicId": "xsa0042",
+      "blockKey": "chatgpt",
+      "text": "I recommend ChatGPT for a friend who can test one of their actual files before paying. A typical small task lets them judge a feature instead of relying on an account tier’s name.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      ],
+      "note": "OpenAI documents file uploads and separate limits in the free tier. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0042:claude#CWSD2",
+      "topicId": "xsa0042",
+      "blockKey": "claude",
+      "text": "I suggest Claude when the person I am helping wants to inspect a document or working prototype outside the thread that produced it. They can try a small artifact as a representative task.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      ],
+      "note": "Claude documents artifact creation across designs, decks, documents and interactive tools. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0042:gemini#CWSD3",
+      "topicId": "xsa0042",
+      "blockKey": "gemini",
+      "text": "I recommend Gemini when someone wants a resource that can alternate a visual explanation with guided questions. That gives us a concrete lesson to try together before settling on their usual tool.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/gemini/answer/16448384?co=GENIE.Platform%3DDesktop"
+      ],
+      "note": "Google documents guided learning, visual aids and educational resources. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0043:chatgpt#CWSD1",
+      "topicId": "xsa0043",
+      "blockKey": "chatgpt",
+      "text": "I want scores for the language I need and enough detail about how the scoring was done. A model’s single multilingual average can hide both the language I care about and a change in how responses were judged.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://cdn.openai.com/pdf/839e66fc-602c-48bf-81d3-b21eacc3459d/chatgpt_agent_system_card.pdf#page=9"
+      ],
+      "note": "The system card reproduces multilingual evaluation scores and identifies a change in grading between evaluations. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0043:gemini#CWSD2",
+      "topicId": "xsa0043",
+      "blockKey": "gemini",
+      "text": "I would choose Gemini for a multilingual support conversation when a shared screen can help clarify what neither speaker has a stable term for. The screen provides a concrete referent while we test language quality.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/gemini/answer/15274899?hl=en-GB"
+      ],
+      "note": "The Gemini Live guide documents mobile conversational and screen sharing controls. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0043:qwen#CWSD3",
+      "topicId": "xsa0043",
+      "blockKey": "qwen",
+      "text": "I would try Qwen for a voice task where the specific dialect matters, and test the listed voices against speakers’ expectations. Supporting the written language is a different question from sounding appropriate aloud.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://docs.qwenlm.ai/qwen3-tts-1128/index.html"
+      ],
+      "note": "The Qwen speech model page documents supported tongues, dialects and multilingual prosody. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0044:copilot#CWSD1",
+      "topicId": "xsa0044",
+      "blockKey": "copilot",
+      "text": "I value Excel integration when a coworker needs to see the workbook unchanged in format after I bring in information. The output can remain where the rest of the team is already checking it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.microsoft.com/en-us/excel/copilot/import-data-from-the-web-and-internal-sources-with-copilot-in-excel"
+      ],
+      "note": "Microsoft documents importing outside and internal source data to Excel through Copilot. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0044:gemini#CWSD2",
+      "topicId": "xsa0044",
+      "blockKey": "gemini",
+      "text": "I like being able to shape which Workspace material goes into a research run. I can keep the assistant integrated while still deciding whether a particular mailbox or file collection belongs in the task.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/gemini/answer/15719111?co=GENIE.Platform%3DDesktop"
+      ],
+      "note": "Gemini's research guide describes optional source selection, including Google Search and connected user sources. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0044:claude#CWSD3",
+      "topicId": "xsa0044",
+      "blockKey": "claude",
+      "text": "I choose Claude for a model when an existing source connector can supply inputs the team already uses. That lets us spend evaluation time on whether its assumptions are sensible instead of rebuilding all of the data entry.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.anthropic.com/news/advancing-claude-for-financial-services"
+      ],
+      "note": "Anthropic documents an Excel add-in, financial skills and real-time data connectors. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0048:chatgpt#CWSD1",
+      "topicId": "xsa0048",
+      "blockKey": "chatgpt",
+      "text": "I want to expand the model’s displayed result and inspect surrounding values after it highlights an outlier. A compact answer should still give me somewhere to look at the detail behind it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9213685-extracting-insights-with-chatgpt-data-analysis"
+      ],
+      "note": "OpenAI describes file uploads and expandable result tables. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0048:claude#CWSD2",
+      "topicId": "xsa0048",
+      "blockKey": "claude",
+      "text": "I try Claude when I can connect the starting information and preserve the workbook assumptions for a later reader. I would judge it by whether I can identify which input moved the result.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.anthropic.com/news/advancing-claude-for-financial-services"
+      ],
+      "note": "Anthropic documents an Excel add-in, financial skills and real-time data connectors. The proposed first-person motive is inferred."
+    },
+    {
+      "id": "R:xsa0048:copilot#CWSD3",
+      "topicId": "xsa0048",
+      "blockKey": "copilot",
+      "text": "I use Copilot when I want an incoming source brought into the same workbook my colleagues will review. Keeping it there makes it easier for us to check that the right data was imported.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.microsoft.com/en-us/excel/copilot/import-data-from-the-web-and-internal-sources-with-copilot-in-excel"
+      ],
+      "note": "Microsoft documents importing outside and internal source data to Excel through Copilot. The proposed first-person motive is inferred."
+    }
+  ]
+}
