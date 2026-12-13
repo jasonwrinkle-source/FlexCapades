@@ -1,0 +1,3149 @@
+{
+  "skin": "questcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "81e6aee006a2858c803f1c15723a1e023e27e98c4cc9272b1e36afb8b804050d",
+    "topics": 82
+  },
+  "reviewedTopicCount": 53,
+  "remainingTopicIds": [
+    "xqu0046",
+    "xqu0050",
+    "xqu0077",
+    "xqu0083",
+    "xqu0051",
+    "xqu0049",
+    "xqu0048",
+    "xqu0052",
+    "xqu0053",
+    "xqu0054",
+    "xqu0055",
+    "xqu0056",
+    "xqu0063",
+    "xqu0075",
+    "xqu0057",
+    "xqu0058",
+    "xqu0065",
+    "xqu0064",
+    "xqu0079",
+    "xqu0059",
+    "xqu0060",
+    "xqu0061",
+    "xqu0062",
+    "xqu0066",
+    "xqu0067",
+    "xqu0068",
+    "xqu0069",
+    "xqu0070",
+    "xqu0071"
+  ],
+  "coverage": [
+    {
+      "id": "xqu0001",
+      "decision": "add",
+      "note": "Reviewed all existing reasons and earlier candidates. Retained distinct role, practice, audience, or format motives with verified contextual sources.",
+      "category": "Your seat at the table",
+      "topic": "Your seat",
+      "baselineBlocks": {
+        "game-master": 8,
+        "player": 8,
+        "rotating": 8
+      },
+      "candidates": 5
+    },
+    {
+      "id": "xqu0002",
+      "decision": "add",
+      "note": "Reviewed all existing reasons and earlier candidates. Retained distinct role, practice, audience, or format motives with verified contextual sources.",
+      "category": "Your seat at the table",
+      "topic": "Player styles",
+      "baselineBlocks": {
+        "anchor": 7,
+        "wanderer": 7,
+        "gap-filler": 6
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0003",
+      "decision": "add",
+      "note": "Reviewed all existing reasons and earlier candidates. Retained distinct role, practice, audience, or format motives with verified contextual sources.",
+      "category": "Your seat at the table",
+      "topic": "Game mastering",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0004",
+      "decision": "add",
+      "note": "Reviewed all existing reasons and earlier candidates. Retained distinct role, practice, audience, or format motives with verified contextual sources.",
+      "category": "Your seat at the table",
+      "topic": "Playing a character",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0005",
+      "decision": "add",
+      "note": "Reviewed all existing reasons and earlier candidates. Retained distinct role, practice, audience, or format motives with verified contextual sources.",
+      "category": "Your seat at the table",
+      "topic": "GM-less games",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0006",
+      "decision": "add",
+      "note": "Reviewed all existing reasons and earlier candidates. Retained distinct role, practice, audience, or format motives with verified contextual sources.",
+      "category": "Your seat at the table",
+      "topic": "Spectating",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0007",
+      "decision": "add",
+      "note": "Reviewed all existing reasons and earlier candidates. Retained distinct role, practice, audience, or format motives with verified contextual sources.",
+      "category": "Your seat at the table",
+      "topic": "Solo roleplay & journaling games",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0008",
+      "decision": "add",
+      "note": "Reviewed all existing reasons and earlier candidates. Retained distinct role, practice, audience, or format motives with verified contextual sources.",
+      "category": "Your seat at the table",
+      "topic": "Playing by post",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0009",
+      "decision": "add",
+      "note": "Semantic screen against existing reasons and previous candidates. Candidate motives inferred from verified rules or design examples.",
+      "category": "Systems & weight",
+      "topic": "System weight",
+      "baselineBlocks": {
+        "rules-light": 7,
+        "medium-crunch": 6,
+        "heavy-crunch": 8
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0010",
+      "decision": "add",
+      "note": "Semantic screen against existing reasons and previous candidates. Candidate motives inferred from verified rules or design examples.",
+      "category": "Systems & weight",
+      "topic": "Old-school (OSR) play",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0011",
+      "decision": "add",
+      "note": "Semantic screen against existing reasons and previous candidates. Candidate motives inferred from verified rules or design examples.",
+      "category": "Systems & weight",
+      "topic": "Story games",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0012",
+      "decision": "add",
+      "note": "Semantic screen against existing reasons and previous candidates. Candidate motives inferred from verified rules or design examples.",
+      "category": "Systems & weight",
+      "topic": "Simulationist detail",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0013",
+      "decision": "add",
+      "note": "Semantic screen against existing reasons and previous candidates. Candidate motives inferred from verified rules or design examples.",
+      "category": "Systems & weight",
+      "topic": "One-page & micro games",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0014",
+      "decision": "add",
+      "note": "Semantic screen against existing reasons and previous candidates. Candidate motives inferred from verified rules or design examples.",
+      "category": "Systems & weight",
+      "topic": "Licensed worlds",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xqu0015",
+      "decision": "add",
+      "note": "Semantic screen against existing reasons and previous candidates. Candidate motives inferred from verified rules or design examples.",
+      "category": "Systems & weight",
+      "topic": "Homebrew & house rules",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0072",
+      "decision": "add",
+      "note": "Semantic screen against existing reasons and previous candidates. Candidate motives inferred from verified rules or design examples.",
+      "category": "Systems & weight",
+      "topic": "Rulings vs. Rules",
+      "baselineBlocks": {
+        "gm-fiat-common-sense": 6,
+        "consistent-written-precedent": 6
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0081",
+      "decision": "add",
+      "note": "Semantic screen against existing reasons and previous candidates. Candidate motives inferred from verified rules or design examples.",
+      "category": "Systems & weight",
+      "topic": "Advancement and XP",
+      "baselineBlocks": {
+        "xp-based": 7,
+        "milestone-based": 6,
+        "skill-based": 6
+      },
+      "candidates": 5
+    },
+    {
+      "id": "xqu0082",
+      "decision": "add",
+      "note": "Semantic screen against existing reasons and previous candidates. Candidate motives inferred from verified rules or design examples.",
+      "category": "Systems & weight",
+      "topic": "Build optimisation",
+      "baselineBlocks": {
+        "optimised": 7,
+        "balanced": 5,
+        "expressive": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0016",
+      "decision": "add",
+      "note": "Reviewed baseline motives and prior experiments for genre distinctions; kept inferred motives grounded in verified examples. Descriptions of mechanics do not document player uptake.",
+      "category": "Genres & settings",
+      "topic": "High Fantasy",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0017",
+      "decision": "add",
+      "note": "Reviewed baseline motives and prior experiments for genre distinctions; kept inferred motives grounded in verified examples. Descriptions of mechanics do not document player uptake.",
+      "category": "Genres & settings",
+      "topic": "Sword & Sorcery",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0024",
+      "decision": "add",
+      "note": "Reviewed baseline motives and prior experiments for genre distinctions; kept inferred motives grounded in verified examples. Descriptions of mechanics do not document player uptake.",
+      "category": "Genres & settings",
+      "topic": "Urban Fantasy",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0023",
+      "decision": "add",
+      "note": "Reviewed baseline motives and prior experiments for genre distinctions; kept inferred motives grounded in verified examples. Descriptions of mechanics do not document player uptake.",
+      "category": "Genres & settings",
+      "topic": "Superheroes",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xqu0019",
+      "decision": "add",
+      "note": "Reviewed baseline motives and prior experiments for genre distinctions; kept inferred motives grounded in verified examples. Descriptions of mechanics do not document player uptake.",
+      "category": "Genres & settings",
+      "topic": "Science Fiction",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0020",
+      "decision": "add",
+      "note": "Reviewed baseline motives and prior experiments for genre distinctions; kept inferred motives grounded in verified examples. Descriptions of mechanics do not document player uptake.",
+      "category": "Genres & settings",
+      "topic": "Space Opera",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0021",
+      "decision": "add",
+      "note": "Reviewed baseline motives and prior experiments for genre distinctions; kept inferred motives grounded in verified examples. Descriptions of mechanics do not document player uptake.",
+      "category": "Genres & settings",
+      "topic": "Cyberpunk",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0022",
+      "decision": "add",
+      "note": "Reviewed baseline motives and prior experiments for genre distinctions; kept inferred motives grounded in verified examples. Descriptions of mechanics do not document player uptake.",
+      "category": "Genres & settings",
+      "topic": "Post-Apocalyptic",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0018",
+      "decision": "add",
+      "note": "Reviewed baseline motives and prior experiments for genre distinctions; kept inferred motives grounded in verified examples. Descriptions of mechanics do not document player uptake.",
+      "category": "Genres & settings",
+      "topic": "Horror",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0025",
+      "decision": "add",
+      "note": "Reviewed baseline motives and prior experiments for genre distinctions; kept inferred motives grounded in verified examples. Descriptions of mechanics do not document player uptake.",
+      "category": "Genres & settings",
+      "topic": "Historical",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0026",
+      "decision": "add",
+      "note": "Reviewed baseline motives and prior experiments for genre distinctions; kept inferred motives grounded in verified examples. Descriptions of mechanics do not document player uptake.",
+      "category": "Genres & settings",
+      "topic": "Weird West",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xqu0027",
+      "decision": "add",
+      "note": "Reviewed baseline motives and prior experiments for genre distinctions; kept inferred motives grounded in verified examples. Descriptions of mechanics do not document player uptake.",
+      "category": "Genres & settings",
+      "topic": "Pirates & Swashbuckling",
+      "baselineBlocks": {
+        "self": 6
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0028",
+      "decision": "add",
+      "note": "Reviewed every block for known rationales. The new reasons extrapolate from rules and design examples.",
+      "category": "Dice, death & danger",
+      "topic": "Dice honesty",
+      "baselineBlocks": {
+        "fudge": 6,
+        "avert-disaster": 5,
+        "let-them-fall": 6
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0029",
+      "decision": "add",
+      "note": "Reviewed every block for known rationales. The new reasons extrapolate from rules and design examples.",
+      "category": "Dice, death & danger",
+      "topic": "Random character generation",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xqu0030",
+      "decision": "add",
+      "note": "Reviewed every block for known rationales. The new reasons extrapolate from rules and design examples.",
+      "category": "Dice, death & danger",
+      "topic": "Lifepath character creation",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0031",
+      "decision": "add",
+      "note": "Reviewed every block for known rationales. The new reasons extrapolate from rules and design examples.",
+      "category": "Dice, death & danger",
+      "topic": "Point-buy building",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0032",
+      "decision": "add",
+      "note": "Reviewed every block for known rationales. The new reasons extrapolate from rules and design examples.",
+      "category": "Dice, death & danger",
+      "topic": "Character death",
+      "baselineBlocks": {
+        "permanent": 6,
+        "costly-reversible": 6,
+        "cheap-resurrection": 6
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0033",
+      "decision": "add",
+      "note": "Reviewed every block for known rationales. The new reasons extrapolate from rules and design examples.",
+      "category": "Dice, death & danger",
+      "topic": "Total party kills",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xqu0034",
+      "decision": "add",
+      "note": "Reviewed every block for known rationales. The new reasons extrapolate from rules and design examples.",
+      "category": "Dice, death & danger",
+      "topic": "Diceless play",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0035",
+      "decision": "add",
+      "note": "Reviewed every block for known rationales. The new reasons extrapolate from rules and design examples.",
+      "category": "Dice, death & danger",
+      "topic": "Card-based resolution",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0076",
+      "decision": "add",
+      "note": "Reviewed every block for known rationales. The new reasons extrapolate from rules and design examples.",
+      "category": "Dice, death & danger",
+      "topic": "Character Mortality",
+      "baselineBlocks": {
+        "plot-armored-arcs": 6,
+        "telegraphed-fair-lethality": 5,
+        "osr-meat-grinder-danger": 5
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0080",
+      "decision": "add",
+      "note": "Reviewed every block for known rationales. The new reasons extrapolate from rules and design examples.",
+      "category": "Dice, death & danger",
+      "topic": "Loot and treasure",
+      "baselineBlocks": {
+        "the-point": 6,
+        "incidental": 6,
+        "a-tool": 6
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0036",
+      "decision": "add",
+      "note": "Reviewed baseline and prior candidates for semantic overlap. Retained distinct motives with source context for the associated practice.",
+      "category": "Story & character",
+      "topic": "Plot structure",
+      "baselineBlocks": {
+        "sandbox": 6,
+        "structured-sandbox": 7,
+        "railroad": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0037",
+      "decision": "add",
+      "note": "Reviewed baseline and prior candidates for semantic overlap. Retained distinct motives with source context for the associated practice.",
+      "category": "Story & character",
+      "topic": "Long campaigns",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0038",
+      "decision": "add",
+      "note": "Reviewed baseline and prior candidates for semantic overlap. Retained distinct motives with source context for the associated practice.",
+      "category": "Story & character",
+      "topic": "One-shots",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0039",
+      "decision": "add",
+      "note": "Reviewed baseline and prior candidates for semantic overlap. Retained distinct motives with source context for the associated practice.",
+      "category": "Story & character",
+      "topic": "West Marches",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0040",
+      "decision": "add",
+      "note": "Reviewed baseline and prior candidates for semantic overlap. Retained distinct motives with source context for the associated practice.",
+      "category": "Story & character",
+      "topic": "Backstories",
+      "baselineBlocks": {
+        "self": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0041",
+      "decision": "add",
+      "note": "Reviewed baseline and prior candidates for semantic overlap. Retained distinct motives with source context for the associated practice.",
+      "category": "Story & character",
+      "topic": "Character voices & accents",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xqu0042",
+      "decision": "add",
+      "note": "Reviewed baseline and prior candidates for semantic overlap. Retained distinct motives with source context for the associated practice.",
+      "category": "Story & character",
+      "topic": "Romance in game",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0043",
+      "decision": "add",
+      "note": "Reviewed baseline and prior candidates for semantic overlap. Retained distinct motives with source context for the associated practice.",
+      "category": "Story & character",
+      "topic": "Player-versus-player",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0044",
+      "decision": "add",
+      "note": "Reviewed baseline and prior candidates for semantic overlap. Retained distinct motives with source context for the associated practice.",
+      "category": "Story & character",
+      "topic": "Moral dilemmas",
+      "baselineBlocks": {
+        "self": 8
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0045",
+      "decision": "add",
+      "note": "Reviewed baseline and prior candidates for semantic overlap. Retained distinct motives with source context for the associated practice.",
+      "category": "Story & character",
+      "topic": "Tone",
+      "baselineBlocks": {
+        "comedy": 7,
+        "darkness": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0073",
+      "decision": "add",
+      "note": "Reviewed baseline and prior candidates for semantic overlap. Retained distinct motives with source context for the associated practice.",
+      "category": "Story & character",
+      "topic": "Prep vs. Improvisation",
+      "baselineBlocks": {
+        "curated-story-arc": 7,
+        "reactive-sandbox-prep": 7,
+        "zero-prep-play-to-find-out": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0074",
+      "decision": "add",
+      "note": "Reviewed baseline and prior candidates for semantic overlap. Retained distinct motives with source context for the associated practice.",
+      "category": "Story & character",
+      "topic": "Shared Worldbuilding",
+      "baselineBlocks": {
+        "gm-authored-mystery": 7,
+        "players-co-author-setting": 7
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xqu0078",
+      "decision": "add",
+      "note": "Reviewed baseline and prior candidates for semantic overlap. Retained distinct motives with source context for the associated practice.",
+      "category": "Story & character",
+      "topic": "Acting vs. Third-Person Narration",
+      "baselineBlocks": {
+        "first-person-voice-dialogue": 7,
+        "third-person-authorial-summary": 7
+      },
+      "candidates": 4
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xqu0001:game-master#CWQD1",
+      "topicId": "xqu0001",
+      "blockKey": "game-master",
+      "text": "I prefer the GM's seat because I can show players the consequences of their choices across several towns and groups, even when none of their characters sees the full chain.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game"
+      ],
+      "note": "The official rules distinguish player and DM roles, descriptive and active roleplay, social interaction and checks. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0001:game-master#CWQD2",
+      "topicId": "xqu0001",
+      "blockKey": "game-master",
+      "text": "I like setting the pace of a long saga so we can give an ordinary conversation room to breathe and move quickly past the intervening weeks.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Sixteen%3A_Sagas"
+      ],
+      "note": "The Ars Magica rules discuss troupe campaigns, allocating storyguide duties, and coordinating rewards and tone. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0001:player#CWQD3",
+      "topicId": "xqu0001",
+      "blockKey": "player",
+      "text": "I prefer the player's seat because I can disagree with the plan as my character without also having to decide whether the plan succeeds.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game"
+      ],
+      "note": "The official rules distinguish player and DM roles, descriptive and active roleplay, social interaction and checks. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0001:player#CWQD4",
+      "topicId": "xqu0001",
+      "blockKey": "player",
+      "text": "I enjoy choosing a different established character when the situation calls for one, without having to set aside the rest of the cast permanently.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://redcap.org/page/Troupe_style"
+      ],
+      "note": "The troupe wiki describes a shared stable of characters and several degrees of interchangeable storyguide roles. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0001:rotating#CWQD5",
+      "topicId": "xqu0001",
+      "blockKey": "rotating",
+      "text": "I like having a regular lead for continuity and taking the chair for one strand where I know the subject well. Each of us can develop a part of the saga without taking on the whole thing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Sixteen%3A_Sagas"
+      ],
+      "note": "The Ars Magica rules discuss troupe campaigns, allocating storyguide duties, and coordinating rewards and tone. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0002:anchor#CWQD6",
+      "topicId": "xqu0002",
+      "blockKey": "anchor",
+      "text": "I keep one character in the regular cast so there is someone who remembers earlier promises and can carry them into a session with a different group of characters.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://redcap.org/page/Troupe_style"
+      ],
+      "note": "The troupe wiki describes a shared stable of characters and several degrees of interchangeable storyguide roles. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0002:anchor#CWQD7",
+      "topicId": "xqu0002",
+      "blockKey": "anchor",
+      "text": "I like being the player who asks the same kind of question in each new place, such as who owes whom a favor. It lets me notice patterns that would be harder to see if I changed jobs every time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game"
+      ],
+      "note": "The official rules distinguish player and DM roles, descriptive and active roleplay, social interaction and checks. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0002:wanderer#CWQD8",
+      "topicId": "xqu0002",
+      "blockKey": "wanderer",
+      "text": "I like seeing how several characters interpret the same public event. Changing who I play lets me follow the consequences from more than one side.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://redcap.org/page/Troupe_style"
+      ],
+      "note": "The troupe wiki describes a shared stable of characters and several degrees of interchangeable storyguide roles. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0002:gap-filler#CWQD9",
+      "topicId": "xqu0002",
+      "blockKey": "gap-filler",
+      "text": "I take a supporting character when the main characters already have a strong conflict. I can keep the scene moving without giving it another competing protagonist.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://redcap.org/page/Troupe_style"
+      ],
+      "note": "The troupe wiki describes a shared stable of characters and several degrees of interchangeable storyguide roles. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0003:self#CWQD10",
+      "topicId": "xqu0003",
+      "blockKey": "self",
+      "text": "I GM because I enjoy making an ambiguous declaration playable. Asking what someone hopes to accomplish often gives us a fairer way to resolve it than assuming what they meant.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game"
+      ],
+      "note": "The official rules distinguish player and DM roles, descriptive and active roleplay, social interaction and checks. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0003:self#CWQD11",
+      "topicId": "xqu0003",
+      "blockKey": "self",
+      "text": "I like having a send-off or a quiet interval land at the right point in a long campaign. I can give the players time to absorb a change before the next problem arrives.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Sixteen%3A_Sagas"
+      ],
+      "note": "The Ars Magica rules discuss troupe campaigns, allocating storyguide duties, and coordinating rewards and tone. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0003:self#CWQD12",
+      "topicId": "xqu0003",
+      "blockKey": "self",
+      "text": "I enjoy showing how an NPC's reaction changes after the group has kept or broken a promise, especially when the players discover the consequence through how they are treated.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game"
+      ],
+      "note": "The official rules distinguish player and DM roles, descriptive and active roleplay, social interaction and checks. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0003:self#CWQD13",
+      "topicId": "xqu0003",
+      "blockKey": "self",
+      "text": "I like turning my notes into something another GM can run. Having to explain what needs to stay consistent helps me separate the campaign's premises from my own habits.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Sixteen%3A_Sagas"
+      ],
+      "note": "The Ars Magica rules discuss troupe campaigns, allocating storyguide duties, and coordinating rewards and tone. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0004:self#CWQD14",
+      "topicId": "xqu0004",
+      "blockKey": "self",
+      "text": "I like playing a character who can change their mind when an NPC makes a good case. Committing to that change feels different from deciding what outcome would make the best story.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game"
+      ],
+      "note": "The official rules distinguish player and DM roles, descriptive and active roleplay, social interaction and checks. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0004:self#CWQD15",
+      "topicId": "xqu0004",
+      "blockKey": "self",
+      "text": "I like being able to play a character in third person when the scene matters but I do not want to perform the dialogue aloud.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game"
+      ],
+      "note": "The official rules distinguish player and DM roles, descriptive and active roleplay, social interaction and checks. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0004:self#CWQD16",
+      "topicId": "xqu0004",
+      "blockKey": "self",
+      "text": "I play to find out how far my character will go to keep a promise once keeping it costs more than they expected.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://tomkinpress.com/pages/ironsworn"
+      ],
+      "note": "The publisher documents guided, solo, and co-op modes and vow-centered storytelling. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0004:self#CWQD17",
+      "topicId": "xqu0004",
+      "blockKey": "self",
+      "text": "I like deciding what my character will tell one person in confidence and what they will say to the group. Both exchanges can matter to the story.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aliceismissing.com/"
+      ],
+      "note": "The game's site documents roleplay through both group and individual character messages. The game itself is synchronous. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0005:self#CWQD18",
+      "topicId": "xqu0005",
+      "blockKey": "self",
+      "text": "I like rules that give me control over how my scene starts or how it ends, with the other players deciding the other part. I can make a strong contribution without settling the whole scene myself.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://compendium.tallmove.com/mechanics/scene-framing"
+      ],
+      "note": "The compendium describes Fiasco's allocation of scene framing and resolution to different players. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0005:self#CWQD19",
+      "topicId": "xqu0005",
+      "blockKey": "self",
+      "text": "I like jumping between eras in a GM-less game to see how later players reinterpret something we established in the past.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.lulu.com/shop/ben-robbins/microscope/paperback/product-1mwe9veg.html"
+      ],
+      "note": "The designer's listing documents nonlinear, collaborative history-making without a GM. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0005:self#CWQD20",
+      "topicId": "xqu0005",
+      "blockKey": "self",
+      "text": "I prefer a GM-less game where the rules provide an answer we can all respond to when none of us wants to decide what the others discover.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://tomkinpress.com/pages/ironsworn"
+      ],
+      "note": "The publisher documents guided, solo, and co-op modes and vow-centered storytelling. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0005:self#CWQD21",
+      "topicId": "xqu0005",
+      "blockKey": "self",
+      "text": "I like having a separate aftermath phase where everyone can see what their character's earlier choices added up to, even if nobody has been keeping a plan behind the scenes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bullypulpitgames.com/products/fiasco"
+      ],
+      "note": "The publisher documents cards for setup, tilt, outcomes and aftermath in a short GM-less narrative. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0006:self#CWQD22",
+      "topicId": "xqu0006",
+      "blockKey": "self",
+      "text": "I like sitting with the story long enough to care about what happens to a character, even when I am not interested in the mechanic the table uses to resolve the moment.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13079580/"
+      ],
+      "note": "The study reports that a narrative-focused viewing condition increased transportation, parasocial interaction, and character relatedness in first-time actual-play viewers. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0006:self#CWQD23",
+      "topicId": "xqu0006",
+      "blockKey": "self",
+      "text": "I enjoy comparing how much I identify with a character and how much I enjoy watching the person who plays them. A good actual play can hold my attention in either way.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13079580/"
+      ],
+      "note": "The study reports that a narrative-focused viewing condition increased transportation, parasocial interaction, and character relatedness in first-time actual-play viewers. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0006:self#CWQD24",
+      "topicId": "xqu0006",
+      "blockKey": "self",
+      "text": "I watch for the moments when the group clearly has to wait for an uncertain outcome. Seeing the players react at the same time as I learn what happened gives me something scripted drama rarely does.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13079580/"
+      ],
+      "note": "The study reports that a narrative-focused viewing condition increased transportation, parasocial interaction, and character relatedness in first-time actual-play viewers. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0006:self#CWQD25",
+      "topicId": "xqu0006",
+      "blockKey": "self",
+      "text": "I like trying a show by following one character's problem first. That gives me a way into a long series before I understand the setting, cast, or rules.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13079580/"
+      ],
+      "note": "The study reports that a narrative-focused viewing condition increased transportation, parasocial interaction, and character relatedness in first-time actual-play viewers. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0007:self#CWQD26",
+      "topicId": "xqu0007",
+      "blockKey": "self",
+      "text": "I like an oracle that supplies an inconvenient answer I would never have picked on my own. It gives me something to work with when I start protecting my character from setbacks.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://shawn-tomkin.itch.io/ironsworn"
+      ],
+      "note": "The designer documents creative prompts, quest procedures and solo play. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0007:self#CWQD27",
+      "topicId": "xqu0007",
+      "blockKey": "self",
+      "text": "I enjoy having a single vow carry across several short entries. Each entry can resolve one small thing while still giving me something concrete to come back to.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://tomkinpress.com/pages/ironsworn"
+      ],
+      "note": "The publisher documents guided, solo, and co-op modes and vow-centered storytelling. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0007:self#CWQD28",
+      "topicId": "xqu0007",
+      "blockKey": "self",
+      "text": "I play solo to try two different responses to a turning point and compare what each changes. I can keep both accounts without asking a group to replay the scene.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://shawn-tomkin.itch.io/ironsworn"
+      ],
+      "note": "The designer documents creative prompts, quest procedures and solo play. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0007:self#CWQD29",
+      "topicId": "xqu0007",
+      "blockKey": "self",
+      "text": "I like moving an unfinished story between solo and guided play when someone wants to join. I can carry the same rules and commitments into the shared sessions.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://tomkinpress.com/pages/ironsworn"
+      ],
+      "note": "The publisher documents guided, solo, and co-op modes and vow-centered storytelling. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0008:self#CWQD30",
+      "topicId": "xqu0008",
+      "blockKey": "self",
+      "text": "I play by post because I can leave the roll and the out-of-character note beside the action without making everyone read them as lines of dialogue.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://doughahn.github.io/unofficial-opf-guides/online-gaming/pbp/play-by-post/"
+      ],
+      "note": "The community guide documents out-of-character formatting, spoiled rolls and separating hidden text. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0008:self#CWQD31",
+      "topicId": "xqu0008",
+      "blockKey": "self",
+      "text": "I like having a group thread and a separate thread for a private exchange. That lets two characters reach an understanding the rest can find out about later.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aliceismissing.com/"
+      ],
+      "note": "The game's site documents roleplay through both group and individual character messages. The game itself is synchronous. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0008:self#CWQD32",
+      "topicId": "xqu0008",
+      "blockKey": "self",
+      "text": "I like a text campaign because I can catch up after being away and respond to a specific line, without asking everyone to stop and recap the conversation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://intercom.help/startplaying/en/articles/14425612-what-is-play-by-post"
+      ],
+      "note": "The format guide distinguishes asynchronous GM and player posts from live text play and notes that games may use Discord. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0008:self#CWQD33",
+      "topicId": "xqu0008",
+      "blockKey": "self",
+      "text": "I enjoy writing a public account of what happened and putting a clue behind a spoiler marker, so people can choose whether to open it when they get to that point.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://doughahn.github.io/unofficial-opf-guides/online-gaming/pbp/play-by-post/"
+      ],
+      "note": "The community guide documents out-of-character formatting, spoiled rolls and separating hidden text. The first-person motive is inferred."
+    },
+    {
+      "id": "R:xqu0009:rules-light#CWQD101",
+      "topicId": "xqu0009",
+      "blockKey": "rules-light",
+      "text": "I like being able to see which trade-offs are available from the objects in front of me. If a condition takes up a slot, I can understand the immediate cost without calculating modifiers.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/inventory/"
+      ],
+      "note": "A compact inventory uses the same visible slots for inventory and conditions. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0009:rules-light#CWQD102",
+      "topicId": "xqu0009",
+      "blockKey": "rules-light",
+      "text": "I prefer a compact rule set when my group uses printed references. I can give each player the whole rule set without needing them to keep a separate book open throughout play.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://johnharper.itch.io/lasers-feelings"
+      ],
+      "note": "The author's page describes a one-page tabletop RPG built to support a full session. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0009:medium-crunch#CWQD103",
+      "topicId": "xqu0009",
+      "blockKey": "medium-crunch",
+      "text": "I want enough structure for the GM to say how risky a roll is and what it can accomplish, while keeping the same conversation for very different actions.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/action-roll"
+      ],
+      "note": "The SRD documents stating the goal, choosing the action, and setting position and effect before a roll. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0009:heavy-crunch#CWQD104",
+      "topicId": "xqu0009",
+      "blockKey": "heavy-crunch",
+      "text": "I like rules deep enough that the group can remove one kind of dependency, such as gear bonuses, without giving up the other mechanical choices we enjoy.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pf2orc.d20pfsrd.com/rules/home/gamemastering/variant-rules/"
+      ],
+      "note": "The Pathfinder reference documents independent variants for archetypes, proficiency, and expected item bonuses. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0010:self#CWQD105",
+      "topicId": "xqu0010",
+      "blockKey": "self",
+      "text": "I like the predictable sequence for exploration, because the group can tell when a plan spends enough time to affect later choices even if nothing is attacking us.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://necroticgnome.com/products/old-school-essentials-reference-booklet"
+      ],
+      "note": "The publisher documents reusable tables and distinct dungeon, wilderness, waterborne and combat procedures. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0010:self#CWQD106",
+      "topicId": "xqu0010",
+      "blockKey": "self",
+      "text": "I like managing a party of small adventurers whose injuries and equipment compete for the same space. Treating a condition can matter as much as finding another useful object.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/inventory/"
+      ],
+      "note": "A compact inventory uses the same visible slots for inventory and conditions. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0010:self#CWQD107",
+      "topicId": "xqu0010",
+      "blockKey": "self",
+      "text": "I enjoy reusing a familiar expedition procedure in unfamiliar terrain. Returning by water feels different without requiring the whole group to learn a new game.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://necroticgnome.com/products/old-school-essentials-reference-booklet"
+      ],
+      "note": "The publisher documents reusable tables and distinct dungeon, wilderness, waterborne and combat procedures. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0010:self#CWQD108",
+      "topicId": "xqu0010",
+      "blockKey": "self",
+      "text": "I want the referee to give me useful information about what my character can see before I commit. The point of improvising is to act on concrete details, including clues we could have overlooked.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/how-to-play/"
+      ],
+      "note": "The publisher's rules give actionable old-school table and referee procedures. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0011:self#CWQD109",
+      "topicId": "xqu0011",
+      "blockKey": "self",
+      "text": "I like games where a plan can be dangerous and effective at the same time. It lets us talk about what our character might actually achieve rather than treating every serious risk as a low chance of success.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/setting-position-effect"
+      ],
+      "note": "The SRD explicitly distinguishes how much can be achieved from how severe failure may be. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0011:self#CWQD110",
+      "topicId": "xqu0011",
+      "blockKey": "self",
+      "text": "I like rewriting an aspect once a relationship changes on-screen. That gives the new situation mechanical weight even if my character has gained no new power.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://fate-srd.com/fate-condensed/advancement"
+      ],
+      "note": "Fate separates lateral edits at session milestones from breakthroughs at the ends of arcs. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0011:self#CWQD111",
+      "topicId": "xqu0011",
+      "blockKey": "self",
+      "text": "I want to pay a clear cost to push back on a consequence while letting the original roll stand. It gives me a way to defend the part of the story I care about.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/index.php/resistance-armor"
+      ],
+      "note": "The SRD documents how the player can reduce or avoid a consequence and how stress pays for it. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0011:self#CWQD112",
+      "topicId": "xqu0011",
+      "blockKey": "self",
+      "text": "I enjoy comparing what a player character learns with what the whole crew gets better at. The story follows both kinds of change.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/advancement"
+      ],
+      "note": "The SRD documents desperate-action experience and both character and crew-specific triggers. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0012:self#CWQD113",
+      "topicId": "xqu0012",
+      "blockKey": "self",
+      "text": "I like when wealth and social standing have an explicit place on a character sheet. Plenty of scenes turn on what somebody can afford or which door opens for them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chaosium.com/content/FreePDFs/CoC/CHA23131%20Call%20of%20Cthulhu%207th%20Edition%20Quick-Start%20Rules.pdf#page=10"
+      ],
+      "note": "Chaosium documents wealth and social position on the same sheet as contextual occupation skills. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0012:self#CWQD114",
+      "topicId": "xqu0012",
+      "blockKey": "self",
+      "text": "I want distinct rules for characteristics like voice and appearance because the difference between how someone speaks and how they look can matter to the encounter.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sjgames.com/transhuman/img/lite.pdf#page=4"
+      ],
+      "note": "The rules price many kinds of traits, including appearance, voice, and disadvantages, in points. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0012:self#CWQD115",
+      "topicId": "xqu0012",
+      "blockKey": "self",
+      "text": "I like a power scale that lets several ordinary opponents remain consequential. When a system models this explicitly, political or social numbers can matter as much as one elite opponent.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pf2orc.d20pfsrd.com/rules/home/gamemastering/variant-rules/"
+      ],
+      "note": "The Pathfinder reference documents independent variants for archetypes, proficiency, and expected item bonuses. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0012:self#CWQD116",
+      "topicId": "xqu0012",
+      "blockKey": "self",
+      "text": "I enjoy having to move a piece of kit from a pack to hand before I can use it under pressure. Where my character keeps something can matter separately from whether they own it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/inventory/"
+      ],
+      "note": "A compact inventory uses the same visible slots for inventory and conditions. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0013:self#CWQD117",
+      "topicId": "xqu0013",
+      "blockKey": "self",
+      "text": "I like a microgame whose licensing makes it clear I can publish my adaptation. A small design becomes a way for friends to exchange finished experiments.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://johnharper.itch.io/lasers-feelings/devlog/229726/lasers-feelings-updated-license"
+      ],
+      "note": "The author publishes a license update specifically acknowledging existing hacks. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0013:self#CWQD118",
+      "topicId": "xqu0013",
+      "blockKey": "self",
+      "text": "I like playing a complete combination of premise and rules before choosing a longer game to teach. It lets the group express a preference based on something it actually played.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://johnharper.itch.io/lasers-feelings"
+      ],
+      "note": "The author's page describes a one-page tabletop RPG built to support a full session. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0013:self#CWQD119",
+      "topicId": "xqu0013",
+      "blockKey": "self",
+      "text": "I want to keep the rules visible in a single reference while the characters and setting change. That keeps everyone looking at the same version at the table.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://johnharper.itch.io/lasers-feelings"
+      ],
+      "note": "The author's page describes a one-page tabletop RPG built to support a full session. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0013:self#CWQD120",
+      "topicId": "xqu0013",
+      "blockKey": "self",
+      "text": "I enjoy comparing several hacks of the same small design. Keeping their rules familiar makes it easier to notice the effect of each designer's changes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://johnharper.itch.io/lasers-feelings/devlog/229726/lasers-feelings-updated-license"
+      ],
+      "note": "The author publishes a license update specifically acknowledging existing hacks. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0014:self#CWQD121",
+      "topicId": "xqu0014",
+      "blockKey": "self",
+      "text": "I like using a familiar world's shared assumptions to show what is unusual about our own city. Setting-specific worksheets can help us make that local layer together.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://evilhat.com/wp-content/uploads/2022/04/City-and-Character-Sheets.pdf#page=3"
+      ],
+      "note": "The licensed Dresden Files game provides sheets for locally identifying themes, threats, locations and faces. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0014:self#CWQD122",
+      "topicId": "xqu0014",
+      "blockKey": "self",
+      "text": "I enjoy deciding which sources count in our version of a sprawling licensed world. Where the original stories disagree, our choice gives the campaign its own point of view.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://callofcthulhuwiki.chaosium.com/about/credits.html"
+      ],
+      "note": "Chaosium documents the multiple original source estates involved in its Mythos corpus. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0014:self#CWQD123",
+      "topicId": "xqu0014",
+      "blockKey": "self",
+      "text": "I prefer licensed worlds when the source gives even a minor place or faction enough texture to choose who might be hurt by a decision. The license lets me treat that place as more than scenery.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://evilhat.com/wp-content/uploads/2022/04/City-and-Character-Sheets.pdf#page=3"
+      ],
+      "note": "The licensed Dresden Files game provides sheets for locally identifying themes, threats, locations and faces. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0015:self#CWQD124",
+      "topicId": "xqu0015",
+      "blockKey": "self",
+      "text": "I add a house rule to stop a particular category of treasure from being mandatory for characters to keep up. Then rewards can depend more on what is in the story.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pf2orc.d20pfsrd.com/rules/home/gamemastering/variant-rules/"
+      ],
+      "note": "The Pathfinder reference documents independent variants for archetypes, proficiency, and expected item bonuses. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0015:self#CWQD125",
+      "topicId": "xqu0015",
+      "blockKey": "self",
+      "text": "I like recording which interpretations our table adopts and which publication changes we are waiting to try. It keeps one update from silently changing everyone's options mid-campaign.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/sae/sage-advice-compendium"
+      ],
+      "note": "The publisher differentiates listings, official interpretation, errata and final table adjudication. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0015:self#CWQD126",
+      "topicId": "xqu0015",
+      "blockKey": "self",
+      "text": "I use a house rule to give setting-specific roles a separate budget, because I want people to join the shared premise without surrendering the class abilities they were excited to use.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pf2orc.d20pfsrd.com/rules/home/gamemastering/variant-rules/"
+      ],
+      "note": "The Pathfinder reference documents independent variants for archetypes, proficiency, and expected item bonuses. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0015:self#CWQD127",
+      "topicId": "xqu0015",
+      "blockKey": "self",
+      "text": "I want our house rules to include an in-fiction path to change a choice that was made before we knew what play was really like.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://app.roll20.net/compendium/pf2/Retraining"
+      ],
+      "note": "The Pathfinder rules tie retraining changes to fictional downtime and sometimes teachers. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0072:gm-fiat-common-sense#CWQD128",
+      "topicId": "xqu0072",
+      "blockKey": "gm-fiat-common-sense",
+      "text": "When someone makes a clever declaration, I prefer a ruling that tells them the concrete goal they can achieve before they commit, rather than a generic yes-or-no check.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/action-roll"
+      ],
+      "note": "The SRD documents stating the goal, choosing the action, and setting position and effect before a roll. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0072:gm-fiat-common-sense#CWQD129",
+      "topicId": "xqu0072",
+      "blockKey": "gm-fiat-common-sense",
+      "text": "I want the GM to distinguish between a risk getting worse and the reward getting smaller. A table ruling lets the two effects of a new circumstance diverge.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/setting-position-effect"
+      ],
+      "note": "The SRD explicitly distinguishes how much can be achieved from how severe failure may be. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0072:consistent-written-precedent#CWQD130",
+      "topicId": "xqu0072",
+      "blockKey": "consistent-written-precedent",
+      "text": "I value a dated written interpretation when an old printing and a current explanation disagree. It tells the group which rule version we are agreeing to use.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/sae/sage-advice-compendium"
+      ],
+      "note": "The publisher differentiates listings, official interpretation, errata and final table adjudication. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0072:consistent-written-precedent#CWQD131",
+      "topicId": "xqu0072",
+      "blockKey": "consistent-written-precedent",
+      "text": "I like written rules that say who decides each part of a ruling. A fixed division of authority makes a disagreement easier to discuss than letting the loudest person claim all of it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/action-roll"
+      ],
+      "note": "The SRD documents stating the goal, choosing the action, and setting position and effect before a roll. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0081:xp-based#CWQD132",
+      "topicId": "xqu0081",
+      "blockKey": "xp-based",
+      "text": "I like seeing a different experience trigger for each type of character. Two people can advance for meaningfully different contributions to the same session.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/advancement"
+      ],
+      "note": "The SRD documents desperate-action experience and both character and crew-specific triggers. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0081:xp-based#CWQD133",
+      "topicId": "xqu0081",
+      "blockKey": "xp-based",
+      "text": "I like keeping experience for the crew as well as for each member. The group can establish a reputation or learn a new way of working even when individual characters change.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/advancement"
+      ],
+      "note": "The SRD documents desperate-action experience and both character and crew-specific triggers. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0081:milestone-based#CWQD134",
+      "topicId": "xqu0081",
+      "blockKey": "milestone-based",
+      "text": "I prefer small session milestones that let me revise my character to fit what happened without awarding a power increase for every little change.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://fate-srd.com/fate-condensed/advancement"
+      ],
+      "note": "Fate separates lateral edits at session milestones from breakthroughs at the ends of arcs. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0081:skill-based#CWQD135",
+      "topicId": "xqu0081",
+      "blockKey": "skill-based",
+      "text": "I like having a path to change a skill when a teacher or practice becomes available in the story. Who helps me learn can become part of the character's history.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://app.roll20.net/compendium/pf2/Retraining"
+      ],
+      "note": "The Pathfinder rules tie retraining changes to fictional downtime and sometimes teachers. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0081:skill-based#CWQD136",
+      "topicId": "xqu0081",
+      "blockKey": "skill-based",
+      "text": "I like marking eligible skills during the adventure and finding out later which improvements take. The experience phase gives me another look at what I actually tried.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chaosium.com/content/orclicense/BasicRoleplaying-ORC-Content-Document.pdf#page=138"
+      ],
+      "note": "Chaosium's ORC document specifies skill growth across adventures and recording experience. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0082:optimised#CWQD137",
+      "topicId": "xqu0082",
+      "blockKey": "optimised",
+      "text": "I enjoy building for a rules variant that changes where power comes from. When gear bonuses are optional, the character choices I make carry more of the load.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pf2orc.d20pfsrd.com/rules/home/gamemastering/variant-rules/"
+      ],
+      "note": "The Pathfinder reference documents independent variants for archetypes, proficiency, and expected item bonuses. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0082:balanced#CWQD138",
+      "topicId": "xqu0082",
+      "blockKey": "balanced",
+      "text": "I like reserving different budgets for my class and a shared archetype. I can give the group a useful signature ability without giving up what makes my character fit the campaign.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pf2orc.d20pfsrd.com/rules/home/gamemastering/variant-rules/"
+      ],
+      "note": "The Pathfinder reference documents independent variants for archetypes, proficiency, and expected item bonuses. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0082:expressive#CWQD139",
+      "topicId": "xqu0082",
+      "blockKey": "expressive",
+      "text": "I enjoy giving an unusual voice or mannerism mechanical weight. A portrait of my character includes what people notice before they know what trained skills I have.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sjgames.com/transhuman/img/lite.pdf#page=4"
+      ],
+      "note": "The rules price many kinds of traits, including appearance, voice, and disadvantages, in points. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0082:balanced#CWQD140",
+      "topicId": "xqu0082",
+      "blockKey": "balanced",
+      "text": "I prefer starting with a workable baseline and leaving room to change a few choices after we find out which parts of the campaign we actually spend time on.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://app.roll20.net/compendium/pf2/Retraining"
+      ],
+      "note": "The Pathfinder rules tie retraining changes to fictional downtime and sometimes teachers. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0016:self#CWQD201",
+      "topicId": "xqu0016",
+      "blockKey": "self",
+      "text": "I like high fantasy when the heroes have to negotiate a shared way of living with something enormous and magical. Its scale makes an ordinary question about a home or a boundary feel worth a whole campaign.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://daggerheartsrd.com/rules/campaign-frames/"
+      ],
+      "note": "The Daggerheart SRD provides fantasy frames with setting-specific principles, worlds and mechanics. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0016:self#CWQD202",
+      "topicId": "xqu0016",
+      "blockKey": "self",
+      "text": "I want our characters to form ties to distinct communities before the quest starts, so the group has several concrete answers to what is worth saving.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://daggerheartsrd.com/rules/campaign-frames/"
+      ],
+      "note": "The Daggerheart SRD provides fantasy frames with setting-specific principles, worlds and mechanics. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0016:self#CWQD203",
+      "topicId": "xqu0016",
+      "blockKey": "self",
+      "text": "I enjoy fantasy that gives sacred traditions competing explanations for the same wondrous event. A marvel can send us to talk with people rather than simply point us to the next fight.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://daggerheartsrd.com/rules/campaign-frames/"
+      ],
+      "note": "The Daggerheart SRD provides fantasy frames with setting-specific principles, worlds and mechanics. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0016:self#CWQD204",
+      "topicId": "xqu0016",
+      "blockKey": "self",
+      "text": "I like seeing the world change what counts as a good use of magic. A power that helps travelers cross a landscape can carry a completely different obligation when used in a settlement.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://daggerheartsrd.com/rules/campaign-frames/"
+      ],
+      "note": "The Daggerheart SRD provides fantasy frames with setting-specific principles, worlds and mechanics. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0017:self#CWQD205",
+      "topicId": "xqu0017",
+      "blockKey": "self",
+      "text": "I enjoy a fantasy protagonist who has to get through a bad night with whatever is on hand. Resourcefulness matters even when no one expects them to train into a higher calling.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/how-to-play/"
+      ],
+      "note": "Mausritter provides referee and player procedures for grounded, dangerous fantasy play. It is an analogy, not a genre classification. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0017:self#CWQD206",
+      "topicId": "xqu0017",
+      "blockKey": "self",
+      "text": "I choose sword and sorcery when I want the character to know exactly what a foolhardy bargain could buy and make it anyway. It is fun to see the deal pay off and create a worse position at once.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/setting-position-effect"
+      ],
+      "note": "Risk and achievable effect can be disclosed independently. This is a procedural analogy, not a sword-and-sorcery label for Blades. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0017:self#CWQD207",
+      "topicId": "xqu0017",
+      "blockKey": "self",
+      "text": "I like a wandering cast whose previous employers and rivals can reappear as tentative allies. The adventurers can take a new job every tale without the people they crossed becoming disposable.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/setting-position-effect"
+      ],
+      "note": "Risk and achievable effect can be disclosed independently. This is a procedural analogy, not a sword-and-sorcery label for Blades. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0017:self#CWQD208",
+      "topicId": "xqu0017",
+      "blockKey": "self",
+      "text": "I like coming into a place where powerful people take strange local customs seriously. An outsider can learn the custom, break it or try to exploit it, and each choice tells us something different about the character.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/how-to-play/"
+      ],
+      "note": "Mausritter provides referee and player procedures for grounded, dangerous fantasy play. It is an analogy, not a genre classification. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0018:self#CWQD209",
+      "topicId": "xqu0018",
+      "blockKey": "self",
+      "text": "I like horror when uneventful scenes still leave pressure behind. A crew can start arguing about what feels safe before the next obvious threat appears.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.tuesdayknightgames.com/products/mothership-players-survival-guide"
+      ],
+      "note": "The publisher documents formal stress, panic and shore-leave systems in an adult science-fiction horror game. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0018:self#CWQD210",
+      "topicId": "xqu0018",
+      "blockKey": "self",
+      "text": "I want a recovery interval in a horror campaign so the players can see what their characters do when they have a small chance to feel safe again.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.tuesdayknightgames.com/products/mothership-players-survival-guide"
+      ],
+      "note": "The publisher documents formal stress, panic and shore-leave systems in an adult science-fiction horror game. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0018:self#CWQD211",
+      "topicId": "xqu0018",
+      "blockKey": "self",
+      "text": "I prefer protagonists whose practical jobs give them reasons to return to a frightening place. An obligation to a coworker can make a better reason to go back than curiosity alone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.tuesdayknightgames.com/products/mothership-players-survival-guide"
+      ],
+      "note": "The publisher documents formal stress, panic and shore-leave systems in an adult science-fiction horror game. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0018:self#CWQD212",
+      "topicId": "xqu0018",
+      "blockKey": "self",
+      "text": "I like horror that lets a character with an ordinary professional skill make the key contribution. A tool from everyday life feels different when no one expected it to matter.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chaosium.com/content/FreePDFs/CoC/CHA23131%20Call%20of%20Cthulhu%207th%20Edition%20Quick-Start%20Rules.pdf#page=10"
+      ],
+      "note": "The quickstart gives historically situated investigators differentiated occupations, status and ordinary skills. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0019:self#CWQD213",
+      "topicId": "xqu0019",
+      "blockKey": "self",
+      "text": "I like space travel when owning the ship creates an ongoing collective obligation. The group has reasons to weigh a promising discovery against the jobs that keep the ship flying.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/Traveller/10%20-%20Traveller%202nd%20edition%20%28Mongoose%29/MgT%202E%20-%20Core%20Rulebook%20%28Printer%20Friendly%29.pdf#page=47"
+      ],
+      "note": "The Traveller rulebook passage describes pooling noncash ship shares, mortgages, and taking work to support the ship. The copy is a third-party mirror. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0019:self#CWQD214",
+      "topicId": "xqu0019",
+      "blockKey": "self",
+      "text": "I enjoy playing aboard a vessel whose interior is a known physical place. Where people work, rest and store equipment shapes the scenes when the crew is far from home.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.mongoosepublishing.com/pages/downloads-htm"
+      ],
+      "note": "The publisher offers official character and ship record sheets and numerous ship deck plans. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0019:self#CWQD215",
+      "topicId": "xqu0019",
+      "blockKey": "self",
+      "text": "I like designing the vessel for one kind of work and seeing how its choices fare when a new kind of work comes along. The ship becomes evidence of what the crew thought their future would be.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.mongoosepublishing.com/pages/downloads-htm"
+      ],
+      "note": "The publisher offers official character and ship record sheets and numerous ship deck plans. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0019:self#CWQD216",
+      "topicId": "xqu0019",
+      "blockKey": "self",
+      "text": "I like first-contact scenes where the explorers have to act before their usual leader can tell them what counts as success. Their different jobs give them competing ideas of what to learn from a stranger.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://johnharper.itch.io/lasers-feelings"
+      ],
+      "note": "The author establishes a spacefaring crew suddenly acting without its captain and tasked with exploration and encounters. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0020:self#CWQD217",
+      "topicId": "xqu0020",
+      "blockKey": "self",
+      "text": "I like a galaxy-spanning adventure where a family duty can still call the lead character away from the main mission. The distance makes following through into a real choice.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://images-cdn.fantasyflightgames.com/ffg_content/StarWarsRPG/edge-of-the-empire/adventures/Under%20a%20Black%20Sun%20LoRes.pdf#page=15"
+      ],
+      "note": "The official scenario gives a smuggler an Obligation tied to family responsibilities, which can fund an additional starting option. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0020:self#CWQD218",
+      "topicId": "xqu0020",
+      "blockKey": "self",
+      "text": "I want a space-opera crew who begin with promises already made to people outside the ship. Those obligations give the episodes continuity even when the crew moves from port to port.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://images-cdn.fantasyflightgames.com/ffg_content/StarWarsRPG/edge-of-the-empire/adventures/Under%20a%20Black%20Sun%20LoRes.pdf#page=15"
+      ],
+      "note": "The official scenario gives a smuggler an Obligation tied to family responsibilities, which can fund an additional starting option. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0020:self#CWQD219",
+      "topicId": "xqu0020",
+      "blockKey": "self",
+      "text": "I like the older captain being suddenly out of the picture because the crew can try command before any of them feels ready. Space opera can make that quick change matter on a big stage.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://johnharper.itch.io/lasers-feelings"
+      ],
+      "note": "The author establishes a spacefaring crew suddenly acting without its captain and tasked with exploration and encounters. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0020:self#CWQD220",
+      "topicId": "xqu0020",
+      "blockKey": "self",
+      "text": "I like a crew officially sent to explore who then meet people they cannot just study and leave behind. A grand itinerary leaves space for encounters that become commitments.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://johnharper.itch.io/lasers-feelings"
+      ],
+      "note": "The author establishes a spacefaring crew suddenly acting without its captain and tasked with exploration and encounters. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0021:self#CWQD221",
+      "topicId": "xqu0021",
+      "blockKey": "self",
+      "text": "I like playing someone who documents what happened when the people with power want to tell a cleaner story. The evidence can become the thing the crew has to protect.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://rtalsoriangames.com/wp-content/uploads/2022/07/RTG-CPR-DLC-CollectingtheRandom.pdf#page=9"
+      ],
+      "note": "The official Red supplement lists occupational combinations including Documentarian and Family Doctor. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0021:self#CWQD222",
+      "topicId": "xqu0021",
+      "blockKey": "self",
+      "text": "I like a cyberpunk game where caring for a crew and belonging to a mobile community can be the same job. A technical skill feels different when people expect you to come back for them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://rtalsoriangames.com/wp-content/uploads/2022/07/RTG-CPR-DLC-CollectingtheRandom.pdf#page=9"
+      ],
+      "note": "The official Red supplement lists occupational combinations including Documentarian and Family Doctor. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0021:self#CWQD223",
+      "topicId": "xqu0021",
+      "blockKey": "self",
+      "text": "I enjoy combining two occupations whose Loyalties do not always point the same way. The person my community trusts can earn a living from an institution I would rather challenge.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://rtalsoriangames.com/wp-content/uploads/2022/07/RTG-CPR-DLC-CollectingtheRandom.pdf#page=9"
+      ],
+      "note": "The official Red supplement lists occupational combinations including Documentarian and Family Doctor. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0021:self#CWQD224",
+      "topicId": "xqu0021",
+      "blockKey": "self",
+      "text": "I like exploring how a city decides who gets remembered. A performer can keep the memory of an event alive while the people responsible want everyone to move on.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://rtalsoriangames.com/wp-content/uploads/2022/07/RTG-CPR-DLC-CollectingtheRandom.pdf#page=9"
+      ],
+      "note": "The official Red supplement lists occupational combinations including Documentarian and Family Doctor. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0022:self#CWQD225",
+      "topicId": "xqu0022",
+      "blockKey": "self",
+      "text": "I like trading for help in a ruined setting because the other person can want something my character has never thought to value. Their request can tell us more about this changed world than a history lesson.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://apocalypse-world.com/AW-basicplaybooks-legal.pdf#page=25"
+      ],
+      "note": "The authors provide scarcity and barter moves and multiple roles for surviving after collapse. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0022:self#CWQD226",
+      "topicId": "xqu0022",
+      "blockKey": "self",
+      "text": "I want surviving settlements to specialize in different kinds of work, so helping one place can matter to places my character has never visited.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://apocalypse-world.com/AW-basicplaybooks-legal.pdf#page=25"
+      ],
+      "note": "The authors provide scarcity and barter moves and multiple roles for surviving after collapse. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0022:self#CWQD227",
+      "topicId": "xqu0022",
+      "blockKey": "self",
+      "text": "I like finding out what becomes a respectable means of getting by after familiar credentials have lost their value. The roles each community trusts can show how far it has changed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://apocalypse-world.com/AW-basicplaybooks-legal.pdf#page=25"
+      ],
+      "note": "The authors provide scarcity and barter moves and multiple roles for surviving after collapse. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0022:self#CWQD228",
+      "topicId": "xqu0022",
+      "blockKey": "self",
+      "text": "I like playing someone whose responsibility is to keep a fragile market open. A dispute between travelers and residents can threaten something that benefits both.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://apocalypse-world.com/AW-basicplaybooks-legal.pdf#page=25"
+      ],
+      "note": "The authors provide scarcity and barter moves and multiple roles for surviving after collapse. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0023:self#CWQD229",
+      "topicId": "xqu0023",
+      "blockKey": "self",
+      "text": "I like deciding whether my hero accepts a teammate’s assessment of them. Being able to act powerfully and still disagree about what that action meant is part of the genre for me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://magpiegames.com/pages/play-masks"
+      ],
+      "note": "The publisher frames play around the changing identity and obligations of a young superhero. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0023:self#CWQD230",
+      "topicId": "xqu0023",
+      "blockKey": "self",
+      "text": "I want civilian relationships to have stakes of their own. A person can be grateful the city was saved and still have a good reason to be disappointed in my character.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://magpiegames.com/pages/play-masks"
+      ],
+      "note": "The publisher frames play around the changing identity and obligations of a young superhero. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0023:self#CWQD231",
+      "topicId": "xqu0023",
+      "blockKey": "self",
+      "text": "I like learning to work as a team of peers before anyone has settled who is supposed to lead. A fight scene can change the team even after everyone agrees who the villain was.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://magpiegames.com/pages/play-masks"
+      ],
+      "note": "The publisher frames play around the changing identity and obligations of a young superhero. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0024:self#CWQD232",
+      "topicId": "xqu0024",
+      "blockKey": "self",
+      "text": "I like building an urban fantasy city around groups that know different versions of its history. I can decide what a newcomer hears first and then learn who contradicts it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://magpiegames.com/blogs/news/gen-con-announcement-4-urban-shadows-second-edition-2"
+      ],
+      "note": "The Urban Shadows announcement documents city and faction generation and setting guides for Chicago and Santiago. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0024:self#CWQD233",
+      "topicId": "xqu0024",
+      "blockKey": "self",
+      "text": "I like being able to call in a favor from someone who belongs to a group we normally avoid. A personal debt can create an opening that faction membership would otherwise close.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://gamefound.com/en/projects/magpiegames/urban-shadows-algiers--angels/updates/2"
+      ],
+      "note": "The publisher foregrounds debts and city factions in the project update. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0024:self#CWQD234",
+      "topicId": "xqu0024",
+      "blockKey": "self",
+      "text": "I like seeing what changes when a similar kind of magic is played in a city with a different public history. It gives me a reason to learn how the real places differ.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://magpiegames.com/blogs/news/gen-con-announcement-4-urban-shadows-second-edition-2"
+      ],
+      "note": "The Urban Shadows announcement documents city and faction generation and setting guides for Chicago and Santiago. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0024:self#CWQD235",
+      "topicId": "xqu0024",
+      "blockKey": "self",
+      "text": "I like having to choose when to pay a debt back. Doing it too soon can close a relationship I still need, yet letting it sit can leave another person feeling entitled to my time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://gamefound.com/en/projects/magpiegames/urban-shadows-algiers--angels/updates/2"
+      ],
+      "note": "The publisher foregrounds debts and city factions in the project update. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0025:self#CWQD236",
+      "topicId": "xqu0025",
+      "blockKey": "self",
+      "text": "I like playing in an era where a family member’s social standing can change what my character is free to attempt. A dinner invitation can carry a conflict that would barely register in another period.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://index.rpg.net/display-entry.phtml?mainid=22383"
+      ],
+      "note": "The Good Society description presents Regency social standing, secret desires, relationships and family influence as play material. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0025:self#CWQD237",
+      "topicId": "xqu0025",
+      "blockKey": "self",
+      "text": "I enjoy keeping a character’s private wishes off their public record. The period’s rules of propriety give other players something concrete to notice when I decide to let the secret show.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://index.rpg.net/display-entry.phtml?mainid=22383"
+      ],
+      "note": "The Good Society description presents Regency social standing, secret desires, relationships and family influence as play material. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0025:self#CWQD238",
+      "topicId": "xqu0025",
+      "blockKey": "self",
+      "text": "I like playing a character whose occupation gives them access to specific rooms or people. My knowledge of a historical profession can get us somewhere the richest character cannot go.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chaosium.com/content/FreePDFs/CoC/CHA23131%20Call%20of%20Cthulhu%207th%20Edition%20Quick-Start%20Rules.pdf#page=10"
+      ],
+      "note": "The quickstart gives historically situated investigators differentiated occupations, status and ordinary skills. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0025:self#CWQD239",
+      "topicId": "xqu0025",
+      "blockKey": "self",
+      "text": "I like having ordinary expenses and status show up in a past setting. What seems universally affordable from our side of history can divide the characters in a useful way.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chaosium.com/content/FreePDFs/CoC/CHA23131%20Call%20of%20Cthulhu%207th%20Edition%20Quick-Start%20Rules.pdf#page=10"
+      ],
+      "note": "The quickstart gives historically situated investigators differentiated occupations, status and ordinary skills. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0026:self#CWQD240",
+      "topicId": "xqu0026",
+      "blockKey": "self",
+      "text": "I like deciding which parts of familiar history a supernatural event changes and who notices first. People in one town can live with the consequences long before outsiders accept them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://peginc.com/savage-settings/deadlands-settings/"
+      ],
+      "note": "Pinnacle presents Deadlands as an alternate-history Western and documents contrasting later settings. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0026:self#CWQD241",
+      "topicId": "xqu0026",
+      "blockKey": "self",
+      "text": "I enjoy following the legend of one local incident into a different era of the same setting. A story people tell for comfort can turn out to conceal someone’s unresolved grievance.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://peginc.com/savage-settings/deadlands-settings/"
+      ],
+      "note": "Pinnacle presents Deadlands as an alternate-history Western and documents contrasting later settings. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0026:self#CWQD242",
+      "topicId": "xqu0026",
+      "blockKey": "self",
+      "text": "I like a setting that can keep a mystery about a town’s prosperity alongside the public promise of opportunity. The tension gives an outsider something to ask about before the first confrontation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://peginc.com/savage-settings/deadlands-settings/"
+      ],
+      "note": "Pinnacle presents Deadlands as an alternate-history Western and documents contrasting later settings. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0027:self#CWQD243",
+      "topicId": "xqu0027",
+      "blockKey": "self",
+      "text": "I like swashbuckling where winning an audience can matter just as much as winning the duel. What a witness decides to repeat can change the next scene.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chaosium.com/7th-sea/"
+      ],
+      "note": "The publisher describes a setting built around intrigues, exploration and swashbuckling across different nations. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0027:self#CWQD244",
+      "topicId": "xqu0027",
+      "blockKey": "self",
+      "text": "I enjoy a voyage that forces me to ask for help from people who have reason to distrust my flag. The travels give the crew a chance to earn different reputations in different ports.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chaosium.com/7th-sea/"
+      ],
+      "note": "The publisher describes a setting built around intrigues, exploration and swashbuckling across different nations. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0027:self#CWQD245",
+      "topicId": "xqu0027",
+      "blockKey": "self",
+      "text": "I like taking a public risk to expose an abuse of power when I could have escaped quietly. Making an example of yourself can matter in a story that treats courage as something other people see.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chaosium.com/7th-sea/"
+      ],
+      "note": "The publisher describes a setting built around intrigues, exploration and swashbuckling across different nations. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0027:self#CWQD246",
+      "topicId": "xqu0027",
+      "blockKey": "self",
+      "text": "I enjoy crossing from a shipboard crew to a courtly intrigue while carrying the same loyalties. A favor earned on a voyage can suddenly weigh more than a title.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chaosium.com/7th-sea/"
+      ],
+      "note": "The publisher describes a setting built around intrigues, exploration and swashbuckling across different nations. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0028:fudge#CWQD301",
+      "topicId": "xqu0028",
+      "blockKey": "fudge",
+      "text": "I would make an invisible adjustment if a foe had turned out far less varied at the table than it looked in prep. It can give players a chance to respond to a threat they have already understood and prepared for.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://slyflourish.com/new_dms_guide_to_encounters.html"
+      ],
+      "note": "The author discusses adjusting encounter difficulty on the fly while recognizing limits on how to adjust it. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0028:avert-disaster#CWQD302",
+      "topicId": "xqu0028",
+      "blockKey": "avert-disaster",
+      "text": "I would consider correcting a roll when I realize the table and I meant different things by the same declaration. I would rather fix the immediate effect than punish a player for information I never made clear.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://slyflourish.com/new_dms_guide_to_encounters.html"
+      ],
+      "note": "The author discusses adjusting encounter difficulty on the fly while recognizing limits on how to adjust it. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0028:let-them-fall#CWQD303",
+      "topicId": "xqu0028",
+      "blockKey": "let-them-fall",
+      "text": "I like settling a roll’s likely effect before picking up the dice. It gives me something specific to ask about if the declared risk is wrong and takes pressure off the result itself.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/action-roll"
+      ],
+      "note": "The designer specifies stating the action goal, position, and likely effect before rolling, and distinguishes rolls from unchallenged actions. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0028:let-them-fall#CWQD304",
+      "topicId": "xqu0028",
+      "blockKey": "let-them-fall",
+      "text": "I prefer rules that offer a legitimate way to soften a consequence after the roll. Then I can decide what it is worth to my character without asking the GM to take back an inconvenient number.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/index.php/resistance-armor"
+      ],
+      "note": "The SRD describes accepting rolled consequences, resisting them at a listed cost, character death, and promoting a crew NPC upon loss. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0029:self#CWQD305",
+      "topicId": "xqu0029",
+      "blockKey": "self",
+      "text": "I like starting with a random item that has no obvious use in the first scene. Finding a reason to keep it gives me a different kind of opening question than choosing a class.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/make-a-mouse/"
+      ],
+      "note": "The creator gives dice procedures for ability scores, item bundles, birthsign and appearance. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0029:self#CWQD306",
+      "topicId": "xqu0029",
+      "blockKey": "self",
+      "text": "I enjoy explaining why two independently rolled details belong to the same person. The connection I come up with can give a character a habit I would not have picked straight from a list.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/make-a-mouse/"
+      ],
+      "note": "The creator gives dice procedures for ability scores, item bundles, birthsign and appearance. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0029:self#CWQD307",
+      "topicId": "xqu0029",
+      "blockKey": "self",
+      "text": "I like separating appearance and fortune from the decisions I do want to make. A few random details let me begin inventing quickly without turning the entire concept over to the generator.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/make-a-mouse/"
+      ],
+      "note": "The creator gives dice procedures for ability scores, item bundles, birthsign and appearance. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0030:self#CWQD308",
+      "topicId": "xqu0030",
+      "blockKey": "self",
+      "text": "I like linking one event in my character’s career to an event in another player’s. The resulting skill gives us a concrete way to show we used to do something together.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://app.demiplane.com/nexus/traveller/rules/connections"
+      ],
+      "note": "Traveller creation connects two player characters through past career events and recognizes the connection with skill gains. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0030:self#CWQD309",
+      "topicId": "xqu0030",
+      "blockKey": "self",
+      "text": "I enjoy contributing a lifepath benefit to a shared asset. The connection between each past career and the group’s present resources gives us a reason to begin the campaign together.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/Traveller/10%20-%20Traveller%202nd%20edition%20%28Mongoose%29/MgT%202E%20-%20Core%20Rulebook%20%28Printer%20Friendly%29.pdf#page=47"
+      ],
+      "note": "The rulebook passage shows ship shares standing for credit, savings and favors, which the party can pool. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0030:self#CWQD310",
+      "topicId": "xqu0030",
+      "blockKey": "self",
+      "text": "I like going around the table to find two compatible career events before we settle the party’s purpose. This lets us choose the relationship after the dice have offered something particular to build from.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://app.demiplane.com/nexus/traveller/rules/connections"
+      ],
+      "note": "Traveller creation connects two player characters through past career events and recognizes the connection with skill gains. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0030:self#CWQD311",
+      "topicId": "xqu0030",
+      "blockKey": "self",
+      "text": "I like when a setback leaves a relationship someone else at the table can choose to deepen. That makes a bad career event carry more forward than a penalty on my sheet.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://app.demiplane.com/nexus/traveller/rules/connections"
+      ],
+      "note": "Traveller creation connects two player characters through past career events and recognizes the connection with skill gains. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0031:self#CWQD312",
+      "topicId": "xqu0031",
+      "blockKey": "self",
+      "text": "I like budgeting for a feature people notice in everyday life, even if it is not a major skill. The same point rules let it sit alongside more obvious adventuring strengths.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sjgames.com/gurps/lite/3e/gurpslite.pdf"
+      ],
+      "note": "GURPS Lite describes point-buying traits and using disadvantages to broaden the character under shared limits. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0031:self#CWQD313",
+      "topicId": "xqu0031",
+      "blockKey": "self",
+      "text": "I like being able to compare two proposed arrays under the same published prices before deciding where to specialize. The calculation makes it clear what I am paying for an unusually high score.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character"
+      ],
+      "note": "The official character rules specify point costs and later assignment to ability scores. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0031:self#CWQD314",
+      "topicId": "xqu0031",
+      "blockKey": "self",
+      "text": "I like agreeing on the permitted trade-offs before character creation. If the group limits what kinds of disadvantages earn points, we can avoid making someone roleplay a behavior the other players never wanted in the campaign.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sjgames.com/gurps/lite/3e/gurpslite.pdf"
+      ],
+      "note": "GURPS Lite describes point-buying traits and using disadvantages to broaden the character under shared limits. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0031:self#CWQD315",
+      "topicId": "xqu0031",
+      "blockKey": "self",
+      "text": "I use a point-built sheet when I want to show someone exactly why two characters fill different niches. I can trace the difference to what each of us purchased without assuming one player was luckier.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sjgames.com/gurps/lite/3e/gurpslite.pdf"
+      ],
+      "note": "GURPS Lite describes point-buying traits and using disadvantages to broaden the character under shared limits. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0032:permanent#CWQD316",
+      "topicId": "xqu0032",
+      "blockKey": "permanent",
+      "text": "I like recruiting a background member of the crew after losing my main character. The campaign can keep showing what it cost to lose someone while letting the replacement have a history of their own.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/index.php/resistance-armor"
+      ],
+      "note": "The SRD describes accepting rolled consequences, resisting them at a listed cost, character death, and promoting a crew NPC upon loss. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0032:permanent#CWQD317",
+      "topicId": "xqu0032",
+      "blockKey": "permanent",
+      "text": "I want a character to be able to withdraw before a final test, even knowing they will not come back if they fail it. That makes seeing a loss coming part of the choice instead of assuming every confrontation must finish them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://evilhat.com/the-core-of-fate-core/"
+      ],
+      "note": "The publisher describes concession before a roll as a way to retain control over a character's exit at meaningful cost. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0032:costly-reversible#CWQD318",
+      "topicId": "xqu0032",
+      "blockKey": "costly-reversible",
+      "text": "I like making the return restore one part of my character’s life and permanently change another. The player gets a chance to decide what continuity matters most.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/index.php/resistance-armor"
+      ],
+      "note": "The SRD describes accepting rolled consequences, resisting them at a listed cost, character death, and promoting a crew NPC upon loss. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0032:cheap-resurrection#CWQD319",
+      "topicId": "xqu0032",
+      "blockKey": "cheap-resurrection",
+      "text": "I like a campaign where a quick return lets us spend time on how the whole crew changes after a bad expedition, instead of making the other characters turn their efforts toward retrieving one person.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/advancement"
+      ],
+      "note": "The SRD documents the crew's advancement alongside advancement of the characters. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0033:self#CWQD320",
+      "topicId": "xqu0033",
+      "blockKey": "self",
+      "text": "I like a new crew taking over the old crew’s reputation after every player character is gone. They can have a reason to continue or repudiate the work before anyone chooses to carry on the same plan.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/advancement"
+      ],
+      "note": "The SRD documents the crew's advancement alongside advancement of the characters. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0033:self#CWQD321",
+      "topicId": "xqu0033",
+      "blockKey": "self",
+      "text": "I like the possibility of a total loss when the table can distinguish group surrender from being overwhelmed. Negotiating a collective exit can create an ending that only works if failure is on the table.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://evilhat.com/the-core-of-fate-core/"
+      ],
+      "note": "The publisher describes concession before a roll as a way to retain control over a character's exit at meaningful cost. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0033:self#CWQD322",
+      "topicId": "xqu0033",
+      "blockKey": "self",
+      "text": "I like recording the failed expedition as a known event and playing scenes later about what outsiders learned from it. The campaign can treat the dead party as people in its history, even if the players never run successors.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.lamemage.com/microscope-chronicle/Microscope_Chronicle_%28playtest_2025_05%29.pdf#page=22"
+      ],
+      "note": "The Microscope Chronicle playtest describes dictated scenes and how they fill in established events. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0034:self#CWQD323",
+      "topicId": "xqu0034",
+      "blockKey": "self",
+      "text": "I like deciding how a scene illuminates an established event without having to roll to establish the event itself. The uncertainty can stay in what the characters understood at the time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.lamemage.com/microscope-chronicle/Microscope_Chronicle_%28playtest_2025_05%29.pdf#page=22"
+      ],
+      "note": "The Microscope Chronicle playtest describes dictated scenes and how they fill in established events. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0034:self#CWQD324",
+      "topicId": "xqu0034",
+      "blockKey": "self",
+      "text": "I prefer a conversation where the side taking a loss gets a say in what the loss means. The negotiated cost can reveal what both sides are willing to give up.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://evilhat.com/the-core-of-fate-core/"
+      ],
+      "note": "The publisher describes concession before a roll as a way to retain control over a character's exit at meaningful cost. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0034:self#CWQD325",
+      "topicId": "xqu0034",
+      "blockKey": "self",
+      "text": "I enjoy making a short narrated scene count as a full contribution, even if it is only one person speaking. The scene can answer an important question without expecting everyone to improvise extended dialogue.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.lamemage.com/microscope-chronicle/Microscope_Chronicle_%28playtest_2025_05%29.pdf#page=22"
+      ],
+      "note": "The Microscope Chronicle playtest describes dictated scenes and how they fill in established events. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0034:self#CWQD326",
+      "topicId": "xqu0034",
+      "blockKey": "self",
+      "text": "I like letting a writer return to a fixed incident from a different point of view. The two narrators can disagree about causes without needing chance to decide whose memory is more useful.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.lamemage.com/microscope-chronicle/Microscope_Chronicle_%28playtest_2025_05%29.pdf#page=22"
+      ],
+      "note": "The Microscope Chronicle playtest describes dictated scenes and how they fill in established events. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0035:self#CWQD327",
+      "topicId": "xqu0035",
+      "blockKey": "self",
+      "text": "I like using separate decks to show when an outcome rule has changed, so players can read the current phase in what they are being asked to draw.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bullypulpitgames.com/products/fiasco"
+      ],
+      "note": "Card-based setup, tilt and aftermath are distinct phases replacing several dice jobs. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0035:self#CWQD328",
+      "topicId": "xqu0035",
+      "blockKey": "self",
+      "text": "I enjoy an initiative draw that can put me early in one round and late in the next. It makes the plan for my turn depend on who has already had a chance to act.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.peginc.com/wp-content/uploads/2015/07/Test_Drive_2015.pdf#page=6"
+      ],
+      "note": "Savage Worlds documents initiative that can change each round and uses the Joker to signal reshuffling. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0035:self#CWQD329",
+      "topicId": "xqu0035",
+      "blockKey": "self",
+      "text": "I like an unusually important draw also announcing a reset of the deck. The whole table can see that the next stretch of uncertainty has started.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.peginc.com/wp-content/uploads/2015/07/Test_Drive_2015.pdf#page=6"
+      ],
+      "note": "Savage Worlds documents initiative that can change each round and uses the Joker to signal reshuffling. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0035:self#CWQD330",
+      "topicId": "xqu0035",
+      "blockKey": "self",
+      "text": "I like handing a player a clear physical marker for the outcome of a scene. It gives us something to refer back to when the group discovers why the outcome matters at the end.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bullypulpitgames.com/products/fiasco"
+      ],
+      "note": "Card-based setup, tilt and aftermath are distinct phases replacing several dice jobs. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0076:plot-armored-arcs#CWQD331",
+      "topicId": "xqu0076",
+      "blockKey": "plot-armored-arcs",
+      "text": "I prefer an agreed defeat that leaves the character available for their next important scene. I can accept a real loss of standing or resources without forfeiting the unresolved relationship I came to play.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://evilhat.com/the-core-of-fate-core/"
+      ],
+      "note": "The publisher describes concession before a roll as a way to retain control over a character's exit at meaningful cost. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0076:telegraphed-fair-lethality#CWQD332",
+      "topicId": "xqu0076",
+      "blockKey": "telegraphed-fair-lethality",
+      "text": "I want the GM to say whether the danger is in trying the plan at all or only in following through after a warning. Knowing when I still have a chance to withdraw lets me judge the risk in steps.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/action-roll"
+      ],
+      "note": "The designer specifies stating the action goal, position, and likely effect before rolling, and distinguishes rolls from unchallenged actions. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0076:telegraphed-fair-lethality#CWQD333",
+      "topicId": "xqu0076",
+      "blockKey": "telegraphed-fair-lethality",
+      "text": "I like having a known reserve I can spend to resist a fatal outcome. Tracking what remains lets me weigh the same threat differently after I have used my remaining room to recover.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/index.php/resistance-armor"
+      ],
+      "note": "The SRD describes accepting rolled consequences, resisting them at a listed cost, character death, and promoting a crew NPC upon loss. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0076:osr-meat-grinder-danger#CWQD334",
+      "topicId": "xqu0076",
+      "blockKey": "osr-meat-grinder-danger",
+      "text": "I like a dangerous game where backup adventurers can enter quickly with different equipment. The next attempt has to work with what is available now instead of restoring the same setup after every loss.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/make-a-mouse/"
+      ],
+      "note": "The creator gives dice procedures for ability scores, item bundles, birthsign and appearance. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0080:the-point#CWQD335",
+      "topicId": "xqu0080",
+      "blockKey": "the-point",
+      "text": "I like getting treasure when a fair share can turn an ordinary hireling into a capable member of the team. The size of a successful haul changes more than the players’ own accounts.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/recruiting-help/"
+      ],
+      "note": "The rules document how a share of treasure can advance hirelings and warbands. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0080:incidental#CWQD336",
+      "topicId": "xqu0080",
+      "blockKey": "incidental",
+      "text": "I prefer a game where the party can pass up treasure without falling behind an expected damage or accuracy curve. Sometimes skipping the prize is the right ending for that expedition.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pf2orc.d20pfsrd.com/rules/home/gamemastering/variant-rules/"
+      ],
+      "note": "Pathfinder's automatic bonus progression shows one way to separate gear rewards from expected character competence. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0080:a-tool#CWQD337",
+      "topicId": "xqu0080",
+      "blockKey": "a-tool",
+      "text": "I like when treasure can support different people at different rates. We can choose who gets a larger stake in the enterprise instead of treating every distribution as a private purchase.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/recruiting-help/"
+      ],
+      "note": "The rules document how a share of treasure can advance hirelings and warbands. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0080:a-tool#CWQD338",
+      "topicId": "xqu0080",
+      "blockKey": "a-tool",
+      "text": "I like a bulky prize when carrying it means giving up something useful for the trip back. The treasure itself sets up the party’s next decision before we get a chance to spend it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/make-a-mouse/"
+      ],
+      "note": "The creator gives dice procedures for ability scores, item bundles, birthsign and appearance. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0036:sandbox#CWQD401",
+      "topicId": "xqu0036",
+      "blockKey": "sandbox",
+      "text": "I like watching the consequences of one decision travel between groups that initially had nothing to do with the party. The campaign’s path can be open without the rest of the world waiting for us.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/index.php/progress-clocks"
+      ],
+      "note": "The designer documents using faction project clocks to update the surrounding city and using clocks for obstacles and linked changes. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0036:structured-sandbox#CWQD402",
+      "topicId": "xqu0036",
+      "blockKey": "structured-sandbox",
+      "text": "I want the party to be able to visit the same places in different orders. Putting the structure in the places lets us compare what each route taught us without requiring the GM to guess our next stop.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://thealexandrian.net/wordpress/53341/roleplaying-games/is-node-based-design-prepping-a-plot"
+      ],
+      "note": "The author distinguishes a prepared network of situations from a required sequence of player choices. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0036:structured-sandbox#CWQD403",
+      "topicId": "xqu0036",
+      "blockKey": "structured-sandbox",
+      "text": "I like the difference between learning an essential lead and deciding whether to follow it. If both are explicit, the group can disagree about priorities without arguing over whether there is anything left to do.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pelgranepress.com/2026/12/11/whats-a-core-clue/"
+      ],
+      "note": "The publisher discusses which clues connect scenes and how those differ from other pieces of information. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0036:railroad#CWQD404",
+      "topicId": "xqu0036",
+      "blockKey": "railroad",
+      "text": "I choose a guided arc when we want to finish a mystery within one evening. I like knowing there will be enough time to see what the clues add up to after spending the beginning getting to know the characters.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://renegadegamestudios.com/alice-is-missing/"
+      ],
+      "note": "The publisher documents using a dedicated relationship setup and a bounded play period in a single evening. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0037:self#CWQD405",
+      "topicId": "xqu0037",
+      "blockKey": "self",
+      "text": "I like putting substantial in-world time between adventures so a settlement’s relationship to the party can change with the people who grow up there.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Sixteen%3A_Sagas"
+      ],
+      "note": "The Ars Magica saga rules discuss consistent setting, tone, rewards and shared world stewardship. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0037:self#CWQD406",
+      "topicId": "xqu0037",
+      "blockKey": "self",
+      "text": "I want to see a character’s priorities change before their abilities do. Following both across a long campaign lets me tell which change came from a decision they lived through.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://fate-srd.com/fate-condensed/advancement"
+      ],
+      "note": "The rules distinguish changing aspects and priorities over time from adding power. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0037:self#CWQD407",
+      "topicId": "xqu0037",
+      "blockKey": "self",
+      "text": "I want an early, apparently minor action to have consequences out of sight for a while. A long campaign gives another group time to make it into something we have to answer for.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/index.php/progress-clocks"
+      ],
+      "note": "The designer documents using faction project clocks to update the surrounding city and using clocks for obstacles and linked changes. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0037:self#CWQD408",
+      "topicId": "xqu0037",
+      "blockKey": "self",
+      "text": "I like having enough time to hand one running thread to another GM and see how their choices change a setting we both recognize.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Sixteen%3A_Sagas"
+      ],
+      "note": "The Ars Magica saga rules discuss consistent setting, tone, rewards and shared world stewardship. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0038:self#CWQD409",
+      "topicId": "xqu0038",
+      "blockKey": "self",
+      "text": "I choose a one-shot when the premise relies on a communication rule that would feel tiring over months. One evening lets the constraint shape the whole experience.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://renegadegamestudios.com/alice-is-missing/"
+      ],
+      "note": "The publisher documents using a dedicated relationship setup and a bounded play period in a single evening. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0038:self#CWQD410",
+      "topicId": "xqu0038",
+      "blockKey": "self",
+      "text": "I like seeing a short game end with what happened to every participant. An explicit aftermath can leave me with a complete picture even if one character stopped being central an hour earlier.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bullypulpitgames.com/products/fiasco"
+      ],
+      "note": "The publisher describes a short caper prepared through structured setup, complications and aftermath. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0038:self#CWQD411",
+      "topicId": "xqu0038",
+      "blockKey": "self",
+      "text": "I like setting aside a few minutes to make sure everyone’s character knows at least one other person before the clock starts. A bounded game can spend that setup immediately.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://renegadegamestudios.com/alice-is-missing/"
+      ],
+      "note": "The publisher documents using a dedicated relationship setup and a bounded play period in a single evening. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0038:self#CWQD412",
+      "topicId": "xqu0038",
+      "blockKey": "self",
+      "text": "I like putting a handful of players with different tastes around the same comic premise and seeing how far each goes with it. A complete session makes the comparison possible without rotating the campaign’s direction.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bullypulpitgames.com/products/fiasco"
+      ],
+      "note": "The publisher describes a short caper prepared through structured setup, complications and aftermath. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0039:self#CWQD413",
+      "topicId": "xqu0039",
+      "blockKey": "self",
+      "text": "I like sessions where the players who want to investigate a rumor can decide whom to invite. It makes planning the expedition part of the expedition.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://indiegamereadingclub.com/western-wilds-an-expedition-into-the-west-marches/"
+      ],
+      "note": "The GM reports running a 40-session shared roster with no regular party or game time. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0039:self#CWQD414",
+      "topicId": "xqu0039",
+      "blockKey": "self",
+      "text": "I like seeing which familiar players happen to make a given outing and which responsibilities change hands as a result. The roster makes the party a fresh problem each night.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://indiegamereadingclub.com/western-wilds-an-expedition-into-the-west-marches/"
+      ],
+      "note": "The GM reports running a 40-session shared roster with no regular party or game time. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0039:self#CWQD415",
+      "topicId": "xqu0039",
+      "blockKey": "self",
+      "text": "I like hearing that another expedition’s absence left a group in the world time to finish its own work. Roster flexibility can create opportunities for the setting as well as the people scheduling play.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/index.php/progress-clocks"
+      ],
+      "note": "The designer documents using faction project clocks to update the surrounding city and using clocks for obstacles and linked changes. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0039:self#CWQD416",
+      "topicId": "xqu0039",
+      "blockKey": "self",
+      "text": "I want to be able to try an expedition alongside a player with whom I have never shared a fixed party. A wider roster gives us a campaign premise without making us commit to the same table every week.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://indiegamereadingclub.com/western-wilds-an-expedition-into-the-west-marches/"
+      ],
+      "note": "The GM reports running a 40-session shared roster with no regular party or game time. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0040:self#CWQD417",
+      "topicId": "xqu0040",
+      "blockKey": "self",
+      "text": "I write one job two characters remember differently. The players can then show how they came away with different habits even though both histories are true.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://app.demiplane.com/nexus/traveller/rules/connections"
+      ],
+      "note": "Traveller asks players to connect their characters through overlapping past events and gives a benefit for doing so. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0040:self#CWQD418",
+      "topicId": "xqu0040",
+      "blockKey": "self",
+      "text": "I like keeping one sentence from a backstory visibly out of date for a while. When the story finally gives me a reason to rewrite it, the table can see what has actually changed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://fate-srd.com/fate-condensed/advancement"
+      ],
+      "note": "The rules distinguish changing aspects and priorities over time from adding power. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0040:self#CWQD419",
+      "topicId": "xqu0040",
+      "blockKey": "self",
+      "text": "I want one relationship from the past in which my character wants to hear something specific. That gives the first conversation a shape beyond exchanging lore.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pelgranepress.com/2014/05/19/how-documentaries-show-us-dramasystem-scene-structure-in-real-life/"
+      ],
+      "note": "The designer describes one participant seeking a transparent emotional concession from another in a dialogue scene. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0040:self#CWQD420",
+      "topicId": "xqu0040",
+      "blockKey": "self",
+      "text": "I write a backstory that points to one location my character thinks they know well. The group can learn what new people have done with it since the character last lived there.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://evilhat.com/wp-content/uploads/2022/04/City-and-Character-Sheets.pdf#page=3"
+      ],
+      "note": "The designer's worksheet tracks citywide themes and threats and grounds them in places and faces. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0041:self#CWQD421",
+      "topicId": "xqu0041",
+      "blockKey": "self",
+      "text": "I enjoy reading one line in a character’s voice and then describing how the rest of the speech goes. It lets me establish the sound without asking everyone to listen to a speech I have to invent in real time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game"
+      ],
+      "note": "The official rules distinguish active dialogue and descriptive roleplay and describe how both can feed an interaction check. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0041:self#CWQD422",
+      "topicId": "xqu0041",
+      "blockKey": "self",
+      "text": "I like a character using a different register with a superior than with a friend. That change lets people hear a relationship shift before the speakers are willing to discuss it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game"
+      ],
+      "note": "The official rules distinguish active dialogue and descriptive roleplay and describe how both can feed an interaction check. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0041:self#CWQD423",
+      "topicId": "xqu0041",
+      "blockKey": "self",
+      "text": "I like hearing where a character hesitates when asking someone for a small concession. Doing the line aloud lets me mark the moment without explaining what the pause is supposed to mean.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pelgranepress.com/2014/05/19/how-documentaries-show-us-dramasystem-scene-structure-in-real-life/"
+      ],
+      "note": "The designer describes one participant seeking a transparent emotional concession from another in a dialogue scene. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0042:self#CWQD424",
+      "topicId": "xqu0042",
+      "blockKey": "self",
+      "text": "I like deciding together what sort of attraction our characters already recognize and what they still misunderstand. Either person can offer a relationship I would never have proposed alone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://evilhat.com/wp-content/uploads/2022/04/TSL-plus-ALL-Relationship-Questions-and-GM-Moves.pdf#page=1"
+      ],
+      "note": "The official examples make character relationships a collaborative agreement and provide questions to establish them. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0042:self#CWQD425",
+      "topicId": "xqu0042",
+      "blockKey": "self",
+      "text": "I enjoy a romantic conversation with a concrete request the other character can refuse kindly. We can move the relationship forward without making rejection an excuse to end it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pelgranepress.com/2014/05/19/how-documentaries-show-us-dramasystem-scene-structure-in-real-life/"
+      ],
+      "note": "The designer describes one participant seeking a transparent emotional concession from another in a dialogue scene. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0042:self#CWQD426",
+      "topicId": "xqu0042",
+      "blockKey": "self",
+      "text": "I want to ask someone before treating their character’s gesture as a romantic signal. The exchange can become a shared thread without the other person having to play what I assumed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://evilhat.com/wp-content/uploads/2022/04/TSL-plus-ALL-Relationship-Questions-and-GM-Moves.pdf#page=1"
+      ],
+      "note": "The official examples make character relationships a collaborative agreement and provide questions to establish them. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0042:self#CWQD427",
+      "topicId": "xqu0042",
+      "blockKey": "self",
+      "text": "I like a setting where the characters can distinguish caring for each other from what everyone else claims about their relationship. A change in public reputation can create a real problem without changing how the two of them feel.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://storybrewersroleplaying.com/2026/07/04/good-society-2e-playtest-packet-feedback/?v=f77d8ed2dc48"
+      ],
+      "note": "The designer discusses testing different ways to assign traits that affect a character's reputation. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0043:self#CWQD428",
+      "topicId": "xqu0043",
+      "blockKey": "self",
+      "text": "I like player-character conflict that turns on whether someone will offer respect or trust. It gives the other player a meaningful way to refuse when neither character is trying to win a fight.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pelgranepress.com/2014/05/19/how-documentaries-show-us-dramasystem-scene-structure-in-real-life/"
+      ],
+      "note": "The designer describes one participant seeking a transparent emotional concession from another in a dialogue scene. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0043:self#CWQD429",
+      "topicId": "xqu0043",
+      "blockKey": "self",
+      "text": "I enjoy playing a dispute after we have agreed what each person hopes to learn from it. That agreement makes it possible to let my character be wrong in a way we both wanted to explore.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://evilhat.com/wp-content/uploads/2022/04/TSL-plus-ALL-Relationship-Questions-and-GM-Moves.pdf#page=1"
+      ],
+      "note": "The official examples make character relationships a collaborative agreement and provide questions to establish them. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0043:self#CWQD430",
+      "topicId": "xqu0043",
+      "blockKey": "self",
+      "text": "I like rivals who act differently in front of their shared circle than when they speak alone. We get two kinds of conflict from what the characters are willing to do publicly.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://storybrewersroleplaying.com/2026/07/04/good-society-2e-playtest-packet-feedback/?v=f77d8ed2dc48"
+      ],
+      "note": "The designer discusses testing different ways to assign traits that affect a character's reputation. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0043:self#CWQD431",
+      "topicId": "xqu0043",
+      "blockKey": "self",
+      "text": "I want inter-character conflict to leave a useful question for the next team scene. One character can refuse a concession without making it impossible for both to cooperate later.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pelgranepress.com/2014/05/19/how-documentaries-show-us-dramasystem-scene-structure-in-real-life/"
+      ],
+      "note": "The designer describes one participant seeking a transparent emotional concession from another in a dialogue scene. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0044:self#CWQD432",
+      "topicId": "xqu0044",
+      "blockKey": "self",
+      "text": "I like a choice where doing nothing has an intelligible consequence. Letting time pass can reveal a priority the group did not think it was choosing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/index.php/progress-clocks"
+      ],
+      "note": "The designer documents using faction project clocks to update the surrounding city and using clocks for obstacles and linked changes. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0044:self#CWQD433",
+      "topicId": "xqu0044",
+      "blockKey": "self",
+      "text": "I want the character who benefits from my decision to be able to answer it. A dilemma feels different when the recipient can tell me what help would actually cost them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pelgranepress.com/2014/05/19/how-documentaries-show-us-dramasystem-scene-structure-in-real-life/"
+      ],
+      "note": "The designer describes one participant seeking a transparent emotional concession from another in a dialogue scene. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0044:self#CWQD434",
+      "topicId": "xqu0044",
+      "blockKey": "self",
+      "text": "I like having to decide whether to make a principled choice openly or discreetly. The outcome for the people involved and the message the town hears can come apart.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://storybrewersroleplaying.com/2026/07/04/good-society-2e-playtest-packet-feedback/?v=f77d8ed2dc48"
+      ],
+      "note": "The designer discusses testing different ways to assign traits that affect a character's reputation. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0044:self#CWQD435",
+      "topicId": "xqu0044",
+      "blockKey": "self",
+      "text": "I like a dilemma that looks different once another member of the group takes responsibility for its consequences. A choice can stay unsettled after the person who first made it leaves the scene.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Sixteen%3A_Sagas"
+      ],
+      "note": "The Ars Magica saga rules discuss consistent setting, tone, rewards and shared world stewardship. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0045:comedy#CWQD436",
+      "topicId": "xqu0045",
+      "blockKey": "comedy",
+      "text": "I enjoy comedy in which someone’s ambitious plan was doomed by a particular personal habit. The disaster lets the table discover the joke about that character without making them incompetent at everything.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bullypulpitgames.com/products/fiasco"
+      ],
+      "note": "The publisher describes a short caper prepared through structured setup, complications and aftermath. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0045:comedy#CWQD437",
+      "topicId": "xqu0045",
+      "blockKey": "comedy",
+      "text": "I like giving a minor embarrassment an extravagant aftermath. The distance between the mistake and what everyone remembers about it is what makes the closing joke work.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bullypulpitgames.com/products/fiasco"
+      ],
+      "note": "The publisher describes a short caper prepared through structured setup, complications and aftermath. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0045:darkness#CWQD438",
+      "topicId": "xqu0045",
+      "blockKey": "darkness",
+      "text": "I want a quiet period where the circumstances that scared us are gone but the characters have not all recovered at the same speed. It lets the group play through the effect of the tone rather than immediately changing it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.tuesdayknightgames.com/products/mothership-players-survival-guide"
+      ],
+      "note": "The publisher uses systems for accumulated pressure, panic and shore leave in an adult horror game. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0045:darkness#CWQD439",
+      "topicId": "xqu0045",
+      "blockKey": "darkness",
+      "text": "I like a scene where someone refuses the small comfort an allied character came to ask for. Serious tone can come from the words we withhold, even when everyone is physically safe.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pelgranepress.com/2014/05/19/how-documentaries-show-us-dramasystem-scene-structure-in-real-life/"
+      ],
+      "note": "The designer describes one participant seeking a transparent emotional concession from another in a dialogue scene. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0073:curated-story-arc#CWQD440",
+      "topicId": "xqu0073",
+      "blockKey": "curated-story-arc",
+      "text": "I prepare what the players can safely miss and what they need before a later scene makes sense. The distinction lets me keep the payoff without insisting they catch every detail.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pelgranepress.com/2026/12/11/whats-a-core-clue/"
+      ],
+      "note": "The publisher discusses which clues connect scenes and how those differ from other pieces of information. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0073:curated-story-arc#CWQD441",
+      "topicId": "xqu0073",
+      "blockKey": "curated-story-arc",
+      "text": "I like deciding how a storyline will pass between storyguides before either of us runs it. When our notes divide responsibility clearly the players can still surprise each of us.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Sixteen%3A_Sagas"
+      ],
+      "note": "The Ars Magica saga rules discuss consistent setting, tone, rewards and shared world stewardship. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0073:reactive-sandbox-prep#CWQD442",
+      "topicId": "xqu0073",
+      "blockKey": "reactive-sandbox-prep",
+      "text": "I prepare which groups might speed up or slow down each other’s plans. An unexpected player choice can change the relationships between projects rather than simply moving one timetable forward.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/index.php/progress-clocks"
+      ],
+      "note": "The designer documents using faction project clocks to update the surrounding city and using clocks for obstacles and linked changes. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0073:zero-prep-play-to-find-out#CWQD443",
+      "topicId": "xqu0073",
+      "blockKey": "zero-prep-play-to-find-out",
+      "text": "I like letting a player ask what happened in an earlier scene and build our answer while others are listening. The new detail becomes usable immediately without asking the GM to have anticipated it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.lamemage.com/microscope-chronicle/Microscope_Chronicle_%28playtest_2025_05%29.pdf#page=22"
+      ],
+      "note": "The playtest differentiates events and scenes, including a way to narrate a scene directly. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0074:gm-authored-mystery#CWQD444",
+      "topicId": "xqu0074",
+      "blockKey": "gm-authored-mystery",
+      "text": "I want the people who wrote the mystery to decide which clues can support different reasonable readings. I can be wrong while still feeling that investigating was worth the time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pelgranepress.com/2026/12/11/whats-a-core-clue/"
+      ],
+      "note": "The publisher discusses which clues connect scenes and how those differ from other pieces of information. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0074:gm-authored-mystery#CWQD445",
+      "topicId": "xqu0074",
+      "blockKey": "gm-authored-mystery",
+      "text": "I like using a place someone else prepared because I can ask an off-center question and receive details I did not supply. The pleasure does not depend on the place being part of a puzzle.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://thealexandrian.net/wordpress/53341/roleplaying-games/is-node-based-design-prepping-a-plot"
+      ],
+      "note": "The author distinguishes a prepared network of situations from a required sequence of player choices. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0074:players-co-author-setting#CWQD446",
+      "topicId": "xqu0074",
+      "blockKey": "players-co-author-setting",
+      "text": "I like players laying out what rivals care about in a neighborhood before deciding where the first scene happens. Our contributions can disagree without making any player’s part of the city disappear.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://evilhat.com/wp-content/uploads/2022/04/City-and-Character-Sheets.pdf#page=3"
+      ],
+      "note": "The designer's worksheet tracks citywide themes and threats and grounds them in places and faces. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0074:players-co-author-setting#CWQD447",
+      "topicId": "xqu0074",
+      "blockKey": "players-co-author-setting",
+      "text": "I like distinguishing a small scene someone is contributing from the big historical event we already settled. People can add nuance without reopening what everyone agreed took place.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.lamemage.com/microscope-chronicle/Microscope_Chronicle_%28playtest_2025_05%29.pdf#page=22"
+      ],
+      "note": "The playtest differentiates events and scenes, including a way to narrate a scene directly. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0078:first-person-voice-dialogue#CWQD448",
+      "topicId": "xqu0078",
+      "blockKey": "first-person-voice-dialogue",
+      "text": "I prefer asking another character directly for an apology or a promise. The other player can hear whether I am leaving them room to answer before they choose what their character says.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pelgranepress.com/2014/05/19/how-documentaries-show-us-dramasystem-scene-structure-in-real-life/"
+      ],
+      "note": "The designer describes one participant seeking a transparent emotional concession from another in a dialogue scene. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0078:first-person-voice-dialogue#CWQD449",
+      "topicId": "xqu0078",
+      "blockKey": "first-person-voice-dialogue",
+      "text": "I like briefly speaking in character to show how sincere a line sounds. The same intended lie or offer can produce a different scene when the words come out hesitantly.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game"
+      ],
+      "note": "The official rules distinguish active dialogue and descriptive roleplay and describe how both can feed an interaction check. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0078:third-person-authorial-summary#CWQD450",
+      "topicId": "xqu0078",
+      "blockKey": "third-person-authorial-summary",
+      "text": "I like briefly narrating several exchanges in a scene when the point is to show how somebody's understanding changes over a whole evening.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.lamemage.com/microscope-chronicle/Microscope_Chronicle_%28playtest_2025_05%29.pdf#page=22"
+      ],
+      "note": "The playtest differentiates events and scenes, including a way to narrate a scene directly. The proposed motive is inferred."
+    },
+    {
+      "id": "R:xqu0078:third-person-authorial-summary#CWQD451",
+      "topicId": "xqu0078",
+      "blockKey": "third-person-authorial-summary",
+      "text": "I prefer explaining what a joke or question is meant to accomplish when players hear it differently than I did. Summary gives us a way to keep one uncertain delivery from settling the character’s whole intention.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game"
+      ],
+      "note": "The official rules distinguish active dialogue and descriptive roleplay and describe how both can feed an interaction check. The proposed motive is inferred."
+    }
+  ]
+}
