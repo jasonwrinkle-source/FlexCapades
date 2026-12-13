@@ -5,26 +5,8 @@
     "sha256": "d255b5b21835b6f4b9a493ca57d3fe4faffece5bf3f2183075017087e85d328c",
     "topics": 33
   },
-  "reviewedTopicCount": 16,
-  "remainingTopicIds": [
-    "xfa0015",
-    "xfa0016",
-    "xfa0017",
-    "xfa0033",
-    "xfa0018",
-    "xfa0019",
-    "xfa0020",
-    "xfa0021",
-    "xfa0022",
-    "xfa0023",
-    "xfa0031",
-    "xfa0032",
-    "xfa0024",
-    "xfa0025",
-    "xfa0026",
-    "xfa0027",
-    "xfa0029"
-  ],
+  "reviewedTopicCount": 33,
+  "remainingTopicIds": [],
   "coverage": [
     {
       "id": "xfa0001",
@@ -230,6 +212,216 @@
         "prolonged-fasts-erode-lean-mass": 3
       },
       "candidates": 2
+    },
+    {
+      "id": "xfa0015",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "The body & the evidence",
+      "topic": "Training while fasted",
+      "baselineBlocks": {
+        "train-hard-fasted": 3,
+        "gentle-zone-2-mobility-only": 3,
+        "rest-conserve-energy": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xfa0016",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "The body & the evidence",
+      "topic": "Sleep, cortisol & stress",
+      "baselineBlocks": {
+        "energizing-noradrenaline-focus": 3,
+        "hidden-hpa-axis-stress-cost": 3
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xfa0017",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "The body & the evidence",
+      "topic": "Sex, cycle & life-stage",
+      "baselineBlocks": {
+        "cycle-synced-cautious-protocols": 3,
+        "uniform-human-physiology": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xfa0033",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "The body & the evidence",
+      "topic": "Sleep and the fast",
+      "baselineBlocks": {
+        "part-of-the-fast": 3,
+        "incidental": 3
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xfa0018",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "Breaking & refeeding",
+      "topic": "Breaking the fast",
+      "baselineBlocks": {
+        "small-gentle": 3,
+        "a-normal-meal": 3,
+        "the-planned-feast": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xfa0019",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "Breaking & refeeding",
+      "topic": "Refeeding syndrome risk",
+      "baselineBlocks": {
+        "casual-at-any-length": 3,
+        "careful-past-48-hours": 3,
+        "medical-past-5-days": 3
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xfa0020",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "Breaking & refeeding",
+      "topic": "Breaking the fast early",
+      "baselineBlocks": {
+        "data-not-failure": 3,
+        "a-broken-fast-is-a-failed-fast": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xfa0021",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "The social table",
+      "topic": "Talking about your fast",
+      "baselineBlocks": {
+        "keep-fasts-quiet-unannounced": 3,
+        "openly-share-normalize-practice": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xfa0022",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "The social table",
+      "topic": "Shared meals & hospitality",
+      "baselineBlocks": {
+        "break-fast-for-sacred-hospitality": 3,
+        "hold-line-with-graceful-presence": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xfa0023",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "The social table",
+      "topic": "Cooking for others while fasting",
+      "baselineBlocks": {
+        "an-act-of-service": 3,
+        "a-needless-temptation": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xfa0031",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "The social table",
+      "topic": "Fasting for others",
+      "baselineBlocks": {
+        "cannot": 3,
+        "can-for-others": 3,
+        "substituted": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xfa0032",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "The social table",
+      "topic": "Giving and the fast",
+      "baselineBlocks": {
+        "part-of-the-fast": 3,
+        "separate": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xfa0024",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "Interior life & safety",
+      "topic": "Hunger as signal vs. teacher",
+      "baselineBlocks": {
+        "passing-wave-to-observe": 3,
+        "biological-alarm-to-honor": 3
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xfa0025",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "Interior life & safety",
+      "topic": "The shape of hunger",
+      "baselineBlocks": {
+        "white-knuckle-endurance": 3,
+        "waves-that-pass": 3,
+        "the-clarity-window": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xfa0026",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "Interior life & safety",
+      "topic": "Safety boundaries & contraindications",
+      "baselineBlocks": {
+        "strict-exclusion-gatekeeping": 3,
+        "autonomous-adult-self-experimentation": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xfa0027",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "Interior life & safety",
+      "topic": "Retreat vs. communal fasting",
+      "baselineBlocks": {
+        "solitary-retreat": 3,
+        "communal-calendar-bound": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xfa0029",
+      "decision": "add",
+      "note": "Role-specific hypotheses for review. No endorsement of medical thresholds.",
+      "category": "Interior life & safety",
+      "topic": "Does a fast without prayer count?",
+      "baselineBlocks": {
+        "counts": 3,
+        "depends-on-intention": 3,
+        "does-not-count": 3
+      },
+      "candidates": 3
     }
   ],
   "additions": [
@@ -770,6 +962,570 @@
       "sources": [],
       "researchContext": [
         "https://pubmed.ncbi.nlm.nih.gov/34668663/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0015:gentle-zone-2-mobility-only#CWFD1",
+      "topicId": "xfa0015",
+      "blockKey": "gentle-zone-2-mobility-only",
+      "text": "I like keeping the appointment with my training partner even when we replace the workout with an easy walk.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://health.clevelandclinic.org/working-out-while-fasting"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0015:rest-conserve-energy#CWFD2",
+      "topicId": "xfa0015",
+      "blockKey": "rest-conserve-energy",
+      "text": "I would rather move a demanding session than spend it wondering whether an unusually poor performance reflects my training.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13332931/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0015:rest-conserve-energy#CWFD3",
+      "topicId": "xfa0015",
+      "blockKey": "rest-conserve-energy",
+      "text": "I want to be able to drink and recover normally after a hard session. That affects which days I set aside for rest.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://health.clevelandclinic.org/working-out-while-fasting"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0016:hidden-hpa-axis-stress-cost#CWFD1",
+      "topicId": "xfa0016",
+      "blockKey": "hidden-hpa-axis-stress-cost",
+      "text": "I can feel wide awake at work and still be losing sleep. I care about how rested I am over the whole week.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/31832984/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0016:hidden-hpa-axis-stress-cost#CWFD2",
+      "topicId": "xfa0016",
+      "blockKey": "hidden-hpa-axis-stress-cost",
+      "text": "I take irritability noticed by people around me seriously even when I think I am concentrating well.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12401815/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0017:cycle-synced-cautious-protocols#CWFD1",
+      "topicId": "xfa0017",
+      "blockKey": "cycle-synced-cautious-protocols",
+      "text": "I want to know which life stages were actually represented in a study before treating its average as relevant to me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42280458/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0017:cycle-synced-cautious-protocols#CWFD2",
+      "topicId": "xfa0017",
+      "blockKey": "cycle-synced-cautious-protocols",
+      "text": "I want to be able to revisit a routine when my reproductive circumstances change without treating past success as a guarantee.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.hopkinsmedicine.org/news/articles/2020/01/intermittent-fasting-is-it-for-you"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0017:cycle-synced-cautious-protocols#CWFD3",
+      "topicId": "xfa0017",
+      "blockKey": "cycle-synced-cautious-protocols",
+      "text": "I would want individual observations taken seriously without assuming a calendar app can predict my response.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42280458/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0033:part-of-the-fast#CWFD1",
+      "topicId": "xfa0033",
+      "blockKey": "part-of-the-fast",
+      "text": "I count the disruption of getting up for a meal as part of the cost of the practice, even if the hours without food feel easy.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/31832984/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0033:incidental#CWFD2",
+      "topicId": "xfa0033",
+      "blockKey": "incidental",
+      "text": "I want to separate what a late gathering does to my sleep from the effect of abstaining itself.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/31832984/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0018:the-planned-feast#CWFD1",
+      "topicId": "xfa0018",
+      "blockKey": "the-planned-feast",
+      "text": "I look forward to the moment when everyone at the table can start together, including the people who spent the evening cooking.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200422-sitrep-93-covid-19.pdf#page=4"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0018:a-normal-meal#CWFD2",
+      "topicId": "xfa0018",
+      "blockKey": "a-normal-meal",
+      "text": "I prefer returning to our usual family meal so nobody feels responsible for preparing something special for me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12401815/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0018:small-gentle#CWFD3",
+      "topicId": "xfa0018",
+      "blockKey": "small-gentle",
+      "text": "After an ordinary day of observance I like having time to notice how I feel before deciding what else I want from the meal.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.emro.who.int/images/stories/media/documents/ramdan_healthy_diet_brochure.pdf#page=11"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0019:medical-past-5-days#CWFD1",
+      "topicId": "xfa0019",
+      "blockKey": "medical-past-5-days",
+      "text": "I would want the person assessing risk to know about nutritional problems that began before the fast. Counting days alone misses that history.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nice.org.uk/guidance/cg32/resources/nutrition-supportfor-adults-oral-nutrition-support-enteral-tube-feeding-and-parenteralnutrition-pdf-975383198917#page=13"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0019:medical-past-5-days#CWFD2",
+      "topicId": "xfa0019",
+      "blockKey": "medical-past-5-days",
+      "text": "I want someone who can assess clinical risk to be involved before eating resumes when prolonged low intake is a concern. Feeling ready to eat cannot answer every safety question.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nice.org.uk/guidance/cg32/resources/nutrition-supportfor-adults-oral-nutrition-support-enteral-tube-feeding-and-parenteralnutrition-pdf-975383198917#page=13"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0020:data-not-failure#CWFD1",
+      "topicId": "xfa0020",
+      "blockKey": "data-not-failure",
+      "text": "An interruption can reveal a scheduling problem that I would otherwise mistake for a lack of commitment.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12401815/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0020:data-not-failure#CWFD2",
+      "topicId": "xfa0020",
+      "blockKey": "data-not-failure",
+      "text": "I want people to be able to stop for a health concern without feeling they have to justify themselves to the group.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.hopkinsmedicine.org/news/articles/2020/01/intermittent-fasting-is-it-for-you"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0020:a-broken-fast-is-a-failed-fast#CWFD3",
+      "topicId": "xfa0020",
+      "blockKey": "a-broken-fast-is-a-failed-fast",
+      "text": "I distinguish recording an observance as incomplete from judging the person who stopped. That distinction matters when I am keeping track of a specific religious promise.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dar-alifta.org/en/fatwa/details/23892/wavering-in-the-intention-for-an-expiatory-fast"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0021:keep-fasts-quiet-unannounced#CWFD1",
+      "topicId": "xfa0021",
+      "blockKey": "keep-fasts-quiet-unannounced",
+      "text": "I do not want someone at the table to feel they have to explain why they are eating when I am not.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bible.usccb.org/bible/matthew/6"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0021:openly-share-normalize-practice#CWFD2",
+      "topicId": "xfa0021",
+      "blockKey": "openly-share-normalize-practice",
+      "text": "A little advance notice lets a host avoid buying and preparing an extra portion for me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9661403/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0021:openly-share-normalize-practice#CWFD3",
+      "topicId": "xfa0021",
+      "blockKey": "openly-share-normalize-practice",
+      "text": "Speaking about exceptions as well as observance makes it easier for someone else to ask for an accommodation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.usccb.org/resources/Fasting-Lent-Info.pdf#page=1"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0022:break-fast-for-sacred-hospitality#CWFD1",
+      "topicId": "xfa0022",
+      "blockKey": "break-fast-for-sacred-hospitality",
+      "text": "I sometimes value accepting food from someone who has very little to offer more than keeping a private observance intact.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oca.org/questions/dailylife/lenten-fasting"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0022:hold-line-with-graceful-presence#CWFD2",
+      "topicId": "xfa0022",
+      "blockKey": "hold-line-with-graceful-presence",
+      "text": "I can make time to sit through the whole meal and hear everyone’s news even when I decline a plate.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9661403/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0022:hold-line-with-graceful-presence#CWFD3",
+      "topicId": "xfa0022",
+      "blockKey": "hold-line-with-graceful-presence",
+      "text": "I like being able to help set the table and welcome late arrivals without asking anyone to delay their meal for me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200422-sitrep-93-covid-19.pdf#page=4"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0023:an-act-of-service#CWFD1",
+      "topicId": "xfa0023",
+      "blockKey": "an-act-of-service",
+      "text": "I like preparing the meal that lets someone coming straight from work join the group on time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://dar-alifta.org/en/fatwa/details/8068/feeding-a-fasting-person"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0023:an-act-of-service#CWFD2",
+      "topicId": "xfa0023",
+      "blockKey": "an-act-of-service",
+      "text": "Cooking a simple shared dish gives me a way to teach the tradition to someone who is not fasting.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.crsricebowl.org/resources/families"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0023:a-needless-temptation#CWFD3",
+      "topicId": "xfa0023",
+      "blockKey": "a-needless-temptation",
+      "text": "I would rather trade kitchen duty for cleanup than spend the meal distracted by what I have just prepared.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12401815/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0031:cannot#CWFD1",
+      "topicId": "xfa0031",
+      "blockKey": "cannot",
+      "text": "I do not want relatives to feel responsible for making up an observance that illness excused in the first place.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dar-alifta.org/en/fatwa/details/14366/kaffara-for-the-missed-fast-days-of-a-deceased-who-was-unable-to-fast"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0031:substituted#CWFD2",
+      "topicId": "xfa0031",
+      "blockKey": "substituted",
+      "text": "A recognized way to complete an outstanding observance gives me something concrete I can do for a relative who has died.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://dar-alifta.org/en/fatwa/details/8048/fasting-on-behalf-of-a-deceased-person"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0031:can-for-others#CWFD3",
+      "topicId": "xfa0031",
+      "blockKey": "can-for-others",
+      "text": "I can dedicate the time to prayer for someone else without claiming to discharge an obligation on their behalf.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.usccb.org/prayer-worship/liturgical-year/lent"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0032:part-of-the-fast#CWFD1",
+      "topicId": "xfa0032",
+      "blockKey": "part-of-the-fast",
+      "text": "Putting the grocery savings aside while I plan the meal makes the recipient part of my decision from the beginning.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.crsricebowl.org/resources/families"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0032:separate#CWFD2",
+      "topicId": "xfa0032",
+      "blockKey": "separate",
+      "text": "I want a commitment to giving that survives a change in my health or my ability to fast.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.usccb.org/prayer-worship/liturgical-year/lent"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0032:separate#CWFD3",
+      "topicId": "xfa0032",
+      "blockKey": "separate",
+      "text": "I do not want the amount someone receives from me to depend on how much money I happened to save on food.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.crsricebowl.org/resources/families"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0024:passing-wave-to-observe#CWFD1",
+      "topicId": "xfa0024",
+      "blockKey": "passing-wave-to-observe",
+      "text": "I want to notice whether seeing a familiar snack starts a craving before I have even considered how I feel.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://nutritionsource.hsph.harvard.edu/snacking/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0024:biological-alarm-to-honor#CWFD2",
+      "topicId": "xfa0024",
+      "blockKey": "biological-alarm-to-honor",
+      "text": "I want to preserve my ability to respond to hunger without turning every ordinary need into a test of resolve.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.hopkinsmedicine.org/news/articles/2020/01/intermittent-fasting-is-it-for-you"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0025:waves-that-pass#CWFD1",
+      "topicId": "xfa0025",
+      "blockKey": "waves-that-pass",
+      "text": "I notice that hunger can return around a familiar mealtime even after my attention has moved elsewhere. The timing is part of what I want to understand.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12401815/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0025:white-knuckle-endurance#CWFD2",
+      "topicId": "xfa0025",
+      "blockKey": "white-knuckle-endurance",
+      "text": "I find the constant mental negotiation more tiring than the sensation itself. That is why I describe the experience as effortful.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12401815/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0025:the-clarity-window#CWFD3",
+      "topicId": "xfa0025",
+      "blockKey": "the-clarity-window",
+      "text": "I sometimes experience a quieter stretch of attention when I am no longer deciding what to eat. I would not assume everyone feels it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12401815/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0026:strict-exclusion-gatekeeping#CWFD1",
+      "topicId": "xfa0026",
+      "blockKey": "strict-exclusion-gatekeeping",
+      "text": "I want organizers to make opting out routine so nobody has to disclose a private medical history in front of the group.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.hopkinsmedicine.org/news/articles/2020/01/intermittent-fasting-is-it-for-you"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0026:strict-exclusion-gatekeeping#CWFD2",
+      "topicId": "xfa0026",
+      "blockKey": "strict-exclusion-gatekeeping",
+      "text": "I worry that an invitation from a respected leader can feel compulsory to someone who should be free to decline.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.hopkinsmedicine.org/health/expert-qa/intermittent-fasting-what-is-it-and-how-does-it-work"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0026:autonomous-adult-self-experimentation#CWFD3",
+      "topicId": "xfa0026",
+      "blockKey": "autonomous-adult-self-experimentation",
+      "text": "I want an adult to have a private conversation about risks where neither a group nor an authority figure can dictate the answer.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.wma.net/policies-post/wma-declaration-of-malta-on-hunger-strikers/"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0027:solitary-retreat#CWFD1",
+      "topicId": "xfa0027",
+      "blockKey": "solitary-retreat",
+      "text": "I want to know what I would still choose to do if nobody could congratulate me for it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bible.usccb.org/bible/matthew/6"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0027:communal-calendar-bound#CWFD2",
+      "topicId": "xfa0027",
+      "blockKey": "communal-calendar-bound",
+      "text": "I like knowing that someone who would usually eat alone has a standing invitation at the end of the day.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200422-sitrep-93-covid-19.pdf#page=4"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0027:communal-calendar-bound#CWFD3",
+      "topicId": "xfa0027",
+      "blockKey": "communal-calendar-bound",
+      "text": "Returning to the same season together lets people who have drifted away rejoin without having to organize a reunion.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.usccb.org/prayer-worship/liturgical-year/lent"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0029:counts#CWFD1",
+      "topicId": "xfa0029",
+      "blockKey": "counts",
+      "text": "A researcher can describe when I ate without making a judgment about what I believe.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.bmj.com/content/389/bmj-2024-082007"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0029:depends-on-intention#CWFD2",
+      "topicId": "xfa0029",
+      "blockKey": "depends-on-intention",
+      "text": "I want to know what the person meant to undertake before deciding whether the absence of spoken prayer matters.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dar-alifta.org/en/fatwa/details/23892/wavering-in-the-intention-for-an-expiatory-fast"
+      ],
+      "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
+    },
+    {
+      "id": "R:xfa0029:does-not-count#CWFD3",
+      "topicId": "xfa0029",
+      "blockKey": "does-not-count",
+      "text": "For me the time freed by abstaining has a purpose. If I never turn that attention toward God, the central part of my observance is missing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oca.org/index.php/orthodoxy/the-orthodox-faith/spirituality/prayer-fasting-and-almsgiving/fasting"
       ],
       "note": "Inferred rationale for this position. Context only, not personal testimony, medical advice or proof of an effect."
     }
