@@ -1,0 +1,1287 @@
+{
+  "skin": "praxicapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "b1c9060b114c60e7f0b19ecfe8796c241f0ccca679c9e644ae3bb273d5cb5e26",
+    "topics": 75
+  },
+  "coverage": [
+    {
+      "id": "xpr0001",
+      "topic": "Levins' Grand Model Trilemma",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "generality": 2,
+        "realism": 3,
+        "precision": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0002",
+      "topic": "Predictability",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "deterministic": 2,
+        "laws-with-noise": 2,
+        "stochastic": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0003",
+      "topic": "Models",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "continuous": 2,
+        "hybrid-models": 2,
+        "discrete": 3
+      },
+      "category": "The Art of Modeling",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0004",
+      "topic": "Modeling philosophy",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "deductive-first-principles": 2,
+        "physics-informed-hybrid": 3,
+        "inductive-data-driven-surrogates": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0005",
+      "topic": "Linearity",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "linear-approximations": 3,
+        "linearize-then-check": 3,
+        "nonlinear-reality": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0028",
+      "topic": "Breiman's Two Cultures: Generative Models vs. Algorithmic Prediction",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "generative-stochastic-models": 2,
+        "hybrid-interpretable-predictive": 3,
+        "algorithmic-blackbox-prediction": 3
+      },
+      "category": "The Art of Modeling",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0029",
+      "topic": "Purpose of Modeling Compass",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "out-of-sample-forecast": 2,
+        "mechanistic-insight-explanation": 2,
+        "optimal-decision-control": 3,
+        "stress-testing-scenarios": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 4
+    },
+    {
+      "id": "xpr0030",
+      "topic": "Asymptotics & Scaling Laws vs. Exact Numerical Precision",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "back-of-envelope-asymptotics": 3,
+        "asymptotics-validated-numerically": 2,
+        "exact-full-scale-numerical": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0031",
+      "topic": "Deterministic Chaos vs. Stochastic Modeling",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "low-dim-deterministic-attractors": 3,
+        "stochastic-perturbations-on-skeleton": 3,
+        "fundamentally-stochastic-processes": 3
+      },
+      "category": "The Art of Modeling",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0032",
+      "topic": "Mean-Field & Continuum Equations vs. Network & Agent Complexity",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "analytic-mean-field-pdes": 3,
+        "degree-heterogeneous-network-theory": 3,
+        "detailed-heterogeneous-agents": 3
+      },
+      "category": "The Art of Modeling",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0033",
+      "topic": "Information Theory & MDL as Universal Organizing Principle",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "mdl-entropy-north-star": 4
+      },
+      "category": "The Art of Modeling",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0034",
+      "topic": "Sparsity & Compressed Sensing Worldview",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "underlying-low-dim-sparsity": 2
+      },
+      "category": "The Art of Modeling",
+      "candidates": 2
+    },
+    {
+      "id": "xpr0035",
+      "topic": "High-Dimensional Signal Processing: Wavelets & Harmonic Dictionaries vs. Learned Representations",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "analytic-wavelets-scattering": 3,
+        "physics-structured-dictionaries": 3,
+        "end-to-end-deep-representations": 3
+      },
+      "category": "The Art of Modeling",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0006",
+      "topic": "The Computational Architecture Quartet",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "grid-mesh-pde-solvers": 3,
+        "particle-monte-carlo-methods": 3,
+        "discrete-networks-agent-simulators": 3,
+        "neural-operators-ai-surrogates": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 4
+    },
+    {
+      "id": "xpr0007",
+      "topic": "Solution method",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "analytic": 2,
+        "analytic-where-possible": 3,
+        "numerical": 2
+      },
+      "category": "Computation & Method",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0008",
+      "topic": "Approach",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "simulation": 2,
+        "each-arbitrates-the-other": 3,
+        "theory": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0009",
+      "topic": "Optimization",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "exact": 3,
+        "heuristic-verified": 3,
+        "heuristic": 2
+      },
+      "category": "Computation & Method",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0036",
+      "topic": "Convex Guarantees vs. Non-Convex Empirical Power",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "formulate-convex-only": 3,
+        "convex-relaxations-local-refinement": 3,
+        "embrace-nonconvex-sgd": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0037",
+      "topic": "Solving Ill-Posed Inverse Problems",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "variational-tikhonov-tv": 2,
+        "bayesian-inverse-posterior": 3,
+        "learned-plug-and-play-diffusion": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0038",
+      "topic": "Classical Optimal Control & MPC vs. Reinforcement Learning",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "model-based-optimal-control": 2,
+        "learning-augmented-mpc": 3,
+        "model-free-deep-rl": 2
+      },
+      "category": "Computation & Method",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0039",
+      "topic": "Worst-Case Minimax Robustness vs. Average-Case Expected Utility",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "optimize-average-expected": 3,
+        "distributionally-robust-dro": 3,
+        "strict-minimax-worst-case": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0040",
+      "topic": "Optimal Transport & Geometric Data Analysis",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "optimal-transport-wasserstein": 2,
+        "topological-data-analysis": 2
+      },
+      "category": "Computation & Method",
+      "candidates": 2
+    },
+    {
+      "id": "xpr0041",
+      "topic": "Exact Discrete Optimization (MIP/Branch-and-Bound) vs. Metaheuristics",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "exact-mip-optimality-gaps": 3,
+        "matheuristics-hybrid": 2,
+        "fast-metaheuristics": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0042",
+      "topic": "Queueing Theory & Stochastic Networks vs. Fluid & Diffusion Limits",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "exact-discrete-queueing": 3,
+        "heavy-traffic-fluid-diffusion": 2,
+        "discrete-event-simulation-first": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 3
+    },
+    {
+      "id": "xpr0043",
+      "topic": "Multi-Objective Pareto Frontiers vs. Scalarized Utility Functions",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "explicit-scalar-utility": 2,
+        "constrained-primary-guardrails": 3,
+        "full-pareto-exploration": 3
+      },
+      "category": "Computation & Method",
+      "candidates": 3
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xpr0001:generality#CWDEEP1",
+      "topicId": "xpr0001",
+      "blockKey": "generality",
+      "text": "I want to know which part of an argument I could take with me if the setting changed completely.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5105232/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Reconciling Statistical and Systems Science Approaches to Public Health. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0001:realism#CWDEEP2",
+      "topicId": "xpr0001",
+      "blockKey": "realism",
+      "text": "I want the people who know the setting to recognize enough of it to tell me where my account fails.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5105232/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Reconciling Statistical and Systems Science Approaches to Public Health. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0001:precision#CWDEEP3",
+      "topicId": "xpr0001",
+      "blockKey": "precision",
+      "text": "A broad explanation is little comfort to me when the actual decision depends on which side of a narrow threshold the result falls.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5105232/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Reconciling Statistical and Systems Science Approaches to Public Health. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0002:deterministic#CWDEEP1",
+      "topicId": "xpr0002",
+      "blockKey": "deterministic",
+      "text": "I want to know what variation a fixed rule can produce before I add a source of chance to explain the rest.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/chaos/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chaos. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0002:laws-with-noise#CWDEEP2",
+      "topicId": "xpr0002",
+      "blockKey": "laws-with-noise",
+      "text": "I like separating a recurring pattern I can plan around from the variation I need a margin for.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://otexts.com/fpp3/forecasting-decomposition.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 5.7 Forecasting with decomposition | Forecasting: Principles and Practice (3rd ed). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0002:stochastic#CWDEEP3",
+      "topicId": "xpr0002",
+      "blockKey": "stochastic",
+      "text": "In some problems the distribution across repeated cases is the object I want to understand. A single path would answer the wrong question.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2024/entries/statistics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0003:continuous#CWDEEP1",
+      "topicId": "xpr0003",
+      "blockKey": "continuous",
+      "text": "I prefer a continuous description when I need to know how a small shift at one boundary affects the whole field.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0003:hybrid-models#CWDEEP2",
+      "topicId": "xpr0003",
+      "blockKey": "hybrid-models",
+      "text": "I want to preserve the times when a rule changes abruptly without having to represent every quiet interval as a succession of events.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0003:discrete#CWDEEP3",
+      "topicId": "xpr0003",
+      "blockKey": "discrete",
+      "text": "I want to know who was still waiting when a service closed. An average flow cannot tell me that.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2302.10317"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Load Balancing in Parallel Queues and Rank-based Diffusions. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0004:deductive-first-principles#CWDEEP1",
+      "topicId": "xpr0004",
+      "blockKey": "deductive-first-principles",
+      "text": "I like finding out what a theory rules out before I am tempted to explain a pattern in the data.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0004:physics-informed-hybrid#CWDEEP2",
+      "topicId": "xpr0004",
+      "blockKey": "physics-informed-hybrid",
+      "text": "I want the model to spend its limited observations learning what we do not already know from physical constraints.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/2503.05598#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from From Theory to Application: A Practical Introduction to Neural Operators in Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0004:inductive-data-driven-surrogates#CWDEEP3",
+      "topicId": "xpr0004",
+      "blockKey": "inductive-data-driven-surrogates",
+      "text": "I want a flexible baseline that can expose a relationship my preferred theory never suggested testing.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.stat.berkeley.edu/~aldous/157/Papers/donoho_50YearsDataScience.pdf#page=15"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 5  Breiman’s *Two Cultures*, 2001. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0005:linear-approximations#CWDEEP1",
+      "topicId": "xpr0005",
+      "blockKey": "linear-approximations",
+      "text": "I value being able to explain the contribution of several small changes using the same set of coefficients.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://web.stanford.edu/~boyd/cvxbook/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Convex Optimization – Boyd and Vandenberghe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0005:linearize-then-check#CWDEEP2",
+      "topicId": "xpr0005",
+      "blockKey": "linearize-then-check",
+      "text": "I like finding where a local approximation first fails because the failure tells me which interaction to examine.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/chaos/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chaos. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0005:nonlinear-reality#CWDEEP3",
+      "topicId": "xpr0005",
+      "blockKey": "nonlinear-reality",
+      "text": "I need to know whether returning an input to its previous value will also restore the earlier state.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/chaos/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chaos. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0028:generative-stochastic-models#CWDEEP1",
+      "topicId": "xpr0028",
+      "blockKey": "generative-stochastic-models",
+      "text": "I want to simulate observations that would surprise me if my account of the data were correct.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2024/entries/statistics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0028:hybrid-interpretable-predictive#CWDEEP2",
+      "topicId": "xpr0028",
+      "blockKey": "hybrid-interpretable-predictive",
+      "text": "I like having an interpretable model and a flexible competitor so I can see where the simpler account gives up useful accuracy.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.stat.berkeley.edu/~aldous/157/Papers/donoho_50YearsDataScience.pdf#page=15"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 5  Breiman’s *Two Cultures*, 2001. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0028:algorithmic-blackbox-prediction#CWDEEP3",
+      "topicId": "xpr0028",
+      "blockKey": "algorithmic-blackbox-prediction",
+      "text": "I want a hard test against unseen cases before I reward a model for explaining its own behavior convincingly.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.stat.berkeley.edu/~aldous/157/Papers/donoho_50YearsDataScience.pdf#page=15"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 5  Breiman’s *Two Cultures*, 2001. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0029:out-of-sample-forecast#CWDEEP1",
+      "topicId": "xpr0029",
+      "blockKey": "out-of-sample-forecast",
+      "text": "I care about the forecast that would actually have been available on the day a decision was due.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://otexts.com/fpp3/forecasting-decomposition.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 5.7 Forecasting with decomposition | Forecasting: Principles and Practice (3rd ed). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0029:mechanistic-insight-explanation#CWDEEP2",
+      "topicId": "xpr0029",
+      "blockKey": "mechanistic-insight-explanation",
+      "text": "I want to know which relationship would survive a change of policy before I extrapolate an old trend.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0029:optimal-decision-control#CWDEEP3",
+      "topicId": "xpr0029",
+      "blockKey": "optimal-decision-control",
+      "text": "I care more about how often a model recommends the wrong action than how closely it reproduces every observation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2411.02549"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Distributionally Robust Optimization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0029:stress-testing-scenarios#CWDEEP4",
+      "topicId": "xpr0029",
+      "blockKey": "stress-testing-scenarios",
+      "text": "I want a scenario that exposes a shared vulnerability even when nobody can agree how likely that scenario is.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.rand.org/content/dam/rand/pubs/research_reports/RR2700/RR2735/RAND_RR2735.pdf#page=16"
+      ],
+      "sources": [],
+      "note": "Editorial inference from C O R P O R A T I O N. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0030:back-of-envelope-asymptotics#CWDEEP1",
+      "topicId": "xpr0030",
+      "blockKey": "back-of-envelope-asymptotics",
+      "text": "A rough estimate gives me an independent check on the units and magnitude of a result that took days to compute.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0030:asymptotics-validated-numerically#CWDEEP2",
+      "topicId": "xpr0030",
+      "blockKey": "asymptotics-validated-numerically",
+      "text": "I want to know at what size the limiting approximation starts to give useful answers for the cases I face.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0030:exact-full-scale-numerical#CWDEEP3",
+      "topicId": "xpr0030",
+      "blockKey": "exact-full-scale-numerical",
+      "text": "A term that vanishes in the limit can still decide which option wins at the scale I can afford to build.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0031:low-dim-deterministic-attractors#CWDEEP1",
+      "topicId": "xpr0031",
+      "blockKey": "low-dim-deterministic-attractors",
+      "text": "I look for structure that could make a seemingly noisy series predictable for a short time even if long forecasts fail.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/chaos/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chaos. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0031:stochastic-perturbations-on-skeleton#CWDEEP2",
+      "topicId": "xpr0031",
+      "blockKey": "stochastic-perturbations-on-skeleton",
+      "text": "I want to separate sensitivity to where a trajectory began from the effects of new disturbances along the way.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/chaos/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chaos. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0031:fundamentally-stochastic-processes#CWDEEP3",
+      "topicId": "xpr0031",
+      "blockKey": "fundamentally-stochastic-processes",
+      "text": "I would rather describe stable frequencies across many trials than assign a precise initial condition I have no way to observe.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2024/entries/statistics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0032:analytic-mean-field-pdes#CWDEEP1",
+      "topicId": "xpr0032",
+      "blockKey": "analytic-mean-field-pdes",
+      "text": "I want an aggregate baseline so I can tell whether the cost of collecting a detailed network is justified.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/cond-mat/0506556#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from [AIP Conference Proceedings 776, 201 (2005)]. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0032:degree-heterogeneous-network-theory#CWDEEP2",
+      "topicId": "xpr0032",
+      "blockKey": "degree-heterogeneous-network-theory",
+      "text": "I want to preserve the influence of unusually connected members without pretending I know every link.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/cond-mat/0506556#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from [AIP Conference Proceedings 776, 201 (2005)]. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0032:detailed-heterogeneous-agents#CWDEEP3",
+      "topicId": "xpr0032",
+      "blockKey": "detailed-heterogeneous-agents",
+      "text": "I worry that two networks with similar averages could give very different outcomes to people on opposite sides of a bottleneck.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/cond-mat/0506556#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from [AIP Conference Proceedings 776, 201 (2005)]. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0033:mdl-entropy-north-star#CWDEEP1",
+      "topicId": "xpr0033",
+      "blockKey": "mdl-entropy-north-star",
+      "text": "I like having to count the cost of describing the model itself before celebrating how neatly it fits the observations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/1905.00699#page=8"
+      ],
+      "sources": [],
+      "note": "Editorial inference from arXiv:1905.00699v2  [physics.soc-ph]  26 Feb 2020. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0033:mdl-entropy-north-star#CWDEEP2",
+      "topicId": "xpr0033",
+      "blockKey": "mdl-entropy-north-star",
+      "text": "I want an exception list to count against an explanation even when the author calls each exception a special case.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/1905.00699#page=8"
+      ],
+      "sources": [],
+      "note": "Editorial inference from arXiv:1905.00699v2  [physics.soc-ph]  26 Feb 2020. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0033:mdl-entropy-north-star#CWDEEP3",
+      "topicId": "xpr0033",
+      "blockKey": "mdl-entropy-north-star",
+      "text": "I value a standard that can compare two quite different representations by what each still leaves unexplained.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/1905.00699#page=8"
+      ],
+      "sources": [],
+      "note": "Editorial inference from arXiv:1905.00699v2  [physics.soc-ph]  26 Feb 2020. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0034:underlying-low-dim-sparsity#CWDEEP1",
+      "topicId": "xpr0034",
+      "blockKey": "underlying-low-dim-sparsity",
+      "text": "I find it revealing when measurements that look unrelated can be reconstructed from the same few components.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2302.03577"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Compressed sensing for inverse problems and the sample complexity of the sparse Radon transform. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0034:underlying-low-dim-sparsity#CWDEEP2",
+      "topicId": "xpr0034",
+      "blockKey": "underlying-low-dim-sparsity",
+      "text": "I want an assumption I can challenge by looking at how much structure remains after the dominant components are removed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2302.03577"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Compressed sensing for inverse problems and the sample complexity of the sparse Radon transform. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0035:analytic-wavelets-scattering#CWDEEP1",
+      "topicId": "xpr0035",
+      "blockKey": "analytic-wavelets-scattering",
+      "text": "I like being able to point to the scale and location of a brief change instead of only knowing that a signal changed somewhere.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2302.03577"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Compressed sensing for inverse problems and the sample complexity of the sparse Radon transform. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0035:physics-structured-dictionaries#CWDEEP2",
+      "topicId": "xpr0035",
+      "blockKey": "physics-structured-dictionaries",
+      "text": "I want a representation that respects the way the instrument collects data while learning the features the instrument cannot specify.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2302.03577"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Compressed sensing for inverse problems and the sample complexity of the sparse Radon transform. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0035:end-to-end-deep-representations#CWDEEP3",
+      "topicId": "xpr0035",
+      "blockKey": "end-to-end-deep-representations",
+      "text": "I want to discover patterns shared across many examples that I would never have thought to include in a fixed dictionary.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/2503.05598#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from From Theory to Application: A Practical Introduction to Neural Operators in Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0006:grid-mesh-pde-solvers#CWDEEP1",
+      "topicId": "xpr0006",
+      "blockKey": "grid-mesh-pde-solvers",
+      "text": "I value a spatial representation that lets me check a local balance before interpreting the global output.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://amrex-codes.github.io/amrex/docs_html/Introduction.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from AMReX Introduction — amrex 26.11-dev documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0006:particle-monte-carlo-methods#CWDEEP2",
+      "topicId": "xpr0006",
+      "blockKey": "particle-monte-carlo-methods",
+      "text": "I like being able to obtain an early estimate and then decide whether another set of samples would change the decision.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1806.10761"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Survey of multifidelity methods in uncertainty propagation, inference, and optimization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0006:discrete-networks-agent-simulators#CWDEEP3",
+      "topicId": "xpr0006",
+      "blockKey": "discrete-networks-agent-simulators",
+      "text": "I want a record of individual transitions when the timing of handoffs is part of the question.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2302.10317"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Load Balancing in Parallel Queues and Rank-based Diffusions. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0006:neural-operators-ai-surrogates#CWDEEP4",
+      "topicId": "xpr0006",
+      "blockKey": "neural-operators-ai-surrogates",
+      "text": "I am drawn to a method whose initial expense can be shared across a large family of related forecasts.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/2503.05598#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from From Theory to Application: A Practical Introduction to Neural Operators in Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0007:analytic#CWDEEP1",
+      "topicId": "xpr0007",
+      "blockKey": "analytic",
+      "text": "I like being able to see which parameters disappear from the answer without having to vary them one at a time.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0007:analytic-where-possible#CWDEEP2",
+      "topicId": "xpr0007",
+      "blockKey": "analytic-where-possible",
+      "text": "I prefer reducing the problem far enough on paper that I know what numerical error to look for in the remaining part.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0007:numerical#CWDEEP3",
+      "topicId": "xpr0007",
+      "blockKey": "numerical",
+      "text": "I need a solution I can rerun with a revised boundary when a collaborator corrects a measurement.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0008:simulation#CWDEEP1",
+      "topicId": "xpr0008",
+      "blockKey": "simulation",
+      "text": "A working simulation can expose conventions that two people thought they agreed on when they read the same equation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0008:each-arbitrates-the-other#CWDEEP2",
+      "topicId": "xpr0008",
+      "blockKey": "each-arbitrates-the-other",
+      "text": "I like letting a calculation tell me where to look for a proof and then using the proof to identify which runs deserve suspicion.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0008:theory#CWDEEP3",
+      "topicId": "xpr0008",
+      "blockKey": "theory",
+      "text": "I want to distinguish a genuine transition from a numerical artifact before I give a pattern a physical name.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/chaos/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chaos. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0009:exact#CWDEEP1",
+      "topicId": "xpr0009",
+      "blockKey": "exact",
+      "text": "I need a defensible answer when someone who lost out can reasonably ask whether a better feasible allocation existed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1902.02615"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Conflict-Driven Heuristics for Mixed Integer Programming. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0009:heuristic-verified#CWDEEP2",
+      "topicId": "xpr0009",
+      "blockKey": "heuristic-verified",
+      "text": "I am comfortable with a candidate solution if I can also report a bound on how much room for improvement remains.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1902.02615"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Conflict-Driven Heuristics for Mixed Integer Programming. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0009:heuristic#CWDEEP3",
+      "topicId": "xpr0009",
+      "blockKey": "heuristic",
+      "text": "I prefer a useful plan before a deadline to a certified answer that arrives after the choices have closed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1902.02615"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Conflict-Driven Heuristics for Mixed Integer Programming. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0036:formulate-convex-only#CWDEEP1",
+      "topicId": "xpr0036",
+      "blockKey": "formulate-convex-only",
+      "text": "I like being able to inspect which constraints carry the highest cost of tightening the solution.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://web.stanford.edu/~boyd/cvxbook/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Convex Optimization – Boyd and Vandenberghe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0036:convex-relaxations-local-refinement#CWDEEP2",
+      "topicId": "xpr0036",
+      "blockKey": "convex-relaxations-local-refinement",
+      "text": "I find a relaxation useful even when it cannot give a feasible answer because it tells me when further search cannot be worth much.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://web.stanford.edu/~boyd/cvxbook/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Convex Optimization – Boyd and Vandenberghe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0036:embrace-nonconvex-sgd#CWDEEP3",
+      "topicId": "xpr0036",
+      "blockKey": "embrace-nonconvex-sgd",
+      "text": "I would keep an awkward feature of the real problem when removing it would make the mathematical optimum impossible to use.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://web.stanford.edu/~boyd/cvxbook/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Convex Optimization – Boyd and Vandenberghe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0037:variational-tikhonov-tv#CWDEEP1",
+      "topicId": "xpr0037",
+      "blockKey": "variational-tikhonov-tv",
+      "text": "I want to be able to tell a collaborator exactly which kind of roughness I have discouraged in the reconstruction.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1911.11709"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Maximum likelihood estimation of regularisation parameters in high-dimensional inverse problems: an empirical Bayesian approa. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0037:bayesian-inverse-posterior#CWDEEP2",
+      "topicId": "xpr0037",
+      "blockKey": "bayesian-inverse-posterior",
+      "text": "I care whether several very different underlying states could plausibly have produced the same observation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1911.11709"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Maximum likelihood estimation of regularisation parameters in high-dimensional inverse problems: an empirical Bayesian approa. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0037:learned-plug-and-play-diffusion#CWDEEP3",
+      "topicId": "xpr0037",
+      "blockKey": "learned-plug-and-play-diffusion",
+      "text": "I want to see what structure a collection of earlier examples can supply where the measurement itself is ambiguous.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2302.03577"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Compressed sensing for inverse problems and the sample complexity of the sparse Radon transform. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0038:model-based-optimal-control#CWDEEP1",
+      "topicId": "xpr0038",
+      "blockKey": "model-based-optimal-control",
+      "text": "I want to explain which future constraint made a controller choose an apparently cautious action now.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2502.02133"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Synthesis of Model Predictive Control and Reinforcement Learning: Survey and Classification. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0038:learning-augmented-mpc#CWDEEP2",
+      "topicId": "xpr0038",
+      "blockKey": "learning-augmented-mpc",
+      "text": "I like preserving explicit constraints while learning the part of the dynamics our equations repeatedly miss.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2502.02133"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Synthesis of Model Predictive Control and Reinforcement Learning: Survey and Classification. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0038:model-free-deep-rl#CWDEEP3",
+      "topicId": "xpr0038",
+      "blockKey": "model-free-deep-rl",
+      "text": "I am interested in learning from experience when specifying every intermediate state correctly would be harder than judging the final outcome.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2502.02133"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Synthesis of Model Predictive Control and Reinforcement Learning: Survey and Classification. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0039:optimize-average-expected#CWDEEP1",
+      "topicId": "xpr0039",
+      "blockKey": "optimize-average-expected",
+      "text": "I care about the accumulated cost of thousands of ordinary decisions when no individual error is especially consequential.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2411.02549"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Distributionally Robust Optimization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0039:distributionally-robust-dro#CWDEEP2",
+      "topicId": "xpr0039",
+      "blockKey": "distributionally-robust-dro",
+      "text": "I want a plan that still works when the mix of cases changes moderately from the sample I used to choose it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2411.02549"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Distributionally Robust Optimization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0039:strict-minimax-worst-case#CWDEEP3",
+      "topicId": "xpr0039",
+      "blockKey": "strict-minimax-worst-case",
+      "text": "I would accept a worse typical result when one plausible failure would end the entire project.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.rand.org/content/dam/rand/pubs/research_reports/RR2700/RR2735/RAND_RR2735.pdf#page=16"
+      ],
+      "sources": [],
+      "note": "Editorial inference from C O R P O R A T I O N. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0040:optimal-transport-wasserstein#CWDEEP1",
+      "topicId": "xpr0040",
+      "blockKey": "optimal-transport-wasserstein",
+      "text": "I want to distinguish moving a distribution a short distance from scattering its mass across the whole space.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2403.19097"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Topological Optimal Transport for Geometric Cycle Matching. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0040:topological-data-analysis#CWDEEP2",
+      "topicId": "xpr0040",
+      "blockKey": "topological-data-analysis",
+      "text": "I care about whether two regions remain connected as the scale changes more than I care about their exact coordinates.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2403.19097"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Topological Optimal Transport for Geometric Cycle Matching. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0041:exact-mip-optimality-gaps#CWDEEP1",
+      "topicId": "xpr0041",
+      "blockKey": "exact-mip-optimality-gaps",
+      "text": "I want an auditable record of why a proposed improvement was ruled out.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1902.02615"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Conflict-Driven Heuristics for Mixed Integer Programming. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0041:matheuristics-hybrid#CWDEEP2",
+      "topicId": "xpr0041",
+      "blockKey": "matheuristics-hybrid",
+      "text": "I want a fast candidate to establish a useful target for the exact search while there is still time to improve it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1902.02615"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Conflict-Driven Heuristics for Mixed Integer Programming. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0041:fast-metaheuristics#CWDEEP3",
+      "topicId": "xpr0041",
+      "blockKey": "fast-metaheuristics",
+      "text": "If the problem changes every few minutes, I care about how quickly I can repair yesterday’s plan.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1902.02615"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Conflict-Driven Heuristics for Mixed Integer Programming. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0042:exact-discrete-queueing#CWDEEP1",
+      "topicId": "xpr0042",
+      "blockKey": "exact-discrete-queueing",
+      "text": "A single customer can change who is served next in a small queue. I do not want to average away that event.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2302.10317"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Load Balancing in Parallel Queues and Rank-based Diffusions. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0042:heavy-traffic-fluid-diffusion#CWDEEP2",
+      "topicId": "xpr0042",
+      "blockKey": "heavy-traffic-fluid-diffusion",
+      "text": "I like seeing which bottleneck controls delay as the system approaches full load.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2302.10317"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Load Balancing in Parallel Queues and Rank-based Diffusions. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0042:discrete-event-simulation-first#CWDEEP3",
+      "topicId": "xpr0042",
+      "blockKey": "discrete-event-simulation-first",
+      "text": "I need to represent a schedule with breaks and exceptions that change throughout the day.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2302.10317"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Load Balancing in Parallel Queues and Rank-based Diffusions. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0043:explicit-scalar-utility#CWDEEP1",
+      "topicId": "xpr0043",
+      "blockKey": "explicit-scalar-utility",
+      "text": "I want the people choosing a plan to state their exchange rates between objectives before they see which proposal wins.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2408.04488"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Multi-Objective LQR with Linear Scalarization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0043:constrained-primary-guardrails#CWDEEP2",
+      "topicId": "xpr0043",
+      "blockKey": "constrained-primary-guardrails",
+      "text": "I prefer a clear minimum service requirement when the public would reject any amount of savings bought by falling below it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2408.04488"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Multi-Objective LQR with Linear Scalarization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xpr0043:full-pareto-exploration#CWDEEP3",
+      "topicId": "xpr0043",
+      "blockKey": "full-pareto-exploration",
+      "text": "I want to show where a small sacrifice on one objective buys an unusually large gain on another.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2408.04488"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Multi-Objective LQR with Linear Scalarization. Context only. No claim of prevalence or direct testimony."
+    }
+  ],
+  "reviewedTopicCount": 25,
+  "remainingTopicIds": [
+    "xpr0010",
+    "xpr0011",
+    "xpr0012",
+    "xpr0044",
+    "xpr0075",
+    "xpr0045",
+    "xpr0046",
+    "xpr0047",
+    "xpr0048",
+    "xpr0049",
+    "xpr0050",
+    "xpr0013",
+    "xpr0014",
+    "xpr0015",
+    "xpr0016",
+    "xpr0027",
+    "xpr0073",
+    "xpr0051",
+    "xpr0074",
+    "xpr0052",
+    "xpr0053",
+    "xpr0054",
+    "xpr0055",
+    "xpr0056",
+    "xpr0057",
+    "xpr0058",
+    "xpr0059",
+    "xpr0060",
+    "xpr0061",
+    "xpr0017",
+    "xpr0018",
+    "xpr0019",
+    "xpr0020",
+    "xpr0021",
+    "xpr0062",
+    "xpr0063",
+    "xpr0064",
+    "xpr0065",
+    "xpr0066",
+    "xpr0067",
+    "xpr0068",
+    "xpr0022",
+    "xpr0023",
+    "xpr0024",
+    "xpr0025",
+    "xpr0026",
+    "xpr0069",
+    "xpr0070",
+    "xpr0071",
+    "xpr0072"
+  ]
+}
