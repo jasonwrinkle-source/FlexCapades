@@ -74,7 +74,13 @@
             var l = Math.max(-100, Math.min(100, Number(lean) || 0));
             if (!rec) return l;
             if (rec[dir + "IntensityKnown"] && Number.isFinite(Number(rec[dir + "Intensity"]))) return Math.max(-100, Math.min(100, Number(rec[dir + "Intensity"])));
-            if (rec.advocacyKnown && rec.advocacyIntensityKnown && Number.isFinite(Number(rec.advocacyIntensity)) && rec.advocacy && typeof rec.advocacy === "object" && Object.prototype.hasOwnProperty.call(rec.advocacy, dir)) return Math.max(-100, Math.min(100, Number(rec.advocacyIntensity)));
+            // Give/receive and single rows: appetite is per side.
+            // The shared advocacy intensity is the placement blend
+            // (and the decode mirror derives it), so reading it here
+            // froze the puck near neutral at the first small value
+            // of a horizontal set (2026-12-13). No stored per-side
+            // appetite means it derives from this side's value.
+            if (dir === "give" || dir === "receive") return l;
             if ((dir === "line" || rec.isMonopole) && rec.intensityKnown && Number.isFinite(Number(rec.intensity))) return Math.max(-100, Math.min(100, Number(rec.intensity)));
             return l;
         }

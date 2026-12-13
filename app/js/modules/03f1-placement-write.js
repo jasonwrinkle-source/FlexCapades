@@ -67,6 +67,7 @@
                     } else {
                         existing.give = placement;
                         Object.keys(placement).forEach(k => { existing[k] = placement[k]; });
+                        if (!Object.prototype.hasOwnProperty.call(placement, "intensity")) delete existing.intensity;
                     }
                     o[topicId] = existing;
                     sxTouchProfile(r);
@@ -96,6 +97,7 @@
             } else {
                 existing.advocacy = placement;
                 Object.keys(placement).forEach(k => { existing[k] = placement[k]; });
+                if (!Object.prototype.hasOwnProperty.call(placement, "intensity")) delete existing.intensity;
             }
             o[topicId] = existing;
             sxTouchProfile(r);

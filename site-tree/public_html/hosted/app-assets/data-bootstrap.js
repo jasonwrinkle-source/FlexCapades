@@ -21095,6 +21095,7 @@ var sxIntensitySeeded = new Set;
                     } else {
                         existing.give = placement;
                         Object.keys(placement).forEach(k => { existing[k] = placement[k]; });
+                        if (!Object.prototype.hasOwnProperty.call(placement, "intensity")) delete existing.intensity;
                     }
                     o[topicId] = existing;
                     sxTouchProfile(r);
@@ -21124,6 +21125,7 @@ var sxIntensitySeeded = new Set;
             } else {
                 existing.advocacy = placement;
                 Object.keys(placement).forEach(k => { existing[k] = placement[k]; });
+                if (!Object.prototype.hasOwnProperty.call(placement, "intensity")) delete existing.intensity;
             }
             o[topicId] = existing;
             sxTouchProfile(r);
@@ -23603,19 +23605,24 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             if (keys && keys.length >= 2 && rec[dir] && typeof rec[dir] === "object") {
                 var v0 = Number(rec[dir][keys[0]]) || 0, v1 = Number(rec[dir][keys[1]]) || 0;
                 var lean = sxCrossClamp(Math.round((v1 - v0) / 2), -100, 100);
-                var app = null;
-                if (rec[dir + "IntensityKnown"] && Number.isFinite(Number(rec[dir + "Intensity"]))) app = sxCrossClamp(Number(rec[dir + "Intensity"]), -100, 100);
-                else if (Number.isFinite(Number(rec[dir].intensity))) app = sxCrossClamp(Number(rec[dir].intensity), -100, 100);
+                var app = null, appKnown = false;
+                // Deliberate appetite only when intensity was stored
+                // on the placement itself. The decode mirror marks a
+                // DERIVED intensity known too, so dirIntensityKnown
+                // cannot tell deliberate from derived -- and treating
+                // derived as deliberate froze the puck colour at the
+                // first small value of a horizontal set (2026-12-13).
+                if (Number.isFinite(Number(rec[dir].intensity))) { app = sxCrossClamp(Number(rec[dir].intensity), -100, 100); appKnown = true; }
                 else if (typeof sxSignedIntensity === "function") app = sxCrossClamp(sxSignedIntensity([lean]), -100, 100);
                 else app = lean;
-                return { lean: lean, app: app };
+                return { lean: lean, app: app, appKnown: appKnown };
             }
             var lean = sxCrossClamp(Number(rec[dir]) || 0, -100, 100);
-            var app = null;
-            if (rec[dir + "IntensityKnown"] && Number.isFinite(Number(rec[dir + "Intensity"]))) app = sxCrossClamp(Number(rec[dir + "Intensity"]), -100, 100);
+            var app = null, appKnown = false;
+            if (rec[dir + "IntensityKnown"] && Number.isFinite(Number(rec[dir + "Intensity"]))) { app = sxCrossClamp(Number(rec[dir + "Intensity"]), -100, 100); appKnown = true; }
             else if (typeof sxSignedIntensity === "function") app = sxCrossClamp(sxSignedIntensity([lean]), -100, 100);
             else app = lean;
-            return { lean: lean, app: app };
+            return { lean: lean, app: app, appKnown: appKnown };
         }
         // Write one flank through the flat setters. A null value clears
         // the flank: leaning and its stored appetite both go, so a
@@ -23648,12 +23655,17 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 var vals = {};
                 vals[keys[0]] = sxCrossClamp(Math.round(common - lean), -100, 100);
                 vals[keys[1]] = sxCrossClamp(Math.round(common + lean), -100, 100);
-                sxPersistAdvocacyReceptivity(topicId, dir, vals, app, profileId || null);
+                // Derived appetite (appKnown false) is not stored:
+                // storing it froze puck colour at the first value
+                // of a horizontal set. Absent intensity re-derives
+                // from the leaning on every read, live and reload.
+                sxPersistAdvocacyReceptivity(topicId, dir, vals, value.appKnown === false ? null : app, profileId || null);
                 return;
             }
             if (typeof sxStoreFlankRating !== "function") return;
             sxStoreFlankRating(topicId, dir, lean, !1, profileId || null);
-            sxStoreFlankRating(topicId, dir + "Intensity", app, !1, profileId || null);
+            if (value.appKnown === false) { if (typeof sxClearTopicRating === "function") sxClearTopicRating(topicId, dir + "Intensity", !1, profileId || null); }
+            else sxStoreFlankRating(topicId, dir + "Intensity", app, !1, profileId || null);
         }
 
         // --- Trilinear-line topics wear the cross slider too
@@ -23671,16 +23683,16 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             var bag = rec[dir];
             if (bag && typeof bag === "object" && Number.isFinite(Number(bag.line))) {
                 var lean = sxCrossClamp(Math.round(Number(bag.line)), -100, 100);
-                var app = null;
-                if (rec[dir + "IntensityKnown"] && Number.isFinite(Number(rec[dir + "Intensity"]))) app = sxCrossClamp(Math.round(Number(rec[dir + "Intensity"])), -100, 100);
-                else if (Number.isFinite(Number(bag.intensity))) app = sxCrossClamp(Math.round(Number(bag.intensity)), -100, 100);
+                var app = null, appKnown = false;
+                if (Number.isFinite(Number(bag.intensity))) { app = sxCrossClamp(Math.round(Number(bag.intensity)), -100, 100); appKnown = true; }
                 else app = lean;
-                return { lean: lean, app: app };
+                return { lean: lean, app: app, appKnown: appKnown };
             }
             if (dir === "give" && rec.lineKnown && Number.isFinite(Number(rec.line))) {
                 var flatLean = sxCrossClamp(Math.round(Number(rec.line)), -100, 100);
-                var flatApp = (rec.intensityKnown && Number.isFinite(Number(rec.intensity))) ? sxCrossClamp(Math.round(Number(rec.intensity)), -100, 100) : flatLean;
-                return { lean: flatLean, app: flatApp };
+                var flatKnown = Boolean(rec.intensityKnown && Number.isFinite(Number(rec.intensity)));
+                var flatApp = flatKnown ? sxCrossClamp(Math.round(Number(rec.intensity)), -100, 100) : flatLean;
+                return { lean: flatLean, app: flatApp, appKnown: flatKnown };
             }
             return null;
         }
@@ -23702,13 +23714,14 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     if (bag) Object.keys(bag).forEach(function (k) { if (k !== "line" && k !== "intensity" && k !== "known") extra[k] = bag[k]; });
                 } catch (err) { extra = {}; }
                 extra.line = lean;
-                extra.intensity = app;
+                if (value.appKnown !== false) extra.intensity = app;
                 sxWritePlacement(topicId, dir, extra, profileId || null);
                 return;
             }
             if (typeof sxStoreFlankRating !== "function") return;
             sxStoreFlankRating(topicId, "line", lean, !1, profileId || null);
-            sxStoreFlankRating(topicId, "intensity", app, !1, profileId || null);
+            if (value.appKnown === false) { if (typeof sxClearTopicRating === "function") sxClearTopicRating(topicId, "intensity", !1, profileId || null); }
+            else sxStoreFlankRating(topicId, "intensity", app, !1, profileId || null);
         }
         // Header/scale labels for a line topic: Advocacy disc +
         // Receptivity ring spanning left pole .. right pole, centre
@@ -24099,6 +24112,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     startX: e.clientX,
                     startY: e.clientY,
                     startApp: cur ? cur.app : 0,
+                    startAppKnown: cur ? cur.appKnown !== false : false,
                     startLean: cur ? cur.lean : 0,
                     moved: false,
                     wasUnrated: !cur,
@@ -24146,7 +24160,11 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 if (!drag.armEngaged && Math.abs(e.clientY - drag.startY) > 10) drag.armEngaged = true;
                 var vTravel = drag.startY - e.clientY;
                 var vEff = Math.abs(vTravel) > 10 ? vTravel - Math.sign(vTravel) * 10 : 0;
-                var app = drag.armEngaged ? sxCrossClamp(drag.startApp + vEff * (200 / armInner()), -100, 100) : drag.startApp;
+                var leanNow = sxCrossPctToLean(sxCrossClamp(rawPct, 0, 100));
+                // No deliberate appetite yet: appetite derives from
+                // the leaning, so the puck colours by the value
+                // being set, live. The arm makes it deliberate.
+                var app = drag.armEngaged ? sxCrossClamp(drag.startApp + vEff * (200 / armInner()), -100, 100) : (drag.startAppKnown ? drag.startApp : leanNow);
                 var rp = overPct(rect);
                 if (drag.wasUnrated) {
                     // The unrated puck rests ON the line at its centre, so
@@ -24158,7 +24176,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     if (!drag.moved) return;
                     if (rawPct >= 0 && rawPct <= 100) {
                         drag.wasUnrated = false;
-                        onChange({ lean: sxCrossPctToLean(rawPct), app: Math.round(app) });
+                        onChange({ lean: sxCrossPctToLean(rawPct), app: Math.round(app), appKnown: drag.armEngaged || drag.startAppKnown });
                     } else {
                         puck.style.left = sxCrossClamp(rawPct, -rp, 100 + rp) + "%";
                         puck.style.setProperty("--puck-dy", "0px");
@@ -24190,7 +24208,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     puck.style.filter = "";
                     puck.style.opacity = "";
                 }
-                onChange({ lean: sxCrossPctToLean(rawPct), app: Math.round(app) });
+                onChange({ lean: sxCrossPctToLean(rawPct), app: Math.round(app), appKnown: drag.armEngaged || drag.startAppKnown });
                 render();
             }
             function end(e) {
@@ -24201,7 +24219,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 // never jumps the puck; only this unmoved click does.
                 if (!drag.moved && drag.fromLine && e && Number.isFinite(e.clientX)) {
                     var clickPct = ((e.clientX - drag.rect.left) / drag.rect.width) * 100;
-                    if (clickPct >= 0 && clickPct <= 100) onChange({ lean: sxCrossPctToLean(clickPct), app: Math.round(drag.startApp) });
+                    if (clickPct >= 0 && clickPct <= 100) { var clickLean = sxCrossPctToLean(clickPct); onChange({ lean: clickLean, app: Math.round(drag.startAppKnown ? drag.startApp : clickLean), appKnown: drag.startAppKnown }); }
                 }
                 drag = null;
                 window.removeEventListener("pointermove", move, true);
@@ -24287,23 +24305,23 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 var step = (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 1 : 5);
                 root.classList.add("dragging");
                 openHover();
-                onChange({ lean: s.lean, app: sxCrossClamp(Math.round(s.app + step), -100, 100) });
+                onChange({ lean: s.lean, app: sxCrossClamp(Math.round(s.app + step), -100, 100), appKnown: true });
                 render();
                 clearTimeout(puck._wheelT);
                 puck._wheelT = setTimeout(function () { root.classList.remove("dragging"); render(); onRelease(get()); if (!hoverOpen) scheduleHoverClose(); }, 450);
             }, { passive: false });
 
             puck.addEventListener("keydown", function (e) {
-                var s = get() || { lean: 0, app: 0 }; // arrows re-rate an unrated flank from mid-line
+                var s = get() || { lean: 0, app: 0, appKnown: false }; // arrows re-rate an unrated flank from mid-line
                 var handled = true;
-                if (e.key === "ArrowRight") s = { lean: sxCrossClamp(s.lean + 4, -100, 100), app: s.app };
-                else if (e.key === "ArrowLeft") s = { lean: sxCrossClamp(s.lean - 4, -100, 100), app: s.app };
-                else if (e.key === "ArrowUp") { s = { lean: s.lean, app: sxCrossClamp(s.app + 4, -100, 100) }; root.classList.add("dragging"); }
-                else if (e.key === "ArrowDown") { s = { lean: s.lean, app: sxCrossClamp(s.app - 4, -100, 100) }; root.classList.add("dragging"); }
+                if (e.key === "ArrowRight") { var nl = sxCrossClamp(s.lean + 4, -100, 100); s = { lean: nl, app: s.appKnown === false ? nl : s.app, appKnown: s.appKnown !== false }; }
+                else if (e.key === "ArrowLeft") { var nl2 = sxCrossClamp(s.lean - 4, -100, 100); s = { lean: nl2, app: s.appKnown === false ? nl2 : s.app, appKnown: s.appKnown !== false }; }
+                else if (e.key === "ArrowUp") { s = { lean: s.lean, app: sxCrossClamp(s.app + 4, -100, 100), appKnown: true }; root.classList.add("dragging"); }
+                else if (e.key === "ArrowDown") { s = { lean: s.lean, app: sxCrossClamp(s.app - 4, -100, 100), appKnown: true }; root.classList.add("dragging"); }
                 else handled = false;
                 if (handled) {
                     if (e.preventDefault) e.preventDefault();
-                    onChange({ lean: Math.round(s.lean), app: Math.round(s.app) });
+                    onChange({ lean: Math.round(s.lean), app: Math.round(s.app), appKnown: s.appKnown !== false });
                     render();
                     clearTimeout(puck._keyT);
                     puck._keyT = setTimeout(function () { root.classList.remove("dragging"); render(); onRelease(get()); if (document.activeElement !== puck) scheduleHoverClose(); }, 600);
@@ -30207,7 +30225,13 @@ var xs = 0;
             var l = Math.max(-100, Math.min(100, Number(lean) || 0));
             if (!rec) return l;
             if (rec[dir + "IntensityKnown"] && Number.isFinite(Number(rec[dir + "Intensity"]))) return Math.max(-100, Math.min(100, Number(rec[dir + "Intensity"])));
-            if (rec.advocacyKnown && rec.advocacyIntensityKnown && Number.isFinite(Number(rec.advocacyIntensity)) && rec.advocacy && typeof rec.advocacy === "object" && Object.prototype.hasOwnProperty.call(rec.advocacy, dir)) return Math.max(-100, Math.min(100, Number(rec.advocacyIntensity)));
+            // Give/receive and single rows: appetite is per side.
+            // The shared advocacy intensity is the placement blend
+            // (and the decode mirror derives it), so reading it here
+            // froze the puck near neutral at the first small value
+            // of a horizontal set (2026-12-13). No stored per-side
+            // appetite means it derives from this side's value.
+            if (dir === "give" || dir === "receive") return l;
             if ((dir === "line" || rec.isMonopole) && rec.intensityKnown && Number.isFinite(Number(rec.intensity))) return Math.max(-100, Math.min(100, Number(rec.intensity)));
             return l;
         }
@@ -32323,7 +32347,7 @@ var Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             // is a separate overlay and still sets appetite.
             var px = Math.min(Math.max(e.clientX, n.left), n.right), py = n.top + n.height / 2;
             t.clear = i, t.input.classList.toggle("is-clear-preview", i), t.thumb.style.left = px + "px",
-            t.thumb.style.top = py + "px", t.thumb.style.background = i ? "var(--red-deep)" : sxInterestColor(Number(t.input.value));
+            t.thumb.style.top = py + "px", t.thumb.style.background = i ? "var(--red-deep)" : sxInterestColor(t.armShown || t.appKnown ? t.app : Number(t.input.value));
             // Appetite arm: a vertical drag while holding opens the
             // arm (after 10px, so a purely horizontal drag never
             // shows it); the arm then tracks the appetite live and
@@ -32503,7 +32527,12 @@ var Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             var vals = {};
             shape.keys.forEach(k => { vals[k] = Math.max(-100, Math.min(100, Number(rec[k]) || 0)); });
             vals[dir] = Math.max(-100, Math.min(100, Number(value) || 0));
-            sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, rec.advocacyIntensity, profileId);
+            // Only a deliberate stored intensity rides along. The
+            // derived advocacyIntensity must not be persisted by a
+            // horizontal write, or puck colour freezes at the
+            // first small value of the set (2026-12-13).
+            var storedInt = rec.advocacy && Number.isFinite(Number(rec.advocacy.intensity)) ? Number(rec.advocacy.intensity) : null;
+            sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, storedInt, profileId);
             return true;
         }
         // Clear one pole of a 2-pole stance placement: the persister
@@ -32524,7 +32553,8 @@ var Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             }
             var store = (typeof vt !== "undefined" && vt[profileId]) ? vt[profileId][topicId] : null;
             if (store && store.advocacy) delete store.advocacy[dir];
-            sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, rec.advocacyIntensity, profileId);
+            var storedInt2 = rec.advocacy && Number.isFinite(Number(rec.advocacy.intensity)) ? Number(rec.advocacy.intensity) : null;
+            sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, storedInt2, profileId);
             return true;
         }
         // Appetite for one inline-slider direction (the arm): write
@@ -32696,8 +32726,8 @@ var Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             const n = document.createElement("span");
             n.className = "outline-drag-thumb", n.setAttribute("aria-hidden", "true"), document.body.append(n);
             const row = getOutlineRow(t), topicId = row ? row.dataset.outlineId : null, dir = t.dataset.outlineDirection;
-            var startApp = Number(t.value) || 0;
-            try { startApp = sxOutlineDirAppetite(sxDecodeTopicStance(topicId, Go), dir, Number(t.value)); } catch (err) { startApp = Number(t.value) || 0; }
+            var startApp = Number(t.value) || 0, startAppKnown = false;
+            try { var rec0 = sxDecodeTopicStance(topicId, Go); startApp = sxOutlineDirAppetite(rec0, dir, Number(t.value)); startAppKnown = Boolean(rec0 && rec0[dir + "IntensityKnown"] && Number.isFinite(Number(rec0[dir + "Intensity"]))); } catch (err) { startApp = Number(t.value) || 0; }
             zo = {
                 input: t,
                 rect: t.getBoundingClientRect(),
@@ -32708,6 +32738,7 @@ var Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
                 dir: dir,
                 startY: e.clientY,
                 startApp: startApp,
+                appKnown: startAppKnown,
                 app: startApp,
                 armShown: !1,
                 armInner: 160

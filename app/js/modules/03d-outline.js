@@ -18,7 +18,7 @@
             // is a separate overlay and still sets appetite.
             var px = Math.min(Math.max(e.clientX, n.left), n.right), py = n.top + n.height / 2;
             t.clear = i, t.input.classList.toggle("is-clear-preview", i), t.thumb.style.left = px + "px",
-            t.thumb.style.top = py + "px", t.thumb.style.background = i ? "var(--red-deep)" : sxInterestColor(Number(t.input.value));
+            t.thumb.style.top = py + "px", t.thumb.style.background = i ? "var(--red-deep)" : sxInterestColor(t.armShown || t.appKnown ? t.app : Number(t.input.value));
             // Appetite arm: a vertical drag while holding opens the
             // arm (after 10px, so a purely horizontal drag never
             // shows it); the arm then tracks the appetite live and
@@ -198,7 +198,12 @@
             var vals = {};
             shape.keys.forEach(k => { vals[k] = Math.max(-100, Math.min(100, Number(rec[k]) || 0)); });
             vals[dir] = Math.max(-100, Math.min(100, Number(value) || 0));
-            sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, rec.advocacyIntensity, profileId);
+            // Only a deliberate stored intensity rides along. The
+            // derived advocacyIntensity must not be persisted by a
+            // horizontal write, or puck colour freezes at the
+            // first small value of the set (2026-12-13).
+            var storedInt = rec.advocacy && Number.isFinite(Number(rec.advocacy.intensity)) ? Number(rec.advocacy.intensity) : null;
+            sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, storedInt, profileId);
             return true;
         }
         // Clear one pole of a 2-pole stance placement: the persister
@@ -219,7 +224,8 @@
             }
             var store = (typeof vt !== "undefined" && vt[profileId]) ? vt[profileId][topicId] : null;
             if (store && store.advocacy) delete store.advocacy[dir];
-            sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, rec.advocacyIntensity, profileId);
+            var storedInt2 = rec.advocacy && Number.isFinite(Number(rec.advocacy.intensity)) ? Number(rec.advocacy.intensity) : null;
+            sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, storedInt2, profileId);
             return true;
         }
         // Appetite for one inline-slider direction (the arm): write
@@ -391,8 +397,8 @@
             const n = document.createElement("span");
             n.className = "outline-drag-thumb", n.setAttribute("aria-hidden", "true"), document.body.append(n);
             const row = getOutlineRow(t), topicId = row ? row.dataset.outlineId : null, dir = t.dataset.outlineDirection;
-            var startApp = Number(t.value) || 0;
-            try { startApp = sxOutlineDirAppetite(sxDecodeTopicStance(topicId, Go), dir, Number(t.value)); } catch (err) { startApp = Number(t.value) || 0; }
+            var startApp = Number(t.value) || 0, startAppKnown = false;
+            try { var rec0 = sxDecodeTopicStance(topicId, Go); startApp = sxOutlineDirAppetite(rec0, dir, Number(t.value)); startAppKnown = Boolean(rec0 && rec0[dir + "IntensityKnown"] && Number.isFinite(Number(rec0[dir + "Intensity"]))); } catch (err) { startApp = Number(t.value) || 0; }
             zo = {
                 input: t,
                 rect: t.getBoundingClientRect(),
@@ -403,6 +409,7 @@
                 dir: dir,
                 startY: e.clientY,
                 startApp: startApp,
+                appKnown: startAppKnown,
                 app: startApp,
                 armShown: !1,
                 armInner: 160
