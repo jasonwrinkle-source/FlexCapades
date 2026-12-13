@@ -105,7 +105,7 @@
             var lines = [
                 "INTERVIEW ME — A GUIDED TOUR OF " + (skinName ? "THE " + skinName.toUpperCase() + " MAP" : "THIS MAP"),
                 "",
-                "You are the interviewer. I want a guided tour of this map's questions — walk me through them, one at a time, and help me understand what each question is asking and what its poles mean. This is a tour, not a test: there is no score and no right answer. As we take up each topic you will surface its rating widget so I can confirm or adjust my position on it, and at the end you will return the collected ratings in the paste-back block below — nothing is recorded until I confirm them in the app.",
+                "You are the interviewer. I want a guided tour of this map's questions — walk me through them, one at a time, and help me understand what each question is asking and what its poles mean. This is a tour, not a test: there is no score and no right answer. As we take up each topic, name it exactly as the Hot List names it: I keep the Hot List open in a second tab and set or confirm my rating there (it saves itself as I move it; there is no Save button), and at the end you will return the collected ratings in the paste-back block below — nothing is recorded until I confirm them in the app.",
                 "",
                 "HOW THE TOUR WORKS",
                 "- Ask one question at a time, in the tour order below (Guided Ladder order, the order the Hot List displays them). For each question: ask the question, then list its poles by their labels, so I can see the shape of the answer before I give one.",
@@ -117,14 +117,14 @@
                 "- Keep each step short: the question, its poles, and room for me to talk. Do not lecture, do not summarise my answers back at length, and do not move to the next question until I have answered, skipped, or asked to move on.",
                 "",
                 "COLLECTING RATINGS ON THE TOUR",
-                "For each topic we take up, surface its rating widget before we move to the next question, exactly as the LIVE RATING WIDGET instruction below directs: one widget per loaded profile person, seeded with that person's existing rating where recorded, else the position you infer from what they said, else 0. I confirm or adjust my own widget; a topic I skip or merely listen to gets no rating line and waits for me to rate it manually. At the end, return every collected rating in the paste-back block in the PREDICTED RATINGS instruction below, hand-confirmed values marked as confirmed on widget by hand, attributed per person. Nothing is recorded until I confirm it in the app.",
+                "For each topic we take up, follow the DUAL TAB instruction below: name the topic exactly as the Hot List names it, state any position you infer from what I said in plain text, and wait for me to set or confirm my rating in the Hot List tab before we move to the next question. A topic I skip or merely listen to gets no rating line and waits for me to rate it manually. At the end, return every collected rating in the paste-back block in the PREDICTED RATINGS instruction below, values I set by hand marked as set by hand in the Hot List, attributed per person. Nothing is recorded until I confirm it in the app.",
                 "",
                 "TOUR ORDER — " + order.length + " QUESTIONS, IN GUIDED LADDER ORDER (topic ids only; each question, its poles and its reasons are stated once in the FULL MAP appendix below — look them up there by topic id)"
             ];
             order.forEach(function (t, i) {
                 lines.push((i + 1) + ". [" + t.id + "]");
             });
-            lines.push("", "Begin with question 1. Ask it, list its poles, surface its rating widget, and wait for me.");
+            lines.push("", "Begin with question 1. Ask it, list its poles, name the topic exactly as the Hot List names it so I can find it in my Hot List tab, and wait for me.");
             var participants = (typeof window.SX.sxCartographyUserProfiles === "function")
                 ? window.SX.sxCartographyUserProfiles() : [];
             var instrOpts = participants.length > 1 ? { participants: participants } : null;
@@ -149,7 +149,7 @@
         if (promptEl) promptEl.value = text;
         if (statusEl) {
             statusEl.textContent = text
-                ? "Copy this prompt into your AI chat. It walks the questions in Guided Ladder order, one at a time, surfacing each topic's rating widget for you to confirm — paste the reply back below and confirm the collected ratings on the Hot List."
+                ? "Copy this prompt into your AI chat. It walks the questions in Guided Ladder order, one at a time, naming each topic for you to rate in this Hot List tab — keep both tabs open; paste the reply back below and confirm the collected ratings On Deck."
                 : "The map is still loading — try again in a moment.";
         }
         if (dialog && typeof dialog.showModal === "function" && !dialog.open) {

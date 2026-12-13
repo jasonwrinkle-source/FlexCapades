@@ -6217,6 +6217,12 @@ window.SX.sxInit(function initSceneSetterAi() {
         var liveDisc = document.getElementById("stewardLiveDisclosure");
         if (on && scroll && (!liveDisc || liveDisc.open) && typeof sec.scrollIntoView === "function") sec.scrollIntoView({ block: "nearest", behavior: "smooth" });
       });
+      wrap.querySelectorAll("[data-live-question]").forEach(function(li) {
+        var on = Number(li.getAttribute("data-live-question")) === live.idx;
+        li.style.outline = on ? "2px solid #38bdf8" : "";
+        li.style.background = on ? "rgba(56,189,248,0.12)" : "";
+        if (on) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+      });
       var clock = document.getElementById("stewardLiveClock");
       if (clock && live.steps.length) {
         var st = live.steps[live.idx];
@@ -6317,6 +6323,35 @@ window.SX.sxInit(function initSceneSetterAi() {
         });
         picker.appendChild(load);
         wrap.appendChild(picker);
+      }
+      // Dual-tab question list (2026-12-12, owner ruling): the
+      // session's questions named in order at the top of Sentinel,
+      // exact Hot List topic names, current step highlighted, so
+      // the person can follow along in the second tab and find
+      // each topic in the Hot List. Clicking jumps to that step.
+      if (topicCount) {
+        var qBox = document.createElement("nav");
+        qBox.setAttribute("aria-label", "Questions for this session, in order");
+        qBox.style.cssText = "border:1px solid #1e293b;border-radius:8px;padding:8px;margin:8px 0";
+        var qHead = document.createElement("div");
+        qHead.style.cssText = "font-size:13px;color:#e2e8f0;font-weight:600;margin-bottom:4px";
+        qHead.textContent = "Questions for this session, in order — rate each in the Hot List tab as it comes up:";
+        qBox.appendChild(qHead);
+        var qOl = document.createElement("ol");
+        qOl.style.cssText = "margin:0;padding-left:22px;font-size:13px;color:#cbd5e1";
+        plan.steps.forEach(function(st, si) {
+          byStep[si].forEach(function(tid) {
+            var info = (typeof window.SX.sxStewardLiveTopicInfo === "function") ? window.SX.sxStewardLiveTopicInfo(tid) : null;
+            var li = document.createElement("li");
+            li.setAttribute("data-live-question", String(si));
+            li.style.cssText = "border-radius:4px;padding:2px 6px;cursor:pointer";
+            li.textContent = info ? info.label : tid;
+            li.addEventListener("click", function() { liveSetIdx(si, true); });
+            qOl.appendChild(li);
+          });
+        });
+        qBox.appendChild(qOl);
+        wrap.appendChild(qBox);
       }
       plan.steps.forEach(function(st, si) {
         var sec = document.createElement("section");

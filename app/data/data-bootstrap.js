@@ -37065,38 +37065,72 @@ var sxShareCache = null;
         return "FULL MAP PROVIDED: the appendix at the end of this prompt lists every topic on this map — its question, its poles, and the recorded reasons for each pole with their reason ids — not only the topics already rated or selected. The map is stated once, in the appendix; positions elsewhere in this prompt reference its topic and reason ids rather than repeating it. The discussion may range over any topic on the map: with more than one profile, agreement is sought across the whole map; with one profile, listening may deepen the reasons for their own poles or grow receptivity to other poles. Predicted ratings may cover any topic actually discussed, including topics nobody has rated yet. A topic merely present in the appendix but not discussed gets no predicted line — presence is not a position, and silence is not a position either.";
     }
 
-    // Live rating-widget surfacing (2026-12-12, owner order): while
-    // a topic is being discussed, the AI surfaces that topic's
-    // rating widget from the server-side widget library — one copy
-    // of every widget at widgets/all.html, served by reference:
-    // the AI supplies only the topic identity (skin + topic id in
-    // the anchor) and the seeded values, and the page itself
-    // populates the form (poles, question, hovertips) from the
-    // skin data in the app's exact wording. One widget per loaded
-    // profile person per topic (2026-12-12, owner order — made
-    // explicit): each seeded from that person's recorded rating,
-    // labeled with their name, confirmed or adjusted by that
-    // person before the conversation moves on. An inferred or
-    // revised position for a person is re-surfaced on their
-    // widget updated live, with the confirmation asked, before
-    // the next topic. Archetype/sample voices are not profile
-    // people and get no widget. Zero profiles: one widget.
-    // Widget-confirmed values ride the existing paste-back
-    // receipt, marked confirmed by hand in the reason field — no
-    // grammar change. One wording for Scribe discussion, map
-    // talk, cartography and the Setter discussion plans; play
-    // guide and readable version never carry it.
-    function sxRatingWidgetInstructionText() {
-        var skin = activeSkinId() || "questcapades";
+    // DEPRECATED 2026-12-12 (owner ruling): library-frame widget
+    // surfacing is commented out below, not deleted. No AI LLM
+    // proved able to surface the library frame the prompt pointed
+    // to, and ratings set in inline widgets never pasted back.
+    // Inline questioning is deprecated. Replacement: the dual-tab
+    // method — one tab the LLM conversation, the other tab the
+    // Hot List, where the person rates each topic as it is named.
+    // Widget library pages stay hosted for direct use; no prompt
+    // surfaces them. Function name kept so every composer that
+    // carried the old instruction now carries the dual-tab one.
+    // Companion surface varies by flow (2026-12-12 refinement):
+    // Interview Me / map talk / Scribe discussion -> Hot List tab
+    // (rate there); paste-back confirmation -> On Deck; Setter /
+    // Sentinel sessions -> the Setter/Sentinel question list.
+    function sxRatingWidgetInstructionText(surface) {
+        var place = surface === "ondeck" ? "On Deck"
+            : surface === "sentinel" ? "the Scene Setter / Scene Sentinel question list"
+            : "the Hot List";
+        var open = surface === "ondeck"
+            ? "- The person pastes your receipt back into the app and confirms it On Deck, in a second browser tab beside this conversation. Nothing is recorded until they confirm it there; inferred values wait On Deck for their confirm or correction, never silently overwrite a hand-entered rating."
+            : surface === "sentinel"
+            ? "- Keep Scene Sentinel open in a second browser tab beside this conversation: its question list names every topic for this session in order, current topic highlighted. Ratings and responses are set there, by hand — not in this chat."
+            : "- Keep this map's Hot List open in a second browser tab beside this conversation. Ratings are set there, by hand, topic by topic — not in this chat. There is no Save button in the Hot List: a rating saves itself the moment it is moved.";
         return [
-            "LIVE RATING WIDGET — surface one widget per loaded profile person for the topic under discussion, and collect each person's rating before moving on:",
-            "- When the discussion takes up a topic, surface that topic's rating widget before leaving the topic — one widget for EACH loaded profile person, each labeled with that person's name so the widgets are distinguishable, served from the widget library by reference: render a frame (iframe or your surface's artifact equivalent) pointing at https://capades.io/widgets/all.html?adv=<advocacy leaning>&rec=<receptivity leaning>&advApp=<advocacy appetite>&recApp=<receptivity appetite>#" + skin + "/<topic-id> — for example <iframe src=\"https://capades.io/widgets/all.html?adv=-60&rec=5&advApp=-60&recApp=5#" + skin + "/xqu0076\" style=\"width:100%;height:760px;border:0\" title=\"Rating widget\"></iframe>. You supply only the topic identity and the seeded values; the form fills itself — poles, question and hovertips populate from the map data, so never transcribe them. Seed each person's widget with THAT person's existing rating on that topic where one is recorded; where none is recorded for them, seed the position you infer for them, or 0 where you infer none. With no profile loaded, surface a single widget seeded from your inferred position, or 0. Archetype and sample voices are not profile people: surface no widget for them and collect no widget rating for them.",
-            "- If you infer or revise a position for a person during the discussion, re-surface THAT person's widget updated live with the inferred values BEFORE the conversation moves to the next topic, and ask that person to confirm or adjust it on their widget. Each person confirms or adjusts only their own widget. Their confirmation — or the values they set by hand — is the rating you collect for them on that topic; do not move on with an unconfirmed inference where the person is present to confirm it.",
-            "- Collect every person's widget-confirmed rating and submit it at the end in the paste-back receipt block, in the same grammar as predicted ratings, attributed to that person — under their own PROFILE line where the receipt carries one section per person. Mark widget-confirmed lines in the reason field as confirmed on widget by hand, so they are distinct from pure inference; a value a person adjusted on their widget replaces your inference for that person on that topic. The widget's appetites ride in the grammar itself, never in the reason text: appetite@advocacy=value and appetite@receptivity=value beside the leaning assignments (appetite@give=value and appetite@receive=value on a give/receive topic). On a single topic there is one pole, labelled \"this appeals\" — this-appeals@advocacy=value and this-appeals@receptivity=value — never give/receive. The form hides its receipt block and numbers row: each person presses Copy receipt on their widget and pastes the receipt in the chat (or confirms the values there) — collect exactly what the receipt carries.",
-            "- Confirmation picks up immediately: have the next topic and question pre-queued before you surface each widget, and the moment the person confirms, proceed straight to that next topic or question in the same breath — no dead air, no re-asking what they just confirmed, no recap standing between the confirmation and the next question.",
-            "- If this chat surface cannot render frames, do not block the conversation on rendering: state each person's values in text under their name, ask each person to confirm or correct their own, and collect the confirmed values the same way."
+            "DUAL TAB — one tab this conversation, the other tab " + place + ":",
+            open,
+            "- When the discussion takes up a topic, name it exactly as " + place + " names it, so each person can find it in their second tab. Before leaving the topic, ask each loaded profile person to set or confirm their rating on it there, and wait for them to say it is set. Each person rates only their own profile. Archetype and sample voices are not profile people and rate nothing.",
+            "- If you infer or revise a position for a person during the discussion, state the inferred values in plain text before the conversation moves to the next topic, so that person can set or adjust them in " + place + " and confirm. Do not move on with an unconfirmed inference where the person is present to confirm it.",
+            "- At the end, return the predicted/inferred ratings in the paste-back receipt block, in the same grammar as predicted ratings, attributed to each person under their own PROFILE line where the receipt carries one section per person. Mark values the person set by hand as set by hand in the reason field, distinct from pure inference; a hand-set value replaces your inference for that person on that topic. Appetites ride in the grammar itself, never in the reason text: appetite@advocacy=value and appetite@receptivity=value beside the leaning assignments (appetite@give=value and appetite@receive=value on a give/receive topic). On a single topic there is one pole, labelled \"this appeals\" — this-appeals@advocacy=value and this-appeals@receptivity=value — never give/receive.",
+            "- Confirmation picks up immediately: have the next topic and question pre-queued, and the moment the person confirms their rating is set, proceed straight to that next topic or question in the same breath — no dead air, no re-asking what they just confirmed."
         ].join("\n");
     }
+
+    // ---- Deprecated library-frame surfacing, kept for reference ----
+    // // Live rating-widget surfacing (2026-12-12, owner order): while
+    // // a topic is being discussed, the AI surfaces that topic's
+    // // rating widget from the server-side widget library — one copy
+    // // of every widget at widgets/all.html, served by reference:
+    // // the AI supplies only the topic identity (skin + topic id in
+    // // the anchor) and the seeded values, and the page itself
+    // // populates the form (poles, question, hovertips) from the
+    // // skin data in the app's exact wording. One widget per loaded
+    // // profile person per topic (2026-12-12, owner order — made
+    // // explicit): each seeded from that person's recorded rating,
+    // // labeled with their name, confirmed or adjusted by that
+    // // person before the conversation moves on. An inferred or
+    // // revised position for a person is re-surfaced on their
+    // // widget updated live, with the confirmation asked, before
+    // // the next topic. Archetype/sample voices are not profile
+    // // people and get no widget. Zero profiles: one widget.
+    // // Widget-confirmed values ride the existing paste-back
+    // // receipt, marked confirmed by hand in the reason field — no
+    // // grammar change. One wording for Scribe discussion, map
+    // // talk, cartography and the Setter discussion plans; play
+    // // guide and readable version never carry it.
+    // function sxRatingWidgetInstructionText() {
+    //     var skin = activeSkinId() || "questcapades";
+    //     return [
+    //         "LIVE RATING WIDGET — surface one widget per loaded profile person for the topic under discussion, and collect each person's rating before moving on:",
+    //         "- When the discussion takes up a topic, surface that topic's rating widget before leaving the topic — one widget for EACH loaded profile person, each labeled with that person's name so the widgets are distinguishable, served from the widget library by reference: render a frame (iframe or your surface's artifact equivalent) pointing at https://capades.io/widgets/all.html?adv=<advocacy leaning>&rec=<receptivity leaning>&advApp=<advocacy appetite>&recApp=<receptivity appetite>#" + skin + "/<topic-id> — for example <iframe src=\"https://capades.io/widgets/all.html?adv=-60&rec=5&advApp=-60&recApp=5#" + skin + "/xqu0076\" style=\"width:100%;height:760px;border:0\" title=\"Rating widget\"></iframe>. You supply only the topic identity and the seeded values; the form fills itself — poles, question and hovertips populate from the map data, so never transcribe them. Seed each person's widget with THAT person's existing rating on that topic where one is recorded; where none is recorded for them, seed the position you infer for them, or 0 where you infer none. With no profile loaded, surface a single widget seeded from your inferred position, or 0. Archetype and sample voices are not profile people: surface no widget for them and collect no widget rating for them.",
+    //         "- If you infer or revise a position for a person during the discussion, re-surface THAT person's widget updated live with the inferred values BEFORE the conversation moves to the next topic, and ask that person to confirm or adjust it on their widget. Each person confirms or adjusts only their own widget. Their confirmation — or the values they set by hand — is the rating you collect for them on that topic; do not move on with an unconfirmed inference where the person is present to confirm it.",
+    //         "- Collect every person's widget-confirmed rating and submit it at the end in the paste-back receipt block, in the same grammar as predicted ratings, attributed to that person — under their own PROFILE line where the receipt carries one section per person. Mark widget-confirmed lines in the reason field as set by hand, so they are distinct from pure inference; a value a person adjusted on their widget replaces your inference for that person on that topic. The widget's appetites ride in the grammar itself, never in the reason text: appetite@advocacy=value and appetite@receptivity=value beside the leaning assignments (appetite@give=value and appetite@receive=value on a give/receive topic). On a single topic there is one pole, labelled \"this appeals\" — this-appeals@advocacy=value and this-appeals@receptivity=value — never give/receive. The form hides its receipt block and numbers row: each person presses Copy receipt on their widget and pastes the receipt in the chat (or confirms the values there) — collect exactly what the receipt carries.",
+    //         "- Confirmation picks up immediately: have the next topic and question pre-queued before you surface each widget, and the moment the person confirms, proceed straight to that next topic or question in the same breath — no dead air, no re-asking what they just confirmed, no recap standing between the confirmation and the next question.",
+    //         "- If this chat surface cannot render frames, do not block the conversation on rendering: state each person's values in text under their name, ask each person to confirm or correct their own, and collect the confirmed values the same way."
+    //     ].join("\n");
+    // }
 
     // The current skin's recorded voices: the bundled samples that
     // carry ratings (kind "archetype" and kind "sample" alike — both
@@ -37541,7 +37575,7 @@ var sxShareCache = null;
         var ids = sxMapTalkLadderRatingOrder(topicIds || []);
         var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
         var multi = !!(people && people.length > 1);
-        var widgetLine = (opts && opts.widget === false) || typeof sxRatingWidgetInstructionText !== "function" ? "" : sxRatingWidgetInstructionText();
+        var widgetLine = (opts && opts.widget === false) || typeof sxRatingWidgetInstructionText !== "function" ? "" : sxRatingWidgetInstructionText("ondeck");
         if (!multi) {
             return [
                 "PREDICTED RATINGS — return these with the talk, in one block:",
@@ -37553,8 +37587,8 @@ var sxShareCache = null;
                 "xtr0000 | pole-a@advocacy=50, pole-b@advocacy=-20, pole-a@receptivity=65 | short reason grounded in what the person said",
                 "xtr9999 | pole-a@advocacy=80 | short reason grounded in what the person said",
                 "xtr1111 | line@advocacy=-60, line@receptivity=5, appetite@advocacy=-60, appetite@receptivity=5 | short reason grounded in what the person said",
-                "xtr2222 | this-appeals@advocacy=38, this-appeals@receptivity=77, appetite@advocacy=42, appetite@receptivity=8 | confirmed on widget by hand",
-                "xtr3333 | give=75, receive=90, appetite@give=-19, appetite@receive=9 | confirmed on widget by hand",
+                "xtr2222 | this-appeals@advocacy=38, this-appeals@receptivity=77, appetite@advocacy=42, appetite@receptivity=8 | set by hand",
+                "xtr3333 | give=75, receive=90, appetite@give=-19, appetite@receive=9 | set by hand",
                 "<<<PREDICTED_RATINGS_END>>>",
                 "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
                 "- pole is an assignment key for that topic's shape. On a named-pole topic, use each pole key exactly as shown in the appendix and recorded voices: pole@advocacy=value is your prediction of this person's advocacy rating on that pole after the indaba, and pole@receptivity=value is your prediction of their receptivity rating on that pole. On a topic the appendix marks as a line topic, the named rows are spectrum positions and reasons, not assignment keys: write only line@advocacy=value and/or line@receptivity=value for the one spectrum position on each flank, never a named spectrum pole. Every value is an integer from -100 to 100. A line may carry advocacy values, receptivity values, or both — receptivity is the flank a prediction can most legitimately write after listening, so forecast it numerically wherever the discussion bears on openness, even when advocacy stays put. On an activity map whose poles are give and receive, write give=value and receive=value; do not add @advocacy or @receptivity there. On a single topic there is one pole only, labelled \"this appeals\" in the appendix: write this-appeals@advocacy=value and/or this-appeals@receptivity=value — leaning toward the pole means this appeals more — and never give/receive on a single topic; where the appendix names that one pole differently, use its exact key in the same form, pole@advocacy=value.\n- appetite is each flank's intensity, carried in the grammar itself, never in the reason text: appetite@advocacy=value beside the advocacy assignments and appetite@receptivity=value beside the receptivity assignments, each an integer from -100 to 100; on a give/receive topic write appetite@give=value and appetite@receive=value. Write an appetite only where the widget or the discussion actually set one — an omitted appetite is derived, an invented one is a false rating.",
@@ -37586,7 +37620,7 @@ var sxShareCache = null;
             "PROFILE: " + names[1],
             "xtr9999 | pole-a@advocacy=80 | short reason grounded in what " + names[1] + " said",
             "xtr1111 | line@advocacy=-60, line@receptivity=5, appetite@advocacy=-60, appetite@receptivity=5 | short reason grounded in what " + names[1] + " said",
-            "xtr2222 | this-appeals@advocacy=38, this-appeals@receptivity=77, appetite@advocacy=42, appetite@receptivity=8 | confirmed on widget by hand",
+            "xtr2222 | this-appeals@advocacy=38, this-appeals@receptivity=77, appetite@advocacy=42, appetite@receptivity=8 | set by hand",
             "<<<PREDICTED_RATINGS_END>>>",
             "- PROFILE: <name> starts that person's predictions. Use the exact names above (" + names.join(", ") + "). Every person gets their own PROFILE section. Lines before the first PROFILE line belong to no one — do not write any.",
             "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
@@ -38128,7 +38162,7 @@ var sxShareCache = null;
             }
             if (bad) { reject(bad); return; }
             // Reason-field appetites (receipts already in the
-            // wild, e.g. "confirmed on widget by hand; appetites
+            // wild, e.g. "set by hand; appetites
             // adv +42 rec +8"): parsed into the same appetites,
             // never silently lost. Grammar appetites are the
             // canonical home; a conflict rejects the line by
@@ -40091,7 +40125,7 @@ var sxShareCache = null;
             var lines = [
                 "INTERVIEW ME — A GUIDED TOUR OF " + (skinName ? "THE " + skinName.toUpperCase() + " MAP" : "THIS MAP"),
                 "",
-                "You are the interviewer. I want a guided tour of this map's questions — walk me through them, one at a time, and help me understand what each question is asking and what its poles mean. This is a tour, not a test: there is no score and no right answer. As we take up each topic you will surface its rating widget so I can confirm or adjust my position on it, and at the end you will return the collected ratings in the paste-back block below — nothing is recorded until I confirm them in the app.",
+                "You are the interviewer. I want a guided tour of this map's questions — walk me through them, one at a time, and help me understand what each question is asking and what its poles mean. This is a tour, not a test: there is no score and no right answer. As we take up each topic, name it exactly as the Hot List names it: I keep the Hot List open in a second tab and set or confirm my rating there (it saves itself as I move it; there is no Save button), and at the end you will return the collected ratings in the paste-back block below — nothing is recorded until I confirm them in the app.",
                 "",
                 "HOW THE TOUR WORKS",
                 "- Ask one question at a time, in the tour order below (Guided Ladder order, the order the Hot List displays them). For each question: ask the question, then list its poles by their labels, so I can see the shape of the answer before I give one.",
@@ -40103,14 +40137,14 @@ var sxShareCache = null;
                 "- Keep each step short: the question, its poles, and room for me to talk. Do not lecture, do not summarise my answers back at length, and do not move to the next question until I have answered, skipped, or asked to move on.",
                 "",
                 "COLLECTING RATINGS ON THE TOUR",
-                "For each topic we take up, surface its rating widget before we move to the next question, exactly as the LIVE RATING WIDGET instruction below directs: one widget per loaded profile person, seeded with that person's existing rating where recorded, else the position you infer from what they said, else 0. I confirm or adjust my own widget; a topic I skip or merely listen to gets no rating line and waits for me to rate it manually. At the end, return every collected rating in the paste-back block in the PREDICTED RATINGS instruction below, hand-confirmed values marked as confirmed on widget by hand, attributed per person. Nothing is recorded until I confirm it in the app.",
+                "For each topic we take up, follow the DUAL TAB instruction below: name the topic exactly as the Hot List names it, state any position you infer from what I said in plain text, and wait for me to set or confirm my rating in the Hot List tab before we move to the next question. A topic I skip or merely listen to gets no rating line and waits for me to rate it manually. At the end, return every collected rating in the paste-back block in the PREDICTED RATINGS instruction below, values I set by hand marked as set by hand in the Hot List, attributed per person. Nothing is recorded until I confirm it in the app.",
                 "",
                 "TOUR ORDER — " + order.length + " QUESTIONS, IN GUIDED LADDER ORDER (topic ids only; each question, its poles and its reasons are stated once in the FULL MAP appendix below — look them up there by topic id)"
             ];
             order.forEach(function (t, i) {
                 lines.push((i + 1) + ". [" + t.id + "]");
             });
-            lines.push("", "Begin with question 1. Ask it, list its poles, surface its rating widget, and wait for me.");
+            lines.push("", "Begin with question 1. Ask it, list its poles, name the topic exactly as the Hot List names it so I can find it in my Hot List tab, and wait for me.");
             var participants = (typeof window.SX.sxCartographyUserProfiles === "function")
                 ? window.SX.sxCartographyUserProfiles() : [];
             var instrOpts = participants.length > 1 ? { participants: participants } : null;
@@ -40135,7 +40169,7 @@ var sxShareCache = null;
         if (promptEl) promptEl.value = text;
         if (statusEl) {
             statusEl.textContent = text
-                ? "Copy this prompt into your AI chat. It walks the questions in Guided Ladder order, one at a time, surfacing each topic's rating widget for you to confirm — paste the reply back below and confirm the collected ratings on the Hot List."
+                ? "Copy this prompt into your AI chat. It walks the questions in Guided Ladder order, one at a time, naming each topic for you to rate in this Hot List tab — keep both tabs open; paste the reply back below and confirm the collected ratings On Deck."
                 : "The map is still loading — try again in a moment.";
         }
         if (dialog && typeof dialog.showModal === "function" && !dialog.open) {

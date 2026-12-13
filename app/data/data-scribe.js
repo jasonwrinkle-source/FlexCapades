@@ -3097,7 +3097,7 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION STORY GUIDE FOR
             // during the conversation and collect confirmed values
             // for the paste-back. Play guide and readable version
             // never carry it. Canonical wording in core (05b3).
-            if (typeof window !== "undefined" && window.SX && typeof window.SX.sxRatingWidgetInstructionText === "function") parts.push("", window.SX.sxRatingWidgetInstructionText());
+            if (typeof window !== "undefined" && window.SX && typeof window.SX.sxRatingWidgetInstructionText === "function") parts.push("", window.SX.sxRatingWidgetInstructionText("sentinel"));
             const detailsSection = setterDetailsSection();
             if (detailsSection) parts.push("", detailsSection);
             if (mod) {
@@ -3985,7 +3985,7 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
             // confirmed values at the end — the Steward room
             // included. Canonical wording in core (05b3).
             if (typeof window !== "undefined" && window.SX && typeof window.SX.sxRatingWidgetInstructionText === "function") {
-                lines.push(window.SX.sxRatingWidgetInstructionText(), "");
+                lines.push(window.SX.sxRatingWidgetInstructionText("sentinel"), "");
             }
             // ABOUT THIS MAP section (2026-12-07, reworked): frames
             // the whole room as a talk about the map itself. The

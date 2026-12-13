@@ -42,7 +42,7 @@ function fixtureSx() {
             totalTopics: 4
         }),
         sxFullMapAppendixText: () => "FULL MAP — EVERY TOPIC ON THIS MAP (stub appendix)",
-        sxPredictedRatingsInstruction: (ids, opts) => "PREDICTED RATINGS (stub) LIVE RATING WIDGET widgets/all.html " + ids.join(",") + (opts && opts.participants ? " PROFILE" : "")
+        sxPredictedRatingsInstruction: (ids, opts) => "PREDICTED RATINGS (stub) DUAL TAB Hot List On Deck " + ids.join(",") + (opts && opts.participants ? " PROFILE" : "")
     };
 }
 
@@ -77,14 +77,15 @@ test("prompt carries instructions, ordered questions, and the appendix", () => {
     assert.ok(prompt.indexOf("TOUR ORDER") < prompt.indexOf("FULL MAP"));
 });
 
-test("prompt collects ratings: widget surfacing + paste-back instruction", () => {
+test("prompt collects ratings: dual-tab Hot List + paste-back instruction", () => {
     const SX = loadInterviewMe(fixtureSx());
     const prompt = SX.sxInterviewMePromptText();
     assert.ok(prompt.includes("COLLECTING RATINGS ON THE TOUR"));
-    assert.ok(prompt.includes("surface its rating widget"));
-    assert.ok(prompt.includes("LIVE RATING WIDGET"));
-    assert.ok(prompt.includes("widgets/all.html"));
-    assert.ok(prompt.includes("confirmed on widget by hand"));
+    assert.ok(prompt.includes("Hot List open in a second tab"));
+    assert.ok(prompt.includes("DUAL TAB"));
+    assert.ok(!prompt.includes("widgets/all.html"), "library frame deprecated");
+    assert.ok(!prompt.includes("iframe"), "no frame surfacing");
+    assert.ok(prompt.includes("set by hand"));
     assert.ok(!prompt.includes("PURELY A TOUR"));
     assert.ok(prompt.indexOf("COLLECTING RATINGS") < prompt.indexOf("PREDICTED RATINGS"));
 });
