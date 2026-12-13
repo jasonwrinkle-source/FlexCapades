@@ -1,0 +1,1982 @@
+{
+  "skin": "theoricapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "d4461b79893387d65b779bacfac5233a5c5122224ceda2fecb8978669a8da140",
+    "topics": 74
+  },
+  "coverage": [
+    {
+      "id": "xth0001",
+      "decision": "add",
+      "note": "Compared with prior pass. 6 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "Foundations of Mathematics: schools",
+      "baselineBlocks": {
+        "platonism": 4,
+        "formalism": 4,
+        "intuitionism": 4,
+        "logicism": 4,
+        "structuralism": 4,
+        "quine-putnam-indispensability": 4
+      },
+      "candidates": 6
+    },
+    {
+      "id": "xth0002",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "Foundations: formal frameworks",
+      "baselineBlocks": {
+        "zfc-set-theory": 4,
+        "category-theory-topoi": 4,
+        "homotopy-type-theory-hott": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0003",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "Excluded middle",
+      "baselineBlocks": {
+        "classical-logic": 4,
+        "classical-constructively-careful": 4,
+        "constructive-logic": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0004",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "Mathematics: discovered or invented",
+      "baselineBlocks": {
+        "discovered": 4,
+        "invented-then-discovered": 3,
+        "invented": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0005",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "Mathematical universe: reality or mind",
+      "baselineBlocks": {
+        "radical-mathematical-realism": 4,
+        "structural-realism": 4,
+        "epistemic-anti-realism": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0006",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "Infinity",
+      "baselineBlocks": {
+        "actual-infinity": 4,
+        "working-actual-infinity": 4,
+        "potential-infinity": 4,
+        "finitism-and-ultrafinitism": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xth0032",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "Can mathematics be revised?",
+      "baselineBlocks": {
+        "revisable": 4,
+        "revisable-in-form": 3,
+        "not-revisable": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0033",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "How do we know mathematical truths?",
+      "baselineBlocks": {
+        "intuition": 4,
+        "proof": 4,
+        "pattern-recognition": 4,
+        "construction": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xth0034",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "One true mathematics or many?",
+      "baselineBlocks": {
+        "one-mathematics": 4,
+        "many-mathematics": 3,
+        "one-structure": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0035",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "Set-Theoretic Universe vs. Multiverse",
+      "baselineBlocks": {
+        "unique-true-universe-v": 4,
+        "pragmatic-working-pluralism": 4,
+        "full-set-theoretic-multiverse": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0036",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "Unreasonable Effectiveness & Indispensability",
+      "baselineBlocks": {
+        "quine-putnam-physical-indispensability": 4,
+        "cognitive-and-structural-filtering": 4,
+        "autonomous-platonic-harmony": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0037",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "Adopting New Axioms Beyond ZFC",
+      "baselineBlocks": {
+        "freeze-core-foundations-at-zfc": 4,
+        "intrinsic-conceptual-justification-only": 4,
+        "extrinsic-fruitfulness-justifies-large-cardinals": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0071",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "What Do Gödel's Incompleteness Theorems Mean?",
+      "baselineBlocks": {
+        "truth-outruns-proof": 4,
+        "technical-limit-work-goes-on": 4,
+        "truth-is-provability-with-witness": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0038",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Foundations & Ontology",
+      "topic": "Reverse Mathematics & Axiom Economy",
+      "baselineBlocks": {
+        "value-of-finding-exact-minimal-axioms": 3
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xth0007",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Method & Style",
+      "topic": "Method",
+      "baselineBlocks": {
+        "the-rising-sea": 4,
+        "the-hammer-chisel": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xth0008",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Method & Style",
+      "topic": "Abstraction style",
+      "baselineBlocks": {
+        "extreme-structural-abstraction": 4,
+        "exceptional-concrete-jewels": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xth0009",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Method & Style",
+      "topic": "Abstraction level",
+      "baselineBlocks": {
+        "high-abstraction": 4,
+        "problem-pitched": 4,
+        "low-abstraction": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0010",
+      "decision": "add",
+      "note": "Compared with prior pass. 5 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Method & Style",
+      "topic": "Erdős's \"The Book\": Proof Aesthetics",
+      "baselineBlocks": {
+        "brevity-and-economy": 4,
+        "shocking-twist-of-insight": 4,
+        "effortless-inevitability": 3,
+        "elementary-accessibility": 4,
+        "deep-structural-unity": 4
+      },
+      "candidates": 5
+    },
+    {
+      "id": "xth0011",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 1 earlier candidates retained.",
+      "category": "Method & Style",
+      "topic": "Thinking",
+      "baselineBlocks": {
+        "visual": 4,
+        "symbolic": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0012",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Method & Style",
+      "topic": "Intuition",
+      "baselineBlocks": {
+        "trust": 4,
+        "trust-but-verify": 4,
+        "distrust": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0043",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Method & Style",
+      "topic": "Examples vs. Axioms & Computation vs. Functoriality",
+      "baselineBlocks": {
+        "concrete-examples-or-general-axioms": 3,
+        "explicit-computation-or-functorial-abstraction": 3
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xth0044",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Method & Style",
+      "topic": "Purity of Methods",
+      "baselineBlocks": {
+        "elementary-self-contained-purity": 4,
+        "value-both-elementary-and-transcendental": 4,
+        "celebrate-cross-field-heavy-machinery": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0045",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Method & Style",
+      "topic": "Concrete Classification vs. Universal Properties",
+      "baselineBlocks": {
+        "explicit-canonical-models": 4,
+        "bridge-models-and-universal-maps": 4,
+        "pure-universal-property-definitions": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0046",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Method & Style",
+      "topic": "Experimental Mathematics & Symbolic Pattern-Hunting",
+      "baselineBlocks": {
+        "pure-deductive-thought-first": 4,
+        "computation-inspires-conjectures-only": 4,
+        "full-experimental-math-discovery-engine": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0072",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Method & Style",
+      "topic": "What Makes a Problem Worth Working On?",
+      "baselineBlocks": {
+        "crisp-and-elementary": 4,
+        "fertile-and-theory-forcing": 4,
+        "beautiful-and-serious": 4,
+        "physically-and-geometrically-grounded": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xth0013",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "The Quadrivium of Pure Mathematics",
+      "baselineBlocks": {
+        "algebra-symmetry": 4,
+        "geometry-topology": 4,
+        "analysis-continua": 4,
+        "number-theory-arithmetic": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xth0014",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "Combinatorics",
+      "baselineBlocks": {
+        "affinity-for-discrete-mathematics-combinatorics": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xth0015",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "Continuity",
+      "baselineBlocks": {
+        "discrete": 4,
+        "continuous": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xth0016",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "Purpose",
+      "baselineBlocks": {
+        "pure": 4,
+        "use-inspired-basic-research-pasteur-s-quadrant": 4,
+        "applied": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0054",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "Analytic vs. Algebraic Number Theory",
+      "baselineBlocks": {
+        "analytic-sieves-l-functions-and-estimates": 4,
+        "arithmetic-geometric-synthesis": 4,
+        "algebraic-galois-cohomology-and-motives": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0055",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "Archimedean Real/Complex vs. p-Adic & Non-Archimedean Worlds",
+      "baselineBlocks": {
+        "classical-archimedean-continuum": 4,
+        "adelic-local-global-balance": 4,
+        "p-adic-and-perfectoid-ultrametric-beauty": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0056",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "Classical Algebraic Varieties vs. Derived & ∞-Categorical Geometry",
+      "baselineBlocks": {
+        "concrete-classical-varieties-and-schemes": 4,
+        "pragmatic-derived-categories-when-needed": 4,
+        "full-higher-stacks-and-infinity-category-paradigm": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0057",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "Effective Diophantine Algorithms vs. Ineffective Finiteness Theorems",
+      "baselineBlocks": {
+        "explicit-computable-bounds-only": 4,
+        "finiteness-first-effectivize-later": 4,
+        "celebrate-pure-structural-finiteness": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0058",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "Group Theory Ethos: Finite Classification vs. Geometric Group Theory",
+      "baselineBlocks": {
+        "finite-simple-groups-and-representation-tables": 4,
+        "lie-and-algebraic-group-symmetry": 4,
+        "infinite-geometric-and-hyperbolic-groups": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0059",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "Homological Algebra & Cohomology as Universal Lens",
+      "baselineBlocks": {
+        "centrality-of-cohomological-and-homological-machinery": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xth0060",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "Soft Functional Analysis vs. Hard Harmonic & PDE Analysis",
+      "baselineBlocks": {
+        "soft-banach-hilbert-and-operator-algebras": 4,
+        "dual-soft-hard-synthesis": 4,
+        "hard-oscillatory-integrals-and-quantitative-pdes": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0061",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "Low-Dimensional Geometric Topology vs. High-Dimensional Surgery & Homotopy",
+      "baselineBlocks": {
+        "wild-3-and-4-manifold-geometry-thurston-donaldson": 4,
+        "cross-dimensional-gauge-and-floer-bridges": 4,
+        "high-dim-surgery-and-stable-homotopy": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0062",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "Metric/Riemannian Geometry vs. Symplectic & Complex Geometry",
+      "baselineBlocks": {
+        "riemannian-curvature-and-geometric-flows": 4,
+        "symplectic-flexibility-and-pseudoholomorphic-curves": 4,
+        "complex-kahler-and-calabi-yau-rigidity": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xth0063",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Branches & Territory",
+      "topic": "Classical Manifolds vs. Noncommutative & Synthetic Metric Spaces",
+      "baselineBlocks": {
+        "smooth-classical-manifolds-first": 4,
+        "singular-limits-and-alexandrov-rcd-spaces": 4,
+        "noncommutative-spectral-triples-connes": 4
+      },
+      "candidates": 3
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xth0001:platonism#CWDEEP1",
+      "topicId": "xth0001",
+      "blockKey": "platonism",
+      "text": "I feel answerable to a truth that could surprise every mathematician.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/philosophy-mathematics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0001:formalism#CWDEEP2",
+      "topicId": "xth0001",
+      "blockKey": "formalism",
+      "text": "I want disputes settled by public rules for moving between statements.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/philosophy-mathematics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0001:intuitionism#CWDEEP3",
+      "topicId": "xth0001",
+      "blockKey": "intuitionism",
+      "text": "I want existence to carry instructions for producing a witness.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathematics-constructive/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Constructive Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0001:logicism#CWDEEP4",
+      "topicId": "xth0001",
+      "blockKey": "logicism",
+      "text": "I am drawn to the possibility of explaining arithmetic through reasoning alone.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/philosophy-mathematics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0001:structuralism#CWDEEP5",
+      "topicId": "xth0001",
+      "blockKey": "structuralism",
+      "text": "I care what role a number plays across different realizations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/philosophy-mathematics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0001:quine-putnam-indispensability#CWDEEP6",
+      "topicId": "xth0001",
+      "blockKey": "quine-putnam-indispensability",
+      "text": "I take the commitments of successful physics seriously.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathphil-indis/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indispensability Arguments in the Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0002:zfc-set-theory#CWDEEP1",
+      "topicId": "xth0002",
+      "blockKey": "zfc-set-theory",
+      "text": "I want a common language for comparing the strength of rival assumptions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/independence-large-cardinals/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Independence and Large Cardinals. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0002:category-theory-topoi#CWDEEP2",
+      "topicId": "xth0002",
+      "blockKey": "category-theory-topoi",
+      "text": "I like foundations that put maps between objects first.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/category-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Category Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0002:homotopy-type-theory-hott#CWDEEP3",
+      "topicId": "xth0002",
+      "blockKey": "homotopy-type-theory-hott",
+      "text": "I want a framework where evidence for equality can itself be studied.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://lean-lang.org/learn/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Learn — Lean Lang. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0003:classical-logic#CWDEEP1",
+      "topicId": "xth0003",
+      "blockKey": "classical-logic",
+      "text": "I want to reason about an exhaustive pair of cases before knowing which holds.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathematics-constructive/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Constructive Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0003:classical-constructively-careful#CWDEEP2",
+      "topicId": "xth0003",
+      "blockKey": "classical-constructively-careful",
+      "text": "I want classical arguments available with their computational costs visible.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathematics-constructive/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Constructive Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0003:constructive-logic#CWDEEP3",
+      "topicId": "xth0003",
+      "blockKey": "constructive-logic",
+      "text": "I want a proof of a disjunction to tell me which branch I can use.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathematics-constructive/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Constructive Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0004:discovered#CWDEEP1",
+      "topicId": "xth0004",
+      "blockKey": "discovered",
+      "text": "I am struck when independent traditions reach the same unexpected identity.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/philosophy-mathematics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0004:invented-then-discovered#CWDEEP2",
+      "topicId": "xth0004",
+      "blockKey": "invented-then-discovered",
+      "text": "I choose my game and then find myself constrained by it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/philosophy-mathematics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0004:invented#CWDEEP3",
+      "topicId": "xth0004",
+      "blockKey": "invented",
+      "text": "I see the questions a culture values reflected in its mathematics.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/philosophy-mathematics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0005:radical-mathematical-realism#CWDEEP1",
+      "topicId": "xth0005",
+      "blockKey": "radical-mathematical-realism",
+      "text": "I hesitate to add another substance behind a complete mathematical description.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathphil-indis/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indispensability Arguments in the Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0005:structural-realism#CWDEEP2",
+      "topicId": "xth0005",
+      "blockKey": "structural-realism",
+      "text": "I trust shared structure more than any particular representation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathphil-indis/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indispensability Arguments in the Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0005:epistemic-anti-realism#CWDEEP3",
+      "topicId": "xth0005",
+      "blockKey": "epistemic-anti-realism",
+      "text": "I wonder how much of the order we see comes from our tools for organizing experience.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/philosophy-mathematics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0006:actual-infinity#CWDEEP1",
+      "topicId": "xth0006",
+      "blockKey": "actual-infinity",
+      "text": "I want the whole collection available as an object of further reasoning.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/independence-large-cardinals/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Independence and Large Cardinals. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0006:working-actual-infinity#CWDEEP2",
+      "topicId": "xth0006",
+      "blockKey": "working-actual-infinity",
+      "text": "I am happy to use completed sets while suspending metaphysical judgment.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/philosophy-mathematics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0006:potential-infinity#CWDEEP3",
+      "topicId": "xth0006",
+      "blockKey": "potential-infinity",
+      "text": "I understand being able to continue more readily than I understand completion.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathematics-constructive/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Constructive Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0006:finitism-and-ultrafinitism#CWDEEP4",
+      "topicId": "xth0006",
+      "blockKey": "finitism-and-ultrafinitism",
+      "text": "I worry even a finite instruction can demand more resources than could ever exist.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2022/entries/computational-complexity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Computational Complexity Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0032:revisable#CWDEEP1",
+      "topicId": "xth0032",
+      "blockKey": "revisable",
+      "text": "I think a counterexample can teach us to revise the concept itself.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2024/entries/mathematics-nondeductive/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Non-Deductive Methods in Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0032:revisable-in-form#CWDEEP2",
+      "topicId": "xth0032",
+      "blockKey": "revisable-in-form",
+      "text": "I can reconsider axioms while preserving what followed from the old ones.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/independence-large-cardinals/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Independence and Large Cardinals. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0032:not-revisable#CWDEEP3",
+      "topicId": "xth0032",
+      "blockKey": "not-revisable",
+      "text": "I value the permanence of a valid implication once its terms are fixed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/mathematics-explanation/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mathematical Explanation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0033:intuition#CWDEEP1",
+      "topicId": "xth0033",
+      "blockKey": "intuition",
+      "text": "I often recognize a necessary relationship before I can articulate it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0033:proof#CWDEEP2",
+      "topicId": "xth0033",
+      "blockKey": "proof",
+      "text": "I want conviction transferable to someone who lacks my intuition.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/mathematics-explanation/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mathematical Explanation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0033:pattern-recognition#CWDEEP3",
+      "topicId": "xth0033",
+      "blockKey": "pattern-recognition",
+      "text": "I trust a pattern more when it recurs in unrelated representations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2024/entries/mathematics-nondeductive/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Non-Deductive Methods in Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0033:construction#CWDEEP4",
+      "topicId": "xth0033",
+      "blockKey": "construction",
+      "text": "I feel I understand an object once I can build it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathematics-constructive/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Constructive Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0034:one-mathematics#CWDEEP1",
+      "topicId": "xth0034",
+      "blockKey": "one-mathematics",
+      "text": "I am impressed by how often separate subjects turn out to share a theorem.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/philosophy-mathematics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0034:many-mathematics#CWDEEP2",
+      "topicId": "xth0034",
+      "blockKey": "many-mathematics",
+      "text": "I value being able to ask what changes under incompatible assumptions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/independence-large-cardinals/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Independence and Large Cardinals. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0034:one-structure#CWDEEP3",
+      "topicId": "xth0034",
+      "blockKey": "one-structure",
+      "text": "I see different languages as revealing aspects of the same relationships.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/category-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Category Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0035:unique-true-universe-v#CWDEEP1",
+      "topicId": "xth0035",
+      "blockKey": "unique-true-universe-v",
+      "text": "I think independence can reflect the weakness of our present axioms.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/independence-large-cardinals/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Independence and Large Cardinals. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0035:pragmatic-working-pluralism#CWDEEP2",
+      "topicId": "xth0035",
+      "blockKey": "pragmatic-working-pluralism",
+      "text": "I want freedom to move between models to isolate an assumption.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/independence-large-cardinals/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Independence and Large Cardinals. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0035:full-set-theoretic-multiverse#CWDEEP3",
+      "topicId": "xth0035",
+      "blockKey": "full-set-theoretic-multiverse",
+      "text": "I find the relationships between universes worth studying in their own right.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/independence-large-cardinals/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Independence and Large Cardinals. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0036:quine-putnam-physical-indispensability#CWDEEP1",
+      "topicId": "xth0036",
+      "blockKey": "quine-putnam-physical-indispensability",
+      "text": "I hesitate to accept our best theories while rejecting entities essential to them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathphil-indis/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indispensability Arguments in the Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0036:cognitive-and-structural-filtering#CWDEEP2",
+      "topicId": "xth0036",
+      "blockKey": "cognitive-and-structural-filtering",
+      "text": "I suspect we remember spectacular applications and forget the unused mathematics.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathphil-indis/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indispensability Arguments in the Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0036:autonomous-platonic-harmony#CWDEEP3",
+      "topicId": "xth0036",
+      "blockKey": "autonomous-platonic-harmony",
+      "text": "I think mathematical truths would persist in a universe without physicists.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/philosophy-mathematics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0037:freeze-core-foundations-at-zfc#CWDEEP1",
+      "topicId": "xth0037",
+      "blockKey": "freeze-core-foundations-at-zfc",
+      "text": "I want old and new results comparable against a stable baseline.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/independence-large-cardinals/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Independence and Large Cardinals. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0037:intrinsic-conceptual-justification-only#CWDEEP2",
+      "topicId": "xth0037",
+      "blockKey": "intrinsic-conceptual-justification-only",
+      "text": "I need a new axiom to clarify what a set is supposed to be.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/independence-large-cardinals/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Independence and Large Cardinals. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0037:extrinsic-fruitfulness-justifies-large-cardinals#CWDEEP3",
+      "topicId": "xth0037",
+      "blockKey": "extrinsic-fruitfulness-justifies-large-cardinals",
+      "text": "I judge an axiom by the number of independent puzzles it resolves coherently.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/independence-large-cardinals/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Independence and Large Cardinals. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0071:truth-outruns-proof#CWDEEP1",
+      "topicId": "xth0071",
+      "blockKey": "truth-outruns-proof",
+      "text": "I take the gap between truth and derivability as philosophically significant.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/goedel-incompleteness/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Gödel’s Incompleteness Theorems. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0071:technical-limit-work-goes-on#CWDEEP2",
+      "topicId": "xth0071",
+      "blockKey": "technical-limit-work-goes-on",
+      "text": "I dislike claims about human minds drawn from results about specified formal systems.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/goedel-incompleteness/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Gödel’s Incompleteness Theorems. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0071:truth-is-provability-with-witness#CWDEEP3",
+      "topicId": "xth0071",
+      "blockKey": "truth-is-provability-with-witness",
+      "text": "I want a speaker claiming truth to say what would justify asserting it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/goedel-incompleteness/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Gödel’s Incompleteness Theorems. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0038:value-of-finding-exact-minimal-axioms#CWDEEP1",
+      "topicId": "xth0038",
+      "blockKey": "value-of-finding-exact-minimal-axioms",
+      "text": "I like discovering that two unrelated theorems cost exactly the same assumption.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://sgslogic.net/t20/foundations/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Simpson: Foundations. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0038:value-of-finding-exact-minimal-axioms#CWDEEP2",
+      "topicId": "xth0038",
+      "blockKey": "value-of-finding-exact-minimal-axioms",
+      "text": "I want to know which familiar conclusions remain available to someone who rejects an axiom.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://sgslogic.net/t20/foundations/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Simpson: Foundations. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0007:the-rising-sea#CWDEEP1",
+      "topicId": "xth0007",
+      "blockKey": "the-rising-sea",
+      "text": "I enjoy changing the setting until the original obstacle dissolves.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0007:the-hammer-chisel#CWDEEP2",
+      "topicId": "xth0007",
+      "blockKey": "the-hammer-chisel",
+      "text": "I like finding the one estimate that breaks a stubborn problem open.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0008:extreme-structural-abstraction#CWDEEP1",
+      "topicId": "xth0008",
+      "blockKey": "extreme-structural-abstraction",
+      "text": "I love a definition that makes several proofs instances of one argument.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/category-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Category Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0008:exceptional-concrete-jewels#CWDEEP2",
+      "topicId": "xth0008",
+      "blockKey": "exceptional-concrete-jewels",
+      "text": "I love examples whose exceptional behavior would disappear under generalization.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0009:high-abstraction#CWDEEP1",
+      "topicId": "xth0009",
+      "blockKey": "high-abstraction",
+      "text": "I want to see which features are independent of representation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/category-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Category Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0009:problem-pitched#CWDEEP2",
+      "topicId": "xth0009",
+      "blockKey": "problem-pitched",
+      "text": "I stop abstracting when the next layer stops simplifying the question.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0009:low-abstraction#CWDEEP3",
+      "topicId": "xth0009",
+      "blockKey": "low-abstraction",
+      "text": "I want a case small enough to calculate by hand when I get lost.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0010:brevity-and-economy#CWDEEP1",
+      "topicId": "xth0010",
+      "blockKey": "brevity-and-economy",
+      "text": "I admire a proof short enough to carry in memory.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/mathematics-explanation/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mathematical Explanation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0010:shocking-twist-of-insight#CWDEEP2",
+      "topicId": "xth0010",
+      "blockKey": "shocking-twist-of-insight",
+      "text": "I love the instant an apparently irrelevant object becomes indispensable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0010:effortless-inevitability#CWDEEP3",
+      "topicId": "xth0010",
+      "blockKey": "effortless-inevitability",
+      "text": "I like reaching the last line already knowing what it must say.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/mathematics-explanation/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mathematical Explanation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0010:elementary-accessibility#CWDEEP4",
+      "topicId": "xth0010",
+      "blockKey": "elementary-accessibility",
+      "text": "I value a proof I can share with a curious beginner.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://e.math.cornell.edu/sites/activelearn/active-learning-resources/InstructPracGuide_web.pdf#page=57"
+      ],
+      "sources": [],
+      "note": "Editorial inference from MAA Instructional Practices Guide. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0010:deep-structural-unity#CWDEEP5",
+      "topicId": "xth0010",
+      "blockKey": "deep-structural-unity",
+      "text": "I admire explanations that reveal a family of hidden relatives.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/category-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Category Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0011:symbolic#CW-THEORI-CS-1",
+      "topicId": "xth0011",
+      "blockKey": "symbolic",
+      "text": "I favor structured symbolic notation for shared work that people need to read through assistive technology. A formula in accessible markup can expose its structure directly instead of leaving the reader with an image.",
+      "status": "documented",
+      "note": "Section 508 guidance explains the accessibility benefit of structured math markup. This is a participation reason beyond symbolic scalability and translation.",
+      "sources": [
+        "https://www.section508.gov/create/accessible-equations-formulas/"
+      ]
+    },
+    {
+      "id": "R:xth0011:visual#CWDEEP1",
+      "topicId": "xth0011",
+      "blockKey": "visual",
+      "text": "I use a moving picture to notice what stays fixed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://e.math.cornell.edu/sites/activelearn/active-learning-resources/InstructPracGuide_web.pdf#page=57"
+      ],
+      "sources": [],
+      "note": "Editorial inference from MAA Instructional Practices Guide. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0011:symbolic#CWDEEP2",
+      "topicId": "xth0011",
+      "blockKey": "symbolic",
+      "text": "I like expressions that keep track of dependencies a picture blurs.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0012:trust#CWDEEP1",
+      "topicId": "xth0012",
+      "blockKey": "trust",
+      "text": "I trust mathematical taste built from years of guessing wrong.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0012:trust-but-verify#CWDEEP2",
+      "topicId": "xth0012",
+      "blockKey": "trust-but-verify",
+      "text": "I use a hunch to choose the next lemma and then try to break it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0012:distrust#CWDEEP3",
+      "topicId": "xth0012",
+      "blockKey": "distrust",
+      "text": "I remember how convincingly a long finite pattern can lie.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2024/entries/mathematics-nondeductive/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Non-Deductive Methods in Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0043:concrete-examples-or-general-axioms#CWDEEP1",
+      "topicId": "xth0043",
+      "blockKey": "concrete-examples-or-general-axioms",
+      "text": "I want a troublesome example on my desk before choosing axioms.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0043:explicit-computation-or-functorial-abstraction#CWDEEP2",
+      "topicId": "xth0043",
+      "blockKey": "explicit-computation-or-functorial-abstraction",
+      "text": "I favor a map that behaves consistently when I change coordinates.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/category-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Category Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0044:elementary-self-contained-purity#CWDEEP1",
+      "topicId": "xth0044",
+      "blockKey": "elementary-self-contained-purity",
+      "text": "I want to know what a subject can establish using its own resources.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/mathematics-explanation/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mathematical Explanation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0044:value-both-elementary-and-transcendental#CWDEEP2",
+      "topicId": "xth0044",
+      "blockKey": "value-both-elementary-and-transcendental",
+      "text": "I like comparing a short imported argument with a longer internal explanation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/mathematics-explanation/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mathematical Explanation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0044:celebrate-cross-field-heavy-machinery#CWDEEP3",
+      "topicId": "xth0044",
+      "blockKey": "celebrate-cross-field-heavy-machinery",
+      "text": "I enjoy watching a technique find a second home.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://math.mit.edu/research/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0045:explicit-canonical-models#CWDEEP1",
+      "topicId": "xth0045",
+      "blockKey": "explicit-canonical-models",
+      "text": "I want a representative I can actually hand to another researcher.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0045:bridge-models-and-universal-maps#CWDEEP2",
+      "topicId": "xth0045",
+      "blockKey": "bridge-models-and-universal-maps",
+      "text": "I want a general characterization accompanied by one explicit model.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/category-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Category Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0045:pure-universal-property-definitions#CWDEEP3",
+      "topicId": "xth0045",
+      "blockKey": "pure-universal-property-definitions",
+      "text": "I want uniqueness to follow from the job an object performs.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/category-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Category Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0046:pure-deductive-thought-first#CWDEEP1",
+      "topicId": "xth0046",
+      "blockKey": "pure-deductive-thought-first",
+      "text": "I enjoy deriving a pattern without seeing the answer first.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2024/entries/mathematics-nondeductive/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Non-Deductive Methods in Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0046:computation-inspires-conjectures-only#CWDEEP2",
+      "topicId": "xth0046",
+      "blockKey": "computation-inspires-conjectures-only",
+      "text": "I like using computed cases to guess the missing hypothesis.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2024/entries/mathematics-nondeductive/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Non-Deductive Methods in Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0046:full-experimental-math-discovery-engine#CWDEEP3",
+      "topicId": "xth0046",
+      "blockKey": "full-experimental-math-discovery-engine",
+      "text": "I want unexpected numerical regularities to set the research agenda.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2024/entries/mathematics-nondeductive/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Non-Deductive Methods in Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0072:crisp-and-elementary#CWDEEP1",
+      "topicId": "xth0072",
+      "blockKey": "crisp-and-elementary",
+      "text": "I want a problem I can explain in a minute and revisit for years.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0072:fertile-and-theory-forcing#CWDEEP2",
+      "topicId": "xth0072",
+      "blockKey": "fertile-and-theory-forcing",
+      "text": "I care what machinery a failed attempt leaves behind.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/book/52922/chapter-abstract/421957808"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strategies in problem solving | Solving Mathematical Problems: A Personal Perspective | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0072:beautiful-and-serious#CWDEEP3",
+      "topicId": "xth0072",
+      "blockKey": "beautiful-and-serious",
+      "text": "I enjoy a self-contained puzzle that needs no sales pitch.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/mathematicians-apology/10/1ECD7C400B32DDEC3ADFBBE39C89D4D1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 10 - A Mathematician's Apology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0072:physically-and-geometrically-grounded#CWDEEP4",
+      "topicId": "xth0072",
+      "blockKey": "physically-and-geometrically-grounded",
+      "text": "I like having a phenomenon outside mathematics tell me when a question matters.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathphil-indis/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indispensability Arguments in the Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0013:algebra-symmetry#CWDEEP1",
+      "topicId": "xth0013",
+      "blockKey": "algebra-symmetry",
+      "text": "I enjoy discovering which transformations preserve an operation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://math.mit.edu/research/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0013:geometry-topology#CWDEEP2",
+      "topicId": "xth0013",
+      "blockKey": "geometry-topology",
+      "text": "I like recognizing the same object after its appearance changes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/3042-402X/3/3/16"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Remarks on Symplectic Geometry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0013:analysis-continua#CWDEEP3",
+      "topicId": "xth0013",
+      "blockKey": "analysis-continua",
+      "text": "I am drawn to how local control becomes a global estimate.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://preview-www.nature.com/nature-index/topics/l4/harmonic-analysis-of-differential-equations"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Harmonic Analysis of Differential Equations | Lie Groups, Harmonic and Fourier Analysis | Pure Mathematics | Physical science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0013:number-theory-arithmetic#CWDEEP4",
+      "topicId": "xth0013",
+      "blockKey": "number-theory-arithmetic",
+      "text": "I love how a question about whole numbers can require several languages.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://msp.org/ent/2025/4-1/ent-v4-n1-p03-s.pdf#page=6"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ESSENTIAL\nNUMBER THEORY\nAn introduction to p-adic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0014:affinity-for-discrete-mathematics-combinatorics#CWDEEP1",
+      "topicId": "xth0014",
+      "blockKey": "affinity-for-discrete-mathematics-combinatorics",
+      "text": "I enjoy turning a counting argument into an existence proof.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.symmetricfunctions.com/paper/2512.15077v1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Probabilistic combinatorics at exponentially small scales - arXiv Combinatorics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0014:affinity-for-discrete-mathematics-combinatorics#CWDEEP2",
+      "topicId": "xth0014",
+      "blockKey": "affinity-for-discrete-mathematics-combinatorics",
+      "text": "I like the sharp moment when adding one more edge forces a pattern.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/basic-graph-theory/extremal-graph-theory/77F1BFD399B651FBD519B45A3DB03C78"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Extremal Graph Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0015:discrete#CWDEEP1",
+      "topicId": "xth0015",
+      "blockKey": "discrete",
+      "text": "I love a finite obstruction I can point to.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/basic-graph-theory/extremal-graph-theory/77F1BFD399B651FBD519B45A3DB03C78"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Extremal Graph Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0015:continuous#CWDEEP2",
+      "topicId": "xth0015",
+      "blockKey": "continuous",
+      "text": "I like deforming a difficult object toward one I already understand.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://preview-www.nature.com/nature-index/topics/l4/harmonic-analysis-of-differential-equations"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Harmonic Analysis of Differential Equations | Lie Groups, Harmonic and Fourier Analysis | Pure Mathematics | Physical science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0016:pure#CWDEEP1",
+      "topicId": "xth0016",
+      "blockKey": "pure",
+      "text": "I want freedom to work on questions whose usefulness nobody can forecast.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/mathematicians-apology/10/1ECD7C400B32DDEC3ADFBBE39C89D4D1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 10 - A Mathematician's Apology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0016:use-inspired-basic-research-pasteur-s-quadrant#CWDEEP2",
+      "topicId": "xth0016",
+      "blockKey": "use-inspired-basic-research-pasteur-s-quadrant",
+      "text": "I enjoy extracting a durable conjecture from a temporary practical need.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathphil-indis/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indispensability Arguments in the Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0016:applied#CWDEEP3",
+      "topicId": "xth0016",
+      "blockKey": "applied",
+      "text": "I want an answer that changes what somebody can calculate.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mathphil-indis/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indispensability Arguments in the Philosophy of Mathematics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0054:analytic-sieves-l-functions-and-estimates#CWDEEP1",
+      "topicId": "xth0054",
+      "blockKey": "analytic-sieves-l-functions-and-estimates",
+      "text": "I care how often an arithmetic pattern occurs across a large range.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://msp.org/ent/2025/4-1/ent-v4-n1-p03-s.pdf#page=6"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ESSENTIAL\nNUMBER THEORY\nAn introduction to p-adic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0054:arithmetic-geometric-synthesis#CWDEEP2",
+      "topicId": "xth0054",
+      "blockKey": "arithmetic-geometric-synthesis",
+      "text": "I like translating integer solutions into geometric points.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://msp.org/ent/2025/4-1/ent-v4-n1-p03-s.pdf#page=6"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ESSENTIAL\nNUMBER THEORY\nAn introduction to p-adic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0054:algebraic-galois-cohomology-and-motives#CWDEEP3",
+      "topicId": "xth0054",
+      "blockKey": "algebraic-galois-cohomology-and-motives",
+      "text": "I enjoy seeing hidden symmetry explain an obstruction to solving an equation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://msp.org/ent/2025/4-1/ent-v4-n1-p03-s.pdf#page=6"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ESSENTIAL\nNUMBER THEORY\nAn introduction to p-adic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0055:classical-archimedean-continuum#CWDEEP1",
+      "topicId": "xth0055",
+      "blockKey": "classical-archimedean-continuum",
+      "text": "I like estimates I can visualize as ordinary distances.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://preview-www.nature.com/nature-index/topics/l4/harmonic-analysis-of-differential-equations"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Harmonic Analysis of Differential Equations | Lie Groups, Harmonic and Fourier Analysis | Pure Mathematics | Physical science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0055:adelic-local-global-balance#CWDEEP2",
+      "topicId": "xth0055",
+      "blockKey": "adelic-local-global-balance",
+      "text": "I want to know whether compatible local answers assemble globally.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://msp.org/ent/2025/4-1/ent-v4-n1-p03-s.pdf#page=6"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ESSENTIAL\nNUMBER THEORY\nAn introduction to p-adic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0055:p-adic-and-perfectoid-ultrametric-beauty#CWDEEP3",
+      "topicId": "xth0055",
+      "blockKey": "p-adic-and-perfectoid-ultrametric-beauty",
+      "text": "I love a geometry where divisibility determines proximity.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://msp.org/ent/2025/4-1/ent-v4-n1-p03-s.pdf#page=6"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ESSENTIAL\nNUMBER THEORY\nAn introduction to p-adic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0056:concrete-classical-varieties-and-schemes#CWDEEP1",
+      "topicId": "xth0056",
+      "blockKey": "concrete-classical-varieties-and-schemes",
+      "text": "I want a curve I can draw before introducing the machinery.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://ems.press/content/serial-article-files/36984#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from EMS Surv. Math. Sci. 1 (2014), 153–240. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0056:pragmatic-derived-categories-when-needed#CWDEEP2",
+      "topicId": "xth0056",
+      "blockKey": "pragmatic-derived-categories-when-needed",
+      "text": "I use extra structure when an intersection loses information.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://ems.press/content/serial-article-files/36984#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from EMS Surv. Math. Sci. 1 (2014), 153–240. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0056:full-higher-stacks-and-infinity-category-paradigm#CWDEEP3",
+      "topicId": "xth0056",
+      "blockKey": "full-higher-stacks-and-infinity-category-paradigm",
+      "text": "I want equivalences between descriptions remembered at every level.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://ems.press/content/serial-article-files/36984#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from EMS Surv. Math. Sci. 1 (2014), 153–240. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0057:explicit-computable-bounds-only#CWDEEP1",
+      "topicId": "xth0057",
+      "blockKey": "explicit-computable-bounds-only",
+      "text": "I want an actual list I can compare with a conjecture.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://citeseerx.ist.psu.edu/document?doi=a9390bab78411501dce37eb37f4fd51f982d5b64&repid=rep1&type=pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from EFFECTIVE RESULTS FOR DIOPHANTINE EQUATIONS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0057:finiteness-first-effectivize-later#CWDEEP2",
+      "topicId": "xth0057",
+      "blockKey": "finiteness-first-effectivize-later",
+      "text": "I am willing to settle finiteness now and leave the bound to another generation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://citeseerx.ist.psu.edu/document?doi=a9390bab78411501dce37eb37f4fd51f982d5b64&repid=rep1&type=pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from EFFECTIVE RESULTS FOR DIOPHANTINE EQUATIONS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0057:celebrate-pure-structural-finiteness#CWDEEP3",
+      "topicId": "xth0057",
+      "blockKey": "celebrate-pure-structural-finiteness",
+      "text": "I value a structural explanation even when it yields no usable search limit.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://citeseerx.ist.psu.edu/document?doi=a9390bab78411501dce37eb37f4fd51f982d5b64&repid=rep1&type=pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from EFFECTIVE RESULTS FOR DIOPHANTINE EQUATIONS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0058:finite-simple-groups-and-representation-tables#CWDEEP1",
+      "topicId": "xth0058",
+      "blockKey": "finite-simple-groups-and-representation-tables",
+      "text": "I enjoy an inventory whose exceptional cases can be named.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://insa.nic.in/writereaddata/UpLoadedFiles/IJPAM/Vol50_2019_3_ART10.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from *Indian J. Pure Appl. Math.*, **50**(3): 767-777, September 2019. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0058:lie-and-algebraic-group-symmetry#CWDEEP2",
+      "topicId": "xth0058",
+      "blockKey": "lie-and-algebraic-group-symmetry",
+      "text": "I like seeing continuous symmetries organized by discrete data.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://math.mit.edu/research/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0058:infinite-geometric-and-hyperbolic-groups#CWDEEP3",
+      "topicId": "xth0058",
+      "blockKey": "infinite-geometric-and-hyperbolic-groups",
+      "text": "I want to understand a group by walking through a space it acts on.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://insa.nic.in/writereaddata/UpLoadedFiles/IJPAM/Vol50_2019_3_ART10.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from *Indian J. Pure Appl. Math.*, **50**(3): 767-777, September 2019. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0059:centrality-of-cohomological-and-homological-machinery#CWDEEP1",
+      "topicId": "xth0059",
+      "blockKey": "centrality-of-cohomological-and-homological-machinery",
+      "text": "I like measuring precisely where a promising construction fails.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/category-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Category Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0059:centrality-of-cohomological-and-homological-machinery#CWDEEP2",
+      "topicId": "xth0059",
+      "blockKey": "centrality-of-cohomological-and-homological-machinery",
+      "text": "I enjoy recognizing the same obstruction in algebra and geometry.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/category-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Category Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0060:soft-banach-hilbert-and-operator-algebras#CWDEEP1",
+      "topicId": "xth0060",
+      "blockKey": "soft-banach-hilbert-and-operator-algebras",
+      "text": "I value an existence argument robust under changes to the equation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://preview-www.nature.com/nature-index/topics/l4/harmonic-analysis-of-differential-equations"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Harmonic Analysis of Differential Equations | Lie Groups, Harmonic and Fourier Analysis | Pure Mathematics | Physical science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0060:dual-soft-hard-synthesis#CWDEEP2",
+      "topicId": "xth0060",
+      "blockKey": "dual-soft-hard-synthesis",
+      "text": "I want an abstract existence result followed by a bound I can use.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://preview-www.nature.com/nature-index/topics/l4/harmonic-analysis-of-differential-equations"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Harmonic Analysis of Differential Equations | Lie Groups, Harmonic and Fourier Analysis | Pure Mathematics | Physical science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0060:hard-oscillatory-integrals-and-quantitative-pdes#CWDEEP3",
+      "topicId": "xth0060",
+      "blockKey": "hard-oscillatory-integrals-and-quantitative-pdes",
+      "text": "I enjoy squeezing cancellation from terms that look enormous separately.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://preview-www.nature.com/nature-index/topics/l4/harmonic-analysis-of-differential-equations"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Harmonic Analysis of Differential Equations | Lie Groups, Harmonic and Fourier Analysis | Pure Mathematics | Physical science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0061:wild-3-and-4-manifold-geometry-thurston-donaldson#CWDEEP1",
+      "topicId": "xth0061",
+      "blockKey": "wild-3-and-4-manifold-geometry-thurston-donaldson",
+      "text": "I like dimensions where a knot can derail an obvious simplification.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/3042-402X/3/3/16"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Remarks on Symplectic Geometry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0061:cross-dimensional-gauge-and-floer-bridges#CWDEEP2",
+      "topicId": "xth0061",
+      "blockKey": "cross-dimensional-gauge-and-floer-bridges",
+      "text": "I want to know exactly when an argument starts working as dimension rises.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://math.mit.edu/research/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0061:high-dim-surgery-and-stable-homotopy#CWDEEP3",
+      "topicId": "xth0061",
+      "blockKey": "high-dim-surgery-and-stable-homotopy",
+      "text": "I love replacing a geometric classification with algebraic information.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://math.mit.edu/research/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0062:riemannian-curvature-and-geometric-flows#CWDEEP1",
+      "topicId": "xth0062",
+      "blockKey": "riemannian-curvature-and-geometric-flows",
+      "text": "I like seeing a local curvature restriction control the shape of a whole space.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/3042-402X/3/3/16"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Remarks on Symplectic Geometry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0062:symplectic-flexibility-and-pseudoholomorphic-curves#CWDEEP2",
+      "topicId": "xth0062",
+      "blockKey": "symplectic-flexibility-and-pseudoholomorphic-curves",
+      "text": "I am drawn to constraints that survive without a preferred distance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/3042-402X/3/3/16"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Remarks on Symplectic Geometry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0062:complex-kahler-and-calabi-yau-rigidity#CWDEEP3",
+      "topicId": "xth0062",
+      "blockKey": "complex-kahler-and-calabi-yau-rigidity",
+      "text": "I love the rigidity that a complex structure can impose.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/3042-402X/3/3/16"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Remarks on Symplectic Geometry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0063:smooth-classical-manifolds-first#CWDEEP1",
+      "topicId": "xth0063",
+      "blockKey": "smooth-classical-manifolds-first",
+      "text": "I want local coordinates where familiar calculus still works.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/3042-402X/3/3/16"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Remarks on Symplectic Geometry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0063:singular-limits-and-alexandrov-rcd-spaces#CWDEEP2",
+      "topicId": "xth0063",
+      "blockKey": "singular-limits-and-alexandrov-rcd-spaces",
+      "text": "I want a language that survives when a sequence of smooth spaces develops a corner.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/3042-402X/3/3/16"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Remarks on Symplectic Geometry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xth0063:noncommutative-spectral-triples-connes#CWDEEP3",
+      "topicId": "xth0063",
+      "blockKey": "noncommutative-spectral-triples-connes",
+      "text": "I like recognizing geometry through operations even when ordinary points are unavailable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/category-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Category Theory. Context only. No claim of prevalence or direct testimony."
+    }
+  ],
+  "reviewedTopicCount": 39,
+  "remainingTopicIds": [
+    "xth0064",
+    "xth0065",
+    "xth0066",
+    "xth0067",
+    "xth0068",
+    "xth0069",
+    "xth0070",
+    "xth0017",
+    "xth0018",
+    "xth0019",
+    "xth0020",
+    "xth0021",
+    "xth0039",
+    "xth0040",
+    "xth0041",
+    "xth0042",
+    "xth0074",
+    "xth0022",
+    "xth0023",
+    "xth0024",
+    "xth0025",
+    "xth0026",
+    "xth0047",
+    "xth0048",
+    "xth0049",
+    "xth0027",
+    "xth0073",
+    "xth0028",
+    "xth0029",
+    "xth0030",
+    "xth0031",
+    "xth0050",
+    "xth0051",
+    "xth0052",
+    "xth0053"
+  ]
+}
