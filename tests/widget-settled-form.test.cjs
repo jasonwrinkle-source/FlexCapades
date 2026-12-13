@@ -19,7 +19,8 @@ test("receipt carries appetite in the authoritative grammar, every shape", () =>
     assert.ok(js.includes('"line@" + flank + "=" + lean'), "line leaning assignment");
     assert.ok(js.includes('"appetite@" + flank + "=" + app'), "appetite@advocacy/receptivity assignment");
     assert.ok(js.includes('"appetite@" + role + "=" + app'), "appetite@give/receive assignment");
-    assert.ok(js.includes('poles[0].key + "@" + flank + "=" + lean'), "single pole (self) flank assignment");
+    assert.ok(js.includes('"this-appeals@" + flank + "=" + lean'), "single pole human receipt key this-appeals");
+    assert.ok(!js.includes("self@"), "no self@ emitted or taught in widget");
     assert.ok(!js.includes("line-appetite@"), "no superseded line-appetite grammar");
 });
 

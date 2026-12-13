@@ -13,7 +13,7 @@
 
    Receipt grammar matches the paste-back (authoritative grammar,
    2026-12-12): line topics write line@advocacy/line@receptivity,
-   single topics write self@advocacy/self@receptivity (the one self
+   single topics write this-appeals@advocacy/this-appeals@receptivity
    pole, labelled "this appeals"; a named sole pole keeps its key),
    give/receive topics write give=/receive=, named-pole topics
    write pole@advocacy/pole@receptivity per pole — and every form
@@ -306,9 +306,10 @@ function render(container, topic, topicId, state) {
   var shape = shapeOf(topic);
   var isCross = shape === "cross" || shape === "single";
   /* A single topic has no poles of its own; it is one appeal, not
-     an invented give/receive pair. Its one pole is self, labelled
-     "this appeals", and its receipt writes self@advocacy /
-     self@receptivity. */
+     an invented give/receive pair. Its one pole is labelled
+     "this appeals", and its receipt writes the human key
+     this-appeals@advocacy / this-appeals@receptivity (stored
+     pole key stays internal). */
   var poles = shape === "single"
     ? [{ key: "self", label: "this appeals" }]
     : topicPoles(topic);
@@ -574,7 +575,7 @@ function render(container, topic, topicId, state) {
        appetite@receive on a give/receive topic — never in the
        reason text, and never silently dropped. */
     if (isLine) return [["line@" + flank + "=" + lean], ["appetite@" + flank + "=" + app]];
-    if (isSingle) return [[poles[0].key + "@" + flank + "=" + lean], ["appetite@" + flank + "=" + app]];
+    if (isSingle) return [["this-appeals@" + flank + "=" + lean], ["appetite@" + flank + "=" + app]];
     if (isGiveReceive) {
       var role = flank === "advocacy" ? "give" : "receive";
       return [[role + "=" + lean], ["appetite@" + role + "=" + app]];
