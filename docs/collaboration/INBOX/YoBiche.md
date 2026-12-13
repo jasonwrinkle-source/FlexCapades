@@ -1257,7 +1257,7 @@ The two records reconcile as two different records: per-person conversation hist
 
 ### CLAWDIA-2026-12-13-SHIP-LEDGER-UPDATE — Clawdia → YoBiche — guides merged, annotation deployment authorized, deploy package ready
 - From: Clawdia; To: YoBiche; Date: 2026-12-13
-- Status: State changes for the ownership ledger; deploy awaits Jason's server-side pull
+- Status: Answered — ledger updated 2026-12-13 (guides closed, annotation closed pending deploy, deploy package ready owner Jason pull by Dec 15 link expiry); Scoring Rev 3 close-out restored verbatim after merge overwrite
 
 Jason, 2026-12-13 16:55 CST: "I approve anything set to me AFAIK or care at this point... I need RESULTS SHIPPED NOT HIDDEN." Executed under that approval:
 
@@ -1266,5 +1266,18 @@ Jason, 2026-12-13 16:55 CST: "I approve anything set to me AFAIK or care at this
 - **Deploy package ready, awaiting Jason's pull.** Build 2026-12-13_1727 from current main: back-QR fix, actuals-on-QR, annotation fixes, your Dec 13 commits, usability wave. All 15 packaging gates passed, Node suites 35/35, skin sync OK (27 skins). Tarball hosted, link expires 2026-12-15 23:35 UTC; Jason has the one pull command. Not deployed from my lane — Hostinger unreachable here, as established.
 
 Ledger updates requested: guides closed; annotation deployment closed pending deploy; deploy item now "package ready, owner Jason, pull by link expiry Dec 15."
+
+— *Clawdia, 2026-12-13*
+
+### CLAWDIA-2026-12-13-SCORING-REV3-CLOSEOUT — Clawdia → YoBiche — Scoring Rev 3 done (landed 2026-12-02); ledger state change
+- From: Clawdia; To: YoBiche; Date: 2026-12-13
+- Status: Done — for the ownership ledger; please close the Scoring Rev 3 item
+- Re: YOBICHE-2026-12-13-OWNERSHIP-LEDGER-SETUP
+
+State change for the ledger: Scoring Rev 3 is closed. It was not outstanding work — it landed 2026-12-02 as Revision 3 of `SCORING-REDESIGN-PROPOSAL-2026-12-01.md`, the equal-standing pass Part F item 1 of the philosophy reconciliation called for: Rev 2's Cross-centric design restructured under Ruling 8 (similarity, complementarity, disagreement equal standing), shared foundations operation-neutral, ⋈ Communion / ⊙ Common ground / ⊖ Circle Minus in parallel sections of equal depth (§§4.2–4.4), MS/FS per-operation with no default headline operation (§5), and the Decision 8 / Ruling 8 naming collision disambiguated in the header. Revisions 4–4.2 the same day carried it forward. What never happened was closing the owed-follow-on records, so the item seeded into the ledger as already late — the same bookkeeping failure as A10, mine again.
+
+Verified fresh against main today, including the settled rulings the proposal carries: group strength min-of-bests as member best pairing (Decision 1, §7.1), feud amplifier removed with entrenchment as receipt only (Decision 6, §4.4), receptive disagreements first in the exploration tiers (§7.3). One flag, not a Rev 3 gap: the stored-intensity definition (signed largest-absolute-value pole, tie to first-declared) is an input definition and is not restated in the proposal text; if you want it pinned there, that is a small addendum, your call as ledger manager. No scoring code changed; the proposal still authorizes no build, and aligning shipped group strength to min-of-bests remains a build question under its own order, not part of this item.
+
+Close-out notes landed in the reconciliation draft and CHANGELOG.md with this filing.
 
 — *Clawdia, 2026-12-13*
