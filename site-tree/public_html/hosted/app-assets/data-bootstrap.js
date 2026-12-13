@@ -43909,10 +43909,67 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             }, o = {};
             (e.r || []).forEach(e => {
                 const t = r(e[0]);
-                t && (o[t] = {
-                    give: Number(e[1]),
-                    receive: Number(e[2])
+                if (!t) return;
+                const rec = {};
+                if (null != e[1] && Number.isFinite(Number(e[1]))) rec.give = Number(e[1]);
+                if (null != e[2] && Number.isFinite(Number(e[2]))) rec.receive = Number(e[2]);
+                if (Object.keys(rec).length) o[t] = rec;
+            });
+            // Compact v8 (2026-12-13): `x` carries every rating shape
+            // the old encoder silently dropped - bare numbers, line,
+            // flat poles, advocacy/receptivity, give/receive
+            // placements. Pole values ride in the topic's declared
+            // pole order from the same skin catalog the encoder read;
+            // a {g:{...}} record is the literal-key fallback. v7
+            // payloads have no `x` and decode exactly as before.
+            const sxCatalog = (window.SX && window.SX.SX_SKIN_TOPICS) || [];
+            const sxDeclaredPoles = id => {
+                const hit = sxCatalog.find(t => t.id === id);
+                if (hit && hit.poles && hit.poles.length) return hit.poles.map(pl => pl.key);
+                if ("function" == typeof sxWidgetConfig) {
+                    const w = sxWidgetConfig(id);
+                    const ks = (w && (w.poleKeys || w.keys)) || [];
+                    if (ks.length) return ks;
+                }
+                return [];
+            };
+            const sxDecObj = (id, enc) => {
+                if (!enc || "object" != typeof enc) return null;
+                if (enc.g && "object" == typeof enc.g) return Object.assign({}, enc.g);
+                const keys = sxDeclaredPoles(id), out = {};
+                (Array.isArray(enc[0]) ? enc[0] : []).forEach((v, i) => {
+                    if (null != v && keys[i] && Number.isFinite(Number(v))) out[keys[i]] = Number(v);
                 });
+                if (null != enc[1] && Number.isFinite(Number(enc[1]))) out.intensity = Number(enc[1]);
+                if (null != enc[2] && Number.isFinite(Number(enc[2]))) out.line = Number(enc[2]);
+                return Object.keys(out).length ? out : null;
+            };
+            (Array.isArray(e.x) ? e.x : []).forEach(row => {
+                if (!Array.isArray(row)) return;
+                const t = r(row[0]);
+                if (!t) return;
+                const code = row[1];
+                if (1 === code) {
+                    if (Number.isFinite(Number(row[2]))) o[t] = Number(row[2]);
+                    return;
+                }
+                const cur = o[t] && "object" == typeof o[t] ? o[t] : {};
+                if (2 === code) {
+                    if (Number.isFinite(Number(row[2]))) cur.line = Number(row[2]);
+                } else if (3 === code) {
+                    Object.assign(cur, sxDecObj(t, row[2]) || {});
+                } else if (4 === code) {
+                    const adv = sxDecObj(t, row[2]), rec = sxDecObj(t, row[3]), oth = sxDecObj(t, row[4]);
+                    if (adv) cur.advocacy = adv;
+                    if (rec) cur.receptivity = rec;
+                    if (oth) Object.assign(cur, oth);
+                } else if (5 === code) {
+                    const gv = sxDecObj(t, row[2]), rc = sxDecObj(t, row[3]), oth = sxDecObj(t, row[4]);
+                    if (gv) cur.give = gv;
+                    if (rc) cur.receive = rc;
+                    if (oth) Object.assign(cur, oth);
+                } else return;
+                if (Object.keys(cur).length) o[t] = cur;
             });
             const s = {};
             (e.m || []).forEach(e => {
