@@ -5,7 +5,7 @@
     "sha256": "9571d2feb37cd52c1ed8028ebe62bc7a71725cb9e160185d379096e9f6466bae",
     "topics": 55
   },
-  "reviewedTopicCount": 16,
+  "reviewedTopicCount": 41,
   "remainingTopicIds": [
     "xno0011",
     "xno0012",
@@ -20,32 +20,7 @@
     "xno0019",
     "xno0020",
     "xno0048",
-    "xno0049",
-    "xno0021",
-    "xno0022",
-    "xno0023",
-    "xno0024",
-    "xno0025",
-    "xno0055",
-    "xno0026",
-    "xno0027",
-    "xno0028",
-    "xno0029",
-    "xno0043",
-    "xno0030",
-    "xno0031",
-    "xno0032",
-    "xno0033",
-    "xno0034",
-    "xno0041",
-    "xno0035",
-    "xno0036",
-    "xno0037",
-    "xno0038",
-    "xno0039",
-    "xno0044",
-    "xno0045",
-    "xno0050"
+    "xno0049"
   ],
   "coverage": [
     {
@@ -252,6 +227,327 @@
         "as-big-as-its-goals": 3
       },
       "candidates": 4
+    },
+    {
+      "id": "xno0021",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Agency at every scale",
+      "topic": "Goals without a brain",
+      "baselineBlocks": {
+        "metaphor": 3,
+        "as-if-goals": 3,
+        "literal-goals": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0022",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Agency at every scale",
+      "topic": "Competency at every level",
+      "baselineBlocks": {
+        "only-the-whole-animal": 3,
+        "some-levels": 3,
+        "every-level": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0023",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Agency at every scale",
+      "topic": "Does a cell choose?",
+      "baselineBlocks": {
+        "choice-needs-a-mind": 3,
+        "a-bias-not-a-choice": 3,
+        "a-tiny-real-choice": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0024",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Agency at every scale",
+      "topic": "Stress and the grip of the self",
+      "baselineBlocks": {
+        "just-chemistry": 3,
+        "chemistry-that-loosens-grip": 3,
+        "a-self-losing-grip": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0025",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Agency at every scale",
+      "topic": "No privileged scale",
+      "baselineBlocks": {
+        "the-human-scale-is-real": 3,
+        "some-scales-earn-it": 3,
+        "no-scale-is-privileged": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0055",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Agency at every scale",
+      "topic": "Free will",
+      "baselineBlocks": {
+        "grounded-in-indeterminacy": 3,
+        "compatible-with-determinism": 4,
+        "an-illusion": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0026",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Death and continuity",
+      "topic": "Wholes and parts die at different times",
+      "baselineBlocks": {
+        "one-event": 3,
+        "a-main-death-and-stragglers": 3,
+        "many-deaths": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0027",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Death and continuity",
+      "topic": "Parts that outlive the whole",
+      "baselineBlocks": {
+        "leftovers": 3,
+        "selves-on-parole": 3,
+        "selves-in-their-own-right": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0028",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Death and continuity",
+      "topic": "Continuity through replacement",
+      "baselineBlocks": {
+        "the-pattern-is-the-self": 3,
+        "pattern-with-wear": 3,
+        "replace-the-parts-lose-the-self": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0029",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Death and continuity",
+      "topic": "When a self ends",
+      "baselineBlocks": {
+        "the-pattern-stops": 3,
+        "the-parts-scatter": 3,
+        "the-goals-go-unpursued": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0043",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Death and continuity",
+      "topic": "Mind Uploading & Digital Afterlives",
+      "baselineBlocks": {
+        "desirable-digital-continuance": 3,
+        "uncanny-copy-trap": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0030",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Who counts?",
+      "topic": "The expanding moral circle",
+      "baselineBlocks": {
+        "the-circle-is-finished": 3,
+        "expanding-with-edges": 3,
+        "it-keeps-expanding": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0031",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Who counts?",
+      "topic": "Suffering at small scales",
+      "baselineBlocks": {
+        "needs-a-brain-like-ours": 3,
+        "a-dim-analogue": 3,
+        "scales-with-the-self": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0032",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Who counts?",
+      "topic": "Status follows the light cone",
+      "baselineBlocks": {
+        "track-the-minds-size": 3,
+        "one-factor-among-several": 3,
+        "size-is-irrelevant": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0033",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Who counts?",
+      "topic": "Minds in other materials",
+      "baselineBlocks": {
+        "mind-needs-living-tissue": 3,
+        "the-right-organization": 3,
+        "any-substrate-that-models-itself": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0034",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Who counts?",
+      "topic": "Human exceptionalism",
+      "baselineBlocks": {
+        "a-different-kind-of-thing": 3,
+        "first-among-selves": 3,
+        "one-self-among-many": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0041",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "Who counts?",
+      "topic": "Animal Consciousness Frontier",
+      "baselineBlocks": {
+        "vertebrate-cephalopod-core": 3,
+        "insects-arthropods-included": 3,
+        "basal-cellular-sentience": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0035",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The human case",
+      "topic": "Your own light cone",
+      "baselineBlocks": {
+        "people-i-will-meet": 3,
+        "beings-i-affect": 3,
+        "beings-i-will-never-see": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0036",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The human case",
+      "topic": "Meaning is something selves do",
+      "baselineBlocks": {
+        "meaning-is-found": 3,
+        "found-and-made": 3,
+        "meaning-is-made": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0037",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The human case",
+      "topic": "Purpose among nested agents",
+      "baselineBlocks": {
+        "purpose-comes-from-above": 3,
+        "set-above-tuned-below": 3,
+        "purpose-is-generated-at-every-scale": 2
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0038",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The human case",
+      "topic": "One self, or a committee?",
+      "baselineBlocks": {
+        "one-unified-self": 2,
+        "a-chair-and-a-committee": 3,
+        "a-committee-that-mostly-agrees": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0039",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The human case",
+      "topic": "The hard problem, reframed",
+      "baselineBlocks": {
+        "a-mystery-that-survives": 3,
+        "what-selfhood-feels-like-from-inside": 3,
+        "a-confusion-that-dissolves": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0044",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The human case",
+      "topic": "Meditation & Pure Awareness",
+      "baselineBlocks": {
+        "brain-state-without-content": 3,
+        "window-into-ground-of-being": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0045",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The human case",
+      "topic": "Psychedelics & Ego Dissolution",
+      "baselineBlocks": {
+        "cognitive-perturbation": 3,
+        "epistemic-insight-tool": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0050",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The human case",
+      "topic": "Redrawing the Human Cognitive Light Cone",
+      "baselineBlocks": {
+        "embrace-hybrid-collective-minds": 3,
+        "guard-individual-biological-boundaries": 3
+      },
+      "candidates": 4
     }
   ],
   "additions": [
@@ -403,13 +699,13 @@
       "id": "R:xno0004:storage-only#CW-NOUS-DEEP-13",
       "topicId": "xno0004",
       "blockKey": "storage-only",
-      "text": "I call a persistent record storage while nobody can use it, even if another system might later recruit it as memory. The distinction is about the role it plays now.",
+      "text": "I would require a distinction between later retrieval that succeeds and retrieval that gets the past wrong. A record that simply persists has no accuracy condition of that kind by itself.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
         "https://plato.stanford.edu/entries/memory/"
       ],
-      "note": "The entry discusses memory traces and remembering as related but distinct."
+      "note": "The memory entry discusses success conditions and false remembering."
     },
     {
       "id": "R:xno0004:storage-only#CW-NOUS-DEEP-14",
@@ -965,13 +1261,13 @@
       "id": "R:xno0009:both-are#CW-NOUS-DEEP-59",
       "topicId": "xno0009",
       "blockKey": "both-are",
-      "text": "If I am choosing what to preserve before the split, I separately value the continuity each successor would have with my earlier life. The branches can diverge without losing that relation to me.",
+      "text": "Each branch can inherit the same unfinished first-person project and then reach an outcome the other never reaches. I would count that as shared authorship of a past project even when later authorship separates.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
         "https://plato.stanford.edu/entries/identity-personal/"
       ],
-      "note": "The distinction between identity and survival relations supplies the argument. The application is inferred."
+      "note": "The fission literature supplies the branching premise. Shared authorship is a proposed case-specific rationale."
     },
     {
       "id": "R:xno0009:the-question-is-broken#CW-NOUS-DEEP-60",
@@ -1044,6 +1340,1222 @@
         "https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2022.768201/full"
       ],
       "note": "TAME links goals with action. Using present opportunity costs as evidence is proposed."
+    },
+    {
+      "id": "R:xno0021:metaphor#CW-NOUS-DEEP-66",
+      "topicId": "xno0021",
+      "blockKey": "metaphor",
+      "text": "I would keep goal talk provisional when two descriptions of the supposed goal fit all the same behavior. It should matter which evidence would count against each description.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/embodied-cognition/"
+      ],
+      "note": "The embodied-cognition literature addresses competing explanatory readings. Underdetermination is a proposed caution."
+    },
+    {
+      "id": "R:xno0021:as-if-goals#CW-NOUS-DEEP-67",
+      "topicId": "xno0021",
+      "blockKey": "as-if-goals",
+      "text": "I use goal language when it lets me transfer an explanation from a familiar case to a new one. Analogies earn their way by what they let me anticipate.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2022.768201/full"
+      ],
+      "note": "Goal-oriented comparison across problem spaces supplies context."
+    },
+    {
+      "id": "R:xno0021:literal-goals#CW-NOUS-DEEP-68",
+      "topicId": "xno0021",
+      "blockKey": "literal-goals",
+      "text": "If a system can stop pursuing an outcome when it has attained it, I am more willing to treat the outcome as a goal. The stopping rule tells me something about the organization rather than just its direction of travel.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2022.768201/full"
+      ],
+      "note": "The source contextualizes goal-seeking and satisfaction conditions."
+    },
+    {
+      "id": "R:xno0021:as-if-goals#CW-NOUS-DEEP-69",
+      "topicId": "xno0021",
+      "blockKey": "as-if-goals",
+      "text": "I can use the description without deciding whether the goal sits inside the agent or belongs to a recurring interaction. The practical description can remain useful as that question stays open.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/embodied-cognition/"
+      ],
+      "note": "Embodied accounts place certain capacities in recurrent agent-environment relations."
+    },
+    {
+      "id": "R:xno0022:only-the-whole-animal#CW-NOUS-DEEP-70",
+      "topicId": "xno0022",
+      "blockKey": "only-the-whole-animal",
+      "text": "I attribute skill to the agent that can carry it into a genuinely different setting. A component that works only as one member of the same arrangement gives me weaker evidence for a separate competence.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "The shared-agency literature distinguishes contributions and agents. Transfer is a proposed criterion."
+    },
+    {
+      "id": "R:xno0022:some-levels#CW-NOUS-DEEP-71",
+      "topicId": "xno0022",
+      "blockKey": "some-levels",
+      "text": "I would distinguish a part that corrects its own mistakes from one that works only because the enclosing system continually corrects it. That distinction can be assessed one level at a time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2022.768201/full"
+      ],
+      "note": "TAME supplies the separation between competencies at different levels."
+    },
+    {
+      "id": "R:xno0022:every-level#CW-NOUS-DEEP-72",
+      "topicId": "xno0022",
+      "blockKey": "every-level",
+      "text": "I can explain the same successful action by naming what each level reliably contributes. The larger achievement can be real without making the component successes disappear.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Shared-agency literature supports the relation between contribution and joint action."
+    },
+    {
+      "id": "R:xno0022:some-levels#CW-NOUS-DEEP-73",
+      "topicId": "xno0022",
+      "blockKey": "some-levels",
+      "text": "I would not count skill at a level if I could arbitrarily move the boundary around it without changing the result. A real competence should help me locate where explanatory responsibility belongs.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/embodied-cognition/"
+      ],
+      "note": "Coupling and constitution distinctions motivate the proposed boundary test."
+    },
+    {
+      "id": "R:xno0023:choice-needs-a-mind#CW-NOUS-DEEP-74",
+      "topicId": "xno0023",
+      "blockKey": "choice-needs-a-mind",
+      "text": "I reserve choice for cases where a reason can count in favor of another option without automatically forcing it. A direction of response by itself does not make that relation visible.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/freewill/"
+      ],
+      "note": "The free will entry discusses reasons and alternatives. This application is conceptual."
+    },
+    {
+      "id": "R:xno0023:a-bias-not-a-choice#CW-NOUS-DEEP-75",
+      "topicId": "xno0023",
+      "blockKey": "a-bias-not-a-choice",
+      "text": "I can say that a history makes one response more available without claiming the system compares alternatives. The bias label keeps the historical fact visible while leaving the stronger description open.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/embodied-cognition/"
+      ],
+      "note": "The embodied cognition entry distinguishes representation from behavior sustained by coupling."
+    },
+    {
+      "id": "R:xno0023:a-tiny-real-choice#CW-NOUS-DEEP-76",
+      "topicId": "xno0023",
+      "blockKey": "a-tiny-real-choice",
+      "text": "I give the word choice more traction when a system can settle between competing demands that each make sense for it. It does not need to tell me in words what the conflict was.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2022.768201/full"
+      ],
+      "note": "The framework contextualizes graded goal pursuit. The conflict criterion is inferred."
+    },
+    {
+      "id": "R:xno0023:a-bias-not-a-choice#CW-NOUS-DEEP-77",
+      "topicId": "xno0023",
+      "blockKey": "a-bias-not-a-choice",
+      "text": "An outcome being uncertain to me says little about whether something chose it. I want a reason to distinguish control from a change in the odds.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/freewill/"
+      ],
+      "note": "Debates over indeterminacy and luck supply the abstract contrast."
+    },
+    {
+      "id": "R:xno0024:just-chemistry#CW-NOUS-DEEP-78",
+      "topicId": "xno0024",
+      "blockKey": "just-chemistry",
+      "text": "I would explain a change in someone’s experience at the level that lets me distinguish two possible causes. Invoking a threatened self is too general if it fits both cases equally well.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/emotion/"
+      ],
+      "note": "Emotion theories supply distinct descriptions of affect and regulation. The explanatory preference is inferred."
+    },
+    {
+      "id": "R:xno0024:chemistry-that-loosens-grip#CW-NOUS-DEEP-79",
+      "topicId": "xno0024",
+      "blockKey": "chemistry-that-loosens-grip",
+      "text": "I want to distinguish a burden from the person’s sense that their usual responses no longer work. The second is information about their available agency as well as their feelings.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/emotion/"
+      ],
+      "note": "Emotion as evaluation helps contextualize the proposed distinction."
+    },
+    {
+      "id": "R:xno0024:a-self-losing-grip#CW-NOUS-DEEP-80",
+      "topicId": "xno0024",
+      "blockKey": "a-self-losing-grip",
+      "text": "When every option starts to feel like the current emergency, I recognize a loss of flexibility even if I am still responding successfully to immediate problems.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2022.768201/full"
+      ],
+      "note": "TAME frames agency through reachable goals. The experience is proposed, not clinical advice."
+    },
+    {
+      "id": "R:xno0024:chemistry-that-loosens-grip#CW-NOUS-DEEP-81",
+      "topicId": "xno0024",
+      "blockKey": "chemistry-that-loosens-grip",
+      "text": "I would compare what becomes manageable when a familiar source of help returns. The answer can show how much of the apparent loss came from changed supports.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/embodied-cognition/"
+      ],
+      "note": "The source contextualizes capacities that depend on stable scaffolds."
+    },
+    {
+      "id": "R:xno0025:the-human-scale-is-real#CW-NOUS-DEEP-82",
+      "topicId": "xno0025",
+      "blockKey": "the-human-scale-is-real",
+      "text": "For assigning responsibility, I start with the subject that can acknowledge a duty and answer for departing from it. Other scales may matter to the explanation without being parties to that duty.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "The moral-status literature discusses sophisticated capacities and responsibility."
+    },
+    {
+      "id": "R:xno0025:some-scales-earn-it#CW-NOUS-DEEP-83",
+      "topicId": "xno0025",
+      "blockKey": "some-scales-earn-it",
+      "text": "I privilege the scale at which the promise was made. An organization’s commitment can survive staff turnover while an employee’s separate promise does not become the organization’s automatically.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Shared agency supplies context for commitments with different bearers."
+    },
+    {
+      "id": "R:xno0025:no-scale-is-privileged#CW-NOUS-DEEP-84",
+      "topicId": "xno0025",
+      "blockKey": "no-scale-is-privileged",
+      "text": "Different descriptions deserve priority for different questions. An account that predicts the whole can still fail to explain why two of its groups respond differently.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2022.768201/full"
+      ],
+      "note": "The TAME framework contextualizes scale-relative explanatory questions."
+    },
+    {
+      "id": "R:xno0025:some-scales-earn-it#CW-NOUS-DEEP-85",
+      "topicId": "xno0025",
+      "blockKey": "some-scales-earn-it",
+      "text": "I would look for a stable capacity that disappears if I move the boundary a little in either direction. That earns more confidence than picking the biggest visible unit.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/embodied-cognition/"
+      ],
+      "note": "Embodied debates about constitutive bounds support this proposed criterion."
+    },
+    {
+      "id": "R:xno0055:grounded-in-indeterminacy#CW-NOUS-DEEP-86",
+      "topicId": "xno0055",
+      "blockKey": "grounded-in-indeterminacy",
+      "text": "A genuinely open decision could still be mine if my deliberation supplies the reasons on both sides. The mere fact that either option might occur need not make the result a pure accident.",
+      "status": "documented",
+      "sources": [
+        "https://plato.stanford.edu/entries/incompatibilism-theories/"
+      ],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/incompatibilism-theories/"
+      ],
+      "note": "The entry describes nondeterministic accounts on which deliberation can cause either option."
+    },
+    {
+      "id": "R:xno0055:grounded-in-indeterminacy#CW-NOUS-DEEP-87",
+      "topicId": "xno0055",
+      "blockKey": "grounded-in-indeterminacy",
+      "text": "If another agent determines the entire history of my preferences, I doubt the decision is fully mine even when I recognize the reasons for it. The history of control matters to me.",
+      "status": "documented",
+      "sources": [
+        "https://plato.stanford.edu/entries/freewill/"
+      ],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/freewill/"
+      ],
+      "note": "The manipulation argument is documented. It motivates source incompatibilism without independently proving indeterminism."
+    },
+    {
+      "id": "R:xno0055:compatible-with-determinism#CW-NOUS-DEEP-88",
+      "topicId": "xno0055",
+      "blockKey": "compatible-with-determinism",
+      "text": "I would look for control over a longer stretch of life, including the chance to revise a habit or to own an inherited desire. One snapshot can misrepresent how a decision became mine.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/freewill/"
+      ],
+      "note": "Historical compatibilist accounts contextualize ownership."
+    },
+    {
+      "id": "R:xno0055:an-illusion#CW-NOUS-DEEP-89",
+      "topicId": "xno0055",
+      "blockKey": "an-illusion",
+      "text": "I can still respond to harmful actions with explanation, protection and repair even if I doubt anyone deserves blame in an ultimate sense.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2022/entries/skepticism-moral-responsibility/"
+      ],
+      "note": "Skeptical approaches distinguish preventive or restorative responses from basic desert."
+    },
+    {
+      "id": "R:xno0026:one-event#CW-NOUS-DEEP-90",
+      "topicId": "xno0026",
+      "blockKey": "one-event",
+      "text": "A common cutoff matters when different people must make coordinated decisions that cannot all remain open. They can share a standard without assuming every part changes simultaneously.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/death-definition/"
+      ],
+      "note": "The entry distinguishes definitions and the function of criteria."
+    },
+    {
+      "id": "R:xno0026:a-main-death-and-stragglers#CW-NOUS-DEEP-91",
+      "topicId": "xno0026",
+      "blockKey": "a-main-death-and-stragglers",
+      "text": "There can be a settled answer for the individual and still be scope to track what remains locally active. I use those answers for different decisions.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/death-definition/"
+      ],
+      "note": "The entry discusses organism-level status and retained functions."
+    },
+    {
+      "id": "R:xno0026:many-deaths#CW-NOUS-DEEP-92",
+      "topicId": "xno0026",
+      "blockKey": "many-deaths",
+      "text": "If different capacities have different endings, I would record which one was lost each time. A single timestamp can be useful without representing every sort of loss.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/death-definition/"
+      ],
+      "note": "The definition debate motivates tracking multiple thresholds."
+    },
+    {
+      "id": "R:xno0026:one-event#CW-NOUS-DEEP-93",
+      "topicId": "xno0026",
+      "blockKey": "one-event",
+      "text": "For borderline cases, I want to know whether the loss is irreversible in principle or will simply persist under the circumstances. Those criteria can give different answers even on the same observed state.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/death-definition/"
+      ],
+      "note": "The entry explicitly distinguishes permanence and irreversibility."
+    },
+    {
+      "id": "R:xno0027:leftovers#CW-NOUS-DEEP-94",
+      "topicId": "xno0027",
+      "blockKey": "leftovers",
+      "text": "Even if a part lasts longer than the whole, I would ask whether its later history still belongs to the former subject. Persistence by inheritance alone does not settle the ownership of that history.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/identity-personal/"
+      ],
+      "note": "Personal identity debates distinguish persistence of parts from persistence of persons."
+    },
+    {
+      "id": "R:xno0027:selves-on-parole#CW-NOUS-DEEP-95",
+      "topicId": "xno0027",
+      "blockKey": "selves-on-parole",
+      "text": "I would call a part partly independent if it can manage local changes but still needs an environment that supplies what the former whole supplied. Independence can vary by capacity.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2022.768201/full"
+      ],
+      "note": "Multiscale agency contextualizes dependence and local functioning."
+    },
+    {
+      "id": "R:xno0027:selves-in-their-own-right#CW-NOUS-DEEP-96",
+      "topicId": "xno0027",
+      "blockKey": "selves-in-their-own-right",
+      "text": "I am more open to the part becoming an agent when it starts to form commitments that go beyond the task it once performed. Its origin would still explain its abilities without defining all its later work.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Shared-agency ideas contextualize a functional analogy rather than making an empirical biological claim."
+    },
+    {
+      "id": "R:xno0027:leftovers#CW-NOUS-DEEP-97",
+      "topicId": "xno0027",
+      "blockKey": "leftovers",
+      "text": "A surviving trace can carry valuable information about its earlier owner without being anyone’s act of remembrance. I would distinguish the status of the record from the status of the one who made it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/memory/"
+      ],
+      "note": "The memory entry distinguishes traces from acts of remembering."
+    },
+    {
+      "id": "R:xno0028:the-pattern-is-the-self#CW-NOUS-DEEP-98",
+      "topicId": "xno0028",
+      "blockKey": "the-pattern-is-the-self",
+      "text": "Ordinary changes can alter a person’s habits and memories without making their life a sequence of unrelated individuals. I want continuity to have room for gradual revision.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/identity-personal/"
+      ],
+      "note": "Personal identity accounts distinguish change from replacement."
+    },
+    {
+      "id": "R:xno0028:pattern-with-wear#CW-NOUS-DEEP-99",
+      "topicId": "xno0028",
+      "blockKey": "pattern-with-wear",
+      "text": "When an old record restores part of my history after a gap, I can reconnect with the story without recovering everything I once knew how to do. Different strands can survive to different extents.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/memory/"
+      ],
+      "note": "The entry distinguishes types and functions of memory."
+    },
+    {
+      "id": "R:xno0028:replace-the-parts-lose-the-self#CW-NOUS-DEEP-100",
+      "topicId": "xno0028",
+      "blockKey": "replace-the-parts-lose-the-self",
+      "text": "I would hesitate to count a reconstruction from records as the same individual if its new life began through an entirely separate process. Similarity and the course of events answer different questions.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/identity-personal/"
+      ],
+      "note": "Causal continuity accounts distinguish continuity of a process from a resemblance between results."
+    },
+    {
+      "id": "R:xno0028:pattern-with-wear#CW-NOUS-DEEP-101",
+      "topicId": "xno0028",
+      "blockKey": "pattern-with-wear",
+      "text": "A comparison centered on habits can say continuity is strong while a comparison centered on first-person recollection says it is weak. I would state which relation matters to the decision I am making.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/identity-personal/"
+      ],
+      "note": "Personal identity debates distinguish multiple psychological relations and practical concerns."
+    },
+    {
+      "id": "R:xno0029:the-pattern-stops#CW-NOUS-DEEP-102",
+      "topicId": "xno0029",
+      "blockKey": "the-pattern-stops",
+      "text": "A temporary failure to perform an activity differs from losing the ability to resume it. I would put more weight on the loss of the organized capacity than on a period of silence.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/death-definition/"
+      ],
+      "note": "Definitions of death distinguish loss from interruption."
+    },
+    {
+      "id": "R:xno0029:the-parts-scatter#CW-NOUS-DEEP-103",
+      "topicId": "xno0029",
+      "blockKey": "the-parts-scatter",
+      "text": "A preserved representation can remain available long after I no longer consider the represented person present. Bodily continuity gives me a way to tell those cases apart.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/identity-personal/"
+      ],
+      "note": "The entry contextualizes bodily and psychological persistence accounts."
+    },
+    {
+      "id": "R:xno0029:the-goals-go-unpursued#CW-NOUS-DEEP-104",
+      "topicId": "xno0029",
+      "blockKey": "the-goals-go-unpursued",
+      "text": "A goal I shared can remain active in others’ commitments after my own role stops. I would ask whether the scale of self I care about was collective in the first place.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Shared-agency literature contextualizes persistence of shared commitments."
+    },
+    {
+      "id": "R:xno0029:the-pattern-stops#CW-NOUS-DEEP-105",
+      "topicId": "xno0029",
+      "blockKey": "the-pattern-stops",
+      "text": "Someone can preserve information about my history even after the connection that lets me use that history is gone. The pattern that matters to my agency is more specific than the surviving archive.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/memory/"
+      ],
+      "note": "The memory entry supplies distinctions between traces and use in remembering."
+    },
+    {
+      "id": "R:xno0043:desirable-digital-continuance#CW-NOUS-DEEP-106",
+      "topicId": "xno0043",
+      "blockKey": "desirable-digital-continuance",
+      "text": "My reason for exploring digital continuance would be to keep practical responsibilities intelligible to the successor. Being able to understand a promise differs from merely repeating the recorded words.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/identity-personal/"
+      ],
+      "note": "Personal identity and ethics supply context for practical continuity."
+    },
+    {
+      "id": "R:xno0043:desirable-digital-continuance#CW-NOUS-DEEP-107",
+      "topicId": "xno0043",
+      "blockKey": "desirable-digital-continuance",
+      "text": "I would be interested only if the successor could develop new habits and relationships. A record with no opportunity to acquire a new context is closer to a memoir.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/embodied-cognition/"
+      ],
+      "note": "Extended and embodied cognition contextualize the role of ongoing interaction."
+    },
+    {
+      "id": "R:xno0043:uncanny-copy-trap#CW-NOUS-DEEP-108",
+      "topicId": "xno0043",
+      "blockKey": "uncanny-copy-trap",
+      "text": "Even if I doubted the copy was me, I would want it treated independently if it seemed capable of having interests. The risk of turning it into inherited property would matter to me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "The modal application of moral standing is inferred."
+    },
+    {
+      "id": "R:xno0043:uncanny-copy-trap#CW-NOUS-DEEP-109",
+      "topicId": "xno0043",
+      "blockKey": "uncanny-copy-trap",
+      "text": "I would hesitate if continuing the arrangement forced a successor to live with plans that I chose but it no longer endorsed. Continuing to exist would matter less without a meaningful chance to revise those plans.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/identity-personal/"
+      ],
+      "note": "Personal identity debates contextualize continuity and ownership of commitments."
+    },
+    {
+      "id": "R:xno0030:the-circle-is-finished#CW-NOUS-DEEP-110",
+      "topicId": "xno0030",
+      "blockKey": "the-circle-is-finished",
+      "text": "I might protect an ecosystem for the lives that depend on it without treating the ecosystem itself as a new bearer of claims. The justification and its beneficiary can be different.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "The moral-status entry distinguishes individuals from collective entities and grounds of status."
+    },
+    {
+      "id": "R:xno0030:expanding-with-edges#CW-NOUS-DEEP-111",
+      "topicId": "xno0030",
+      "blockKey": "expanding-with-edges",
+      "text": "I would add a group of beings to our practices when the relevant capacity is supported by several kinds of evidence. I would also state what finding could narrow the boundary again.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "The source contextualizes capacity-based grounds. The revisable evidence rule is proposed."
+    },
+    {
+      "id": "R:xno0030:it-keeps-expanding#CW-NOUS-DEEP-112",
+      "topicId": "xno0030",
+      "blockKey": "it-keeps-expanding",
+      "text": "An unfamiliar kind of awareness may look absent when only one familiar dimension is tested. I favor revisiting exclusions as the evidence adds dimensions we used to overlook.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/32830051/"
+      ],
+      "note": "Birch and colleagues propose multidimensional profiles rather than a single ranking."
+    },
+    {
+      "id": "R:xno0030:it-keeps-expanding#CW-NOUS-DEEP-113",
+      "topicId": "xno0030",
+      "blockKey": "it-keeps-expanding",
+      "text": "New relationships can create responsibilities even when the affected beings’ capacities have not changed. Moral attention can expand as we become enmeshed in one another’s lives.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "The entry contrasts intrinsic and relational grounds of status."
+    },
+    {
+      "id": "R:xno0031:needs-a-brain-like-ours#CW-NOUS-DEEP-114",
+      "topicId": "xno0031",
+      "blockKey": "needs-a-brain-like-ours",
+      "text": "I would give a stable pattern across several tests more weight than a single avoidance reaction. It reduces the chance that I have mistaken an isolated sensitivity for experience.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/32830051/"
+      ],
+      "note": "The animal-consciousness framework contextualizes profiles and convergent indicators."
+    },
+    {
+      "id": "R:xno0031:a-dim-analogue#CW-NOUS-DEEP-115",
+      "topicId": "xno0031",
+      "blockKey": "a-dim-analogue",
+      "text": "I can recognize an uncertain intermediate possibility while refusing to name it with terms that already imply pain. The language should show where I think the evidence ends.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/s10539-024-09953-1"
+      ],
+      "note": "The plant sentience review describes unresolved evidentiary problems."
+    },
+    {
+      "id": "R:xno0031:scales-with-the-self#CW-NOUS-DEEP-116",
+      "topicId": "xno0031",
+      "blockKey": "scales-with-the-self",
+      "text": "I would compare the kinds of experience an organism may have without assuming each one diminishes at the same rate. Sensory detail and the value of what is sensed need not travel together.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/32830051/"
+      ],
+      "note": "The article distinguishes perceptual and evaluative richness."
+    },
+    {
+      "id": "R:xno0031:needs-a-brain-like-ours#CW-NOUS-DEEP-117",
+      "topicId": "xno0031",
+      "blockKey": "needs-a-brain-like-ours",
+      "text": "A biological response can matter enormously to what survives without telling me that the response hurts. I want an evidentiary bridge between those claims.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/s00709-020-01579-w"
+      ],
+      "note": "The plant-consciousness review challenges inferences from reaction to experience."
+    },
+    {
+      "id": "R:xno0032:track-the-minds-size#CW-NOUS-DEEP-118",
+      "topicId": "xno0032",
+      "blockKey": "track-the-minds-size",
+      "text": "A choice to destroy a long project takes away more than the planned hours. What matters to me is that the present subject has already organized parts of life around it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "The entry discusses future-oriented desires as a possible moral ground. The investment rationale is inferred."
+    },
+    {
+      "id": "R:xno0032:one-factor-among-several#CW-NOUS-DEEP-119",
+      "topicId": "xno0032",
+      "blockKey": "one-factor-among-several",
+      "text": "Care I owe someone because they depend on me can become more urgent even when their range of goals becomes smaller. A broad goal horizon cannot account for that alone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "The entry contrasts relational and capacity-based grounds of status."
+    },
+    {
+      "id": "R:xno0032:size-is-irrelevant#CW-NOUS-DEEP-120",
+      "topicId": "xno0032",
+      "blockKey": "size-is-irrelevant",
+      "text": "I would give two instances of equally bad suffering the same weight even if one subject has more plans. The badness of the particular experience can supply the reason itself.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "Sentience-based consideration contextualizes the proposed comparison."
+    },
+    {
+      "id": "R:xno0032:one-factor-among-several#CW-NOUS-DEEP-121",
+      "topicId": "xno0032",
+      "blockKey": "one-factor-among-several",
+      "text": "I would use goal reach to judge a loss of planning while using other indicators to judge painful experiences. The measures need not deliver a single ranking of individuals.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/32830051/"
+      ],
+      "note": "The source’s multidimensional distinction grounds a proposed domain-specific comparison."
+    },
+    {
+      "id": "R:xno0033:mind-needs-living-tissue#CW-NOUS-DEEP-122",
+      "topicId": "xno0033",
+      "blockKey": "mind-needs-living-tissue",
+      "text": "I think being vulnerable to continuing as the kind of body one is can organize perception from the start. Matching one task output may leave out what makes the task matter to that body.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/embodied-cognition/"
+      ],
+      "note": "Embodied and enactive cognition contextualize self-maintenance as distinct from task matching."
+    },
+    {
+      "id": "R:xno0033:the-right-organization#CW-NOUS-DEEP-123",
+      "topicId": "xno0033",
+      "blockKey": "the-right-organization",
+      "text": "A single mental capacity may have different physical realizations. I would need evidence that a material is necessary before treating it as part of the definition.",
+      "status": "documented",
+      "sources": [
+        "https://plato.stanford.edu/entries/multiple-realizability/"
+      ],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/multiple-realizability/"
+      ],
+      "note": "The entry documents multiple realizability as a thesis about mental kinds."
+    },
+    {
+      "id": "R:xno0033:the-right-organization#CW-NOUS-DEEP-124",
+      "topicId": "xno0033",
+      "blockKey": "the-right-organization",
+      "text": "I want evidence that the same underlying causal relationships hold even when materials differ. A fluent imitation of the visible result would not be enough.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/multiple-realizability/"
+      ],
+      "note": "The bridge from functional sameness to causal comparison is inferred."
+    },
+    {
+      "id": "R:xno0033:any-substrate-that-models-itself#CW-NOUS-DEEP-125",
+      "topicId": "xno0033",
+      "blockKey": "any-substrate-that-models-itself",
+      "text": "I am more willing to count a model when it distinguishes errors it made about itself from changes in its surroundings. That difference gives self-modeling observable work to do.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/embodied-cognition/"
+      ],
+      "note": "The embodied cognition entry contextualizes modeling and opportunities for external scaffolding."
+    },
+    {
+      "id": "R:xno0034:a-different-kind-of-thing#CW-NOUS-DEEP-126",
+      "topicId": "xno0034",
+      "blockKey": "a-different-kind-of-thing",
+      "text": "I put weight on the ability to make a shared rule and then publicly revise it when it fails. It changes what a group can hold itself accountable for over time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Collective intentionality and shared agency contextualize jointly maintained commitments."
+    },
+    {
+      "id": "R:xno0034:first-among-selves#CW-NOUS-DEEP-127",
+      "topicId": "xno0034",
+      "blockKey": "first-among-selves",
+      "text": "I may judge humans unusually able to deliberate across domains without assuming we lead on every dimension. A ranking by flexibility can coexist with another species’ richer sensitivity in its niche.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/32830051/"
+      ],
+      "note": "Profiles rather than one rank directly motivate this differentiation."
+    },
+    {
+      "id": "R:xno0034:one-self-among-many#CW-NOUS-DEEP-128",
+      "topicId": "xno0034",
+      "blockKey": "one-self-among-many",
+      "text": "I would not infer an exclusive moral claim from an unusual skill. The individuals affected by our choices can matter even if they cannot practice the skill themselves.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "Grounds of status contextualize the separation of cognitive capacity and welfare consideration."
+    },
+    {
+      "id": "R:xno0034:a-different-kind-of-thing#CW-NOUS-DEEP-129",
+      "topicId": "xno0034",
+      "blockKey": "a-different-kind-of-thing",
+      "text": "I give significance to practices that preserve a public memory people can correct after the original participants are gone. That is more than remembering longer within a single lifetime.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/memory/"
+      ],
+      "note": "The study of memory and social ties contextualizes the durable public-record distinction."
+    },
+    {
+      "id": "R:xno0041:vertebrate-cephalopod-core#CW-NOUS-DEEP-130",
+      "topicId": "xno0041",
+      "blockKey": "vertebrate-cephalopod-core",
+      "text": "I would make a stronger positive attribution where behavior, life history and multiple awareness indicators converge. A single resemblance to a familiar animal offers weaker evidence.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/32830051/"
+      ],
+      "note": "The multidimensional framework supports triangulation across indicators."
+    },
+    {
+      "id": "R:xno0041:insects-arthropods-included#CW-NOUS-DEEP-131",
+      "topicId": "xno0041",
+      "blockKey": "insects-arthropods-included",
+      "text": "I would choose measures that fit the animal’s usual sensory and behavioral world before taking failure at a familiar test as negative evidence.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/32830051/"
+      ],
+      "note": "Species profiles contextualize the proposal to avoid mammal-centric tests."
+    },
+    {
+      "id": "R:xno0041:insects-arthropods-included#CW-NOUS-DEEP-132",
+      "topicId": "xno0041",
+      "blockKey": "insects-arthropods-included",
+      "text": "Different lineages may have arrived at different profiles rather than versions of one track. That lets evidence for a capacity count even if another capacity seems absent.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/32830051/"
+      ],
+      "note": "Birch and colleagues distinguish dimensions and reject a single ladder."
+    },
+    {
+      "id": "R:xno0041:basal-cellular-sentience#CW-NOUS-DEEP-133",
+      "topicId": "xno0041",
+      "blockKey": "basal-cellular-sentience",
+      "text": "I would keep open the question of when an observable evaluation first has a felt aspect. A sharp dismissal needs more than the observation that early cases are very unlike ours.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/s10539-024-09953-1"
+      ],
+      "note": "The review discusses limitations of conventional markers for plant sentience. The stance remains speculative."
+    },
+    {
+      "id": "R:xno0035:people-i-will-meet#CW-NOUS-DEEP-134",
+      "topicId": "xno0035",
+      "blockKey": "people-i-will-meet",
+      "text": "A face-to-face relationship can make me answerable in ways a distant obligation does not. The other person has a practical opportunity to tell me how I have misunderstood what they need.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "The source discusses relational grounds. Accountability through direct answer is inferred."
+    },
+    {
+      "id": "R:xno0035:beings-i-affect#CW-NOUS-DEEP-135",
+      "topicId": "xno0035",
+      "blockKey": "beings-i-affect",
+      "text": "I would extend concern along a causal line when I can foresee a burden I create, even if I cannot give the affected person a name. The reason for concern is my own part in the outcome.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "Grounds of moral status contextualize reasons beyond proximity."
+    },
+    {
+      "id": "R:xno0035:beings-i-affect#CW-NOUS-DEEP-136",
+      "topicId": "xno0035",
+      "blockKey": "beings-i-affect",
+      "text": "I can enlarge my practical reach by sharing a small part of responsibility with people I trust. I would count the wider result when we are actually answerable to one another for doing our parts.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Shared agency contextualizes jointly maintained practical reach."
+    },
+    {
+      "id": "R:xno0035:beings-i-will-never-see#CW-NOUS-DEEP-137",
+      "topicId": "xno0035",
+      "blockKey": "beings-i-will-never-see",
+      "text": "Some decisions change which future people can exist. I would still ask what kinds of lives the decision makes possible even if no particular future recipient can now complain.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "Capacity and relational accounts motivate this proposed application to future nonidentifiable parties."
+    },
+    {
+      "id": "R:xno0036:meaning-is-found#CW-NOUS-DEEP-138",
+      "topicId": "xno0036",
+      "blockKey": "meaning-is-found",
+      "text": "I take some activities to be valuable even if the person doing them never receives recognition or learns about their wider effects.",
+      "status": "documented",
+      "sources": [
+        "https://plato.stanford.edu/entries/life-meaning/"
+      ],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life-meaning/"
+      ],
+      "note": "Objective theories hold that meaningfulness can come from mind-independent worth."
+    },
+    {
+      "id": "R:xno0036:found-and-made#CW-NOUS-DEEP-139",
+      "topicId": "xno0036",
+      "blockKey": "found-and-made",
+      "text": "I want both a project worth doing and a reason it matters to the person doing it. A worthwhile project can feel like someone else’s script.",
+      "status": "documented",
+      "sources": [
+        "https://plato.stanford.edu/entries/life-meaning/"
+      ],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life-meaning/"
+      ],
+      "note": "The hybrid account explicitly requires worth and subjective engagement."
+    },
+    {
+      "id": "R:xno0036:meaning-is-made#CW-NOUS-DEEP-140",
+      "topicId": "xno0036",
+      "blockKey": "meaning-is-made",
+      "text": "What keeps an ordinary activity meaningful for me is the role I give it in my life, such as making the same meal each week for someone I love. A rating of the activity in isolation would miss that.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life-meaning/"
+      ],
+      "note": "Subjectivist views supply context for personal investment making a difference."
+    },
+    {
+      "id": "R:xno0036:found-and-made#CW-NOUS-DEEP-141",
+      "topicId": "xno0036",
+      "blockKey": "found-and-made",
+      "text": "Sometimes I understand the value of an activity only after a period of practice. What I become through the practice can change how much I see in it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life-meaning/"
+      ],
+      "note": "Hybrid accounts contextualize an inferred feedback between investment and recognition of value."
+    },
+    {
+      "id": "R:xno0037:purpose-comes-from-above#CW-NOUS-DEEP-142",
+      "topicId": "xno0037",
+      "blockKey": "purpose-comes-from-above",
+      "text": "A responsibility can reach me before I have chosen it. I recognize its purpose in the person depending on me rather than only in the goal I would have selected.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life-meaning/"
+      ],
+      "note": "Objective and relation-based accounts contextualize this situated motive."
+    },
+    {
+      "id": "R:xno0037:set-above-tuned-below#CW-NOUS-DEEP-143",
+      "topicId": "xno0037",
+      "blockKey": "set-above-tuned-below",
+      "text": "A group may give me a shared objective while the people doing the work discover what success should mean in their circumstances. I value room for their answer to change the plan.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Shared agency and role coordination contextualize this proposed interpretation."
+    },
+    {
+      "id": "R:xno0037:purpose-is-generated-at-every-scale#CW-NOUS-DEEP-144",
+      "topicId": "xno0037",
+      "blockKey": "purpose-is-generated-at-every-scale",
+      "text": "I can accept that participants share a larger commitment while each develops a purpose it was never meant to serve. Those purposes can survive when the larger group reorganizes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Shared agency distinguishes shared commitments from individual ends."
+    },
+    {
+      "id": "R:xno0037:set-above-tuned-below#CW-NOUS-DEEP-145",
+      "topicId": "xno0037",
+      "blockKey": "set-above-tuned-below",
+      "text": "I would trust an inherited purpose more when the person living it can explain how it fits values they have independently come to care about.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life-meaning/"
+      ],
+      "note": "Hybrid theories contextualize the proposed endorsement test."
+    },
+    {
+      "id": "R:xno0038:one-unified-self#CW-NOUS-DEEP-146",
+      "topicId": "xno0038",
+      "blockKey": "one-unified-self",
+      "text": "When I hold myself to a promise made during a very different mood, I take the duty to attach to one person across those changes. That continuity does something conflict alone cannot explain.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/identity-personal/"
+      ],
+      "note": "Personal identity debates contextualize persistence and practical concern."
+    },
+    {
+      "id": "R:xno0038:a-chair-and-a-committee#CW-NOUS-DEEP-147",
+      "topicId": "xno0038",
+      "blockKey": "a-chair-and-a-committee",
+      "text": "I imagine the chair’s role as forming a stable decision after listening to partial claims. Some reasons can shape the outcome without each getting its own action.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Collective decision procedures provide an analogy, not direct evidence about individuals."
+    },
+    {
+      "id": "R:xno0038:a-committee-that-mostly-agrees#CW-NOUS-DEEP-148",
+      "topicId": "xno0038",
+      "blockKey": "a-committee-that-mostly-agrees",
+      "text": "I recognize a workable coalition when different concerns take the lead in different situations. Ever-present agreement seems less important than being able to transfer control without starting over.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Shared-agency coordination supplies the conceptual analogy."
+    },
+    {
+      "id": "R:xno0038:one-unified-self#CW-NOUS-DEEP-149",
+      "topicId": "xno0038",
+      "blockKey": "one-unified-self",
+      "text": "Many processes could explain how I reach a decision while still leaving a question about who experiences it. I am willing to count one experienced perspective even if no single process does all the work.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/panpsychism/"
+      ],
+      "note": "Subject-combination debates distinguish ownership of experience from functional multiplicity."
+    },
+    {
+      "id": "R:xno0039:a-mystery-that-survives#CW-NOUS-DEEP-150",
+      "topicId": "xno0039",
+      "blockKey": "a-mystery-that-survives",
+      "text": "Even if a theory tells me which mechanism will track the report, I still want to know why its operation is accompanied by this experience rather than another. Correlation cannot supply that on its own.",
+      "status": "documented",
+      "sources": [
+        "https://plato.stanford.edu/archives/spr2024/entries/qualia/"
+      ],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2024/entries/qualia/"
+      ],
+      "note": "The explanatory-gap argument is documented in the entry."
+    },
+    {
+      "id": "R:xno0039:what-selfhood-feels-like-from-inside#CW-NOUS-DEEP-151",
+      "topicId": "xno0039",
+      "blockKey": "what-selfhood-feels-like-from-inside",
+      "text": "I would look for patterns relating different ways of organizing a self to different dimensions of experience. That gives me a richer test than a yes-or-no claim about whether experience exists.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/32830051/"
+      ],
+      "note": "The profile framework informs this application without solving the hard problem."
+    },
+    {
+      "id": "R:xno0039:a-confusion-that-dissolves#CW-NOUS-DEEP-152",
+      "topicId": "xno0039",
+      "blockKey": "a-confusion-that-dissolves",
+      "text": "I would ask whether a first-person concept and a scientific concept can identify the same property without seeming interchangeable. The difference between descriptions may be the reason a single process looks like two.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qualia-knowledge/"
+      ],
+      "note": "Phenomenal-concepts responses supply the distinction."
+    },
+    {
+      "id": "R:xno0039:a-mystery-that-survives#CW-NOUS-DEEP-153",
+      "topicId": "xno0039",
+      "blockKey": "a-mystery-that-survives",
+      "text": "Suppose experience already occurs in the smallest parts. I would still need an account of why there is one perspective here, so the mystery survives even if we stop asking where experience came from.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/panpsychism/"
+      ],
+      "note": "The subject-summing literature provides a distinct surviving problem."
+    },
+    {
+      "id": "R:xno0044:brain-state-without-content#CW-NOUS-DEEP-154",
+      "topicId": "xno0044",
+      "blockKey": "brain-state-without-content",
+      "text": "A report of few ordinary contents can coexist with a nearly effortless sense of alertness. I would compare how these features vary instead of treating the category as all or nothing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.philosophie.fb05.uni-mainz.de/files/2020/03/Metzinger_MPE1_PMS_2020.pdf"
+      ],
+      "note": "Metzinger discusses tonic alertness as a route to characterizing minimal phenomenal experience."
+    },
+    {
+      "id": "R:xno0044:brain-state-without-content#CW-NOUS-DEEP-155",
+      "topicId": "xno0044",
+      "blockKey": "brain-state-without-content",
+      "text": "I give more weight to recurring ingredients in carefully compared descriptions than to a tradition’s label for the whole experience. One term may cover experiences that differ significantly.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/34260614/"
+      ],
+      "note": "The questionnaire examines a multidimensional profile of reports."
+    },
+    {
+      "id": "R:xno0044:window-into-ground-of-being#CW-NOUS-DEEP-156",
+      "topicId": "xno0044",
+      "blockKey": "window-into-ground-of-being",
+      "text": "I would take it seriously if awareness seemed present without the usual feeling of being a separate observer. That would make the observer feel less foundational than I previously assumed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.philosophie.fb05.uni-mainz.de/files/2020/03/Metzinger_MPE1_PMS_2020.pdf"
+      ],
+      "note": "The phenomenology motivates the inference without establishing a metaphysical thesis."
+    },
+    {
+      "id": "R:xno0044:window-into-ground-of-being#CW-NOUS-DEEP-157",
+      "topicId": "xno0044",
+      "blockKey": "window-into-ground-of-being",
+      "text": "What could change my view is recognizing the same feature outside the special vocabulary I first used for it. I would want that recognition to survive changes of setting and description.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/34260614/"
+      ],
+      "note": "The questionnaire’s phenomenological comparison supplies context."
+    },
+    {
+      "id": "R:xno0045:cognitive-perturbation#CW-NOUS-DEEP-158",
+      "topicId": "xno0045",
+      "blockKey": "cognitive-perturbation",
+      "text": "An insight can help somebody reorient their life while being false as an account of what caused the change. I would judge those two outcomes separately.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://academic.oup.com/book/39459/chapter-abstract/339232521"
+      ],
+      "note": "The chapter distinguishes psychological benefits and epistemic evaluation."
+    },
+    {
+      "id": "R:xno0045:cognitive-perturbation#CW-NOUS-DEEP-159",
+      "topicId": "xno0045",
+      "blockKey": "cognitive-perturbation",
+      "text": "I would take a strong sense of certainty as something to examine. The experience can temporarily make a familiar claim feel new without supplying another piece of evidence for it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://academic.oup.com/book/39459/chapter-abstract/339232521"
+      ],
+      "note": "The chapter discusses vivid new modes of presentation and the need for sober scrutiny."
+    },
+    {
+      "id": "R:xno0045:epistemic-insight-tool#CW-NOUS-DEEP-160",
+      "topicId": "xno0045",
+      "blockKey": "epistemic-insight-tool",
+      "text": "I can learn by acquaintance that my usual way of attending is one among several. That knowledge concerns what my own mind can do and need not settle a claim about the wider world.",
+      "status": "documented",
+      "sources": [
+        "https://academic.oup.com/book/39459/chapter-abstract/339232521"
+      ],
+      "researchContext": [
+        "https://academic.oup.com/book/39459/chapter-abstract/339232521"
+      ],
+      "note": "The chapter explicitly discusses acquaintance knowledge and modes of attention."
+    },
+    {
+      "id": "R:xno0045:epistemic-insight-tool#CW-NOUS-DEEP-161",
+      "topicId": "xno0045",
+      "blockKey": "epistemic-insight-tool",
+      "text": "I would favor an interpretation I can still make sense of afterward in ordinary observations. The experience can suggest where to look while later evidence does the checking.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://academic.oup.com/book/39459/chapter-abstract/339232521"
+      ],
+      "note": "The chapter directly discusses subsequent scrutiny of psychodynamic insights."
+    },
+    {
+      "id": "R:xno0050:embrace-hybrid-collective-minds#CW-NOUS-DEEP-162",
+      "topicId": "xno0050",
+      "blockKey": "embrace-hybrid-collective-minds",
+      "text": "I welcome an extension that lets a person take part on their own terms in a conversation they previously could not join. Inclusion matters to me more than whether the skill looks unaided.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/en/legal-affairs/recommendation-ethics-neurotechnology"
+      ],
+      "note": "UNESCO discusses accessibility and inclusive use. The preference is inferred."
+    },
+    {
+      "id": "R:xno0050:embrace-hybrid-collective-minds#CW-NOUS-DEEP-163",
+      "topicId": "xno0050",
+      "blockKey": "embrace-hybrid-collective-minds",
+      "text": "I would favor shared systems that help a group coordinate while letting members retain distinct judgments. The gain I want is more collective reach without requiring everyone to think alike.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Shared agency contextualizes coordination without identity of aims."
+    },
+    {
+      "id": "R:xno0050:guard-individual-biological-boundaries#CW-NOUS-DEEP-164",
+      "topicId": "xno0050",
+      "blockKey": "guard-individual-biological-boundaries",
+      "text": "A disclosure policy should protect information that lets somebody infer a mental state as well as records explicitly labeled neural data. The inference can invade the same part of a life.",
+      "status": "documented",
+      "sources": [
+        "https://www.unesco.org/en/legal-affairs/recommendation-ethics-neurotechnology"
+      ],
+      "researchContext": [
+        "https://www.unesco.org/en/legal-affairs/recommendation-ethics-neurotechnology"
+      ],
+      "note": "UNESCO explicitly calls for safeguards for neural and other data permitting mental inferences."
+    },
+    {
+      "id": "R:xno0050:guard-individual-biological-boundaries#CW-NOUS-DEEP-165",
+      "topicId": "xno0050",
+      "blockKey": "guard-individual-biological-boundaries",
+      "text": "A person who depends on an extension today may need support if the arrangement stops tomorrow. I would count safe withdrawal as part of meaningful control at the outset.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/en/legal-affairs/recommendation-ethics-neurotechnology"
+      ],
+      "note": "UNESCO discusses life-cycle assessment including effects appearing after withdrawal."
     }
   ]
 }
