@@ -23,7 +23,7 @@
             const activeKey = prog.currentPhase ? prog.currentPhase.key : (guided.phases[0]?.key || "");
             const BATCH_THRESHOLD = 36, BATCH_STEP = 24;
 
-            Oo.textContent = (t === Et ? "New profile" : wt[t] || "Profile") + (yt[t] ? " *" : "");
+            sxRenderOutlineProfileTabs(t);
             Ro.replaceChildren();
 
             const phaseEls = [];
@@ -247,7 +247,7 @@
                 return sxRenderGuidedLadder(t, e);
             }
             const i = Boolean(e.preserveDisclosure), a = i ? new Set(Array.from(Ro.querySelectorAll(".outline-branch[open]")).map(e => e.dataset.outlineBranch)) : null, o = i ? new Set(Array.from(Ro.querySelectorAll('.outline-subcategory[data-subcategory-expanded="true"]')).map(e => e.dataset.outlineSubcategory)) : null, s = i ? new Set(Array.from(Ro.querySelectorAll('.outline-topic-label[data-outline-expandable="true"][aria-expanded="true"]')).map(e => __sxClosestAction(e, "outlineRow")?.dataset.outlineId).filter(Boolean)) : null;
-            Oo.textContent = (t === Et ? "New profile" : wt[t] || "Profile") + (yt[t] ? " *" : ""), Ro.replaceChildren(),
+            sxRenderOutlineProfileTabs(t), Ro.replaceChildren(),
             sxSortedOutlineTree(t).forEach((e, branchIdx) => {
                 const d = e.name, sxCatHit = Boolean(sxReview && sxReview.has(catId(d))), sxSubHit = Boolean(sxReview && (e.subcategories || []).some(s => sxReview.has(sxResolveSubcategoryId(d, s.name))));
                 if (sxReview && !sxCatHit && !sxSubHit) return;
@@ -505,7 +505,7 @@
             if (canResumeView) {
                 e.byId("doneOutlineButton").textContent = i ? "Create profile from ratings" : "Submit what you’ve got";
                 sxResetCelebrationState(!i);
-                Oo.textContent = (n === Et ? "New profile" : wt[n] || "Profile") + (yt[n] ? " *" : "");
+                sxRenderOutlineProfileTabs(n);
                 sxOutlineRatedAtOpen = sxOutlineRatedCounts(n).rated;
                 sxOpenModalDialog(Do);
                 if (sxOutlinePausedByViewSwitch) {

@@ -5261,7 +5261,7 @@ var draftRatings = Object.create(null), draftSaveTimers = Object.create(null);
             try {
                 if (e && typeof Oo !== "undefined" && Oo && (typeof Go === "undefined" || !Go || Go === e)) {
                     const name = e === Et ? "New profile" : (wt[e] || "Profile");
-                    Oo.textContent = name + (yt[e] ? " *" : "");
+                    sxRenderOutlineProfileTabs(e);
                 }
             } catch (_) { window.SX.sxErrLog("02j-profile-state:216", _); }
             try { window.SexcapadesEngine?.Map?.invalidateVault(e); } catch (_) { window.SX.sxErrLog("02j-profile-state:217", _); }
@@ -30232,6 +30232,92 @@ var MILESTONE_SHOWN_KEY = "sx_milestone_shown_v1", milestoneBaselineSeeded = new
             t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), 1800));
         }
         if (e.byId("toastDismiss")) e.byId("toastDismiss").addEventListener("click", sxClearStatusToast);
+        // Simple Hot List profile tabs + shared display order
+        // (2026-12-13, Jason): name-only tabs in the titlebar region
+        // that showed the current profile; click flips the active
+        // profile (sxLoadProfileMap re-opens the list for them).
+        // Reorder is DISPLAY order only, persisted separately and
+        // shared by HyperMap tabs and Hot List tabs. It never
+        // touches vt key order or the selection set (en): scoring
+        // order, pair direction (profiles[0] vs [1]), participant
+        // resolution, and cast subject all keep their own order.
+var SX_PROFILE_TAB_ORDER_KEY = "sx_profile_tab_order_v1";
+        function sxProfileTabOrderStored() {
+            try { const v = JSON.parse(localStorage.getItem(SX_PROFILE_TAB_ORDER_KEY) || "[]"); return Array.isArray(v) ? v.filter(x => "string" == typeof x) : []; } catch (_) { return []; }
+        }
+        function sxProfileDisplayOrderIds(ids) {
+            const stored = sxProfileTabOrderStored(), set = new Set(ids);
+            return stored.filter(id => set.has(id)).concat(ids.filter(id => !stored.includes(id)));
+        }
+        function sxSaveProfileTabOrder(ids) {
+            try { localStorage.setItem(SX_PROFILE_TAB_ORDER_KEY, JSON.stringify(ids)); } catch (_) {}
+        }
+        function sxMoveProfileTab(id, targetId) {
+            const cur = window.SX.SX_ACTIVE_SKIN || null;
+            const ids = sxProfileDisplayOrderIds(Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !cur || profileSkins[e] === cur)));
+            const from = ids.indexOf(id), to = ids.indexOf(targetId);
+            if (from < 0 || to < 0 || from === to) return;
+            ids.splice(to, 0, ids.splice(from, 1)[0]);
+            // Preserve stored ids for other skins after this skin's order.
+            const rest = sxProfileTabOrderStored().filter(x => !ids.includes(x));
+            sxSaveProfileTabOrder(ids.concat(rest));
+            if ("function" == typeof sxRenderProfileTabs) sxRenderProfileTabs();
+            sxRenderOutlineProfileTabs(Mt || Go);
+        }
+        function sxEscapeTabText(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+        function sxRenderOutlineProfileTabs(activeId) {
+            if (!Oo) return;
+            const cur = window.SX.SX_ACTIVE_SKIN || null;
+            const ids = sxProfileDisplayOrderIds(Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !cur || profileSkins[e] === cur)));
+            if (!ids.length) { Oo.textContent = (activeId === Et ? "New profile" : wt[activeId] || "New profile"); return; }
+            Oo.innerHTML = ids.map(id => `<button type="button" draggable="true" class="outline-profile-tab${id === activeId ? " is-active" : ""}" data-outline-profile-tab="${sxEscapeTabText(id)}" aria-pressed="${id === activeId}" title="Show ${sxEscapeTabText(wt[id])} in the Hot List. Drag to reorder tabs.">${sxEscapeTabText(wt[id])}${yt[id] ? " *" : ""}</button>`).join("");
+        }
+        window.sxRenderOutlineProfileTabs = sxRenderOutlineProfileTabs;
+        window.sxProfileDisplayOrderIds = sxProfileDisplayOrderIds;
+        if (Oo) {
+            Oo.addEventListener("click", ev => {
+                const btn = ev.target.closest("[data-outline-profile-tab]");
+                if (!btn) return;
+                const id = btn.dataset.outlineProfileTab;
+                if (id && vt[id] && id !== Go) sxActivateProfile(id);
+                else sxRenderOutlineProfileTabs(id);
+            });
+            Oo.addEventListener("dragstart", ev => {
+                const btn = ev.target.closest("[data-outline-profile-tab]");
+                if (btn && ev.dataTransfer) { ev.dataTransfer.setData("text/plain", btn.dataset.outlineProfileTab); ev.dataTransfer.effectAllowed = "move"; }
+            });
+            Oo.addEventListener("dragover", ev => { if (ev.target.closest("[data-outline-profile-tab]")) ev.preventDefault(); });
+            Oo.addEventListener("drop", ev => {
+                const btn = ev.target.closest("[data-outline-profile-tab]");
+                if (!btn) return;
+                ev.preventDefault();
+                const id = ev.dataTransfer && ev.dataTransfer.getData("text/plain");
+                if (id) sxMoveProfileTab(id, btn.dataset.outlineProfileTab);
+            });
+            Oo.addEventListener("keydown", ev => {
+                if (!ev.altKey || ("ArrowLeft" !== ev.key && "ArrowRight" !== ev.key)) return;
+                const btn = ev.target.closest("[data-outline-profile-tab]");
+                if (!btn) return;
+                ev.preventDefault();
+                const tabs = Array.from(Oo.querySelectorAll("[data-outline-profile-tab]"));
+                const i = tabs.indexOf(btn), j = i + ("ArrowLeft" === ev.key ? -1 : 1);
+                if (tabs[j]) { sxMoveProfileTab(btn.dataset.outlineProfileTab, tabs[j].dataset.outlineProfileTab); const nb = Oo.querySelector(`[data-outline-profile-tab="${CSS.escape(btn.dataset.outlineProfileTab)}"]`); nb && nb.focus(); }
+            });
+        }
+        // HyperMap tab drag reorder: same display order, same store.
+        document.addEventListener("dragstart", ev => {
+            const tab = ev.target.closest && ev.target.closest(".profile-tab[data-profile-tab-id]");
+            if (tab && ev.dataTransfer) { ev.dataTransfer.setData("text/plain", tab.dataset.profileTabId); ev.dataTransfer.effectAllowed = "move"; }
+        });
+        document.addEventListener("dragover", ev => {
+            if (ev.target.closest && ev.target.closest(".profile-tab[data-profile-tab-id]")) ev.preventDefault();
+        });
+        document.addEventListener("drop", ev => {
+            const tab = ev.target.closest && ev.target.closest(".profile-tab[data-profile-tab-id]");
+            if (!tab) return;
+            const id = ev.dataTransfer && ev.dataTransfer.getData("text/plain");
+            if (id && id !== tab.dataset.profileTabId) { ev.preventDefault(); sxMoveProfileTab(id, tab.dataset.profileTabId); }
+        });
 
 /* --- Module: 03d1-outline-ladder.js --- */
         /* Hot List phase-aware progress ladder (2026-11-27):
@@ -31371,7 +31457,7 @@ var __sxParkedSectionNames = {
         }
         function __sxRenderOnDeck(e) {
             const t = window.SX.sxOnDeckMembers(e), n = window.SX.sxOnDeckIndex(e), i = document.getElementById("outlineShowOnDeck");
-            i && (i.checked = !0), Oo.textContent = (e === Et ? "New profile" : wt[e] || "Profile") + (yt[e] ? " *" : ""), Ro.replaceChildren();
+            i && (i.checked = !0), sxRenderOutlineProfileTabs(e), Ro.replaceChildren();
             __sxOnDeckCollapsed.clear();
             let r = 0;
             __sxOnDeckTierOrder.forEach(([e, i]) => {
@@ -31511,7 +31597,7 @@ var __sxParkedSectionNames = {
             const activeKey = prog.currentPhase ? prog.currentPhase.key : (guided.phases[0]?.key || "");
             const BATCH_THRESHOLD = 36, BATCH_STEP = 24;
 
-            Oo.textContent = (t === Et ? "New profile" : wt[t] || "Profile") + (yt[t] ? " *" : "");
+            sxRenderOutlineProfileTabs(t);
             Ro.replaceChildren();
 
             const phaseEls = [];
@@ -31735,7 +31821,7 @@ var __sxParkedSectionNames = {
                 return sxRenderGuidedLadder(t, e);
             }
             const i = Boolean(e.preserveDisclosure), a = i ? new Set(Array.from(Ro.querySelectorAll(".outline-branch[open]")).map(e => e.dataset.outlineBranch)) : null, o = i ? new Set(Array.from(Ro.querySelectorAll('.outline-subcategory[data-subcategory-expanded="true"]')).map(e => e.dataset.outlineSubcategory)) : null, s = i ? new Set(Array.from(Ro.querySelectorAll('.outline-topic-label[data-outline-expandable="true"][aria-expanded="true"]')).map(e => __sxClosestAction(e, "outlineRow")?.dataset.outlineId).filter(Boolean)) : null;
-            Oo.textContent = (t === Et ? "New profile" : wt[t] || "Profile") + (yt[t] ? " *" : ""), Ro.replaceChildren(),
+            sxRenderOutlineProfileTabs(t), Ro.replaceChildren(),
             sxSortedOutlineTree(t).forEach((e, branchIdx) => {
                 const d = e.name, sxCatHit = Boolean(sxReview && sxReview.has(catId(d))), sxSubHit = Boolean(sxReview && (e.subcategories || []).some(s => sxReview.has(sxResolveSubcategoryId(d, s.name))));
                 if (sxReview && !sxCatHit && !sxSubHit) return;
@@ -31993,7 +32079,7 @@ var sxOutlineScrollTop = 0, sxOutlineScrollLeft = 0, sxOutlinePausedByViewSwitch
             if (canResumeView) {
                 e.byId("doneOutlineButton").textContent = i ? "Create profile from ratings" : "Submit what you’ve got";
                 sxResetCelebrationState(!i);
-                Oo.textContent = (n === Et ? "New profile" : wt[n] || "Profile") + (yt[n] ? " *" : "");
+                sxRenderOutlineProfileTabs(n);
                 sxOutlineRatedAtOpen = sxOutlineRatedCounts(n).rated;
                 sxOpenModalDialog(Do);
                 if (sxOutlinePausedByViewSwitch) {
@@ -51806,13 +51892,13 @@ var sxTabLabelSeen = {};
                switch-back, when the restore seam re-activates the
                remembered one. */
             const sxCurSkin = window.SX.SX_ACTIVE_SKIN || null;
-            const t = Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !sxCurSkin || profileSkins[e] === sxCurSkin));
+            const t = sxProfileDisplayOrderIds(Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !sxCurSkin || profileSkins[e] === sxCurSkin)));
             Mt && !vt[Mt] && (Mt = null), It && !vt[It] && (It = null), document.documentElement.style.setProperty("--active-profile-color", Mt && vt[Mt] ? sxProfileColor(Mt) : "var(--focus)");
             const i = sxListLiveSelections(), r = Boolean(sxActiveGroupRecord()), o = i.length > 1, s = an && o, l = o || r, c = s || r, d = t.map(e => {
                 sxNormalizePairName(e);
                 if (Xw && Xw.id === e) return sxDupTabLabel(e, wt[e]), sxRenameInputMarkup(0, wt[e], `Rename ${wt[e]}`);
                 const t = i.includes(e), n = sxProfileColor(e), o = sxDupTabLabel(e, wt[e]), s = Mt === e, l = Boolean(ft[e]), c = sxClampVeilLevel(vpt[e]), d = Boolean(vht[e]), u = sxInterestColor(2 * (c - 50)), h = yt[e] ? '<sup class="profile-tab-dirty" aria-hidden="true">*</sup>' : "", g = `<button type="button" class="profile-tab-veil${d ? " is-enabled" : ""}" data-profile-veil="${sxEscapeHtmlText(e)}" aria-controls="veilPopover" aria-expanded="false" aria-pressed="${d}" aria-label="${sxEscapeHtmlText(wt[e])} Veil ${d ? "on" : "off"}, level ${c}. Open Veil settings." title="Veil ${d ? "on" : "off"} · ${c}" style="--veil-color:${u}"><svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path class="veil-icon-cloth" d="M12 2.4C9.1 2.4 6.7 2.9 4.9 3.8C5.4 7 5.2 10.2 3.5 13.6C5.4 12.6 7.2 12.3 9 13.4C10 12.6 11 12 12 11.7C13 12 14 12.6 15 13.4C16.8 12.3 18.6 12.6 20.5 13.6C18.8 10.2 18.6 7 19.1 3.8C17.3 2.9 14.9 2.4 12 2.4Z"/><path class="veil-icon-fold" d="M8.2 3.9C8.5 6.8 8.4 9.7 7.5 12.6M15.8 3.9C15.5 6.8 15.6 9.7 16.5 12.6M12 4.2V11.4"/></svg></button>`, heatBtn = `<button type="button" class="profile-tab-heat" data-profile-heat="${sxEscapeHtmlText(e)}" data-sx-term="heatMax,heatMin" aria-controls="heatPopover" aria-expanded="false" aria-label="${sxEscapeHtmlText(wt[e])} ${l ? "Group Heat" : "Heat"} ${sxEscapeHtmlText(sxHeatZone(sxHeatDisplayFor(e)))}. Open Heat settings." title="${l ? "Group Heat" : "Heat"} · ${sxEscapeHtmlText(sxHeatZone(sxHeatDisplayFor(e)))}"><svg class="sx-heat-flame" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M8 14c-4-2-4-6-1-9 0 3 2 2 2-3 4 4 5 8-1 12Zm0 0c-2-1-2-3 0-5 2 2 2 4 0 5"/></svg><span class="sx-heat-zone">${sxEscapeHtmlText(sxHeatZone(sxHeatDisplayFor(e)))}</span><svg class="sx-heat-flame" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M8 14c-4-2-4-6-1-9 0 3 2 2 2-3 4 4 5 8-1 12Zm0 0c-2-1-2-3 0-5 2 2 2 4 0 5"/></svg></button>`, loadBtn = `<button type="button" class="profile-tab-load" data-profile-load="${sxEscapeHtmlText(e)}" aria-haspopup="menu" aria-expanded="false" aria-label="Load or import data for ${sxEscapeHtmlText(wt[e])}" title="Load or import data for ${sxEscapeHtmlText(wt[e])}" data-ui-tooltip="Take a test or import profile data." data-tooltip-tap-first><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v10"/><path d="m7 9 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>`;
-                return `<span class="profile-tab" style="--profile-color:${n}"><button type="button" class="profile-tab-save" data-save-profile="${sxEscapeHtmlText(e)}" aria-label="Export ${sxEscapeHtmlText(wt[e])}" data-ui-tooltip="Export this profile map." data-tooltip-tap-first><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5 10 4h4l1.5 2.5H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h3.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></button>${g}${heatBtn}${loadBtn}<button type="button" role="tab" data-view="${sxEscapeHtmlText(e)}" class="profile-tab-button has-profile-color ${s ? "is-active " : ""}${t ? "is-selected is-multiselected " : ""}${d ? "has-veil" : ""}" style="--profile-color:${n};--veil-color:${u}" aria-selected="${s}" aria-pressed="${s}" data-ui-tooltip="Switch to this profile. Ctrl+click (Cmd+click on Mac) adds it to the group comparison." data-tooltip-name="${sxEscapeHtmlText(o)}" aria-label="${sxEscapeHtmlText(o)} profile, ${sxEscapeHtmlText(sxIdentityPlacardText(e))}${yt[e] ? ", unsaved changes" : ""}${t ? ", selected for grouping" : ""}${d ? `, Veil on at ${c}` : ""}"><span data-profile-label data-full-label="${sxEscapeHtmlText(o)}">${sxEscapeHtmlText(o)}</span>${h}</button><button type="button" class="profile-tab-close" data-close-profile="${sxEscapeHtmlText(e)}" aria-label="Close ${sxEscapeHtmlText(wt[e])} profile">×</button></span>`;
+                return `<span class="profile-tab" draggable="true" data-profile-tab-id="${sxEscapeHtmlText(e)}" title="Drag to reorder tabs" style="--profile-color:${n}"><button type="button" class="profile-tab-save" data-save-profile="${sxEscapeHtmlText(e)}" aria-label="Export ${sxEscapeHtmlText(wt[e])}" data-ui-tooltip="Export this profile map." data-tooltip-tap-first><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5 10 4h4l1.5 2.5H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h3.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></button>${g}${heatBtn}${loadBtn}<button type="button" role="tab" data-view="${sxEscapeHtmlText(e)}" class="profile-tab-button has-profile-color ${s ? "is-active " : ""}${t ? "is-selected is-multiselected " : ""}${d ? "has-veil" : ""}" style="--profile-color:${n};--veil-color:${u}" aria-selected="${s}" aria-pressed="${s}" data-ui-tooltip="Switch to this profile. Ctrl+click (Cmd+click on Mac) adds it to the group comparison." data-tooltip-name="${sxEscapeHtmlText(o)}" aria-label="${sxEscapeHtmlText(o)} profile, ${sxEscapeHtmlText(sxIdentityPlacardText(e))}${yt[e] ? ", unsaved changes" : ""}${t ? ", selected for grouping" : ""}${d ? `, Veil on at ${c}` : ""}"><span data-profile-label data-full-label="${sxEscapeHtmlText(o)}">${sxEscapeHtmlText(o)}</span>${h}</button><button type="button" class="profile-tab-close" data-close-profile="${sxEscapeHtmlText(e)}" aria-label="Close ${sxEscapeHtmlText(wt[e])} profile">×</button></span>`;
             }), u = Xw && null === Xw.id ? sxRenameInputMarkup(0, "", "Name new profile") : "", p = `<span class="profile-add-stack"><button type="button" class="profile-add" data-add-profile aria-label="Add or import a profile" aria-haspopup="menu" aria-expanded="false" title="Add or import a profile">+</button>${sxMatchIconsHtml()}</span>`, h = d.pop() || "", g = e.byId("profileTabs"); const sxMtHtml = sxMatchTabsHtml();
             g.classList.remove("is-empty"), e.one(".toolbar").classList.toggle("has-no-profiles", !t.length);
             const m = e.byId("firstVisitCta"), fvcDismissed = new URLSearchParams(location.search).get("hide-start-cta") === "1", fvcRestore = e.byId("showFirstVisitCta");
@@ -51828,7 +51914,7 @@ var sxTabLabelSeen = {};
             const x = e.byId("overlayStatus");
             x.textContent = "", x.parentElement.hidden = !0, e.one(".filters").hidden = !t.length,
             sxSyncBlindControls(), e.one(".scribe-separator").hidden = !t.length, e.one(".actions-separator").hidden = !t.length, 
-            sxRefreshCompareMatch(), e.byId("newBlankProfile") && (e.byId("newBlankProfile").hidden = !1), sxMarkLoadedSamples();
+            sxRefreshCompareMatch(), "function" == typeof sxRenderOutlineProfileTabs && sxRenderOutlineProfileTabs(Mt), e.byId("newBlankProfile") && (e.byId("newBlankProfile").hidden = !1), sxMarkLoadedSamples();
         }
         function sxFindProfileByName(e) {
             return Object.keys(wt).find(t => wt[t].toLocaleLowerCase() === e.toLocaleLowerCase()) || null;

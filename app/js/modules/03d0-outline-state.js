@@ -831,3 +831,89 @@
             t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), 1800));
         }
         if (e.byId("toastDismiss")) e.byId("toastDismiss").addEventListener("click", sxClearStatusToast);
+        // Simple Hot List profile tabs + shared display order
+        // (2026-12-13, Jason): name-only tabs in the titlebar region
+        // that showed the current profile; click flips the active
+        // profile (sxLoadProfileMap re-opens the list for them).
+        // Reorder is DISPLAY order only, persisted separately and
+        // shared by HyperMap tabs and Hot List tabs. It never
+        // touches vt key order or the selection set (en): scoring
+        // order, pair direction (profiles[0] vs [1]), participant
+        // resolution, and cast subject all keep their own order.
+        const SX_PROFILE_TAB_ORDER_KEY = "sx_profile_tab_order_v1";
+        function sxProfileTabOrderStored() {
+            try { const v = JSON.parse(localStorage.getItem(SX_PROFILE_TAB_ORDER_KEY) || "[]"); return Array.isArray(v) ? v.filter(x => "string" == typeof x) : []; } catch (_) { return []; }
+        }
+        function sxProfileDisplayOrderIds(ids) {
+            const stored = sxProfileTabOrderStored(), set = new Set(ids);
+            return stored.filter(id => set.has(id)).concat(ids.filter(id => !stored.includes(id)));
+        }
+        function sxSaveProfileTabOrder(ids) {
+            try { localStorage.setItem(SX_PROFILE_TAB_ORDER_KEY, JSON.stringify(ids)); } catch (_) {}
+        }
+        function sxMoveProfileTab(id, targetId) {
+            const cur = window.SX.SX_ACTIVE_SKIN || null;
+            const ids = sxProfileDisplayOrderIds(Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !cur || profileSkins[e] === cur)));
+            const from = ids.indexOf(id), to = ids.indexOf(targetId);
+            if (from < 0 || to < 0 || from === to) return;
+            ids.splice(to, 0, ids.splice(from, 1)[0]);
+            // Preserve stored ids for other skins after this skin's order.
+            const rest = sxProfileTabOrderStored().filter(x => !ids.includes(x));
+            sxSaveProfileTabOrder(ids.concat(rest));
+            if ("function" == typeof sxRenderProfileTabs) sxRenderProfileTabs();
+            sxRenderOutlineProfileTabs(Mt || Go);
+        }
+        function sxEscapeTabText(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+        function sxRenderOutlineProfileTabs(activeId) {
+            if (!Oo) return;
+            const cur = window.SX.SX_ACTIVE_SKIN || null;
+            const ids = sxProfileDisplayOrderIds(Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !cur || profileSkins[e] === cur)));
+            if (!ids.length) { Oo.textContent = (activeId === Et ? "New profile" : wt[activeId] || "New profile"); return; }
+            Oo.innerHTML = ids.map(id => `<button type="button" draggable="true" class="outline-profile-tab${id === activeId ? " is-active" : ""}" data-outline-profile-tab="${sxEscapeTabText(id)}" aria-pressed="${id === activeId}" title="Show ${sxEscapeTabText(wt[id])} in the Hot List. Drag to reorder tabs.">${sxEscapeTabText(wt[id])}${yt[id] ? " *" : ""}</button>`).join("");
+        }
+        window.sxRenderOutlineProfileTabs = sxRenderOutlineProfileTabs;
+        window.sxProfileDisplayOrderIds = sxProfileDisplayOrderIds;
+        if (Oo) {
+            Oo.addEventListener("click", ev => {
+                const btn = ev.target.closest("[data-outline-profile-tab]");
+                if (!btn) return;
+                const id = btn.dataset.outlineProfileTab;
+                if (id && vt[id] && id !== Go) sxActivateProfile(id);
+                else sxRenderOutlineProfileTabs(id);
+            });
+            Oo.addEventListener("dragstart", ev => {
+                const btn = ev.target.closest("[data-outline-profile-tab]");
+                if (btn && ev.dataTransfer) { ev.dataTransfer.setData("text/plain", btn.dataset.outlineProfileTab); ev.dataTransfer.effectAllowed = "move"; }
+            });
+            Oo.addEventListener("dragover", ev => { if (ev.target.closest("[data-outline-profile-tab]")) ev.preventDefault(); });
+            Oo.addEventListener("drop", ev => {
+                const btn = ev.target.closest("[data-outline-profile-tab]");
+                if (!btn) return;
+                ev.preventDefault();
+                const id = ev.dataTransfer && ev.dataTransfer.getData("text/plain");
+                if (id) sxMoveProfileTab(id, btn.dataset.outlineProfileTab);
+            });
+            Oo.addEventListener("keydown", ev => {
+                if (!ev.altKey || ("ArrowLeft" !== ev.key && "ArrowRight" !== ev.key)) return;
+                const btn = ev.target.closest("[data-outline-profile-tab]");
+                if (!btn) return;
+                ev.preventDefault();
+                const tabs = Array.from(Oo.querySelectorAll("[data-outline-profile-tab]"));
+                const i = tabs.indexOf(btn), j = i + ("ArrowLeft" === ev.key ? -1 : 1);
+                if (tabs[j]) { sxMoveProfileTab(btn.dataset.outlineProfileTab, tabs[j].dataset.outlineProfileTab); const nb = Oo.querySelector(`[data-outline-profile-tab="${CSS.escape(btn.dataset.outlineProfileTab)}"]`); nb && nb.focus(); }
+            });
+        }
+        // HyperMap tab drag reorder: same display order, same store.
+        document.addEventListener("dragstart", ev => {
+            const tab = ev.target.closest && ev.target.closest(".profile-tab[data-profile-tab-id]");
+            if (tab && ev.dataTransfer) { ev.dataTransfer.setData("text/plain", tab.dataset.profileTabId); ev.dataTransfer.effectAllowed = "move"; }
+        });
+        document.addEventListener("dragover", ev => {
+            if (ev.target.closest && ev.target.closest(".profile-tab[data-profile-tab-id]")) ev.preventDefault();
+        });
+        document.addEventListener("drop", ev => {
+            const tab = ev.target.closest && ev.target.closest(".profile-tab[data-profile-tab-id]");
+            if (!tab) return;
+            const id = ev.dataTransfer && ev.dataTransfer.getData("text/plain");
+            if (id && id !== tab.dataset.profileTabId) { ev.preventDefault(); sxMoveProfileTab(id, tab.dataset.profileTabId); }
+        });

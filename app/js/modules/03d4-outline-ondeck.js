@@ -576,7 +576,7 @@
         }
         function __sxRenderOnDeck(e) {
             const t = window.SX.sxOnDeckMembers(e), n = window.SX.sxOnDeckIndex(e), i = document.getElementById("outlineShowOnDeck");
-            i && (i.checked = !0), Oo.textContent = (e === Et ? "New profile" : wt[e] || "Profile") + (yt[e] ? " *" : ""), Ro.replaceChildren();
+            i && (i.checked = !0), sxRenderOutlineProfileTabs(e), Ro.replaceChildren();
             __sxOnDeckCollapsed.clear();
             let r = 0;
             __sxOnDeckTierOrder.forEach(([e, i]) => {

@@ -3506,6 +3506,10 @@ textarea{font-size:16px}
 .fetlife-map-body input[type="text"]{font-size:16px;min-height:44px}
 
 
+#outlineDialog .outline-profile-name{display:inline-flex;gap:4px;align-items:center;overflow-x:auto;max-width:44vw;scrollbar-width:none}
+#outlineDialog .outline-profile-tab{border:1px solid transparent;background:transparent;color:var(--muted,#9fb3c8);font:inherit;font-weight:650;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#outlineDialog .outline-profile-tab:hover{color:var(--ink,#fff)}
+#outlineDialog .outline-profile-tab.is-active{color:var(--focus);border-color:color-mix(in srgb,var(--focus) 55%,transparent);background:color-mix(in srgb,var(--focus) 14%,transparent)}
 
 /* --- Component: 06-compare-views-dialogs.css --- */
 /* Compare view on the sync engine: the readings live in match tabs in the

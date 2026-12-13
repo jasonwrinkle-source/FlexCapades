@@ -499,7 +499,7 @@
             try {
                 if (e && typeof Oo !== "undefined" && Oo && (typeof Go === "undefined" || !Go || Go === e)) {
                     const name = e === Et ? "New profile" : (wt[e] || "Profile");
-                    Oo.textContent = name + (yt[e] ? " *" : "");
+                    sxRenderOutlineProfileTabs(e);
                 }
             } catch (_) { window.SX.sxErrLog("02j-profile-state:216", _); }
             try { window.SexcapadesEngine?.Map?.invalidateVault(e); } catch (_) { window.SX.sxErrLog("02j-profile-state:217", _); }
