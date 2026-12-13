@@ -779,6 +779,260 @@
       },
       "category": "The social floor",
       "candidates": 2
+    },
+    {
+      "id": "xda0083",
+      "topic": "Tradition vs. Fusion",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "rooted-cultural-lineage": 3,
+        "borderless-hybrid-fusion": 3
+      },
+      "category": "The social floor",
+      "candidates": 3
+    },
+    {
+      "id": "xda0084",
+      "topic": "Floorcraft form",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "ronda": 3,
+        "jam-circle": 3,
+        "lanes": 3
+      },
+      "category": "The social floor",
+      "candidates": 3
+    },
+    {
+      "id": "xda0058",
+      "topic": "Musicality",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 4
+      },
+      "category": "Music & movement",
+      "candidates": 2
+    },
+    {
+      "id": "xda0061",
+      "topic": "Preferred tempo",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "slow-and-spacious": 3,
+        "mid-tempo": 3,
+        "fast-and-driving": 3
+      },
+      "category": "Music & movement",
+      "candidates": 3
+    },
+    {
+      "id": "xda0079",
+      "topic": "Rhythmic Anchor",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "strict-on-beat-pocket": 3,
+        "syncopated-off-beat-play": 3,
+        "lyrical-melody-vocals": 3,
+        "dramatic-hits-breaks": 3
+      },
+      "category": "Music & movement",
+      "candidates": 4
+    },
+    {
+      "id": "xda0059",
+      "topic": "Improvising",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Music & movement",
+      "candidates": 2
+    },
+    {
+      "id": "xda0080",
+      "topic": "Styling & Embellishment",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "clean-minimalist-lines": 4,
+        "expressive-solo-flair": 3
+      },
+      "category": "Music & movement",
+      "candidates": 3
+    },
+    {
+      "id": "xda0081",
+      "topic": "Playfulness & Humor",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "earnest-romantic-focus": 3,
+        "cheeky-mischief-sabotage": 3
+      },
+      "category": "Music & movement",
+      "candidates": 2
+    },
+    {
+      "id": "xda0062",
+      "topic": "Dancing to live music",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Music & movement",
+      "candidates": 2
+    },
+    {
+      "id": "xda0060",
+      "topic": "Choreographed routines",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Music & movement",
+      "candidates": 3
+    },
+    {
+      "id": "xda0063",
+      "topic": "Performing",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Music & movement",
+      "candidates": 3
+    },
+    {
+      "id": "xda0064",
+      "topic": "Competing",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Music & movement",
+      "candidates": 3
+    },
+    {
+      "id": "xda0065",
+      "topic": "The weekly social",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 2
+    },
+    {
+      "id": "xda0066",
+      "topic": "Balls & formals",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 2
+    },
+    {
+      "id": "xda0067",
+      "topic": "Clubs",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 2
+    },
+    {
+      "id": "xda0068",
+      "topic": "Weddings",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 2
+    },
+    {
+      "id": "xda0069",
+      "topic": "Dance weekends & exchanges",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 2
+    },
+    {
+      "id": "xda0070",
+      "topic": "Group classes",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 2
+    },
+    {
+      "id": "xda0071",
+      "topic": "Private lessons",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 2
+    },
+    {
+      "id": "xda0072",
+      "topic": "Dancing outdoors",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 2
+    },
+    {
+      "id": "xda0073",
+      "topic": "Dancing at home",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "self": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 3
+    },
+    {
+      "id": "xda0085",
+      "topic": "Costume and dress",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "part-of-the-dance": 3,
+        "irrelevant": 3,
+        "identity": 3
+      },
+      "category": "Settings & scenes",
+      "candidates": 3
     }
   ],
   "additions": [
@@ -2437,31 +2691,670 @@
       ],
       "sources": [],
       "note": "Editorial inference from Safe dance practice » Ausdance | Dance Advocacy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0083:rooted-cultural-lineage#CWDEEP1",
+      "topicId": "xda0083",
+      "blockKey": "rooted-cultural-lineage",
+      "text": "I want to know which details a community considers essential before I decide which ones to leave out of a class I teach.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://ich.unesco.org/en/RL?RL=00258"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Tango - UNESCO Intangible Cultural Heritage. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0083:borderless-hybrid-fusion#CWDEEP2",
+      "topicId": "xda0083",
+      "blockKey": "borderless-hybrid-fusion",
+      "text": "I like discovering that a movement I learned in one tradition answers a musical question I first heard in another.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/reference/62380/reference-article-abstract/588924432"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Salsa | Oxford Bibliographies in Latino Studies | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0083:rooted-cultural-lineage#CWDEEP3",
+      "topicId": "xda0083",
+      "blockKey": "rooted-cultural-lineage",
+      "text": "I want someone who follows my enthusiasm for a dance to be able to find the musicians and communities that shaped it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.spurlock.illinois.edu/exhibits/online/blues/history.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Blues Dancing and Its African American Roots, Online Exhibits, Exhibits, Spurlock Museum, U of I. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0084:ronda#CWDEEP1",
+      "topicId": "xda0084",
+      "blockKey": "ronda",
+      "text": "I like knowing how the couple ahead of us is likely to move without having to negotiate every crossing.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://files.core.ac.uk/download/pdf/97833565.pdf#page=118"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Interactive Tango Milonga. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0084:jam-circle#CWDEEP2",
+      "topicId": "xda0084",
+      "blockKey": "jam-circle",
+      "text": "I enjoy being part of the group that builds the excitement for somebody else’s brief turn in the center.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.loc.gov/loc/lcib/9513/afc.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 1930s Dance Revival (June 26, 1995) - Library of Congress Information Bulletin. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0084:lanes#CWDEEP3",
+      "topicId": "xda0084",
+      "blockKey": "lanes",
+      "text": "I appreciate a layout where people traveling quickly and people staying in place can share the same song.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://usadance.org/members/group_content_view.asp?group=88141&id=1137897"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Dance Etiquette Frequently Asked Questions. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0058:self#CWDEEP1",
+      "topicId": "xda0058",
+      "blockKey": "self",
+      "text": "I like hearing an instrument in a familiar recording for the first time because a partner chose to dance to it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.spurlock.illinois.edu/exhibits/online/blues/history.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Blues Dancing and Its African American Roots, Online Exhibits, Exhibits, Spurlock Museum, U of I. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0058:self#CWDEEP2",
+      "topicId": "xda0058",
+      "blockKey": "self",
+      "text": "I enjoy being able to repeat a plain step and make it feel different just by changing where it falls within the phrase.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iadms.azurewebsites.net/media/dtvep123/iadms-resource-paper-motor-learning-and-teaching-dance.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IADMS Resource Paper - Motor-Learning-and-Teaching-Dance REV2025.docx. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0061:slow-and-spacious#CWDEEP1",
+      "topicId": "xda0061",
+      "blockKey": "slow-and-spacious",
+      "text": "A slower track gives me time to tell the difference between an invitation and my own anticipation of it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/24866454/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Can dancers suppress the haptically mediated interpersonal entrainment during rhythmic sway?. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0061:mid-tempo#CWDEEP2",
+      "topicId": "xda0061",
+      "blockKey": "mid-tempo",
+      "text": "I like a pace where I can try a new idea and recover in time for the next phrase if it does not work.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iadms.azurewebsites.net/media/dtvep123/iadms-resource-paper-motor-learning-and-teaching-dance.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IADMS Resource Paper - Motor-Learning-and-Teaching-Dance REV2025.docx. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0061:fast-and-driving#CWDEEP3",
+      "topicId": "xda0061",
+      "blockKey": "fast-and-driving",
+      "text": "A fast tune makes me choose the one accent I really want instead of trying to show everything I hear.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.loc.gov/loc/lcib/9513/afc.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 1930s Dance Revival (June 26, 1995) - Library of Congress Information Bulletin. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0079:strict-on-beat-pocket#CWDEEP1",
+      "topicId": "xda0079",
+      "blockKey": "strict-on-beat-pocket",
+      "text": "I like the feeling of arriving with a roomful of people on the same beat even when our steps differ.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/27540276/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Silent disco: dancing in synchrony leads to elevated pain thresholds and social closeness.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0079:syncopated-off-beat-play#CWDEEP2",
+      "topicId": "xda0079",
+      "blockKey": "syncopated-off-beat-play",
+      "text": "I enjoy hearing the beat continue in my head while my feet answer the spaces between it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.spurlock.illinois.edu/exhibits/online/blues/history.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Blues Dancing and Its African American Roots, Online Exhibits, Exhibits, Spurlock Museum, U of I. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0079:lyrical-melody-vocals#CWDEEP3",
+      "topicId": "xda0079",
+      "blockKey": "lyrical-melody-vocals",
+      "text": "Knowing the words can make me choose a different movement for two verses with exactly the same rhythm.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/reference/62380/reference-article-abstract/588924432"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Salsa | Oxford Bibliographies in Latino Studies | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0079:dramatic-hits-breaks#CWDEEP4",
+      "topicId": "xda0079",
+      "blockKey": "dramatic-hits-breaks",
+      "text": "I love the shared suspense just before a break when neither of us knows how the other will mark it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.loc.gov/loc/lcib/9513/afc.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 1930s Dance Revival (June 26, 1995) - Library of Congress Information Bulletin. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0059:self#CWDEEP1",
+      "topicId": "xda0059",
+      "blockKey": "self",
+      "text": "I enjoy discovering that a mistake can become the beginning of a phrase worth repeating.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/30881331/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Learning Choreography: An Investigation of Motor Imagery, Attentional Effort, and Expertise in Modern Dance.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0059:self#CWDEEP2",
+      "topicId": "xda0059",
+      "blockKey": "self",
+      "text": "I want a partner to be able to change the direction of an idea I started before I know how it will end.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/24866454/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Can dancers suppress the haptically mediated interpersonal entrainment during rhythmic sway?. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0080:clean-minimalist-lines#CWDEEP1",
+      "topicId": "xda0080",
+      "blockKey": "clean-minimalist-lines",
+      "text": "I like leaving enough visual quiet that a tiny change in someone else’s movement becomes noticeable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/24866454/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Can dancers suppress the haptically mediated interpersonal entrainment during rhythmic sway?. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0080:expressive-solo-flair#CWDEEP2",
+      "topicId": "xda0080",
+      "blockKey": "expressive-solo-flair",
+      "text": "I enjoy seeing how much of my own style survives when I learn the same sequence as everyone in class.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iadms.azurewebsites.net/media/dtvep123/iadms-resource-paper-motor-learning-and-teaching-dance.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IADMS Resource Paper - Motor-Learning-and-Teaching-Dance REV2025.docx. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0080:clean-minimalist-lines#CWDEEP3",
+      "topicId": "xda0080",
+      "blockKey": "clean-minimalist-lines",
+      "text": "I prefer a movement I can repeat comfortably at different energy levels to a flourish I feel obliged to reproduce.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.onedanceuk.org/programmes/equality-diversity-and-inclusion/considering-difference-making-dance-accessible"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Considering Difference – Making Dance Accessible. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0081:earnest-romantic-focus#CWDEEP1",
+      "topicId": "xda0081",
+      "blockKey": "earnest-romantic-focus",
+      "text": "I like being able to take a tender moment seriously without feeling I have to defuse it with a joke.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://cdss.org/wp-content/uploads/resources/ccs-toolkit/CCS-Toolkit-Full.pdf#page=52"
+      ],
+      "sources": [],
+      "note": "Editorial inference from • Consent is about communication. Receiving consent includes verbal communication and physical cues. If someone resists a mov. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0081:cheeky-mischief-sabotage#CWDEEP2",
+      "topicId": "xda0081",
+      "blockKey": "cheeky-mischief-sabotage",
+      "text": "I love when a partner quotes a movement I made earlier in the song and turns it into a joke only we recognize.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.loc.gov/loc/lcib/9513/afc.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 1930s Dance Revival (June 26, 1995) - Library of Congress Information Bulletin. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0062:self#CWDEEP1",
+      "topicId": "xda0062",
+      "blockKey": "self",
+      "text": "I enjoy hearing a familiar tune change length in response to the room so I cannot simply repeat what I did to the recording.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://guides.loc.gov/louisiana-folklife"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research Guides: American Folklife Center Collections: Louisiana: Introduction. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0062:self#CWDEEP2",
+      "topicId": "xda0062",
+      "blockKey": "self",
+      "text": "I like being able to thank the musicians whose choices gave us a particularly memorable dance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.loc.gov/loc/lcib/9513/afc.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 1930s Dance Revival (June 26, 1995) - Library of Congress Information Bulletin. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0060:self#CWDA2",
+      "topicId": "xda0060",
+      "blockKey": "self",
+      "text": "I like making a set routine that can be written down and taught to another group even when none of us who made it are there to demonstrate.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dancenotation.org/labanotation-services/"
+      ],
+      "note": "The Dance Notation Bureau documents preparation of scores used for future stagings. Preference for choreography on account of that transfer is inferred."
+    },
+    {
+      "id": "R:xda0060:self#CWDEEP1",
+      "topicId": "xda0060",
+      "blockKey": "self",
+      "text": "I like knowing exactly where the next passage goes so I can concentrate on how I want to perform it tonight.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/30881331/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Learning Choreography: An Investigation of Motor Imagery, Attentional Effort, and Expertise in Modern Dance.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0060:self#CWDEEP2",
+      "topicId": "xda0060",
+      "blockKey": "self",
+      "text": "A shared sequence lets me tell whether a change in timing really improved the group’s movement or just felt better to me.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iadms.azurewebsites.net/media/dtvep123/iadms-resource-paper-motor-learning-and-teaching-dance.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IADMS Resource Paper - Motor-Learning-and-Teaching-Dance REV2025.docx. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0063:self#CWDA3",
+      "topicId": "xda0063",
+      "blockKey": "self",
+      "text": "I want to perform with an inclusive dance company because what we do onstage can change what people assume disabled dancers and dance itself can be.",
+      "status": "documented",
+      "sources": [
+        "https://candoco.co.uk/wp-content/uploads/2019/10/FINAL_Candoco_Student_Resource_Pack.pdf#page=47"
+      ],
+      "researchContext": [
+        "https://candoco.co.uk/wp-content/uploads/2019/10/FINAL_Candoco_Student_Resource_Pack.pdf#page=47"
+      ],
+      "note": "A Candoco performer explicitly describes the importance of addressing audience preconceptions through the stage work. The first-person text is a synthesis of the account."
+    },
+    {
+      "id": "R:xda0063:self#CWDEEP1",
+      "topicId": "xda0063",
+      "blockKey": "self",
+      "text": "I enjoy discovering which part of a piece an audience responds to before anybody tells them what it is supposed to mean.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.arts.gov/sites/default/files/US_Patterns_of_Arts_ParticipationRevised.pdf#page=98"
+      ],
+      "sources": [],
+      "note": "Editorial inference from U.S. Patterns of Arts Participation: A Full Report from the 2017 Survey of Public Participation in the Arts. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0063:self#CWDEEP2",
+      "topicId": "xda0063",
+      "blockKey": "self",
+      "text": "I like shaping a movement so someone across a room can understand an idea that usually only my partner feels.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/30881331/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Learning Choreography: An Investigation of Motor Imagery, Attentional Effort, and Expertise in Modern Dance.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0064:self#CWDEEP1",
+      "topicId": "xda0064",
+      "blockKey": "self",
+      "text": "I want to know how my dancing comes across with a partner I did not choose or rehearse with.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.worldsdc.com/wp-content/uploads/2026/03/Revised-WSDC-Registry-Event-Rules-Updated-Jan172026-V2026.1B.pdf#page=19"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Revised WSDC Registry Event Rules Yvonne_Jan 17, 2026 V2026.1B.docx. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0064:self#CWDEEP2",
+      "topicId": "xda0064",
+      "blockKey": "self",
+      "text": "A fixed event date helps me finish a piece I would otherwise keep revising indefinitely.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://ucwdc.org/competitors/teams-competition/divisions/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Divisions – UCWDC. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0064:self#CWDEEP3",
+      "topicId": "xda0064",
+      "blockKey": "self",
+      "text": "I am interested in which parts of my dancing different judges agree on even when their rankings differ.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.worldsdc.com/wp-content/uploads/2026/03/Revised-WSDC-Registry-Event-Rules-Updated-Jan172026-V2026.1B.pdf#page=19"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Revised WSDC Registry Event Rules Yvonne_Jan 17, 2026 V2026.1B.docx. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0065:self#CWDEEP1",
+      "topicId": "xda0065",
+      "blockKey": "self",
+      "text": "I like having somewhere I can return after a few weeks away without needing a fresh invitation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://camp.cdss.org/wp-content/uploads/community-dance-standards-2024_proof1.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from community dance standards 2024_proof1. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0065:self#CWDEEP2",
+      "topicId": "xda0065",
+      "blockKey": "self",
+      "text": "A regular floor lets me try something I learned in class soon enough to remember what I wanted to test.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iadms.azurewebsites.net/media/dtvep123/iadms-resource-paper-motor-learning-and-teaching-dance.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IADMS Resource Paper - Motor-Learning-and-Teaching-Dance REV2025.docx. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0066:self#CWDEEP1",
+      "topicId": "xda0066",
+      "blockKey": "self",
+      "text": "I enjoy the preparation with friends who might otherwise arrive separately and leave as soon as the music stops.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.loc.gov/collections/dance-instruction-manuals-from-1490-to-1920/articles-and-essays/western-social-dance-an-overview-of-the-collection/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Western Social Dance: An Overview of the Collection | Articles and Essays | An American Ballroom Companion: Dance Instruction. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0066:self#CWDEEP2",
+      "topicId": "xda0066",
+      "blockKey": "self",
+      "text": "A special occasion gives me a reason to learn an older dance that rarely makes it onto a weekly program.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.loc.gov/collections/dance-instruction-manuals-from-1490-to-1920/articles-and-essays/western-social-dance-an-overview-of-the-collection/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Western Social Dance: An Overview of the Collection | Articles and Essays | An American Ballroom Companion: Dance Instruction. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0067:self#CWDEEP1",
+      "topicId": "xda0067",
+      "blockKey": "self",
+      "text": "I like being able to arrive alone and join a rhythm already in progress without waiting for anyone to ask me.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.discoverpuertorico.com/article/guide-to-reggaeton-puerto-rico"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Guide to Reggaetón: Music, History, Popular Artists. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0067:self#CWDEEP2",
+      "topicId": "xda0067",
+      "blockKey": "self",
+      "text": "I enjoy following the way a DJ leads the room from one musical style into another without a formal end to each dance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/reference/62380/reference-article-abstract/588924432"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Salsa | Oxford Bibliographies in Latino Studies | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0068:self#CWDEEP1",
+      "topicId": "xda0068",
+      "blockKey": "self",
+      "text": "I like seeing a relative teach a step that nobody thought to record when the older generation danced it regularly.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.loc.gov/collections/dance-instruction-manuals-from-1490-to-1920/articles-and-essays/western-social-dance-an-overview-of-the-collection/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Western Social Dance: An Overview of the Collection | Articles and Essays | An American Ballroom Companion: Dance Instruction. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0068:self#CWDEEP2",
+      "topicId": "xda0068",
+      "blockKey": "self",
+      "text": "I can take part in a celebration with people whose language I barely speak once we find a movement we share.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/27540276/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Silent disco: dancing in synchrony leads to elevated pain thresholds and social closeness.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0069:self#CWDEEP1",
+      "topicId": "xda0069",
+      "blockKey": "self",
+      "text": "I enjoy visiting another community long enough to discover which rules I thought were universal are customs of my home floor.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://cdss.org/wp-content/uploads/resources/18_Attracting_Younger_Dancers.pdf#page=2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ATTRACTING\t\r  YOUNGER\t\r  DANCERS:\t\r  Creating\t\r  and\t\r  maintaining\t\r  a\t\r  multigenerational. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0069:self#CWDEEP2",
+      "topicId": "xda0069",
+      "blockKey": "self",
+      "text": "I like having another chance the next day to try what I learned from a partner the night before.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iadms.azurewebsites.net/media/dtvep123/iadms-resource-paper-motor-learning-and-teaching-dance.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IADMS Resource Paper - Motor-Learning-and-Teaching-Dance REV2025.docx. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0070:self#CWDEEP1",
+      "topicId": "xda0070",
+      "blockKey": "self",
+      "text": "I often understand a correction better when I see the teacher offer it to someone else first.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iadms.azurewebsites.net/media/dtvep123/iadms-resource-paper-motor-learning-and-teaching-dance.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IADMS Resource Paper - Motor-Learning-and-Teaching-Dance REV2025.docx. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0070:self#CWDEEP2",
+      "topicId": "xda0070",
+      "blockKey": "self",
+      "text": "I like seeing several versions of a movement that work for different bodies instead of assuming the teacher’s version is the only one.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.onedanceuk.org/programmes/equality-diversity-and-inclusion/considering-difference-making-dance-accessible"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Considering Difference – Making Dance Accessible. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0071:self#CWDEEP1",
+      "topicId": "xda0071",
+      "blockKey": "self",
+      "text": "I want to spend the lesson on the few seconds before a mistake rather than repeat the whole routine to reach it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iadms.azurewebsites.net/media/dtvep123/iadms-resource-paper-motor-learning-and-teaching-dance.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IADMS Resource Paper - Motor-Learning-and-Teaching-Dance REV2025.docx. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0071:self#CWDEEP2",
+      "topicId": "xda0071",
+      "blockKey": "self",
+      "text": "I appreciate being able to discuss an adaptation privately before trying it with a group.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.onedanceuk.org/programmes/equality-diversity-and-inclusion/considering-difference-making-dance-accessible"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Considering Difference – Making Dance Accessible. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0072:self#CWDEEP1",
+      "topicId": "xda0072",
+      "blockKey": "self",
+      "text": "I like adjusting a familiar routine to the space and surface I actually find instead of relying on studio landmarks.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://ausdance.org.au/articles/details/safe-dance-practice"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Safe dance practice » Ausdance | Dance Advocacy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0072:self#CWDEEP2",
+      "topicId": "xda0072",
+      "blockKey": "self",
+      "text": "I enjoy seeing someone who never planned to attend a dance stop for a song and decide to join.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.arts.gov/sites/default/files/US_Patterns_of_Arts_ParticipationRevised.pdf#page=98"
+      ],
+      "sources": [],
+      "note": "Editorial inference from U.S. Patterns of Arts Participation: A Full Report from the 2017 Survey of Public Participation in the Arts. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0073:self#CWDA4",
+      "topicId": "xda0073",
+      "blockKey": "self",
+      "text": "I choose a guided dance class I can join from home on days when getting to a studio or finding a suitable local class would keep me from dancing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://danceforparkinsons.org/take-a-class/dance-at-home/"
+      ],
+      "note": "The program provides remote and on-demand instruction to people who cannot access a suitable in-person class. The participant preference is inferred. The proposal makes no claim about health outcomes."
+    },
+    {
+      "id": "R:xda0073:self#CWDEEP1",
+      "topicId": "xda0073",
+      "blockKey": "self",
+      "text": "I enjoy being able to repeat a favorite passage of music until I hear something in it that I missed the first time.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/30881331/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Learning Choreography: An Investigation of Motor Imagery, Attentional Effort, and Expertise in Modern Dance.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0073:self#CWDEEP2",
+      "topicId": "xda0073",
+      "blockKey": "self",
+      "text": "I like choosing my own lighting and sound level instead of asking a whole room to change for me.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.onedanceuk.org/programmes/equality-diversity-and-inclusion/considering-difference-making-dance-accessible"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Considering Difference – Making Dance Accessible. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0085:part-of-the-dance#CWDEEP1",
+      "topicId": "xda0085",
+      "blockKey": "part-of-the-dance",
+      "text": "I like choosing clothing whose movement makes the shape of a turn visible after my feet have stopped.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.loc.gov/collections/dance-instruction-manuals-from-1490-to-1920/articles-and-essays/western-social-dance-an-overview-of-the-collection/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Western Social Dance: An Overview of the Collection | Articles and Essays | An American Ballroom Companion: Dance Instruction. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0085:irrelevant#CWDEEP2",
+      "topicId": "xda0085",
+      "blockKey": "irrelevant",
+      "text": "I want to be able to join a dance with what I already own and still be treated as a serious participant.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.onedanceuk.org/programmes/equality-diversity-and-inclusion/considering-difference-making-dance-accessible"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Considering Difference – Making Dance Accessible. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xda0085:identity#CWDEEP3",
+      "topicId": "xda0085",
+      "blockKey": "identity",
+      "text": "I like wearing something that gives me a chance to tell people who introduced me to the dance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.spurlock.illinois.edu/exhibits/online/blues/history.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Blues Dancing and Its African American Roots, Online Exhibits, Exhibits, Spurlock Museum, U of I. Context only. No claim of prevalence or direct testimony."
     }
   ],
-  "reviewedTopicCount": 64,
-  "remainingTopicIds": [
-    "xda0083",
-    "xda0084",
-    "xda0058",
-    "xda0061",
-    "xda0079",
-    "xda0059",
-    "xda0080",
-    "xda0081",
-    "xda0062",
-    "xda0060",
-    "xda0063",
-    "xda0064",
-    "xda0065",
-    "xda0066",
-    "xda0067",
-    "xda0068",
-    "xda0069",
-    "xda0070",
-    "xda0071",
-    "xda0072",
-    "xda0073",
-    "xda0085"
-  ]
+  "reviewedTopicCount": 86,
+  "remainingTopicIds": []
 }
