@@ -1,0 +1,1060 @@
+{
+  "skin": "linguacapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "ffa339160c2d95cf13b4446e047efbf229454cb71c89847591c0cfcfaf562dfc",
+    "topics": 40
+  },
+  "reviewedTopicCount": 24,
+  "remainingTopicIds": [
+    "xli0020",
+    "xli0021",
+    "xli0022",
+    "xli0023",
+    "xli0037",
+    "xli0024",
+    "xli0025",
+    "xli0026",
+    "xli0027",
+    "xli0028",
+    "xli0029",
+    "xli0030",
+    "xli0031",
+    "xli0032",
+    "xli0033",
+    "xli0034"
+  ],
+  "coverage": [
+    {
+      "id": "xli0001",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Rules & standards",
+      "topic": "Prescriptivism",
+      "baselineBlocks": {
+        "standard": 4,
+        "register": 4,
+        "descriptivism": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0002",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Rules & standards",
+      "topic": "Who decides correctness?",
+      "baselineBlocks": {
+        "academies": 4,
+        "educated-usage": 4,
+        "every-speaker": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0003",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Rules & standards",
+      "topic": "Grammar in school",
+      "baselineBlocks": {
+        "teach-the-rules": 4,
+        "teach-the-ear": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0004",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Rules & standards",
+      "topic": "Spelling reform",
+      "baselineBlocks": {
+        "historical": 4,
+        "phonemic": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0005",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Rules & standards",
+      "topic": "Loanwords & purism",
+      "baselineBlocks": {
+        "borrowing": 4,
+        "purism": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0035",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Rules & standards",
+      "topic": "Where does grammar live?",
+      "baselineBlocks": {
+        "in-the-mind": 4,
+        "in-the-community": 4,
+        "in-the-text": 5
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0039",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Rules & standards",
+      "topic": "Can a native speaker be wrong?",
+      "baselineBlocks": {
+        "cannot-be-wrong": 4,
+        "can-be-wrong": 4,
+        "wrong-is-social": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0006",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Dialect & identity",
+      "topic": "Dialects & prestige",
+      "baselineBlocks": {
+        "norm": 4,
+        "vernacular": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0007",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Dialect & identity",
+      "topic": "African American English",
+      "baselineBlocks": {
+        "a-full-system": 4,
+        "the-standard-first": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0008",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Dialect & identity",
+      "topic": "Code-switching",
+      "baselineBlocks": {
+        "distinct": 4,
+        "translanguaging": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0009",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Dialect & identity",
+      "topic": "Slang",
+      "baselineBlocks": {
+        "the-growing-edge": 4,
+        "noise": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0010",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Language & thought",
+      "topic": "Sapir-Whorf",
+      "baselineBlocks": {
+        "mentalese": 4,
+        "framing": 4,
+        "determinism": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0011",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Language & thought",
+      "topic": "Origin of grammar",
+      "baselineBlocks": {
+        "innate": 4,
+        "usage": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0012",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Language & thought",
+      "topic": "Untranslatable words",
+      "baselineBlocks": {
+        "windows": 4,
+        "party-tricks": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0013",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Language & thought",
+      "topic": "Bilingual minds",
+      "baselineBlocks": {
+        "a-different-mind": 4,
+        "two-toolkits": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0036",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Language & thought",
+      "topic": "Are there true universals?",
+      "baselineBlocks": {
+        "true-universals": 4,
+        "no-universals": 4,
+        "stylistic-universals": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0014",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "The world's tongues",
+      "topic": "Endangered languages",
+      "baselineBlocks": {
+        "revitalization": 4,
+        "archival": 4,
+        "darwinism": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0015",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "The world's tongues",
+      "topic": "Revival",
+      "baselineBlocks": {
+        "worth-the-cost": 4,
+        "a-loving-fiction": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0016",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "The world's tongues",
+      "topic": "Global lingua franca",
+      "baselineBlocks": {
+        "english": 4,
+        "auxiliary": 4,
+        "machine": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0017",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "The world's tongues",
+      "topic": "Heritage languages",
+      "baselineBlocks": {
+        "keep-them-alive": 4,
+        "let-children-choose": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0018",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "The world's tongues",
+      "topic": "Childhood bilingualism & education",
+      "baselineBlocks": {
+        "immersion": 4,
+        "heritage-maintenance": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0019",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "The world's tongues",
+      "topic": "Dead languages",
+      "baselineBlocks": {
+        "worth-learning": 4,
+        "a-beautiful-luxury": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0038",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "The world's tongues",
+      "topic": "What counts as a language?",
+      "baselineBlocks": {
+        "community-speaks": 4,
+        "has-a-standard": 4,
+        "mind-knows": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0040",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "The world's tongues",
+      "topic": "Creoles",
+      "baselineBlocks": {
+        "full-languages": 4,
+        "ecological": 4
+      },
+      "candidates": 2
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xli0001:standard#CWLD1",
+      "topicId": "xli0001",
+      "blockKey": "standard",
+      "text": "I prefer written drafting conventions that make it obvious when a document deliberately introduces a new term for an existing concept.",
+      "status": "documented",
+      "sources": [
+        "https://www.gov.scot/publications/drafting-matters-2016-guidance/pages/2/"
+      ],
+      "researchContext": [],
+      "note": "Drafting guidance discusses using consistent terminology and avoiding unnecessary variation."
+    },
+    {
+      "id": "R:xli0001:register#CWLD2",
+      "topicId": "xli0001",
+      "blockKey": "register",
+      "text": "I choose wording the intended reader will recognize, even when another audience would expect a specialist term.",
+      "status": "documented",
+      "sources": [
+        "https://www.cpsc.gov/About-CPSC/Policies-Statements-and-Directives/plain-language-principles"
+      ],
+      "researchContext": [],
+      "note": "The plain-language principles ground wording in the intended audience, distinguishing adaptation from general simplicity."
+    },
+    {
+      "id": "R:xli0001:descriptivism#CWLD3",
+      "topicId": "xli0001",
+      "blockKey": "descriptivism",
+      "text": "I want a language description that can record differences between genres without requiring one genre to stand in for everybody.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/cambridge-companion-to-english-dictionaries/how-a-word-gets-into-an-english-dictionary/139CC9DC36DB0D975862FA3202077A70"
+      ],
+      "note": "Lexicographic evidence comes from observed use. This is a preference about sampling and representation."
+    },
+    {
+      "id": "R:xli0002:academies#CWLD1",
+      "topicId": "xli0002",
+      "blockKey": "academies",
+      "text": "I prefer a public body to document when a disputed term changes so people can track the old and new guidance over time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.gov.scot/publications/drafting-matters-2016-guidance/pages/2/"
+      ],
+      "note": "Published drafting guidance gives an example of visible formal standards. The motive for institutional authority is inferred."
+    },
+    {
+      "id": "R:xli0002:educated-usage#CWLD2",
+      "topicId": "xli0002",
+      "blockKey": "educated-usage",
+      "text": "I give weight to expert usage only when the evidence can be shown rather than simply attributed to authority.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/cambridge-companion-to-english-dictionaries/how-a-word-gets-into-an-english-dictionary/139CC9DC36DB0D975862FA3202077A70"
+      ],
+      "note": "The chapter describes lexicographic evidence. Transparency as a condition of authority is inferred."
+    },
+    {
+      "id": "R:xli0002:every-speaker#CWLD3",
+      "topicId": "xli0002",
+      "blockKey": "every-speaker",
+      "text": "I want younger members of a speech community to count as sources of usage rather than waiting for their speech to be ratified by editors.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ncte.org/statement/righttoownlanguage/"
+      ],
+      "note": "NCTE explicitly recognizes students' right to their language. This extension to lexicographic authority is inferred."
+    },
+    {
+      "id": "R:xli0003:teach-the-rules#CWLD1",
+      "topicId": "xli0003",
+      "blockKey": "teach-the-rules",
+      "text": "I want grammar teaching to show students what a particular construction can do in their own writing.",
+      "status": "documented",
+      "sources": [
+        "https://eric.ed.gov/?id=EJ1038925"
+      ],
+      "researchContext": [],
+      "note": "The intervention embeds grammar in writing to equip students to make choices, beyond identifying errors or collecting terminology."
+    },
+    {
+      "id": "R:xli0003:teach-the-ear#CWLD2",
+      "topicId": "xli0003",
+      "blockKey": "teach-the-ear",
+      "text": "I would begin with examples students are willing to write or say so the lesson can draw on choices they already make.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ncte.org/statement/righttoownlanguage/"
+      ],
+      "note": "NCTE recognizes students' varieties. Beginning instruction with student-generated evidence is inferred."
+    },
+    {
+      "id": "R:xli0003:teach-the-rules#CWLD3",
+      "topicId": "xli0003",
+      "blockKey": "teach-the-rules",
+      "text": "I value teaching grammar where students can compare two versions of the same sentence and explain which one serves their purpose.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://eric.ed.gov/?id=EJ1038925"
+      ],
+      "note": "The study links form to effect in writing. The paired comparison exercise is a concrete instructional inference."
+    },
+    {
+      "id": "R:xli0004:historical#CWLD1",
+      "topicId": "xli0004",
+      "blockKey": "historical",
+      "text": "I value spelling conventions that preserve a clue to a sound distinction retained by someone else's variety even where my own speech has merged it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2019.00150/full"
+      ],
+      "note": "The study discusses US Spanish heritage learners and spelling factors. Maintaining cues for other varieties is inferred."
+    },
+    {
+      "id": "R:xli0004:phonemic#CWLD2",
+      "topicId": "xli0004",
+      "blockKey": "phonemic",
+      "text": "I prefer regular sound correspondences because a learner who hears a new word can make a useful first guess about writing it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2019.00150/full"
+      ],
+      "note": "The study analyzes spelling in relation to linguistic factors. First independent production is distinct from learning to read words already seen."
+    },
+    {
+      "id": "R:xli0005:borrowing#CWLD1",
+      "topicId": "xli0005",
+      "blockKey": "borrowing",
+      "text": "I prefer keeping a loanword when it makes related material easier to find across communities that already use the same term.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/cambridge-companion-to-english-dictionaries/how-a-word-gets-into-an-english-dictionary/139CC9DC36DB0D975862FA3202077A70"
+      ],
+      "note": "Lexicographic evidence documents established words in use. Cross-language discoverability is inferred."
+    },
+    {
+      "id": "R:xli0005:purism#CWLD2",
+      "topicId": "xli0005",
+      "blockKey": "purism",
+      "text": "I value a home-language alternative alongside a borrowed term when otherwise the borrowed form becomes the only expression students learn for the subject.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ncte.org/statement/nationallangpolicy/"
+      ],
+      "note": "NCTE supports language maintenance. Parallel terminology preserves a register without implying compulsory removal of loans."
+    },
+    {
+      "id": "R:xli0035:in-the-community#CWLD1",
+      "topicId": "xli0035",
+      "blockKey": "in-the-community",
+      "text": "I look to successive groups of interacting speakers when a convention becomes more precise in ways no one person's first use predicts.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3031517/"
+      ],
+      "note": "The study documents cohort evidence on distinct spatial functions in Nicaraguan signing. The locus conclusion is interpretive."
+    },
+    {
+      "id": "R:xli0035:in-the-mind#CWLD2",
+      "topicId": "xli0035",
+      "blockKey": "in-the-mind",
+      "text": "I want a theory to explain how a child can reanalyze the same input differently from an adult nearby.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/15375269/"
+      ],
+      "note": "The study documents age and cohort differences in emerging signing. Its bearing on the locus of grammar is an inference."
+    },
+    {
+      "id": "R:xli0035:in-the-text#CWLD3",
+      "topicId": "xli0035",
+      "blockKey": "in-the-text",
+      "text": "I value written examples as the auditable record when a grammatical choice affects how an instruction has to be read.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.gov.scot/publications/drafting-matters-2016-guidance/pages/2/"
+      ],
+      "note": "The source concerns written drafting practices. The evidentiary preference does not imply internal grammars are absent."
+    },
+    {
+      "id": "R:xli0039:cannot-be-wrong#CWLD1",
+      "topicId": "xli0039",
+      "blockKey": "cannot-be-wrong",
+      "text": "I will check whether someone follows their speech community's pattern before treating an unfamiliar form as evidence they cannot use that construction.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.asha.org/practice-portal/Clinical-Topics/Spoken-Language-Disorders/"
+      ],
+      "note": "ASHA distinguishes dialect difference from a disorder. This application to speaker judgment is inferred."
+    },
+    {
+      "id": "R:xli0039:can-be-wrong#CWLD2",
+      "topicId": "xli0039",
+      "blockKey": "can-be-wrong",
+      "text": "I think a fluent speaker can misjudge wording for a particular task when the document leaves the reader unsure who has to act.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.gov.scot/publications/drafting-matters-2016-guidance/pages/2/"
+      ],
+      "note": "Drafting guidance addresses clear allocation of action. A task-specific account of being wrong is inferred."
+    },
+    {
+      "id": "R:xli0039:wrong-is-social#CWLD3",
+      "topicId": "xli0039",
+      "blockKey": "wrong-is-social",
+      "text": "I pay attention to who is expected to adjust when unfamiliar speech causes friction, since a listener's assumptions can determine who is faulted.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.asha.org/Practice-Portal/Professional-Issues/Accent-Modification/"
+      ],
+      "note": "ASHA discusses accent, communication impact and social factors. Assignment of fault is inferred."
+    },
+    {
+      "id": "R:xli0006:vernacular#CWLD1",
+      "topicId": "xli0006",
+      "blockKey": "vernacular",
+      "text": "I support letting speakers decide whether to modify an accent, because it belongs to their personal and cultural identity.",
+      "status": "documented",
+      "sources": [
+        "https://www.asha.org/Practice-Portal/Professional-Issues/Accent-Modification/"
+      ],
+      "researchContext": [],
+      "note": "ASHA explicitly frames accent modification as voluntary and accent as part of identity."
+    },
+    {
+      "id": "R:xli0006:norm#CWLD2",
+      "topicId": "xli0006",
+      "blockKey": "norm",
+      "text": "I would teach a common register as an option for interacting with institutions that cannot rely on the local familiarity of every listener.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.gov.scot/publications/drafting-matters-2016-guidance/pages/2/"
+      ],
+      "note": "Public drafting conventions illustrate communication with wider audiences. The educational approach is inferred."
+    },
+    {
+      "id": "R:xli0006:vernacular#CWLD3",
+      "topicId": "xli0006",
+      "blockKey": "vernacular",
+      "text": "I value screening and assessment tools that let a child demonstrate real language needs without dialect features being counted as symptoms.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.asha.org/practice-portal/Clinical-Topics/Spoken-Language-Disorders/"
+      ],
+      "note": "ASHA explicitly distinguishes language difference from disorder. Applying that consideration to vernacular status is inferred."
+    },
+    {
+      "id": "R:xli0007:a-full-system#CWLD1",
+      "topicId": "xli0007",
+      "blockKey": "a-full-system",
+      "text": "I want a language assessment to score African American English patterns appropriately so differences in tense or agreement do not masquerade as impairment.",
+      "status": "documented",
+      "sources": [
+        "https://pubs.asha.org/doi/10.1044/2020_JSLHR-20-00243"
+      ],
+      "researchContext": [],
+      "note": "The study compares dialect-sensitive scoring approaches for identifying language impairment."
+    },
+    {
+      "id": "R:xli0007:the-standard-first#CWLD2",
+      "topicId": "xli0007",
+      "blockKey": "the-standard-first",
+      "text": "I would teach formal Standard English as an additional code for assignments where that code is an explicit objective, with the assignment's criteria stated before grading.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ncte.org/statement/righttoownlanguage/"
+      ],
+      "note": "NCTE recognizes multiple varieties. The conditional prioritization for stated tasks is inferred."
+    },
+    {
+      "id": "R:xli0008:translanguaging#CWLD1",
+      "topicId": "xli0008",
+      "blockKey": "translanguaging",
+      "text": "I want families to choose the expression that lets a child remain in a conversation even if it comes from another language.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4820316/"
+      ],
+      "note": "Parent interviews discuss household bilingual practices. Continuing the interaction is inferred."
+    },
+    {
+      "id": "R:xli0008:distinct#CWLD2",
+      "topicId": "xli0008",
+      "blockKey": "distinct",
+      "text": "I favor scheduled uses of a smaller language where everyone knows it will still be used even when someone reaches first for the majority language.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ncte.org/statement/nationallangpolicy/"
+      ],
+      "note": "Language maintenance is an explicit policy objective. Planned domains as a rationale are inferred."
+    },
+    {
+      "id": "R:xli0009:the-growing-edge#CWLD1",
+      "topicId": "xli0009",
+      "blockKey": "the-growing-edge",
+      "text": "I value recording slang while people still remember the setting that gave it its meaning.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/cambridge-companion-to-english-dictionaries/how-a-word-gets-into-an-english-dictionary/139CC9DC36DB0D975862FA3202077A70"
+      ],
+      "note": "Lexicography studies attestation. Preserving usage context before it fades is inferred."
+    },
+    {
+      "id": "R:xli0009:noise#CWLD2",
+      "topicId": "xli0009",
+      "blockKey": "noise",
+      "text": "I would set a higher threshold for teaching a slang term outside the group that uses it, especially when a learner might mistake it for generally accepted usage.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/cambridge-companion-to-english-dictionaries/how-a-word-gets-into-an-english-dictionary/139CC9DC36DB0D975862FA3202077A70"
+      ],
+      "note": "Lexicographic treatment distinguishes levels and contexts of use. The teaching threshold is inferred."
+    },
+    {
+      "id": "R:xli0010:mentalese#CWLD1",
+      "topicId": "xli0010",
+      "blockKey": "mentalese",
+      "text": "I distinguish what some calculation is about from the words it was taught in, because approximate solutions can move across languages more readily than a memorized exact procedure.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/11062322/"
+      ],
+      "note": "The bilingual study experimentally distinguishes approximate and exact numerical transfer. The general account of thought is inferred."
+    },
+    {
+      "id": "R:xli0010:framing#CWLD2",
+      "topicId": "xli0010",
+      "blockKey": "framing",
+      "text": "I take it seriously that the language of a conversation can change which personal memory comes to mind first.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/11006905/"
+      ],
+      "note": "The memory study finds language-dependent autobiographical recall. This is a bounded framing inference."
+    },
+    {
+      "id": "R:xli0011:usage#CWLD1",
+      "topicId": "xli0011",
+      "blockKey": "usage",
+      "text": "I expect younger speakers to conventionalize ways to talk about time when they have repeated reason to coordinate sequences with one another.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5027136/"
+      ],
+      "note": "The study provides cohort evidence on temporal language in an emerging community. The coordination mechanism is an inference."
+    },
+    {
+      "id": "R:xli0011:innate#CWLD2",
+      "topicId": "xli0011",
+      "blockKey": "innate",
+      "text": "I want an account of how learners derive two grammatical jobs for the same visible resource rather than only copying the original gesture.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3031517/"
+      ],
+      "note": "The study tracks how two spatial functions emerged. A distinct prior learning capacity is a possible interpretation."
+    },
+    {
+      "id": "R:xli0012:windows#CWLD1",
+      "topicId": "xli0012",
+      "blockKey": "windows",
+      "text": "A family word can be valuable for the scenes it brings back when I hear it, even when its dictionary definition is easy to translate.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/11006905/"
+      ],
+      "note": "The study addresses revisiting experience in a remembered language. The translation motive is inferred."
+    },
+    {
+      "id": "R:xli0012:party-tricks#CWLD2",
+      "topicId": "xli0012",
+      "blockKey": "party-tricks",
+      "text": "For a reader who needs to do something, an explanation in several words can serve better than importing a word they have to look up.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cpsc.gov/About-CPSC/Policies-Statements-and-Directives/plain-language-principles"
+      ],
+      "note": "Plain-language guidance discusses wording for readers. Application to untranslatability is inferred."
+    },
+    {
+      "id": "R:xli0013:a-different-mind#CWLD1",
+      "topicId": "xli0013",
+      "blockKey": "a-different-mind",
+      "text": "How I draw from my own past can partly depend on the language I am speaking when I try to remember it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/11006905/"
+      ],
+      "note": "Experimental evidence links retrieval language and autobiographical recall. This does not establish distinct personalities."
+    },
+    {
+      "id": "R:xli0013:two-toolkits#CWLD2",
+      "topicId": "xli0013",
+      "blockKey": "two-toolkits",
+      "text": "I can see one shared ability comparing quantities even when the language I learned an exact calculation in still makes retrieving it easier.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/11062322/"
+      ],
+      "note": "The two numerical tasks behaved differently in bilingual training. A shared underlying ability is a bounded interpretation."
+    },
+    {
+      "id": "R:xli0036:true-universals#CWLD1",
+      "topicId": "xli0036",
+      "blockKey": "true-universals",
+      "text": "I think shared limits on how closely replies follow questions can be a universal constraint even where the grammars differ.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/19553212/"
+      ],
+      "note": "The study finds avoidance of overlap and minimizing silence across languages. Calling this a linguistic universal is an interpretation."
+    },
+    {
+      "id": "R:xli0036:no-universals#CWLD2",
+      "topicId": "xli0036",
+      "blockKey": "no-universals",
+      "text": "I would hesitate to call a precise timing value universal when different communities have stable differences around a similar interaction pattern.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/19553212/"
+      ],
+      "note": "The study documents cultural variation alongside similar turn-taking pressures. The caution concerns a measurable universal, not an overall denial of tendencies."
+    },
+    {
+      "id": "R:xli0036:stylistic-universals#CWLD3",
+      "topicId": "xli0036",
+      "blockKey": "stylistic-universals",
+      "text": "I would compare how speakers use the rhythm of a reply to show hesitation, even when their communities disagree about what counts as a long pause.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/19553212/"
+      ],
+      "note": "The study distinguishes local timing differences around turn-taking. Interpreting delay as a comparable social affordance is inferred."
+    },
+    {
+      "id": "R:xli0014:revitalization#CWLD1",
+      "topicId": "xli0014",
+      "blockKey": "revitalization",
+      "text": "I value a reclamation program that gives learners a say in building the next generation's classroom, rather than leaving them to study alone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.wbur.org/the-common/2024/11/28/wampanoag-language-reclamation-project-massachusetts"
+      ],
+      "note": "The interview documents community-led reclamation. The participatory motive is inferred here."
+    },
+    {
+      "id": "R:xli0014:revitalization#CWLD2",
+      "topicId": "xli0014",
+      "blockKey": "revitalization",
+      "text": "I want public institutions to support a threatened language where families otherwise must choose between full participation and passing it on.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ncte.org/statement/nationallangpolicy/"
+      ],
+      "note": "NCTE argues for maintaining native languages while making broader linguistic access possible. The institutional choice scenario is inferred."
+    },
+    {
+      "id": "R:xli0014:archival#CWLD3",
+      "topicId": "xli0014",
+      "blockKey": "archival",
+      "text": "I want preservation materials to include a record of uncertain interpretations so future learners can decide whether to adopt them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.wbur.org/the-common/2024/11/28/wampanoag-language-reclamation-project-massachusetts"
+      ],
+      "note": "The source documents reconstructive use of historical materials. Recording uncertainty is an inferred preservation objective."
+    },
+    {
+      "id": "R:xli0015:worth-the-cost#CWLD1",
+      "topicId": "xli0015",
+      "blockKey": "worth-the-cost",
+      "text": "I would support reclaiming a language when community members want to use it as part of raising children now, even if generations before them could not.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.wbur.org/the-common/2024/11/28/wampanoag-language-reclamation-project-massachusetts"
+      ],
+      "note": "The first-person account discusses bringing Wampanoag back into use. This statement makes the intergenerational motive explicit without a claim about all members."
+    },
+    {
+      "id": "R:xli0015:worth-the-cost#CWLD2",
+      "topicId": "xli0015",
+      "blockKey": "worth-the-cost",
+      "text": "I value reclamation as a way to teach who was expected to stop speaking and who has authority to decide the language's future.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.wbur.org/the-common/2024/11/28/wampanoag-language-reclamation-project-massachusetts"
+      ],
+      "note": "The account describes a community-led effort and historical context. The authority-focused educational motive is inferred."
+    },
+    {
+      "id": "R:xli0015:a-loving-fiction#CWLD3",
+      "topicId": "xli0015",
+      "blockKey": "a-loving-fiction",
+      "text": "I would call a revived language a new living practice when its speakers need to invent ways of negotiating meanings their surviving examples leave open.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5027136/"
+      ],
+      "note": "The study is of emerging signing, not revival. It grounds the analogy about conventions developing through interaction only."
+    },
+    {
+      "id": "R:xli0016:english#CWLD1",
+      "topicId": "xli0016",
+      "blockKey": "english",
+      "text": "I would prioritize teaching how to ask for a rephrasing in international English so people can repair misunderstandings without treating an accent as the problem.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/j.1467-971X.2009.01582.x"
+      ],
+      "note": "ELF research examines speaker attitudes and international use. This repair-centered pedagogy is inferred."
+    },
+    {
+      "id": "R:xli0016:auxiliary#CWLD2",
+      "topicId": "xli0016",
+      "blockKey": "auxiliary",
+      "text": "I favor an auxiliary language if it gives all participants a shared standard they revise together rather than borrowing another group's good-speaking rules.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/j.1467-971X.2009.01582.x"
+      ],
+      "note": "The source analyzes whose rules govern a lingua franca. Applicability to intentionally constructed languages is inferred."
+    },
+    {
+      "id": "R:xli0016:machine#CWLD3",
+      "topicId": "xli0016",
+      "blockKey": "machine",
+      "text": "I favor translation for written international cooperation when participants need time to formulate exact ideas in a familiar language.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/j.1467-971X.2009.01582.x"
+      ],
+      "note": "International communication research provides the access context. The async machine-mediated preference is inferred."
+    },
+    {
+      "id": "R:xli0017:keep-them-alive#CWLD1",
+      "topicId": "xli0017",
+      "blockKey": "keep-them-alive",
+      "text": "I want children to have peers with whom the heritage language is ordinary, rather than having every meaningful exchange in it come from an older person.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.mdpi.com/2226-471X/9/2/56"
+      ],
+      "note": "The study examines Turkish heritage language transmission in US families. Peer use as an additional distinct aim is inferred."
+    },
+    {
+      "id": "R:xli0017:keep-them-alive#CWLD2",
+      "topicId": "xli0017",
+      "blockKey": "keep-them-alive",
+      "text": "I want my child to read in the home language so they can look up something on their own rather than needing me to explain it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4820316/"
+      ],
+      "note": "The qualitative study concerns parental motives and practices. Independent literacy as a motive is inferred."
+    },
+    {
+      "id": "R:xli0017:let-children-choose#CWLD3",
+      "topicId": "xli0017",
+      "blockKey": "let-children-choose",
+      "text": "I would keep access to the language open while letting my child decide when they want to be the person who speaks for the family.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4820316/"
+      ],
+      "note": "Parent interviews discuss bilingual practices. Autonomy against becoming the default translator is an inference."
+    },
+    {
+      "id": "R:xli0018:heritage-maintenance#CWLD1",
+      "topicId": "xli0018",
+      "blockKey": "heritage-maintenance",
+      "text": "I prefer school arrangements that let families choose the language in which they can be precise during meetings with the school.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4820316/"
+      ],
+      "note": "Parent interviews establish the context for family language choice. Participation in institutional conversations is inferred."
+    },
+    {
+      "id": "R:xli0018:heritage-maintenance#CWLD2",
+      "topicId": "xli0018",
+      "blockKey": "heritage-maintenance",
+      "text": "I value heritage-language time in school when it makes it possible to learn a formal vocabulary the child would rarely hear in home conversation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.mdpi.com/2226-471X/9/2/56"
+      ],
+      "note": "The family study describes patterns of home maintenance. The difference between home and academic registers motivates the inference."
+    },
+    {
+      "id": "R:xli0018:immersion#CWLD3",
+      "topicId": "xli0018",
+      "blockKey": "immersion",
+      "text": "I want some stretches of school time where children practice asking unfamiliar people to restate something in the majority language.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/j.1467-971X.2009.01582.x"
+      ],
+      "note": "ELF research on international interaction provides an analogy for learning to handle unfamiliar usage. School application is inferred."
+    },
+    {
+      "id": "R:xli0019:worth-learning#CWLD1",
+      "topicId": "xli0019",
+      "blockKey": "worth-learning",
+      "text": "I want to learn a historical language well enough to compare editions myself when I suspect a gloss has concealed a real difference.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/cambridge-companion-to-english-dictionaries/how-a-word-gets-into-an-english-dictionary/139CC9DC36DB0D975862FA3202077A70"
+      ],
+      "note": "The source concerns word evidence in historical lexicography. Comparing editions as an educational motive is inferred."
+    },
+    {
+      "id": "R:xli0019:a-beautiful-luxury#CWLD2",
+      "topicId": "xli0019",
+      "blockKey": "a-beautiful-luxury",
+      "text": "I would invest in a good translator's edition when my interest is in one work and the level of reading I have time to reach would not let me interpret it reliably.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://academic.oup.com/edited-volume/61883/chapter-abstract/547797254"
+      ],
+      "note": "The source examines literary translation. The skill and time tradeoff is inferred."
+    },
+    {
+      "id": "R:xli0038:community-speaks#CWLD1",
+      "topicId": "xli0038",
+      "blockKey": "community-speaks",
+      "text": "I look for the community's preferred language name when public forms are going to ask speakers to identify it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ncte.org/statement/righttoownlanguage/"
+      ],
+      "note": "NCTE gives a language-rights rationale. Its application to administrative naming is inferred."
+    },
+    {
+      "id": "R:xli0038:has-a-standard#CWLD2",
+      "topicId": "xli0038",
+      "blockKey": "has-a-standard",
+      "text": "I value a recognized written reference when someone must contest a public decision and needs to cite back the same wording that officials used.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.gov.scot/publications/drafting-matters-2016-guidance/pages/2/"
+      ],
+      "note": "Public drafting gives context for legibility. The contested-decision rationale for standard status is inferred."
+    },
+    {
+      "id": "R:xli0038:mind-knows#CWLD3",
+      "topicId": "xli0038",
+      "blockKey": "mind-knows",
+      "text": "I would test what a signer can generalize to a situation they have never seen before, rather than ask whether the variety has an institution that recognizes it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3031517/"
+      ],
+      "note": "The study examines newly conventionalized spatial uses. Recognition through generative competence is inferred."
+    },
+    {
+      "id": "R:xli0040:full-languages#CWLD1",
+      "topicId": "xli0040",
+      "blockKey": "full-languages",
+      "text": "I expect to find its own regularity in how a creole's speakers use a grammatical category, even where that category looks familiar in another language.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3171212/"
+      ],
+      "note": "The paper examines conventionality and morphological development. This is a stance on how to evaluate the evidence."
+    },
+    {
+      "id": "R:xli0040:ecological#CWLD2",
+      "topicId": "xli0040",
+      "blockKey": "ecological",
+      "text": "I want a description to record who is learning a creole from whom, because patterns children encounter may change as the community grows.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3171212/"
+      ],
+      "note": "The paper studies developments in morphological convention under social conditions. The preference for explicit transmission history is inferred."
+    }
+  ]
+}
