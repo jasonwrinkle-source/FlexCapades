@@ -1,0 +1,1918 @@
+{
+  "skin": "dancecapades",
+  "batch": 2,
+  "policy": "Replace self only after exact input check. Block succession describes topical lineage only. No old selection implies either role. New first-person text is editorial synthesis, never testimony. Search leads are recorded for audit, not citations for negative results. Statistics require the activity and matching role, not genre sales or general demographics.",
+  "topics": [
+    {
+      "id": "xda0015",
+      "name": "Cha Cha",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy setting up the break so my partner has time to play with the cha-cha-cha.; I like using an open break to start a teasing exchange across the space between us.",
+          "move": "I would simplify the lead if the extra turn kept swallowing the syncopation.",
+          "reasonList": [
+            {
+              "id": "R:xda0015:give#1",
+              "text": "I enjoy setting up the break so my partner has time to play with the cha-cha-cha.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0015:give#2",
+              "text": "I like using an open break to start a teasing exchange across the space between us.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like feeling the break arrive and deciding how sharply to answer it.; I can put my own hip action into the quick steps while staying connected to my partner.",
+          "move": "I would want fewer figures if I never got to finish a phrase.",
+          "reasonList": [
+            {
+              "id": "R:xda0015:receive#1",
+              "text": "I like feeling the break arrive and deciding how sharply to answer it.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0015:receive#2",
+              "text": "I can put my own hip action into the quick steps while staying connected to my partner.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0015:self#1",
+          "status": "retired",
+          "oldText": "sharp rhythm, flirty play and the triple step's percussive snap make cha cha the Latin division's crowd-pleaser",
+          "successorBlocks": [
+            "xda0015:give",
+            "xda0015:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0015:self#2",
+          "status": "retired",
+          "oldText": "holders love its cheek — a dance that winks",
+          "successorBlocks": [
+            "xda0015:give",
+            "xda0015:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0015:self#3",
+          "status": "retired",
+          "oldText": "the Cuban hip action through a straightened leg gives cha cha its distinctive body line, separating danced rhythm from mere stepping on time.",
+          "successorBlocks": [
+            "xda0015:give",
+            "xda0015:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Cha Cha\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://www.academia.edu/55552366/A_Time_Motion_and_Analysis_of_Partnering_Skills_in_Latin_American_Dance_Using_a_Semi_Automatic_Tracking_System_A_Case_Study"
+          },
+          {
+            "query": "partner dance Cha Cha lead participation study prevalence participants statistics",
+            "lead": "https://jaspe.ucg.ac.me/download_pdf_arhiva.php/JASPE_January_2020.pdf#page=8"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Cha Cha\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674341/"
+          },
+          {
+            "query": "partner dance Cha Cha follow participation study prevalence participants statistics",
+            "lead": "https://www.academia.edu/55552366/A_Time_Motion_and_Analysis_of_Partnering_Skills_in_Latin_American_Dance_Using_a_Semi_Automatic_Tracking_System_A_Case_Study"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0016",
+      "name": "Rumba",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy letting the music stretch between steps while keeping my next invitation clear.; I like seeing how long my partner wants to finish a movement before I offer the next one.",
+          "move": "I would pick a faster dance if sustaining the pauses felt strained.",
+          "reasonList": [
+            {
+              "id": "R:xda0016:give#1",
+              "text": "I enjoy letting the music stretch between steps while keeping my next invitation clear.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0016:give#2",
+              "text": "I like seeing how long my partner wants to finish a movement before I offer the next one.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like having time to finish a weight transfer after I feel which direction we are taking.; I can choose how much of the melody to show in my free arm while my feet answer the lead.",
+          "move": "I would lose interest if every slow beat became a demand to pose.",
+          "reasonList": [
+            {
+              "id": "R:xda0016:receive#1",
+              "text": "I like having time to finish a weight transfer after I feel which direction we are taking.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0016:receive#2",
+              "text": "I can choose how much of the melody to show in my free arm while my feet answer the lead.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0016:self#1",
+          "status": "retired",
+          "oldText": "one step per beat at slow tempo leaves nowhere to hide, and rumba dancers prize exactly that exposure — hip action, weight and feeling stretched over long beats",
+          "successorBlocks": [
+            "xda0016:give",
+            "xda0016:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0016:self#2",
+          "status": "retired",
+          "oldText": "holders call it the romantic division's truth serum",
+          "successorBlocks": [
+            "xda0016:give",
+            "xda0016:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0016:self#3",
+          "status": "retired",
+          "oldText": "international rumba's delayed weight transfer, arriving on the beat rather than before it, is the technical signature its devotees spend years refining.",
+          "successorBlocks": [
+            "xda0016:give",
+            "xda0016:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Rumba\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://pesh.mk/wp-content/uploads/2021/05/7-1.pdf#page=1"
+          },
+          {
+            "query": "partner dance Rumba lead participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6186800/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Rumba\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://dancesheets.net/wdi/jul05.html"
+          },
+          {
+            "query": "partner dance Rumba follow participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6186800/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0017",
+      "name": "Samba",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like sending a turn through a continuous bounce without disturbing my partner’s timing.; I enjoy moving us down the floor and then bringing the energy back into a small stationary pattern.",
+          "move": "I would stay in place if the traveling figures crowded other couples.",
+          "reasonList": [
+            {
+              "id": "R:xda0017:give#1",
+              "text": "I like sending a turn through a continuous bounce without disturbing my partner’s timing.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0017:give#2",
+              "text": "I enjoy moving us down the floor and then bringing the energy back into a small stationary pattern.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy picking up the direction of a traveling figure while keeping my own bounce steady.; I like answering my partner’s rhythm with a different accent in my feet.",
+          "move": "I would slow down if the connection started to feel like being shaken.",
+          "reasonList": [
+            {
+              "id": "R:xda0017:receive#1",
+              "text": "I enjoy picking up the direction of a traveling figure while keeping my own bounce steady.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0017:receive#2",
+              "text": "I like answering my partner’s rhythm with a different accent in my feet.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0017:self#1",
+          "status": "retired",
+          "oldText": "the bounce — samba's travelling wave through the body — is unlike anything else on the floor, and holders chase the carnival lift it gives even in ballroom form",
+          "successorBlocks": [
+            "xda0017:give",
+            "xda0017:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0017:self#2",
+          "status": "retired",
+          "oldText": "its voltas, bota fogos and travelling bota fogos make samba the Latin division's most floor-hungry dance, rewarding couples who can move as fluently as they bounce",
+          "successorBlocks": [
+            "xda0017:give",
+            "xda0017:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0017:self#3",
+          "status": "retired",
+          "oldText": "the bounce comes from a timed flex and release of knees and ankles, a whole-body wave that cannot be faked with the feet alone.",
+          "successorBlocks": [
+            "xda0017:give",
+            "xda0017:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Samba\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://www.dancepartner.com/poll/default.asp"
+          },
+          {
+            "query": "partner dance Samba lead participation study prevalence participants statistics",
+            "lead": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2018.00401/full"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Samba\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://www.scribd.com/document/866987031/The-Musicality-of-Salsa-Dancers-an-Ethnographic-Study"
+          },
+          {
+            "query": "partner dance Samba follow participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6186800/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0018",
+      "name": "Jive",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like timing the invitation out of a rock step so the next turn feels easy at speed.; I enjoy giving my partner room for a kick and catching their rhythm when we reconnect.",
+          "move": "I would shorten the sequence if either of us was running out of breath.",
+          "reasonList": [
+            {
+              "id": "R:xda0018:give#1",
+              "text": "I like timing the invitation out of a rock step so the next turn feels easy at speed.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0018:give#2",
+              "text": "I enjoy giving my partner room for a kick and catching their rhythm when we reconnect.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like the spring I feel coming back toward my partner after a rock step.; I get to choose the shape of my kicks while listening for the next invitation.",
+          "move": "I would drop the kicks if I needed that attention to catch the timing.",
+          "reasonList": [
+            {
+              "id": "R:xda0018:receive#1",
+              "text": "I like the spring I feel coming back toward my partner after a rock step.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0018:receive#2",
+              "text": "I get to choose the shape of my kicks while listening for the next invitation.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0018:self#1",
+          "status": "retired",
+          "oldText": "kicks, flicks and rock-step energy at the end of the programme — jive dancers are the ones still grinning when everyone else is spent",
+          "successorBlocks": [
+            "xda0018:give",
+            "xda0018:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0018:self#2",
+          "status": "retired",
+          "oldText": "holders treat stamina as a style",
+          "successorBlocks": [
+            "xda0018:give",
+            "xda0018:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0018:self#3",
+          "status": "retired",
+          "oldText": "its rock step and triple steps descend directly from Lindy Hop, so jive is where ballroom and swing dancers discover they are cousins.",
+          "successorBlocks": [
+            "xda0018:give",
+            "xda0018:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Jive\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674341/"
+          },
+          {
+            "query": "partner dance Jive lead participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Jive\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://jivebuddies.podbean.com/e/episode-125-claire-dancing-as-a-lead-and-a-follower/"
+          },
+          {
+            "query": "partner dance Jive follow participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0019",
+      "name": "Bolero",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like setting up a long side step so the rise feels gradual to my partner.; I enjoy holding back the next direction until my partner completes a stretch.",
+          "move": "I would keep the movement smaller if the stretch pulled either of us off center.",
+          "reasonList": [
+            {
+              "id": "R:xda0019:give#1",
+              "text": "I like setting up a long side step so the rise feels gradual to my partner.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0019:give#2",
+              "text": "I enjoy holding back the next direction until my partner completes a stretch.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like feeling a slow change of height carry me into the next step.; I enjoy deciding how far to extend a line within the time my partner gives me.",
+          "move": "I would prefer a simpler pattern if I needed support to stay balanced.",
+          "reasonList": [
+            {
+              "id": "R:xda0019:receive#1",
+              "text": "I like feeling a slow change of height carry me into the next step.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0019:receive#2",
+              "text": "I enjoy deciding how far to extend a line within the time my partner gives me.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0019:self#1",
+          "status": "retired",
+          "oldText": "the slowest rhythm dance, rising and falling with balletic control, bolero is the division's meditation — holders are connoisseurs who prefer one perfect slow revolution to a night of turns",
+          "successorBlocks": [
+            "xda0019:give",
+            "xda0019:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0019:self#2",
+          "status": "retired",
+          "oldText": "its rise and fall is borrowed from waltz and its tempo from rumba, making bolero a deliberate hybrid that rewards dancers fluent in both parents",
+          "successorBlocks": [
+            "xda0019:give",
+            "xda0019:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0019:self#3",
+          "status": "retired",
+          "oldText": "American bolero's long, sweeping side steps demand a control of momentum that faster dances forgive and this one exposes.",
+          "successorBlocks": [
+            "xda0019:give",
+            "xda0019:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Bolero\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://cdn.ymaws.com/usadance.org/resource/collection/E8CE67E4-334B-40A6-9DF7-643FA34C77FE/AppendixB-SyllabusGuidebook2023B.pdf#page=21"
+          },
+          {
+            "query": "partner dance Bolero lead participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Bolero\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://socalfolkdance.org/dances/M/Mallorquin_Bolero.pdf#page=1"
+          },
+          {
+            "query": "partner dance Bolero follow participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0020",
+      "name": "Mambo",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy preparing a change early enough that we can both break on two.; I like opening space for separate footwork and finding the right musical moment to invite my partner back.",
+          "move": "I would change timing if we consistently heard the break differently.",
+          "reasonList": [
+            {
+              "id": "R:xda0020:give#1",
+              "text": "I enjoy preparing a change early enough that we can both break on two.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0020:give#2",
+              "text": "I like opening space for separate footwork and finding the right musical moment to invite my partner back.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like catching the invitation just before the second beat and landing it cleanly.; I can take an open passage in my own direction and still pick up my partner’s return cue.",
+          "move": "I would stay connected longer if the return from solo steps felt rushed.",
+          "reasonList": [
+            {
+              "id": "R:xda0020:receive#1",
+              "text": "I like catching the invitation just before the second beat and landing it cleanly.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0020:receive#2",
+              "text": "I can take an open passage in my own direction and still pick up my partner’s return cue.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0020:self#1",
+          "status": "retired",
+          "oldText": "driving, on-2 and rhythm-first, mambo connects the ballroom to the Palladium and the salsa club — holders love its swagger and its break-forward attack",
+          "successorBlocks": [
+            "xda0020:give",
+            "xda0020:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0020:self#2",
+          "status": "retired",
+          "oldText": "its break-on-two timing, inherited from Cuban son, is a rhythmic commitment dancers feel in the body, which is why on-1 dancers describe mambo as dancing inside the music rather than on top of it",
+          "successorBlocks": [
+            "xda0020:give",
+            "xda0020:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0020:self#3",
+          "status": "retired",
+          "oldText": "the Palladium era made it a virtuoso's dance, with open shines and partner work that fed directly into modern salsa.",
+          "successorBlocks": [
+            "xda0020:give",
+            "xda0020:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Mambo\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://mambo.dance/guide/leading-and-following/"
+          },
+          {
+            "query": "partner dance Mambo lead participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Mambo\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://mambo.dance/guide/leading-and-following/"
+          },
+          {
+            "query": "partner dance Mambo follow participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6186800/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0021",
+      "name": "East Coast Swing",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I can use the familiar six-count basic to introduce a first turn to a beginner.; I like fitting different turn patterns to the same easy rock step as I learn what my partner enjoys.",
+          "move": "I would stay with the basic if the turns felt like a test.",
+          "reasonList": [
+            {
+              "id": "R:xda0021:give#1",
+              "text": "I can use the familiar six-count basic to introduce a first turn to a beginner.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0021:give#2",
+              "text": "I like fitting different turn patterns to the same easy rock step as I learn what my partner enjoys.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like having a predictable place to return after a turn I have never seen.; I can answer a lead with a small change of bounce without losing the six-count pattern.",
+          "move": "I would want more variety if I could predict every invitation before it came.",
+          "reasonList": [
+            {
+              "id": "R:xda0021:receive#1",
+              "text": "I like having a predictable place to return after a turn I have never seen.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0021:receive#2",
+              "text": "I can answer a lead with a small change of bounce without losing the six-count pattern.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0021:self#1",
+          "status": "retired",
+          "oldText": "a forgiving six-count basic that gets absolute beginners dancing in one lesson, to music from big band to rockabilly",
+          "successorBlocks": [
+            "xda0021:give",
+            "xda0021:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0021:self#2",
+          "status": "retired",
+          "oldText": "holders — often teachers — prize it as the family's welcome mat",
+          "successorBlocks": [
+            "xda0021:give",
+            "xda0021:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0021:self#3",
+          "status": "retired",
+          "oldText": "because it fits big band, early rock and country-swing alike, it is the swing most likely to be danced outside a swing scene entirely.",
+          "successorBlocks": [
+            "xda0021:give",
+            "xda0021:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"East Coast Swing\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://ucwdc.org/wp-content/uploads/2021/12/2021-Standards-for-Partner-Dance.pdf#page=2"
+          },
+          {
+            "query": "partner dance East Coast Swing lead participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"East Coast Swing\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://ucwdc.org/wp-content/uploads/2021/08/Couples-Curriculum-Newcomer.Novice-7.28.21-Final.pdf#page=4"
+          },
+          {
+            "query": "partner dance East Coast Swing follow participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5267615/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0022",
+      "name": "Lindy Hop",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy judging how much stretch to offer at the end of a swingout.; I can leave a break open for my partner’s idea and build the next swingout around it.; I like changing our direction to catch a horn accent without interrupting the swing.",
+          "move": "I would adjust if my partner kept needing to brace for the return.",
+          "reasonList": [
+            {
+              "id": "R:xda0022:give#1",
+              "text": "I enjoy judging how much stretch to offer at the end of a swingout.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0022:give#2",
+              "text": "I can leave a break open for my partner’s idea and build the next swingout around it.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0022:give#3",
+              "text": "I like changing our direction to catch a horn accent without interrupting the swing.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy carrying my own momentum through a swingout and choosing how to finish it.; I like slipping a variation into the space before my partner calls me back.; I can answer a change in stretch with a change in the length of my step.",
+          "move": "I would ask for less tension if I felt yanked out of my variation.",
+          "reasonList": [
+            {
+              "id": "R:xda0022:receive#1",
+              "text": "I enjoy carrying my own momentum through a swingout and choosing how to finish it.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0022:receive#2",
+              "text": "I like slipping a variation into the space before my partner calls me back.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0022:receive#3",
+              "text": "I can answer a change in stretch with a change in the length of my step.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0022:self#1",
+          "status": "retired",
+          "oldText": "born in Harlem's Savoy Ballroom, Lindy is improvisation inside partnership — the swingout's elastic release, breakaways, jazz steps, and a conversation with the band",
+          "successorBlocks": [
+            "xda0022:give",
+            "xda0022:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0022:self#2",
+          "status": "retired",
+          "oldText": "holders ground the dance in its African-American vernacular tradition and its Ambassador, Frankie Manning, who carried it from the Savoy to the world",
+          "successorBlocks": [
+            "xda0022:give",
+            "xda0022:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0022:self#3",
+          "status": "retired",
+          "oldText": "the Savoy's integrated floor mattered to its holders too, Lindy being one of the few social spaces of its era where Black and white dancers shared a ballroom.",
+          "successorBlocks": [
+            "xda0022:give",
+            "xda0022:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Lindy Hop\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://dogpossum.org/2014/05/new-dancers-choosing-to-lead-or-follow/"
+          },
+          {
+            "query": "partner dance Lindy Hop lead participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Lindy Hop\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://dogpossum.org/2014/05/new-dancers-choosing-to-lead-or-follow/"
+          },
+          {
+            "query": "partner dance Lindy Hop follow participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0023",
+      "name": "Charleston",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy changing our orientation while keeping the same kicking rhythm underneath.; I like choosing a moment to bring us side by side so we can trade variations.",
+          "move": "I would switch to solo steps if we lacked room for two sets of kicks.",
+          "reasonList": [
+            {
+              "id": "R:xda0023:give#1",
+              "text": "I enjoy changing our orientation while keeping the same kicking rhythm underneath.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0023:give#2",
+              "text": "I like choosing a moment to bring us side by side so we can trade variations.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like picking up the shift into tandem without having to watch my partner’s feet.; I enjoy matching the timing of an offered kick while adding my own swivel.",
+          "move": "I would prefer side by side if I could not read the changes in tandem.",
+          "reasonList": [
+            {
+              "id": "R:xda0023:receive#1",
+              "text": "I like picking up the shift into tandem without having to watch my partner’s feet.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0023:receive#2",
+              "text": "I enjoy matching the timing of an offered kick while adding my own swivel.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0023:self#1",
+          "status": "retired",
+          "oldText": "swivelling feet and kicking legs at joyful tempos — Charleston is pure bounce, danced solo, partnered or in lines",
+          "successorBlocks": [
+            "xda0023:give",
+            "xda0023:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0023:self#2",
+          "status": "retired",
+          "oldText": "holders love its century-old grin and its place as Lindy's living ancestor",
+          "successorBlocks": [
+            "xda0023:give",
+            "xda0023:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0023:self#3",
+          "status": "retired",
+          "oldText": "its solo form needs no partner at all, so Charleston breaks are the moment a partnered dance briefly becomes a chorus line.",
+          "successorBlocks": [
+            "xda0023:give",
+            "xda0023:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Charleston\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://asset.library.wisc.edu/1711.dl/367YOFRK3575W8L/R/file-a6db0.pdf#page=157"
+          },
+          {
+            "query": "partner dance Charleston lead participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Charleston\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://www.estes-eastes.org/wdi/nov09.html"
+          },
+          {
+            "query": "partner dance Charleston follow participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0024",
+      "name": "Balboa",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I can steer with tiny weight changes even when a crowded floor gives us almost no room.; I love the contrast I can create by opening out after a long passage in close hold.",
+          "move": "I would avoid opening out if traffic closed around us.",
+          "reasonList": [
+            {
+              "id": "R:xda0024:give#1",
+              "text": "I can steer with tiny weight changes even when a crowded floor gives us almost no room.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0024:give#2",
+              "text": "I love the contrast I can create by opening out after a long passage in close hold.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy detecting a change of weight so small an observer might miss it.; I like fitting quick footwork under a steady upper body while following a fast song.",
+          "move": "I would want more space if I could no longer move my feet independently.",
+          "reasonList": [
+            {
+              "id": "R:xda0024:receive#1",
+              "text": "I enjoy detecting a change of weight so small an observer might miss it.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0024:receive#2",
+              "text": "I like fitting quick footwork under a steady upper body while following a fast song.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0024:self#1",
+          "status": "retired",
+          "oldText": "close embrace, tiny precise footwork and fast tempos — Balboa was built for crowded Southern California floors where there was no room to swing out",
+          "successorBlocks": [
+            "xda0024:give",
+            "xda0024:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0024:self#2",
+          "status": "retired",
+          "oldText": "holders prize the subtlety: an entire conversation in inches",
+          "successorBlocks": [
+            "xda0024:give",
+            "xda0024:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0024:self#3",
+          "status": "retired",
+          "oldText": "its pure-bal and bal-swing forms let dancers stay close for the fast choruses and open only when the music and the floor allow.",
+          "successorBlocks": [
+            "xda0024:give",
+            "xda0024:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Balboa\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://www2.cs.uh.edu/~gnawali/papers/dancing-wearsys20.pdf#page=3"
+          },
+          {
+            "query": "partner dance Balboa lead participation study prevalence participants statistics",
+            "lead": "https://www2.cs.uh.edu/~gnawali/papers/dancing-wearsys20.pdf#page=3"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Balboa\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://www2.cs.uh.edu/~gnawali/papers/dancing-wearsys20.pdf#page=3"
+          },
+          {
+            "query": "partner dance Balboa follow participation study prevalence participants statistics",
+            "lead": "https://www2.cs.uh.edu/~gnawali/papers/dancing-wearsys20.pdf#page=3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0027",
+      "name": "Collegiate Shag",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like keeping the pulse calm through the connection while my feet work quickly.; I can choose when to open a compact hold for more playful kicks.",
+          "move": "I would cut back the footwork if it blurred the cue to change places.",
+          "reasonList": [
+            {
+              "id": "R:xda0027:give#1",
+              "text": "I like keeping the pulse calm through the connection while my feet work quickly.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0027:give#2",
+              "text": "I can choose when to open a compact hold for more playful kicks.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy hearing the lead through the steady part of the bounce while my feet play with the quick counts.; I like responding to a sudden opening with a bigger kick than the close hold allows.",
+          "move": "I would sit out if fatigue made the quick changes feel unsafe.",
+          "reasonList": [
+            {
+              "id": "R:xda0027:receive#1",
+              "text": "I enjoy hearing the lead through the steady part of the bounce while my feet play with the quick counts.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0027:receive#2",
+              "text": "I like responding to a sudden opening with a bigger kick than the close hold allows.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0027:self#1",
+          "status": "retired",
+          "oldText": "six-count, bouncy and gleefully fast, shag is the Lindy family's cult favourite — holders describe a hopping, close, slightly absurd dance that feels like laughing at tempo",
+          "successorBlocks": [
+            "xda0027:give",
+            "xda0027:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0027:self#2",
+          "status": "retired",
+          "oldText": "its devotees keep a small, fierce festival circuit alive, travelling for shag rooms the way tango dancers travel for milongas",
+          "successorBlocks": [
+            "xda0027:give",
+            "xda0027:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0027:self#3",
+          "status": "retired",
+          "oldText": "the dance's six-count bounce at very fast tempos makes it a cardio feat disguised as a joke, which its holders wear as a badge.",
+          "successorBlocks": [
+            "xda0027:give",
+            "xda0027:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Collegiate Shag\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://shagsummercamp.com/event-info/contests/"
+          },
+          {
+            "query": "partner dance Collegiate Shag lead participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Collegiate Shag\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://shagsummercamp.com/event-info/contests/"
+          },
+          {
+            "query": "partner dance Collegiate Shag follow participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/pdf/10.1080/01472526.2025.2493401#page=2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0025",
+      "name": "West Coast Swing",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like choosing how much of the slot to use before I invite a return.; I enjoy noticing a variation in my partner’s anchor and giving it another count to develop.; I can redirect a familiar pass to match an unexpected break in the song.",
+          "move": "I would simplify if my partner had to hurry through every anchor.",
+          "reasonList": [
+            {
+              "id": "R:xda0025:give#1",
+              "text": "I like choosing how much of the slot to use before I invite a return.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0025:give#2",
+              "text": "I enjoy noticing a variation in my partner’s anchor and giving it another count to develop.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0025:give#3",
+              "text": "I can redirect a familiar pass to match an unexpected break in the song.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like feeling the connection build at the end of the slot before I start forward.; I can stretch the end of a pass to finish a lyric and see whether my partner picks it up.; I enjoy finding a different way through a familiar invitation each time the chorus repeats.",
+          "move": "I would lose interest if my partner overrode every timing choice.",
+          "reasonList": [
+            {
+              "id": "R:xda0025:receive#1",
+              "text": "I like feeling the connection build at the end of the slot before I start forward.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0025:receive#2",
+              "text": "I can stretch the end of a pass to finish a lyric and see whether my partner picks it up.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0025:receive#3",
+              "text": "I enjoy finding a different way through a familiar invitation each time the chorus repeats.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0025:self#1",
+          "status": "retired",
+          "oldText": "the slot, the elastic anchor and contemporary music make WCS the most improvisational of the swing family — follows get real authorship, leads play with the music's lyrics and hits",
+          "successorBlocks": [
+            "xda0025:give",
+            "xda0025:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0025:self#2",
+          "status": "retired",
+          "oldText": "holders call it a conversation that never repeats",
+          "successorBlocks": [
+            "xda0025:give",
+            "xda0025:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0025:self#3",
+          "status": "retired",
+          "oldText": "its Jack-and-Jill competitions, where partners and music are drawn at random, embody its values, rewarding adaptability over rehearsed partnership.",
+          "successorBlocks": [
+            "xda0025:give",
+            "xda0025:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"West Coast Swing\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://www.reddit.com/r/WestCoastSwing/comments/1kagcjo"
+          },
+          {
+            "query": "partner dance West Coast Swing lead participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5267615/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"West Coast Swing\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5267615/"
+          },
+          {
+            "query": "partner dance West Coast Swing follow participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5267615/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0026",
+      "name": "Blues Dancing",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy suggesting a direction with a small change in my grounded pulse.; I can follow a singer’s phrasing by waiting before I offer the next step.",
+          "move": "I would open the hold if my partner and I wanted different distances.",
+          "reasonList": [
+            {
+              "id": "R:xda0026:give#1",
+              "text": "I enjoy suggesting a direction with a small change in my grounded pulse.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0026:give#2",
+              "text": "I can follow a singer’s phrasing by waiting before I offer the next step.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like having time to notice a subtle change in my partner’s weight before I move.; I can answer the pulse I feel with a different rhythm in my shoulders.",
+          "move": "I would take more space if my partner’s movement drowned out my own groove.",
+          "reasonList": [
+            {
+              "id": "R:xda0026:receive#1",
+              "text": "I like having time to notice a subtle change in my partner’s weight before I move.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0026:receive#2",
+              "text": "I can answer the pulse I feel with a different rhythm in my shoulders.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0026:self#1",
+          "status": "retired",
+          "oldText": "slow, grounded and close, blues dancing trades figures for pulse, lag and weight — holders describe it as the truth-telling dance: at blues tempo there is nothing to perform, only to feel, together",
+          "successorBlocks": [
+            "xda0026:give",
+            "xda0026:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0026:self#2",
+          "status": "retired",
+          "oldText": "its grounded pulse and lag descend from Black American blues idioms, and its holders insist the dance begins with honouring that music rather than borrowing its posture",
+          "successorBlocks": [
+            "xda0026:give",
+            "xda0026:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0026:self#3",
+          "status": "retired",
+          "oldText": "at its slowest it becomes almost pure weight-sharing, a dance that can be done in a kitchen's worth of space.",
+          "successorBlocks": [
+            "xda0026:give",
+            "xda0026:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Blues Dancing\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/856c31e4-864c-4b3e-921e-4686b814c121/content#page=58"
+          },
+          {
+            "query": "partner dance Blues Dancing lead participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Blues Dancing\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/856c31e4-864c-4b3e-921e-4686b814c121/content#page=58"
+          },
+          {
+            "query": "partner dance Blues Dancing follow participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0028",
+      "name": "Salsa",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy planning a turn pattern around the length of a musical phrase.; I like choosing when to let go for shines and how to signal our return.; I can vary the size of a cross-body lead to suit the floor and my partner.",
+          "move": "I would simplify if the timing of our basic kept drifting.",
+          "reasonList": [
+            {
+              "id": "R:xda0028:give#1",
+              "text": "I enjoy planning a turn pattern around the length of a musical phrase.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0028:give#2",
+              "text": "I like choosing when to let go for shines and how to signal our return.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0028:give#3",
+              "text": "I can vary the size of a cross-body lead to suit the floor and my partner.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy spotting the opening for a cross-body pass before I step into it.; I can use a shine break to show a rhythm my partner has left open.; I like controlling my own finish after a series of turns so I am ready for the next cue.",
+          "move": "I would ask for fewer turns if there were no time to recover my balance.",
+          "reasonList": [
+            {
+              "id": "R:xda0028:receive#1",
+              "text": "I enjoy spotting the opening for a cross-body pass before I step into it.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0028:receive#2",
+              "text": "I can use a shine break to show a rhythm my partner has left open.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0028:receive#3",
+              "text": "I like controlling my own finish after a series of turns so I am ready for the next cue.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0028:self#1",
+          "status": "retired",
+          "oldText": "speed, turns and clave — salsa is the club floor's athletic flagship, and holders describe the high of a fast, clean, musical dance with a partner who catches every signal",
+          "successorBlocks": [
+            "xda0028:give",
+            "xda0028:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0028:self#2",
+          "status": "retired",
+          "oldText": "leads prize the turn vocabulary, follows the spins and shines, both the band",
+          "successorBlocks": [
+            "xda0028:give",
+            "xda0028:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0028:self#3",
+          "status": "retired",
+          "oldText": "its regional dialects, on-1 Los Angeles style, on-2 New York style and Cuban casino, give travelling dancers a world of related but distinct floors to learn.",
+          "successorBlocks": [
+            "xda0028:give",
+            "xda0028:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Salsa\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://www.scribd.com/document/866987031/The-Musicality-of-Salsa-Dancers-an-Ethnographic-Study"
+          },
+          {
+            "query": "partner dance Salsa lead participation study prevalence participants statistics",
+            "lead": "https://escholarship.org/content/qt53w3d0f4/qt53w3d0f4.pdf?t=oc0099#page=4"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Salsa\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5267615/"
+          },
+          {
+            "query": "partner dance Salsa follow participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5267615/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0029",
+      "name": "Bachata",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like using the tap to set up a change in direction that my partner can anticipate comfortably.; I enjoy offering a choice of distance while keeping a clear side-to-side rhythm.",
+          "move": "I would return to open basics if a change in closeness felt unwelcome.",
+          "reasonList": [
+            {
+              "id": "R:xda0029:give#1",
+              "text": "I like using the tap to set up a change in direction that my partner can anticipate comfortably.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0029:give#2",
+              "text": "I enjoy offering a choice of distance while keeping a clear side-to-side rhythm.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I can put my own accent on the tap while following a simple traveling pattern.; I like being able to keep the same beat when I choose a little more room than my partner offers.",
+          "move": "I would stop if a partner treated a close hold as permission for any movement.",
+          "reasonList": [
+            {
+              "id": "R:xda0029:receive#1",
+              "text": "I can put my own accent on the tap while following a simple traveling pattern.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0029:receive#2",
+              "text": "I like being able to keep the same beat when I choose a little more room than my partner offers.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0029:self#1",
+          "status": "retired",
+          "oldText": "four steps, a hip, and a closeness salsa rarely permits — bachata dancers prize the slower pulse and the romantic, grounded connection, from traditional Dominican footwork to modern body rolls",
+          "successorBlocks": [
+            "xda0029:give",
+            "xda0029:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0029:self#2",
+          "status": "retired",
+          "oldText": "holders say it is the dance where beginners relax and romantics linger",
+          "successorBlocks": [
+            "xda0029:give",
+            "xda0029:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0029:self#3",
+          "status": "retired",
+          "oldText": "its traditional Dominican footwork, modern turn patterns and sensual body movement now coexist as distinct branches, and dancers signal which dance they are offering by how they take the hold.",
+          "successorBlocks": [
+            "xda0029:give",
+            "xda0029:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Bachata\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://oaktrust.library.tamu.edu/server/api/core/bitstreams/15f0542c-e50f-4896-8cff-54399e0de0d1/content#page=135"
+          },
+          {
+            "query": "partner dance Bachata lead participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6186800/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Bachata\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://www.reddit.com/r/Bachata/comments/1ehktg1"
+          },
+          {
+            "query": "partner dance Bachata follow participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6186800/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0030",
+      "name": "Merengue",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I can introduce a turn without asking a new partner to change their marching rhythm.; I like building a playful arm pattern one invitation at a time and watching for a comfortable way out.",
+          "move": "I would skip the wraps if our reach differed too much.",
+          "reasonList": [
+            {
+              "id": "R:xda0030:give#1",
+              "text": "I can introduce a turn without asking a new partner to change their marching rhythm.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0030:give#2",
+              "text": "I like building a playful arm pattern one invitation at a time and watching for a comfortable way out.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like following an unfamiliar turn with the same step on every beat.; I can explore my own hip rhythm while my partner chooses where we go.",
+          "move": "I would want another dance if the steady march left me wishing for more rhythmic surprises.",
+          "reasonList": [
+            {
+              "id": "R:xda0030:receive#1",
+              "text": "I like following an unfamiliar turn with the same step on every beat.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0030:receive#2",
+              "text": "I can explore my own hip rhythm while my partner chooses where we go.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0030:self#1",
+          "status": "retired",
+          "oldText": "the simplest partnered basic in the building — two steps, endless turns — makes merengue the great democratizer: anyone can be dancing in ninety seconds",
+          "successorBlocks": [
+            "xda0030:give",
+            "xda0030:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0030:self#2",
+          "status": "retired",
+          "oldText": "holders prize it as the song where the whole room, grandparents included, is on the floor",
+          "successorBlocks": [
+            "xda0030:give",
+            "xda0030:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0030:self#3",
+          "status": "retired",
+          "oldText": "its marching basic hides real craft in the turns and wraps a good couple can build on it, so merengue rewards invention within simplicity.",
+          "successorBlocks": [
+            "xda0030:give",
+            "xda0030:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Merengue\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://iglepidom.org/docs/companeros-dominicanos-36-2015-09.pdf#page=3"
+          },
+          {
+            "query": "partner dance Merengue lead participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6186800/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Merengue\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://iglepidom.org/docs/companeros-dominicanos-36-2015-09.pdf#page=3"
+          },
+          {
+            "query": "partner dance Merengue follow participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6186800/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0033",
+      "name": "Cumbia",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy offering a change of place through a gentle rocking step.; I can invite a partner who knows a different regional version to find a basic we both recognize.",
+          "move": "I would stick to a smaller basic on a crowded family floor.",
+          "reasonList": [
+            {
+              "id": "R:xda0033:give#1",
+              "text": "I enjoy offering a change of place through a gentle rocking step.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0033:give#2",
+              "text": "I can invite a partner who knows a different regional version to find a basic we both recognize.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like sensing the return from a back step through the swing of our connection.; I can keep my own familiar footwork while I learn how a new partner phrases the turns.",
+          "move": "I would ask for a clearer beat if I kept guessing when to come back.",
+          "reasonList": [
+            {
+              "id": "R:xda0033:receive#1",
+              "text": "I like sensing the return from a back step through the swing of our connection.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0033:receive#2",
+              "text": "I can keep my own familiar footwork while I learn how a new partner phrases the turns.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0033:self#1",
+          "status": "retired",
+          "oldText": "the swaying basic and sweeping turns carry a pan-Latin identity — cumbia is the dance of family parties from Colombia to Mexico to Los Angeles",
+          "successorBlocks": [
+            "xda0033:give",
+            "xda0033:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0033:self#2",
+          "status": "retired",
+          "oldText": "holders prize its unhurried joy and its accordion-and-brass swing",
+          "successorBlocks": [
+            "xda0033:give",
+            "xda0033:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0033:self#3",
+          "status": "retired",
+          "oldText": "its regional forms, Colombian, Mexican and Salvadoran among them, differ enough that a cumbia dancer is always also learning a place.",
+          "successorBlocks": [
+            "xda0033:give",
+            "xda0033:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Cumbia\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://www.researchgate.net/publication/400557004_Affording_Danceability_First-_and_Third-person_Accounts_of_Wanting_to_Move_to_Participant-Selected_Music"
+          },
+          {
+            "query": "partner dance Cumbia lead participation study prevalence participants statistics",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/27261991/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Cumbia\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://dancesheets.net/wdi/dec09.html"
+          },
+          {
+            "query": "partner dance Cumbia follow participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6186800/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0032",
+      "name": "Brazilian Zouk",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy shaping a gradual change of direction that leaves my partner time to complete a flowing movement.; I like giving a turn room to resolve before I suggest another curve.",
+          "move": "I would stay with simple travel if my partner wanted to keep their head upright.",
+          "reasonList": [
+            {
+              "id": "R:xda0032:give#1",
+              "text": "I enjoy shaping a gradual change of direction that leaves my partner time to complete a flowing movement.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0032:give#2",
+              "text": "I like giving a turn room to resolve before I suggest another curve.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like carrying the momentum of an invitation into a curve of my own choosing.; I enjoy deciding which parts of a flowing movement I want to include while keeping my balance.",
+          "move": "I would stop if a partner tried to control my head or neck.",
+          "reasonList": [
+            {
+              "id": "R:xda0032:receive#1",
+              "text": "I like carrying the momentum of an invitation into a curve of my own choosing.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0032:receive#2",
+              "text": "I enjoy deciding which parts of a flowing movement I want to include while keeping my balance.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0032:self#1",
+          "status": "retired",
+          "oldText": "flowing, elastic connection with head and torso movement borrowed from lambada's lineage — zouk dancers describe a wave that travels through both bodies, the most continuous sensation in the club category",
+          "successorBlocks": [
+            "xda0032:give",
+            "xda0032:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0032:self#2",
+          "status": "retired",
+          "oldText": "holders call it dancing inside the music's breath",
+          "successorBlocks": [
+            "xda0032:give",
+            "xda0032:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0032:self#3",
+          "status": "retired",
+          "oldText": "its counterbalance and tilted turns ask for a trained, trusting follow and a lead who understands necks and spines, which is why zouk scenes invest heavily in technique classes.",
+          "successorBlocks": [
+            "xda0032:give",
+            "xda0032:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Brazilian Zouk\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://www.brazilianzoukworldchampionships.com/wp-content/uploads/2022/04/BZWC-general-rules.pdf#page=4"
+          },
+          {
+            "query": "partner dance Brazilian Zouk lead participation study prevalence participants statistics",
+            "lead": "https://www.embracezoukonline.com/pages/gui-prada-the-masters-of-social-dancing"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Brazilian Zouk\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://www.brazilianzoukworldchampionships.com/wp-content/uploads/2022/04/BZWC-general-rules.pdf#page=4"
+          },
+          {
+            "query": "partner dance Brazilian Zouk follow participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6186800/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0031",
+      "name": "Kizomba",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy making a whole phrase out of choices about the length and direction of a walk.; I can pause long enough to feel my partner settle before I change the rhythm.",
+          "move": "I would open the embrace if a partner needed more space to move.",
+          "reasonList": [
+            {
+              "id": "R:xda0031:give#1",
+              "text": "I enjoy making a whole phrase out of choices about the length and direction of a walk.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0031:give#2",
+              "text": "I can pause long enough to feel my partner settle before I change the rhythm.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like reading an invitation to walk from the quiet shift just before the step.; I enjoy answering a pause with a small change in my own timing.",
+          "move": "I would lose interest if I had to anticipate a memorized sequence instead of listening through the connection.",
+          "reasonList": [
+            {
+              "id": "R:xda0031:receive#1",
+              "text": "I like reading an invitation to walk from the quiet shift just before the step.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0031:receive#2",
+              "text": "I enjoy answering a pause with a small change in my own timing.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0031:self#1",
+          "status": "retired",
+          "oldText": "an Angolan walking embrace — slow, grounded, chest-close, steps small enough for a whisper — kizomba dancers prize the meditative trance of two people walking as one to a slow pulse",
+          "successorBlocks": [
+            "xda0031:give",
+            "xda0031:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0031:self#2",
+          "status": "retired",
+          "oldText": "its slow walk in close embrace makes musical patience the skill, since there are no figures to hide behind when a song stretches",
+          "successorBlocks": [
+            "xda0031:give",
+            "xda0031:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0031:self#3",
+          "status": "retired",
+          "oldText": "Angola's semba, its faster parent, is the reminder its holders give that kizomba's calm was a choice, not a limitation.",
+          "successorBlocks": [
+            "xda0031:give",
+            "xda0031:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Kizomba\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://lau.repository.guildhe.ac.uk/id/eprint/17496/2/Swapping%20The%20Pleasures_Art%20in%20Soc%20Presentation%20NOTES.pdf#page=6"
+          },
+          {
+            "query": "partner dance Kizomba lead participation study prevalence participants statistics",
+            "lead": "https://zoukmalmo.com/wp-content/uploads/2019/10/Final_ResearchPaper_ZoukintheNetherlands.pdf#page=13"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Kizomba\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://www.reddit.com/r/kizomba/comments/1vpq63q/partner_protocol/"
+          },
+          {
+            "query": "partner dance Kizomba follow participation study prevalence participants statistics",
+            "lead": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002857620"
+          }
+        ]
+      }
+    }
+  ]
+}
