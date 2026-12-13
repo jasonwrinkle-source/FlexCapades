@@ -4166,6 +4166,7 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             get sxGetReasonWeights() { return sxGetReasonWeights; }, set sxGetReasonWeights(v) { sxGetReasonWeights = v; },
             get sxTouchProfile() { return sxTouchProfile; }, set sxTouchProfile(v) { sxTouchProfile = v; },
             get sxClearProfileDirty() { return sxClearProfileDirty; }, set sxClearProfileDirty(v) { sxClearProfileDirty = v; },
+            get sxActualAttach() { return sxActualAttach; }, set sxActualAttach(v) { sxActualAttach = v; },
             get sxActualRestore() { return sxActualRestore; }, set sxActualRestore(v) { sxActualRestore = v; },
             get sxWriterLeniency() { return sxWriterLeniency; }, set sxWriterLeniency(v) { sxWriterLeniency = v; },
             get en() { return en; }, set en(v) { en = v; },
@@ -4690,13 +4691,17 @@ var map = normalizeMap(profile.actualRatings,catalog);
     }
     // Explicit export mode required. Ordinary full profile sharing defaults
     // to inclusion, but only within the caller's existing authorized Veil
-    // scope. AI, surveys, telemetry, QR, Reveal and portable receipts are
+    // scope. QR is a validated transport since the owner's 2026-12-13
+    // authorization, but only under D028's explicit sharing control:
+    // omitted unless includeActual is exactly true, Veil scope still
+    // applies. AI, surveys, telemetry, Reveal and portable receipts stay
     // fail-closed until their individual transport contracts are validated.
     function serialize(profile, catalog, options = {}) {
 var actual = normalizeMap(profile?.actualRatings,catalog);
         if (profile?.archetype || profile?.sampleKind === "archetype" || profile?.pairKind || profile?.blind) return {};
         if (options.mode === "local-backup") return actual;
-        if (options.mode !== "ordinary-profile" || options.includeActual === false ||
+        if (options.mode === "qr" && options.includeActual !== true) return {};
+        if ((options.mode !== "ordinary-profile" && options.mode !== "qr") || options.includeActual === false ||
             !(options.allowedIds instanceof Set) || typeof options.passesVeil !== "function") return {};
 var out = {};
         for (const [id,value] of Object.entries(actual)) {
@@ -43940,7 +43945,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             }
             return new Uint8Array(n);
         }
-        async function sxEncodeShareToken(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1) {
+        async function sxEncodeShareToken(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1, includeActual = !1) {
             await window.SX.sxLoadImporters();
             return async function(e) {
                 const t = (new TextEncoder).encode(e);
@@ -43957,15 +43962,16 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     }
                     return t;
                 }(new Uint8Array(await new Response(n).arrayBuffer()));
-            }(JSON.stringify(function(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1) {
+            }(JSON.stringify(function(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1, includeActual = !1) {
                 return yx.serialize("compact", {
                     person: e,
                     allowedIds: t,
                     includeProfileInfo: n,
                     blind: i,
-                    stripIdentity: a
+                    stripIdentity: a,
+                    includeActual: includeActual
                 });
-            }(e, t, n, i, a)));
+            }(e, t, n, i, a, includeActual)));
         }
         // ===== OVERSIZE UNIFIED FRAMEWORK (Rank 13, ruled 2026-10-30) =====
         // One common core for EVERY surface, plus per-surface
@@ -44231,6 +44237,23 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                 const t = r(e);
                 t && (c[t] = !0);
             });
+            // Compact v9 (2026-12-13): `ac` carries actual-experience
+            // placements [index, anchorVersion, position] when the
+            // profile owner explicitly included them (D028 control).
+            // Absence stays absence - unknown is never synthesized.
+            // Import normalization (anchors, choices, zero meaning)
+            // happens in the actual layer's importLayer downstream.
+            const sxActual = {};
+            (Array.isArray(e.ac) ? e.ac : []).forEach(row => {
+                if (!Array.isArray(row)) return;
+                const t = r(row[0]);
+                if (!t || "string" != typeof row[1] || !row[1] || !row[2] || "object" != typeof row[2] || Array.isArray(row[2])) return;
+                const position = {};
+                Object.entries(row[2]).forEach(([k, v]) => {
+                    if (Number.isFinite(Number(v))) position[k] = Number(v);
+                });
+                if (Object.keys(position).length) sxActual[t] = { anchorVersion: row[1], position };
+            });
             const d = {}, dShared = {};
             return (e.t || []).forEach(e => {
                 const t = r(e[0]);
@@ -44260,7 +44283,8 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                 alreadyTried: c,
                 notes: d,
                 noteShared: dShared,
-                importedChildren: i
+                importedChildren: i,
+                ...(Object.keys(sxActual).length ? { actualRatings: sxActual } : {})
             };
         }
         function sxTraceRoundRect(e, t, n, i, a, r) {
@@ -44670,9 +44694,15 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
             h.fillStyle = g, h.font = `700 32px ${l}`, h.fillText("Scan to import this card", 450, 996), 
             h.font = `600 24px ${l}`, h.fillStyle = m, h.fillText(b, 450, 1054);
             await window.SX.sxLoadImporters();
+            const sxCardProfile = sxSerializeCardPayload(e, u, o, i, a);
+            // Actuals ride the card only under the explicit D028
+            // control (owner-authorized for QR 2026-12-13): the same
+            // inclusion covers the front image's embedded payload and
+            // the back QR codes, Veil-scoped either way.
+            if (!a && n.includeActual === true) sxActualAttach(sxCardProfile, e, {mode:"qr", includeActual:true, allowedIds:u, passesVeil:id=>sxTopicPassesVeil(id,e)});
             const w = yx.serialize("envelope", {
                 bundleKind: "profile",
-                profiles: [ sxSerializeCardPayload(e, u, o, i, a) ]
+                profiles: [ sxCardProfile ]
             }), k = i && sxCountFilledContacts(ut[e]) ? sxBuildProfileVcardText(e) : "";
             await c(40, "Encoding card front", "Preparing the front image…");
             const x = await sxEmbedProfilePng(p, w, k);
@@ -44684,7 +44714,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                 vcard: k
             };
             await c(52, "Checking card size", "Seeing whether this profile fits a Sync card…");
-            const sxCardEncoded = await sxEncodeShareToken(e, u, i, a, !0), sxCardFit = function(e) {
+            const sxCardEncoded = await sxEncodeShareToken(e, u, i, a, !0, !a && n.includeActual === true), sxCardFit = function(e) {
                 const t = chunkPayload(e, {
                     chunkCount: 2
                 });
@@ -45343,6 +45373,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     blind: s,
                     paperSize: n,
                     background: t.background || "black",
+                    includeActual: t.includeActual === true,
                     allowedIds: t.allowedIds,
                     progress: (e, t, n) => sxFlushExportProgress(r, Math.min(94, e), t, n)
                 });
@@ -45399,6 +45430,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     includeProfileInfo: i,
                     blind: a,
                     background: t.background || "black",
+                    includeActual: t.includeActual === true,
                     allowedIds: t.allowedIds,
                     progress: (e, t, i) => sxFlushExportProgress(n, Math.min(88, e), t, i)
                 });
@@ -45447,6 +45479,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     includeProfileInfo: i,
                     blind: a,
                     background: t.background || "black",
+                    includeActual: t.includeActual === true,
                     allowedIds: t.allowedIds,
                     progress: (e, t, i) => sxFlushExportProgress(n, Math.min(88, e), t, i)
                 });
@@ -45746,7 +45779,7 @@ var _u = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
                     const t = u ? u + " " + e : e;
                     s.measureText(t).width > c && u ? (d.push(u), u = e) : u = t;
                 }), u && d.push(u);
-                const p = o ? d.slice(0, 3) : [], h = p.length ? 44 * p.length + 16 : 0, g = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), m = chunkPayload(await sxEncodeShareToken(e, g, n, i), {
+                const p = o ? d.slice(0, 3) : [], h = p.length ? 44 * p.length + 16 : 0, g = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), m = chunkPayload(await sxEncodeShareToken(e, g, n, i, !1, !i && t.includeActual === true), {
                     chunkSize: 700
                 });
                 await sxFlushExportProgress(r, 28, "Generating QR codes", 1 === m.length ? "Creating one high-correction profile-data QR…" : `Creating ${m.length} numbered high-correction QR codes…`);
@@ -48188,7 +48221,14 @@ var SX_EXPORT_FORMATS = {
         };
         function sxSyncExportFormatUi() {
             const actualRow=document.getElementById("actualExportRow");
-            if(actualRow)actualRow.hidden=!(kf && exportFormatSelect?.value==="hypermap" && !$f && Object.keys(sxActualRatings[kf]||{}).some(id=>xf.has(id) && sxTopicPassesVeil(id,kf)));
+            const sxActualInScope=Boolean(kf && !$f && Object.keys(sxActualRatings[kf]||{}).some(id=>xf.has(id) && sxTopicPassesVeil(id,kf)));
+            if(actualRow)actualRow.hidden=!(sxActualInScope && exportFormatSelect?.value==="hypermap");
+            // QR actuals (owner-authorized 2026-12-13, D028): the sync
+            // card / QR sheet control defaults OFF - omitted unless the
+            // owner of the profile explicitly includes it. This diverges
+            // from the profile-file toggle above, which defaults on.
+            const actualQrRow=document.getElementById("actualQrExportRow");
+            if(actualQrRow)actualQrRow.hidden=!(sxActualInScope && ["card","qr"].includes(exportFormatSelect?.value));
             const key = exportFormatSelect && SX_EXPORT_FORMATS[exportFormatSelect.value] ? exportFormatSelect.value : "hypermap", meta = SX_EXPORT_FORMATS[key];
             exportFormatDesc && (exportFormatDesc.textContent = meta.description),
             runProfileExportBtn && (runProfileExportBtn.textContent = meta.buttonLabel),
@@ -48264,6 +48304,7 @@ var exportDisclosureSummary = e.byId("exportDisclosureSummary"), exportDisclosur
             const veilOn = "function" == typeof sxIsVeilEnabled && sxIsVeilEnabled(e);
             $m.textContent = `Exports what's currently visible on your map. Every format limits embedded profile data to those same visible topics${veilOn ? " and strips all Veiled topics" : ""}${t ? ` and can include ${t} attached ${1 === t ? "photo" : "photos"} when profile info is included` : ""}.`;
             const actualToggle=document.getElementById("includeActualExperience"); if(actualToggle)actualToggle.checked=true;
+            const actualQrToggle=document.getElementById("includeActualExperienceQr"); if(actualQrToggle)actualQrToggle.checked=false;
             sxRenderExportDisclosure(e, xf);
             const isCompExport = Boolean((ft[e] && "group" === ft[e].kind) || ("function" == typeof sxComparisonActive && sxComparisonActive()));
             exportComparisonConsentNote && (exportComparisonConsentNote.hidden = !isCompExport);
@@ -48272,6 +48313,7 @@ var exportDisclosureSummary = e.byId("exportDisclosureSummary"), exportDisclosur
         function sxRunSelectedProfileExport(a) {
             const n = kf, i = new Set(xf), r = Boolean(Sf), o = Boolean($f), s = (km.querySelector("input[name=exportBackground]:checked") || {}).value || "black", l = "a4" === (e.byId("syncCardPaperSize") || {}).value ? "a4" : "letter", c = selectedExportPhotos();
             const includeActual=document.getElementById("includeActualExperience")?.checked===true;
+            const includeActualQr=document.getElementById("includeActualExperienceQr")?.checked===true;
             sxCloseExportChooser(), n && sxProfileRatings[n] && (r && (nt[n] = String(Mm.value || "").trim().slice(0, 975)),
             "hypermap" === a ? sxExportProfileHypermap(n, {
                 includeActual,
@@ -48279,10 +48321,12 @@ var exportDisclosureSummary = e.byId("exportDisclosureSummary"), exportDisclosur
                 blind: o,
                 allowedIds: i
             }) : "qr" === a ? sxExportProfileQrSheet(n, {
+                includeActual: includeActualQr,
                 includeProfileInfo: r,
                 blind: o,
                 allowedIds: i
             }) : "card" === a ? sxExportSyncCardPages(n, {
+                includeActual: includeActualQr,
                 includeProfileInfo: r,
                 blind: o,
                 background: s,

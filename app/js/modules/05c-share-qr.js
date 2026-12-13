@@ -69,7 +69,7 @@
             }
             return new Uint8Array(n);
         }
-        async function sxEncodeShareToken(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1) {
+        async function sxEncodeShareToken(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1, includeActual = !1) {
             await window.SX.sxLoadImporters();
             return async function(e) {
                 const t = (new TextEncoder).encode(e);
@@ -86,15 +86,16 @@
                     }
                     return t;
                 }(new Uint8Array(await new Response(n).arrayBuffer()));
-            }(JSON.stringify(function(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1) {
+            }(JSON.stringify(function(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1, includeActual = !1) {
                 return yx.serialize("compact", {
                     person: e,
                     allowedIds: t,
                     includeProfileInfo: n,
                     blind: i,
-                    stripIdentity: a
+                    stripIdentity: a,
+                    includeActual: includeActual
                 });
-            }(e, t, n, i, a)));
+            }(e, t, n, i, a, includeActual)));
         }
         // ===== OVERSIZE UNIFIED FRAMEWORK (Rank 13, ruled 2026-10-30) =====
         // One common core for EVERY surface, plus per-surface
@@ -360,6 +361,23 @@
                 const t = r(e);
                 t && (c[t] = !0);
             });
+            // Compact v9 (2026-12-13): `ac` carries actual-experience
+            // placements [index, anchorVersion, position] when the
+            // profile owner explicitly included them (D028 control).
+            // Absence stays absence - unknown is never synthesized.
+            // Import normalization (anchors, choices, zero meaning)
+            // happens in the actual layer's importLayer downstream.
+            const sxActual = {};
+            (Array.isArray(e.ac) ? e.ac : []).forEach(row => {
+                if (!Array.isArray(row)) return;
+                const t = r(row[0]);
+                if (!t || "string" != typeof row[1] || !row[1] || !row[2] || "object" != typeof row[2] || Array.isArray(row[2])) return;
+                const position = {};
+                Object.entries(row[2]).forEach(([k, v]) => {
+                    if (Number.isFinite(Number(v))) position[k] = Number(v);
+                });
+                if (Object.keys(position).length) sxActual[t] = { anchorVersion: row[1], position };
+            });
             const d = {}, dShared = {};
             return (e.t || []).forEach(e => {
                 const t = r(e[0]);
@@ -389,7 +407,8 @@
                 alreadyTried: c,
                 notes: d,
                 noteShared: dShared,
-                importedChildren: i
+                importedChildren: i,
+                ...(Object.keys(sxActual).length ? { actualRatings: sxActual } : {})
             };
         }
         function sxTraceRoundRect(e, t, n, i, a, r) {
@@ -799,9 +818,15 @@
             h.fillStyle = g, h.font = `700 32px ${l}`, h.fillText("Scan to import this card", 450, 996), 
             h.font = `600 24px ${l}`, h.fillStyle = m, h.fillText(b, 450, 1054);
             await window.SX.sxLoadImporters();
+            const sxCardProfile = sxSerializeCardPayload(e, u, o, i, a);
+            // Actuals ride the card only under the explicit D028
+            // control (owner-authorized for QR 2026-12-13): the same
+            // inclusion covers the front image's embedded payload and
+            // the back QR codes, Veil-scoped either way.
+            if (!a && n.includeActual === true) sxActualAttach(sxCardProfile, e, {mode:"qr", includeActual:true, allowedIds:u, passesVeil:id=>sxTopicPassesVeil(id,e)});
             const w = yx.serialize("envelope", {
                 bundleKind: "profile",
-                profiles: [ sxSerializeCardPayload(e, u, o, i, a) ]
+                profiles: [ sxCardProfile ]
             }), k = i && sxCountFilledContacts(ut[e]) ? sxBuildProfileVcardText(e) : "";
             await c(40, "Encoding card front", "Preparing the front image…");
             const x = await sxEmbedProfilePng(p, w, k);
@@ -813,7 +838,7 @@
                 vcard: k
             };
             await c(52, "Checking card size", "Seeing whether this profile fits a Sync card…");
-            const sxCardEncoded = await sxEncodeShareToken(e, u, i, a, !0), sxCardFit = function(e) {
+            const sxCardEncoded = await sxEncodeShareToken(e, u, i, a, !0, !a && n.includeActual === true), sxCardFit = function(e) {
                 const t = chunkPayload(e, {
                     chunkCount: 2
                 });

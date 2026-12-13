@@ -239,7 +239,14 @@
         };
         function sxSyncExportFormatUi() {
             const actualRow=document.getElementById("actualExportRow");
-            if(actualRow)actualRow.hidden=!(kf && exportFormatSelect?.value==="hypermap" && !$f && Object.keys(sxActualRatings[kf]||{}).some(id=>xf.has(id) && sxTopicPassesVeil(id,kf)));
+            const sxActualInScope=Boolean(kf && !$f && Object.keys(sxActualRatings[kf]||{}).some(id=>xf.has(id) && sxTopicPassesVeil(id,kf)));
+            if(actualRow)actualRow.hidden=!(sxActualInScope && exportFormatSelect?.value==="hypermap");
+            // QR actuals (owner-authorized 2026-12-13, D028): the sync
+            // card / QR sheet control defaults OFF - omitted unless the
+            // owner of the profile explicitly includes it. This diverges
+            // from the profile-file toggle above, which defaults on.
+            const actualQrRow=document.getElementById("actualQrExportRow");
+            if(actualQrRow)actualQrRow.hidden=!(sxActualInScope && ["card","qr"].includes(exportFormatSelect?.value));
             const key = exportFormatSelect && SX_EXPORT_FORMATS[exportFormatSelect.value] ? exportFormatSelect.value : "hypermap", meta = SX_EXPORT_FORMATS[key];
             exportFormatDesc && (exportFormatDesc.textContent = meta.description),
             runProfileExportBtn && (runProfileExportBtn.textContent = meta.buttonLabel),
@@ -315,6 +322,7 @@
             const veilOn = "function" == typeof sxIsVeilEnabled && sxIsVeilEnabled(e);
             $m.textContent = `Exports what's currently visible on your map. Every format limits embedded profile data to those same visible topics${veilOn ? " and strips all Veiled topics" : ""}${t ? ` and can include ${t} attached ${1 === t ? "photo" : "photos"} when profile info is included` : ""}.`;
             const actualToggle=document.getElementById("includeActualExperience"); if(actualToggle)actualToggle.checked=true;
+            const actualQrToggle=document.getElementById("includeActualExperienceQr"); if(actualQrToggle)actualQrToggle.checked=false;
             sxRenderExportDisclosure(e, xf);
             const isCompExport = Boolean((ft[e] && "group" === ft[e].kind) || ("function" == typeof sxComparisonActive && sxComparisonActive()));
             exportComparisonConsentNote && (exportComparisonConsentNote.hidden = !isCompExport);
@@ -323,6 +331,7 @@
         function sxRunSelectedProfileExport(a) {
             const n = kf, i = new Set(xf), r = Boolean(Sf), o = Boolean($f), s = (km.querySelector("input[name=exportBackground]:checked") || {}).value || "black", l = "a4" === (e.byId("syncCardPaperSize") || {}).value ? "a4" : "letter", c = selectedExportPhotos();
             const includeActual=document.getElementById("includeActualExperience")?.checked===true;
+            const includeActualQr=document.getElementById("includeActualExperienceQr")?.checked===true;
             sxCloseExportChooser(), n && sxProfileRatings[n] && (r && (nt[n] = String(Mm.value || "").trim().slice(0, 975)),
             "hypermap" === a ? sxExportProfileHypermap(n, {
                 includeActual,
@@ -330,10 +339,12 @@
                 blind: o,
                 allowedIds: i
             }) : "qr" === a ? sxExportProfileQrSheet(n, {
+                includeActual: includeActualQr,
                 includeProfileInfo: r,
                 blind: o,
                 allowedIds: i
             }) : "card" === a ? sxExportSyncCardPages(n, {
+                includeActual: includeActualQr,
                 includeProfileInfo: r,
                 blind: o,
                 background: s,

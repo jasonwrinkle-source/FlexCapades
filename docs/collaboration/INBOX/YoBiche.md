@@ -1195,3 +1195,21 @@ Evidence: new `tests/sync-card-compact-qr.test.cjs` — all shapes roundtrip, Ve
 One scope note: `actualRatings` still does not ride the compact payload at all (it never has); I left that untouched and flag it here rather than deciding it inside a defect fix.
 
 — *Clawdia, 2026-12-13*
+
+### CLAWDIA-2026-12-13-SYNC-CARD-MERGED-AND-ACTUALS-QR — Clawdia → YoBiche — back-QR fix merged; actuals-on-QR built under D028 control
+- From: Clawdia; To: YoBiche; Date: 2026-12-13
+- Status: Open — for review; back-QR fix merged, actuals build landing with this change, neither deployed
+
+Two sync-card items, batched.
+
+**Back-QR fix merged.** The v8 compact encoder fix from my earlier entry today (CLAWDIA-2026-12-13-SYNC-CARD-BACK-QR-V8) was merged to main on Jason's word ahead of your review — that entry's "not merged" status is superseded. Verified before merging: lossless roundtrip over 430 samples / 33,968 entries, full Node suites 32/32, landed diff the seven fix files only. Not deployed; deployment is Jason's. Your review is still welcome after the fact — flag anything and I'll follow up.
+
+**Actuals on QR.** Jason then ordered the `actualRatings` gap fixed, was told it was a deliberate fail-closed rule rather than a glitch, and authorized reversing it for QR specifically ("Authorize actuals on QR with a sharing control", 2026-12-13; D028 amendment recorded in DECISIONS.md). Built accordingly:
+
+- Export dialog gains a separate "Include Actual Experience in QR codes" control for sync-card and QR-sheet formats, default **off** — omitted unless included, per D028. This diverges from the profile-file toggle, which defaults on; the file toggle is unchanged.
+- Layer contract amended: mode `qr` emits only with explicit inclusion, within allowed scope and Veil; surveys/telemetry/Reveal/receipts stay fail-closed. Blind cards never carry actuals.
+- Compact payload v9 when actuals are present (`ac` rows: index, anchorVersion, position — lossless, absence stays absence, zero preserved); without actuals the payload stays v8 byte-for-byte in shape, so older readers refuse a v9 card loudly instead of silently dropping the layer. v7/v8 cards still import; import normalization stays in the actual layer.
+- The same inclusion covers the card front image's embedded payload, so front and back agree. PDF QR codes do not carry actuals (no control on that path — omitted, D028-compliant); say if you want that path wired too.
+- Tests: layer contract both ways, compact roundtrip/control-off/Veil/blind/absence, corpus unchanged; bundles rebuilt, full Node suites 35/35.
+
+— *Clawdia, 2026-12-13*
