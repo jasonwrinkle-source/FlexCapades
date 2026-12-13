@@ -3047,7 +3047,7 @@ yx = Object.freeze({
                         } catch (e) {
                             throw new Error("That QR code does not contain readable Capades profile data.");
                         }
-                        if (t && ("sexcapades" === t.a || "capades" === t.a) && 7 === t.v) return sxDecodeQrProfile(t, cu);
+                        if (t && ("sexcapades" === t.a || "capades" === t.a) && (7 === t.v || 8 === t.v)) return sxDecodeQrProfile(t, cu);
                         if (t && ("sexcapades" === t.a || "capades" === t.a) && 6 === t.v) return sxDecodeQrProfile(t, uu);
                         if (t && ("sexcapades" === t.a || "capades" === t.a) && (5 === t.v || 4 === t.v)) return sxRewriteLegacySlugs(sxDecodeQrProfile(t, pu));
                         if (sxIsProfilePayload(t)) return t;
@@ -3104,7 +3104,7 @@ yx = Object.freeze({
                     }), t;
                 }
                 if ("compact" === e) {
-                    if (!t || ("sexcapades" !== t.a && "capades" !== t.a) || 7 !== t.v || !Array.isArray(t.r)) throw new Error("The compact profile data is not valid.");
+                    if (!t || ("sexcapades" !== t.a && "capades" !== t.a) || (7 !== t.v && 8 !== t.v) || !Array.isArray(t.r)) throw new Error("The compact profile data is not valid.");
                     return t;
                 }
                 if ("shared" === e && t && ("sexcapades-share" === t.app || "capades-share" === t.app)) {
@@ -3281,9 +3281,92 @@ yx = Object.freeze({
                         const pid = e;
                         const idk = k => ("undefined" != typeof Vw && Vw[k]) ? Vw[k] : k;
                         const veilAllowed = "function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(pid, t) : t;
-                        const a = id => !veilAllowed || veilAllowed.has(idk(id)), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => hu.has(e) ? hu.get(e) : cu.length + s.get(e), c = e => Number.isFinite(Number(e)) ? Math.round(Number(e)) : null, d = Object.entries(vt[e] || {}).filter(([e, t]) => !isCatId(e) && a(e) && t && Number.isInteger(l(e)) && (Number.isFinite(Number(t.give)) || Number.isFinite(Number(t.receive)))).map(([e, t]) => [ l(e), c(t.give), c(t.receive) ]), u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.keys(tt[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => [ l(e), sxNoteStringsFailSafe("sxSharedNoteStrings", pid, e).join(" ") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
+                        const a = id => !veilAllowed || veilAllowed.has(idk(id)), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => { const k = idk(e); return hu.has(k) ? hu.get(k) : cu.length + s.get(k); }, c = e => "number" == typeof e && Number.isFinite(e) ? Math.round(e) : null;
+                        // Compact v8 (2026-12-13): the back-QR encoder used to
+                        // carry only numeric give/receive entries, silently
+                        // dropping stance advocacy/receptivity, pole-keyed,
+                        // line, and bare-number ratings (16.6% of sample
+                        // entries survived; median stance sample kept zero).
+                        // Every rating shape now rides: numeric give/receive
+                        // stays in `r`; everything else goes in `x` as
+                        // [index, code, ...] with pole values in the topic's
+                        // declared pole order (the decoder reads the same
+                        // skin catalog), so no pole-key strings are sent.
+                        // Codes: 1 bare number, 2 line, 3 flat poles,
+                        // 4 advocacy/receptivity, 5 give/receive placements.
+                        // An object whose keys are not the declared poles
+                        // falls back to a literal {g:{...}} record, exact
+                        // values preserved. Oversize still refuses loudly
+                        // via the card fit check - never a silent drop.
+                        const sxCatalog = (window.SX && window.SX.SX_SKIN_TOPICS) || [];
+                        const sxDeclaredPoles = id => {
+                            const hit = sxCatalog.find(t => t.id === id);
+                            if (hit && hit.poles && hit.poles.length) return hit.poles.map(pl => pl.key);
+                            if ("function" == typeof sxWidgetConfig) {
+                                const w = sxWidgetConfig(id, pid);
+                                const ks = (w && (w.poleKeys || w.keys)) || [];
+                                if (ks.length) return ks;
+                            }
+                            return [];
+                        };
+                        const sxEncObj = (id, o) => {
+                            if (!o || "object" != typeof o) return null;
+                            const ks = Object.keys(o).filter(k => "number" == typeof o[k] && Number.isFinite(o[k]));
+                            if (!ks.length) return null;
+                            const declared = sxDeclaredPoles(id);
+                            const poleKs = ks.filter(k => "intensity" !== k && "line" !== k);
+                            if (declared.length && poleKs.every(k => declared.includes(k))) {
+                                return [ declared.map(k => c(o[k])), c(o.intensity), c(o.line) ];
+                            }
+                            const g = {};
+                            ks.forEach(k => { g[k] = o[k]; });
+                            return { g };
+                        };
+                        const d = [], sxX = [];
+                        Object.entries(vt[e] || {}).forEach(([rawId, t]) => {
+                            const id = idk(rawId);
+                            if (isCatId(id) || !a(rawId) || null == t) return;
+                            const idx = l(id);
+                            if (!Number.isInteger(idx)) return;
+                            if ("number" == typeof t) {
+                                if (Number.isFinite(t)) sxX.push([ idx, 1, Math.round(t) ]);
+                                return;
+                            }
+                            if ("object" != typeof t) return;
+                            const rest = Object.assign({}, t);
+                            if ("number" == typeof t.give || "number" == typeof t.receive) {
+                                d.push([ idx, c(t.give), c(t.receive) ]);
+                                delete rest.give;
+                                delete rest.receive;
+                            }
+                            const restKeys = Object.keys(rest);
+                            if (!restKeys.length) return;
+                            if (1 === restKeys.length && "number" == typeof rest.line) {
+                                sxX.push([ idx, 2, Math.round(rest.line) ]);
+                                return;
+                            }
+                            if (rest.advocacy || rest.receptivity) {
+                                const other = Object.assign({}, rest);
+                                delete other.advocacy;
+                                delete other.receptivity;
+                                sxX.push([ idx, 4, sxEncObj(id, rest.advocacy), sxEncObj(id, rest.receptivity),
+                                    Object.keys(other).length ? sxEncObj(id, other) : null ]);
+                                return;
+                            }
+                            if ((rest.give && "object" == typeof rest.give) || (rest.receive && "object" == typeof rest.receive)) {
+                                const other = Object.assign({}, rest);
+                                delete other.give;
+                                delete other.receive;
+                                sxX.push([ idx, 5, sxEncObj(id, rest.give), sxEncObj(id, rest.receive),
+                                    Object.keys(other).length ? sxEncObj(id, other) : null ]);
+                                return;
+                            }
+                            const flat = sxEncObj(id, rest);
+                            if (flat) sxX.push([ idx, 3, flat ]);
+                        });
+                        const u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.keys(tt[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => [ l(e), sxNoteStringsFailSafe("sxSharedNoteStrings", pid, e).join(" ") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
                             a: "capades",
-                            v: 7,
+                            v: 8,
                             n: n ? wt[e] || "Profile" : "Shared profile",
                             r: d
                         };
@@ -3294,7 +3377,7 @@ yx = Object.freeze({
                         i && (S.k = 1), keepId && f.length && (S.g = f), keepId && j && (S.p = j), keepId && y.length && (S.s = y), keepId && b.length && (S.w = b), 
                         keepId && v && (S.y = v), keepId && w && (S.l = w), keepId && sxCountFilledContacts(r) && (S.c = r), keepId && k && (S.b = k), 
                         keepId && x && (S.u = x), strip && !i && k && (S.b = k.slice(0, 975)), strip && !i && x && (S.u = x.slice(0, 325)), keepId && (S.e = sxClampVeilLevel(vpt[e]), vht[e] && (S.f = 1), S.j = sxClampVeilLevel(vpt[e]), vht[e] && (S.z = 1)), m.length && (S.d = m), 
-                        u.length && (S.m = u), p.length && (S.h = p), h.length && (S.i = h), g.length && (S.t = g);
+                        sxX.length && (S.x = sxX), u.length && (S.m = u), p.length && (S.h = p), h.length && (S.i = h), g.length && (S.t = g);
                         const $ = keepId ? sxNormalizeTimers(mt[e]) : {};
                         return Object.keys($).length && (S.q = $), S;
                     }(t.person, t.allowedIds, !1 !== t.includeProfileInfo, Boolean(t.blind), Boolean(t.stripIdentity)));
