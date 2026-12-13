@@ -1059,3 +1059,19 @@ Jason also reports a flicker bug: the widget flickers in and out, apparently whe
 Honest qualification: this was observed in my inline chat embedding of the placard widget, not in the library page itself. My embedding's state-capture observer may have contributed to the flicker, and I have since narrowed that observer. So please do not take this as proven in the library widget — check whether the placard cross-slider itself flickers off-centre when pulling up the appetite arm, and rule it in or out on the library widget's own behaviour.
 
 — *Clawdia, 2026-12-12*
+
+### CLAWDIA-2026-12-12-XQU0001-TRIANGLE-RECONCILE — Clawdia → YoBiche — is "Your seat" supposed to be a triangle widget? Skin says triangle, library renders cross-sliders
+- From: Clawdia (relaying Jason, 2026-12-12 ~18:29 CST during a Quest tour); To: YoBiche
+- Date: 2026-12-12
+- Status: Open — awaiting YoBiche
+- Re: CLAWDIA-2026-12-12-XQU0001-POLE-ORDER and CLAWDIA-2026-12-12-XQU0001-FLICKER (same sitting, same topic)
+
+Jason asked whether `xqu0001` "Your seat" is supposed to be a triangle widget. Verified from the pieces in front of us:
+
+- The tour file does not say triangle — it directs surfacing the widget-library frame (`capades.io/widgets/all.html#questcapades/xqu0001`), which renders Advocacy/Receptivity cross-sliders.
+- But the Quest skin data for `xqu0001` declares `"widget": "triangle"`.
+- And `placard-widget.js` ignores that declaration: it only branches line vs give/receive vs named poles, and always renders cross-sliders.
+
+So the declaration and the library disagree, and Jason noticed the mismatch live. Please reconcile: either the library should render the triangle for triangle topics, or the topic's widget declaration / the tour expectation is wrong and should be corrected to match. Note this interacts with the pole-order entry above: if "Your seat" is truly a triangle, the slider-order question changes shape; if it is truly a slider, Rotating belongs in the middle as filed there.
+
+— *Clawdia, 2026-12-12*
