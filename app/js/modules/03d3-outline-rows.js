@@ -4,6 +4,29 @@
             e.parentId && (n.dataset.outlineParent = e.parentId);
             const r = document.createElement("div");
             r.className = "outline-topic-meta";
+            // Question number (2026-12-12 owner order): Hot List
+            // page order, same number Interview Me references.
+            // Number comes from the Guided Ladder flattening — the
+            // page's own order — cached per skin.
+            try {
+                const skinKey = (window.SX && window.SX.SX_ACTIVE_SKIN) || "";
+                if (!window.__sxRowNumberCache || window.__sxRowNumberCache.skin !== skinKey) {
+                    const map = {};
+                    const lad = (window.SX && typeof window.SX.SX_GUIDED_LADDER === "function") ? window.SX.SX_GUIDED_LADDER() : null;
+                    let n = 0;
+                    ((lad && lad.phases) || []).forEach(ph => (ph.ids || []).forEach(id => { if (!(id in map)) map[id] = ++n; }));
+                    window.__sxRowNumberCache = { skin: skinKey, map };
+                }
+                const num = window.__sxRowNumberCache.map[e.id];
+                if (num) {
+                    const numEl = document.createElement("span");
+                    numEl.className = "outline-row-number";
+                    numEl.textContent = String(num);
+                    numEl.setAttribute("aria-label", `Question ${num}`);
+                    r.append(numEl);
+                    n.dataset.outlineNumber = String(num);
+                }
+            } catch (err) { /* number is a marker; never break the row */ }
             const o = sxTopicIcon(e.label, e.branch);
             r.insertAdjacentHTML("beforeend", sxPracticeIconMarkup(o));
             const s = r.querySelector(":scope>.glance-tooltip-practice-icon"), l = sxPopularityTooltipText(e);

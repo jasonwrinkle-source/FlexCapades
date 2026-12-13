@@ -30176,6 +30176,29 @@ var xs = 0;
             e.parentId && (n.dataset.outlineParent = e.parentId);
             const r = document.createElement("div");
             r.className = "outline-topic-meta";
+            // Question number (2026-12-12 owner order): Hot List
+            // page order, same number Interview Me references.
+            // Number comes from the Guided Ladder flattening — the
+            // page's own order — cached per skin.
+            try {
+                const skinKey = (window.SX && window.SX.SX_ACTIVE_SKIN) || "";
+                if (!window.__sxRowNumberCache || window.__sxRowNumberCache.skin !== skinKey) {
+                    const map = {};
+                    const lad = (window.SX && typeof window.SX.SX_GUIDED_LADDER === "function") ? window.SX.SX_GUIDED_LADDER() : null;
+                    let n = 0;
+                    ((lad && lad.phases) || []).forEach(ph => (ph.ids || []).forEach(id => { if (!(id in map)) map[id] = ++n; }));
+                    window.__sxRowNumberCache = { skin: skinKey, map };
+                }
+                const num = window.__sxRowNumberCache.map[e.id];
+                if (num) {
+                    const numEl = document.createElement("span");
+                    numEl.className = "outline-row-number";
+                    numEl.textContent = String(num);
+                    numEl.setAttribute("aria-label", `Question ${num}`);
+                    r.append(numEl);
+                    n.dataset.outlineNumber = String(num);
+                }
+            } catch (err) { /* number is a marker; never break the row */ }
             const o = sxTopicIcon(e.label, e.branch);
             r.insertAdjacentHTML("beforeend", sxPracticeIconMarkup(o));
             const s = r.querySelector(":scope>.glance-tooltip-practice-icon"), l = sxPopularityTooltipText(e);
@@ -40333,10 +40356,10 @@ var sxShareCache = null;
                 "COLLECTING RATINGS ON THE TOUR",
                 "For each topic we take up, follow the DUAL TAB instruction below: name the topic exactly as the Hot List names it, state any position you infer from what I said in plain text, and wait for me to set or confirm my rating in the Hot List tab before we move to the next question. A topic I skip or merely listen to gets no rating line and waits for me to rate it manually. At the end, return every collected rating in the paste-back block in the PREDICTED RATINGS instruction below, values I set by hand marked as set by hand in the Hot List, attributed per person. Nothing is recorded until I confirm it in the app.",
                 "",
-                "TOUR ORDER — " + order.length + " QUESTIONS, IN GUIDED LADDER ORDER (topic ids only; each question, its poles and its reasons are stated once in the FULL MAP appendix below — look them up there by topic id)"
+                "TOUR ORDER — " + order.length + " QUESTIONS, IN HOT LIST PAGE ORDER (the number is the Hot List row number — you need not speak the number every question, but know it and reference it when helpful or when I ask; poles and reasons are in the FULL MAP appendix below, by topic id). Walk this list in order; the appendix is a reference, not the tour order."
             ];
             order.forEach(function (t, i) {
-                lines.push((i + 1) + ". [" + t.id + "]");
+                lines.push((i + 1) + ". [" + t.id + "] " + t.name + (t.question ? " — " + t.question : ""));
             });
             lines.push("", "Begin with question 1. Ask it, list its poles, name the topic exactly as the Hot List names it so I can find it in my Hot List tab, and wait for me.");
             var participants = (typeof window.SX.sxCartographyUserProfiles === "function")

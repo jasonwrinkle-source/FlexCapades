@@ -1647,12 +1647,14 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .outline-more:hover .outline-more-label,.outline-more:focus-visible .outline-more-label{background:color-mix(in srgb,var(--focus) 18%,transparent)}
 .outline-more[hidden]{display:none}
 .outline-more-subcategory{grid-column:auto;grid-row:auto;justify-self:start;margin:4px 0 6px 12px}
-.outline-row{display:grid;grid-template-columns:minmax(180px,1fr) minmax(260px,1.35fr);gap:10px 16px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
+/* Hot List row layout (2026-12-12 owner order): question column wider, marks compact double row, widget starts sooner. */
+.outline-row{display:grid;grid-template-columns:minmax(320px,1.1fr) minmax(280px,1.3fr);gap:8px 10px;align-items:center;padding:10px;border-top:1px solid var(--line)}
 .outline-rating[data-rating-tooltip]{cursor:help}
 .outline-row:first-child{border-top:0}
 .outline-row.is-imported{padding-left:32px;background:color-mix(in srgb,var(--paper) 42%,var(--panel))}
-.outline-topic-meta{display:flex;align-items:center;gap:8px;min-width:0}
-.outline-topic-meta>.glance-tooltip-practice-icon{flex:0 0 30px;width:30px;height:30px}
+.outline-topic-meta{display:flex;align-items:center;gap:6px;min-width:0}
+.outline-row-number{flex:0 0 28px;text-align:right;color:var(--muted);font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;opacity:.75}
+.outline-topic-meta>.glance-tooltip-practice-icon{flex:0 0 26px;width:26px;height:26px}
 .outline-topic-meta>.glance-tooltip-practice-icon[data-popularity-tooltip]{pointer-events:auto;cursor:help}
 .outline-topic-meta>.glance-tooltip-practice-icon[data-popularity-tooltip]:focus-visible{border-radius:50%;outline:2px solid var(--focus);outline-offset:3px}
 .outline-branch>summary>.glance-tooltip-practice-icon,.outline-subcategory>.outline-subcategory-summary>.glance-tooltip-practice-icon{grid-column:1;grid-row:1;justify-self:start;margin-left:18px;width:30px;height:30px}
@@ -1660,7 +1662,7 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .outline-branch>summary>.glance-tooltip-practice-icon[data-popularity-tooltip]:focus-visible,.outline-subcategory>.outline-subcategory-summary>.glance-tooltip-practice-icon[data-popularity-tooltip]:focus-visible{border-radius:50%;outline:2px solid var(--focus);outline-offset:3px}
 .outline-branch>summary.has-popularity-icon .outline-branch-title{margin-left:56px}
 .outline-subcategory>.outline-subcategory-summary.has-popularity-icon .outline-subcategory-title{margin-left:56px}
-.outline-topic-copy{display:flex;align-items:baseline;gap:3px 7px;flex:1 1 auto;flex-wrap:wrap;min-width:0}
+.outline-topic-copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:1 1 auto;min-width:0}
 .outline-topic-label{min-width:0;color:var(--ink);line-height:1.2;font-weight:700}
 .outline-row[hidden]{display:none}
 .outline-topic-label[data-outline-expandable=true]{cursor:pointer}
@@ -1696,8 +1698,8 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .outline-branch summary .outline-description-trigger,.outline-subcategory-summary .outline-description-trigger,.outline-description-trigger[data-outline-expandable=true]{cursor:pointer}
 .outline-description-trigger:focus-visible{border-radius:3px;outline:2px solid var(--focus);outline-offset:3px}
 .outline-imported-note{color:var(--muted);font-size:10px;font-weight:650}
-.outline-marks{display:grid;grid-template-columns:repeat(6,34px);gap:3px;margin-left:auto}
-.outline-mark{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--muted);font-size:17px;font-weight:800;line-height:1}
+.outline-marks{display:grid;grid-template-columns:repeat(3,30px);gap:3px;margin-left:2px;flex:0 0 auto}
+.outline-mark{display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--muted);font-size:15px;font-weight:800;line-height:1}
 .outline-mark[data-outline-mark=favorite]{color:var(--curious)}
 .outline-mark[data-outline-mark=notinterested]{color:var(--muted);font-size:19px}
 .outline-mark[data-outline-mark=limit]{color:var(--red);font-size:20px}
@@ -1969,7 +1971,7 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .outline-rating input[type=range].is-unrated::-moz-range-thumb{border-style:dashed;opacity:.55}
 .outline-rating input[type=range].is-unrated::-webkit-slider-runnable-track{opacity:.6}
 .outline-rating input[type=range].is-unrated::-moz-range-track{opacity:.6}
-.outline-mark{width:38px;height:38px}
+.outline-marks{grid-template-columns:repeat(3,38px)}.outline-mark{width:38px;height:38px}
 .completion-celebration-shell{padding:26px 16px 20px}
 .completion-celebration h2{font-size:30px}
 .completion-thanks{font-size:16px}
@@ -3421,8 +3423,9 @@ tr.is-edited td{background:color-mix(in srgb,var(--focus) 7%,transparent)}
 #outlineDialog .outline-phase-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin:6px 12px 10px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--green,#4be29b) 45%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--green,#4be29b) 10%,var(--panel));color:var(--ink);font-size:12.5px;font-weight:600}
 #outlineDialog .outline-phase-banner[hidden]{display:none}
 #outlineDialog .outline-phase-next-btn{min-height:36px;padding:4px 12px;font-size:12px}
-#outlineDialog .outline-topic-crumb{display:block;margin-top:2px;color:var(--muted);font-size:11px;line-height:1.25;opacity:.85}
-#outlineDialog .outline-topic-question{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#outlineDialog .outline-topic-crumb{display:block;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.35;opacity:.9}
+/* Question fully out (2026-12-12 owner order): no clamp, wraps whole. */
+#outlineDialog .outline-topic-question{display:block;overflow:visible}
 #outlineDialog .outline-mentioned-chip{display:inline-block;margin-top:3px;padding:0 6px;border:1px solid var(--line-strong,var(--line));border-radius:999px;color:var(--muted);font-size:10px;line-height:1.6;letter-spacing:.02em;cursor:help}
 #outlineDialog .outline-quickstart-tip{grid-column:1;grid-row:2}
 /* The intro header already carries the view switch. The list's own
@@ -3466,8 +3469,9 @@ tr.is-edited td{background:color-mix(in srgb,var(--focus) 7%,transparent)}
    sets none, and every control the testers flagged is named here.) */
 .legend-popup-close,.glance-popover-close,.hanky-chart-close{min-width:44px;min-height:44px}
 button.mark-menu-close{flex:0 0 44px;width:44px;height:44px}
-.outline-marks{grid-template-columns:repeat(6,44px)}
-.outline-mark{width:44px;height:44px}
+/* Marks exception (2026-12-12 owner order): compact 3x2 double row so the question gets the room. */
+.outline-marks{grid-template-columns:repeat(3,30px)}
+.outline-mark{width:30px;height:30px}
 .outline-timer-toggle{min-width:44px;min-height:44px}
 .outline-quickstart-dismiss{min-width:44px;min-height:44px}
 .outline-more-label{min-height:44px}

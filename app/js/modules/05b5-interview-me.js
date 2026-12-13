@@ -119,10 +119,10 @@
                 "COLLECTING RATINGS ON THE TOUR",
                 "For each topic we take up, follow the DUAL TAB instruction below: name the topic exactly as the Hot List names it, state any position you infer from what I said in plain text, and wait for me to set or confirm my rating in the Hot List tab before we move to the next question. A topic I skip or merely listen to gets no rating line and waits for me to rate it manually. At the end, return every collected rating in the paste-back block in the PREDICTED RATINGS instruction below, values I set by hand marked as set by hand in the Hot List, attributed per person. Nothing is recorded until I confirm it in the app.",
                 "",
-                "TOUR ORDER — " + order.length + " QUESTIONS, IN GUIDED LADDER ORDER (topic ids only; each question, its poles and its reasons are stated once in the FULL MAP appendix below — look them up there by topic id)"
+                "TOUR ORDER — " + order.length + " QUESTIONS, IN HOT LIST PAGE ORDER (the number is the Hot List row number — you need not speak the number every question, but know it and reference it when helpful or when I ask; poles and reasons are in the FULL MAP appendix below, by topic id). Walk this list in order; the appendix is a reference, not the tour order."
             ];
             order.forEach(function (t, i) {
-                lines.push((i + 1) + ". [" + t.id + "]");
+                lines.push((i + 1) + ". [" + t.id + "] " + t.name + (t.question ? " — " + t.question : ""));
             });
             lines.push("", "Begin with question 1. Ask it, list its poles, name the topic exactly as the Hot List names it so I can find it in my Hot List tab, and wait for me.");
             var participants = (typeof window.SX.sxCartographyUserProfiles === "function")

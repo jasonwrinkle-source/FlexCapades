@@ -56,7 +56,7 @@ test("no most-answered wording anywhere in the prompt", () => {
     const SX = loadInterviewMe(fixtureSx());
     const prompt = SX.sxInterviewMePromptText();
     assert.ok(!/most-answered/i.test(prompt));
-    assert.ok(prompt.includes("GUIDED LADDER ORDER"));
+    assert.ok(prompt.includes("HOT LIST PAGE ORDER"));
 });
 
 test("prompt carries instructions, ordered questions, and the appendix", () => {
@@ -70,7 +70,8 @@ test("prompt carries instructions, ordered questions, and the appendix", () => {
     assert.ok(prompt.includes("STEELMAN — BINDING"));
     assert.ok(prompt.includes("skip a question"));
     assert.ok(prompt.includes("each one introduces themselves by name at the start of every turn, every time they speak"));
-    assert.ok(prompt.includes("1. [t-mid]"), "tour order references topic ids only, ladder first");
+    assert.ok(prompt.includes("1. [t-mid] Mid Topic — Mid?"), "tour order numbered as Hot List rows, name+question inline, ladder first");
+    assert.ok(prompt.includes("HOT LIST PAGE ORDER"));
     assert.ok(prompt.includes("2. [t-high]"));
     assert.ok(prompt.includes("4. [t-none]"));
     assert.ok(prompt.includes("FULL MAP — EVERY TOPIC ON THIS MAP (stub appendix)"));
