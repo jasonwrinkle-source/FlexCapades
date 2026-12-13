@@ -479,6 +479,7 @@
                     blind: s,
                     paperSize: n,
                     background: t.background || "black",
+                    includeActual: t.includeActual === true,
                     allowedIds: t.allowedIds,
                     progress: (e, t, n) => sxFlushExportProgress(r, Math.min(94, e), t, n)
                 });
@@ -535,6 +536,7 @@
                     includeProfileInfo: i,
                     blind: a,
                     background: t.background || "black",
+                    includeActual: t.includeActual === true,
                     allowedIds: t.allowedIds,
                     progress: (e, t, i) => sxFlushExportProgress(n, Math.min(88, e), t, i)
                 });
@@ -583,6 +585,7 @@
                     includeProfileInfo: i,
                     blind: a,
                     background: t.background || "black",
+                    includeActual: t.includeActual === true,
                     allowedIds: t.allowedIds,
                     progress: (e, t, i) => sxFlushExportProgress(n, Math.min(88, e), t, i)
                 });
@@ -882,7 +885,7 @@
                     const t = u ? u + " " + e : e;
                     s.measureText(t).width > c && u ? (d.push(u), u = e) : u = t;
                 }), u && d.push(u);
-                const p = o ? d.slice(0, 3) : [], h = p.length ? 44 * p.length + 16 : 0, g = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), m = chunkPayload(await sxEncodeShareToken(e, g, n, i), {
+                const p = o ? d.slice(0, 3) : [], h = p.length ? 44 * p.length + 16 : 0, g = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), m = chunkPayload(await sxEncodeShareToken(e, g, n, i, !1, !i && t.includeActual === true), {
                     chunkSize: 700
                 });
                 await sxFlushExportProgress(r, 28, "Generating QR codes", 1 === m.length ? "Creating one high-correction profile-data QR…" : `Creating ${m.length} numbered high-correction QR codes…`);

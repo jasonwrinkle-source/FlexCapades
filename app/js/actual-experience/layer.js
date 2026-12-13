@@ -59,13 +59,17 @@
     }
     // Explicit export mode required. Ordinary full profile sharing defaults
     // to inclusion, but only within the caller's existing authorized Veil
-    // scope. AI, surveys, telemetry, QR, Reveal and portable receipts are
+    // scope. QR is a validated transport since the owner's 2026-12-13
+    // authorization, but only under D028's explicit sharing control:
+    // omitted unless includeActual is exactly true, Veil scope still
+    // applies. AI, surveys, telemetry, Reveal and portable receipts stay
     // fail-closed until their individual transport contracts are validated.
     function serialize(profile, catalog, options = {}) {
         const actual = normalizeMap(profile?.actualRatings,catalog);
         if (profile?.archetype || profile?.sampleKind === "archetype" || profile?.pairKind || profile?.blind) return {};
         if (options.mode === "local-backup") return actual;
-        if (options.mode !== "ordinary-profile" || options.includeActual === false ||
+        if (options.mode === "qr" && options.includeActual !== true) return {};
+        if ((options.mode !== "ordinary-profile" && options.mode !== "qr") || options.includeActual === false ||
             !(options.allowedIds instanceof Set) || typeof options.passesVeil !== "function") return {};
         const out = {};
         for (const [id,value] of Object.entries(actual)) {

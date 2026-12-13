@@ -49,7 +49,7 @@ const compactFnSrc = "var compactSerialize = " + syncCardSrc.slice(compactFnStar
 const decodeSrc = extractFunction(shareSrc, "sxDecodeQrProfile");
 
 const pid = "p1";
-function makeCtx(cu, catalog, ratings) {
+function makeCtx(cu, catalog, ratings, actuals = null, veilPass = () => true) {
     const ctx = vm.createContext({
         window: { SX: { SX_SKIN_TOPICS: catalog } },
         Vw: {},
@@ -57,6 +57,17 @@ function makeCtx(cu, catalog, ratings) {
         hu: new Map(cu.map((id, i) => [id, i])),
         isCatId: id => String(id || "").startsWith("cat-"),
         sxVeilFilterAllowedIds: (p, allowed) => allowed,
+        sxTopicPassesVeil: veilPass,
+        // Mirrors the layer contract: QR emits only when explicitly
+        // included, within allowedIds and Veil scope.
+        sxActualAttach: (payload, pid, options) => {
+            if (!actuals || options.mode !== "qr" || options.includeActual !== true) return payload;
+            const map = {};
+            for (const [id, v] of Object.entries(actuals))
+                if (options.allowedIds.has(id) && options.passesVeil(id) === true) map[id] = v;
+            if (Object.keys(map).length) payload.actualRatings = map;
+            return payload;
+        },
         sxNormalizeContactRecord: () => ({}),
         sxCountFilledContacts: () => 0,
         sxNormalizeGenders: () => [],
@@ -153,4 +164,36 @@ for (const f of readdirSync("app/data/skins").filter(x => x.endsWith(".json"))) 
 assert.ok(samples >= 400, `corpus covers ${samples} samples`);
 assert.ok(maxDeflated <= 2048, `largest deflated compact payload ${maxDeflated}B fits back-QR ceiling`);
 
-console.log(`Sync-card compact QR v8 tests passed (${samples} samples, ${entries} entries roundtrip; max deflated ${maxDeflated}B).`);
+// 5. Actual-experience placements (compact v9, owner-authorized
+// 2026-12-13): ride only under the explicit control, Veil-scoped;
+// absence stays absence; without actuals the payload stays v8.
+const actuals = {
+    tOikos: { anchorVersion: "actual-v1", position: { line: -100 } },
+    tPlace: { anchorVersion: "actual-v1", position: { line: 0 } }
+};
+ctx = makeCtx(cu, catalog, ratings, actuals);
+const encOff = ctx.compactSerialize(pid, allowed, true, false, false);
+assert.equal(encOff.v, 8, "control off stays v8");
+assert.equal(encOff.ac, undefined, "control off carries no actuals");
+assert.equal(ctx.sxDecodeQrProfile(plain(encOff), cu).actualRatings, undefined, "absence stays absence");
+const encOn = ctx.compactSerialize(pid, allowed, true, false, false, true);
+assert.equal(encOn.v, 9, "actuals present emits v9");
+const decOn = ctx.sxDecodeQrProfile(plain(encOn), cu);
+assert.deepEqual(plain(decOn.actualRatings), actuals, "actuals roundtrip losslessly, zero preserved");
+assert.deepEqual(plain(decOn.ratings), ratings, "ratings unaffected by actuals");
+ctx = makeCtx(cu, catalog, ratings, actuals, id => id !== "tPlace");
+const encVeilActual = ctx.compactSerialize(pid, allowed, true, false, false, true);
+assert.deepEqual(plain(ctx.sxDecodeQrProfile(plain(encVeilActual), cu).actualRatings),
+    { tOikos: actuals.tOikos }, "Veiled actual topic excluded");
+ctx = makeCtx(cu, catalog, ratings, actuals);
+const encBlind = ctx.compactSerialize(pid, allowed, true, true, false, true);
+assert.equal(encBlind.ac, undefined, "blind card carries no actuals");
+const encNone = ctx.compactSerialize(pid, allowed, true, false, false, true);
+assert.equal(encNone.v, 9, "included actuals present");
+// No actuals on the profile: control on still emits plain v8.
+ctx = makeCtx(cu, catalog, ratings, {});
+const encEmpty = ctx.compactSerialize(pid, allowed, true, false, false, true);
+assert.equal(encEmpty.v, 8, "no actuals stays v8 even with control on");
+assert.equal(encEmpty.ac, undefined);
+
+console.log(`Sync-card compact QR v8/v9 tests passed (${samples} samples, ${entries} entries roundtrip; max deflated ${maxDeflated}B).`);

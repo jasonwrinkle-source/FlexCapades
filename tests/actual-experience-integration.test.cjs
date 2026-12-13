@@ -25,7 +25,12 @@ ctx.sxActualRestore('q',local,false);assert.equal(ctx.sxActualRatings.q.xoi0006.
 ctx.sxActualRestore('q',{actualRatings:{}},true);assert.equal(ctx.sxActualRatings.q.xoi0006.position.line,-100);
 let scope={mode:'ordinary-profile',allowedIds:new Set(['xoi0006']),passesVeil:()=>true};
 assert.equal(ctx.sxActualAttach({},'p',scope).actualRatings.xoi0006.position.line,-100);
-for(const o of [{...scope,includeActual:false},{...scope,passesVeil:()=>false},{...scope,allowedIds:new Set()},{mode:'survey'},{mode:'qr'},{mode:'reveal'}])assert.equal(ctx.sxActualAttach({},'p',o).actualRatings,undefined);
+for(const o of [{...scope,includeActual:false},{...scope,passesVeil:()=>false},{...scope,allowedIds:new Set()},{mode:'survey'},{mode:'qr'},{mode:'qr',includeActual:false,allowedIds:new Set(['xoi0006']),passesVeil:()=>true},{mode:'reveal'},{mode:'telemetry'},{mode:'receipt'}])assert.equal(ctx.sxActualAttach({},'p',o).actualRatings,undefined);
+// QR validated 2026-12-13 under the explicit D028 control: included +
+// Veil-scoped emits; excluded, Veil-fail, or empty scope emits nothing.
+const qrScope={mode:'qr',includeActual:true,allowedIds:new Set(['xoi0006']),passesVeil:()=>true};
+assert.equal(ctx.sxActualAttach({},'p',qrScope).actualRatings.xoi0006.position.line,-100);
+for(const o of [{...qrScope,passesVeil:()=>false},{...qrScope,allowedIds:new Set()}])assert.equal(ctx.sxActualAttach({},'p',o).actualRatings,undefined);
 const stale=row.children[1].children[1];active='q';stale.onclick();assert.equal(ctx.sxActualRatings.q.xoi0006.position.line,-100);
 active='p';compare=true;assert.equal(ctx.sxActualPlacard(topic,[]),false);assert.equal(area.hidden,true);compare=false;
 ctx.sxActualPlacard(topic,[]);area.children[2].children[3].onclick();assert.equal(ctx.sxActualRatings.p.xoi0006,undefined);
