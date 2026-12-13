@@ -618,6 +618,430 @@
       },
       "category": "Scale, Discretization & Time",
       "candidates": 3
+    },
+    {
+      "id": "xsi0017",
+      "topic": "Hardware",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "leadership-scale": 3,
+        "hardware-you-control": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 2
+    },
+    {
+      "id": "xsi0018",
+      "topic": "Processor",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "massive-cpu-cores": 3,
+        "dense-gpu-tensor-accelerators": 3,
+        "quantum-processors": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0019",
+      "topic": "Language",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "battle-tested-fortran-c-codebases": 3,
+        "modern-composable-high-level-stacks": 3,
+        "julia-unified-language": 3,
+        "rust-and-modern-systems-safety": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 4
+    },
+    {
+      "id": "xsi0020",
+      "topic": "Solvers",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "ai-neural-operators": 2,
+        "hybrid-solvers": 3,
+        "traditional-numerical-analysis": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0021",
+      "topic": "MLIPs",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "mlip-enthusiast": 3,
+        "cautious-adopter": 3,
+        "mlip-skeptic": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 2
+    },
+    {
+      "id": "xsi0060",
+      "topic": "Physics-Informed Neural Networks (PINNs): Promise or Hype?",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "overhyped-vs-classical-fem-fv": 3,
+        "strong-for-inverse-and-noisy-assimilation": 3,
+        "transformative-for-high-dimensional-pdes": 2
+      },
+      "category": "The Machine & The Code",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0061",
+      "topic": "Differentiable Physics & Automatic Differentiation",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "priority-of-end-to-end-differentiable-simulators": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 2
+    },
+    {
+      "id": "xsi0062",
+      "topic": "Hard Symmetry Constraints vs. Soft Scale-Driven Learning in SciML",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "hard-equivariance-and-exact-conservation": 3,
+        "pragmatic-inductive-biases": 3,
+        "bitter-lesson-scale-learns-symmetries-softly": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0079",
+      "topic": "ML Surrogate Out-of-Distribution Guardrails",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "active-learning-on-the-fly-retraining": 3,
+        "automatic-fallback-exact-physics": 3,
+        "hard-conservation-conformal-uq-stop": 3,
+        "reject-black-box-surrogates-oos": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 4
+    },
+    {
+      "id": "xsi0063",
+      "topic": "AlphaFold & Scientific Foundation Models",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "black-box-pattern-matcher-missing-physics": 3,
+        "powerful-catalyst-needing-physical-integration": 3,
+        "new-blueprint-for-computational-science": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0064",
+      "topic": "Algorithmic Innovation vs. Hardware/GPU Scaling",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "algorithms-beat-hardware-every-time": 3,
+        "algorithm-hardware-co-design": 3,
+        "ride-the-exascale-gpu-wave": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0065",
+      "topic": "Automatic Code Generation & DSLs vs. Hand-Tuned Kernels",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "hand-tuned-architecture-specific-kernels": 3,
+        "performance-portable-abstractions": 3,
+        "high-level-symbolic-dsls": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0066",
+      "topic": "Real-Time Coupling of Experiments & HPC Steering",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "decoupled-offline-post-run-simulation": 3,
+        "fast-turnaround-between-shot-guidance": 3,
+        "live-closed-loop-edge-to-hpc-steering": 3
+      },
+      "category": "The Machine & The Code",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0022",
+      "topic": "Error bars",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "honest": 2,
+        "mostly-honest": 3,
+        "optimistic": 2
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0023",
+      "topic": "Reproducibility",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "code": 3,
+        "results": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 2
+    },
+    {
+      "id": "xsi0024",
+      "topic": "Black box",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "trust": 3,
+        "verify-the-load-bearing-parts": 3,
+        "verify": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0025",
+      "topic": "Code Openness",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "radical-open-source-science": 3,
+        "open-on-publication": 3,
+        "protected-competitive-advantage": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0067",
+      "topic": "Formal Code Verification Discipline",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "physical-sanity-checks-suffice": 3,
+        "unit-tests-and-mesh-convergence": 3,
+        "method-of-manufactured-solutions-mms": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0068",
+      "topic": "Validation Philosophy: What Does \"Validated\" Mean?",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "models-never-validated-only-falsifiable": 3,
+        "fit-for-purpose-over-declared-domain": 2,
+        "quantitative-predictive-certification": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0069",
+      "topic": "Uncertainty Quantification (UQ) Rigor",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "deterministic-best-estimate-point-runs": 3,
+        "parametric-sensitivity-sweeps": 3,
+        "full-bayesian-and-model-discrepancy-uq": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0070",
+      "topic": "Bitwise Determinism vs. Statistical Reproducibility",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "statistical-equivalence-is-enough": 3,
+        "seeded-same-stack-reproducibility": 3,
+        "strict-bitwise-and-containerized-replay": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0071",
+      "topic": "Blind Multi-Code Intercomparisons",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "mandatory-multi-code-benchmark-intercomparisons": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 2
+    },
+    {
+      "id": "xsi0072",
+      "topic": "Multifidelity Uncertainty Quantification & Control Variates",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "exploiting-cheap-low-fidelity-models-for-uq": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 2
+    },
+    {
+      "id": "xsi0073",
+      "topic": "Scientific Data Formats, Provenance & Archival Longevity",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "lightweight-custom-binary-flat-files": 3,
+        "self-describing-standard-formats": 3,
+        "full-fair-provenance-cloud-native-data": 3
+      },
+      "category": "Trust, Error & Reproducibility",
+      "candidates": 4
+    },
+    {
+      "id": "xsi0026",
+      "topic": "Legacy code",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "maintain": 3,
+        "incremental-refactor-strangler": 3,
+        "rewrite": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0027",
+      "topic": "Breadth",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "specialist": 3,
+        "t-shaped": 3,
+        "generalist": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0028",
+      "topic": "Starting point",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "theory": 3,
+        "start-where-it-is-cheaper": 3,
+        "implementation": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0029",
+      "topic": "Role",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "physicist-first": 3,
+        "physicist-who-ships-software": 3,
+        "research-software-engineer": 3,
+        "software-as-first-class-academic-output": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 4
+    },
+    {
+      "id": "xsi0074",
+      "topic": "Flagship Community Codes vs. Bespoke Research Scripts",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "community-flagship-vs-bespoke-from-scratch": 2,
+        "production-engineering-vs-exploratory-prototyping": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 2
+    },
+    {
+      "id": "xsi0078",
+      "topic": "Software Ecosystem: Commercial Certified Suites vs. Open Community Flagships vs. Bespoke Codes",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "certified-commercial-suites": 3,
+        "open-source-community-flagships": 3,
+        "custom-in-house-research-solvers": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0075",
+      "topic": "Visual Diagnostics vs. Pure Quantitative Metrics",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "quantitative-norms-and-residuals-only": 3,
+        "metrics-anchored-by-visual-sanity-checks": 3,
+        "rich-field-visualization-catches-bugs-first": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 3
+    },
+    {
+      "id": "xsi0076",
+      "topic": "Energy & Carbon Ethics of Exascale Computing",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "scientific-breakthrough-justifies-compute": 3,
+        "pragmatic-flops-per-watt-efficiency": 3,
+        "strict-compute-carbon-budgeting": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 4
+    },
+    {
+      "id": "xsi0077",
+      "topic": "Aesthetic Ideal of Computational Craft",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "exact-conservation-and-clean-convergence": 3,
+        "breathtaking-emergent-realism": 3,
+        "blazing-exascale-throughput": 3,
+        "minimal-toy-code-capturing-essence": 3
+      },
+      "category": "The Computational Life",
+      "candidates": 4
     }
   ],
   "additions": [
@@ -2240,42 +2664,1186 @@
       ],
       "sources": [],
       "note": "Editorial inference from Enclave Tasking for DG Methods on Dynamically Adaptive Meshes | SIAM Journal on Scientific Computing | Vol. 42, No. 3 | Socie. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0017:leadership-scale#CWDEEP1",
+      "topicId": "xsi0017",
+      "blockKey": "leadership-scale",
+      "text": "I want collaborators using different parts of a coupled model to be able to run them together instead of passing files back and forth between facilities.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2109.04996"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Efficient Exascale Discretizations: High-Order Finite Element Methods. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0017:hardware-you-control#CWDEEP2",
+      "topicId": "xsi0017",
+      "blockKey": "hardware-you-control",
+      "text": "I want a reviewer to be able to repeat the central figure without applying for time at a particular facility.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0018:massive-cpu-cores#CWDEEP1",
+      "topicId": "xsi0018",
+      "blockKey": "massive-cpu-cores",
+      "text": "I value a platform that can run many very different jobs side by side without first reshaping them into matching batches.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2402.08950"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Taking GPU Programming Models to Task for Performance Portability. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0018:dense-gpu-tensor-accelerators#CWDEEP2",
+      "topicId": "xsi0018",
+      "blockKey": "dense-gpu-tensor-accelerators",
+      "text": "I like keeping several stages of a calculation on one accelerator when moving the intermediate fields costs more than updating them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2109.04996"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Efficient Exascale Discretizations: High-Order Finite Element Methods. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0018:quantum-processors#CWDEEP3",
+      "topicId": "xsi0018",
+      "blockKey": "quantum-processors",
+      "text": "I am interested in comparing measurements from a physical quantum device with predictions from a very different representation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/science/articles/scientists-take-important-step-toward-mitigating-errors-analog-quantum-simulations"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientists Take an Important Step toward Mitigating Errors in Analog Quantum Simulations of Many-Body Problems | Department o. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0019:battle-tested-fortran-c-codebases#CWDEEP1",
+      "topicId": "xsi0019",
+      "blockKey": "battle-tested-fortran-c-codebases",
+      "text": "I want the people who still understand the older implementation to be able to review a new scientific change line by line.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0019:modern-composable-high-level-stacks#CWDEEP2",
+      "topicId": "xsi0019",
+      "blockKey": "modern-composable-high-level-stacks",
+      "text": "I like being able to replace one part of an analysis with a colleague’s implementation without translating the entire project.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0019:julia-unified-language#CWDEEP3",
+      "topicId": "xsi0019",
+      "blockKey": "julia-unified-language",
+      "text": "I want a student who discovers a problem in a high-level model to be able to follow it into the performance-critical part without changing languages.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2402.08950"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Taking GPU Programming Models to Task for Performance Portability. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0019:rust-and-modern-systems-safety#CWDEEP4",
+      "topicId": "xsi0019",
+      "blockKey": "rust-and-modern-systems-safety",
+      "text": "I like making ownership of shared data visible in the program before several teams start extending it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0020:ai-neural-operators#CWDEEP1",
+      "topicId": "xsi0020",
+      "blockKey": "ai-neural-operators",
+      "text": "I care about the time to answer the next thousand related questions after the cost of learning a family of solutions has been paid.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/2503.05598#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from From Theory to Application: A Practical Introduction to Neural Operators in Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0020:hybrid-solvers#CWDEEP2",
+      "topicId": "xsi0020",
+      "blockKey": "hybrid-solvers",
+      "text": "I want to be able to replace a learned component with a reference calculation and see which conclusions actually change.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2408.09840"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Machine Learning with Physics Knowledge for Prediction: A Survey. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0020:traditional-numerical-analysis#CWDEEP3",
+      "topicId": "xsi0020",
+      "blockKey": "traditional-numerical-analysis",
+      "text": "I value a method whose errors I can study by refining a discretization without collecting a new training set.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0021:cautious-adopter#CWDEEP1",
+      "topicId": "xsi0021",
+      "blockKey": "cautious-adopter",
+      "text": "I want evaluation cases grouped by how different they are from the training examples. A single average can hide the cases my work depends on.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2610.41801"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Towards Out-of-Distribution Uncertainty Quantification for Machine-Learned Interatomic Potentials via Pre-Training. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0021:mlip-skeptic#CWDEEP2",
+      "topicId": "xsi0021",
+      "blockKey": "mlip-skeptic",
+      "text": "I worry that several models trained on the same omissions can agree with one another for the wrong reason.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2610.41801"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Towards Out-of-Distribution Uncertainty Quantification for Machine-Learned Interatomic Potentials via Pre-Training. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0060:overhyped-vs-classical-fem-fv#CWDEEP1",
+      "topicId": "xsi0060",
+      "blockKey": "overhyped-vs-classical-fem-fv",
+      "text": "I want a comparison that includes the unsuccessful training attempts as well as the best run before I judge the cost of a forward solution.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2605.30910"
+      ],
+      "sources": [],
+      "note": "Editorial inference from PINNs Failure Modes are Overfitting. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0060:strong-for-inverse-and-noisy-assimilation#CWDEEP2",
+      "topicId": "xsi0060",
+      "blockKey": "strong-for-inverse-and-noisy-assimilation",
+      "text": "I find the approach appealing when measurements constrain only part of a field and the rest must be inferred consistently.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2408.09840"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Machine Learning with Physics Knowledge for Prediction: A Survey. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0060:overhyped-vs-classical-fem-fv#CWDEEP3",
+      "topicId": "xsi0060",
+      "blockKey": "overhyped-vs-classical-fem-fv",
+      "text": "I worry that a small average loss can hide a narrow region that dominates the quantity I care about.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2605.30910"
+      ],
+      "sources": [],
+      "note": "Editorial inference from PINNs Failure Modes are Overfitting. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0061:priority-of-end-to-end-differentiable-simulators#CWDEEP1",
+      "topicId": "xsi0061",
+      "blockKey": "priority-of-end-to-end-differentiable-simulators",
+      "text": "I want a sensitivity calculation that changes with the forward code so a model revision does not leave yesterday’s derivative in use.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://docs.jax.dev/en/latest/jax.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from API Reference — JAX documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0061:priority-of-end-to-end-differentiable-simulators#CWDEEP2",
+      "topicId": "xsi0061",
+      "blockKey": "priority-of-end-to-end-differentiable-simulators",
+      "text": "I value being able to ask how several observations depend on the same intermediate state without maintaining separate handwritten chains of derivatives.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://docs.jax.dev/en/latest/jax.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from API Reference — JAX documentation. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0062:hard-equivariance-and-exact-conservation#CWDEEP1",
+      "topicId": "xsi0062",
+      "blockKey": "hard-equivariance-and-exact-conservation",
+      "text": "I do not want the orientation used to store an example to change a prediction about a quantity known to be invariant.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2408.09840"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Machine Learning with Physics Knowledge for Prediction: A Survey. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0062:pragmatic-inductive-biases#CWDEEP2",
+      "topicId": "xsi0062",
+      "blockKey": "pragmatic-inductive-biases",
+      "text": "I want to distinguish a symmetry of the underlying law from one broken by the actual boundary conditions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2408.09840"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Machine Learning with Physics Knowledge for Prediction: A Survey. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0062:bitter-lesson-scale-learns-symmetries-softly#CWDEEP3",
+      "topicId": "xsi0062",
+      "blockKey": "bitter-lesson-scale-learns-symmetries-softly",
+      "text": "I would hesitate to build an approximate regularity into every prediction when more data could reveal systematic exceptions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2408.09840"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Machine Learning with Physics Knowledge for Prediction: A Survey. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0079:active-learning-on-the-fly-retraining#CWDEEP1",
+      "topicId": "xsi0079",
+      "blockKey": "active-learning-on-the-fly-retraining",
+      "text": "I value a record of where a model needed new evidence because it tells me which questions the original data set neglected.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2610.41801"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Towards Out-of-Distribution Uncertainty Quantification for Machine-Learned Interatomic Potentials via Pre-Training. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0079:automatic-fallback-exact-physics#CWDEEP2",
+      "topicId": "xsi0079",
+      "blockKey": "automatic-fallback-exact-physics",
+      "text": "I want the calculation to continue through an unfamiliar case without pretending that the inexpensive approximation is reliable there.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1806.10761"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Survey of multifidelity methods in uncertainty propagation, inference, and optimization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0079:hard-conservation-conformal-uq-stop#CWDEEP3",
+      "topicId": "xsi0079",
+      "blockKey": "hard-conservation-conformal-uq-stop",
+      "text": "I want a visible refusal to answer when a required consistency check fails, even if the predicted value looks ordinary.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2610.41801"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Towards Out-of-Distribution Uncertainty Quantification for Machine-Learned Interatomic Potentials via Pre-Training. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0079:reject-black-box-surrogates-oos#CWDEEP4",
+      "topicId": "xsi0079",
+      "blockKey": "reject-black-box-surrogates-oos",
+      "text": "I cannot defend an extrapolation to a reviewer if the only evidence for it comes from the model doing the extrapolating.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2610.41801"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Towards Out-of-Distribution Uncertainty Quantification for Machine-Learned Interatomic Potentials via Pre-Training. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0063:black-box-pattern-matcher-missing-physics#CWDEEP1",
+      "topicId": "xsi0063",
+      "blockKey": "black-box-pattern-matcher-missing-physics",
+      "text": "I worry about mistaking a confident static representation for an explanation of how a system changes over time.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/strengths-and-limitations-of-alphafold/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strengths and limitations of AlphaFold 2 | AlphaFold. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0063:powerful-catalyst-needing-physical-integration#CWDEEP2",
+      "topicId": "xsi0063",
+      "blockKey": "powerful-catalyst-needing-physical-integration",
+      "text": "I value a prediction that makes a disagreement with independent evidence more precise and easier to describe.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/strengths-and-limitations-of-alphafold/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Strengths and limitations of AlphaFold 2 | AlphaFold. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0063:new-blueprint-for-computational-science#CWDEEP3",
+      "topicId": "xsi0063",
+      "blockKey": "new-blueprint-for-computational-science",
+      "text": "I like the prospect of sharing the cost of learning a useful representation across scientific questions that used to start from scratch.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2408.09840"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Machine Learning with Physics Knowledge for Prediction: A Survey. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0064:algorithms-beat-hardware-every-time#CWDEEP1",
+      "topicId": "xsi0064",
+      "blockKey": "algorithms-beat-hardware-every-time",
+      "text": "I favor a method that reads the data fewer times because that saving can survive several generations of hardware.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2002.01387"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Randomized Numerical Linear Algebra: Foundations & Algorithms. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0064:algorithm-hardware-co-design#CWDEEP2",
+      "topicId": "xsi0064",
+      "blockKey": "algorithm-hardware-co-design",
+      "text": "I want the people choosing the discretization to know what the machine spends most of its time waiting for.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2109.04996"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Efficient Exascale Discretizations: High-Order Finite Element Methods. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0064:ride-the-exascale-gpu-wave#CWDEEP3",
+      "topicId": "xsi0064",
+      "blockKey": "ride-the-exascale-gpu-wave",
+      "text": "I would exploit a well-supported accelerator now when the alternative requires maintaining a specialized method nobody on the team can take over.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2402.08950"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Taking GPU Programming Models to Task for Performance Portability. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0065:hand-tuned-architecture-specific-kernels#CWDEEP1",
+      "topicId": "xsi0065",
+      "blockKey": "hand-tuned-architecture-specific-kernels",
+      "text": "I want a hand-tuned reference for one important calculation so I can tell how much performance an abstraction leaves behind.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2402.08950"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Taking GPU Programming Models to Task for Performance Portability. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0065:performance-portable-abstractions#CWDEEP2",
+      "topicId": "xsi0065",
+      "blockKey": "performance-portable-abstractions",
+      "text": "I want the same scientific correction to reach every supported architecture in one change.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2402.08950"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Taking GPU Programming Models to Task for Performance Portability. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0065:high-level-symbolic-dsls#CWDEEP3",
+      "topicId": "xsi0065",
+      "blockKey": "high-level-symbolic-dsls",
+      "text": "I like being able to compare the stated equation with the source that generates several different implementations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2509.21039"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mojo: MLIR-Based Performance-Portable HPC Science Kernels on GPUs for the Python Ecosystem. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0066:decoupled-offline-post-run-simulation#CWDEEP1",
+      "topicId": "xsi0066",
+      "blockKey": "decoupled-offline-post-run-simulation",
+      "text": "I need to be able to replay a decision from a complete record when a late observation changes the interpretation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2606.30848"
+      ],
+      "sources": [],
+      "note": "Editorial inference from StreamGuard: Low-Overhead Resilience for Real-time HPC Data Streams. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0066:fast-turnaround-between-shot-guidance#CWDEEP2",
+      "topicId": "xsi0066",
+      "blockKey": "fast-turnaround-between-shot-guidance",
+      "text": "I want time for a person to question a recommendation while it can still change the next observation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2606.30848"
+      ],
+      "sources": [],
+      "note": "Editorial inference from StreamGuard: Low-Overhead Resilience for Real-time HPC Data Streams. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0066:live-closed-loop-edge-to-hpc-steering#CWDEEP3",
+      "topicId": "xsi0066",
+      "blockKey": "live-closed-loop-edge-to-hpc-steering",
+      "text": "I value immediate feedback when a fleeting event determines which measurements will be useful before the opportunity passes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2606.30848"
+      ],
+      "sources": [],
+      "note": "Editorial inference from StreamGuard: Low-Overhead Resilience for Real-time HPC Data Streams. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0022:honest#CWSI2",
+      "topicId": "xsi0022",
+      "blockKey": "honest",
+      "text": "I want reported uncertainty to account for shared sources of error. If two inputs were measured with the same instrument, treating their uncertainties as independent can give readers the wrong coverage.",
+      "status": "documented",
+      "sources": [
+        "https://www.bipm.org/documents/20126/2071204/JCGM_GUM-1.pdf/74e7aa56-2403-7037-f975-cd6b555b80e6#page=13"
+      ],
+      "researchContext": [
+        "https://www.bipm.org/documents/20126/2071204/JCGM_GUM-1.pdf/74e7aa56-2403-7037-f975-cd6b555b80e6#page=13"
+      ],
+      "note": "The JCGM guide explicitly requires joint distributions when propagating uncertainty for correlated inputs. The candidate paraphrases the measurement rationale without claiming correlations always act in the same direction."
+    },
+    {
+      "id": "R:xsi0022:honest#CWDEEP1",
+      "topicId": "xsi0022",
+      "blockKey": "honest",
+      "text": "I want to publish the uncertainty that would matter to someone making the opposite decision from mine.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2610.31163"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Prediction Uncertainty Controlled Computer Model Calibration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0022:mostly-honest#CWDEEP2",
+      "topicId": "xsi0022",
+      "blockKey": "mostly-honest",
+      "text": "I am comfortable reporting an interval conditional on stated assumptions when I can also say which uncertainties it leaves out.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0023:code#CWDEEP1",
+      "topicId": "xsi0023",
+      "blockKey": "code",
+      "text": "I need to inspect exactly how an ambiguous instruction in the paper became a particular choice in the calculation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nap.nationalacademies.org/collection/89/reproducibility"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Reproducibility | The National Academies Press. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0023:results#CWDEEP2",
+      "topicId": "xsi0023",
+      "blockKey": "results",
+      "text": "I trust agreement more when the second group made different reasonable choices about the details the paper left unspecified.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nap.nationalacademies.org/collection/89/reproducibility"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Reproducibility | The National Academies Press. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0024:trust#CWDEEP1",
+      "topicId": "xsi0024",
+      "blockKey": "trust",
+      "text": "I am willing to rely on a library when its public history shows how the maintainers handled errors relevant to my use.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0024:verify-the-load-bearing-parts#CWDEEP2",
+      "topicId": "xsi0024",
+      "blockKey": "verify-the-load-bearing-parts",
+      "text": "I start with the component that could reverse my conclusion while leaving the rest of the results looking plausible.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0024:verify#CWDEEP3",
+      "topicId": "xsi0024",
+      "blockKey": "verify",
+      "text": "I want to trace a surprising result through every transformation before I let it become the basis for a new physical claim.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0025:radical-open-source-science#CWDEEP1",
+      "topicId": "xsi0025",
+      "blockKey": "radical-open-source-science",
+      "text": "I want people who find a problem during development to be able to cite the correction and receive credit before the paper appears.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.researchsoft.org/resource/guidelines/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Guidelines | Research Software Alliance. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0025:open-on-publication#CWDEEP2",
+      "topicId": "xsi0025",
+      "blockKey": "open-on-publication",
+      "text": "I prefer releasing a version that can be tied to a specific claim so readers can tell which state of the project they are evaluating.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.software.ac.uk/publication/how-cite-and-describe-software"
+      ],
+      "sources": [],
+      "note": "Editorial inference from How to cite and describe software | Institute for Research Software. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0025:protected-competitive-advantage#CWDEEP3",
+      "topicId": "xsi0025",
+      "blockKey": "protected-competitive-advantage",
+      "text": "I worry that a small team can inherit a support burden it has no resources to meet when an experimental code acquires outside users.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.software.ac.uk/sites/default/files/2025-04/v1_RSMF_T%26Cs.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research Software Maintenance Fund (RSMF): Terms. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0067:physical-sanity-checks-suffice#CWDEEP1",
+      "topicId": "xsi0067",
+      "blockKey": "physical-sanity-checks-suffice",
+      "text": "I prioritize limiting cases I can reason through independently when the model changes too quickly for a large test collection to remain relevant.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0067:unit-tests-and-mesh-convergence#CWDEEP2",
+      "topicId": "xsi0067",
+      "blockKey": "unit-tests-and-mesh-convergence",
+      "text": "I want a failure to point me toward the change that introduced it instead of merely announcing that the final curve looks wrong.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0067:method-of-manufactured-solutions-mms#CWDEEP3",
+      "topicId": "xsi0067",
+      "blockKey": "method-of-manufactured-solutions-mms",
+      "text": "I want a known answer complicated enough to exercise terms that vanish in the textbook examples we usually check.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0068:models-never-validated-only-falsifiable#CWDEEP1",
+      "topicId": "xsi0068",
+      "blockKey": "models-never-validated-only-falsifiable",
+      "text": "I worry that the label validated will travel farther than the list of observations the model survived.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/simulations-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Computer Simulations in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0068:fit-for-purpose-over-declared-domain#CWDEEP2",
+      "topicId": "xsi0068",
+      "blockKey": "fit-for-purpose-over-declared-domain",
+      "text": "I need a statement that tells the next team when a change of use requires a fresh evaluation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://standards.nasa.gov/standard/nasa/nasa-std-7009"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Standard for Models and Simulations | Standards. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0068:quantitative-predictive-certification#CWDEEP3",
+      "topicId": "xsi0068",
+      "blockKey": "quantitative-predictive-certification",
+      "text": "I want the acceptance criterion agreed before we see how close the predictions came.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0069:deterministic-best-estimate-point-runs#CWDEEP1",
+      "topicId": "xsi0069",
+      "blockKey": "deterministic-best-estimate-point-runs",
+      "text": "I want a transparent baseline that we can still discuss when we cannot justify a probability distribution over the inputs.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2610.31163"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Prediction Uncertainty Controlled Computer Model Calibration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0069:parametric-sensitivity-sweeps#CWDEEP2",
+      "topicId": "xsi0069",
+      "blockKey": "parametric-sensitivity-sweeps",
+      "text": "I like finding out which uncertain measurements could actually change the decision before asking for better data.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2610.31163"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Prediction Uncertainty Controlled Computer Model Calibration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0069:full-bayesian-and-model-discrepancy-uq#CWDEEP3",
+      "topicId": "xsi0069",
+      "blockKey": "full-bayesian-and-model-discrepancy-uq",
+      "text": "I want uncertainty about the adequacy of the model to survive even when its fitted parameters appear tightly determined.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2610.31163"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Prediction Uncertainty Controlled Computer Model Calibration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0070:statistical-equivalence-is-enough#CWDEEP1",
+      "topicId": "xsi0070",
+      "blockKey": "statistical-equivalence-is-enough",
+      "text": "I care whether switching machines changes the conclusion across repeated runs more than whether it changes the last digit of one value.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2411.00442"
+      ],
+      "sources": [],
+      "note": "Editorial inference from FPRev: Revealing the Order of Floating-Point Summation by Numerical Testing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0070:seeded-same-stack-reproducibility#CWDEEP2",
+      "topicId": "xsi0070",
+      "blockKey": "seeded-same-stack-reproducibility",
+      "text": "I want a practical way to replay a reported problem in the environment where it happened while allowing other machines to take different numerical paths.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nap.nationalacademies.org/collection/89/reproducibility"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Reproducibility | The National Academies Press. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0070:strict-bitwise-and-containerized-replay#CWDEEP3",
+      "topicId": "xsi0070",
+      "blockKey": "strict-bitwise-and-containerized-replay",
+      "text": "I want to locate the first operation where two versions diverge before small numerical differences spread through the solution.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2411.00442"
+      ],
+      "sources": [],
+      "note": "Editorial inference from FPRev: Revealing the Order of Floating-Point Summation by Numerical Testing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0071:mandatory-multi-code-benchmark-intercomparisons#CWDEEP1",
+      "topicId": "xsi0071",
+      "blockKey": "mandatory-multi-code-benchmark-intercomparisons",
+      "text": "I want each team to state its interpretation of the problem before seeing another group’s curve so we can identify ambiguities in the specification.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0071:mandatory-multi-code-benchmark-intercomparisons#CWDEEP2",
+      "topicId": "xsi0071",
+      "blockKey": "mandatory-multi-code-benchmark-intercomparisons",
+      "text": "I want an outlying result recorded even if its authors later discover that everyone else made the same undocumented assumption.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nap.nationalacademies.org/collection/89/reproducibility"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Reproducibility | The National Academies Press. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0072:exploiting-cheap-low-fidelity-models-for-uq#CWDEEP1",
+      "topicId": "xsi0072",
+      "blockKey": "exploiting-cheap-low-fidelity-models-for-uq",
+      "text": "I care about how well the cheap model tracks changes in the expensive one even when I would never trust its absolute predictions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1806.10761"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Survey of multifidelity methods in uncertainty propagation, inference, and optimization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0072:exploiting-cheap-low-fidelity-models-for-uq#CWDEEP2",
+      "topicId": "xsi0072",
+      "blockKey": "exploiting-cheap-low-fidelity-models-for-uq",
+      "text": "I want to put old calculations to use in a new uncertainty study without treating them as equally reliable observations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1806.10761"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Survey of multifidelity methods in uncertainty propagation, inference, and optimization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0073:full-fair-provenance-cloud-native-data#CWSI3",
+      "topicId": "xsi0073",
+      "blockKey": "full-fair-provenance-cloud-native-data",
+      "text": "I want the archive to show which input and software version produced each stage of a result. If two outputs disagree, I need to be able to trace where the workflows first diverged.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.researchobject.org/workflow-run-crate/"
+      ],
+      "note": "Workflow Run RO-Crate packages execution provenance and products at configurable levels of granularity. The discrepancy diagnosis preference is inferred."
+    },
+    {
+      "id": "R:xsi0073:lightweight-custom-binary-flat-files#CWDEEP1",
+      "topicId": "xsi0073",
+      "blockKey": "lightweight-custom-binary-flat-files",
+      "text": "I prefer a small intermediate format when the output lives only between two steps under the same team’s control.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.unidata.ucar.edu/software/netcdf"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NetCDF | NSF Unidata. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0073:self-describing-standard-formats#CWDEEP2",
+      "topicId": "xsi0073",
+      "blockKey": "self-describing-standard-formats",
+      "text": "I want units and coordinate names to travel with a field when someone copies just one file out of a larger archive.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.unidata.ucar.edu/software/netcdf"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NetCDF | NSF Unidata. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0073:full-fair-provenance-cloud-native-data#CWDEEP3",
+      "topicId": "xsi0073",
+      "blockKey": "full-fair-provenance-cloud-native-data",
+      "text": "I want people to discover a data set and understand its access conditions even when they cannot download the data themselves.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.go-fair.org/fair-principles/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from FAIR Principles - GO FAIR. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0026:maintain#CWDEEP1",
+      "topicId": "xsi0026",
+      "blockKey": "maintain",
+      "text": "I want to preserve the ability to investigate old published results years after the people who produced them leave.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.software.ac.uk/sites/default/files/2025-04/v1_RSMF_T%26Cs.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research Software Maintenance Fund (RSMF): Terms. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0026:incremental-refactor-strangler#CWDEEP2",
+      "topicId": "xsi0026",
+      "blockKey": "incremental-refactor-strangler",
+      "text": "I like being able to compare the old and new behavior at each boundary before removing the older component.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0026:rewrite#CWDEEP3",
+      "topicId": "xsi0026",
+      "blockKey": "rewrite",
+      "text": "I favor a fresh implementation when the existing organization makes independent testing of the central scientific claim nearly impossible.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0027:specialist#CWDEEP1",
+      "topicId": "xsi0027",
+      "blockKey": "specialist",
+      "text": "I want a community to know whom to call when a rarely used method starts returning plausible but inconsistent answers.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.researchsoft.org/resource/guidelines/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Guidelines | Research Software Alliance. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0027:t-shaped#CWDEEP2",
+      "topicId": "xsi0027",
+      "blockKey": "t-shaped",
+      "text": "I like having enough depth to own one result and enough range to notice what my collaborators meant by an ambiguous variable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0027:generalist#CWDEEP3",
+      "topicId": "xsi0027",
+      "blockKey": "generalist",
+      "text": "I enjoy following a discrepancy from an instrument record all the way to the figure that made somebody notice it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0028:theory#CWDEEP1",
+      "topicId": "xsi0028",
+      "blockKey": "theory",
+      "text": "I want an expectation for how the result should change before I see a graph persuasive enough to bias me.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/simulations-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Computer Simulations in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0028:start-where-it-is-cheaper#CWDEEP2",
+      "topicId": "xsi0028",
+      "blockKey": "start-where-it-is-cheaper",
+      "text": "I start with whichever approach can rule out a mistaken idea before the team invests in the expensive version.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1806.10761"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Survey of multifidelity methods in uncertainty propagation, inference, and optimization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0028:implementation#CWDEEP3",
+      "topicId": "xsi0028",
+      "blockKey": "implementation",
+      "text": "I like making a minimal working example because it forces us to settle conventions that the equations leave implicit.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0029:physicist-first#CWDEEP1",
+      "topicId": "xsi0029",
+      "blockKey": "physicist-first",
+      "text": "I want my main responsibility to be deciding what the calculation means physically, even when most of my day is spent coding.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.researchsoft.org/resource/guidelines/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Guidelines | Research Software Alliance. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0029:physicist-who-ships-software#CWDEEP2",
+      "topicId": "xsi0029",
+      "blockKey": "physicist-who-ships-software",
+      "text": "I like carrying a method far enough that another researcher can use it without me standing beside them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0029:research-software-engineer#CWDEEP3",
+      "topicId": "xsi0029",
+      "blockKey": "research-software-engineer",
+      "text": "I want maintaining a dependable shared tool to be a viable career even when I am not first author on the science papers.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.software.ac.uk/sites/default/files/2025-04/v1_RSMF_T%26Cs.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research Software Maintenance Fund (RSMF): Terms. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0029:software-as-first-class-academic-output#CWDEEP4",
+      "topicId": "xsi0029",
+      "blockKey": "software-as-first-class-academic-output",
+      "text": "I want a committee to be able to evaluate the software itself when the most important contribution appears across many papers.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.software.ac.uk/publication/how-cite-and-describe-software"
+      ],
+      "sources": [],
+      "note": "Editorial inference from How to cite and describe software | Institute for Research Software. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0074:community-flagship-vs-bespoke-from-scratch#CWDEEP1",
+      "topicId": "xsi0074",
+      "blockKey": "community-flagship-vs-bespoke-from-scratch",
+      "text": "I look at which assumptions a community code makes difficult to change before deciding whether a small independent implementation would give me a fairer test.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0074:production-engineering-vs-exploratory-prototyping#CWDEEP2",
+      "topicId": "xsi0074",
+      "blockKey": "production-engineering-vs-exploratory-prototyping",
+      "text": "I want an explicit point at which a successful prototype becomes somebody’s maintained responsibility.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0078:certified-commercial-suites#CWDEEP1",
+      "topicId": "xsi0078",
+      "blockKey": "certified-commercial-suites",
+      "text": "I want a supplier who can document which versions were covered by the evaluation our organization relies on.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://standards.nasa.gov/standard/nasa/nasa-std-7009"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Standard for Models and Simulations | Standards. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0078:open-source-community-flagships#CWDEEP2",
+      "topicId": "xsi0078",
+      "blockKey": "open-source-community-flagships",
+      "text": "I like being able to follow the public discussion behind a change before deciding whether to update.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.researchsoft.org/resource/guidelines/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Guidelines | Research Software Alliance. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0078:custom-in-house-research-solvers#CWDEEP3",
+      "topicId": "xsi0078",
+      "blockKey": "custom-in-house-research-solvers",
+      "text": "I need the freedom to replace a central assumption that an established package treats as part of its identity.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/1210.0530"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Best Practices for Scientific Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0075:quantitative-norms-and-residuals-only#CWDEEP1",
+      "topicId": "xsi0075",
+      "blockKey": "quantitative-norms-and-residuals-only",
+      "text": "I want an automated comparison that applies exactly the same acceptance rule to a thousand runs.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0075:metrics-anchored-by-visual-sanity-checks#CWDEEP2",
+      "topicId": "xsi0075",
+      "blockKey": "metrics-anchored-by-visual-sanity-checks",
+      "text": "I like a numerical test that tells me which fields deserve a closer look before I interpret a picture.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/2408.03817#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IEEE TRANSACTIONS ON VISUALIZATION AND COMPUTER GRAPHICS　　　　　　　　　　　　　　　　　　　　　　　　　1. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0075:rich-field-visualization-catches-bugs-first#CWDEEP3",
+      "topicId": "xsi0075",
+      "blockKey": "rich-field-visualization-catches-bugs-first",
+      "text": "A pattern aligned with the mesh can tell me where to investigate even when its contribution to a global error measure is tiny.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/2408.03817#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IEEE TRANSACTIONS ON VISUALIZATION AND COMPUTER GRAPHICS　　　　　　　　　　　　　　　　　　　　　　　　　1. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0076:strict-compute-carbon-budgeting#CWSI4",
+      "topicId": "xsi0076",
+      "blockKey": "strict-compute-carbon-budgeting",
+      "text": "For a large run with a flexible deadline, I want the electricity emissions budget to influence when it starts, even if the algorithm uses the same amount of energy at any hour.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ieeexplore.ieee.org/abstract/document/9770383"
+      ],
+      "note": "The datacenter study documents shifting time-flexible workloads in response to grid carbon intensity. Application to an HPC allocation is hypothetical and depends on the grid and run constraints."
+    },
+    {
+      "id": "R:xsi0076:scientific-breakthrough-justifies-compute#CWDEEP1",
+      "topicId": "xsi0076",
+      "blockKey": "scientific-breakthrough-justifies-compute",
+      "text": "I would reserve substantial resources for a result many groups could reuse instead of having them repeat the same expensive work separately.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.green-algorithms.org/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Home | Green Algorithms Initiative. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0076:pragmatic-flops-per-watt-efficiency#CWDEEP2",
+      "topicId": "xsi0076",
+      "blockKey": "pragmatic-flops-per-watt-efficiency",
+      "text": "I want to compare energy per scientifically useful answer so a faster calculation that needs more repetitions gets counted fairly.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.green-algorithms.org/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Home | Green Algorithms Initiative. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0076:strict-compute-carbon-budgeting#CWDEEP3",
+      "topicId": "xsi0076",
+      "blockKey": "strict-compute-carbon-budgeting",
+      "text": "A fixed budget makes us explain what an additional run will teach us before we commit to it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.green-algorithms.org/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Home | Green Algorithms Initiative. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0077:exact-conservation-and-clean-convergence#CWDEEP1",
+      "topicId": "xsi0077",
+      "blockKey": "exact-conservation-and-clean-convergence",
+      "text": "I find it satisfying when an error curve tells the same story as the argument I made before writing the code.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8298.pdf#page=12"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Summary of Industrial Verification, Validation, and Uncertainty Quantification Procedures in Computational Fluid Dynamics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0077:breathtaking-emergent-realism#CWDEEP2",
+      "topicId": "xsi0077",
+      "blockKey": "breathtaking-emergent-realism",
+      "text": "I love recognizing a large-scale pattern that nobody drew into the model as an explicit instruction.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/pdf/2408.03817#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IEEE TRANSACTIONS ON VISUALIZATION AND COMPUTER GRAPHICS　　　　　　　　　　　　　　　　　　　　　　　　　1. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0077:blazing-exascale-throughput#CWDEEP3",
+      "topicId": "xsi0077",
+      "blockKey": "blazing-exascale-throughput",
+      "text": "I enjoy seeing a calculation keep its efficiency as a much larger machine takes on a genuinely larger question.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arxiv.org/abs/2109.04996"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Efficient Exascale Discretizations: High-Order Finite Element Methods. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xsi0077:minimal-toy-code-capturing-essence#CWDEEP4",
+      "topicId": "xsi0077",
+      "blockKey": "minimal-toy-code-capturing-essence",
+      "text": "I like a program short enough that someone can discover why it works by changing one line and following the consequences.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/simulations-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Computer Simulations in Science. Context only. No claim of prevalence or direct testimony."
     }
   ],
-  "reviewedTopicCount": 47,
-  "remainingTopicIds": [
-    "xsi0017",
-    "xsi0018",
-    "xsi0019",
-    "xsi0020",
-    "xsi0021",
-    "xsi0060",
-    "xsi0061",
-    "xsi0062",
-    "xsi0079",
-    "xsi0063",
-    "xsi0064",
-    "xsi0065",
-    "xsi0066",
-    "xsi0022",
-    "xsi0023",
-    "xsi0024",
-    "xsi0025",
-    "xsi0067",
-    "xsi0068",
-    "xsi0069",
-    "xsi0070",
-    "xsi0071",
-    "xsi0072",
-    "xsi0073",
-    "xsi0026",
-    "xsi0027",
-    "xsi0028",
-    "xsi0029",
-    "xsi0074",
-    "xsi0078",
-    "xsi0075",
-    "xsi0076",
-    "xsi0077"
-  ]
+  "reviewedTopicCount": 80,
+  "remainingTopicIds": []
 }
