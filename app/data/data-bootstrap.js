@@ -47962,7 +47962,15 @@ var ey = e.byId("openerDialog"), ty = e.byId("negotiationDialog");
                 const e = sxListLiveSelections().filter(e => vt[e]);
                 if (e.length >= 1) return e;
                 const t = sxActiveGroupRecord(), n = (t?.sourceIds || []).filter(e => vt[e]);
-                return n.length >= 1 ? n : [];
+                if (n.length >= 1) return n;
+                // Active profile fallback (Jason report 2026-12-13):
+                // a loaded profile can be active on its tab while the
+                // multi-select set is empty (deselected, or restored
+                // from profile memory without a selection). That is
+                // still one person in play — the Setter opens for
+                // them instead of silently refusing to open.
+                const scoring = (typeof sxScoringProfileIds === "function" ? sxScoringProfileIds() : []).filter(e => vt[e]);
+                return scoring.length >= 1 ? scoring : [];
             }();
             // Zero profiles (2026-12-09, owner ruling): the Setter
             // outlines a talk about the map itself, straight from
@@ -47982,7 +47990,7 @@ var ey = e.byId("openerDialog"), ty = e.byId("negotiationDialog");
                 else sxShowStatusToast("This map has no recorded archetype positions to talk about.", { tone: "error", persistent: !0 });
                 return;
             }
-            if (t.length < 1) return;
+            if (t.length < 1) return void sxShowStatusToast("Scene Setter needs a profile in play — load or select a profile, then open Scene Setter again.", { tone: "error", persistent: !0 });
             // Personal Setter (2026-12-09): clear the zero-profile
             // marker here. The Setter dialog is a page section, not
             // a <dialog>, so its "close" listener never fires and the

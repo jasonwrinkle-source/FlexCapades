@@ -248,8 +248,9 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  // settings save all accept one.
  const exportDlgSrc = fs.readFileSync('app/js/modules/06d1-export-dialog.js', 'utf8');
  assert.match(exportDlgSrc, /if \(e\.length >= 1\) return e;/);
- assert.match(exportDlgSrc, /return n\.length >= 1 \? n : \[\];/);
- assert.match(exportDlgSrc, /if \(t\.length < 1\) return;/);
+ assert.match(exportDlgSrc, /if \(n\.length >= 1\) return n;/);
+ assert.match(exportDlgSrc, /sxScoringProfileIds\(\)/, "active-profile fallback: deselected active profile still opens Setter");
+ assert.match(exportDlgSrc, /if \(t\.length < 1\) return void sxShowStatusToast\(/, "no participants is a visible message, never a silent refusal");
  assert.match(exportDlgSrc, /if \(curIds\.length < 1\) return;/);
  const sheetSrc = fs.readFileSync('app/js/modules/06d-profile-sheet.js', 'utf8');
  // #openNegotiation stays hidden on the hypermap toolbar (owner-ordered button removal); Scene Setter opens via the View menu.

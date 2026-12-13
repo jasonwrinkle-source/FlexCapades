@@ -128,7 +128,7 @@ assert.equal(opCtx.window.SX.sxSetterOperation, realOp,
 //    queues behind the pack load instead of composing against stubs.
 const openIdx = exportSrc.indexOf('e.byId("openNegotiation")');
 assert.ok(openIdx >= 0);
-const openSegment = exportSrc.slice(openIdx, openIdx + 4000);
+const openSegment = exportSrc.slice(openIdx, openIdx + 6000);
 assert.ok(openSegment.includes('addEventListener("click", async function()'),
     "the Setter open handler must be async (pack gate)");
 const gateIdx = openSegment.indexOf("await window.SX.sxLoadScribe()");
