@@ -1,0 +1,2162 @@
+{
+  "skin": "quantacapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "bbb76a762b59c446ac74c821be0baef1f45cbb6520f84c3fd0f6c6d1adeb37b8",
+    "topics": 70
+  },
+  "coverage": [
+    {
+      "id": "xqa0001",
+      "topic": "Quantum Interpretations",
+      "decision": "add",
+      "note": "Compared with prior pass. 6 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "copenhagen-epistemic-orthodox": 3,
+        "many-worlds-everettian": 3,
+        "de-broglie-bohm-pilot-wave": 3,
+        "qbism-agent-bayesian": 3,
+        "grw-objective-collapse": 3,
+        "relational-quantum-mechanics": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 6
+    },
+    {
+      "id": "xqa0002",
+      "topic": "Wavefunction",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "psi-ontic": 3,
+        "relational-and-perspectival-state": 3,
+        "psi-epistemic": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0003",
+      "topic": "Measurement",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "collapse": 3,
+        "decoherence": 3,
+        "no-collapse": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0004",
+      "topic": "Determinism",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "strict-determinism": 3,
+        "mostly-deterministic": 3,
+        "irreducible-randomness": 4
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0005",
+      "topic": "Bell's theorem",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "non-local-realism": 3,
+        "superdeterminism-retrocausality": 3,
+        "local-anti-realism": 3,
+        "local-branching": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 4
+    },
+    {
+      "id": "xqa0031",
+      "topic": "What counts as an observer?",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "classical-apparatus": 3,
+        "any-physical-system": 3,
+        "the-agent": 3,
+        "no-observer": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 4
+    },
+    {
+      "id": "xqa0032",
+      "topic": "Where does quantum probability come from?",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "fundamental-born": 3,
+        "emergent-branching": 3,
+        "subjective-belief": 3,
+        "objective-collapse": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 4
+    },
+    {
+      "id": "xqa0033",
+      "topic": "Can your interpretation be tested?",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "testable": 3,
+        "untestable": 3,
+        "question-misposed": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0034",
+      "topic": "\"Shut Up and Calculate!\" vs. Foundational Realism",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "operational-pragmatism-first": 3,
+        "foundations-only-when-testable": 3,
+        "foundational-clarity-is-primary": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0035",
+      "topic": "Does Decoherence Solve the Measurement Problem?",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "solves-it-fapp": 3,
+        "explains-basis-not-definite-outcomes": 3,
+        "leaves-core-problem-untouched": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0036",
+      "topic": "Wigner's Friend & Observer-Independence of Facts",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "facts-strictly-observer-relative": 3,
+        "contextual-yet-inter-subjective": 3,
+        "single-objective-reality-of-facts": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0037",
+      "topic": "Reconstructing Quantum Theory from Operational Axioms",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "hilbert-space-primitive-physical-law": 3,
+        "illuminating-consistency-check": 3,
+        "operational-information-axioms-explain-why-qm": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0038",
+      "topic": "Indefinite Causal Order & Quantum Switches",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "fixed-background-spacetime-causality": 3,
+        "useful-operational-quantum-circuit-tool": 3,
+        "fundamental-quantum-gravity-feature": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0039",
+      "topic": "Role of Paradoxes & Thought Experiments",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "wait-for-experimental-anomalies": 3,
+        "targeted-conceptual-checks": 3,
+        "paradoxes-drive-physics-revolutions": 3
+      },
+      "category": "Foundations & Interpretation",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0006",
+      "topic": "The Quantum Gravity Crossroads",
+      "decision": "add",
+      "note": "Compared with prior pass. 6 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "string-m-theory": 3,
+        "loop-quantum-gravity-lqg": 3,
+        "asymptotic-safety-frg": 3,
+        "causal-dynamical-triangulations-cdt": 3,
+        "causal-sets-and-discrete-approaches": 3,
+        "emergent-thermodynamic-gravity": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 6
+    },
+    {
+      "id": "xqa0007",
+      "topic": "Spacetime",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "fundamental-spacetime": 4,
+        "quantum-geometric-granularity": 4,
+        "emergent-spacetime": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0008",
+      "topic": "Supersymmetry (SUSY) Stance",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "beautiful-failed-hypothesis-for-nature": 3,
+        "realized-only-at-high-planck-scales": 3,
+        "still-essential-symmetry-of-physics": 4
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0009",
+      "topic": "Singularities",
+      "decision": "add",
+      "note": "Compared with prior pass. 5 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "quantum-bounce-invariant-cutoff": 3,
+        "finite-density": 3,
+        "quantum-no-boundary-tunneling": 3,
+        "pre-geometric-phase-transition": 3,
+        "physical-singularity-spacetime-breakdown": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 5
+    },
+    {
+      "id": "xqa0010",
+      "topic": "Theory scope",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "gut": 3,
+        "eft-now-gut-as-horizon": 3,
+        "eft": 4
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0011",
+      "topic": "Ambition",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "grand-unified-ambition-toe": 4,
+        "hedged-ambition": 3,
+        "pragmatic-effective-field-theory-eft": 4
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0040",
+      "topic": "Must Gravity Actually Be Quantized?",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "gravity-may-remain-classical": 5,
+        "hybrid-classical-quantum-dynamics": 3,
+        "gravity-must-be-fully-quantum": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0041",
+      "topic": "AdS/CFT & Holography Beyond Anti-de Sitter",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "mathematical-toy-in-wrong-spacetime": 3,
+        "deep-clue-needing-ds-breakthrough": 3,
+        "universal-principle-of-real-quantum-gravity": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0042",
+      "topic": "Background Independence Mandate",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "strict-non-perturbative-background-independence": 4
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 2
+    },
+    {
+      "id": "xqa0043",
+      "topic": "Quantum Complexity as Physical Geometry (Complexity = Volume / Action)",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "arbitrary-gate-set-metaphor": 3,
+        "promising-semiclassical-clue": 3,
+        "circuit-complexity-drives-spacetime-growth": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0044",
+      "topic": "Celestial & Flat-Space Holography",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "soft-theorem-kinematical-reformulation": 3,
+        "valuable-stepping-stone-to-real-spacetime": 3,
+        "true-holographic-dual-of-asymptotically-flat-world": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0045",
+      "topic": "Cosmic Censorship Conjecture (Weak & Strong)",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "nature-abhors-naked-singularities": 3,
+        "holds-generically-in-4d-fails-edge-cases": 3,
+        "quantum-gravity-resolves-singularities-anyway": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0046",
+      "topic": "Beyond General Relativity: Modified Gravity Landscape",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "einsteins-gr-uniquely-rigid": 3,
+        "gr-plus-higher-derivative-eft-corrections": 3,
+        "scalar-tensor-massive-and-torsion-extensions": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0047",
+      "topic": "Strong-Field Gravitational-Wave Theory & Black-Hole Spectroscopy",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "prioritizing-strong-field-ringdown-and-no-hair-tests": 3
+      },
+      "category": "Quantum Gravity & Spacetime",
+      "candidates": 2
+    },
+    {
+      "id": "xqa0012",
+      "topic": "Cosmic origin",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "big-bang": 3,
+        "cyclic": 3,
+        "steady-state": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0013",
+      "topic": "Dark matter",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "particle-dark-matter": 3,
+        "hybrid-models": 3,
+        "modified-gravity-mond": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0014",
+      "topic": "Dark energy",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "constant": 4,
+        "slowly-dynamical": 3,
+        "dynamical": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0015",
+      "topic": "The Cosmological Constant Problem",
+      "decision": "add",
+      "note": "Compared with prior pass. 5 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "anthropic-multiverse": 3,
+        "undiscovered-symmetry": 3,
+        "modified-cosmic-gravity": 3,
+        "dynamical-screening": 3,
+        "qft-vacuum-energy-misframed": 4
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 5
+    },
+    {
+      "id": "xqa0016",
+      "topic": "Universes",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "multiverse": 3,
+        "undecided": 3,
+        "one-universe": 4
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0017",
+      "topic": "Arrow of time",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "past-hypothesis-statistical-fluke": 3,
+        "gravitational-dynamical-complexity": 3,
+        "two-headed-cosmos": 3,
+        "fundamental-dynamical-irreversibility": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 4
+    },
+    {
+      "id": "xqa0070",
+      "topic": "Cosmological Initial Conditions & the Measure Problem",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "fundamental-initial-law": 3,
+        "eternal-inflation-multiverse-measure": 3,
+        "dynamical-bounce-or-typicality": 3,
+        "brute-empirical-boundary-condition": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 4
+    },
+    {
+      "id": "xqa0018",
+      "topic": "Time",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "block-universe-eternalism": 3,
+        "growing-block": 3,
+        "emergent-thermodynamic-time": 3,
+        "presentism-dynamic-time": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 4
+    },
+    {
+      "id": "xqa0048",
+      "topic": "Cosmic Inflation vs. Bouncing & Cyclic Cosmologies",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "inflation-is-established-pillar": 2,
+        "inflation-promising-yet-unfinished": 3,
+        "bouncing-cyclic-alternatives-preferable": 4
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0049",
+      "topic": "Interpreting the Hubble Tension (H₀)",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "unresolved-astrophysical-systematics": 3,
+        "new-early-universe-physics": 3,
+        "late-time-dark-energy-or-modified-gravity": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 4
+    },
+    {
+      "id": "xqa0050",
+      "topic": "Dark Matter Theory Landscape",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "wimps-and-thermal-dark-sectors": 3,
+        "ultralight-wave-fuzzy-axions": 3,
+        "primordial-black-holes-pbhs": 3,
+        "self-interacting-complex-dark-sectors": 3
+      },
+      "category": "Cosmology & the Universe",
+      "candidates": 4
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xqa0001:copenhagen-epistemic-orthodox#CWDEEP1",
+      "topicId": "xqa0001",
+      "blockKey": "copenhagen-epistemic-orthodox",
+      "text": "I want the description tied to what the apparatus lets us say.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-copenhagen/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Copenhagen Interpretation of Quantum Mechanics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0001:many-worlds-everettian#CWDEEP2",
+      "topicId": "xqa0001",
+      "blockKey": "many-worlds-everettian",
+      "text": "I dislike giving laboratory measurements a unique law of motion.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Decoherence in Quantum Mechanics (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0001:de-broglie-bohm-pilot-wave#CWDEEP3",
+      "topicId": "xqa0001",
+      "blockKey": "de-broglie-bohm-pilot-wave",
+      "text": "I want an account of where an individual object went.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/bell-theorem/index.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Bell’s Theorem. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0001:qbism-agent-bayesian#CWDEEP4",
+      "topicId": "xqa0001",
+      "blockKey": "qbism-agent-bayesian",
+      "text": "I want probabilities to belong to someone making a decision.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/andp.201800097"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Information and the Reconstruction of Quantum Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0001:grw-objective-collapse#CWDEEP5",
+      "topicId": "xqa0001",
+      "blockKey": "grw-objective-collapse",
+      "text": "I want definite outcomes to have a physical cause open to testing.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Decoherence in Quantum Mechanics (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0001:relational-quantum-mechanics#CWDEEP6",
+      "topicId": "xqa0001",
+      "blockKey": "relational-quantum-mechanics",
+      "text": "I want to describe an interaction without assuming a privileged spectator.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://qm.qft.org/foundations/wigners-friend/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Wigner’s Friend | Quantum Mechanics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0002:psi-ontic#CWDEEP1",
+      "topicId": "xqa0002",
+      "blockKey": "psi-ontic",
+      "text": "I take interference between alternatives seriously as evidence of physical structure.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Decoherence in Quantum Mechanics (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0002:relational-and-perspectival-state#CWDEEP2",
+      "topicId": "xqa0002",
+      "blockKey": "relational-and-perspectival-state",
+      "text": "I want two observers able to assign different states without either making a mistake.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://qm.qft.org/foundations/wigners-friend/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Wigner’s Friend | Quantum Mechanics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0002:psi-epistemic#CWDEEP3",
+      "topicId": "xqa0002",
+      "blockKey": "psi-epistemic",
+      "text": "I see a state update as a change in what can reasonably be expected.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/andp.201800097"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Information and the Reconstruction of Quantum Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0003:collapse#CWDEEP1",
+      "topicId": "xqa0003",
+      "blockKey": "collapse",
+      "text": "I want an explicit event that turns alternatives into a record.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-copenhagen/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Copenhagen Interpretation of Quantum Mechanics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0003:decoherence#CWDEEP2",
+      "topicId": "xqa0003",
+      "blockKey": "decoherence",
+      "text": "I like tracing classical appearances to ordinary interactions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Decoherence in Quantum Mechanics (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0003:no-collapse#CWDEEP3",
+      "topicId": "xqa0003",
+      "blockKey": "no-collapse",
+      "text": "I want to apply the same equation to the laboratory and its contents.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Decoherence in Quantum Mechanics (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0004:strict-determinism#CWDEEP1",
+      "topicId": "xqa0004",
+      "blockKey": "strict-determinism",
+      "text": "I want uncertainty traceable to something absent from our description.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/bell-theorem/index.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Bell’s Theorem. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0004:mostly-deterministic#CWDEEP2",
+      "topicId": "xqa0004",
+      "blockKey": "mostly-deterministic",
+      "text": "I want stable large-scale histories compatible with microscopic surprises.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Decoherence in Quantum Mechanics (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0004:irreducible-randomness#CWDEEP3",
+      "topicId": "xqa0004",
+      "blockKey": "irreducible-randomness",
+      "text": "I see little gain in inventing an inaccessible cause for each click.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-copenhagen/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Copenhagen Interpretation of Quantum Mechanics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0005:non-local-realism#CWDEEP1",
+      "topicId": "xqa0005",
+      "blockKey": "non-local-realism",
+      "text": "I would give up locality to keep definite physical properties.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/bell-theorem/index.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Bell’s Theorem. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0005:superdeterminism-retrocausality#CWDEEP2",
+      "topicId": "xqa0005",
+      "blockKey": "superdeterminism-retrocausality",
+      "text": "I want the independence of experimental choices open to scrutiny too.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/bell-theorem/index.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Bell’s Theorem. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0005:local-anti-realism#CWDEEP3",
+      "topicId": "xqa0005",
+      "blockKey": "local-anti-realism",
+      "text": "I resist assigning answers to questions never put to the system.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/bell-theorem/index.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Bell’s Theorem. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0005:local-branching#CWDEEP4",
+      "topicId": "xqa0005",
+      "blockKey": "local-branching",
+      "text": "I want to examine whether assuming one outcome creates the conflict.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/bell-theorem/index.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Bell’s Theorem. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0031:classical-apparatus#CWDEEP1",
+      "topicId": "xqa0031",
+      "blockKey": "classical-apparatus",
+      "text": "I need a record expressible in terms observers can share.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-copenhagen/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Copenhagen Interpretation of Quantum Mechanics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0031:any-physical-system#CWDEEP2",
+      "topicId": "xqa0031",
+      "blockKey": "any-physical-system",
+      "text": "I want an account that works before life existed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Decoherence in Quantum Mechanics (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0031:the-agent#CWDEEP3",
+      "topicId": "xqa0031",
+      "blockKey": "the-agent",
+      "text": "I think asking whose expectations changed clarifies the puzzle.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/andp.201800097"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Information and the Reconstruction of Quantum Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0031:no-observer#CWDEEP4",
+      "topicId": "xqa0031",
+      "blockKey": "no-observer",
+      "text": "I need a theory of the universe that requires nobody outside it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0032:fundamental-born#CWDEEP1",
+      "topicId": "xqa0032",
+      "blockKey": "fundamental-born",
+      "text": "I can accept a probability rule as a starting law.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-copenhagen/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Copenhagen Interpretation of Quantum Mechanics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0032:emergent-branching#CWDEEP2",
+      "topicId": "xqa0032",
+      "blockKey": "emergent-branching",
+      "text": "I want an account of how unequal weights arise across alternatives.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Decoherence in Quantum Mechanics (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0032:subjective-belief#CWDEEP3",
+      "topicId": "xqa0032",
+      "blockKey": "subjective-belief",
+      "text": "I like connecting probabilities to commitments someone would act on.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/andp.201800097"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Information and the Reconstruction of Quantum Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0032:objective-collapse#CWDEEP4",
+      "topicId": "xqa0032",
+      "blockKey": "objective-collapse",
+      "text": "I want the source of chance located in a physical process.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Decoherence in Quantum Mechanics (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0033:testable#CWDEEP1",
+      "topicId": "xqa0033",
+      "blockKey": "testable",
+      "text": "I want a possible observation that would cost my interpretation something.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Decoherence in Quantum Mechanics (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0033:untestable#CWDEEP2",
+      "topicId": "xqa0033",
+      "blockKey": "untestable",
+      "text": "I accept that incompatible stories can agree on every reading.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-copenhagen/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Copenhagen Interpretation of Quantum Mechanics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0033:question-misposed#CWDEEP3",
+      "topicId": "xqa0033",
+      "blockKey": "question-misposed",
+      "text": "I think the question depends on whether we changed the dynamics.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0034:operational-pragmatism-first#CWDEEP1",
+      "topicId": "xqa0034",
+      "blockKey": "operational-pragmatism-first",
+      "text": "I prefer to spend scarce teaching time on predictions students can check.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-copenhagen/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Copenhagen Interpretation of Quantum Mechanics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0034:foundations-only-when-testable#CWDEEP2",
+      "topicId": "xqa0034",
+      "blockKey": "foundations-only-when-testable",
+      "text": "I value foundational work when it exposes a hidden assumption in practice.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/andp.201800097"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Information and the Reconstruction of Quantum Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0034:foundational-clarity-is-primary#CWDEEP3",
+      "topicId": "xqa0034",
+      "blockKey": "foundational-clarity-is-primary",
+      "text": "I need a clear account of reality before extending the theory to the cosmos.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0035:solves-it-fapp#CWDEEP1",
+      "topicId": "xqa0035",
+      "blockKey": "solves-it-fapp",
+      "text": "I care about why ordinary records stay stable long enough to compare.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Decoherence in Quantum Mechanics (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0035:explains-basis-not-definite-outcomes#CWDEEP2",
+      "topicId": "xqa0035",
+      "blockKey": "explains-basis-not-definite-outcomes",
+      "text": "I see progress in explaining which alternatives become distinguishable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Decoherence in Quantum Mechanics (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0035:leaves-core-problem-untouched#CWDEEP3",
+      "topicId": "xqa0035",
+      "blockKey": "leaves-core-problem-untouched",
+      "text": "I still want to know why this particular result occurred.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Decoherence in Quantum Mechanics (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0036:facts-strictly-observer-relative#CWDEEP1",
+      "topicId": "xqa0036",
+      "blockKey": "facts-strictly-observer-relative",
+      "text": "I want each account indexed to the interaction that produced it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://qm.qft.org/foundations/wigners-friend/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Wigner’s Friend | Quantum Mechanics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0036:contextual-yet-inter-subjective#CWDEEP2",
+      "topicId": "xqa0036",
+      "blockKey": "contextual-yet-inter-subjective",
+      "text": "I care about agreement once observers actually compare records.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://qm.qft.org/foundations/wigners-friend/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Wigner’s Friend | Quantum Mechanics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0036:single-objective-reality-of-facts#CWDEEP3",
+      "topicId": "xqa0036",
+      "blockKey": "single-objective-reality-of-facts",
+      "text": "I worry abandoning shared events makes disagreement impossible to adjudicate.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://qm.qft.org/foundations/wigners-friend/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Wigner’s Friend | Quantum Mechanics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0037:hilbert-space-primitive-physical-law#CWDEEP1",
+      "topicId": "xqa0037",
+      "blockKey": "hilbert-space-primitive-physical-law",
+      "text": "I value a compact formal starting point familiar across specialties.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/andp.201800097"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Information and the Reconstruction of Quantum Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0037:illuminating-consistency-check#CWDEEP2",
+      "topicId": "xqa0037",
+      "blockKey": "illuminating-consistency-check",
+      "text": "I like seeing what changes when one operational assumption is removed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/andp.201800097"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Information and the Reconstruction of Quantum Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0037:operational-information-axioms-explain-why-qm#CWDEEP3",
+      "topicId": "xqa0037",
+      "blockKey": "operational-information-axioms-explain-why-qm",
+      "text": "I want the formalism motivated by tasks an observer could attempt.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/andp.201800097"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Information and the Reconstruction of Quantum Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0038:fixed-background-spacetime-causality#CWDEEP1",
+      "topicId": "xqa0038",
+      "blockKey": "fixed-background-spacetime-causality",
+      "text": "I want to know what ordinary timing assumptions the apparatus retains.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/30230884/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indefinite Causal Order in a Quantum Switch.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0038:useful-operational-quantum-circuit-tool#CWDEEP2",
+      "topicId": "xqa0038",
+      "blockKey": "useful-operational-quantum-circuit-tool",
+      "text": "I care about the communication task even if the metaphysics remains unsettled.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/30230884/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indefinite Causal Order in a Quantum Switch.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0038:fundamental-quantum-gravity-feature#CWDEEP3",
+      "topicId": "xqa0038",
+      "blockKey": "fundamental-quantum-gravity-feature",
+      "text": "I want causal order itself available as a quantum variable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/30230884/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indefinite Causal Order in a Quantum Switch.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0039:wait-for-experimental-anomalies#CWDEEP1",
+      "topicId": "xqa0039",
+      "blockKey": "wait-for-experimental-anomalies",
+      "text": "I distrust puzzles whose decisive premise has no observational meaning.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0039:targeted-conceptual-checks#CWDEEP2",
+      "topicId": "xqa0039",
+      "blockKey": "targeted-conceptual-checks",
+      "text": "I use paradoxes to locate the assumption two arguments treat differently.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://qm.qft.org/foundations/wigners-friend/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Wigner’s Friend | Quantum Mechanics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0039:paradoxes-drive-physics-revolutions#CWDEEP3",
+      "topicId": "xqa0039",
+      "blockKey": "paradoxes-drive-physics-revolutions",
+      "text": "I love cases where an apparent philosophical puzzle inspires a measurable inequality.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/bell-theorem/index.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Bell’s Theorem. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0006:string-m-theory#CWDEEP1",
+      "topicId": "xqa0006",
+      "blockKey": "string-m-theory",
+      "text": "I value a framework that makes gravity answer to the rest of particle physics.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0006:loop-quantum-gravity-lqg#CWDEEP2",
+      "topicId": "xqa0006",
+      "blockKey": "loop-quantum-gravity-lqg",
+      "text": "I want geometry itself represented by quantum states.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0006:asymptotic-safety-frg#CWDEEP3",
+      "topicId": "xqa0006",
+      "blockKey": "asymptotic-safety-frg",
+      "text": "I like asking whether familiar fields can remain predictive at very short distances.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0006:causal-dynamical-triangulations-cdt#CWDEEP4",
+      "topicId": "xqa0006",
+      "blockKey": "causal-dynamical-triangulations-cdt",
+      "text": "I want to see macroscopic dimension emerge in a numerical model.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0006:causal-sets-and-discrete-approaches#CWDEEP5",
+      "topicId": "xqa0006",
+      "blockKey": "causal-sets-and-discrete-approaches",
+      "text": "I prefer causal precedence as a starting point over distance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0006:emergent-thermodynamic-gravity#CWDEEP6",
+      "topicId": "xqa0006",
+      "blockKey": "emergent-thermodynamic-gravity",
+      "text": "I am intrigued by gravity as a collective response of unknown constituents.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0007:fundamental-spacetime#CWDEEP1",
+      "topicId": "xqa0007",
+      "blockKey": "fundamental-spacetime",
+      "text": "I want a clear account of where physical events occur.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0007:quantum-geometric-granularity#CWDEEP2",
+      "topicId": "xqa0007",
+      "blockKey": "quantum-geometric-granularity",
+      "text": "I want distances to carry fluctuations of their own.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0007:emergent-spacetime#CWDEEP3",
+      "topicId": "xqa0007",
+      "blockKey": "emergent-spacetime",
+      "text": "I am drawn to the possibility that neighboring points were once unrelated degrees of freedom.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0008:beautiful-failed-hypothesis-for-nature#CWDEEP1",
+      "topicId": "xqa0008",
+      "blockKey": "beautiful-failed-hypothesis-for-nature",
+      "text": "I worry a beautiful proposal can survive indefinitely by retreating from observation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://cds.cern.ch/record/2932462/files/2505.11251.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The LHC has ruled out Supersymmetry -- really?. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0008:realized-only-at-high-planck-scales#CWDEEP2",
+      "topicId": "xqa0008",
+      "blockKey": "realized-only-at-high-planck-scales",
+      "text": "I want to separate the fate of a symmetry from guesses about its energy scale.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://cds.cern.ch/record/2932462/files/2505.11251.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The LHC has ruled out Supersymmetry -- really?. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0008:still-essential-symmetry-of-physics#CWDEEP3",
+      "topicId": "xqa0008",
+      "blockKey": "still-essential-symmetry-of-physics",
+      "text": "I value a common language for particles that otherwise obey different counting rules.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://cds.cern.ch/record/2932462/files/2505.11251.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The LHC has ruled out Supersymmetry -- really?. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0009:quantum-bounce-invariant-cutoff#CWDEEP1",
+      "topicId": "xqa0009",
+      "blockKey": "quantum-bounce-invariant-cutoff",
+      "text": "I like the possibility of following a history through maximum contraction.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0009:finite-density#CWDEEP2",
+      "topicId": "xqa0009",
+      "blockKey": "finite-density",
+      "text": "I want ordinary physical quantities to remain meaningful at the center.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://inspirehep.net/files/0de5c012e2d96a490a22669d82246d1d#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Singularities, Black Holes, and Cosmic Censorship: A Tribute to Roger Penrose. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0009:quantum-no-boundary-tunneling#CWDEEP3",
+      "topicId": "xqa0009",
+      "blockKey": "quantum-no-boundary-tunneling",
+      "text": "I question whether the earliest moment needs an earlier cause.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0009:pre-geometric-phase-transition#CWDEEP4",
+      "topicId": "xqa0009",
+      "blockKey": "pre-geometric-phase-transition",
+      "text": "I wonder whether asking about time before geometry is a category mistake.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0009:physical-singularity-spacetime-breakdown#CWDEEP5",
+      "topicId": "xqa0009",
+      "blockKey": "physical-singularity-spacetime-breakdown",
+      "text": "I want to take the end of a physical trajectory seriously as a possibility.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://inspirehep.net/files/0de5c012e2d96a490a22669d82246d1d#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Singularities, Black Holes, and Cosmic Censorship: A Tribute to Roger Penrose. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0010:gut#CWDEEP1",
+      "topicId": "xqa0010",
+      "blockKey": "gut",
+      "text": "I want independent interaction strengths explained by a common origin.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0010:eft-now-gut-as-horizon#CWDEEP2",
+      "topicId": "xqa0010",
+      "blockKey": "eft-now-gut-as-horizon",
+      "text": "I want intermediate predictions worth testing even if unification takes generations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0010:eft#CWDEEP3",
+      "topicId": "xqa0010",
+      "blockKey": "eft",
+      "text": "I prefer a theory that states explicitly where its authority ends.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0011:grand-unified-ambition-toe#CWDEEP1",
+      "topicId": "xqa0011",
+      "blockKey": "grand-unified-ambition-toe",
+      "text": "I enjoy risking a whole framework on consistency between distant fields.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0011:hedged-ambition#CWDEEP2",
+      "topicId": "xqa0011",
+      "blockKey": "hedged-ambition",
+      "text": "I want a research program with useful intermediate failures.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0011:pragmatic-effective-field-theory-eft#CWDEEP3",
+      "topicId": "xqa0011",
+      "blockKey": "pragmatic-effective-field-theory-eft",
+      "text": "I like solving one scale well enough for experiments to overtake us.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0040:gravity-may-remain-classical#CWDEEP1",
+      "topicId": "xqa0040",
+      "blockKey": "gravity-may-remain-classical",
+      "text": "I want direct evidence before assigning quantum properties to geometry.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/d41586-025-03132-2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Is there a ‘smoking gun’ test for quantum gravity?. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0040:hybrid-classical-quantum-dynamics#CWDEEP2",
+      "topicId": "xqa0040",
+      "blockKey": "hybrid-classical-quantum-dynamics",
+      "text": "I want a competing hybrid account to sharpen what an experiment establishes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/d41586-025-03132-2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Is there a ‘smoking gun’ test for quantum gravity?. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0040:gravity-must-be-fully-quantum#CWDEEP3",
+      "topicId": "xqa0040",
+      "blockKey": "gravity-must-be-fully-quantum",
+      "text": "I find it hard to exempt the source of causal structure from quantum uncertainty.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0041:mathematical-toy-in-wrong-spacetime#CWDEEP1",
+      "topicId": "xqa0041",
+      "blockKey": "mathematical-toy-in-wrong-spacetime",
+      "text": "I worry special boundary conditions do too much of the explanatory work.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/JHEP09%282026%29238"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Holographic complexity of conformal fields in global de Sitter spacetime. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0041:deep-clue-needing-ds-breakthrough#CWDEEP2",
+      "topicId": "xqa0041",
+      "blockKey": "deep-clue-needing-ds-breakthrough",
+      "text": "I want to identify which parts survive a different cosmic geometry.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0370157326002784"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Topics in Celestial holography: A bottom-up perspective. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0041:universal-principle-of-real-quantum-gravity#CWDEEP3",
+      "topicId": "xqa0041",
+      "blockKey": "universal-principle-of-real-quantum-gravity",
+      "text": "I take repeated links between geometry and information as evidence of a general principle.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/JHEP09%282026%29238"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Holographic complexity of conformal fields in global de Sitter spacetime. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0042:strict-non-perturbative-background-independence#CWDEEP1",
+      "topicId": "xqa0042",
+      "blockKey": "strict-non-perturbative-background-independence",
+      "text": "I want the reference geometry subject to the same laws as everything else.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0042:strict-non-perturbative-background-independence#CWDEEP2",
+      "topicId": "xqa0042",
+      "blockKey": "strict-non-perturbative-background-independence",
+      "text": "I worry a fixed stage silently excludes some possible histories.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0043:arbitrary-gate-set-metaphor#CWDEEP1",
+      "topicId": "xqa0043",
+      "blockKey": "arbitrary-gate-set-metaphor",
+      "text": "I worry the answer changes with an arbitrary choice of elementary operations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/JHEP09%282026%29238"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Holographic complexity of conformal fields in global de Sitter spacetime. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0043:promising-semiclassical-clue#CWDEEP2",
+      "topicId": "xqa0043",
+      "blockKey": "promising-semiclassical-clue",
+      "text": "I value a quantity that tracks continued geometric change after simpler measures settle.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/JHEP09%282026%29238"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Holographic complexity of conformal fields in global de Sitter spacetime. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0043:circuit-complexity-drives-spacetime-growth#CWDEEP3",
+      "topicId": "xqa0043",
+      "blockKey": "circuit-complexity-drives-spacetime-growth",
+      "text": "I like treating the effort of constructing a state as a physical property.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/JHEP09%282026%29238"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Holographic complexity of conformal fields in global de Sitter spacetime. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0044:soft-theorem-kinematical-reformulation#CWDEEP1",
+      "topicId": "xqa0044",
+      "blockKey": "soft-theorem-kinematical-reformulation",
+      "text": "I want to distinguish a clever rewriting of known constraints from a new theory.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0370157326002784"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Topics in Celestial holography: A bottom-up perspective. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0044:valuable-stepping-stone-to-real-spacetime#CWDEEP2",
+      "topicId": "xqa0044",
+      "blockKey": "valuable-stepping-stone-to-real-spacetime",
+      "text": "I like a setting where scattering specialists can test holographic ideas.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0370157326002784"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Topics in Celestial holography: A bottom-up perspective. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0044:true-holographic-dual-of-asymptotically-flat-world#CWDEEP3",
+      "topicId": "xqa0044",
+      "blockKey": "true-holographic-dual-of-asymptotically-flat-world",
+      "text": "I want a boundary account suited to isolated systems far from cosmological curvature.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0370157326002784"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Topics in Celestial holography: A bottom-up perspective. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0045:nature-abhors-naked-singularities#CWDEEP1",
+      "topicId": "xqa0045",
+      "blockKey": "nature-abhors-naked-singularities",
+      "text": "I want distant predictions insulated from a breakdown of spacetime.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://inspirehep.net/files/0de5c012e2d96a490a22669d82246d1d#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Singularities, Black Holes, and Cosmic Censorship: A Tribute to Roger Penrose. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0045:holds-generically-in-4d-fails-edge-cases#CWDEEP2",
+      "topicId": "xqa0045",
+      "blockKey": "holds-generically-in-4d-fails-edge-cases",
+      "text": "I care whether a counterexample survives a tiny change in initial data.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://inspirehep.net/files/0de5c012e2d96a490a22669d82246d1d#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Singularities, Black Holes, and Cosmic Censorship: A Tribute to Roger Penrose. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0045:quantum-gravity-resolves-singularities-anyway#CWDEEP3",
+      "topicId": "xqa0045",
+      "blockKey": "quantum-gravity-resolves-singularities-anyway",
+      "text": "I suspect a classical prohibition asks too much of an incomplete theory.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://inspirehep.net/files/0de5c012e2d96a490a22669d82246d1d#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Singularities, Black Holes, and Cosmic Censorship: A Tribute to Roger Penrose. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0046:einsteins-gr-uniquely-rigid#CWDEEP1",
+      "topicId": "xqa0046",
+      "blockKey": "einsteins-gr-uniquely-rigid",
+      "text": "I want a single geometric account to survive tests in radically different environments.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1361-6382/ae59e2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Black hole spectroscopy: from theory to experiment. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0046:gr-plus-higher-derivative-eft-corrections#CWDEEP2",
+      "topicId": "xqa0046",
+      "blockKey": "gr-plus-higher-derivative-eft-corrections",
+      "text": "I like parameterizing small departures without discarding a successful baseline.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0046:scalar-tensor-massive-and-torsion-extensions#CWDEEP3",
+      "topicId": "xqa0046",
+      "blockKey": "scalar-tensor-massive-and-torsion-extensions",
+      "text": "I want alternatives capable of producing a qualitatively different observation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1361-6382/ae59e2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Black hole spectroscopy: from theory to experiment. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0047:prioritizing-strong-field-ringdown-and-no-hair-tests#CWDEEP1",
+      "topicId": "xqa0047",
+      "blockKey": "prioritizing-strong-field-ringdown-and-no-hair-tests",
+      "text": "I want several independent tones to tell us about the same remnant.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1361-6382/ae59e2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Black hole spectroscopy: from theory to experiment. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0047:prioritizing-strong-field-ringdown-and-no-hair-tests#CWDEEP2",
+      "topicId": "xqa0047",
+      "blockKey": "prioritizing-strong-field-ringdown-and-no-hair-tests",
+      "text": "I want gravity tested while spacetime is settling after an extreme disturbance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1361-6382/ae59e2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Black hole spectroscopy: from theory to experiment. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0012:big-bang#CWDEEP1",
+      "topicId": "xqa0012",
+      "blockKey": "big-bang",
+      "text": "I like tracing diverse cosmic relics back to a common hot past.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0012:cyclic#CWDEEP2",
+      "topicId": "xqa0012",
+      "blockKey": "cyclic",
+      "text": "I want an account of what prepares the conditions for expansion.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0012:steady-state#CWDEEP3",
+      "topicId": "xqa0012",
+      "blockKey": "steady-state",
+      "text": "I find a universe without a privileged epoch conceptually attractive even given the observational objections.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0013:particle-dark-matter#CWDEEP1",
+      "topicId": "xqa0013",
+      "blockKey": "particle-dark-matter",
+      "text": "I want an explanation that can also face a laboratory search.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/chapter/10.1007/978-3-032-28881-3_4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Dark Matter Candidates. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0013:hybrid-models#CWDEEP2",
+      "topicId": "xqa0013",
+      "blockKey": "hybrid-models",
+      "text": "I suspect the missing mass and the regularities in galaxies may need different explanations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/chapter/10.1007/978-3-032-28881-3_4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Dark Matter Candidates. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0013:modified-gravity-mond#CWDEEP3",
+      "topicId": "xqa0013",
+      "blockKey": "modified-gravity-mond",
+      "text": "I want visible matter to explain why the discrepancy follows a recognizable pattern.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/chapter/10.1007/978-3-032-28881-3_4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Dark Matter Candidates. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0014:constant#CWDEEP1",
+      "topicId": "xqa0014",
+      "blockKey": "constant",
+      "text": "I want a demanding baseline before adding freedom to the expansion history.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1475-7516/2024/12/007"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Interpreting DESI's evidence for evolving dark energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0014:slowly-dynamical#CWDEEP2",
+      "topicId": "xqa0014",
+      "blockKey": "slowly-dynamical",
+      "text": "I am interested in changes visible only over enormous spans of time.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1475-7516/2024/12/007"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Interpreting DESI's evidence for evolving dark energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0014:dynamical#CWDEEP3",
+      "topicId": "xqa0014",
+      "blockKey": "dynamical",
+      "text": "I want acceleration connected to physical processes that can evolve.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1475-7516/2024/12/007"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Interpreting DESI's evidence for evolving dark energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0015:anthropic-multiverse#CWDEEP1",
+      "topicId": "xqa0015",
+      "blockKey": "anthropic-multiverse",
+      "text": "I want observer selection included in judging how surprising the value is.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/fine-tuning/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Fine-Tuning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0015:undiscovered-symmetry#CWDEEP2",
+      "topicId": "xqa0015",
+      "blockKey": "undiscovered-symmetry",
+      "text": "I would find a cancellation more convincing if a principle protected it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/fine-tuning/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Fine-Tuning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0015:modified-cosmic-gravity#CWDEEP3",
+      "topicId": "xqa0015",
+      "blockKey": "modified-cosmic-gravity",
+      "text": "I wonder whether gravity responds differently on the largest scales.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1475-7516/2024/12/007"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Interpreting DESI's evidence for evolving dark energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0015:dynamical-screening#CWDEEP4",
+      "topicId": "xqa0015",
+      "blockKey": "dynamical-screening",
+      "text": "I want the small value to be a state the universe can approach.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1475-7516/2024/12/007"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Interpreting DESI's evidence for evolving dark energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0015:qft-vacuum-energy-misframed#CWDEEP5",
+      "topicId": "xqa0015",
+      "blockKey": "qft-vacuum-energy-misframed",
+      "text": "I question whether the quantities being compared have the same physical meaning.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0016:multiverse#CWDEEP1",
+      "topicId": "xqa0016",
+      "blockKey": "multiverse",
+      "text": "I take other regions seriously when they follow from a theory motivated independently.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0016:undecided#CWDEEP2",
+      "topicId": "xqa0016",
+      "blockKey": "undecided",
+      "text": "I cannot tell how much support travels beyond the observable region.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0016:one-universe#CWDEEP3",
+      "topicId": "xqa0016",
+      "blockKey": "one-universe",
+      "text": "I hesitate to multiply histories without a way to distinguish them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0017:past-hypothesis-statistical-fluke#CWDEEP1",
+      "topicId": "xqa0017",
+      "blockKey": "past-hypothesis-statistical-fluke",
+      "text": "I like explaining many everyday asymmetries with one unusual boundary condition.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/time-thermo/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Thermodynamic Asymmetry in Time. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0017:gravitational-dynamical-complexity#CWDEEP2",
+      "topicId": "xqa0017",
+      "blockKey": "gravitational-dynamical-complexity",
+      "text": "I want gravity's tendency to form structure included in entropy accounting.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/time-thermo/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Thermodynamic Asymmetry in Time. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0017:two-headed-cosmos#CWDEEP3",
+      "topicId": "xqa0017",
+      "blockKey": "two-headed-cosmos",
+      "text": "I wonder whether observers on opposite sides would each call their direction forward.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/time-thermo/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Thermodynamic Asymmetry in Time. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0017:fundamental-dynamical-irreversibility#CWDEEP4",
+      "topicId": "xqa0017",
+      "blockKey": "fundamental-dynamical-irreversibility",
+      "text": "I want the distinction between past and future written into the dynamics.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/time-thermo/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Thermodynamic Asymmetry in Time. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0070:fundamental-initial-law#CWDEEP1",
+      "topicId": "xqa0070",
+      "blockKey": "fundamental-initial-law",
+      "text": "I want an explanation of why the early universe was so special.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0070:eternal-inflation-multiverse-measure#CWDEEP2",
+      "topicId": "xqa0070",
+      "blockKey": "eternal-inflation-multiverse-measure",
+      "text": "I want predictions that survive changes in how regions are counted.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0070:dynamical-bounce-or-typicality#CWDEEP3",
+      "topicId": "xqa0070",
+      "blockKey": "dynamical-bounce-or-typicality",
+      "text": "I like a preceding phase that prepares the next one.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0070:brute-empirical-boundary-condition#CWDEEP4",
+      "topicId": "xqa0070",
+      "blockKey": "brute-empirical-boundary-condition",
+      "text": "I am comfortable treating the earliest accessible state as measured input.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0018:block-universe-eternalism#CWDEEP1",
+      "topicId": "xqa0018",
+      "blockKey": "block-universe-eternalism",
+      "text": "I want distant events described without choosing a universal now.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/time-thermo/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Thermodynamic Asymmetry in Time. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0018:growing-block#CWDEEP2",
+      "topicId": "xqa0018",
+      "blockKey": "growing-block",
+      "text": "I like preserving a settled past while leaving the future open.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/time-thermo/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Thermodynamic Asymmetry in Time. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0018:emergent-thermodynamic-time#CWDEEP3",
+      "topicId": "xqa0018",
+      "blockKey": "emergent-thermodynamic-time",
+      "text": "I want the experience of passage connected to the formation of memories.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/time-thermo/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Thermodynamic Asymmetry in Time. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0018:presentism-dynamic-time#CWDEEP4",
+      "topicId": "xqa0018",
+      "blockKey": "presentism-dynamic-time",
+      "text": "I take the apparent reality of change as evidence worth explaining directly.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/time-thermo/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Thermodynamic Asymmetry in Time. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0048:inflation-is-established-pillar#CWDEEP1",
+      "topicId": "xqa0048",
+      "blockKey": "inflation-is-established-pillar",
+      "text": "I value a common account of large-scale smoothness and small fluctuations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0048:inflation-promising-yet-unfinished#CWDEEP2",
+      "topicId": "xqa0048",
+      "blockKey": "inflation-promising-yet-unfinished",
+      "text": "I want competing inflationary histories to make distinct predictions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0048:bouncing-cyclic-alternatives-preferable#CWDEEP3",
+      "topicId": "xqa0048",
+      "blockKey": "bouncing-cyclic-alternatives-preferable",
+      "text": "I am interested in whether contraction can explain features usually assigned to rapid expansion.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/cosmology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Cosmology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0049:unresolved-astrophysical-systematics#CWXQA2",
+      "topicId": "xqa0049",
+      "blockKey": "unresolved-astrophysical-systematics",
+      "text": "I want an expansion-rate measurement with a genuinely different source of distance information before concluding that the remaining disagreement requires new physics.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ligo.caltech.edu/MIT/news/ligo20260526"
+      ],
+      "note": "LIGO documents an independent Hubble constant measurement using gravitational-wave sources. The choice to withhold model revision pending improved cross-checks is inferred."
+    },
+    {
+      "id": "R:xqa0049:unresolved-astrophysical-systematics#CWDEEP1",
+      "topicId": "xqa0049",
+      "blockKey": "unresolved-astrophysical-systematics",
+      "text": "I worry several distance estimates inherit the same calibration history.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1674-4527/ae842f"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Hubble Tension: A Decade Review. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0049:new-early-universe-physics#CWDEEP2",
+      "topicId": "xqa0049",
+      "blockKey": "new-early-universe-physics",
+      "text": "I want to examine the cosmic ruler used to infer today's expansion.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1674-4527/ae842f"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Hubble Tension: A Decade Review. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0049:late-time-dark-energy-or-modified-gravity#CWDEEP3",
+      "topicId": "xqa0049",
+      "blockKey": "late-time-dark-energy-or-modified-gravity",
+      "text": "I am curious whether expansion changed during the era our surveys sample directly.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1475-7516/2024/12/007"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Interpreting DESI's evidence for evolving dark energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0050:wimps-and-thermal-dark-sectors#CWDEEP1",
+      "topicId": "xqa0050",
+      "blockKey": "wimps-and-thermal-dark-sectors",
+      "text": "I like connecting the present abundance to the thermal history of the cosmos.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/chapter/10.1007/978-3-032-28881-3_4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Dark Matter Candidates. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0050:ultralight-wave-fuzzy-axions#CWDEEP2",
+      "topicId": "xqa0050",
+      "blockKey": "ultralight-wave-fuzzy-axions",
+      "text": "I am drawn to quantum behavior expressed on galactic scales.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/chapter/10.1007/978-3-032-28881-3_4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Dark Matter Candidates. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0050:primordial-black-holes-pbhs#CWDEEP3",
+      "topicId": "xqa0050",
+      "blockKey": "primordial-black-holes-pbhs",
+      "text": "I want to test whether familiar gravity can supply an unfamiliar population.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/chapter/10.1007/978-3-032-28881-3_4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Dark Matter Candidates. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0050:self-interacting-complex-dark-sectors#CWDEEP4",
+      "topicId": "xqa0050",
+      "blockKey": "self-interacting-complex-dark-sectors",
+      "text": "I want an explanation for the diversity of galaxy centers.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/chapter/10.1007/978-3-032-28881-3_4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Dark Matter Candidates. Context only. No claim of prevalence or direct testimony."
+    }
+  ],
+  "reviewedTopicCount": 39,
+  "remainingTopicIds": [
+    "xqa0019",
+    "xqa0020",
+    "xqa0021",
+    "xqa0051",
+    "xqa0052",
+    "xqa0053",
+    "xqa0054",
+    "xqa0055",
+    "xqa0022",
+    "xqa0023",
+    "xqa0024",
+    "xqa0025",
+    "xqa0026",
+    "xqa0056",
+    "xqa0068",
+    "xqa0057",
+    "xqa0069",
+    "xqa0058",
+    "xqa0059",
+    "xqa0060",
+    "xqa0061",
+    "xqa0062",
+    "xqa0027",
+    "xqa0028",
+    "xqa0029",
+    "xqa0030",
+    "xqa0063",
+    "xqa0064",
+    "xqa0065",
+    "xqa0066",
+    "xqa0067"
+  ]
+}
