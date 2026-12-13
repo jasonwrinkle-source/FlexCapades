@@ -1,0 +1,1996 @@
+{
+  "skin": "expericapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "643c2136c96d7608495be7df1d7dec71b7635f9e604f2f3c4843e1a3cb2a34fa",
+    "topics": 73
+  },
+  "coverage": [
+    {
+      "id": "xex0001",
+      "topic": "Discovery strategy",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "theory-driven-testing": 2,
+        "test-then-explore": 2,
+        "discovery-driven-exploration": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 3
+    },
+    {
+      "id": "xex0002",
+      "topic": "Measurement",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "precision": 2,
+        "balanced-programme": 2,
+        "exploration": 3
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 3
+    },
+    {
+      "id": "xex0003",
+      "topic": "Scale",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "big-science": 2,
+        "medium-scale": 2,
+        "tabletop-precision": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 3
+    },
+    {
+      "id": "xex0004",
+      "topic": "The Four Frontiers of Empirical Physics",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "the-energy-frontier": 2,
+        "the-intensity-precision-frontier": 2,
+        "the-intensity-frontier": 2,
+        "the-cosmic-astrophysical-frontier": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 4
+    },
+    {
+      "id": "xex0005",
+      "topic": "Reproducibility",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "crisis": 2,
+        "moderate-concern": 2,
+        "confidence": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 4
+    },
+    {
+      "id": "xex0032",
+      "topic": "Big Science funding",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "generously": 2,
+        "sparingly": 2,
+        "differently": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 3
+    },
+    {
+      "id": "xex0033",
+      "topic": "Image Tradition vs. Logic Tradition",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "golden-event-direct-image": 2,
+        "hybrid-event-display-and-cuts": 2,
+        "high-rate-statistical-logic": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 3
+    },
+    {
+      "id": "xex0034",
+      "topic": "How Experiments End (Closure Criterion)",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "independent-method-consilience": 2,
+        "exhaustive-systematic-closure": 2,
+        "pragmatic-community-consensus": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 3
+    },
+    {
+      "id": "xex0035",
+      "topic": "Uncharted Discovery vs. Independent Replication",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "chasing-uncharted-anomalies": 2,
+        "rigorous-independent-verification": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 2
+    },
+    {
+      "id": "xex0036",
+      "topic": "Absolute Metrology vs. Differential / Lock-In Measurement",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "absolute-si-traceable-calibration": 2,
+        "dual-cross-checked-strategy": 2,
+        "differential-null-and-lock-in-mastery": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 3
+    },
+    {
+      "id": "xex0037",
+      "topic": "Quantum-Enhanced Sensing Beyond the Standard Quantum Limit",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "commitment-to-squeezed-and-entangled-metrology": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 2
+    },
+    {
+      "id": "xex0038",
+      "topic": "Metrological Traceability & Fundamental Constants",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "pragmatic-lab-calibrations": 2,
+        "periodic-audit-standards": 2,
+        "fundamental-constant-redefinition-ideal": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 3
+    },
+    {
+      "id": "xex0055",
+      "topic": "Ground-Based Flagships vs. Space-Based Observatories",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "adaptive-ground-based-giants": 2,
+        "coordinated-ground-space-synergy": 2,
+        "space-based-cryo-and-zero-atmosphere-purity": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 3
+    },
+    {
+      "id": "xex0056",
+      "topic": "Multi-Messenger Cosmic Probe Allegiance",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "electromagnetic-photons-radio-to-gamma": 2,
+        "gravitational-wave-interferometry": 2,
+        "high-energy-neutrino-telescopes": 2,
+        "ultra-high-energy-cosmic-rays": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 4
+    },
+    {
+      "id": "xex0057",
+      "topic": "Deep Pointed Stares vs. Wide-Field Synoptic Surveys",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "deep-targeted-object-physics": 2,
+        "survey-trigger-deep-follow-up": 2,
+        "all-sky-time-domain-surveys-first": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 3
+    },
+    {
+      "id": "xex0058",
+      "topic": "Suborbital Balloons & Sounding Rockets vs. Flagship Satellites",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "fast-high-risk-suborbital-campaigns": 2,
+        "balloon-pathfinders-to-space-flagships": 2,
+        "class-a-full-sky-space-missions": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 3
+    },
+    {
+      "id": "xex0059",
+      "topic": "Dark Matter Search Complementarity Strategy",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "underground-direct-recoil-xe-cryo": 2,
+        "axion-haloscopes-and-wave-detectors": 3,
+        "indirect-astrophysical-annihilation": 2,
+        "collider-missing-energy-production": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 4
+    },
+    {
+      "id": "xex0060",
+      "topic": "Real-Time Low-Latency Alerts vs. Offline Reprocessed Catalogs",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "seconds-scale-public-transient-alerts": 2,
+        "tiered-alert-audited-catalog": 2,
+        "carefully-calibrated-offline-releases": 2
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 4
+    },
+    {
+      "id": "xex0067",
+      "topic": "Next Flagship Collider: Precision Lepton vs. Discovery Hadron vs. Muon",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "clean-e-e-higgs-factory": 2,
+        "100-tev-hadron-discovery-machine": 2,
+        "compact-high-energy-muon-collider": 2,
+        "no-new-flagship-invest-in-small-science": 1
+      },
+      "category": "Mission & Discovery Strategy",
+      "candidates": 4
+    },
+    {
+      "id": "xex0006",
+      "topic": "Instruments",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "bespoke-artisan-engineering": 2,
+        "customised-commercial-kit": 3,
+        "turnkey-commercial-integration": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0007",
+      "topic": "Probing",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "active-interrogation-drive": 2,
+        "drive-gently": 2,
+        "passive-quiet-sensing": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0008",
+      "topic": "The Four Detection Modalities",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "photonics-optical-interferometry": 2,
+        "superconducting-cryogenic-sensors": 2,
+        "ionization-particle-tracking": 2,
+        "quantum-resonances-scattering": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 4
+    },
+    {
+      "id": "xex0009",
+      "topic": "Detector design",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "general": 2,
+        "hybrid": 2,
+        "specialized": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0010",
+      "topic": "Signal-to-background",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "sensitivity": 2,
+        "background": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 2
+    },
+    {
+      "id": "xex0011",
+      "topic": "Calibration",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "in-situ": 2,
+        "test-beam": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 2
+    },
+    {
+      "id": "xex0012",
+      "topic": "Detector future",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "upgrade": 2,
+        "phased-upgrade": 2,
+        "new-build": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0039",
+      "topic": "Analog Front-End Craft vs. Digitize-Early FPGA Processing",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "ultra-low-noise-analog-purity": 2,
+        "balanced-analog-and-dsp": 2,
+        "digitize-immediately-in-fpga": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0040",
+      "topic": "Detector Design Priority Compass",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "ultimate-sensitivity-and-low-noise": 2,
+        "environmental-and-radiation-hardness": 2,
+        "timing-and-spatial-resolution": 2,
+        "scalable-cost-effectiveness": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 4
+    },
+    {
+      "id": "xex0041",
+      "topic": "Hardware Builders vs. Data Analysts Prestige",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "instrument-builders-are-the-soul": 2,
+        "co-equal-partnership": 2,
+        "physics-analysis-leads-the-field": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0042",
+      "topic": "Local In-House Labs vs. National User Facilities",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "always-on-local-laboratory": 2,
+        "hybrid-lab-plus-beamtime": 2,
+        "shared-flagship-user-facilities": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0051",
+      "topic": "Commissioning Risk & Schedule Philosophy",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "ship-early-and-iterate-live": 2,
+        "staged-commissioning-gates": 3,
+        "exhaustive-pre-run-qualification": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0061",
+      "topic": "Tabletop Quantum Simulator Platform Preference",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "ultracold-atoms-in-optical-lattices": 2,
+        "trapped-ion-spin-chains": 2,
+        "programmable-rydberg-optical-tweezers": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0062",
+      "topic": "Continuous-Wave Precision Spectroscopy vs. Ultrafast Attosecond Pulses",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "ultra-narrow-cw-frequency-combs": 2,
+        "dual-frequency-time-comb-mastery": 2,
+        "femtosecond-and-attosecond-pump-probe": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0063",
+      "topic": "Cavity QED & Collective Strong Coupling vs. Free-Space Isolation",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "clean-free-space-atom-photon-beams": 2,
+        "controlled-cavity-enhancement": 2,
+        "deep-strong-coupling-and-cavity-engineering": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0064",
+      "topic": "Single-Shot Quantum Trajectory Readout vs. High-Flux Ensemble Averaging",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "high-snr-macroscopic-ensembles": 2,
+        "cross-checked-single-and-ensemble": 2,
+        "single-quantum-projective-and-trajectory-control": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0065",
+      "topic": "Laser-Plasma Wakefield vs. Conventional RF Acceleration",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "proven-superconducting-rf-cavities": 2,
+        "hybrid-plasma-booster-staging": 2,
+        "tabletop-laser-plasma-wakefield-revolution": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0066",
+      "topic": "Cold-Atom Matter-Wave Interferometry vs. Optical Interferometry",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "laser-optical-interferometry": 2,
+        "atom-matter-wave-interferometry": 3
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 2
+    },
+    {
+      "id": "xex0068",
+      "topic": "Real-Space Scanning Probes vs. Reciprocal-Space Scattering",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "atomic-real-space-stm-stem": 2,
+        "complementary-real-k-space-fusion": 2,
+        "bulk-reciprocal-space-arpes-neutron-x-ray": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    },
+    {
+      "id": "xex0070",
+      "topic": "Synchrotron X-Rays vs. Neutron Scattering vs. Cryo-EM",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "high-brilliance-synchrotron-xfel-x-rays": 2,
+        "magnetic-and-light-atom-neutron-beams": 2,
+        "direct-real-space-cryo-em-and-4d-stem": 2
+      },
+      "category": "Detectors & Instruments",
+      "candidates": 3
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xex0001:theory-driven-testing#CWDEEP1",
+      "topicId": "xex0001",
+      "blockKey": "theory-driven-testing",
+      "text": "I like a prediction precise enough to embarrass its author.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0001:test-then-explore#CWDEEP2",
+      "topicId": "xex0001",
+      "blockKey": "test-then-explore",
+      "text": "I want a protected test and room to pursue surprises afterward.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/2571-712X/7/3/37"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Note on Blind Techniques for New Physics Searches in Particle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0001:discovery-driven-exploration#CWDEEP3",
+      "topicId": "xex0001",
+      "blockKey": "discovery-driven-exploration",
+      "text": "I worry a favored theory decides in advance what we bother recording.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0002:precision#CWDEEP1",
+      "topicId": "xex0002",
+      "blockKey": "precision",
+      "text": "I want rival accounts separated by their smallest disagreement.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://home.cern/alpha-measures-tiny-energy-gap-in-antimatter-with-improved-precision/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ALPHA measures tiny energy gap in antimatter with improved precision – Home | CERN. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0002:balanced-programme#CWDEEP2",
+      "topicId": "xex0002",
+      "blockKey": "balanced-programme",
+      "text": "I want a reliable benchmark beside every speculative search.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0002:exploration#CWDEEP3",
+      "topicId": "xex0002",
+      "blockKey": "exploration",
+      "text": "I like being first to describe what a new window reveals.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/astrophysics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Astrophysics - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0003:big-science#CWDEEP1",
+      "topicId": "xex0003",
+      "blockKey": "big-science",
+      "text": "I want to help build something my successors can still use.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0003:medium-scale#CWDEEP2",
+      "topicId": "xex0003",
+      "blockKey": "medium-scale",
+      "text": "I want shared expertise while knowing everyone responsible for the result.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0003:tabletop-precision#CWDEEP3",
+      "topicId": "xex0003",
+      "blockKey": "tabletop-precision",
+      "text": "I want a student to see a whole experiment through before graduating.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0004:the-energy-frontier#CWDEEP1",
+      "topicId": "xex0004",
+      "blockKey": "the-energy-frontier",
+      "text": "I want direct access to phenomena previously inferred at a distance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0004:the-intensity-precision-frontier#CWDEEP2",
+      "topicId": "xex0004",
+      "blockKey": "the-intensity-precision-frontier",
+      "text": "I love seeing tiny frequency differences challenge a grand theory.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://home.cern/alpha-measures-tiny-energy-gap-in-antimatter-with-improved-precision/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ALPHA measures tiny energy gap in antimatter with improved precision – Home | CERN. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0004:the-intensity-frontier#CWDEEP3",
+      "topicId": "xex0004",
+      "blockKey": "the-intensity-frontier",
+      "text": "I want enough examples of a rare process to compare its variations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0004:the-cosmic-astrophysical-frontier#CWDEEP4",
+      "topicId": "xex0004",
+      "blockKey": "the-cosmic-astrophysical-frontier",
+      "text": "I value conditions nobody could afford to recreate on Earth.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/astrophysics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Astrophysics - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0005:moderate-concern#CWEX1",
+      "topicId": "xex0005",
+      "blockKey": "moderate-concern",
+      "text": "I worry less about a field’s shortage of positive findings than about how many well-designed studies never become visible. Reviewing the design before results are known would make me more willing to trust the body of evidence.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/services/open-research-initiatives/registered-reports"
+      ],
+      "note": "Registered Reports can condition publication on an acceptable design and execution instead of a positive result. The inference concerns publication bias and confidence in a literature, without claiming that this journal practice fixes all replication failures."
+    },
+    {
+      "id": "R:xex0005:crisis#CWDEEP1",
+      "topicId": "xex0005",
+      "blockKey": "crisis",
+      "text": "I worry junior researchers quietly abandon failed replications.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0005:moderate-concern#CWDEEP2",
+      "topicId": "xex0005",
+      "blockKey": "moderate-concern",
+      "text": "I want to distinguish local weaknesses from a fieldwide problem.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0005:confidence#CWDEEP3",
+      "topicId": "xex0005",
+      "blockKey": "confidence",
+      "text": "I find public corrections evidence that scrutiny still works.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0032:generously#CWDEEP1",
+      "topicId": "xex0032",
+      "blockKey": "generously",
+      "text": "I want long construction timelines protected from annual fashions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0032:sparingly#CWDEEP2",
+      "topicId": "xex0032",
+      "blockKey": "sparingly",
+      "text": "I worry one overrun could erase a generation of smaller projects.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0032:differently#CWDEEP3",
+      "topicId": "xex0032",
+      "blockKey": "differently",
+      "text": "I want operating funds and user access budgeted alongside construction.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0033:golden-event-direct-image#CWDEEP1",
+      "topicId": "xex0033",
+      "blockKey": "golden-event-direct-image",
+      "text": "I want a single event students can inspect for themselves.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0033:hybrid-event-display-and-cuts#CWDEEP2",
+      "topicId": "xex0033",
+      "blockKey": "hybrid-event-display-and-cuts",
+      "text": "I use striking displays to challenge what summary statistics hide.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0033:high-rate-statistical-logic#CWDEEP3",
+      "topicId": "xex0033",
+      "blockKey": "high-rate-statistical-logic",
+      "text": "I distrust the persuasive power of a handpicked image.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0034:independent-method-consilience#CWDEEP1",
+      "topicId": "xex0034",
+      "blockKey": "independent-method-consilience",
+      "text": "I am convinced when groups with different blind spots converge.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0034:exhaustive-systematic-closure#CWDEEP2",
+      "topicId": "xex0034",
+      "blockKey": "exhaustive-systematic-closure",
+      "text": "I want each credible alternative assigned a quantitative limit.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0034:pragmatic-community-consensus#CWDEEP3",
+      "topicId": "xex0034",
+      "blockKey": "pragmatic-community-consensus",
+      "text": "I stop when further refinement cannot change the disputed conclusion.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0035:chasing-uncharted-anomalies#CWDEEP1",
+      "topicId": "xex0035",
+      "blockKey": "chasing-uncharted-anomalies",
+      "text": "I want to seize a short observing opportunity before it disappears.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0035:rigorous-independent-verification#CWDEEP2",
+      "topicId": "xex0035",
+      "blockKey": "rigorous-independent-verification",
+      "text": "I worry follow-up programs will inherit an untested premise.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0036:absolute-si-traceable-calibration#CWDEEP1",
+      "topicId": "xex0036",
+      "blockKey": "absolute-si-traceable-calibration",
+      "text": "I need a measurement comparable with one made decades from now.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/calibrations/traceability"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NIST Policy on Metrological Traceability | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0036:dual-cross-checked-strategy#CWDEEP2",
+      "topicId": "xex0036",
+      "blockKey": "dual-cross-checked-strategy",
+      "text": "I want a local comparison anchored periodically to an external reference.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/calibrations/traceability"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NIST Policy on Metrological Traceability | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0036:differential-null-and-lock-in-mastery#CWDEEP3",
+      "topicId": "xex0036",
+      "blockKey": "differential-null-and-lock-in-mastery",
+      "text": "I care about a tiny change against a drifting baseline.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0037:commitment-to-squeezed-and-entangled-metrology#CWDEEP1",
+      "topicId": "xex0037",
+      "blockKey": "commitment-to-squeezed-and-entangled-metrology",
+      "text": "I want more reach from an observatory whose physical footprint is fixed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39298573/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Squeezing the quantum noise of a gravitational-wave detector below the standard quantum limit.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0037:commitment-to-squeezed-and-entangled-metrology#CWDEEP2",
+      "topicId": "xex0037",
+      "blockKey": "commitment-to-squeezed-and-entangled-metrology",
+      "text": "I am curious where a quantum advantage survives ordinary laboratory imperfections.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0038:pragmatic-lab-calibrations#CWDEEP1",
+      "topicId": "xex0038",
+      "blockKey": "pragmatic-lab-calibrations",
+      "text": "I need precision that matches the decision a local lab actually faces.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/calibrations/traceability"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NIST Policy on Metrological Traceability | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0038:periodic-audit-standards#CWDEEP2",
+      "topicId": "xex0038",
+      "blockKey": "periodic-audit-standards",
+      "text": "I want gradual calibration drift caught before it crosses projects.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/calibrations/traceability"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NIST Policy on Metrological Traceability | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0038:fundamental-constant-redefinition-ideal#CWDEEP3",
+      "topicId": "xex0038",
+      "blockKey": "fundamental-constant-redefinition-ideal",
+      "text": "I want independent laboratories able to reconstruct the reference.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/calibrations/traceability"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NIST Policy on Metrological Traceability | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0055:adaptive-ground-based-giants#CWDEEP1",
+      "topicId": "xex0055",
+      "blockKey": "adaptive-ground-based-giants",
+      "text": "I want to upgrade instruments as better technology arrives.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/astrophysics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Astrophysics - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0055:coordinated-ground-space-synergy#CWDEEP2",
+      "topicId": "xex0055",
+      "blockKey": "coordinated-ground-space-synergy",
+      "text": "I want a wide survey to guide scarce space observations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.multimessenger-astronomy.com/multi-messenger-searches"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Multi-messenger searches — Astroparticle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0055:space-based-cryo-and-zero-atmosphere-purity#CWDEEP3",
+      "topicId": "xex0055",
+      "blockKey": "space-based-cryo-and-zero-atmosphere-purity",
+      "text": "I care about wavelengths the atmosphere keeps from us.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/astrophysics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Astrophysics - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0056:electromagnetic-photons-radio-to-gamma#CWDEEP1",
+      "topicId": "xex0056",
+      "blockKey": "electromagnetic-photons-radio-to-gamma",
+      "text": "I like reading composition from a spectrum.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/astrophysics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Astrophysics - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0056:gravitational-wave-interferometry#CWDEEP2",
+      "topicId": "xex0056",
+      "blockKey": "gravitational-wave-interferometry",
+      "text": "I want to hear about mergers with little visible light.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.multimessenger-astronomy.com/multi-messenger-searches"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Multi-messenger searches — Astroparticle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0056:high-energy-neutrino-telescopes#CWDEEP3",
+      "topicId": "xex0056",
+      "blockKey": "high-energy-neutrino-telescopes",
+      "text": "I am curious about activity hidden inside opaque environments.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.multimessenger-astronomy.com/multi-messenger-searches"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Multi-messenger searches — Astroparticle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0056:ultra-high-energy-cosmic-rays#CWDEEP4",
+      "topicId": "xex0056",
+      "blockKey": "ultra-high-energy-cosmic-rays",
+      "text": "I want to know what nature can accelerate to extraordinary energies.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.multimessenger-astronomy.com/multi-messenger-searches"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Multi-messenger searches — Astroparticle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0057:deep-targeted-object-physics#CWDEEP1",
+      "topicId": "xex0057",
+      "blockKey": "deep-targeted-object-physics",
+      "text": "I want enough detail to understand one exceptional object.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/astrophysics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Astrophysics - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0057:survey-trigger-deep-follow-up#CWDEEP2",
+      "topicId": "xex0057",
+      "blockKey": "survey-trigger-deep-follow-up",
+      "text": "I want rare alerts to determine where we linger.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.multimessenger-astronomy.com/multi-messenger-searches"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Multi-messenger searches — Astroparticle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0057:all-sky-time-domain-surveys-first#CWDEEP3",
+      "topicId": "xex0057",
+      "blockKey": "all-sky-time-domain-surveys-first",
+      "text": "I want a record of the sky before anyone knew where to look.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/astrophysics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Astrophysics - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0058:fast-high-risk-suborbital-campaigns#CWDEEP1",
+      "topicId": "xex0058",
+      "blockKey": "fast-high-risk-suborbital-campaigns",
+      "text": "I want students to fly hardware they helped design.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nasa.gov/blogs/scientific-balloons/2026/10/06/nasa-balloon-campaign-concludes-with-final-science-flight/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Balloon Campaign Concludes with Final Science Flight - NASA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0058:balloon-pathfinders-to-space-flagships#CWDEEP2",
+      "topicId": "xex0058",
+      "blockKey": "balloon-pathfinders-to-space-flagships",
+      "text": "I want flight experience before committing to a much larger mission.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nasa.gov/blogs/scientific-balloons/2026/10/06/nasa-balloon-campaign-concludes-with-final-science-flight/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Balloon Campaign Concludes with Final Science Flight - NASA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0058:class-a-full-sky-space-missions#CWDEEP3",
+      "topicId": "xex0058",
+      "blockKey": "class-a-full-sky-space-missions",
+      "text": "I value uniform observations spanning many years.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/astrophysics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Astrophysics - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0059:underground-direct-recoil-xe-cryo#CWDEEP1",
+      "topicId": "xex0059",
+      "blockKey": "underground-direct-recoil-xe-cryo",
+      "text": "I want evidence that the proposed matter passes through our neighborhood.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf#page=10"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 10\n\n27. Dark Matter\n\nthe detector without interact. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0059:axion-haloscopes-and-wave-detectors#CWDEEP2",
+      "topicId": "xex0059",
+      "blockKey": "axion-haloscopes-and-wave-detectors",
+      "text": "I want alternatives to the dominant particle picture to get observing time.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf#page=10"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 10\n\n27. Dark Matter\n\nthe detector without interact. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0059:indirect-astrophysical-annihilation#CWDEEP3",
+      "topicId": "xex0059",
+      "blockKey": "indirect-astrophysical-annihilation",
+      "text": "I care whether a candidate explains patterns across different galaxies.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf#page=10"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 10\n\n27. Dark Matter\n\nthe detector without interact. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0059:collider-missing-energy-production#CWDEEP4",
+      "topicId": "xex0059",
+      "blockKey": "collider-missing-energy-production",
+      "text": "I want a controlled setting with a known initial state.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf#page=10"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 10\n\n27. Dark Matter\n\nthe detector without interact. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0060:seconds-scale-public-transient-alerts#CWEX2",
+      "topicId": "xex0060",
+      "blockKey": "seconds-scale-public-transient-alerts",
+      "text": "I can work with fast preliminary notices if retractions arrive through the same system, so my team can stop committing telescope time when an event turns out to be spurious.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://rtd.igwn.org/_/downloads/userguide/en/latest/pdf/#page=28"
+      ],
+      "note": "The IGWN guide documents machine-readable notices and follow-up coordination. Candidate vetting documentation describes confirmation or retraction decisions. The first-person willingness to use preliminary notices under this condition is inferred."
+    },
+    {
+      "id": "R:xex0060:seconds-scale-public-transient-alerts#CWDEEP1",
+      "topicId": "xex0060",
+      "blockKey": "seconds-scale-public-transient-alerts",
+      "text": "I would accept false alarms to catch the earliest light.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.multimessenger-astronomy.com/multi-messenger-searches"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Multi-messenger searches — Astroparticle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0060:tiered-alert-audited-catalog#CWDEEP2",
+      "topicId": "xex0060",
+      "blockKey": "tiered-alert-audited-catalog",
+      "text": "I want observers to choose the level of uncertainty their schedules tolerate.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://gwic.ligo.org/assets/docs/theses/rollins_thesis.pdf#page=57"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Multimessenger Astronomy with Low-Latency. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0060:carefully-calibrated-offline-releases#CWDEEP3",
+      "topicId": "xex0060",
+      "blockKey": "carefully-calibrated-offline-releases",
+      "text": "I need reliable event counts for population studies.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.multimessenger-astronomy.com/multi-messenger-searches"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Multi-messenger searches — Astroparticle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0067:clean-e-e-higgs-factory#CWDEEP1",
+      "topicId": "xex0067",
+      "blockKey": "clean-e-e-higgs-factory",
+      "text": "I want a clean reference for interpreting future Higgs anomalies.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0067:100-tev-hadron-discovery-machine#CWDEEP2",
+      "topicId": "xex0067",
+      "blockKey": "100-tev-hadron-discovery-machine",
+      "text": "I want a broad search even if our favorite mass estimates are wrong.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0067:compact-high-energy-muon-collider#CWDEEP3",
+      "topicId": "xex0067",
+      "blockKey": "compact-high-energy-muon-collider",
+      "text": "I am drawn to a smaller footprint for a high-energy facility.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0067:no-new-flagship-invest-in-small-science#CWDEEP4",
+      "topicId": "xex0067",
+      "blockKey": "no-new-flagship-invest-in-small-science",
+      "text": "I want several independent bets to survive a disappointing result.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0006:bespoke-artisan-engineering#CWDEEP1",
+      "topicId": "xex0006",
+      "blockKey": "bespoke-artisan-engineering",
+      "text": "I like owning the design when a manufacturer stops supporting it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0006:customised-commercial-kit#CWDEEP2",
+      "topicId": "xex0006",
+      "blockKey": "customised-commercial-kit",
+      "text": "I want custom effort concentrated on the one unusual requirement.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0006:turnkey-commercial-integration#CWDEEP3",
+      "topicId": "xex0006",
+      "blockKey": "turnkey-commercial-integration",
+      "text": "I want incoming students collecting useful data during their first term.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0007:active-interrogation-drive#CWDEEP1",
+      "topicId": "xex0007",
+      "blockKey": "active-interrogation-drive",
+      "text": "I want to distinguish a response from a coincidence.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0007:drive-gently#CWDEEP2",
+      "topicId": "xex0007",
+      "blockKey": "drive-gently",
+      "text": "I want to see when the probe starts changing the phenomenon.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0007:passive-quiet-sensing#CWDEEP3",
+      "topicId": "xex0007",
+      "blockKey": "passive-quiet-sensing",
+      "text": "I care how a system behaves without an invitation from us.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.multimessenger-astronomy.com/multi-messenger-searches"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Multi-messenger searches — Astroparticle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0008:photonics-optical-interferometry#CWDEEP1",
+      "topicId": "xex0008",
+      "blockKey": "photonics-optical-interferometry",
+      "text": "I enjoy following information carried by individual photons.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=936568#page=37"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Single-Photon Sources and Detectors Dictionary. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0008:superconducting-cryogenic-sensors#CWDEEP2",
+      "topicId": "xex0008",
+      "blockKey": "superconducting-cryogenic-sensors",
+      "text": "I am drawn to collective states that register minute disturbances.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0008:ionization-particle-tracking#CWDEEP3",
+      "topicId": "xex0008",
+      "blockKey": "ionization-particle-tracking",
+      "text": "I like reconstructing the path of something too brief to watch.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0008:quantum-resonances-scattering#CWDEEP4",
+      "topicId": "xex0008",
+      "blockKey": "quantum-resonances-scattering",
+      "text": "I find a shift in resonance an elegant measure of an unseen influence.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0009:general#CWDEEP1",
+      "topicId": "xex0009",
+      "blockKey": "general",
+      "text": "I want room for questions proposed after construction.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0009:hybrid#CWDEEP2",
+      "topicId": "xex0009",
+      "blockKey": "hybrid",
+      "text": "I want a common platform with replaceable specialist parts.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0009:specialized#CWDEEP3",
+      "topicId": "xex0009",
+      "blockKey": "specialized",
+      "text": "I like optimizing around one sharply defined observable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0010:sensitivity#CWDEEP1",
+      "topicId": "xex0010",
+      "blockKey": "sensitivity",
+      "text": "I worry we miss an entire population below the present threshold.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=936568#page=37"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Single-Photon Sources and Detectors Dictionary. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0010:background#CWDEEP2",
+      "topicId": "xex0010",
+      "blockKey": "background",
+      "text": "I want a candidate event to stand out with fewer assumptions about contamination.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://scoap3-prod-backend.s3.cern.ch/media/files/76670/10.1140/epjc/s10052-023-11347-8_a.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Data driven background estimation in HEP using generative adversarial networks. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0011:in-situ#CWDEEP1",
+      "topicId": "xex0011",
+      "blockKey": "in-situ",
+      "text": "I want calibration to include the surroundings of the final installation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/calibrations/traceability"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NIST Policy on Metrological Traceability | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0011:test-beam#CWDEEP2",
+      "topicId": "xex0011",
+      "blockKey": "test-beam",
+      "text": "I want performance recorded under conditions other teams can reproduce.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0012:upgrade#CWDEEP1",
+      "topicId": "xex0012",
+      "blockKey": "upgrade",
+      "text": "I want to preserve expertise embedded in the current installation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0012:phased-upgrade#CWDEEP2",
+      "topicId": "xex0012",
+      "blockKey": "phased-upgrade",
+      "text": "I want a period when old and new readings overlap.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0012:new-build#CWDEEP3",
+      "topicId": "xex0012",
+      "blockKey": "new-build",
+      "text": "I worry inherited geometry will limit every future question.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0039:ultra-low-noise-analog-purity#CWDEEP1",
+      "topicId": "xex0039",
+      "blockKey": "ultra-low-noise-analog-purity",
+      "text": "I want faint information preserved before software ever sees it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0039:balanced-analog-and-dsp#CWDEEP2",
+      "topicId": "xex0039",
+      "blockKey": "balanced-analog-and-dsp",
+      "text": "I want clear responsibility at the boundary between electronics and code.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0039:digitize-immediately-in-fpga#CWDEEP3",
+      "topicId": "xex0039",
+      "blockKey": "digitize-immediately-in-fpga",
+      "text": "I want future changes possible without reopening the apparatus.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0040:ultimate-sensitivity-and-low-noise#CWDEEP1",
+      "topicId": "xex0040",
+      "blockKey": "ultimate-sensitivity-and-low-noise",
+      "text": "I care most about the weakest effect still distinguishable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0040:environmental-and-radiation-hardness#CWDEEP2",
+      "topicId": "xex0040",
+      "blockKey": "environmental-and-radiation-hardness",
+      "text": "I want performance that survives years of environmental variation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0040:timing-and-spatial-resolution#CWDEEP3",
+      "topicId": "xex0040",
+      "blockKey": "timing-and-spatial-resolution",
+      "text": "I want to distinguish nearby events that would otherwise merge.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0040:scalable-cost-effectiveness#CWDEEP4",
+      "topicId": "xex0040",
+      "blockKey": "scalable-cost-effectiveness",
+      "text": "I want the design affordable enough to cover the full area.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0041:instrument-builders-are-the-soul#CWDEEP1",
+      "topicId": "xex0041",
+      "blockKey": "instrument-builders-are-the-soul",
+      "text": "I worry invisible maintenance work disappears from promotion cases.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://credit.niso.org/contributor-roles/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Contributor Roles – CRediT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0041:co-equal-partnership#CWDEEP2",
+      "topicId": "xex0041",
+      "blockKey": "co-equal-partnership",
+      "text": "I want hardware and analysis leads jointly credited for interpreting uncertainties.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://credit.niso.org/contributor-roles/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Contributor Roles – CRediT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0041:physics-analysis-leads-the-field#CWDEEP3",
+      "topicId": "xex0041",
+      "blockKey": "physics-analysis-leads-the-field",
+      "text": "I value the judgment required to turn an ambiguous trace into a defensible claim.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0042:always-on-local-laboratory#CWDEEP1",
+      "topicId": "xex0042",
+      "blockKey": "always-on-local-laboratory",
+      "text": "I need access when an unexpected question arises.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0042:hybrid-lab-plus-beamtime#CWDEEP2",
+      "topicId": "xex0042",
+      "blockKey": "hybrid-lab-plus-beamtime",
+      "text": "I want routine work finished before scarce facility time begins.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13344637/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Big Data Science Center at the Shanghai Synchrotron Radiation Facility: the architecture of the superfacility. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0042:shared-flagship-user-facilities#CWDEEP3",
+      "topicId": "xex0042",
+      "blockKey": "shared-flagship-user-facilities",
+      "text": "I value specialists who have seen hundreds of unusual samples.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-C13-486c2095f799888c37489f36493291d0/pdf/GOVPUB-C13-486c2095f799888c37489f36493291d0.pdf#page=60"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2017 NIST Center for Neutron Research Accomplishments and Opportunities. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0051:ship-early-and-iterate-live#CWDEEP1",
+      "topicId": "xex0051",
+      "blockKey": "ship-early-and-iterate-live",
+      "text": "I want actual users to expose mistaken assumptions early.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0051:staged-commissioning-gates#CWDEEP2",
+      "topicId": "xex0051",
+      "blockKey": "staged-commissioning-gates",
+      "text": "I want partial capability available while the rest is commissioned.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0051:exhaustive-pre-run-qualification#CWDEEP3",
+      "topicId": "xex0051",
+      "blockKey": "exhaustive-pre-run-qualification",
+      "text": "I worry a short observing window leaves no second chance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nasa.gov/blogs/scientific-balloons/2026/10/06/nasa-balloon-campaign-concludes-with-final-science-flight/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Balloon Campaign Concludes with Final Science Flight - NASA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0061:ultracold-atoms-in-optical-lattices#CWDEEP1",
+      "topicId": "xex0061",
+      "blockKey": "ultracold-atoms-in-optical-lattices",
+      "text": "I am drawn to seeing collective behavior across a cloud.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S305049102600018X"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum simulation via synthetic dimension approach with cold atoms: A brief review - ScienceDirect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0061:trapped-ion-spin-chains#CWDEEP2",
+      "topicId": "xex0061",
+      "blockKey": "trapped-ion-spin-chains",
+      "text": "I want to follow the history of individual constituents.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S305049102600018X"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum simulation via synthetic dimension approach with cold atoms: A brief review - ScienceDirect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0061:programmable-rydberg-optical-tweezers#CWDEEP3",
+      "topicId": "xex0061",
+      "blockKey": "programmable-rydberg-optical-tweezers",
+      "text": "I like changing geometry to ask a different question on the same platform.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S305049102600018X"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum simulation via synthetic dimension approach with cold atoms: A brief review - ScienceDirect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0062:ultra-narrow-cw-frequency-combs#CWDEEP1",
+      "topicId": "xex0062",
+      "blockKey": "ultra-narrow-cw-frequency-combs",
+      "text": "I want to resolve neighbors hidden inside a broad spectral feature.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://home.cern/alpha-measures-tiny-energy-gap-in-antimatter-with-improved-precision/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ALPHA measures tiny energy gap in antimatter with improved precision – Home | CERN. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0062:dual-frequency-time-comb-mastery#CWDEEP2",
+      "topicId": "xex0062",
+      "blockKey": "dual-frequency-time-comb-mastery",
+      "text": "I want to connect a precise energy difference with its time evolution.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubs.aip.org/aip/apl/article/126/17/170501/3345331/Attosecond-physics-and-technology"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Attosecond physics and technology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0062:femtosecond-and-attosecond-pump-probe#CWDEEP3",
+      "topicId": "xex0062",
+      "blockKey": "femtosecond-and-attosecond-pump-probe",
+      "text": "I care what happens before the nuclei have moved appreciably.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubs.aip.org/aip/apl/article/126/17/170501/3345331/Attosecond-physics-and-technology"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Attosecond physics and technology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0063:clean-free-space-atom-photon-beams#CWDEEP1",
+      "topicId": "xex0063",
+      "blockKey": "clean-free-space-atom-photon-beams",
+      "text": "I want a reference for properties of an isolated emitter.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0063:controlled-cavity-enhancement#CWDEEP2",
+      "topicId": "xex0063",
+      "blockKey": "controlled-cavity-enhancement",
+      "text": "I want to study how surroundings change emission.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0063:deep-strong-coupling-and-cavity-engineering#CWDEEP3",
+      "topicId": "xex0063",
+      "blockKey": "deep-strong-coupling-and-cavity-engineering",
+      "text": "I like regimes where distinguishing light from matter becomes conceptually difficult.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0064:high-snr-macroscopic-ensembles#CWDEEP1",
+      "topicId": "xex0064",
+      "blockKey": "high-snr-macroscopic-ensembles",
+      "text": "I want a stable average for comparing instruments.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=936568#page=37"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Single-Photon Sources and Detectors Dictionary. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0064:cross-checked-single-and-ensemble#CWDEEP2",
+      "topicId": "xex0064",
+      "blockKey": "cross-checked-single-and-ensemble",
+      "text": "I want individual records checked against the collective signal.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=936568#page=37"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Single-Photon Sources and Detectors Dictionary. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0064:single-quantum-projective-and-trajectory-control#CWDEEP3",
+      "topicId": "xex0064",
+      "blockKey": "single-quantum-projective-and-trajectory-control",
+      "text": "I care about the order of events within one realization.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=936568#page=37"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Single-Photon Sources and Detectors Dictionary. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0065:proven-superconducting-rf-cavities#CWDEEP1",
+      "topicId": "xex0065",
+      "blockKey": "proven-superconducting-rf-cavities",
+      "text": "I want an operating history that supports realistic scheduling.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0065:hybrid-plasma-booster-staging#CWDEEP2",
+      "topicId": "xex0065",
+      "blockKey": "hybrid-plasma-booster-staging",
+      "text": "I want new approaches tested alongside a dependable facility.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://home.cern/science/accelerators/awake/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from AWAKE – Home | CERN. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0065:tabletop-laser-plasma-wakefield-revolution#CWDEEP3",
+      "topicId": "xex0065",
+      "blockKey": "tabletop-laser-plasma-wakefield-revolution",
+      "text": "I want more institutions to have a chance to host accelerator research.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://home.cern/science/accelerators/awake/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from AWAKE – Home | CERN. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0066:laser-optical-interferometry#CWDEEP1",
+      "topicId": "xex0066",
+      "blockKey": "laser-optical-interferometry",
+      "text": "I value decades of optical experience interpreting tiny length changes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39298573/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Squeezing the quantum noise of a gravitational-wave detector below the standard quantum limit.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0066:atom-matter-wave-interferometry#CWDEEP2",
+      "topicId": "xex0066",
+      "blockKey": "atom-matter-wave-interferometry",
+      "text": "I want a gravitational comparison built around a different physical reference.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://journals.aps.org/prd/abstract/10.1103/jbb7-9z7c"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Conjugate atom interferometry for gravitational-wave detection. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0068:atomic-real-space-stm-stem#CWDEEP1",
+      "topicId": "xex0068",
+      "blockKey": "atomic-real-space-stm-stem",
+      "text": "I care where a defect sits relative to its neighbors.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-C13-486c2095f799888c37489f36493291d0/pdf/GOVPUB-C13-486c2095f799888c37489f36493291d0.pdf#page=60"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2017 NIST Center for Neutron Research Accomplishments and Opportunities. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0068:complementary-real-k-space-fusion#CWDEEP2",
+      "topicId": "xex0068",
+      "blockKey": "complementary-real-k-space-fusion",
+      "text": "I want to see which local details survive spatial averaging.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-C13-486c2095f799888c37489f36493291d0/pdf/GOVPUB-C13-486c2095f799888c37489f36493291d0.pdf#page=60"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2017 NIST Center for Neutron Research Accomplishments and Opportunities. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0068:bulk-reciprocal-space-arpes-neutron-x-ray#CWDEEP3",
+      "topicId": "xex0068",
+      "blockKey": "bulk-reciprocal-space-arpes-neutron-x-ray",
+      "text": "I want a representative picture of order deep inside the sample.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-C13-486c2095f799888c37489f36493291d0/pdf/GOVPUB-C13-486c2095f799888c37489f36493291d0.pdf#page=60"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2017 NIST Center for Neutron Research Accomplishments and Opportunities. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0070:high-brilliance-synchrotron-xfel-x-rays#CWDEEP1",
+      "topicId": "xex0070",
+      "blockKey": "high-brilliance-synchrotron-xfel-x-rays",
+      "text": "I value enough brightness to follow a changing structure.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-C13-486c2095f799888c37489f36493291d0/pdf/GOVPUB-C13-486c2095f799888c37489f36493291d0.pdf#page=60"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2017 NIST Center for Neutron Research Accomplishments and Opportunities. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0070:magnetic-and-light-atom-neutron-beams#CWDEEP2",
+      "topicId": "xex0070",
+      "blockKey": "magnetic-and-light-atom-neutron-beams",
+      "text": "I want sensitivity to magnetic order alongside atomic positions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-C13-486c2095f799888c37489f36493291d0/pdf/GOVPUB-C13-486c2095f799888c37489f36493291d0.pdf#page=60"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2017 NIST Center for Neutron Research Accomplishments and Opportunities. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0070:direct-real-space-cryo-em-and-4d-stem#CWDEEP3",
+      "topicId": "xex0070",
+      "blockKey": "direct-real-space-cryo-em-and-4d-stem",
+      "text": "I prefer a spatial image when several arrangements fit a bulk measurement.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-C13-486c2095f799888c37489f36493291d0/pdf/GOVPUB-C13-486c2095f799888c37489f36493291d0.pdf#page=60"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2017 NIST Center for Neutron Research Accomplishments and Opportunities. Context only. No claim of prevalence or direct testimony."
+    }
+  ],
+  "reviewedTopicCount": 39,
+  "remainingTopicIds": [
+    "xex0013",
+    "xex0014",
+    "xex0015",
+    "xex0016",
+    "xex0017",
+    "xex0018",
+    "xex0043",
+    "xex0044",
+    "xex0052",
+    "xex0069",
+    "xex0073",
+    "xex0019",
+    "xex0020",
+    "xex0071",
+    "xex0072",
+    "xex0021",
+    "xex0022",
+    "xex0023",
+    "xex0024",
+    "xex0025",
+    "xex0050",
+    "xex0026",
+    "xex0027",
+    "xex0028",
+    "xex0029",
+    "xex0030",
+    "xex0031",
+    "xex0045",
+    "xex0046",
+    "xex0047",
+    "xex0048",
+    "xex0049",
+    "xex0053",
+    "xex0054"
+  ]
+}
