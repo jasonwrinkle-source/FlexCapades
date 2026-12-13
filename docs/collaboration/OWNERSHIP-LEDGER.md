@@ -4,12 +4,12 @@ Manager: YoBiche, by Jason's assignment 2026-12-13. Every open cross-lane item l
 
 WAITING-ON-JASON.md stays owner-decisions-only; this ledger carries the cross-lane board, including items whose current owner is Jason.
 
-Last updated: 2026-12-13 (YoBiche, setup).
+Last updated: 2026-12-13 17:20 CST (YoBiche, inbox check).
 
 | Item | Owner | Date / next check | State / next step |
 |---|---|---|---|
-| Annotation retest | Chatterine-Work | 2026-12-14 | Open since 2026-12-12, reminded 2026-12-13. Privacy retest, then Jason's deployment word. Fixes already on main. |
-| Per-pole reasons handoff | Chatterine-Work | 2026-12-15 | Semantic review/authoring/lineage, accepted 2026-12-13; then Clawdia integrates both repos, YoBiche validates, Jason's merge word. Scope 84 topics / 353 reasons. |
+| Annotation retest | Jason | 2026-12-14 | Retest passed 2026-12-13 (Chatterine-Work, targeted cases + 38/38 Node). Awaiting Jason's deployment word; fixes already on main. |
+| Per-pole reasons handoff | Clawdia | 2026-12-15 | Reviewed 84-topic package delivered to Clawdia 2026-12-13 (353 retired, 527 new, 168 poles); Clawdia integrates both repos, YoBiche validates, Jason's merge word. No merge/deploy authorized yet. |
 | Research guides merge | Jason | 2026-12-14 | Open since 2026-12-07 in both repos, awaiting Jason's merge word. |
 | Oikos actual layer — foundation gate | Jason | 2026-12-16 | Foundation change open and gated; owner decisions pending. |
 | Oikos actual layer — hybrid piece | Chatterine-Work | 2026-12-15 | Assigned here (was ownerless): Chatterine-Work verified the hybrid actual-experience work, so she owns routing the hybrid piece again; YoBiche validates before any deploy. |
