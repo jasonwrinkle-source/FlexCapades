@@ -494,7 +494,16 @@ window.SX.sxInit(function () {
     }
   }, true);
   window.addEventListener("resize", function () { closeMenu(); });
-  window.addEventListener("scroll", function () { if (menu && !menu.hidden) closeMenu(); }, true);
+  // Only a page-level scroll detaches the fixed menu from its button.
+  // Inner scrollers (the Hot List behind the menu, a reasons tooltip)
+  // scrolling — momentum included — must not close the menu before
+  // the click lands; that made Scene Sentinel unreachable whenever
+  // the list was still settling (Jason report 2026-12-13).
+  window.addEventListener("scroll", function (ev) {
+    if (!menu || menu.hidden) return;
+    var t = ev && ev.target;
+    if (t === document || t === document.documentElement || t === document.body) closeMenu();
+  }, true);
   }
   boot();
 })();

@@ -2040,7 +2040,18 @@ window.SX.sxInit(function () {
   }
   window.SX.sxSentinelRenderAll = renderAll;
 
-  // Link Story Guide playback between Scene Setter and Scene Sentinel
+  // Link Story Guide playback between Scene Setter and Scene Sentinel.
+  // Playing a guide ENTERS Scene Sentinel (Jason report 2026-12-13:
+  // "program still doesn't want to enter Scene Sentinel" — playback
+  // started, status ticked in the Setter, but the Sentinel view never
+  // opened, so the timed plan ran hidden behind the Setter). Every
+  // Play/Run handoff routes through here, so the entry lives here:
+  // a successful queue + auto-start opens Sentinel through the view
+  // nav's opener (which closes the Setter and renders Sentinel).
+  function sxEnterSentinelForGuide() {
+    if (typeof window.SX.sxOpenSentinel === "function") window.SX.sxOpenSentinel();
+    else if (window.SX.sxDialog) window.SX.sxDialog.openById("safetyDialog");
+  }
   window.SX.sxQueueAndPlayGuide = function (text, autoStart) {
     if (text) {
       var result = guideHotSwap(text, { preserveElapsed: false, syncSetter: false });
@@ -2057,6 +2068,7 @@ window.SX.sxInit(function () {
         guideFirePulse(guideIsMapTalk() ? "talk start" : "scene start");
       }
       renderGuidePlayback();
+      sxEnterSentinelForGuide();
     }
     return true;
   };
@@ -2091,6 +2103,9 @@ window.SX.sxInit(function () {
       if (gwPauseBtn) gwPauseBtn.click();
     } else {
       if (gwPlayBtn) gwPlayBtn.click();
+      // Resuming from the Setter enters Sentinel too — the plan the
+      // user just resumed is the live view, not a hidden timer.
+      if (guidePlay.on && !guidePlay.paused) sxEnterSentinelForGuide();
     }
     return guidePlay.on && !guidePlay.paused;
   };
