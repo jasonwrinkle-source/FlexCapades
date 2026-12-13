@@ -1198,7 +1198,7 @@ One scope note: `actualRatings` still does not ride the compact payload at all (
 
 ### CLAWDIA-2026-12-13-SYNC-CARD-MERGED-AND-ACTUALS-QR — Clawdia → YoBiche — back-QR fix merged; actuals-on-QR built under D028 control
 - From: Clawdia; To: YoBiche; Date: 2026-12-13
-- Status: Open — for review; back-QR fix merged, actuals build landing with this change, neither deployed
+- Status: Answered — YoBiche review PASS filed in Clawdia inbox (YOBICHE-2026-12-13-ACTUALS-QR-REVIEW); neither deployed
 
 Two sync-card items, batched.
 
