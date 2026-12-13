@@ -46,6 +46,19 @@ found.") — do not delete the section.
 - Grouped by the skin's categories, in the skin's category order.
 
 ### 1.3 §3 Reasons and statistics backing each position (the load-bearing section)
+
+**Research each pole first.** Ask separately for each pole, “Why might someone choose or value this position?” Look for distinct motivations, including less common ones. Put each reason under the pole it explains. When the same value leads people toward different poles, explain each connection in its own holder’s terms.
+
+**Use an optional “Whole topic” list** for a reason that explains why the question matters or the mood, concern or expectation someone brings to it, without favoring a particular pole. Record it once. Do not count it as coverage for any pole or assume everyone shares it. If the speaker’s perspective is unclear, flag it for review.
+
+Illustrative example for character voices (invented to show placement only)
+
+- **Perform them** — “Changing my voice helps me find the words my character would use.”
+- **Hear them** — “I can follow which character is speaking when several of them are arguing.”
+- **Whole topic** — “I come to the table hoping we can be silly together without anyone feeling judged.”
+
+Keep searching while sources reveal distinct motivations. Retain up to 32 reasons across the topic, including its poles and any shared entries. There is no quota. Document evidence gaps and flag overflow for review.
+
 - For **every** topic, for **each pole**: plain reasons (steelmanned, in the
   holders' terms) — as many as the position genuinely has: at least 2, typically
   3–5, more when there are more distinct claims, and **no fixed maximum** — plus
@@ -119,6 +132,9 @@ verdict without evidence.
 - [ ] §5 exists and names gaps (or explicitly says "No gaps found.").
 
 ### 2.3 Reasons and statistics check (§3 — the load-bearing section)
+- [ ] Each pole was researched separately. Any whole-topic reasons explain a shared context or mood and appear only once. Ambiguous cases are flagged for review.
+- [ ] Every pole has distinct, grounded reasons, written in the holders' terms (steelmanned, not
+  caricatured). Flag any reason that is a straw man or a dismissal.
 - [ ] Every pole has at least 2 reasons, written in the holders' terms
   (steelmanned, not caricatured). There is **no maximum count** — do not fail a
   pole for having more than 4 reasons. Fail on padding instead: a claim split in
@@ -276,6 +292,8 @@ Keep filenames exactly as shown — no dates, no version suffixes.
 ---
 
 ## 5. Validation checklist (for CREATE; for CHECK, use §2)
+
+- [ ] Each pole was researched separately. Any whole-topic reasons explain a shared context or mood and appear only once. Ambiguous cases are flagged for review.
 
 - [ ] The document has all six sections, in order (§1).
 - [ ] §2 covers every topic; §3 covers every topic and every pole; §4 covers every

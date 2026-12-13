@@ -344,8 +344,21 @@ For **every** topic in the skin, one short paragraph that says:
   line up exactly).
 
 ### 3.3 Reasons and statistics backing each position (the load-bearing part)
+
+**Research each pole first.** Ask separately for each pole, “Why might someone choose or value this position?” Look for distinct motivations, including less common ones. Put each reason under the pole it explains. When the same value leads people toward different poles, explain each connection in its own holder’s terms.
+
+**Use an optional “Whole topic” list** for a reason that explains why the question matters or the mood, concern or expectation someone brings to it, without favoring a particular pole. Record it once. Do not count it as coverage for any pole or assume everyone shares it. If the speaker’s perspective is unclear, flag it for review.
+
+Illustrative example for character voices (invented to show placement only)
+
+- **Perform them** — “Changing my voice helps me find the words my character would use.”
+- **Hear them** — “I can follow which character is speaking when several of them are arguing.”
+- **Whole topic** — “I come to the table hoping we can be silly together without anyone feeling judged.”
+
+Keep searching while sources reveal distinct motivations. Retain up to 32 reasons across the topic, including its poles and any shared entries. There is no quota. Document evidence gaps and flag overflow for review.
+
 For **every** topic, for **each pole** on it, list:
-- **Reasons:** the plain reasons someone holds this position (the argument, in its
+- **Reasons:** distinct, grounded reasons someone holds this position (the argument, in its
   holders' terms — steelmanned, not caricatured) — as many as the position
   genuinely has: at least 2, typically 3–5, more when there are more distinct
   claims, and **no fixed maximum**. **Write each reason as its own
@@ -571,6 +584,8 @@ separate step, done by the project owner.
 ---
 
 ## 7. Validation checklist (check every box before you deliver)
+
+- [ ] Each pole was researched separately. Any whole-topic reasons explain a shared context or mood and appear only once. Ambiguous cases are flagged for review.
 
 - [ ] I did **not** open, read, or copy from any existing skin file or research doc.
   (Clean-room, §0.)
