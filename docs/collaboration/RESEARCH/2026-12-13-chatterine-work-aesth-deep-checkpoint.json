@@ -1,0 +1,303 @@
+{
+  "skin": "aesthcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "5e9456ccb5247e9a19ac34d513fdc30ae3da31dad7a670b0d2aabb0738ce12da",
+    "topics": 50
+  },
+  "reviewedTopicCount": 6,
+  "remainingTopicIds": [
+    "xae0005",
+    "xae0006",
+    "xae0007",
+    "xae0037",
+    "xae0008",
+    "xae0009",
+    "xae0010",
+    "xae0040",
+    "xae0041",
+    "xae0042",
+    "xae0049",
+    "xae0050",
+    "xae0011",
+    "xae0012",
+    "xae0013",
+    "xae0014",
+    "xae0015",
+    "xae0016",
+    "xae0017",
+    "xae0018",
+    "xae0019",
+    "xae0020",
+    "xae0021",
+    "xae0045",
+    "xae0048",
+    "xae0022",
+    "xae0032",
+    "xae0036",
+    "xae0043",
+    "xae0046",
+    "xae0033",
+    "xae0034",
+    "xae0035",
+    "xae0044",
+    "xae0047",
+    "xae0023",
+    "xae0024",
+    "xae0025",
+    "xae0026",
+    "xae0027",
+    "xae0028",
+    "xae0029",
+    "xae0030",
+    "xae0031"
+  ],
+  "coverage": [
+    {
+      "id": "xae0001",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Visual Art",
+      "topic": "Depiction",
+      "baselineBlocks": {
+        "representational": 4,
+        "stylized": 4,
+        "abstract": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0002",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Visual Art",
+      "topic": "Era",
+      "baselineBlocks": {
+        "classical": 4,
+        "contemporary": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0003",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Visual Art",
+      "topic": "Photo purpose",
+      "baselineBlocks": {
+        "documentary": 4,
+        "fine-art": 4,
+        "vernacular": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xae0004",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Visual Art",
+      "topic": "Materiality",
+      "baselineBlocks": {
+        "tactile": 4,
+        "subtle-texture": 4,
+        "flat": 5
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0038",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Visual Art",
+      "topic": "Truth to Materials",
+      "baselineBlocks": {
+        "honest-materiality": 4,
+        "illusionistic-magic": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0039",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Visual Art",
+      "topic": "Original Aura vs. Remix",
+      "baselineBlocks": {
+        "singular-physical-aura": 4,
+        "open-remix-collage": 5,
+        "generative-co-creation": 4
+      },
+      "candidates": 3
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xae0001:representational#CWAED1",
+      "topicId": "xae0001",
+      "blockKey": "representational",
+      "text": "I paint recognizable people whom museums have historically left out because I want seeing them on the walls to become an ordinary part of entering a museum.",
+      "status": "documented",
+      "sources": [
+        "https://www.moma.org/slideshows/534/5443"
+      ],
+      "researchContext": [],
+      "note": "Marshall explicitly states why he commits to representation of Black figures."
+    },
+    {
+      "id": "R:xae0001:abstract#CWAED2",
+      "topicId": "xae0001",
+      "blockKey": "abstract",
+      "text": "I like an abstract painting that lets me dwell on the pleasure of a garden without making me inspect a particular flower or landscape.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nga.gov/artists/1926-alma-thomas"
+      ],
+      "note": "Thomas chose beauty and happiness and drew on nature. The viewer's reason is inferred."
+    },
+    {
+      "id": "R:xae0002:classical#CWAED3",
+      "topicId": "xae0002",
+      "blockKey": "classical",
+      "text": "I revisit old paintings because following what conservators find beneath the visible image gives me a second encounter with decisions that were previously concealed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nationalgallery.org.uk/paintings/caring-for-the-paintings/"
+      ],
+      "note": "National Gallery explains technical examination of older paintings. The era preference is inferred."
+    },
+    {
+      "id": "R:xae0002:contemporary#CWAED4",
+      "topicId": "xae0002",
+      "blockKey": "contemporary",
+      "text": "I seek out contemporary painting because it can change whose likeness is being archived right now, while decisions about museum visibility can still be contested.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.moma.org/slideshows/534/5443"
+      ],
+      "note": "Marshall's stated commitment supports the representational premise. Generalization to era preference is inferred."
+    },
+    {
+      "id": "R:xae0003:fine-art#CWAED5",
+      "topicId": "xae0003",
+      "blockKey": "fine-art",
+      "text": "I make a photograph of a reconstructed scene because I want to investigate the picture through which the public already knows it. A second image lets me show how much of that knowledge came from the first picture.",
+      "status": "documented",
+      "sources": [
+        "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/thomas-demand-room-zimmer/"
+      ],
+      "researchContext": [],
+      "note": "Demand explicitly contrasts the actual place with how it has been seen."
+    },
+    {
+      "id": "R:xae0003:fine-art#CWAED6",
+      "topicId": "xae0003",
+      "blockKey": "fine-art",
+      "text": "I stage a photograph so a scene that only existed in a book can acquire a setting, bodies, and an apparent photographic past.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.moma.org/collection/terms/photography/sets-stories-and-situations"
+      ],
+      "note": "MoMA documents literary tableaux. The maker's motive is inferred."
+    },
+    {
+      "id": "R:xae0003:vernacular#CWAED7",
+      "topicId": "xae0003",
+      "blockKey": "vernacular",
+      "text": "I like keeping a family series in the same arrangement each year because returning to one visual agreement lets everyone notice changes we'd miss in unrelated snapshots.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.moma.org/calendar/exhibitions/1484?locale=en"
+      ],
+      "note": "The sisters' group decisions for the Brown Sisters are documented. This is an inferred motive for a similarly recurring vernacular ritual, not a classification of Nixon's work."
+    },
+    {
+      "id": "R:xae0004:flat#CWAED8",
+      "topicId": "xae0004",
+      "blockKey": "flat",
+      "text": "I choose a smooth surface so a feeling of movement comes from the colors meeting each other, without a raised mark or moving part producing the effect.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.themorgan.org/exhibitions/online/color"
+      ],
+      "note": "Riley describes experiments with color and optical activity. The specific finish preference is inferred."
+    },
+    {
+      "id": "R:xae0004:tactile#CWAED9",
+      "topicId": "xae0004",
+      "blockKey": "tactile",
+      "text": "I value a worked surface whose play of light changes from one side to the other, so walking around it is part of looking at it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://art21.org/artist/el-anatsui/"
+      ],
+      "note": "Art21 documents the reflective material and mutable physical installations. The audience's motive is inferred."
+    },
+    {
+      "id": "R:xae0038:honest-materiality#CWAED10",
+      "topicId": "xae0038",
+      "blockKey": "honest-materiality",
+      "text": "I leave the bottle caps recognizable because their history of circulation and consumption can stay visible after I have turned them into another object.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://art21.org/artist/el-anatsui/"
+      ],
+      "note": "Art21 documents the historical associations of the discarded materials. The general formulation is inferred."
+    },
+    {
+      "id": "R:xae0038:illusionistic-magic#CWAED11",
+      "topicId": "xae0038",
+      "blockKey": "illusionistic-magic",
+      "text": "I like a near-perfect illusion with a few details that give it away. Discovering those seams makes me go back and rethink why I believed the scene in the first place.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.moma.org/collection/works/57201"
+      ],
+      "note": "MoMA describes missing details signaling artifice. The viewer's motive is inferred."
+    },
+    {
+      "id": "R:xae0039:generative-co-creation#CWAED12",
+      "topicId": "xae0039",
+      "blockKey": "generative-co-creation",
+      "text": "I introduce chance into the system because I want the work to surprise even me, within the vocabulary of shapes and relations I've chosen.",
+      "status": "documented",
+      "sources": [
+        "https://www.studiointernational.com/vera-molnar-interview-computer-art-paris-mayor-gallery/"
+      ],
+      "researchContext": [],
+      "note": "Molnar discusses preparing to be surprised and the interplay of order and chance."
+    },
+    {
+      "id": "R:xae0039:generative-co-creation#CWAED13",
+      "topicId": "xae0039",
+      "blockKey": "generative-co-creation",
+      "text": "I want my drawing rules to be explicit so I can vary a small part of them and find out which decision is responsible for the difference I see.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://beallcenter.uci.edu/exhibitions/vera-molnar-variations"
+      ],
+      "note": "The exhibition describes code-based procedures and variation. The motive for isolating a variable is inferred."
+    },
+    {
+      "id": "R:xae0039:singular-physical-aura#CWAED14",
+      "topicId": "xae0039",
+      "blockKey": "singular-physical-aura",
+      "text": "I want to encounter the original again at another venue when the maker lets installers reshape the work. The same object can give me a second, materially different experience.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://art21.org/artist/el-anatsui/"
+      ],
+      "note": "Art21 documents flexibility of installation. Attraction to revisiting the same physical object is inferred."
+    }
+  ]
+}
