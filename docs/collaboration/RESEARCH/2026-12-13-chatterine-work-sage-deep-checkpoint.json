@@ -5,21 +5,8 @@
     "sha256": "4602ba4e42256b6fedfffe10e64543cc8b53eee35904316bac64d0af2c9bec85",
     "topics": 54
   },
-  "reviewedTopicCount": 42,
-  "remainingTopicIds": [
-    "xsa0029",
-    "xsa0030",
-    "xsa0031",
-    "xsa0032",
-    "xsa0040",
-    "xsa0033",
-    "xsa0034",
-    "xsa0035",
-    "xsa0036",
-    "xsa0037",
-    "xsa0046",
-    "xsa0050"
-  ],
+  "reviewedTopicCount": 54,
+  "remainingTopicIds": [],
   "coverage": [
     {
       "id": "xsa0001",
@@ -582,6 +569,165 @@
         "let-model": 4
       },
       "category": "Trust and truth",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0029",
+      "topic": "Model loyalty",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "one-loyal": 4,
+        "rotate": 4,
+        "switch-better": 4
+      },
+      "category": "Loyalty and switching",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0030",
+      "topic": "Switching cost",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "easy": 4,
+        "locked-in": 4,
+        "prove-it": 4
+      },
+      "category": "Loyalty and switching",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0031",
+      "topic": "Ecosystem lock-in",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "ecosystem": 4,
+        "model": 4,
+        "neither": 4
+      },
+      "category": "Loyalty and switching",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0032",
+      "topic": "Model personality",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "matters": 4,
+        "nice": 4,
+        "dont-care": 4
+      },
+      "category": "Loyalty and switching",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0040",
+      "topic": "Model updates",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 1 earlier candidates.",
+      "baselineBlocks": {
+        "love-pace": 4,
+        "annoying": 4,
+        "dont-notice": 4
+      },
+      "category": "Loyalty and switching",
+      "candidates": 4
+    },
+    {
+      "id": "xsa0033",
+      "topic": "Tool versus companion",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "tool": 4,
+        "companion": 4,
+        "collaborator": 4
+      },
+      "category": "The assistant's role",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0034",
+      "topic": "Daily reliance",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "all-day": 4,
+        "some-tasks": 4,
+        "occasional": 4
+      },
+      "category": "The assistant's role",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0035",
+      "topic": "What you want next",
+      "decision": "add",
+      "note": "Includes 4 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "smarter": 4,
+        "cheaper": 4,
+        "open-local": 4,
+        "privacy": 4
+      },
+      "category": "The assistant's role",
+      "candidates": 4
+    },
+    {
+      "id": "xsa0036",
+      "topic": "Model memory",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 1 earlier candidates.",
+      "baselineBlocks": {
+        "essential": 4,
+        "creepy": 4,
+        "optional": 4
+      },
+      "category": "The assistant's role",
+      "candidates": 4
+    },
+    {
+      "id": "xsa0037",
+      "topic": "Agents and autonomy",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "let-act": 4,
+        "supervise": 4,
+        "no-agents": 4
+      },
+      "category": "The assistant's role",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0046",
+      "topic": "The AI as companion",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "grok": 4,
+        "claude": 4,
+        "gemini": 4
+      },
+      "category": "The assistant's role",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0050",
+      "topic": "The model you'd hand to family",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "claude": 4,
+        "grok": 4
+      },
+      "category": "The assistant's role",
       "candidates": 3
     }
   ],
@@ -2013,6 +2159,474 @@
       "sources": [],
       "researchContext": [
         "https://huggingface.co/Qwen/Qwen3-8B?local-app=vllm"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0029:one-loyal#CWSD1",
+      "topicId": "xsa0029",
+      "blockKey": "one-loyal",
+      "text": "I change one thing at a time when testing a new writing process. Keeping the model constant helps me tell whether my own revisions worked.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0029:rotate#CWSD2",
+      "topicId": "xsa0029",
+      "blockKey": "rotate",
+      "text": "When a model agrees too readily, I take the same question to another one without telling it what I hope to hear.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://openai.com/index/expanding-on-sycophancy/"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0029:switch-better#CWSD3",
+      "topicId": "xsa0029",
+      "blockKey": "switch-better",
+      "text": "I would rather move while I can still run the old and new models side by side than wait until the old one disappears.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/20001053-what-to-expect-when-models-change"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0030:easy#CWSD1",
+      "topicId": "xsa0030",
+      "blockKey": "easy",
+      "text": "My applications expect a small set of fields. If a replacement can produce those fields, the rest of my workflow barely changes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/structured-outputs"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0030:locked-in#CWSD2",
+      "topicId": "xsa0030",
+      "blockKey": "locked-in",
+      "text": "My own history is only part of the problem. Everyone in our shared project would have to agree on a move at the same time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/10169521"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0030:prove-it#CWSD3",
+      "topicId": "xsa0030",
+      "blockKey": "prove-it",
+      "text": "I want to see the replacement handle cases where the old model failed without breaking the ones we finally got right.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0031:ecosystem#CWSD1",
+      "topicId": "xsa0031",
+      "blockKey": "ecosystem",
+      "text": "Our document owners already decide who can read each file. Keeping those decisions in one place is what keeps me in the suite.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-architecture-data-protection-auditing"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0031:model#CWSD2",
+      "topicId": "xsa0031",
+      "blockKey": "model",
+      "text": "I would leave a beautifully integrated assistant if it kept endorsing my mistakes. I stay for the quality of the objections.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://openai.com/index/expanding-on-sycophancy/"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0031:neither#CWSD3",
+      "topicId": "xsa0031",
+      "blockKey": "neither",
+      "text": "I compare systems for other people. Settling into any one environment would give it an unfair advantage in my next review.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://crfm.stanford.edu/helm/"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0032:matters#CWSD1",
+      "topicId": "xsa0032",
+      "blockKey": "matters",
+      "text": "If the assistant praises every draft, I stop being able to tell which passages actually work. I need a voice that can disagree with me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://openai.com/index/expanding-on-sycophancy/"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0032:nice#CWSD2",
+      "topicId": "xsa0032",
+      "blockKey": "nice",
+      "text": "I like a little humor while we work as long as I can keep it out of the letter a client receives.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/11899719-customizing-your-chatgpt-personality"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0032:dont-care#CWSD3",
+      "topicId": "xsa0032",
+      "blockKey": "dont-care",
+      "text": "The next reader is a program that consumes a few fields. There is nowhere for a distinctive voice to show up.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/structured-outputs"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0040:annoying#CWSA4",
+      "topicId": "xsa0040",
+      "blockKey": "annoying",
+      "text": "An update creates work for me even if the new model is better on average. I still have to rerun evaluations on the answers my workflow depends on.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/model-optimization"
+      ],
+      "note": "Model optimization documentation describes changed outputs between snapshots and reevaluation on representative inputs. The aversion is inferred."
+    },
+    {
+      "id": "R:xsa0040:love-pace#CWSD1",
+      "topicId": "xsa0040",
+      "blockKey": "love-pace",
+      "text": "A quick change can undo a behavior that made yesterday’s version unpleasant to use. I do not want to wait a year for that correction.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://openai.com/index/expanding-on-sycophancy/"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0040:annoying#CWSD2",
+      "topicId": "xsa0040",
+      "blockKey": "annoying",
+      "text": "My students follow a demonstration I recorded last term. A change halfway through the course leaves us working from different examples.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/20001053-what-to-expect-when-models-change"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0040:dont-notice#CWSD3",
+      "topicId": "xsa0040",
+      "blockKey": "dont-notice",
+      "text": "My screen shows only the fields my application extracts. A change in conversational style usually never reaches me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/structured-outputs"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0033:tool#CWSD1",
+      "topicId": "xsa0033",
+      "blockKey": "tool",
+      "text": "I like ending a session knowing that the next one can start without assumptions about who I am.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0033:companion#CWSD2",
+      "topicId": "xsa0033",
+      "blockKey": "companion",
+      "text": "Sometimes I come back simply to tell someone how a story ended. There is no decision left to make.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://openai.com/index/affective-use-study/?trk=public_post_comment-text"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0033:collaborator#CWSD3",
+      "topicId": "xsa0033",
+      "blockKey": "collaborator",
+      "text": "I call it collaboration when a question from the model makes me change the problem we are trying to solve.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0034:all-day#CWSD1",
+      "topicId": "xsa0034",
+      "blockKey": "all-day",
+      "text": "I move between speaking and typing as my hands get busy. That lets me keep one conversation going through a whole working day.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/20001274-chatgpt-voice"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0034:some-tasks#CWSD2",
+      "topicId": "xsa0034",
+      "blockKey": "some-tasks",
+      "text": "I use it for a short quiz after studying each day. I want my first encounter with the material to be my own.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0034:occasional#CWSD3",
+      "topicId": "xsa0034",
+      "blockKey": "occasional",
+      "text": "I save it for the end of a project so I have an independent draft to compare with its suggestions.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0035:smarter#CWSD1",
+      "topicId": "xsa0035",
+      "blockKey": "smarter",
+      "text": "My priority is a model that notices when two different answers fit the facts and asks for the missing detail.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://cdn.openai.com/pdf/d04913be-3f6f-4d2b-b283-ff432ef4aaa5/why-language-models-hallucinate.pdf?_bhlid=08c6477db86638e53cdf71652ac0a441224963dc#page=1"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0035:cheaper#CWSD2",
+      "topicId": "xsa0035",
+      "blockKey": "cheaper",
+      "text": "I want to teach a class where the last student can finish the same exercise as the first without buying an upgrade.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0035:open-local#CWSD3",
+      "topicId": "xsa0035",
+      "blockKey": "open-local",
+      "text": "I want a community to be able to carry on adapting a model for its language after a sponsor loses interest.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://opensource.org/ai/open-source-ai-definition"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0035:privacy#CWSD4",
+      "topicId": "xsa0035",
+      "blockKey": "privacy",
+      "text": "I want separate boundaries for each project so material from one client cannot quietly shape a draft for another.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/10169521"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0036:optional#CWSA3",
+      "topicId": "xsa0036",
+      "blockKey": "optional",
+      "text": "I want memory available for projects where continuity helps, with a separate conversation mode for work I do not want to add to memory.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt"
+      ],
+      "note": "The documented temporary mode does not add to memory while temporary. This does not equate temporary use with zero retention or guarantee existing memory will never be referenced."
+    },
+    {
+      "id": "R:xsa0036:essential#CWSD1",
+      "topicId": "xsa0036",
+      "blockKey": "essential",
+      "text": "I need the assistant to remember why we abandoned an idea. Otherwise each new session sends us down the same dead end.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/10169521"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0036:creepy#CWSD2",
+      "topicId": "xsa0036",
+      "blockKey": "creepy",
+      "text": "I sometimes argue a position to see how it holds up. I dislike the thought that a rehearsal might become a lasting belief attributed to me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0036:optional#CWSD3",
+      "topicId": "xsa0036",
+      "blockKey": "optional",
+      "text": "I want continuity while the group is working together and a clean break when the project ends.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/10169521"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0037:let-act#CWSD1",
+      "topicId": "xsa0037",
+      "blockKey": "let-act",
+      "text": "I am happy to delegate the routine steps when the system can stop at the point where I would make a commitment.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://deploymentsafety.openai.com/chatgpt-agent/user-confirmations"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0037:supervise#CWSD2",
+      "topicId": "xsa0037",
+      "blockKey": "supervise",
+      "text": "I am learning the process myself. Watching each decision is part of what I came for, even if the task is easy to undo.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://deploymentsafety.openai.com/chatgpt-agent/user-confirmations"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0037:no-agents#CWSD3",
+      "topicId": "xsa0037",
+      "blockKey": "no-agents",
+      "text": "If I must stay at the screen to catch a bad decision, I would rather do the work once myself than divide my attention between two jobs.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://deploymentsafety.openai.com/chatgpt-agent/user-confirmations"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0046:chatgpt#CWSD1",
+      "topicId": "xsa0046",
+      "blockKey": "chatgpt",
+      "text": "I like being able to change the mood from playful to matter-of-fact without abandoning the thread of a personal story.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/11899719-customizing-your-chatgpt-personality"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0046:gemini#CWSD2",
+      "topicId": "xsa0046",
+      "blockKey": "gemini",
+      "text": "I like Gemini Live when a thought comes to me halfway through a reply. Being able to interrupt makes it feel more like talking on a walk.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/gemini/answer/15274899?hl=en-6"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0046:chatgpt#CWSD3",
+      "topicId": "xsa0046",
+      "blockKey": "chatgpt",
+      "text": "I enjoy a conversation with a stranger sometimes. Temporary Chat lets me talk without trying to build a shared history.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0050:chatgpt#CWSD1",
+      "topicId": "xsa0050",
+      "blockKey": "chatgpt",
+      "text": "I want the teenager in our family and a parent to sit down together and choose settings they both understand.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/20001421-chatgpt-for-teens"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0050:gemini#CWSD2",
+      "topicId": "xsa0050",
+      "blockKey": "gemini",
+      "text": "I would start a relative who loses their place while typing with Gemini Live so they can interrupt and correct themselves aloud.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/gemini/answer/15274899?hl=en-6"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0050:chatgpt#CWSD3",
+      "topicId": "xsa0050",
+      "blockKey": "chatgpt",
+      "text": "I want everyone helping with homework to use the same habit of asking for the next hint before showing the solution.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt"
       ],
       "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
     }
