@@ -5,23 +5,8 @@
     "sha256": "4602ba4e42256b6fedfffe10e64543cc8b53eee35904316bac64d0af2c9bec85",
     "topics": 54
   },
-  "reviewedTopicCount": 18,
+  "reviewedTopicCount": 33,
   "remainingTopicIds": [
-    "xsa0012",
-    "xsa0013",
-    "xsa0014",
-    "xsa0045",
-    "xsa0015",
-    "xsa0016",
-    "xsa0017",
-    "xsa0038",
-    "xsa0052",
-    "xsa0018",
-    "xsa0019",
-    "xsa0020",
-    "xsa0021",
-    "xsa0051",
-    "xsa0053",
     "xsa0022",
     "xsa0023",
     "xsa0024",
@@ -290,6 +275,203 @@
       },
       "category": "Paying and access",
       "candidates": 3
+    },
+    {
+      "id": "xsa0012",
+      "topic": "Context window",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "more": 4,
+        "enough": 4,
+        "short": 4
+      },
+      "category": "Paying and access",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0013",
+      "topic": "Usage caps",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "accept": 4,
+        "pay": 4,
+        "switch": 4
+      },
+      "category": "Paying and access",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0014",
+      "topic": "API versus chat",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "chat-only": 4,
+        "api": 4,
+        "both": 4
+      },
+      "category": "Paying and access",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0045",
+      "topic": "Buying for a whole company",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "claude": 4,
+        "gemini": 4,
+        "copilot": 4
+      },
+      "category": "Paying and access",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0015",
+      "topic": "Open weights",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "matter": 4,
+        "closed-ok": 4,
+        "dont-care": 4
+      },
+      "category": "Open and closed",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0016",
+      "topic": "Running models locally",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "local": 4,
+        "cloud": 4,
+        "would": 4
+      },
+      "category": "Open and closed",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0017",
+      "topic": "Best open model",
+      "decision": "add",
+      "note": "Includes 2 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "deepseek": 4,
+        "llama": 4,
+        "mistral": 4,
+        "qwen": 4
+      },
+      "category": "Open and closed",
+      "candidates": 2
+    },
+    {
+      "id": "xsa0038",
+      "topic": "Best free model",
+      "decision": "add",
+      "note": "Includes 2 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "chatgpt": 4,
+        "gemini": 4,
+        "claude": 4,
+        "deepseek": 4
+      },
+      "category": "Open and closed",
+      "candidates": 2
+    },
+    {
+      "id": "xsa0052",
+      "topic": "Open weights and licence",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 1 earlier candidates.",
+      "baselineBlocks": {
+        "essential": 4,
+        "useful": 4,
+        "irrelevant": 4
+      },
+      "category": "Open and closed",
+      "candidates": 4
+    },
+    {
+      "id": "xsa0018",
+      "topic": "Training on your chats",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "opt-out": 4,
+        "default": 4,
+        "dont-mind": 4
+      },
+      "category": "Open and closed",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0019",
+      "topic": "Where the company is from",
+      "decision": "add",
+      "note": "Includes 2 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "matters": 4,
+        "doesnt-matter": 4,
+        "policy-only": 4
+      },
+      "category": "Open and closed",
+      "candidates": 2
+    },
+    {
+      "id": "xsa0020",
+      "topic": "Privacy as a factor",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "top-factor": 4,
+        "capability-wins": 4,
+        "barely": 4
+      },
+      "category": "Open and closed",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0021",
+      "topic": "Work data",
+      "decision": "add",
+      "note": "Includes 2 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "freely": 4,
+        "keep-out": 4,
+        "approved-only": 4
+      },
+      "category": "Open and closed",
+      "candidates": 2
+    },
+    {
+      "id": "xsa0051",
+      "topic": "Self-hosting",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "mine": 4,
+        "rented": 4,
+        "cloud": 4
+      },
+      "category": "Open and closed",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0053",
+      "topic": "Data sovereignty",
+      "decision": "add",
+      "note": "Includes 2 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "jurisdiction-matters": 4,
+        "trust-the-provider": 4
+      },
+      "category": "Open and closed",
+      "candidates": 2
     }
   ],
   "additions": [
@@ -890,6 +1072,500 @@
       "sources": [],
       "researchContext": [
         "https://developers.openai.com/api/docs/pricing?pricing=batch"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0012:short#CWSD1",
+      "topicId": "xsa0012",
+      "blockKey": "short",
+      "text": "I keep the evidence short enough that I can move a crucial passage from the top to the middle and check whether the answer changes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://arxiv.org/abs/2307.03172"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0012:more#CWSD2",
+      "topicId": "xsa0012",
+      "blockKey": "more",
+      "text": "I need room to include contradictory accounts side by side. If I summarize each first, I may erase the very discrepancy I am looking for.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://arxiv.org/abs/2307.03172"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0012:enough#CWSD3",
+      "topicId": "xsa0012",
+      "blockKey": "enough",
+      "text": "I judge usable context by where the model can still find a buried exception. Extra space beyond that point has little value to me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://arxiv.org/abs/2307.03172"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0013:accept#CWSD1",
+      "topicId": "xsa0013",
+      "blockKey": "accept",
+      "text": "I use the reset as a break to read what I have already generated. Otherwise I keep asking for variations long after I have enough.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0013:switch#CWSD2",
+      "topicId": "xsa0013",
+      "blockKey": "switch",
+      "text": "If uploads run out I move only the document work elsewhere. I can keep the rest of the conversation where it started.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0013:pay#CWSD3",
+      "topicId": "xsa0013",
+      "blockKey": "pay",
+      "text": "I will pay to avoid interrupting a demonstration in front of a group, even though I would happily wait when working alone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0014:api#CWSD1",
+      "topicId": "xsa0014",
+      "blockKey": "api",
+      "text": "My software needs to distinguish a missing field from a blank value. I need to specify the shape of every response.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/structured-outputs"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0014:both#CWSD2",
+      "topicId": "xsa0014",
+      "blockKey": "both",
+      "text": "I work out the categories in conversation, then turn them into a fixed schema once other people depend on them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/structured-outputs"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0014:chat-only#CWSD3",
+      "topicId": "xsa0014",
+      "blockKey": "chat-only",
+      "text": "I am still discovering what counts as an exception. Having to decide in advance which fields to collect would narrow the investigation too soon.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/structured-outputs"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0045:chatgpt#CWSD1",
+      "topicId": "xsa0045",
+      "blockKey": "chatgpt",
+      "text": "Our records team needs to reconstruct a disputed interaction after an employee leaves. I would pilot ChatGPT Enterprise against that requirement.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help-lb.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0045:copilot#CWSD2",
+      "topicId": "xsa0045",
+      "blockKey": "copilot",
+      "text": "I want a document owner to be able to withdraw access in the same place they granted it, without tracking down a second copy in a separate AI workspace.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-architecture-data-protection-auditing"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0045:chatgpt#CWSD3",
+      "topicId": "xsa0045",
+      "blockKey": "chatgpt",
+      "text": "We have different requirements for storage and processing. I want to test those two choices separately before signing a company contract.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0015:matter#CWSD1",
+      "topicId": "xsa0015",
+      "blockKey": "matter",
+      "text": "I want independent researchers to be able to change one part of a model and test what actually caused a behavior.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://opensource.org/ai/open-source-ai-definition"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0015:closed-ok#CWSD2",
+      "topicId": "xsa0015",
+      "blockKey": "closed-ok",
+      "text": "My reviewers need a record of what our staff did with the system. Access to its internal weights would leave that question unanswered.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help-lb.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0015:dont-care#CWSD3",
+      "topicId": "xsa0015",
+      "blockKey": "dont-care",
+      "text": "My acceptance test is whether the output survives our import process. I run the same test regardless of who holds the weights.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/structured-outputs"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0016:local#CWSD1",
+      "topicId": "xsa0016",
+      "blockKey": "local",
+      "text": "I want to decide which model stays resident in memory so the first response is quick when I return to my desk.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://github.com/ollama/ollama/blob/main/docs/faq.mdx"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0016:cloud#CWSD2",
+      "topicId": "xsa0016",
+      "blockKey": "cloud",
+      "text": "I share this computer with someone doing graphics work. I would rather send requests away than have our jobs compete for memory.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://github.com/ollama/ollama/blob/main/docs/faq.mdx"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0016:would#CWSD3",
+      "topicId": "xsa0016",
+      "blockKey": "would",
+      "text": "I would switch if I could serve two people at once without one long request holding up the whole household.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://github.com/ollama/ollama/blob/main/docs/faq.mdx"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0017:qwen#CWSD1",
+      "topicId": "xsa0017",
+      "blockKey": "qwen",
+      "text": "I like Qwen3-8B for teaching because students can compare reasoning modes while holding the underlying checkpoint fixed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://huggingface.co/Qwen/Qwen3-8B?local-app=vllm"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0017:mistral#CWSD2",
+      "topicId": "xsa0017",
+      "blockKey": "mistral",
+      "text": "I would try Mistral Small 3.1 for illustrated manuals. I need to ask about diagrams and instructions together without maintaining a separate captioning step.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/blob/4d39b9c99a5c4149dd2fbc26255c44b101da25da/README.md?code=true"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0038:claude#CWSD1",
+      "topicId": "xsa0038",
+      "blockKey": "claude",
+      "text": "I choose Claude for a free workshop when attendees can walk away with a working artifact they can adapt themselves.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.claude.com/en/articles/9547008-share-artifacts?refid=51d77956-5d8e-4c62-886a-6a73d3c336f9"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0038:chatgpt#CWSD2",
+      "topicId": "xsa0038",
+      "blockKey": "chatgpt",
+      "text": "I start beginners in ChatGPT because we can practice switching from discussion to file analysis before anyone has to decide whether to subscribe.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0052:essential#CWSA7",
+      "topicId": "xsa0052",
+      "blockKey": "essential",
+      "text": "For a model I expect other teams to build on, I require a license that permits reuse and enough information about how it was built to reproduce the work.",
+      "status": "documented",
+      "sources": [
+        "https://opensource.org/ai/open-source-ai-definition"
+      ],
+      "researchContext": [
+        "https://opensource.org/ai/open-source-ai-definition"
+      ],
+      "note": "OSI explicitly ties open-source AI to rights to use, study, modify and share and to the preferred form for modifications. This documents a standards rationale rather than a preference estimate."
+    },
+    {
+      "id": "R:xsa0052:essential#CWSD1",
+      "topicId": "xsa0052",
+      "blockKey": "essential",
+      "text": "If my group makes an improvement, I need the right to distribute our modified version to the community that helped build it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://opensource.org/ai/open-source-ai-definition"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0052:useful#CWSD2",
+      "topicId": "xsa0052",
+      "blockKey": "useful",
+      "text": "I value the option to hire a different team to adapt the model later, even if I use a hosted service today.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://opensource.org/ai/open-source-ai-definition"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0052:irrelevant#CWSD3",
+      "topicId": "xsa0052",
+      "blockKey": "irrelevant",
+      "text": "I buy a service that must produce audit records. A license to modify the model would do nothing to meet that requirement.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help-lb.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0018:opt-out#CWSD1",
+      "topicId": "xsa0018",
+      "blockKey": "opt-out",
+      "text": "I want to choose individual conversations to contribute through feedback. A standing invitation would include too many unfinished ideas.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0018:dont-mind#CWSD2",
+      "topicId": "xsa0018",
+      "blockKey": "dont-mind",
+      "text": "I work in a dialect the system handles poorly. I am willing to contribute examples of the mistakes it makes with my wording.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0018:default#CWSD3",
+      "topicId": "xsa0018",
+      "blockKey": "default",
+      "text": "I keep the default in an organization workspace when training is already off there. I would check again before using a personal account.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0019:policy-only#CWSD1",
+      "topicId": "xsa0019",
+      "blockKey": "policy-only",
+      "text": "I ask where a prompt is processed as well as where it is stored. A headquarters address answers neither question.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0019:doesnt-matter#CWSD2",
+      "topicId": "xsa0019",
+      "blockKey": "doesnt-matter",
+      "text": "If I run a downloaded model myself, the developer’s home country tells me very little about who receives my questions.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://opensource.org/ai/open-source-ai-definition"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0020:top-factor#CWSD1",
+      "topicId": "xsa0020",
+      "blockKey": "top-factor",
+      "text": "I need to be able to lend someone my screen without a sensitive question appearing in the sidebar later.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0020:capability-wins#CWSD2",
+      "topicId": "xsa0020",
+      "blockKey": "capability-wins",
+      "text": "I will use the stronger model if I can keep a one-off inquiry from shaping future answers.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0020:barely#CWSD3",
+      "topicId": "xsa0020",
+      "blockKey": "barely",
+      "text": "Most of my prompts are examples I plan to publish with an open project. I want other people to be able to reproduce them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://opensource.org/ai/open-source-ai-definition"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0021:approved-only#CWSD1",
+      "topicId": "xsa0021",
+      "blockKey": "approved-only",
+      "text": "If a client disputes a summary, I need our records team to be able to recover the exchange that produced it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help-lb.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0021:keep-out#CWSD2",
+      "topicId": "xsa0021",
+      "blockKey": "keep-out",
+      "text": "I have seen old shared folders with much broader permissions than anyone remembers. I will keep work material out until we review them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-architecture-data-protection-auditing"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0051:mine#CWSD1",
+      "topicId": "xsa0051",
+      "blockKey": "mine",
+      "text": "I want to reserve memory for the model my household uses most and set the queue rules myself.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://github.com/ollama/ollama/blob/main/docs/faq.mdx"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0051:rented#CWSD2",
+      "topicId": "xsa0051",
+      "blockKey": "rented",
+      "text": "I need a machine with enough memory for several simultaneous sessions only during workshops. I would rent it for those dates.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://github.com/ollama/ollama/blob/main/docs/faq.mdx"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0051:cloud#CWSD3",
+      "topicId": "xsa0051",
+      "blockKey": "cloud",
+      "text": "I want the supplier to maintain the records integration our auditors use. Running the model is only part of the job.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help-lb.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0053:jurisdiction-matters#CWSD1",
+      "topicId": "xsa0053",
+      "blockKey": "jurisdiction-matters",
+      "text": "A promise about stored files leaves a gap for me if live requests can still be processed somewhere else.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0053:trust-the-provider#CWSD2",
+      "topicId": "xsa0053",
+      "blockKey": "trust-the-provider",
+      "text": "I put more weight on whether we can investigate an incident afterward than on a regional label alone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help-lb.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
       ],
       "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
     }
