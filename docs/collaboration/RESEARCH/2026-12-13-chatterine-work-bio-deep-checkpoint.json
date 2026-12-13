@@ -1,0 +1,1122 @@
+{
+  "skin": "biocapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "50e90dd7de29b13c0747cd1465a581e54d221db3ff43725f23c9e1c52b276a93",
+    "topics": 46
+  },
+  "coverage": [
+    {
+      "id": "xbi0001",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "What counts as alive",
+      "topic": "Essence of being alive",
+      "baselineBlocks": {
+        "self-replicating-information": 4,
+        "metabolic-autopoiesis": 4,
+        "thermodynamic-dissipation": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0002",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "What counts as alive",
+      "topic": "Origin of life",
+      "baselineBlocks": {
+        "inevitable-chemistry": 4,
+        "panspermia-seeding": 4,
+        "rare-bottleneck": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0003",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "What counts as alive",
+      "topic": "Viruses & borderline entities",
+      "baselineBlocks": {
+        "fully-alive-agents": 4,
+        "non-living-parasites": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0004",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "What counts as alive",
+      "topic": "Extremophiles",
+      "baselineBlocks": {
+        "life-is-tougher": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0005",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "What counts as alive",
+      "topic": "Synthetic life",
+      "baselineBlocks": {
+        "life-when-it-works": 4,
+        "engineering-not-life": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0006",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Evolution's engine",
+      "topic": "Primary unit of selection",
+      "baselineBlocks": {
+        "selfish-gene-eye": 4,
+        "whole-organism-fitness": 4,
+        "multi-level-selection": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0007",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Evolution's engine",
+      "topic": "Adaptationism vs. structural constraint",
+      "baselineBlocks": {
+        "pan-selectionist": 4,
+        "bauplan-constraints": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0008",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Evolution's engine",
+      "topic": "Extended evolutionary synthesis",
+      "baselineBlocks": {
+        "synthesis-sufficient": 4,
+        "plasticity-central": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0009",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Evolution's engine",
+      "topic": "Contingency vs. convergence",
+      "baselineBlocks": {
+        "tape-yields-aliens": 4,
+        "convergent-attractors": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0010",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Evolution's engine",
+      "topic": "The pace of change",
+      "baselineBlocks": {
+        "gradual": 4,
+        "it-depends": 4,
+        "punctuated": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0011",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Evolution's engine",
+      "topic": "Genetic drift",
+      "baselineBlocks": {
+        "drift-matters": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0012",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Evolution's engine",
+      "topic": "Sexual selection",
+      "baselineBlocks": {
+        "a-second-engine": 4,
+        "selection-by-another-name": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0043",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Evolution's engine",
+      "topic": "What is a biological function?",
+      "baselineBlocks": {
+        "selected-effect": 4,
+        "organizational": 4,
+        "designable": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0044",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Evolution's engine",
+      "topic": "What is a species?",
+      "baselineBlocks": {
+        "reproductive-isolation": 4,
+        "ecological-niche": 4,
+        "phylogenetic-lineage": 4,
+        "operational": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xbi0046",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Evolution's engine",
+      "topic": "Is evolution going anywhere?",
+      "baselineBlocks": {
+        "no-direction": 4,
+        "increasing-complexity": 4,
+        "steerable": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0013",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Genes & inheritance",
+      "topic": "Nature & nurture",
+      "baselineBlocks": {
+        "genetic-architecture": 4,
+        "developmental-plasticity": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0014",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Genes & inheritance",
+      "topic": "Epigenetics",
+      "baselineBlocks": {
+        "a-real-inheritance": 4,
+        "mostly-marketing": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0015",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "category": "Genes & inheritance",
+      "topic": "Ancestry testing",
+      "baselineBlocks": {
+        "real-knowledge": 4,
+        "astrology-with-data": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xbi0016",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Genes & inheritance",
+      "topic": "Sociobiology & evolutionary psychology",
+      "baselineBlocks": {
+        "evolved-modules": 4,
+        "cultural-learning": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0017",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 1 earlier candidates retained.",
+      "category": "Minds & behavior",
+      "topic": "Animal consciousness",
+      "baselineBlocks": {
+        "widespread": 4,
+        "rare-and-recent": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0018",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Minds & behavior",
+      "topic": "Instinct & learning",
+      "baselineBlocks": {
+        "instinct-leads": 4,
+        "instincts-to-learn": 4,
+        "learning-leads": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0019",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Minds & behavior",
+      "topic": "Altruism in nature",
+      "baselineBlocks": {
+        "kinship-explains-it": 4,
+        "more-than-kinship": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0020",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Minds & behavior",
+      "topic": "Plant signaling",
+      "baselineBlocks": {
+        "a-wood-wide-web": 4,
+        "chemistry-not-conversation": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0021",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "The cell, the body & aging",
+      "topic": "Cancer",
+      "baselineBlocks": {
+        "evolution-in-miniature": 4,
+        "a-systems-failure": 4
+      },
+      "candidates": 2
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xbi0001:self-replicating-information#CWDEEP1",
+      "topicId": "xbi0001",
+      "blockKey": "self-replicating-information",
+      "text": "I want to explain what keeps a lineage recognizable when none of the original material is still present.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Life. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0001:metabolic-autopoiesis#CWDEEP2",
+      "topicId": "xbi0001",
+      "blockKey": "metabolic-autopoiesis",
+      "text": "I want a definition that explains what a living individual is doing during the years when it never reproduces.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Life. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0001:thermodynamic-dissipation#CWDEEP3",
+      "topicId": "xbi0001",
+      "blockKey": "thermodynamic-dissipation",
+      "text": "I find the continual cost of maintaining order more revealing than a snapshot of how intricate an object looks.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Life. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0002:inevitable-chemistry#CWDEEP1",
+      "topicId": "xbi0002",
+      "blockKey": "inevitable-chemistry",
+      "text": "I give some weight to how early life appears in the portion of Earth’s history we can read, even though one planet cannot settle the odds.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/exoplanets/search-for-life/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Are We Alone? - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0002:rare-bottleneck#CWDEEP2",
+      "topicId": "xbi0002",
+      "blockKey": "rare-bottleneck",
+      "text": "I distinguish finding a common ingredient from finding a second independent beginning. The first can happen often while the second remains rare.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/astrobiology/researchers/life-detection-resources/ladder-of-life-detection/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Ladder of Life Detection - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0002:panspermia-seeding#CWDEEP3",
+      "topicId": "xbi0002",
+      "blockKey": "panspermia-seeding",
+      "text": "If two worlds shared a deep biological history, I would consider common ancestry before counting them as independent origins.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://sma.nasa.gov/sma-disciplines/planetary-protection/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Planetary Protection. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0003:fully-alive-agents#CWDEEP1",
+      "topicId": "xbi0003",
+      "blockKey": "fully-alive-agents",
+      "text": "I hesitate to classify an evolving lineage by looking only at the stage when it is inactive.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Life. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0003:non-living-parasites#CWDEEP2",
+      "topicId": "xbi0003",
+      "blockKey": "non-living-parasites",
+      "text": "I distinguish the persistence of a lineage from the existence of an individual that maintains itself between generations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Life. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0004:life-is-tougher#CWDEEP1",
+      "topicId": "xbi0004",
+      "blockKey": "life-is-tougher",
+      "text": "I have stopped treating conditions that make human exploration difficult as a good guide to what other forms of life could tolerate.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/exoplanets/search-for-life/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Are We Alone? - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0004:life-is-tougher#CWDEEP2",
+      "topicId": "xbi0004",
+      "blockKey": "life-is-tougher",
+      "text": "Each revision to the limits of habitability makes me more cautious about interpreting an unsuccessful search as evidence of absence.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/astrobiology/researchers/life-detection-resources/ladder-of-life-detection/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Ladder of Life Detection - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0005:life-when-it-works#CWDEEP1",
+      "topicId": "xbi0005",
+      "blockKey": "life-when-it-works",
+      "text": "I would give two otherwise indistinguishable living things the same status even if I knew who designed one of them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Life. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0005:engineering-not-life#CWDEEP2",
+      "topicId": "xbi0005",
+      "blockKey": "engineering-not-life",
+      "text": "I distinguish making a change within a continuous history of living cells from accounting for the beginning of that history.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Life. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0006:selfish-gene-eye#CWDEEP1",
+      "topicId": "xbi0006",
+      "blockKey": "selfish-gene-eye",
+      "text": "I want to explain why a trait can spread even when it comes at a cost to some of the individuals that carry it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/selection-units/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Units and Levels of Selection. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0006:whole-organism-fitness#CWDEEP2",
+      "topicId": "xbi0006",
+      "blockKey": "whole-organism-fitness",
+      "text": "I care about how a set of traits works together in the life of an individual. Isolating one contribution can hide the tradeoffs.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/selection-units/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Units and Levels of Selection. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0006:multi-level-selection#CWDEEP3",
+      "topicId": "xbi0006",
+      "blockKey": "multi-level-selection",
+      "text": "I want language for a change whose direction within each group differs from the direction across the whole population.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2025/entries/selection-units/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Units and Levels of Selection. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0007:pan-selectionist#CWDEEP1",
+      "topicId": "xbi0007",
+      "blockKey": "pan-selectionist",
+      "text": "I find an adaptive explanation useful when it predicts which tradeoff we should see in another environment before we look.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/adaptationism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Adaptationism. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0007:bauplan-constraints#CWDEEP2",
+      "topicId": "xbi0007",
+      "blockKey": "bauplan-constraints",
+      "text": "I want to know which alternatives were even available before I describe the surviving form as the best solution.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/adaptationism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Adaptationism. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0007:bauplan-constraints#CWDEEP3",
+      "topicId": "xbi0007",
+      "blockKey": "bauplan-constraints",
+      "text": "I worry about attributing a separate advantage to every detail when several features change together.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/adaptationism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Adaptationism. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0008:synthesis-sufficient#CWDEEP1",
+      "topicId": "xbi0008",
+      "blockKey": "synthesis-sufficient",
+      "text": "I distinguish a new emphasis in what biologists study from a result that the existing account genuinely cannot accommodate.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/evolution/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Evolution. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0008:plasticity-central#CWDEEP2",
+      "topicId": "xbi0008",
+      "blockKey": "plasticity-central",
+      "text": "A population responding to a challenge before an inherited difference spreads changes the story I would tell about its history.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/26246559/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The extended evolutionary synthesis: its structure, assumptions and predictions.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0008:plasticity-central#CWDEEP3",
+      "topicId": "xbi0008",
+      "blockKey": "plasticity-central",
+      "text": "I want the surroundings a generation leaves to its successors in the explanation alongside the traits it passes on.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/26246559/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The extended evolutionary synthesis: its structure, assumptions and predictions.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0009:tape-yields-aliens#CWDEEP1",
+      "topicId": "xbi0009",
+      "blockKey": "tape-yields-aliens",
+      "text": "A familiar solution can depend on an earlier accident. I want to know which possibilities disappeared when that accident happened.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/macroevolution/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Macroevolution. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0009:convergent-attractors#CWDEEP2",
+      "topicId": "xbi0009",
+      "blockKey": "convergent-attractors",
+      "text": "I find recurrence especially informative when lineages arrive at similar solutions from very different starting points.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/macroevolution/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Macroevolution. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0009:tape-yields-aliens#CWDEEP3",
+      "topicId": "xbi0009",
+      "blockKey": "tape-yields-aliens",
+      "text": "I give weight to the lineages that disappeared before we could see what other solutions they might have reached.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/macroevolution/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Macroevolution. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0010:gradual#CWDEEP1",
+      "topicId": "xbi0010",
+      "blockKey": "gradual",
+      "text": "A change that looks sudden on a geological chart can still occupy many generations. I want the scale made explicit.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/macroevolution/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Macroevolution. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0010:it-depends#CWDEEP2",
+      "topicId": "xbi0010",
+      "blockKey": "it-depends",
+      "text": "I expect the visible pace to differ depending on whether we track a single trait or the appearance of new lineages.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/macroevolution/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Macroevolution. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0010:punctuated#CWDEEP3",
+      "topicId": "xbi0010",
+      "blockKey": "punctuated",
+      "text": "I think a long interval of stability deserves an explanation in its own right.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/macroevolution/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Macroevolution. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0011:drift-matters#CWDEEP1",
+      "topicId": "xbi0011",
+      "blockKey": "drift-matters",
+      "text": "I want to know how much of a difference between populations could trace back to who happened to be present at the beginning.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.genome.gov/genetics-glossary/Genetic-Drift"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Genetic Drift. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0011:drift-matters#CWDEEP2",
+      "topicId": "xbi0011",
+      "blockKey": "drift-matters",
+      "text": "I am reluctant to infer that a trait was useful simply because it is common in a small isolated population.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.genome.gov/genetics-glossary/Genetic-Drift"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Genetic Drift. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0012:a-second-engine#CWDEEP1",
+      "topicId": "xbi0012",
+      "blockKey": "a-second-engine",
+      "text": "I want a separate place for the preferences of the chooser because those preferences can change along with the traits being chosen.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/feminist-philosophy-biology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Feminist Philosophy of Biology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0012:selection-by-another-name#CWDEEP2",
+      "topicId": "xbi0012",
+      "blockKey": "selection-by-another-name",
+      "text": "I see finding a mate and surviving to reproduce as different parts of the same accounting. A gain in one can offset a loss in the other.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/evolution/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Evolution. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0043:selected-effect#CWDEEP1",
+      "topicId": "xbi0043",
+      "blockKey": "selected-effect",
+      "text": "I want to explain how an organ can have a function it currently fails to perform.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/teleology-biology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Teleological Notions in Biology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0043:organizational#CWDEEP2",
+      "topicId": "xbi0043",
+      "blockKey": "organizational",
+      "text": "A newly useful contribution to a living system matters to me even before it has a long history of selection behind it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/teleology-biology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Teleological Notions in Biology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0043:designable#CWDEEP3",
+      "topicId": "xbi0043",
+      "blockKey": "designable",
+      "text": "I want to distinguish the purpose someone assigns to a feature from the reason it persisted in the first place.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/teleology-biology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Teleological Notions in Biology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0044:reproductive-isolation#CWDEEP1",
+      "topicId": "xbi0044",
+      "blockKey": "reproductive-isolation",
+      "text": "I care about processes keeping two groups distinct even when their members look almost identical.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/species/?level=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Species. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0044:ecological-niche#CWDEEP2",
+      "topicId": "xbi0044",
+      "blockKey": "ecological-niche",
+      "text": "I want to recognize groups whose different ways of making a living keep them apart in the same place.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/species/?level=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Species. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0044:phylogenetic-lineage#CWDEEP3",
+      "topicId": "xbi0044",
+      "blockKey": "phylogenetic-lineage",
+      "text": "I need a concept I can use for organisms known only from different periods in the fossil record.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/species/?level=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Species. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0044:operational#CWDEEP4",
+      "topicId": "xbi0044",
+      "blockKey": "operational",
+      "text": "A field survey and an account of ancestry can need different boundaries. I want to know what decision the classification serves.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-pluralism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Pluralism (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0046:no-direction#CWDEEP1",
+      "topicId": "xbi0046",
+      "blockKey": "no-direction",
+      "text": "A rising upper limit tells me little about the direction of the typical lineage. I want to see what happened to the rest of the distribution.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/macroevolution/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Macroevolution. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0046:increasing-complexity#CWDEEP2",
+      "topicId": "xbi0046",
+      "blockKey": "increasing-complexity",
+      "text": "I am interested in the appearance of new levels of organization even if most organisms remain simple.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2026/entries/levels-org-biology/index.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Levels of Organization in Biology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0046:steerable#CWDEEP3",
+      "topicId": "xbi0046",
+      "blockKey": "steerable",
+      "text": "I think conservation choices already influence which forms of life get a chance to adapt. I want us to acknowledge that responsibility.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.cbd.int/gbf/targets/4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Target 4. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0013:genetic-architecture#CWDEEP1",
+      "topicId": "xbi0013",
+      "blockKey": "genetic-architecture",
+      "text": "I want an explanation for why people in very similar surroundings can respond so differently to the same change.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.genome.gov/genetics-glossary/Gene-Environment-Interaction"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Gene Environment Interaction. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0013:developmental-plasticity#CWDEEP2",
+      "topicId": "xbi0013",
+      "blockKey": "developmental-plasticity",
+      "text": "I care whether a difference remains when the surrounding conditions change. An estimate from one setting cannot answer that by itself.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.genome.gov/genetics-glossary/Gene-Environment-Interaction"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Gene Environment Interaction. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0013:developmental-plasticity#CWDEEP3",
+      "topicId": "xbi0013",
+      "blockKey": "developmental-plasticity",
+      "text": "I want to know which opportunities were available during development before treating an adult difference as inevitable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/win2021/entries/innate-acquired/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Distinction Between Innate and Acquired Characteristics (Stanford Encyclopedia of Philosophy/Winter 2021 Edition). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0014:a-real-inheritance#CWDEEP1",
+      "topicId": "xbi0014",
+      "blockKey": "a-real-inheritance",
+      "text": "I find it significant that a cell can retain a pattern of activity across divisions without a change in the underlying sequence.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.genome.gov/about-genomics/fact-sheets/Epigenomics-Fact-Sheet"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Epigenomics Fact Sheet. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0014:mostly-marketing#CWDEEP2",
+      "topicId": "xbi0014",
+      "blockKey": "mostly-marketing",
+      "text": "I want to know whether someone means inheritance between cells or inheritance from parent to child. A result about one can sound like a claim about the other.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.genome.gov/about-genomics/fact-sheets/Epigenomics-Fact-Sheet"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Epigenomics Fact Sheet. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0014:mostly-marketing#CWDEEP3",
+      "topicId": "xbi0014",
+      "blockKey": "mostly-marketing",
+      "text": "I worry that a shared environment can disappear from the story once a biological association has been named.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.genome.gov/genetics-glossary/Gene-Environment-Interaction"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Gene Environment Interaction. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0015:astrology-with-data#CW-BIO-CS-1",
+      "topicId": "xbi0015",
+      "blockKey": "astrology-with-data",
+      "text": "I will not use a consumer ancestry percentage to claim citizenship in a tribal nation. The community establishes its membership criteria.",
+      "status": "documented",
+      "note": "State guidance expressly distinguishes ancestry evidence from a tribe’s own eligibility criteria. This is about political membership independent of panel reliability.",
+      "sources": [
+        "https://www.michigan.gov/mdhhs/faq/native-american-affairs"
+      ]
+    },
+    {
+      "id": "R:xbi0015:real-knowledge#CWDEEP1",
+      "topicId": "xbi0015",
+      "blockKey": "real-knowledge",
+      "text": "I value a clue that tells me which branch of a family history to investigate even when it cannot settle the story on its own.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.genome.gov/about-genomics/policy-issues/population-descriptors-in-genomics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Use of Population Descriptors in Genomics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0015:astrology-with-data#CWDEEP2",
+      "topicId": "xbi0015",
+      "blockKey": "astrology-with-data",
+      "text": "I question a category that changes with the comparison group while my actual ancestors stay the same.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.genome.gov/about-genomics/policy-issues/population-descriptors-in-genomics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Use of Population Descriptors in Genomics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0015:astrology-with-data#CWDEEP3",
+      "topicId": "xbi0015",
+      "blockKey": "astrology-with-data",
+      "text": "I do not want the best represented populations in a database to determine whose family stories sound credible.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.genome.gov/about-genomics/policy-issues/population-descriptors-in-genomics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Use of Population Descriptors in Genomics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0016:evolved-modules#CWDEEP1",
+      "topicId": "xbi0016",
+      "blockKey": "evolved-modules",
+      "text": "I find a specialized account persuasive when it explains why the same person solves one kind of problem easily and struggles with a logically similar one.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/evolutionary-psychology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Evolutionary Psychology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0016:cultural-learning#CWDEEP2",
+      "topicId": "xbi0016",
+      "blockKey": "cultural-learning",
+      "text": "I want to know how much instruction people received without anyone calling it instruction, especially through repeated observation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/win2021/entries/innate-acquired/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Distinction Between Innate and Acquired Characteristics (Stanford Encyclopedia of Philosophy/Winter 2021 Edition). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0016:cultural-learning#CWDEEP3",
+      "topicId": "xbi0016",
+      "blockKey": "cultural-learning",
+      "text": "I hesitate to treat a pattern in one familiar social environment as a feature of every human mind.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/evolutionary-psychology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Evolutionary Psychology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0017:widespread#CW-BIO-CS-2",
+      "topicId": "xbi0017",
+      "blockKey": "widespread",
+      "text": "I include a wider range of animals in welfare decisions when there is credible evidence of experience. Waiting for agreement on the exact boundary risks allowing preventable suffering.",
+      "status": "documented",
+      "note": "The declaration supports welfare consideration under uncertainty. This is a decision rule, not another behavioral sign or a prevalence estimate.",
+      "sources": [
+        "https://sites.google.com/nyu.edu/nydeclaration/declaration"
+      ]
+    },
+    {
+      "id": "R:xbi0017:widespread#CWDEEP1",
+      "topicId": "xbi0017",
+      "blockKey": "widespread",
+      "text": "I worry that a test built around human ways of answering could miss an experience expressed through a very different body.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://sites.google.com/nyu.edu/nydeclaration/declaration?pli=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The New York Declaration on Animal Consciousness. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0017:rare-and-recent#CWDEEP2",
+      "topicId": "xbi0017",
+      "blockKey": "rare-and-recent",
+      "text": "I would distinguish flexible behavior from a felt point of view before concluding that experience is widespread.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://ibok.ipbes.net/en/report?chapter=http%3A%2F%2Fontology.ipbes.net%2Freport%2Fch%2FIAS23ch4&report=http%3A%2F%2Fontology.ipbes.net%2Freport%2FIAS23&subchapter=http%3A%2F%2Fontology.ipbes.net%2Freport%2Fsch%2FIAS23-4.3.1.3"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IPBES Report Navigator. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0018:instinct-leads#CWDEEP1",
+      "topicId": "xbi0018",
+      "blockKey": "instinct-leads",
+      "text": "I give weight to behaviors that appear before there has been much opportunity to observe another individual doing them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/win2021/entries/innate-acquired/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Distinction Between Innate and Acquired Characteristics (Stanford Encyclopedia of Philosophy/Winter 2021 Edition). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0018:instincts-to-learn#CWDEEP2",
+      "topicId": "xbi0018",
+      "blockKey": "instincts-to-learn",
+      "text": "I am interested in why an animal learns some patterns from very little exposure but struggles to acquire others it encounters every day.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/win2021/entries/innate-acquired/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Distinction Between Innate and Acquired Characteristics (Stanford Encyclopedia of Philosophy/Winter 2021 Edition). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0018:learning-leads#CWDEEP3",
+      "topicId": "xbi0018",
+      "blockKey": "learning-leads",
+      "text": "I want to explain how neighboring groups can maintain different habits across generations in similar surroundings.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/win2021/entries/innate-acquired/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Distinction Between Innate and Acquired Characteristics (Stanford Encyclopedia of Philosophy/Winter 2021 Edition). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0019:kinship-explains-it#CWDEEP1",
+      "topicId": "xbi0019",
+      "blockKey": "kinship-explains-it",
+      "text": "I want an explanation for costly help given to relatives who can never return the favor.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/altruism-biological/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Biological Altruism. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0019:more-than-kinship#CWDEEP2",
+      "topicId": "xbi0019",
+      "blockKey": "more-than-kinship",
+      "text": "I am especially interested in cooperation that persists among unrelated individuals even when the same pair is unlikely to meet again.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/altruism-biological/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Biological Altruism. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0020:chemistry-not-conversation#CWDEEP1",
+      "topicId": "xbi0020",
+      "blockKey": "chemistry-not-conversation",
+      "text": "I distinguish material moving between organisms from a sender directing help toward a particular recipient.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41559-023-01986-1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Positive citation bias and overinterpreted results lead to misinformation on common mycorrhizal networks in forests. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0020:chemistry-not-conversation#CWDEEP2",
+      "topicId": "xbi0020",
+      "blockKey": "chemistry-not-conversation",
+      "text": "I worry that a memorable account of a forest helping its young gets repeated more readily than findings that complicate the story.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41559-023-01986-1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Positive citation bias and overinterpreted results lead to misinformation on common mycorrhizal networks in forests. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0021:evolution-in-miniature#CWDEEP1",
+      "topicId": "xbi0021",
+      "blockKey": "evolution-in-miniature",
+      "text": "I find changes within one tumor over time easier to understand when I think about its different cell lineages having different histories.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.cancer.gov/about-cancer/understanding/what-is-cancer"
+      ],
+      "sources": [],
+      "note": "Editorial inference from What Is Cancer? - NCI. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0021:a-systems-failure#CWDEEP2",
+      "topicId": "xbi0021",
+      "blockKey": "a-systems-failure",
+      "text": "I want neighboring cells and the surrounding tissue in the explanation because the same cell behavior can have different consequences in different surroundings.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.cancer.gov/about-cancer/understanding/what-is-cancer"
+      ],
+      "sources": [],
+      "note": "Editorial inference from What Is Cancer? - NCI. Context only. No claim of prevalence or direct testimony."
+    }
+  ],
+  "reviewedTopicCount": 24,
+  "remainingTopicIds": [
+    "xbi0022",
+    "xbi0023",
+    "xbi0024",
+    "xbi0025",
+    "xbi0026",
+    "xbi0027",
+    "xbi0028",
+    "xbi0029",
+    "xbi0030",
+    "xbi0031",
+    "xbi0032",
+    "xbi0033",
+    "xbi0034",
+    "xbi0035",
+    "xbi0036",
+    "xbi0037",
+    "xbi0042",
+    "xbi0045",
+    "xbi0038",
+    "xbi0039",
+    "xbi0040",
+    "xbi0041"
+  ]
+}
