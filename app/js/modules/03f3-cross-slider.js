@@ -249,7 +249,13 @@
             var dir = (typeof opts.dir === "string" && opts.dir) ? opts.dir : "give";
             var compact = !!opts.compact;
             var get = opts.get || function () { return null; };
-            var onChange = opts.onChange || function () {};
+            var onChangeRaw = opts.onChange || function () {};
+            var onChange = function (v) {
+                // Active flank for the pole hovertip reason multi-select:
+                // last-moved puck wins (2026-12-13).
+                try { (window.__sxLastFlank = window.__sxLastFlank || {})[opts.topicId || "*"] = dir; } catch (_) {}
+                onChangeRaw(v);
+            };
             var onRelease = opts.onRelease || function () {};
             var label = opts.label || (dir.charAt(0).toUpperCase() + dir.slice(1));
             var leftLabel = opts.leftLabel || "Lean out";

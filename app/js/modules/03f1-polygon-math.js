@@ -262,6 +262,8 @@
                 el.setAttribute("data-tooltip-name", name);
                 el.setAttribute("data-tooltip-definition", def);
                 el.setAttribute("data-tooltip-tap-first", "");
+                el.setAttribute("data-tooltip-topic-id", topicId);
+                el.setAttribute("data-tooltip-pole-key", key);
                 // Pole-name color: the shared tooltip paints its name in
                 // the pole's color; a pole with no color leaves it plain.
                 const col = (typeof sxPoleColor === "function") ? sxPoleColor(topicId, key) : null;
@@ -273,6 +275,8 @@
                 el.removeAttribute("data-tooltip-name");
                 el.removeAttribute("data-tooltip-definition");
                 el.removeAttribute("data-tooltip-tap-first");
+                el.removeAttribute("data-tooltip-topic-id");
+                el.removeAttribute("data-tooltip-pole-key");
                 el.removeAttribute("data-tooltip-name-color");
                 delete el.dataset.ratingTooltip;
             }
@@ -335,7 +339,7 @@
                 // on every open); placard canvases never set it and keep
                 // resolving via Qr, the placard's current topic.
                 const line = sxPoleLine(canvas.__sxHoverTopicId || Qr, hit.key);
-                if (line) window.SX.SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(canvas.__sxHoverTopicId || Qr, hit.key) : null, canvas.__sxHoverTopicId || Qr);
+                if (line) window.SX.SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(canvas.__sxHoverTopicId || Qr, hit.key) : null, canvas.__sxHoverTopicId || Qr, hit.key);
                 else if (typeof window.SX.SX_TIP_HIDE === "function") window.SX.SX_TIP_HIDE();
             });
             canvas.addEventListener("pointerleave", () => {

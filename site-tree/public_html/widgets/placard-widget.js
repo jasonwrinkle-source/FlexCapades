@@ -374,6 +374,13 @@ function render(container, topic, topicId, state, opts) {
     $("rec-name").textContent = poles[1].label || "Receive";
     $("adv-name").style.color = poleColor(0);
     $("rec-name").style.color = poleColor(1);
+    [["adv-name", poles[0]], ["rec-name", poles[1]]].forEach(function (pair) {
+      var el = $(pair[0]); el.tabIndex = 0;
+      el.setAttribute("data-tip-name", pair[1].label || pair[1].key);
+      el.setAttribute("data-tip-def", "");
+      el.setAttribute("data-tip-color", el.style.color);
+      el.setAttribute("data-tip-pole", pair[1].key);
+    });
   } else {
     $("adv-name").textContent = "Advocacy — leaning";
     $("rec-name").textContent = "Receptivity — leaning";
@@ -396,7 +403,7 @@ function render(container, topic, topicId, state, opts) {
   } else {
     $("poles").innerHTML = poles.map(function (p, i) {
       var tip = tipPoles[i] || {};
-      return '<span class="pw-pole" tabindex="0" style="color:' + poleColor(i) + '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") + '" data-tip-color="' + poleColor(i) + '">' + esc(p.label || p.key) + "</span>";
+      return '<span class="pw-pole" tabindex="0" style="color:' + poleColor(i) + '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") + '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '">' + esc(p.label || p.key) + "</span>";
     }).join("");
   }
   var question = topic.question || (topic.hovertip && topic.hovertip.issue) || "";
@@ -711,7 +718,7 @@ function render(container, topic, topicId, state, opts) {
           var label = p.label || p.key;
           return '<div class="pw-pole-slider"><span class="pw-pole-slider-name" tabindex="0" style="color:' +
             poleColor(i) + '" data-tip-name="' + esc(label) + '" data-tip-def="' + esc(tip.text || "") +
-            '" data-tip-color="' + poleColor(i) + '">' + esc(label) + '</span>' +
+            '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '" data-tip-flank="' + g[0] + '">' + esc(label) + '</span>' +
             '<input type="range" min="-100" max="100" step="1" data-flank="' + g[0] + '" data-pole="' + i +
             '" aria-label="' + esc(g[1].slice(2) + " — " + label) + '">' +
             '<span class="pw-pole-slider-val"></span></div>';
@@ -750,7 +757,7 @@ function render(container, topic, topicId, state, opts) {
         var tip = tipPoles[i] || {};
         return '<span class="pw-corner" tabindex="0" data-corner="' + i + '" style="color:' + poleColor(i) +
           '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") +
-          '" data-tip-color="' + poleColor(i) + '">' + esc(p.label || p.key) + "</span>";
+          '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '">' + esc(p.label || p.key) + "</span>";
       }).join("") +
       '<button type="button" class="pw-puck pw-puck-adv" data-flank="advocacy" aria-label="Advocacy puck"></button>' +
       '<button type="button" class="pw-puck pw-puck-rec" data-flank="receptivity" aria-label="Receptivity puck"></button>' +
@@ -1288,11 +1295,53 @@ function render(container, topic, topicId, state, opts) {
     });
   });
   var tip = $("tip"), tipName = $("tip-name"), tipDef = $("tip-def");
+  function hideTip() { tip.hidden = true; tip.style.display = "none"; tip.classList.remove("pw-tip--reasons"); }
+  tip.addEventListener("mouseleave", hideTip);
   root.querySelectorAll("[data-tip-name]").forEach(function (el) {
     function show() {
       tipName.textContent = el.getAttribute("data-tip-name");
       tipName.style.color = el.getAttribute("data-tip-color") || "";
       tipDef.textContent = el.getAttribute("data-tip-def");
+      // Pole reasons multi-select (2026-12-13): reasons people hold
+      // this pole for, click toggles, persisted locally per
+      // topic+flank (library has no profile). Flank: give/receive
+      // poles are their own; else the label's flank or advocacy.
+      var poleKey = el.getAttribute("data-tip-pole");
+      var research = topic.research || {};
+      var entry = poleKey && (research[poleKey] || research.self);
+      var reasons = entry && Array.isArray(entry.reasonList) ? entry.reasonList.filter(function (r) { return r && r.id && r.text; }) : [];
+      tip.classList.toggle("pw-tip--reasons", reasons.length > 0);
+      if (reasons.length) {
+        var flank = (poleKey === "give" || poleKey === "receive") ? poleKey : (el.getAttribute("data-tip-flank") || "advocacy");
+        var storeKey = "pw-reasons:" + topic.id + ":" + flank;
+        var chosen = [];
+        try { chosen = JSON.parse(localStorage.getItem(storeKey) || "[]"); } catch (_) {}
+        var wrap = document.createElement("div"); wrap.className = "pw-tip-reasons";
+        var head = document.createElement("div"); head.className = "pw-tip-reasons-head";
+        head.textContent = "Reasons people hold this — " + flank.charAt(0).toUpperCase() + flank.slice(1) + " · click to select yours";
+        wrap.appendChild(head);
+        var list = document.createElement("div"); list.className = "pw-tip-reasons-list";
+        reasons.forEach(function (r) {
+          var b = document.createElement("button"); b.type = "button";
+          var sel = chosen.indexOf(r.id) !== -1;
+          b.className = "pw-tip-reason" + (sel ? " selected" : "");
+          b.setAttribute("aria-pressed", String(sel));
+          b.textContent = (sel ? "✓ " : "") + r.text;
+          b.addEventListener("click", function (ev) {
+            ev.preventDefault(); ev.stopPropagation();
+            var at = chosen.indexOf(r.id);
+            if (at === -1) chosen.push(r.id); else chosen.splice(at, 1);
+            try { localStorage.setItem(storeKey, JSON.stringify(chosen)); } catch (_) {}
+            var now = at === -1;
+            b.classList.toggle("selected", now);
+            b.setAttribute("aria-pressed", String(now));
+            b.textContent = (now ? "✓ " : "") + r.text;
+          });
+          list.appendChild(b);
+        });
+        wrap.appendChild(list);
+        tipDef.appendChild(wrap);
+      }
       tip.hidden = false;
       tip.style.display = "grid";
       var r = el.getBoundingClientRect(), rr = root.getBoundingClientRect();
@@ -1300,7 +1349,10 @@ function render(container, topic, topicId, state, opts) {
       tip.style.left = x + "px";
       tip.style.top = (r.bottom - rr.top + 8) + "px";
     }
-    function hide() { tip.hidden = true; tip.style.display = "none"; }
+    function hide(ev) {
+      if (ev && ev.relatedTarget && tip.contains(ev.relatedTarget)) return;
+      hideTip();
+    }
     el.addEventListener("mouseenter", show);
     el.addEventListener("mouseleave", hide);
     el.addEventListener("focus", show);

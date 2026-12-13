@@ -79,6 +79,7 @@
             if ("mouse" !== e.pointerType || !Bs.matches) return;
             const t = sxOutlineTooltipHost(e.target);
             if (!t || t.contains(e.relatedTarget)) return;
+            if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#uiTooltip")) return;
             const n = sxOutlineTooltipHost(e.relatedTarget);
             n ? sxShowOutlineTooltip(n, sxOutlineTooltipText(n), sxPointerPoint(e)) : sxHideOutlineTooltip();
         }), Ro.addEventListener("focusin", e => {
@@ -626,7 +627,7 @@
             }, 200);
         }
         function sxHideMapTooltip() {
-            nl && Fs.visibleFor(nl) && Fs.hide(), nl = null, il = null;
+            nl && Fs.visibleFor(nl) && Fs.hideSoon(), nl = null, il = null;
         }
         function sxPlaceMapTooltip(e = nl, t = il) {
             e && Fs.visibleFor(e) && Fs.position(t, e);
@@ -653,7 +654,7 @@
                 nl !== e || !Fs.visibleFor(e) || !dl.matches || t.pointerType && "mouse" !== t.pointerType || (il = sxPointerPoint(t), 
                 sxPlaceMapTooltip());
             }), e.addEventListener("pointerleave", t => {
-                nl !== e || t.relatedTarget && e.contains(t.relatedTarget) || sxHideMapTooltip();
+                nl !== e || t.relatedTarget && (e.contains(t.relatedTarget) || (t.relatedTarget.closest && t.relatedTarget.closest("#uiTooltip"))) || sxHideMapTooltip();
             }));
         }
         const pl = e => e && e.closest ? __sxClosestAction(e, "uiTooltip") : null;
@@ -680,6 +681,7 @@
         }), document.addEventListener("pointerout", e => {
             if (!dl.matches || e.pointerType && "mouse" !== e.pointerType) return;
             if (!pl(e.target)) return;
+            if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#uiTooltip")) return;
             const t = pl(e.relatedTarget);
             if (!t) {
                 // Left every tip: hide at once, and drop any pending switch.
@@ -702,7 +704,7 @@
         }), document.addEventListener("focusout", e => {
             e.target.closest && __sxClosestAction(e.target, "uiTooltip") && (e.relatedTarget && e.relatedTarget.closest && __sxClosestAction(e.relatedTarget, "uiTooltip") || sxHideMapTooltip());
         }), window.SX.sxOnPtr( e => {
-            if (nl && Fs.visibleFor(nl) && !nl.contains(e.target) && sxHideMapTooltip(), "mouse" === e.pointerType) return;
+            if (nl && Fs.visibleFor(nl) && !nl.contains(e.target) && !(e.target.closest && e.target.closest("#uiTooltip")) && sxHideMapTooltip(), "mouse" === e.pointerType) return;
             const t = e.target.closest && __sxClosestAction(e.target, "uiTooltipHover");
             t && sxShowMapTooltip(t, !0, sxPointerPoint(e));
         }, !0),         document.addEventListener("pointerdown", e => {

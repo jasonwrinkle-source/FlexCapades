@@ -316,15 +316,20 @@
             Object.keys(stored).forEach(function (id) { if (live[id]) out[id] = stored[id]; });
             return out;
         }
-        function sxSetReasonWeight(pid, tid, reasonId, weight, source) {
+        function sxSetReasonWeight(pid, tid, reasonId, weight, source, flank) {
             if (!pid || !tid || !reasonId) return false;
             var w = Math.max(-100, Math.min(100, Math.round(Number(weight) || 0)));
-            if (source !== "steward-stated" && source !== "steward-inferred") source = "steward-inferred";
+            // "manual" = the person clicked the reason themselves in the
+            // pole hovertip multi-select (2026-12-13); it overrides any
+            // inferred weight and is never silently overwritten by one.
+            if (source !== "steward-stated" && source !== "steward-inferred" && source !== "manual") source = "steward-inferred";
             var m = sxReasonWeightsMap();
             if (!m) return false;
             m[pid] || (m[pid] = {});
             m[pid][tid] || (m[pid][tid] = {});
-            m[pid][tid][reasonId] = { weight: w, source: source, updatedAt: new Date().toISOString() };
+            var prev = m[pid][tid][reasonId];
+            if (prev && prev.source === "manual" && source !== "manual") return false;
+            m[pid][tid][reasonId] = { weight: w, source: source, flank: flank || (prev && prev.flank) || null, updatedAt: new Date().toISOString() };
             try { sxTouchProfile(pid); } catch (_) {}
             return true;
         }

@@ -5078,15 +5078,20 @@ var sxProfileTimes = mt;
             Object.keys(stored).forEach(function (id) { if (live[id]) out[id] = stored[id]; });
             return out;
         }
-        function sxSetReasonWeight(pid, tid, reasonId, weight, source) {
+        function sxSetReasonWeight(pid, tid, reasonId, weight, source, flank) {
             if (!pid || !tid || !reasonId) return false;
             var w = Math.max(-100, Math.min(100, Math.round(Number(weight) || 0)));
-            if (source !== "steward-stated" && source !== "steward-inferred") source = "steward-inferred";
+            // "manual" = the person clicked the reason themselves in the
+            // pole hovertip multi-select (2026-12-13); it overrides any
+            // inferred weight and is never silently overwritten by one.
+            if (source !== "steward-stated" && source !== "steward-inferred" && source !== "manual") source = "steward-inferred";
             var m = sxReasonWeightsMap();
             if (!m) return false;
             m[pid] || (m[pid] = {});
             m[pid][tid] || (m[pid][tid] = {});
-            m[pid][tid][reasonId] = { weight: w, source: source, updatedAt: new Date().toISOString() };
+            var prev = m[pid][tid][reasonId];
+            if (prev && prev.source === "manual" && source !== "manual") return false;
+            m[pid][tid][reasonId] = { weight: w, source: source, flank: flank || (prev && prev.flank) || null, updatedAt: new Date().toISOString() };
             try { sxTouchProfile(pid); } catch (_) {}
             return true;
         }
@@ -20036,6 +20041,8 @@ var SX_POLE_LABEL_OFFSET = 13;
                 el.setAttribute("data-tooltip-name", name);
                 el.setAttribute("data-tooltip-definition", def);
                 el.setAttribute("data-tooltip-tap-first", "");
+                el.setAttribute("data-tooltip-topic-id", topicId);
+                el.setAttribute("data-tooltip-pole-key", key);
                 // Pole-name color: the shared tooltip paints its name in
                 // the pole's color; a pole with no color leaves it plain.
                 const col = (typeof sxPoleColor === "function") ? sxPoleColor(topicId, key) : null;
@@ -20047,6 +20054,8 @@ var SX_POLE_LABEL_OFFSET = 13;
                 el.removeAttribute("data-tooltip-name");
                 el.removeAttribute("data-tooltip-definition");
                 el.removeAttribute("data-tooltip-tap-first");
+                el.removeAttribute("data-tooltip-topic-id");
+                el.removeAttribute("data-tooltip-pole-key");
                 el.removeAttribute("data-tooltip-name-color");
                 delete el.dataset.ratingTooltip;
             }
@@ -20109,7 +20118,7 @@ var SX_POLE_LABEL_OFFSET = 13;
                 // on every open); placard canvases never set it and keep
                 // resolving via Qr, the placard's current topic.
                 const line = sxPoleLine(canvas.__sxHoverTopicId || Qr, hit.key);
-                if (line) window.SX.SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(canvas.__sxHoverTopicId || Qr, hit.key) : null, canvas.__sxHoverTopicId || Qr);
+                if (line) window.SX.SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(canvas.__sxHoverTopicId || Qr, hit.key) : null, canvas.__sxHoverTopicId || Qr, hit.key);
                 else if (typeof window.SX.SX_TIP_HIDE === "function") window.SX.SX_TIP_HIDE();
             });
             canvas.addEventListener("pointerleave", () => {
@@ -23797,7 +23806,13 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             var dir = (typeof opts.dir === "string" && opts.dir) ? opts.dir : "give";
             var compact = !!opts.compact;
             var get = opts.get || function () { return null; };
-            var onChange = opts.onChange || function () {};
+            var onChangeRaw = opts.onChange || function () {};
+            var onChange = function (v) {
+                // Active flank for the pole hovertip reason multi-select:
+                // last-moved puck wins (2026-12-13).
+                try { (window.__sxLastFlank = window.__sxLastFlank || {})[opts.topicId || "*"] = dir; } catch (_) {}
+                onChangeRaw(v);
+            };
             var onRelease = opts.onRelease || function () {};
             var label = opts.label || (dir.charAt(0).toUpperCase() + dir.slice(1));
             var leftLabel = opts.leftLabel || "Lean out";
@@ -30614,6 +30629,8 @@ var xs = 0;
                     r.dataset.ratingTooltip = tip;
                     r.setAttribute("data-tooltip-tap-first", "");
                     r.setAttribute("data-ui-tooltip", tip);
+                    r.setAttribute("data-tooltip-topic-id", e.id);
+                    r.setAttribute("data-tooltip-pole-key", i.single ? ((i.keys && i.keys[0]) || "self") : n);
                     const sep = tip.indexOf(" — ");
                     if (sep !== -1) {
                         r.setAttribute("data-tooltip-name", tip.slice(0, sep).trim());
@@ -32045,15 +32062,89 @@ var sxOutlineScrollTop = 0, sxOutlineScrollLeft = 0, sxOutlinePausedByViewSwitch
             } catch (err) { window.SX.sxErrLog("pole-mentions", err); }
         }
         window.SX.sxColorPoleMentionsIn = sxColorPoleMentionsIn;
+        // Pole hovertip reasons multi-select (Jason 2026-12-13): pole
+        // hovertips give the reasons people often hold that pole for,
+        // and each reason is a toggle persisted with the profile's
+        // reason weights. Header names the flank the selection belongs
+        // to — give/receive pole labels are their own flank; stance
+        // poles take the last-moved puck's flank, fresh topics default
+        // advocacy (give on classic skins). Manual clicks override
+        // inferred weights; inference never overwrites a manual choice
+        // (guarded in sxSetReasonWeight).
+        function sxPoleReasonsFor(topicId, poleKey) {
+            try {
+                const fn = (window.SX && window.SX.SX_RESEARCH_FOR_TOPIC) || window.__SX_RESEARCH_FOR_TOPIC;
+                const research = fn ? fn(topicId) : null;
+                if (!research || typeof research !== "object") return [];
+                const entry = research[poleKey] || research.self || null;
+                const list = entry && Array.isArray(entry.reasonList) ? entry.reasonList : [];
+                return list.filter(r => r && r.id && r.text);
+            } catch (_) { return []; }
+        }
+        function sxRenderPoleReasons(tipEl, defEl, anchor, opts) {
+            tipEl.classList.remove("ui-tooltip--reasons");
+            const topicId = (opts && opts.topicId) || anchor?.dataset?.tooltipTopicId || null;
+            const poleKey = (opts && opts.poleKey) || anchor?.dataset?.tooltipPoleKey || null;
+            if (!topicId || !poleKey) return;
+            const reasons = sxPoleReasonsFor(topicId, poleKey);
+            if (!reasons.length) return;
+            let flank, flankLabel;
+            if (poleKey === "give" || poleKey === "receive") {
+                flank = poleKey; flankLabel = poleKey === "give" ? "Give" : "Receive";
+            } else {
+                const stance = typeof sxDualPlacements === "function" && sxDualPlacements(topicId);
+                const last = (window.__sxLastFlank || {})[topicId] || (window.__sxLastFlank || {})["*"];
+                const pair = stance ? ["advocacy", "receptivity"] : ["give", "receive"];
+                flank = pair.includes(last) ? last : pair[0];
+                flankLabel = flank.charAt(0).toUpperCase() + flank.slice(1);
+            }
+            const pid = typeof sxActiveProfileId === "function" ? sxActiveProfileId() : null;
+            const weights = (pid && window.__sxGetReasonWeights) ? window.__sxGetReasonWeights(pid, topicId) : {};
+            const wrap = document.createElement("div");
+            wrap.className = "ui-tooltip-reasons";
+            const head = document.createElement("div");
+            head.className = "ui-tooltip-reasons-head";
+            head.textContent = "Reasons people hold this — " + flankLabel + (pid ? " · click to select yours" : " · load a profile to select yours");
+            wrap.appendChild(head);
+            const list = document.createElement("div");
+            list.className = "ui-tooltip-reasons-list";
+            reasons.forEach(r => {
+                const w = weights[r.id];
+                const selected = Boolean(w && w.weight > 0 && (!w.flank || w.flank === flank));
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "ui-tooltip-reason" + (selected ? " selected" : "") + (selected && w.source !== "manual" ? " inferred" : "");
+                b.setAttribute("aria-pressed", String(selected));
+                b.dataset.reasonId = r.id;
+                b.textContent = (selected ? "✓ " : "") + r.text;
+                b.disabled = !pid;
+                b.addEventListener("click", ev => {
+                    ev.preventDefault(); ev.stopPropagation();
+                    const now = b.classList.contains("selected");
+                    if (window.__sxSetReasonWeight) window.__sxSetReasonWeight(pid, topicId, r.id, now ? 0 : 100, "manual", flank);
+                    b.classList.toggle("selected", !now);
+                    b.classList.remove("inferred");
+                    b.setAttribute("aria-pressed", String(!now));
+                    b.textContent = (!now ? "✓ " : "") + r.text;
+                });
+                list.appendChild(b);
+            });
+            wrap.appendChild(list);
+            defEl.appendChild(wrap);
+            defEl.hidden = false;
+            tipEl.classList.add("ui-tooltip--reasons");
+        }
+
 var Fs = (() => {
             const n = e.byId("uiTooltip"), i = e.byId("uiTooltipName"), a = e.byId("uiTooltipDefinition"), r = e.byId("uiTooltipValue");
             let o = null, s = null, l = 0;
             function sxHideUiTooltip() {
                 t.clear(l), l = 0, o?.isConnected && "uiTooltip" === o.getAttribute("aria-describedby") && o.removeAttribute("aria-describedby"),
-                o = null, s = null, n.classList.remove("ui-tooltip--panel"), n.hidden = !0, i.textContent = "", i.style.color = "", a.textContent = "", r.textContent = "",
+                o = null, s = null, n.classList.remove("ui-tooltip--panel", "ui-tooltip--reasons"), n.hidden = !0, i.textContent = "", i.style.color = "", a.textContent = "", r.textContent = "",
                 n.parentNode !== document.body && document.body.appendChild(n);
             }
             function sxPlaceUiTooltip(e = s, t = o) {
+                if (n.classList.contains("ui-tooltip--reasons") && !n.hidden && o && n.dataset.sxPlacedFor === (o.dataset?.tooltipPoleKey || "") + "|" + (o.dataset?.tooltipTopicId || "")) return;
                 s = e, t && t.isConnected && !n.hidden && function(e, t, n) {
                     if (!e || e.hidden) return;
                     const i = e.getBoundingClientRect(), a = 12, r = Math.max(8, innerWidth - i.width - 8), o = Math.max(8, innerHeight - i.height - 8);
@@ -32067,7 +32158,7 @@ var Fs = (() => {
                             s = e.left + e.width / 2 - i.width / 2, l = e.bottom + 7, l + i.height > innerHeight - 8 && (l = e.top - i.height - 7);
                         }
                     }
-                    e.style.left = `${Math.max(8, Math.min(r, s))}px`, e.style.top = `${Math.max(8, Math.min(o, l))}px`;
+                    e.style.left = `${Math.max(8, Math.min(r, s))}px`, e.style.top = `${Math.max(8, Math.min(o, l))}px`, e.dataset.sxPlacedFor = (n?.dataset?.tooltipPoleKey || "") + "|" + (n?.dataset?.tooltipTopicId || "");
                 }(n, s, t);
             }
             return {
@@ -32093,7 +32184,7 @@ var Fs = (() => {
                     if (!p.name && !p.definition && !p.value) return void sxHideUiTooltip();
                     t.clear(l), o && o !== e && o.isConnected && "uiTooltip" === o.getAttribute("aria-describedby") && o.removeAttribute("aria-describedby"),
                     o = e, s = u.point ?? null, n.classList.toggle("ui-tooltip--panel", Boolean(e.closest && e.closest(".layout-editor"))), i.textContent = p.name, i.style.color = p.nameColor || "", a.textContent = p.definition, sxColorPoleMentionsIn(a, u.topicId || e.dataset?.tooltipTopicId || e.closest?.("[data-outline-id]")?.dataset.outlineId || e.closest?.("[data-layout-key]")?.dataset.layoutKey || null),
-                    a.hidden = !p.definition, r.textContent = p.value;
+                    a.hidden = !p.definition, r.textContent = p.value, sxRenderPoleReasons(n, a, e, u);
                     const h = (e.closest ? e.closest("dialog") : null) || document.body;
                     n.parentNode !== h && h.appendChild(n), n.hidden = !1, e.setAttribute("aria-describedby", "uiTooltip"),
                     sxPlaceUiTooltip(s, e), u.autoHide && (l = t.setTimeout(() => {
@@ -32101,6 +32192,11 @@ var Fs = (() => {
                     }, Number(u.duration) || 3200));
                 },
                 hide: sxHideUiTooltip,
+                hideSoon: function () {
+                    // Reasons tooltip: grace to travel anchor -> tooltip.
+                    if (!n.classList.contains("ui-tooltip--reasons")) return sxHideUiTooltip();
+                    t.clear(l); l = t.setTimeout(() => { if (!n.matches(":hover")) sxHideUiTooltip(); }, 450);
+                },
                 position: sxPlaceUiTooltip,
                 visibleFor: function(e) {
                     return !n.hidden && o === e;
@@ -32123,7 +32219,7 @@ var sxOutlineClickTimer = 0, sxOutlineClickTarget = null;
            has no DOM node per pole, so the paint module calls this with
            the canvas as anchor, the pole's full label as name, and its
            "Label — text" line as the definition. */
-        window.SX.SX_TIP_SHOW = function (anchorEl, name, text, clientX, clientY, nameColor, topicId) {
+        window.SX.SX_TIP_SHOW = function (anchorEl, name, text, clientX, clientY, nameColor, topicId, poleKey) {
             if (!anchorEl) return;
             let tipName = name || "Details";
             let tipDef = text || "";
@@ -32142,15 +32238,22 @@ var sxOutlineClickTimer = 0, sxOutlineClickTarget = null;
                 value: "",
                 nameColor: nameColor || "",
                 topicId: topicId || null,
+                poleKey: poleKey || null,
                 point: (Number.isFinite(clientX) && Number.isFinite(clientY)) ? { x: clientX, y: clientY, pointerType: "mouse" } : null
             });
         };
         window.SX.SX_TIP_HIDE = function () { Fs.hide(); };
+        // Interactive reasons: pointer may travel anchor -> tooltip and
+        // click toggles; leaving the tooltip hides it.
+        Fs.element.addEventListener("pointerenter", () => { /* cancel grace hide via show-state */ });
+        Fs.element.addEventListener("pointerleave", () => {
+            if (Fs.element.classList.contains("ui-tooltip--reasons")) Fs.hide();
+        });
 var Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             matches: !0
         };
         function sxHideOutlineTooltip() {
-            Ns && Fs.visibleFor(Ns) && Fs.hide(), Ns = null, _s = null;
+            Ns && Fs.visibleFor(Ns) && Fs.hideSoon(), Ns = null, _s = null;
         }
         function sxShowOutlineTooltip(e, t, n = null) {
             if (!e || !t) return void sxHideOutlineTooltip();
@@ -32408,6 +32511,7 @@ var Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             if ("mouse" !== e.pointerType || !Bs.matches) return;
             const t = sxOutlineTooltipHost(e.target);
             if (!t || t.contains(e.relatedTarget)) return;
+            if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#uiTooltip")) return;
             const n = sxOutlineTooltipHost(e.relatedTarget);
             n ? sxShowOutlineTooltip(n, sxOutlineTooltipText(n), sxPointerPoint(e)) : sxHideOutlineTooltip();
         }), Ro.addEventListener("focusin", e => {
@@ -32955,7 +33059,7 @@ var sxIsSampleRowTip = el => {
             }, 200);
         }
         function sxHideMapTooltip() {
-            nl && Fs.visibleFor(nl) && Fs.hide(), nl = null, il = null;
+            nl && Fs.visibleFor(nl) && Fs.hideSoon(), nl = null, il = null;
         }
         function sxPlaceMapTooltip(e = nl, t = il) {
             e && Fs.visibleFor(e) && Fs.position(t, e);
@@ -32982,7 +33086,7 @@ var dl = window.matchMedia ? window.matchMedia("(hover: hover)") : {
                 nl !== e || !Fs.visibleFor(e) || !dl.matches || t.pointerType && "mouse" !== t.pointerType || (il = sxPointerPoint(t), 
                 sxPlaceMapTooltip());
             }), e.addEventListener("pointerleave", t => {
-                nl !== e || t.relatedTarget && e.contains(t.relatedTarget) || sxHideMapTooltip();
+                nl !== e || t.relatedTarget && (e.contains(t.relatedTarget) || (t.relatedTarget.closest && t.relatedTarget.closest("#uiTooltip"))) || sxHideMapTooltip();
             }));
         }
 var pl = e => e && e.closest ? __sxClosestAction(e, "uiTooltip") : null;
@@ -33009,6 +33113,7 @@ var pl = e => e && e.closest ? __sxClosestAction(e, "uiTooltip") : null;
         }), document.addEventListener("pointerout", e => {
             if (!dl.matches || e.pointerType && "mouse" !== e.pointerType) return;
             if (!pl(e.target)) return;
+            if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#uiTooltip")) return;
             const t = pl(e.relatedTarget);
             if (!t) {
                 // Left every tip: hide at once, and drop any pending switch.
@@ -33031,7 +33136,7 @@ var pl = e => e && e.closest ? __sxClosestAction(e, "uiTooltip") : null;
         }), document.addEventListener("focusout", e => {
             e.target.closest && __sxClosestAction(e.target, "uiTooltip") && (e.relatedTarget && e.relatedTarget.closest && __sxClosestAction(e.relatedTarget, "uiTooltip") || sxHideMapTooltip());
         }), window.SX.sxOnPtr( e => {
-            if (nl && Fs.visibleFor(nl) && !nl.contains(e.target) && sxHideMapTooltip(), "mouse" === e.pointerType) return;
+            if (nl && Fs.visibleFor(nl) && !nl.contains(e.target) && !(e.target.closest && e.target.closest("#uiTooltip")) && sxHideMapTooltip(), "mouse" === e.pointerType) return;
             const t = e.target.closest && __sxClosestAction(e.target, "uiTooltipHover");
             t && sxShowMapTooltip(t, !0, sxPointerPoint(e));
         }, !0),         document.addEventListener("pointerdown", e => {

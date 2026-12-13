@@ -166,3 +166,10 @@
 .pw-embed .pw-note-share,
 .pw-embed .pw-description,
 .pw-embed .pw-receipt-row { display: none !important; }
+
+.pw-tip--reasons{pointer-events:auto;max-width:min(400px,calc(100% - 24px))}
+.pw-tip-reasons{margin-top:7px;border-top:1px solid var(--line-strong);padding-top:6px}
+.pw-tip-reasons-head{font-weight:800;font-size:11px;margin-bottom:5px;color:var(--ink)}
+.pw-tip-reasons-list{display:grid;gap:4px;max-height:min(38vh,300px);overflow-y:auto;scrollbar-width:thin}
+.pw-tip-reason{display:block;width:100%;text-align:left;padding:5px 8px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:12px;line-height:1.35;cursor:pointer}
+.pw-tip-reason.selected{background:var(--focus,#d7bd55);color:#10131a;font-weight:650}

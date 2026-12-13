@@ -311,6 +311,8 @@
                     r.dataset.ratingTooltip = tip;
                     r.setAttribute("data-tooltip-tap-first", "");
                     r.setAttribute("data-ui-tooltip", tip);
+                    r.setAttribute("data-tooltip-topic-id", e.id);
+                    r.setAttribute("data-tooltip-pole-key", i.single ? ((i.keys && i.keys[0]) || "self") : n);
                     const sep = tip.indexOf(" — ");
                     if (sep !== -1) {
                         r.setAttribute("data-tooltip-name", tip.slice(0, sep).trim());
