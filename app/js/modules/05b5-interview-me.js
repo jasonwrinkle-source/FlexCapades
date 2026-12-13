@@ -15,8 +15,18 @@
 // The prompt carries the full map appendix (the one canonical
 // builder in 05b3-map-talk.js) plus the ordered question list, so
 // the interviewer can clarify any question, pole, or reason from
-// the research context. The tour is about the map, not a profile:
-// no profile is required and no profile's ratings are injected.
+// the research context. State handoff (2026-12-12 inbox defect:
+// the interviewer did not know where the person stood and
+// improvised): per loaded profile person the prompt carries
+// phase labels, rated vs unrated per topic, current phase and
+// position, and the next unrated topic as the start point —
+// never question 1 unconditionally when earlier topics are
+// rated. Settled topics (firm rating or shared note, the
+// cartography settled-per-person rule) are listed as already
+// settled, confirm-only if revisited, never re-interviewed in
+// full; Interview Me starts at the next unrated topic. Rating
+// values themselves are not injected, only rated/unrated state,
+// Veil-filtered like the settled rule.
 //
 // This module is core (data-bootstrap.js) so the Hot List button
 // and dialog work from any view, like conversational cartography.
@@ -55,10 +65,14 @@
             var ladder = (typeof window.SX.SX_GUIDED_LADDER === "function")
                 ? window.SX.SX_GUIDED_LADDER() : null;
             var phases = ladder && Array.isArray(ladder.phases) ? ladder.phases : [];
-            phases.forEach(function (phase) {
+            phases.forEach(function (phase, pi) {
+                var label = "Phase " + (phase.index || (pi + 1)) +
+                    (phase.title ? " · " + phase.title : "");
                 (phase.ids || []).forEach(function (id) {
                     if (byId[id] && !seen[id]) {
                         seen[id] = true;
+                        byId[id].phase = label;
+                        byId[id].phaseIndex = phase.index || (pi + 1);
                         order.push(byId[id]);
                     }
                 });
@@ -67,6 +81,7 @@
         catalog.forEach(function (t) {
             if (!seen[t.id]) {
                 seen[t.id] = true;
+                byId[t.id].phase = byId[t.id].phase || "Full map";
                 order.push(byId[t.id]);
             }
         });
@@ -89,6 +104,77 @@
             if (id && skins && skins[id] && skins[id].name) return skins[id].name;
             return "";
         } catch (e) { return ""; }
+    }
+
+
+    // Rated topic ids for one loaded person, from their own
+    // record: a rating record carrying any finite number, or a
+    // note on the topic (the Hot List rated rule, any flank).
+    // Veil-filtered when the Veil predicate is available, so a
+    // withheld topic's rated state does not leak into the prompt.
+    function sxInterviewMeRatedTopicIdsFor(profileId) {
+        var rated = {};
+        try {
+            var store = window.FlexcapadesStore;
+            var st = (window.SX && window.SX.State) || null;
+            var passesVeil = (typeof window !== "undefined") ? window.__sxTopicPassesVeil : null;
+            var ratings = {};
+            if (st && typeof st.getRatings === "function") ratings = st.getRatings(profileId) || {};
+            else if (store && typeof store.getRatings === "function") ratings = store.getRatings(profileId) || {};
+            Object.keys(ratings).forEach(function (tid) {
+                if (typeof passesVeil === "function" && !passesVeil(tid, profileId)) return;
+                var rec = ratings[tid];
+                if (!rec || typeof rec !== "object") return;
+                var has = false;
+                Object.keys(rec).forEach(function (k) {
+                    var v = rec[k];
+                    if (typeof v === "number" && Number.isFinite(v)) has = true;
+                    else if (v && typeof v === "object") Object.keys(v).forEach(function (k2) {
+                        if (typeof v[k2] === "number" && Number.isFinite(v[k2])) has = true;
+                    });
+                });
+                if (has) rated[tid] = true;
+            });
+            var notes = {};
+            if (st && typeof st.getNotes === "function") notes = st.getNotes(profileId) || {};
+            else if (store && typeof store.getNotes === "function") notes = store.getNotes(profileId) || {};
+            Object.keys(notes).forEach(function (tid) {
+                if (typeof passesVeil === "function" && !passesVeil(tid, profileId)) return;
+                var n = notes[tid];
+                if (n && (typeof n !== "object" || Object.keys(n).length)) rated[tid] = true;
+            });
+        } catch (e) {}
+        return rated;
+    }
+
+    // Per-person tour state: rated set, settled set (cartography
+    // settled-per-person rule when available), phase progress,
+    // current phase, next unrated topic in page order.
+    function sxInterviewMePersonState(person, order) {
+        var rated = sxInterviewMeRatedTopicIdsFor(person.id);
+        var settled = {};
+        try {
+            if (typeof window.SX.sxCartographySettledTopicIdsFor === "function") {
+                window.SX.sxCartographySettledTopicIdsFor(person.id).forEach(function (tid) {
+                    settled[tid] = true;
+                });
+            }
+        } catch (e) {}
+        var phases = [], byPhase = {}, nextUnrated = null, ratedCount = 0;
+        order.forEach(function (t, i) {
+            var label = t.phase || "Full map";
+            if (!byPhase[label]) { byPhase[label] = { label: label, done: 0, total: 0 }; phases.push(byPhase[label]); }
+            byPhase[label].total++;
+            if (rated[t.id]) { byPhase[label].done++; ratedCount++; }
+            else if (!nextUnrated) nextUnrated = { topic: t, number: i + 1 };
+        });
+        var currentPhase = null;
+        phases.forEach(function (ph) { if (!currentPhase && ph.done < ph.total) currentPhase = ph; });
+        return {
+            person: person, rated: rated, settled: settled, phases: phases,
+            currentPhase: currentPhase, nextUnrated: nextUnrated,
+            ratedCount: ratedCount, total: order.length
+        };
     }
 
     // The Interview Me prompt: instructions, the ordered question
@@ -121,12 +207,62 @@
                 "",
                 "TOUR ORDER — " + order.length + " QUESTIONS, IN HOT LIST PAGE ORDER (the number is the Hot List row number — you need not speak the number every question, but know it and reference it when helpful or when I ask; poles and reasons are in the FULL MAP appendix below, by topic id). Walk this list in order; the appendix is a reference, not the tour order."
             ];
-            order.forEach(function (t, i) {
-                lines.push((i + 1) + ". [" + t.id + "] " + t.name + (t.question ? " — " + t.question : ""));
-            });
-            lines.push("", "Begin with question 1. Ask it, list its poles, name the topic exactly as the Hot List names it so I can find it in my Hot List tab, and wait for me.");
             var participants = (typeof window.SX.sxCartographyUserProfiles === "function")
                 ? window.SX.sxCartographyUserProfiles() : [];
+            var states = participants.map(function (person) {
+                return sxInterviewMePersonState(person, order);
+            });
+            // Start point: earliest topic unrated for at least one
+            // loaded person; question 1 only when nothing is rated
+            // (or no profile is loaded and state is unknown).
+            var start = null;
+            order.forEach(function (t, i) {
+                if (start) return;
+                var who = states.filter(function (st) { return !st.rated[t.id]; });
+                if (states.length && who.length) start = { topic: t, number: i + 1, who: who };
+            });
+            lines.push("", "WHERE WE STAND — READ THIS BEFORE ASKING ANYTHING");
+            if (!states.length) {
+                lines.push("No profile is loaded, so rated state is unknown: ask me where I stand in the Hot List (which phase, how far) before assuming we start at question 1, and follow my answer.");
+            } else {
+                states.forEach(function (st) {
+                    var phaseBits = st.phases.map(function (ph) {
+                        return ph.label + ": " + ph.done + "/" + ph.total + " rated";
+                    }).join("; ");
+                    lines.push("- " + st.person.name + ": " + st.ratedCount + " of " + st.total +
+                        " topics rated. " + phaseBits + ". Current phase: " +
+                        (st.currentPhase ? st.currentPhase.label : "all phases complete") +
+                        ". Next unrated: " + (st.nextUnrated
+                            ? "question " + st.nextUnrated.number + ", " + st.nextUnrated.topic.name +
+                              " (" + (st.nextUnrated.topic.phase || "Full map") + ")"
+                            : "none — every topic is rated") + ".");
+                });
+                lines.push("Topics marked settled in the tour order below are already settled for that person (a firm rating or a note of their own): do not re-interview them in full. If we revisit one, it is confirm-only — name it, let them confirm or adjust in the Hot List in one step, and move on. Topics marked rated but not settled may be confirmed the same way when we pass them; the interview itself takes up unrated topics.");
+            }
+            var lastPhase = null;
+            order.forEach(function (t, i) {
+                if (t.phase && t.phase !== lastPhase) {
+                    lastPhase = t.phase;
+                    lines.push("", lastPhase.toUpperCase());
+                }
+                var marks = states.map(function (st) {
+                    var mark = st.settled[t.id] ? "settled" : (st.rated[t.id] ? "rated" : "unrated");
+                    return states.length > 1 ? st.person.name + ": " + mark : mark;
+                });
+                lines.push((i + 1) + ". [" + t.id + "] " + t.name +
+                    (marks.length ? " (" + marks.join("; ") + ")" : "") +
+                    (t.question ? " — " + t.question : ""));
+            });
+            if (states.length && !start) {
+                lines.push("", "Every topic is already rated. Do not restart at question 1 as if nothing were done: say the tour is complete, and offer to revisit any settled topic confirm-only, or stop here.");
+            } else if (start && start.number > 1) {
+                lines.push("", "Begin at question " + start.number + ", " + start.topic.name +
+                    " (" + (start.topic.phase || "Full map") + ") — the next unrated topic" +
+                    (states.length > 1 ? " (unrated for " + start.who.map(function (st) { return st.person.name; }).join(", ") + ")" : "") +
+                    ". Earlier questions are already rated; do not begin at question 1. Ask it, list its poles, name the topic exactly as the Hot List names it so I can find it in my Hot List tab, and wait for me. From there follow the tour order through the unrated topics.");
+            } else {
+                lines.push("", "Begin with question 1. Ask it, list its poles, name the topic exactly as the Hot List names it so I can find it in my Hot List tab, and wait for me.");
+            }
             var instrOpts = participants.length > 1 ? { participants: participants } : null;
             if (typeof window.SX.sxPredictedRatingsInstruction === "function") {
                 lines.push("", window.SX.sxPredictedRatingsInstruction(order.map(function (t) { return t.id; }), instrOpts));

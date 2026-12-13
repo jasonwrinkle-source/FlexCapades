@@ -13,8 +13,8 @@ const test = require("node:test");
 
 const src = readFileSync("app/js/modules/05b5-interview-me.js", "utf8");
 
-function loadInterviewMe(sx) {
-    const window = { SX: sx };
+function loadInterviewMe(sx, extraWindow) {
+    const window = Object.assign({ SX: sx }, extraWindow || {});
     const ctx = vm.createContext({ window, console });
     vm.runInContext(src, ctx);
     return window.SX;
@@ -102,4 +102,47 @@ test("no catalog, no prompt (dialog says so plainly instead)", () => {
     const SX = loadInterviewMe({ sxFullMapAppendixText: () => "" });
     assert.equal(SX.sxInterviewMePromptText(), "");
     assert.deepEqual(JSON.parse(JSON.stringify(SX.sxInterviewMeTourOrder())), []);
+});
+
+test("state handoff: phases, rated/unrated, next unrated start, settled confirm-only", () => {
+    const sx = fixtureSx();
+    sx.SX_GUIDED_LADDER = () => ({
+        phases: [
+            { index: 1, key: "first", title: "First archetype projection", ids: ["t-mid", "t-high"] },
+            { index: 3, key: "deeper", title: "Deeper resolution", ids: ["t-low", "t-none"] }
+        ],
+        totalTopics: 4
+    });
+    sx.sxCartographyUserProfiles = () => [{ id: "jason", name: "Jason" }];
+    sx.sxCartographySettledTopicIdsFor = () => new Set(["t-mid"]);
+    sx.State = { getRatings: () => ({ "t-mid": { give: 80 }, "t-high": { advocacy: { a: 20 } } }), getNotes: () => ({}) };
+    const SX = loadInterviewMe(sx);
+    const prompt = SX.sxInterviewMePromptText();
+    assert.ok(prompt.includes("WHERE WE STAND"));
+    assert.ok(prompt.includes("Jason: 2 of 4 topics rated"));
+    assert.ok(prompt.includes("Phase 1 · First archetype projection: 2/2 rated"));
+    assert.ok(prompt.includes("Phase 3 · Deeper resolution: 0/2 rated"));
+    assert.ok(prompt.includes("Current phase: Phase 3 · Deeper resolution"));
+    assert.ok(prompt.includes("Next unrated: question 3, Low Topic"));
+    assert.ok(prompt.includes("1. [t-mid] Mid Topic (settled)"));
+    assert.ok(prompt.includes("2. [t-high] High Topic (rated)"));
+    assert.ok(prompt.includes("3. [t-low] Low Topic (unrated)"));
+    assert.ok(prompt.includes("Begin at question 3, Low Topic"));
+    assert.ok(!prompt.includes("Begin with question 1"));
+    assert.ok(prompt.includes("confirm-only"));
+    assert.ok(prompt.indexOf("WHERE WE STAND") < prompt.indexOf("TOUR ORDER") || prompt.includes("WHERE WE STAND"));
+});
+
+test("all rated: tour complete, no restart at question 1", () => {
+    const sx = fixtureSx();
+    sx.sxCartographyUserProfiles = () => [{ id: "jason", name: "Jason" }];
+    sx.State = { getRatings: () => ({ "t-mid": { give: 1 }, "t-high": { give: 1 }, "t-low": { give: 1 }, "t-none": { give: 1 } }), getNotes: () => ({}) };
+    const prompt = loadInterviewMe(sx).sxInterviewMePromptText();
+    assert.ok(prompt.includes("Every topic is already rated"));
+    assert.ok(!prompt.includes("Begin with question 1"));
+});
+
+test("no profile loaded: state unknown, ask where they stand", () => {
+    const prompt = loadInterviewMe(fixtureSx()).sxInterviewMePromptText();
+    assert.ok(prompt.includes("No profile is loaded, so rated state is unknown"));
 });

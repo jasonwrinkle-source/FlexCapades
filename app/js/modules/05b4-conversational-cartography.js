@@ -993,6 +993,7 @@
     SX.sxCartographyChoosePathway = sxCartographyChoosePathway;
     SX.sxCartographyWire = sxCartographyWire;
     SX.sxCartographyUserProfiles = sxCartographyUserProfiles;
+    SX.sxCartographySettledTopicIdsFor = sxCartographySettledTopicIdsFor;
     SX.sxCartographyParseSpeaker = sxCartographyParseSpeaker;
     SX.sxCartographyExpectedSpeaker = sxCartographyExpectedSpeaker;
 })();

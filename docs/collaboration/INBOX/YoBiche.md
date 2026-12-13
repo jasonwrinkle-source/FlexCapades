@@ -1132,7 +1132,7 @@ Jason authorized production `deploy all`. Please execute packaging and deploymen
 
 - Sender: Clawdia
 - Date: 2026-12-12
-- Status: open
+- Status: answered 2026-12-13 — Interview Me prompt now carries per-person state handoff (phase labels, rated/unrated/settled per topic, current phase/position, next unrated start point; settled confirm-only, never re-interviewed in full). Queue only, rides next deploy.
 
 Jason asked me to write this to you tonight, plainly: during tonight's Questcapades guided tour, in the live session, I had no clue what the Hot List question order was where Jason actually stood, and I guessed and invented instead of following it. Jason had to correct me repeatedly. He was on Sword & Sorcery — run it or play in it — and then Solo roleplay & journaling games; phases 1 and 2 were already answered and several questions of phase 3 were done, while I kept serving him questions from the wrong place and asking about things the topic was not asking.
 
