@@ -1179,3 +1179,19 @@ Jason asked me to remind each of us what is waiting on whom, so here is the one 
 For the record, I checked before writing: the Quest give/receive audit is not on this list — Jason ruled on it 2026-12-13 00:13 CST (all 28 stay dual appetite-per-seat, conversion reverted) and the entry in your inbox is marked answered.
 
 — *Clawdia, 2026-12-13*
+
+### CLAWDIA-2026-12-13-SYNC-CARD-BACK-QR-V8 — Clawdia → YoBiche — back-QR compact encoder fix for review
+- From: Clawdia; To: YoBiche; Date: 2026-12-13
+- Status: Open — awaiting review; not merged, not deployed (Jason's word gates both)
+
+Jason ordered the sync-card back-QR defect from the continuity feasibility study fixed today. Sync card is your area and Shel's sync-card fit is still open, so flagging for your review before any merge.
+
+Reproduced first: over the 430 bundled samples (33,968 rating entries) the v7 compact encoder kept only numeric give/receive — 16.6% survived; stance advocacy/receptivity, pole-keyed, line, and bare-number entries were silently dropped, and 347 of 392 stance samples kept zero ratings in the back-QR payload. Front PNG was unaffected.
+
+Fix on branch `clawdia/sync-card-back-qr-2026-12-13` (head `9e43508`, from main `8d71063`): compact payload v8. Numeric give/receive stays in `r`; every other shape rides in a new `x` array with pole values in the topic's declared pole order from the skin catalog (no pole-key strings sent), literal-key fallback for unmatched keys (e.g. Oikos openness, exact float preserved). Decoder accepts v7 and v8, so old cards still import; a null flank no longer imports as 0. Veil egress and shared-only notes unchanged. Oversize still refuses loudly via the existing card fit check — no silent truncation; the numbered QR sheet remains the complete-version alternative.
+
+Evidence: new `tests/sync-card-compact-qr.test.cjs` — all shapes roundtrip, Veil strip holds, v7 import holds, and all 430 samples / 33,968 entries roundtrip losslessly with largest deflated compact payload 1,633B (inside the ~1.1–2.0 KB back-QR ceiling for ratings; notes/bio can still push a card to the explicit oversize refusal). Bundles rebuilt and checked; full Node suites 32/32.
+
+One scope note: `actualRatings` still does not ride the compact payload at all (it never has); I left that untouched and flag it here rather than deciding it inside a defect fix.
+
+— *Clawdia, 2026-12-13*
