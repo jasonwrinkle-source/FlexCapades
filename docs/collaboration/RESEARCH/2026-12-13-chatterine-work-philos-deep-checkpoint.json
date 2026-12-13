@@ -1,0 +1,437 @@
+{
+  "skin": "philoscapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "239ae3e8ac990f013d6e199a6579fac23a8895f23739957c691e293318692269",
+    "topics": 29
+  },
+  "coverage": [
+    {
+      "id": "xph0001",
+      "topic": "The Agrippan Trilemma",
+      "decision": "add",
+      "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "foundationalism": 3,
+        "coherentism": 3,
+        "infinitism": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 3
+    },
+    {
+      "id": "xph0002",
+      "topic": "Epistemic Grounds",
+      "decision": "add",
+      "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "pure-rationalism": 3,
+        "radical-empiricism": 4,
+        "pragmatism": 3,
+        "skepticism": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 3
+    },
+    {
+      "id": "xph0014",
+      "topic": "Theories of Truth",
+      "decision": "add",
+      "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "correspondence": 3,
+        "coherence": 3,
+        "pragmatic": 3,
+        "deflationary": 3,
+        "semantic": 4,
+        "epistemic": 3,
+        "phenomenological": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 3
+    },
+    {
+      "id": "xph0015",
+      "topic": "The Epistemological Octad",
+      "decision": "add",
+      "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "empiricism": 3,
+        "rationalism": 3,
+        "pragmatism": 3,
+        "phenomenology": 3,
+        "hermeneutics": 3,
+        "skepticism": 3,
+        "mysticism": 3,
+        "dialectics": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 3
+    },
+    {
+      "id": "xph0018",
+      "topic": "Meaning & Reference",
+      "decision": "add",
+      "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "internalist-mental-content": 3,
+        "externalist-world-hooked": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 3
+    },
+    {
+      "id": "xph0019",
+      "topic": "Logic & Paradox",
+      "decision": "add",
+      "note": "Deep pass added 2 hypotheses and retained 1 earlier candidates.",
+      "baselineBlocks": {
+        "classical-bivalence": 3,
+        "paraconsistent-intuitionist": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 3
+    },
+    {
+      "id": "xph0021",
+      "topic": "Relation to Science",
+      "decision": "add",
+      "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "naturalized-continuity": 3,
+        "autonomous-first-philosophy": 3
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 3
+    },
+    {
+      "id": "xph0027",
+      "topic": "Scientific realism",
+      "decision": "add",
+      "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "realist": 3,
+        "structural-realist": 3,
+        "instrumentalist": 4
+      },
+      "category": "Epistemology & Theory of Truth",
+      "candidates": 3
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xph0001:coherentism#CWPD1",
+      "topicId": "xph0001",
+      "blockKey": "coherentism",
+      "text": "I put more stock in agreement when witnesses arrived independently. Ten stories copied from one report should count for less even if they fit together perfectly.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/justep-coherence/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Coherentist Theories of Epistemic Justification. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0001:foundationalism#CWPD2",
+      "topicId": "xph0001",
+      "blockKey": "foundationalism",
+      "text": "I want a way to choose between two equally consistent accounts. A fresh observation needs some standing before either account has explained it away.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/justep-coherence/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Coherentist Theories of Epistemic Justification. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0001:coherentism#CWPD3",
+      "topicId": "xph0001",
+      "blockKey": "coherentism",
+      "text": "A small contradiction can expose a much larger mistake. I want to be able to question the original observation as readily as any conclusion drawn from it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/justep-coherence/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Coherentist Theories of Epistemic Justification. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0002:pure-rationalism#CWPD1",
+      "topicId": "xph0002",
+      "blockKey": "pure-rationalism",
+      "text": "I can recognize that a drawing falls short of a perfect circle. I struggle to see how imperfect examples alone supplied the standard I use against them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/rationalism-empiricism/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Rationalism vs. Empiricism. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0002:radical-empiricism#CWPD2",
+      "topicId": "xph0002",
+      "blockKey": "radical-empiricism",
+      "text": "Before I call an idea innate, I want to see what happens when people learn under very different conditions. A shared environment can look like a shared endowment.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/rationalism-empiricism/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Rationalism vs. Empiricism. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0002:skepticism#CWPD3",
+      "topicId": "xph0002",
+      "blockKey": "skepticism",
+      "text": "Even if a capacity is inborn, that tells me how I came to believe something. I still need a reason to think it is true.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/rationalism-empiricism/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Rationalism vs. Empiricism. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0014:correspondence#CWPD1",
+      "topicId": "xph0014",
+      "blockKey": "correspondence",
+      "text": "I want to leave room for a truth whose last trace has vanished. Burning the only record of an event changes what we can establish about it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/truth/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Truth. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0014:semantic#CWPD2",
+      "topicId": "xph0014",
+      "blockKey": "semantic",
+      "text": "A finite set of rules can explain how to evaluate sentences nobody has ever spoken. I want a theory that accounts for that ability.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/truth/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Truth. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0014:coherence#CWPD3",
+      "topicId": "xph0014",
+      "blockKey": "coherence",
+      "text": "When a historical account depends on dates, translations and the reliability of witnesses, I cannot compare any single sentence with the past in isolation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/truth/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Truth. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0015:hermeneutics#CWPD1",
+      "topicId": "xph0015",
+      "blockKey": "hermeneutics",
+      "text": "An old text can expose a question I never realized I was bringing to it. Discovering my own assumptions is part of understanding the author.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/gadamer/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Hans-Georg Gadamer. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0015:hermeneutics#CWPD2",
+      "topicId": "xph0015",
+      "blockKey": "hermeneutics",
+      "text": "I often understand a rule differently once I have to apply it to a case its author never imagined. Application belongs inside interpretation for me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/gadamer/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Hans-Georg Gadamer. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0015:skepticism#CWPD3",
+      "topicId": "xph0015",
+      "blockKey": "skepticism",
+      "text": "When a small change in the wording of a thought experiment flips my judgment, I hold off on treating either answer as knowledge.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/experimental-philosophy/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Experimental Philosophy. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0018:internalist-mental-content#CWPD1",
+      "topicId": "xph0018",
+      "blockKey": "internalist-mental-content",
+      "text": "A traveler can plan a perfectly sensible route with a mislabeled map. I want an account of what they meant that explains why their choice made sense to them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/content-narrow/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Narrow Mental Content. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0018:externalist-world-hooked#CWPD2",
+      "topicId": "xph0018",
+      "blockKey": "externalist-world-hooked",
+      "text": "I can learn that nearly everything I believed about a person was false and still be correcting my beliefs about that very person. Something beyond my description keeps the subject fixed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/content-narrow/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Narrow Mental Content. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0018:internalist-mental-content#CWPD3",
+      "topicId": "xph0018",
+      "blockKey": "internalist-mental-content",
+      "text": "A person can believe a fact under one name and doubt it under another. Knowing what both names point to leaves the difference in their thinking unexplained.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/content-narrow/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Narrow Mental Content. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0019:paraconsistent-intuitionist#CWPH1",
+      "topicId": "xph0019",
+      "blockKey": "paraconsistent-intuitionist",
+      "text": "I want an inference system that can keep answering questions when different records disagree. It should let me investigate the conflicting records without allowing that conflict to justify unrelated conclusions.",
+      "status": "documented",
+      "sources": [
+        "https://plato.stanford.edu/entries/logic-paraconsistent/"
+      ],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/logic-paraconsistent/"
+      ],
+      "note": "The SEP discusses deriving useful conclusions from inconsistent databases as an explicit motivation for paraconsistent logic. This applies to the paraconsistent side of the compound pole and is not a claim about intuitionism."
+    },
+    {
+      "id": "R:xph0019:paraconsistent-intuitionist#CWPD1",
+      "topicId": "xph0019",
+      "blockKey": "paraconsistent-intuitionist",
+      "text": "If I am promised that one of two procedures works, I want the proof to tell me which one I can actually run. That draws me to intuitionistic reasoning.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/disjunction/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Disjunction. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0019:classical-bivalence#CWPD2",
+      "topicId": "xph0019",
+      "blockKey": "classical-bivalence",
+      "text": "I need to distinguish a gap in our evidence from a gap in the possibilities. An unread ballot can already be marked or unmarked.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/disjunction/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Disjunction. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0021:naturalized-continuity#CWPD1",
+      "topicId": "xph0021",
+      "blockKey": "naturalized-continuity",
+      "text": "I want to find out whose intuitions a philosopher means by ‘we’. People who never took a philosophy course deserve a place in that sample.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/experimental-philosophy/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Experimental Philosophy. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0021:autonomous-first-philosophy#CWPD2",
+      "topicId": "xph0021",
+      "blockKey": "autonomous-first-philosophy",
+      "text": "A survey could tell me which answer people give first. I still need an argument about whether that answer should survive reflection.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/experimental-philosophy/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Experimental Philosophy. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0021:naturalized-continuity#CWPD3",
+      "topicId": "xph0021",
+      "blockKey": "naturalized-continuity",
+      "text": "If the order of two examples changes the verdict, I want to test for that effect before building a theory around it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/experimental-philosophy/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Experimental Philosophy. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0027:realist#CWPD1",
+      "topicId": "xph0027",
+      "blockKey": "realist",
+      "text": "I take an unseen entity more seriously when I can use it to investigate something else, even while rival theories disagree about its nature.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2015/entries/scientific-realism/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Scientific Realism. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0027:instrumentalist#CWPD2",
+      "topicId": "xph0027",
+      "blockKey": "instrumentalist",
+      "text": "I can accept a theory as the basis for years of experiments while leaving open whether its invisible machinery exists. Commitment to a research program is enough for me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2015/entries/scientific-realism/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Scientific Realism. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0027:structural-realist#CWPD3",
+      "topicId": "xph0027",
+      "blockKey": "structural-realist",
+      "text": "I want to say what we learned about an unseen cause when several quite different mechanisms would produce the same pattern. Their shared relations are the part I can defend.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2015/entries/scientific-realism/"
+      ],
+      "note": "Personal rationale inferred from the discussion in Scientific Realism. No claim about prevalence."
+    }
+  ],
+  "reviewedTopicCount": 8,
+  "remainingTopicIds": [
+    "xph0004",
+    "xph0005",
+    "xph0006",
+    "xph0007",
+    "xph0024",
+    "xph0025",
+    "xph0026",
+    "xph0030",
+    "xph0008",
+    "xph0009",
+    "xph0010",
+    "xph0016",
+    "xph0017",
+    "xph0011",
+    "xph0022",
+    "xph0023",
+    "xph0012",
+    "xph0020",
+    "xph0028",
+    "xph0013",
+    "xph0029"
+  ]
+}
