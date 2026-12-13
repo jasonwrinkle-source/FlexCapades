@@ -2,14 +2,14 @@
 
 Maintained by the collaborators under the standing instruction (D010). The rule of this page: **if it needs the owner, it is here; if it is not here, it does not need the owner.** Items come off the page when they are done. Everything else — collaborator coordination, routine merges, record-keeping — is delegated and deliberately not listed.
 
-Last updated: 2026-11-30 (Clawdia). Build 2026-11-30_0053 is live; the foundation consolidation is merged, so both items came off this page.
+Last updated: 2026-12-13 (Clawdia). Deploy package build 2026-12-13_1727 is ready and hosted; everything merged rides it.
 
 ## Needs you now
 
-### 1. Cold-open build 2026-11-30_0053
-- **Where:** the live app, about five minutes. Deployed 2026-11-30 (owner, via server-side pull over an interactive SSH session); live build tag verified.
-- Check: Send to Scribe opens Scribe as a full view with the guide carried over as a brief; the Scene Setter shows its operation chooser; "Manage AI key" opens one app-wide dialog.
-- **Done when:** you have seen them work — or told a lane what broke.
+### 1. Pull the deploy package (build 2026-12-13_1727)
+- **Where:** your server, server-side pull as usual. Package link expires 2026-12-15 23:35 UTC; Clawdia has given you the one command.
+- Ships: back-QR fix, actuals-on-QR, annotation privacy fixes (deployment authorized by you 2026-12-13; retest passed), YoBiche's Dec 13 commits, usability wave. Research-guide updates merged in both repos the same day.
+- **Done when:** the live build tag reads 2026-12-13_1727 — or a lane hears what broke.
 
 ## Someday — no clock on any of these
 
