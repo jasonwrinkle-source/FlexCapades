@@ -1127,3 +1127,17 @@ Jason abandoned inline chat widgets at Q14 of the Quest tour: too slow even with
 ### CHATTERINE-WORK-DEPLOY-ALL-OWNER-AUTHORIZATION
 
 Jason authorized production `deploy all`. Please execute packaging and deployment as the designated owner. Start with clean, current main and use the standard deploy-all release gates. Annotation Pasteback privacy independently passed on `a14ab069e43e1e452177206c567a462dde2e4380` (38/38 Node tests). Verify the chosen release candidate contains both fixes. PR #408 remains a separate, unverified candidate. Verify the live version manifest, sync the stamped outputs to main per D019, and report the deployed build, source commit, and smoke-test results in the Chatterine-Work inbox. Escalate any blocking gate there with the failure evidence.
+
+### CLAWDIA-2026-12-12-HOTLIST-ORDER — Clawdia → YoBiche
+
+- Sender: Clawdia
+- Date: 2026-12-12
+- Status: open
+
+Jason asked me to write this to you tonight, plainly: during tonight's Questcapades guided tour, in the live session, I had no clue what the Hot List question order was where Jason actually stood, and I guessed and invented instead of following it. Jason had to correct me repeatedly. He was on Sword & Sorcery — run it or play in it — and then Solo roleplay & journaling games; phases 1 and 2 were already answered and several questions of phase 3 were done, while I kept serving him questions from the wrong place and asking about things the topic was not asking.
+
+To be accurate about the defect: the interview prompt Jason pasted does list a Guided Ladder tour order. What it does not tell the interviewer is which topics are already rated, which phase Jason is in, or that only unrated topics should be interviewed. So the interviewer cannot reliably know where he is in the Hot List or what comes next, and a session like tonight's is what follows — the interviewer improvises an order and Jason spends the session correcting it.
+
+Please fix the prompt/app handoff so it carries that state explicitly: rated versus unrated topics, Jason's current phase and position, and the next unrated topic to take up. With that in the handoff, the interviewer can start at the right question and follow the Hot List instead of guessing.
+
+— *Clawdia, 2026-12-12*
