@@ -238,6 +238,8 @@
             }
         };
         function sxSyncExportFormatUi() {
+            const actualRow=document.getElementById("actualExportRow");
+            if(actualRow)actualRow.hidden=!(kf && exportFormatSelect?.value==="hypermap" && !$f && Object.keys(sxActualRatings[kf]||{}).some(id=>xf.has(id) && sxTopicPassesVeil(id,kf)));
             const key = exportFormatSelect && SX_EXPORT_FORMATS[exportFormatSelect.value] ? exportFormatSelect.value : "hypermap", meta = SX_EXPORT_FORMATS[key];
             exportFormatDesc && (exportFormatDesc.textContent = meta.description),
             runProfileExportBtn && (runProfileExportBtn.textContent = meta.buttonLabel),
@@ -311,7 +313,8 @@
             const t = (dt[e] || []).length;
             exportPhotoSelection = new Set(Array.from({ length: t }, (e, t) => t));
             const veilOn = "function" == typeof sxIsVeilEnabled && sxIsVeilEnabled(e);
-            $m.textContent = `Exports what's currently visible on your map. Every format limits embedded profile data to those same visible topics${veilOn ? " and strips all Veiled topics" : ""}${t ? ` and can include ${t} attached ${1 === t ? "photo" : "photos"} when profile info is included` : ""}.`,
+            $m.textContent = `Exports what's currently visible on your map. Every format limits embedded profile data to those same visible topics${veilOn ? " and strips all Veiled topics" : ""}${t ? ` and can include ${t} attached ${1 === t ? "photo" : "photos"} when profile info is included` : ""}.`;
+            const actualToggle=document.getElementById("includeActualExperience"); if(actualToggle)actualToggle.checked=true;
             sxRenderExportDisclosure(e, xf);
             const isCompExport = Boolean((ft[e] && "group" === ft[e].kind) || ("function" == typeof sxComparisonActive && sxComparisonActive()));
             exportComparisonConsentNote && (exportComparisonConsentNote.hidden = !isCompExport);
@@ -319,8 +322,10 @@
         }
         function sxRunSelectedProfileExport(a) {
             const n = kf, i = new Set(xf), r = Boolean(Sf), o = Boolean($f), s = (km.querySelector("input[name=exportBackground]:checked") || {}).value || "black", l = "a4" === (e.byId("syncCardPaperSize") || {}).value ? "a4" : "letter", c = selectedExportPhotos();
+            const includeActual=document.getElementById("includeActualExperience")?.checked===true;
             sxCloseExportChooser(), n && sxProfileRatings[n] && (r && (nt[n] = String(Mm.value || "").trim().slice(0, 975)),
             "hypermap" === a ? sxExportProfileHypermap(n, {
+                includeActual,
                 includeProfileInfo: r,
                 blind: o,
                 allowedIds: i
@@ -359,7 +364,7 @@
         }), km.addEventListener("cancel", e => {
             e.preventDefault(), sxCloseExportChooser();
         }), Em.addEventListener("change", sxSyncProfileInfoToggle), Cm.addEventListener("change", () => {
-            $f = Boolean(Cm.checked);
+            $f = Boolean(Cm.checked); sxSyncExportFormatUi();
         }), Mm.addEventListener("input", sxRefreshExportAboutCount),
         exportFormatSelect && exportFormatSelect.addEventListener("change", sxSyncExportFormatUi),
         runProfileExportBtn && runProfileExportBtn.addEventListener("click", () => {

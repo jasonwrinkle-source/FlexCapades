@@ -415,6 +415,7 @@
             // private notes + their flags survive a reload; every share
             // path uses the default (shared notes only).
             const t = sxSerializeProfileOut(e, sxCollectExportTopicIds(e), "", includePrivate);
+            if (includePrivate) sxActualAttach(t, e, {mode:"local-backup"});
             return gt[e] && Object.keys(gt[e]).length && (t.loaderState = gt[e]), t;
         }
         function sxIsProfilePayload(e) {

@@ -510,6 +510,7 @@
                 sxSetMeterLine(activeWrap, id);
             };
 
+            if (sxActualPlacard(id, allWraps)) return;
             if (!give || !id) {
                 setOnlyWrap(null);
                 return;

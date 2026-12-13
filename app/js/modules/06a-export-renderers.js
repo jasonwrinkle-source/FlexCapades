@@ -836,6 +836,7 @@
             try {
                 if (await sxFlushExportProgress(job, 25, "Serializing profile", "Writing visible ratings and profile data to JSON…"), job !== vf) return;
                 const payload = sxSerializeExportPayload(e, allowedIds, includeInfo, "", blind);
+                if (!blind && t.includeActual === true) sxActualAttach(payload,e,{mode:"ordinary-profile",allowedIds,passesVeil:id=>sxTopicPassesVeil(id,e)});
                 const blob = new Blob([ JSON.stringify(payload, null, 2) + "\n" ], {
                     type: "application/json;charset=utf-8"
                 });
