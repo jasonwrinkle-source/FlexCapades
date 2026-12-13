@@ -1,0 +1,85 @@
+{
+  "control": "f358896",
+  "coverage": [
+    {
+      "id": "xpo0040",
+      "topic": "Electric vehicles",
+      "priorExperimentalCount": 1,
+      "totalExperimentalCount": 7
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xpo0040:incentivize-and-mandate-evs#CWPO-EV-1",
+      "topicId": "xpo0040",
+      "blockKey": "incentivize-and-mandate-evs",
+      "text": "I want the electrification rules to include a path for community car-share fleets. A person should be able to use a clean car even if they cannot afford to buy one.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ww2.arb.ca.gov/sites/default/files/barcu/regact/2022/accii/fsorappg.pdf#page=3"
+      ],
+      "note": "CARB describes manufacturer compliance values for placing discounted vehicles in community mobility programs. General support for mandating this direction is inferred."
+    },
+    {
+      "id": "R:xpo0040:incentivize-and-mandate-evs#CWPO-EV-2",
+      "topicId": "xpo0040",
+      "blockKey": "incentivize-and-mandate-evs",
+      "text": "I want battery durability and warranty requirements bundled with an EV transition. I would be more willing to rely on a used EV if there were a basic floor for what buyers could expect.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ww2.arb.ca.gov/sites/default/files/2024-04/2024%20Zero-Emission%20Assurance%20Project%20Mandated%20Report%20ADA.pdf#page=4"
+      ],
+      "note": "CARB distinguishes warranty and service contract protections for used buyers. The transition preference is inferred separately."
+    },
+    {
+      "id": "R:xpo0040:incentives-no-mandates#CWPO-EV-3",
+      "topicId": "xpo0040",
+      "blockKey": "incentives-no-mandates",
+      "text": "I would help people install a charger where they already park at home before pressing them to replace a usable car.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://newsroom.aaa.com/2025/06/aaa-ev-survey/"
+      ],
+      "note": "The survey identifies residential installation barriers. Targeting installation rather than requiring replacement is inferred."
+    },
+    {
+      "id": "R:xpo0040:incentives-no-mandates#CWPO-EV-4",
+      "topicId": "xpo0040",
+      "blockKey": "incentives-no-mandates",
+      "text": "I would aim incentives at secondhand shoppers. People who never shop for new cars should get a chance at the savings too.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ww2.arb.ca.gov/sites/default/files/barcu/regact/2022/accii/fsorappg.pdf#page=3"
+      ],
+      "note": "CARB's equity rationale and mobility programs provide context. A voluntary incentive aimed at used buyers is a policy hypothesis, not attributed to CARB."
+    },
+    {
+      "id": "R:xpo0040:cancel-ev-mandates#CWPO-EV-5",
+      "topicId": "xpo0040",
+      "blockKey": "cancel-ev-mandates",
+      "text": "I would lift a binding sales target if it depends on purchase assistance that has disappeared. The same target asks more of buyers when the price they pay changes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.federalregister.gov/documents/full_text/html/2026/02/18/2026-03157.html"
+      ],
+      "note": "EPA records comments connecting removal of incentives to lower demand. The conclusion to lift a target is inferred."
+    },
+    {
+      "id": "R:xpo0040:cancel-ev-mandates#CWPO-EV-6",
+      "topicId": "xpo0040",
+      "blockKey": "cancel-ev-mandates",
+      "text": "I would keep an alternative available for customers who cannot comfortably take on the cost of a major battery repair. The purchase price is only one part of the risk they are accepting.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://newsroom.aaa.com/2025/06/aaa-ev-survey/"
+      ],
+      "note": "The survey identifies the perceived battery repair cost barrier. Its application to repeal is inferred."
+    }
+  ]
+}
