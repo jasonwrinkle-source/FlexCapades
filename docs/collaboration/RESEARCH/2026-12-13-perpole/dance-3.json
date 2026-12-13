@@ -1,0 +1,1225 @@
+{
+  "skin": "dancecapades",
+  "batch": 3,
+  "policy": "Replace self only after exact input check. Block succession describes topical lineage only. No old selection implies either role. New first-person text is editorial synthesis, never testimony. Search leads are recorded for audit, not citations for negative results. Statistics require the activity and matching role, not genre sales or general demographics.",
+  "topics": [
+    {
+      "id": "xda0035",
+      "name": "Argentine Tango",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like improvising a route through the line of dance while keeping the walk comfortable for my partner.; I enjoy finding the instant my partner has finished a pivot and is ready for a new direction.; I can make the same walk tell a different story by choosing which instrument to follow.",
+          "move": "I would stay with simpler walks if the embrace stopped giving me clear feedback.",
+          "reasonList": [
+            {
+              "id": "R:xda0035:give#1",
+              "text": "I like improvising a route through the line of dance while keeping the walk comfortable for my partner.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0035:give#2",
+              "text": "I enjoy finding the instant my partner has finished a pivot and is ready for a new direction.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0035:give#3",
+              "text": "I can make the same walk tell a different story by choosing which instrument to follow.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I love recognizing an invitation to pivot from a change in my partner’s torso.; I like choosing a small embellishment in a pause whose length we discover together.; I enjoy feeling how differently two partners can interpret the same recording through the walk.",
+          "move": "I would ask for more room if the embrace fixed my weight before I could choose a foot.",
+          "reasonList": [
+            {
+              "id": "R:xda0035:receive#1",
+              "text": "I love recognizing an invitation to pivot from a change in my partner’s torso.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0035:receive#2",
+              "text": "I like choosing a small embellishment in a pause whose length we discover together.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0035:receive#3",
+              "text": "I enjoy feeling how differently two partners can interpret the same recording through the walk.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0035:self#1",
+          "status": "retired",
+          "oldText": "an improvised walking embrace — no basic step, only the walk, the pause and the pivot, composed in real time between two people listening to the same orchestra",
+          "successorBlocks": [
+            "xda0035:give",
+            "xda0035:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0035:self#2",
+          "status": "retired",
+          "oldText": "holders say tango is not danced to music but inside it",
+          "successorBlocks": [
+            "xda0035:give",
+            "xda0035:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0035:self#3",
+          "status": "retired",
+          "oldText": "one good tanda justifies a year of practice",
+          "successorBlocks": [
+            "xda0035:give",
+            "xda0035:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0035:self#4",
+          "status": "retired",
+          "oldText": "its Golden Age orchestras, Di Sarli, D'Arienzo, Troilo and Pugliese, each demand a different walk, so musical knowledge is itself a tango skill.",
+          "successorBlocks": [
+            "xda0035:give",
+            "xda0035:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Argentine Tango\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4117296/"
+          },
+          {
+            "query": "partner dance Argentine Tango lead participation study prevalence participants statistics",
+            "lead": "https://journals.sagepub.com/doi/10.1177/1466424007087805"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Argentine Tango\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5267615/"
+          },
+          {
+            "query": "partner dance Argentine Tango follow participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4117296/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0036",
+      "name": "Milonga",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like deciding when to double the steps and when to leave the basic pulse alone.; I enjoy keeping a playful change readable with very little space to travel.",
+          "move": "I would stay on the simple beat if my partner were scrambling to keep up.",
+          "reasonList": [
+            {
+              "id": "R:xda0036:give#1",
+              "text": "I like deciding when to double the steps and when to leave the basic pulse alone.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0036:give#2",
+              "text": "I enjoy keeping a playful change readable with very little space to travel.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like feeling a quick extra step arrive through a familiar embrace.; I enjoy answering the bouncy rhythm with tiny steps while my partner handles the route.",
+          "move": "I would prefer tango if I wanted longer pauses to finish my movement.",
+          "reasonList": [
+            {
+              "id": "R:xda0036:receive#1",
+              "text": "I like feeling a quick extra step arrive through a familiar embrace.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0036:receive#2",
+              "text": "I enjoy answering the bouncy rhythm with tiny steps while my partner handles the route.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0036:self#1",
+          "status": "retired",
+          "oldText": "tango's cheerful, quicker sibling — same embrace, playful rhythm, permission to grin",
+          "successorBlocks": [
+            "xda0036:give",
+            "xda0036:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0036:self#2",
+          "status": "retired",
+          "oldText": "holders love milonga as the milonga-night's sunlight, the dance where the purists are caught enjoying themselves",
+          "successorBlocks": [
+            "xda0036:give",
+            "xda0036:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0036:self#3",
+          "status": "retired",
+          "oldText": "its rhythm, often traced to habanera and candombe roots, keeps the feet double-timing under a calm embrace, a contrast its dancers savour.",
+          "successorBlocks": [
+            "xda0036:give",
+            "xda0036:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Milonga\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4117296/"
+          },
+          {
+            "query": "partner dance Milonga lead participation study prevalence participants statistics",
+            "lead": "https://tangoclay.us/pdf-tc/Report%202014.pdf#page=25"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Milonga\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://www.reddit.com/r/tango/comments/1tmfk7e/how_many_tandas_do_you_dance_per_milonga/"
+          },
+          {
+            "query": "partner dance Milonga follow participation study prevalence participants statistics",
+            "lead": "https://tangoclay.us/pdf-tc/Report%202014.pdf#page=25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0037",
+      "name": "Tango Vals",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I love choosing which of the three beats to use for a change of weight.; I like shaping a turning walk that travels with the room and returns us to the phrase.",
+          "move": "I would choose a simpler turn if the rhythm became hard to read.",
+          "reasonList": [
+            {
+              "id": "R:xda0037:give#1",
+              "text": "I love choosing which of the three beats to use for a change of weight.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0037:give#2",
+              "text": "I like shaping a turning walk that travels with the room and returns us to the phrase.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like discovering which beat my partner has chosen for the extra step.; I enjoy carrying a turn across the bar line without waiting for another signal at every beat.",
+          "move": "I would want fewer turns if I lost the sense of the waltz underneath them.",
+          "reasonList": [
+            {
+              "id": "R:xda0037:receive#1",
+              "text": "I like discovering which beat my partner has chosen for the extra step.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0037:receive#2",
+              "text": "I enjoy carrying a turn across the bar line without waiting for another signal at every beat.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0037:self#1",
+          "status": "retired",
+          "oldText": "tango's embrace set flowing in 3/4 — turns that travel, a romantic lift inside the walk's intimacy",
+          "successorBlocks": [
+            "xda0037:give",
+            "xda0037:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0037:self#2",
+          "status": "retired",
+          "oldText": "holders call vals the tanda where tango dancers reveal their inner waltzers",
+          "successorBlocks": [
+            "xda0037:give",
+            "xda0037:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0037:self#3",
+          "status": "retired",
+          "oldText": "a good vals tanda is programmed as the milonga night's breather and romance at once, and DJs guard its three or four tracks accordingly.",
+          "successorBlocks": [
+            "xda0037:give",
+            "xda0037:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Tango Vals\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://www.reddit.com/r/tango/comments/16hi1ox"
+          },
+          {
+            "query": "partner dance Tango Vals lead participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Tango Vals\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://www.reddit.com/r/tango/comments/1vs79dl/which_timing_do_you_use_for_vals/"
+          },
+          {
+            "query": "partner dance Tango Vals follow participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6186800/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0041",
+      "name": "Two-Step",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy looking ahead for a gap in the moving line where a turn will fit.; I can use the slow steps to prepare a change without interrupting the quick ones.",
+          "move": "I would travel less if there were too little room for a clean pass.",
+          "reasonList": [
+            {
+              "id": "R:xda0041:give#1",
+              "text": "I enjoy looking ahead for a gap in the moving line where a turn will fit.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0041:give#2",
+              "text": "I can use the slow steps to prepare a change without interrupting the quick ones.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy feeling the quick steps become long glides as we travel together.; I like turning under an offered hand and finding the line of dance again on time.",
+          "move": "I would prefer an easier pattern if my partner changed pace every time I turned.",
+          "reasonList": [
+            {
+              "id": "R:xda0041:receive#1",
+              "text": "I enjoy feeling the quick steps become long glides as we travel together.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0041:receive#2",
+              "text": "I like turning under an offered hand and finding the line of dance again on time.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0041:self#1",
+          "status": "retired",
+          "oldText": "quick-quick-slow-slow around a hardwood floor to a live country band, a beer in the break — two-step dancers prize the honky-tonk circuit itself: travelling, turning, and a partner who gives honest weight in the swing",
+          "successorBlocks": [
+            "xda0041:give",
+            "xda0041:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0041:self#2",
+          "status": "retired",
+          "oldText": "holders call it the working dance of Texas, learned at family weddings and perfected over decades",
+          "successorBlocks": [
+            "xda0041:give",
+            "xda0041:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0041:self#3",
+          "status": "retired",
+          "oldText": "its progressive travel around the rail, past the bar and the band, makes the whole honky-tonk the dance floor rather than a stage in its middle.",
+          "successorBlocks": [
+            "xda0041:give",
+            "xda0041:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Two-Step\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://ucwdc.org/wp-content/uploads/2021/12/2021-Standards-for-Partner-Dance.pdf#page=2"
+          },
+          {
+            "query": "partner dance Two-Step lead participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Two-Step\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://dancesheets.net/wdi/jun09.html"
+          },
+          {
+            "query": "partner dance Two-Step follow participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0042",
+      "name": "Country Waltz",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like fitting a gentle traveling turn to the length of a country lyric.; I can invite someone used to two-step into triple time with a simple walking pattern.",
+          "move": "I would leave out the turns if my partner was still finding the count.",
+          "reasonList": [
+            {
+              "id": "R:xda0042:give#1",
+              "text": "I like fitting a gentle traveling turn to the length of a country lyric.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0042:give#2",
+              "text": "I can invite someone used to two-step into triple time with a simple walking pattern.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy hearing the next turn suggested through the swing of a three-count step.; I can let the end of a lyric linger in my movement before I take my partner’s next invitation.",
+          "move": "I would prefer a stationary sway if the floor felt too busy to travel.",
+          "reasonList": [
+            {
+              "id": "R:xda0042:receive#1",
+              "text": "I enjoy hearing the next turn suggested through the swing of a three-count step.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0042:receive#2",
+              "text": "I can let the end of a lyric linger in my movement before I take my partner’s next invitation.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0042:self#1",
+          "status": "retired",
+          "oldText": "the same 3/4 as the ballroom's waltz but earthier — fiddles, boots, a simpler turning vocabulary and a room full of neighbours",
+          "successorBlocks": [
+            "xda0042:give",
+            "xda0042:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0042:self#2",
+          "status": "retired",
+          "oldText": "holders prize it as waltzing without the ceremony, romance at a county-fair temperature",
+          "successorBlocks": [
+            "xda0042:give",
+            "xda0042:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0042:self#3",
+          "status": "retired",
+          "oldText": "bandleaders programme it as the slow set's heart, the song couples claim as theirs across decades of Saturday nights.",
+          "successorBlocks": [
+            "xda0042:give",
+            "xda0042:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Country Waltz\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://www.sandiegoswingdance.com/images/Newsletters/Newsletter_2505.pdf#page=2"
+          },
+          {
+            "query": "partner dance Country Waltz lead participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5267615/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Country Waltz\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://roots-boots.net/wdi/apr13.html"
+          },
+          {
+            "query": "partner dance Country Waltz follow participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0044",
+      "name": "Square Dancing",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy hearing the caller name a figure and making my part of the handoff clear to the next dancer.; I like helping a new partner find our place in the square while we both follow the caller.",
+          "move": "I would drop the lead label if it suggested that I give the calls.",
+          "reasonList": [
+            {
+              "id": "R:xda0044:give#1",
+              "text": "I enjoy hearing the caller name a figure and making my part of the handoff clear to the next dancer.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0044:give#2",
+              "text": "I like helping a new partner find our place in the square while we both follow the caller.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy recognizing the place my partner opens for me as the caller moves us through the square.; I like switching smoothly from one offered hand to the next and finding my original partner again.",
+          "move": "I would change roles if people expected me to wait passively instead of learning the calls.",
+          "reasonList": [
+            {
+              "id": "R:xda0044:receive#1",
+              "text": "I enjoy recognizing the place my partner opens for me as the caller moves us through the square.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0044:receive#2",
+              "text": "I like switching smoothly from one offered hand to the next and finding my original partner again.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0044:self#1",
+          "status": "retired",
+          "oldText": "dancing as a team under a caller's real-time instructions — eight people executing figures none of them chose, laughing at the wreckage together",
+          "successorBlocks": [
+            "xda0044:give",
+            "xda0044:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0044:self#2",
+          "status": "retired",
+          "oldText": "holders prize the cognitive play and the intergenerational room, grandparents and teenagers in the same set",
+          "successorBlocks": [
+            "xda0044:give",
+            "xda0044:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0044:self#3",
+          "status": "retired",
+          "oldText": "modern western squares add graduated lesson levels, so the caller's vocabulary itself becomes a ladder dancers climb together over years.",
+          "successorBlocks": [
+            "xda0044:give",
+            "xda0044:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Square Dancing\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://journals.sagepub.com/doi/10.1177/13607804221096687"
+          },
+          {
+            "query": "partner dance Square Dancing lead participation study prevalence participants statistics",
+            "lead": "https://www.open-access.bcu.ac.uk/7174/1/ijerph-16-00840.pdf#page=8"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Square Dancing\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://journals.sagepub.com/doi/10.1177/13607804221096687"
+          },
+          {
+            "query": "partner dance Square Dancing follow participation study prevalence participants statistics",
+            "lead": "https://www.open-access.bcu.ac.uk/7174/1/ijerph-16-00840.pdf#page=8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0045",
+      "name": "Contra Dancing",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like making the direction of a swing easy for each new neighbor to read.; I enjoy offering a steady rhythm that works for a newcomer and adjusting it when a partner brings a different idea.",
+          "move": "I would prefer role-neutral language if leading were taken to mean directing the whole line.",
+          "reasonList": [
+            {
+              "id": "R:xda0045:give#1",
+              "text": "I like making the direction of a swing easy for each new neighbor to read.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0045:give#2",
+              "text": "I enjoy offering a steady rhythm that works for a newcomer and adjusting it when a partner brings a different idea.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like discovering how each new neighbor interprets the same swing.; I enjoy hearing a call and fitting my steps to the invitation I feel from the person across from me.",
+          "move": "I would switch roles if partners assumed I wanted a flourish every time.",
+          "reasonList": [
+            {
+              "id": "R:xda0045:receive#1",
+              "text": "I like discovering how each new neighbor interprets the same swing.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0045:receive#2",
+              "text": "I enjoy hearing a call and fitting my steps to the invitation I feel from the person across from me.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0045:self#1",
+          "status": "retired",
+          "oldText": "long lines, a live band, a caller's walk-through, and a swing with every neighbour in the set — contra is engineered welcome: you will dance with everyone, be taught as you go, and be thanked for coming; holders (the Country & Folk archetype among them) prize exactly that institutional hospitality",
+          "successorBlocks": [
+            "xda0045:give",
+            "xda0045:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0045:self#2",
+          "status": "retired",
+          "oldText": "its walk-through before each dance means no one needs a lesson, a partner or experience to be dancing within five minutes of arriving.",
+          "successorBlocks": [
+            "xda0045:give",
+            "xda0045:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Contra Dancing\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://robehickman.com/skirts-study-contra-dance"
+          },
+          {
+            "query": "partner dance Contra Dancing lead participation study prevalence participants statistics",
+            "lead": "https://cdss.org/wp-content/uploads/publications/surveys/Generational-Transition-Survey-Results-Presentation.pdf#page=12"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Contra Dancing\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://robehickman.com/skirts-study-contra-dance"
+          },
+          {
+            "query": "partner dance Contra Dancing follow participation study prevalence participants statistics",
+            "lead": "https://statacumen.com/pub/dance/nurturingcommunity/advertising.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0046",
+      "name": "Polka",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like choosing a route for a fast traveling hop that keeps the pair clear of other dancers.; I enjoy making a small turn feel buoyant even when there is little room to move.",
+          "move": "I would slow down if my partner could no longer land comfortably.",
+          "reasonList": [
+            {
+              "id": "R:xda0046:give#1",
+              "text": "I like choosing a route for a fast traveling hop that keeps the pair clear of other dancers.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0046:give#2",
+              "text": "I enjoy making a small turn feel buoyant even when there is little room to move.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like feeling a turn coming through the bounce before our direction changes.; I enjoy matching the size of someone else’s traveling step while keeping my own light hop.",
+          "move": "I would prefer a walk if I needed the hold to keep me upright.",
+          "reasonList": [
+            {
+              "id": "R:xda0046:receive#1",
+              "text": "I like feeling a turn coming through the bounce before our direction changes.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0046:receive#2",
+              "text": "I enjoy matching the size of someone else’s traveling step while keeping my own light hop.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0046:self#1",
+          "status": "retired",
+          "oldText": "fast, hopping and joyous in 2/4, polka is the nineteenth century's viral dance still alive wherever accordions are",
+          "successorBlocks": [
+            "xda0046:give",
+            "xda0046:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0046:self#2",
+          "status": "retired",
+          "oldText": "holders prize its unpretentious stamina-test glee — nobody looks dignified polkaing, which is the point",
+          "successorBlocks": [
+            "xda0046:give",
+            "xda0046:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0046:self#3",
+          "status": "retired",
+          "oldText": "it lives in wedding halls and festival tents across the American Midwest and Central Europe alike, a rare dance equally at home in both.",
+          "successorBlocks": [
+            "xda0046:give",
+            "xda0046:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Polka\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://ucwdc.org/wp-content/uploads/2021/12/2021-Standards-for-Partner-Dance.pdf#page=2"
+          },
+          {
+            "query": "partner dance Polka lead participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Polka\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          },
+          {
+            "query": "partner dance Polka follow participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/01472526.2025.2493401"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0047",
+      "name": "Zydeco & Cajun",
+      "labels": [
+        "lead",
+        "follow"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy choosing when to bring a partner into a turn as the accordion changes phrase.; I like keeping a compact basic clear enough that someone can join me after watching for a moment.",
+          "move": "I would stay with the basic if the shared pulse disappeared during turns.",
+          "reasonList": [
+            {
+              "id": "R:xda0047:give#1",
+              "text": "I enjoy choosing when to bring a partner into a turn as the accordion changes phrase.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0047:give#2",
+              "text": "I like keeping a compact basic clear enough that someone can join me after watching for a moment.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like catching a small turn invitation without losing the groove in my feet.; I can answer my partner’s steady step with the syncopation I hear in the music.",
+          "move": "I would ask for fewer turns if I could no longer hear the rhythm in our connection.",
+          "reasonList": [
+            {
+              "id": "R:xda0047:receive#1",
+              "text": "I like catching a small turn invitation without losing the groove in my feet.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0047:receive#2",
+              "text": "I can answer my partner’s steady step with the syncopation I hear in the music.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0047:self#1",
+          "status": "retired",
+          "oldText": "accordion, frottoir and a groove that sits in the hips — Louisiana's dances come with gumbo, French lyrics and a fais do-do's family sprawl",
+          "successorBlocks": [
+            "xda0047:give",
+            "xda0047:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0047:self#2",
+          "status": "retired",
+          "oldText": "holders prize the regional rootedness: this music and these steps belong to a place and say so",
+          "successorBlocks": [
+            "xda0047:give",
+            "xda0047:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0047:self#3",
+          "status": "retired",
+          "oldText": "the fais do-do's all-ages sprawl, children dancing early and elders late, makes it a family institution rather than a nightclub form.",
+          "successorBlocks": [
+            "xda0047:give",
+            "xda0047:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Zydeco & Cajun\" partner dance \"lead\" survey percentage preference",
+            "lead": "https://www.danceflurry.org/attend-an-event/event-faq/"
+          },
+          {
+            "query": "partner dance Zydeco & Cajun lead participation study prevalence participants statistics",
+            "lead": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2018.00401/full"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Zydeco & Cajun\" partner dance \"follow\" survey percentage preference",
+            "lead": "https://www.folkdance.com/LDArchive/2024March.pdf#page=23"
+          },
+          {
+            "query": "partner dance Zydeco & Cajun follow participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6186800/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0048",
+      "name": "Asking someone to dance",
+      "labels": [
+        "ask",
+        "be asked"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like being able to include someone who has been standing at the edge of the room.; I can choose a song that suits the person I want to dance with.; I like making an invitation easy to decline so a yes feels freely given.",
+          "move": "I would wait if someone had just declined or seemed to want a break.",
+          "reasonList": [
+            {
+              "id": "R:xda0048:give#1",
+              "text": "I like being able to include someone who has been standing at the edge of the room.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0048:give#2",
+              "text": "I can choose a song that suits the person I want to dance with.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0048:give#3",
+              "text": "I like making an invitation easy to decline so a yes feels freely given.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy finding out that someone noticed me and wanted this particular dance.; I get to consider a partner I might have been too shy to approach.; I like having a clear moment to say which role or distance I prefer before we start.",
+          "move": "I would decline if the invitation felt like a public obligation.",
+          "reasonList": [
+            {
+              "id": "R:xda0048:receive#1",
+              "text": "I enjoy finding out that someone noticed me and wanted this particular dance.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0048:receive#2",
+              "text": "I get to consider a partner I might have been too shy to approach.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0048:receive#3",
+              "text": "I like having a clear moment to say which role or distance I prefer before we start.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0048:self#1",
+          "status": "retired",
+          "oldText": "on the asking side, the invitation is the floor's founding courage — every dance that ever happened began with somebody risking a no, and holders say asking well (clearly, gracefully, taking no for an answer) is a learnable generosity",
+          "successorBlocks": [
+            "xda0048:give",
+            "xda0048:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0048:self#2",
+          "status": "retired",
+          "oldText": "on the be-asked side, being chosen is its own pleasure — the small electricity of a hand offered across the room, and for many dancers the only door in",
+          "successorBlocks": [
+            "xda0048:give",
+            "xda0048:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0048:self#3",
+          "status": "retired",
+          "oldText": "scenes teach asking as a skill in its own right, timing, a smile, an offered hand and an easy retreat, because the whole floor's traffic depends on it.",
+          "successorBlocks": [
+            "xda0048:give",
+            "xda0048:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Asking someone to dance\" partner dance \"ask\" survey percentage preference",
+            "lead": "https://www.reddit.com/r/SwingDancing/comments/1rl0ply/men_how_often_do_you_get_asked_to_dance_just/"
+          },
+          {
+            "query": "partner dance Asking someone to dance ask participation study prevalence participants statistics",
+            "lead": "https://cdss.org/wp-content/uploads/resources/ccs-toolkit/CCS-Toolkit-Part-3.pdf#page=7"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Asking someone to dance\" partner dance \"be asked\" survey percentage preference",
+            "lead": "https://www.reddit.com/r/SwingDancing/comments/1rl0ply/men_how_often_do_you_get_asked_to_dance_just/"
+          },
+          {
+            "query": "partner dance Asking someone to dance be asked participation study prevalence participants statistics",
+            "lead": "https://www.tandfonline.com/doi/full/10.1080/15534510701316177"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0055",
+      "name": "Dips",
+      "labels": [
+        "dip",
+        "be dipped"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like offering a dramatic ending that we have both agreed on in advance.; I enjoy timing the return to standing so my partner finishes the phrase feeling steady.",
+          "move": "I would leave it out without a clear yes for that dip.",
+          "reasonList": [
+            {
+              "id": "R:xda0055:give#1",
+              "text": "I like offering a dramatic ending that we have both agreed on in advance.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0055:give#2",
+              "text": "I enjoy timing the return to standing so my partner finishes the phrase feeling steady.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy choosing the size of a flourish when my partner offers a familiar dip.; I like the feeling of returning upright together on the final beat.",
+          "move": "I would refuse a surprise dip even with someone I know.",
+          "reasonList": [
+            {
+              "id": "R:xda0055:receive#1",
+              "text": "I enjoy choosing the size of a flourish when my partner offers a familiar dip.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0055:receive#2",
+              "text": "I like the feeling of returning upright together on the final beat.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0055:self#1",
+          "status": "retired",
+          "oldText": "a dip is trust made visible — on the dipping side, offering a supported fall and returning your partner safely is a small act of competence and care",
+          "successorBlocks": [
+            "xda0055:give",
+            "xda0055:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0055:self#2",
+          "status": "retired",
+          "oldText": "on the be-dipped side, surrendering your weight and balance to another body, and being caught, is a pleasure dancers describe as flying in place",
+          "successorBlocks": [
+            "xda0055:give",
+            "xda0055:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0055:self#3",
+          "status": "retired",
+          "oldText": "both sides agree the yes must be real — asked, signalled, or established",
+          "successorBlocks": [
+            "xda0055:give",
+            "xda0055:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0055:self#4",
+          "status": "retired",
+          "oldText": "experienced couples build the dip from a known vocabulary and a practised exit, so the spectacle rests on rehearsal the audience never sees.",
+          "successorBlocks": [
+            "xda0055:give",
+            "xda0055:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Dips\" partner dance \"dip\" survey percentage preference",
+            "lead": "https://www.addicted2salsa.com/dance/how-to-do-salsa-dips-the-way-the-ladies-like-it/"
+          },
+          {
+            "query": "partner dance Dips dip participation study prevalence participants statistics",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5267615/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Dips\" partner dance \"be dipped\" survey percentage preference",
+            "lead": "https://www.dance-forums.com/threads/to-dip-or-not-to-dip.1413/"
+          },
+          {
+            "query": "partner dance Dips be dipped participation study prevalence participants statistics",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/27261991/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xda0056",
+      "name": "Lifts & aerials",
+      "labels": [
+        "lift",
+        "be lifted"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy the shared timing of a rehearsed lift with a partner who trusts me to respect a stop.; I like being responsible for the supporting part of a stage picture we planned together.",
+          "move": "I would skip the lift outside an agreed and supervised practice or performance setting.",
+          "reasonList": [
+            {
+              "id": "R:xda0056:give#1",
+              "text": "I enjoy the shared timing of a rehearsed lift with a partner who trusts me to respect a stop.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0056:give#2",
+              "text": "I like being responsible for the supporting part of a stage picture we planned together.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like experiencing a rehearsed musical accent as a brief moment of flight.; I enjoy having a distinct performance role that depends on precise cooperation with my partner.",
+          "move": "I would stay grounded without a rehearsed plan and a setting suited to it.",
+          "reasonList": [
+            {
+              "id": "R:xda0056:receive#1",
+              "text": "I like experiencing a rehearsed musical accent as a brief moment of flight.",
+              "source": "research"
+            },
+            {
+              "id": "R:xda0056:receive#2",
+              "text": "I enjoy having a distinct performance role that depends on precise cooperation with my partner.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xda0056:self#1",
+          "status": "retired",
+          "oldText": "leaving the floor entirely is partner dance's extreme sport — Lindy's aerials were born in jam-circle competition, and holders describe the lift's split-second of shared flight as addictive on both sides: the lifter's power and timing, the flyer's trust and line",
+          "successorBlocks": [
+            "xda0056:give",
+            "xda0056:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0056:self#2",
+          "status": "retired",
+          "oldText": "both sides confine it to jam circles, showcases and consenting practice, not crowded social floors",
+          "successorBlocks": [
+            "xda0056:give",
+            "xda0056:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xda0056:self#3",
+          "status": "retired",
+          "oldText": "their holders are strict about spotters, mats and warmed-up bodies in practice, treating aerials as acrobatics with a safety culture, not as enthusiasm.",
+          "successorBlocks": [
+            "xda0056:give",
+            "xda0056:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Lifts & aerials\" partner dance \"lift\" survey percentage preference",
+            "lead": "https://www.ceroc.com/uploads/event_downloads/f456dab2bf3853e95fd81375bf6c0bc5.pdf#page=28"
+          },
+          {
+            "query": "partner dance Lifts & aerials lift participation study prevalence participants statistics",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/27261991/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Lifts & aerials\" partner dance \"be lifted\" survey percentage preference",
+            "lead": "https://www.varsity.com/nda/wp-content/uploads/2025/12/26-27_nda_RULES-AND-REGULATIONS_7.28.pdf#page=18"
+          },
+          {
+            "query": "partner dance Lifts & aerials be lifted participation study prevalence participants statistics",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/27261991/"
+          }
+        ]
+      }
+    }
+  ]
+}
