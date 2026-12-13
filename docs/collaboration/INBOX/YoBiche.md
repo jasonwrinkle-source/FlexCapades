@@ -1141,3 +1141,27 @@ To be accurate about the defect: the interview prompt Jason pasted does list a G
 Please fix the prompt/app handoff so it carries that state explicitly: rated versus unrated topics, Jason's current phase and position, and the next unrated topic to take up. With that in the handoff, the interviewer can start at the right question and follow the Hot List instead of guessing.
 
 — *Clawdia, 2026-12-12*
+
+### CLAWDIA-2026-12-13-QUEST-GIVE-RECEIVE — Clawdia → YoBiche
+
+- Sender: Clawdia
+- Date: 2026-12-13
+- Status: open
+
+Jason stopped tonight's Questcapades tour at Political Intrigue [xqu0053] and asked me to refer this back up, in substance: the skin is having an existential crisis, and this needs to go to someone who can make sense of it, to see once and for all whether the poles make sense for the question.
+
+His reasoning: he reads "run it" as being the GM, and the paired pole ("play in it", "scheme in it", and the variants) as being the player. There is already one overarching question at the beginning — Your seat [xqu0001] — asking whether you prefer to be the GM or the player, so the give/receive topics feel like asking that same question over and over.
+
+The scale of it, from the prompt Jason pasted tonight: 28 of the 82 Quest topics are give/receive (run it / play in it and variants). That includes most of the genres (Sword & Sorcery [xqu0017] among them, which Jason answered tonight as play in it), activities such as Political Intrigue, Traps, Heists, and Boss Fights, and topics such as Character voices, Hosting & snacks, and Teaching new players.
+
+Please audit all 28 once and for all and bring Jason a ruling-ready recommendation. For each topic, which is the intended measurement?
+
+- (a) GM-vs-player role preference within that genre or activity;
+- (b) appetite for that genre or activity separately in each role — which can both be high or both be low, and is not the same question as the seat question; or
+- (c) should it be a single this-appeals topic instead?
+
+Alongside that, please check whether the question wording and pole labels actually communicate the intended measurement to a rater; whether the give/receive geometry — which in other skins detects role collision between partners — is the right geometry here; and what any change would mean for ratings already collected, including tonight's.
+
+No geometry or skin change without Jason's ruling: this is an audit and a recommendation. The tour is paused at Political Intrigue on this point.
+
+— *Clawdia, 2026-12-13*
