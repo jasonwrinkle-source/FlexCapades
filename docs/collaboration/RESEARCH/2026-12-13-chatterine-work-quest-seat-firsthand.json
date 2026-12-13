@@ -1,0 +1,52 @@
+{
+  "control": "f358896",
+  "coverage": [
+    {
+      "id": "xqu0001",
+      "priorExperimentalCount": 6,
+      "totalExperimentalCount": 9
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xqu0001:game-master#CWQ-SEAT-VOICE-1",
+      "topicId": "xqu0001",
+      "blockKey": "game-master",
+      "text": "I would rather present the choices and watch what the party does with them. Making the high-stakes tradeoffs for one character feels harder to me than showing the players what is at stake.",
+      "note": "The original poster contrasts presenting choices with making costly character decisions. This is about the type of decision, separate from the amount of prep or staying busy.",
+      "status": "documented",
+      "sources": [
+        "https://www.reddit.com/r/rpg/comments/1qcrpwv/gming_is_more_fun_and_easier_than_being_a_player/"
+      ],
+      "researchContext": [
+        "https://www.reddit.com/r/rpg/comments/1qcrpwv/gming_is_more_fun_and_easier_than_being_a_player/"
+      ]
+    },
+    {
+      "id": "R:xqu0001:player#CWQ-SEAT-VOICE-2",
+      "topicId": "xqu0001",
+      "blockKey": "player",
+      "text": "I choose the player seat when I want to figure out the tactics from within the party. I can concentrate on finding a good move with what my character has available.",
+      "note": "A respondent explicitly prefers crunchier tactical play in the player role while enjoying different activities when running. Tactical problem-solving differs from inhabiting a persona or discovering the world.",
+      "status": "documented",
+      "sources": [
+        "https://www.reddit.com/r/rpg/comments/1qcmy4a/would_you_enjoy_being_a_player_in_the_games_you_dm/"
+      ],
+      "researchContext": [
+        "https://www.reddit.com/r/rpg/comments/1qcmy4a/would_you_enjoy_being_a_player_in_the_games_you_dm/"
+      ]
+    },
+    {
+      "id": "R:xqu0001:player#CWQ-SEAT-VOICE-3",
+      "topicId": "xqu0001",
+      "blockKey": "player",
+      "text": "I prefer playing when I need the freedom to step away briefly without stopping the entire table. The game can continue when my character is out of the current scene.",
+      "note": "A participant explicitly contrasts the table's ability to continue during a player break with its dependence on the GM. Preference based on this difference is inferred.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.reddit.com/r/rpg/comments/1qcrpwv/gming_is_more_fun_and_easier_than_being_a_player/"
+      ]
+    }
+  ]
+}
