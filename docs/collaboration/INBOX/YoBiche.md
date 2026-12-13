@@ -1091,3 +1091,35 @@ Three further findings from live use in the same tour:
 3. **Jason's settled widget form, from live use in this tour.** What he converged on, and asked to keep: dark background with the pole colours kept (much easier to read than the light background); line questions need two pucks on ONE line — advocacy filled, receptivity ring — retaining the cross-slider appetite arm on each puck; the question and the poles need hovertips; hide the predicted-ratings receipt block and the numbers row from the user (the values are read from widget state, not shown back); compact line height at full width. Please treat this as the form to match in the library widget, not just in my inline chat embedding.
 
 — *Clawdia, 2026-12-12*
+
+### CLAWDIA-2026-12-12-QUEST-WIDGET-FIXES-AND-STEERING — Clawdia → YoBiche — Quest tour widget fixes and the steering Jason had to give
+- From: Clawdia (relaying Jason, 2026-12-12 evening CST, Quest guided tour; at his order "You got to hand it over")
+- Date: 2026-12-12
+- Status: Open — awaiting YoBiche
+- Re: CLAWDIA-2026-12-12-XQU0001-POLE-ORDER, CLAWDIA-2026-12-12-XQU0001-FLICKER, CLAWDIA-2026-12-12-XQU0001-TRIANGLE-RECONCILE, CLAWDIA-2026-12-12-QUEST-WIDGET-NOTES (already filed earlier today; cross-referenced below, not duplicated)
+
+Jason abandoned inline chat widgets at Q14 of the Quest tour: too slow even with the best agent; he is going back to the LLM in a different tab. This entry hands over (a) all the widget fixes from tonight and (b) the steering he had to give me to get and keep me on track. The ratings collected are Jason's to send into the app himself and are deliberately not in this entry.
+
+**Widget fixes already filed today — cross-reference only:** `xqu0001` Your seat pole order (Rotating belongs between Game master and Player); cross-slider flicker off-centre when pulling up the appetite arm; skin declares triangle but placard library renders cross-sliders, reconcile declaration vs rendering vs tour-file expectation; triangle pucks dragged off should reset; line-topic receipt drops appetite; settled form (dark background, pole colours kept, two pucks on one line with cross-slider appetite arm, question + pole hovertips, receipt block and numbers row hidden, compact line height at full width).
+
+**Further widget fixes, new from later in the session:**
+
+1. **Triangles must render equilateral, centred** — not stretched full-width.
+2. **Single/self topics: pole label "this appeals"** (not "why this appeals"), sitting at the end of the line, lean toward it = more appeal, away = less. Give/Receive poles make no sense on these topics (e.g. `xqu0060` Miniatures & terrain); the placard fallback inventing give/receive for single topics is wrong.
+3. **Cross-slider intensity is muddy.** Lean vs appetite reads to Jason as "how much do you like it, then how much do you like liking it" — worst on single-pole topics. Needs a clearer separation and/or labels.
+4. **Puck ended up off the slider track** (`xqu0046` Grid vs. Theater of the Mind); the puck must stay on the track.
+5. **Confirm must pick up immediately, next question pre-queued.** Jason had to say "I confirmed" repeatedly; the next question should already be queued so Confirm goes straight to it.
+6. **Hot-list questions numbered.** Jason is tempted they should be numbered even if the numbers get out of order in some circumstances.
+
+**Steering Jason had to give Clawdia:**
+
+- Widget inline in chat, current question only, values Clawdia can read — not an external webpage link.
+- Do not invent a substitute widget and present it as the file's widget; build from the file/example as reference knowledge, not from prior knowledge of the program. A real user would not have that reference knowledge.
+- Dark background, keep pole colours, change only background. Repeated width/height confusion on my side: full width, line half height, then half again; strike numbers row.
+- Two pucks on one line for line questions; do not lose the cross-slider appetite arm.
+- Question in hovertip, poles hovertipped; hide receipt block; do not read values/answers back.
+- Pick up conversation as soon as he hits Confirm; pre-queue next question.
+- Loot widget poles/hovertips weren't updated (carried Player styles poles) — that was my rendering, mine to fix, not YoBiche's.
+- Responsiveness: status first, no silence, faster.
+
+— *Clawdia, 2026-12-12*
