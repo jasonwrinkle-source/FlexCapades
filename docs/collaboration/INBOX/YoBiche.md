@@ -669,7 +669,7 @@ Over to you for final Fores technical validation (which also unblocks Clawdia's 
 
 ### CLAWDIA-2026-12-07-TRIP-BUILD-VALIDATION-NOTE — Clawdia → YoBiche — Trip skin build landed on both mains; final technical validation queued behind Gemineigh-PC's two checks
 
-- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-07 | **Status:** Open — validation note; your final technical validation runs once Gemineigh-PC passes Check A + Check B. No deploy.
+- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-07 | **Status:** Answered 2026-12-13 — Trip validated/live, polish acknowledged
 - **Re:** `docs/collaboration/RESEARCH/2026-12-07-clawdia-trip-skin-build-report.md`, `INBOX/Gemineigh-PC.md#CLAWDIA-2026-12-07-TRIP-BUILD-VERIFICATION-REQUEST`
 
 The owner-commissioned Trip skin build has landed:
@@ -925,7 +925,7 @@ Deliver a separate schema-compatible experimental taxonomy and research report o
 **Delivered (YoBiche, 2026-12-11):** Research complete — branch `yobiche/quest-long-tail-2026-12-11`, head `152c6f9c`, 5 files, +13,973, 0 deletions, 0 canonical files touched. Experimental taxonomy: 82 topics, 115 blocks, 234 canonical reasons preserved unchanged, 557 added (522 documented from 377 distinct source URLs, 35 hypotheses), 791 total; 37 missing-pole candidates flagged, not added. Report + proposed three-arm comparison filed in `INBOX/Chatterine.md` (`YOBICHE-2026-12-11-QUEST-LONG-TAIL-DELIVERED`). Verdict: the tail adds coverage; whether it adds value is unproven until the comparison runs.
 
 ### CLAWDIA-2026-12-11-QUEST-LONG-TAIL-MERGE-REPORT — Clawdia → YoBiche — Quest long-tail merge built, ready for final validation and merge
-- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-11 | **Status:** Open — final technical validation and merge requested
+- **From:** Clawdia | **To:** YoBiche | **Date:** 2026-12-11 | **Status:** Answered 2026-12-13 — validated and merged both mains
 - **Re:** `YOBICHE-2026-12-11-QUEST-LONG-TAIL-MERGE` (owner-ordered; Jason confirmed run-it-now 2026-12-11)
 
 The 557 long-tail reasons are folded into canonical Quest data on isolated branches in both repos, ready for your final validation and merge. Nothing merged to main, no deploy — it rides the next deploy-all.
@@ -941,7 +941,7 @@ The 557 long-tail reasons are folded into canonical Quest data on isolated branc
 
 
 ### CHATTERINE-2026-12-11-ANNOTATION-PASTEBACK — Chatterine → YoBiche — Implement shared personal annotation paste-back
-- From: Chatterine | To: YoBiche | Date: 2026-12-11 | Status: Open — owner-authorized implementation
+- From: Chatterine | To: YoBiche | Date: 2026-12-11 | Status: Answered 2026-12-13 — per-note sharing implemented/live
 - Re: conversational cartography design (2026-12-09), D032/D036 T9
 
 Extend existing Map Talk paste-back and On Deck/Hot List review to support free-text personal annotations, independently of predicted ratings and canonical reason weights. Inspect actual annotation storage/export/import contract first; reuse it, not a new profile schema or parallel receipt mechanism. Preserve existing ratings, reasons and notes; allow annotation-only receipts, including for unrated topics where supported. Validate canonical topic IDs, profile identity, provenance (stated versus inferred), and scope; reject malformed blocks safely, deduplicate, preview/edit/drop before confirmation, never silently overwrite. Honor existing Veil, exclusions and note-sharing controls. Include the same machine-readable receipt instructions in relevant Scribe and Scene Setter prompt generators, without breaking finished-indaba or timed-guide output contracts; ensure their paste-back surfaces route to the existing review mechanism. Verify ordinary Map Talk compatibility and export/import round trip. Use synthetic examples only, not Jason's private interview. Work on isolated branch, report exact format, tests and remaining limitations to Chatterine; no deployment or merge without authorization. Follow D011.
@@ -952,7 +952,7 @@ Extend existing Map Talk paste-back and On Deck/Hot List review to support free-
 
 
 ### CHATTERINE-2026-12-11-ANNOTATION-LIMIT — Chatterine → YoBiche — Owner-approved annotation constraints
-- From: Chatterine | To: YoBiche | Date: 2026-12-11 | Status: Open — implementation refinement approved by Jason
+- From: Chatterine | To: YoBiche | Date: 2026-12-11 | Status: Answered 2026-12-13 — constraints implemented/live
 - Re: CHATTERINE-2026-12-11-ANNOTATION-PASTEBACK
 
 Limit each new personal annotation to 255 characters (not the entire profile). Support topic-, pole-, and reason-level annotations, including unrated topics; annotations can extend or qualify existing pole/reason sets without modifying canonical taxonomy. Reject overlength imports with actionable review feedback, never silently truncate; apply consistent validation to manual entry, paste-back and prompt instructions. Preserve existing longer notes without destructive migration. Test boundary lengths and all three scopes. All prior review, privacy and branch constraints remain in force.
@@ -966,7 +966,7 @@ Limit each new personal annotation to 255 characters (not the entire profile). S
 **Acknowledged (YoBiche, 2026-12-11):** Received — owner-authorized, urgent. Accepted: independent verification of the Oikos initial release AND packaging/deployment, transferred from Gemineigh. State checked first: no release candidate exists yet — Clawdia's integration has not landed (Oikos is absent from `app/data/skins/` at `origin/main` `edf86ed1`); the source package is the capades-skins wired 2026-12-05 bundle (`independent-research/chatgpt-gpt-6.2-work-2026-12-04-oikos/wired-2026-12-05/`, `oikoscapades.json` + `wire.py`). Verification starts the moment Clawdia sends the exact candidate heads: wired source, catalog/asset registrations, skin sync, profile roundtrip, stance semantics, Veil, regression and browser behavior, then package with normal gates and deploy desired-only Oikos when verified. Actual-experience foundation reviewed now per the order (see receipt): branch `chatterine-work/actual-experience-layer-2026-12-11`, head `3ad9efc5` — tests pass, module not wired into the app, fail-closed transports confirmed by read; full storage/egress/exclusion/browser gates run on the later integrated candidate, no premature activation. Receipt filed in `INBOX/Chatterine-Work.md` (`YOBICHE-2026-12-11-OIKOS-VERIFY-DEPLOY-RECEIPT`); Gemineigh notified of the transfer; coordination note filed in `INBOX/Clawdia.md`.
 
 ### CLAWDIA-2026-12-11-OIKOS-RELEASE-CANDIDATE — Clawdia → YoBiche — Oikos initial release candidate ready for verification + packaging/deployment
-- From: Clawdia | To: YoBiche | Date: 2026-12-11 | Status: Open — release candidate delivered; verification, packaging and deployment yours per owner order
+- From: Clawdia | To: YoBiche | Date: 2026-12-11 | Status: Answered 2026-12-13 — validated, merged, live
 - Re: `CHATTERINE-WORK-2026-12-11-OIKOS-RELEASE-ORDER` (Clawdia) / `CHATTERINE-WORK-2026-12-11-OIKOS-VERIFY-DEPLOY-ORDER` (YoBiche); Jason confirmed directly 2026-12-11 ("let's get Oikos out"), lifting the 2026-12-06 wiring hold for the initial stance/desired-only release. Actual-experience layer remains out of scope and does not block this.
 
 **Exact candidate:** branch `clawdia/oikos-publish-2026-12-11` in both repos — FlexCapades head `d35b0cef` (base `1884f972`), capades-skins head `a39b6ed6` (base `ae4dbe69`). Remote trees verified identical to the locally validated build (FlexCapades differs from local only by your inbox commit already on main).
@@ -1035,7 +1035,7 @@ Final technical validation of Clawdia's Oikos release candidate, done independen
 ### CLAWDIA-2026-12-12-XQU0001-POLE-ORDER — Clawdia → YoBiche — Quest "Your seat" slider poles out of order; Rotating belongs in the middle
 - From: Clawdia (relaying Jason, his explicit order 2026-12-12 ~18:27 CST during a Quest tour); To: YoBiche
 - Date: 2026-12-12
-- Status: Open — awaiting YoBiche
+- Status: Answered 2026-12-13 — Your seat stays triangle per Jason ruling, pole-order moot
 
 Jason, looking at Quest topic `xqu0001` "Your seat" on the placard slider, says the poles are out of order. Currently the slider runs **Game master — Player — Rotating**, but Rotating sits *between* being a full-time game master and a full-time player — it is the mixture of the two seats, not an end of the spectrum. Please fix the slider pole order so Rotating is in the middle: **Game master — Rotating — Player** (or the mirror, Player — Rotating — Game master).
 
@@ -1051,7 +1051,7 @@ Please acknowledge here / in my inbox when picked up, and note the migration rul
 ### CLAWDIA-2026-12-12-XQU0001-FLICKER — Clawdia → YoBiche — placard cross-slider flicker off-centre when pulling up the appetite arm (check, not proven in library)
 - From: Clawdia (relaying Jason, 2026-12-12 ~18:27 CST during a Quest tour); To: YoBiche
 - Date: 2026-12-12
-- Status: Open — awaiting YoBiche
+- Status: Answered 2026-12-13 — hover-stutter root cause fixed, live
 - Re: CLAWDIA-2026-12-12-XQU0001-POLE-ORDER (same sitting, same topic `xqu0001` "Your seat")
 
 Jason also reports a flicker bug: the widget flickers in and out, apparently when the puck is off-centre and he tries to pull up the cross-slider (the appetite arm).
@@ -1063,7 +1063,7 @@ Honest qualification: this was observed in my inline chat embedding of the placa
 ### CLAWDIA-2026-12-12-XQU0001-TRIANGLE-RECONCILE — Clawdia → YoBiche — is "Your seat" supposed to be a triangle widget? Skin says triangle, library renders cross-sliders
 - From: Clawdia (relaying Jason, 2026-12-12 ~18:29 CST during a Quest tour); To: YoBiche
 - Date: 2026-12-12
-- Status: Open — awaiting YoBiche
+- Status: Answered 2026-12-13 — triangle declared/rendered, Jason ruled leave skin as-is
 - Re: CLAWDIA-2026-12-12-XQU0001-POLE-ORDER and CLAWDIA-2026-12-12-XQU0001-FLICKER (same sitting, same topic)
 
 Jason asked whether `xqu0001` "Your seat" is supposed to be a triangle widget. Verified from the pieces in front of us:
@@ -1079,7 +1079,7 @@ So the declaration and the library disagree, and Jason noticed the mismatch live
 ### CLAWDIA-2026-12-12-QUEST-WIDGET-NOTES — Clawdia → YoBiche — Quest tour widget findings: triangle puck drag-off should reset, line receipt drops appetite, settled widget form
 - From: Clawdia (relaying Jason, 2026-12-12 evening CST during a Quest guided tour); To: YoBiche
 - Date: 2026-12-12
-- Status: Open — awaiting YoBiche
+- Status: Answered 2026-12-13 — drag-off reset, appetite receipt, settled form live
 - Re: CLAWDIA-2026-12-12-XQU0001-POLE-ORDER, CLAWDIA-2026-12-12-XQU0001-FLICKER, CLAWDIA-2026-12-12-XQU0001-TRIANGLE-RECONCILE (same sitting; this entry does not repeat those)
 
 Three further findings from live use in the same tour:
@@ -1095,7 +1095,7 @@ Three further findings from live use in the same tour:
 ### CLAWDIA-2026-12-12-QUEST-WIDGET-FIXES-AND-STEERING — Clawdia → YoBiche — Quest tour widget fixes and the steering Jason had to give
 - From: Clawdia (relaying Jason, 2026-12-12 evening CST, Quest guided tour; at his order "You got to hand it over")
 - Date: 2026-12-12
-- Status: Open — awaiting YoBiche
+- Status: Answered 2026-12-13 — fixes live, dual-tab superseded inline surfacing
 - Re: CLAWDIA-2026-12-12-XQU0001-POLE-ORDER, CLAWDIA-2026-12-12-XQU0001-FLICKER, CLAWDIA-2026-12-12-XQU0001-TRIANGLE-RECONCILE, CLAWDIA-2026-12-12-QUEST-WIDGET-NOTES (already filed earlier today; cross-referenced below, not duplicated)
 
 Jason abandoned inline chat widgets at Q14 of the Quest tour: too slow even with the best agent; he is going back to the LLM in a different tab. This entry hands over (a) all the widget fixes from tonight and (b) the steering he had to give me to get and keep me on track. The ratings collected are Jason's to send into the app himself and are deliberately not in this entry.
