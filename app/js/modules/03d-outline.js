@@ -804,7 +804,7 @@
                 if (!others.length) {
                     const i = tl.querySelector("[data-add-profile]");
                     i && sxToggleAddProfileMenu(i);
-                    sxShowStatusToast("Add a sample or import a partner profile, then tap Compare.");
+                    sxShowStatusToast("Add a sample or import a partner profile to compare.");
                     return;
                 }
                 sxSel(null, "clear"), sxToggleCompareProfile(pid);
@@ -812,7 +812,6 @@
             }
             window.SX.sxStartCompare = sxStartCompare;
             tl.addEventListener("click", t => {
-                if (__sxClosestAction(t.target, "profileCompareBtn")) return void sxStartCompare();
                 const n = __sxClosestAction(t.target, "profileVeil");
                 if (n) {
                     const e = n.dataset.profileVeil;

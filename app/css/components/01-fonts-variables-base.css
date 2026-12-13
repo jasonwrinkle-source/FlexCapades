@@ -2115,5 +2115,3 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
    media-query rule). */
 #profileTabs .profile-add-stack{display:flex;align-items:center;gap:6px;flex:0 0 auto;width:auto}
 #profileTabs .profile-add-stack.has-leniency{flex-basis:auto;width:auto}
-.profile-compare-btn{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:4px 10px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font-size:12px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;touch-action:manipulation}
-.profile-compare-btn:hover,.profile-compare-btn:focus-visible{background:var(--panel);outline:2px solid var(--focus);outline-offset:-2px}
