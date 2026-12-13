@@ -525,6 +525,407 @@
       },
       "category": "Cosmology & the Universe",
       "candidates": 4
+    },
+    {
+      "id": "xqa0019",
+      "topic": "Micro-macro",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "fundamental-reductionism": 3,
+        "autonomous-emergence": 3,
+        "duality-equivalence": 3,
+        "emergent-organizing-laws-fundamental": 3
+      },
+      "category": "Emergence & Information",
+      "candidates": 4
+    },
+    {
+      "id": "xqa0020",
+      "topic": "Information",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "fundamental-it-from-bit": 3,
+        "information-as-structure": 3,
+        "derived": 4
+      },
+      "category": "Emergence & Information",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0021",
+      "topic": "Theory status",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "realism": 3,
+        "structural-realism": 3,
+        "instrumentalism": 3
+      },
+      "category": "Emergence & Information",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0051",
+      "topic": "Philosophical Meaning of the Renormalization Group",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "technical-recipe-for-removing-infinities": 3,
+        "scale-flow-of-effective-descriptions": 3,
+        "deepest-law-of-universality-and-autonomy": 3
+      },
+      "category": "Emergence & Information",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0052",
+      "topic": "Symmetry Breaking vs. Topological Order",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "exact-symmetry-and-spontaneous-breaking": 3,
+        "long-range-entanglement-and-topological-order": 3
+      },
+      "category": "Emergence & Information",
+      "candidates": 2
+    },
+    {
+      "id": "xqa0053",
+      "topic": "Thermalization vs. Many-Body Localization (MBL) & Quantum Scars",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "generic-interacting-systems-always-thermalize": 3,
+        "prethermal-and-scarred-exceptions": 3,
+        "true-stable-non-ergodic-mbl-phases-exist": 4
+      },
+      "category": "Emergence & Information",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0054",
+      "topic": "Quantum Thermodynamics & Microscopic Second Law",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "resource-theoretic-quantum-thermodynamics": 3,
+        "fluctuation-theorems-and-stochastic-thermodynamics": 3
+      },
+      "category": "Emergence & Information",
+      "candidates": 2
+    },
+    {
+      "id": "xqa0055",
+      "topic": "Quantum Chaos & Fast Scrambling Bounds",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "centrality-of-chaos-bounds-and-otocs": 3
+      },
+      "category": "Emergence & Information",
+      "candidates": 2
+    },
+    {
+      "id": "xqa0022",
+      "topic": "Symmetry",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "fundamental": 4,
+        "broken": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 2
+    },
+    {
+      "id": "xqa0023",
+      "topic": "Fine-Tuning",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "naturalness-dogma": 3,
+        "naturalness-as-a-heuristic": 3,
+        "acceptance-of-fine-tuning": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0024",
+      "topic": "Anthropic principle",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "accept": 3,
+        "weak-anthropic-only": 3,
+        "reject": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0025",
+      "topic": "Beauty",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "aesthetic-structural-beauty-dirac": 3,
+        "strict-falsifiability-popper": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 2
+    },
+    {
+      "id": "xqa0026",
+      "topic": "Black hole information",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "unitary-hawking-radiation": 3,
+        "firewalls-or-fuzzballs": 3,
+        "remnants-or-baby-universes": 3,
+        "true-information-loss": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 4
+    },
+    {
+      "id": "xqa0056",
+      "topic": "Local Lagrangians vs. On-Shell S-Matrix & Bootstrap",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "local-lagrangians-and-path-integrals": 3,
+        "complementary-dual-languages": 3,
+        "on-shell-amplitudes-and-bootstrap-first": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0068",
+      "topic": "Ontology of Quantum Field Theory",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "effective-quantum-fields": 3,
+        "local-operator-algebras": 3,
+        "on-shell-scattering-amplitudes": 3,
+        "primitive-particles-or-flashes": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 4
+    },
+    {
+      "id": "xqa0057",
+      "topic": "Effective Field Theory vs. UV Completion",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "eft-is-all-empirical-physics-needs": 3,
+        "eft-plus-swampland-uv-ir-constraints": 3,
+        "only-complete-uv-theory-satisfies": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0069",
+      "topic": "Carving Out UV Physics: Explicit Models vs. Bootstrap Axioms vs. Experiment",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "explicit-uv-complete-models": 3,
+        "model-independent-bootstrap-positivity": 3,
+        "bottom-up-experimental-guidance": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0058",
+      "topic": "Mechanism of Color Confinement in QCD",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "dual-superconductor-monopole-condensation": 3,
+        "center-vortices-and-topology": 3,
+        "lattice-and-dyson-schwinger-numerical-reality": 3,
+        "holographic-string-flux-tube-duality": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 4
+    },
+    {
+      "id": "xqa0059",
+      "topic": "Perturbative Loops vs. Non-Perturbative Anomalies, Instantons & Resurgence",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "precision-multi-loop-perturbation-theory": 3,
+        "resurgent-trans-series-bridge": 3,
+        "non-perturbative-anomalies-and-dualities-first": 4
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0060",
+      "topic": "Generalized Higher-Form & Non-Invertible Symmetries",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "over-formalized-repackaging": 3,
+        "sharp-tool-for-confinement-and-phases": 3,
+        "revolutionary-new-paradigm-of-symmetry": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0061",
+      "topic": "Integrability vs. Generic Non-Integrable Chaos in QFT",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "exact-integrability-and-bethe-ansatz": 3,
+        "integrable-anchor-plus-perturbative-breaking": 3,
+        "embrace-generic-non-integrable-dynamics": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0062",
+      "topic": "Strong CP Problem & Axion vs. Anthropic/Massless-Quark Explanations",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "peccei-quinn-qcd-axion-solution": 3,
+        "nelson-barr-spontaneous-cp-violation": 3,
+        "re-examine-topological-vacuum-and-uv-framing": 3
+      },
+      "category": "Symmetry & Fine-Tuning",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0027",
+      "topic": "Theorist's method",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "analytic-pen-chalk": 4,
+        "automated-symbolic-computation": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 2
+    },
+    {
+      "id": "xqa0028",
+      "topic": "Mathematics",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "discovered": 3,
+        "invented-then-discovered": 3,
+        "invented": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0029",
+      "topic": "Research focus",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "theory": 3,
+        "theory-at-the-phenomena": 3,
+        "phenomenology": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0030",
+      "topic": "Working style",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "solitude": 4,
+        "solo-stretches-in-a-team": 3,
+        "collaboration": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 4
+    },
+    {
+      "id": "xqa0063",
+      "topic": "Non-Empirical Theory Assessment vs. Strict Falsifiability",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "strict-popperian-falsifiability": 3,
+        "cautious-heuristic-priors": 3,
+        "bayesian-non-empirical-confirmation": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 4
+    },
+    {
+      "id": "xqa0064",
+      "topic": "Mathematical Rigor in Quantum Field Theory",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "physical-path-integral-intuition": 3,
+        "selective-rigorous-anchors": 3,
+        "axiomatic-and-constructive-qft-mandate": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 3
+    },
+    {
+      "id": "xqa0065",
+      "topic": "Toy Models vs. Realistic Complexity & Analytic vs. Symbolic Tools",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "solvable-toy-models-vs-realistic-systems": 3,
+        "pen-and-paper-analytical-vs-computer-algebra": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 2
+    },
+    {
+      "id": "xqa0066",
+      "topic": "Preferred Theoretical Aesthetic",
+      "decision": "add",
+      "note": "Compared with prior pass. 5 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "symmetry-and-invariance": 3,
+        "analytical-solvability": 3,
+        "minimal-free-parameters": 3,
+        "unexpected-cross-domain-duality": 3,
+        "sharp-experimental-predictivity": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 5
+    },
+    {
+      "id": "xqa0067",
+      "topic": "Research Strategy: Mainstream Program vs. Independent Contrarian",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "advance-dominant-mainstream-program": 3,
+        "mainstream-core-plus-contrarian-bets": 3,
+        "independent-unorthodox-foundations": 3
+      },
+      "category": "The Life of a Theorist",
+      "candidates": 3
     }
   ],
   "additions": [
@@ -2123,40 +2524,1136 @@
       ],
       "sources": [],
       "note": "Editorial inference from Dark Matter Candidates. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0019:fundamental-reductionism#CWDEEP1",
+      "topicId": "xqa0019",
+      "blockKey": "fundamental-reductionism",
+      "text": "I want large-scale regularities accountable to the constituents.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0019:autonomous-emergence#CWDEEP2",
+      "topicId": "xqa0019",
+      "blockKey": "autonomous-emergence",
+      "text": "I value explanations that survive replacement of the microscopic parts.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/edited-volume/61879/chapter-abstract/584705774"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Topological Order | Oxford Research Encyclopedia of Physics | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0019:duality-equivalence#CWDEEP3",
+      "topicId": "xqa0019",
+      "blockKey": "duality-equivalence",
+      "text": "I hesitate to call one description more real when two exchange what counts as basic.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/JHEP09%282026%29238"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Holographic complexity of conformal fields in global de Sitter spacetime. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0019:emergent-organizing-laws-fundamental#CWDEEP4",
+      "topicId": "xqa0019",
+      "blockKey": "emergent-organizing-laws-fundamental",
+      "text": "I suspect constraints on organization tell us more than an inventory of particles.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/edited-volume/61879/chapter-abstract/584705774"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Topological Order | Oxford Research Encyclopedia of Physics | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0020:fundamental-it-from-bit#CWDEEP1",
+      "topicId": "xqa0020",
+      "blockKey": "fundamental-it-from-bit",
+      "text": "I am struck by how much physics can be reconstructed from distinctions an observer can make.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/andp.201800097"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Information and the Reconstruction of Quantum Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0020:information-as-structure#CWDEEP2",
+      "topicId": "xqa0020",
+      "blockKey": "information-as-structure",
+      "text": "I want to keep relations between states without treating bits as a substance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/andp.201800097"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Information and the Reconstruction of Quantum Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0020:derived#CWDEEP3",
+      "topicId": "xqa0020",
+      "blockKey": "derived",
+      "text": "I always want to know what physical system carries the record.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://journals.aps.org/prxquantum/pdf/10.1103/3y8f-yrp8#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Second Law of Thermodynamics in Closed Quantum Many-Body Systems. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0021:realism#CWDEEP1",
+      "topicId": "xqa0021",
+      "blockKey": "realism",
+      "text": "I think successful predictions about previously unseen entities deserve ontological weight.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0021:structural-realism#CWDEEP2",
+      "topicId": "xqa0021",
+      "blockKey": "structural-realism",
+      "text": "I trust relationships that survive a change of theoretical vocabulary.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0021:instrumentalism#CWDEEP3",
+      "topicId": "xqa0021",
+      "blockKey": "instrumentalism",
+      "text": "I find mutually incompatible useful models a reason for restraint.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0051:technical-recipe-for-removing-infinities#CWDEEP1",
+      "topicId": "xqa0051",
+      "blockKey": "technical-recipe-for-removing-infinities",
+      "text": "I value a dependable way to compare calculations at different energies.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0051:scale-flow-of-effective-descriptions#CWDEEP2",
+      "topicId": "xqa0051",
+      "blockKey": "scale-flow-of-effective-descriptions",
+      "text": "I like seeing which interactions lose influence as the scale changes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0051:deepest-law-of-universality-and-autonomy#CWDEEP3",
+      "topicId": "xqa0051",
+      "blockKey": "deepest-law-of-universality-and-autonomy",
+      "text": "I find it remarkable that unrelated systems can forget their differences in the same way.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0052:exact-symmetry-and-spontaneous-breaking#CWDEEP1",
+      "topicId": "xqa0052",
+      "blockKey": "exact-symmetry-and-spontaneous-breaking",
+      "text": "I like identifying the transformation that distinguishes one phase from another.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/edited-volume/61879/chapter-abstract/584705774"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Topological Order | Oxford Research Encyclopedia of Physics | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0052:long-range-entanglement-and-topological-order#CWDEEP2",
+      "topicId": "xqa0052",
+      "blockKey": "long-range-entanglement-and-topological-order",
+      "text": "I want to classify differences invisible to any single local measurement.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/edited-volume/61879/chapter-abstract/584705774"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Topological Order | Oxford Research Encyclopedia of Physics | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0053:generic-interacting-systems-always-thermalize#CWDEEP1",
+      "topicId": "xqa0053",
+      "blockKey": "generic-interacting-systems-always-thermalize",
+      "text": "I expect a typical subsystem to forget its starting state.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-021-01230-2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum many-body scars and weak breaking of ergodicity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0053:prethermal-and-scarred-exceptions#CWDEEP2",
+      "topicId": "xqa0053",
+      "blockKey": "prethermal-and-scarred-exceptions",
+      "text": "I care about memory that lasts longer than an experiment even if it eventually fades.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-021-01230-2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum many-body scars and weak breaking of ergodicity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0053:true-stable-non-ergodic-mbl-phases-exist#CWDEEP3",
+      "topicId": "xqa0053",
+      "blockKey": "true-stable-non-ergodic-mbl-phases-exist",
+      "text": "I want to know whether isolation can protect information indefinitely in a large system.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-021-01230-2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum many-body scars and weak breaking of ergodicity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0054:resource-theoretic-quantum-thermodynamics#CWDEEP1",
+      "topicId": "xqa0054",
+      "blockKey": "resource-theoretic-quantum-thermodynamics",
+      "text": "I want a precise inventory of what a finite resource permits.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://journals.aps.org/prxquantum/pdf/10.1103/3y8f-yrp8#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Second Law of Thermodynamics in Closed Quantum Many-Body Systems. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0054:fluctuation-theorems-and-stochastic-thermodynamics#CWDEEP2",
+      "topicId": "xqa0054",
+      "blockKey": "fluctuation-theorems-and-stochastic-thermodynamics",
+      "text": "I care how often a tiny system appears to run against the average trend.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://journals.aps.org/prxquantum/pdf/10.1103/3y8f-yrp8#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Second Law of Thermodynamics in Closed Quantum Many-Body Systems. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0055:centrality-of-chaos-bounds-and-otocs#CWDEEP1",
+      "topicId": "xqa0055",
+      "blockKey": "centrality-of-chaos-bounds-and-otocs",
+      "text": "I like a common clock for comparing very different interacting systems.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/38335350/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exact Universal Bounds on Quantum Dynamics and Fast Scrambling.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0055:centrality-of-chaos-bounds-and-otocs#CWDEEP2",
+      "topicId": "xqa0055",
+      "blockKey": "centrality-of-chaos-bounds-and-otocs",
+      "text": "I want to distinguish losing access to information from destroying it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/38335350/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exact Universal Bounds on Quantum Dynamics and Fast Scrambling.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0022:fundamental#CWDEEP1",
+      "topicId": "xqa0022",
+      "blockKey": "fundamental",
+      "text": "I want constraints that apply before any particular state is chosen.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S0370157324000310"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ICTP lectures on (non-)invertible generalized symmetries. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0022:broken#CWDEEP2",
+      "topicId": "xqa0022",
+      "blockKey": "broken",
+      "text": "I care how identical rules permit a world full of distinct forms.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/edited-volume/61879/chapter-abstract/584705774"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Topological Order | Oxford Research Encyclopedia of Physics | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0023:naturalness-dogma#CWDEEP1",
+      "topicId": "xqa0023",
+      "blockKey": "naturalness-dogma",
+      "text": "I find delicate cancellations a warning that the explanation is incomplete.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/fine-tuning/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Fine-Tuning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0023:naturalness-as-a-heuristic#CWDEEP2",
+      "topicId": "xqa0023",
+      "blockKey": "naturalness-as-a-heuristic",
+      "text": "I use sensitivity to rank puzzles while keeping unfashionable possibilities alive.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/fine-tuning/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Fine-Tuning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0023:acceptance-of-fine-tuning#CWDEEP3",
+      "topicId": "xqa0023",
+      "blockKey": "acceptance-of-fine-tuning",
+      "text": "I see no obligation for nature to match our sense of typicality.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/fine-tuning/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Fine-Tuning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0024:accept#CWDEEP1",
+      "topicId": "xqa0024",
+      "blockKey": "accept",
+      "text": "I want predictions conditioned on the possibility of observers making them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/fine-tuning/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Fine-Tuning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0024:weak-anthropic-only#CWDEEP2",
+      "topicId": "xqa0024",
+      "blockKey": "weak-anthropic-only",
+      "text": "I accept a selection correction while doubting we know the underlying population.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/fine-tuning/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Fine-Tuning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0024:reject#CWDEEP3",
+      "topicId": "xqa0024",
+      "blockKey": "reject",
+      "text": "I worry selection arguments can make any observed value sound inevitable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/fine-tuning/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Fine-Tuning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0025:aesthetic-structural-beauty-dirac#CWDEEP1",
+      "topicId": "xqa0025",
+      "blockKey": "aesthetic-structural-beauty-dirac",
+      "text": "I use elegance to decide where to invest years before measurements arrive.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0025:strict-falsifiability-popper#CWDEEP2",
+      "topicId": "xqa0025",
+      "blockKey": "strict-falsifiability-popper",
+      "text": "I want a beautiful idea to face a result its supporters would concede counts against it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0026:unitary-hawking-radiation#CWDEEP1",
+      "topicId": "xqa0026",
+      "blockKey": "unitary-hawking-radiation",
+      "text": "I want the radiation to carry a recoverable account of the initial state in principle.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/JHEP03%282026%29037"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The mechanism behind the information encoding for islands | Journal of High Energy Physics | Springer Nature Link. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0026:firewalls-or-fuzzballs#CWDEEP2",
+      "topicId": "xqa0026",
+      "blockKey": "firewalls-or-fuzzballs",
+      "text": "I would reconsider what an infalling observer encounters before abandoning quantum evolution.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/JHEP03%282026%29037"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The mechanism behind the information encoding for islands | Journal of High Energy Physics | Springer Nature Link. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0026:remnants-or-baby-universes#CWDEEP3",
+      "topicId": "xqa0026",
+      "blockKey": "remnants-or-baby-universes",
+      "text": "I wonder whether our accounting omits degrees of freedom we can no longer reach.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/JHEP03%282026%29037"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The mechanism behind the information encoding for islands | Journal of High Energy Physics | Springer Nature Link. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0026:true-information-loss#CWDEEP4",
+      "topicId": "xqa0026",
+      "blockKey": "true-information-loss",
+      "text": "I am prepared to question reversibility where spacetime itself breaks down.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/JHEP03%282026%29037"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The mechanism behind the information encoding for islands | Journal of High Energy Physics | Springer Nature Link. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0056:local-lagrangians-and-path-integrals#CWDEEP1",
+      "topicId": "xqa0056",
+      "blockKey": "local-lagrangians-and-path-integrals",
+      "text": "I want local interactions visible when I change the physical setting.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0056:complementary-dual-languages#CWDEEP2",
+      "topicId": "xqa0056",
+      "blockKey": "complementary-dual-languages",
+      "text": "I like using two formulations to expose cancellations neither makes obvious alone.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1751-8121/ac7e8e"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The SAGEX review on scattering amplitudes Chapter 5: Analytic bootstraps for scattering amplitudes and beyond. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0056:on-shell-amplitudes-and-bootstrap-first#CWDEEP3",
+      "topicId": "xqa0056",
+      "blockKey": "on-shell-amplitudes-and-bootstrap-first",
+      "text": "I enjoy deriving constraints directly on measurable scattering outcomes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1751-8121/ac7e8e"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The SAGEX review on scattering amplitudes Chapter 5: Analytic bootstraps for scattering amplitudes and beyond. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0068:effective-quantum-fields#CWDEEP1",
+      "topicId": "xqa0068",
+      "blockKey": "effective-quantum-fields",
+      "text": "I take fields seriously within the range where their description works.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0068:local-operator-algebras#CWDEEP2",
+      "topicId": "xqa0068",
+      "blockKey": "local-operator-algebras",
+      "text": "I want to begin with what can be observed in a region.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0068:on-shell-scattering-amplitudes#CWDEEP3",
+      "topicId": "xqa0068",
+      "blockKey": "on-shell-scattering-amplitudes",
+      "text": "I hesitate to assign reality to terms that disappear from every scattering result.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1751-8121/ac7e8e"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The SAGEX review on scattering amplitudes Chapter 5: Analytic bootstraps for scattering amplitudes and beyond. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0068:primitive-particles-or-flashes#CWDEEP4",
+      "topicId": "xqa0068",
+      "blockKey": "primitive-particles-or-flashes",
+      "text": "I want ordinary detector records to have a concrete physical counterpart.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0057:eft-is-all-empirical-physics-needs#CWDEEP1",
+      "topicId": "xqa0057",
+      "blockKey": "eft-is-all-empirical-physics-needs",
+      "text": "I trust a controlled error estimate more than a story about unreachable energies.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0057:eft-plus-swampland-uv-ir-constraints#CWDEEP2",
+      "topicId": "xqa0057",
+      "blockKey": "eft-plus-swampland-uv-ir-constraints",
+      "text": "I want to know which apparently consistent low-energy theories gravity might exclude.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0057:only-complete-uv-theory-satisfies#CWDEEP3",
+      "topicId": "xqa0057",
+      "blockKey": "only-complete-uv-theory-satisfies",
+      "text": "I want an account of what happens when the cutoff itself becomes relevant.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0069:explicit-uv-complete-models#CWDEEP1",
+      "topicId": "xqa0069",
+      "blockKey": "explicit-uv-complete-models",
+      "text": "I like examples detailed enough to expose unintended consequences.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0069:model-independent-bootstrap-positivity#CWDEEP2",
+      "topicId": "xqa0069",
+      "blockKey": "model-independent-bootstrap-positivity",
+      "text": "I want restrictions that apply even to models we have yet to imagine.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1751-8121/ac7e8e"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The SAGEX review on scattering amplitudes Chapter 5: Analytic bootstraps for scattering amplitudes and beyond. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0069:bottom-up-experimental-guidance#CWDEEP3",
+      "topicId": "xqa0069",
+      "blockKey": "bottom-up-experimental-guidance",
+      "text": "I want experimental discrepancies to determine where speculation begins.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0058:dual-superconductor-monopole-condensation#CWDEEP1",
+      "topicId": "xqa0058",
+      "blockKey": "dual-superconductor-monopole-condensation",
+      "text": "I find an analogy with a familiar collective phase a useful starting point.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41586-026-10339-4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-precision calculation of the quark–gluon coupling from lattice QCD. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0058:center-vortices-and-topology#CWDEEP2",
+      "topicId": "xqa0058",
+      "blockKey": "center-vortices-and-topology",
+      "text": "I want an account tied to global properties of gauge configurations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S0370157324000310"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ICTP lectures on (non-)invertible generalized symmetries. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0058:lattice-and-dyson-schwinger-numerical-reality#CWDEEP3",
+      "topicId": "xqa0058",
+      "blockKey": "lattice-and-dyson-schwinger-numerical-reality",
+      "text": "I want several candidate mechanisms judged against the same numerical evidence.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41586-026-10339-4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-precision calculation of the quark–gluon coupling from lattice QCD. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0058:holographic-string-flux-tube-duality#CWDEEP4",
+      "topicId": "xqa0058",
+      "blockKey": "holographic-string-flux-tube-duality",
+      "text": "I am curious whether a geometric description makes the long-distance behavior intelligible.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/JHEP09%282026%29238"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Holographic complexity of conformal fields in global de Sitter spacetime. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0059:precision-multi-loop-perturbation-theory#CWDEEP1",
+      "topicId": "xqa0059",
+      "blockKey": "precision-multi-loop-perturbation-theory",
+      "text": "I want theoretical uncertainty small enough to reveal an experimental discrepancy.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.89.041701"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Generating nonperturbative physics from perturbation theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0059:resurgent-trans-series-bridge#CWDEEP2",
+      "topicId": "xqa0059",
+      "blockKey": "resurgent-trans-series-bridge",
+      "text": "I love the idea that a divergent series remembers physics beyond its individual terms.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.89.041701"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Generating nonperturbative physics from perturbation theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0059:non-perturbative-anomalies-and-dualities-first#CWDEEP3",
+      "topicId": "xqa0059",
+      "blockKey": "non-perturbative-anomalies-and-dualities-first",
+      "text": "I care about effects invisible at every finite order.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.89.041701"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Generating nonperturbative physics from perturbation theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0060:over-formalized-repackaging#CWDEEP1",
+      "topicId": "xqa0060",
+      "blockKey": "over-formalized-repackaging",
+      "text": "I worry renaming familiar constraints can look like a new prediction.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S0370157324000310"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ICTP lectures on (non-)invertible generalized symmetries. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0060:sharp-tool-for-confinement-and-phases#CWDEEP2",
+      "topicId": "xqa0060",
+      "blockKey": "sharp-tool-for-confinement-and-phases",
+      "text": "I value the framework when it rules out a proposed phase.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S0370157324000310"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ICTP lectures on (non-)invertible generalized symmetries. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0060:revolutionary-new-paradigm-of-symmetry#CWDEEP3",
+      "topicId": "xqa0060",
+      "blockKey": "revolutionary-new-paradigm-of-symmetry",
+      "text": "I like expanding what can count as a symmetry operation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S0370157324000310"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ICTP lectures on (non-)invertible generalized symmetries. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0061:exact-integrability-and-bethe-ansatz#CWDEEP1",
+      "topicId": "xqa0061",
+      "blockKey": "exact-integrability-and-bethe-ansatz",
+      "text": "I want rare exact solutions against which numerical approaches can be checked.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/38335350/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exact Universal Bounds on Quantum Dynamics and Fast Scrambling.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0061:integrable-anchor-plus-perturbative-breaking#CWDEEP2",
+      "topicId": "xqa0061",
+      "blockKey": "integrable-anchor-plus-perturbative-breaking",
+      "text": "I like studying how memory disappears as special constraints are relaxed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-021-01230-2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum many-body scars and weak breaking of ergodicity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0061:embrace-generic-non-integrable-dynamics#CWDEEP3",
+      "topicId": "xqa0061",
+      "blockKey": "embrace-generic-non-integrable-dynamics",
+      "text": "I care about behavior that survives ordinary imperfections.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/38335350/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exact Universal Bounds on Quantum Dynamics and Fast Scrambling.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0062:peccei-quinn-qcd-axion-solution#CWDEEP1",
+      "topicId": "xqa0062",
+      "blockKey": "peccei-quinn-qcd-axion-solution",
+      "text": "I like a proposed solution that motivates an independent particle search.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://journals.aps.org/prd/accepted/10.1103/14p4-bqrc"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Physical Review D - Accepted Paper: Strong problem and its gauge axion solution as evidence for fundamental strings. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0062:nelson-barr-spontaneous-cp-violation#CWDEEP2",
+      "topicId": "xqa0062",
+      "blockKey": "nelson-barr-spontaneous-cp-violation",
+      "text": "I want a common origin for very different manifestations of symmetry violation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://journals.aps.org/prd/accepted/10.1103/14p4-bqrc"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Physical Review D - Accepted Paper: Strong problem and its gauge axion solution as evidence for fundamental strings. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0062:re-examine-topological-vacuum-and-uv-framing#CWDEEP3",
+      "topicId": "xqa0062",
+      "blockKey": "re-examine-topological-vacuum-and-uv-framing",
+      "text": "I want to revisit the assumptions that made the small number surprising.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://journals.aps.org/prd/accepted/10.1103/14p4-bqrc"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Physical Review D - Accepted Paper: Strong problem and its gauge axion solution as evidence for fundamental strings. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0027:analytic-pen-chalk#CWDEEP1",
+      "topicId": "xqa0027",
+      "blockKey": "analytic-pen-chalk",
+      "text": "I notice a hidden symmetry more readily when rearranging terms myself.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0027:automated-symbolic-computation#CWDEEP2",
+      "topicId": "xqa0027",
+      "blockKey": "automated-symbolic-computation",
+      "text": "I like delegating repetitive algebra so I can compare several conjectures.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1751-8121/ac7e8e"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The SAGEX review on scattering amplitudes Chapter 5: Analytic bootstraps for scattering amplitudes and beyond. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0028:discovered#CWDEEP1",
+      "topicId": "xqa0028",
+      "blockKey": "discovered",
+      "text": "I am struck by structures developed independently that fit the same physical problem.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0028:invented-then-discovered#CWDEEP2",
+      "topicId": "xqa0028",
+      "blockKey": "invented-then-discovered",
+      "text": "I choose the starting language and then discover consequences I cannot change.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0028:invented#CWDEEP3",
+      "topicId": "xqa0028",
+      "blockKey": "invented",
+      "text": "I see notation and definitions shaped by the questions we choose to ask.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0029:theory#CWDEEP1",
+      "topicId": "xqa0029",
+      "blockKey": "theory",
+      "text": "I enjoy following a consistency condition far beyond present measurements.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/quantum-gravity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Gravity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0029:theory-at-the-phenomena#CWDEEP2",
+      "topicId": "xqa0029",
+      "blockKey": "theory-at-the-phenomena",
+      "text": "I like translating an abstract disagreement into a possible observing program.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1361-6382/ae59e2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Black hole spectroscopy: from theory to experiment. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0029:phenomenology#CWDEEP3",
+      "topicId": "xqa0029",
+      "blockKey": "phenomenology",
+      "text": "I want fresh data to set my agenda.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1674-4527/ae842f"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Hubble Tension: A Decade Review. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0030:collaboration#CWXQA1",
+      "topicId": "xqa0030",
+      "blockKey": "collaboration",
+      "text": "I like collaborating with someone who favors a competing explanation, because agreeing in advance on a discriminating result makes it harder for either of us to move the goalposts.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nature.com/articles/s41562-021-01285-4"
+      ],
+      "note": "An editorial describes adversarial collaboration in theory development in psychology. Transfer to theoretical physics is a hypothesis about research practice."
+    },
+    {
+      "id": "R:xqa0030:solitude#CWDEEP1",
+      "topicId": "xqa0030",
+      "blockKey": "solitude",
+      "text": "I need privacy to pursue an idea that still sounds confused aloud.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0030:solo-stretches-in-a-team#CWDEEP2",
+      "topicId": "xqa0030",
+      "blockKey": "solo-stretches-in-a-team",
+      "text": "I want time alone to derive a result before comparing approaches.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0030:collaboration#CWDEEP3",
+      "topicId": "xqa0030",
+      "blockKey": "collaboration",
+      "text": "I enjoy catching different meanings hidden inside shared notation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0063:cautious-heuristic-priors#CWXQA3",
+      "topicId": "xqa0063",
+      "blockKey": "cautious-heuristic-priors",
+      "text": "I give less weight to the claim that a theory has no alternatives when grants and jobs have encouraged most of the field to search the same part of the space.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2022/entries/scientific-realism/"
+      ],
+      "note": "The entry discusses the historical recurrence of unconceived alternatives. Its application to resource concentration is an inferred reason to temper the prior."
+    },
+    {
+      "id": "R:xqa0063:strict-popperian-falsifiability#CWDEEP1",
+      "topicId": "xqa0063",
+      "blockKey": "strict-popperian-falsifiability",
+      "text": "I want an observation capable of ending a research program.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0063:cautious-heuristic-priors#CWDEEP2",
+      "topicId": "xqa0063",
+      "blockKey": "cautious-heuristic-priors",
+      "text": "I use theoretical virtues to allocate effort while reserving judgment on truth.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0063:bayesian-non-empirical-confirmation#CWDEEP3",
+      "topicId": "xqa0063",
+      "blockKey": "bayesian-non-empirical-confirmation",
+      "text": "I think unexpected connections can rationally change confidence before new data arrive.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0064:physical-path-integral-intuition#CWDEEP1",
+      "topicId": "xqa0064",
+      "blockKey": "physical-path-integral-intuition",
+      "text": "I trust a productive calculus enough to explore before its foundations are settled.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0064:selective-rigorous-anchors#CWDEEP2",
+      "topicId": "xqa0064",
+      "blockKey": "selective-rigorous-anchors",
+      "text": "I want the most scrutiny where an uncontrolled limit drives the conclusion.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0064:axiomatic-and-constructive-qft-mandate#CWDEEP3",
+      "topicId": "xqa0064",
+      "blockKey": "axiomatic-and-constructive-qft-mandate",
+      "text": "I want to know whether the mathematical object we invoke actually exists.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/quantum-field-theory/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum Field Theory. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#CWDEEP1",
+      "topicId": "xqa0065",
+      "blockKey": "solvable-toy-models-vs-realistic-systems",
+      "text": "I like a solvable toy setting where I can watch a single assumption fail.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#CWDEEP2",
+      "topicId": "xqa0065",
+      "blockKey": "pen-and-paper-analytical-vs-computer-algebra",
+      "text": "I use computer algebra to check whether an appealing handwritten pattern survives another order.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1751-8121/ac7e8e"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The SAGEX review on scattering amplitudes Chapter 5: Analytic bootstraps for scattering amplitudes and beyond. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0066:symmetry-and-invariance#CWDEEP1",
+      "topicId": "xqa0066",
+      "blockKey": "symmetry-and-invariance",
+      "text": "I love seeing apparently unrelated rules follow from one invariance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S0370157324000310"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ICTP lectures on (non-)invertible generalized symmetries. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0066:analytical-solvability#CWDEEP2",
+      "topicId": "xqa0066",
+      "blockKey": "analytical-solvability",
+      "text": "I enjoy a solution whose limiting cases I can read by inspection.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/models-science/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Models in Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0066:minimal-free-parameters#CWDEEP3",
+      "topicId": "xqa0066",
+      "blockKey": "minimal-free-parameters",
+      "text": "I admire a theory that risks many predictions on very few inputs.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/fine-tuning/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Fine-Tuning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0066:unexpected-cross-domain-duality#CWDEEP4",
+      "topicId": "xqa0066",
+      "blockKey": "unexpected-cross-domain-duality",
+      "text": "I love discovering that a geometric question has an information-theoretic answer.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/JHEP09%282026%29238"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Holographic complexity of conformal fields in global de Sitter spacetime. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0066:sharp-experimental-predictivity#CWDEEP5",
+      "topicId": "xqa0066",
+      "blockKey": "sharp-experimental-predictivity",
+      "text": "I like a calculation that tells observers exactly where competing accounts part company.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1361-6382/ae59e2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Black hole spectroscopy: from theory to experiment. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0067:advance-dominant-mainstream-program#CWDEEP1",
+      "topicId": "xqa0067",
+      "blockKey": "advance-dominant-mainstream-program",
+      "text": "I want a community large enough to challenge each intermediate result.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0067:mainstream-core-plus-contrarian-bets#CWDEEP2",
+      "topicId": "xqa0067",
+      "blockKey": "mainstream-core-plus-contrarian-bets",
+      "text": "I like keeping an independent side question alive alongside shared work.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xqa0067:independent-unorthodox-foundations#CWDEEP3",
+      "topicId": "xqa0067",
+      "blockKey": "independent-unorthodox-foundations",
+      "text": "I worry a fashionable vocabulary can hide a simpler starting point.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/scientific-method/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Scientific Method (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
     }
   ],
-  "reviewedTopicCount": 39,
-  "remainingTopicIds": [
-    "xqa0019",
-    "xqa0020",
-    "xqa0021",
-    "xqa0051",
-    "xqa0052",
-    "xqa0053",
-    "xqa0054",
-    "xqa0055",
-    "xqa0022",
-    "xqa0023",
-    "xqa0024",
-    "xqa0025",
-    "xqa0026",
-    "xqa0056",
-    "xqa0068",
-    "xqa0057",
-    "xqa0069",
-    "xqa0058",
-    "xqa0059",
-    "xqa0060",
-    "xqa0061",
-    "xqa0062",
-    "xqa0027",
-    "xqa0028",
-    "xqa0029",
-    "xqa0030",
-    "xqa0063",
-    "xqa0064",
-    "xqa0065",
-    "xqa0066",
-    "xqa0067"
-  ]
+  "reviewedTopicCount": 70,
+  "remainingTopicIds": []
 }
