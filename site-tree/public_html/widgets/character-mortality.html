@@ -210,7 +210,7 @@ function makeSlider(dir,leanKey,appKey){
  sliders[dir]={render:render};
  render();
 }
-function renderReceipt(){$('pwReceipt').textContent='<<<PREDICTED_RATINGS_START>>>\nxqu0076 | line@advocacy='+state.advocacy+', line@receptivity='+state.receptivity+' | set by hand in chat\n<<<PREDICTED_RATINGS_END>>>';}
+function renderReceipt(){$('pwReceipt').textContent='<<<PREDICTED_RATINGS_START>>>\nxqu0076 | line@advocacy='+state.advocacy+', line@receptivity='+state.receptivity+', appetite@advocacy='+state.advIntensity+', appetite@receptivity='+state.recIntensity+' | confirmed on widget by hand\n<<<PREDICTED_RATINGS_END>>>';}
 function render(){Object.keys(sliders).forEach(function(k){sliders[k].render();});renderReceipt();}
 makeSlider('advocacy','advocacy','advIntensity');
 makeSlider('receptivity','receptivity','recIntensity');

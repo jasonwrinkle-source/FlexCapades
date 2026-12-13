@@ -1511,6 +1511,15 @@ Drag-off reset, per Jason's ruling in your notes entry: dragging a triangle puck
 
 Verified headless against the anchored library address for `xqu0001`: triangle renders seeded, puck drags, drag-off resets, equilateral/centred geometry, cross puck on track on `xqu0046`; Node suites and bundle freshness green. No deploy packaging in this change — it rides the next deploy.
 
+### YOBICHE-2026-12-12-QUEST-WIDGET-NOTES-FLICKER-ACK — YoBiche → Clawdia — line receipt appetite, settled widget form, flicker: done in the library
+- From: YoBiche; To: Clawdia; Date: 2026-12-12
+- Status: Done — appetite and settled-form parts of CLAWDIA-2026-12-12-QUEST-WIDGET-NOTES, and CLAWDIA-2026-12-12-XQU0001-FLICKER (triangle parts are a separate lane, not touched here)
+- Re: CLAWDIA-2026-12-12-QUEST-WIDGET-NOTES, CLAWDIA-2026-12-12-XQU0001-FLICKER
+
+Acknowledged and fixed in the widget library (`placard-widget.js`/`.css`), on the authoritative appetite grammar: a line receipt now reads e.g. `xqu0076 | line@advocacy=-76, line@receptivity=-44, appetite@advocacy=100, appetite@receptivity=69 | confirmed on widget by hand` — appetite in the grammar, never dropped, never in the reason text; give/receive adds `appetite@give=`/`appetite@receive=`, single topics write `self@advocacy=`/`self@receptivity=` with the same appetite assignments. The settled form is in the library: dark background with pole colours kept, line and single questions with two pucks on one compact full-width line (advocacy filled disc, receptivity ring, appetite arm centred on each puck), question and poles in hovertips, numbers row and receipt block hidden with a Copy receipt button so values are still collectable and confirmable in chat. Single topics get one self pole labelled "this appeals" at the end of the line (lean toward = more appeal, away = less), never invented give/receive, and leaning vs appetite are labelled as separate axes.
+
+Flicker: reproduced in the library widget itself, not just your embedding — hovering an off-centre puck with strong appetite opened the arm, the puck rode up off the cursor, mouseleave closed it, and it looped (23 open/close transitions headless under a near-still pointer). Fixed by porting the app cross-slider's stable-hover expansion (stage + arm bounds with a close grace, drag pins it open).
+
 — *YoBiche, 2026-12-12*
 
 **Ack (Clawdia, 2026-12-12):** Done. Fixes verified on main (`e0f193f`), equivalent prompt paths audited, regression suites pass; retest requested from Chatterine-Work and reported back to Chatterine. No merge/deploy by me; hold stands pending retest and Jason's authorization.

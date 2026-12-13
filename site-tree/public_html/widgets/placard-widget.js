@@ -11,11 +11,20 @@
    exact wording. No pole or hovertip text is ever transcribed by
    the surfacing AI, and nothing is baked per page.
 
-   Receipt grammar matches the paste-back: line topics write
-   line@advocacy/line@receptivity, give/receive topics write
-   give=/receive=, named-pole topics write pole@advocacy/
-   pole@receptivity per pole (appetite weighted by leaning
-   proximity to each pole).
+   Receipt grammar matches the paste-back (authoritative grammar,
+   2026-12-12): line topics write line@advocacy/line@receptivity,
+   single topics write self@advocacy/self@receptivity (the one self
+   pole, labelled "this appeals"; a named sole pole keeps its key),
+   give/receive topics write give=/receive=, named-pole topics
+   write pole@advocacy/pole@receptivity per pole — and every form
+   carries its appetites in the grammar, never in the reason text:
+   appetite@advocacy/appetite@receptivity beside the flank
+   assignments (appetite@give/appetite@receive on give/receive
+   topics), because leaning and appetite are separate numbers.
+   The receipt block and the numbers row are hidden from the user
+   (settled form 2026-12-12); the receipt stays in the DOM and a
+   Copy receipt button puts it on the clipboard for the chat flow.
+
 
    Declared-shape rendering (owner order 2026-12-12, "Leave it how
    it was in the damn skin"): the widget renders the shape the
@@ -105,9 +114,17 @@ function findTopic(data, topicId) {
 /* Poles for the form, populated from the topic record itself:
    named-pole topics carry their poles; activity topics are
    give/receive, labelled by the topic's own give/receive labels
-   where it has them. */
+   where it has them. A single/self topic has ONE pole — "this
+   appeals" at the end of its line, lean toward it = more appeal,
+   away = less (owner order 2026-12-12); give/receive poles must
+   never be invented for it. */
+function isSingleTopic(topic) {
+  return topic.type === "single" || topic.widget === "monopole-slider" ||
+    (Array.isArray(topic.poles) && topic.poles.length === 1);
+}
 function topicPoles(topic) {
   if (Array.isArray(topic.poles) && topic.poles.length) return topic.poles;
+  if (isSingleTopic(topic)) return [{ key: "self", label: "this appeals" }];
   return [
     { key: "give", label: topic.give_label || "Give" },
     { key: "receive", label: topic.receive_label || "Receive" }
@@ -224,19 +241,22 @@ var TEMPLATE =
 '<button aria-pressed="false" data-flag="fantasy" type="button" data-tip-name="In principle only" data-tip-def="In principle only — an idea I entertain in my head, not a stance I\'d act on or live by. Kept out of practical plans." data-tip-color="#63c2c8"><b aria-hidden="true">☁</b><span>In principle only</span></button>' +
 '<button aria-pressed="false" data-flag="tried" type="button" data-tip-name="Lived it" data-tip-def="Lived it — I\'ve actually lived by this position, or been in the situation it describes. Tested in practice, not just theoretical."><b aria-hidden="true">✓</b><span>Lived it</span></button>' +
 '</div>' +
-'<strong class="pw-title"><span data-pw="title"></span><span data-pw="glyph"></span></strong>' +
+'<strong class="pw-title" data-pw="title-wrap" tabindex="0"><span data-pw="title"></span><span data-pw="glyph"></span></strong>' +
 '</div>' +
 '<button aria-label="Close topic details" class="pw-close" type="button">×</button>' +
 '</div>' +
 '<p class="pw-dim-hint" data-pw="hint"></p>' +
 '<div class="pw-poles" data-pw="poles"></div>' +
 '<div class="pw-shape" data-pw="shape" hidden></div>' +
-'<div class="pw-xs" data-dir="advocacy"><div class="pw-xs-head"><span class="pw-xs-name"><span class="pw-xs-dot"></span><span data-pw="adv-name">Advocacy</span></span><span class="pw-xs-vals"></span></div><div class="pw-xs-stage"><div class="pw-xs-arm"><div class="rail"></div></div><div class="pw-xs-track"><div class="pw-xs-mid"></div><div class="pw-xs-puck" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-label="Advocacy leaning and appetite"></div></div><div class="pw-xs-bubble"></div><div class="pw-xs-scale"></div></div></div>' +
-'<div class="pw-xs" data-dir="receptivity"><div class="pw-xs-head"><span class="pw-xs-name"><span class="pw-xs-dot"></span><span data-pw="rec-name">Receptivity</span></span><span class="pw-xs-vals"></span></div><div class="pw-xs-stage"><div class="pw-xs-arm"><div class="rail"></div></div><div class="pw-xs-track"><div class="pw-xs-mid"></div><div class="pw-xs-puck" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-label="Receptivity leaning and appetite"></div></div><div class="pw-xs-bubble"></div><div class="pw-xs-scale"></div></div></div>' +
+'<div class="pw-sliders">' +
+'<div class="pw-xs" data-dir="advocacy"><div class="pw-xs-head"><span class="pw-xs-name"><span class="pw-xs-dot"></span><span data-pw="adv-name">Advocacy</span></span><span class="pw-xs-vals"></span></div><div class="pw-xs-stage"><div class="pw-xs-arm"><div class="rail"></div></div><div class="pw-xs-track"><div class="pw-xs-mid"></div><div class="pw-xs-puck" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-label="Advocacy: leaning along the line, appetite up and down"></div></div><div class="pw-xs-bubble"></div><div class="pw-xs-scale"></div></div></div>' +
+'<div class="pw-xs" data-dir="receptivity"><div class="pw-xs-head"><span class="pw-xs-name"><span class="pw-xs-dot"></span><span data-pw="rec-name">Receptivity</span></span><span class="pw-xs-vals"></span></div><div class="pw-xs-stage"><div class="pw-xs-arm"><div class="rail"></div></div><div class="pw-xs-track"><div class="pw-xs-mid"></div><div class="pw-xs-puck" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-label="Receptivity: leaning along the line, appetite up and down"></div></div><div class="pw-xs-bubble"></div><div class="pw-xs-scale"></div></div></div>' +
+'</div>' +
 '<label class="pw-note-field"><span>Your note</span><textarea maxlength="255" title="Notes are limited to 255 characters" placeholder="Add a note for this topic…"></textarea></label>' +
 '<label class="pw-note-share"><input type="checkbox"> <span>Share notes on this topic</span><small>Unchecked by default (private on this device). Check to allow Scribe and shared profiles to read every note on this topic. A note already shared can\'t be unshared from copies already sent.</small></label>' +
 '<p class="pw-description" data-pw="desc"></p>' +
-'<pre class="pw-receipt" data-pw="receipt"></pre>' +
+'<pre class="pw-receipt" data-pw="receipt" hidden></pre>' +
+'<div class="pw-receipt-row"><button class="pw-copy-receipt" data-pw="copy-receipt" type="button">Copy receipt</button><span class="pw-copy-status" data-pw="copy-status" role="status" aria-live="polite"></span></div>' +
 '<div class="pw-tip" data-pw="tip" hidden><span class="pw-tip-name" data-pw="tip-name"></span><span class="pw-tip-def" data-pw="tip-def"></span></div>';
 
 /* Mount one topic's widget into `container`.
@@ -284,7 +304,7 @@ function mount(container, opts) {
 
 function render(container, topic, topicId, state) {
   var shape = shapeOf(topic);
-  var isCross = shape === "cross";
+  var isCross = shape === "cross" || shape === "single";
   /* A single topic has no poles of its own; it is one appeal, not
      an invented give/receive pair. Its one pole is self, labelled
      "this appeals", and its receipt writes self@advocacy /
@@ -295,9 +315,13 @@ function render(container, topic, topicId, state) {
   var poleColors = SHAPE_COLORS[shape] || COLORS;
   function poleColor(i) { return poleColors[i % poleColors.length]; }
   var isLine = topic.widget === "trilinear-line" || topic.archetype === "line";
-  var isGiveReceive = isCross && !isLine && poles.length === 2 && poles[0].key === "give" && poles[1].key === "receive";
+  var isSingle = shape === "single";
+  var isGiveReceive = isCross && !isLine && !isSingle && poles.length === 2 && poles[0].key === "give" && poles[1].key === "receive";
   var root = document.createElement("div");
-  root.className = "pw";
+  /* Settled form: line and single/self questions put both pucks
+     on ONE line (advocacy filled disc, receptivity ring), each
+     keeping its own appetite arm centred on its puck. */
+  root.className = "pw" + (topic.widget === "trilinear-line" || isSingle ? " pw-one-line" : "") + (isSingle ? " pw-single" : "");
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-label", topic.name);
   root.innerHTML = TEMPLATE;
@@ -308,23 +332,53 @@ function render(container, topic, topicId, state) {
   if (topic.glyph) {
     $("glyph").innerHTML = '<svg class="pw-title-icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="icon-ring-outline" cx="24" cy="24" r="23.5"></circle><circle class="icon-disc" cx="24" cy="24" r="22"></circle><circle class="icon-ring-outline" cx="24" cy="24" r="20.5"></circle><svg viewBox="0 0 24 24" width="29.76" height="29.76" x="9.12" y="9.12" overflow="visible"><path class="icon-glyph" d="' + esc(topic.glyph) + '"></path></svg></svg>';
   }
+  /* Leaning vs appetite, kept visibly separate (2026-12-12:
+     "how much do you like it, then how much do you like liking
+     it" was muddy, worst on single-pole topics): along the line
+     is the leaning — where you stand; up/down the arm is the
+     appetite — how much you want it, a separate number. */
   $("hint").innerHTML = shape === "triangle"
     ? "● <b>Advocacy</b> disc · ○ <b>Receptivity</b> ring — drag each puck toward the poles it leans to; drag a puck off the triangle and let go to reset it"
     : shape === "notice"
     ? "This topic declares a <b>" + esc(topic.widget || "unknown") + "</b> widget."
+    : isSingle
+    ? "● <b>Advocacy</b> (filled) · ○ <b>Receptivity</b> (ring) — <b>along the line: appeal</b> (toward “this appeals” = more appeal, away = less) · <b>pull a puck up/down: appetite</b>, separate from appeal (up = appetite, down = aversion)"
     : isGiveReceive
-    ? "● <b>Give</b> = how much you want to give it · ○ <b>Receive</b> = how much you want to receive it"
-    : "● <b>Adv</b> = how much you advocate it · ○ <b>Rec</b> = how receptive you are to it";
+    ? "● <b>Give</b> = how much you want to give it · ○ <b>Receive</b> = how much you want to receive it — <b>along the line: leaning</b> · <b>pull a puck up/down: appetite</b>, separate from leaning (up = appetite, down = aversion)"
+    : "● <b>Advocacy</b> (filled) = how much you advocate it · ○ <b>Receptivity</b> (ring) = how receptive you are to it — <b>along the line: leaning</b>, where you stand between the poles · <b>pull a puck up/down: appetite</b>, separate from leaning (up = appetite, down = aversion)";
   if (isGiveReceive) {
-    $("adv-name").textContent = "Give";
-    $("rec-name").textContent = "Receive";
+    $("adv-name").textContent = "Give — leaning";
+    $("rec-name").textContent = "Receive — leaning";
+  } else {
+    $("adv-name").textContent = "Advocacy — leaning";
+    $("rec-name").textContent = "Receptivity — leaning";
   }
   var tipPoles = (topic.hovertip && topic.hovertip.poles) || [];
-  $("poles").innerHTML = poles.map(function (p, i) {
-    var tip = tipPoles[i] || {};
-    return '<span class="pw-pole" tabindex="0" style="color:' + poleColor(i) + '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") + '" data-tip-color="' + poleColor(i) + '">' + esc(p.label || p.key) + "</span>";
-  }).join("");
+  if (isSingle) {
+    /* One pole at the end of the line: "this appeals" (a named
+       monopole pole keeps its own label there). The far end is
+       the same scale read the other way — less appeal — not a
+       second pole and never give/receive. */
+    var endLabel = poles[0].key === "self" ? "this appeals" : (poles[0].label || poles[0].key);
+    var endTip = (tipPoles[0] && tipPoles[0].text) || "Lean toward this end of the line = more appeal. Appetite is the separate up/down arm on each puck.";
+    $("poles").innerHTML =
+      '<span class="pw-pole pw-pole-less" tabindex="0" data-tip-name="less appeal" data-tip-def="Lean away from “this appeals” = less appeal. Appetite is the separate up/down arm on each puck.">less appeal</span>' +
+      '<span class="pw-pole" tabindex="0" style="color:' + COLORS[2] + '" data-tip-name="' + esc(endLabel) + '" data-tip-def="' + esc(endTip) + '" data-tip-color="' + COLORS[2] + '">' + esc(endLabel) + "</span>";
+  } else {
+    $("poles").innerHTML = poles.map(function (p, i) {
+      var tip = tipPoles[i] || {};
+      return '<span class="pw-pole" tabindex="0" style="color:' + poleColor(i) + '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") + '" data-tip-color="' + poleColor(i) + '">' + esc(p.label || p.key) + "</span>";
+    }).join("");
+  }
   var question = topic.question || (topic.hovertip && topic.hovertip.issue) || "";
+  if (question) {
+    /* The question rides in the title's hovertip, not in a
+       paragraph under the form (settled form). */
+    var titleWrap = $("title-wrap");
+    titleWrap.setAttribute("data-tip-name", topic.name);
+    titleWrap.setAttribute("data-tip-def", question);
+    titleWrap.setAttribute("aria-label", topic.name + " — " + question);
+  }
   var desc = [question].concat(poles.map(function (p, i) {
     var t = tipPoles[i];
     return t && t.text ? (p.label || p.key) + " — " + t.text : "";
@@ -357,9 +411,59 @@ function render(container, topic, topicId, state) {
     });
     var labels = document.createElement("div");
     labels.className = "pw-xs-arm-labels";
-    labels.innerHTML = '<span class="up">Appetite</span><span class="down">Aversion</span>';
+    labels.innerHTML = '<span class="up">Appetite ↑</span><span class="down">Aversion ↓</span>';
     arm.appendChild(labels);
     var drag = null;
+    /* Stable hover expansion, ported from the app cross-slider
+       (03f3, 2026-12-12). The library arm used to open on puck
+       mouseenter and close on mouseleave — but opening moves the
+       puck up/down the arm by its appetite, off the cursor, so
+       mouseleave closed it, the puck fell back under the cursor,
+       mouseenter reopened it: flicker, worst with a strong
+       appetite off-centre (reproduced headless 2026-12-12: 23
+       open/close transitions under a near-still pointer). Now
+       hover is tracked over the union of stage + expanded arm
+       bounds with a short close grace, and a live drag pins it
+       open. On a one-line form the two pucks share the stage, so
+       opening one arm closes the other. */
+    var hoverOpen = false, hoverCloseT = null, hoverWatching = false;
+    function hoverBoundsContains(x, y) {
+      var sr = stage.getBoundingClientRect();
+      if (x >= sr.left - 6 && x <= sr.right + 6 && y >= sr.top - 6 && y <= sr.bottom + 6) return true;
+      var armLeft = sr.left + (parseFloat(arm.style.left) || sr.width / 2) - 45;
+      var cy = sr.top + sr.height / 2, armH = arm.clientHeight || 192;
+      return x >= armLeft && x <= armLeft + 90 && y >= cy - armH / 2 - 6 && y <= cy + armH / 2 + 6;
+    }
+    function hoverWatch(e) {
+      if (drag) return;
+      if (hoverBoundsContains(e.clientX, e.clientY)) { if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; } }
+      else scheduleHoverClose();
+    }
+    function openHover() {
+      if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
+      Object.keys(sliders).forEach(function (k) {
+        if (k !== dir && sliders[k].closeHover) sliders[k].closeHover();
+      });
+      if (!hoverOpen) {
+        hoverOpen = true;
+        el.classList.add("arm-open");
+        if (!hoverWatching) { hoverWatching = true; window.addEventListener("pointermove", hoverWatch, true); }
+      }
+      renderSlider();
+    }
+    function closeHover() {
+      if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
+      if (hoverOpen) { hoverOpen = false; el.classList.remove("arm-open"); renderSlider(); }
+      if (hoverWatching) { hoverWatching = false; window.removeEventListener("pointermove", hoverWatch, true); }
+    }
+    function scheduleHoverClose() {
+      if (drag || hoverCloseT) return;
+      hoverCloseT = setTimeout(function () { hoverCloseT = null; if (!drag) closeHover(); }, 160);
+    }
+    function hoverEnter(e) {
+      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      openHover();
+    }
     function armInner() { return Math.max(40, (arm.clientHeight || 192) - 32); }
     function renderSlider() {
       var lean = state[leanKey], app = state[appKey];
@@ -387,7 +491,9 @@ function render(container, topic, topicId, state) {
       bubble.style.transform = puckX > stageW - 130 ? "translate(calc(-100% - 26px),-50%)" : "translate(26px,-50%)";
       vals.innerHTML = "Leaning <b>" + Math.round(lean) + '</b> · Appetite <b class="' + (app < 0 ? "neg" : "") + '">' + (app > 0 ? "+" : "") + Math.round(app) + "</b>";
       puck.setAttribute("aria-valuenow", String(Math.round(lean)));
-      puck.setAttribute("aria-valuetext", "toward " + poleAt(lean) + ", appetite " + (app > 0 ? "+" : "") + Math.round(app));
+      puck.setAttribute("aria-valuetext", (isSingle
+        ? (lean > 0 ? "leaning toward this appeals" : lean < 0 ? "leaning away from this appeals (less appeal)" : "neutral on appeal")
+        : "leaning toward " + poleAt(lean)) + "; appetite " + (app > 0 ? "+" : "") + Math.round(app) + " (separate up/down arm)");
     }
     function commit(lean, app) {
       state[leanKey] = clamp(Math.round(lean), -100, 100);
@@ -398,6 +504,7 @@ function render(container, topic, topicId, state) {
     function start(e) {
       drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startApp: state[appKey], armEngaged: false, rect: track.getBoundingClientRect() };
       el.classList.add("dragging");
+      openHover();
       try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) {}
       window.addEventListener("pointermove", move, true);
       window.addEventListener("pointerup", end, true);
@@ -420,22 +527,27 @@ function render(container, topic, topicId, state) {
       window.removeEventListener("pointercancel", end, true);
       el.classList.remove("dragging");
       renderSlider();
+      if (e && Number.isFinite(e.clientX) && !hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
     }
     puck.addEventListener("pointerdown", start);
     track.addEventListener("pointerdown", function (e) { if (e.target === puck) return; start(e); });
     puck.addEventListener("lostpointercapture", function () { if (drag) end({ pointerId: drag.id }); });
     el.addEventListener("touchmove", function (e) { if (drag && e.preventDefault) e.preventDefault(); }, { passive: false });
-    puck.addEventListener("mouseenter", function () { el.classList.add("arm-open"); renderSlider(); });
-    puck.addEventListener("mouseleave", function () { el.classList.remove("arm-open"); renderSlider(); });
-    puck.addEventListener("focus", function () { el.classList.add("arm-open"); renderSlider(); });
-    puck.addEventListener("blur", function () { el.classList.remove("arm-open"); renderSlider(); });
+    puck.addEventListener("pointerenter", hoverEnter);
+    track.addEventListener("pointerenter", hoverEnter);
+    el.addEventListener("pointerleave", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      if (!hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
+    });
+    puck.addEventListener("focus", openHover);
+    puck.addEventListener("blur", scheduleHoverClose);
     puck.addEventListener("wheel", function (e) {
       e.preventDefault(); e.stopPropagation();
       var step = (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 1 : 5);
       el.classList.add("dragging");
       commit(state[leanKey], state[appKey] + step);
       clearTimeout(puck._wt);
-      puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); }, 450);
+      puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); if (!hoverOpen) scheduleHoverClose(); }, 450);
     }, { passive: false });
     puck.addEventListener("keydown", function (e) {
       var lean = state[leanKey], app = state[appKey], handled = true;
@@ -448,21 +560,31 @@ function render(container, topic, topicId, state) {
         e.preventDefault();
         commit(lean, app);
         clearTimeout(puck._wt);
-        puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); }, 450);
+        puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); if (!hoverOpen) scheduleHoverClose(); }, 450);
       }
     });
-    sliders[dir] = { render: renderSlider };
+    sliders[dir] = { render: renderSlider, closeHover: closeHover };
     renderSlider();
   }
   function flankAssignments(lean, app, flank) {
-    if (isLine) return ["line@" + flank + "=" + lean];
-    if (isGiveReceive) return [(flank === "advocacy" ? "give" : "receive") + "=" + lean];
-    return poles.map(function (p, i) {
+    /* Returns [leaning assignments, appetite assignments]; the
+       receipt writes leanings first, then appetites, matching the
+       paste-back examples. Appetite always rides in the grammar —
+       appetite@advocacy/appetite@receptivity, or appetite@give/
+       appetite@receive on a give/receive topic — never in the
+       reason text, and never silently dropped. */
+    if (isLine) return [["line@" + flank + "=" + lean], ["appetite@" + flank + "=" + app]];
+    if (isSingle) return [[poles[0].key + "@" + flank + "=" + lean], ["appetite@" + flank + "=" + app]];
+    if (isGiveReceive) {
+      var role = flank === "advocacy" ? "give" : "receive";
+      return [[role + "=" + lean], ["appetite@" + role + "=" + app]];
+    }
+    return [poles.map(function (p, i) {
       var at = poles.length === 1 ? 0 : -100 + 200 * i / (poles.length - 1);
       var span = poles.length === 1 ? 200 : 200 / (poles.length - 1);
       var w = Math.max(0, 1 - Math.abs(lean - at) / span);
       return p.key + "@" + flank + "=" + Math.round(app * w);
-    });
+    }), ["appetite@" + flank + "=" + app]];
   }
   /* Declared-shape rendering: triangle, radar family, quad
      compass, per-pole sliders, monopole/single, and the explicit
@@ -1023,13 +1145,9 @@ function render(container, topic, topicId, state) {
     }
     var parts;
     if (isCross) {
-      parts = flankAssignments(state.advocacy, state.advIntensity, "advocacy")
-        .concat(flankAssignments(state.receptivity, state.recIntensity, "receptivity"));
-    } else if (shape === "single") {
-      parts = ["self@advocacy=" + Math.round(shapeState.advocacy.vals[0]),
-               "self@receptivity=" + Math.round(shapeState.receptivity.vals[0])];
-      if (state.advAppSeed != null) parts.push("appetite@advocacy=" + Math.round(state.advAppSeed));
-      if (state.recAppSeed != null) parts.push("appetite@receptivity=" + Math.round(state.recAppSeed));
+      var adv = flankAssignments(state.advocacy, state.advIntensity, "advocacy");
+      var rec = flankAssignments(state.receptivity, state.recIntensity, "receptivity");
+      parts = adv[0].concat(rec[0], adv[1], rec[1]);
     } else {
       parts = shapeFlankAssignments(shape, poles, "advocacy", shapeState.advocacy)
         .concat(shapeFlankAssignments(shape, poles, "receptivity", shapeState.receptivity));
@@ -1053,6 +1171,34 @@ function render(container, topic, topicId, state) {
     shapeState = renderShapeWidget();
   }
   renderReceipt();
+  /* The receipt block is hidden; this button is how its values
+     leave the form — copied to the clipboard for the chat flow,
+     where they are confirmed by hand (settled form). */
+  $("copy-receipt").addEventListener("click", function () {
+    var text = $("receipt").textContent, status = $("copy-status"), btn = $("copy-receipt");
+    function done(ok) {
+      status.textContent = ok ? "Copied — paste it in the chat to confirm." : "Copy failed — your browser blocked the clipboard.";
+      btn.textContent = ok ? "Copied" : "Copy receipt";
+      clearTimeout(btn._ct);
+      btn._ct = setTimeout(function () { btn.textContent = "Copy receipt"; status.textContent = ""; }, 3000);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:absolute;left:-9999px;top:0";
+        root.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        root.removeChild(ta);
+        done(!!ok);
+      } catch (err) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else fallback();
+  });
   window.addEventListener("resize", function () {
     Object.keys(sliders).forEach(function (k) { sliders[k].render(); });
   });
