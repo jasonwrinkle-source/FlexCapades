@@ -1,0 +1,1441 @@
+{
+  "skin": "sexcapades",
+  "batch": 1,
+  "policy": "Replace self only after exact input check. Block succession describes topical lineage only. No old selection implies either role. New first-person text is editorial synthesis, never testimony. Search leads are recorded for audit, not citations for negative results. Statistics require the activity and matching role, not genre sales or general demographics.",
+  "topics": [
+    {
+      "id": "t0003",
+      "name": "Collars & symbols",
+      "labels": [
+        "collars the partner",
+        "wears the collar"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like offering a collar as a visible promise of the responsibilities I am taking on.; I enjoy choosing a symbol with my partner that has a meaning only we recognize.; I like having a clear ritual for when I take up an agreed role and when I put it down.",
+          "move": "I would put the symbol aside if it came to imply rights my partner had never granted.",
+          "reasonList": [
+            {
+              "id": "R:t0003:give#1",
+              "text": "I like offering a collar as a visible promise of the responsibilities I am taking on.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0003:give#2",
+              "text": "I enjoy choosing a symbol with my partner that has a meaning only we recognize.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0003:give#3",
+              "text": "I like having a clear ritual for when I take up an agreed role and when I put it down.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "Wearing a collar gives me a tangible reminder of a commitment I chose.; I like deciding how visible that part of my life is to others.; Putting it on helps me enter a role I want to be able to leave just as clearly.",
+          "move": "I would stop wearing it if taking it off were treated as a betrayal.",
+          "reasonList": [
+            {
+              "id": "R:t0003:receive#1",
+              "text": "Wearing a collar gives me a tangible reminder of a commitment I chose.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0003:receive#2",
+              "text": "I like deciding how visible that part of my life is to others.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0003:receive#3",
+              "text": "Putting it on helps me enter a role I want to be able to leave just as clearly.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0003:self#1",
+          "status": "retired",
+          "oldText": "holders say collars & symbols concentrates exactly what they seek — authority, obedience and negotiated control — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0003:give",
+            "t0003:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0003:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0003:give",
+            "t0003:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"giving a collar\" preference Collars & symbols",
+            "lead": "https://consation.com/learn/library/kinks/collaring/"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov giving a collar adult sexual fantasy participation prevalence Collars & symbols",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/19085605/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"wearing a collar\" preference Collars & symbols",
+            "lead": "https://kinkyevents.co.uk/research/collars/"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov wearing a collar adult sexual fantasy participation prevalence Collars & symbols",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/19085605/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0006",
+      "name": "Begging",
+      "labels": [
+        null,
+        null
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy hearing my partner put a usually unspoken wish into words.; I like playing the person who gets to decide when to answer a request inside an agreed scene.",
+          "move": "I would step out of the role if I could no longer tell performance from a real need.",
+          "reasonList": [
+            {
+              "id": "R:t0006:give#1",
+              "text": "I enjoy hearing my partner put a usually unspoken wish into words.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0006:give#2",
+              "text": "I like playing the person who gets to decide when to answer a request inside an agreed scene.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like having permission to ask for something without pretending to be indifferent.; I enjoy the suspense of leaving the fictional decision to my partner after I have spoken.",
+          "move": "I would drop the role if ordinary needs ever became things I had to plead for.",
+          "reasonList": [
+            {
+              "id": "R:t0006:receive#1",
+              "text": "I like having permission to ask for something without pretending to be indifferent.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0006:receive#2",
+              "text": "I enjoy the suspense of leaving the fictional decision to my partner after I have spoken.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0006:self#1",
+          "status": "retired",
+          "oldText": "holders say begging concentrates exactly what they seek — authority, obedience and negotiated control — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0006:give",
+            "t0006:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0006:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0006:give",
+            "t0006:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"hearing a partner beg\" preference Begging",
+            "lead": "https://www.breannefahs.com/uploads/1/0/6/7/10679051/2020_sex_roles_fahs_swank_shambe.pdf#page=10"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov hearing a partner beg adult sexual fantasy participation prevalence Begging",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"begging a partner\" preference Begging",
+            "lead": "https://www.menshealth.com/sex-women/a19516024/sex-survey-results/"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov begging a partner adult sexual fantasy participation prevalence Begging",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0045",
+      "name": "Escape play",
+      "labels": [
+        null,
+        null
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like devising an agreed puzzle that gives my partner a real chance to surprise me.; I enjoy playing the opposing character in a challenge whose outcome neither of us knows.",
+          "move": "I would change the game if my partner could not end it immediately.",
+          "reasonList": [
+            {
+              "id": "R:t0045:give#1",
+              "text": "I like devising an agreed puzzle that gives my partner a real chance to surprise me.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0045:give#2",
+              "text": "I enjoy playing the opposing character in a challenge whose outcome neither of us knows.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy having a concrete problem to solve while I am playing a vulnerable character.; I like the change in the story when I manage to surprise the person who set the challenge.",
+          "move": "I would lose interest if getting free were never a real possibility.",
+          "reasonList": [
+            {
+              "id": "R:t0045:receive#1",
+              "text": "I enjoy having a concrete problem to solve while I am playing a vulnerable character.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0045:receive#2",
+              "text": "I like the change in the story when I manage to surprise the person who set the challenge.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0045:self#1",
+          "status": "retired",
+          "oldText": "holders say escape play concentrates exactly what they seek — restraint, helplessness and trust in the tie — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0045:give",
+            "t0045:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0045:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0045:give",
+            "t0045:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"organizing an escape challenge\" preference Escape play",
+            "lead": "https://www.perplexitygames.com/f-a-q/"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov organizing an escape challenge adult sexual fantasy participation prevalence Escape play",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/19085605/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"trying to escape\" preference Escape play",
+            "lead": null
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov trying to escape adult sexual fantasy participation prevalence Escape play",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/18321031/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0097",
+      "name": "Extreme endurance",
+      "labels": [
+        null,
+        null
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I find meaning in accompanying a partner through a challenge whose goal they chose.; I like being trusted to call an early end even when the original plan was ambitious.",
+          "move": "I would decline if the point became proving how much someone could tolerate for me.",
+          "reasonList": [
+            {
+              "id": "R:t0097:give#1",
+              "text": "I find meaning in accompanying a partner through a challenge whose goal they chose.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0097:give#2",
+              "text": "I like being trusted to call an early end even when the original plan was ambitious.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like setting a personal challenge and deciding for myself what counts as enough.; I value having someone witness the effort even if I choose to finish early.",
+          "move": "I would stop if changing my mind felt like letting my partner down.",
+          "reasonList": [
+            {
+              "id": "R:t0097:receive#1",
+              "text": "I like setting a personal challenge and deciding for myself what counts as enough.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0097:receive#2",
+              "text": "I value having someone witness the effort even if I choose to finish early.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0097:self#1",
+          "status": "retired",
+          "oldText": "holders say extreme endurance concentrates exactly what they seek — intensity of sensation and the marks or release it leaves — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0097:give",
+            "t0097:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0097:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0097:give",
+            "t0097:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"guiding an endurance scene\" preference Extreme endurance",
+            "lead": "https://xyonline.net/content/tweets-michael-flood"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov guiding an endurance scene adult sexual fantasy participation prevalence Extreme endurance",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"experiencing endurance\" preference Extreme endurance",
+            "lead": "https://djvu.online/file/rjdfftNoMGzAI"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov experiencing endurance adult sexual fantasy participation prevalence Extreme endurance",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0127",
+      "name": "Authority roles",
+      "labels": [
+        null,
+        null
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like how a fictional title gives me a distinct way to speak and carry myself.; I enjoy inventing an agreed set of rules that lets me play someone more decisive than I usually am.",
+          "move": "I would choose another role if my partner felt real pressure to obey me outside the fiction.",
+          "reasonList": [
+            {
+              "id": "R:t0127:give#1",
+              "text": "I like how a fictional title gives me a distinct way to speak and carry myself.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0127:give#2",
+              "text": "I enjoy inventing an agreed set of rules that lets me play someone more decisive than I usually am.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like knowing what is expected of my character as soon as the other person assumes a familiar role.; I enjoy choosing when my character follows a rule and when they challenge it.",
+          "move": "I would want another premise if the role echoed an actual power imbalance between us.",
+          "reasonList": [
+            {
+              "id": "R:t0127:receive#1",
+              "text": "I like knowing what is expected of my character as soon as the other person assumes a familiar role.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0127:receive#2",
+              "text": "I enjoy choosing when my character follows a rule and when they challenge it.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0127:self#1",
+          "status": "retired",
+          "oldText": "holders say authority roles concentrates exactly what they seek — character, costume and stepping into another self — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0127:give",
+            "t0127:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0127:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0127:give",
+            "t0127:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"playing authority figure\" preference Authority roles",
+            "lead": "https://www.skillfullybound.com/kink-fetish-glossary-a-z/"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov playing authority figure adult sexual fantasy participation prevalence Authority roles",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"following authority\" preference Authority roles",
+            "lead": "https://louisheizlsperger.github.io/files/hk_descriptive.pdf#page=24"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov following authority adult sexual fantasy participation prevalence Authority roles",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0131",
+      "name": "Owner/property",
+      "labels": [
+        null,
+        null
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like making accountability part of a role that sounds powerful from the outside.; I enjoy creating small rituals through which I can express an ongoing commitment to my partner.",
+          "move": "I would drop the title if it made a new request sound like an entitlement.",
+          "reasonList": [
+            {
+              "id": "R:t0131:give#1",
+              "text": "I like making accountability part of a role that sounds powerful from the outside.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0131:give#2",
+              "text": "I enjoy creating small rituals through which I can express an ongoing commitment to my partner.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy the sense of belonging I get from choosing a private name for my place in the relationship.; I like setting down some everyday decisions within limits I helped define.",
+          "move": "I would leave the role if my independence outside it were questioned.",
+          "reasonList": [
+            {
+              "id": "R:t0131:receive#1",
+              "text": "I enjoy the sense of belonging I get from choosing a private name for my place in the relationship.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0131:receive#2",
+              "text": "I like setting down some everyday decisions within limits I helped define.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0131:self#1",
+          "status": "retired",
+          "oldText": "holders say owner/property concentrates exactly what they seek — character, costume and stepping into another self — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0131:give",
+            "t0131:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0131:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0131:give",
+            "t0131:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"owner\" preference Owner/property",
+            "lead": "https://ncsfreedom.org/wp-content/uploads/2019/12/Consent-Counts-Statement.pdf#page=1"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov owner adult sexual fantasy participation prevalence Owner/property",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"owned partner\" preference Owner/property",
+            "lead": "https://link.springer.com/article/10.1007/s10508-025-03328-7"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov owned partner adult sexual fantasy participation prevalence Owner/property",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/19085605/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0152",
+      "name": "Latex",
+      "labels": [
+        null,
+        null
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like seeing how a partner’s outline changes when light moves across latex.; I enjoy helping my partner assemble a look that marks a transition into character.",
+          "move": "I would choose another material if my partner did not enjoy wearing it.",
+          "reasonList": [
+            {
+              "id": "R:t0152:give#1",
+              "text": "I like seeing how a partner’s outline changes when light moves across latex.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0152:give#2",
+              "text": "I enjoy helping my partner assemble a look that marks a transition into character.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like how the close fit changes my awareness of my own movement.; I enjoy the way the shine lets me present a more theatrical version of myself.",
+          "move": "I would choose something else if the material became uncomfortable.",
+          "reasonList": [
+            {
+              "id": "R:t0152:receive#1",
+              "text": "I like how the close fit changes my awareness of my own movement.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0152:receive#2",
+              "text": "I enjoy the way the shine lets me present a more theatrical version of myself.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0152:self#1",
+          "status": "retired",
+          "oldText": "holders say latex concentrates exactly what they seek — what is worn, touched or used, and what it signals — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0152:give",
+            "t0152:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0152:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0152:give",
+            "t0152:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"partner wearing latex\" preference Latex",
+            "lead": "https://www.bemorekinky.com/sex-toy-reviews/dominatrix-lingerie-guide"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov partner wearing latex adult sexual fantasy participation prevalence Latex",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/19085605/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"wearing latex\" preference Latex",
+            "lead": "https://www.bemorekinky.com/blog/kinks/clothing/latex-kink"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov wearing latex adult sexual fantasy participation prevalence Latex",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/18321031/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0153",
+      "name": "Leather",
+      "labels": [
+        null,
+        null
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like recognizing a piece of leather my partner chose for its personal history.; I enjoy helping a partner put together a look that signals the role they want to play.",
+          "move": "I would rethink the symbolism if we read the same garment very differently.",
+          "reasonList": [
+            {
+              "id": "R:t0153:give#1",
+              "text": "I like recognizing a piece of leather my partner chose for its personal history.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0153:give#2",
+              "text": "I enjoy helping a partner put together a look that signals the role they want to play.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like the weight of leather and how it changes the way I carry myself.; Wearing a piece I was given can connect me to the people and history behind it.",
+          "move": "I would stop wearing it in a setting where people treated the garment as permission.",
+          "reasonList": [
+            {
+              "id": "R:t0153:receive#1",
+              "text": "I like the weight of leather and how it changes the way I carry myself.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0153:receive#2",
+              "text": "Wearing a piece I was given can connect me to the people and history behind it.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0153:self#1",
+          "status": "retired",
+          "oldText": "holders say leather concentrates exactly what they seek — what is worn, touched or used, and what it signals — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0153:give",
+            "t0153:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0153:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0153:give",
+            "t0153:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"seeing partner in leather\" preference Leather",
+            "lead": "https://academic.oup.com/smoa/article/7/2/129/6956474"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov seeing partner in leather adult sexual fantasy participation prevalence Leather",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"wearing leather\" preference Leather",
+            "lead": null
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov wearing leather adult sexual fantasy participation prevalence Leather",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/19085605/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0181",
+      "name": "Lingerie",
+      "labels": [
+        null,
+        null
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like seeing what my partner chooses when they want to surprise me.; I enjoy picking out a gift that reflects what my partner has told me makes them feel confident.",
+          "move": "I would step back if my preferences started to feel like a dress code.",
+          "reasonList": [
+            {
+              "id": "R:t0181:give#1",
+              "text": "I like seeing what my partner chooses when they want to surprise me.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0181:give#2",
+              "text": "I enjoy picking out a gift that reflects what my partner has told me makes them feel confident.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like keeping a private detail under ordinary clothes just for myself.; I enjoy deciding what to show a partner and when to show it.",
+          "move": "I would choose another style if the look mattered more than my comfort.",
+          "reasonList": [
+            {
+              "id": "R:t0181:receive#1",
+              "text": "I like keeping a private detail under ordinary clothes just for myself.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0181:receive#2",
+              "text": "I enjoy deciding what to show a partner and when to show it.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0181:self#1",
+          "status": "retired",
+          "oldText": "holders say lingerie concentrates exactly what they seek — what is worn, touched or used, and what it signals — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0181:give",
+            "t0181:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0181:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0181:give",
+            "t0181:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"seeing partner in lingerie\" preference Lingerie",
+            "lead": "https://www.sexualdiversity.org/edu/13.php"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov seeing partner in lingerie adult sexual fantasy participation prevalence Lingerie",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/28727762/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"wearing lingerie\" preference Lingerie",
+            "lead": "https://academic.oup.com/jsm/article-abstract/13/Supplement_6/S253/6994608"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov wearing lingerie adult sexual fantasy participation prevalence Lingerie",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/28727762/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0266",
+      "name": "Watching & being watched",
+      "labels": [
+        null,
+        null
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like giving a consenting partner my full attention while they decide what to share.; I enjoy being an audience of one without being expected to join in.",
+          "move": "I would stop if I were unsure whether my attention was still welcome.",
+          "reasonList": [
+            {
+              "id": "R:t0266:give#1",
+              "text": "I like giving a consenting partner my full attention while they decide what to share.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0266:give#2",
+              "text": "I enjoy being an audience of one without being expected to join in.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like choosing how I am seen by someone whose attention I want.; I enjoy being able to invite a partner’s gaze while keeping physical contact outside the agreement.",
+          "move": "I would withdraw the invitation if the audience or recording arrangements changed.",
+          "reasonList": [
+            {
+              "id": "R:t0266:receive#1",
+              "text": "I like choosing how I am seen by someone whose attention I want.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0266:receive#2",
+              "text": "I enjoy being able to invite a partner’s gaze while keeping physical contact outside the agreement.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0266:self#1",
+          "status": "retired",
+          "oldText": "holders say watching & being watched concentrates exactly what they seek — being seen, watching, and where play happens — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0266:give",
+            "t0266:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0266:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0266:give",
+            "t0266:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"watching consenting partner\" preference Watching & being watched",
+            "lead": "https://www.bemorekinky.com/features/kink-list"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov watching consenting partner adult sexual fantasy participation prevalence Watching & being watched",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/41933269/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"being watched by partner\" preference Watching & being watched",
+            "lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12490749/"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov being watched by partner adult sexual fantasy participation prevalence Watching & being watched",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/41933269/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0332",
+      "name": "Surrogacy fantasy",
+      "labels": [
+        "carry a child for someone",
+        "have someone carry yours"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "In this imagined role I am drawn to being entrusted with something profoundly important to another person.; I want to explore the mixed feelings of giving something meaningful while imagining a future different from parenthood for myself.",
+          "move": "I would leave the fantasy if it were taken as a real commitment to carry a pregnancy.",
+          "reasonList": [
+            {
+              "id": "R:t0332:give#1",
+              "text": "In this imagined role I am drawn to being entrusted with something profoundly important to another person.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0332:give#2",
+              "text": "I want to explore the mixed feelings of giving something meaningful while imagining a future different from parenthood for myself.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I am drawn to imagining how much trust I would place in someone else on the path to becoming a parent.; I like exploring what gratitude and dependence might mean when another adult makes that imagined future possible.",
+          "move": "I would set the fantasy aside if it became an expectation about anyone’s actual reproductive choices.",
+          "reasonList": [
+            {
+              "id": "R:t0332:receive#1",
+              "text": "I am drawn to imagining how much trust I would place in someone else on the path to becoming a parent.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0332:receive#2",
+              "text": "I like exploring what gratitude and dependence might mean when another adult makes that imagined future possible.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0332:self#1",
+          "status": "retired",
+          "oldText": "holders say surrogacy fantasy concentrates exactly what they seek — orgasm, denial, control and fertility themes — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0332:give",
+            "t0332:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0332:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0332:give",
+            "t0332:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"fantasy being a surrogate\" preference Surrogacy fantasy",
+            "lead": "https://www.darkhorsepodcast.org/transcripts/sum-ting-huang-the-352nd-evolutionary-lens-with-bret-weinstein-and-heather-heying"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov fantasy being a surrogate adult sexual fantasy participation prevalence Surrogacy fantasy",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"fantasy partner as surrogate\" preference Surrogacy fantasy",
+            "lead": "https://lexfridman.com/author/lex-fridman/page/4/"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov fantasy partner as surrogate adult sexual fantasy participation prevalence Surrogacy fantasy",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0334",
+      "name": "Edge Play",
+      "labels": [
+        "push past safe",
+        "be pushed past safe"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I am drawn to the responsibility of being the one who can call a halt when a shared experience feels uncertain.; I like the unusually direct conversation about limits that I need before I can take the leading role.",
+          "move": "I would decline if the appeal depended on ignoring a boundary or a real danger.",
+          "reasonList": [
+            {
+              "id": "R:t0334:give#1",
+              "text": "I am drawn to the responsibility of being the one who can call a halt when a shared experience feels uncertain.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0334:give#2",
+              "text": "I like the unusually direct conversation about limits that I need before I can take the leading role.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I want to explore what it feels like to entrust the pace of an intense experience to someone I chose.; I value finding out that I can change my mind at a difficult moment and be heard immediately.",
+          "move": "I would opt out if asking to stop were treated as failure.",
+          "reasonList": [
+            {
+              "id": "R:t0334:receive#1",
+              "text": "I want to explore what it feels like to entrust the pace of an intense experience to someone I chose.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0334:receive#2",
+              "text": "I value finding out that I can change my mind at a difficult moment and be heard immediately.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0334:self#1",
+          "status": "retired",
+          "oldText": "holders say edge play concentrates exactly what they seek — orgasm, denial, control and fertility themes — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0334:give",
+            "t0334:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0334:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0334:give",
+            "t0334:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"leading edge play\" preference Edge Play",
+            "lead": "https://ludwig.guru/s/edge%2Bplay"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov leading edge play adult sexual fantasy participation prevalence Edge Play",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"receiving edge play\" preference Edge Play",
+            "lead": "https://ecosystemofexcellence.org/kink-bdsm-resource-page/"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov receiving edge play adult sexual fantasy participation prevalence Edge Play",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/19085605/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0351",
+      "name": "Hunter / prey",
+      "labels": [
+        null,
+        null
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy playing a fictional pursuer whose motives I can invent with my partner.; I like building suspense through the character I portray even when the ending is agreed in advance.",
+          "move": "I would drop the role if it were confused with permission to pursue someone outside the scene.",
+          "reasonList": [
+            {
+              "id": "R:t0351:give#1",
+              "text": "I enjoy playing a fictional pursuer whose motives I can invent with my partner.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0351:give#2",
+              "text": "I like building suspense through the character I portray even when the ending is agreed in advance.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like exploring the feeling of being singled out in a story I helped create.; I enjoy playing a character who knows something the fictional pursuer has yet to discover.",
+          "move": "I would leave the story if my real boundaries became part of the game.",
+          "reasonList": [
+            {
+              "id": "R:t0351:receive#1",
+              "text": "I like exploring the feeling of being singled out in a story I helped create.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0351:receive#2",
+              "text": "I enjoy playing a character who knows something the fictional pursuer has yet to discover.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0351:self#1",
+          "status": "retired",
+          "oldText": "holders say hunter / prey concentrates exactly what they seek — instinct, chase and physical grappling — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0351:give",
+            "t0351:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0351:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0351:give",
+            "t0351:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"hunter role\" preference Hunter / prey",
+            "lead": "https://fetlife.com/kinktionary/roles/hunter-rwnn3"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov hunter role adult sexual fantasy participation prevalence Hunter / prey",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"prey role\" preference Hunter / prey",
+            "lead": "https://www.steeltoyz.com/bdsm-bondage/bdsm-guides-inspiration/bdsm-fantasies/primal-prey-consensual-chase-play-for-adults"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov prey role adult sexual fantasy participation prevalence Hunter / prey",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0352",
+      "name": "Chase scenes",
+      "labels": [
+        null,
+        null
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy taking my cue from a willing partner who decides when the game starts.; I like the playful competition of trying to catch up when the result is open.",
+          "move": "I would end the game if my partner no longer wanted to be followed.",
+          "reasonList": [
+            {
+              "id": "R:t0352:give#1",
+              "text": "I enjoy taking my cue from a willing partner who decides when the game starts.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0352:give#2",
+              "text": "I like the playful competition of trying to catch up when the result is open.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy being the one who sets a playful chase in motion.; I like wondering whether I will get away this time even when the game itself matters more than the ending.",
+          "move": "I would stop if an invitation to chase were taken as agreement to anything beyond it.",
+          "reasonList": [
+            {
+              "id": "R:t0352:receive#1",
+              "text": "I enjoy being the one who sets a playful chase in motion.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0352:receive#2",
+              "text": "I like wondering whether I will get away this time even when the game itself matters more than the ending.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0352:self#1",
+          "status": "retired",
+          "oldText": "holders say chase scenes concentrates exactly what they seek — instinct, chase and physical grappling — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0352:give",
+            "t0352:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0352:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0352:give",
+            "t0352:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"pursuer\" preference Chase scenes",
+            "lead": "https://julialippman.wordpress.com/wp-content/uploads/2013/10/lippman-cr-supplemental.pdf#page=4"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov pursuer adult sexual fantasy participation prevalence Chase scenes",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/19085605/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"being chased\" preference Chase scenes",
+            "lead": "https://www.bemorekinky.com/research/which-kink-roles-are-short-of-partners"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov being chased adult sexual fantasy participation prevalence Chase scenes",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/30946623/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0353",
+      "name": "Wrestling",
+      "labels": [
+        null,
+        null
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy trying to win a friendly contest against a partner who can surprise me.; I like playing the more assertive role for a clearly bounded round and returning to equal footing afterward.",
+          "move": "I would call off the contest if either of us felt pressure to prove something.",
+          "reasonList": [
+            {
+              "id": "R:t0353:give#1",
+              "text": "I enjoy trying to win a friendly contest against a partner who can surprise me.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0353:give#2",
+              "text": "I like playing the more assertive role for a clearly bounded round and returning to equal footing afterward.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like testing my own resolve against a partner in an agreed contest.; I enjoy deciding when I am ready to concede a round and start fresh.",
+          "move": "I would stop if conceding did not end the contest immediately.",
+          "reasonList": [
+            {
+              "id": "R:t0353:receive#1",
+              "text": "I like testing my own resolve against a partner in an agreed contest.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0353:receive#2",
+              "text": "I enjoy deciding when I am ready to concede a round and start fresh.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0353:self#1",
+          "status": "retired",
+          "oldText": "holders say wrestling concentrates exactly what they seek — instinct, chase and physical grappling — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0353:give",
+            "t0353:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0353:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0353:give",
+            "t0353:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"pinning partner\" preference Wrestling",
+            "lead": "https://www.isswsh.org/images/PDF/Herbenick%20ISSWSH%20Webinar%20Jan%202026.pdf#page=10"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov pinning partner adult sexual fantasy participation prevalence Wrestling",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/36436469/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"being pinned\" preference Wrestling",
+            "lead": "https://www.bemorekinky.com/research/how-popular-is-consensual-non-consent"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov being pinned adult sexual fantasy participation prevalence Wrestling",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/28727762/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t0354",
+      "name": "Biting & scratching",
+      "labels": [
+        null,
+        null
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like having an agreed way to express a more instinctive side of myself.; I value learning which kinds of contact my partner actively welcomes rather than guessing from the moment.",
+          "move": "I would leave this out if we disagreed about marks or limits.",
+          "reasonList": [
+            {
+              "id": "R:t0354:give#1",
+              "text": "I like having an agreed way to express a more instinctive side of myself.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0354:give#2",
+              "text": "I value learning which kinds of contact my partner actively welcomes rather than guessing from the moment.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I am drawn to the contrast between a sharp sensation and the gentler contact around it.; I can enjoy a temporary reminder of a shared moment when I have chosen that in advance.",
+          "move": "I would rule it out if a lasting mark were possible when I did not want one.",
+          "reasonList": [
+            {
+              "id": "R:t0354:receive#1",
+              "text": "I am drawn to the contrast between a sharp sensation and the gentler contact around it.",
+              "source": "research"
+            },
+            {
+              "id": "R:t0354:receive#2",
+              "text": "I can enjoy a temporary reminder of a shared moment when I have chosen that in advance.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:t0354:self#1",
+          "status": "retired",
+          "oldText": "holders say biting & scratching concentrates exactly what they seek — instinct, chase and physical grappling — in a form specific enough to negotiate, request or rule out",
+          "successorBlocks": [
+            "t0354:give",
+            "t0354:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:t0354:self#2",
+          "status": "retired",
+          "oldText": "it earns its place in their repertoire because nothing adjacent substitutes for it: the appeal is this practice itself, not a milder or neighbouring version of it.",
+          "successorBlocks": [
+            "t0354:give",
+            "t0354:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "adult consensual kink survey \"biting partner\" preference Biting & scratching",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/41188511/"
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov biting partner adult sexual fantasy participation prevalence Biting & scratching",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/41188511/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "adult consensual kink survey \"being bitten\" preference Biting & scratching",
+            "lead": null
+          },
+          {
+            "query": "site:pubmed.ncbi.nlm.nih.gov being bitten adult sexual fantasy participation prevalence Biting & scratching",
+            "lead": "https://pubmed.ncbi.nlm.nih.gov/41188511/"
+          }
+        ]
+      }
+    }
+  ]
+}
