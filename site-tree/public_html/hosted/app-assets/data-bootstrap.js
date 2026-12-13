@@ -31008,6 +31008,41 @@ var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate 
         // already has, "Confirm change" when it differs (naming the
         // change), "Confirm" when nothing is recorded yet. Nothing
         // is recorded before the person confirms it.
+        // Movement display (2026-12-13, Jason): before -> after per
+        // flank/pole with delta direction, basis, unchanged marked,
+        // appetites against recorded, reasons added. Pure: recorded
+        // maps + pending prediction + pending reasons in, lines out.
+        function sxOnDeckMovementLines(recorded, recordedRec, recordedApp, pred, reasons) {
+            pred = pred || {};
+            const signed = function (n) { return (n > 0 ? "+" : "") + String(n); };
+            const move = function (from, to) {
+                if (from === null || from === undefined) return "new \u2192 " + signed(to);
+                if (from === to) return signed(from) + " \u2192 " + signed(to) + " (unchanged)";
+                const d = to - from;
+                return signed(from) + " \u2192 " + signed(to) + " (" + (d > 0 ? "\u25b2 " : "\u25bc ") + signed(d) + ")";
+            };
+            const lines = [];
+            const basis = pred.basis || "inferred";
+            lines.push("Movement from the discussion (" + basis + "):");
+            const flank = function (name, rec, predicted) {
+                Object.keys(predicted || {}).forEach(function (k) {
+                    const from = (rec && typeof rec[k] === "number") ? rec[k] : null;
+                    lines.push(name + " " + k + ": " + move(from, predicted[k]));
+                });
+            };
+            flank("Advocacy", recorded, pred.poles);
+            flank("Receptivity", recordedRec, pred.receptivity);
+            Object.keys(pred.appetites || {}).forEach(function (k) {
+                const from = (recordedApp && typeof recordedApp[k] === "number") ? recordedApp[k] : null;
+                lines.push("Appetite " + k + ": " + move(from, pred.appetites[k]));
+            });
+            (reasons || []).forEach(function (w) {
+                const from = (typeof w.recorded === "number") ? w.recorded : null;
+                lines.push("Reason added: " + (w.text || w.reasonId || "reason") + " (" + (w.basis || "inferred") + ") " + move(from, w.weight));
+            });
+            return lines;
+        }
+        if (typeof window !== "undefined" && window.SX) window.SX.sxOnDeckMovementLines = sxOnDeckMovementLines;
         function __sxOnDeckAttachPrediction(rowEl, profileId, topicId) {
             const SX = (typeof window !== "undefined") ? (window.SX || {}) : {};
             if (typeof SX.sxMapTalkPending !== "function" || typeof SX.sxWritePredictedRating !== "function") return;
@@ -31030,28 +31065,16 @@ var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate 
             // value is named beside its prediction, never silently
             // overwritten. "Keep" only when every predicted value
             // on both flanks already holds.
-            const flankBits = function (rec, predicted) {
-                return Object.keys(predicted).map(function (k) {
-                    const from = (rec && typeof rec[k] === "number") ? rec[k] : null;
-                    if (from === null) return k + ": new " + signed(predicted[k]);
-                    if (from === predicted[k]) return k + ": you have " + signed(from) + " (same)";
-                    return k + ": you have " + signed(from) + " \u2192 " + signed(predicted[k]);
-                });
-            };
             const agreeAll = (!Object.keys(poles).length || ((typeof SX.sxMapTalkRatingChanges === "function") ? SX.sxMapTalkRatingChanges(recorded, poles).agree : false))
                 && (!Object.keys(receptivity).length || ((typeof SX.sxMapTalkRatingChanges === "function") ? SX.sxMapTalkRatingChanges(recordedRec, receptivity).agree : false));
-            const parts = [];
-            if (Object.keys(poles).length) parts.push("Predicted advocacy: " + flankBits(recorded, poles).join(", ") + ".");
-            if (Object.keys(receptivity).length) parts.push("Predicted receptivity: " + flankBits(recordedRec, receptivity).join(", ") + ".");
-            if (Object.keys(appetites).length) parts.push("Appetites: " + Object.keys(appetites).map(function (k) { return k + " " + signed(appetites[k]); }).join(", ") + ".");
-            if (recorded || recordedRec) {
-                const have = [];
-                if (recorded) have.push("advocacy " + Object.keys(recorded).map(function (k) { return k + " " + signed(recorded[k]); }).join(", "));
-                if (recordedRec) have.push("receptivity " + Object.keys(recordedRec).map(function (k) { return k + " " + signed(recordedRec[k]); }).join(", "));
-                parts.unshift("You have: " + have.join("; ") + ".");
-                label = agreeAll ? "Keep" : "Confirm change";
-            }
-            text.textContent = parts.join(" ") + (pred.reason ? " " + pred.reason : "");
+            if (recorded || recordedRec) label = agreeAll ? "Keep" : "Confirm change";
+            const recordedApp = (typeof SX.sxMapTalkRecordedAppetites === "function") ? SX.sxMapTalkRecordedAppetites(profileId, topicId) : null;
+            const topicReasons = Object.keys(pending.reasons || {}).filter(function (rid) { return pending.reasons[rid] && pending.reasons[rid].topicId === topicId; }).map(function (rid) {
+                const w = pending.reasons[rid];
+                return { reasonId: rid, text: w.text, weight: w.weight, basis: w.basis, recorded: (typeof SX.sxMapTalkRecordedReasonWeight === "function") ? SX.sxMapTalkRecordedReasonWeight(profileId, topicId, rid) : null };
+            });
+            text.style.whiteSpace = "pre-line";
+            text.textContent = sxOnDeckMovementLines(recorded, recordedRec, recordedApp, pred, topicReasons).join("\n") + (pred.reason ? "\n" + pred.reason : "");
             box.appendChild(text);
             const confirm = document.createElement("button");
             confirm.type = "button";
@@ -39047,7 +39070,7 @@ var sxShareCache = null;
         entry.reasons = {};
         entry.annotations = {};
         if (hasRatings) ratingsRes.predictions.forEach(function (p) {
-            entry.ratings[p.topicId] = { poles: p.poles, receptivity: p.receptivity || {}, appetites: p.appetites || {}, label: p.label, reason: p.reason };
+            entry.ratings[p.topicId] = { poles: p.poles, receptivity: p.receptivity || {}, appetites: p.appetites || {}, label: p.label, reason: p.reason, basis: p.basis || null };
         });
         if (hasReasons) reasonsRes.weights.forEach(function (w) {
             entry.reasons[w.reasonId] = { topicId: w.topicId, weight: w.weight, basis: w.basis, text: w.text, label: w.label };
@@ -39288,6 +39311,29 @@ var sxShareCache = null;
     // every predicted pole already holds that value. changes lists
     // the poles that would move, with from null when the person has
     // nothing recorded on that pole yet.
+    // Recorded appetites for a topic, flat { advocacy, receptivity,
+    // give, receive } with only the homes actually stored, or null.
+    // Mirrors sxWritePredictedRating's homes: flank intensity,
+    // giveIntensity / receiveIntensity, flat intensity.
+    function sxMapTalkRecordedAppetites(profileId, topicId) {
+        if (!profileId || !topicId) return null;
+        try {
+            var store = window.FlexcapadesStore;
+            if (!store || typeof store.getRating !== "function") return null;
+            var r = store.getRating(profileId, topicId);
+            if (!r || typeof r !== "object") return null;
+            var out = {}, any = false;
+            function put(k, v) { if (typeof v === "number" && Number.isFinite(v)) { out[k] = v; any = true; } }
+            if (r.advocacy && typeof r.advocacy === "object") put("advocacy", r.advocacy.intensity);
+            if (r.receptivity && typeof r.receptivity === "object") put("receptivity", r.receptivity.intensity);
+            if (r.give && typeof r.give === "object") put("give", r.give.intensity);
+            if (r.receive && typeof r.receive === "object") put("receive", r.receive.intensity);
+            put("give", r.giveIntensity); put("receive", r.receiveIntensity);
+            if (!any) put("advocacy", r.intensity);
+            return any ? out : null;
+        } catch (e) { return null; }
+    }
+
     function sxMapTalkRatingChanges(recorded, predicted) {
         var changes = [];
         Object.keys(predicted || {}).forEach(function (k) {
@@ -39661,6 +39707,7 @@ var sxShareCache = null;
     SX.sxParseMentionedTopics = sxParseMentionedTopics;
     SX.sxMapTalkRecordedPoles = sxMapTalkRecordedPoles;
     SX.sxMapTalkRecordedReceptivity = sxMapTalkRecordedReceptivity;
+    SX.sxMapTalkRecordedAppetites = sxMapTalkRecordedAppetites;
     SX.sxMapTalkRatingChanges = sxMapTalkRatingChanges;
     SX.sxMapTalkSigned = sxMapTalkSigned;
     SX.sxMapTalkRecordedReasonWeight = sxMapTalkRecordedReasonWeight;

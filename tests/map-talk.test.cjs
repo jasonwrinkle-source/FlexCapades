@@ -621,7 +621,7 @@ assert.deepEqual(h(jasonParsed.predictions.map(x => [x.topicId, x.poles, x.recep
 const jasonPending = SX.sxMapTalkPendingSet("you-test", ["xqu0001", "xqu0076", "xqu0028"], jasonParsed, { delimited: false });
 assert.deepEqual(h(Object.keys(jasonPending.ratings)), ["xqu0001", "xqu0076", "xqu0028"], "Jason's lines land pending on deck");
 assert.deepEqual(h(jasonPending.ratings.xqu0076), {
-    poles: { line: -60 }, receptivity: { line: 5 }, appetites: {}, label: "Character Mortality",
+    poles: { line: -60 }, receptivity: { line: 5 }, appetites: {}, label: "Character Mortality", basis: null,
     reason: "You said plot armour is about not stranding other players' threads, not shielding your own character, and you accepted a costly revival as a middle path; prediction of slightly greater openness to telegraphed or fair lethality"
 }, "the pending trilinear prediction carries line advocacy and receptivity");
 assert.equal(SX.sxParsePredictedRatings("<<<PREDICTED_RATINGS_START>>>\nxqu0076 | plot-armored-arcs@advocacy=60 | Named spectrum pole.\n<<<PREDICTED_RATINGS_END>>>", QUEST_VALID).invalid, true,

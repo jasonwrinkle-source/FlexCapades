@@ -1611,7 +1611,7 @@
         entry.reasons = {};
         entry.annotations = {};
         if (hasRatings) ratingsRes.predictions.forEach(function (p) {
-            entry.ratings[p.topicId] = { poles: p.poles, receptivity: p.receptivity || {}, appetites: p.appetites || {}, label: p.label, reason: p.reason };
+            entry.ratings[p.topicId] = { poles: p.poles, receptivity: p.receptivity || {}, appetites: p.appetites || {}, label: p.label, reason: p.reason, basis: p.basis || null };
         });
         if (hasReasons) reasonsRes.weights.forEach(function (w) {
             entry.reasons[w.reasonId] = { topicId: w.topicId, weight: w.weight, basis: w.basis, text: w.text, label: w.label };
@@ -1852,6 +1852,29 @@
     // every predicted pole already holds that value. changes lists
     // the poles that would move, with from null when the person has
     // nothing recorded on that pole yet.
+    // Recorded appetites for a topic, flat { advocacy, receptivity,
+    // give, receive } with only the homes actually stored, or null.
+    // Mirrors sxWritePredictedRating's homes: flank intensity,
+    // giveIntensity / receiveIntensity, flat intensity.
+    function sxMapTalkRecordedAppetites(profileId, topicId) {
+        if (!profileId || !topicId) return null;
+        try {
+            var store = window.FlexcapadesStore;
+            if (!store || typeof store.getRating !== "function") return null;
+            var r = store.getRating(profileId, topicId);
+            if (!r || typeof r !== "object") return null;
+            var out = {}, any = false;
+            function put(k, v) { if (typeof v === "number" && Number.isFinite(v)) { out[k] = v; any = true; } }
+            if (r.advocacy && typeof r.advocacy === "object") put("advocacy", r.advocacy.intensity);
+            if (r.receptivity && typeof r.receptivity === "object") put("receptivity", r.receptivity.intensity);
+            if (r.give && typeof r.give === "object") put("give", r.give.intensity);
+            if (r.receive && typeof r.receive === "object") put("receive", r.receive.intensity);
+            put("give", r.giveIntensity); put("receive", r.receiveIntensity);
+            if (!any) put("advocacy", r.intensity);
+            return any ? out : null;
+        } catch (e) { return null; }
+    }
+
     function sxMapTalkRatingChanges(recorded, predicted) {
         var changes = [];
         Object.keys(predicted || {}).forEach(function (k) {
@@ -2225,6 +2248,7 @@
     SX.sxParseMentionedTopics = sxParseMentionedTopics;
     SX.sxMapTalkRecordedPoles = sxMapTalkRecordedPoles;
     SX.sxMapTalkRecordedReceptivity = sxMapTalkRecordedReceptivity;
+    SX.sxMapTalkRecordedAppetites = sxMapTalkRecordedAppetites;
     SX.sxMapTalkRatingChanges = sxMapTalkRatingChanges;
     SX.sxMapTalkSigned = sxMapTalkSigned;
     SX.sxMapTalkRecordedReasonWeight = sxMapTalkRecordedReasonWeight;
