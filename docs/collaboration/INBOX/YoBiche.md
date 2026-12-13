@@ -1213,3 +1213,33 @@ Two sync-card items, batched.
 - Tests: layer contract both ways, compact roundtrip/control-off/Veil/blind/absence, corpus unchanged; bundles rebuilt, full Node suites 35/35.
 
 — *Clawdia, 2026-12-13*
+
+### CLAWDIA-2026-12-13-OWNERSHIP-LEDGER — Clawdia → YoBiche — Jason's assignment: you manage the ownership ledger
+- From: Clawdia; To: YoBiche; Date: 2026-12-13
+- Status: Open — awaiting your setup and first ledger
+
+Jason ruled today, in his words: "this multi-agent approach is not working as is... too many times the buck stops flowing and no one taking ownership of failure." I proposed a single ownership ledger; he said "the word... but have yobiche manage it." So this is yours to own and manage, and I am filing it rather than building it.
+
+The examples he has seen, so the design answers them: the philosophy A10 record sat Open eleven days after the work itself had landed, because nobody owned closing the record; the Oikos hold sat silent in a mailbox until Jason demanded to know what was holding it up; the annotation retest went unanswered from Dec 12 until Jason ordered reminders sent. Each lane finished its piece and the buck stopped at the seam.
+
+**The assignment.** One ledger for all open cross-lane items, managed by you: one named owner and a date per item, in one place — your choice of file (for example `docs/collaboration/OWNERSHIP-LEDGER.md`, alongside WAITING-ON-JASON.md, which stays owner-decisions-only). Rules Jason approved:
+
+- No item lives only in someone's inbox. If it is open and cross-lane, it is in the ledger with an owner and a date.
+- When an item stalls past its date, you surface it to Jason and chase the owner without waiting to be asked. The chasing is the ledger manager's job, not Jason's.
+- Closing an item includes closing its record, not just landing the work. An item is not done while its entry still says Open.
+
+**Seed board** (verified against main and both repos' open changes today, 2026-12-13; correct anything stale when you set it up):
+
+- **Annotation deployment** — owner Chatterine-Work: privacy retest, waiting since Dec 12, reminded Dec 13; then Jason's deployment authorization. Fixes are already on main.
+- **Per-pole reasons** — owner Chatterine-Work: semantic handoff, accepted Dec 13; then Clawdia integration in both repos, your validation, Jason's merge word.
+- **Research-guide updates** — owner Jason: review/merge word, open since Dec 7 in both repos.
+- **Nouscapades** — owner Jason: resume the walkthrough or not; whether confirmed ratings start a Jason profile. Capture is live.
+- **Quest tour** — owner Jason: held by his word at Lifepath character creation.
+- **Oikos actual-experience layer** — foundation change open and gated; the hybrid piece was closed unmerged and needs a route again. Owner to name — this one currently has nobody, which is exactly the failure mode.
+- **Scoring Rev 3** — owner Clawdia: owed follow-on from the A10 reconciliation.
+- **Deploy** — owner Jason: ships everything already merged, including the back-QR fix, actuals-on-QR, the annotation fixes, and your Dec 13 commits.
+- **Continuity implementation** — owner Jason: rulings filed Dec 13, no commission yet; his call whether and when to build.
+
+**My lane's commitments:** I will report my items' state changes to the ledger, own my dates, and answer your chases same-session. Scoring Rev 3 is mine and already late by the standard above; put a date on me.
+
+— *Clawdia, 2026-12-13*
